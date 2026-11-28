@@ -21,6 +21,8 @@ import gr.uom.java.xmi.UMLModel;
 import gr.uom.java.xmi.UMLModelASTReader;
 import gr.uom.java.xmi.UMLModule;
 import gr.uom.java.xmi.UMLOperation;
+import gr.uom.java.xmi.Visibility;
+import gr.uom.java.xmi.SourceAnnotation;
 import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLPreprocessorStatement;
 import gr.uom.java.xmi.UMLRealization;
@@ -5507,6 +5509,7 @@ public class UMLModelDiff {
 			}
 		}
 		refactorings.addAll(inferredMoveOperationRefactorings);
+		checkForTestsParameterizedAcrossClasses();
 		removeFalseMappingsOfExtractedAndInlinedCode();
 		commentsMovedBetweenElements = CommentsMovedBetweenElements.match(this, refactorings);
 		return filterOutDuplicateRefactorings(refactorings);
@@ -7877,6 +7880,46 @@ public class UMLModelDiff {
 		if(condition(addedOperations.size(), removedOperations.size())) {
 			checkForOperationMoves(addedOperations, removedOperations);
 		}
+	}
+
+	//a test moved to another class and parameterized, i.e., @Test emptyArgCases() of the @Nested class ArgCheckerTest.CheckNotEmptyTest
+	//-> @ParameterizedTest @ValueSource(...) emptyArgCases(String emptyArg) of ArgCheckerTest (triplea 1066672f)
+	private void checkForTestsParameterizedAcrossClasses() {
+		List<Refactoring> parameterizedTests = new ArrayList<Refactoring>();
+		for(Refactoring refactoring : refactorings) {
+			if(refactoring instanceof MoveOperationRefactoring move && (move.getRefactoringType().equals(RefactoringType.MOVE_OPERATION) ||
+					move.getRefactoringType().equals(RefactoringType.MOVE_AND_RENAME_OPERATION))) {
+				UMLOperationBodyMapper mapper = move.getBodyMapper();
+				UMLOperation test = mapper.getOperation1();
+				UMLOperation parameterizedTest = mapper.getOperation2();
+				if(test == null || parameterizedTest == null || !test.hasTestAnnotation() || test.hasParameterizedTestAnnotation() || !parameterizedTest.hasParameterizedTestAnnotation() ||
+						test.isLifecycleMethod() || parameterizedTest.isLifecycleMethod() || test.getVisibility() == Visibility.PRIVATE ||
+						parameterizedTest.getAnnotations().stream().noneMatch(a -> SourceAnnotation.isSourceAnnotation(a) || SourceAnnotation.isCustomSourceAnnotation(a)) ||
+						!commonNameToken(test, parameterizedTest)) {
+					continue;
+				}
+				boolean migrated = mapper.getClassDiff() != null && mapper.getClassDiff().migratedTest(test);
+				parameterizedTests.add(new ParameterizeTestRefactoring(mapper, migrated));
+			}
+		}
+		//a pair already reported by the diff of its class keeps that report, i.e., a Migrate Parameterized Test in a moved class
+		refactorings.addAll(parameterizedTests);
+	}
+
+	//the names of the tests share a token, as the tests merged into a parameterized test of the same class, i.e., testNewImage() -> createNewComposition(FillType) (Pixelitor 1e253f71),
+	//unlike parsingShouldFailIfTlsDisableClientAuthenticationHasAValue() -> missingRequiredParamShowsAppropriateError(String) (ethsigner 989241dd)
+	private static boolean commonNameToken(UMLOperation test, UMLOperation parameterizedTest) {
+		String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(test.getName());
+		String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(parameterizedTest.getName());
+		for(String token1 : tokens1) {
+			for(String token2 : tokens2) {
+				//case-insensitive startsWith, since testNewImage splits into New, while newImage splits into new
+				if(token1.regionMatches(true, 0, token2, 0, token2.length())) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private void inferPushDownRefactorings() throws RefactoringMinerTimedOutException {

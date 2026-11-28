@@ -4605,9 +4605,13 @@ public abstract class UMLAbstractClassDiff {
 					operation2.getAnnotations().stream().noneMatch(a -> SourceAnnotation.isSourceAnnotation(a) || SourceAnnotation.isCustomSourceAnnotation(a))) {
 				continue;
 			}
-			boolean migrated = alreadyDataDriven(operation1) || (!operation1.getParameterNameList().isEmpty() && !junit5Test(operation1));
-			refactorings.add(new ParameterizeTestRefactoring(mapper, migrated));
+			refactorings.add(new ParameterizeTestRefactoring(mapper, migratedTest(operation1)));
 		}
+	}
+
+	//a test with parameters or in a data-driven class was already parameterized, so its port to a @ParameterizedTest migrates it
+	boolean migratedTest(UMLOperation test) {
+		return alreadyDataDriven(test) || (!test.getParameterNameList().isEmpty() && !junit5Test(test));
 	}
 
 	//each call to the helper is mapped to the statement adding a row with the same values, as the call and the row differ in the name and the expression of the call,

@@ -135,3 +135,19 @@ line range:688-688==line range:640-640
 line range:689-689==line range:641-641
 line range:691-691==line range:643-643
 line range:692-692==line range:644-644
+public testLocales_Long_AD() : void -> public testLocales_Long_AD(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:439-439==line range:93-93
+public testLocales_Long_BC() : void -> public testLocales_Long_BC(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:444-444==line range:100-100
+public testLocales_LongNoEra_AD() : void -> public testLocales_LongNoEra_AD(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:449-449==line range:107-107
+public testLocales_LongNoEra_BC() : void -> public testLocales_LongNoEra_BC(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:454-454==line range:114-114
+public testLocales_Short_AD() : void -> public testLocales_Short_AD(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:459-459==line range:121-121
+public testLocales_Short_BC() : void -> public testLocales_Short_BC(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:464-464==line range:128-128
+public testLocales_ShortNoEra_AD() : void -> public testLocales_ShortNoEra_AD(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:469-469==line range:135-135
+public testLocales_ShortNoEra_BC() : void -> public testLocales_ShortNoEra_BC(dpProvider TriFunction<String,TimeZone,Locale,DateParser>) : void
+line range:474-474==line range:142-142

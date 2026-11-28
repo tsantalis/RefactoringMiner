@@ -8122,6 +8122,7 @@ public class UMLModelDiff {
 					}
 				}
 				processMethodPairs(removedOperations, addedOperations, candidatePairs, operationBodyMapperMap);
+				removeMappersOfOperationsKeepingTheirName(operationBodyMapperMap);
 				if(!operationBodyMapperMap.isEmpty()) {
 					List<UMLOperationBodyMapper> firstMappers = firstMappers(operationBodyMapperMap);
 					Collections.sort(firstMappers, new UMLOperationBodyMapperComparator());
@@ -8254,6 +8255,7 @@ public class UMLModelDiff {
 					}
 				}
 				processMethodPairs(removedOperations, addedOperations, candidatePairs, operationBodyMapperMap);
+				removeMappersOfOperationsKeepingTheirName(operationBodyMapperMap);
 				if(!operationBodyMapperMap.isEmpty()) {
 					List<UMLOperationBodyMapper> firstMappers = firstMappers(operationBodyMapperMap);
 					Collections.sort(firstMappers, new UMLOperationBodyMapperComparator());
@@ -8334,6 +8336,90 @@ public class UMLModelDiff {
 			umlClassDiff = getUMLClassDiff(addedOperation.getClassName());
 		}
 		return umlClassDiff;
+	}
+
+	//a moved test keeps its name: a removed test whose name is still declared by another test of the target class became that test, not another test of the class,
+	//i.e., testCacheSegmentWithCopySegmentStartedState() is moved to testCacheSegmentWithCopySegmentStartedState(RemoteLogSegmentLifecycleManager) of RemoteLogSegmentLifecycleTest,
+	//not to testRemoteLogSegmentLifeCycle(RemoteLogSegmentLifecycleManager) of the same class (kafka e8ce93bd),
+	//and an added test whose name was declared by another test of the source class comes from that test,
+	//i.e., testAddConsumer(CloudEvent) of the moved KnativeHttpTest comes from its testAddConsumer(), not from its testWithRexFilters() (camel-k-runtime be1557b1),
+	//as long as the test with the same name leaves at most as many statements of the common test unmapped,
+	//and a candidate test with the same name is preferred over the candidates with other names,
+	//i.e., testConsumeContent(CloudEvent) comes from testConsumeContent() of CloudEventsV01Test, not from its testProduceDefaultEventType() (camel-k-runtime be1557b1),
+	//while the methods of production code often keep their name for a new body, i.e., parse(string, tokens, classLoader) of PredicateParser is moved to parsePredicate(string, classLoader),
+	//while PredicateParser still declares parse(string, classLoader) (undertow d5b2bb8c)
+	private void removeMappersOfOperationsKeepingTheirName(TreeMap<Integer, List<UMLOperationBodyMapper>> operationBodyMapperMap) throws RefactoringMinerTimedOutException {
+		boolean sameNameCandidate = false;
+		for(List<UMLOperationBodyMapper> mappers : operationBodyMapperMap.values()) {
+			for(UMLOperationBodyMapper mapper : mappers) {
+				if(movedTest(mapper) && mapper.getOperation1().getName().equals(mapper.getOperation2().getName())) {
+					sameNameCandidate = true;
+				}
+			}
+		}
+		for(Iterator<Map.Entry<Integer, List<UMLOperationBodyMapper>>> entryIterator = operationBodyMapperMap.entrySet().iterator(); entryIterator.hasNext();) {
+			List<UMLOperationBodyMapper> mappers = entryIterator.next().getValue();
+			for(Iterator<UMLOperationBodyMapper> mapperIterator = mappers.iterator(); mapperIterator.hasNext();) {
+				UMLOperationBodyMapper mapper = mapperIterator.next();
+				UMLOperation removedOperation = mapper.getOperation1();
+				UMLOperation addedOperation = mapper.getOperation2();
+				if(!movedTest(mapper) || removedOperation.getName().equals(addedOperation.getName())) {
+					continue;
+				}
+				if(sameNameCandidate || sameNameTargetExplainsRemovedOperation(mapper) || sameNameSourceExplainsAddedOperation(mapper)) {
+					mapperIterator.remove();
+				}
+			}
+			if(mappers.isEmpty()) {
+				entryIterator.remove();
+			}
+		}
+	}
+
+	private static boolean movedTest(UMLOperationBodyMapper mapper) {
+		return testMethod(mapper.getOperation1()) && testMethod(mapper.getOperation2());
+	}
+
+	private static boolean testMethod(UMLOperation operation) {
+		return operation.hasTestAnnotation() || operation.hasParameterizedTestAnnotation();
+	}
+
+	//an operation of the target class with the name of the removed operation leaves at most as many statements of the removed operation unmapped
+	private boolean sameNameTargetExplainsRemovedOperation(UMLOperationBodyMapper mapper) throws RefactoringMinerTimedOutException {
+		UMLOperation removedOperation = mapper.getOperation1();
+		for(UMLOperation sameNameOperation : otherOperationsNamed(childModel, mapper.getOperation2(), removedOperation.getName())) {
+			if(new UMLOperationBodyMapper(removedOperation, sameNameOperation, moveCandidateClassDiff(removedOperation, sameNameOperation)).nonMappedElementsT1() <= mapper.nonMappedElementsT1()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//an operation of the source class with the name of the added operation leaves at most as many statements of the added operation unmapped
+	private boolean sameNameSourceExplainsAddedOperation(UMLOperationBodyMapper mapper) throws RefactoringMinerTimedOutException {
+		UMLOperation addedOperation = mapper.getOperation2();
+		for(UMLOperation sameNameOperation : otherOperationsNamed(parentModel, mapper.getOperation1(), addedOperation.getName())) {
+			if(new UMLOperationBodyMapper(sameNameOperation, addedOperation, moveCandidateClassDiff(sameNameOperation, addedOperation)).nonMappedElementsT2() <= mapper.nonMappedElementsT2()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the other operations with the name, declared by the class declaring the operation in its file
+	private static List<UMLOperation> otherOperationsNamed(UMLModel model, UMLOperation operation, String name) {
+		List<UMLOperation> operations = new ArrayList<UMLOperation>();
+		for(UMLClass umlClass : model.getClassList()) {
+			if(umlClass.getName().equals(operation.getClassName()) && umlClass.getSourceFile().equals(operation.getLocationInfo().getFilePath())) {
+				for(UMLOperation op : umlClass.getOperations()) {
+					if(op != operation && op.getName().equals(name) && op.getBody() != null) {
+						operations.add(op);
+					}
+				}
+				break;
+			}
+		}
+		return operations;
 	}
 
 	private void processMethodPairs(List<UMLOperation> removedOperations, List<UMLOperation> addedOperations,

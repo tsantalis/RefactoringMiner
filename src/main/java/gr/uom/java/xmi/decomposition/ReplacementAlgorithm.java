@@ -2013,6 +2013,16 @@ public class ReplacementAlgorithm {
 					}
 				}
 			}
+			//the whole initializers of two attributes are string literals, i.e., "DURATION_MILLIS" -> "EVENT_BYTES" in private const val EVENT_BYTES = "EVENT_BYTES"
+			//of leakcanary 34d50237, where the literal is replaced although no special character follows or precedes it
+			if(container1 instanceof UMLAttribute && container2 instanceof UMLAttribute && stringLiterals1.size() == 1 && stringLiterals2.size() == 1) {
+				String literal1 = stringLiterals1.iterator().next();
+				String literal2 = stringLiterals2.iterator().next();
+				if(replacementInfo.getArgumentizedString1().equals(literal1) && replacementInfo.getArgumentizedString2().equals(literal2)) {
+					replacementInfo.addReplacement(new Replacement(literal1, literal2, ReplacementType.STRING_LITERAL));
+					replacementInfo.setArgumentizedString1(literal2);
+				}
+			}
 			findReplacements(stringLiterals1, stringLiterals2, replacementInfo, ReplacementType.STRING_LITERAL, container1, container2, classDiff);
 			findReplacements(charLiterals1, charLiterals2, replacementInfo, ReplacementType.CHAR_LITERAL, container1, container2, classDiff);
 			findReplacements(numberLiterals1, numberLiterals2, replacementInfo, ReplacementType.NUMBER_LITERAL, container1, container2, classDiff);

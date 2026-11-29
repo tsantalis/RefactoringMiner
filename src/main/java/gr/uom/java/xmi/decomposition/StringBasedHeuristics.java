@@ -3,6 +3,7 @@ package gr.uom.java.xmi.decomposition;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
@@ -4260,6 +4261,8 @@ public class StringBasedHeuristics {
 
 	protected static Set<String> subConditionIntersection(List<String> subConditionsAsList1, List<String> subConditionsAsList2, ReplacementInfo info, Constants LANG1, Constants LANG2) {
 		Set<String> intersection = new LinkedHashSet<String>();
+		//the sub-conditions of the second list with the initializers of variables inlined, computed once for all the sub-conditions of the first list
+		Map<String, Set<String>> initializerReplacements = new HashMap<String, Set<String>>();
 		for(String c1 : subConditionsAsList1) {
 			for(String c2 : subConditionsAsList2) {
 				if(c1.equals(c2)) {
@@ -4374,21 +4377,26 @@ public class StringBasedHeuristics {
 					}
 				}
 				else if(info != null) {
-					for(AbstractCodeFragment fragment2 : info.getStatements2()) {
-						for(VariableDeclaration vd : fragment2.getVariableDeclarations()) {
-							if(vd.getInitializer() != null && ReplacementUtil.contains(c2, vd.getVariableName())) {
-								String tmp2 = ReplacementUtil.performReplacement(c2, vd.getVariableName(), vd.getInitializer().getString());
-								if(c1.equals(tmp2)) {
-									intersection.add(c1);
-									break;
-								}
-							}
-						}
+					if(initializerReplacements.computeIfAbsent(c2, c -> inlinedInitializers(c, info)).contains(c1)) {
+						intersection.add(c1);
 					}
 				}
 			}
 		}
 		return intersection;
+	}
+
+	//c2 with a variable declared with an initializer in the statements of the second container replaced by the initializer
+	private static Set<String> inlinedInitializers(String c2, ReplacementInfo info) {
+		Set<String> result = new HashSet<String>();
+		for(AbstractCodeFragment fragment2 : info.getStatements2()) {
+			for(VariableDeclaration vd : fragment2.getVariableDeclarations()) {
+				if(vd.getInitializer() != null && ReplacementUtil.contains(c2, vd.getVariableName())) {
+					result.add(ReplacementUtil.performReplacement(c2, vd.getVariableName(), vd.getInitializer().getString()));
+				}
+			}
+		}
+		return result;
 	}
 
 	private static int checkForInvertedConditionals(List<String> subConditionsAsList1, List<String> subConditionsAsList2, ReplacementInfo info, Constants LANG1, Constants LANG2) {
@@ -4660,158 +4668,8 @@ public class StringBasedHeuristics {
 				Map<String, List<LeafExpression>> subConditionMap1 = new LinkedHashMap<>();
 				Map<String, List<LeafExpression>> subConditionMap2 = new LinkedHashMap<>();
 				Map<String, List<LeafExpression>> subConditionMap = null;
-				if(ternaryConditions && (!containLogicalOperator || statement1 instanceof AbstractExpression)) {
-					if((ternaryConditionals1.isEmpty() && ternaryConditionals2.size() > 0) || statement1.getTernaryOperatorExpressions().size() < statement2.getTernaryOperatorExpressions().size()) {
-						String conditional1 = prepareConditional(s1, LANG1);
-						if(statement1.getTernaryOperatorExpressions().size() > 0) {
-							List<LeafExpression> leafExpressions = statement1.findExpression(conditional1);
-							if(leafExpressions.size() > 0) {
-								subConditionMap1.put(conditional1, leafExpressions);
-								subConditionsAsList1.add(conditional1);
-							}
-						}
-						String[] subConditions1 = SPLIT_CONDITIONAL_PATTERN.split(conditional1);
-						for(String s : subConditions1) {
-							String trimmed = s.trim();
-							subConditionsAsList1.add(trimmed);
-							List<LeafExpression> leafExpressions = statement1.findExpression(trimmed);
-							if(leafExpressions.size() > 0) {
-								subConditionMap1.put(trimmed, leafExpressions);
-							}
-						}
-						if(statement1.getTernaryOperatorExpressions().size() > 0) {
-							for(TernaryOperatorExpression expr2 : statement2.getTernaryOperatorExpressions()) {
-								String conditional2 = prepareConditional(expr2.getString(), LANG2);
-								List<LeafExpression> leafExpressions = statement2.findExpression(conditional2);
-								if(leafExpressions.size() > 0) {
-									subConditionMap2.put(conditional2, leafExpressions);
-									subConditionsAsList2.add(conditional2);
-								}
-							}
-						}
-						for(String ternaryConditional : ternaryConditionals2) {
-							String conditional2 = prepareConditional(ternaryConditional, LANG2);
-							String[] subConditions2 = SPLIT_CONDITIONAL_PATTERN.split(conditional2);
-							for(String s : subConditions2) {
-								String trimmed = s.trim();
-								subConditionsAsList2.add(trimmed);
-								List<LeafExpression> leafExpressions = statement2.findExpression(trimmed);
-								LeafExpression expressionMatchingTernaryComponent = null;
-								int matchCount = 0;
-								for(LeafExpression l : leafExpressions) {
-									for(TernaryOperatorExpression ternary : statement2.getTernaryOperatorExpressions()) {
-										if(l.getLocationInfo().equals(ternary.getCondition().getLocationInfo())) {
-											expressionMatchingTernaryComponent = l;
-											matchCount++;
-										}
-										if(l.getLocationInfo().equals(ternary.getThenExpression().getLocationInfo())) {
-											expressionMatchingTernaryComponent = l;
-											matchCount++;
-										}
-										if(l.getLocationInfo().equals(ternary.getElseExpression().getLocationInfo())) {
-											expressionMatchingTernaryComponent = l;
-											matchCount++;
-										}
-									}
-								}
-								if(leafExpressions.size() > 0) {
-									if(matchCount == 1) {
-										subConditionMap2.put(trimmed, List.of(expressionMatchingTernaryComponent));
-									}
-									else {
-										subConditionMap2.put(trimmed, leafExpressions);
-									}
-								}
-							}
-						}
-					}
-					else if((ternaryConditionals2.isEmpty() && ternaryConditionals1.size() > 0) || statement1.getTernaryOperatorExpressions().size() > statement2.getTernaryOperatorExpressions().size()) {
-						if(statement2.getTernaryOperatorExpressions().size() > 0) {
-							for(TernaryOperatorExpression expr1 : statement1.getTernaryOperatorExpressions()) {
-								String conditional1 = prepareConditional(expr1.getString(), LANG1);
-								List<LeafExpression> leafExpressions = statement1.findExpression(conditional1);
-								if(leafExpressions.size() > 0) {
-									subConditionMap1.put(conditional1, leafExpressions);
-									subConditionsAsList1.add(conditional1);
-								}
-							}
-						}
-						for(String ternaryConditional : ternaryConditionals1) {
-							String conditional1 = prepareConditional(ternaryConditional, LANG1);
-							String[] subConditions1 = SPLIT_CONDITIONAL_PATTERN.split(conditional1);
-							for(String s : subConditions1) {
-								String trimmed = s.trim();
-								subConditionsAsList1.add(trimmed);
-								List<LeafExpression> leafExpressions = statement1.findExpression(trimmed);
-								LeafExpression expressionMatchingTernaryComponent = null;
-								int matchCount = 0;
-								for(LeafExpression l : leafExpressions) {
-									for(TernaryOperatorExpression ternary : statement1.getTernaryOperatorExpressions()) {
-										if(l.getLocationInfo().equals(ternary.getCondition().getLocationInfo())) {
-											expressionMatchingTernaryComponent = l;
-											matchCount++;
-										}
-										if(l.getLocationInfo().equals(ternary.getThenExpression().getLocationInfo())) {
-											expressionMatchingTernaryComponent = l;
-											matchCount++;
-										}
-										if(l.getLocationInfo().equals(ternary.getElseExpression().getLocationInfo())) {
-											expressionMatchingTernaryComponent = l;
-											matchCount++;
-										}
-									}
-								}
-								if(leafExpressions.size() > 0) {
-									if(matchCount == 1) {
-										subConditionMap1.put(trimmed, List.of(expressionMatchingTernaryComponent));
-									}
-									else {
-										subConditionMap1.put(trimmed, leafExpressions);
-									}
-								}
-							}
-						}
-						String conditional2 = prepareConditional(s2, LANG2);
-						if(statement2.getTernaryOperatorExpressions().size() > 0) {
-							List<LeafExpression> leafExpressions = statement2.findExpression(conditional2);
-							if(leafExpressions.size() > 0) {
-								subConditionMap2.put(conditional2, leafExpressions);
-								subConditionsAsList2.add(conditional2);
-							}
-						}
-						String[] subConditions2 = SPLIT_CONDITIONAL_PATTERN.split(conditional2);
-						for(String s : subConditions2) {
-							String trimmed = s.trim();
-							subConditionsAsList2.add(trimmed);
-							List<LeafExpression> leafExpressions = statement2.findExpression(trimmed);
-							if(leafExpressions.size() > 0) {
-								subConditionMap2.put(trimmed, leafExpressions);
-							}
-						}
-					}
-				}
-				else {
-					String conditional1 = prepareConditional(s1, LANG1);
-					String conditional2 = prepareConditional(s2, LANG2);
-					String[] subConditions1 = SPLIT_CONDITIONAL_PATTERN.split(conditional1);
-					String[] subConditions2 = SPLIT_CONDITIONAL_PATTERN.split(conditional2);
-					for(String s : subConditions1) {
-						String trimmed = s.trim();
-						subConditionsAsList1.add(trimmed);
-						List<LeafExpression> leafExpressions = statement1.findExpression(trimmed);
-						if(leafExpressions.size() > 0) {
-							subConditionMap1.put(trimmed, leafExpressions);
-						}
-					}
-					for(String s : subConditions2) {
-						String trimmed = s.trim();
-						subConditionsAsList2.add(trimmed);
-						List<LeafExpression> leafExpressions = statement2.findExpression(trimmed);
-						if(leafExpressions.size() > 0) {
-							subConditionMap2.put(trimmed, leafExpressions);
-						}
-					}
-				}
+				collectSubConditions(s1, s2, statement1, statement2, ternaryConditionals1, ternaryConditionals2, ternaryConditions, containLogicalOperator, SPLIT_CONDITIONAL_PATTERN, LANG1, LANG2,
+						subConditionsAsList1, subConditionsAsList2, subConditionMap1, subConditionMap2);
 				Set<String> intersection = subConditionIntersection(subConditionsAsList1, subConditionsAsList2, info, LANG1, LANG2);
 				Set<String> intersection2 = null;
 				int matches = matchCount(intersection, info, statement1, statement2, LANG1, LANG2);
@@ -5332,6 +5190,166 @@ public class StringBasedHeuristics {
 			}
 		}
 		return false;
+	}
+
+	//the sub-conditions of the two statements, split at the logical and ternary operators, and the expressions of each statement matching them;
+	//separate from commonConditional to keep it under the 8000-byte limit of JIT compilation
+	private static void collectSubConditions(String s1, String s2, AbstractCodeFragment statement1, AbstractCodeFragment statement2,
+			List<String> ternaryConditionals1, List<String> ternaryConditionals2, boolean ternaryConditions, boolean containLogicalOperator,
+			Pattern SPLIT_CONDITIONAL_PATTERN, Constants LANG1, Constants LANG2, List<String> subConditionsAsList1, List<String> subConditionsAsList2,
+			Map<String, List<LeafExpression>> subConditionMap1, Map<String, List<LeafExpression>> subConditionMap2) {
+		if(ternaryConditions && (!containLogicalOperator || statement1 instanceof AbstractExpression)) {
+			if((ternaryConditionals1.isEmpty() && ternaryConditionals2.size() > 0) || statement1.getTernaryOperatorExpressions().size() < statement2.getTernaryOperatorExpressions().size()) {
+				String conditional1 = prepareConditional(s1, LANG1);
+				if(statement1.getTernaryOperatorExpressions().size() > 0) {
+					List<LeafExpression> leafExpressions = statement1.findExpression(conditional1);
+					if(leafExpressions.size() > 0) {
+						subConditionMap1.put(conditional1, leafExpressions);
+						subConditionsAsList1.add(conditional1);
+					}
+				}
+				String[] subConditions1 = SPLIT_CONDITIONAL_PATTERN.split(conditional1);
+				for(String s : subConditions1) {
+					String trimmed = s.trim();
+					subConditionsAsList1.add(trimmed);
+					List<LeafExpression> leafExpressions = statement1.findExpression(trimmed);
+					if(leafExpressions.size() > 0) {
+						subConditionMap1.put(trimmed, leafExpressions);
+					}
+				}
+				if(statement1.getTernaryOperatorExpressions().size() > 0) {
+					for(TernaryOperatorExpression expr2 : statement2.getTernaryOperatorExpressions()) {
+						String conditional2 = prepareConditional(expr2.getString(), LANG2);
+						List<LeafExpression> leafExpressions = statement2.findExpression(conditional2);
+						if(leafExpressions.size() > 0) {
+							subConditionMap2.put(conditional2, leafExpressions);
+							subConditionsAsList2.add(conditional2);
+						}
+					}
+				}
+				for(String ternaryConditional : ternaryConditionals2) {
+					String conditional2 = prepareConditional(ternaryConditional, LANG2);
+					String[] subConditions2 = SPLIT_CONDITIONAL_PATTERN.split(conditional2);
+					for(String s : subConditions2) {
+						String trimmed = s.trim();
+						subConditionsAsList2.add(trimmed);
+						List<LeafExpression> leafExpressions = statement2.findExpression(trimmed);
+						LeafExpression expressionMatchingTernaryComponent = null;
+						int matchCount = 0;
+						for(LeafExpression l : leafExpressions) {
+							for(TernaryOperatorExpression ternary : statement2.getTernaryOperatorExpressions()) {
+								if(l.getLocationInfo().equals(ternary.getCondition().getLocationInfo())) {
+									expressionMatchingTernaryComponent = l;
+									matchCount++;
+								}
+								if(l.getLocationInfo().equals(ternary.getThenExpression().getLocationInfo())) {
+									expressionMatchingTernaryComponent = l;
+									matchCount++;
+								}
+								if(l.getLocationInfo().equals(ternary.getElseExpression().getLocationInfo())) {
+									expressionMatchingTernaryComponent = l;
+									matchCount++;
+								}
+							}
+						}
+						if(leafExpressions.size() > 0) {
+							if(matchCount == 1) {
+								subConditionMap2.put(trimmed, List.of(expressionMatchingTernaryComponent));
+							}
+							else {
+								subConditionMap2.put(trimmed, leafExpressions);
+							}
+						}
+					}
+				}
+			}
+			else if((ternaryConditionals2.isEmpty() && ternaryConditionals1.size() > 0) || statement1.getTernaryOperatorExpressions().size() > statement2.getTernaryOperatorExpressions().size()) {
+				if(statement2.getTernaryOperatorExpressions().size() > 0) {
+					for(TernaryOperatorExpression expr1 : statement1.getTernaryOperatorExpressions()) {
+						String conditional1 = prepareConditional(expr1.getString(), LANG1);
+						List<LeafExpression> leafExpressions = statement1.findExpression(conditional1);
+						if(leafExpressions.size() > 0) {
+							subConditionMap1.put(conditional1, leafExpressions);
+							subConditionsAsList1.add(conditional1);
+						}
+					}
+				}
+				for(String ternaryConditional : ternaryConditionals1) {
+					String conditional1 = prepareConditional(ternaryConditional, LANG1);
+					String[] subConditions1 = SPLIT_CONDITIONAL_PATTERN.split(conditional1);
+					for(String s : subConditions1) {
+						String trimmed = s.trim();
+						subConditionsAsList1.add(trimmed);
+						List<LeafExpression> leafExpressions = statement1.findExpression(trimmed);
+						LeafExpression expressionMatchingTernaryComponent = null;
+						int matchCount = 0;
+						for(LeafExpression l : leafExpressions) {
+							for(TernaryOperatorExpression ternary : statement1.getTernaryOperatorExpressions()) {
+								if(l.getLocationInfo().equals(ternary.getCondition().getLocationInfo())) {
+									expressionMatchingTernaryComponent = l;
+									matchCount++;
+								}
+								if(l.getLocationInfo().equals(ternary.getThenExpression().getLocationInfo())) {
+									expressionMatchingTernaryComponent = l;
+									matchCount++;
+								}
+								if(l.getLocationInfo().equals(ternary.getElseExpression().getLocationInfo())) {
+									expressionMatchingTernaryComponent = l;
+									matchCount++;
+								}
+							}
+						}
+						if(leafExpressions.size() > 0) {
+							if(matchCount == 1) {
+								subConditionMap1.put(trimmed, List.of(expressionMatchingTernaryComponent));
+							}
+							else {
+								subConditionMap1.put(trimmed, leafExpressions);
+							}
+						}
+					}
+				}
+				String conditional2 = prepareConditional(s2, LANG2);
+				if(statement2.getTernaryOperatorExpressions().size() > 0) {
+					List<LeafExpression> leafExpressions = statement2.findExpression(conditional2);
+					if(leafExpressions.size() > 0) {
+						subConditionMap2.put(conditional2, leafExpressions);
+						subConditionsAsList2.add(conditional2);
+					}
+				}
+				String[] subConditions2 = SPLIT_CONDITIONAL_PATTERN.split(conditional2);
+				for(String s : subConditions2) {
+					String trimmed = s.trim();
+					subConditionsAsList2.add(trimmed);
+					List<LeafExpression> leafExpressions = statement2.findExpression(trimmed);
+					if(leafExpressions.size() > 0) {
+						subConditionMap2.put(trimmed, leafExpressions);
+					}
+				}
+			}
+		}
+		else {
+			String conditional1 = prepareConditional(s1, LANG1);
+			String conditional2 = prepareConditional(s2, LANG2);
+			String[] subConditions1 = SPLIT_CONDITIONAL_PATTERN.split(conditional1);
+			String[] subConditions2 = SPLIT_CONDITIONAL_PATTERN.split(conditional2);
+			for(String s : subConditions1) {
+				String trimmed = s.trim();
+				subConditionsAsList1.add(trimmed);
+				List<LeafExpression> leafExpressions = statement1.findExpression(trimmed);
+				if(leafExpressions.size() > 0) {
+					subConditionMap1.put(trimmed, leafExpressions);
+				}
+			}
+			for(String s : subConditions2) {
+				String trimmed = s.trim();
+				subConditionsAsList2.add(trimmed);
+				List<LeafExpression> leafExpressions = statement2.findExpression(trimmed);
+				if(leafExpressions.size() > 0) {
+					subConditionMap2.put(trimmed, leafExpressions);
+				}
+			}
+		}
 	}
 
 	private static boolean identicalCompositeInTheOtherContainer(CompositeStatementObject innerNode1,

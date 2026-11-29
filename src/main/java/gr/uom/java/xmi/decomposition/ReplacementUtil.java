@@ -69,9 +69,11 @@ public class ReplacementUtil {
 		return count;
 	}
 
+	//completeString contains subString followed by one of the special characters
 	public static boolean contains(String completeString, String subString) {
-		for(String character : SPECIAL_CHARACTERS) {
-			if(completeString.contains(subString + character)) {
+		int end = completeString.length() - 1;
+		for(int index = completeString.indexOf(subString); index != -1 && index + subString.length() <= end; index = completeString.indexOf(subString, index + 1)) {
+			if(SPECIAL_CHARACTER_SET.indexOf(completeString.charAt(index + subString.length())) != -1) {
 				return true;
 			}
 		}

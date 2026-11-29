@@ -10,11 +10,11 @@
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **November 28, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **November 29, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|12726  | 13  | 211  | 0.999  | 0.984|
+|**Total**|12725  | 13  | 211  | 0.999  | 0.984|
 |Extract Method|1021  |  1  | 20  | 0.999  | 0.981|
 |Rename Class|56  |  0  |  2  | 1.000  | 0.966|
 |Move Attribute|260  |  0  |  8  | 1.000  | 0.970|
@@ -46,10 +46,10 @@ As of **November 28, 2026** the precision and recall of RefactoringMiner on this
 |Inline Attribute| 9  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|349  |  2  | 11  | 0.994  | 0.969|
 |Rename Parameter|513  |  2  | 24  | 0.996  | 0.955|
-|Rename Attribute|149  |  0  |  8  | 1.000  | 0.949|
+|Rename Attribute|148  |  0  |  8  | 1.000  | 0.949|
 |Merge Variable| 6  |  0  |  0  | 1.000  | 1.000|
 |Merge Parameter|28  |  0  |  0  | 1.000  | 1.000|
-|Merge Attribute| 5  |  0  |  0  | 1.000  | 1.000|
+|Merge Attribute| 6  |  0  |  0  | 1.000  | 1.000|
 |Split Parameter| 7  |  0  |  0  | 1.000  | 1.000|
 |Split Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Variable With Attribute|127  |  0  |  0  | 1.000  | 1.000|
@@ -87,7 +87,7 @@ As of **November 28, 2026** the precision and recall of RefactoringMiner on this
 |Add Method Modifier|92  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Modifier|112  |  0  |  0  | 1.000  | 1.000|
 |Add Attribute Modifier|142  |  0  |  0  | 1.000  | 1.000|
-|Remove Attribute Modifier|143  |  0  |  0  | 1.000  | 1.000|
+|Remove Attribute Modifier|142  |  0  |  0  | 1.000  | 1.000|
 |Add Variable Modifier|135  |  0  |  0  | 1.000  | 1.000|
 |Add Parameter Modifier|134  |  0  |  0  | 1.000  | 1.000|
 |Remove Variable Modifier|68  |  0  |  0  | 1.000  | 1.000|
@@ -307,11 +307,11 @@ Python commits may not always be syntactically valid, leading to parsing errors.
 
 **File**: [kotlin-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/kotlin-dataset/data.json)
 
-As of **November 26, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **November 29, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2105  |  4  |  0  | 0.998  | 1.000|
+|**Total**|2107  |  4  |  0  | 0.998  | 1.000|
 |Extract Method|10  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|53  |  0  |  0  | 1.000  | 1.000|
@@ -342,6 +342,7 @@ As of **November 26, 2026** the precision and recall of RefactoringMiner on this
 |Rename Parameter|76  |  0  |  0  | 1.000  | 1.000|
 |Rename Attribute|80  |  1  |  0  | 0.988  | 1.000|
 |Merge Parameter| 1  |  0  |  0  | 1.000  | 1.000|
+|Merge Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Split Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Replace Variable With Attribute| 3  |  0  |  0  | 1.000  | 1.000|
 |Replace Attribute With Variable| 3  |  0  |  0  | 1.000  | 1.000|

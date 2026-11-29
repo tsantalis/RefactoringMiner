@@ -82,9 +82,10 @@ public class TestKotlinDatasetRefactorings {
 					.or(Refactorings.RemoveMethodModifier.getValue())
 					.or(Refactorings.RemoveClassModifier.getValue())
 					.or(Refactorings.RemoveVariableModifier.getValue())
-					.or(Refactorings.MergeParameter.getValue());
+					.or(Refactorings.MergeParameter.getValue())
+					.or(Refactorings.MergeAttribute.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareKotlinRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(2105, 4, 0);
+		test.assertExpectationsWithGitHubAPI(2107, 4, 0);
 	}
 }

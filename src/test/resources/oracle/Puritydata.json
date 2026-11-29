@@ -52136,8 +52136,8 @@
         }
       },
       {
-        "type": "Rename Attribute",
-        "description": "Rename Attribute\tmergeInPlaceResults : double[] to mergeResults : double[] in class com.jwetherell.algorithms.sorts.timing.SortsTiming",
+        "type": "Merge Attribute",
+        "description": "Merge Attribute\t[mergeInPlaceResults : double[], mergeNotInPlaceResults : double[]] to mergeResults : double[] in class com.jwetherell.algorithms.sorts.timing.SortsTiming",
         "purity": {
           "purityValue": "-",
           "purityValidation": "-",

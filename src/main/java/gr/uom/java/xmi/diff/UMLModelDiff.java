@@ -628,14 +628,36 @@ public class UMLModelDiff {
 		return evidence;
 	}
 
+	//a merged attribute with evidence of a rename to another attribute of the same class, i.e., fifoScheduled -> barrierWait in if(!state->fifoScheduled) -> if(state->barrierSet && state->barrierWait)
+	//and fifoScheduled = false; -> waitingOnPresentation = false; of SSurfaceState in Hyprland 6484f437, where only surfaceLocked became barrierWait
+	private boolean renamedToOtherAttribute(MergeVariableReplacement merge, UMLClassBaseDiff diff) {
+		for(Replacement pattern : renameMap.keySet()) {
+			String before = pattern.getBefore();
+			String after = pattern.getAfter();
+			if(before.contains(".") && after.contains(".")) {
+				before = before.substring(before.lastIndexOf(".") + 1);
+				after = after.substring(after.lastIndexOf(".") + 1);
+			}
+			if(merge.getMergedVariables().contains(before) && !after.equals(merge.getAfter()) && getUMLClassDiffsWithAttribute(pattern).contains(diff)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	//the class diff of the class the attribute access belongs to: the declared type of the accessed object, i.e., cmd_params for params.use_mmap
 	//with the parameter const cmd_params & params, or else the class of the operation accessing its own attribute, i.e., LeakSentry for refWatcher in a method of LeakSentry
 	private static UMLClassBaseDiff evidenceClassDiff(CandidateAttributeRefactoring candidate, List<UMLClassBaseDiff> diffs) {
-		VariableDeclarationContainer operation = candidate.getOperationBefore();
-		if(operation == null || candidate.getOriginalVariableDeclaration() != null || candidate.getRenamedVariableDeclaration() != null) {
+		if(candidate.getOriginalVariableDeclaration() != null || candidate.getRenamedVariableDeclaration() != null) {
 			return null;
 		}
-		String name = candidate.getOriginalVariableName();
+		return evidenceClassDiff(candidate.getOperationBefore(), candidate.getOriginalVariableName(), candidate.getReferences(), diffs);
+	}
+
+	private static UMLClassBaseDiff evidenceClassDiff(VariableDeclarationContainer operation, String name, Set<AbstractCodeMapping> references, List<UMLClassBaseDiff> diffs) {
+		if(operation == null) {
+			return null;
+		}
 		Set<String> qualifiers = new LinkedHashSet<>();
 		if(name.contains(".")) {
 			qualifiers.add(name.substring(0, name.lastIndexOf('.')));
@@ -644,7 +666,7 @@ public class UMLModelDiff {
 		else {
 			//the objects accessed in the references, i.e., params in params.use_mmap = false; or in params->use_mmap
 			Pattern access = Pattern.compile("(?<![\\w.>])([A-Za-z_][A-Za-z0-9_]*)\\s*(?:\\.|->)\\s*" + Pattern.quote(name) + "\\b");
-			for(AbstractCodeMapping reference : candidate.getReferences()) {
+			for(AbstractCodeMapping reference : references) {
 				Matcher matcher = access.matcher(reference.getFragment1().getString());
 				while(matcher.find()) {
 					qualifiers.add(matcher.group(1));
@@ -4685,33 +4707,84 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		//the merged attributes by the class diff they are attributed to and the attribute they are merged into, so that the merges found in different functions are combined,
+		//i.e., use_mmap, use_direct_io and use_mlock -> load_mode of common_params in llama.cpp e6dd0e29, found in common_params_parser_init and other functions,
+		//while params.use_mmap with params : cmd_params is evidence for the merge in cmd_params only
+		Map<Pair<UMLClassBaseDiff, String>, Set<String>> mergedAttributeNames = new LinkedHashMap<>();
+		Map<Pair<UMLClassBaseDiff, String>, Set<CandidateMergeVariableRefactoring>> mergeEvidence = new LinkedHashMap<>();
 		for(MergeVariableReplacement merge : mergeMap.keySet()) {
-			UMLClassBaseDiff diff = null;
-			for(String mergedVariable : merge.getMergedVariables()) {
-				Replacement replacement = new Replacement(mergedVariable, merge.getAfter(), ReplacementType.VARIABLE_NAME);
-				diff = getUMLClassDiffWithAttribute(replacement);
+			for(CandidateMergeVariableRefactoring candidate : mergeMap.get(merge)) {
+				//all merged variables of the candidate must be attributes of the same class diff
+				UMLClassBaseDiff candidateDiff = null;
+				for(String mergedVariable : merge.getMergedVariables()) {
+					List<UMLClassBaseDiff> diffs = getUMLClassDiffsWithAttribute(new Replacement(mergedVariable, merge.getAfter(), ReplacementType.VARIABLE_NAME));
+					//the class declaring the attribute, not an inner class accessing the attribute of its outer class, i.e., edges in AllEdgeIterator of GraphHopperStorage
+					diffs.removeIf(d -> d.findAttributeInOriginalClass(mergedVariable) != null && !d.findAttributeInOriginalClass(mergedVariable).getClassName().equals(d.getOriginalClassName()));
+					UMLClassBaseDiff diff = diffs.isEmpty() ? null : diffs.size() == 1 ? diffs.get(0) : evidenceClassDiff(candidate.getOperationBefore(), mergedVariable, candidate.getReferences(), diffs);
+					if(diff == null && !diffs.isEmpty()) {
+						diff = diffs.get(0);
+					}
+					if(diff == null || (candidateDiff != null && candidateDiff != diff)) {
+						candidateDiff = null;
+						break;
+					}
+					candidateDiff = diff;
+				}
+				//the merged attributes moved to the class of the new attribute are not merged, i.e., edges -> baseGraph.edges of graphhopper 7f80425b, where edges moved to BaseGraph
+				if(candidateDiff != null && candidateDiff.movedAttributeCount(candidate) != merge.getMergedVariables().size() &&
+						!renamedToOtherAttribute(merge, candidateDiff)) {
+					Pair<UMLClassBaseDiff, String> key = Pair.of(candidateDiff, merge.getAfter());
+					mergedAttributeNames.computeIfAbsent(key, k -> new LinkedHashSet<>()).addAll(merge.getMergedVariables());
+					mergeEvidence.computeIfAbsent(key, k -> new LinkedHashSet<>()).add(candidate);
+				}
 			}
-			if(diff != null) {
+		}
+		//an attribute renamed to the attribute others are merged into in the same class is merged with them, i.e., use_mlock -> load_mode of llama_model_params
+		//in llama.cpp e6dd0e29, where the functions accessing use_mlock do not access the other merged attributes use_mmap and use_direct_io
+		for(Replacement pattern : renameMap.keySet()) {
+			String before = pattern.getBefore();
+			String after = pattern.getAfter();
+			if(before.contains(".") && after.contains(".")) {
+				before = before.substring(before.lastIndexOf(".") + 1);
+				after = after.substring(after.lastIndexOf(".") + 1);
+			}
+			for(Map.Entry<UMLClassBaseDiff, Set<CandidateAttributeRefactoring>> classEvidence : attributeRenameEvidence(getUMLClassDiffsWithAttribute(pattern), renameMap.get(pattern)).entrySet()) {
+				Pair<UMLClassBaseDiff, String> key = Pair.of(classEvidence.getKey(), after);
+				if(classEvidence.getKey() != null && mergedAttributeNames.containsKey(key) && mergedAttributeNames.get(key).size() > 1 &&
+						classEvidence.getValue().stream().anyMatch(c -> c.getOriginalVariableDeclaration() == null && c.getRenamedVariableDeclaration() == null)) {
+					mergedAttributeNames.get(key).add(before);
+				}
+			}
+		}
+		for(Pair<UMLClassBaseDiff, String> key : mergedAttributeNames.keySet()) {
+			UMLClassBaseDiff diff = key.getLeft();
+			Set<String> mergedAttributeNamesOfDiff = mergedAttributeNames.get(key);
+			//the attribute the others are merged into is new, and the merged attributes are removed
+			if(!diff.getOriginalClass().containsAttributeWithName(key.getRight()) && mergedAttributeNamesOfDiff.stream().noneMatch(diff.getNextClass()::containsAttributeWithName)) {
 				Set<UMLAttribute> mergedAttributes = new LinkedHashSet<UMLAttribute>();
 				Set<VariableDeclaration> mergedVariables = new LinkedHashSet<VariableDeclaration>();
-				for(String mergedVariable : merge.getMergedVariables()) {
+				for(String mergedVariable : mergedAttributeNamesOfDiff) {
 					UMLAttribute a1 = diff.findAttributeInOriginalClass(mergedVariable);
 					if(a1 != null) {
 						mergedAttributes.add(a1);
 						mergedVariables.add(a1.getVariableDeclaration());
 					}
 				}
-				UMLAttribute a2 = diff.findAttributeInNextClass(merge.getAfter());
-				Set<CandidateMergeVariableRefactoring> set = mergeMap.get(merge);
-				if(mergedVariables.size() > 1 && mergedVariables.size() == merge.getMergedVariables().size() && a2 != null && a2.getClassName().equals(diff.getNextClassName())) {
-					int movedAttributeCount = diff.movedAttributeCount(set.iterator().next());
-					if(movedAttributeCount != mergedAttributes.size()) {
-						MergeAttributeRefactoring ref = new MergeAttributeRefactoring(mergedAttributes, a2, diff.getOriginalClassName(), diff.getNextClassName(), set);
-						if(!refactorings.contains(ref)) {
-							refactorings.add(ref);
-							Set<Refactoring> conflictingRefactorings = attributeRenamed(mergedVariables, a2.getVariableDeclaration(), refactorings);
-							if(!conflictingRefactorings.isEmpty()) {
-								refactorings.removeAll(conflictingRefactorings);
+				UMLAttribute a2 = diff.findAttributeInNextClass(key.getRight());
+				Set<CandidateMergeVariableRefactoring> set = mergeEvidence.get(key);
+				if(mergedVariables.size() > 1 && mergedVariables.size() == mergedAttributeNamesOfDiff.size() && a2 != null && a2.getClassName().equals(diff.getNextClassName())) {
+					MergeAttributeRefactoring ref = new MergeAttributeRefactoring(mergedAttributes, a2, diff.getOriginalClassName(), diff.getNextClassName(), set);
+					if(!refactorings.contains(ref)) {
+						refactorings.add(ref);
+						Set<Refactoring> conflictingRefactorings = attributeRenamed(mergedVariables, a2.getVariableDeclaration(), refactorings);
+						if(!conflictingRefactorings.isEmpty()) {
+							refactorings.removeAll(conflictingRefactorings);
+						}
+						//the declarations of all merged attributes are matched with the declaration of the new attribute, i.e., use_mmap, use_direct_io and use_mlock with load_mode in common_params
+						for(UMLAttribute mergedAttribute : mergedAttributes) {
+							UMLAttributeDiff attributeDiff = new UMLAttributeDiff(mergedAttribute, a2, diff, this);
+							if(!diff.getAttributeDiffList().contains(attributeDiff)) {
+								diff.getAttributeDiffList().add(attributeDiff);
 							}
 						}
 					}

@@ -2328,6 +2328,7 @@ public class VariableReplacementAnalysis {
 		}
 		Map<Replacement, Set<AbstractCodeMapping>> replacementOccurrenceMap = getReplacementOccurrenceMap(ReplacementType.VARIABLE_NAME);
 		Set<Replacement> allConsistentRenames = allConsistentRenames(replacementOccurrenceMap);
+		findAttributeMergesAcrossStatements(replacementOccurrenceMap, allConsistentRenames);
 		Map<Replacement, Set<AbstractCodeMapping>> finalConsistentRenames = new LinkedHashMap<Replacement, Set<AbstractCodeMapping>>();
 		for(Replacement replacement : allConsistentRenames) {
 			Set<SimpleEntry<VariableDeclaration, VariableDeclarationContainer>> v1s = getVariableDeclaration1(replacement);
@@ -2413,6 +2414,44 @@ public class VariableReplacementAnalysis {
 						}
 					}
 				}
+			}
+		}
+	}
+
+	//attributes replaced by the same attribute in different statements, which are inconsistent renames, i.e., params.use_mmap = value; params.use_direct_io = value; params.use_mlock = true;
+	//-> params.load_mode = ...; in common_params_parser_init of llama.cpp e6dd0e29, where the three bools of common_params are merged into load_mode
+	private void findAttributeMergesAcrossStatements(Map<Replacement, Set<AbstractCodeMapping>> replacementOccurrenceMap, Set<Replacement> allConsistentRenames) {
+		if(insideExtractedOrInlinedMethod) {
+			return;
+		}
+		Map<String, Set<String>> beforesByAfter = new LinkedHashMap<>();
+		Map<String, Set<String>> aftersByBefore = new LinkedHashMap<>();
+		for(Replacement replacement : replacementOccurrenceMap.keySet()) {
+			beforesByAfter.computeIfAbsent(replacement.getAfter(), k -> new LinkedHashSet<>()).add(replacement.getBefore());
+			aftersByBefore.computeIfAbsent(replacement.getBefore(), k -> new LinkedHashSet<>()).add(replacement.getAfter());
+		}
+		Set<String> variables1 = new LinkedHashSet<>(operation1.getAllVariables());
+		Set<String> variables2 = new LinkedHashSet<>(operation2.getAllVariables());
+		for(Map.Entry<String, Set<String>> entry : beforesByAfter.entrySet()) {
+			String after = entry.getKey();
+			Set<String> befores = entry.getValue();
+			if(befores.size() < 2 || variables1.contains(after) || befores.contains(after)) {
+				continue;
+			}
+			Set<AbstractCodeMapping> references = new LinkedHashSet<>();
+			boolean allAttributes = true;
+			for(String before : befores) {
+				Replacement replacement = new Replacement(before, after, ReplacementType.VARIABLE_NAME);
+				if(allConsistentRenames.contains(replacement) || aftersByBefore.get(before).size() > 1 || variables2.contains(before) ||
+						!getVariableDeclaration1(replacement).isEmpty()) {
+					allAttributes = false;
+					break;
+				}
+				references.addAll(replacementOccurrenceMap.get(replacement));
+			}
+			if(allAttributes && getVariableDeclaration2(new Replacement(befores.iterator().next(), after, ReplacementType.VARIABLE_NAME)) == null &&
+					!fieldAssignmentWithPreviouslyExistingParameter(references) && !fieldAssignmentToPreviouslyExistingAttribute(references)) {
+				candidateAttributeMerges.add(new CandidateMergeVariableRefactoring(befores, after, operation1, operation2, references));
 			}
 		}
 	}

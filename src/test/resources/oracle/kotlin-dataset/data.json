@@ -8276,6 +8276,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Merge Attribute",
+        "description": "Merge Attribute [FILE_PATH : Inferred, DURATION_MILLIS : Inferred, REASON : Inferred] to EVENT_BYTES : Inferred in class leakcanary.internal.HeapAnalyzerWorker.Companion",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -13802,6 +13809,13 @@
     }, {
         "type": "Extract Superclass",
         "description": "Extract Superclass leakcanary.internal.haha.Record.HeapDumpRecord.ObjectRecord from classes [leakcanary.internal.haha.Record.HeapDumpRecord.ClassDumpRecord, leakcanary.internal.haha.Record.HeapDumpRecord.InstanceDumpRecord, leakcanary.internal.haha.Record.HeapDumpRecord.ObjectArrayDumpRecord, leakcanary.internal.haha.Record.HeapDumpRecord.PrimitiveArrayDumpRecord]",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Merge Attribute",
+        "description": "Merge Attribute [classPositions : Inferred, instancePositions : Inferred] to objectPositions : Inferred in class leakcanary.internal.haha.HprofParser",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

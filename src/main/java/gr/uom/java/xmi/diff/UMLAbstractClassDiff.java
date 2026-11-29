@@ -1637,6 +1637,13 @@ public abstract class UMLAbstractClassDiff {
 					MergeAttributeRefactoring ref = new MergeAttributeRefactoring(mergedAttributes, a2, getOriginalClassName(), getNextClassName(), set);
 					if(!refactorings.contains(ref)) {
 						refactorings.add(ref);
+						//the declarations of all merged attributes are matched with the declaration of the new attribute, i.e., mergeInPlaceResults and mergeNotInPlaceResults with mergeResults in SortsTiming
+						for(UMLAttribute mergedAttribute : mergedAttributes) {
+							UMLAttributeDiff attributeDiff = new UMLAttributeDiff(mergedAttribute, a2, this, modelDiff);
+							if(!attributeDiffList.contains(attributeDiff)) {
+								attributeDiffList.add(attributeDiff);
+							}
+						}
 						break;//it's not necessary to repeat the same process for all candidates in the set
 					}
 				}

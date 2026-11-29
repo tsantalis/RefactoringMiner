@@ -36931,8 +36931,8 @@
         "detectionTools": "GumTreeDiff",
         "validators": "Nikos"
     }, {
-        "type": "Rename Attribute",
-        "description": "Rename Attribute mergeInPlaceResults : double[] to mergeResults : double[] in class com.jwetherell.algorithms.sorts.timing.SortsTiming",
+        "type": "Merge Attribute",
+        "description": "Merge Attribute [mergeInPlaceResults : double[], mergeNotInPlaceResults : double[]] to mergeResults : double[] in class com.jwetherell.algorithms.sorts.timing.SortsTiming",
         "comment": "<p><span class='blob-code-inner blob-code-marker' data-code-marker='-'>mergeInPlaceResultsand mergeNotInPlaceResults attributes are merged into attribute mergeResults<br />https://github.com/phishman3579/java-algorithms-implementation/commit/ab98bcacf6e5bf1c3a06f6bcca68f178f880ffc9#diff-19f604c062f25432275863f522a438e2R338<br /></span></p>",
         "validation": "TP",
         "detectionTools": "RefactoringMiner, GumTreeDiff",
@@ -39369,13 +39369,6 @@
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable bRadix : long to bInsertion : long in method private runTest(testable Testable, unsorted Integer[], sorted Integer[], results double[], count int) : int from class com.jwetherell.algorithms.sorts.timing.SortsTiming",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": null
-    }, {
-        "type": "Remove Attribute Modifier",
-        "description": "Remove Attribute Modifier final in attribute private mergeInPlaceResults : double[] from class com.jwetherell.algorithms.sorts.timing.SortsTiming",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

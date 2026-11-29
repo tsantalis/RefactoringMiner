@@ -301,6 +301,9 @@ public class CppVisitor extends ASTVisitor {
 	}
 
 	public static String singleLine(String code) {
+		if(code.indexOf('/') >= 0) {
+			code = withoutComments(code);
+		}
 		if(code.indexOf('\n') < 0) {
 			return code;
 		}
@@ -322,6 +325,63 @@ public class CppVisitor extends ASTVisitor {
 	}
 
 	private static final Pattern LINE_BREAK = Pattern.compile("[ \\t]*(\\\\)?\\r?\\n\\s*");
+
+	//the code without its comments outside string and character literals, like the code of Java statements, i.e., {/*config=*/std::move(config), /*failure=*/ Failure{...}}
+	//as {std::move(config), Failure{...}}; a comment is removed with the spaces after it, and a space is kept between the names it separated, i.e., int/*x*/y as int y
+	static String withoutComments(String code) {
+		if(!code.contains("/*") && !code.contains("//")) {
+			return code;
+		}
+		StringBuilder sb = new StringBuilder(code.length());
+		char quote = 0;
+		int i = 0;
+		while(i < code.length()) {
+			char c = code.charAt(i);
+			if(quote != 0) {
+				sb.append(c);
+				if(c == '\\' && i + 1 < code.length()) {
+					sb.append(code.charAt(i + 1));
+					i += 2;
+					continue;
+				}
+				if(c == quote) {
+					quote = 0;
+				}
+				i++;
+				continue;
+			}
+			if(c == '"' || c == '\'') {
+				quote = c;
+				sb.append(c);
+				i++;
+				continue;
+			}
+			boolean block = c == '/' && i + 1 < code.length() && code.charAt(i + 1) == '*';
+			boolean line = c == '/' && i + 1 < code.length() && code.charAt(i + 1) == '/';
+			if(!block && !line) {
+				sb.append(c);
+				i++;
+				continue;
+			}
+			int end;
+			if(block) {
+				int close = code.indexOf("*/", i + 2);
+				end = close < 0 ? code.length() : close + 2;
+			}
+			else {
+				int lineEnd = code.indexOf('\n', i);
+				end = lineEnd < 0 ? code.length() : lineEnd;
+			}
+			while(end < code.length() && (code.charAt(end) == ' ' || code.charAt(end) == '\t')) {
+				end++;
+			}
+			if(sb.length() > 0 && end < code.length() && Character.isJavaIdentifierPart(sb.charAt(sb.length() - 1)) && Character.isJavaIdentifierPart(code.charAt(end))) {
+				sb.append(' ');
+			}
+			i = end;
+		}
+		return sb.toString();
+	}
 
 	public int visit(IASTStatement statement) {
 		if(statement instanceof IASTProblemStatement problem) {

@@ -17,6 +17,7 @@ import org.eclipse.cdt.core.dom.ast.IASTConditionalExpression;
 import org.eclipse.cdt.core.dom.ast.IASTDeclaration;
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTExpression;
+import org.eclipse.cdt.core.dom.ast.IASTDeclarationStatement;
 import org.eclipse.cdt.core.dom.ast.IASTFileLocation;
 import org.eclipse.cdt.core.dom.ast.IASTFunctionCallExpression;
 import org.eclipse.cdt.core.dom.ast.IASTLiteralExpression;
@@ -277,6 +278,26 @@ public class CppVisitor extends ASTVisitor {
 			}
 		}
 		return depth > 0;
+	}
+
+	private static final Pattern LOOP_MACRO_HEADER = Pattern.compile("[A-Za-z_]\\w*\\s*\\(.*\\)", Pattern.DOTALL);
+
+	//a macro used as a loop header without braces, which CDT parses as a declaration without semicolon followed by the problem it reports again at its end,
+	//i.e., for_each_possible_cpu(cpu) followed by total += per_cpu(process_counts, cpu);, so that it is the call followed by the statement it repeats,
+	//like for_each_thread(leader, parent) followed by a block, which CDT parses as a call without semicolon
+	public static boolean loopMacroHeader(IASTStatement statement, IASTStatement next, String fileContent) {
+		if(!(statement instanceof IASTDeclarationStatement) || !(next instanceof IASTProblemStatement)) {
+			return false;
+		}
+		IASTFileLocation location = statement.getFileLocation();
+		IASTFileLocation problem = next.getFileLocation();
+		if(location == null || problem == null) {
+			return false;
+		}
+		int start = location.getNodeOffset();
+		int end = start + location.getNodeLength();
+		return problem.getNodeOffset() >= start && problem.getNodeOffset() + problem.getNodeLength() <= end && end <= fileContent.length() &&
+				LOOP_MACRO_HEADER.matcher(fileContent.substring(start, end)).matches();
 	}
 
 	public static String singleLine(String code) {

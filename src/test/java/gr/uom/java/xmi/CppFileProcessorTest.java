@@ -25,6 +25,7 @@ import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.TryStatementObject;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
+import gr.uom.java.xmi.decomposition.AbstractStatement;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.diff.UMLClassBaseDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
@@ -1369,6 +1370,31 @@ class CppFileProcessorTest {
 
 		UMLOperation visible = findOperation(findClass(model.getClassList(), "Container").getOperations(), "visible");
 		assertEquals(Visibility.PUBLIC, visible.getVisibility());
+	}
+
+	@Test
+	void processesLoopMacroWithoutBracesAsCall() {
+		// CDT parsed for_each_possible_cpu(cpu) followed by a statement as the declaration of cpu with the type for_each_possible_cpu
+		String filePath = "kernel/fork.c";
+		String fileContent = String.join("\n",
+				"int nr_processes(void) {",
+				"  int cpu;",
+				"  int total = 0;",
+				"  for_each_possible_cpu(cpu)",
+				"    total += per_cpu(process_counts, cpu);",
+				"  for_each_thread(leader, parent) {",
+				"    total++;",
+				"  }",
+				"  return total;",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+
+		UMLOperation operation = findOperation(model.getClassList().get(0).getOperations(), "nr_processes");
+		assertEquals(List.of("int cpu;", "int total = 0;", "for_each_possible_cpu(cpu)", "total += per_cpu(process_counts, cpu);", "for_each_thread(leader, parent)", "{", "return total;"),
+				operation.getBody().getCompositeStatement().getStatements().stream().map(AbstractStatement::getString).map(String::strip).toList());
+		assertEquals(CodeElementType.EXPRESSION_STATEMENT, operation.getBody().getCompositeStatement().getStatements().get(2).getLocationInfo().getCodeElementType());
+		assertEquals(List.of("cpu", "total"), operation.getBody().getAllVariableDeclarations().stream().map(VariableDeclaration::getVariableName).toList());
 	}
 
 	@Test

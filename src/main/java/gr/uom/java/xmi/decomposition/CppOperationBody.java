@@ -534,6 +534,11 @@ public class CppOperationBody extends OperationBody {
 		IASTStatement[] statements = block.getStatements();
 		List<IASTStatement> result = new ArrayList<>();
 		for(int i = 0; i < statements.length; i++) {
+			IASTStatement loopMacroCall = loopMacroCall(statements, i, fileContent);
+			if(loopMacroCall != null) {
+				result.add(loopMacroCall);
+				continue;
+			}
 			IASTFileLocation expansion = fileMacroExpansion(statements[i]);
 			if(expansion == null) {
 				result.add(statements[i]);
@@ -668,9 +673,23 @@ public class CppOperationBody extends OperationBody {
 		return null;
 	}
 
-	//the call statement between the offsets parsed without the macro, in a copy of the file with only the call, so that its offsets are the offsets in the file
+	//the call of a macro used as a loop header without braces, i.e., for_each_possible_cpu(cpu) followed by the statement it repeats (CppVisitor.loopMacroHeader)
+	private static IASTStatement loopMacroCall(IASTStatement[] statements, int i, String fileContent) {
+		if(i + 2 >= statements.length || !CppVisitor.loopMacroHeader(statements[i], statements[i + 1], fileContent)) {
+			return null;
+		}
+		IASTFileLocation location = statements[i].getFileLocation();
+		return macroCall(fileContent, location.getNodeOffset(), location.getNodeOffset() + location.getNodeLength(), null, true);
+	}
+
 	private static IASTStatement macroCall(String fileContent, int start, int end, String functionName) {
-		if(end >= fileContent.length()) {
+		return macroCall(fileContent, start, end, functionName, false);
+	}
+
+	//the call statement between the offsets parsed without the macro, in a copy of the file with only the call, so that its offsets are the offsets in the file;
+	//a call before a block, i.e., a loop header, is parsed followed by an empty block, which makes CDT parse it as a call without semicolon
+	private static IASTStatement macroCall(String fileContent, int start, int end, String functionName, boolean beforeBlock) {
+		if(end + (beforeBlock ? 2 : 0) >= fileContent.length()) {
 			return null;
 		}
 		char[] code = new char[fileContent.length()];
@@ -687,13 +706,20 @@ public class CppOperationBody extends OperationBody {
 			return null;
 		}
 		fileContent.getChars(start, end, code, start);
-		code[end] = '}';
+		if(beforeBlock) {
+			code[end] = '{';
+			code[end + 1] = '}';
+			code[end + 2] = '}';
+		}
+		else {
+			code[end] = '}';
+		}
 		try {
 			IASTTranslationUnit translationUnit = CppLanguage.getDefault().getASTTranslationUnit(FileContent.create("__rm_macro_call__.cpp", code), new ScannerInfo(),
 					IncludeFileContentProvider.getEmptyFilesProvider(), EmptyCIndex.INSTANCE, GPPLanguage.OPTION_IS_SOURCE_UNIT, new DefaultLogService());
 			IASTDeclaration[] declarations = translationUnit.getDeclarations();
 			if(declarations.length == (functionName != null ? 2 : 1) && declarations[declarations.length - 1] instanceof IASTFunctionDefinition function && function.getBody() instanceof IASTCompoundStatement body &&
-					body.getStatements().length == 1 && body.getStatements()[0] instanceof IASTExpressionStatement call && call.getFileLocation() != null &&
+					(beforeBlock || body.getStatements().length == 1) && body.getStatements().length > 0 && body.getStatements()[0] instanceof IASTExpressionStatement call && call.getFileLocation() != null &&
 					call.getFileLocation().getNodeOffset() == start && call.getFileLocation().getNodeOffset() + call.getFileLocation().getNodeLength() == end) {
 				return call;
 			}

@@ -182,7 +182,7 @@ public class CppTreeGenerator {
 			"mutable", "namespace", "new", "noexcept", "nullptr", "operator", "override", "private", "protected", "public", "register", "reinterpret_cast", "requires", "return",
 			"short", "signed", "sizeof", "static", "static_assert", "static_cast", "struct", "switch", "template", "this", "thread_local", "throw", "true", "try", "typedef",
 			"typeid", "typename", "union", "unsigned", "using", "virtual", "void", "volatile", "wchar_t", "while", "__restrict", "__restrict__", "_Atomic", "restrict",
-			"__attribute__", "__declspec", "__asm__", "__asm", "__inline", "__inline__", "__forceinline", "offsetof");
+			"__attribute__", "__declspec", "__asm__", "__asm", "__inline", "__inline__", "__forceinline");
 	private static final Set<String> PRIMITIVE_TYPES = Set.of("bool", "char", "int", "float", "double", "void", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t",
 			"charptr_t", "nullptr_t", "max_align_t", "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t", "uint64_t",
 			"char8_t", "char16_t", "char32_t", "char64_t");
@@ -4216,6 +4216,14 @@ public class CppTreeGenerator {
 			IASTStatement statement = active.get(i);
 			if(!children.isEmpty() && problemInPrevious(statement, children.get(children.size() - 1))) {
 				continue;
+			}
+			//the call of a macro used as a loop header without braces, i.e., for_each_possible_cpu(cpu) followed by the statement it repeats, like the model
+			if(i + 2 < active.size() && CppVisitor.loopMacroHeader(statement, active.get(i + 1), content)) {
+				Node call = macroCallStatement(start(statement), end(statement), true);
+				if(call != null) {
+					children.add(call);
+					continue;
+				}
 			}
 			//a declaration whose type is the call of a macro, which CDT split after the call, i.e., typedef GTEST_REMOVE_REFERENCE_AND_CONST_(Container) RawContainer;
 			if(statement instanceof IASTDeclarationStatement && !content.substring(start(statement), end(statement)).stripTrailing().endsWith(";")) {

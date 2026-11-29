@@ -1,6 +1,7 @@
 package org.refactoringminer.astDiff.matchers.statement;
 
 import com.github.gumtreediff.matchers.CompositeMatchers;
+import com.github.gumtreediff.matchers.Mapping;
 import com.github.gumtreediff.matchers.MappingStore;
 import com.github.gumtreediff.matchers.optimizations.*;
 import com.github.gumtreediff.tree.Tree;
@@ -48,7 +49,16 @@ public class LeafMatcher extends BasicTreeMatcher implements TreeMatcher {
 			else {
 				match = process(prunedPair.first, prunedPair.second);
 			}
-			mappingStore.addWithMaps(match, srcCopy, dstCopy);
+			for (Mapping mapping : match) {
+				Tree realSrc = srcCopy.get(mapping.first);
+				Tree realDst = dstCopy.get(mapping.second);
+				if (realSrc == null || realDst == null)
+					continue;
+				if (nestedFunctionBodies(realSrc, src, LANG1) != nestedFunctionBodies(realDst, dst, LANG2))
+					mappingStore.addNestedFunctionBodyMapping(realSrc, realDst);
+				else
+					mappingStore.addMapping(realSrc, realDst);
+			}
 		}
 		catch (Exception exception)
 		{
@@ -56,6 +66,20 @@ public class LeafMatcher extends BasicTreeMatcher implements TreeMatcher {
             System.out.println(exception.getMessage());
         }
 	}
+	//the number of bodies of JavaScript or TypeScript functions nested in the matched statement that contain the node, i.e., 1 for return ... in
+	//asyncToGenerator(regeneratorRuntime().mark(function* () { return ...; })), where a node matched with a node of another nesting is matched
+	//before the mappers of the nested functions map their statements, and may be mapped elsewhere by them
+	private static int nestedFunctionBodies(Tree node, Tree root, Constants LANG) {
+		int bodies = 0;
+		for (Tree current = node.getParent(); current != null && current != root; current = current.getParent()) {
+			if (current.getType().name.equals(LANG.STATEMENT_BLOCK) && current.getParent() != null && current.getParent() != root &&
+					(LANG.isFunctionExpression(current.getParent().getType().name) || current.getParent().getType().name.equals("arrow_function") ||
+					LANG.isNamedMethod(current.getParent().getType().name) || current.getParent().getType().name.equals("function_declaration")))
+				bodies++;
+		}
+		return bodies;
+	}
+
 	public Pair<Tree,Tree> pruneTrees(Tree src, Tree dst, Map<Tree,Tree> srcCopy, Map<Tree,Tree> dstCopy) {
 		Tree prunedSrc = TreeUtilFunctions.deepCopyWithMapPruning(src,srcCopy,LANG1);
 		Tree prunedDst = TreeUtilFunctions.deepCopyWithMapPruning(dst,dstCopy,LANG2);

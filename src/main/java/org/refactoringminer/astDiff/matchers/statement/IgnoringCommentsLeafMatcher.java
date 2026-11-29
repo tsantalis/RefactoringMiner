@@ -21,7 +21,10 @@ public class IgnoringCommentsLeafMatcher extends LeafMatcher {
             }
         }
         for (Mapping newMapping : newMappings) {
-            mappingStore.addMapping(newMapping.first, newMapping.second);
+            if (newMappings.isNestedFunctionBodyMapping(newMapping.first, newMapping.second))
+                mappingStore.addNestedFunctionBodyMapping(newMapping.first, newMapping.second);
+            else
+                mappingStore.addMapping(newMapping.first, newMapping.second);
         }
     }
     public static boolean isPartOfComments(Tree tree, Constants LANG) {

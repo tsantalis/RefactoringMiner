@@ -23,6 +23,9 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 	private MappingStore monoMappingStore;
 	private int changes;
 	private int monoMappingStoreChanges;
+	//the mappings of the leaf matching of a statement inside the bodies of the functions nested in it, i.e., the function* () {...} passed to
+	//regeneratorRuntime().mark(...) of babel 859daa3c yield-sparse-array/output.js, which are matched before the mappers of these functions map their statements
+	private final Map<Tree, Set<Tree>> nestedFunctionBodyMappings = new HashMap<>();
 
 	public ExtendedMultiMappingStore(Tree srcTree, Tree dstTree, Constants LANG1, Constants LANG2) {
 		super();
@@ -168,12 +171,63 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 			return;
 		super.addMapping(src, dst);
 		changes++;
+		//a mapping added by another matcher is no longer only a leaf mapping inside a nested function body
+		unmarkNestedFunctionBodyMapping(src, dst);
 	}
 
 	@Override
 	public void removeMapping(Tree src, Tree dst) {
 		super.removeMapping(src, dst);
 		changes++;
+		unmarkNestedFunctionBodyMapping(src, dst);
+	}
+
+	//adds a mapping of the leaf matching of a statement inside the body of a function nested in the statement, unless it is already mapped
+	public void addNestedFunctionBodyMapping(Tree src, Tree dst) {
+		if (src == null || dst == null)
+			return;
+		boolean mapped = getDsts(src) != null && getDsts(src).contains(dst);
+		addMapping(src, dst);
+		if (!mapped)
+			nestedFunctionBodyMappings.computeIfAbsent(src, k -> new HashSet<>()).add(dst);
+	}
+
+	public boolean isNestedFunctionBodyMapping(Tree src, Tree dst) {
+		Set<Tree> dsts = nestedFunctionBodyMappings.get(src);
+		return dsts != null && dsts.contains(dst);
+	}
+
+	private void unmarkNestedFunctionBodyMapping(Tree src, Tree dst) {
+		Set<Tree> dsts = nestedFunctionBodyMappings.get(src);
+		if (dsts != null && dsts.remove(dst) && dsts.isEmpty())
+			nestedFunctionBodyMappings.remove(src);
+	}
+
+	//removes the leaf mappings inside nested function bodies whose source or destination has another partner mapped by another matcher,
+	//i.e., the body of _callee$ in wrap(function _callee$(_context) {...}) also matched with the body of the enclosing arrow function
+	public void removeNestedFunctionBodyMappingsWithOtherPartners() {
+		List<Mapping> toBeRemoved = new ArrayList<>();
+		for (Map.Entry<Tree, Set<Tree>> entry : nestedFunctionBodyMappings.entrySet()) {
+			Tree src = entry.getKey();
+			for (Tree dst : entry.getValue()) {
+				//the other partner is a node of the same type in another place, and not an enclosing node, i.e., not the optional parameter info?: T of the name info
+				if (hasOtherPartner(getDsts(src), dst, d -> !isNestedFunctionBodyMapping(src, d) && d.getType().equals(dst.getType())) ||
+						hasOtherPartner(getSrcs(dst), src, s -> !isNestedFunctionBodyMapping(s, dst) && s.getType().equals(src.getType())))
+					toBeRemoved.add(new Mapping(src, dst));
+			}
+		}
+		for (Mapping mapping : toBeRemoved)
+			removeMapping(mapping.first, mapping.second);
+	}
+
+	private static boolean hasOtherPartner(Set<Tree> partners, Tree partner, java.util.function.Predicate<Tree> condition) {
+		if (partners == null)
+			return false;
+		for (Tree other : partners) {
+			if (other != partner && condition.test(other))
+				return true;
+		}
+		return false;
 	}
 
 	public void addWithMaps(MappingStore match, Map<Tree,Tree> srcCopy, Map<Tree,Tree> dstCopy) {

@@ -1,5 +1,6 @@
 package org.refactoringminer.astDiff.matchers;
 
+
 import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.tree.TreeContext;
 import com.github.gumtreediff.utils.Pair;
@@ -107,6 +108,8 @@ public class ProjectASTDiffer
 			if ((PathFileUtils.isCppFile(diff.getSrcPath()) || PathFileUtils.isCFile(diff.getSrcPath())) && (PathFileUtils.isCppFile(diff.getDstPath()) || PathFileUtils.isCFile(diff.getDstPath()))) {
 				new MissingIdenticalNeighbours().match(diff.src.getRoot(), diff.dst.getRoot(), diff.getAllMappings());
 			}
+			//the leaf mappings in the bodies of nested functions that the mappers of these functions mapped elsewhere afterwards
+			diff.getAllMappings().removeNestedFunctionBodyMappingsWithOtherPartners();
 		}
 		long diff_execution_finished =  System.currentTimeMillis();
 		logger.info("Diff execution: " + (diff_execution_finished - diff_execution_started)/ 1000 + " seconds");

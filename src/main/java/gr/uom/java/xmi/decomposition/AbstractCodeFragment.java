@@ -602,6 +602,10 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 				invocation.coverage = StatementCoverageType.RETURN_CALL;
 				return invocation;
 			}
+			else if(LANG.equals(Constants.TYPESCRIPT) && (LANG.RETURN_SPACE + methodInvocation + "!" + LANG.STATEMENT_TERMINATION).equals(statement)) {
+				invocation.coverage = StatementCoverageType.RETURN_CALL;
+				return invocation;
+			}
 			else if(isCastExpressionCoveringEntireFragment(methodInvocation)) {
 				invocation.coverage = StatementCoverageType.CAST_CALL;
 				return invocation;
@@ -798,6 +802,10 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			if(initializer.equals(expression))
 				return true;
 			if(initializer.equals(AWAIT + expression)) {
+				return true;
+			}
+			//the TypeScript non-null assertion is erased at runtime, i.e., this.getLast("result")!
+			if(LANG.equals(Constants.TYPESCRIPT) && initializer.equals(expression + "!")) {
 				return true;
 			}
 			if(initializer.startsWith("(")) {

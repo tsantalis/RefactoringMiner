@@ -4099,16 +4099,20 @@ public class StringBasedHeuristics {
 		if(invocationCoveringTheEntireStatement1.identicalName(invocationCoveringTheEntireStatement2)) {
 			if(invocationCoveringTheEntireStatement1.getExpression() == null && invocationCoveringTheEntireStatement2.getExpression() != null) {
 				int index = s1.indexOf(invocationCoveringTheEntireStatement1.getName());
-				String s1AfterReplacement = s1.substring(0, index) + invocationCoveringTheEntireStatement2.getExpression() + "." + s1.substring(index);
-				if(s1AfterReplacement.equals(s2)) {
-					return true;
+				if(index != -1) {
+					String s1AfterReplacement = s1.substring(0, index) + invocationCoveringTheEntireStatement2.getExpression() + "." + s1.substring(index);
+					if(s1AfterReplacement.equals(s2)) {
+						return true;
+					}
 				}
 			}
 			else if(invocationCoveringTheEntireStatement1.getExpression() != null && invocationCoveringTheEntireStatement2.getExpression() == null) {
 				int index = s2.indexOf(invocationCoveringTheEntireStatement2.getName());
-				String s2AfterReplacement = s2.substring(0, index) + invocationCoveringTheEntireStatement1.getExpression() + "." + s2.substring(index);
-				if(s2AfterReplacement.equals(s1)) {
-					return true;
+				if(index != -1) {
+					String s2AfterReplacement = s2.substring(0, index) + invocationCoveringTheEntireStatement1.getExpression() + "." + s2.substring(index);
+					if(s2AfterReplacement.equals(s1)) {
+						return true;
+					}
 				}
 			}
 			else if(invocationCoveringTheEntireStatement1.getExpression() != null && invocationCoveringTheEntireStatement2.getExpression() != null) {

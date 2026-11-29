@@ -4564,6 +4564,72 @@
   "firstEndPos" : 2393,
   "secondEndPos" : 2443
 }, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "IsEmptyMatcher",
+  "secondLabel" : "IsEmptyMatcher",
+  "firstParentType" : "declaration",
+  "secondParentType" : "function_definition",
+  "firstPos" : 2402,
+  "secondPos" : 2486,
+  "firstEndPos" : 2416,
+  "secondEndPos" : 2500
+}, {
+  "firstType" : "function_declarator",
+  "secondType" : "function_declarator",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "declaration",
+  "secondParentType" : "function_definition",
+  "firstPos" : 2417,
+  "secondPos" : 2501,
+  "firstEndPos" : 2426,
+  "secondEndPos" : 2510
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "IsEmpty",
+  "secondLabel" : "IsEmpty",
+  "firstParentType" : "function_declarator",
+  "secondParentType" : "function_declarator",
+  "firstPos" : 2417,
+  "secondPos" : 2501,
+  "firstEndPos" : 2424,
+  "secondEndPos" : 2508
+}, {
+  "firstType" : "parameter_list",
+  "secondType" : "parameter_list",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declarator",
+  "secondParentType" : "function_declarator",
+  "firstPos" : 2424,
+  "secondPos" : 2508,
+  "firstEndPos" : 2426,
+  "secondEndPos" : 2510
+}, {
+  "firstType" : "(",
+  "secondType" : "(",
+  "firstLabel" : "(",
+  "secondLabel" : "(",
+  "firstParentType" : "parameter_list",
+  "secondParentType" : "parameter_list",
+  "firstPos" : 2424,
+  "secondPos" : 2508,
+  "firstEndPos" : 2425,
+  "secondEndPos" : 2509
+}, {
+  "firstType" : ")",
+  "secondType" : ")",
+  "firstLabel" : ")",
+  "secondLabel" : ")",
+  "firstParentType" : "parameter_list",
+  "secondParentType" : "parameter_list",
+  "firstPos" : 2425,
+  "secondPos" : 2509,
+  "firstEndPos" : 2426,
+  "secondEndPos" : 2510
+}, {
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "//! Creates a matcher that accepts ranges/containers with specific size",
@@ -4574,6 +4640,138 @@
   "secondPos" : 2534,
   "firstEndPos" : 2507,
   "secondEndPos" : 2605
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "HasSizeMatcher",
+  "secondLabel" : "HasSizeMatcher",
+  "firstParentType" : "declaration",
+  "secondParentType" : "function_definition",
+  "firstPos" : 2516,
+  "secondPos" : 2648,
+  "firstEndPos" : 2530,
+  "secondEndPos" : 2662
+}, {
+  "firstType" : "function_declarator",
+  "secondType" : "function_declarator",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "declaration",
+  "secondParentType" : "function_definition",
+  "firstPos" : 2531,
+  "secondPos" : 2663,
+  "firstEndPos" : 2553,
+  "secondEndPos" : 2687
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "SizeIs",
+  "secondLabel" : "SizeIs",
+  "firstParentType" : "function_declarator",
+  "secondParentType" : "function_declarator",
+  "firstPos" : 2531,
+  "secondPos" : 2663,
+  "firstEndPos" : 2537,
+  "secondEndPos" : 2669
+}, {
+  "firstType" : "parameter_list",
+  "secondType" : "parameter_list",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declarator",
+  "secondParentType" : "function_declarator",
+  "firstPos" : 2537,
+  "secondPos" : 2669,
+  "firstEndPos" : 2553,
+  "secondEndPos" : 2687
+}, {
+  "firstType" : "(",
+  "secondType" : "(",
+  "firstLabel" : "(",
+  "secondLabel" : "(",
+  "firstParentType" : "parameter_list",
+  "secondParentType" : "parameter_list",
+  "firstPos" : 2537,
+  "secondPos" : 2669,
+  "firstEndPos" : 2538,
+  "secondEndPos" : 2670
+}, {
+  "firstType" : "parameter_declaration",
+  "secondType" : "parameter_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "parameter_list",
+  "secondParentType" : "parameter_list",
+  "firstPos" : 2538,
+  "secondPos" : 2671,
+  "firstEndPos" : 2552,
+  "secondEndPos" : 2685
+}, {
+  "firstType" : "qualified_identifier",
+  "secondType" : "qualified_identifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "parameter_declaration",
+  "secondParentType" : "parameter_declaration",
+  "firstPos" : 2538,
+  "secondPos" : 2671,
+  "firstEndPos" : 2549,
+  "secondEndPos" : 2682
+}, {
+  "firstType" : "namespace_identifier",
+  "secondType" : "namespace_identifier",
+  "firstLabel" : "std",
+  "secondLabel" : "std",
+  "firstParentType" : "qualified_identifier",
+  "secondParentType" : "qualified_identifier",
+  "firstPos" : 2538,
+  "secondPos" : 2671,
+  "firstEndPos" : 2541,
+  "secondEndPos" : 2674
+}, {
+  "firstType" : "::",
+  "secondType" : "::",
+  "firstLabel" : "::",
+  "secondLabel" : "::",
+  "firstParentType" : "qualified_identifier",
+  "secondParentType" : "qualified_identifier",
+  "firstPos" : 2541,
+  "secondPos" : 2674,
+  "firstEndPos" : 2543,
+  "secondEndPos" : 2676
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "size_t",
+  "secondLabel" : "size_t",
+  "firstParentType" : "qualified_identifier",
+  "secondParentType" : "qualified_identifier",
+  "firstPos" : 2543,
+  "secondPos" : 2676,
+  "firstEndPos" : 2549,
+  "secondEndPos" : 2682
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "sz",
+  "secondLabel" : "sz",
+  "firstParentType" : "parameter_declaration",
+  "secondParentType" : "parameter_declaration",
+  "firstPos" : 2550,
+  "secondPos" : 2683,
+  "firstEndPos" : 2552,
+  "secondEndPos" : 2685
+}, {
+  "firstType" : ")",
+  "secondType" : ")",
+  "firstLabel" : ")",
+  "secondLabel" : ")",
+  "firstParentType" : "parameter_list",
+  "secondParentType" : "parameter_list",
+  "firstPos" : 2552,
+  "secondPos" : 2686,
+  "firstEndPos" : 2553,
+  "secondEndPos" : 2687
 }, {
   "firstType" : "template_declaration",
   "secondType" : "template_declaration",

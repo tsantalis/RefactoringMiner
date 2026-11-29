@@ -32,7 +32,7 @@ public class UMLPreprocessorStatementListDiff {
 			while(it.hasNext()) {
 				UMLPreprocessorStatement statement = it.next();
 				int oldIndexOf = identityIndexOf(statement, oldStatementsCopy);
-				int newIndexOf = indexOfCorrespondingStatement(statement, newStatementsCopy, pairedOldToNew);
+				int newIndexOf = indexOfCorrespondingStatement(statement, newStatementsCopy, pairedOldToNew, oldStatementsCopy);
 				if(oldIndexOf != -1 && newIndexOf != -1) {
 					UMLPreprocessorStatement oldStatement = oldStatementsCopy.get(oldIndexOf);
 					UMLPreprocessorStatement newStatement = newStatementsCopy.get(newIndexOf);
@@ -66,7 +66,7 @@ public class UMLPreprocessorStatementListDiff {
 			Iterator<UMLPreprocessorStatement> it = newStatementsCopy.iterator();
 			while(it.hasNext()) {
 				UMLPreprocessorStatement statement = it.next();
-				int oldIndexOf = indexOfCorrespondingStatement(statement, oldStatementsCopy, pairedNewToOld);
+				int oldIndexOf = indexOfCorrespondingStatement(statement, oldStatementsCopy, pairedNewToOld, newStatementsCopy);
 				int newIndexOf = identityIndexOf(statement, newStatementsCopy);
 				if(oldIndexOf != -1 && newIndexOf != -1) {
 					UMLPreprocessorStatement oldStatement = oldStatementsCopy.get(oldIndexOf);
@@ -235,7 +235,7 @@ public class UMLPreprocessorStatementListDiff {
 	//the equal statement corresponding to the given one, i.e., among several #if LANG_CXX11, the one controlling the same declarations,
 	//and for an #else, #elif or #endif, the one following the counterpart of its #if
 	private static int indexOfCorrespondingStatement(UMLPreprocessorStatement statement, List<UMLPreprocessorStatement> candidates,
-			Map<UMLPreprocessorStatement, UMLPreprocessorStatement> paired) {
+			Map<UMLPreprocessorStatement, UMLPreprocessorStatement> paired, List<UMLPreprocessorStatement> siblings) {
 		List<Integer> equalIndices = new ArrayList<>();
 		for(int i=0; i<candidates.size(); i++) {
 			if(candidates.get(i).equals(statement)) {
@@ -263,10 +263,15 @@ public class UMLPreprocessorStatementListDiff {
 			}
 		}
 		if(sameScopeIndices.size() == 1) {
-			return sameScopeIndices.get(0);
+			return moreSimilarSibling(statement, candidates.get(sameScopeIndices.get(0)), siblings) ? -1 : sameScopeIndices.get(0);
 		}
 		else if(sameScopeIndices.size() > 1) {
 			equalIndices = sameScopeIndices;
+		}
+		//none of the equal directives is in the same scope, i.e., the added #ifdef DYNAMIC_CRC_TABLE around the functions of zlib crc32.c,
+		//after the one around the tables was paired, is not paired with the #ifdef DYNAMIC_CRC_TABLE in the body of get_crc_table()
+		else {
+			return -1;
 		}
 		if(statement.getBlockText().isPresent()) {
 			String blockText = statement.getBlockText().get();
@@ -285,9 +290,26 @@ public class UMLPreprocessorStatementListDiff {
 					}
 				}
 			}
-			return best;
+			return moreSimilarSibling(statement, candidates.get(best), siblings) ? -1 : best;
 		}
 		return equalIndices.get(0);
+	}
+
+	//another equal directive of the same side in the same scope, not paired yet, has a block more similar to the candidate, so that it gets the candidate,
+	//i.e., #ifdef DYNAMIC_CRC_TABLE around the functions making the tables of zlib crc32.c gets the one of the parent version, which also had the tables,
+	//and the added #ifdef DYNAMIC_CRC_TABLE around the table of powers before it does not
+	private static boolean moreSimilarSibling(UMLPreprocessorStatement statement, UMLPreprocessorStatement candidate, List<UMLPreprocessorStatement> siblings) {
+		if(statement.getBlockText().isEmpty() || candidate.getBlockText().isEmpty()) {
+			return false;
+		}
+		double similarity = tokenSimilarity(statement.getBlockText().get(), candidate.getBlockText().get());
+		for(UMLPreprocessorStatement sibling : siblings) {
+			if(sibling != statement && sibling.equals(statement) && sibling.getEnclosingFunction().equals(candidate.getEnclosingFunction()) && sibling.getBlockText().isPresent() &&
+					tokenSimilarity(sibling.getBlockText().get(), candidate.getBlockText().get()) > similarity) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the Jaccard similarity of the identifier and literal tokens of two code blocks

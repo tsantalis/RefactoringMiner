@@ -51,7 +51,7 @@ public class MissingIdenticalNeighbours implements TreeMatcher {
 			if (dstChild == null && srcChildren.size() == dstChildren.size()) {
 				dstChild = dstChildren.get(i);
 			}
-			if (dstChild != null && isToken(srcChild) && !mappingStore.isDstMappedConsideringSubTrees(dstChild) && TreeUtilFunctions.isIsomorphicTo(srcChild, dstChild)) {
+			if (dstChild != null && (isToken(srcChild) || betweenDirectives(srcChild) && betweenDirectives(dstChild)) && !mappingStore.isDstMappedConsideringSubTrees(dstChild) && TreeUtilFunctions.isIsomorphicTo(srcChild, dstChild)) {
 				mappingStore.addMappingRecursively(srcChild, dstChild);
 				changed = true;
 			}
@@ -66,6 +66,22 @@ public class MissingIdenticalNeighbours implements TreeMatcher {
 	//a leaf, a literal, a directive or code that cannot be parsed
 	private static boolean isToken(Tree tree) {
 		return tree.isLeaf() || LITERALS.contains(tree.getType().name);
+	}
+
+	//the code of a branch that is not taken, which has no element in the model, between the directives of a statement,
+	//i.e., return Z_STREAM_ERROR; in if (x) #ifdef Z_SOLO return Z_STREAM_ERROR; #else f(); #endif
+	private static boolean betweenDirectives(Tree tree) {
+		Tree parent = tree.getParent();
+		if (parent == null) {
+			return false;
+		}
+		List<Tree> siblings = parent.getChildren();
+		int index = siblings.indexOf(tree);
+		return index > 0 && index + 1 < siblings.size() && isDirective(siblings.get(index - 1)) && isDirective(siblings.get(index + 1));
+	}
+
+	private static boolean isDirective(Tree tree) {
+		return tree.getType().name.equals("preproc_call");
 	}
 
 	//the child of the destination parent after the child mapped to the previous sibling, or before the child mapped to the next sibling

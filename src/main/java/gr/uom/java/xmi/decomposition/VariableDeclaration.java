@@ -191,7 +191,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.modifiers = new ArrayList<UMLModifier>();
 		this.locationInfo = new LocationInfo(sourceFolder, filePath, parameter, CodeElementType.SINGLE_VARIABLE_DECLARATION, fileContent);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
-		IASTName name = declarator.getName();
+		IASTName name = declaratorName(declarator);
 		this.variableName = name.toString();
 		if(declarator.getInitializer() != null) {
 			this.initializer = new AbstractExpression(sourceFolder, filePath, declarator.getInitializer(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER, container, activeVariableDeclarations, fileContent);
@@ -203,6 +203,14 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		int endOffset = container != null ? container.getLocationInfo().getEndOffset() : locationInfo.getEndOffset();
 		this.scope = new VariableScope(filePath, startOffset, endOffset);
 		this.actualSignature = parameter.getRawSignature();
+	}
+
+	//the name of a declarator, which is the name of its nested declarator for a pointer to a function, i.e., init in void (*init)(void)
+	public static IASTName declaratorName(IASTDeclarator declarator) {
+		while(declarator.getName().toString().isEmpty() && declarator.getNestedDeclarator() != null) {
+			declarator = declarator.getNestedDeclarator();
+		}
+		return declarator.getName();
 	}
 
 	//a parameter of a K&R function definition, i.e., b in int f(a, b) int a; char *b; { ... }, located at its declaration after the names of the parameters,
@@ -228,7 +236,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.modifiers = new ArrayList<UMLModifier>();
 		this.locationInfo = new LocationInfo(sourceFolder, filePath, declarator, CodeElementType.VARIABLE_DECLARATION_STATEMENT, fileContent, initializerOutsideDeclarator(declarator));
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
-		IASTName name = declarator.getName();
+		IASTName name = declaratorName(declarator);
 		this.variableName = name.toString();
 		if(declarator.getInitializer() != null) {
 			this.initializer = new AbstractExpression(sourceFolder, filePath, declarator.getInitializer(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER, container, activeVariableDeclarations, fileContent);

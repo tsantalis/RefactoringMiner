@@ -15,6 +15,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.lang.reflect.Field;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -194,7 +195,7 @@ public class CppFileProcessor {
 				IASTTranslationUnit treeAst = parsed.translationUnit();
 				if (astDiff) {
 					//a single parse for the model and the AST diff tree, unless the model needs the declarations wrapped in macro calls
-					TreeContext treeContext = CppTreeGenerator.generate(fileContent, treeAst, parsed.knrDeclarations());
+					TreeContext treeContext = CppTreeGenerator.generate(fileContent, treeAst, parsed.knrDeclarations(), parsed.prototypeMacros(), parsed.untakenDirectives());
 					this.umlModel.getTreeContextMap().put(filePath, treeContext);
 				}
 				this.knrDeclarations = parsed.knrDeclarations();
@@ -342,10 +343,7 @@ public class CppFileProcessor {
 					continue;
 				}
 				int endifStart = statement.getFileLocation().getNodeOffset();
-				int contentEnd = endifStart;
-				while(contentEnd > 0 && Character.isWhitespace(fileContent.charAt(contentEnd - 1))) {
-					contentEnd--;
-				}
+				int contentEnd = withoutTrailingComments(endifStart);
 				//the last content is a directive line ending after its line break, unless it is the #endif of a nested conditional, i.e., #include <a.h>
 				int lineStart = logicalLineStart(fileContent.lastIndexOf('\n', Math.max(0, contentEnd - 1)) + 1);
 				if(fileContent.substring(lineStart, contentEnd).trim().startsWith("#")) {
@@ -364,6 +362,35 @@ public class CppFileProcessor {
 			}
 		}
 		return ends;
+	}
+
+	//the end of the content before the offset without the whitespace and the comments after it, like the AST nodes, whose comments are separate,
+	//i.e., the end of {32, 258, 258, 4096, deflate_slow}}; before /* max compression */ in the #else of #ifdef FASTEST of zlib deflate.c
+	private int withoutTrailingComments(int offset) {
+		int end = offset;
+		boolean comment = true;
+		while(comment) {
+			comment = false;
+			while(end > 0 && Character.isWhitespace(fileContent.charAt(end - 1))) {
+				end--;
+			}
+			if(end >= 2 && fileContent.startsWith("*/", end - 2)) {
+				int open = fileContent.lastIndexOf("/*", end - 2);
+				if(open >= 0) {
+					end = open;
+					comment = true;
+				}
+			}
+			else {
+				int lineStart = fileContent.lastIndexOf('\n', Math.max(0, end - 1)) + 1;
+				int lineComment = fileContent.indexOf("//", lineStart);
+				if(lineComment >= 0 && lineComment < end && fileContent.substring(lineStart, lineComment).indexOf('"') < 0 && fileContent.substring(lineStart, lineComment).indexOf('\'') < 0) {
+					end = lineComment;
+					comment = true;
+				}
+			}
+		}
+		return end;
 	}
 
 	//whether the directives of the conditional are in the same innermost node of the file
@@ -732,7 +759,9 @@ public class CppFileProcessor {
 
 	//the translation unit and the declarations included before the file, which are reused when parts of the file are parsed again
 	//with the content that was parsed, in which the declaration lists of the K&R function definitions are blanked, and the declarations of these lists
-	record ParsedFile(IASTTranslationUnit translationUnit, String preamble, String content, Map<Integer, List<IASTSimpleDeclaration>> knrDeclarations) {}
+	//and the names of the prototype macros whose calls are blanked in the content, i.e., OF of int f OF((int x));
+	//and the offsets of the directives whose branches the parser took, but whose text is not code, which are blanked as branches not taken
+	record ParsedFile(IASTTranslationUnit translationUnit, String preamble, String content, Map<Integer, List<IASTSimpleDeclaration>> knrDeclarations, Set<String> prototypeMacros, Set<Integer> untakenDirectives) {}
 
 	static ParsedFile parseWithPreamble(String filePath, String fileContent, boolean astDiff) throws CoreException {
 		IASTTranslationUnit translationUnit = parse(filePath, fileContent, astDiff, "");
@@ -762,16 +791,33 @@ public class CppFileProcessor {
 		//CDT parses the declarations starting with the macros defined in the headers it does not have, i.e., DUCKDB_API virtual void f();,
 		//as problems or as declarations of variables whose type is the macro, so the file is parsed again with these macros defined as empty
 		//in an included file, which does not change the offsets of the file
+		//the calls of the prototype macros are blanked instead of being expanded, i.e., OF( and ) in int f OF((int x));,
+		//since CDT locates the parameters of an expanded call at the whole call
+		Set<String> prototypeMacros = new LinkedHashSet<>();
+		String parsedContent = fileContent;
 		String macros = unknownDeclarationMacros(translationUnit, fileContent);
 		if(!macros.isEmpty()) {
+			Set<String> definitions = new LinkedHashSet<>(Arrays.asList(macros.split("\n")));
+			String content = withoutPrototypeMacroCalls(fileContent, definitions, prototypeMacros);
+			macros = String.join("\n", definitions);
 			String extendedPreamble = keywords.isEmpty() ? macros : keywords + "\n" + macros;
-			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, extendedPreamble);
+			IASTTranslationUnit reparsed = parse(filePath, content, astDiff, extendedPreamble);
+			//the declarations parsed with the macros can reveal other unknown macros, which were inside the declarations that CDT did not parse,
+			//i.e., FAR in struct inflate_state FAR *state; in the body of local int f(z_streamp strm) {...} of zlib inflate.c, which is parsed once local is defined
+			for(String more = unknownDeclarationMacros(reparsed, content); !more.isEmpty() && definitions.addAll(Arrays.asList(more.split("\n"))); more = unknownDeclarationMacros(reparsed, content)) {
+				content = withoutPrototypeMacroCalls(content, definitions, prototypeMacros);
+				macros = String.join("\n", definitions);
+				extendedPreamble = keywords.isEmpty() ? macros : keywords + "\n" + macros;
+				reparsed = parse(filePath, content, astDiff, extendedPreamble);
+			}
 			if(problems(reparsed) <= problems(translationUnit)) {
 				translationUnit = reparsed;
 				macros = extendedPreamble;
+				parsedContent = content;
 			}
 			else {
 				macros = keywords;
+				prototypeMacros.clear();
 			}
 		}
 		else {
@@ -780,10 +826,10 @@ public class CppFileProcessor {
 		//CDT parses the calls of the function templates it does not know as comparisons, i.e., std::make_unique<T>(x) as (std::make_unique < T) > (x),
 		//so the file is parsed again with the declarations of these function templates in the included file
 		String preamble = macros;
-		String templates = misparsedFunctionTemplates(translationUnit, fileContent);
+		String templates = misparsedFunctionTemplates(translationUnit, parsedContent);
 		if(!templates.isEmpty()) {
 			String extendedPreamble = preamble.isEmpty() ? templates : preamble + "\n" + templates;
-			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, extendedPreamble);
+			IASTTranslationUnit reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
 			if(problems(reparsed) <= problems(translationUnit)) {
 				translationUnit = reparsed;
 				preamble = extendedPreamble;
@@ -791,10 +837,10 @@ public class CppFileProcessor {
 		}
 		//CDT parses the declarations of the variables whose type is a class template it does not know as comparisons,
 		//i.e., std::vector<T> x = e; as (std::vector < T) > x = e, so the file is parsed again with the declarations of these types in the included file
-		String types = misparsedTemplateTypes(translationUnit, fileContent, preamble);
+		String types = misparsedTemplateTypes(translationUnit, parsedContent, preamble);
 		if(!types.isEmpty()) {
 			String extendedPreamble = preamble.isEmpty() ? types : preamble + "\n" + types;
-			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, extendedPreamble);
+			IASTTranslationUnit reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
 			if(problems(reparsed) <= problems(translationUnit)) {
 				translationUnit = reparsed;
 				preamble = extendedPreamble;
@@ -803,10 +849,10 @@ public class CppFileProcessor {
 		//CDT parses the conditions starting with a name it does not know as declarations of variables whose type is the name,
 		//i.e., if (m_isX11 && m_xwaylandSurface) as the declaration of the reference m_xwaylandSurface of type m_isX11,
 		//which a condition cannot declare without an initializer, so the file is parsed again with these names declared as variables in the included file
-		String variables = misparsedConditions(translationUnit, fileContent);
+		String variables = misparsedConditions(translationUnit, parsedContent);
 		if(!variables.isEmpty()) {
 			String extendedPreamble = preamble.isEmpty() ? variables : preamble + "\n" + variables;
-			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, extendedPreamble);
+			IASTTranslationUnit reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
 			if(problems(reparsed) <= problems(translationUnit)) {
 				translationUnit = reparsed;
 				preamble = extendedPreamble;
@@ -814,10 +860,10 @@ public class CppFileProcessor {
 		}
 		//CDT parses the statements calling the result of the call of a function it does not know as declarations of variables whose type is the function,
 		//i.e., f(a)(b); as the declaration of a with type f, so the file is parsed again with these names declared as functions in the included file
-		String functions = misparsedCalls(translationUnit, fileContent, preamble);
+		String functions = misparsedCalls(translationUnit, parsedContent, preamble);
 		if(!functions.isEmpty()) {
 			String extendedPreamble = preamble.isEmpty() ? functions : preamble + "\n" + functions;
-			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, extendedPreamble);
+			IASTTranslationUnit reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
 			if(problems(reparsed) <= problems(translationUnit)) {
 				translationUnit = reparsed;
 				preamble = extendedPreamble;
@@ -826,23 +872,137 @@ public class CppFileProcessor {
 		//the C++ parser cannot parse the K&R function definitions of C code, i.e., int f(a, b) int a; char *b; { ... }, so their declaration lists,
 		//found by the C parser of CDT, are blanked for the C++ parser, which then parses the definitions with the names of the parameters as their types,
 		//and the declarations of the parameters are parsed on their own at their offsets
-		String content = fileContent;
+		String content = parsedContent;
 		Map<Integer, List<IASTSimpleDeclaration>> knrDeclarations = Map.of();
 		//the problems include those of the branches that are not taken, which can hold the only K&R function definitions of the file
 		if(keywordNames(filePath) && problems(translationUnit, true) > 0) {
-			Map<Integer, List<int[]>> declarationLists = knrDeclarationLists(filePath, fileContent, preamble);
+			Map<Integer, List<int[]>> declarationLists = knrDeclarationLists(filePath, parsedContent, preamble);
 			if(!declarationLists.isEmpty()) {
-				String blanked = blank(fileContent, declarationLists, true);
+				String blanked = blank(parsedContent, declarationLists, true);
 				IASTTranslationUnit reparsed = parse(filePath, blanked, astDiff, preamble);
+				//the bodies of the K&R function definitions, which the parser did not parse before, can use unknown macros,
+				//i.e., FAR in struct inflate_state FAR *state; of zlib inffast.c, which are defined like the others
+				String knrPreamble = preamble;
+				Set<String> definitions = new LinkedHashSet<>(preamble.isEmpty() ? List.of() : Arrays.asList(preamble.split("\n")));
+				for(String more = unknownDeclarationMacros(reparsed, blanked); !more.isEmpty() && definitions.addAll(Arrays.asList(more.split("\n"))); more = unknownDeclarationMacros(reparsed, blanked)) {
+					knrPreamble = String.join("\n", definitions);
+					reparsed = parse(filePath, blanked, astDiff, knrPreamble);
+				}
 				if(problems(reparsed, true) < problems(translationUnit, true)) {
 					translationUnit = reparsed;
 					content = blanked;
-					knrDeclarations = knrDeclarations(filePath, blank(fileContent, declarationLists, false), declarationLists, astDiff, preamble);
+					preamble = knrPreamble;
+					knrDeclarations = knrDeclarations(filePath, blank(parsedContent, declarationLists, false), declarationLists, astDiff, preamble);
 				}
 			}
 		}
-		return new ParsedFile(translationUnit, preamble, content, knrDeclarations);
+		//a branch that the parser took, because a macro of its condition is defined in a header it does not have, but whose text is not code,
+		//i.e., Call UPDATE_HASH() MIN_MATCH-3 more times in #if MIN_MATCH != 3 of zlib deflate.c, where MIN_MATCH is 3, is blanked like a branch not taken,
+		//since its problem continues past the #endif, i.e., into while (s->insert) {...}
+		Set<Integer> untakenDirectives = new LinkedHashSet<>();
+		Map<Integer, int[]> unparsedBranches = unparsedTakenBranches(translationUnit, content);
+		if(!unparsedBranches.isEmpty()) {
+			StringBuilder blanked = new StringBuilder(content);
+			for(int[] range : unparsedBranches.values()) {
+				for(int i = range[0]; i < range[1]; i++) {
+					if(blanked.charAt(i) != '\n' && blanked.charAt(i) != '\r') {
+						blanked.setCharAt(i, ' ');
+					}
+				}
+			}
+			IASTTranslationUnit reparsed = parse(filePath, blanked.toString(), astDiff, preamble);
+			if(problems(reparsed) < problems(translationUnit)) {
+				translationUnit = reparsed;
+				content = blanked.toString();
+				untakenDirectives.addAll(unparsedBranches.keySet());
+			}
+		}
+		return new ParsedFile(translationUnit, preamble, content, knrDeclarations, prototypeMacros, untakenDirectives);
 	}
+
+	//the code of the branches taken by the parser without nested directives with a problem that continues past the end of the branch, by the offsets of their directives,
+	//i.e., Call UPDATE_HASH() MIN_MATCH-3 more times after #if MIN_MATCH != 3, whose problem continues into the while statement after the #endif
+	private static Map<Integer, int[]> unparsedTakenBranches(IASTTranslationUnit translationUnit, String content) {
+		List<int[]> problems = new ArrayList<>();
+		translationUnit.accept(new ASTVisitor(true) {
+			@Override
+			public int visit(IASTProblem problem) {
+				if(problem.getFileLocation() != null && problem.isPartOfTranslationUnitFile()) {
+					IASTFileLocation location = problem.getFileLocation();
+					problems.add(new int[] {location.getNodeOffset(), location.getNodeOffset() + location.getNodeLength()});
+				}
+				return PROCESS_CONTINUE;
+			}
+		});
+		Map<Integer, int[]> branches = new LinkedHashMap<>();
+		if(problems.isEmpty()) {
+			return branches;
+		}
+		List<IASTPreprocessorStatement> statements = new ArrayList<>();
+		for(IASTPreprocessorStatement statement : translationUnit.getAllPreprocessorStatements()) {
+			if(isPartOfFile(statement) && statement.getFileLocation() != null) {
+				statements.add(statement);
+			}
+		}
+		for(int i = 0; i + 1 < statements.size(); i++) {
+			IASTPreprocessorStatement statement = statements.get(i);
+			IASTPreprocessorStatement next = statements.get(i + 1);
+			boolean alternativeOrEnd = next instanceof IASTPreprocessorElifStatement || next instanceof IASTPreprocessorElseStatement || next instanceof IASTPreprocessorEndifStatement;
+			if(!isConditional(statement) || !taken(statement) || !alternativeOrEnd) {
+				continue;
+			}
+			int start = statement.getFileLocation().getNodeOffset() + statement.getFileLocation().getNodeLength();
+			int end = next.getFileLocation().getNodeOffset();
+			int endifEnd = next.getFileLocation().getNodeOffset() + next.getFileLocation().getNodeLength();
+			if(problems.stream().anyMatch(problem -> problem[0] >= start && problem[0] < end && problem[1] > endifEnd)) {
+				branches.put(statement.getFileLocation().getNodeOffset(), new int[] {start, end});
+			}
+		}
+		return branches;
+	}
+
+	//the content with the calls of the prototype macros blanked, i.e., int f   (int x) ; for int f OF((int x));, keeping the offsets,
+	//whose definitions are removed from the definitions and their names added to the prototype macros
+	private static String withoutPrototypeMacroCalls(String content, Set<String> definitions, Set<String> prototypeMacros) {
+		for(Iterator<String> iterator = definitions.iterator(); iterator.hasNext();) {
+			Matcher definition = PROTOTYPE_DEFINITION.matcher(iterator.next());
+			if(definition.matches()) {
+				prototypeMacros.add(definition.group(1));
+				iterator.remove();
+			}
+		}
+		if(prototypeMacros.isEmpty()) {
+			return content;
+		}
+		StringBuilder blanked = new StringBuilder(content);
+		Matcher call = Pattern.compile("\\b(" + String.join("|", prototypeMacros) + ")\\s*\\(").matcher(content);
+		while(call.find()) {
+			int open = call.end() - 1;
+			int depth = 0;
+			int close = -1;
+			for(int i = open; i < content.length(); i++) {
+				char c = content.charAt(i);
+				if(c == '(') {
+					depth++;
+				}
+				else if(c == ')' && --depth == 0) {
+					close = i;
+					break;
+				}
+			}
+			if(close < 0) {
+				continue;
+			}
+			for(int i = call.start(); i <= open; i++) {
+				blanked.setCharAt(i, ' ');
+			}
+			blanked.setCharAt(close, ' ');
+		}
+		return blanked.toString();
+	}
+
+	//the definition of a prototype macro, i.e., #define OF(args) args
+	private static final Pattern PROTOTYPE_DEFINITION = Pattern.compile("#define ([A-Za-z_][A-Za-z0-9_]*)\\(args\\) args");
 
 	//the spans of the declarations of the parameters of the K&R function definitions, i.e., int a; and char *b; in int f(a, b) int a; char *b; { ... },
 	//by the offsets of the declarators of the definitions, i.e., f(a, b), with the definitions of the preamble included, i.e., #define local for local int f(a) int a; { ... },
@@ -1140,6 +1300,9 @@ public class CppFileProcessor {
 	//a call of a macro, i.e., ABSL_GUARDED_BY(mu)
 	private static final Pattern TRAILING_MACRO = Pattern.compile("\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\(");
 
+	//a single name, i.e., local
+	private static final Pattern LONE_NAME = Pattern.compile("\\s*[A-Za-z_][A-Za-z0-9_]*\\s*");
+
 	//the start of a name
 	private static final Pattern NEXT_NAME = Pattern.compile("\\s*[A-Za-z_]");
 
@@ -1337,6 +1500,30 @@ public class CppFileProcessor {
 							definitions.add("#define " + name);
 						}
 					}
+					//a macro between a type and a pointer in the line of the problem, i.e., FAR in struct inflate_state FAR *state; or in (unsigned char FAR *)buf
+					int lineStart = fileContent.lastIndexOf('\n', location.getNodeOffset() - 1) + 1;
+					int lineEnd = fileContent.indexOf('\n', location.getNodeOffset() + location.getNodeLength());
+					Matcher pointer = POINTER_MACRO.matcher(fileContent);
+					pointer.region(lineStart, lineEnd < 0 ? fileContent.length() : lineEnd);
+					while(pointer.find()) {
+						String name = pointer.group(1);
+						if(isMacroName(name) && !expanded.contains(name) && !KEYWORDS.contains(name)) {
+							definitions.add("#define " + name);
+						}
+					}
+					//a macro at the start of a declaration in the line of the problem, i.e., z_const in z_const unsigned char FAR *in; of zlib inffast.c
+					int codeStart = lineStart;
+					while(codeStart < fileContent.length() && (fileContent.charAt(codeStart) == ' ' || fileContent.charAt(codeStart) == '\t')) {
+						codeStart++;
+					}
+					Matcher declarationMacro = DECLARATION_MACRO.matcher(fileContent);
+					declarationMacro.region(codeStart, lineEnd < 0 ? fileContent.length() : lineEnd);
+					if(declarationMacro.lookingAt()) {
+						String name = declarationMacro.group(1);
+						if(!expanded.contains(name) && !KEYWORDS.contains(name)) {
+							definitions.add("#define " + name);
+						}
+					}
 				}
 				return PROCESS_CONTINUE;
 			}
@@ -1387,12 +1574,47 @@ public class CppFileProcessor {
 							definitions.add("#define " + name);
 						}
 					}
+					//a single name that CDT did not parse before a declaration it parsed, i.e., local in local uLong f(uLong x) {...} of zlib adler32.c,
+					//which CDT splits into the problem local and the definition of f, unless the next name is the macro, i.e., ZEXPORT in uLong ZEXPORT f(uLong x) {...}
+					Matcher nextWord = WORD.matcher(fileContent).region(end, fileContent.length());
+					if(declaration instanceof IASTProblemDeclaration && LONE_NAME.matcher(fileContent).region(location.getNodeOffset(), end).matches()
+							&& NEXT_NAME.matcher(fileContent).region(end, fileContent.length()).lookingAt() && nextWord.find() && !isMacroName(nextWord.group())) {
+						String name = fileContent.substring(location.getNodeOffset(), end).strip();
+						if(!expanded.contains(name) && !KEYWORDS.contains(name)) {
+							definitions.add("#define " + name);
+						}
+					}
 					//the unknown macros between the return type and the name of a function that CDT did not parse, i.e., ZEXPORT in int ZEXPORT f(int x) {...}
-					//or FAR and ZEXPORT in const z_crc_t FAR * ZEXPORT f(void) {...}
+					//or FAR and ZEXPORT in const z_crc_t FAR * ZEXPORT f(void) {...}, or between the type and the name of a variable, i.e., constant in extern void constant *x;
 					if(declaration instanceof IASTProblemDeclaration) {
 						for(String name : functionHeadMacros(fileContent, location.getNodeOffset())) {
 							if(!expanded.contains(name)) {
 								definitions.add("#define " + name);
+							}
+						}
+						//the macros between a type and a pointer in the head of the declaration, i.e., FAR in void f(struct inflate_state FAR *state) {
+						int headEnd = end;
+						for(int i = location.getNodeOffset(); i < end; i++) {
+							if(fileContent.charAt(i) == '{' || fileContent.charAt(i) == ';') {
+								headEnd = i;
+								break;
+							}
+						}
+						Matcher pointer = POINTER_MACRO.matcher(fileContent);
+						pointer.region(location.getNodeOffset(), headEnd);
+						while(pointer.find()) {
+							String name = pointer.group(1);
+							if(isMacroName(name) && !expanded.contains(name) && !KEYWORDS.contains(name)) {
+								definitions.add("#define " + name);
+							}
+						}
+						//the macros of the prototypes of the compilers without them, i.e., OF in int f OF((int x)); or typedef void (*g) OF((int x));
+						Matcher prototype = PROTOTYPE_MACRO.matcher(fileContent);
+						prototype.region(location.getNodeOffset(), end);
+						while(prototype.find()) {
+							String name = prototype.group(1);
+							if(isMacroName(name) && !expanded.contains(name) && !KEYWORDS.contains(name)) {
+								definitions.add("#define " + name + "(args) args");
 							}
 						}
 					}
@@ -1405,36 +1627,63 @@ public class CppFileProcessor {
 
 	//the head of a function up to the parenthesis after its name, with the words and the pointers before the name, i.e., const z_crc_t FAR * ZEXPORT f(
 	private static final Pattern FUNCTION_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)[A-Za-z_][A-Za-z0-9_]*\\s*\\(");
+	//the head of a function whose parameters are the argument of a prototype macro, i.e., ZEXTERN int ZEXPORT f OF((int x));
+	private static final Pattern PROTOTYPE_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)[A-Za-z_][A-Za-z0-9_]*\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(\\(");
+	//the head of a variable up to the end of its name, i.e., extern void constant *x;
+	private static final Pattern VARIABLE_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)[A-Za-z_][A-Za-z0-9_]*\\s*[;=\\[,]");
+	//a macro between a struct, a union, an enum or a type keyword and a pointer, i.e., FAR in struct inflate_state FAR * or in unsigned char FAR *
+	private static final Pattern POINTER_MACRO = Pattern.compile("\\b(?:(?:struct|union|enum)\\s+[A-Za-z_][A-Za-z0-9_]*|void|char|short|int|long|float|double|signed|unsigned)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\*");
+	//a macro after the name of a function or of a pointer to a function, whose argument is the parenthesized parameters, i.e., OF in int f OF((int x)); or (*g) OF((int x))
+	private static final Pattern PROTOTYPE_MACRO = Pattern.compile("(?<=[A-Za-z0-9_)])\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(\\(");
 	private static final Pattern WORD = Pattern.compile("[A-Za-z_][A-Za-z0-9_]*");
 	//the keywords that are types on their own
 	private static final Set<String> TYPE_KEYWORDS = Set.of("void", "bool", "char", "char8_t", "char16_t", "char32_t", "wchar_t", "short", "int", "long", "signed", "unsigned",
 			"float", "double", "auto", "_Bool");
 
 	//the macro names between the return type and the name of a function, i.e., FAR and ZEXPORT in const z_crc_t FAR * ZEXPORT f(, where the return type is
-	//the first word that is not a keyword, unless the keywords are the return type, i.e., ZEXPORT in unsigned long ZEXPORT f(
+	//the first word that is not a keyword, unless the keywords are the return type, i.e., ZEXPORT in unsigned long ZEXPORT f(, also when the parameters
+	//are the argument of a prototype macro, i.e., ZEXPORT in int ZEXPORT f OF((int x));, and between the type and the name of a variable,
+	//where any name after a type made of keywords is a macro, since a type of keywords cannot be followed by another type, i.e., constant in extern void constant *x;
 	private static List<String> functionHeadMacros(String fileContent, int offset) {
-		Matcher head = FUNCTION_HEAD.matcher(fileContent);
+		Matcher head = PROTOTYPE_HEAD.matcher(fileContent);
 		head.region(offset, fileContent.length());
-		if(!head.lookingAt()) {
-			return List.of();
+		if(!head.lookingAt() || !isMacroName(head.group(2))) {
+			head = FUNCTION_HEAD.matcher(fileContent);
+			head.region(offset, fileContent.length());
+			if(!head.lookingAt()) {
+				head = VARIABLE_HEAD.matcher(fileContent);
+				head.region(offset, fileContent.length());
+				if(!head.lookingAt()) {
+					return List.of();
+				}
+			}
 		}
 		List<String> macros = new ArrayList<>();
 		boolean type = false;
 		boolean tag = false;
+		boolean keywordType = false;
+		//the name taken as the type, which is a macro when a name that is not a macro follows it, i.e., ZEXTERN in ZEXTERN gzFile ZEXPORT f OF((...));
+		String typeName = null;
 		Matcher word = WORD.matcher(head.group(1));
 		while(word.find()) {
 			String name = word.group();
 			if(KEYWORDS.contains(name)) {
 				type |= TYPE_KEYWORDS.contains(name);
+				keywordType |= TYPE_KEYWORDS.contains(name);
 				//the name of a struct, enum or union is a type, i.e., struct node in struct node *f(
 				tag = name.equals("struct") || name.equals("enum") || name.equals("union");
 			}
 			else if(!type || tag) {
 				type = true;
 				tag = false;
+				typeName = name;
 			}
-			else if(isMacroName(name)) {
+			else if(isMacroName(name) || keywordType) {
 				macros.add(name);
+			}
+			else if(typeName != null && isMacroName(typeName) && macros.isEmpty()) {
+				macros.add(typeName);
+				typeName = name;
 			}
 			else {
 				return List.of();
@@ -2697,8 +2946,8 @@ public class CppFileProcessor {
 		if(declarator instanceof IASTStandardFunctionDeclarator standardDeclarator) {
 			int index = 0;
 			for(IASTParameterDeclaration parameter : standardDeclarator.getParameters()) {
-				String parameterDeclaratorName = parameter.getDeclarator().getName().toString();
-				if(parameterDeclaratorName.isBlank() && UMLType.cleanTypeText(parameter.getDeclSpecifier().getRawSignature()).equals("void") && standardDeclarator.getParameters().length == 1) {
+				String parameterDeclaratorName = VariableDeclaration.declaratorName(parameter.getDeclarator()).toString();
+				if(parameterDeclaratorName.isBlank() && voidParameter(parameter) && standardDeclarator.getParameters().length == 1) {
 					continue;
 				}
 				String parameterName = extractParameterName(parameter, index);
@@ -2784,8 +3033,8 @@ public class CppFileProcessor {
 		else if(declarator instanceof IASTStandardFunctionDeclarator standardDeclarator) {
 			int index = 0;
 			for(IASTParameterDeclaration parameter : standardDeclarator.getParameters()) {
-				String parameterDeclaratorName = parameter.getDeclarator().getName().toString();
-				if(parameterDeclaratorName.isBlank() && UMLType.cleanTypeText(parameter.getDeclSpecifier().getRawSignature()).equals("void") && standardDeclarator.getParameters().length == 1) {
+				String parameterDeclaratorName = VariableDeclaration.declaratorName(parameter.getDeclarator()).toString();
+				if(parameterDeclaratorName.isBlank() && voidParameter(parameter) && standardDeclarator.getParameters().length == 1) {
 					continue;
 				}
 				String parameterName = extractParameterName(parameter, index);
@@ -3047,10 +3296,20 @@ public class CppFileProcessor {
 		}
 	}
 
+	//the void of an empty parameter list, i.e., (void), also when the parameters are the argument of a prototype macro, i.e., f OF((void)),
+	//whose raw text is the text of the macro call
+	private static boolean voidParameter(IASTParameterDeclaration parameter) {
+		if(parameter.getDeclSpecifier() instanceof IASTSimpleDeclSpecifier simple && simple.getType() == IASTSimpleDeclSpecifier.t_void) {
+			IASTDeclarator declarator = parameter.getDeclarator();
+			return declarator.getPointerOperators().length == 0 && !(declarator instanceof IASTArrayDeclarator) && declarator.getNestedDeclarator() == null;
+		}
+		return UMLType.cleanTypeText(parameter.getDeclSpecifier().getRawSignature()).equals("void");
+	}
+
 	public static String extractParameterName(IASTParameterDeclaration parameter, int index) {
 		IASTDeclarator declarator = parameter.getDeclarator();
 		if(declarator != null && declarator.getName() != null) {
-			String name = declarator.getName().toString();
+			String name = VariableDeclaration.declaratorName(declarator).toString();
 			if(!name.isBlank()) {
 				return name;
 			}

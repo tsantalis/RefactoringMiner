@@ -178,6 +178,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             }
             if (srcTypeDeclaration.getParent().getType().name.equals(LANG1.TYPE_DEFINITION)
                     && dstTypeDeclaration.getParent().getType().name.equals(LANG2.TYPE_DEFINITION)) {
+                //the typedef declaring the type, i.e., typedef enum {...} block_state; of zlib deflate.c
+                mappingStore.addMapping(srcTypeDeclaration.getParent(), dstTypeDeclaration.getParent());
                 com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(srcTypeDeclaration.getParent(),dstTypeDeclaration.getParent(),LANG1.TYPEDEF,LANG2.TYPEDEF);
                 if(matched != null) {
                     mappingStore.addMapping(matched.first, matched.second);

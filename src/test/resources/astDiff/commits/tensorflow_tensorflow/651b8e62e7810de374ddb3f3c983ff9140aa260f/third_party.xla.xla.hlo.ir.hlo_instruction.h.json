@@ -207899,38 +207899,27 @@
   "firstEndPos" : 124575,
   "secondEndPos" : 124568
 }, {
-  "firstType" : "ERROR",
-  "secondType" : "ERROR",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "field_declaration_list",
-  "secondParentType" : "field_declaration_list",
-  "firstPos" : 124578,
-  "secondPos" : 124571,
-  "firstEndPos" : 124590,
-  "secondEndPos" : 124583
-}, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
-  "firstLabel" : "absl_nonnull",
-  "secondLabel" : "absl_nonnull",
-  "firstParentType" : "ERROR",
-  "secondParentType" : "ERROR",
-  "firstPos" : 124578,
-  "secondPos" : 124571,
-  "firstEndPos" : 124590,
-  "secondEndPos" : 124583
-}, {
   "firstType" : "field_declaration",
   "secondType" : "field_declaration",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "field_declaration_list",
   "secondParentType" : "field_declaration_list",
-  "firstPos" : 124591,
-  "secondPos" : 124584,
+  "firstPos" : 124578,
+  "secondPos" : 124571,
   "firstEndPos" : 124694,
   "secondEndPos" : 124687
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "absl_nonnull",
+  "secondLabel" : "absl_nonnull",
+  "firstParentType" : "field_declaration",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 124578,
+  "secondPos" : 124571,
+  "firstEndPos" : 124590,
+  "secondEndPos" : 124583
 }, {
   "firstType" : "qualified_identifier",
   "secondType" : "qualified_identifier",

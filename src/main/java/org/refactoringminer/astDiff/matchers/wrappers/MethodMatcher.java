@@ -51,6 +51,18 @@ public class MethodMatcher extends BodyMapperMatcher{
             srcOperationNode = TreeUtilFunctions.findByLocationInfo(srcTree, umlOperationBodyMapper.getOperation1().getLocationInfo(), LANG1);
             dstOperationNode = TreeUtilFunctions.findByLocationInfo(dstTree, umlOperationBodyMapper.getOperation2().getLocationInfo(), LANG2);
             if (srcOperationNode != null && dstOperationNode != null) {
+            //a declaration of a function, located at its declarator, and a definition of the function, i.e., IsEmptyMatcher IsEmpty(); and inline IsEmptyMatcher IsEmpty() { return {}; },
+            //whose declarators are matched
+            if (srcOperationNode.getType().name.equals(LANG1.FUNCTION_DECLARATOR) && dstOperationNode.getType().name.equals(LANG2.METHOD_DECLARATION)) {
+                Tree declarator = TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.FUNCTION_DECLARATOR);
+                if (declarator != null)
+                    dstOperationNode = declarator;
+            }
+            else if (srcOperationNode.getType().name.equals(LANG1.METHOD_DECLARATION) && dstOperationNode.getType().name.equals(LANG2.FUNCTION_DECLARATOR)) {
+                Tree declarator = TreeUtilFunctions.findChildByType(srcOperationNode, LANG1.FUNCTION_DECLARATOR);
+                if (declarator != null)
+                    srcOperationNode = declarator;
+            }
             if (srcOperationNode == null || !LANG1.isMethod(srcOperationNode.getType().name)) return;
             if (dstOperationNode == null || !LANG2.isMethod(dstOperationNode.getType().name)) return;
             new JavaDocMatcher(optimizationData, umlOperationBodyMapper.getOperation1().getJavadoc(), umlOperationBodyMapper.getOperation2().getJavadoc(), umlOperationBodyMapper.getJavadocDiff(), LANG1, LANG2)

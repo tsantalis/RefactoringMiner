@@ -74931,23 +74931,12 @@
   "firstEndPos" : 23216,
   "secondEndPos" : 23190
 }, {
-  "firstType" : "ERROR",
-  "secondType" : "ERROR",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "field_declaration_list",
-  "secondParentType" : "field_declaration_list",
-  "firstPos" : 23229,
-  "secondPos" : 23203,
-  "firstEndPos" : 23242,
-  "secondEndPos" : 23216
-}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "PyObject_HEAD",
   "secondLabel" : "PyObject_HEAD",
-  "firstParentType" : "ERROR",
-  "secondParentType" : "ERROR",
+  "firstParentType" : "field_declaration_list",
+  "secondParentType" : "field_declaration_list",
   "firstPos" : 23229,
   "secondPos" : 23203,
   "firstEndPos" : 23242,

@@ -4,6 +4,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
+import java.util.BitSet;
 import java.util.Collection;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -246,19 +247,38 @@ public class ReplacementUtil {
 		return false;
 	}
 
-	//equivalent to s.contains(prefix + subString) without creating the concatenated string
-	private static boolean containsPrecededBy(String s, String prefix, String subString) {
-		int index = s.indexOf(subString, prefix.length());
-		while(index != -1) {
-			if(s.startsWith(prefix, index - prefix.length())) {
-				return true;
-			}
-			if(index == s.length()) {
-				return false;
+	//the characters following the occurrences of the substring, i.e., the characters c for which containsFollowedBy(s, subString, c) holds,
+	//found in one scan instead of one scan per special character
+	private static BitSet followingCharacters(String s, String subString) {
+		BitSet characters = new BitSet();
+		int index = s.indexOf(subString);
+		while(index != -1 && index != s.length()) {
+			int next = index + subString.length();
+			if(next < s.length()) {
+				characters.set(s.charAt(next));
 			}
 			index = s.indexOf(subString, index + 1);
 		}
-		return false;
+		return characters;
+	}
+
+	//the characters preceding the occurrences of the substring, i.e., the characters c for which s.contains(c + subString) holds
+	private static BitSet precedingCharacters(String s, String subString) {
+		BitSet characters = new BitSet();
+		int index = s.indexOf(subString, 1);
+		//indexOf clamps the start to the length, so the empty substring of an empty string is found at 0
+		while(index > 0) {
+			characters.set(s.charAt(index - 1));
+			if(index == s.length()) {
+				break;
+			}
+			index = s.indexOf(subString, index + 1);
+		}
+		return characters;
+	}
+
+	private static boolean followedBy(BitSet followingCharacters, String s, String subString, String suffix) {
+		return suffix.length() == 1 ? followingCharacters.get(suffix.charAt(0)) : containsFollowedBy(s, subString, suffix);
 	}
 
 	public static String performReplacement(String completeString1, String completeString2, String subString1, String subString2, Constants LANG1, Constants LANG2) {
@@ -278,6 +298,8 @@ public class ReplacementUtil {
 	private static String computeReplacement(String completeString1, String completeString2, String subString1, String subString2, Constants LANG1, Constants LANG2) {
 		String temp = new String(completeString1);
 		boolean replacementOccurred = false;
+		BitSet following1 = followingCharacters(temp, subString1);
+		BitSet following2 = followingCharacters(completeString2, subString2);
 		for(String character : SPECIAL_CHARACTERS) {
 			String character2 = character;
 			//cross-language assignment with different formatting, i.e., Java x=y; and Kotlin x = y
@@ -296,7 +318,7 @@ public class ReplacementUtil {
 					temp.endsWith(subString1 + LANG1.STATEMENT_TERMINATION) && completeString2.endsWith(subString2 + LANG2.STATEMENT_TERMINATION)) {
 				character2 = LANG2.STATEMENT_TERMINATION;
 			}
-			if(containsFollowedBy(temp, subString1, character) && containsFollowedBy(completeString2, subString2, character2)) {
+			if(followedBy(following1, temp, subString1, character) && followedBy(following2, completeString2, subString2, character2)) {
 				StringBuffer sb = new StringBuffer();
 				Pattern p1 = Pattern.compile(Pattern.quote(subString1 + character));
 				Matcher m1 = p1.matcher(temp);
@@ -333,12 +355,15 @@ public class ReplacementUtil {
 				}
 				m1.appendTail(sb);
 				temp = sb.toString();
+				following1 = followingCharacters(temp, subString1);
 			}
 		}
 		boolean resume = !replacementOccurred || (temp.contains(": " + subString1) && completeString2.contains(": " + subString2));
 		if(resume && !containsMethodSignatureOfAnonymousClass(completeString1, LANG1) && !containsMethodSignatureOfAnonymousClass(completeString2, LANG2)) {
+			BitSet preceding1 = precedingCharacters(temp, subString1);
+			BitSet preceding2 = precedingCharacters(completeString2, subString2);
 			for(String character : SPECIAL_CHARACTERS) {
-				if(containsPrecededBy(temp, character, subString1) && containsPrecededBy(completeString2, character, subString2)) {
+				if(preceding1.get(character.charAt(0)) && preceding2.get(character.charAt(0))) {
 					StringBuffer sb = new StringBuffer();
 					Pattern p1 = Pattern.compile(Pattern.quote(character + subString1));
 					Matcher m1 = p1.matcher(temp);
@@ -357,6 +382,7 @@ public class ReplacementUtil {
 					}
 					m1.appendTail(sb);
 					temp = sb.toString();
+					preceding1 = precedingCharacters(temp, subString1);
 				}
 			}
 		}

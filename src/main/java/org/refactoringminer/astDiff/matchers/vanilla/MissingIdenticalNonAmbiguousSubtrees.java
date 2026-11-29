@@ -92,13 +92,12 @@ public class MissingIdenticalNonAmbiguousSubtrees extends GreedySubtreeMatcher i
     //the subtrees whose only mapped nodes are comments mapped to the comments at the same place in the other subtree,
     //i.e., the comment of if (x) { /* gzip header */ ... } mapped by the comment pairing, while the rest of the statement is identical and unmapped
     private boolean onlyCommentsMappedWithin(Tree src, Tree dst) {
-        List<Tree> srcNodes = new ArrayList<>();
-        src.preOrder().forEach(srcNodes::add);
-        List<Tree> dstNodes = new ArrayList<>();
-        dst.preOrder().forEach(dstNodes::add);
+        //the subtrees are isomorphic, so their nodes are visited in pairs, and the walk stops at the first mapped node that is not a comment, usually the root
+        Iterator<Tree> srcNodes = src.preOrder().iterator();
+        Iterator<Tree> dstNodes = dst.preOrder().iterator();
         boolean comment = false;
-        for (int i = 0; i < srcNodes.size(); i++) {
-            Tree srcNode = srcNodes.get(i), dstNode = dstNodes.get(i);
+        while (srcNodes.hasNext() && dstNodes.hasNext()) {
+            Tree srcNode = srcNodes.next(), dstNode = dstNodes.next();
             boolean srcNodeMapped = mappings.isSrcMapped(srcNode), dstNodeMapped = mappings.isDstMapped(dstNode);
             if (!srcNodeMapped && !dstNodeMapped)
                 continue;

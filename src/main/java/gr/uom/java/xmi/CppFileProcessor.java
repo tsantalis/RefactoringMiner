@@ -1249,8 +1249,9 @@ public class CppFileProcessor {
 	private static final String LINUX_KERNEL_STUB = stub("/cpp-stubs/linux.h");
 	private static final String THREAD_SAFETY_STUB = stub("/cpp-stubs/threadsafety.h");
 	private static final String QT_STUB = stub("/cpp-stubs/qt.h");
-	//the files using Qt, i.e., the classes with Q_OBJECT or Q_GADGET and the files including the headers of Qt, such as <QObject> or <QtCore/QString>
-	private static final Pattern QT_USAGE = Pattern.compile("\\bQ_(?:OBJECT|GADGET|NAMESPACE)\\b|#include\\s*[<\"](?:Qt[A-Za-z]*/)?Q[A-Z][A-Za-z]*[>\"]");
+	//the Qt class macros and the includes of the headers of Qt
+	private static final Pattern QT_CLASS_MACRO = Pattern.compile("\\bQ_(?:OBJECT|GADGET|NAMESPACE)\\b");
+	private static final Pattern QT_INCLUDE = Pattern.compile("#include\\s*[<\"](?:Qt[A-Za-z]*/)?Q[A-Z][A-Za-z]*[>\"]");
 	//the thread safety annotations of Clang without a library prefix, i.e., EXCLUSIVE_LOCKS_REQUIRED(cs_main) but not ABSL_EXCLUSIVE_LOCKS_REQUIRED(mu)
 	private static final Pattern THREAD_SAFETY_ANNOTATION = Pattern.compile("\\b(EXCLUSIVE_LOCKS_REQUIRED|SHARED_LOCKS_REQUIRED|LOCKS_EXCLUDED|GUARDED_BY|PT_GUARDED_BY|LOCK_RETURNED"
 			+ "|ACQUIRED_AFTER|ACQUIRED_BEFORE|EXCLUSIVE_LOCK_FUNCTION|SHARED_LOCK_FUNCTION|EXCLUSIVE_TRYLOCK_FUNCTION|SHARED_TRYLOCK_FUNCTION|UNLOCK_FUNCTION|ASSERT_EXCLUSIVE_LOCK)\\s*\\(");
@@ -1284,14 +1285,30 @@ public class CppFileProcessor {
 		if(fileContent.contains("#include <linux/") || fileContent.contains("#include <asm/")) {
 			stubs.append("\n").append(LINUX_KERNEL_STUB);
 		}
-		if(THREAD_SAFETY_ANNOTATION.matcher(fileContent).find()) {
+		//the names of the annotations contain LOCK, GUARDED_BY or ACQUIRED_, which are found much faster than the pattern, run on every parse of the file
+		if((fileContent.contains("LOCK") || fileContent.contains("GUARDED_BY") || fileContent.contains("ACQUIRED_")) && THREAD_SAFETY_ANNOTATION.matcher(fileContent).find()) {
 			stubs.append("\n").append(THREAD_SAFETY_STUB);
 		}
 		//only for the files using Qt, since signals, slots and emit are ordinary names elsewhere
-		if(QT_USAGE.matcher(fileContent).find()) {
+		if(usesQt(fileContent)) {
 			stubs.append("\n").append(QT_STUB);
 		}
 		return stubs.toString();
+	}
+
+	//the files using Qt, i.e., the classes with Q_OBJECT or Q_GADGET and the files including the headers of Qt, such as <QObject> or <QtCore/QString>,
+	//where the includes are matched at their #include, which is much faster than finding the pattern in the whole file
+	private static boolean usesQt(String fileContent) {
+		if(fileContent.contains("Q_") && QT_CLASS_MACRO.matcher(fileContent).find()) {
+			return true;
+		}
+		Matcher include = QT_INCLUDE.matcher(fileContent);
+		for(int i = fileContent.indexOf("#include"); i >= 0; i = fileContent.indexOf("#include", i + 1)) {
+			if(include.region(i, fileContent.length()).lookingAt()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the declaration specifiers that cannot follow the type of a declaration, i.e., virtual in DUCKDB_API virtual void f();

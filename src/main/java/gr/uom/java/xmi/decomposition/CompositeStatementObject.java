@@ -139,6 +139,11 @@ public class CompositeStatementObject extends AbstractStatement {
 		//computeActualSignature(fileContent, this.locationInfo.getStartOffset(), this.locationInfo.getEndOffset());
 	}
 
+	//the statement ending at the semicolon after its last clause, which the C++ model takes as part of the macro call of the clause
+	void extendTo(int endOffset, String fileContent) {
+		this.locationInfo = locationInfo.withEndOffset(endOffset, fileContent);
+	}
+
 	public void setOwner(VariableDeclarationContainer container) {
 		this.owner = Optional.of(container);
 	}

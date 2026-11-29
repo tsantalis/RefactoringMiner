@@ -396,6 +396,23 @@ public class LocationInfo {
 		return start;
 	}
 
+	//the same location ending later in the file, i.e., at the semicolon after a C++ statement ending with a macro call expanded to a block
+	public LocationInfo withEndOffset(int endOffset, String fileContent) {
+		LocationInfo locationInfo = new LocationInfo();
+		locationInfo.sourceFolder = sourceFolder;
+		locationInfo.filePath = filePath;
+		locationInfo.codeElementType = codeElementType;
+		locationInfo.startOffset = startOffset;
+		locationInfo.endOffset = endOffset;
+		locationInfo.length = endOffset - startOffset;
+		locationInfo.startLine = startLine;
+		locationInfo.startColumn = startColumn;
+		locationInfo.endLine = computeLine(fileContent, Math.max(startOffset, endOffset - 1));
+		locationInfo.endColumn = computeColumn(fileContent, Math.max(startOffset, endOffset - 1));
+		locationInfo.compilationUnitLength = compilationUnitLength;
+		return locationInfo;
+	}
+
 	//the same location starting earlier in the file, i.e., at the macros expanded to nothing before a C++ declaration
 	public LocationInfo withStartOffset(int startOffset, String fileContent) {
 		LocationInfo locationInfo = new LocationInfo();

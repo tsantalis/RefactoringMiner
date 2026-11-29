@@ -142,6 +142,16 @@ public class CppOperationBody extends OperationBody {
 	}
 
 	private void processStatement(String sourceFolder, String filePath, CompositeStatementObject parent, IASTStatement statement, String fileContent) {
+		//the clause of a statement that is the expansion of a function-like macro defined in the file, followed by a semicolon, is the call,
+		//i.e., FLUSH_BLOCK(s, 0); in if (bflush) FLUSH_BLOCK(s, 0); expanded to a block, whose semicolon CDT parses as an empty statement after the if statement
+		int semicolonEnd = clauseSemicolonEnd(statement, statement, fileContent);
+		if(semicolonEnd >= 0) {
+			IASTFileLocation expansion = fileMacroExpansion(statement);
+			IASTStatement call = macroCall(fileContent, expansion.getNodeOffset(), semicolonEnd, null);
+			if(call != null) {
+				statement = call;
+			}
+		}
 		//https://help.eclipse.org/latest/index.jsp?topic=%2Forg.eclipse.cdt.doc.isv%2Freference%2Fapi%2Forg%2Feclipse%2Fcdt%2Fcore%2Fdom%2Fast%2FIASTStatement.html
 		if(statement instanceof IASTCompoundStatement compoundStatement) {
 			CompositeStatementObject child = new CompositeStatementObject(sourceFolder, filePath, compoundStatement, parent.getDepth()+1, CodeElementType.BLOCK, fileContent);
@@ -214,6 +224,7 @@ public class CppOperationBody extends OperationBody {
 		else if(statement instanceof IASTForStatement forStatement) {
 			// IASTForStatement models a generic for loop; ICPPASTForStatement adds C++ condition declarations.
 			CompositeStatementObject child = new CompositeStatementObject(sourceFolder, filePath, forStatement, parent.getDepth()+1, CodeElementType.FOR_STATEMENT, fileContent);
+			extendToClauseSemicolon(child, forStatement, fileContent);
 			parent.addStatement(child);
 			if(forStatement.getInitializerStatement() != null) {
 				processStatement(sourceFolder, filePath, child, forStatement.getInitializerStatement(), fileContent);
@@ -247,6 +258,7 @@ public class CppOperationBody extends OperationBody {
 		else if(statement instanceof IASTIfStatement ifStatement) {
 			// IASTIfStatement has a condition expression; ICPPASTIfStatement also supports C++ init-statements, condition declarations, constexpr, and scope.
 			CompositeStatementObject child = new CompositeStatementObject(sourceFolder, filePath, ifStatement, parent.getDepth()+1, CodeElementType.IF_STATEMENT, fileContent);
+			extendToClauseSemicolon(child, ifStatement, fileContent);
 			parent.addStatement(child);
 			if(ifStatement instanceof ICPPASTIfStatement cppIfStatement) {
 				if(cppIfStatement.getInitializerStatement() != null) {
@@ -273,6 +285,7 @@ public class CppOperationBody extends OperationBody {
 		}
 		else if(statement instanceof IASTLabelStatement labelStatement) {
 			CompositeStatementObject child = new CompositeStatementObject(sourceFolder, filePath, labelStatement, parent.getDepth()+1, CodeElementType.LABELED_STATEMENT, fileContent);
+			extendToClauseSemicolon(child, labelStatement, fileContent);
 			child.setLabel(labelStatement.getName().toString());
 			parent.addStatement(child);
 			addStatementInVariableScopes(child);
@@ -356,6 +369,7 @@ public class CppOperationBody extends OperationBody {
 		else if(statement instanceof IASTWhileStatement whileStatement) {
 			// IASTWhileStatement uses a condition expression; ICPPASTWhileStatement also supports C++ condition declarations and scope.
 			CompositeStatementObject child = new CompositeStatementObject(sourceFolder, filePath, whileStatement, parent.getDepth()+1, CodeElementType.WHILE_STATEMENT, fileContent);
+			extendToClauseSemicolon(child, whileStatement, fileContent);
 			parent.addStatement(child);
 			if(whileStatement instanceof ICPPASTWhileStatement cppWhileStatement) {
 				if(cppWhileStatement.getConditionDeclaration() != null) {
@@ -376,6 +390,7 @@ public class CppOperationBody extends OperationBody {
 		}
 		else if(statement instanceof ICPPASTRangeBasedForStatement rangeBasedForStatement) {
 			CompositeStatementObject child = new CompositeStatementObject(sourceFolder, filePath, rangeBasedForStatement, parent.getDepth()+1, CodeElementType.ENHANCED_FOR_STATEMENT, fileContent);
+			extendToClauseSemicolon(child, rangeBasedForStatement, fileContent);
 			parent.addStatement(child);
 			addRangeBasedForDeclaration(sourceFolder, filePath, child, rangeBasedForStatement.getDeclaration(), fileContent);
 			if(rangeBasedForStatement.getInitializerClause() != null) {
@@ -522,6 +537,12 @@ public class CppOperationBody extends OperationBody {
 			IASTFileLocation expansion = fileMacroExpansion(statements[i]);
 			if(expansion == null) {
 				result.add(statements[i]);
+				//the semicolon after the call that ends the statement, which is part of the call, i.e., the ; of if (bflush) FLUSH_BLOCK(s, 0);
+				int semicolonEnd = clauseSemicolonEnd(statements[i], lastClause(statements[i]), fileContent);
+				if(semicolonEnd >= 0 && i + 1 < statements.length && statements[i + 1] instanceof IASTNullStatement && statements[i + 1].getFileLocation() != null &&
+						statements[i + 1].getFileLocation().getNodeOffset() + statements[i + 1].getFileLocation().getNodeLength() == semicolonEnd) {
+					i++;
+				}
 				continue;
 			}
 			int j = i + 1;
@@ -553,6 +574,61 @@ public class CppOperationBody extends OperationBody {
 			}
 		}
 		return result;
+	}
+
+	//the statement a statement ends with, i.e., the then clause of an if statement without else clause, or the body of a loop
+	private static IASTStatement lastClause(IASTStatement statement) {
+		IASTStatement last = statement;
+		while(true) {
+			IASTStatement next = null;
+			if(last instanceof IASTIfStatement ifStatement) {
+				next = ifStatement.getElseClause() != null ? ifStatement.getElseClause() : ifStatement.getThenClause();
+			}
+			else if(last instanceof IASTWhileStatement whileStatement) {
+				next = whileStatement.getBody();
+			}
+			else if(last instanceof IASTForStatement forStatement) {
+				next = forStatement.getBody();
+			}
+			else if(last instanceof ICPPASTRangeBasedForStatement rangeBasedForStatement) {
+				next = rangeBasedForStatement.getBody();
+			}
+			else if(last instanceof IASTLabelStatement labelStatement) {
+				next = labelStatement.getNestedStatement();
+			}
+			if(next == null) {
+				return last;
+			}
+			last = next;
+		}
+	}
+
+	//the end of the semicolon after the statement, when the clause it ends with is the expansion of a function-like macro defined in the file other than an expression statement,
+	//whose semicolon CDT parses as an empty statement after the statement, i.e., FLUSH_BLOCK(s, 0); expanded to a block in if (bflush) FLUSH_BLOCK(s, 0);
+	private static int clauseSemicolonEnd(IASTStatement statement, IASTStatement clause, String fileContent) {
+		if(clause == null || clause instanceof IASTExpressionStatement || statement.getFileLocation() == null) {
+			return -1;
+		}
+		IASTFileLocation expansion = fileMacroExpansion(clause);
+		if(expansion == null) {
+			return -1;
+		}
+		int end = expansion.getNodeOffset() + expansion.getNodeLength();
+		if(statement.getFileLocation().getNodeOffset() + statement.getFileLocation().getNodeLength() != end) {
+			return -1;
+		}
+		int k = end;
+		while(k < fileContent.length() && Character.isWhitespace(fileContent.charAt(k))) {
+			k++;
+		}
+		return k < fileContent.length() && fileContent.charAt(k) == ';' ? k + 1 : -1;
+	}
+
+	private static void extendToClauseSemicolon(CompositeStatementObject composite, IASTStatement statement, String fileContent) {
+		int semicolonEnd = clauseSemicolonEnd(statement, lastClause(statement), fileContent);
+		if(semicolonEnd >= 0) {
+			composite.extendTo(semicolonEnd, fileContent);
+		}
 	}
 
 	//the range of the expansion of a function-like macro defined in the file that the statement comes from

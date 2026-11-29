@@ -9125,7 +9125,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return matchCount;
 	}
 
-	//the string without its spaces and line feeds, like replaceAll("\s", "").replaceAll("\n", ""), where \s is the space escape of Java, without the patterns
+	//the string without its spaces and line feeds, like replaceAll("\s", "").replace("\n", ""), where \s is the space escape of Java, without the patterns
 	private static String withoutSpacesAndNewlines(String s) {
 		if(s.indexOf(' ') < 0 && s.indexOf('\n') < 0) {
 			return s;

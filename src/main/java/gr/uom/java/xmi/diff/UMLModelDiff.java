@@ -76,6 +76,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -159,6 +160,8 @@ public class UMLModelDiff {
 	}
 
 	public void addUnchangedFiles(Map<String, String> fileContents, boolean astDiff) {
+		parentClassByName.clear();
+		childClassByName.clear();
 		Set<String> repositoryDirectories = GitHistoryRefactoringMinerImpl.populateDirectories(fileContents);
 		UMLModel newModel = new UMLModelASTReader(fileContents, repositoryDirectories, astDiff).getUmlModel();
 		for(UMLClass umlClass : newModel.getClassList()) {
@@ -214,6 +217,10 @@ public class UMLModelDiff {
 		return refactorings;
 	}
 
+	//the classes found by name, computed once per name since the class lists change only in addUnchangedFiles (read by the parallel candidate mappers)
+	private final Map<String, Optional<UMLAbstractClass>> parentClassByName = new ConcurrentHashMap<>();
+	private final Map<String, Optional<UMLAbstractClass>> childClassByName = new ConcurrentHashMap<>();
+
 	public UMLAbstractClass findClassInParentModel(String sourceFolder, String className) {
 		for(UMLClass umlClass : parentModel.getClassList()) {
 			if(umlClass.getName().equals(className) && umlClass.getSourceFolder().equals(sourceFolder)) {
@@ -229,7 +236,7 @@ public class UMLModelDiff {
 	}
 
 	public UMLAbstractClass findClassInParentModel(String className) {
-		return findClassInModel(parentModel, className);
+		return parentClassByName.computeIfAbsent(className, name -> Optional.ofNullable(findClassInModel(parentModel, name))).orElse(null);
 	}
 
 	public UMLAbstractClass findClassInChildModel(String sourceFolder, String className) {
@@ -247,7 +254,7 @@ public class UMLModelDiff {
 	}
 
 	public UMLAbstractClass findClassInChildModel(String className) {
-		return findClassInModel(childModel, className);
+		return childClassByName.computeIfAbsent(className, name -> Optional.ofNullable(findClassInModel(childModel, name))).orElse(null);
 	}
 
 	private static UMLAbstractClass findClassInModel(UMLModel model, String className) {
@@ -6815,7 +6822,10 @@ public class UMLModelDiff {
 	}
 
 	private boolean includesReplacementInvolvingAddedMethod(UMLOperationBodyMapper mapper, UMLOperation addedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
-		Set<Replacement> replacements = mapper.getReplacementsInvolvingMethodInvocation();
+		return includesReplacementInvolvingAddedMethod(mapper, mapper.getReplacementsInvolvingMethodInvocation(), addedOperation, caller, classDiff);
+	}
+
+	private boolean includesReplacementInvolvingAddedMethod(UMLOperationBodyMapper mapper, Set<Replacement> replacements, UMLOperation addedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
 		for(Replacement replacement : replacements) {
 			if(replacement instanceof ClassInstanceCreationWithMethodInvocationReplacement) {
 				ClassInstanceCreationWithMethodInvocationReplacement r = (ClassInstanceCreationWithMethodInvocationReplacement)replacement;
@@ -7102,6 +7112,8 @@ public class UMLModelDiff {
 	}
 
 	private void checkForExtractedAndMovedOperations(List<UMLOperationBodyMapper> mappers, List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
+		//the replacements involving method invocations of each mapper, computed once per mapper until a candidate mapper is built (it may change the mappers)
+		Map<UMLOperationBodyMapper, Set<Replacement>> replacementsInvolvingMethodInvocation = new IdentityHashMap<>();
 		for(Iterator<UMLOperation> addedOperationIterator = addedOperations.iterator(); addedOperationIterator.hasNext();) {
 			UMLOperation addedOperation = addedOperationIterator.next();
 			AbstractCall delegateCall = addedOperation.isDelegate();
@@ -7129,7 +7141,7 @@ public class UMLModelDiff {
 							continue;
 						}
 					}
-					if(!className.equals(addedOperation.getClassName()) && (mapper.nonMappedElementsT1() > 0 || includesReplacementInvolvingAddedMethod(mapper, addedOperation, mapper.getContainer2(), mapper.getClassDiff())) && !mapper.containsExtractOperationRefactoring(addedOperation) && !processedOperationPairs.contains(pair)) {
+					if(!className.equals(addedOperation.getClassName()) && (mapper.nonMappedElementsT1() > 0 || includesReplacementInvolvingAddedMethod(mapper, replacementsInvolvingMethodInvocation.computeIfAbsent(mapper, UMLOperationBodyMapper::getReplacementsInvolvingMethodInvocation), addedOperation, mapper.getContainer2(), mapper.getClassDiff())) && !mapper.containsExtractOperationRefactoring(addedOperation) && !processedOperationPairs.contains(pair)) {
 						processedOperationPairs.add(pair);
 						List<AbstractCall> operationInvocations = mapper.getInvocationsInSourceOperationAfterExtraction();
 						List<AbstractCall> addedOperationInvocations = new ArrayList<AbstractCall>();
@@ -7180,6 +7192,9 @@ public class UMLModelDiff {
 									addedOperationInvocations.add(invocation);
 								}
 							}
+						}
+						if(!addedOperationInvocations.isEmpty()) {
+							replacementsInvolvingMethodInvocation.clear();
 						}
 						for(AbstractCall addedOperationInvocation : addedOperationInvocations) {
 							if(!anotherAddedMethodExistsWithBetterMatchingInvocationExpression(addedOperationInvocation, addedOperation, addedOperations) &&

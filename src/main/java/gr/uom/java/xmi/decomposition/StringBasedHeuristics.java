@@ -413,10 +413,10 @@ public class StringBasedHeuristics {
 					ss2 = ss2.replaceAll(",\\s*", ",");
 				}
 				if(!ss1.contains("!!") && ss2.contains("!!")) {
-					ss2 = ss2.replaceAll("!!", "");
+					ss2 = ss2.replace("!!", "");
 				}
 				if(!ss1.contains(" -= ") && ss2.contains(" -= ")) {
-					ss2 = ss2.replaceAll(" -= ", "-=");
+					ss2 = ss2.replace(" -= ", "-=");
 				}
 				if(!ss1.contains(" += ") && ss2.contains(" += ")) {
 					ss2 = ss2.replaceAll(" += ", "+=");
@@ -433,7 +433,7 @@ public class StringBasedHeuristics {
 					ss1 = ss1.replaceAll("\\(int\\)", "");
 				}
 				if(ss1.contains("new ") && !ss2.contains("new ")) {
-					ss1 = ss1.replaceAll("new ", "");
+					ss1 = ss1.replace("new ", "");
 				}
 				if(ss2.endsWith(".toInt()") && !ss1.endsWith(".toInt()")) {
 					ss2 = ss2.substring(0, ss2.length() - ".toInt()".length());
@@ -1497,8 +1497,8 @@ public class StringBasedHeuristics {
 				return true;
 			}
 			else {
-				String replaceWhitespace1 = s1.replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
-				String replaceWhitespace2 = s2.replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
+				String replaceWhitespace1 = s1.replace("\s", "").replace("\n", "").replace(",", "");
+				String replaceWhitespace2 = s2.replace("\s", "").replace("\n", "").replace(",", "");
 				if(replaceWhitespace1.equals(replaceWhitespace2)) {
 					return true;
 				}
@@ -1831,15 +1831,15 @@ public class StringBasedHeuristics {
 		String trimmedS2 = s2;
 		boolean noPrettyPrint = (LANG1.equals(Constants.TYPESCRIPT) && LANG2.equals(Constants.TYPESCRIPT)) || (LANG1.equals(Constants.KOTLIN) && LANG2.equals(Constants.KOTLIN)) || (LANG1.equals(Constants.CPP) && LANG2.equals(Constants.CPP));
 		if(noPrettyPrint) {
-			trimmedS1 = trimmedS1.replaceAll("\s", "");
-			trimmedS2 = trimmedS2.replaceAll("\s", "");
+			trimmedS1 = trimmedS1.replace("\s", "");
+			trimmedS2 = trimmedS2.replace("\s", "");
 		}
 		String commonSuffix = PrefixSuffixUtils.longestCommonSuffix(trimmedS1, trimmedS2);
 		for(Replacement replacement : replacementInfo.getReplacements()) {
 			if(commonSuffix.equals(replacement.getAfter() + LANG2.STATEMENT_TERMINATION)) {
 				return false;
 			}
-			if(commonSuffix.equals(replacement.getAfter().replaceAll("\s", "") + LANG2.STATEMENT_TERMINATION)) {
+			if(commonSuffix.equals(replacement.getAfter().replace("\s", "") + LANG2.STATEMENT_TERMINATION)) {
 				return false;
 			}
 		}
@@ -1849,8 +1849,8 @@ public class StringBasedHeuristics {
 				return true;
 			}
 			if(noPrettyPrint &&
-					s1.startsWith(LANG1.RETURN_SPACE) && s1.substring(LANG1.RETURN_SPACE.length(), s1.length()).replaceAll("\s", "").equals(commonSuffix) &&
-					s2.contains(LANG2.ASSIGNMENT) && s2.substring(s2.indexOf(LANG2.ASSIGNMENT)+LANG2.ASSIGNMENT.length(), s2.length()).replaceAll("\s", "").equals(commonSuffix)) {
+					s1.startsWith(LANG1.RETURN_SPACE) && s1.substring(LANG1.RETURN_SPACE.length(), s1.length()).replace("\s", "").equals(commonSuffix) &&
+					s2.contains(LANG2.ASSIGNMENT) && s2.substring(s2.indexOf(LANG2.ASSIGNMENT)+LANG2.ASSIGNMENT.length(), s2.length()).replace("\s", "").equals(commonSuffix)) {
 				return true;
 			}
 			if(s2.startsWith(LANG2.RETURN_SPACE) && s2.substring(LANG2.RETURN_SPACE.length(), s2.length()).equals(commonSuffix) &&
@@ -1858,8 +1858,8 @@ public class StringBasedHeuristics {
 				return true;
 			}
 			if(noPrettyPrint &&
-					s2.startsWith(LANG2.RETURN_SPACE) && s2.substring(LANG2.RETURN_SPACE.length(), s2.length()).replaceAll("\s", "").equals(commonSuffix) &&
-					s1.contains(LANG1.ASSIGNMENT) && s1.substring(s1.indexOf(LANG1.ASSIGNMENT)+LANG1.ASSIGNMENT.length(), s1.length()).replaceAll("\s", "").equals(commonSuffix)) {
+					s2.startsWith(LANG2.RETURN_SPACE) && s2.substring(LANG2.RETURN_SPACE.length(), s2.length()).replace("\s", "").equals(commonSuffix) &&
+					s1.contains(LANG1.ASSIGNMENT) && s1.substring(s1.indexOf(LANG1.ASSIGNMENT)+LANG1.ASSIGNMENT.length(), s1.length()).replace("\s", "").equals(commonSuffix)) {
 				return true;
 			}
 		}
@@ -2632,13 +2632,13 @@ public class StringBasedHeuristics {
 				List<String> tokens2 = Arrays.asList(SPLIT_COMMA_PATTERN.split(s2));
 				List<String> commonTokens = new ArrayList<>();
 				for(String token1 : tokens1) {
-					String token1WithoutDoubleQuotes = token1.replaceAll("\"", "");
+					String token1WithoutDoubleQuotes = token1.replace("\"", "");
 					if(tokens2.contains(token1)) {
 						commonTokens.add(token1);
 					}
 					else {
 						for(String token2 : tokens2) {
-							String token2WithoutDoubleQuotes = token2.replaceAll("\"", "");
+							String token2WithoutDoubleQuotes = token2.replace("\"", "");
 							if(token2WithoutDoubleQuotes.contains(token1WithoutDoubleQuotes)) {
 								commonTokens.add(token1);
 								break;
@@ -2687,13 +2687,13 @@ public class StringBasedHeuristics {
 				List<String> commonTokens = new ArrayList<>();
 				for(String token1 : tokens1) {
 					if(!token1.isEmpty()) {
-						String token1WithoutDoubleQuotes = token1.replaceAll("\"", "");
+						String token1WithoutDoubleQuotes = token1.replace("\"", "");
 						if(tokens2.contains(token1)) {
 							commonTokens.add(token1);
 						}
 						else {
 							for(String token2 : tokens2) {
-								String token2WithoutDoubleQuotes = token2.replaceAll("\"", "");
+								String token2WithoutDoubleQuotes = token2.replace("\"", "");
 								if(token2WithoutDoubleQuotes.contains(token1WithoutDoubleQuotes)) {
 									commonTokens.add(token1);
 									break;
@@ -3032,11 +3032,11 @@ public class StringBasedHeuristics {
 			if(statement1.getStringLiterals().size() <= statement2.getStringLiterals().size()) {
 				for(LeafExpression expr1 : statement1.getStringLiterals()) {
 					String token1 = expr1.getString();
-					String token1WithoutDoubleQuotes = token1.replaceAll("\"", "").trim();
+					String token1WithoutDoubleQuotes = token1.replace("\"", "").trim();
 					for(LeafExpression expr2 : statement2.getStringLiterals()) {
 						String token2 = expr2.getString();
 						if(!token1.equals(token2)) {
-							String token2WithoutDoubleQuotes = token2.replaceAll("\"", "").trim();
+							String token2WithoutDoubleQuotes = token2.replace("\"", "").trim();
 							if(token1WithoutDoubleQuotes.contains(token2WithoutDoubleQuotes) || token2WithoutDoubleQuotes.contains(token1WithoutDoubleQuotes)) {
 								LeafMapping leafMapping = new LeafMapping(expr1, expr2, container1, container2);
 								r.addSubExpressionMapping(leafMapping);
@@ -3048,11 +3048,11 @@ public class StringBasedHeuristics {
 			else {
 				for(LeafExpression expr2 : statement2.getStringLiterals()) {
 					String token2 = expr2.getString();
-					String token2WithoutDoubleQuotes = token2.replaceAll("\"", "").trim();
+					String token2WithoutDoubleQuotes = token2.replace("\"", "").trim();
 					for(LeafExpression expr1 : statement1.getStringLiterals()) {
 						String token1 = expr1.getString();
 						if(!token1.equals(token2)) {
-							String token1WithoutDoubleQuotes = token1.replaceAll("\"", "").trim();
+							String token1WithoutDoubleQuotes = token1.replace("\"", "").trim();
 							if(token1WithoutDoubleQuotes.contains(token2WithoutDoubleQuotes) || token2WithoutDoubleQuotes.contains(token1WithoutDoubleQuotes)) {
 								LeafMapping leafMapping = new LeafMapping(expr1, expr2, container1, container2);
 								r.addSubExpressionMapping(leafMapping);

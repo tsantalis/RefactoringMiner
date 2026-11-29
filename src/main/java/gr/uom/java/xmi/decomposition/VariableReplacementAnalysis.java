@@ -286,9 +286,13 @@ public class VariableReplacementAnalysis {
 	}
 
 	private void findAttributeRenamesWithIdenticalPreviousAndNextFieldDeclarations(UMLAbstractClassDiff classDiff) throws RefactoringMinerTimedOutException {
+		//a class without both removed and added attributes has no candidates, checked before the conditions computed from the mappings
+		if(classDiff == null || classDiff.getRemovedAttributes().isEmpty() || classDiff.getAddedAttributes().isEmpty()) {
+			return;
+		}
 		boolean hasNonMappedElements = mapper.nonMappedElementsT1() > 0 && mapper.nonMappedElementsT2() > 0;
 		boolean isGetter = mapper.getContainer1().isGetter() && mapper.getContainer2().isGetter();
-		if(classDiff != null && ((hasNonMappedElements || mapper.getReplacementsInvolvingMethodInvocation().size() > 0 || mapper.mappingsWithoutBlocks() != mapper.exactMatches()) || isGetter)) {
+		if((hasNonMappedElements || mapper.getReplacementsInvolvingMethodInvocation().size() > 0 || mapper.mappingsWithoutBlocks() != mapper.exactMatches()) || isGetter) {
 			List<UMLAttribute> addedAttributes = new ArrayList<>();
 			addedAttributes.addAll(classDiff.getAddedAttributes());
 			List<UMLAttribute> removedAttributes = new ArrayList<>();

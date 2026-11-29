@@ -594,8 +594,8 @@ public abstract class AbstractCall extends LeafExpression {
 			for(int i=0; i<arguments().size(); i++) {
 				String arg1 = arguments().get(i);
 				String arg2 = call.arguments().get(i);
-				String removeWhitespace1 = arg1.replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
-				String removeWhitespace2 = arg2.replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
+				String removeWhitespace1 = arg1.replace("\s", "").replace("\n", "").replace(",", "");
+				String removeWhitespace2 = arg2.replace("\s", "").replace("\n", "").replace(",", "");
 				if(removeWhitespace1.equals(removeWhitespace2)) {
 					count++;
 				}
@@ -1926,8 +1926,8 @@ public abstract class AbstractCall extends LeafExpression {
 			}
 		}
 		if(LANG.equals(Constants.TYPESCRIPT)) {
-			String removeWhitespace1 = s1.replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
-			String removeWhitespace2 = s2.replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
+			String removeWhitespace1 = s1.replace("\s", "").replace("\n", "").replace(",", "");
+			String removeWhitespace2 = s2.replace("\s", "").replace("\n", "").replace(",", "");
 			if(removeWhitespace1.equals(removeWhitespace2)) {
 				return true;
 			}

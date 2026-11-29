@@ -137,8 +137,8 @@ public class UMLAttributeDiff implements UMLDocumentationDiffProvider {
 		if(initializer1 != null && initializer2 != null) {
 			boolean equalTypeScript = false;
 			if(initializer1.getLANG().equals(Constants.TYPESCRIPT) && initializer2.getLANG().equals(Constants.TYPESCRIPT)) {
-				String s1 = initializer1.getExpression().replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
-				String s2 = initializer2.getExpression().replaceAll("\s", "").replaceAll("\n", "").replaceAll(",", "");
+				String s1 = initializer1.getExpression().replace("\s", "").replace("\n", "").replace(",", "");
+				String s2 = initializer2.getExpression().replace("\s", "").replace("\n", "").replace(",", "");
 				equalTypeScript = s1.equals(s2);
 			}
 			if(!initializer1.getExpression().equals(initializer2.getExpression()) && !equalTypeScript) {

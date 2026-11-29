@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.tuple.Pair;
 import org.jsoup.Jsoup;
@@ -15,6 +16,7 @@ import gr.uom.java.xmi.UMLJavadoc;
 import gr.uom.java.xmi.UMLTagElement;
 
 public class UMLJavadocDiff {
+	private static final Pattern WHITESPACE = Pattern.compile("\\s");
 	private UMLJavadoc javadocBefore;
 	private UMLJavadoc javadocAfter;
 	private List<Pair<UMLTagElement, UMLTagElement>> commonTags;
@@ -1005,9 +1007,10 @@ public class UMLJavadocDiff {
 
 	private List<UMLDocElement> findConcatenatedMatch(List<UMLDocElement> docElements, String text, int startIndex) {
 		StringBuilder concatText = new StringBuilder();
+		String textWithoutWhitespace = WHITESPACE.matcher(text).replaceAll("");
 		for(int i=startIndex; i<docElements.size(); i++) {
 			concatText.append(docElements.get(i).getText());
-			if(concatText.toString().replaceAll("\\s", "").equals(text.replaceAll("\\s", ""))) {
+			if(WHITESPACE.matcher(concatText).replaceAll("").equals(textWithoutWhitespace)) {
 				return new ArrayList<>(docElements.subList(startIndex, i+1));
 			}
 		}

@@ -5766,7 +5766,7 @@ public abstract class UMLAbstractClassDiff {
 		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
 			if((mapping.getFragment1().getLocationInfo().getCodeElementType().equals(CodeElementType.WHEN_ENTRY) ||
 					mapping.getFragment1().getLocationInfo().getCodeElementType().equals(CodeElementType.WHEN_STATEMENT)) &&
-					!mapping.getFragment1().getString().replaceAll("\s", "").equals(mapping.getFragment2().getString().replaceAll("\s", ""))) {
+					!mapping.getFragment1().getString().replace("\s", "").equals(mapping.getFragment2().getString().replace("\s", ""))) {
 				inExactWhenEntries++;
 			}
 			if(mapping.isIdenticalWithInlinedVariable() || mapping.isIdenticalWithExtractedVariable()) {

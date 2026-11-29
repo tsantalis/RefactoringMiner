@@ -852,7 +852,8 @@ public class CompositeStatementObject extends AbstractStatement {
 	@Override
 	public int statementCount() {
 		int count = 0;
-		if(!this.getString().equals(LANG.OPEN_BLOCK))
+		//the string of a composite is its code element name, followed by its expressions in parentheses when it has any
+		if(!(expressionList.isEmpty() && getCodeElementName().equals(LANG.OPEN_BLOCK)))
 			count++;
 		for(AbstractStatement statement : statementList) {
 			count += statement.statementCount();

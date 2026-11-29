@@ -2996,7 +2996,7 @@ Mapping state for Move Method refactoring purity:
         Set<Replacement> replacementsToRemove = new HashSet<>();
 
         for (Replacement replacement : replacementsToCheck) {
-            if (replacement.getBefore().replaceAll("\"", "").replaceAll("'", "").equals(replacement.getAfter().replaceAll("\"", "").replaceAll("'", ""))) {
+            if (replacement.getBefore().replace("\"", "").replace("'", "").equals(replacement.getAfter().replace("\"", "").replace("'", ""))) {
                 replacementsToRemove.add(replacement);
             }
         }
@@ -4846,7 +4846,7 @@ Mapping state for Move Method refactoring purity:
     private static void omitEqualStringLiteralsReplacement(HashSet<Replacement> replacementsToCheck) {
         Set<Replacement> replacementsToRemove = new HashSet<>();
         for (Replacement replacement : replacementsToCheck) {
-            if (replacement.getBefore().replaceAll("\"", "").trim().toLowerCase().equals(replacement.getAfter().replaceAll("\"", "").trim().toLowerCase())) {
+            if (replacement.getBefore().replace("\"", "").trim().toLowerCase().equals(replacement.getAfter().replace("\"", "").trim().toLowerCase())) {
                 replacementsToRemove.add(replacement);
             }
         }

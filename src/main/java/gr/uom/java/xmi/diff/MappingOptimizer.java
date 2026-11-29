@@ -427,6 +427,9 @@ public class MappingOptimizer {
 			if(splitTryStatement(mappings, mappers)) {
 				continue;
 			}
+			if(splitDeclaration(mappings, mappers)) {
+				continue;
+			}
 			Iterator<AbstractCodeMapping> mappingIterator = mappings.iterator();
 			Iterator<UMLOperationBodyMapper> mapperIterator = mappers.iterator();
 			List<Boolean> callsExtractedInlinedMethod = new ArrayList<>();
@@ -924,6 +927,25 @@ public class MappingOptimizer {
 			sublist.add(list.get(index));
 		}
 		return sublist;
+	}
+
+	//a declaration split into a declaration of the same variable without initializer and a later assignment of the variable, which are both mapped to it,
+	//i.e., struct vm_struct *vm = task_stack_vm_area(tsk); mapped to struct vm_struct *vm; and vm = task_stack_vm_area(tsk); in the same block
+	private static boolean splitDeclaration(List<AbstractCodeMapping> mappings, List<UMLOperationBodyMapper> mappers) {
+		if(mappings.size() != 2 || mappers.get(0) != mappers.get(1) || mappings.get(0).getFragment1() != mappings.get(1).getFragment1() || mappings.get(0).getFragment1().getVariableDeclarations().size() != 1) {
+			return false;
+		}
+		VariableDeclaration declaration1 = mappings.get(0).getFragment1().getVariableDeclarations().get(0);
+		for(int i=0; i<2; i++) {
+			AbstractCodeMapping declarationMapping = mappings.get(i);
+			AbstractCodeMapping assignmentMapping = mappings.get(1 - i);
+			List<VariableDeclaration> declarations2 = declarationMapping.getFragment2().getVariableDeclarations();
+			if(assignmentMapping.isSplitVariableDeclaration() && declarations2.size() == 1 && declarations2.get(0).getInitializer() == null &&
+					declarations2.get(0).getVariableName().equals(declaration1.getVariableName()) && assignmentMapping.getFragment2().getVariableDeclarations().isEmpty()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private void determineIndicesToBeRemoved(List<Boolean> nestedMapper, List<Boolean> identical,

@@ -863,7 +863,7 @@ public class ExtractOperationDetection {
 			int beforeAfterContains = 0;
 			AbstractCodeMapping mapping = operationBodyMapper.getMappings().iterator().next();
 			for(Replacement r : mapping.getReplacements()) {
-				if(r.getAfter().contains(r.getBefore()) || r.getBefore().contains(r.getAfter())) {
+				if(containsAsName(r.getAfter(), r.getBefore()) || containsAsName(r.getBefore(), r.getAfter())) {
 					beforeAfterContains++;
 				}
 			}
@@ -888,6 +888,19 @@ public class ExtractOperationDetection {
 				(mappings == 1 && mappings > operationBodyMapper.nonMappedLeafElementsT2()) ||
 				(mappings >= 1 && mappingOwnedByLambda && mappings >= operationBodyMapper.nonMappedLeafElementsT2())) ||
 				argumentExtractedWithDefaultReturnAdded(operationBodyMapper);
+	}
+
+	//the text contains the part at the start of a name, i.e., x in this.x, w in word, or channel in channels[channelIndex], but not vm in stack_vm_area
+	private static boolean containsAsName(String text, String part) {
+		if(part.isEmpty() || !Character.isJavaIdentifierPart(part.charAt(0))) {
+			return text.contains(part);
+		}
+		for(int index = text.indexOf(part); index != -1; index = text.indexOf(part, index + 1)) {
+			if(index == 0 || !Character.isJavaIdentifierPart(text.charAt(index - 1))) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the added method only delegates to an overload, and its only mapped statement is a system call replaced with the delegation, i.e., System.arraycopy(args, 0, newArgs, 0, n) ->

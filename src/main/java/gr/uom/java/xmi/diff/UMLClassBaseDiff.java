@@ -929,6 +929,34 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				}
 			}
 		}
+		//the statements moved from a C/C++ function to an added function called by the added variant of the function in a sibling preprocessor branch,
+		//with the moved expressions replaced by the parameters of the added function, i.e., __free_pages(virt_to_page(tsk->stack), THREAD_SIZE_ORDER); moved from
+		//free_thread_stack() of #ifdef CONFIG_VMAP_STACK to thread_stack_free_rcu(struct rcu_head *rh) passed to call_rcu() by thread_stack_delayed_free(), which
+		//the free_thread_stack() of #else /* !CONFIG_VMAP_STACK */ calls
+		for(UMLOperation addedOperation : addedOperations) {
+			if(addedOperation.getBody() == null || extractedOperation(addedOperation)) {
+				continue;
+			}
+			for(UMLOperationBodyMapper source : mappers) {
+				if(source.nonMappedElementsT1() == 0 || source.getOperation1() == null || source.getOperation2() == null || containCallToOperation(addedOperation, source.getContainer2()) ||
+						!calledByAddedVariant(addedOperation, source.getOperation2())) {
+					continue;
+				}
+				UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(source, addedOperation, this);
+				int movedStatements = 0;
+				for(AbstractCodeMapping mapping : moveCodeMapper.getMappings()) {
+					if(movedStatementToAddedOperation(mapping, source, addedOperation)) {
+						movedStatements++;
+					}
+				}
+				if(movedStatements > 0) {
+					MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_TO_ADDED);
+					if(!moveCodeMappers.contains(moveCodeMapper))
+						moveCodeMappers.add(moveCodeMapper);
+					refactorings.add(ref);
+				}
+			}
+		}
 		if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN)) {
 			for(UMLOperation removedOperation : removedOperations) {
 				if(removedOperation.isConstructor()) {
@@ -2605,6 +2633,78 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			return false;
 		}
 		return true;
+	}
+
+	//the added operation is called, directly or through other added operations, by an added variant of the operation in a sibling preprocessor branch
+	private boolean calledByAddedVariant(UMLOperation addedOperation, UMLOperation operation) {
+		List<UMLOperation> reached = new ArrayList<>();
+		for(UMLOperation variant : addedOperations) {
+			if(variant != addedOperation && variant.getName().equals(operation.getName()) && operation.inSiblingPreprocessorBranch(variant)) {
+				reached.add(variant);
+			}
+		}
+		for(int i = 0; i < reached.size(); i++) {
+			UMLOperation caller = reached.get(i);
+			if(containCallToOperation(addedOperation, caller)) {
+				return true;
+			}
+			for(UMLOperation called : addedOperations) {
+				if(!reached.contains(called) && containCallToOperation(called, caller)) {
+					reached.add(called);
+				}
+			}
+		}
+		return false;
+	}
+
+	//the added operation is the extracted operation of an Extract Method refactoring, which explains its statements
+	private boolean extractedOperation(UMLOperation addedOperation) {
+		for(Refactoring r : refactorings) {
+			if(r instanceof ExtractOperationRefactoring extract && extract.getExtractedOperation() == addedOperation) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//a statement removed from the operation and found in the added operation, either unchanged or with expressions replaced by the parameters of the added operation,
+	//i.e., tsk->stack replaced by rh in __free_pages(virt_to_page(rh), THREAD_SIZE_ORDER); of thread_stack_free_rcu(struct rcu_head *rh)
+	private static boolean movedStatementToAddedOperation(AbstractCodeMapping mapping, UMLOperationBodyMapper source, UMLOperation addedOperation) {
+		AbstractCodeFragment fragment1 = mapping.getFragment1();
+		if(!source.getNonMappedLeavesT1().contains(fragment1) && !source.getNonMappedInnerNodesT1().contains(fragment1)) {
+			return false;
+		}
+		CodeElementType type = fragment1.getLocationInfo().getCodeElementType();
+		if(type == CodeElementType.BLOCK || type == CodeElementType.BREAK_STATEMENT || type == CodeElementType.CONTINUE_STATEMENT || type == CodeElementType.THROW_STATEMENT) {
+			return false;
+		}
+		if(type == CodeElementType.RETURN_STATEMENT && RETURN_WITHOUT_VALUE_OR_LITERAL.matcher(fragment1.getString().strip()).matches()) {
+			return false;
+		}
+		List<VariableDeclaration> declarations = fragment1.getVariableDeclarations();
+		if(declarations.size() > 0 && declarations.stream().allMatch(declaration -> declaration.getInitializer() == null)) {
+			return false;
+		}
+		if(mapping.isExact()) {
+			return true;
+		}
+		List<String> parameterNames = addedOperation.getParameterNameList();
+		return !mapping.getReplacements().isEmpty() && mapping.getReplacements().stream().allMatch(replacement -> parameterNames.contains(replacedPart(replacement)));
+	}
+
+	//the part of the replacement after the change, without the code it shares with the part before, i.e., rh in virt_to_page(tsk->stack) -> virt_to_page(rh)
+	private static String replacedPart(Replacement replacement) {
+		String before = replacement.getBefore();
+		String after = replacement.getAfter();
+		int prefix = 0;
+		while(prefix < before.length() && prefix < after.length() && before.charAt(prefix) == after.charAt(prefix)) {
+			prefix++;
+		}
+		int suffix = 0;
+		while(suffix < before.length() - prefix && suffix < after.length() - prefix && before.charAt(before.length() - 1 - suffix) == after.charAt(after.length() - 1 - suffix)) {
+			suffix++;
+		}
+		return after.substring(prefix, after.length() - suffix);
 	}
 
 	//the variants of a C/C++ function in sibling preprocessor branches have the same signature, so a removed variant is paired only with the added variant

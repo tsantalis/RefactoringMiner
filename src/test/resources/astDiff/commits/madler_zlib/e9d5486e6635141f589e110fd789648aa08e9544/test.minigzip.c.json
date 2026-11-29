@@ -8183,6 +8183,39 @@
   "firstEndPos" : 4113,
   "secondEndPos" : 4012
 }, {
+  "firstType" : "pointer_declarator",
+  "secondType" : "pointer_declarator",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_definition",
+  "secondParentType" : "type_definition",
+  "firstPos" : 4114,
+  "secondPos" : 4013,
+  "firstEndPos" : 4121,
+  "secondEndPos" : 4020
+}, {
+  "firstType" : "*",
+  "secondType" : "*",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "pointer_declarator",
+  "secondParentType" : "pointer_declarator",
+  "firstPos" : 4114,
+  "secondPos" : 4013,
+  "firstEndPos" : 4115,
+  "secondEndPos" : 4014
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "gzFile",
+  "secondLabel" : "gzFile",
+  "firstParentType" : "pointer_declarator",
+  "secondParentType" : "pointer_declarator",
+  "firstPos" : 4115,
+  "secondPos" : 4014,
+  "firstEndPos" : 4121,
+  "secondEndPos" : 4020
+}, {
   "firstType" : ";",
   "secondType" : ";",
   "firstLabel" : ";",

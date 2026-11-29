@@ -204,6 +204,18 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 if (matched != null) {
                     mappingStore.addMapping(matched.first,matched.second);
                 }
+                //the declarators of the type names that are not plain names, i.e., *gzFile in typedef struct gzFile_s {...} *gzFile;
+                List<Tree> srcDeclarators = typedefDeclarators(srcTypeDeclaration);
+                List<Tree> dstDeclarators = typedefDeclarators(dstTypeDeclaration);
+                if (srcDeclarators.size() == dstDeclarators.size()) {
+                    for (int i = 0; i < srcDeclarators.size(); i++) {
+                        Tree srcDeclarator = srcDeclarators.get(i);
+                        Tree dstDeclarator = dstDeclarators.get(i);
+                        if (srcDeclarator.getType().equals(dstDeclarator.getType()) && !srcDeclarator.isLeaf() && !mappingStore.isSrcMapped(srcDeclarator) && !mappingStore.isDstMapped(dstDeclarator)) {
+                            mappingStore.addMappingRecursively(srcDeclarator, dstDeclarator);
+                        }
+                    }
+                }
             }
             if(srcTypeDeclaration.getParent() != null && dstTypeDeclaration.getParent() != null) {
                 int index1 = srcTypeDeclaration.getParent().getChildPosition(srcTypeDeclaration);
@@ -2193,5 +2205,19 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (closing != null) {
             mappingStore.addMapping(closing.first, closing.second);
         }
+    }
+
+    //the children of a typedef after the declared type, without the commas and the semicolon
+    private List<Tree> typedefDeclarators(Tree typeDeclaration) {
+        Tree typedef = typeDeclaration.getParent();
+        List<Tree> children = typedef.getChildren();
+        List<Tree> declarators = new ArrayList<>();
+        for (int i = children.indexOf(typeDeclaration) + 1; i < children.size(); i++) {
+            Tree child = children.get(i);
+            if (!child.isLeaf() || !child.getType().name.equals(LANG1.SEMICOLON) && !child.getLabel().equals(",")) {
+                declarators.add(child);
+            }
+        }
+        return declarators;
     }
 }

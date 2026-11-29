@@ -3920,8 +3920,8 @@ public abstract class UMLAbstractClassDiff {
 				continue;
 			}
 			Set<String> commonTokens = new LinkedHashSet<>();
-			String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(mapper.getContainer1().getName());
-			String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(mapper.getContainer2().getName());
+			String[] tokens1 = LeafType.splitCamelCase(mapper.getContainer1().getName());
+			String[] tokens2 = LeafType.splitCamelCase(mapper.getContainer2().getName());
 			if(tokens1.length >= 1 && tokens2.length >= 1 && tokens1[0].contains("_") && tokens2[0].contains("_")) {
 				tokens1 = mapper.getContainer1().getName().split("_");
 				tokens2 = mapper.getContainer2().getName().split("_");

@@ -1,6 +1,7 @@
 package gr.uom.java.xmi.decomposition;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -1156,6 +1157,29 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 				}
 			}
 		}
+	}
+
+	public String getThisDot() {
+		return LANG.THIS_DOT;
+	}
+
+	//the variable names a statement may use according to addStatementInScope: x for x, this.x, this.x. and for x.y (any prefix before a dot)
+	public static Set<String> namesUsedInScope(AbstractCodeFragment statement, String thisDot) {
+		Set<String> names = new HashSet<>();
+		for(LeafExpression variable : statement.getVariables()) {
+			String s = variable.getString();
+			names.add(s);
+			if(s.startsWith(thisDot)) {
+				names.add(s.substring(thisDot.length()));
+				if(s.endsWith(".") && s.length() > thisDot.length()) {
+					names.add(s.substring(thisDot.length(), s.length()-1));
+				}
+			}
+			for(int i = s.indexOf('.'); i >= 0; i = s.indexOf('.', i+1)) {
+				names.add(s.substring(0, i));
+			}
+		}
+		return names;
 	}
 
 	public Set<AbstractCodeFragment> getStatementsInScopeUsingVariable() {

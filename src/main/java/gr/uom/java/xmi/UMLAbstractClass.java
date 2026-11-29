@@ -948,8 +948,8 @@ public abstract class UMLAbstractClass implements AnnotationProvider, CommentPro
 	public MatchResult hasCommonAttributesAndOperations(UMLAbstractClass umlClass) {
 		String commonPrefix = PrefixSuffixUtils.longestCommonPrefix(this.name, umlClass.name);
 		String commonSuffix = PrefixSuffixUtils.longestCommonSuffix(this.name, umlClass.name);
-		String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(this.name);
-		String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(umlClass.name);
+		String[] tokens1 = LeafType.splitCamelCase(this.name);
+		String[] tokens2 = LeafType.splitCamelCase(umlClass.name);
 		int commonTokens = 0;
 		for(String token1 : tokens1) {
 			for(String token2 : tokens2) {
@@ -1421,8 +1421,8 @@ public abstract class UMLAbstractClass implements AnnotationProvider, CommentPro
 		}
 		boolean emptyAnnotations = this instanceof UMLClass class1 && class1.isAnnotation() && umlClass instanceof UMLClass class2 && class2.isAnnotation() && totalAttributes + totalOperations == 0;
 		if(emptyAnnotations) {
-			String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(this.name);
-			String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(umlClass.name);
+			String[] tokens1 = LeafType.splitCamelCase(this.name);
+			String[] tokens2 = LeafType.splitCamelCase(umlClass.name);
 			int commonTokens = 0;
 			for(String token1 : tokens1) {
 				for(String token2 : tokens2) {

@@ -1842,8 +1842,8 @@ public class ReplacementAlgorithm {
 									typeContainsVariableName = true;
 								}
 								if(!typeContainsVariableName && statement1.getString().contains(s1 + LANG1.ASSIGNMENT) && statement2.getString().contains(s2 + LANG2.ASSIGNMENT)) {
-									String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(variableType.toString());
-									String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(s2);
+									String[] tokens1 = LeafType.splitCamelCase(variableType.toString());
+									String[] tokens2 = LeafType.splitCamelCase(s2);
 									int commonTokens = 0;
 									for(String token1 : tokens1) {
 										for(String token2 : tokens2) {
@@ -4050,7 +4050,7 @@ public class ReplacementAlgorithm {
 				if(addedInnerClass != null) {
 					for(UMLOperation operation : addedInnerClass.getOperations()) {
 						if(invocationCoveringTheEntireStatement2.matchesOperation(operation, container2, classDiff, modelDiff)) {
-							String[] tokens = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(invocationCoveringTheEntireStatement2.getName());
+							String[] tokens = LeafType.splitCamelCase(invocationCoveringTheEntireStatement2.getName());
 							boolean match = false;
 							for(String argument1 : invocationCoveringTheEntireStatement1.arguments()) {
 								String arg = argument1.toLowerCase();
@@ -4087,7 +4087,7 @@ public class ReplacementAlgorithm {
 					}
 				}
 				else {
-					String[] tokens = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(invocationCoveringTheEntireStatement2.getName());
+					String[] tokens = LeafType.splitCamelCase(invocationCoveringTheEntireStatement2.getName());
 					boolean match = false;
 					for(String argument1 : invocationCoveringTheEntireStatement1.arguments()) {
 						String arg = argument1.toLowerCase();

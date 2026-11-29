@@ -1765,14 +1765,14 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		if(variables1.size() == 1 && variables2.size() == 1) {
 			Set<String> tokens1 = new LinkedHashSet<>();
 			for(LeafExpression variable : variables1) {
-				String[] array = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(variable.getString());
+				String[] array = LeafType.splitCamelCase(variable.getString());
 				for(String s : array) {
 					tokens1.add(s.toLowerCase());
 				}
 			}
 			Set<String> tokens2 = new LinkedHashSet<>();
 			for(LeafExpression variable : variables2) {
-				String[] array = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(variable.getString());
+				String[] array = LeafType.splitCamelCase(variable.getString());
 				for(String s : array) {
 					tokens2.add(s.toLowerCase());
 				}

@@ -3599,8 +3599,8 @@ public class StringBasedHeuristics {
 				}
 			}
 			if(variableRename && rightHandSideReplacement && !typeParameterRename) {
-				String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(variableName1);
-				String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(variableName2);
+				String[] tokens1 = LeafType.splitCamelCase(variableName1);
+				String[] tokens2 = LeafType.splitCamelCase(variableName2);
 				int commonTokens = 0;
 				for(String token1 : tokens1) {
 					for(String token2 : tokens2) {

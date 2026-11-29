@@ -1928,8 +1928,8 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	}
 
 	public boolean commonNameTokensExceptForOne(UMLOperation other) {
-		String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(this.getName());
-		String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(other.getName());
+		String[] tokens1 = LeafType.splitCamelCase(this.getName());
+		String[] tokens2 = LeafType.splitCamelCase(other.getName());
 		if(tokens1.length > tokens2.length && tokens2.length > 1) {
 			int commonTokens = 0;
 			for(int i=0; i<tokens1.length; i++) {

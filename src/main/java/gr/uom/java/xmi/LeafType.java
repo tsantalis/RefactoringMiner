@@ -1,6 +1,8 @@
 package gr.uom.java.xmi;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -9,6 +11,33 @@ public class LeafType extends UMLType implements Cloneable {
 	private String nonQualifiedClassType;
 	private volatile int hashCode = 0;
 	public static final Pattern CAMEL_CASE_SPLIT_PATTERN = Pattern.compile("(?<!(^|[A-Z]))(?=[A-Z])|(?<!^)(?=[A-Z][a-z])");
+
+	//the same tokens as CAMEL_CASE_SPLIT_PATTERN.split(s) without a regular expression: s is split before every upper case letter
+	//that does not follow an upper case letter, and before every upper case letter followed by a lower case letter, but never at the start
+	public static String[] splitCamelCase(String s) {
+		List<String> tokens = null;
+		int tokenStart = 0;
+		for(int i=1; i<s.length(); i++) {
+			char c = s.charAt(i);
+			if(c >= 'A' && c <= 'Z') {
+				char previous = s.charAt(i-1);
+				boolean afterNonUpperCase = !(previous >= 'A' && previous <= 'Z');
+				boolean beforeLowerCase = i+1 < s.length() && s.charAt(i+1) >= 'a' && s.charAt(i+1) <= 'z';
+				if(afterNonUpperCase || beforeLowerCase) {
+					if(tokens == null) {
+						tokens = new ArrayList<>();
+					}
+					tokens.add(s.substring(tokenStart, i));
+					tokenStart = i;
+				}
+			}
+		}
+		if(tokens == null) {
+			return new String[] {s};
+		}
+		tokens.add(s.substring(tokenStart));
+		return tokens.toArray(new String[0]);
+	}
 	private final Constants LANG;
 	
 	public LeafType(String type, Constants LANG) {
@@ -163,8 +192,8 @@ public class LeafType extends UMLType implements Cloneable {
 	}
 
 	private static boolean firstOrLastCamelCaseTokenMatch(String classType1, String classType2) {
-		String[] tokens1 = CAMEL_CASE_SPLIT_PATTERN.split(classType1);
-		String[] tokens2 = CAMEL_CASE_SPLIT_PATTERN.split(classType2);
+		String[] tokens1 = splitCamelCase(classType1);
+		String[] tokens2 = splitCamelCase(classType2);
 		if(tokens1.length > 0 && tokens2.length > 0) {
 			return tokens1[0].equals(tokens2[0]) || tokens1[tokens1.length-1].equals(tokens2[tokens2.length-1]);
 		}
@@ -256,8 +285,8 @@ public class LeafType extends UMLType implements Cloneable {
 	private boolean commonTokenInClassType(LeafType type) {
 		Set<String> excludedTokens = new HashSet<>();
 		excludedTokens.add("Psi");
-		String[] tokens1 = CAMEL_CASE_SPLIT_PATTERN.split(this.nonQualifiedClassType);
-		String[] tokens2 = CAMEL_CASE_SPLIT_PATTERN.split(type.nonQualifiedClassType);
+		String[] tokens1 = splitCamelCase(this.nonQualifiedClassType);
+		String[] tokens2 = splitCamelCase(type.nonQualifiedClassType);
 		for(String token1 : tokens1) {
 			if(!excludedTokens.contains(token1)) {
 				for(String token2 : tokens2) {

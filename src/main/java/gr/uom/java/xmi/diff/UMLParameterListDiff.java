@@ -187,8 +187,8 @@ public class UMLParameterListDiff {
 	}
 
 	private static boolean commonTokens(String name1, String name2) {
-		String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(name1);
-		String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(name2);
+		String[] tokens1 = LeafType.splitCamelCase(name1);
+		String[] tokens2 = LeafType.splitCamelCase(name2);
 		if(tokens1.length == 1 && tokens2.length == 1 && tokens1[0].contains("_") && tokens2[0].contains("_")) {
 			tokens1 = name1.split("_");
 			tokens2 = name2.split("_");

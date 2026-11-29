@@ -1935,8 +1935,8 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 	}
 
 	private boolean fieldAccessReplacedWithGetter(AbstractExpression initializer, String replacedExpression) {
-		String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(initializer.getString());
-		String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(replacedExpression);
+		String[] tokens1 = LeafType.splitCamelCase(initializer.getString());
+		String[] tokens2 = LeafType.splitCamelCase(replacedExpression);
 		if(tokens1.length == tokens2.length) {
 			int matchingTokens = 0;
 			for(int i=0; i<tokens1.length; i++) {
@@ -2144,8 +2144,8 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 				return true;
 			}
 			if(initializerInvocation.identicalExpression(replacementInvocation) && initializerInvocation.equalArguments(replacementInvocation) && !initializerInvocation.getName().equals(replacementInvocation.getName())) {
-				String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(initializerInvocation.getName());
-				String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(replacementInvocation.getName());
+				String[] tokens1 = LeafType.splitCamelCase(initializerInvocation.getName());
+				String[] tokens2 = LeafType.splitCamelCase(replacementInvocation.getName());
 				Set<String> commonTokens = new LinkedHashSet<>();
 				for(String token1 : tokens1) {
 					for(String token2 : tokens2) {

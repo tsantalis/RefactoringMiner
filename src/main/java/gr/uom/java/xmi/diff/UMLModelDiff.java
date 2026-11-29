@@ -3574,8 +3574,8 @@ public class UMLModelDiff {
 			else if(attributeOfExtractedClassType != null) {
 				for(UMLAttribute addedClassAttribute : umlClass.getAttributes()) {
 					if(attribute.getType().equalClassType(addedClassAttribute.getType())) {
-						String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(attribute.getName());
-						String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(addedClassAttribute.getName());
+						String[] tokens1 = LeafType.splitCamelCase(attribute.getName());
+						String[] tokens2 = LeafType.splitCamelCase(addedClassAttribute.getName());
 						boolean matchFound = false;
 						for(String token1 : tokens1) {
 							for(String token2 : tokens2) {
@@ -4233,8 +4233,8 @@ public class UMLModelDiff {
 		if(anonymousToClassDiff.getNextClassName().startsWith(container.getClassName())) {
 			return true;
 		}
-		String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(container.getClassName());
-		String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(anonymousToClassDiff.getNextClassName());
+		String[] tokens1 = LeafType.splitCamelCase(container.getClassName());
+		String[] tokens2 = LeafType.splitCamelCase(anonymousToClassDiff.getNextClassName());
 		int commonTokens = 0;
 		for(String token1 : tokens1) {
 			for(String token2 : tokens2) {
@@ -6589,8 +6589,8 @@ public class UMLModelDiff {
 				if(r.getInvokedOperationBefore().matchesOperation(removedOperation, caller, classDiff, this)) {
 					return true;
 				}
-				String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(r.getInvokedOperationBefore().getName());
-				String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(removedOperation.getNonQualifiedClassName());
+				String[] tokens1 = LeafType.splitCamelCase(r.getInvokedOperationBefore().getName());
+				String[] tokens2 = LeafType.splitCamelCase(removedOperation.getNonQualifiedClassName());
 				int commonTokens = 0;
 				for(String token1 : tokens1) {
 					for(String token2 : tokens2) {
@@ -6838,8 +6838,8 @@ public class UMLModelDiff {
 				if(r.getInvokedOperationAfter().matchesOperation(addedOperation, caller, classDiff, this)) {
 					return true;
 				}
-				String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(r.getInvokedOperationAfter().getName());
-				String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(addedOperation.getNonQualifiedClassName());
+				String[] tokens1 = LeafType.splitCamelCase(r.getInvokedOperationAfter().getName());
+				String[] tokens2 = LeafType.splitCamelCase(addedOperation.getNonQualifiedClassName());
 				int commonTokens = 0;
 				for(String token1 : tokens1) {
 					for(String token2 : tokens2) {
@@ -7924,8 +7924,8 @@ public class UMLModelDiff {
 	//the names of the tests share a token, as the tests merged into a parameterized test of the same class, i.e., testNewImage() -> createNewComposition(FillType) (Pixelitor 1e253f71),
 	//unlike parsingShouldFailIfTlsDisableClientAuthenticationHasAValue() -> missingRequiredParamShowsAppropriateError(String) (ethsigner 989241dd)
 	private static boolean commonNameToken(UMLOperation test, UMLOperation parameterizedTest) {
-		String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(test.getName());
-		String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(parameterizedTest.getName());
+		String[] tokens1 = LeafType.splitCamelCase(test.getName());
+		String[] tokens2 = LeafType.splitCamelCase(parameterizedTest.getName());
 		for(String token1 : tokens1) {
 			for(String token2 : tokens2) {
 				//case-insensitive startsWith, since testNewImage splits into New, while newImage splits into new
@@ -8758,7 +8758,7 @@ public class UMLModelDiff {
 			if(container2ClassName.contains(".")) {
 				container2ClassName = container2ClassName.substring(container2ClassName.lastIndexOf(".") + 1, container2ClassName.length());
 			}
-			String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(superclassType);
+			String[] tokens1 = LeafType.splitCamelCase(superclassType);
 			int matches = 0;
 			for(String token : tokens1) {
 				if(container2ClassName.contains(token)) {
@@ -8774,7 +8774,7 @@ public class UMLModelDiff {
 			if(container1ClassName.contains(".")) {
 				container1ClassName = container1ClassName.substring(container1ClassName.lastIndexOf(".") + 1, container1ClassName.length());
 			}
-			String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(superclassType);
+			String[] tokens1 = LeafType.splitCamelCase(superclassType);
 			int matches = 0;
 			for(String token : tokens1) {
 				if(container1ClassName.contains(token)) {
@@ -9496,8 +9496,8 @@ public class UMLModelDiff {
 		}
 		boolean matchingClassName = false;
 		if(operationBodyMapper.getContainer1().isConstructor() && operationBodyMapper.getContainer2().isConstructor()) {
-			String[] tokens1 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(operationBodyMapper.getContainer1().getClassName());
-			String[] tokens2 = LeafType.CAMEL_CASE_SPLIT_PATTERN.split(operationBodyMapper.getContainer2().getClassName());
+			String[] tokens1 = LeafType.splitCamelCase(operationBodyMapper.getContainer1().getClassName());
+			String[] tokens2 = LeafType.splitCamelCase(operationBodyMapper.getContainer2().getClassName());
 			int commonTokens = 0;
 			for(String token1 : tokens1) {
 				for(String token2 : tokens2) {

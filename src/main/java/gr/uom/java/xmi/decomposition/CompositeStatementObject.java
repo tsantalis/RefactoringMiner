@@ -214,6 +214,16 @@ public class CompositeStatementObject extends AbstractStatement {
 		return leaves;
 	}
 
+	//whether getLeaves() is not empty, without copying the leaves, i.e., for the checks in the loops over all mappings
+	public boolean hasLeaves() {
+		for(AbstractStatement statement : statementList) {
+			if(statement instanceof CompositeStatementObject composite ? composite.hasLeaves() : !statement.getLeaves().isEmpty()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public List<CompositeStatementObject> getInnerNodes() {
 		List<CompositeStatementObject> innerNodes = new ArrayList<CompositeStatementObject>();
 		for(AbstractStatement statement : statementList) {

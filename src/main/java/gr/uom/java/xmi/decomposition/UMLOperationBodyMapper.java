@@ -9125,12 +9125,27 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return matchCount;
 	}
 
+	//the string without its spaces and line feeds, like replaceAll("\s", "").replaceAll("\n", ""), where \s is the space escape of Java, without the patterns
+	private static String withoutSpacesAndNewlines(String s) {
+		if(s.indexOf(' ') < 0 && s.indexOf('\n') < 0) {
+			return s;
+		}
+		StringBuilder sb = new StringBuilder(s.length());
+		for(int i = 0; i < s.length(); i++) {
+			char c = s.charAt(i);
+			if(c != ' ' && c != '\n') {
+				sb.append(c);
+			}
+		}
+		return sb.toString();
+	}
+
 	private boolean match(String s1, String s2) {
 		if(s1.equals(s2)) {
 			return true;
 		}
-		String removeWhitespace1 = s1.replaceAll("\s", "").replaceAll("\n", "");
-		String removeWhitespace2 = s2.replaceAll("\s", "").replaceAll("\n", "");
+		String removeWhitespace1 = withoutSpacesAndNewlines(s1);
+		String removeWhitespace2 = withoutSpacesAndNewlines(s2);
 		if(removeWhitespace1.equals(removeWhitespace2)) {
 			return true;
 		}
@@ -13401,7 +13416,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					mappedChildrenSize++;
 				}
 			}
-			else if(compStatements1.size() == compStatements2.size() && comp1.getLeaves().isEmpty() && comp2.getLeaves().isEmpty()) {
+			else if(compStatements1.size() == compStatements2.size() && !comp1.hasLeaves() && !comp2.hasLeaves()) {
 				for(int i=0; i<compStatements1.size(); i++) {
 					if(compStatements1.get(i).getString().equals(LANG1.OPEN_BLOCK) && compStatements2.get(i).getString().equals(LANG2.OPEN_BLOCK) &&
 							((CompositeStatementObject)compStatements1.get(i)).getStatements().contains(mapping.getFragment1()) &&

@@ -1391,6 +1391,28 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void typesFunctionPointersByTheirSignature() {
+		// a function pointer parameter or variable was typed by the return type of the function it points to, i.e., void for void (*init)(void)
+		String filePath = "callbacks.cpp";
+		String fileContent = String.join("\n",
+				"struct handlers {",
+				"  int (*compare)(const std::vector<int>&, long);",
+				"};",
+				"void once(once_t *state, void (*init)(void)) {",
+				"  void (*log)(const char*, ...) = printf;",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+
+		// a function pointer member is an operation with the return type of the function it points to
+		UMLOperation compare = findOperation(findClass(model.getClassList(), "callbacks.handlers").getOperations(), "compare");
+		assertEquals("int", compare.getReturnParameter().getType().toString());
+		UMLOperation once = findOperation(findClass(model.getClassList(), "callbacks").getOperations(), "once");
+		assertEquals(List.of("once_t*", "void (*)(void)"), once.getParameterTypeList().stream().map(UMLType::toString).toList());
+		assertEquals("void (*)(const char*, ...)", once.getBody().getAllVariableDeclarations().get(0).getType().toString());
+	}
+
+	@Test
 	void processesLoopMacroWithoutBracesAsCall() {
 		// CDT parsed for_each_possible_cpu(cpu) followed by a statement as the declaration of cpu with the type for_each_possible_cpu
 		String filePath = "kernel/fork.c";

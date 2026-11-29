@@ -23,6 +23,9 @@ import org.eclipse.cdt.core.dom.ast.IASTMacroExpansionLocation;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorMacroDefinition;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorFunctionStyleMacroDefinition;
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator;
+import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator;
+import org.eclipse.cdt.core.dom.ast.IASTParameterDeclaration;
+import org.eclipse.cdt.core.dom.ast.IASTStandardFunctionDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTPointerOperator;
 import org.eclipse.cdt.core.dom.ast.IASTPointer;
 import org.eclipse.cdt.core.dom.ast.ASTSignatureUtil;
@@ -951,6 +954,16 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator, int extraDimensions) {
+		return extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, extraDimensions, true);
+	}
+
+	//the return type of an operation declared with the declarator, which is the return type of the function a function pointer member points to,
+	//i.e., int for the operation at_set of int (*at_set)(attribute *pattr, attribute *new, enum batch_op);
+	public static UMLType extractReturnTypeObject(String sourceFolder, String filePath, String fileContent, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator) {
+		return extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, 0, false);
+	}
+
+	private static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator, int extraDimensions, boolean functionPointer) {
 		//a type written as an argument of a function-like macro, whose text is the call of the macro, i.e., unsigned long in SYSCALL_DEFINE1(unshare, unsigned long, unshare_flags)
 		boolean expanded = inMacroCall(declSpecifier);
 		String rawType = declSpecifier.getRawSignature();
@@ -973,6 +986,27 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			return null;
 		typeText = typeText.replace("::", ".");
 		LocationInfo locationInfo = cppTypeLocation(sourceFolder, filePath, declSpecifier, CodeElementType.TYPE, fileContent);
+		//a function pointer is typed by its return type, its pointer and the types of its parameters, i.e., void (*)(void) for void (*init)(void),
+		//as one name, since the type arguments of a parameter type are not type arguments of the function pointer
+		if(functionPointer && declarator instanceof IASTStandardFunctionDeclarator functionDeclarator && functionDeclarator.getNestedDeclarator() != null &&
+				!(functionDeclarator.getNestedDeclarator() instanceof IASTFunctionDeclarator) && functionDeclarator.getNestedDeclarator().getPointerOperators().length > 0) {
+			StringBuilder pointer = new StringBuilder();
+			for(IASTPointerOperator pointerOperator : functionDeclarator.getNestedDeclarator().getPointerOperators()) {
+				pointer.append(CppVisitor.singleLine(pointerOperator.getRawSignature()));
+			}
+			List<String> parameterTypes = new ArrayList<String>();
+			for(IASTParameterDeclaration parameter : functionDeclarator.getParameters()) {
+				UMLType parameterType = extractTypeObject(sourceFolder, filePath, fileContent, parameter.getDeclSpecifier(), parameter.getDeclarator(), 0);
+				parameterTypes.add(parameterType != null ? parameterType.toString() : CppVisitor.singleLine(parameter.getRawSignature()));
+			}
+			if(functionDeclarator.takesVarArgs()) {
+				parameterTypes.add("...");
+			}
+			UMLType umlType = new LeafType(typeText + " (" + pointer + ")(" + String.join(", ", parameterTypes) + ")", PathFileUtils.getLang(filePath));
+			umlType.locationInfo = locationInfo;
+			umlType.arrayDimension += extraDimensions;
+			return umlType;
+		}
 		UMLType umlType = UMLType.extractTypeObject(typeText, "<", ">", locationInfo, PathFileUtils.getLang(filePath));
 		umlType.arrayDimension += extraDimensions;
 		return umlType;

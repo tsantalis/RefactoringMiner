@@ -2953,7 +2953,7 @@ public class CppFileProcessor {
 			operation.setPureVirtual(cppFunctionDeclarator.isPureVirtual());
 		}
 
-		UMLType returnType = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, 0);
+		UMLType returnType = UMLType.extractReturnTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator);
 		if(returnType != null) {
 			operation.addParameter(new UMLParameter("return", returnType, "return", false));
 		}
@@ -3037,7 +3037,7 @@ public class CppFileProcessor {
 			operation.setPureVirtual(cppFunctionDeclarator.isPureVirtual());
 		}
 
-		UMLType returnType = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, functionDefinition.getDeclSpecifier(), declarator, 0);
+		UMLType returnType = UMLType.extractReturnTypeObject(sourceFolder, filePath, fileContent, functionDefinition.getDeclSpecifier(), declarator);
 		if(returnType != null) {
 			operation.addParameter(new UMLParameter("return", returnType, "return", false));
 		}

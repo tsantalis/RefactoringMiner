@@ -390,7 +390,7 @@ Further fixes found while reviewing the zlib diff file by file: identical subtre
 | madler/zlib e9d5486e66 | 19.7k/17.4k unmapped nodes | 3,308/231 unmapped nodes; 209/209 function bodies; `inffast.c` 5/0 (was two-thirds of the file); `zlib.h` declares 100 functions in the model (was 0) |
 | gwsw/less 8a6b818555 | 34/134 unmapped nodes | 34/134 unmapped nodes; `ml_search` is a `void *` attribute; the same 3 refactorings |
 
-The unmapped nodes left in zlib are mostly code that the commit removed (the `OF` prototypes of `test/example.c`, `test/minigzip.c` and `trees.c`), the `OF` name and parentheses of the prototypes in `zlib.h`, which have no counterpart in the ANSI declarations, and a few nodes per K&R definition head, i.e., `send_all_trees(s, lcodes, dcodes, blcodes)`. Still open: a C function pointer, i.e., `void (*init)(void)`, is typed by its return type in the model.
+The unmapped nodes left in zlib are mostly code that the commit removed (the `OF` prototypes of `test/example.c`, `test/minigzip.c` and `trees.c`), the `OF` name and parentheses of the prototypes in `zlib.h`, which have no counterpart in the ANSI declarations, and a few nodes per K&R definition head, i.e., `send_all_trees(s, lcodes, dcodes, blcodes)`. A function pointer parameter or variable, i.e., `void (*init)(void)`, is typed in the model by its return type, its pointer and its parameter types, `void (*)(void)` (**fixed 2026-11-29**; it was typed `void`), which also reports changed function pointer types, i.e., `int (*handler)()` -> `int (*handler)(const char *)` in openpbs f2c5f686. A function pointer member or global variable is still an operation, whose return type is the return type of the function it points to.
 
 ### S8. Error recovery
 

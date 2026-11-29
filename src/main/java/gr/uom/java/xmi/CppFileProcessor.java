@@ -2703,11 +2703,12 @@ public class CppFileProcessor {
 				return;
 			}
 			String className = compositeTypeSpecifier.getName().toString();
-			//handle unnamed struct and unnamed union
-			if(className.isBlank() && !compositeTypeSpecifier.toString().equals("struct") && !compositeTypeSpecifier.toString().equals("union")) {
+			//handle unnamed struct and unnamed union, also with qualifiers, i.e., static const struct {...} sig_sicodes[] = {...}; whose specifier is const struct
+			boolean structOrUnion = compositeTypeSpecifier.getKey() == IASTCompositeTypeSpecifier.k_struct || compositeTypeSpecifier.getKey() == IASTCompositeTypeSpecifier.k_union;
+			if(className.isBlank() && !structOrUnion) {
 				return;
 			}
-			else if(compositeTypeSpecifier.toString().equals("struct") || compositeTypeSpecifier.toString().equals("union")) {
+			else if(className.isBlank()) {
 				IASTDeclarator[] declarators = simpleDeclaration.getDeclarators();
 				if(declarators.length == 1) {
 					className = declarators[0].getName().toString();

@@ -1373,6 +1373,24 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void processesVariableOfQualifiedUnnamedStruct() {
+		// the specifier of static const struct {...} is const struct, which made the unnamed struct and its variable disappear from the model
+		String filePath = "kernel/signal.c";
+		String fileContent = String.join("\n",
+				"static const struct {",
+				"  unsigned char limit, layout;",
+				"} sig_sicodes[] = {",
+				"  [SIGILL] = { NSIGILL, SIL_FAULT },",
+				"};") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+
+		UMLClass module = findClass(model.getClassList(), "signal");
+		assertEquals(List.of("sig_sicodes"), module.getAttributes().stream().map(UMLAttribute::getName).toList());
+		assertTrue(model.getClassList().stream().anyMatch(c -> c.getName().equals("signal.sig_sicodes")));
+	}
+
+	@Test
 	void processesLoopMacroWithoutBracesAsCall() {
 		// CDT parsed for_each_possible_cpu(cpu) followed by a statement as the declaration of cpu with the type for_each_possible_cpu
 		String filePath = "kernel/fork.c";

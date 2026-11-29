@@ -103,7 +103,10 @@ class CppConditionalBodies {
 						key = null;
 						break;
 					}
-					key.append(i).append(':').append(branch).append(' ');
+					//the groups are identified by the text of their directives, so that the functions in the branches of groups with the same conditions,
+					//i.e., the move constructors in the many #if LANG_CXX11 groups of a protobuf header, are parsed again together, in the configuration
+					//that the preprocessor takes when the condition holds, instead of parsing the file again for each group
+					key.append(bodies.directivesText(group)).append(':').append(branch).append(' ');
 					blanked.addAll(group.directives);
 					for(int j = 0; j < group.branches.size(); j++) {
 						if(j != branch) {
@@ -114,7 +117,7 @@ class CppConditionalBodies {
 			}
 			if(key != null) {
 				functionsByBranches.computeIfAbsent(key.toString(), k -> new ArrayList<>()).add(function);
-				blankedByBranches.putIfAbsent(key.toString(), blanked);
+				blankedByBranches.computeIfAbsent(key.toString(), k -> new ArrayList<>()).addAll(blanked);
 			}
 		}
 		Map<Integer, IASTFunctionDefinition> parsed = new HashMap<>();
@@ -146,6 +149,15 @@ class CppConditionalBodies {
 			}
 		}
 		return parsed;
+	}
+
+	//the text of the directives of the group, with the whitespace normalized, i.e., #if LANG_CXX11 #endif
+	private String directivesText(Group group) {
+		StringBuilder text = new StringBuilder();
+		for(int[] directive : group.directives) {
+			text.append(fileContent.substring(directive[0], directive[1]).replaceAll("\\s+", " ").strip()).append(' ');
+		}
+		return text.toString();
 	}
 
 	private static List<Function> functions(IASTTranslationUnit translationUnit) {

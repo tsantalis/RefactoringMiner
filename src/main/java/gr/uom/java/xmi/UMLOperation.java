@@ -834,7 +834,18 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 				equalTypeParameters(operation) && equalReturnParameter(operation) && this.getParameterTypeList().equals(operation.getParameterTypeList());
 	}
 
+	//whether the qualified name ends with the name after its last ::, i.e., A::f and f
+	private static boolean qualifiedName(String qualifiedName, String name) {
+		return qualifiedName.endsWith(name) && qualifiedName.length() >= name.length() + 2 &&
+				qualifiedName.startsWith("::", qualifiedName.length() - name.length() - 2) && !name.startsWith(":") && !name.contains("::");
+	}
+
 	public boolean equalSignature(UMLOperation operation) {
+		//the name is compared first, since most compared operations have different names, i.e., when an operation is searched among the mappers of all classes
+		boolean equalName = this.name.equals(operation.name) || qualifiedName(this.name, operation.name) || qualifiedName(operation.name, this.name);
+		if(!equalName) {
+			return false;
+		}
 		List<UMLType> thisParameterTypeList = this.getParameterTypeList();
 		List<UMLType> otherParameterTypeList = operation.getParameterTypeList();
 		boolean equalParameterTypes = thisParameterTypeList.equals(otherParameterTypeList);
@@ -871,18 +882,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 				equalReturnParameter = true;
 			}
 		}
-		boolean equalName = this.name.equals(operation.name);
-		if(this.name.contains("::") && !operation.name.contains("::")) {
-			String lastName = this.name.substring(this.name.lastIndexOf("::") + 2, this.name.length());
-			if(operation.name.equals(lastName))
-				equalName = true;
-		}
-		else if(!this.name.contains("::") && operation.name.contains("::")) {
-			String lastName = operation.name.substring(operation.name.lastIndexOf("::") + 2, operation.name.length());
-			if(this.name.equals(lastName))
-				equalName = true;
-		}
-		return equalName && equalTypeParameters(operation) && (equalParameterTypes || compatibleParameterTypes) && equalReturnParameter;
+		return equalTypeParameters(operation) && (equalParameterTypes || compatibleParameterTypes) && equalReturnParameter;
 	}
 
 	public boolean equalSignatureRelaxedReturnType(UMLOperation operation) {

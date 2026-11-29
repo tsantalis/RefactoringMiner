@@ -27,6 +27,8 @@ public class UMLComment extends UMLAbstractDocumentation {
 	private static final Pattern EMPTY_LINES = Pattern.compile("(^\\s*$\\r?\\n)+", Pattern.MULTILINE);
 	//the comment parsed as a Java, Python, TypeScript or JavaScript statement, which the mappers of the operations containing the comment compare with their unmatched statements
 	private Optional<String> codeStatement;
+	//the text without the comment markers, computed once, since the comment pairing compares the texts of the comments many times
+	private String plainText;
 
 	public UMLComment(String text, LocationInfo locationInfo) {
 		super(text, locationInfo);
@@ -128,6 +130,13 @@ public class UMLComment extends UMLAbstractDocumentation {
 
 	@Override
 	public String getText() {
+		if(plainText == null) {
+			plainText = computeText();
+		}
+		return plainText;
+	}
+
+	private String computeText() {
 		if(locationInfo.getCodeElementType().equals(CodeElementType.LINE_COMMENT)) {
 			String text = new String(this.text);
 			if(text.startsWith("///")) {

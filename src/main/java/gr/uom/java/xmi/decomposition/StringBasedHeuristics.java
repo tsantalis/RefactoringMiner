@@ -1877,6 +1877,40 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	//the strings differ only in the last elements of a braced initializer list, which one of them has more of, i.e., {a, b, c, 0}) and {a, b}),
+	//where the different part starts with a comma and is followed by the closing brace of the list
+	protected static boolean differOnlyInLastInitializerListElements(String s1, String s2) {
+		if(s1.equals(s2)) {
+			return false;
+		}
+		String longer = s1.length() > s2.length() ? s1 : s2;
+		String shorter = s1.length() > s2.length() ? s2 : s1;
+		String commonPrefix = PrefixSuffixUtils.longestCommonPrefix(longer, shorter);
+		String suffix = shorter.substring(commonPrefix.length());
+		if(!suffix.startsWith("}") || !longer.endsWith(suffix)) {
+			return false;
+		}
+		String elements = longer.substring(commonPrefix.length(), longer.length() - suffix.length());
+		return elements.startsWith(",") && balancedBrackets(elements);
+	}
+
+	//the brackets, parentheses and braces of the code are balanced
+	private static boolean balancedBrackets(String code) {
+		int depth = 0;
+		for(char c : code.toCharArray()) {
+			if(c == '(' || c == '[' || c == '{') {
+				depth++;
+			}
+			else if(c == ')' || c == ']' || c == '}') {
+				depth--;
+				if(depth < 0) {
+					return false;
+				}
+			}
+		}
+		return depth == 0;
+	}
+
 	protected static boolean equalAfterNewArgumentAdditions(String s1, String s2, ReplacementInfo replacementInfo,
 			UMLOperationBodyMapper operationBodyMapper) {
 		VariableDeclarationContainer container1 = operationBodyMapper.getContainer1();

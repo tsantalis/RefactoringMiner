@@ -314,7 +314,7 @@ public class CppVisitor extends ASTVisitor {
 			sb.append(code, last, matcher.start());
 			char previous = matcher.start() > 0 ? code.charAt(matcher.start() - 1) : ' ';
 			String next = code.substring(matcher.end());
-			boolean join = previous == '(' || previous == '[' || next.startsWith(")") || next.startsWith("]") || next.startsWith(",") || next.startsWith(".") || next.startsWith("->");
+			boolean join = previous == '(' || previous == '[' || previous == '{' || next.startsWith(")") || next.startsWith("]") || next.startsWith("}") || next.startsWith(",") || next.startsWith(".") || next.startsWith("->");
 			if(!join && matcher.end() < code.length() && matcher.start() > 0) {
 				sb.append(' ');
 			}

@@ -3966,6 +3966,15 @@ public class ReplacementAlgorithm {
 					replacementInfo.addReplacement(replacement);
 					return replacementInfo.getReplacements();
 				}
+				else if(LANG1.equals(Constants.CPP) && LANG2.equals(Constants.CPP) &&
+						StringBasedHeuristics.differOnlyInLastInitializerListElements(replacementInfo.getArgumentizedString1(), replacementInfo.getArgumentizedString2())) {
+					//the fields removed from (or added to) an aggregate initialized by a braced list, i.e., results.push_back({std::move(config), Failure{...}, absl::ZeroDuration(), 0});
+					//-> compilation_failures.push_back({std::move(maybe_candidate.config), Tuner::Failure{...}}); whose elements are positional
+					Replacement replacement = new MethodInvocationReplacement(invocationCoveringTheEntireStatement1.actualString(),
+							invocationCoveringTheEntireStatement2.actualString(), invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION_ARGUMENT);
+					replacementInfo.addReplacement(replacement);
+					return replacementInfo.getReplacements();
+				}
 				else if(invocationCoveringTheEntireStatement1.inlinedStatementBecomesAdditionalArgument(invocationCoveringTheEntireStatement2, replacementInfo.getReplacements(), statement1, replacementInfo.getStatements1())) {
 					Replacement replacement = new MethodInvocationReplacement(invocationCoveringTheEntireStatement1.actualString(),
 							invocationCoveringTheEntireStatement2.actualString(), invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION_ARGUMENT);

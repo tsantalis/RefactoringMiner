@@ -376,6 +376,8 @@ public class CppTreeGenerator {
 	private Source source;
 	//the macros of the file expanded to nothing, i.e., LLAMA_API in #define LLAMA_API, which the code parsed again does not know
 	private Set<String> emptyMacros = Set.of();
+	//the function-like macros expanded to nothing, i.e., __releases(x) of the linux stub
+	private Set<String> emptyFunctionMacros = Set.of();
 
 	private CppTreeGenerator(String content) {
 		this.content = content;
@@ -1628,6 +1630,12 @@ public class CppTreeGenerator {
 				annotations.add(token);
 				continue;
 			}
+			//the function-like macros expanded to nothing between the parameters and the body of a function definition, i.e., __releases(&current->sighand->siglock)
+			//in static bool do_signal_stop(int signr) __releases(&current->sighand->siglock) {...}, or __releases(&tasklist_lock) __acquires(&tasklist_lock) of linux
+			if(emptyFunctionMacros.contains(token) && i > 0 && tokenText(tokens.get(i - 1)).equals(")") && emptyFunctionMacroCallsBeforeBody(tokens, i)) {
+				annotations.add(token + "(...)");
+				continue;
+			}
 			//a type defined by a typedef of the file, i.e., z_word_t in z_word_t const *words; of zlib crc32.c, which is not a macro before a type
 			if(typedefNames.contains(token)) {
 				continue;
@@ -2339,6 +2347,19 @@ public class CppTreeGenerator {
 	private Set<Integer> untakenDirectives = Set.of();
 
 	//the index of the token closing the parenthesis at the index, or -1
+	//the calls of function-like macros expanded to nothing from the index are followed by an opening brace
+	private boolean emptyFunctionMacroCallsBeforeBody(List<int[]> tokens, int index) {
+		int i = index;
+		while(i + 1 < tokens.size() && emptyFunctionMacros.contains(tokenText(tokens.get(i))) && tokenText(tokens.get(i + 1)).equals("(")) {
+			int close = matchingParenthesis(tokens, i + 1);
+			if(close < 0) {
+				return false;
+			}
+			i = close + 1;
+		}
+		return i > index && i < tokens.size() && tokenText(tokens.get(i)).equals("{");
+	}
+
 	private int matchingParenthesis(List<int[]> tokens, int index) {
 		int depth = 0;
 		for(int i = index; i < tokens.size(); i++) {
@@ -2379,10 +2400,14 @@ public class CppTreeGenerator {
 			}
 		}
 		emptyMacros = new HashSet<>();
+		emptyFunctionMacros = new HashSet<>();
 		passThroughMacros = new HashSet<>();
 		for(IASTPreprocessorMacroDefinition definition : translationUnit.getMacroDefinitions()) {
 			if(definition.isActive() && !(definition instanceof IASTPreprocessorFunctionStyleMacroDefinition) && definition.getExpansion().isBlank()) {
 				emptyMacros.add(definition.getName().toString());
+			}
+			if(definition.isActive() && definition instanceof IASTPreprocessorFunctionStyleMacroDefinition && definition.getExpansion().isBlank()) {
+				emptyFunctionMacros.add(definition.getName().toString());
 			}
 			if(definition.isActive() && definition instanceof IASTPreprocessorFunctionStyleMacroDefinition function && function.getParameters().length == 1
 					&& definition.getExpansion().strip().equals(function.getParameters()[0].getParameter())) {

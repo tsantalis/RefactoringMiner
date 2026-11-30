@@ -526,15 +526,26 @@ public class MonacoCore {
 		return false;
 	}
 
+    private List<Refactoring> fileRefactorings;
+
+    //the refactorings involving the source or destination file, computed once instead of for every AST node
+    private List<Refactoring> getFileRefactorings() {
+    	if(fileRefactorings == null) {
+    		fileRefactorings = new ArrayList<>();
+    		for(Refactoring r : refactorings) {
+    			if(r.getInvolvedClassesBeforeRefactoring().stream().anyMatch(o -> Objects.equals(o.left, srcFileName)) ||
+    					r.getInvolvedClassesAfterRefactoring().stream().anyMatch(o -> Objects.equals(o.left, dstFileName))) {
+    				fileRefactorings.add(r);
+    			}
+    		}
+    	}
+    	return fileRefactorings;
+    }
+
     private Set<String> tooltip(Tree t) {
     	ExtendedTreeClassifier c = (ExtendedTreeClassifier) diff.createRootNodesClassifier();
     	Set<String> tooltips = new LinkedHashSet<>();
-    	for(Refactoring r : refactorings) {
-    		Set<String> dstPath = r.getInvolvedClassesAfterRefactoring().stream().map(o -> o.left).collect(Collectors.toSet());
-    		Set<String> srcPath = r.getInvolvedClassesBeforeRefactoring().stream().map(o -> o.left).collect(Collectors.toSet());
-    		if(!srcPath.contains(srcFileName) && !dstPath.contains(dstFileName)) {
-    			continue;
-    		}
+    	for(Refactoring r : getFileRefactorings()) {
     		if(r instanceof InlineOperationRefactoring) {
     			InlineOperationRefactoring inline = (InlineOperationRefactoring)r;
 	    		UMLOperationBodyMapper bodyMapper = inline.getBodyMapper();

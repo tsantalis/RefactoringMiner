@@ -42,10 +42,24 @@ public class TestFixtureRefactoringsTest {
             "https://github.com/dialex/JColor.git, 9e35f9de6d4517faa1937794840df1bc17c2fecb",
             // FP4 rename: a fixture renamed: no Extract Fixture
             "https://github.com/jenkinsci/durable-task-plugin.git, dcc5241198a70205706746105c531b6f4973c1d2",
+            // FP4 re-scope: class fixture replaced by a method fixture: no Move Code
+            "https://github.com/allure-framework/allure1.git, d86cae32453fd8c16804ce90cae5bc1e510984ae",
+            // FP4 re-scope: method fixture replaced by a class fixture: no Move Code
+            "https://github.com/aliyun/aliyun-log-java-sdk.git, fc05507fba8393ebeb8655bdde7e7602c75c3e2a",
             // FP5 not a fixture: a method that is not a test fixture
             "https://github.com/zhuzhengping911/MySpringBoot.git, 770a22e2b33b8cdb2d040d939b847f43bdd43a7c",
             // FP5 not a fixture: a method that is not a test fixture
             "https://github.com/corningsun/springboot-girl.git, 9d2d117321739100de6809d4e95bbb11c4dfb8ac",
+            // FP1 no source: a new fixture written from scratch
+            "https://github.com/dwslab/melt.git, 107d89addbae121d9e712d53f6e10aba76c573dd",
+            // FP1 no source: a new fixture written from scratch
+            "https://github.com/datalogics/pdf-java-toolkit-samples.git, bb8e29043e29a1b4fb6d6c953a4060a35bf62ef1",
+            // FP1 no source: an existing fixture gained code no method lost
+            "https://github.com/alibaba/innodb-java-reader.git, 4e829225439c02ac7553bcde3dcee9220ef3088d",
+            // FP1 no source: an existing fixture gained code no method lost
+            "https://github.com/MinecraftForge/FernFlowerLegacy.git, 50776ac962055d7228176238fc1b04a8a33736a7",
+            // FP1+FN move: the right source paired instead of a look-alike
+            "https://github.com/xebia/Xebium.git, 5da73f85d1924bc8d318de9969d62fd7db2b67a9",
             // FP5+FN extract: not-a-fixture dropped, the real extraction kept
             "https://github.com/sgroschupf/zkclient.git, ece5ae61507c94e873b30bb4b51e45d172869696",
     })
@@ -57,10 +71,26 @@ public class TestFixtureRefactoringsTest {
     @CsvSource({
             // FN extract: code of a test extracted into a new fixture
             "https://github.com/fge/json-schema-validator-demo.git, ad96a7d5fc633633f65e1161e489563080b8e39b",
+            // FN extract: code of a test extracted into a new fixture
+            "https://github.com/CodeforLeipzig/lvz-viz.git, a9c6a63c501f6f362d433e3f70839905c511e322",
+            // FN3 re-annotated: a helper re-annotated as a fixture: Extract Fixture
+            "https://github.com/openhab/org.openhab.ui.habot.git, 8bbdec1cb1d9f3474fa33c0f991195be28005757",
+            // FN3 re-annotated: methods re-annotated as fixtures: Extract Fixture
+            "https://github.com/karakun/OpenWebStart.git, 07954df4d833898cdb6fcc278abb0084b94a82eb",
+            // FN4 helper: code of a helper moved into a new fixture
+            "https://github.com/fge/grappa.git, 2b07815edcc1c05de009608ef928695cf1de9e2c",
+            // FN4 helper: code of a helper moved into a new fixture
+            "https://github.com/mbedward/jaitools.git, 0150a63358acf9ad20f31e704c793f13e4e477f3",
             // FN6 TestNG: code moved between TestNG fixtures
             "https://github.com/kpelykh/docker-java.git, ed7985dac43943094f5207939d1700118fdc740c",
             // FN move: code of a fixture moved into another existing fixture
             "https://github.com/leonlee/flume-ng-mongodb-sink.git, 7a713724f08c696200ca31905588508f2f66bf2b",
+            // FN1 other class: code of tests moved to another class, into its new fixture
+            "https://github.com/zebrunner/carina.git, 112db495b5853ef839d3025074f87422154e7eae",
+            // FN1 other class: code moved into an existing fixture of another class
+            "https://github.com/unfoldingWord-dev/ts-android.git, 423d36383cbb9066c331c1ca91c140f202b6543d",
+            // FN move: code of tests moved into an existing fixture
+            "https://github.com/konmik/testable-activity-example.git, bc3b2174ea6efd2f017d8b1974f64fc76f1560cf",
     })
     public void testFixtureRefactoringFalseNegatives(String url, String commit) throws IOException {
         testFixtureRefactorings(url, commit);

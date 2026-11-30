@@ -9,6 +9,7 @@ import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.refactoringminer.api.RefactoringType;
 
 import gr.uom.java.xmi.AnnotationProvider;
+import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
@@ -126,9 +127,11 @@ public class ChangeReturnTypeRefactoring extends ChangeTypeRefactoring implement
 	@Override
 	public List<CodeRange> leftSide() {
 		List<CodeRange> ranges = new ArrayList<CodeRange>();
-		ranges.add(originalType.codeRange()
-				.setDescription("original return type")
-				.setCodeElement(originalType.toString()));
+		if(!(originalType instanceof InferredType)) {
+			ranges.add(originalType.codeRange()
+					.setDescription("original return type")
+					.setCodeElement(originalType.toString()));
+		}
 		ranges.add(operationBefore.codeRange()
 				.setDescription("original method declaration")
 				.setCodeElement(operationBefore.toString()));
@@ -138,9 +141,11 @@ public class ChangeReturnTypeRefactoring extends ChangeTypeRefactoring implement
 	@Override
 	public List<CodeRange> rightSide() {
 		List<CodeRange> ranges = new ArrayList<CodeRange>();
-		ranges.add(changedType.codeRange()
-				.setDescription("changed return type")
-				.setCodeElement(changedType.toString()));
+		if(!(changedType instanceof InferredType)) {
+			ranges.add(changedType.codeRange()
+					.setDescription("changed return type")
+					.setCodeElement(changedType.toString()));
+		}
 		ranges.add(operationAfter.codeRange()
 				.setDescription("method declaration with changed return type")
 				.setCodeElement(operationAfter.toString()));

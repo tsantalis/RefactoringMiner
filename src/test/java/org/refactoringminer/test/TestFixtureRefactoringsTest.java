@@ -81,6 +81,10 @@ public class TestFixtureRefactoringsTest {
             "https://github.com/fge/grappa.git, 2b07815edcc1c05de009608ef928695cf1de9e2c",
             // FN4 helper: code of a helper moved into a new fixture
             "https://github.com/mbedward/jaitools.git, 0150a63358acf9ad20f31e704c793f13e4e477f3",
+            // FN5 field: a field initializer moved into a fixture
+            "https://github.com/vert-x3/vertx-starter.git, 4a2cafb3beb56657b9741f573e3ff334b644150b",
+            // FN5 field: a field initializer moved into a fixture
+            "https://github.com/spotify/mobius.git, 3a69b4cff2068c1b514129c972ae503e855a05a8",
             // FN6 TestNG: code moved between TestNG fixtures
             "https://github.com/kpelykh/docker-java.git, ed7985dac43943094f5207939d1700118fdc740c",
             // FN move: code of a fixture moved into another existing fixture

@@ -1035,12 +1035,12 @@ public class JavaToKotlinMigration {
         for(Tree lengthComparison1 : lengthComparisons.keySet()) {
             children1.remove(lengthComparison1.getChild(lengthComparison1.getChildren().size() - 1));
         }
-        children2 = TreeUtilFunctions.findChildrenByTypeRecursively(dstStatementNode, LANG2.INTEGER_LITERAL, LANG2.FLOAT_LITERAL);
+        children2 = TreeUtilFunctions.findChildrenByTypeRecursively(dstStatementNode, LANG2.INTEGER_LITERAL, LANG2.FLOAT_LITERAL, LANG2.HEX_LITERAL);
         //the statement itself is a number literal, i.e., a field initializer 0 -> 0L
         if(srcStatementNode.getType().name.equals(LANG1.NUMBER_LITERAL)) {
             children1.add(0, srcStatementNode);
         }
-        if(dstStatementNode.getType().name.equals(LANG2.INTEGER_LITERAL) || dstStatementNode.getType().name.equals(LANG2.FLOAT_LITERAL)) {
+        if(dstStatementNode.getType().name.equals(LANG2.INTEGER_LITERAL) || dstStatementNode.getType().name.equals(LANG2.FLOAT_LITERAL) || dstStatementNode.getType().name.equals(LANG2.HEX_LITERAL)) {
             children2.add(0, dstStatementNode);
         }
         if(children1.size() == children2.size()) {
@@ -1128,6 +1128,16 @@ public class JavaToKotlinMigration {
                 dstStatementNode.getType().name.equals(LANG2.COMPARISON_EXPRESSION) ||
                 dstStatementNode.getType().name.equals(LANG2.MULTIPLICATIVE_EXPRESSION)) {
             nestedInfix2.add(0, dstStatementNode);
+        }
+        //the Java bitwise operators are Kotlin infix functions, i.e., (b & 0x80) == 0x80 -> b and 0x80 == 0x80
+        List<Tree> bitwiseInfix2 = TreeUtilFunctions.findChildrenByTypeRecursively(dstStatementNode, LANG2.INFIX_FUNCTION_EXPRESSION);
+        if(dstStatementNode.getType().name.equals(LANG2.INFIX_FUNCTION_EXPRESSION)) {
+            bitwiseInfix2.add(0, dstStatementNode);
+        }
+        for(Tree infix2 : bitwiseInfix2) {
+            if(bitwiseInfixFunction(infix2, LANG2) != null) {
+                nestedInfix2.add(infix2);
+            }
         }
         if(equalsMismatch) {
             //the Kotlin equality expressions replacing Java equals calls have no Java infix expression counterpart
@@ -1557,8 +1567,9 @@ public class JavaToKotlinMigration {
             for(Tree child1 : children1) {
                 Tree operator1 = TreeUtilFunctions.findChildByType(child1, LANG1.INFIX_EXPRESSION_OPERATOR);
                 for(Tree child2 : children2) {
-                    Tree operator2 = TreeUtilFunctions.findChildByType(child2, LANG2.LOGICAL_OPERATOR, LANG2.COMPARISON_OPERATOR, LANG2.ARITHMETIC_OPERATOR, "<=", ">=", "%");
-                    String label2 = javaEquivalentOperator(operator2.getLabel());
+                    Tree bitwiseOperator2 = bitwiseInfixFunction(child2, LANG2);
+                    Tree operator2 = bitwiseOperator2 != null ? bitwiseOperator2 : TreeUtilFunctions.findChildByType(child2, LANG2.LOGICAL_OPERATOR, LANG2.COMPARISON_OPERATOR, LANG2.ARITHMETIC_OPERATOR, "<=", ">=", "%");
+                    String label2 = bitwiseOperator2 != null ? KOTLIN_TO_JAVA_BITWISE_OPERATORS.get(bitwiseOperator2.getLabel()) : javaEquivalentOperator(operator2.getLabel());
                     boolean invertOperator = children1.size() == 1 &&
                             ((operator1.getLabel().equals("==") && label2.equals("!=")) ||
                              (operator1.getLabel().equals("!=") && label2.equals("==")));
@@ -1571,6 +1582,19 @@ public class JavaToKotlinMigration {
                 }
             }
         }
+    }
+
+    private static final Map<String, String> KOTLIN_TO_JAVA_BITWISE_OPERATORS = Map.of("and", "&", "or", "|", "xor", "^", "shl", "<<", "shr", ">>", "ushr", ">>>");
+
+    //the operator of a Kotlin infix function call being a Java bitwise operator, i.e., and in b and 0x80
+    private static Tree bitwiseInfixFunction(Tree infix2, Constants LANG2) {
+        if(infix2.getType().name.equals(LANG2.INFIX_FUNCTION_EXPRESSION) && infix2.getChildren().size() == 3) {
+            Tree operator2 = infix2.getChild(1);
+            if(operator2.getType().name.equals(LANG2.SIMPLE_NAME) && KOTLIN_TO_JAVA_BITWISE_OPERATORS.containsKey(operator2.getLabel())) {
+                return operator2;
+            }
+        }
+        return null;
     }
 
     //the Kotlin referential equality operators === and !== are the counterparts of the Java == and != operators, i.e., socketPolicy == EXPECT_CONTINUE -> socketPolicy === EXPECT_CONTINUE

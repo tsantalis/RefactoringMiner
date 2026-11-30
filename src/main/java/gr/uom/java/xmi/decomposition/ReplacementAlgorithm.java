@@ -89,7 +89,9 @@ public class ReplacementAlgorithm {
 			List<AbstractExpression> conditions1 = ((CompositeStatementObject)statement1).getExpressions();
 			List<AbstractExpression> conditions2 = ((CompositeStatementObject)statement2).getExpressions().stream()
 					.filter(e -> e.getLocationInfo().getCodeElementType().equals(CodeElementType.WHEN_ENTRY_CONDITION)).toList();
-			if(conditions1.size() == 1 && conditions2.size() == 1 && conditions1.get(0).getString().equals(conditions2.get(0).getString())) {
+			//the Java bitwise operators are Kotlin infix functions, i.e., if((b & 0x40) == 0x40) -> b and 0x40 == 0x40 -> {...}
+			if(conditions1.size() == 1 && conditions2.size() == 1 &&
+					javaBitwiseOperatorsToKotlin(conditions1.get(0).getString(), conditions2.get(0).getString(), conditions1.get(0)).equals(conditions2.get(0).getString())) {
 				return Pair.of(conditions1.get(0), conditions2.get(0));
 			}
 		}

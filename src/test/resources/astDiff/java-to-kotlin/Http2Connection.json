@@ -12242,6 +12242,17 @@
   "firstEndPos" : 14295,
   "secondEndPos" : 12584
 }, {
+  "firstType" : "NumberLiteral",
+  "secondType" : "hex_literal",
+  "firstLabel" : "0x4f4b6f6b",
+  "secondLabel" : "0x4f4b6f6b",
+  "firstParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondParentType" : "value_arguments",
+  "firstPos" : 14297,
+  "secondPos" : 12586,
+  "firstEndPos" : 14307,
+  "secondEndPos" : 12596
+}, {
   "firstType" : "BlockComment",
   "secondType" : "multiline_comment",
   "firstLabel" : "/* \"OKok\" */",
@@ -12252,6 +12263,17 @@
   "secondPos" : 12597,
   "firstEndPos" : 14320,
   "secondEndPos" : 12609
+}, {
+  "firstType" : "NumberLiteral",
+  "secondType" : "hex_literal",
+  "firstLabel" : "0xf09f8da9",
+  "secondLabel" : "0xf607257",
+  "firstParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondParentType" : "prefix_expression",
+  "firstPos" : 14322,
+  "secondPos" : 12612,
+  "firstEndPos" : 14332,
+  "secondEndPos" : 12621
 }, {
   "firstType" : "BlockComment",
   "secondType" : "multiline_comment",
@@ -26388,6 +26410,17 @@
   "firstEndPos" : 28280,
   "secondEndPos" : 25230
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "logical_operator",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "ReturnStatement",
+  "secondParentType" : "conjunction_expression",
+  "firstPos" : 28281,
+  "secondPos" : 25231,
+  "firstEndPos" : 28283,
+  "secondEndPos" : 25233
+}, {
   "firstType" : "InfixExpression",
   "secondType" : "equality_expression",
   "firstLabel" : "",
@@ -26399,6 +26432,17 @@
   "firstEndPos" : 28303,
   "secondEndPos" : 25253
 }, {
+  "firstType" : "InfixExpression",
+  "secondType" : "infix_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ParenthesizedExpression",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 28285,
+  "secondPos" : 25234,
+  "firstEndPos" : 28297,
+  "secondEndPos" : 25248
+}, {
   "firstType" : "SimpleName",
   "secondType" : "simple_identifier",
   "firstLabel" : "streamId",
@@ -26409,6 +26453,17 @@
   "secondPos" : 25234,
   "firstEndPos" : 28293,
   "secondEndPos" : 25242
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "&",
+  "secondLabel" : "and",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "infix_expression",
+  "firstPos" : 28294,
+  "secondPos" : 25243,
+  "firstEndPos" : 28295,
+  "secondEndPos" : 25246
 }, {
   "firstType" : "NumberLiteral",
   "secondType" : "integer_literal",

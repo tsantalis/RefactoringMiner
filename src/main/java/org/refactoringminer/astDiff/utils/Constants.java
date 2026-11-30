@@ -539,6 +539,9 @@ public class Constants {
     public final String INDEXING_SUFFIX = "indexing_suffix";
     public final String INTEGER_LITERAL = "integer_literal";
     public final String FLOAT_LITERAL = "real_literal";
+    public final String HEX_LITERAL = "hex_literal";
+    //the Kotlin infix function call, i.e., b and 0x80
+    public final String INFIX_FUNCTION_EXPRESSION = "infix_expression";
     public final String VARIABLE_DECLARATION = "variable_declaration";
     public final String CLASS_MODIFIER = "class_modifier";
     public final String AS_EXPRESSION = "as_expression";

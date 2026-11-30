@@ -1462,9 +1462,27 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	}
 
 	private static boolean sameCondition(CompositeStatementObject composite1, CodeElementType type1, CompositeStatementObject composite2, CodeElementType type2) {
-		List<String> conditions1 = composite1.getExpressions().stream().filter(e -> e.getLocationInfo().getCodeElementType().equals(type1)).map(e -> e.getString()).toList();
-		List<String> conditions2 = composite2.getExpressions().stream().filter(e -> e.getLocationInfo().getCodeElementType().equals(type2)).map(e -> e.getString()).toList();
-		return !conditions1.isEmpty() && conditions1.equals(conditions2);
+		List<AbstractExpression> conditions1 = composite1.getExpressions().stream().filter(e -> e.getLocationInfo().getCodeElementType().equals(type1)).toList();
+		List<AbstractExpression> conditions2 = composite2.getExpressions().stream().filter(e -> e.getLocationInfo().getCodeElementType().equals(type2)).toList();
+		if(conditions1.isEmpty() || conditions1.size() != conditions2.size()) {
+			return false;
+		}
+		for(int i=0; i<conditions1.size(); i++) {
+			String condition2 = conditions2.get(i).getString();
+			//the Java bitwise operators are Kotlin infix functions, i.e., if((b & 0x80) == 0x80) -> b and 0x80 == 0x80 ->
+			if(!StringBasedHeuristics.javaBitwiseOperatorsToKotlin(conditions1.get(i).getString(), condition2, conditions1.get(i)).equals(condition2)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	//the Java arguments have no space after the comma, i.e., int index=readInt(b,PREFIX_7_BITS); -> val index = readInt(b, PREFIX_7_BITS)
+	private boolean sameInitializer(String initializer1, String initializer2) {
+		if(initializer1.equals(initializer2)) {
+			return true;
+		}
+		return LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN) && initializer1.equals(initializer2.replaceAll(",\\s*", ","));
 	}
 
 	private boolean identicalDepthIndexAndParentType() {
@@ -1479,7 +1497,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				//the Kotlin variable without declared type has the type of its initializer, i.e., String protocolString=x; -> val protocolString = x
 				boolean inferredType = v1.getType() instanceof InferredType || v2.getType() instanceof InferredType;
 				if((v1.equalType(v2) || inferredType) && v1.getInitializer() != null && v2.getInitializer() != null &&
-						v1.getInitializer().getString().equals(v2.getInitializer().getString())) {
+						sameInitializer(v1.getInitializer().getString(), v2.getInitializer().getString())) {
 					equalTypeAndInitializer = true;
 				}
 			}

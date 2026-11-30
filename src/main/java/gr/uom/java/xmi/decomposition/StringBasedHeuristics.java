@@ -209,10 +209,11 @@ public class StringBasedHeuristics {
 						declaration1.getVariableName().equals(declaration2.getVariableName()) && declaration1.equalType(declaration2)) {
 					return true;
 				}
-				//Java variable declaration replaced with Kotlin variable declaration with the same initializer, i.e., int b1 = 0; -> var b1 = 0, long delta = 0; -> var delta = 0L
+				//Java variable declaration replaced with Kotlin variable declaration with the same initializer, i.e., int b1 = 0; -> var b1 = 0, long delta = 0; -> var delta = 0L, boolean b = (x & 0x80) == 0x80; -> val b = x and 0x80 == 0x80
 				if(declaration1.getInitializer() != null && declaration2.getInitializer() != null &&
 						declaration1.getVariableName().equals(declaration2.getVariableName()) &&
-						declaration1.getInitializer().getString().equals(withoutKotlinLongSuffix(declaration2.getInitializer(), declaration1.getInitializer().getString()))) {
+						javaBitwiseOperatorsToKotlin(declaration1.getInitializer().getString(), declaration2.getInitializer().getString(), declaration1.getInitializer())
+							.equals(withoutKotlinLongSuffix(declaration2.getInitializer(), declaration1.getInitializer().getString()))) {
 					return true;
 				}
 			}
@@ -232,6 +233,8 @@ public class StringBasedHeuristics {
 					appliedReplacements.add(new Replacement(before, after, ReplacementType.VARIABLE_NAME));
 				}
 			}
+			//Java bitwise operators replaced with Kotlin infix functions, i.e., int b = value & 0x7f; -> val b = value and 0x7f
+			temp = javaBitwiseOperatorsToKotlin(temp, s2, statement1);
 			for(AbstractCall call : methodInvocations1) {
 				if((s1.contains(call.actualString()) || statement1.getString().contains(call.actualString())) && call.arguments.size() == 0 && !methodInvocations2.contains(call) &&
 						call.getName().equals("isEmpty") && s2.contains(".isNotEmpty()")) {
@@ -422,10 +425,10 @@ public class StringBasedHeuristics {
 				if(!ss1.contains(" += ") && ss2.contains(" += ")) {
 					ss2 = ss2.replaceAll(" += ", "+=");
 				}
-				//the Java compound assignment with a bitwise operator is an assignment with a Kotlin infix function, i.e., b1 |= x; -> b1 = b1 or x
-				Matcher bitwiseAssignment2 = Pattern.compile("^(\\S+) = \\1 (or|and|xor) (.+)$").matcher(ss2);
+				//the Java compound assignment with a bitwise operator is an assignment with a Kotlin infix function, i.e., b1 |= x; -> b1 = b1 or x, value >>>= 7; -> value = value ushr 7
+				Matcher bitwiseAssignment2 = Pattern.compile("^(\\S+) = \\1 (or|and|xor|shl|shr|ushr) (.+)$").matcher(ss2);
 				if(bitwiseAssignment2.matches()) {
-					String operator = bitwiseAssignment2.group(2).equals("or") ? "|" : bitwiseAssignment2.group(2).equals("and") ? "&" : "^";
+					String operator = KOTLIN_TO_JAVA_BITWISE_OPERATORS.get(bitwiseAssignment2.group(2));
 					if(ss1.startsWith(bitwiseAssignment2.group(1) + operator + "=")) {
 						ss2 = bitwiseAssignment2.group(1) + operator + "=" + bitwiseAssignment2.group(3);
 					}
@@ -647,6 +650,46 @@ public class StringBasedHeuristics {
 			list.add(withoutQuotes.strip());
 		}
 		return list;
+	}
+
+	//the Java bitwise operators and their Kotlin infix functions, the longer shift operators first
+	private static final Map<String, String> KOTLIN_TO_JAVA_BITWISE_OPERATORS = new LinkedHashMap<>();
+	static {
+		KOTLIN_TO_JAVA_BITWISE_OPERATORS.put("ushr", ">>>");
+		KOTLIN_TO_JAVA_BITWISE_OPERATORS.put("shr", ">>");
+		KOTLIN_TO_JAVA_BITWISE_OPERATORS.put("shl", "<<");
+		KOTLIN_TO_JAVA_BITWISE_OPERATORS.put("and", "&");
+		KOTLIN_TO_JAVA_BITWISE_OPERATORS.put("or", "|");
+		KOTLIN_TO_JAVA_BITWISE_OPERATORS.put("xor", "^");
+	}
+
+	//the Java bitwise operators written as Kotlin infix functions, when the Kotlin code uses the infix function, i.e., (b & 0x80) == 0x80 -> b and 0x80 == 0x80
+	//the parentheses around a Java bitwise expression are dropped, when the Kotlin code has the expression without them, since an infix function binds tighter than a comparison
+	protected static String javaBitwiseOperatorsToKotlin(String s1, String s2, AbstractCodeFragment fragment1) {
+		String temp = javaBitwiseOperatorsToKotlin(s1, s2);
+		if(temp.equals(s1)) {
+			return s1;
+		}
+		for(LeafExpression parenthesized1 : fragment1.getParenthesizedExpressions()) {
+			String withParentheses = javaBitwiseOperatorsToKotlin(parenthesized1.getString(), s2);
+			String withoutParentheses = withParentheses.substring(1, withParentheses.length() - 1);
+			if(!withParentheses.equals(parenthesized1.getString()) && temp.contains(withParentheses) && !s2.contains(withParentheses) && s2.contains(withoutParentheses)) {
+				temp = temp.replace(withParentheses, withoutParentheses);
+			}
+		}
+		return temp;
+	}
+
+	private static String javaBitwiseOperatorsToKotlin(String s1, String s2) {
+		String temp = s1;
+		for(Map.Entry<String, String> entry : KOTLIN_TO_JAVA_BITWISE_OPERATORS.entrySet()) {
+			String javaOperator = " " + entry.getValue() + " ";
+			String kotlinOperator = " " + entry.getKey() + " ";
+			if(temp.contains(javaOperator) && s2.contains(kotlinOperator)) {
+				temp = temp.replace(javaOperator, kotlinOperator);
+			}
+		}
+		return temp;
 	}
 
 	private static boolean compatibleDiffs(String s1, String s2, ReplacementInfo info, String diff1, String diff2) {

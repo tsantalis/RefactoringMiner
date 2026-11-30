@@ -14032,6 +14032,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								removedMethodWithIdenticalBodyFound = true;
 								break;
 							}
+							//the Java method migrated to Kotlin is still unmatched, since its parameter types changed, i.e., int readInt(int firstByte, int prefixMask) -> fun readInt(firstByte: Int, prefixMask: Int): Int
+							if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN) && removedOperation.getName().equals(matchingOperation.getName()) &&
+									removedOperation.getParameterNameList().equals(matchingOperation.getParameterNameList())) {
+								removedMethodWithIdenticalBodyFound = true;
+								break;
+							}
 						}
 						if(!removedMethodWithIdenticalBodyFound) {
 							return true;

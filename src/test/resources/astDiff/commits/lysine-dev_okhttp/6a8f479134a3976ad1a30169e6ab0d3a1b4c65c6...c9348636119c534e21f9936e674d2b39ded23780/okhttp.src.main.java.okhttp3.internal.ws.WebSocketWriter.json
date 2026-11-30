@@ -3948,6 +3948,83 @@
   "firstEndPos" : 4184,
   "secondEndPos" : 3667
 }, {
+  "firstType" : "VariableDeclarationStatement",
+  "secondType" : "property_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "function_body",
+  "firstPos" : 4198,
+  "secondPos" : 3680,
+  "firstEndPos" : 4228,
+  "secondEndPos" : 3710
+}, {
+  "firstType" : "VariableDeclarationFragment",
+  "secondType" : "affectation_operator",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 4202,
+  "secondPos" : 3687,
+  "firstEndPos" : 4227,
+  "secondEndPos" : 3688
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "b0",
+  "secondLabel" : "b0",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 4202,
+  "secondPos" : 3684,
+  "firstEndPos" : 4204,
+  "secondEndPos" : 3686
+}, {
+  "firstType" : "InfixExpression",
+  "secondType" : "infix_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 4207,
+  "secondPos" : 3689,
+  "firstEndPos" : 4227,
+  "secondEndPos" : 3710
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "B0_FLAG_FIN",
+  "secondLabel" : "B0_FLAG_FIN",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "infix_expression",
+  "firstPos" : 4207,
+  "secondPos" : 3689,
+  "firstEndPos" : 4218,
+  "secondEndPos" : 3700
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "|",
+  "secondLabel" : "or",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "infix_expression",
+  "firstPos" : 4219,
+  "secondPos" : 3701,
+  "firstEndPos" : 4220,
+  "secondEndPos" : 3703
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "opcode",
+  "secondLabel" : "opcode",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "infix_expression",
+  "firstPos" : 4221,
+  "secondPos" : 3704,
+  "firstEndPos" : 4227,
+  "secondEndPos" : 3710
+}, {
   "firstType" : "ExpressionStatement",
   "secondType" : "call_expression",
   "firstLabel" : "",

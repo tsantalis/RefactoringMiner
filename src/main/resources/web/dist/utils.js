@@ -7,6 +7,7 @@ function getEditorOptions(config, text) {
         scrollBeyondLastLine: false,
         lineDecorationsWidth: 0,
         glyphMargin: false,
+        folding: config.moved !== true,
         scrollbar: {
             alwaysConsumeMouseWheel: false,
             vertical: config.spv === true ? 'hidden' : 'auto'

@@ -38,6 +38,12 @@ public class TestFixtureRefactoringsTest {
     @CsvSource({
             // FP moved source: getModuleName() moved to another class keeps its code: no Extract Fixture from it
             "https://github.com/romanchyla/montysolr.git, 39fec1a6c133c98c5c89b6866699699a68d160c3",
+            // FP between classes: new fixtures written in sibling classes with the same code: no Extract Fixture
+            "https://github.com/Alovoa/alovoa.git, 9c017939b0092cd25de7f657a62a625b1b62abdf",
+            // FP moved class: the fixture of a test class moved to another file: no Extract Fixture
+            "https://github.com/orhanobut/hawk.git, 7b430831528a4d951d0bdb22cedbf8107f79e086",
+            // FP between classes: fixtures of unrelated classes gaining similar code: no Move Code
+            "https://github.com/arces-wot/SEPA.git, f026fdf7e796e0494006df9db16628a351066ff5",
             // FP3 split: part of a fixture moved into a new fixture: Split Fixture, not Extract Fixture
             "https://github.com/o19s/elasticsearch-learning-to-rank.git, 919feb4c77c2414264c02ae6433b57677b7d222c",
             // FP3 split: part of a fixture moved into a new fixture: Split Fixture, not Extract Fixture

@@ -1003,7 +1003,9 @@ public class ReplacementAlgorithm {
 					oneIsVariableDeclarationTheOtherIsReturnStatement(s1, s2, variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2) || oneIsVariableDeclarationTheOtherIsReturnStatement(statement1.getString(), statement2.getString(), variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2) ||
 					oneIsVariableDeclarationTheOtherIsReturnStatement(replacementInfo.getArgumentizedString1(), replacementInfo.getArgumentizedString2(), variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2) ||
 					(invocationCoveringTheEntireStatement1 == null && invocationCoveringTheEntireStatement2 == null && creationCoveringTheEntireStatement1 == null && creationCoveringTheEntireStatement2 == null && wrapInMethodCall(s1, s2, methodInvocationMap1, replacementInfo)) ||
-					(containsValidOperatorReplacements(replacementInfo, LANG1, LANG2) && (equalAfterInfixExpressionExpansion(s1, s2, replacementInfo, statement1.getInfixExpressions()) || commonConditional(s1, s2, parameterToArgumentMap, replacementInfo, statement1, statement2, operationBodyMapper, isomorphic))) ||
+					(containsValidOperatorReplacements(replacementInfo, LANG1, LANG2) && (equalAfterInfixExpressionExpansion(s1, s2, replacementInfo, statement1.getInfixExpressions()) ||
+					//the if and the when entry with the same condition are matched as a whole later, not by their sub-conditions, i.e., if(b == 0x10 || b == 0) -> b == 0x10 || b == 0 -> {...}
+					(sameConditionInIfAndWhenEntry(statement1, statement2) == null && commonConditional(s1, s2, parameterToArgumentMap, replacementInfo, statement1, statement2, operationBodyMapper, isomorphic)))) ||
 					differOnlyInCastExpressionOrPrefixOperatorOrInfixOperand(s1, s2, methodInvocationMap1, methodInvocationMap2, statement1, statement2, variableDeclarations1, variableDeclarations2, replacementInfo, operationBodyMapper) ||
 					equalAfterArgumentMerge(s1, s2, replacementInfo, LANG1, LANG2) ||
 					equalAfterNewArgumentAdditions(s1, s2, replacementInfo, operationBodyMapper) ||

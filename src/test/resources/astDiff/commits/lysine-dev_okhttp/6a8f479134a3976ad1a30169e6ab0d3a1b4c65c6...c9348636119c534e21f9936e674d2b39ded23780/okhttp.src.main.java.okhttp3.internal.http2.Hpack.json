@@ -4531,6 +4531,116 @@
   "firstEndPos" : 7816,
   "secondEndPos" : 7826
 }, {
+  "firstType" : "InfixExpression",
+  "secondType" : "disjunction_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "IfStatement",
+  "secondParentType" : "when_condition",
+  "firstPos" : 7519,
+  "secondPos" : 7684,
+  "firstEndPos" : 7538,
+  "secondEndPos" : 7703
+}, {
+  "firstType" : "InfixExpression",
+  "secondType" : "equality_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "disjunction_expression",
+  "firstPos" : 7519,
+  "secondPos" : 7684,
+  "firstEndPos" : 7528,
+  "secondEndPos" : 7693
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "b",
+  "secondLabel" : "b",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 7519,
+  "secondPos" : 7684,
+  "firstEndPos" : 7520,
+  "secondEndPos" : 7685
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "comparison_operator",
+  "firstLabel" : "==",
+  "secondLabel" : "==",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 7521,
+  "secondPos" : 7686,
+  "firstEndPos" : 7523,
+  "secondEndPos" : 7688
+}, {
+  "firstType" : "NumberLiteral",
+  "secondType" : "hex_literal",
+  "firstLabel" : "0x10",
+  "secondLabel" : "0x10",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 7524,
+  "secondPos" : 7689,
+  "firstEndPos" : 7528,
+  "secondEndPos" : 7693
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "logical_operator",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "disjunction_expression",
+  "firstPos" : 7529,
+  "secondPos" : 7694,
+  "firstEndPos" : 7531,
+  "secondEndPos" : 7696
+}, {
+  "firstType" : "InfixExpression",
+  "secondType" : "equality_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "disjunction_expression",
+  "firstPos" : 7532,
+  "secondPos" : 7697,
+  "firstEndPos" : 7538,
+  "secondEndPos" : 7703
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "b",
+  "secondLabel" : "b",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 7532,
+  "secondPos" : 7697,
+  "firstEndPos" : 7533,
+  "secondEndPos" : 7698
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "comparison_operator",
+  "firstLabel" : "==",
+  "secondLabel" : "==",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 7534,
+  "secondPos" : 7699,
+  "firstEndPos" : 7536,
+  "secondEndPos" : 7701
+}, {
+  "firstType" : "NumberLiteral",
+  "secondType" : "integer_literal",
+  "firstLabel" : "0",
+  "secondLabel" : "0",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 7537,
+  "secondPos" : 7702,
+  "firstEndPos" : 7538,
+  "secondEndPos" : 7703
+}, {
   "firstType" : "Block",
   "secondType" : "control_structure_body",
   "firstLabel" : "",

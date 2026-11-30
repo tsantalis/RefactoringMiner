@@ -36,6 +36,8 @@ public class TestFixtureRefactoringsTest {
 
     @ParameterizedTest
     @CsvSource({
+            // FP moved source: getModuleName() moved to another class keeps its code: no Extract Fixture from it
+            "https://github.com/romanchyla/montysolr.git, 39fec1a6c133c98c5c89b6866699699a68d160c3",
             // FP3 split: part of a fixture moved into a new fixture: Split Fixture, not Extract Fixture
             "https://github.com/o19s/elasticsearch-learning-to-rank.git, 919feb4c77c2414264c02ae6433b57677b7d222c",
             // FP3 split: part of a fixture moved into a new fixture: Split Fixture, not Extract Fixture

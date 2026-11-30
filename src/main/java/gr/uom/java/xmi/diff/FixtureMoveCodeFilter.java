@@ -53,6 +53,11 @@ public class FixtureMoveCodeFilter {
 	private final UMLModel childModel;
 	private final Map<String, UMLClass> parentClasses = new HashMap<>();
 	private final Map<String, UMLClass> childClasses = new HashMap<>();
+	//classes and operations renamed or moved by the commit, both ways, to find an operation on the other side
+	private final Map<String, String> nextClassName = new HashMap<>();
+	private final Map<String, String> previousClassName = new HashMap<>();
+	private final Map<VariableDeclarationContainer, VariableDeclarationContainer> nextOperation = new HashMap<>();
+	private final Map<VariableDeclarationContainer, VariableDeclarationContainer> previousOperation = new HashMap<>();
 
 	public FixtureMoveCodeFilter(UMLModel parentModel, UMLModel childModel) {
 		this.parentModel = parentModel;
@@ -75,7 +80,35 @@ public class FixtureMoveCodeFilter {
 		return false;
 	}
 
+	private void indexRenamesAndMoves(Set<Refactoring> refactorings) {
+		for(Refactoring r : refactorings) {
+			String before = null, after = null;
+			if(r instanceof RenameClassRefactoring rename) {
+				before = rename.getOriginalClassName(); after = rename.getRenamedClassName();
+			}
+			else if(r instanceof MoveClassRefactoring move) {
+				before = move.getOriginalClassName(); after = move.getMovedClassName();
+			}
+			else if(r instanceof MoveAndRenameClassRefactoring move) {
+				before = move.getOriginalClassName(); after = move.getRenamedClassName();
+			}
+			else if(r instanceof MoveOperationRefactoring move) {
+				nextOperation.put(move.getOriginalOperation(), move.getMovedOperation());
+				previousOperation.put(move.getMovedOperation(), move.getOriginalOperation());
+			}
+			else if(r instanceof RenameOperationRefactoring rename) {
+				nextOperation.put(rename.getOriginalOperation(), rename.getRenamedOperation());
+				previousOperation.put(rename.getRenamedOperation(), rename.getOriginalOperation());
+			}
+			if(before != null && after != null) {
+				nextClassName.put(before, after);
+				previousClassName.put(after, before);
+			}
+		}
+	}
+
 	public Set<Refactoring> filter(Set<Refactoring> refactorings) {
+		indexRenamesAndMoves(refactorings);
 		Set<Refactoring> kept = new LinkedHashSet<>();
 		for(Refactoring r : refactorings) {
 			if(!targetsFixture(r)) {
@@ -173,6 +206,10 @@ public class FixtureMoveCodeFilter {
 		return false;
 	}
 
+	private static boolean isFixture(VariableDeclarationContainer container) {
+		return container.isSetUpMethod() || container.isTearDownMethod();
+	}
+
 	private boolean existedAsFixture(VariableDeclarationContainer target) {
 		VariableDeclarationContainer previous = counterpart(target, parentClasses);
 		return previous != null && (previous.isSetUpMethod() || previous.isTearDownMethod());
@@ -187,9 +224,26 @@ public class FixtureMoveCodeFilter {
 		return s.length() > 1;
 	}
 
-	//the operation of the same class (by name) and the same name and parameter types, on the other side of the commit
-	private static VariableDeclarationContainer counterpart(VariableDeclarationContainer container, Map<String, UMLClass> classes) {
-		UMLClass umlClass = classes.get(container.getClassName());
+	//the operation on the other side of the commit: renamed or moved (as RefactoringMiner found), or of the same (possibly
+	//renamed or moved) class with the same name and parameter types
+	private VariableDeclarationContainer counterpart(VariableDeclarationContainer container, Map<String, UMLClass> classes) {
+		//renames and moves are followed only forward, for the source: whether a target fixture is new is a matter of the
+		//fixture's own name (a fixture renamed while taking code is a renamed fixture, not a fixture that existed)
+		boolean toNext = classes == childClasses;
+		if(toNext) {
+			VariableDeclarationContainer moved = nextOperation.get(container);
+			//a test or helper renamed or moved onto a set-up or tear-down method does not live on there: the fixture is where
+			//its code moved to (initTables(conn) becoming @BeforeClass initTables(), or a sibling class's new fixture that
+			//RefactoringMiner pairs it with), so the source is looked up by its class and name instead
+			if(moved != null && (isFixture(container) || !isFixture(moved))) {
+				return moved;
+			}
+		}
+		String className = container.getClassName();
+		if(toNext) {
+			className = nextClassName.getOrDefault(className, className);
+		}
+		UMLClass umlClass = classes.get(className);
 		if(umlClass == null) {
 			return null;
 		}

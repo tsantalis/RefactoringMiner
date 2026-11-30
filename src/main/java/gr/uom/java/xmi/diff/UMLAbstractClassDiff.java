@@ -6509,10 +6509,14 @@ public abstract class UMLAbstractClassDiff {
 
 	private boolean gettersWithDifferentReturnType(UMLOperation removedOperation, UMLOperation addedOperation) {
 		if(removedOperation.isGetter() && addedOperation.isGetter()) {
-			UMLType type1 = removedOperation.getReturnParameter().getType();
-			UMLType type2 = addedOperation.getReturnParameter().getType();
-			if(!removedOperation.equalReturnParameter(addedOperation) && !type1.compatibleTypes(type2) && !sameAttributeIndex(removedOperation, addedOperation)) {
-				return true;
+			UMLParameter returnParam1 = removedOperation.getReturnParameter();
+			UMLParameter returnParam2 = addedOperation.getReturnParameter();
+			if(returnParam1 != null && returnParam2 != null) {
+				UMLType type1 = returnParam1.getType();
+				UMLType type2 = returnParam2.getType();
+				if(!removedOperation.equalReturnParameter(addedOperation) && !type1.compatibleTypes(type2) && !sameAttributeIndex(removedOperation, addedOperation)) {
+					return true;
+				}
 			}
 		}
 		return false;

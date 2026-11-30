@@ -862,6 +862,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 					checkForAliasedVariable(initializer, replacement, nonMappedLeavesT2, classDiff, insideExtractedOrInlinedMethod);
 					if(comprehensionMatch || initializer.toString().equals(before) || initializer.toString().replace("\s", "").equals(before.replace("\s", "")) ||
 							initializer.toString().equals(LANG2.THIS_DOT + before) ||
+							nonNullAssertionMatch(initializer, before, LANG2) ||
 							overlappingExtractVariable(initializer, before, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + before) ||
 							ternaryMatch(initializer, before) ||
@@ -1455,6 +1456,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 				if(variableName.equals(before) && initializer != null) {
 					if(initializer.toString().equals(after) ||
 							initializer.toString().equals(LANG1.THIS_DOT + after) ||
+							nonNullAssertionMatch(initializer, after, LANG1) ||
 							overlappingExtractVariable(initializer, after, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + after) ||
 							ternaryMatch(initializer, after) ||
@@ -2007,6 +2009,17 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			if(replacedExpression.startsWith(type + LANG2.METHOD_REFERENCE + "new")) {
 				return true;
 			}
+		}
+		return false;
+	}
+
+	//the non-null assertion is erased at runtime, i.e., dynamicTable[j] -> val toEvict = dynamicTable[j]!! in Kotlin, or expr -> const x = expr! in TypeScript
+	private static boolean nonNullAssertionMatch(AbstractExpression initializer, String replacedExpression, Constants lang) {
+		if(lang.equals(Constants.KOTLIN)) {
+			return initializer.toString().equals(replacedExpression + "!!");
+		}
+		if(lang.equals(Constants.TYPESCRIPT)) {
+			return initializer.toString().equals(replacedExpression + "!");
 		}
 		return false;
 	}

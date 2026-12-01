@@ -1629,9 +1629,6 @@ public abstract class UMLAbstractClassDiff {
 			if(a2 == null) {
 				a2 = findAttributeInNextClass(PrefixSuffixUtils.normalize(after, LANG2));
 			}
-			if(a2 != null && renamedToOtherAttribute(mergedAttributes, a2)) {
-				continue;
-			}
 			Set<CandidateMergeVariableRefactoring> set = mergeMap.get(merge);
 			for(CandidateMergeVariableRefactoring candidate : set) {
 				if(mergedVariables.size() > 1 && mergedVariables.size() == merge.getMergedVariables().size() && a2 != null &&
@@ -2225,27 +2222,6 @@ public abstract class UMLAbstractClassDiff {
 				else if(!rename.getOriginalAttribute().equals(a1) && rename.getRenamedAttribute().equals(a2)) {
 					return true;
 				}
-			}
-		}
-		return false;
-	}
-
-	//a merged attribute with evidence of a rename to another attribute of the class is not merged, i.e., executionResult -> started in if(executionResult != null) -> if(!started)
-	//of NodeTestTask in junit5 c1d682ae, where only executionErrors became throwableCollector
-	private boolean renamedToOtherAttribute(Set<UMLAttribute> mergedAttributes, UMLAttribute newAttribute) {
-		for(Replacement pattern : renameMap.keySet()) {
-			String before = pattern.getBefore();
-			String after = pattern.getAfter();
-			if(before.contains(".") && before.startsWith(LANG1.THIS_DOT)) {
-				before = before.substring(before.lastIndexOf(".") + 1);
-			}
-			if(after.contains(".") && after.startsWith(LANG2.THIS_DOT)) {
-				after = after.substring(after.lastIndexOf(".") + 1);
-			}
-			UMLAttribute a1 = findAttributeInOriginalClass(before);
-			UMLAttribute a2 = findAttributeInNextClass(after);
-			if(a1 != null && a2 != null && mergedAttributes.contains(a1) && !a2.equals(newAttribute)) {
-				return true;
 			}
 		}
 		return false;

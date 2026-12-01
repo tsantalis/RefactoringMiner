@@ -2443,7 +2443,7 @@ public class VariableReplacementAnalysis {
 			for(String before : befores) {
 				Replacement replacement = new Replacement(before, after, ReplacementType.VARIABLE_NAME);
 				if(allConsistentRenames.contains(replacement) || aftersByBefore.get(before).size() > 1 || variables2.contains(before) ||
-						!getVariableDeclaration1(replacement).isEmpty()) {
+						!getVariableDeclaration1(replacement).isEmpty() || referenceMappedToOtherAddedAttribute(before, after)) {
 					allAttributes = false;
 					break;
 				}
@@ -2454,6 +2454,38 @@ public class VariableReplacementAnalysis {
 				candidateAttributeMerges.add(new CandidateMergeVariableRefactoring(befores, after, operation1, operation2, references));
 			}
 		}
+	}
+
+	//a removed attribute with a reference mapped to a reference of another added attribute is not merged into the after attribute, i.e., if(executionResult != null) -> if(!started)
+	//in reportCompletion of NodeTestTask in junit5 c1d682ae, where the unchanged neighbour attributes supporting executionResult -> started are missing from partial models
+	private boolean referenceMappedToOtherAddedAttribute(String before, String after) {
+		if(classDiff == null) {
+			return false;
+		}
+		String beforeName = before.startsWith(mapper.LANG1.THIS_DOT) ? before.substring(mapper.LANG1.THIS_DOT.length()) : before;
+		String afterName = after.startsWith(mapper.LANG2.THIS_DOT) ? after.substring(mapper.LANG2.THIS_DOT.length()) : after;
+		boolean removedAttribute = false;
+		for(UMLAttribute attribute : classDiff.getRemovedAttributes()) {
+			if(attribute.getName().equals(beforeName)) {
+				removedAttribute = true;
+				break;
+			}
+		}
+		if(!removedAttribute) {
+			return false;
+		}
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			String s1 = mapping.getFragment1().getString();
+			String s2 = mapping.getFragment2().getString();
+			if(ReplacementUtil.contains(s1, beforeName) && !ReplacementUtil.contains(s2, beforeName) && !ReplacementUtil.contains(s2, afterName)) {
+				for(UMLAttribute attribute : classDiff.getAddedAttributes()) {
+					if(!attribute.getName().equals(afterName) && ReplacementUtil.contains(s2, attribute.getName()) && !ReplacementUtil.contains(s1, attribute.getName())) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 
 	//a local variable of a function nested in the mapped container replaced with a parameter the function already had is not a rename, i.e., chartEvent -> e

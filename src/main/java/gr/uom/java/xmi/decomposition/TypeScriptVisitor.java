@@ -161,9 +161,16 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 				memberExpr.getParent() instanceof Swc4jAstCallExpr call && call.getCallee() == memberExpr;
 		if(node.getParent() instanceof Swc4jAstMemberExpr && !callee) {
 			LeafExpression varDeclarator = new LeafExpression(sourceFolder, filePath, node.getParent(), CodeElementType.SIMPLE_NAME, container, fileContent);
-			variables.add(varDeclarator);
+			addVariable(varDeclarator);
 		}
 		return super.visitThisExpr(node);
+	}
+
+	//a member expression inside another member expression is already added by visitMemberExpr, i.e., this.field in this.field.bar()
+	private void addVariable(LeafExpression variable) {
+		if(!variables.contains(variable)) {
+			variables.add(variable);
+		}
 	}
 
 	//a class referenced as a value, unlike the callee of new C() or C() and the name of the class declaration
@@ -211,7 +218,7 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 			variables.add(name);
 			if(node.getParent() instanceof Swc4jAstMemberExpr && !(node.getParent().getParent() instanceof Swc4jAstCallExpr)) {
 				LeafExpression memberExpr = new LeafExpression(sourceFolder, filePath, node.getParent(), CodeElementType.SIMPLE_NAME, container, fileContent);
-				variables.add(memberExpr);
+				addVariable(memberExpr);
 				//the name of the property of a variable declared with a type reference, like the name of a field access in Java, i.e., isColumnstore in return action.isColumnstore
 				//for action: IsColumnstoreAction, replaced by hasColumnstoreProjection when the property is renamed (compass 5f1e7cdb is-columnstore.ts)
 				if(((Swc4jAstMemberExpr)node.getParent()).getProp() instanceof Swc4jAstIdentName propName && declaredWithTypeReference(identifier)) {
@@ -223,6 +230,11 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 		else if(declaredClass(identifier) && classUsedAsValue(node)) {
 			//a class used as a value is like a variable, i.e., Foo in Foo.foo, which can be extracted to a variable (const oldFoo = Foo;),
 			//or C in [C, C] and _class = C, where babel extracts C to _class (babel 3caeeb18)
+			LeafExpression name = new LeafExpression(sourceFolder, filePath, node, CodeElementType.SIMPLE_NAME, container, fileContent);
+			variables.add(name);
+		}
+		else if(node.getParent() instanceof Swc4jAstMemberExpr receiver && receiver.getObj() == node) {
+			//a receiver not declared in the file is a variable, like a simple name in Java, i.e., client in client.query() for import { client } or the global console in console.log()
 			LeafExpression name = new LeafExpression(sourceFolder, filePath, node, CodeElementType.SIMPLE_NAME, container, fileContent);
 			variables.add(name);
 		}

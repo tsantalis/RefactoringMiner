@@ -4687,13 +4687,14 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					matchedVariables.add(Pair.of(rename.getOriginalVariable(), rename.getRenamedVariable()));
 				}
 			}
-			//a test becoming a parameterized test without a change of its name, whichever step paired them,
-			//i.e., @Test f0_sfa() -> @ParameterizedTest(name = "[{arguments}]") @ArgumentsSource(DncTestArguments.class) f0_sfa(), which reads the configuration injected through the constructor of its class (DNC 3783aea8),
-			//or @Test statisticsFile_containsExpectedStats(@TempDir File tempDir) -> @ParameterizedTest @EnumSource(RepairStrategy.class) statisticsFile_containsExpectedStats(RepairStrategy repairStrategy, @TempDir File tempDir) (sorald ceb2aa42),
-			//unless the parameterized test is already reported with its data provider, which an equal refactoring would replace
+			//a test becoming a parameterized test, whichever step paired them, i.e., @Test f0_sfa() -> @ParameterizedTest(name = "[{arguments}]") @ArgumentsSource(DncTestArguments.class) f0_sfa(),
+			//which reads the configuration injected through the constructor of its class (DNC 3783aea8), or @Test statisticsFile_containsExpectedStats(@TempDir File tempDir)
+			//-> @ParameterizedTest @EnumSource(RepairStrategy.class) statisticsFile_containsExpectedStats(RepairStrategy repairStrategy, @TempDir File tempDir) (sorald ceb2aa42),
+			//unless the parameterized test is already reported with its data provider, which an equal refactoring would replace;
+			//a test moved between a removed and an added class has no class diff, so UMLModelDiff reports it, and the class diff its mapper is handed to, if the move is tentative
 			UMLOperation operation1 = getOperation1();
 			UMLOperation operation2 = getOperation2();
-			if(classDiff != null && operation1.getName().equals(operation2.getName()) && UMLAbstractClassDiff.testParameterizedInto(operation1, operation2) && !classDiff.parameterizedTestReported(operation2)) {
+			if(classDiff != null && UMLAbstractClassDiff.parameterizedByPairing(operation1, operation2) && !classDiff.parameterizedTestReported(operation2)) {
 				temp.add(new ParameterizeTestRefactoring(this, classDiff.migratedTest(operation1)));
 			}
 			//the removed tests calling the helper that became the parameterized test with their values as rows,

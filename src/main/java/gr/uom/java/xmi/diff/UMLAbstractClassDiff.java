@@ -1976,6 +1976,13 @@ public abstract class UMLAbstractClassDiff {
 				refactorings.add(newRefactoring);
 			}
 		}
+		//the mapper of a tentative move handed to this class diff has no class diff, so its own refactorings cannot report the parameterized test,
+		//i.e., test3ThatErasureOfSingleExperimentsWorks() -> testThatErasureOfSingleExperimentsWorks(dbConfig, config, experimentRunnerMethod) of ExperimentRunnerBasicTest (AILibs e0b602a5)
+		UMLOperation test = mapper.getOperation1(), parameterizedTest = mapper.getOperation2();
+		if(mapper.getClassDiff() == null && test != null && parameterizedTest != null && parameterizedByPairing(test, parameterizedTest) &&
+				refactorings.stream().noneMatch(r -> r instanceof ParameterizeTestRefactoring parameterize && parameterize.getParameterizedTestOperation().equals(parameterizedTest))) {
+			refactorings.add(new ParameterizeTestRefactoring(mapper, migratedTest(test)));
+		}
 		processCandidateAttributeRenames(mapper.getCandidateAttributeRenames(), refactorings);
 		for(CandidateMergeVariableRefactoring candidate : mapper.getCandidateAttributeMerges()) {
 			int movedAttributes = movedAttributeCount(candidate);
@@ -4084,8 +4091,13 @@ public abstract class UMLAbstractClassDiff {
 	//or a class declaring a JUnit 4 rule re-running every test once per value, i.e., @Rule CoordinateSystem2DTestRule replaced with @ParameterizedTest @EnumSource(CoordinateSystem2D.class),
 	//so its port to a JUnit 5 @ParameterizedTest migrates the parameterized test instead of introducing one
 	private boolean alreadyDataDriven(UMLOperation operation) {
+		return alreadyDataDriven(operation, modelDiff, originalClass);
+	}
+
+	//the model diff, or the original class when there is no model diff, resolves the class of the test
+	private static boolean alreadyDataDriven(UMLOperation operation, UMLModelDiff modelDiff, UMLAbstractClass originalClass) {
 		UMLAbstractClass umlClass = modelDiff != null ? modelDiff.findClassInParentModel(operation.getClassName()) : null;
-		if(umlClass == null && originalClass.getName().equals(operation.getClassName())) {
+		if(umlClass == null && originalClass != null && originalClass.getName().equals(operation.getClassName())) {
 			umlClass = originalClass;
 		}
 		//the constructor of an abstract base test may take the values its subclasses pass with super(...), so only the class declaring the test is checked
@@ -4111,7 +4123,7 @@ public abstract class UMLAbstractClassDiff {
 					}
 				}
 			}
-			if(modelDiff != null && rerunsTestsWithRule(umlClass)) {
+			if(modelDiff != null && rerunsTestsWithRule(umlClass, modelDiff)) {
 				return true;
 			}
 			UMLType superclass = umlClass.getSuperclass();
@@ -4135,20 +4147,24 @@ public abstract class UMLAbstractClassDiff {
 	//a JUnit 5 @Test cannot receive test data: its parameters are resolved by extensions, i.e., @TempDir Path tempDir or VertxTestContext testContext,
 	//unlike the parameters of a JUnit 4 theory or of a test run by JUnitParams or junit-dataprovider
 	private boolean junit5Test(UMLOperation operation) {
+		return junit5Test(operation, modelDiff, originalClass);
+	}
+
+	private static boolean junit5Test(UMLOperation operation, UMLModelDiff modelDiff, UMLAbstractClass originalClass) {
 		for(UMLAnnotation annotation : operation.getAnnotations()) {
 			if(annotation.getTypeName().equals("org.junit.jupiter.api.Test")) {
 				return true;
 			}
 		}
 		UMLAbstractClass umlClass = modelDiff != null ? modelDiff.findClassInParentModel(operation.getClassName()) : null;
-		if(umlClass == null && originalClass.getName().equals(operation.getClassName())) {
+		if(umlClass == null && originalClass != null && originalClass.getName().equals(operation.getClassName())) {
 			umlClass = originalClass;
 		}
 		return umlClass != null && umlClass.imports("org.junit.jupiter.api.Test");
 	}
 
 	//a @Rule or @ClassRule field whose rule class (in the old code) evaluates the wrapped statement in a loop, so the tests run once per value
-	private boolean rerunsTestsWithRule(UMLAbstractClass umlClass) {
+	private static boolean rerunsTestsWithRule(UMLAbstractClass umlClass, UMLModelDiff modelDiff) {
 		for(UMLAttribute attribute : umlClass.getAttributes()) {
 			boolean rule = false;
 			for(UMLAnnotation annotation : attribute.getAnnotations()) {
@@ -4614,6 +4630,14 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
+	//a test becoming a parameterized test with the same name, or in another class with a name sharing a token, whichever step paired them, i.e., @Test emptyArgCases() of the @Nested class
+	//ArgCheckerTest.CheckNotEmptyTest -> @ParameterizedTest @ValueSource(...) emptyArgCases(String emptyArg) of ArgCheckerTest (triplea 1066672f), testNewImage() -> createNewComposition(FillType) of NewImageTest (Pixelitor 1e253f71),
+	//or singleChannelStorage_itemInSpoke_item() of SingleItemStorageTest -> bothChannelStorage_itemInSpoke_item(ChannelType) of StorageTest, merging SingleItemStorageTest, BatchItemStorageTest and BothItemStorageTest (flightstats/hub 31582e2d)
+	public static boolean parameterizedByPairing(UMLOperation test, UMLOperation parameterizedTest) {
+		boolean otherClass = !test.getClassName().equals(parameterizedTest.getClassName()) || !test.getLocationInfo().getFilePath().equals(parameterizedTest.getLocationInfo().getFilePath());
+		return testParameterizedInto(test, parameterizedTest) && (test.getName().equals(parameterizedTest.getName()) || (otherClass && commonNameToken(test, parameterizedTest)));
+	}
+
 	//a test becoming a test parameterized by a source annotation, i.e., @Test emptyArgCases() -> @ParameterizedTest @ValueSource(...) emptyArgCases(String emptyArg)
 	public static boolean testParameterizedInto(UMLOperation test, UMLOperation parameterizedTest) {
 		return test.hasTestAnnotation() && !test.hasParameterizedTestAnnotation() && parameterizedTest.hasParameterizedTestAnnotation() &&
@@ -4621,9 +4645,29 @@ public abstract class UMLAbstractClassDiff {
 				parameterizedTest.getAnnotations().stream().anyMatch(a -> SourceAnnotation.isSourceAnnotation(a) || SourceAnnotation.isCustomSourceAnnotation(a));
 	}
 
+	//the names of the tests share a token, as the tests merged into a parameterized test of the same class, i.e., testNewImage() -> createNewComposition(FillType) (Pixelitor 1e253f71),
+	//unlike parsingShouldFailIfTlsDisableClientAuthenticationHasAValue() -> missingRequiredParamShowsAppropriateError(String) (ethsigner 989241dd)
+	public static boolean commonNameToken(UMLOperation test, UMLOperation parameterizedTest) {
+		String[] tokens1 = LeafType.splitCamelCase(test.getName());
+		String[] tokens2 = LeafType.splitCamelCase(parameterizedTest.getName());
+		for(String token1 : tokens1) {
+			for(String token2 : tokens2) {
+				//case-insensitive startsWith, since testNewImage splits into New, while newImage splits into new
+				if(token1.regionMatches(true, 0, token2, 0, token2.length())) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	//a test with parameters or in a data-driven class was already parameterized, so its port to a @ParameterizedTest migrates it
 	public boolean migratedTest(UMLOperation test) {
-		return alreadyDataDriven(test) || (!test.getParameterNameList().isEmpty() && !junit5Test(test));
+		return migratedTest(test, modelDiff, originalClass);
+	}
+
+	public static boolean migratedTest(UMLOperation test, UMLModelDiff modelDiff, UMLAbstractClass originalClass) {
+		return alreadyDataDriven(test, modelDiff, originalClass) || (!test.getParameterNameList().isEmpty() && !junit5Test(test, modelDiff, originalClass));
 	}
 
 	//each call to the helper is mapped to the statement adding a row with the same values, as the call and the row differ in the name and the expression of the call,

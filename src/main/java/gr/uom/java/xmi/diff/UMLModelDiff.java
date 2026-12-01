@@ -59,6 +59,7 @@ import gr.uom.java.xmi.diff.MoveCodeRefactoring.Type;
 import static gr.uom.java.xmi.diff.UMLClassBaseDiff.BUILDER_STATEMENT_RATIO_THRESHOLD;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumSet;
@@ -5342,7 +5343,8 @@ public class UMLModelDiff {
 							MatchResult matchResult = new MatchResult(refs.size(), 0, 0, 0, totalOperations, totalAttributes, 0, 0, true);
 							UMLClassRenameDiff renameDiff = new UMLClassRenameDiff((UMLClass)parentClass, (UMLClass)childClass, this, matchResult);
 							renameDiff.process();
-							refactorings.addAll(renameDiff.getRefactorings());
+							List<Refactoring> renameDiffRefactorings = renameDiff.getRefactorings();
+							refactorings.addAll(renameDiffRefactorings);
 							classRenameDiffList.add(renameDiff);
 							Refactoring refactoring = null;
 							if(renameDiff.samePackage())
@@ -5360,7 +5362,10 @@ public class UMLModelDiff {
 								}
 								refactorings.remove(moveRef);
 							}
-							refactorings.removeAll(movesOfOperationsMatchedInClassDiff(renameDiff, refactorings));
+							Set<Refactoring> movesMatchedInClassDiff = movesOfOperationsMatchedInClassDiff(renameDiff, refactorings);
+							refactorings.removeAll(movesMatchedInClassDiff);
+							removeParameterizedTestsOfMoves(refs, renameDiffRefactorings);
+							removeParameterizedTestsOfMoves(movesMatchedInClassDiff, renameDiffRefactorings);
 							//eliminate inner classes being reported as moved
 							List<MoveClassRefactoring> toBeRemoved = new ArrayList<MoveClassRefactoring>();
 							for(Refactoring r : refactorings) {
@@ -5380,7 +5385,8 @@ public class UMLModelDiff {
 							MatchResult matchResult = new MatchResult(refs.size(), 0, 0, 0, totalOperations, totalAttributes, 0, 0, true);
 							UMLClassMoveDiff moveDiff = new UMLClassMoveDiff((UMLClass)parentClass, (UMLClass)childClass, this, matchResult);
 							moveDiff.process();
-							refactorings.addAll(moveDiff.getRefactorings());
+							List<Refactoring> moveDiffRefactorings = moveDiff.getRefactorings();
+							refactorings.addAll(moveDiffRefactorings);
 							classMoveDiffList.add(moveDiff);
 							Refactoring refactoring = new MoveClassRefactoring(moveDiff.getOriginalClass(), moveDiff.getMovedClass());
 							refactorings.add(refactoring);
@@ -5417,6 +5423,8 @@ public class UMLModelDiff {
 								}
 							}
 							this.refactorings.removeAll(toBeRemoved);
+							removeParameterizedTestsOfMoves(refs, moveDiffRefactorings);
+							removeParameterizedTestsOfMoves(toBeRemoved, moveDiffRefactorings);
 						}
 					}
 				}
@@ -5587,7 +5595,6 @@ public class UMLModelDiff {
 			}
 		}
 		refactorings.addAll(inferredMoveOperationRefactorings);
-		checkForTestsParameterizedAcrossClasses();
 		removeFalseMappingsOfExtractedAndInlinedCode();
 		commentsMovedBetweenElements = CommentsMovedBetweenElements.match(this, refactorings);
 		return filterOutDuplicateRefactorings(refactorings);
@@ -7968,43 +7975,6 @@ public class UMLModelDiff {
 		}
 	}
 
-	//a test moved to another class and parameterized, i.e., @Test emptyArgCases() of the @Nested class ArgCheckerTest.CheckNotEmptyTest
-	//-> @ParameterizedTest @ValueSource(...) emptyArgCases(String emptyArg) of ArgCheckerTest (triplea 1066672f)
-	private void checkForTestsParameterizedAcrossClasses() {
-		List<Refactoring> parameterizedTests = new ArrayList<Refactoring>();
-		for(Refactoring refactoring : refactorings) {
-			if(refactoring instanceof MoveOperationRefactoring move && (move.getRefactoringType().equals(RefactoringType.MOVE_OPERATION) ||
-					move.getRefactoringType().equals(RefactoringType.MOVE_AND_RENAME_OPERATION))) {
-				UMLOperationBodyMapper mapper = move.getBodyMapper();
-				UMLOperation test = mapper.getOperation1();
-				UMLOperation parameterizedTest = mapper.getOperation2();
-				if(test == null || parameterizedTest == null || !UMLAbstractClassDiff.testParameterizedInto(test, parameterizedTest) || !commonNameToken(test, parameterizedTest)) {
-					continue;
-				}
-				boolean migrated = mapper.getClassDiff() != null && mapper.getClassDiff().migratedTest(test);
-				parameterizedTests.add(new ParameterizeTestRefactoring(mapper, migrated));
-			}
-		}
-		//a pair already reported by the diff of its class keeps that report, i.e., a Migrate Parameterized Test in a moved class
-		refactorings.addAll(parameterizedTests);
-	}
-
-	//the names of the tests share a token, as the tests merged into a parameterized test of the same class, i.e., testNewImage() -> createNewComposition(FillType) (Pixelitor 1e253f71),
-	//unlike parsingShouldFailIfTlsDisableClientAuthenticationHasAValue() -> missingRequiredParamShowsAppropriateError(String) (ethsigner 989241dd)
-	private static boolean commonNameToken(UMLOperation test, UMLOperation parameterizedTest) {
-		String[] tokens1 = LeafType.splitCamelCase(test.getName());
-		String[] tokens2 = LeafType.splitCamelCase(parameterizedTest.getName());
-		for(String token1 : tokens1) {
-			for(String token2 : tokens2) {
-				//case-insensitive startsWith, since testNewImage splits into New, while newImage splits into new
-				if(token1.regionMatches(true, 0, token2, 0, token2.length())) {
-					return true;
-				}
-			}
-		}
-		return false;
-	}
-
 	private void inferPushDownRefactorings() throws RefactoringMinerTimedOutException {
 		List<UMLOperation> addedOperations = getAddedOperationsInCommonClasses();
 		for(UMLClassDiff diff : commonClassDiffList) {
@@ -8770,6 +8740,26 @@ public class UMLModelDiff {
 		return list4;
 	}
 
+	//the parameterized tests reported with dropped moves, which are tentative moves of a test, i.e., queryRelationshipsMustApplyLimit() of the @Nested class FulltextProceduresTest.SkipAndLimitRelationships
+	//-> queryEntitiesWithSkipAndLimitMustIncludeEntitiesAddedInTransaction(EntityUtil) of FulltextIndexSkipAndLimitTest, while the class diff pairs it with queryEntitiesMustApplyLimit(EntityUtil) (neo4j 0ca1583e),
+	//and the parameterized tests of the class diff taking over the moves are added again, as an equal report of a dropped move kept them out of the refactorings
+	private void removeParameterizedTestsOfMoves(Collection<? extends Refactoring> moves, Collection<Refactoring> classDiffRefactorings) {
+		Set<UMLOperationBodyMapper> mappers = new HashSet<>();
+		for(Refactoring r : moves) {
+			if(r instanceof MoveOperationRefactoring move) {
+				mappers.add(move.getBodyMapper());
+			}
+		}
+		if(!mappers.isEmpty()) {
+			refactorings.removeIf(r -> r instanceof ParameterizeTestRefactoring parameterize && mappers.contains(parameterize.getBodyMapper()));
+			for(Refactoring r : classDiffRefactorings) {
+				if(r instanceof ParameterizeTestRefactoring) {
+					refactorings.add(r);
+				}
+			}
+		}
+	}
+
 	//moves of operations that are matched by another mapper in the class diff, i.e., the same method also moved to another class
 	private Set<Refactoring> movesOfOperationsMatchedInClassDiff(UMLClassBaseDiff classDiff, Set<Refactoring> refactorings) {
 		Set<Refactoring> moves = new LinkedHashSet<Refactoring>();
@@ -8948,6 +8938,11 @@ public class UMLModelDiff {
 			if(!skip) {
 				refactorings.addAll(firstMapper.getRefactorings());
 				refactorings.add(refactoring);
+				//a test moved from a removed class to an added class and parameterized, which the refactorings of its mapper without a class diff cannot report,
+				//i.e., testGetTotalSpace() -> testGetTotalSpace(long num) (cryptofs 5741bccf), dropped with the move if the move is tentative
+				if(firstMapper.getClassDiff() == null && UMLAbstractClassDiff.parameterizedByPairing(removedOperation, addedOperation)) {
+					refactorings.add(new ParameterizeTestRefactoring(firstMapper, UMLAbstractClassDiff.migratedTest(removedOperation, this, null)));
+				}
 				for(CandidateAttributeRefactoring candidate : firstMapper.getCandidateAttributeRenames()) {
 					String before = PrefixSuffixUtils.normalize(candidate.getOriginalVariableName(), LANG1);
 					String after = PrefixSuffixUtils.normalize(candidate.getRenamedVariableName(), LANG2);
@@ -10007,6 +10002,7 @@ public class UMLModelDiff {
 			}
 		}
 		refactorings.removeAll(toBeRemoved);
+		removeParameterizedTestsOfMoves(toBeRemoved, List.of());
 		if(competingPullUp) {
 			return true;
 		}

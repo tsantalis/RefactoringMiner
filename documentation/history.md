@@ -126,12 +126,14 @@ Currently, it supports the detection of the following refactorings:
 103. Assert Timeout
 104. Replace Conditional with Assumption
 105. Extract Fixture
+106. Replace Assertion with Assumption
+107. Replace Ignore with Assumption
 
 **<ins>supported by RefactoringMiner 3.1 and newer versions</ins>**
 
-106. Move Annotation
-107. Migrate Parameterized Test (JUnit 4 @RunWith(Parameterized.class) to JUnit 5 @ParameterizedTest)
+108. Move Annotation
+109. Migrate Parameterized Test (JUnit 4 @RunWith(Parameterized.class) to JUnit 5 @ParameterizedTest)
 
 **<ins>supported by RefactoringMiner 3.2 and newer versions</ins>**
 
-108. Split Fixture
+110. Split Fixture

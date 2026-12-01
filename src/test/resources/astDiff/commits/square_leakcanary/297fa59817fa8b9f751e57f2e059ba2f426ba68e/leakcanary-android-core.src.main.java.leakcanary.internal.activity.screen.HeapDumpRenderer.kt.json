@@ -2661,45 +2661,12 @@
   "firstEndPos" : 2003,
   "secondEndPos" : 2018
 }, {
-  "firstType" : "property_declaration",
-  "secondType" : "property_declaration",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "type_body",
-  "secondParentType" : "type_body",
-  "firstPos" : 1964,
-  "secondPos" : 2024,
-  "firstEndPos" : 2003,
-  "secondEndPos" : 2065
-}, {
   "firstType" : "binding_pattern_kind",
   "secondType" : "binding_pattern_kind",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "property_declaration",
   "secondParentType" : "property_declaration",
-  "firstPos" : 1964,
-  "secondPos" : 1979,
-  "firstEndPos" : 1967,
-  "secondEndPos" : 1982
-}, {
-  "firstType" : "binding_pattern_kind",
-  "secondType" : "binding_pattern_kind",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
-  "firstPos" : 1964,
-  "secondPos" : 2024,
-  "firstEndPos" : 1967,
-  "secondEndPos" : 2027
-}, {
-  "firstType" : "property_declaration_keyword",
-  "secondType" : "property_declaration_keyword",
-  "firstLabel" : "val",
-  "secondLabel" : "val",
-  "firstParentType" : "binding_pattern_kind",
-  "secondParentType" : "binding_pattern_kind",
   "firstPos" : 1964,
   "secondPos" : 1979,
   "firstEndPos" : 1967,
@@ -2712,9 +2679,9 @@
   "firstParentType" : "binding_pattern_kind",
   "secondParentType" : "binding_pattern_kind",
   "firstPos" : 1964,
-  "secondPos" : 2024,
+  "secondPos" : 1979,
   "firstEndPos" : 1967,
-  "secondEndPos" : 2027
+  "secondEndPos" : 1982
 }, {
   "firstType" : "type_identifier",
   "secondType" : "type_identifier",
@@ -2727,17 +2694,6 @@
   "firstEndPos" : 1971,
   "secondEndPos" : 1986
 }, {
-  "firstType" : "type_identifier",
-  "secondType" : "type_identifier",
-  "firstLabel" : "Int",
-  "secondLabel" : "Float",
-  "firstParentType" : "user_type",
-  "secondParentType" : "user_type",
-  "firstPos" : 1968,
-  "secondPos" : 2028,
-  "firstEndPos" : 1971,
-  "secondEndPos" : 2033
-}, {
   "firstType" : "user_type",
   "secondType" : "user_type",
   "firstLabel" : "",
@@ -2749,45 +2705,12 @@
   "firstEndPos" : 1971,
   "secondEndPos" : 1986
 }, {
-  "firstType" : "user_type",
-  "secondType" : "user_type",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
-  "firstPos" : 1968,
-  "secondPos" : 2028,
-  "firstEndPos" : 1971,
-  "secondEndPos" : 2033
-}, {
   "firstType" : "simple_identifier",
   "secondType" : "simple_identifier",
   "firstLabel" : "dp",
   "secondLabel" : "dp",
   "firstParentType" : "variable_declaration",
   "secondParentType" : "variable_declaration",
-  "firstPos" : 1972,
-  "secondPos" : 1987,
-  "firstEndPos" : 1974,
-  "secondEndPos" : 1989
-}, {
-  "firstType" : "simple_identifier",
-  "secondType" : "simple_identifier",
-  "firstLabel" : "dp",
-  "secondLabel" : "dp",
-  "firstParentType" : "variable_declaration",
-  "secondParentType" : "variable_declaration",
-  "firstPos" : 1972,
-  "secondPos" : 2034,
-  "firstEndPos" : 1974,
-  "secondEndPos" : 2036
-}, {
-  "firstType" : "variable_declaration",
-  "secondType" : "variable_declaration",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
   "firstPos" : 1972,
   "secondPos" : 1987,
   "firstEndPos" : 1974,
@@ -2800,9 +2723,9 @@
   "firstParentType" : "property_declaration",
   "secondParentType" : "property_declaration",
   "firstPos" : 1972,
-  "secondPos" : 2034,
+  "secondPos" : 1987,
   "firstEndPos" : 1974,
-  "secondEndPos" : 2036
+  "secondEndPos" : 1989
 }, {
   "firstType" : "getter",
   "secondType" : "getter",
@@ -2815,17 +2738,6 @@
   "firstEndPos" : 2003,
   "secondEndPos" : 2018
 }, {
-  "firstType" : "getter",
-  "secondType" : "getter",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
-  "firstPos" : 1981,
-  "secondPos" : 2043,
-  "firstEndPos" : 2003,
-  "secondEndPos" : 2065
-}, {
   "firstType" : "function_body",
   "secondType" : "function_body",
   "firstLabel" : "",
@@ -2836,17 +2748,6 @@
   "secondPos" : 2002,
   "firstEndPos" : 2003,
   "secondEndPos" : 2018
-}, {
-  "firstType" : "function_body",
-  "secondType" : "function_body",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "getter",
-  "secondParentType" : "getter",
-  "firstPos" : 1987,
-  "secondPos" : 2049,
-  "firstEndPos" : 2003,
-  "secondEndPos" : 2065
 }, {
   "firstType" : "affectation_operator",
   "secondType" : "affectation_operator",
@@ -2859,17 +2760,6 @@
   "firstEndPos" : 1988,
   "secondEndPos" : 2003
 }, {
-  "firstType" : "affectation_operator",
-  "secondType" : "affectation_operator",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "function_body",
-  "secondParentType" : "function_body",
-  "firstPos" : 1987,
-  "secondPos" : 2049,
-  "firstEndPos" : 1988,
-  "secondEndPos" : 2050
-}, {
   "firstType" : "multiplicative_expression",
   "secondType" : "multiplicative_expression",
   "firstLabel" : "",
@@ -2881,45 +2771,12 @@
   "firstEndPos" : 2003,
   "secondEndPos" : 2018
 }, {
-  "firstType" : "multiplicative_expression",
-  "secondType" : "multiplicative_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "function_body",
-  "secondParentType" : "function_body",
-  "firstPos" : 1989,
-  "secondPos" : 2051,
-  "firstEndPos" : 2003,
-  "secondEndPos" : 2065
-}, {
   "firstType" : "this",
   "secondType" : "this",
   "firstLabel" : "this",
   "secondLabel" : "this",
   "firstParentType" : "this_expression",
   "secondParentType" : "this_expression",
-  "firstPos" : 1989,
-  "secondPos" : 2004,
-  "firstEndPos" : 1993,
-  "secondEndPos" : 2008
-}, {
-  "firstType" : "this",
-  "secondType" : "this",
-  "firstLabel" : "this",
-  "secondLabel" : "this",
-  "firstParentType" : "this_expression",
-  "secondParentType" : "this_expression",
-  "firstPos" : 1989,
-  "secondPos" : 2051,
-  "firstEndPos" : 1993,
-  "secondEndPos" : 2055
-}, {
-  "firstType" : "this_expression",
-  "secondType" : "this_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "multiplicative_expression",
-  "secondParentType" : "multiplicative_expression",
   "firstPos" : 1989,
   "secondPos" : 2004,
   "firstEndPos" : 1993,
@@ -2932,9 +2789,9 @@
   "firstParentType" : "multiplicative_expression",
   "secondParentType" : "multiplicative_expression",
   "firstPos" : 1989,
-  "secondPos" : 2051,
+  "secondPos" : 2004,
   "firstEndPos" : 1993,
-  "secondEndPos" : 2055
+  "secondEndPos" : 2008
 }, {
   "firstType" : "arithmetic_operator",
   "secondType" : "arithmetic_operator",
@@ -2947,17 +2804,6 @@
   "firstEndPos" : 1995,
   "secondEndPos" : 2010
 }, {
-  "firstType" : "arithmetic_operator",
-  "secondType" : "arithmetic_operator",
-  "firstLabel" : "*",
-  "secondLabel" : "*",
-  "firstParentType" : "multiplicative_expression",
-  "secondParentType" : "multiplicative_expression",
-  "firstPos" : 1994,
-  "secondPos" : 2056,
-  "firstEndPos" : 1995,
-  "secondEndPos" : 2057
-}, {
   "firstType" : "simple_identifier",
   "secondType" : "simple_identifier",
   "firstLabel" : "density",
@@ -2969,17 +2815,6 @@
   "firstEndPos" : 2003,
   "secondEndPos" : 2018
 }, {
-  "firstType" : "simple_identifier",
-  "secondType" : "simple_identifier",
-  "firstLabel" : "density",
-  "secondLabel" : "density",
-  "firstParentType" : "multiplicative_expression",
-  "secondParentType" : "multiplicative_expression",
-  "firstPos" : 1996,
-  "secondPos" : 2058,
-  "firstEndPos" : 2003,
-  "secondEndPos" : 2065
-}, {
   "firstType" : "property_declaration",
   "secondType" : "property_declaration",
   "firstLabel" : "",
@@ -2987,9 +2822,9 @@
   "firstParentType" : "type_body",
   "secondParentType" : "type_body",
   "firstPos" : 2009,
-  "secondPos" : 1979,
+  "secondPos" : 2024,
   "firstEndPos" : 2050,
-  "secondEndPos" : 2018
+  "secondEndPos" : 2065
 }, {
   "firstType" : "binding_pattern_kind",
   "secondType" : "binding_pattern_kind",
@@ -2998,9 +2833,9 @@
   "firstParentType" : "property_declaration",
   "secondParentType" : "property_declaration",
   "firstPos" : 2009,
-  "secondPos" : 1979,
+  "secondPos" : 2024,
   "firstEndPos" : 2012,
-  "secondEndPos" : 1982
+  "secondEndPos" : 2027
 }, {
   "firstType" : "property_declaration_keyword",
   "secondType" : "property_declaration_keyword",
@@ -3009,20 +2844,20 @@
   "firstParentType" : "binding_pattern_kind",
   "secondParentType" : "binding_pattern_kind",
   "firstPos" : 2009,
-  "secondPos" : 1979,
+  "secondPos" : 2024,
   "firstEndPos" : 2012,
-  "secondEndPos" : 1982
+  "secondEndPos" : 2027
 }, {
   "firstType" : "type_identifier",
   "secondType" : "type_identifier",
   "firstLabel" : "Float",
-  "secondLabel" : "Int",
+  "secondLabel" : "Float",
   "firstParentType" : "user_type",
   "secondParentType" : "user_type",
   "firstPos" : 2013,
-  "secondPos" : 1983,
+  "secondPos" : 2028,
   "firstEndPos" : 2018,
-  "secondEndPos" : 1986
+  "secondEndPos" : 2033
 }, {
   "firstType" : "user_type",
   "secondType" : "user_type",
@@ -3031,9 +2866,9 @@
   "firstParentType" : "property_declaration",
   "secondParentType" : "property_declaration",
   "firstPos" : 2013,
-  "secondPos" : 1983,
+  "secondPos" : 2028,
   "firstEndPos" : 2018,
-  "secondEndPos" : 1986
+  "secondEndPos" : 2033
 }, {
   "firstType" : "simple_identifier",
   "secondType" : "simple_identifier",
@@ -3042,9 +2877,9 @@
   "firstParentType" : "variable_declaration",
   "secondParentType" : "variable_declaration",
   "firstPos" : 2019,
-  "secondPos" : 1987,
+  "secondPos" : 2034,
   "firstEndPos" : 2021,
-  "secondEndPos" : 1989
+  "secondEndPos" : 2036
 }, {
   "firstType" : "variable_declaration",
   "secondType" : "variable_declaration",
@@ -3053,9 +2888,9 @@
   "firstParentType" : "property_declaration",
   "secondParentType" : "property_declaration",
   "firstPos" : 2019,
-  "secondPos" : 1987,
+  "secondPos" : 2034,
   "firstEndPos" : 2021,
-  "secondEndPos" : 1989
+  "secondEndPos" : 2036
 }, {
   "firstType" : "getter",
   "secondType" : "getter",
@@ -3064,9 +2899,9 @@
   "firstParentType" : "property_declaration",
   "secondParentType" : "property_declaration",
   "firstPos" : 2028,
-  "secondPos" : 1996,
+  "secondPos" : 2043,
   "firstEndPos" : 2050,
-  "secondEndPos" : 2018
+  "secondEndPos" : 2065
 }, {
   "firstType" : "function_body",
   "secondType" : "function_body",
@@ -3075,9 +2910,9 @@
   "firstParentType" : "getter",
   "secondParentType" : "getter",
   "firstPos" : 2034,
-  "secondPos" : 2002,
+  "secondPos" : 2049,
   "firstEndPos" : 2050,
-  "secondEndPos" : 2018
+  "secondEndPos" : 2065
 }, {
   "firstType" : "affectation_operator",
   "secondType" : "affectation_operator",
@@ -3086,9 +2921,9 @@
   "firstParentType" : "function_body",
   "secondParentType" : "function_body",
   "firstPos" : 2034,
-  "secondPos" : 2002,
+  "secondPos" : 2049,
   "firstEndPos" : 2035,
-  "secondEndPos" : 2003
+  "secondEndPos" : 2050
 }, {
   "firstType" : "multiplicative_expression",
   "secondType" : "multiplicative_expression",
@@ -3097,9 +2932,9 @@
   "firstParentType" : "function_body",
   "secondParentType" : "function_body",
   "firstPos" : 2036,
-  "secondPos" : 2004,
+  "secondPos" : 2051,
   "firstEndPos" : 2050,
-  "secondEndPos" : 2018
+  "secondEndPos" : 2065
 }, {
   "firstType" : "this",
   "secondType" : "this",
@@ -3108,9 +2943,9 @@
   "firstParentType" : "this_expression",
   "secondParentType" : "this_expression",
   "firstPos" : 2036,
-  "secondPos" : 2004,
+  "secondPos" : 2051,
   "firstEndPos" : 2040,
-  "secondEndPos" : 2008
+  "secondEndPos" : 2055
 }, {
   "firstType" : "this_expression",
   "secondType" : "this_expression",
@@ -3119,9 +2954,9 @@
   "firstParentType" : "multiplicative_expression",
   "secondParentType" : "multiplicative_expression",
   "firstPos" : 2036,
-  "secondPos" : 2004,
+  "secondPos" : 2051,
   "firstEndPos" : 2040,
-  "secondEndPos" : 2008
+  "secondEndPos" : 2055
 }, {
   "firstType" : "arithmetic_operator",
   "secondType" : "arithmetic_operator",
@@ -3130,9 +2965,9 @@
   "firstParentType" : "multiplicative_expression",
   "secondParentType" : "multiplicative_expression",
   "firstPos" : 2041,
-  "secondPos" : 2009,
+  "secondPos" : 2056,
   "firstEndPos" : 2042,
-  "secondEndPos" : 2010
+  "secondEndPos" : 2057
 }, {
   "firstType" : "simple_identifier",
   "secondType" : "simple_identifier",
@@ -3141,9 +2976,9 @@
   "firstParentType" : "multiplicative_expression",
   "secondParentType" : "multiplicative_expression",
   "firstPos" : 2043,
-  "secondPos" : 2011,
+  "secondPos" : 2058,
   "firstEndPos" : 2050,
-  "secondEndPos" : 2018
+  "secondEndPos" : 2065
 }, {
   "firstType" : "function_declaration",
   "secondType" : "function_declaration",

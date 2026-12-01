@@ -972,6 +972,9 @@ public class KotlinFileProcessor {
 		UMLType typeObject = UMLType.extractTypeObject(ktFile, sourceFolder, filePath, fileContent, type, 0);
 		LocationInfo locationInfo = generateLocationInfo(ktFile, sourceFolder, filePath, property, CodeElementType.FIELD_DECLARATION);
 		UMLAttribute umlAttribute = new UMLAttribute(property.getName(), typeObject, locationInfo, className);
+		if(property.getReceiverTypeReference() != null) {
+			umlAttribute.setReceiverType(UMLType.extractTypeObject(ktFile, sourceFolder, filePath, fileContent, property.getReceiverTypeReference(), 0));
+		}
 		VariableDeclaration variableDeclaration = new VariableDeclaration(ktFile, sourceFolder, filePath, property, umlAttribute, new LinkedHashMap<>(), fileContent, parentLocationInfo);
 		variableDeclaration.setAttribute(true);
 		umlAttribute.setVariableDeclaration(variableDeclaration);

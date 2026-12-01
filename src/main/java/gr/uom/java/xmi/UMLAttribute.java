@@ -17,6 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -47,6 +48,8 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 	private volatile Map<String, Set<VariableDeclaration>> variableDeclarationMap;
 	private Optional<UMLOperation> customGetter;
 	private Optional<UMLOperation> customSetter;
+	//the receiver type of a Kotlin extension property, i.e., Int in val Int.dp
+	private UMLType receiverType;
 	private final Constants LANG;
 
 	public UMLAttribute(String name, UMLType type, LocationInfo locationInfo, String className) {
@@ -101,6 +104,19 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 
 	public UMLType getType() {
 		return type;
+	}
+
+	public UMLType getReceiverType() {
+		return receiverType;
+	}
+
+	public void setReceiverType(UMLType receiverType) {
+		this.receiverType = receiverType;
+	}
+
+	//extension properties with the same name on other receivers are other properties, i.e., val Int.dp and val Float.dp
+	private boolean sameReceiver(UMLAttribute attribute) {
+		return Objects.equals(this.receiverType, attribute.receiverType);
 	}
 
 	public void setType(UMLType type) {
@@ -435,6 +451,8 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 	}
 
 	public boolean equalsIgnoringChangedType(UMLAttribute attribute) {
+		if(!sameReceiver(attribute))
+			return false;
 		if(this.name.equals(attribute.name) && this.type.equals(attribute.type) && this.type.equalsQualified(attribute.type))
 			return true;
 		if(!this.type.equals(attribute.type) || !this.type.equalsQualified(attribute.type)) {
@@ -448,6 +466,8 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 	}
 
 	public boolean equalsIgnoringChangedTypeWithIdenticalInitializer(UMLAttribute attribute) {
+		if(!sameReceiver(attribute))
+			return false;
 		AbstractExpression expr1 = this.getVariableDeclaration().getInitializer();
 		AbstractExpression expr2 = attribute.getVariableDeclaration().getInitializer();
 		boolean identicalInitializer = expr1 != null && expr2 != null && expr1.getString().equals(expr2.getString());
@@ -464,13 +484,13 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 	}
 
 	public boolean equalsIgnoringChangedVisibility(UMLAttribute attribute) {
-		if(this.name.equals(attribute.name) && this.type.equals(attribute.type))
+		if(this.name.equals(attribute.name) && this.type.equals(attribute.type) && sameReceiver(attribute))
 			return true;
 		return false;
 	}
 
 	public boolean equalsIgnoringNameCase(UMLAttribute attribute) {
-		return this.name.equalsIgnoreCase(attribute.name) && this.type.equals(attribute.type);
+		return this.name.equalsIgnoreCase(attribute.name) && this.type.equals(attribute.type) && sameReceiver(attribute);
 	}
 
 	public CodeRange codeRange() {
@@ -485,6 +505,8 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
     	
     	if(o instanceof UMLAttribute) {
     		UMLAttribute umlAttribute = (UMLAttribute)o;
+    		if(!sameReceiver(umlAttribute))
+    			return false;
     		if(this.type == null && umlAttribute.type != null)
     			return false;
     		if(this.type == null && umlAttribute.type == null) {
@@ -499,6 +521,8 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 	}
 
 	public boolean equalsQualified(UMLAttribute umlAttribute) {
+		if(!sameReceiver(umlAttribute))
+			return false;
 		if(this.type == null && umlAttribute.type != null)
 			return false;
 		if(this.type == null && umlAttribute.type == null) {

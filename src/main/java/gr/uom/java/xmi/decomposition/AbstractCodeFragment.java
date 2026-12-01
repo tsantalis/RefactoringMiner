@@ -24,6 +24,11 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 	private static final String AWAIT = "await ";
 	private int depth;
 	private int index;
+	//the call covering the entire fragment, computed once, as the string and the calls of a fragment are set by its constructor,
+	//while a statement of a builder call chain has dozens of calls with strings almost as long as the statement (OpenTripPlanner 2206c054, Issue #622);
+	//the call is written before the volatile flag, so a thread reading the flag as set also reads the call
+	private AbstractCall coveringInvocation;
+	private volatile boolean coveringInvocationComputed;
 	protected LocationInfo locationInfo;
 	/**
 	 * Most statements and expressions have no literals, lambdas, casts, etc.
@@ -578,6 +583,14 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 	}
 
 	public AbstractCall invocationCoveringEntireFragment() {
+		if(!coveringInvocationComputed) {
+			coveringInvocation = findInvocationCoveringEntireFragment();
+			coveringInvocationComputed = true;
+		}
+		return coveringInvocation;
+	}
+
+	private AbstractCall findInvocationCoveringEntireFragment() {
 		String statement = getString();
 		//the cast covering the entire fragment in TypeScript and Kotlin, i.e., field.get(null) as Listener
 		if((LANG.equals(Constants.TYPESCRIPT) || LANG.equals(Constants.KOTLIN)) && getLambdas().size() == 0) {

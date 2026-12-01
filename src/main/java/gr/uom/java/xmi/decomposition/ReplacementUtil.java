@@ -23,7 +23,9 @@ public class ReplacementUtil {
 	private static final Pattern DOUBLE_QUOTES = Pattern.compile("\"([^\"]*)\"|(\\S+)");
 	//the same replacements are performed repeatedly, e.g., when the same pair of statements is compared by different mappers
 	private static final int MAX_CACHE_SIZE = 100000;
-	private static final Map<ReplacementKey, String> REPLACEMENT_CACHE = new ConcurrentHashMap<>();
+	//a full cache is replaced, not cleared, since clearing visits every bin of the table, i.e., a quarter of the time of OpenTripPlanner 2206c054 (Issue #622),
+	//where the replacements of builder call chains are almost all distinct and fill the cache again and again
+	private static volatile Map<ReplacementKey, String> REPLACEMENT_CACHE = new ConcurrentHashMap<>();
 	//the language ordinals are used, because Enum.hashCode() is an identity hash code and computing it shifts the identity hash codes of other objects
 	private record ReplacementKey(String completeString1, String completeString2, String subString1, String subString2, int language1, int language2) {}
 
@@ -285,15 +287,17 @@ public class ReplacementUtil {
 
 	public static String performReplacement(String completeString1, String completeString2, String subString1, String subString2, Constants LANG1, Constants LANG2) {
 		ReplacementKey key = new ReplacementKey(completeString1, completeString2, subString1, subString2, LANG1.ordinal(), LANG2.ordinal());
-		String cached = REPLACEMENT_CACHE.get(key);
+		Map<ReplacementKey, String> cache = REPLACEMENT_CACHE;
+		String cached = cache.get(key);
 		if(cached != null) {
 			return cached;
 		}
 		String result = computeReplacement(completeString1, completeString2, subString1, subString2, LANG1, LANG2);
-		if(REPLACEMENT_CACHE.size() >= MAX_CACHE_SIZE) {
-			REPLACEMENT_CACHE.clear();
+		if(cache.size() >= MAX_CACHE_SIZE) {
+			cache = new ConcurrentHashMap<>();
+			REPLACEMENT_CACHE = cache;
 		}
-		REPLACEMENT_CACHE.put(key, result);
+		cache.put(key, result);
 		return result;
 	}
 

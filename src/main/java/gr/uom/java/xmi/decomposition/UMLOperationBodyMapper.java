@@ -8627,6 +8627,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 										addToMappings((LeafMapping) mapping, mappingSet);
 										leaves2.remove(mapping.getFragment2());
 									}
+									addRowValueMappings(mappingSet);
 									this.internalParameterizeTestMultiMappings.add(multiMappings);
 									leafIterator1.remove();
 								}
@@ -8642,8 +8643,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 										else {
 											leaves1ToBeRemoved.add(minStatementMapping.getFragment1());
 										}
-										// internalParameterizeTest() generates LeafExpression mappings for parameterized test
-										internalParameterizeTest(mappingSet);
+										//the values of the selected mapping replaced by the values of a row of the parameterized test, not the values of the other candidates,
+										//i.e., not false of when(readonlyFlag.isSet()).thenReturn(false) mapped to the row value false, when the candidate when(delegate.isReadOnly()).thenReturn(readonly)
+										//is not selected, but when(readonlyFlag.isSet()).thenReturn(true) of testIsReadonlyWithReadonlyFlag(boolean readonly) (cryptofs 5741bccf)
+										addRowValueMappings(Set.of(minStatementMapping));
 										checkForSplitVariableDeclaration(minStatementMapping.getFragment1(), leaves1, leaves2, minStatementMapping, parameterToArgumentMap, equalNumberOfAssertions, isomorphic, leaves2ToBeRemoved);
 										checkForMergedVariableDeclaration(minStatementMapping.getFragment2(), leaves1, minStatementMapping, parameterToArgumentMap, equalNumberOfAssertions, isomorphic, leaves1ToBeRemoved);
 									}
@@ -9137,10 +9140,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 										addToMappings((LeafMapping) mapping, mappingSet);
 										leaves1.remove(mapping.getFragment1());
 									}
+									addRowValueMappings(mappingSet);
 									this.internalParameterizeTestMultiMappings.add(multiMappings);
 									leafIterator2.remove();
 								}
 								else {
+									//the values of each candidate removed statement are a row of the statement of the parameterized test, even if only one of them is mapped to it,
+									//i.e., the assertions of testEncodePath() with the values of each row -> the assertion of testEncodePath(String rawPath, String expectedEncoded) (firefly 7e5821ef)
+									if(mappingSet.size() > 1) {
+										addRowValueMappings(mappingSet);
+									}
 									if(!duplicateMappingInParentMapper(mappingSet)) {
 										AbstractCodeMapping alreadyMatched = null;
 										if((alreadyMatched = parentOrSiblingMapperContainsMapping(mappingSet)) != null && mappingSet.size() > 1) {
@@ -9457,7 +9466,23 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return new TreeSet<LeafMapping>();
 	}
 
+	//the replacements of the mappings match the values of a row of the parameterized test
 	private boolean internalParameterizeTest(Set<LeafMapping> mappingSet) {
+		return rowValueMappings(mappingSet) != null;
+	}
+
+	//the values of a row of the parameterized test are mapped to the values they replace in the mappings
+	private void addRowValueMappings(Collection<? extends AbstractCodeMapping> mappings) {
+		List<LeafMapping> rowValueMappings = rowValueMappings(mappings);
+		if(rowValueMappings != null) {
+			for(LeafMapping leafMapping : rowValueMappings) {
+				addMapping(leafMapping);
+			}
+		}
+	}
+
+	//the leaf mappings of the replaced values to the values of a row of the parameterized test, or null when the replacements match no row
+	private List<LeafMapping> rowValueMappings(Collection<? extends AbstractCodeMapping> mappingSet) {
 		if(container2.hasParameterizedTestAnnotation() && !container1.hasParameterizedTestAnnotation() && classDiff instanceof UMLClassBaseDiff) {
 			List<String> parameterNames = parameterNameList2;
 			List<List<String>> parameterValues = ((UMLClassBaseDiff)classDiff).getParameterValues((UMLOperation)container2);
@@ -9497,13 +9522,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			Map<Integer, Integer> matchingTestParameters = matchParamsWithReplacements(parameterValues, parameterNames, replacements, this, originalClass);
 			int max = matchingTestParameters.isEmpty() ? 0 : Collections.max(matchingTestParameters.values());
 			if(max >= 1) {
-				for(LeafMapping leafMapping : leafMappings) {
-					addMapping(leafMapping);
-				}
-				return true;
+				return leafMappings;
 			}
 		}
-		return false;
+		return null;
 	}
 
 	private boolean nestedDirectlyUnderMethodBody(AbstractCodeMapping mapping) {

@@ -4689,10 +4689,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			//a test becoming a parameterized test without a change of its name, whichever step paired them,
 			//i.e., @Test f0_sfa() -> @ParameterizedTest(name = "[{arguments}]") @ArgumentsSource(DncTestArguments.class) f0_sfa(), which reads the configuration injected through the constructor of its class (DNC 3783aea8),
-			//or @Test statisticsFile_containsExpectedStats(@TempDir File tempDir) -> @ParameterizedTest @EnumSource(RepairStrategy.class) statisticsFile_containsExpectedStats(RepairStrategy repairStrategy, @TempDir File tempDir) (sorald ceb2aa42)
+			//or @Test statisticsFile_containsExpectedStats(@TempDir File tempDir) -> @ParameterizedTest @EnumSource(RepairStrategy.class) statisticsFile_containsExpectedStats(RepairStrategy repairStrategy, @TempDir File tempDir) (sorald ceb2aa42),
+			//unless the parameterized test is already reported with its data provider, which an equal refactoring would replace
 			UMLOperation operation1 = getOperation1();
 			UMLOperation operation2 = getOperation2();
-			if(classDiff != null && operation1.getName().equals(operation2.getName()) && UMLAbstractClassDiff.testParameterizedInto(operation1, operation2)) {
+			if(classDiff != null && operation1.getName().equals(operation2.getName()) && UMLAbstractClassDiff.testParameterizedInto(operation1, operation2) && !classDiff.parameterizedTestReported(operation2)) {
 				temp.add(new ParameterizeTestRefactoring(this, classDiff.migratedTest(operation1)));
 			}
 			this.refactorings.addAll(temp);

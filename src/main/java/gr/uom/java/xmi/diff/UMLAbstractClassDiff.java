@@ -4593,6 +4593,16 @@ public abstract class UMLAbstractClassDiff {
 		removedOperations.removeAll(parameterizedTests);
 	}
 
+	//a parameterize test refactoring of the class already reports the parameterized test
+	public boolean parameterizedTestReported(UMLOperation parameterizedTest) {
+		for(Refactoring refactoring : refactorings) {
+			if(refactoring instanceof ParameterizeTestRefactoring parameterize && parameterize.getParameterizedTestOperation().equals(parameterizedTest)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	//a test becoming a test parameterized by a source annotation, i.e., @Test emptyArgCases() -> @ParameterizedTest @ValueSource(...) emptyArgCases(String emptyArg)
 	public static boolean testParameterizedInto(UMLOperation test, UMLOperation parameterizedTest) {
 		return test.hasTestAnnotation() && !test.hasParameterizedTestAnnotation() && parameterizedTest.hasParameterizedTestAnnotation() &&

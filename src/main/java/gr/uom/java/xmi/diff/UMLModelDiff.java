@@ -9294,7 +9294,7 @@ public class UMLModelDiff {
 						}
 					}
 				}
-				if(moveCodeMapper.getMappings().size() > 0) {
+				if(moveCodeMapper.containsMovedCode()) {
 					MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_BETWEEN_FILES);
 					if(!moveCodeMappers.contains(moveCodeMapper))
 						moveCodeMappers.add(moveCodeMapper);
@@ -9321,7 +9321,7 @@ public class UMLModelDiff {
 						}
 					}
 				}
-				if(moveCodeMapper.getMappings().size() > 0) {
+				if(moveCodeMapper.containsMovedCode()) {
 					MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_BETWEEN_FILES);
 					if(!moveCodeMappers.contains(moveCodeMapper))
 						moveCodeMappers.add(moveCodeMapper);

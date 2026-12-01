@@ -5878,6 +5878,102 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return container1.hasTestAnnotation() && container2.hasTestAnnotation();
 	}
 
+	//a pairing of code moved into or out of a test fixture is evidence of a move when one of its statement mappings is exact,
+	//or differs only by replacements the move itself explains, unlike assertEquals(0, var) -> assertEquals(expected, actual) (jacoco 783aa63e)
+	public boolean containsMovedCode() {
+		for(AbstractCodeMapping mapping : mappings) {
+			if(!(mapping instanceof LeafMapping) || mapping.getFragment1() instanceof AbstractExpression || mapping.getFragment2() instanceof AbstractExpression) {
+				continue;
+			}
+			if(mapping.isExact()) {
+				return true;
+			}
+			boolean explained = true;
+			for(Replacement replacement : mapping.getReplacements()) {
+				if(!replacementExplainedByMove(replacement)) {
+					explained = false;
+					break;
+				}
+			}
+			//no replacement: an identical statement, or a local variable declaration that became the assignment of a field,
+			//i.e., ZkServer zkServer = TestUtil.startZkServer(...); -> _zkServer = TestUtil.startZkServer(...); (zkclient ece5ae61)
+			if(explained) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean replacementExplainedByMove(Replacement replacement) {
+		String before = replacement.getBefore();
+		String after = replacement.getAfter();
+		//the same field, qualified or not, i.e., mockBackEnd.start(); -> this.mockBackEnd.start(); (spring-boot b4208edd)
+		if(after.equals(LANG2.THIS_DOT + before) || before.equals(LANG1.THIS_DOT + after)) {
+			return true;
+		}
+		//a local variable of the source that became a field of the target, i.e., zkServer.shutdown(); -> _zkServer.shutdown(); (zkclient ece5ae61),
+		//or rtx.close(); -> holder.rtx.close(); (treetank 1f849b42)
+		if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) && container1.getVariableDeclaration(before) != null) {
+			String field = after.startsWith(LANG2.THIS_DOT) ? after.substring(LANG2.THIS_DOT.length()) : after;
+			if(field.contains(".")) {
+				field = field.substring(0, field.indexOf("."));
+			}
+			if(container2.getVariableDeclaration(field) == null && nextClassDeclaresAttribute(field)) {
+				return true;
+			}
+		}
+		//a field of the source that became a local variable of the target, as when a fixture is inlined into a test,
+		//i.e., hTable.close(); in tearDown() -> table.close(); in testMajorCompactionFromAdmin() (hbase 587f5bc1)
+		if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) && container1.getVariableDeclaration(before) == null &&
+				originalClassDeclaresAttribute(before) && container2.getVariableDeclaration(after) != null) {
+			return true;
+		}
+		//the class of a static call, i.e., UserTest.getTestUsers(...) -> RegisterServiceTest.getTestUsers(...) (alovoa 9c017939)
+		if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) && modelDiff != null &&
+				modelDiff.getParentModel().getClassList().stream().anyMatch(c -> c.getNonQualifiedName().equals(before)) &&
+				modelDiff.getChildModel().getClassList().stream().anyMatch(c -> c.getNonQualifiedName().equals(after))) {
+			return true;
+		}
+		//the same call qualified by the class its method moved to, i.e., addToSysPath(...) -> MontySolrSetup.addToSysPath(...) (montysolr 39fec1a6)
+		if(replacement instanceof MethodInvocationReplacement invocationReplacement) {
+			AbstractCall call1 = invocationReplacement.getInvokedOperationBefore();
+			AbstractCall call2 = invocationReplacement.getInvokedOperationAfter();
+			if(call1.getName().equals(call2.getName()) && call1.arguments().size() == call2.arguments().size() && call2.getExpression() != null && modelDiff != null &&
+					modelDiff.getChildModel().getClassList().stream().anyMatch(c -> c.getNonQualifiedName().equals(call2.getExpression()))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean originalClassDeclaresAttribute(String name) {
+		if(classDiff != null && container1.getClassName().equals(classDiff.getOriginalClass().getName())) {
+			return classDiff.getOriginalClass().getAttributes().stream().anyMatch(a -> a.getName().equals(name));
+		}
+		if(modelDiff != null) {
+			for(UMLClass umlClass : modelDiff.getParentModel().getClassList()) {
+				if(umlClass.getName().equals(container1.getClassName())) {
+					return umlClass.getAttributes().stream().anyMatch(a -> a.getName().equals(name));
+				}
+			}
+		}
+		return false;
+	}
+
+	private boolean nextClassDeclaresAttribute(String name) {
+		if(classDiff != null && container2.getClassName().equals(classDiff.getNextClass().getName())) {
+			return classDiff.getNextClass().getAttributes().stream().anyMatch(a -> a.getName().equals(name));
+		}
+		if(modelDiff != null) {
+			for(UMLClass umlClass : modelDiff.getChildModel().getClassList()) {
+				if(umlClass.getName().equals(container2.getClassName())) {
+					return umlClass.getAttributes().stream().anyMatch(a -> a.getName().equals(name));
+				}
+			}
+		}
+		return false;
+	}
+
 	public boolean involvesSetUpMethods() {
 		return container1.isSetUpMethod() && container2.isSetUpMethod();
 	}

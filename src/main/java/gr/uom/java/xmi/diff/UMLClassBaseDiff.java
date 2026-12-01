@@ -723,6 +723,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 					if(!mapper.equals(setUpMapper)) {
 						UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(mapper, setUpMapper, this);
+						moveCodeMapper.removeMappingsToPreexistingStatements();
 						if(moveCodeMapper.containsMovedCode()) {
 							MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_BETWEEN_EXISTING);
 							if(!moveCodeMappers.contains(moveCodeMapper))
@@ -741,6 +742,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 					if(!mapper.equals(tearDownMapper)) {
 						UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(mapper, tearDownMapper, this);
+						moveCodeMapper.removeMappingsToPreexistingStatements();
 						if(moveCodeMapper.containsMovedCode()) {
 							MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_BETWEEN_EXISTING);
 							if(!moveCodeMappers.contains(moveCodeMapper))
@@ -816,6 +818,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 					if(mapper.nonMappedElementsT2() > 0) {
 						UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(removedOperation, mapper, this);
+						moveCodeMapper.removeMappingsToPreexistingStatements();
 						if(moveCodeMapper.containsMovedCode()) {
 							MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_FROM_REMOVED);
 							if(!moveCodeMappers.contains(moveCodeMapper))
@@ -847,6 +850,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 					if(mapper.nonMappedElementsT1() > 0) {
 						UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(mapper, addedOperation, this);
+						moveCodeMapper.removeMappingsToPreexistingStatements();
 						if(moveCodeMapper.containsMovedCode()) {
 							MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_TO_ADDED);
 							if(!moveCodeMappers.contains(moveCodeMapper))

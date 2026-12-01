@@ -5890,7 +5890,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			boolean explained = true;
 			for(Replacement replacement : mapping.getReplacements()) {
-				if(!replacementExplainedByMove(replacement)) {
+				if(!replacementExplainedByMove(replacement, mapping)) {
 					explained = false;
 					break;
 				}
@@ -5904,7 +5904,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
-	private boolean replacementExplainedByMove(Replacement replacement) {
+	private boolean replacementExplainedByMove(Replacement replacement, AbstractCodeMapping mapping) {
 		String before = replacement.getBefore();
 		String after = replacement.getAfter();
 		//the same field, qualified or not, i.e., mockBackEnd.start(); -> this.mockBackEnd.start(); (spring-boot b4208edd)
@@ -5934,6 +5934,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				modelDiff.getChildModel().getClassList().stream().anyMatch(c -> c.getNonQualifiedName().equals(after))) {
 			return true;
 		}
+		//the same receiver calling another method, in statements that are only the call, i.e., Graphviz.useEngine(null); -> Graphviz.releaseEngine(); (graphviz-java afcc3e45)
+		if(replacement instanceof MethodInvocationReplacement invocationReplacement) {
+			AbstractCall call1 = invocationReplacement.getInvokedOperationBefore();
+			AbstractCall call2 = invocationReplacement.getInvokedOperationAfter();
+			if(call1.getExpression() != null && call1.getExpression().equals(call2.getExpression()) &&
+					mapping.getFragment1().getString().equals(call1.getString() + LANG1.STATEMENT_TERMINATION) &&
+					mapping.getFragment2().getString().equals(call2.getString() + LANG2.STATEMENT_TERMINATION)) {
+				return true;
+			}
+		}
 		//the same call qualified by the class its method moved to, i.e., addToSysPath(...) -> MontySolrSetup.addToSysPath(...) (montysolr 39fec1a6)
 		if(replacement instanceof MethodInvocationReplacement invocationReplacement) {
 			AbstractCall call1 = invocationReplacement.getInvokedOperationBefore();
@@ -5944,6 +5954,60 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 		}
 		return false;
+	}
+
+	//a statement of the target identical to a statement of another set-up or tear-down method of its class before comes from that fixture, and is not an edited version
+	//of a statement of the source, i.e., admin.deleteTable(tableName); of tearDown() is not admin.createTable(desc, getSplitKeys()); of testMajorCompactionFromAdmin(),
+	//which setUp() had, while table.close(); of the same test is hTable.close(); of tearDown(), although another test already had table.close(); (hbase 587f5bc1)
+	public void removeMappingsToPreexistingStatements() {
+		Set<String> statementsBefore = null;
+		for(AbstractCodeMapping mapping : new ArrayList<>(mappings)) {
+			if(mapping instanceof LeafMapping && !mapping.isExact()) {
+				if(statementsBefore == null) {
+					statementsBefore = fixtureStatementsOfTargetClassBefore();
+				}
+				if(statementsBefore.contains(mapping.getFragment2().getString())) {
+					removeMapping(mapping);
+					nonMappedLeavesT1.add(mapping.getFragment1());
+					nonMappedLeavesT2.add(mapping.getFragment2());
+					//the variables extracted or inlined in the removed mapping go with it, i.e., Extract Variable desc in admin.createTable(desc, getSplitKeys());
+					for(Iterator<Refactoring> iterator = refactorings.iterator(); iterator.hasNext();) {
+						Refactoring r = iterator.next();
+						Set<AbstractCodeMapping> references = r instanceof ExtractVariableRefactoring extract ? extract.getReferences() :
+							r instanceof InlineVariableRefactoring inline ? inline.getReferences() : null;
+						if(references != null && references.remove(mapping) && references.isEmpty()) {
+							iterator.remove();
+						}
+					}
+				}
+			}
+		}
+	}
+
+	private Set<String> fixtureStatementsOfTargetClassBefore() {
+		UMLAbstractClass classBefore = null;
+		if(classDiff != null && container2.getClassName().equals(classDiff.getNextClass().getName())) {
+			classBefore = classDiff.getOriginalClass();
+		}
+		else if(modelDiff != null) {
+			for(UMLClass umlClass : modelDiff.getParentModel().getClassList()) {
+				if(umlClass.getName().equals(container2.getClassName())) {
+					classBefore = umlClass;
+					break;
+				}
+			}
+		}
+		Set<String> statements = new HashSet<>();
+		if(classBefore != null) {
+			for(UMLOperation operation : classBefore.getOperations()) {
+				if(operation.getBody() != null && (operation.isSetUpMethod() || operation.isTearDownMethod()) && !operation.equals(container1)) {
+					for(AbstractCodeFragment leaf : operation.getBody().getCompositeStatement().getLeaves()) {
+						statements.add(leaf.getString());
+					}
+				}
+			}
+		}
+		return statements;
 	}
 
 	private boolean originalClassDeclaresAttribute(String name) {

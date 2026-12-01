@@ -56,7 +56,6 @@ import gr.uom.java.xmi.decomposition.replacement.VariableReplacementWithMethodIn
 import gr.uom.java.xmi.decomposition.replacement.VariableReplacementWithMethodInvocation.Direction;
 import gr.uom.java.xmi.diff.MoveCodeRefactoring.Type;
 
-import static gr.uom.java.xmi.diff.UMLClassBaseDiff.BUILDER_STATEMENT_RATIO_THRESHOLD;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -8172,13 +8171,11 @@ public class UMLModelDiff {
 				UMLOperation addedOperation = addedOperationIterator.next();
 				if(addedOperation.getLANG().equals(Constants.CPP) && addedOperation.getName().endsWith("_Test::TestBody"))
 					continue;
-				double addedOperationBuilderStatementRatio = addedOperation.builderStatementRatio();
 				TreeMap<Integer, List<UMLOperationBodyMapper>> operationBodyMapperMap = new TreeMap<Integer, List<UMLOperationBodyMapper>>();
 				UMLOperation removedOperation2 = findOperationKeepingItsName(addedOperation, removedOperations);
 				if(removedOperation2 != null) {
 					Pair<VariableDeclarationContainer, VariableDeclarationContainer> pair = Pair.of(removedOperation2, addedOperation);
-					if(!processedOperationPairs.contains(pair) && removedOperation2.testMethodCheck(addedOperation) && !removedOperation2.getClassName().equals(addedOperation.getClassName()) &&
-							removedOperation2.builderStatementRatio() < BUILDER_STATEMENT_RATIO_THRESHOLD && addedOperationBuilderStatementRatio < BUILDER_STATEMENT_RATIO_THRESHOLD) {
+					if(!processedOperationPairs.contains(pair) && removedOperation2.testMethodCheck(addedOperation) && !removedOperation2.getClassName().equals(addedOperation.getClassName())) {
 						UMLClassBaseDiff umlClassDiff = getUMLClassDiff(removedOperation2.getClassName());
 						if(umlClassDiff == null) {
 							umlClassDiff = getUMLClassDiff(addedOperation.getClassName());
@@ -8224,7 +8221,6 @@ public class UMLModelDiff {
 					boolean sameClassNameButDifferentFilePath = removedOperation.getClassName().equals(addedOperation.getClassName()) &&
 							(!removedOperation.getLocationInfo().getFilePath().equals(addedOperation.getLocationInfo().getFilePath()) || removedOperation.getAnonymousClassContainer().isPresent() || addedOperation.getAnonymousClassContainer().isPresent());
 					if(!processedOperationPairs.contains(pair) && removedOperation.testMethodCheck(addedOperation) && (!removedOperation.getClassName().equals(addedOperation.getClassName()) || sameClassNameButDifferentFilePath) &&
-							removedOperation.builderStatementRatio() < BUILDER_STATEMENT_RATIO_THRESHOLD && addedOperationBuilderStatementRatio < BUILDER_STATEMENT_RATIO_THRESHOLD &&
 							!(testKeepingItsName && movedTest(removedOperation, addedOperation)) && !testNameKeptElsewhere(removedOperation, addedOperation)) {
 						candidatePairs.add(new OperationPair(removedOperation, addedOperation));
 					}
@@ -8307,13 +8303,11 @@ public class UMLModelDiff {
 				UMLOperation removedOperation = removedOperationIterator.next();
 				if(removedOperation.getLANG().equals(Constants.CPP) && removedOperation.getName().endsWith("_Test::TestBody"))
 					continue;
-				double removedOperationBuilderStatementRatio = removedOperation.builderStatementRatio();
 				TreeMap<Integer, List<UMLOperationBodyMapper>> operationBodyMapperMap = new TreeMap<Integer, List<UMLOperationBodyMapper>>();
 				UMLOperation addedOperation2 = findOperationKeepingItsName(removedOperation, addedOperations);
 				if(addedOperation2 != null) {
 					Pair<VariableDeclarationContainer, VariableDeclarationContainer> pair = Pair.of(removedOperation, addedOperation2);
-					if(!processedOperationPairs.contains(pair) && removedOperation.testMethodCheck(addedOperation2) && !removedOperation.getClassName().equals(addedOperation2.getClassName()) &&
-							removedOperationBuilderStatementRatio < BUILDER_STATEMENT_RATIO_THRESHOLD && addedOperation2.builderStatementRatio() < BUILDER_STATEMENT_RATIO_THRESHOLD) {
+					if(!processedOperationPairs.contains(pair) && removedOperation.testMethodCheck(addedOperation2) && !removedOperation.getClassName().equals(addedOperation2.getClassName())) {
 						UMLClassBaseDiff umlClassDiff = getUMLClassDiff(removedOperation.getClassName());
 						if(umlClassDiff == null) {
 							umlClassDiff = getUMLClassDiff(addedOperation2.getClassName());
@@ -8359,7 +8353,6 @@ public class UMLModelDiff {
 					boolean sameClassNameButDifferentFilePath = removedOperation.getClassName().equals(addedOperation.getClassName()) &&
 							(!removedOperation.getLocationInfo().getFilePath().equals(addedOperation.getLocationInfo().getFilePath()) || removedOperation.getAnonymousClassContainer().isPresent() || addedOperation.getAnonymousClassContainer().isPresent());
 					if(!processedOperationPairs.contains(pair) && removedOperation.testMethodCheck(addedOperation) && (!removedOperation.getClassName().equals(addedOperation.getClassName()) || sameClassNameButDifferentFilePath) &&
-							removedOperationBuilderStatementRatio < BUILDER_STATEMENT_RATIO_THRESHOLD && addedOperation.builderStatementRatio() < BUILDER_STATEMENT_RATIO_THRESHOLD &&
 							!(testKeepingItsName && movedTest(removedOperation, addedOperation)) && !testNameKeptElsewhere(removedOperation, addedOperation)) {
 						candidatePairs.add(new OperationPair(removedOperation, addedOperation));
 					}

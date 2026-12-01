@@ -126,7 +126,6 @@ public abstract class UMLAbstractClassDiff {
 	private UMLCommentListDiff commentListDiff;
 	private List<UMLClassDiff> nestedClassDiffList;
 	private static final List<String> collectionAPINames = List.of("get", "add", "contains", "put", "putAll", "addAll", "equals");
-	public static final double BUILDER_STATEMENT_RATIO_THRESHOLD = 0.7;
 	private static final int MAXIMUM_NUMBER_OF_COMPARED_METHODS = 20;
 	public static final double MAX_OPERATION_NAME_DISTANCE = 0.4;
 	public final Constants LANG1;
@@ -3341,7 +3340,6 @@ public abstract class UMLAbstractClassDiff {
 				if(isCommentedOut(removedOperation)) {
 					continue;
 				}
-				double removedOperationBuilderStatementRatio = removedOperation.builderStatementRatio();
 				TreeSet<UMLOperationBodyMapper> mapperSet = new TreeSet<UMLOperationBodyMapper>();
 				for(Iterator<UMLOperation> addedOperationIterator = addedOperations.iterator(); addedOperationIterator.hasNext();) {
 					UMLOperation addedOperation = addedOperationIterator.next();
@@ -3351,8 +3349,7 @@ public abstract class UMLAbstractClassDiff {
 						if(!junit3Migration)
 							continue;
 					}
-					if(!containsMapperForOperation1(removedOperation) && !containsMapperForOperation2(addedOperation) && !existingMapperDelegatesToAddedOperation(addedOperation) &&
-							removedOperationBuilderStatementRatio < BUILDER_STATEMENT_RATIO_THRESHOLD && addedOperation.builderStatementRatio() < BUILDER_STATEMENT_RATIO_THRESHOLD) {
+					if(!containsMapperForOperation1(removedOperation) && !containsMapperForOperation2(addedOperation) && !existingMapperDelegatesToAddedOperation(addedOperation)) {
 						int maxDifferenceInPosition;
 						if(removedOperation.hasTestAnnotation() && addedOperation.hasTestAnnotation()) {
 							maxDifferenceInPosition = Math.abs(removedOperations.size() - addedOperations.size());
@@ -3628,7 +3625,6 @@ public abstract class UMLAbstractClassDiff {
 			Set<VariableDeclarationContainer> addedOperationsToBeRemoved = new LinkedHashSet<>();
 			for(Iterator<UMLOperation> addedOperationIterator = addedOperations.iterator(); addedOperationIterator.hasNext();) {
 				UMLOperation addedOperation = addedOperationIterator.next();
-				double addedOperationBuilderStatementRatio = addedOperation.builderStatementRatio();
 				TreeSet<UMLOperationBodyMapper> mapperSet = new TreeSet<UMLOperationBodyMapper>();
 				for(Iterator<UMLOperation> removedOperationIterator = removedOperations.iterator(); removedOperationIterator.hasNext();) {
 					UMLOperation removedOperation = removedOperationIterator.next();
@@ -3638,8 +3634,7 @@ public abstract class UMLAbstractClassDiff {
 						if(!junit3Migration)
 							continue;
 					}
-					if(!containsMapperForOperation1(removedOperation) && !containsMapperForOperation2(addedOperation) &&
-							removedOperation.builderStatementRatio() < BUILDER_STATEMENT_RATIO_THRESHOLD && addedOperationBuilderStatementRatio < BUILDER_STATEMENT_RATIO_THRESHOLD) {
+					if(!containsMapperForOperation1(removedOperation) && !containsMapperForOperation2(addedOperation)) {
 						int maxDifferenceInPosition;
 						if(removedOperation.hasTestAnnotation() && addedOperation.hasTestAnnotation()) {
 							maxDifferenceInPosition = Math.abs(removedOperations.size() - addedOperations.size());

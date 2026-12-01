@@ -62,27 +62,6 @@ public abstract class OperationBody {
 		}
 	}
 
-	public double builderStatementRatio() {
-		List<AbstractStatement> fragments = compositeStatement.getStatements();
-		int builderCount = 0;
-		for(AbstractCodeFragment fragment : fragments) {
-			AbstractCall invocation = fragment.invocationCoveringEntireFragment();
-			if(invocation == null) {
-				invocation = fragment.assignmentInvocationCoveringEntireStatement();
-			}
-			if(invocation instanceof OperationInvocation) {
-				OperationInvocation inv = (OperationInvocation)invocation;
-				if(inv.numberOfSubExpressions() > 3) {
-					builderCount++;
-				}
-			}
-		}
-		//fragments.size() == 1 corresponds to a single-statement method
-		if(fragments.size() > 1)
-			return (double)builderCount/(double)fragments.size();
-		return 0;
-	}
-
 	public int statementCount() {
 		return compositeStatement.statementCount();
 	}

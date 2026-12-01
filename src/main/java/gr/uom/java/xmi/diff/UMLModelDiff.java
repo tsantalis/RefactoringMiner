@@ -21,8 +21,6 @@ import gr.uom.java.xmi.UMLModel;
 import gr.uom.java.xmi.UMLModelASTReader;
 import gr.uom.java.xmi.UMLModule;
 import gr.uom.java.xmi.UMLOperation;
-import gr.uom.java.xmi.Visibility;
-import gr.uom.java.xmi.SourceAnnotation;
 import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLPreprocessorStatement;
 import gr.uom.java.xmi.UMLRealization;
@@ -7980,10 +7978,7 @@ public class UMLModelDiff {
 				UMLOperationBodyMapper mapper = move.getBodyMapper();
 				UMLOperation test = mapper.getOperation1();
 				UMLOperation parameterizedTest = mapper.getOperation2();
-				if(test == null || parameterizedTest == null || !test.hasTestAnnotation() || test.hasParameterizedTestAnnotation() || !parameterizedTest.hasParameterizedTestAnnotation() ||
-						test.isLifecycleMethod() || parameterizedTest.isLifecycleMethod() || test.getVisibility() == Visibility.PRIVATE ||
-						parameterizedTest.getAnnotations().stream().noneMatch(a -> SourceAnnotation.isSourceAnnotation(a) || SourceAnnotation.isCustomSourceAnnotation(a)) ||
-						!commonNameToken(test, parameterizedTest)) {
+				if(test == null || parameterizedTest == null || !UMLAbstractClassDiff.testParameterizedInto(test, parameterizedTest) || !commonNameToken(test, parameterizedTest)) {
 					continue;
 				}
 				boolean migrated = mapper.getClassDiff() != null && mapper.getClassDiff().migratedTest(test);

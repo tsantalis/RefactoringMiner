@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -3696,6 +3697,16 @@ public class StringBasedHeuristics {
 					}
 				}
 			}
+			//without declared types, the initializer is the only evidence, so the same call initialized with a constant instead of a value, or the opposite, is another variable,
+			//i.e., const previousWatchQueryOptionsRef = useRef(watchQueryOptions); and const didPreviouslySuspend = useRef(false);
+			//unlike arguments replaced with other values, i.e., var pointLabeFont = helpers.fontString(pointLabelFontSize, ...); and var font = helpers.fontString(fontSize, ...);
+			//a declared type is evidence of its own, i.e., LogRotationControl logRotationControl = mock(LogRotationControl.class); and StoreFlusher storeFlusher = mock(StoreFlusher.class);
+			if(variableRename && inv1 instanceof OperationInvocation && inv2 instanceof OperationInvocation &&
+					untypedDeclaration(statement1) && untypedDeclaration(statement2) &&
+					inv1.getName().equals(inv2.getName()) && Objects.equals(inv1.getExpression(), inv2.getExpression()) &&
+					argumentsReplacedBetweenValueAndConstant(inv1, inv2, statement1, statement2)) {
+				return true;
+			}
 			if(variableRename && inv1 != null && inv2 != null && inv1.differentExpressionNameAndArguments(inv2)) {
 				if(inv1.arguments().size() > inv2.arguments().size()) {
 					for(String argument : inv1.arguments()) {
@@ -3738,6 +3749,41 @@ public class StringBasedHeuristics {
 			}
 			if(variableRename && rightHandSideReplacement) {
 				return true;
+			}
+		}
+		return false;
+	}
+
+	//the declared variable has no written type, as in JavaScript/TypeScript, Kotlin and Python, or Java var
+	private static boolean untypedDeclaration(AbstractCodeFragment statement) {
+		if(statement.getVariableDeclarations().size() != 1) {
+			return false;
+		}
+		VariableDeclaration declaration = statement.getVariableDeclarations().get(0);
+		return !declaration.hasDeclaredType() || declaration.getType().getClassType().equals("var");
+	}
+
+	//every argument is a literal on exactly one side, i.e., useRef(watchQueryOptions) and useRef(false)
+	private static boolean argumentsReplacedBetweenValueAndConstant(AbstractCall call1, AbstractCall call2, AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		List<String> arguments1 = call1.arguments();
+		List<String> arguments2 = call2.arguments();
+		if(arguments1.isEmpty() || arguments1.size() != arguments2.size()) {
+			return false;
+		}
+		for(int i=0; i<arguments1.size(); i++) {
+			if(isLiteral(arguments1.get(i), statement1) == isLiteral(arguments2.get(i), statement2)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static boolean isLiteral(String expression, AbstractCodeFragment statement) {
+		for(List<LeafExpression> literals : List.of(statement.getStringLiterals(), statement.getCharLiterals(), statement.getNumberLiterals(), statement.getNullLiterals(), statement.getBooleanLiterals())) {
+			for(LeafExpression literal : literals) {
+				if(literal.getString().equals(expression)) {
+					return true;
+				}
 			}
 		}
 		return false;

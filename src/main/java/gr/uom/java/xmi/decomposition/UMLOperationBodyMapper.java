@@ -4696,6 +4696,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(classDiff != null && operation1.getName().equals(operation2.getName()) && UMLAbstractClassDiff.testParameterizedInto(operation1, operation2) && !classDiff.parameterizedTestReported(operation2)) {
 				temp.add(new ParameterizeTestRefactoring(this, classDiff.migratedTest(operation1)));
 			}
+			//the removed tests calling the helper that became the parameterized test with their values as rows,
+			//i.e., All() { this.All(Linq.singleton(0), isEvenFunc, true); ... } with All(source, predicate, expected) -> @ParameterizedTest @MethodSource("All_TestData") All(source, predicate, expected)
+			if(classDiff != null) {
+				temp.addAll(classDiff.testsParameterizedThroughHelper(this));
+			}
 			this.refactorings.addAll(temp);
 		}
 		return refactorings;

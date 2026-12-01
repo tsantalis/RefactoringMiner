@@ -114,6 +114,7 @@ public abstract class UMLAbstractClassDiff {
 	private Set<CandidateAttributeRefactoring> candidateAttributeRenames = new LinkedHashSet<CandidateAttributeRefactoring>();
 	private Set<CandidateMergeVariableRefactoring> candidateAttributeMerges = new LinkedHashSet<CandidateMergeVariableRefactoring>();
 	private Set<CandidateSplitVariableRefactoring> candidateAttributeSplits = new LinkedHashSet<CandidateSplitVariableRefactoring>();
+	private Map<UMLOperationBodyMapper, List<ParameterizeTestRefactoring>> testsParameterizedThroughHelper = new HashMap<>();
 	private Map<Replacement, Set<CandidateAttributeRefactoring>> renameMap = new LinkedHashMap<Replacement, Set<CandidateAttributeRefactoring>>();
 	private Map<MergeVariableReplacement, Set<CandidateMergeVariableRefactoring>> mergeMap = new LinkedHashMap<MergeVariableReplacement, Set<CandidateMergeVariableRefactoring>>();
 	private Map<SplitVariableReplacement, Set<CandidateSplitVariableRefactoring>> splitMap = new LinkedHashMap<SplitVariableReplacement, Set<CandidateSplitVariableRefactoring>>();
@@ -4541,56 +4542,66 @@ public abstract class UMLAbstractClassDiff {
 	//a removed test calling a helper with the values of each case, when the helper became the parameterized test and the calls the rows of its provider,
 	//i.e., All() { this.All(Linq.singleton(0), isEvenFunc, true); ... } with the helper All(source, predicate, expected) -> @ParameterizedTest @MethodSource("All_TestData") All(source, predicate, expected),
 	//where All_TestData() { argsList.add(Linq.singleton(0), isEvenFunc, true); ... }, so the statements of the removed test are mapped to the provider, not to the parameterized test mapped from the helper
-	protected void checkForTestsParameterizedThroughHelper(List<UMLOperation> removedOperations) throws RefactoringMinerTimedOutException {
-		Set<UMLOperation> parameterizedTests = new LinkedHashSet<>();
-		for(UMLOperationBodyMapper helperMapper : new ArrayList<>(operationBodyMapperList)) {
-			UMLOperation helper = helperMapper.getOperation1();
-			UMLOperation parameterizedTest = helperMapper.getOperation2();
-			if(helper == null || parameterizedTest == null || !parameterizedTest.hasParameterizedTestAnnotation() ||
-					helper.isTest() || helper.hasParameterizedTestAnnotation() || parameterizedTest.getParameterNameList().isEmpty()) {
+	//the tests parameterized through the helper of a mapper, computed once per mapper, as the refactorings of a mapper can be derived more than once
+	public List<ParameterizeTestRefactoring> testsParameterizedThroughHelper(UMLOperationBodyMapper helperMapper) throws RefactoringMinerTimedOutException {
+		List<ParameterizeTestRefactoring> found = testsParameterizedThroughHelper.get(helperMapper);
+		if(found == null) {
+			found = findTestsParameterizedThroughHelper(helperMapper);
+			testsParameterizedThroughHelper.put(helperMapper, found);
+		}
+		return found;
+	}
+
+	private List<ParameterizeTestRefactoring> findTestsParameterizedThroughHelper(UMLOperationBodyMapper helperMapper) throws RefactoringMinerTimedOutException {
+		List<ParameterizeTestRefactoring> found = new ArrayList<>();
+		UMLOperation helper = helperMapper.getOperation1();
+		UMLOperation parameterizedTest = helperMapper.getOperation2();
+		if(helper == null || parameterizedTest == null || !parameterizedTest.hasParameterizedTestAnnotation() ||
+				helper.isTest() || helper.hasParameterizedTestAnnotation() || parameterizedTest.getParameterNameList().isEmpty()) {
+			return found;
+		}
+		List<UMLOperation> parameterizedTests = new ArrayList<>();
+		List<List<String>> rows = null;
+		for(UMLOperation removedOperation : removedOperations) {
+			if(!removedOperation.isTest() || !removedOperation.getParameterNameList().isEmpty()) {
 				continue;
 			}
-			List<List<String>> rows = null;
-			for(UMLOperation removedOperation : removedOperations) {
-				if(!removedOperation.isTest() || !removedOperation.getParameterNameList().isEmpty()) {
-					continue;
+			List<AbstractCall> helperCalls = new ArrayList<>();
+			for(AbstractCall call : removedOperation.getAllOperationInvocations()) {
+				if(call.matchesOperation(helper, removedOperation, this, modelDiff)) {
+					helperCalls.add(call);
 				}
-				List<AbstractCall> helperCalls = new ArrayList<>();
-				for(AbstractCall call : removedOperation.getAllOperationInvocations()) {
-					if(call.matchesOperation(helper, removedOperation, this, modelDiff)) {
-						helperCalls.add(call);
-					}
-				}
-				if(helperCalls.isEmpty()) {
-					continue;
-				}
-				if(rows == null) {
-					rows = getParameterValues(parameterizedTest);
-				}
-				UMLOperation provider = providerOf(parameterizedTest);
-				//the removed test iterated the provider itself, i.e., for(Object[] data : TestData()) this.Any((IEnumerable<Integer>) data[0], (boolean) data[1])
-				boolean iteratesProvider = provider != null && removedOperation.getAllOperationInvocations().stream().anyMatch(call -> call.getName().equals(provider.getName()));
-				if(!iteratesProvider && !rows.isEmpty() && !callsWithRowValues(helperCalls, rows, removedOperation, originalClass)) {
-					continue;
-				}
-				UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(removedOperation, parameterizedTest, this);
-				//the body of the parameterized test is mapped from the helper
-				mapper.removeAllMappings(new LinkedHashSet<>(mapper.getMappings()));
-				ParameterizeTestRefactoring refactoring = new ParameterizeTestRefactoring(mapper, alreadyDataDriven(removedOperation));
-				if(provider != null && !iteratesProvider) {
-					UMLOperationBodyMapper providerMapper = new UMLOperationBodyMapper(removedOperation, provider, this);
-					//the provider merges the values of the removed tests calling their helpers with the same rows, i.e., All() and AllRunOnce() into All_TestData()
-					for(AbstractCodeMapping mapping : providerMapper.getMappings()) {
-						mapper.addMapping(mapping);
-					}
-					mapHelperCallsToRows(mapper, helperCalls, provider);
-					refactoring.setDataProvider(removedOperation, provider);
-				}
-				refactorings.add(refactoring);
-				parameterizedTests.add(removedOperation);
 			}
+			if(helperCalls.isEmpty()) {
+				continue;
+			}
+			if(rows == null) {
+				rows = getParameterValues(parameterizedTest);
+			}
+			UMLOperation provider = providerOf(parameterizedTest);
+			//the removed test iterated the provider itself, i.e., for(Object[] data : TestData()) this.Any((IEnumerable<Integer>) data[0], (boolean) data[1])
+			boolean iteratesProvider = provider != null && removedOperation.getAllOperationInvocations().stream().anyMatch(call -> call.getName().equals(provider.getName()));
+			if(!iteratesProvider && !rows.isEmpty() && !callsWithRowValues(helperCalls, rows, removedOperation, originalClass)) {
+				continue;
+			}
+			UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(removedOperation, parameterizedTest, this);
+			//the body of the parameterized test is mapped from the helper
+			mapper.removeAllMappings(new LinkedHashSet<>(mapper.getMappings()));
+			ParameterizeTestRefactoring refactoring = new ParameterizeTestRefactoring(mapper, alreadyDataDriven(removedOperation));
+			if(provider != null && !iteratesProvider) {
+				UMLOperationBodyMapper providerMapper = new UMLOperationBodyMapper(removedOperation, provider, this);
+				//the provider merges the values of the removed tests calling their helpers with the same rows, i.e., All() and AllRunOnce() into All_TestData()
+				for(AbstractCodeMapping mapping : providerMapper.getMappings()) {
+					mapper.addMapping(mapping);
+				}
+				mapHelperCallsToRows(mapper, helperCalls, provider);
+				refactoring.setDataProvider(removedOperation, provider);
+			}
+			found.add(refactoring);
+			parameterizedTests.add(removedOperation);
 		}
 		removedOperations.removeAll(parameterizedTests);
+		return found;
 	}
 
 	//a parameterize test refactoring of the class already reports the parameterized test

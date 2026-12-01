@@ -269,7 +269,6 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		checkForOperationSignatureChanges(this.removedOperations, this.addedOperations);
 		checkForNestedOperationsMovedToContainer();
 		checkForNestedOperationSignatureChanges();
-		checkForTestsParameterizedThroughHelper(this.removedOperations);
 		processAttributes();
 		checkForAttributeChanges();
 		checkForInlinedOperations();

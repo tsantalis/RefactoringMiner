@@ -1272,12 +1272,24 @@ public class JavaFileProcessor {
 		return umlOperation;
 	}
 
+	private static boolean importsTestFramework(CompilationUnit cu) {
+		List<ImportDeclaration> imports = cu.imports();
+		for(ImportDeclaration importDeclaration : imports) {
+			String name = importDeclaration.getName().getFullyQualifiedName();
+			if(name.startsWith("org.junit") || name.startsWith("org.testng") || name.startsWith("junit.framework")) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private UMLOperation processMethodDeclaration(CompilationUnit cu, MethodDeclaration methodDeclaration, String className, boolean isInterfaceMethod, String sourceFolder, String sourceFile, List<UMLComment> comments, String javaFileContent) {
 		UMLJavadoc javadoc = generateJavadoc(cu, methodDeclaration, sourceFolder, sourceFile, javaFileContent);
 		String methodName = methodDeclaration.getName().getFullyQualifiedName();
 		LocationInfo locationInfo = generateLocationInfo(cu, sourceFolder, sourceFile, methodDeclaration, CodeElementType.METHOD_DECLARATION);
 		UMLOperation umlOperation = new UMLOperation(methodName, locationInfo, className);
 		umlOperation.setJavadoc(javadoc);
+		umlOperation.setTestFrameworkImported(importsTestFramework(cu));
 		distributeComments(comments, locationInfo, umlOperation.getComments(), cu);
 
 		if(methodDeclaration.isConstructor())

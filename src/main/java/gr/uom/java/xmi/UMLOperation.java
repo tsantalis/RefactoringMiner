@@ -497,12 +497,23 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		return false;
 	}
 
+	//false when a Java file imports no test framework (JUnit 3, 4, 5 or TestNG), so its set-up and tear-down annotations belong to another framework,
+	//i.e., the @Before and @After advice of an AspectJ aspect importing org.aspectj.lang.annotation.Before (MySpringBoot 770a22e2)
+	private boolean testFrameworkImported = true;
+
+	public void setTestFrameworkImported(boolean testFrameworkImported) {
+		this.testFrameworkImported = testFrameworkImported;
+	}
+
 	public boolean hasSetUpAnnotation() {
 		for(UMLAnnotation annotation : annotations) {
 			//JUnit 4
-			if(annotation.getTypeName().equals("Before") || annotation.getTypeName().equals("BeforeClass") ||
+			if((annotation.getTypeName().equals("Before") || annotation.getTypeName().equals("BeforeClass") ||
 					//JUnit 5
-					annotation.getTypeName().equals("BeforeEach") || annotation.getTypeName().equals("BeforeAll")) {
+					annotation.getTypeName().equals("BeforeEach") || annotation.getTypeName().equals("BeforeAll") ||
+					//TestNG
+					annotation.getTypeName().equals("BeforeMethod") || annotation.getTypeName().equals("BeforeTest") ||
+					annotation.getTypeName().equals("BeforeSuite") || annotation.getTypeName().equals("BeforeGroups")) && testFrameworkImported) {
 				return true;
 			}
 			if(LANG.equals(Constants.PYTHON) && isPytestFixture(annotation)) {
@@ -533,9 +544,12 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	public boolean hasTearDownAnnotation() {
 		for(UMLAnnotation annotation : annotations) {
 			//JUnit 4
-			if(annotation.getTypeName().equals("After") || annotation.getTypeName().equals("AfterClass") ||
+			if((annotation.getTypeName().equals("After") || annotation.getTypeName().equals("AfterClass") ||
 					//JUnit 5
-					annotation.getTypeName().equals("AfterEach") || annotation.getTypeName().equals("AfterAll")) {
+					annotation.getTypeName().equals("AfterEach") || annotation.getTypeName().equals("AfterAll") ||
+					//TestNG
+					annotation.getTypeName().equals("AfterMethod") || annotation.getTypeName().equals("AfterTest") ||
+					annotation.getTypeName().equals("AfterSuite") || annotation.getTypeName().equals("AfterGroups")) && testFrameworkImported) {
 				return true;
 			}
 			if(LANG.equals(Constants.PYTHON) && isPytestFixture(annotation)) {

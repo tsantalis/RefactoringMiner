@@ -82,7 +82,7 @@ public class RegenerateExpectedMappings {
 		for (ASTDiff astDiff : astDiffs) {
 			if (partial && !srcFiles.contains(astDiff.getSrcPath()) && (!skipOnlyWithMultipleSourceFiles || srcFiles.size() > 1))
 				continue;
-			String path = getFinalFilePath(astDiff, getCommitsMappingsPath(), info.getRepo(), info.getCommit());
+			String path = getFinalFilePath(astDiff, astDiffs, getCommitsMappingsPath(), info.getRepo(), info.getCommit());
 			written.add(write(astDiff, problematic ? getSnapShotPath(path) : path));
 		}
 		return written;
@@ -95,7 +95,7 @@ public class RegenerateExpectedMappings {
 		List<String> written = new ArrayList<>();
 		for (ASTDiff astDiff : astDiffs)
 		{
-			String path = getFinalFilePath(astDiff, getDefects4jMappingPath(), project, bugId);
+			String path = getFinalFilePath(astDiff, astDiffs, getDefects4jMappingPath(), project, bugId);
 			written.add(write(astDiff, problematic ? getSnapShotPath(path) : path));
 		}
 		return written;

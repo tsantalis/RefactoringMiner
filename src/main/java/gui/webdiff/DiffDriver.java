@@ -19,7 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 
-import static org.refactoringminer.astDiff.utils.ExportUtils.getFileNameFromSrcDiff;
+import static org.refactoringminer.astDiff.utils.ExportUtils.getFileNameFromDiff;
 
 /* Created by pourya on 2024-02-09*/
 public class DiffDriver {
@@ -133,7 +133,7 @@ To export the mappings/actions, add --export to the end of the command.
         refactoringsToJSON(projectASTDiff.getMetaInfo(), Path.of(jsonPaths, "refactorings.json"), projectASTDiff.getRefactorings());
         //Export mappings/actions
         for (ASTDiff astDiff : projectASTDiff.getDiffSet()) {
-            String fileNameFromSrcDiff = getFileNameFromSrcDiff(astDiff.getSrcPath());
+            String fileNameFromSrcDiff = getFileNameFromDiff(astDiff, projectASTDiff.getDiffSet());
             int lastIndex = fileNameFromSrcDiff.lastIndexOf(".json");
             if (lastIndex != -1) {
                 fileNameFromSrcDiff = fileNameFromSrcDiff.substring(0, lastIndex) + fileNameFromSrcDiff.substring(lastIndex + 5);

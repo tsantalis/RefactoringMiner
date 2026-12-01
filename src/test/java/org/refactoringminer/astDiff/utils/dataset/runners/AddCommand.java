@@ -58,7 +58,7 @@ public class AddCommand extends BaseCommand {
         String jsonFile = mappingsPath + testInfoFile;
 
         for (ASTDiff astDiff : projectASTDiff.getDiffSet()) {
-            String finalPath = getFinalFilePath(astDiff, mappingsPath,  repo, commit);
+            String finalPath = getFinalFilePath(astDiff, projectASTDiff.getDiffSet(), mappingsPath,  repo, commit);
             if (snapshot)
                 finalPath = getSnapShotPath(finalPath);
             Files.createDirectories(Paths.get(getFinalFolderPath(mappingsPath,repo,commit)));

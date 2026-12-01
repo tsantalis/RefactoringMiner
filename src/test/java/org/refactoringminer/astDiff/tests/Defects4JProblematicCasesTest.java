@@ -41,7 +41,7 @@ public class Defects4JProblematicCasesTest extends ConsideringCommentsVisitorTes
                 Path.of(getDefect4jAfterDir(projectDir, bugID))).getDiffSet();
 
         for (ASTDiff astDiff : astDiffs) {
-            String finalFilePath = getFinalFilePath(astDiff, dir, info.getRepo(), info.getCommit());
+            String finalFilePath = getFinalFilePath(astDiff, astDiffs, dir, info.getRepo(), info.getCommit());
             finalFilePath = getSnapShotPath(finalFilePath);
             //Because we store the previous snapshot of problematic cases in /astDiff/SNAPSHOT/
             String calculated = MappingExportModel.exportString(astDiff.getAllMappings()).replaceAll("\\r\\n", "\n").replaceAll("\\r", "\n");
@@ -53,7 +53,7 @@ public class Defects4JProblematicCasesTest extends ConsideringCommentsVisitorTes
                 fail("File not found: " + finalFilePath + " for " + info.getRepo() + "/commit/" + info.getCommit() + " , srcFileName: " + astDiff.getSrcPath());
             }
             failures.check(expected, calculated, msg);
-            expectedFilesList.remove(getFileNameFromSrcDiff(astDiff.getSrcPath()));
+            expectedFilesList.remove(getFileNameFromDiff(astDiff, astDiffs));
         }
         failures.assertNone();
         for (String expectedButNotGeneratedFile : expectedFilesList) {

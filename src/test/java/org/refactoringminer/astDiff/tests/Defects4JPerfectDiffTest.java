@@ -42,7 +42,7 @@ public class Defects4JPerfectDiffTest extends ConsideringCommentsVisitorTest {
                 Path.of(getDefect4jAfterDir(projectDir, bugID))).getDiffSet();
 
         for (ASTDiff astDiff : astDiffs) {
-            String finalFilePath = getFinalFilePath(astDiff, dir, info.getRepo(), info.getCommit());
+            String finalFilePath = getFinalFilePath(astDiff, astDiffs, dir, info.getRepo(), info.getCommit());
             String calculated = MappingExportModel.exportString(astDiff.getAllMappings()).replaceAll("\\r\\n", "\n").replaceAll("\\r", "\n");
             String msg = String.format("Failed for %s/commit/%s , srcFileName: %s",info.getRepo().replace(".git",""),info.getCommit(),astDiff.getSrcPath());
             String expected = null;
@@ -52,7 +52,7 @@ public class Defects4JPerfectDiffTest extends ConsideringCommentsVisitorTest {
                 fail("File not found: " + finalFilePath + " for " + info.getRepo() + "/commit/" + info.getCommit() + " , srcFileName: " + astDiff.getSrcPath());
             }
             failures.check(expected, calculated, msg);
-            expectedFilesList.remove(getFileNameFromSrcDiff(astDiff.getSrcPath()));
+            expectedFilesList.remove(getFileNameFromDiff(astDiff, astDiffs));
         }
         failures.assertNone();
         for (String expectedButNotGeneratedFile : expectedFilesList) {

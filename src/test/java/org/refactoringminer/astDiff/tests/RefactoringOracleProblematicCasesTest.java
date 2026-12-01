@@ -15,7 +15,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-import static org.refactoringminer.astDiff.utils.ExportUtils.getFileNameFromSrcDiff;
+import static org.refactoringminer.astDiff.utils.ExportUtils.isExpectedFileOfSource;
+import static org.refactoringminer.astDiff.utils.ExportUtils.getFileNameFromDiff;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.refactoringminer.astDiff.utils.ExportUtils.*;
 import static org.refactoringminer.astDiff.utils.UtilMethods.*;
@@ -34,11 +35,11 @@ public class RefactoringOracleProblematicCasesTest extends ConsideringCommentsVi
         boolean partial = info.getSrc_files() != null && !info.getSrc_files().isEmpty();
         //a case listing its files checks only their expected files, the other expected files of the commit are kept for reference
         if (partial)
-            expectedFilesList.retainAll(info.getSrc_files().stream().map(s -> getFileNameFromSrcDiff(s)).toList());
+            expectedFilesList.removeIf(file -> info.getSrc_files().stream().noneMatch(s -> isExpectedFileOfSource(file, s)));
         Set<ASTDiff> astDiffs = getProjectDiffLocally(info.makeURL());
         boolean hit = false;
         for (ASTDiff astDiff : astDiffs) {
-            String finalFilePath = getFinalFilePath(astDiff, dir, info.getRepo(), info.getCommit());
+            String finalFilePath = getFinalFilePath(astDiff, astDiffs, dir, info.getRepo(), info.getCommit());
             finalFilePath = getSnapShotPath(finalFilePath);
             //Because we store the previous snapshot of problematic cases in /astDiff/SNAPSHOT/
             if (partial)
@@ -54,7 +55,7 @@ public class RefactoringOracleProblematicCasesTest extends ConsideringCommentsVi
                 fail("File not found: " + finalFilePath + " for " + info.getRepo() + "/commit/" + info.getCommit() + " , srcFileName: " + astDiff.getSrcPath());
             }
             failures.check(expected, calculated, msg);
-            expectedFilesList.remove(getFileNameFromSrcDiff(astDiff.getSrcPath()));
+            expectedFilesList.remove(getFileNameFromDiff(astDiff, astDiffs));
         }
         failures.assertNone();
         for (String expectedButNotGeneratedFile : expectedFilesList) {

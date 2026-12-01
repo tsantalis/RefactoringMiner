@@ -2521,7 +2521,8 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			List<String> patchLineList = new ArrayList<String>();
 			patchLineList.add("+++");
 			for (String raw : patchLines) {
-				String line = raw.replace("\r", ""); // guard against CRLF
+				//the content lines keep their carriage return: the lines of a CRLF file rebuilt from the patch must end like the other lines of the file
+				String line = raw.startsWith("@@ ") ? raw.replace("\r", "") : raw;
 				// Only treat as a hunk header if it *starts* with "@@ ".
 				if (line.startsWith("@@ ")) {
 					// Find the *closing* "@@" of the header and keep up to there.

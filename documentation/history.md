@@ -131,3 +131,7 @@ Currently, it supports the detection of the following refactorings:
 
 106. Move Annotation
 107. Migrate Parameterized Test (JUnit 4 @RunWith(Parameterized.class) to JUnit 5 @ParameterizedTest)
+
+**<ins>supported by RefactoringMiner 3.2 and newer versions</ins>**
+
+108. Split Fixture

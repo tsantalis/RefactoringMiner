@@ -4044,6 +4044,13 @@ public class StringBasedHeuristics {
 						initializer2 != null && initializer2.getExpression().equals(replacement.getAfter())) {
 					initializerReplacement = true;
 				}
+				//a changed call nested in one initializer stands for the other entire initializer, as the call around it is dropped,
+				//i.e., storyEstimatesSchema = object({ ..., state: literal("open", "closed"), ... }) -> boardFieldSchema = literal("story_points", "priority", "risk")
+				else if(initializer1 != null && initializer2 != null &&
+						(nestedCallReplacedWithEntireInitializer(replacement.getBefore(), replacement.getAfter(), initializer1, initializer2) ||
+						nestedCallReplacedWithEntireInitializer(replacement.getAfter(), replacement.getBefore(), initializer2, initializer1))) {
+					initializerReplacement = true;
+				}
 			}
 			//without declared types (Python, or JavaScript/TypeScript declarations with inferred types), the type cannot support the match
 			boolean python = LANG1.equals(Constants.PYTHON) || LANG2.equals(Constants.PYTHON);
@@ -4071,6 +4078,20 @@ public class StringBasedHeuristics {
 				return true;
 			}
 			if(type1.equals(type2) && type1.getClassType().equals("int") && variableRename && initializerReplacement) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean nestedCallReplacedWithEntireInitializer(String nested, String entire, AbstractExpression initializer1, AbstractExpression initializer2) {
+		AbstractCall call1 = initializer1.invocationCoveringEntireFragment();
+		AbstractCall call2 = initializer2.invocationCoveringEntireFragment();
+		if(call1 == null || call2 == null || call1.getName().equals(call2.getName()) || !entire.equals(call2.actualString())) {
+			return false;
+		}
+		for(AbstractCall call : initializer1.getMethodInvocations()) {
+			if(call != call1 && call.actualString().equals(nested)) {
 				return true;
 			}
 		}

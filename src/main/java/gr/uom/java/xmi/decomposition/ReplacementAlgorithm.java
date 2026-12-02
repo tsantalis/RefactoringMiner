@@ -4047,6 +4047,11 @@ public class ReplacementAlgorithm {
 							Replacement replacement = new MethodInvocationReplacement(operationInvocation1.actualString(),
 									invocationCoveringTheEntireStatement2.actualString(), operationInvocation1, invocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION_ARGUMENT);
 							replacementInfo.addReplacement(replacement);
+							//a call nested in the initializer of a renamed variable is not the initializer of the other declaration, as the call around it is dropped,
+							//i.e., storyEstimatesSchema = object({ ..., state: literal("open", "closed"), ... }) -> boardFieldSchema = literal("story_points", "priority", "risk")
+							if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2)) {
+								return null;
+							}
 							return replacementInfo.getReplacements();
 						}
 						else if(operationInvocation1.inlinedStatementBecomesAdditionalArgument(invocationCoveringTheEntireStatement2, replacementInfo.getReplacements(), statement1, replacementInfo.getStatements1())) {

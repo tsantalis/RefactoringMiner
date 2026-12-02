@@ -182,6 +182,10 @@ public class LangOperationBody extends OperationBody {
 			List<VariableDeclaration> variableDeclarations = child.getVariableDeclarations();
 			addAllInActiveVariableDeclarations(variableDeclarations);
 			processStatement(cu, sourceFolder, filePath, child, forStatement.getBody(), fileContent);
+			//the else block of a loop runs when the loop ends without a break, i.e., for x in xs: ... else: ...
+			if(forStatement.getElseBody() != null) {
+				processStatement(cu, sourceFolder, filePath, child, forStatement.getElseBody(), fileContent);
+			}
 			removeAllFromActiveVariableDeclarations(variableDeclarations);
 		}
 		else if(statement instanceof LangWhileStatement) {
@@ -192,6 +196,9 @@ public class LangOperationBody extends OperationBody {
 			child.addExpression(abstractExpression);
 			addStatementInVariableScopes(child);
 			processStatement(cu, sourceFolder, filePath, child, whileStatement.getBody(), fileContent);
+			if(whileStatement.getElseBody() != null) {
+				processStatement(cu, sourceFolder, filePath, child, whileStatement.getElseBody(), fileContent);
+			}
 		}
 		else if(statement instanceof LangExpressionStatement) {
 			LangExpressionStatement expressionStatement = (LangExpressionStatement)statement;

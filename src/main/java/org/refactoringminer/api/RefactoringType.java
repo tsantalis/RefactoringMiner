@@ -34,7 +34,6 @@ public enum RefactoringType {
 	EXTRACT_AND_MOVE_OPERATION("Extract And Move Method", "Extract And Move Method (.+) extracted from (.+) in class (.+) & moved to class (.+)"),
 	MOVE_AND_INLINE_OPERATION("Move And Inline Method", "Move And Inline Method (.+) moved from class (.+) to class (.+) & inlined to (.+)"),
 	REPLACE_ANONYMOUS_WITH_CLASS("Replace Anonymous With Class", "Replace Anonymous With Class (.+) with (.+)"),
-	INTRODUCE_POLYMORPHISM("Introduce Polymorphism", ".+"),
 	RENAME_PACKAGE("Rename Package", "Rename Package (.+) to (.+)"),
 	MOVE_PACKAGE("Move Package", "Move Package (.+) to (.+)"),
 	EXTRACT_VARIABLE("Extract Variable", "Extract Variable (.+) in method (.+) from class (.+)"),
@@ -122,7 +121,8 @@ public enum RefactoringType {
 	REPLACE_IGNORE_WITH_ASSUMPTION("Replace Ignore With Assumption", "Replace Ignore With Assumption (.+) to (.+) in method (.+) from class (.+)"),
 	EXTRACT_FIXTURE("Extract Fixture", "Extract Fixture (.+) extracted from (.+) in class (.+)"),
 	MOVE_ANNOTATION("Move Annotation", "Move Annotation (.+) from (.+) to (.+)"),
-	SPLIT_FIXTURE("Split Fixture", "Split Fixture (.+) split from (.+) in class (.+)");
+	SPLIT_FIXTURE("Split Fixture", "Split Fixture (.+) split from (.+) in class (.+)"),
+	EXTRACT_TYPE_ALIAS("Extract Type Alias", "Extract Type Alias (.+) in method (.+) from class (.+)");
 
 	private String displayName;
 	private Pattern regex;
@@ -238,7 +238,8 @@ public enum RefactoringType {
 		REPLACE_IGNORE_WITH_ASSUMPTION,
 		EXTRACT_FIXTURE,
 		MOVE_ANNOTATION,
-		SPLIT_FIXTURE
+		SPLIT_FIXTURE,
+		EXTRACT_TYPE_ALIAS
 	};
 
 	private RefactoringType(String displayName, String regex, int ... aggregateGroups) {

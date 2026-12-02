@@ -140,7 +140,11 @@ public class RefactoringPopulator {
 		ExtractFixture(new BigInteger("40564819207303340847894502572032")),
 		MoveAnnotation(new BigInteger("81129638414606681695789005144064")),
 		MigrateParameterizedTest(new BigInteger("162259276829213363391578010288128")),
-		All(new BigInteger("324518553658426726783156020576255"));
+		ExtractTypeAlias(new BigInteger("324518553658426726783156020576256")),
+		ReplaceAssertionWithAssumption(new BigInteger("649037107316853453566312041152512")),
+		ReplaceIgnoreWithAssumption(new BigInteger("1298074214633706907132624082305024")),
+		SplitFixture(new BigInteger("2596148429267413814265248164610048")),
+		All(new BigInteger("5192296858534827628530496329220095"));
 
 		private BigInteger value;
 

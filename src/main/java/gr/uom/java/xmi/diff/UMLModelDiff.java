@@ -8,6 +8,7 @@ import gr.uom.java.xmi.ModuleContainer;
 import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLAnnotation;
 import gr.uom.java.xmi.UMLAnonymousClass;
+import gr.uom.java.xmi.ListCompositeType;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLClassMatcher;
@@ -4646,6 +4647,61 @@ public class UMLModelDiff {
 		}
 	}
 
+	//an inline type literal replaced by an added type alias declaring all its members with the same types is extracted to the type alias, and the type changes are the extraction,
+	//i.e., the parameter type { options: PlanningSessionOptions; canPlan: boolean; ... } of PlanningSessionOptionsList -> OptionsListProps, where
+	//type OptionsListProps = { options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... } (NikolAI pull request 271 PlanningSessionOptions.tsx)
+	private void identifyExtractTypeAliasRefactorings() {
+		Map<Pair<UMLClass, Pair<VariableDeclarationContainer, VariableDeclarationContainer>>, Set<ChangeVariableTypeRefactoring>> typeChanges = new LinkedHashMap<>();
+		for(Refactoring refactoring : refactorings) {
+			if(refactoring instanceof ChangeVariableTypeRefactoring changeType && changeType.getRefactoringType().equals(RefactoringType.CHANGE_PARAMETER_TYPE)) {
+				UMLClass typeAlias = extractedTypeAlias(changeType.getOriginalVariable().getType(), changeType.getChangedTypeVariable().getType(), changeType.getOperationAfter());
+				if(typeAlias != null) {
+					typeChanges.computeIfAbsent(Pair.of(typeAlias, Pair.of(changeType.getOperationBefore(), changeType.getOperationAfter())), k -> new LinkedHashSet<>()).add(changeType);
+				}
+			}
+		}
+		for(Map.Entry<Pair<UMLClass, Pair<VariableDeclarationContainer, VariableDeclarationContainer>>, Set<ChangeVariableTypeRefactoring>> entry : typeChanges.entrySet()) {
+			Pair<VariableDeclarationContainer, VariableDeclarationContainer> operations = entry.getKey().getRight();
+			refactorings.removeAll(entry.getValue());
+			refactorings.add(new ExtractTypeAliasRefactoring(entry.getKey().getLeft(), operations.getLeft(), operations.getRight(), entry.getValue()));
+		}
+	}
+
+	//the added type alias the changed type names, if it declares every member of the original type literal with the same type, preferring the type alias of the file of the operation
+	private UMLClass extractedTypeAlias(UMLType originalType, UMLType changedType, VariableDeclarationContainer operationAfter) {
+		if(originalType == null || changedType == null || !(originalType instanceof ListCompositeType literal) || literal.getKind() != ListCompositeType.Kind.LITERAL ||
+				literal.getKeys().isEmpty() || literal.getKeys().size() != literal.getTypes().size()) {
+			return null;
+		}
+		UMLClass typeAlias = null;
+		for(UMLClass addedClass : addedClasses) {
+			if(addedClass.isTypeAlias() && addedClass.getNonQualifiedName().equals(changedType.getClassType()) && declaresMembers(addedClass, literal)) {
+				if(typeAlias == null || addedClass.getLocationInfo().getFilePath().equals(operationAfter.getLocationInfo().getFilePath())) {
+					typeAlias = addedClass;
+				}
+			}
+		}
+		return typeAlias;
+	}
+
+	private static boolean declaresMembers(UMLClass typeAlias, ListCompositeType literal) {
+		for(int i=0; i<literal.getKeys().size(); i++) {
+			String key = literal.getKeys().get(i).getString();
+			UMLType type = literal.getTypes().get(i);
+			boolean found = false;
+			for(UMLAttribute attribute : typeAlias.getAttributes()) {
+				if(attribute.getName().equals(key) && type.equals(attribute.getType())) {
+					found = true;
+					break;
+				}
+			}
+			if(!found) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public List<Refactoring> getRefactorings() throws RefactoringMinerTimedOutException {
 		refactorings.addAll(getMoveRenameClassRefactorings());
 		refactorings.addAll(identifyConvertAnonymousClassToTypeRefactorings());
@@ -4705,6 +4761,7 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		identifyExtractTypeAliasRefactorings();
 		//the merged attributes by the class diff they are attributed to and the attribute they are merged into, so that the merges found in different functions are combined,
 		//i.e., use_mmap, use_direct_io and use_mlock -> load_mode of common_params in llama.cpp e6dd0e29, found in common_params_parser_init and other functions,
 		//while params.use_mmap with params : cmd_params is evidence for the merge in cmd_params only

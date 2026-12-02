@@ -1914,13 +1914,20 @@ public class MethodMatcher extends BodyMapperMatcher{
                     Tree t2 = rightTree.getParent().getChild(index2+2);
                     mappingStore.addMapping(t1,t2);
                 }
-                if(leftTree.getParent().getType().name.equals(LANG1.OBJECT_PATTERN) && rightTree.getParent().getType().name.equals(LANG2.OBJECT_PATTERN)) {
+                boolean objectPatterns = leftTree.getParent().getType().name.equals(LANG1.OBJECT_PATTERN) && rightTree.getParent().getType().name.equals(LANG2.OBJECT_PATTERN);
+                //the elements of a tuple parameter, i.e., [owner, repo, issueNumber]: [string, string, number]
+                boolean arrayPatterns = leftTree.getParent().getType().name.equals(LANG1.ARRAY_PATTERN) && rightTree.getParent().getType().name.equals(LANG2.ARRAY_PATTERN);
+                if(objectPatterns || arrayPatterns) {
                     mappingStore.addMapping(leftTree.getParent(),rightTree.getParent());
-                    com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(leftTree.getParent(),rightTree.getParent(), LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
+                    com.github.gumtreediff.utils.Pair<Tree,Tree> matched = objectPatterns ?
+                            Helpers.findPairOfType(leftTree.getParent(),rightTree.getParent(), LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE) :
+                            Helpers.findPairOfType(leftTree.getParent(),rightTree.getParent(), LANG1.OPENING_SQUARE_BRACKET, LANG2.OPENING_SQUARE_BRACKET);
                     if (matched != null) {
                         mappingStore.addMapping(matched.first,matched.second);
                     }
-                    matched = Helpers.findPairOfType(leftTree.getParent(),rightTree.getParent(), LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
+                    matched = objectPatterns ?
+                            Helpers.findPairOfType(leftTree.getParent(),rightTree.getParent(), LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE) :
+                            Helpers.findPairOfType(leftTree.getParent(),rightTree.getParent(), LANG1.CLOSING_SQUARE_BRACKET, LANG2.CLOSING_SQUARE_BRACKET);
                     if (matched != null) {
                         mappingStore.addMapping(matched.first,matched.second);
                     }

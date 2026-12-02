@@ -581,6 +581,8 @@ public class Constants {
     public final String STATEMENT_BLOCK = "statement_block";
     public final String OPENING_CURLY_BRACE = "{";
     public final String CLOSING_CURLY_BRACE = "}";
+    public final String OPENING_SQUARE_BRACKET = "[";
+    public final String CLOSING_SQUARE_BRACKET = "]";
     public final String OPENING_PARENTHESIS = "(";
     public final String CLOSING_PARENTHESIS = ")";
     public final String OF_KEYWORD = "of";

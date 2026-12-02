@@ -185,7 +185,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 </details>
 
 <details>
-<summary>API changes (53)</summary>
+<summary>API changes (54)</summary>
 
 	1. Rename Variable
 	2. Rename Parameter
@@ -240,6 +240,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 	51. Remove Class Modifier (final, static, abstract)
 	52. Change Type Declaration Kind (class, interface, enum, annotation, record)
 	53. Move Annotation
+	54. Extract Type Alias (TypeScript inline object type to a type alias)
 </details>
 
 <details>
@@ -258,7 +259,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 <details>
 <summary>Test-specific (9)</summary>
 
-	1. Parameterize Test (JUnit 5 @ParameterizedTest with @ValueSource)
+	1. Parameterize Test (JUnit 5 @ParameterizedTest with @ValueSource, @CsvSource, @CsvFileSource, @EnumSource, @MethodSource, @ArgumentsSource, @NullSource, @EmptySource, @NullAndEmptySource, or a custom @...Source)
 	2. Assert Throws
 	3. Assert Timeout
 	4. Replace Conditional with Assumption

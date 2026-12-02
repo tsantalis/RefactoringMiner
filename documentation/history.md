@@ -118,7 +118,7 @@ Currently, it supports the detection of the following refactorings:
 
 96. Move Code (between methods)
 97. Replace Anonymous with Class
-98. Parameterize Test (JUnit 5 @ParameterizedTest with @ValueSource)
+98. Parameterize Test (JUnit 5 @ParameterizedTest with @ValueSource, @CsvSource, @CsvFileSource, @EnumSource, @MethodSource, @ArgumentsSource, @NullSource, @EmptySource, @NullAndEmptySource, or a custom @...Source)
 99. Assert Throws
 100. Replace Generic With Diamond
 101. Try With Resources
@@ -137,3 +137,4 @@ Currently, it supports the detection of the following refactorings:
 
 109. Migrate Parameterized Test (JUnit 4 @RunWith(Parameterized.class) to JUnit 5 @ParameterizedTest)
 110. Split Fixture
+111. Extract Type Alias (TypeScript inline object type to a type alias)

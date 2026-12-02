@@ -4021,7 +4021,9 @@ public class StringBasedHeuristics {
 				}
 				AbstractCall invocation1 = initializer1.invocationCoveringEntireFragment();
 				AbstractCall invocation2 = initializer2.invocationCoveringEntireFragment();
-				if(invocation1 != null && invocation2 != null && invocation1.getCoverage().equals(StatementCoverageType.CAST_CALL) != invocation2.getCoverage().equals(StatementCoverageType.CAST_CALL)) {
+				//a cast added to or removed from the same call keeps the initializer, i.e., Analysis x = analyzer.check(d) -> Success y = (Success) analyzer.check(d)
+				if(invocation1 != null && invocation2 != null && invocation1.getCoverage().equals(StatementCoverageType.CAST_CALL) != invocation2.getCoverage().equals(StatementCoverageType.CAST_CALL) &&
+						!invocation1.actualString().equals(invocation2.actualString())) {
 					initializerReplacement = true;
 				}
 			}

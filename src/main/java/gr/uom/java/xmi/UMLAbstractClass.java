@@ -1581,6 +1581,20 @@ public abstract class UMLAbstractClass implements AnnotationProvider, CommentPro
     	return null;
     }
 
+    //an equal attribute not matched yet, as the members of a type alias union can declare equal properties,
+    //i.e., message?: string in { kind: "not-found"; ...; message?: string } | { kind: "forbidden"; ...; message?: string }
+    public UMLAttribute containsUnmatchedAttribute(UMLAttribute otherAttribute, Set<UMLAttribute> matchedAttributes) {
+    	List<UMLAttribute> equalAttributes = new ArrayList<UMLAttribute>();
+    	for(UMLAttribute attribute : attributes) {
+    		if(attribute.equals(otherAttribute) && !matchedAttributes.contains(attribute)) {
+    			equalAttributes.add(attribute);
+    		}
+    	}
+    	if(equalAttributes.size() > 0)
+    		return attributeWithIdenticalInitializer(equalAttributes, otherAttribute);
+    	return containsAttribute(otherAttribute);
+    }
+
     //a module can assign the same name more than once, i.e., tool = known_args.tool and later tool = bench_data.tool, and each assignment is an attribute
     private static UMLAttribute attributeWithIdenticalInitializer(List<UMLAttribute> attributesWithTheSameName, UMLAttribute otherAttribute) {
     	if(attributesWithTheSameName.size() > 1 && otherAttribute.getVariableDeclaration() != null && otherAttribute.getVariableDeclaration().getInitializer() != null) {

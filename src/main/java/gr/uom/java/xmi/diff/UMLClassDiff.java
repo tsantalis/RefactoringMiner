@@ -1,8 +1,10 @@
 package gr.uom.java.xmi.diff;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Set;
 
 import org.refactoringminer.api.RefactoringMinerTimedOutException;
 
@@ -22,8 +24,10 @@ public class UMLClassDiff extends UMLClassBaseDiff {
 	protected void processAttributes() throws RefactoringMinerTimedOutException {
 		//the pairs of the attributes matched from the original to the next class, whose diffs are not created again from the next to the original class
 		Map<UMLAttribute, UMLAttribute> matchedAttributes = new IdentityHashMap<>();
+		//the attributes of the next class already matched, so that equal attributes are paired one-to-one
+		Set<UMLAttribute> matchedNextAttributes = Collections.newSetFromMap(new IdentityHashMap<>());
 		for(UMLAttribute attribute : originalClass.getAttributes()) {
-			UMLAttribute matchingAttribute = nextClass.containsAttribute(attribute);
+			UMLAttribute matchingAttribute = nextClass.containsUnmatchedAttribute(attribute, matchedNextAttributes);
 			if(matchingAttribute == null && originalClass.getTypeDeclarationKind().equals("class") && nextClass.getTypeDeclarationKind().equals("enum")) {
 				matchingAttribute = nextClass.containsEnumConstantWithSameName(attribute);
 			}
@@ -32,6 +36,7 @@ public class UMLClassDiff extends UMLClassBaseDiff {
     		}
     		else {
     			matchedAttributes.put(attribute, matchingAttribute);
+    			matchedNextAttributes.add(matchingAttribute);
     			UMLAttributeDiff attributeDiff = new UMLAttributeDiff(attribute, matchingAttribute, this, modelDiff);
     			if(!attributeDiff.isEmpty()) {
 	    			refactorings.addAll(attributeDiff.getRefactorings());
@@ -48,7 +53,9 @@ public class UMLClassDiff extends UMLClassBaseDiff {
     		}
     	}
     	for(UMLAttribute attribute : nextClass.getAttributes()) {
-    		UMLAttribute matchingAttribute = originalClass.containsAttribute(attribute);
+    		if(matchedNextAttributes.contains(attribute))
+    			continue;
+    		UMLAttribute matchingAttribute = originalClass.containsUnmatchedAttribute(attribute, matchedAttributes.keySet());
     		if(matchingAttribute == null && originalClass.getTypeDeclarationKind().equals("enum") && nextClass.getTypeDeclarationKind().equals("class")) {
 				matchingAttribute = originalClass.containsEnumConstantWithSameName(attribute);
 			}

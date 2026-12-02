@@ -417,6 +417,17 @@
   "firstEndPos" : 243,
   "secondEndPos" : 243
 }, {
+  "firstType" : "type",
+  "secondType" : "type",
+  "firstLabel" : "type",
+  "secondLabel" : "type",
+  "firstParentType" : "import_statement",
+  "secondParentType" : "import_specifier",
+  "firstPos" : 244,
+  "secondPos" : 256,
+  "firstEndPos" : 248,
+  "secondEndPos" : 260
+}, {
   "firstType" : "import_clause",
   "secondType" : "import_clause",
   "firstLabel" : "",
@@ -449,6 +460,17 @@
   "secondPos" : 244,
   "firstEndPos" : 250,
   "secondEndPos" : 245
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "DashboardClient",
+  "secondLabel" : "DashboardClient",
+  "firstParentType" : "import_specifier",
+  "secondParentType" : "import_specifier",
+  "firstPos" : 262,
+  "secondPos" : 261,
+  "firstEndPos" : 277,
+  "secondEndPos" : 276
 }, {
   "firstType" : "import_specifier",
   "secondType" : "import_specifier",

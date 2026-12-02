@@ -13,6 +13,8 @@ import org.refactoringminer.astDiff.models.DeferredFlattenings;
 import org.refactoringminer.astDiff.models.ExtendedMultiMappingStore;
 import org.refactoringminer.astDiff.matchers.TreeMatcher;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -110,9 +112,45 @@ public class ImportMatcher implements TreeMatcher {
         }
     }
 
-    private static void mapImportStatements(ExtendedMultiMappingStore mappingStore, Tree srcImportStatement, Tree dstImportStatement) {
+    private void mapImportStatements(ExtendedMultiMappingStore mappingStore, Tree srcImportStatement, Tree dstImportStatement) {
         mappingStore.addMappingRecursively(srcImportStatement, dstImportStatement);
         mapNamesOfQualifiedNamesWithRemovedOrAddedNames(mappingStore, srcImportStatement);
+        mapImportSpecifiersWithMovedTypeKeyword(mappingStore, srcImportStatement, dstImportStatement);
+    }
+
+    //the specifiers of a TypeScript import whose type-only marker moved between the statement and the specifier, as the recursive mapping maps only the children of equally many,
+    //i.e., import type { Active } from "../lib/planningSession"; -> import { shortId, type Active } from "../lib/planningSession";
+    private void mapImportSpecifiersWithMovedTypeKeyword(ExtendedMultiMappingStore mappingStore, Tree srcSpecifier, Tree dstSpecifier) {
+        if (!srcSpecifier.getType().name.equals(LANG1.IMPORT_SPECIFIER) || !dstSpecifier.getType().name.equals(LANG2.IMPORT_SPECIFIER) ||
+                srcSpecifier.getChildren().size() == dstSpecifier.getChildren().size())
+            return;
+        Tree srcType = TreeUtilFunctions.findChildByType(srcSpecifier, LANG1.TYPE_KEYWORD);
+        Tree dstType = TreeUtilFunctions.findChildByType(dstSpecifier, LANG2.TYPE_KEYWORD);
+        List<Tree> srcRest = new ArrayList<>(srcSpecifier.getChildren());
+        List<Tree> dstRest = new ArrayList<>(dstSpecifier.getChildren());
+        srcRest.remove(srcType);
+        dstRest.remove(dstType);
+        if (srcRest.size() != dstRest.size())
+            return;
+        for (int i = 0; i < srcRest.size(); i++) {
+            if (srcRest.get(i).getType().name.equals(dstRest.get(i).getType().name) && srcRest.get(i).getLabel().equals(dstRest.get(i).getLabel()))
+                mappingStore.addMappingRecursively(srcRest.get(i), dstRest.get(i));
+        }
+        //the type-only marker of the whole statement became the marker of the specifier, or the other way around
+        if (srcType == null)
+            srcType = statementTypeKeyword(srcSpecifier, LANG1);
+        if (dstType == null)
+            dstType = statementTypeKeyword(dstSpecifier, LANG2);
+        if (srcType != null && dstType != null && !mappingStore.isSrcMapped(srcType) && !mappingStore.isDstMapped(dstType))
+            mappingStore.addMapping(srcType, dstType);
+    }
+
+    //the type keyword of the import statement of a specifier, i.e., type in import type { Active } from "..."
+    private static Tree statementTypeKeyword(Tree specifier, Constants LANG) {
+        Tree statement = specifier.getParent();
+        while (statement != null && !statement.getType().name.equals(LANG.IMPORT_DECLARATION))
+            statement = statement.getParent();
+        return statement == null ? null : TreeUtilFunctions.findChildByType(statement, LANG.TYPE_KEYWORD);
     }
 
     //the names of a qualified name with a name removed or added are mapped in label order, as the recursive mapping maps only the children of equally many,

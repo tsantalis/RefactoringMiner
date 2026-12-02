@@ -1750,10 +1750,27 @@ public class TypeScriptTreeGenerator {
 		return inline(nodes);
 	}
 
+	//without the leading and trailing whitespace containing a line break, which JSX does not render, so a reindented text is unchanged,
+	//i.e., \n          Submit answers\n        -> \n            Submit answers\n          , while the whitespace within a line is kept, i.e., Driven by {...}
 	private void addJsxText(List<Node> nodes, int start, int end) {
-		if(!content.substring(start, end).isBlank()) {
-			nodes.add(leaf("jsx_text", start, end));
+		if(content.substring(start, end).isBlank()) {
+			return;
 		}
+		int textStart = start;
+		while(Character.isWhitespace(content.charAt(textStart))) {
+			textStart++;
+		}
+		if(content.substring(start, textStart).indexOf('\n') >= 0) {
+			start = textStart;
+		}
+		int textEnd = end;
+		while(Character.isWhitespace(content.charAt(textEnd - 1))) {
+			textEnd--;
+		}
+		if(content.substring(textEnd, end).indexOf('\n') >= 0) {
+			end = textEnd;
+		}
+		nodes.add(leaf("jsx_text", start, end));
 	}
 
 	private int characterReferenceEnd(int start, int end) {

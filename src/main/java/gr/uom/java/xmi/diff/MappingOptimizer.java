@@ -593,9 +593,17 @@ public class MappingOptimizer {
 					}
 				}
 				else if(getterCount == 0 && setterCount == 0) {
+					int indexOfExtractedOrInlined = callsExtractedInlinedMethod.indexOf(false);
 					for(int i=0; i<callsExtractedInlinedMethod.size(); i++) {
-						if(callsExtractedInlinedMethod.get(i) == true && !callToExtractedInlinedMethodIsArgument(mappings.get(i), mappers.get(callsExtractedInlinedMethod.indexOf(false))) && mappings.get(i).containsCompositeReplacement() == null) {
-							indicesToBeRemoved.add(i);
+						if(callsExtractedInlinedMethod.get(i) == true && !callToExtractedInlinedMethodIsArgument(mappings.get(i), mappers.get(indexOfExtractedOrInlined)) && mappings.get(i).containsCompositeReplacement() == null) {
+							//the statement calling the method matched as the same JSX element, which calls the method in one of its children, so the method replaces only that child,
+							//i.e., return (<div className="card-body">...</div>); with {planningSessionStatusLabel(view.status)} in a <p>, and not return STATUS_LABELS[status]; in the method
+							if(mappings.get(i).getReplacements().stream().anyMatch(r -> r.getType().equals(ReplacementType.JSX_ELEMENT))) {
+								indicesToBeRemoved.add(indexOfExtractedOrInlined);
+							}
+							else {
+								indicesToBeRemoved.add(i);
+							}
 						}
 					}
 				}

@@ -4021,9 +4021,13 @@ public class StringBasedHeuristics {
 				}
 				AbstractCall invocation1 = initializer1.invocationCoveringEntireFragment();
 				AbstractCall invocation2 = initializer2.invocationCoveringEntireFragment();
-				//a cast added to or removed from the same call keeps the initializer, i.e., Analysis x = analyzer.check(d) -> Success y = (Success) analyzer.check(d)
+				//a cast added to or removed from the same call keeps the initializer, i.e., Analysis x = analyzer.check(d) -> Success y = (Success) analyzer.check(d),
+				//unless a variable is still declared on the other side, as the call result is then unwrapped differently into it,
+				//i.e., String dataStore = (String) getAnnotationValue(repo, "dataStore") -> AnnotationValue dataStoreValue = getAnnotationValue(repo, "dataStore"); String dataStore = dataStoreValue.getValue().toString();
+				boolean sameCallWithCastChange = invocation1 != null && invocation2 != null && invocation1.actualString().equals(invocation2.actualString()) &&
+						container1.getVariableDeclaration(v2.getVariableName()) == null && container2.getVariableDeclaration(v1.getVariableName()) == null;
 				if(invocation1 != null && invocation2 != null && invocation1.getCoverage().equals(StatementCoverageType.CAST_CALL) != invocation2.getCoverage().equals(StatementCoverageType.CAST_CALL) &&
-						!invocation1.actualString().equals(invocation2.actualString())) {
+						!sameCallWithCastChange) {
 					initializerReplacement = true;
 				}
 			}

@@ -2662,10 +2662,11 @@ public class ReplacementAlgorithm {
 				}
 			}
 			
-			if(variableDeclarations1.size() > 1 && variableDeclarations2.size() > 1 && variableDeclarations1.size() != variableDeclarations2.size()) {
-				Set<String> declarations1 = variableDeclarations1.stream().map(d -> d.toString()).collect(Collectors.toSet());
-				Set<String> declarations2 = variableDeclarations2.stream().map(d -> d.toString()).collect(Collectors.toSet());
-				if(declarations1.containsAll(declarations2) || declarations2.containsAll(declarations1)) {
+			if(variableDeclarations1.size() > 1 && variableDeclarations2.size() > 1) {
+				List<String> declarations1 = variableDeclarations1.stream().map(d -> d.toString()).toList();
+				List<String> declarations2 = variableDeclarations2.stream().map(d -> d.toString()).toList();
+				boolean subset = declarations1.size() != declarations2.size() && (declarations1.containsAll(declarations2) || declarations2.containsAll(declarations1));
+				if(subset || sameDeclarationOnlyList(declarations1, declarations2)) {
 					Set<Replacement> replacements = processAnonymousAndLambdas(statement1, statement2, parameterToArgumentMap, replacementInfo,
 							assignmentInvocationCoveringTheEntireStatement1 != null ? assignmentInvocationCoveringTheEntireStatement1 : assignmentCreationCoveringTheEntireStatement1,
 							assignmentInvocationCoveringTheEntireStatement2 != null ? assignmentInvocationCoveringTheEntireStatement2 : assignmentCreationCoveringTheEntireStatement2,
@@ -2674,6 +2675,24 @@ public class ReplacementAlgorithm {
 				}
 			}
 			return CONTINUE_MATCHING;
+		}
+
+		//statements only declaring variables without initializers, i.e., the hoisted var a, b; of generated JavaScript, are the same list
+		//when they share declarations, as the other declarations are renamed, removed or added temporaries, including chained renames
+		//like var a, b, b2; -> var a, x, b; where no variable replacement is found for the names on both sides and the reused name b
+		//can move in the list, which follows the order of first use (babel dc2cf48c parenthesized-member-call/output.js)
+		private boolean sameDeclarationOnlyList(List<String> declarations1, List<String> declarations2) {
+			//only declaration statements, as loop headers declare several variables without initializers too, i.e., for a, b in items:
+			if(!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT) ||
+					!statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT)) {
+				return false;
+			}
+			//no initializer for the statement either, as destructuring declarations have one only for the whole pattern, i.e., const [a, setA] = useState(0);
+			if(!variableDeclarations1.stream().allMatch(d -> d.getInitializer() == null) || !variableDeclarations2.stream().allMatch(d -> d.getInitializer() == null) ||
+					statement1.getString().contains(LANG1.ASSIGNMENT) || statement2.getString().contains(LANG2.ASSIGNMENT)) {
+				return false;
+			}
+			return declarations1.stream().anyMatch(declarations2::contains);
 		}
 
 		private void findNestedReplacements() throws RefactoringMinerTimedOutException {

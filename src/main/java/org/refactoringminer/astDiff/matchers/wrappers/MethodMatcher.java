@@ -649,6 +649,7 @@ public class MethodMatcher extends BodyMapperMatcher{
                     if (parameters != null) {
                         mappingStore.addMapping(parameters.first, parameters.second);
                         matchParameterSeparators(parameters.first, parameters.second, mappingStore);
+                        matchSelfParameters(parameters.first, parameters.second, mappingStore);
                     }
                     com.github.gumtreediff.utils.Pair<Tree,Tree> arrows = Helpers.findPairOfType(function_definitions.first, function_definitions.second,LANG1.ARROW_PYTHON,LANG2.ARROW_PYTHON);
                     if (arrows != null) {
@@ -900,6 +901,17 @@ public class MethodMatcher extends BodyMapperMatcher{
     }
 
     //the separators of the Python keyword-only and positional-only parameters are not parameters, i.e., def f(a, /, b, *, c)
+    //the self parameters of Python methods, which the model does not keep as parameters, in the signature of decorated methods too, i.e., @property def story_check_stale_minutes(self)
+    private static void matchSelfParameters(Tree srcParameters, Tree dstParameters, ExtendedMultiMappingStore mappingStore) {
+        if(srcParameters.getChildren().size() > 0 && dstParameters.getChildren().size() > 0) {
+            Tree firstParam1 = srcParameters.getChild(0);
+            Tree firstParam2 = dstParameters.getChild(0);
+            if(firstParam1.getLabel().equals("self") && firstParam2.getLabel().equals("self")) {
+                mappingStore.addMapping(firstParam1,firstParam2);
+            }
+        }
+    }
+
     private void matchParameterSeparators(Tree srcParameters, Tree dstParameters, ExtendedMultiMappingStore mappingStore) {
         com.github.gumtreediff.utils.Pair<Tree,Tree> keywordSeparators = Helpers.findPairOfType(srcParameters, dstParameters, LANG1.KEYWORD_SEPARATOR, LANG2.KEYWORD_SEPARATOR);
         if (keywordSeparators != null) {
@@ -1080,13 +1092,7 @@ public class MethodMatcher extends BodyMapperMatcher{
         if (matched != null) {
             mappingStore.addMapping(matched.first,matched.second);
             matchParameterSeparators(matched.first, matched.second, mappingStore);
-            if(matched.first.getChildren().size() > 0 && matched.second.getChildren().size() > 0) {
-                Tree firstParam1 = matched.first.getChild(0);
-                Tree firstParam2 = matched.second.getChild(0);
-                if(firstParam1.getLabel().equals("self") && firstParam2.getLabel().equals("self")) {
-                    mappingStore.addMapping(firstParam1,firstParam2);
-                }
-            }
+            matchSelfParameters(matched.first, matched.second, mappingStore);
         }
         matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.FORMAL_PARAMETERS,LANG2.FORMAL_PARAMETERS);
         if (matched != null) {

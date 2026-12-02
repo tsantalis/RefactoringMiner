@@ -8953,6 +8953,13 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
+        "type": "Extract Method",
+        "description": "Extract Method public source_embedding_init_value() extracted from public embedding_init_value() in class data.data.paired_text_data.PairedTextData",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
         "type": "Add Parameter",
         "description": "Add Parameter name_prefix in method public make_combined_transformation(tran_fns, name_prefix, args, kwargs) from class data.data.data_utils.__module__",
         "comment": null,

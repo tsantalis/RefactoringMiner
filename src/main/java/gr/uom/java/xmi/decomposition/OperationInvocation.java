@@ -208,6 +208,15 @@ public class OperationInvocation extends AbstractCall {
 		}
 	}
 
+	//a read of a Python property, i.e., self.model_call_budget_seconds for a @property method, is a call to it without arguments
+	public OperationInvocation(LangCompilationUnit cu, String sourceFolder, String filePath, LangFieldAccess propertyRead, VariableDeclarationContainer container, String fileContent) {
+		super(cu, sourceFolder, filePath, propertyRead, CodeElementType.METHOD_INVOCATION, container);
+		this.methodName = propertyRead.getName().getIdentifier();
+		this.expression = LangVisitor.stringify(propertyRead.getExpression());
+		this.numberOfArguments = 0;
+		this.arguments = new ArrayList<>();
+	}
+
 	private List<String> newSubExpressions() {
 		this.subExpressions = new ArrayList<>();
 		return this.subExpressions;

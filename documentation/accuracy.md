@@ -234,12 +234,12 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Invert Condition`
 * `Split Parameter`
 
-As of **November 28, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 1, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1168  |  3  |  2  | 0.997  | 0.998|
-|Extract Method|39  |  0  |  0  | 1.000  | 1.000|
+|**Total**|1169  |  3  |  2  | 0.997  | 0.998|
+|Extract Method|40  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|13  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|141  |  0  |  1  | 1.000  | 0.993|

@@ -443,11 +443,50 @@ public class LangVisitor implements LangASTVisitor {
     }
 
 
+    //a read of self.x or cls.x, where x is a @property method of the enclosing class, calls that method like a getter,
+    //i.e., return ceil(self.model_call_budget_seconds / 60) for @property def model_call_budget_seconds(self)
+    private static boolean propertyRead(LangFieldAccess fieldAccess) {
+        if (!(fieldAccess.getExpression() instanceof LangSimpleName receiver) ||
+                !(receiver.getIdentifier().equals("self") || receiver.getIdentifier().equals("cls"))) {
+            return false;
+        }
+        LangASTNode parent = fieldAccess.getParent();
+        //self.x(...) is a call already and self.x = value assigns through the setter
+        if (parent instanceof LangMethodInvocation call && call.getExpression() == fieldAccess ||
+                parent instanceof LangAssignment assignment && assignment.getLeftSide() == fieldAccess) {
+            return false;
+        }
+        String name = fieldAccess.getName().getIdentifier();
+        for (LangASTNode node = parent; node != null; node = node.getParent()) {
+            if (node instanceof LangTypeDeclaration type) {
+                for (LangMethodDeclaration method : type.getMethods()) {
+                    if (method.getName().equals(name) && method.getLangAnnotations().stream().anyMatch(LangVisitor::propertyDecorator)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+        return false;
+    }
+
+    private static boolean propertyDecorator(LangAnnotation annotation) {
+        String name = annotation.getName().getIdentifier();
+        return name.equals("property") || name.equals("cached_property") || name.equals("functools.cached_property");
+    }
+
     @Override
     public void visit(LangFieldAccess langFieldAccess) {
         // Handle field access like self.add, self.value, etc.
         // Check if this is a 'self' reference (Python's equivalent of 'this')
         LangASTNode expression = langFieldAccess.getExpression();
+        if (propertyRead(langFieldAccess)) {
+            OperationInvocation invocation = new OperationInvocation(cu, sourceFolder, filePath, langFieldAccess, container, fileContent);
+            methodInvocations.add(invocation);
+            thisExpressions.add(new LeafExpression(cu, sourceFolder, filePath, expression, LocationInfo.CodeElementType.THIS_EXPRESSION, container));
+            expression.accept(this);
+            return;
+        }
         if (expression instanceof LangSimpleName simpleName) {
             if(langFieldAccess.getParent() != null) {
                 String parentAsString = LangVisitor.stringify(langFieldAccess.getParent());

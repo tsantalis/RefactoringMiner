@@ -1,6 +1,7 @@
 package extension.umladapter;
 
 import extension.ast.node.LangASTNode;
+import extension.ast.node.PositionInfo;
 import extension.ast.node.TypeObjectEnum;
 import extension.ast.node.declaration.LangMethodDeclaration;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
@@ -366,6 +367,12 @@ public class UMLModelAdapter {
             parameterNames.add(param.getLangSimpleName().getIdentifier());
         }
 
+        for (LangASTNode typeParameter : methodDecl.getTypeParameters()) {
+            if (typeParameter instanceof LangSingleVariableDeclaration declaration) {
+                LocationInfo typeParameterLocationInfo = new LocationInfo(sourceFolder, filePath, declaration, CodeElementType.TYPE_PARAMETER);
+                umlOperation.addTypeParameter(new UMLTypeParameter(declaration.getLangSimpleName().getIdentifier(), typeParameterLocationInfo));
+            }
+        }
         umlOperation.setFinal(methodDecl.isFinal());
         umlOperation.setStatic(methodDecl.isStatic());
         umlOperation.setConstructor(methodDecl.isConstructor());
@@ -379,6 +386,12 @@ public class UMLModelAdapter {
         UMLType returnType;
         LocationInfo returnTypeLocationInfo = new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE);
         if (LangSupportedEnum.PYTHON.equals(language)){
+            //the location of the written annotation, so that the AST diff finds its tree, i.e., -> tuple[list[str], bool]
+            PositionInfo returnTypePosition = methodDecl.getReturnTypePositionInfo();
+            if (returnTypePosition != null) {
+                int endOffset = returnTypePosition.getEndChar() + 1;
+                returnTypeLocationInfo = new LocationInfo(sourceFolder, filePath, returnTypePosition.getStartChar(), endOffset - returnTypePosition.getStartChar(), endOffset, LocationInfo.CodeElementType.TYPE, fileContent);
+            }
             returnType = UMLType.extractTypeObject(methodDecl.getReturnTypeAnnotation(), "[", "]", returnTypeLocationInfo, PathFileUtils.getLang(filePath));
         } else {
             String resolvedReturnType = methodDecl.getReturnTypeAnnotation();

@@ -1689,7 +1689,13 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 				return true;
 			}
 		}
-		return thisParameterTypeList.equals(otherParameterTypeList) && this.typeParameters.equals(operation.typeParameters);
+		return thisParameterTypeList.equals(otherParameterTypeList) && (this.typeParameters.equals(operation.typeParameters) || pythonOperations(operation));
+	}
+
+	//the PEP 695 type parameters of Python functions are types, which Python signatures do not compare, as a module-level TypeVar can become a type parameter,
+	//i.e., @overload def slotted(_cls: _ClsT, ...) -> _ClsT: ... -> @overload def slotted[ClsT: type](_cls: ClsT, ...) -> ClsT: ...
+	private boolean pythonOperations(UMLOperation operation) {
+		return PathFileUtils.isPythonFile(this.getLocationInfo().getFilePath()) && PathFileUtils.isPythonFile(operation.getLocationInfo().getFilePath());
 	}
 
 	private boolean typeParameterToTypeArgumentMatch(UMLOperation operation, Map<UMLTypeParameter, UMLType> typeParameterToTypeArgumentMap) {
@@ -1714,6 +1720,8 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	}
 
 	private boolean equalTypeParameters(UMLOperation operation) {
+		if(pythonOperations(operation))
+			return true;
 		if(!this.typeParameters.equals(operation.typeParameters) && this.typeParameters.size() == operation.typeParameters.size()) {
 			return this.equalReturnParameter(operation) && this.equalParameterTypes(operation);
 		}

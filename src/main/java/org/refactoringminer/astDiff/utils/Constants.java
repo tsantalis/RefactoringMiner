@@ -485,6 +485,8 @@ public class Constants {
     public final String KEYWORD_ARGUMENT = "keyword_argument";
     public final String KEYWORD_IDENTIFIER = "keyword_identifier";
     public final String TUPLE_PATTERN = "tuple_pattern";
+    public final String TUPLE = "tuple";
+    public final String TYPE_PARAMETER = "type_parameter";
 
     //Kotlin Specific
     public final String FUNCTION_BODY = "function_body";

@@ -901,15 +901,28 @@ public class MethodMatcher extends BodyMapperMatcher{
     }
 
     //the separators of the Python keyword-only and positional-only parameters are not parameters, i.e., def f(a, /, b, *, c)
-    //the self parameters of Python methods, which the model does not keep as parameters, in the signature of decorated methods too, i.e., @property def story_check_stale_minutes(self)
-    private static void matchSelfParameters(Tree srcParameters, Tree dstParameters, ExtendedMultiMappingStore mappingStore) {
+    //the self and cls parameters of Python methods, which the model does not keep as parameters, in the signature of decorated methods too,
+    //also with a type annotation, i.e., @property def story_check_stale_minutes(self), @classmethod def f(cls), def f(self: Path)
+    private void matchSelfParameters(Tree srcParameters, Tree dstParameters, ExtendedMultiMappingStore mappingStore) {
         if(srcParameters.getChildren().size() > 0 && dstParameters.getChildren().size() > 0) {
             Tree firstParam1 = srcParameters.getChild(0);
             Tree firstParam2 = dstParameters.getChild(0);
-            if(firstParam1.getLabel().equals("self") && firstParam2.getLabel().equals("self")) {
-                mappingStore.addMapping(firstParam1,firstParam2);
+            String name1 = receiverName(firstParam1, LANG1);
+            if(name1 != null && name1.equals(receiverName(firstParam2, LANG2))) {
+                if(firstParam1.isIsoStructuralTo(firstParam2))
+                    mappingStore.addMappingRecursively(firstParam1,firstParam2);
+                else if(firstParam1.getType().name.equals(LANG1.TYPED_PARAMETER) && firstParam2.getType().name.equals(LANG2.TYPED_PARAMETER))
+                    new LeafMatcher(LANG1, LANG2).match(firstParam1,firstParam2,mappingStore);
             }
         }
+    }
+
+    //the name of a self or cls parameter, bare or with a type annotation
+    private static String receiverName(Tree parameter, Constants LANG) {
+        Tree name = parameter.getType().name.equals(LANG.TYPED_PARAMETER) && parameter.getChildren().size() > 0 ? parameter.getChild(0) : parameter;
+        if(name.getType().name.equals(LANG.SIMPLE_NAME) && (name.getLabel().equals("self") || name.getLabel().equals("cls")))
+            return name.getLabel();
+        return null;
     }
 
     private void matchParameterSeparators(Tree srcParameters, Tree dstParameters, ExtendedMultiMappingStore mappingStore) {
@@ -1599,6 +1612,11 @@ public class MethodMatcher extends BodyMapperMatcher{
             if(srcTypeParam == null || dstTypeParam == null)
                 continue;
             mappingStore.addMappingRecursively(srcTypeParam,dstTypeParam);
+            //the bracketed type parameter list of a Python function, i.e., [T] in async def _in_database[T](...)
+            if (srcTypeParam.getParent().getParent() == srcTree && dstTypeParam.getParent().getParent() == dstTree &&
+                    srcTypeParam.getParent().getType().name.equals(LANG1.TYPE_PARAMETER) && dstTypeParam.getParent().getType().name.equals(LANG2.TYPE_PARAMETER)) {
+                mappingStore.addMapping(srcTypeParam.getParent(), dstTypeParam.getParent());
+            }
             if (srcTypeParam.getParent().getType().name.equals(LANG1.TYPE_PARAMETERS) && dstTypeParam.getParent().getType().name.equals(LANG2.TYPE_PARAMETERS)) {
                 mappingStore.addMapping(srcTypeParam.getParent(), dstTypeParam.getParent());
                 com.github.gumtreediff.utils.Pair<Tree, Tree> matched = Helpers.findPairOfType(srcTypeParam.getParent(),dstTypeParam.getParent(),LANG1.OPENING_TAG,LANG2.OPENING_TAG);

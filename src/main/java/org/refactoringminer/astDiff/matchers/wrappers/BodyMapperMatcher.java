@@ -548,6 +548,11 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.PATTERN_LIST, LANG2.PATTERN_LIST);
                 if (matched != null) {
                     mappingStore.addMapping(matched.first,matched.second);
+                    //the tuple pattern within the targets, i.e., for i, (name, param) in enumerate(params)
+                    Pair<Tree, Tree> tuplePatterns = Helpers.findPairOfType(matched.first,matched.second, LANG1.TUPLE_PATTERN, LANG2.TUPLE_PATTERN);
+                    if (tuplePatterns != null) {
+                        mappingStore.addMapping(tuplePatterns.first,tuplePatterns.second);
+                    }
                 }
                 matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.OPENING_PARENTHESIS, LANG2.OPENING_PARENTHESIS);
                 if (matched != null) {
@@ -1117,6 +1122,11 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                     mappingStore.addMappingRecursively(asPatterns.first,asPatterns.second);
                 }
                 matchExceptionTypes(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2);
+                //the tuple of the caught exception types, whose types are matched as expressions, i.e., except (NameError, TypeError):
+                Pair<Tree, Tree> tuples = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.TUPLE, LANG2.TUPLE);
+                if (tuples != null) {
+                    mappingStore.addMapping(tuples.first,tuples.second);
+                }
                 Pair<Tree, Tree> opening = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.OPENING_PARENTHESIS, LANG2.OPENING_PARENTHESIS);
                 if (opening != null) {
                     mappingStore.addMapping(opening.first,opening.second);

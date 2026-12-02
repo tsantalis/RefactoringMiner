@@ -194,9 +194,9 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
         methodDeclaration.setAbstract(isMethodAbstract(annotations));
         methodDeclaration.setName(ctx.name().getText());
 
-        if (ctx.type_params() != null) {
-            LangASTNode typeParams = mainBuilder.visit(ctx.type_params());
-            // Store type params
+        //the PEP 695 type parameters, i.e., T in async def _in_database[T](url: str) -> T:
+        if (ctx.type_params() != null && mainBuilder.visit(ctx.type_params()) instanceof LangBlock typeParameters) {
+            methodDeclaration.setTypeParameters(typeParameters.getStatements());
         }
 
         //TODO
@@ -206,6 +206,7 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
 
         if (ctx.expression() != null) {
             methodDeclaration.setReturnTypeAnnotation(ctx.expression().getText());
+            methodDeclaration.setReturnTypePositionInfo(PositionUtils.getPositionInfo(ctx.expression()));
         } else {
             boolean hasReturn = false;
             if (body != null && body.getStatements() != null) {

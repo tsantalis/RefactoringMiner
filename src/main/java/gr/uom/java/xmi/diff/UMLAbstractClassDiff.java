@@ -1604,6 +1604,11 @@ public abstract class UMLAbstractClassDiff {
 		for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 			processMapperRefactorings(mapper, refactorings);
 		}
+		//the classes declared in the bodies of the matched operations, whose mappers are processed by their own class diffs,
+		//i.e., class CountingObserver(chargefw.CalculationObserver) declared in def test_observer_receives_parallel_target_progress()
+		for(UMLClassDiff nestedClassDiff : nestedClassDiffList) {
+			refactorings.addAll(nestedClassDiff.getRefactorings());
+		}
 		//the attributes of this class referenced in the initializers of other attributes, i.e., in an anonymous class or lambda assigned to an attribute
 		for(UMLAttributeDiff attributeDiff : attributeDiffList) {
 			if(attributeDiff.getInitializerMapper().isPresent()) {

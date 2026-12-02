@@ -1,5 +1,6 @@
 package extension.ast.node.declaration;
 
+import extension.ast.node.LangASTNode;
 import extension.ast.node.NodeTypeEnum;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.metadata.LangAnnotation;
@@ -26,6 +27,10 @@ public class LangMethodDeclaration extends LangDeclaration {
     private boolean isSynchronized;
     private boolean isAsync;
     private String returnTypeAnnotation;
+    //the position of the written return type annotation, i.e., tuple[list[str], bool] in def f() -> tuple[list[str], bool]:
+    private PositionInfo returnTypePositionInfo;
+    //the PEP 695 type parameters, i.e., T in def first[T](items: list[T]) -> T:
+    private List<LangASTNode> typeParameters = new ArrayList<>();
     private List<LangAnnotation> langAnnotations = new ArrayList<>();
     private List<LangComment> comments = new ArrayList<>();
 
@@ -138,6 +143,22 @@ public class LangMethodDeclaration extends LangDeclaration {
 
     public void setReturnTypeAnnotation(String returnTypeAnnotation) {
         this.returnTypeAnnotation = returnTypeAnnotation;
+    }
+
+    public List<LangASTNode> getTypeParameters() {
+        return typeParameters;
+    }
+
+    public void setTypeParameters(List<LangASTNode> typeParameters) {
+        this.typeParameters = typeParameters;
+    }
+
+    public PositionInfo getReturnTypePositionInfo() {
+        return returnTypePositionInfo;
+    }
+
+    public void setReturnTypePositionInfo(PositionInfo returnTypePositionInfo) {
+        this.returnTypePositionInfo = returnTypePositionInfo;
     }
 
     public String getCleanName() {

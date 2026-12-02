@@ -191,14 +191,22 @@ public class LangVisitor implements LangASTVisitor {
     }
 
 
+    //a capitalized name is a class, also when it is private by a leading underscore, i.e., _DatabaseStepError in raise _DatabaseStepError(...)
+    private static boolean isClassName(String identifier) {
+        int start = 0;
+        while (start < identifier.length() && identifier.charAt(start) == '_')
+            start++;
+        return start < identifier.length() && Character.isUpperCase(identifier.charAt(start));
+    }
+
     @Override
     public void visit(LangMethodInvocation langMethodInvocation) {
         LangASTNode expression = langMethodInvocation.getExpression();
-        if(expression != null && expression instanceof LangSimpleName simpleName && Character.isUpperCase(simpleName.getIdentifier().charAt(0))) {
+        if(expression != null && expression instanceof LangSimpleName simpleName && isClassName(simpleName.getIdentifier())) {
             ObjectCreation creation = new ObjectCreation(cu, sourceFolder, filePath, langMethodInvocation, container, fileContent);
             creations.add(creation);
         }
-        else if(expression != null && expression instanceof LangFieldAccess fieldAccess && Character.isUpperCase(fieldAccess.getName().getIdentifier().charAt(0))) {
+        else if(expression != null && expression instanceof LangFieldAccess fieldAccess && isClassName(fieldAccess.getName().getIdentifier())) {
             ObjectCreation creation = new ObjectCreation(cu, sourceFolder, filePath, langMethodInvocation, container, fileContent);
             creations.add(creation);
         }

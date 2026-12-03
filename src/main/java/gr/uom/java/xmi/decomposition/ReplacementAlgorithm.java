@@ -8394,46 +8394,48 @@ public class ReplacementAlgorithm {
 				(invocationCoveringTheEntireStatement1 instanceof ObjectCreation && invocationCoveringTheEntireStatement2 instanceof ObjectCreation && invocationCoveringTheEntireStatement1.identicalName(invocationCoveringTheEntireStatement2))))) {
 			UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
 			UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
-			UMLAnonymousClassDiff anonymousClassDiff = new UMLAnonymousClassDiff(anonymousClass1, anonymousClass2, classDiff, modelDiff);
-			anonymousClassDiff.process();
-			List<UMLOperationBodyMapper> matchedOperationMappers = anonymousClassDiff.getOperationBodyMapperList();
-			if(matchedOperationMappers.size() > 0) {
-				for(UMLOperationBodyMapper mapper : matchedOperationMappers) {
-					operationBodyMapper.addAllMappings(mapper.getMappings());
-					operationBodyMapper.getNonMappedInnerNodesT1().addAll(mapper.getNonMappedInnerNodesT1());
-					operationBodyMapper.getNonMappedInnerNodesT2().addAll(mapper.getNonMappedInnerNodesT2());
-					operationBodyMapper.getNonMappedLeavesT1().addAll(mapper.getNonMappedLeavesT1());
-					operationBodyMapper.getNonMappedLeavesT2().addAll(mapper.getNonMappedLeavesT2());
-				}
-				List<Refactoring> anonymousClassDiffRefactorings = anonymousClassDiff.getRefactorings();
-				for(Refactoring r : anonymousClassDiffRefactorings) {
-					if(r instanceof ExtractOperationRefactoring) {
-						UMLOperationBodyMapper childMapper = ((ExtractOperationRefactoring)r).getBodyMapper();
-						operationBodyMapper.addAllMappings(childMapper.getMappings());
+			if(anonymousClass1 != null && anonymousClass2 != null) {
+				UMLAnonymousClassDiff anonymousClassDiff = new UMLAnonymousClassDiff(anonymousClass1, anonymousClass2, classDiff, modelDiff);
+				anonymousClassDiff.process();
+				List<UMLOperationBodyMapper> matchedOperationMappers = anonymousClassDiff.getOperationBodyMapperList();
+				if(matchedOperationMappers.size() > 0) {
+					for(UMLOperationBodyMapper mapper : matchedOperationMappers) {
+						operationBodyMapper.addAllMappings(mapper.getMappings());
+						operationBodyMapper.getNonMappedInnerNodesT1().addAll(mapper.getNonMappedInnerNodesT1());
+						operationBodyMapper.getNonMappedInnerNodesT2().addAll(mapper.getNonMappedInnerNodesT2());
+						operationBodyMapper.getNonMappedLeavesT1().addAll(mapper.getNonMappedLeavesT1());
+						operationBodyMapper.getNonMappedLeavesT2().addAll(mapper.getNonMappedLeavesT2());
 					}
-				}
-				operationBodyMapper.getRefactoringsAfterPostProcessing().addAll(anonymousClassDiffRefactorings);
-				operationBodyMapper.addAnonymousClassDiff(anonymousClassDiff);
-				if(parentMapper != null && statement1 instanceof AbstractExpression && statement2 instanceof AbstractExpression) {
-					parentMapper.addAnonymousClassDiff(anonymousClassDiff);
-				}
-				if(classDiff != null) {
-					classDiff.anonymousClassesMatched(anonymousClass1, anonymousClass2);
-				}
-				if(!anonymousClassDeclaration1.toString().equals(anonymousClassDeclaration2.toString())) {
-					Replacement replacement = new Replacement(anonymousClassDeclaration1.toString(), anonymousClassDeclaration2.toString(), ReplacementType.ANONYMOUS_CLASS_DECLARATION);
-					replacementInfo.addReplacement(replacement);
-				}
-				replacementAdded = true;
-			}
-			else if(matchedThroughNames(statement1, statement2, anonymousClassDeclaration1, anonymousClassDeclaration2, anonymousClass1, anonymousClass2, container1, container2)) {
-				//anonymous classes without operations, i.e., Python dictionaries, with the same variable, key and call names are diffs only if the statement pair is mapped
-				addPendingAnonymousClassDiff(statement1, statement2, anonymousClassDiff, operationBodyMapper, parentMapper);
-				//identical anonymous classes, apart from their indentation, do not need a replacement to match the statements
-				if(!anonymousClassDeclaration1.toString().replaceAll("\\s+", "").equals(anonymousClassDeclaration2.toString().replaceAll("\\s+", ""))) {
-					Replacement replacement = new Replacement(anonymousClassDeclaration1.toString(), anonymousClassDeclaration2.toString(), ReplacementType.ANONYMOUS_CLASS_DECLARATION);
-					replacementInfo.addReplacement(replacement);
+					List<Refactoring> anonymousClassDiffRefactorings = anonymousClassDiff.getRefactorings();
+					for(Refactoring r : anonymousClassDiffRefactorings) {
+						if(r instanceof ExtractOperationRefactoring) {
+							UMLOperationBodyMapper childMapper = ((ExtractOperationRefactoring)r).getBodyMapper();
+							operationBodyMapper.addAllMappings(childMapper.getMappings());
+						}
+					}
+					operationBodyMapper.getRefactoringsAfterPostProcessing().addAll(anonymousClassDiffRefactorings);
+					operationBodyMapper.addAnonymousClassDiff(anonymousClassDiff);
+					if(parentMapper != null && statement1 instanceof AbstractExpression && statement2 instanceof AbstractExpression) {
+						parentMapper.addAnonymousClassDiff(anonymousClassDiff);
+					}
+					if(classDiff != null) {
+						classDiff.anonymousClassesMatched(anonymousClass1, anonymousClass2);
+					}
+					if(!anonymousClassDeclaration1.toString().equals(anonymousClassDeclaration2.toString())) {
+						Replacement replacement = new Replacement(anonymousClassDeclaration1.toString(), anonymousClassDeclaration2.toString(), ReplacementType.ANONYMOUS_CLASS_DECLARATION);
+						replacementInfo.addReplacement(replacement);
+					}
 					replacementAdded = true;
+				}
+				else if(matchedThroughNames(statement1, statement2, anonymousClassDeclaration1, anonymousClassDeclaration2, anonymousClass1, anonymousClass2, container1, container2)) {
+					//anonymous classes without operations, i.e., Python dictionaries, with the same variable, key and call names are diffs only if the statement pair is mapped
+					addPendingAnonymousClassDiff(statement1, statement2, anonymousClassDiff, operationBodyMapper, parentMapper);
+					//identical anonymous classes, apart from their indentation, do not need a replacement to match the statements
+					if(!anonymousClassDeclaration1.toString().replaceAll("\\s+", "").equals(anonymousClassDeclaration2.toString().replaceAll("\\s+", ""))) {
+						Replacement replacement = new Replacement(anonymousClassDeclaration1.toString(), anonymousClassDeclaration2.toString(), ReplacementType.ANONYMOUS_CLASS_DECLARATION);
+						replacementInfo.addReplacement(replacement);
+						replacementAdded = true;
+					}
 				}
 			}
 		}

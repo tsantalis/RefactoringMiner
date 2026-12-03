@@ -3007,7 +3007,7 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
-	private List<Pair<UMLOperation, UMLOperation>> operationAlignment(List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
+	private List<Pair<UMLOperation, UMLOperation>> operationAlignment(List<UMLOperation> removedOperations, List<UMLOperation> addedOperations, Set<UMLOperation> commentedOutOperations) {
 		List<Pair<UMLOperation, UMLOperation>> pairs = new ArrayList<Pair<UMLOperation,UMLOperation>>();
 		if(originalClass.isTestClass() || nextClass.isTestClass()) {
 			return pairs;
@@ -3016,6 +3016,9 @@ public abstract class UMLAbstractClassDiff {
 			for(UMLOperation removedOperation : removedOperations) {
 				List<UMLOperation> matchingOperations = new ArrayList<UMLOperation>();
 				for(UMLOperation addedOperation : addedOperations) {
+					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations)) {
+						continue;
+					}
 					if(matchCondition(removedOperation, addedOperation)) {
 						if(removedOperation.isConstructor() && addedOperation.isConstructor()) {
 							if(removedOperation.equalParameterTypes(addedOperation))
@@ -3028,7 +3031,7 @@ public abstract class UMLAbstractClassDiff {
 				}
 				if(matchingOperations.size() == 0) {
 					for(UMLOperation addedOperation : addedOperations) {
-						if(matchConditionDifferentNumberOfParameters(removedOperation, addedOperation)) {
+						if(!commentedOutOperation(removedOperation, addedOperation, commentedOutOperations) && matchConditionDifferentNumberOfParameters(removedOperation, addedOperation)) {
 							matchingOperations.add(addedOperation);
 						}
 					}
@@ -3042,6 +3045,9 @@ public abstract class UMLAbstractClassDiff {
 			for(UMLOperation addedOperation : addedOperations) {
 				List<UMLOperation> matchingOperations = new ArrayList<UMLOperation>();
 				for(UMLOperation removedOperation : removedOperations) {
+					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations)) {
+						continue;
+					}
 					if(matchCondition(removedOperation, addedOperation)) {
 						if(removedOperation.getBodyHashCode() == addedOperation.getBodyHashCode() && matchingOperations.size() > 0 && matchingOperations.get(0).delegatesTo(removedOperation, this, modelDiff) != null)
 							continue;
@@ -3056,7 +3062,7 @@ public abstract class UMLAbstractClassDiff {
 				}
 				if(matchingOperations.size() == 0) {
 					for(UMLOperation removedOperation : removedOperations) {
-						if(matchConditionDifferentNumberOfParameters(removedOperation, addedOperation)) {
+						if(!commentedOutOperation(removedOperation, addedOperation, commentedOutOperations) && matchConditionDifferentNumberOfParameters(removedOperation, addedOperation)) {
 							matchingOperations.add(removedOperation);
 						}
 					}
@@ -3254,8 +3260,20 @@ public abstract class UMLAbstractClassDiff {
 			removedOperations.removeAll(removedOperationsToBeRemoved);
 			addedOperations.removeAll(addedOperationsToBeRemoved);
 		}
-		List<Pair<UMLOperation, UMLOperation>> pairs = operationAlignment(removedOperations, addedOperations);
-		if(pairs.size() == Math.min(removedOperations.size(), addedOperations.size()) && !conflictingPairs(pairs)) {
+		//the removed operations commented out in the next class are matched in any phase only with an added operation with the same name, written next to the old version
+		Set<UMLOperation> commentedOutOperations = new LinkedHashSet<>();
+		List<UMLOperation> removedOperationsToAlign = new ArrayList<>();
+		for(UMLOperation removedOperation : removedOperations) {
+			if(isCommentedOut(removedOperation)) {
+				commentedOutOperations.add(removedOperation);
+				if(!sameNameOperation(removedOperation, addedOperations)) {
+					continue;
+				}
+			}
+			removedOperationsToAlign.add(removedOperation);
+		}
+		List<Pair<UMLOperation, UMLOperation>> pairs = operationAlignment(removedOperationsToAlign, addedOperations, commentedOutOperations);
+		if(pairs.size() == Math.min(removedOperationsToAlign.size(), addedOperations.size()) && !conflictingPairs(pairs)) {
 			consistentMethodInvocationRenames = findConsistentMethodInvocationRenames();
 			Set<VariableDeclarationContainer> removedOperationsToBeRemoved = new LinkedHashSet<>();
 			Set<VariableDeclarationContainer> addedOperationsToBeRemoved = new LinkedHashSet<>();
@@ -3343,12 +3361,12 @@ public abstract class UMLAbstractClassDiff {
 			Set<VariableDeclarationContainer> removedOperationsToBeRemoved = new LinkedHashSet<>();
 			for(Iterator<UMLOperation> removedOperationIterator = removedOperations.iterator(); removedOperationIterator.hasNext();) {
 				UMLOperation removedOperation = removedOperationIterator.next();
-				if(isCommentedOut(removedOperation)) {
-					continue;
-				}
 				TreeSet<UMLOperationBodyMapper> mapperSet = new TreeSet<UMLOperationBodyMapper>();
 				for(Iterator<UMLOperation> addedOperationIterator = addedOperations.iterator(); addedOperationIterator.hasNext();) {
 					UMLOperation addedOperation = addedOperationIterator.next();
+					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations)) {
+						continue;
+					}
 					if((removedOperation.hasTestAnnotation() && addedOperation.getAnnotations().isEmpty()) ||
 							(addedOperation.hasTestAnnotation() && removedOperation.getAnnotations().isEmpty())) {
 						// exclude case of JUnit 3 to JUnit 4 migration
@@ -3634,6 +3652,9 @@ public abstract class UMLAbstractClassDiff {
 				TreeSet<UMLOperationBodyMapper> mapperSet = new TreeSet<UMLOperationBodyMapper>();
 				for(Iterator<UMLOperation> removedOperationIterator = removedOperations.iterator(); removedOperationIterator.hasNext();) {
 					UMLOperation removedOperation = removedOperationIterator.next();
+					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations)) {
+						continue;
+					}
 					if((removedOperation.hasTestAnnotation() && addedOperation.getAnnotations().isEmpty()) ||
 							(addedOperation.hasTestAnnotation() && removedOperation.getAnnotations().isEmpty())) {
 						// exclude case of JUnit 3 to JUnit 4 migration
@@ -4934,6 +4955,22 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		return foundInRemoved && foundInAdded;
+	}
+
+	//a removed operation commented out in the next class, which is not paired with an added operation with another name,
+	//but it is still paired with an added operation with the same name, written next to the old version, i.e., /*private void sendBatch(final Map<String, String> latestOffsets, ...) {...}*/
+	//above private void sendBatch(final String partition, final String offset, ...) (nakadi 25d26f5f EventStream)
+	private static boolean commentedOutOperation(UMLOperation removedOperation, UMLOperation addedOperation, Set<UMLOperation> commentedOutOperations) {
+		return commentedOutOperations.contains(removedOperation) && !removedOperation.getName().equals(addedOperation.getName());
+	}
+
+	private static boolean sameNameOperation(UMLOperation removedOperation, List<UMLOperation> addedOperations) {
+		for(UMLOperation addedOperation : addedOperations) {
+			if(removedOperation.getName().equals(addedOperation.getName())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the removed operation is commented out in the next class, when the code of a comment declares it with the same body,

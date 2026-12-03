@@ -170,6 +170,20 @@ public class UnifiedModelDiffRefactoringsMatcher {
                     }
                 });
             }
+            else if (refactoring instanceof ExtractTypeAliasRefactoring extract && extract.getDeclarationBefore() != null)
+            {
+                //the members of a type declaration extracted to a type alias, i.e., interface SortProps ... { ... } -> type CustomProps = { ... } (start-ui-web e94236ec)
+                String srcPath = extract.getDeclarationBefore().getLocationInfo().getFilePath();
+                String dstPath = extract.getExtractedTypeAlias().getLocationInfo().getFilePath();
+                Constants LANG1 = new Constants(srcPath);
+                Constants LANG2 = new Constants(dstPath);
+                findDiffsAndApplyMatcher(srcPath, dstPath, new OptimizationAwareMatcher() {
+                    @Override
+                    void matchAndUpdateOptimizationStore(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+                        new ClassDeclarationMatcher(optimizationData, null, LANG1, LANG2).processExtractedTypeAlias(src, dst, extract, mappingStore);
+                    }
+                });
+            }
             else if (refactoring instanceof MoveAttributeRefactoring)
             {
                 MoveAttributeRefactoring moveAttributeRefactoring = (MoveAttributeRefactoring) refactoring;

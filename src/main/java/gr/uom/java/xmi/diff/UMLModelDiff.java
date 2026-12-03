@@ -4787,6 +4787,57 @@ public class UMLModelDiff {
 		}
 	}
 
+	//a type declaration replaced by a type alias, whose members are moved to an added type alias that the replacing type alias aliases, is extracted to the added type alias,
+	//i.e., interface SortProps extends Omit<ButtonProps, 'onChange'> { sort: SortValue; ...; onChange?(sort: SortValue): void } -> type CustomProps = { sort: SortValue; ...;
+	//onChange?(sort: SortValue): void } and type SortProps = Overwrite<ButtonProps, CustomProps> (start-ui-web e94236ec Sort/index.tsx); the moves are reported too
+	private List<ExtractTypeAliasRefactoring> identifyExtractTypeAliasFromTypeDeclarations(Set<Refactoring> refactorings) {
+		List<ExtractTypeAliasRefactoring> extractions = new ArrayList<>();
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			if(!(classTypeAliasDiff.getOriginalDeclaration() instanceof UMLClass originalClass) || !(classTypeAliasDiff.getNextDeclaration() instanceof UMLTypeAlias nextTypeAlias)) {
+				continue;
+			}
+			//the file and the name of each target class, since the modules of files with the same name, like index.tsx, have the same name
+			Set<Pair<String, String>> targetClasses = new LinkedHashSet<>();
+			for(Refactoring refactoring : refactorings) {
+				if(refactoring instanceof MoveAttributeRefactoring move && move.getOriginalAttribute().getClassName().equals(originalClass.getName())) {
+					targetClasses.add(Pair.of(move.getMovedAttribute().getLocationInfo().getFilePath(), move.getMovedAttribute().getClassName()));
+				}
+				else if(refactoring instanceof MoveOperationRefactoring move && move.getOriginalOperation().getClassName().equals(originalClass.getName())) {
+					targetClasses.add(Pair.of(move.getMovedOperation().getLocationInfo().getFilePath(), move.getMovedOperation().getClassName()));
+				}
+			}
+			for(UMLClass addedClass : addedClasses) {
+				if(addedClass.isTypeAlias() && targetClasses.contains(Pair.of(addedClass.getLocationInfo().getFilePath(), addedClass.getName())) && referencesType(nextTypeAlias.getRightType(), addedClass.getNonQualifiedName())) {
+					extractions.add(new ExtractTypeAliasRefactoring(addedClass, originalClass, nextTypeAlias));
+				}
+			}
+		}
+		return extractions;
+	}
+
+	//whether the type is, or contains as a type argument or as a member, the named type, i.e., CustomProps in Overwrite<ButtonProps, CustomProps>
+	private static boolean referencesType(UMLType type, String typeName) {
+		if(type == null) {
+			return false;
+		}
+		if(type.getClassType().equals(typeName)) {
+			return true;
+		}
+		for(UMLType typeArgument : type.getTypeArguments()) {
+			if(referencesType(typeArgument, typeName)) {
+				return true;
+			}
+		}
+		if(type instanceof ListCompositeType composite) {
+			for(UMLType member : composite.getTypes()) {
+				if(referencesType(member, typeName)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	//the added type alias the changed type names, preferring the one in the file of the operation or attribute: a type alias class declaring every member
 	//of the original type literal with the same type, or a type alias whose aliased type is the original type
 	private UMLTypeDeclaration extractedTypeAlias(UMLType originalType, UMLType changedType, VariableDeclarationContainer containerAfter) {
@@ -5577,6 +5628,7 @@ public class UMLModelDiff {
 			}
 		}
 		refactorings.addAll(this.refactorings);
+		refactorings.addAll(identifyExtractTypeAliasFromTypeDeclarations(refactorings));
 		Set<Refactoring> packageRefactorings = filterPackageRefactorings(refactorings);
 		Map<Pair<UMLOperation, UMLOperation>, Set<MethodInvocationReplacement>> map = new LinkedHashMap<Pair<UMLOperation, UMLOperation>, Set<MethodInvocationReplacement>>();
 		for(UMLClassDiff classDiff : commonClassDiffList) {

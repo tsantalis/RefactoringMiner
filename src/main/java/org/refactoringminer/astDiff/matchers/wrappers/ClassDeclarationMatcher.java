@@ -29,6 +29,7 @@ import gr.uom.java.xmi.diff.UMLAttributeDiff;
 import gr.uom.java.xmi.diff.UMLClassBaseDiff;
 import gr.uom.java.xmi.diff.UMLClassMoveDiff;
 import gr.uom.java.xmi.diff.UMLClassRenameDiff;
+import gr.uom.java.xmi.diff.ExtractTypeAliasRefactoring;
 import gr.uom.java.xmi.diff.UMLClassTypeAliasDiff;
 import gr.uom.java.xmi.diff.UMLCommentListDiff;
 import gr.uom.java.xmi.diff.UMLForwardDeclarationListDiff;
@@ -952,6 +953,17 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (srcTypeDeclaration.getType().name.equals(LANG1.TYPE_ALIAS_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.TYPE_ALIAS_DECLARATION)) {
             processTypeAliasDeclaration(srcTypeDeclaration, dstTypeDeclaration, sameMemberlessObjectType(classDiff), mappingStore);
         }
+        //an interface migrated to a type alias of an object type, or the reverse, whose bodies and braces are matched,
+        //i.e., interface DateAgoProps extends Omit<TooltipProps, 'children'> { ... } -> type DateAgoProps = Omit<TooltipProps, 'children'> & { ... }
+        if (srcTypeDeclaration.getType().name.equals(LANG1.INTERFACE_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.TYPE_ALIAS_DECLARATION) ||
+                srcTypeDeclaration.getType().name.equals(LANG1.TYPE_ALIAS_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.INTERFACE_DECLARATION)) {
+            Tree body1 = interfaceBodyOrObjectType(srcTypeDeclaration, LANG1);
+            Tree body2 = interfaceBodyOrObjectType(dstTypeDeclaration, LANG2);
+            if (body1 != null && body2 != null) {
+                processObjectTypePair(body1, body2, mappingStore);
+            }
+            processExtendedAndAliasedTypes(srcTypeDeclaration, dstTypeDeclaration, classDiff.getOriginalClass(), classDiff.getNextClass(), mappingStore);
+        }
         if (srcTypeDeclaration.getType().name.equals(LANG1.INTERFACE_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.INTERFACE_DECLARATION)) {
             Pair<Tree, Tree> types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.INTERFACE_KEYWORD, LANG2.INTERFACE_KEYWORD);
             if(types != null) {
@@ -1780,7 +1792,57 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (srcSubTree.getType().name.equals(LANG1.TYPE_ALIAS_DECLARATION) && dstSubTree.getType().name.equals(LANG2.TYPE_ALIAS_DECLARATION)) {
             processTypeAliasDeclaration(srcSubTree, dstSubTree, false, mappingStore);
         }
+        processExtendedAndAliasedTypes(srcSubTree, dstSubTree, classTypeAliasDiff.getOriginalDeclaration(), classTypeAliasDiff.getNextDeclaration(), mappingStore);
         processExportStatements(srcSubTree, dstSubTree, mappingStore);
+    }
+
+    //the types extended by an interface, matched with the same types aliased by a type alias, as the members of an intersection or as the aliased type, or the reverse,
+    //i.e., interface FieldRadiosProps extends FieldProps, FormGroupProps { ... } -> type FieldRadiosProps = FieldProps & FormGroupProps & { ... },
+    //and interface Account extends User {} -> type Account = User
+    private void processExtendedAndAliasedTypes(Tree srcSubTree, Tree dstSubTree, UMLTypeDeclaration declaration1, UMLTypeDeclaration declaration2, ExtendedMultiMappingStore mappingStore) {
+        List<UMLType> types1 = extendedOrAliasedTypes(declaration1, declaration2);
+        List<UMLType> types2 = new ArrayList<>(extendedOrAliasedTypes(declaration2, declaration1));
+        for (UMLType type1 : types1) {
+            for (UMLType type2 : types2) {
+                if (type1.equals(type2)) {
+                    processLocationInfoProvidersRecursively(srcSubTree, dstSubTree, mappingStore, type1, type2);
+                    types2.remove(type2);
+                    break;
+                }
+            }
+        }
+    }
+
+    //the types extended by an interface paired with a type alias, or the types aliased by a type alias paired with an interface
+    private static List<UMLType> extendedOrAliasedTypes(UMLTypeDeclaration declaration, UMLTypeDeclaration other) {
+        if (declaration instanceof UMLClass umlClass && umlClass.isInterface() && !(other instanceof UMLClass otherClass && otherClass.isInterface()))
+            return umlClass.getImplementedInterfaces();
+        if (other instanceof UMLClass otherClass && otherClass.isInterface()) {
+            if (declaration instanceof UMLClass umlClass && umlClass.isTypeAlias() && umlClass.getFunctionType().isPresent())
+                return intersectionMembers(umlClass.getFunctionType().get());
+            if (declaration instanceof UMLTypeAlias typeAlias && typeAlias.getRightType() != null)
+                return intersectionMembers(typeAlias.getRightType());
+        }
+        return List.of();
+    }
+
+    private static List<UMLType> intersectionMembers(UMLType type) {
+        if (type instanceof ListCompositeType composite && composite.getKind() == ListCompositeType.Kind.INTERSECTION)
+            return composite.getTypes();
+        return List.of(type);
+    }
+
+    //the body of a type declaration whose members are extracted to a type alias, matched with the object type of the type alias, with their braces, i.e.,
+    //interface SortProps extends Omit<ButtonProps, 'onChange'> { ... } -> type CustomProps = { ... } (start-ui-web e94236ec Sort/index.tsx L30 -> R30)
+    public void processExtractedTypeAlias(Tree srcTree, Tree dstTree, ExtractTypeAliasRefactoring extractTypeAlias, ExtendedMultiMappingStore mappingStore) {
+        Tree srcDeclaration = declarationTree(srcTree, extractTypeAlias.getDeclarationBefore(), LANG1);
+        Tree dstDeclaration = declarationTree(dstTree, extractTypeAlias.getExtractedTypeAlias(), LANG2);
+        if (srcDeclaration == null || dstDeclaration == null) return;
+        Tree body1 = interfaceBodyOrObjectType(srcDeclaration, LANG1);
+        Tree body2 = interfaceBodyOrObjectType(dstDeclaration, LANG2);
+        if (body1 != null && body2 != null && !mappingStore.isSrcMapped(body1) && !mappingStore.isDstMapped(body2)) {
+            processObjectTypePair(body1, body2, mappingStore);
+        }
     }
 
     //the names and the type parameters of two type declarations, i.e., FetchMoreFunction<TData, TVariables extends OperationVariables> of two type aliases
@@ -2148,6 +2210,14 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             return null;
         }
         return objectType1 != null && objectType2 != null ? new Pair<>(objectType1, objectType2) : null;
+    }
+
+    //the body of an interface, or the object type of a type alias, also as a member of an intersection or a union, i.e., A & { ... }
+    private static Tree interfaceBodyOrObjectType(Tree typeDeclaration, Constants lang) {
+        if (typeDeclaration.getType().name.equals(lang.INTERFACE_DECLARATION))
+            return TreeUtilFunctions.findChildByType(typeDeclaration, lang.INTERFACE_BODY);
+        Tree objectType = TreeUtilFunctions.findChildByType(typeDeclaration, lang.OBJECT_TYPE);
+        return objectType != null ? objectType : compositeObjectType(typeDeclaration, lang);
     }
 
     private static Tree compositeObjectType(Tree typeAlias, Constants lang) {

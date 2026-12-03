@@ -3,6 +3,7 @@ package gr.uom.java.xmi.diff;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -18,7 +19,9 @@ import gr.uom.java.xmi.VariableDeclarationContainer;
 //an inline type replaced by a new type alias in the declarations of an operation or in an attribute, i.e., the parameter type { options: PlanningSessionOptions; canPlan: boolean; ... }
 //of PlanningSessionOptionsList -> type OptionsListProps = { options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... } (NikolAI pull request 271), and
 //exclusionsFactory: (HprofParser) -> List<Exclusion> of findPaths -> typealias ExclusionsFactory = (HprofParser) -> List<Exclusion> (leakcanary 01210bbb);
-//the type changes of the declarations are reported too
+//the type changes of the declarations are reported too; or the members of a type declaration moved to a new type alias, which the type alias replacing the declaration aliases,
+//i.e., interface SortProps extends Omit<ButtonProps, 'onChange'> { sort: SortValue; ... } -> type CustomProps = { sort: SortValue; ... } and
+//type SortProps = Overwrite<ButtonProps, CustomProps> (start-ui-web e94236ec), whose moved members are reported too
 public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 	private UMLTypeDeclaration extractedTypeAlias;
 	//the operations, or the attributes, declaring the replaced types
@@ -26,6 +29,9 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 	private VariableDeclarationContainer operationAfter;
 	//the changes of a parameter, variable, return or attribute type
 	private Set<ChangeTypeRefactoring> typeChanges;
+	//the type declaration whose members are extracted, and the type alias replacing it, when no operation or attribute declares the replaced type
+	private UMLTypeDeclaration declarationBefore;
+	private UMLTypeDeclaration declarationAfter;
 
 	public ExtractTypeAliasRefactoring(UMLTypeDeclaration extractedTypeAlias, VariableDeclarationContainer operationBefore, VariableDeclarationContainer operationAfter,
 			Set<ChangeTypeRefactoring> typeChanges) {
@@ -33,6 +39,13 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 		this.operationBefore = operationBefore;
 		this.operationAfter = operationAfter;
 		this.typeChanges = typeChanges;
+	}
+
+	public ExtractTypeAliasRefactoring(UMLTypeDeclaration extractedTypeAlias, UMLTypeDeclaration declarationBefore, UMLTypeDeclaration declarationAfter) {
+		this.extractedTypeAlias = extractedTypeAlias;
+		this.declarationBefore = declarationBefore;
+		this.declarationAfter = declarationAfter;
+		this.typeChanges = Set.of();
 	}
 
 	public UMLTypeDeclaration getExtractedTypeAlias() {
@@ -49,6 +62,14 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 
 	public Set<ChangeTypeRefactoring> getTypeChanges() {
 		return typeChanges;
+	}
+
+	public UMLTypeDeclaration getDeclarationBefore() {
+		return declarationBefore;
+	}
+
+	public UMLTypeDeclaration getDeclarationAfter() {
+		return declarationAfter;
 	}
 
 	//the replaced type of a type change, or null for other refactorings
@@ -95,12 +116,12 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 
 	@Override
 	public AnnotationProvider getProviderBefore() {
-		return operationBefore;
+		return declarationBefore != null ? declarationBefore : operationBefore;
 	}
 
 	@Override
 	public AnnotationProvider getProviderAfter() {
-		return operationAfter;
+		return declarationAfter != null ? declarationAfter : operationAfter;
 	}
 
 	@Override
@@ -126,6 +147,10 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 	@Override
 	public Set<ImmutablePair<String, String>> getInvolvedClassesBeforeRefactoring() {
 		Set<ImmutablePair<String, String>> pairs = new LinkedHashSet<ImmutablePair<String, String>>();
+		if(declarationBefore != null) {
+			pairs.add(new ImmutablePair<String, String>(declarationBefore.getLocationInfo().getFilePath(), declarationBefore.getName()));
+			return pairs;
+		}
 		pairs.add(new ImmutablePair<String, String>(operationBefore.getLocationInfo().getFilePath(), operationBefore.getClassName()));
 		return pairs;
 	}
@@ -133,6 +158,10 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 	@Override
 	public Set<ImmutablePair<String, String>> getInvolvedClassesAfterRefactoring() {
 		Set<ImmutablePair<String, String>> pairs = new LinkedHashSet<ImmutablePair<String, String>>();
+		if(declarationAfter != null) {
+			pairs.add(new ImmutablePair<String, String>(declarationAfter.getLocationInfo().getFilePath(), declarationAfter.getName()));
+			return pairs;
+		}
 		pairs.add(new ImmutablePair<String, String>(operationAfter.getLocationInfo().getFilePath(), operationAfter.getClassName()));
 		//a type alias declared in the file of the operation belongs to the same module, so that the AST diff of the file processes the extraction
 		if(!extractedTypeAlias.getLocationInfo().getFilePath().equals(operationAfter.getLocationInfo().getFilePath())) {
@@ -144,6 +173,12 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 	@Override
 	public List<CodeRange> leftSide() {
 		List<CodeRange> ranges = new ArrayList<CodeRange>();
+		if(declarationBefore != null) {
+			ranges.add(declarationBefore.codeRange()
+					.setDescription("original type declaration")
+					.setCodeElement(declarationBefore.getName()));
+			return ranges;
+		}
 		for(ChangeTypeRefactoring typeChange : typeChanges) {
 			UMLType originalType = originalType(typeChange);
 			if(originalType.getLocationInfo() != null) {
@@ -165,6 +200,12 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 		ranges.add(extractedTypeAlias.codeRange()
 				.setDescription("extracted type alias declaration")
 				.setCodeElement(extractedTypeAlias.getNonQualifiedName()));
+		if(declarationAfter != null) {
+			ranges.add(declarationAfter.codeRange()
+					.setDescription("type alias declaration using the extracted type alias")
+					.setCodeElement(declarationAfter.getName()));
+			return ranges;
+		}
 		ranges.add(operationAfter.codeRange()
 				.setDescription(operationAfter.getElementType() + " declaration using the extracted type alias")
 				.setCodeElement(operationAfter.toString()));
@@ -178,6 +219,8 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 		result = prime * result + ((extractedTypeAlias == null) ? 0 : extractedTypeAlias.hashCode());
 		result = prime * result + ((operationAfter == null) ? 0 : operationAfter.hashCode());
 		result = prime * result + ((operationBefore == null) ? 0 : operationBefore.hashCode());
+		result = prime * result + ((declarationAfter == null) ? 0 : declarationAfter.hashCode());
+		result = prime * result + ((declarationBefore == null) ? 0 : declarationBefore.hashCode());
 		return result;
 	}
 
@@ -188,6 +231,7 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 		if (obj == null || getClass() != obj.getClass())
 			return false;
 		ExtractTypeAliasRefactoring other = (ExtractTypeAliasRefactoring) obj;
-		return extractedTypeAlias.equals(other.extractedTypeAlias) && operationBefore.equals(other.operationBefore) && operationAfter.equals(other.operationAfter);
+		return extractedTypeAlias.equals(other.extractedTypeAlias) && Objects.equals(operationBefore, other.operationBefore) && Objects.equals(operationAfter, other.operationAfter) &&
+				Objects.equals(declarationBefore, other.declarationBefore) && Objects.equals(declarationAfter, other.declarationAfter);
 	}
 }

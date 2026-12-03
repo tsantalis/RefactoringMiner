@@ -1715,17 +1715,18 @@ public class TypeScriptOperationBody extends OperationBody {
 					propertySignatures.put(attribute, signature);
 				}
 			}
+			//the signatures belong to the declaring type, like its properties, so that a signature moved to another type is a moved operation,
+			//i.e., onChange?(sort: SortValue): void of interface SortProps -> type CustomProps = { ...; onChange?(sort: SortValue): void } (start-ui-web e94236ec)
 			else if(member instanceof Swc4jAstTsMethodSignature methodSignature) {
-				String className = container.getClassName();
-				UMLOperation operation = TypeScriptFileProcessor.processFunctionSignature(sourceFolder, filePath, methodSignature, activeVariableDeclarations, fileContent, className);
+				UMLOperation operation = TypeScriptFileProcessor.processFunctionSignature(sourceFolder, filePath, methodSignature, activeVariableDeclarations, fileContent, umlClass.getName());
 				umlClass.addOperation(operation);
 			}
 			else if(member instanceof Swc4jAstTsCallSignatureDecl callSignature) {
-				UMLOperation operation = TypeScriptFileProcessor.processCallSignature(sourceFolder, filePath, callSignature, activeVariableDeclarations, fileContent, container.getClassName());
+				UMLOperation operation = TypeScriptFileProcessor.processCallSignature(sourceFolder, filePath, callSignature, activeVariableDeclarations, fileContent, umlClass.getName());
 				umlClass.addOperation(operation);
 			}
 			else if(member instanceof Swc4jAstTsConstructSignatureDecl constructSignature) {
-				UMLOperation operation = TypeScriptFileProcessor.processConstructSignature(sourceFolder, filePath, constructSignature, activeVariableDeclarations, fileContent, container.getClassName());
+				UMLOperation operation = TypeScriptFileProcessor.processConstructSignature(sourceFolder, filePath, constructSignature, activeVariableDeclarations, fileContent, umlClass.getName());
 				umlClass.addOperation(operation);
 			}
 			else if(member instanceof Swc4jAstTsSetterSignature setterSignature) {

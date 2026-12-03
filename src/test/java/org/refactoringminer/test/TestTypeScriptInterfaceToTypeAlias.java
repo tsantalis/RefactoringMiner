@@ -41,6 +41,30 @@ public class TestTypeScriptInterfaceToTypeAlias {
 				refactorings(Map.of("src/a.ts", INTERFACE), Map.of("src/b.ts", TYPE_ALIAS)));
 	}
 
+	//the members of the interface are extracted to a type alias, which the type alias replacing the interface aliases (start-ui-web e94236ec Sort/index.tsx)
+	@Test
+	public void testInterfaceMembersExtractedToTypeAlias() throws Exception {
+		String before = """
+				interface SortProps extends Omit<ButtonProps, 'onChange'> {
+				  sort: SortValue;
+				  onChange?(sort: SortValue): void;
+				}
+				""";
+		String after = """
+				type CustomProps = {
+				  sort: SortValue;
+				  onChange?(sort: SortValue): void;
+				};
+
+				type SortProps = Overwrite<ButtonProps, CustomProps>;
+				""";
+		assertEquals(List.of("Change Type Declaration Kind\tinterface to type alias in type a.SortProps",
+				"Move Method\tpublic onChange(sort SortValue) : void from class a.SortProps to public onChange(sort SortValue) : void from class a.CustomProps",
+				"Move Attribute\tprivate sort : SortValue from class a.SortProps to private sort : SortValue from class a.CustomProps",
+				"Extract Type Alias\tCustomProps in type alias a.SortProps"),
+				refactorings(Map.of("src/a.ts", before), Map.of("src/a.ts", after)));
+	}
+
 	private static List<String> refactorings(Map<String, String> before, Map<String, String> after) throws Exception {
 		UMLModel parent = GitHistoryRefactoringMinerImpl.createModel(before, Set.of("src"));
 		UMLModel child = GitHistoryRefactoringMinerImpl.createModel(after, Set.of("src"));

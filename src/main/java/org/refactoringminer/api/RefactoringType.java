@@ -122,7 +122,7 @@ public enum RefactoringType {
 	EXTRACT_FIXTURE("Extract Fixture", "Extract Fixture (.+) extracted from (.+) in class (.+)"),
 	MOVE_ANNOTATION("Move Annotation", "Move Annotation (.+) from (.+) to (.+)"),
 	SPLIT_FIXTURE("Split Fixture", "Split Fixture (.+) split from (.+) in class (.+)"),
-	EXTRACT_TYPE_ALIAS("Extract Type Alias", "Extract Type Alias (.+) in (?:method|attribute) (.+) from class (.+)"),
+	EXTRACT_TYPE_ALIAS("Extract Type Alias", "Extract Type Alias (.+) in (?:method|attribute|type alias) (.+?)(?: from class (.+))?"),
 	MOVE_TYPE_ALIAS("Move Type Alias", "Move Type Alias (.+) moved to (.+)"),
 	RENAME_TYPE_ALIAS("Rename Type Alias", "Rename Type Alias (.+) renamed to (.+)"),
 	MOVE_RENAME_TYPE_ALIAS("Move And Rename Type Alias", "Move And Rename Type Alias (.+) moved and renamed to (.+)"),

@@ -74,6 +74,8 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	private List<UMLOperation> nestedOperations;
 	private List<UMLImport> nestedImports;
 	private List<UMLClass> nestedClasses;
+	//the type aliases declared in the body, i.e., type Step = (node: Node) => void declared in a TypeScript function
+	private List<UMLTypeAlias> typeAliases = List.of();
 	private final Constants LANG;
 	private boolean importsTestCase;
 	private Optional<UMLType> receiver;
@@ -138,6 +140,17 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 
 	public List<UMLClass> getNestedClasses() {
 		return nestedClasses;
+	}
+
+	public void addTypeAlias(UMLTypeAlias typeAlias) {
+		if(typeAliases.isEmpty()) {
+			typeAliases = new ArrayList<UMLTypeAlias>();
+		}
+		typeAliases.add(typeAlias);
+	}
+
+	public List<UMLTypeAlias> getTypeAliases() {
+		return typeAliases;
 	}
 
 	public void setReceiver(UMLType type) {

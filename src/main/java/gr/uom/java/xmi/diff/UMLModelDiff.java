@@ -245,6 +245,12 @@ public class UMLModelDiff {
 			for(UMLTypeAlias typeAlias : umlClass.getTypeAliasList()) {
 				names.add(typeAlias.getNonQualifiedName());
 			}
+			//the type aliases declared in the operations, like the classes declared in them (see findNestedClass)
+			for(UMLOperation operation : umlClass.getOperations()) {
+				for(UMLTypeAlias typeAlias : operation.getTypeAliases()) {
+					names.add(typeAlias.getNonQualifiedName());
+				}
+			}
 		}
 		return names;
 	}

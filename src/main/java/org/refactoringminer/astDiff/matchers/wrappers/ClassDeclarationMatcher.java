@@ -1654,7 +1654,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         }
     }
 
-    private void processTypeAliasList(Tree srcTree, Tree dstTree, UMLTypeAliasListDiff typeAliasListDiff, ExtendedMultiMappingStore mappingStore) {
+    public void processTypeAliasList(Tree srcTree, Tree dstTree, UMLTypeAliasListDiff typeAliasListDiff, ExtendedMultiMappingStore mappingStore) {
         for (org.apache.commons.lang3.tuple.Pair<UMLTypeAlias, UMLTypeAlias> typeAliasPair : typeAliasListDiff.getCommonTypeAliases()) {
             if (!processTypeAliasPair(srcTree, dstTree, typeAliasPair.getLeft(), typeAliasPair.getRight(), mappingStore)) return;
         }

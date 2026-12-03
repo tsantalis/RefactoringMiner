@@ -70,6 +70,10 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         for (UMLClassDiff nestedClassDiff : bodyMapper.getNestedClassDiffs()) {
             new ClassDiffMatcher(optimizationData, nestedClassDiff, true, Collections.emptyList(), LANG1, LANG2).match(srcTree, dstTree, mappingStore);
         }
+        //the type aliases declared in the functions and callbacks, paired by the model
+        if (bodyMapper.getTypeAliasListDiff().isPresent()) {
+            new ClassDeclarationMatcher(optimizationData, null, LANG1, LANG2).processTypeAliasList(srcTree, dstTree, bodyMapper.getTypeAliasListDiff().get(), mappingStore);
+        }
         if (bodyMapper.getAnonymousClassDiffs() != null) {
             for (UMLAnonymousClassDiff anonymousClassDiff : bodyMapper.getAnonymousClassDiffs()) {
                 new ClassAttrMatcher(optimizationData, anonymousClassDiff, LANG1, LANG2).match(srcTree,dstTree,mappingStore);

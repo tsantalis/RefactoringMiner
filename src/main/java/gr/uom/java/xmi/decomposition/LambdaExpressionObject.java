@@ -59,6 +59,7 @@ import gr.uom.java.xmi.diff.CodeRange;
 import gr.uom.java.xmi.UMLAnonymousClass;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
+import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLParameter;
@@ -78,6 +79,7 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 	//the functions declared in the body of a TypeScript lambda, which are modeled as nested operations instead of statements
 	private List<UMLOperation> nestedOperations = new ArrayList<UMLOperation>();
 	private List<UMLClass> nestedClasses = List.of();
+	private List<UMLTypeAlias> typeAliases = List.of();
 	private final Constants LANG;
 
 	public LambdaExpressionObject(LangCompilationUnit cu, String sourceFolder, String filePath, LangLambdaExpression lambda, VariableDeclarationContainer owner, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
@@ -540,6 +542,18 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 
 	public List<UMLClass> getNestedClasses() {
 		return nestedClasses;
+	}
+
+	//the type aliases declared in the lambda, when they are not type aliases of the module (see ModuleContainer.addNestedClassesDeclaredInCallbacks)
+	public void addTypeAlias(UMLTypeAlias typeAlias) {
+		if(typeAliases.isEmpty()) {
+			typeAliases = new ArrayList<UMLTypeAlias>();
+		}
+		typeAliases.add(typeAlias);
+	}
+
+	public List<UMLTypeAlias> getTypeAliases() {
+		return typeAliases;
 	}
 
 	public String getString() {

@@ -983,9 +983,10 @@ public class TypeScriptOperationBody extends OperationBody {
 			parent.addStatement(child);
 			addStatementInVariableScopes(child);
 		}
-		else if(statement instanceof Swc4jAstTsTypeAliasDecl typeAliasDecl && container instanceof ModuleContainer module && !declaresMembers(typeAliasDecl.getTypeAnn())) {
+		else if(statement instanceof Swc4jAstTsTypeAliasDecl typeAliasDecl && !declaresMembers(typeAliasDecl.getTypeAnn())) {
 			//a type alias without an object type is a type alias, like in the other languages, i.e., type Kind = 'a' | 'b', type Handler = (e: Event) => void,
-			//while a type alias of an object type is a class, as it is interchangeable with an interface, i.e., type P = { a: A } and interface P { a: A }
+			//while a type alias of an object type is a class, as it is interchangeable with an interface, i.e., type P = { a: A } and interface P { a: A };
+			//a type alias declared in a function or a callback belongs to it, like a class declared there
 			String typeName = typeAliasDecl.getId().getSym();
 			LocationInfo location = new LocationInfo(sourceFolder, filePath, typeAliasDecl, CodeElementType.TYPE_DECLARATION, fileContent);
 			UMLType type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeAliasDecl.getTypeAnn(), 0);
@@ -999,7 +1000,13 @@ public class TypeScriptOperationBody extends OperationBody {
 					typeAlias.addTypeParameter(new UMLTypeParameter(param.getName().getSym(), locationInfo));
 				}
 			}
-			module.addTypeAlias(typeAlias);
+			if(container instanceof ModuleContainer module) {
+				module.addTypeAlias(typeAlias);
+			}
+			else {
+				typeAlias.setPackageName(container.getClassName());
+				addToContainer(container, typeAlias);
+			}
 		}
 		else if(statement instanceof Swc4jAstTsTypeAliasDecl typeAliasDecl) {
 			String typeName = typeAliasDecl.getId().getSym();
@@ -1409,6 +1416,27 @@ public class TypeScriptOperationBody extends OperationBody {
 		}
 		else if(container instanceof ModuleContainer) {
 			((ModuleContainer)container).addNestedClass(umlClass);
+		}
+	}
+
+	//like the classes, the type aliases declared in a function belong to it, and the ones declared in the callbacks of the module statements to the module or to the callbacks
+	private static void addToContainer(VariableDeclarationContainer container, UMLTypeAlias typeAlias) {
+		if(container instanceof UMLOperation operation) {
+			operation.addTypeAlias(typeAlias);
+		}
+		else if(container instanceof LambdaExpressionObject lambda) {
+			if(lambda.getOwner() != null && lambda.getOwner() instanceof UMLOperation operation) {
+				operation.addTypeAlias(typeAlias);
+			}
+			else {
+				VariableDeclarationContainer owner = lambda.getOwner();
+				while(owner instanceof LambdaExpressionObject ownerLambda) {
+					owner = ownerLambda.getOwner();
+				}
+				if(owner instanceof ModuleContainer module) {
+					module.addTypeAliasDeclaredInCallback(typeAlias, lambda);
+				}
+			}
 		}
 	}
 

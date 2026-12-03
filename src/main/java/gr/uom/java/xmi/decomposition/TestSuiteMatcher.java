@@ -317,6 +317,8 @@ class TestSuiteMatcher {
 
 	//the types declared in the callbacks (and not classes of the module) are matched by their names, when each name is declared once in each callback
 	private void matchNestedClasses(LambdaExpressionObject lambda1, LambdaExpressionObject lambda2) throws RefactoringMinerTimedOutException {
+		//the type aliases declared in the callbacks (and not type aliases of the module) are paired like the type aliases of a class
+		mapper.diffTypeAliases(lambda1.getTypeAliases(), lambda2.getTypeAliases());
 		if(lambda1.getNestedClasses().isEmpty() || lambda2.getNestedClasses().isEmpty()) {
 			return;
 		}

@@ -35,6 +35,8 @@ public class ModuleContainer implements VariableDeclarationContainer {
 	//a list, as the classes are equal by name, i.e., interface Variables declared in several tests
 	private List<NestedClassDeclaredInCallback> nestedClassesDeclaredInCallbacks = new ArrayList<>();
 	private record NestedClassDeclaredInCallback(UMLClass nestedClass, LambdaExpressionObject callback) {}
+	private List<TypeAliasDeclaredInCallback> typeAliasesDeclaredInCallbacks = new ArrayList<>();
+	private record TypeAliasDeclaredInCallback(UMLTypeAlias typeAlias, LambdaExpressionObject callback) {}
 	private List<UMLOperation> nestedOperations = new ArrayList<>();
 	private List<UMLAttribute> nestedAttributes = new ArrayList<>();
 	private List<UMLImport> nestedImports = new ArrayList<>();
@@ -173,8 +175,13 @@ public class ModuleContainer implements VariableDeclarationContainer {
 		this.nestedClassesDeclaredInCallbacks.add(new NestedClassDeclaredInCallback(nestedClass, callback));
 	}
 
+	//like the classes, the type aliases declared in the callbacks of the module statements, i.e., type UpdateQueryFn = ... declared in it('...', () => {...})
+	public void addTypeAliasDeclaredInCallback(UMLTypeAlias typeAlias, LambdaExpressionObject callback) {
+		this.typeAliasesDeclaredInCallbacks.add(new TypeAliasDeclaredInCallback(typeAlias, callback));
+	}
+
 	public boolean hasNestedClassesDeclaredInCallbacks() {
-		return !nestedClassesDeclaredInCallbacks.isEmpty();
+		return !nestedClassesDeclaredInCallbacks.isEmpty() || !typeAliasesDeclaredInCallbacks.isEmpty();
 	}
 
 	//typeDeclarations: the number of the type declarations of the file with each name, at any depth
@@ -188,6 +195,15 @@ public class ModuleContainer implements VariableDeclarationContainer {
 			}
 		}
 		nestedClassesDeclaredInCallbacks.clear();
+		for(TypeAliasDeclaredInCallback declared : typeAliasesDeclaredInCallbacks) {
+			if(typeDeclarations.getOrDefault(declared.typeAlias().getNonQualifiedName(), 0) == 1) {
+				typeAliases.add(declared.typeAlias());
+			}
+			else {
+				declared.callback().addTypeAlias(declared.typeAlias());
+			}
+		}
+		typeAliasesDeclaredInCallbacks.clear();
 	}
 
 	public void addTypeAlias(UMLTypeAlias typeAlias) {

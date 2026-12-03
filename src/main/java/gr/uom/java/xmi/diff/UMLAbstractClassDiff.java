@@ -478,6 +478,7 @@ public abstract class UMLAbstractClassDiff {
 			if(operationBodyMapper.getOperation1().getNestedClasses().size() > 0 || operationBodyMapper.getOperation2().getNestedClasses().size() > 0) {
 				processNestedClasses(operationBodyMapper.getOperation1(), operationBodyMapper.getOperation2());
 			}
+			operationBodyMapper.diffTypeAliases(operationBodyMapper.getOperation1().getTypeAliases(), operationBodyMapper.getOperation2().getTypeAliases());
 		}
 	}
 

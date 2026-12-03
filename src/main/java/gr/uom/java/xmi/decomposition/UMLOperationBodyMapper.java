@@ -7,6 +7,7 @@ import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.UMLInitializer;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.LeafType;
@@ -153,6 +154,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	//the mappers of the functions declared in the callbacks of matched test suites and tests, i.e., function Parent() {...} in it('...', () => {...})
 	private List<UMLOperationBodyMapper> nestedOperationMappers = List.of();
 	private List<gr.uom.java.xmi.diff.UMLClassDiff> nestedClassDiffs = List.of();
+	//the type aliases declared in the matched functions or test callbacks, i.e., type Step = ... declared in a TypeScript function
+	private gr.uom.java.xmi.diff.UMLTypeAliasListDiff typeAliasListDiff;
 	private boolean identicalLambdaBodyMapper;
 	private boolean moveCode;
 	private Map<String, String> renamedParameters;
@@ -2880,6 +2883,23 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	void setNestedClassDiffs(List<gr.uom.java.xmi.diff.UMLClassDiff> nestedClassDiffs) {
 		this.nestedClassDiffs = nestedClassDiffs;
+	}
+
+	public Optional<gr.uom.java.xmi.diff.UMLTypeAliasListDiff> getTypeAliasListDiff() {
+		return Optional.ofNullable(typeAliasListDiff);
+	}
+
+	//pairs the type aliases declared in the two bodies, and reports the renamed ones whose aliased type is the same
+	public void diffTypeAliases(List<UMLTypeAlias> typeAliases1, List<UMLTypeAlias> typeAliases2) {
+		if(typeAliases1.isEmpty() && typeAliases2.isEmpty()) {
+			return;
+		}
+		this.typeAliasListDiff = new gr.uom.java.xmi.diff.UMLTypeAliasListDiff(typeAliases1, typeAliases2);
+		for(gr.uom.java.xmi.diff.UMLTypeAliasDiff typeAliasDiff : typeAliasListDiff.getTypeAliasDiffs()) {
+			if(typeAliasDiff.isNameChanged() && !typeAliasDiff.isTypeChanged()) {
+				refactorings.add(new gr.uom.java.xmi.diff.RenameTypeAliasRefactoring(typeAliasDiff.getRemovedTypeAlias(), typeAliasDiff.getAddedTypeAlias()));
+			}
+		}
 	}
 
 	//the comments of the tests are matched by the comment diff of the module

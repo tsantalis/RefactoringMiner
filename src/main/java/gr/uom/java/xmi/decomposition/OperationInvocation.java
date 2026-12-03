@@ -845,7 +845,7 @@ public class OperationInvocation extends AbstractCall {
     	if(type.getArrayDimension() > 0 && type1.equals("Object")) {
     		return true;
     	}
-		if(type.getClassType().equals("ReturnType") && type.getTypeArguments().size() > 0) {
+		if(classDiff != null && type.getClassType().equals("ReturnType") && type.getTypeArguments().size() > 0) {
 			UMLType typeArgument = type.getTypeArguments().get(0);
 			if(typeArgument.getClassType().startsWith("typeof ")) {
 				String methodName = typeArgument.getClassType().substring("typeof ".length(), typeArgument.getClassType().length());

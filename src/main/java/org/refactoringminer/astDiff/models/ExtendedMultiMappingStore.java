@@ -86,11 +86,17 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 		return monos;
 	}
 
+	//keeps the leaf mappings inside nested function bodies of the addon marked, unless this store maps them with another matcher,
+	//so that removeNestedFunctionBodyMappingsWithOtherPartners also removes them from a file diff merging several class diffs
 	public void mergeMappings(MultiMappingStore addon) {
 		if (addon == null) return;
 		for (Mapping m : addon.getMappings())
 		{
+			boolean nested = addon instanceof ExtendedMultiMappingStore extended && extended.isNestedFunctionBodyMapping(m.first, m.second);
+			boolean mappedByOtherMatcher = getDsts(m.first) != null && getDsts(m.first).contains(m.second) && !isNestedFunctionBodyMapping(m.first, m.second);
 			this.addMapping(m.first,m.second);
+			if (nested && !mappedByOtherMatcher)
+				nestedFunctionBodyMappings.computeIfAbsent(m.first, k -> new HashSet<>()).add(m.second);
 		}
 	}
 

@@ -91,6 +91,6 @@ public class TestKotlinDatasetRefactorings {
 					.or(Refactorings.ChangeTypeAliasAccessModifier.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareKotlinRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(2111, 4, 0);
+		test.assertExpectationsWithGitHubAPI(2119, 4, 0);
 	}
 }

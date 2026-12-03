@@ -1356,6 +1356,9 @@ public class TypeScriptOperationBody extends OperationBody {
 			UMLAttribute attribute = new UMLAttribute(vd.getVariableName(), vd.getType(), vd.getLocationInfo(), container.getName());
 			attribute.setVariableDeclaration(vd);
 			attribute.setVisibility(Visibility.PRIVATE);
+			//like the classes, type aliases and functions of the module, the attribute takes its leading comment from the module,
+			//i.e., /** The `detail.code` of each error ... */ export const ERROR_CODES = { ... }
+			processComments(container.getComments(), attribute);
 			for(UMLAnonymousClass anonymousClass : container.getAnonymousClassList()) {
 				if(attribute.getLocationInfo().subsumes(anonymousClass.getLocationInfo())) {
 					attribute.addAnonymousClass(anonymousClass);

@@ -21,6 +21,17 @@
   "firstEndPos" : 23,
   "secondEndPos" : 23
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/** The `detail.code` of each error the server names, so a view can say what went wrong. */",
+  "secondLabel" : "/** The `detail.code` of each error the server names, so a view can say what went wrong. */",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 161,
+  "secondPos" : 161,
+  "firstEndPos" : 252,
+  "secondEndPos" : 252
+}, {
   "firstType" : "export_statement",
   "secondType" : "export_statement",
   "firstLabel" : "",
@@ -3980,6 +3991,17 @@
   "secondPos" : 1324,
   "firstEndPos" : 1325,
   "secondEndPos" : 1325
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/** Headers and cookie mode for every call to the NikolAI server (ADR 0001's session cookie). */",
+  "secondLabel" : "/** Headers and cookie mode for every call to the NikolAI server (ADR 0001's session cookie). */",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 1327,
+  "secondPos" : 1735,
+  "firstEndPos" : 1423,
+  "secondEndPos" : 1831
 }, {
   "firstType" : "export_statement",
   "secondType" : "export_statement",

@@ -1244,8 +1244,40 @@ public class UMLModelDiff {
 					}
 				}
 			}
+			if(removedClass.isModule() && addedClass.isModule() && typeAliasMovedBetween(removedClass, addedClass)) {
+				return true;
+			}
 		}
 		return false;
+	}
+
+	//a type alias of the removed module declared only by the added module, like the classes moved between the modules,
+	//i.e., export type RunStatus = ... moved from the deleted contract.ts to index.ts (NikolAI pull request 128)
+	private boolean typeAliasMovedBetween(UMLClass removedClass, UMLClass addedClass) {
+		for(UMLTypeAlias typeAlias : removedClass.getTypeAliasList()) {
+			String name = typeAlias.getNonQualifiedName();
+			if(declaresTypeAlias(removedClasses, name) == removedClass && declaresTypeAlias(addedClasses, name) == addedClass) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the only class declaring a type alias with the given name, or null when none or several do
+	private static UMLClass declaresTypeAlias(List<UMLClass> classes, String name) {
+		UMLClass declaringClass = null;
+		for(UMLClass umlClass : classes) {
+			for(UMLTypeAlias typeAlias : umlClass.getTypeAliasList()) {
+				if(typeAlias.getNonQualifiedName().equals(name)) {
+					if(declaringClass != null) {
+						return null;
+					}
+					declaringClass = umlClass;
+					break;
+				}
+			}
+		}
+		return declaringClass;
 	}
 
 	private boolean conflictingMoveOfTopLevelClass(UMLClass removedClass, UMLClass addedClass) {

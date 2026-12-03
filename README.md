@@ -240,7 +240,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 	51. Remove Class Modifier (final, static, abstract)
 	52. Change Type Declaration Kind (class, interface, enum, annotation, record, type alias)
 	53. Move Annotation
-	54. Extract Type Alias (TypeScript inline object type to a type alias)
+	54. Extract Type Alias (an inline parameter, variable, return or attribute type replaced by a new type alias)
 	55. Move Type Alias
 	56. Rename Type Alias
 	57. Move and Rename Type Alias

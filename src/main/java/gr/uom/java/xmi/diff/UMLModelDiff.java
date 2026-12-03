@@ -27,6 +27,7 @@ import gr.uom.java.xmi.UMLPreprocessorStatement;
 import gr.uom.java.xmi.UMLRealization;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.UMLTypeAlias;
+import gr.uom.java.xmi.UMLTypeDeclaration;
 import gr.uom.java.xmi.UMLTypeParameter;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
@@ -475,6 +476,8 @@ public class UMLModelDiff {
 	private List<UMLClassTypeAliasDiff> classTypeAliasDiffList = new ArrayList<>();
 	//the type aliases that stay in their namespace, while their file is renamed or moved, i.e., a Kotlin type alias in a file renamed in the same package
 	private List<UMLTypeAliasDiff> typeAliasDiffList = new ArrayList<>();
+	//the added type aliases not paired with a removed type alias or class, which may be extracted from the types they replace
+	private List<UMLTypeAlias> unpairedAddedTypeAliases = new ArrayList<>();
 
 	public void addUMLClassTypeAliasDiff(UMLClassTypeAliasDiff classTypeAliasDiff) {
 		this.classTypeAliasDiffList.add(classTypeAliasDiff);
@@ -4761,41 +4764,74 @@ public class UMLModelDiff {
 		}
 	}
 
-	//an inline type literal replaced by an added type alias declaring all its members with the same types is extracted to the type alias, and the type changes are the extraction,
-	//i.e., the parameter type { options: PlanningSessionOptions; canPlan: boolean; ... } of PlanningSessionOptionsList -> OptionsListProps, where
-	//type OptionsListProps = { options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... } (NikolAI pull request 271 PlanningSessionOptions.tsx)
+	//an inline type replaced by an added type alias of the same type, in a declaration of an operation or in an attribute, is extracted to the type alias, one extraction
+	//for each operation or attribute, and the type changes of the declarations are reported too, i.e., the parameter type { options: PlanningSessionOptions; canPlan: boolean; ... }
+	//of PlanningSessionOptionsList -> OptionsListProps, where type OptionsListProps = { options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... }
+	//(NikolAI pull request 271 PlanningSessionOptions.tsx), and the return type (HprofParser) -> List<Exclusion> of exclusionsFactory -> ExclusionsFactory,
+	//where typealias ExclusionsFactory = (HprofParser) -> List<Exclusion> (leakcanary 01210bbb Exclusion.kt)
 	private void identifyExtractTypeAliasRefactorings() {
-		Map<Pair<UMLClass, Pair<VariableDeclarationContainer, VariableDeclarationContainer>>, Set<ChangeVariableTypeRefactoring>> typeChanges = new LinkedHashMap<>();
+		Map<Pair<UMLTypeDeclaration, Pair<VariableDeclarationContainer, VariableDeclarationContainer>>, Set<ChangeTypeRefactoring>> typeChanges = new LinkedHashMap<>();
 		for(Refactoring refactoring : refactorings) {
-			if(refactoring instanceof ChangeVariableTypeRefactoring changeType && changeType.getRefactoringType().equals(RefactoringType.CHANGE_PARAMETER_TYPE)) {
-				UMLClass typeAlias = extractedTypeAlias(changeType.getOriginalVariable().getType(), changeType.getChangedTypeVariable().getType(), changeType.getOperationAfter());
+			UMLType originalType = ExtractTypeAliasRefactoring.originalType(refactoring);
+			if(originalType != null) {
+				VariableDeclarationContainer containerAfter = ExtractTypeAliasRefactoring.containerAfter(refactoring);
+				UMLTypeDeclaration typeAlias = extractedTypeAlias(originalType, ExtractTypeAliasRefactoring.changedType(refactoring), containerAfter);
 				if(typeAlias != null) {
-					typeChanges.computeIfAbsent(Pair.of(typeAlias, Pair.of(changeType.getOperationBefore(), changeType.getOperationAfter())), k -> new LinkedHashSet<>()).add(changeType);
+					typeChanges.computeIfAbsent(Pair.of(typeAlias, Pair.of(ExtractTypeAliasRefactoring.containerBefore(refactoring), containerAfter)), k -> new LinkedHashSet<>()).add((ChangeTypeRefactoring)refactoring);
 				}
 			}
 		}
-		for(Map.Entry<Pair<UMLClass, Pair<VariableDeclarationContainer, VariableDeclarationContainer>>, Set<ChangeVariableTypeRefactoring>> entry : typeChanges.entrySet()) {
-			Pair<VariableDeclarationContainer, VariableDeclarationContainer> operations = entry.getKey().getRight();
-			refactorings.removeAll(entry.getValue());
-			refactorings.add(new ExtractTypeAliasRefactoring(entry.getKey().getLeft(), operations.getLeft(), operations.getRight(), entry.getValue()));
+		for(Map.Entry<Pair<UMLTypeDeclaration, Pair<VariableDeclarationContainer, VariableDeclarationContainer>>, Set<ChangeTypeRefactoring>> entry : typeChanges.entrySet()) {
+			Pair<VariableDeclarationContainer, VariableDeclarationContainer> containers = entry.getKey().getRight();
+			refactorings.add(new ExtractTypeAliasRefactoring(entry.getKey().getLeft(), containers.getLeft(), containers.getRight(), entry.getValue()));
 		}
 	}
 
-	//the added type alias the changed type names, if it declares every member of the original type literal with the same type, preferring the type alias of the file of the operation
-	private UMLClass extractedTypeAlias(UMLType originalType, UMLType changedType, VariableDeclarationContainer operationAfter) {
-		if(originalType == null || changedType == null || !(originalType instanceof ListCompositeType literal) || literal.getKind() != ListCompositeType.Kind.LITERAL ||
-				literal.getKeys().isEmpty() || literal.getKeys().size() != literal.getTypes().size()) {
+	//the added type alias the changed type names, preferring the one in the file of the operation or attribute: a type alias class declaring every member
+	//of the original type literal with the same type, or a type alias whose aliased type is the original type
+	private UMLTypeDeclaration extractedTypeAlias(UMLType originalType, UMLType changedType, VariableDeclarationContainer containerAfter) {
+		if(originalType == null || changedType == null) {
 			return null;
 		}
-		UMLClass typeAlias = null;
-		for(UMLClass addedClass : addedClasses) {
-			if(addedClass.isTypeAlias() && addedClass.getNonQualifiedName().equals(changedType.getClassType()) && declaresMembers(addedClass, literal)) {
-				if(typeAlias == null || addedClass.getLocationInfo().getFilePath().equals(operationAfter.getLocationInfo().getFilePath())) {
-					typeAlias = addedClass;
+		String filePath = containerAfter.getLocationInfo().getFilePath();
+		UMLTypeDeclaration typeAlias = null;
+		if(originalType instanceof ListCompositeType literal && literal.getKind() == ListCompositeType.Kind.LITERAL) {
+			if(literal.getKeys().isEmpty() || literal.getKeys().size() != literal.getTypes().size()) {
+				return null;
+			}
+			for(UMLClass addedClass : addedClasses) {
+				if(addedClass.isTypeAlias() && addedClass.getNonQualifiedName().equals(changedType.getClassType()) && declaresMembers(addedClass, literal)) {
+					if(typeAlias == null || addedClass.getLocationInfo().getFilePath().equals(filePath)) {
+						typeAlias = addedClass;
+					}
+				}
+			}
+			return typeAlias;
+		}
+		for(UMLTypeAlias addedTypeAlias : unpairedAddedTypeAliases) {
+			if(addedTypeAlias.getNonQualifiedName().equals(changedType.getClassType()) && aliasesType(addedTypeAlias, changedType, originalType)) {
+				if(typeAlias == null || addedTypeAlias.getLocationInfo().getFilePath().equals(filePath)) {
+					typeAlias = addedTypeAlias;
 				}
 			}
 		}
 		return typeAlias;
+	}
+
+	//the type alias stands for the original type, when used with its own type parameters as type arguments,
+	//i.e., EffectEmitter<C> for ObservableEmitter<List<ConfigurationFeature.Effect<C>>>, where typealias EffectEmitter<C> = ObservableEmitter<List<ConfigurationFeature.Effect<C>>>
+	private static boolean aliasesType(UMLTypeAlias typeAlias, UMLType changedType, UMLType originalType) {
+		List<UMLTypeParameter> typeParameters = typeAlias.getTypeParameters();
+		List<UMLType> typeArguments = changedType.getTypeArguments();
+		if(typeParameters.size() != typeArguments.size()) {
+			return false;
+		}
+		for(int i=0; i<typeParameters.size(); i++) {
+			if(!typeParameters.get(i).getName().equals(typeArguments.get(i).toString())) {
+				return false;
+			}
+		}
+		return typeAlias.getRightType().equals(originalType);
 	}
 
 	private static boolean declaresMembers(UMLClass typeAlias, ListCompositeType literal) {
@@ -4917,8 +4953,10 @@ public class UMLModelDiff {
 				if(typeAlias1.getVisibility() != typeAlias2.getVisibility()) {
 					typeAliasRefactorings.add(new ChangeTypeAliasAccessModifierRefactoring(typeAlias1.getVisibility(), typeAlias2.getVisibility(), typeAlias1, typeAlias2));
 				}
+				addedTypeAliases.removeIf(typeAlias -> typeAlias == typeAlias2);
 			}
 		}
+		unpairedAddedTypeAliases.addAll(addedTypeAliases);
 		return typeAliasRefactorings;
 	}
 
@@ -5036,7 +5074,6 @@ public class UMLModelDiff {
 				}
 			}
 		}
-		identifyExtractTypeAliasRefactorings();
 		//the merged attributes by the class diff they are attributed to and the attribute they are merged into, so that the merges found in different functions are combined,
 		//i.e., use_mmap, use_direct_io and use_mlock -> load_mode of common_params in llama.cpp e6dd0e29, found in common_params_parser_init and other functions,
 		//while params.use_mmap with params : cmd_params is evidence for the merge in cmd_params only
@@ -5433,6 +5470,7 @@ public class UMLModelDiff {
 			}
 		}
 		refactorings.addAll(identifyTypeAliasRefactorings());
+		identifyExtractTypeAliasRefactorings();
 		refactorings.addAll(identifyExtractSuperclassRefactorings());
 		refactorings.addAll(identifyCollapseHierarchyRefactorings());
 		refactorings.addAll(identifyExtractClassRefactorings(commonClassDiffList));

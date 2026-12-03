@@ -589,8 +589,9 @@ public class UMLModelAdapter {
         if (forwardReference != null) {
             value = forwardReference;
         }
-        //the layout of the value is not part of its type, i.e., dict[\n    str,\n    int,\n] is dict[str, int]
-        value = value.strip().replaceAll("\\s+", " ").replaceAll("([\\[(])\\s+", "$1").replaceAll("\\s+([\\]),])", "$1").replaceAll(",([\\])])", "$1");
+        //the layout of the value is not part of its type, which is written without spaces like the annotations of the operations,
+        //i.e., dict[\n    str,\n    int,\n] is dict[str,int], so that the return type -> dict[str, int] equals the type alias it is extracted to
+        value = value.strip().replaceAll("\\s+", " ").replaceAll("([\\[(])\\s+", "$1").replaceAll("\\s+([\\]),])", "$1").replaceAll(",\\s+", ",").replaceAll(",([\\])])", "$1");
         UMLType rightType = UMLType.extractPythonTypeObject(value, null, PathFileUtils.getLang(filePath));
         UMLTypeAlias typeAlias = new UMLTypeAlias(aliasName.getIdentifier(), rightType, locationInfo);
         for (LangASTNode typeParameter : assignment.getTypeParameters()) {

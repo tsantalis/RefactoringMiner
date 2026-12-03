@@ -6126,6 +6126,62 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias ExclusionsFactory in method public findPaths(parser HprofParser, exclusionsFactory ExclusionsFactory, leakingWeakRefs List<KeyedWeakReferenceMirror>, gcRootIds MutableList<Long>) : List<Result> from class leakcanary.internal.ShortestPathFinder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias ExclusionsFactory in method public File.checkForLeaks(labelers List<Labeler>, leakInspectors List<LeakInspector>, exclusionsFactory ExclusionsFactory) : T from class leakcanary.internal.TestUtil.module",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias ExclusionsFactory in attribute public defaultExclusionsFactory : ExclusionsFactory from class leakcanary.internal.TestUtil.module",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias ExclusionsFactory in attribute public exclusionsFactory : ExclusionsFactory from class leakcanary.LeakCanary.Config",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias AnalysisResultListener in attribute public analysisResultListener : AnalysisResultListener from class leakcanary.LeakCanary.Config",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias ExclusionsFactory in method public exclusionsFactory(refs EnumSet<AndroidExcludedRefs>) : ExclusionsFactory from class leakcanary.AndroidExcludedRefs.Companion",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias ExclusionsFactory in method public checkForLeaks(heapDumpFile File, exclusionsFactory ExclusionsFactory, computeRetainedHeapSize Boolean, reachabilityInspectors List<LeakInspector>, labelers List<Labeler>) : HeapAnalysis from class leakcanary.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Type Alias",
+        "description": "Extract Type Alias ExclusionsFactory in method private findShortestPaths(parser HprofParser, exclusionsFactory ExclusionsFactory, leakingWeakRefs List<KeyedWeakReferenceMirror>, gcRootIds MutableList<Long>) : List<Result> from class leakcanary.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {

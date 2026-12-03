@@ -7,29 +7,35 @@ import java.util.Optional;
 import java.util.Set;
 
 import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringType;
 
 import gr.uom.java.xmi.AnnotationProvider;
-import gr.uom.java.xmi.UMLClass;
+import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.UMLTypeDeclaration;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 
-//an inline type literal replaced by a new type alias declaring its members, i.e., the parameter type { options: PlanningSessionOptions; canPlan: boolean; ... }
-//of PlanningSessionOptionsList -> type OptionsListProps = { options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... }
+//an inline type replaced by a new type alias in the declarations of an operation or in an attribute, i.e., the parameter type { options: PlanningSessionOptions; canPlan: boolean; ... }
+//of PlanningSessionOptionsList -> type OptionsListProps = { options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... } (NikolAI pull request 271), and
+//exclusionsFactory: (HprofParser) -> List<Exclusion> of findPaths -> typealias ExclusionsFactory = (HprofParser) -> List<Exclusion> (leakcanary 01210bbb);
+//the type changes of the declarations are reported too
 public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
-	private UMLClass extractedTypeAlias;
+	private UMLTypeDeclaration extractedTypeAlias;
+	//the operations, or the attributes, declaring the replaced types
 	private VariableDeclarationContainer operationBefore;
 	private VariableDeclarationContainer operationAfter;
-	private Set<ChangeVariableTypeRefactoring> typeChanges;
+	//the changes of a parameter, variable, return or attribute type
+	private Set<ChangeTypeRefactoring> typeChanges;
 
-	public ExtractTypeAliasRefactoring(UMLClass extractedTypeAlias, VariableDeclarationContainer operationBefore, VariableDeclarationContainer operationAfter,
-			Set<ChangeVariableTypeRefactoring> typeChanges) {
+	public ExtractTypeAliasRefactoring(UMLTypeDeclaration extractedTypeAlias, VariableDeclarationContainer operationBefore, VariableDeclarationContainer operationAfter,
+			Set<ChangeTypeRefactoring> typeChanges) {
 		this.extractedTypeAlias = extractedTypeAlias;
 		this.operationBefore = operationBefore;
 		this.operationAfter = operationAfter;
 		this.typeChanges = typeChanges;
 	}
 
-	public UMLClass getExtractedTypeAlias() {
+	public UMLTypeDeclaration getExtractedTypeAlias() {
 		return extractedTypeAlias;
 	}
 
@@ -41,8 +47,50 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 		return operationAfter;
 	}
 
-	public Set<ChangeVariableTypeRefactoring> getTypeChanges() {
+	public Set<ChangeTypeRefactoring> getTypeChanges() {
 		return typeChanges;
+	}
+
+	//the replaced type of a type change, or null for other refactorings
+	public static UMLType originalType(Refactoring typeChange) {
+		if(typeChange instanceof ChangeVariableTypeRefactoring changeVariableType)
+			return changeVariableType.getOriginalVariable().getType();
+		if(typeChange instanceof ChangeReturnTypeRefactoring changeReturnType)
+			return changeReturnType.getOriginalType();
+		if(typeChange instanceof ChangeAttributeTypeRefactoring changeAttributeType)
+			return changeAttributeType.getAttributeBefore().getType();
+		return null;
+	}
+
+	public static UMLType changedType(Refactoring typeChange) {
+		if(typeChange instanceof ChangeVariableTypeRefactoring changeVariableType)
+			return changeVariableType.getChangedTypeVariable().getType();
+		if(typeChange instanceof ChangeReturnTypeRefactoring changeReturnType)
+			return changeReturnType.getChangedType();
+		if(typeChange instanceof ChangeAttributeTypeRefactoring changeAttributeType)
+			return changeAttributeType.getAttributeAfter().getType();
+		return null;
+	}
+
+	//the operation, or the attribute, declaring the type before and after the change
+	public static VariableDeclarationContainer containerBefore(Refactoring typeChange) {
+		if(typeChange instanceof ChangeVariableTypeRefactoring changeVariableType)
+			return changeVariableType.getOperationBefore();
+		if(typeChange instanceof ChangeReturnTypeRefactoring changeReturnType)
+			return changeReturnType.getOperationBefore();
+		if(typeChange instanceof ChangeAttributeTypeRefactoring changeAttributeType)
+			return changeAttributeType.getAttributeBefore();
+		return null;
+	}
+
+	public static VariableDeclarationContainer containerAfter(Refactoring typeChange) {
+		if(typeChange instanceof ChangeVariableTypeRefactoring changeVariableType)
+			return changeVariableType.getOperationAfter();
+		if(typeChange instanceof ChangeReturnTypeRefactoring changeReturnType)
+			return changeReturnType.getOperationAfter();
+		if(typeChange instanceof ChangeAttributeTypeRefactoring changeAttributeType)
+			return changeAttributeType.getAttributeAfter();
+		return null;
 	}
 
 	@Override
@@ -96,10 +144,13 @@ public class ExtractTypeAliasRefactoring extends AbstractRefactoring {
 	@Override
 	public List<CodeRange> leftSide() {
 		List<CodeRange> ranges = new ArrayList<CodeRange>();
-		for(ChangeVariableTypeRefactoring typeChange : typeChanges) {
-			ranges.add(typeChange.getOriginalVariable().getType().codeRange()
-					.setDescription("original inline type")
-					.setCodeElement(typeChange.getOriginalVariable().getType().toString()));
+		for(ChangeTypeRefactoring typeChange : typeChanges) {
+			UMLType originalType = originalType(typeChange);
+			if(originalType.getLocationInfo() != null) {
+				ranges.add(originalType.codeRange()
+						.setDescription("original inline type")
+						.setCodeElement(originalType.toString()));
+			}
 			break;
 		}
 		ranges.add(operationBefore.codeRange()

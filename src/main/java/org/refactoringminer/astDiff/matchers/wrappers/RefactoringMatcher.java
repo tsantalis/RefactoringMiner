@@ -561,25 +561,48 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
         }
     }
 
-    //the inline object type is matched with the object type of the type alias it is extracted to, member by member, instead of the name of the type alias
-    //replacing it, i.e., { options: PlanningSessionOptions; canPlan: boolean; ... } -> type OptionsListProps = { options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... },
-    //where OptionsListProps is the new type of the parameter (NikolAI pull request 271 PlanningSessionOptions.tsx L23 -> R23)
+    //the inline type is matched with the type of the type alias it is extracted to, instead of the name of the type alias replacing it: an inline object type
+    //member by member with the object type of the type alias, i.e., { options: PlanningSessionOptions; canPlan: boolean; ... } -> type OptionsListProps =
+    //{ options: PlanningSessionOptions; canPlan: boolean; viewerId: string; ... }, where OptionsListProps is the new type of the parameter (NikolAI pull request 271
+    //PlanningSessionOptions.tsx L23 -> R23), and any other type with the same aliased type, i.e., -> Tuple[np.ndarray, Dict[str, float], Dict[str, Any]] ->
+    //DataSourceAssignerResult: TypeAlias = Tuple[np.ndarray, Dict[str, float], Dict[str, Any]] (PyReactSim 449cdee0 source_utils.py L30 -> R17);
+    //the aliased type is matched once, with the first type replaced by the type alias
     private void processExtractTypeAlias(Tree srcTree, Tree dstTree, ExtendedMultiMappingStore mappingStore, ExtractTypeAliasRefactoring refactoring) {
-        UMLClass typeAlias = refactoring.getExtractedTypeAlias();
+        UMLTypeDeclaration typeAlias = refactoring.getExtractedTypeAlias();
         if (!typeAlias.getLocationInfo().getFilePath().equals(dstPath) || refactoring.getTypeChanges().isEmpty()) return;
-        UMLType inlineType = refactoring.getTypeChanges().iterator().next().getOriginalVariable().getType();
-        if (inlineType.getLocationInfo() == null || !inlineType.getLocationInfo().getFilePath().equals(srcPath)) return;
+        UMLType inlineType = ExtractTypeAliasRefactoring.originalType(refactoring.getTypeChanges().iterator().next());
+        if (inlineType == null || inlineType.getLocationInfo() == null || !inlineType.getLocationInfo().getFilePath().equals(srcPath)) return;
         Constants LANG1 = new Constants(srcPath);
         Constants LANG2 = new Constants(dstPath);
-        Tree srcType = TreeUtilFunctions.findByLocationInfo(srcTree, inlineType.getLocationInfo(), LANG1, LANG1.OBJECT_TYPE);
-        Tree dstDeclaration = TreeUtilFunctions.findByLocationInfo(dstTree, typeAlias.getLocationInfo(), LANG2, LANG2.TYPE_ALIAS_DECLARATION);
-        if (srcType == null || dstDeclaration == null) return;
-        Tree dstType = TreeUtilFunctions.findFirstByType(dstDeclaration, LANG2.OBJECT_TYPE);
-        if (dstType == null) return;
-        for (Tree mappedType : new ArrayList<>(mappingStore.getDsts(srcType) != null ? mappingStore.getDsts(srcType) : Set.of())) {
-            mappingStore.removeMapping(srcType, mappedType);
+        if (typeAlias instanceof UMLClass) {
+            Tree srcType = TreeUtilFunctions.findByLocationInfo(srcTree, inlineType.getLocationInfo(), LANG1, LANG1.OBJECT_TYPE);
+            Tree dstDeclaration = TreeUtilFunctions.findByLocationInfo(dstTree, typeAlias.getLocationInfo(), LANG2, LANG2.TYPE_ALIAS_DECLARATION);
+            if (srcType == null || dstDeclaration == null) return;
+            Tree dstType = TreeUtilFunctions.findFirstByType(dstDeclaration, LANG2.OBJECT_TYPE);
+            if (dstType == null) return;
+            for (Tree mappedType : new ArrayList<>(mappingStore.getDsts(srcType) != null ? mappingStore.getDsts(srcType) : Set.of())) {
+                mappingStore.removeMapping(srcType, mappedType);
+            }
+            new ObjectTypeMatcher(LANG1, LANG2).match(srcType, dstType, mappingStore);
+            return;
         }
-        new ObjectTypeMatcher(LANG1, LANG2).match(srcType, dstType, mappingStore);
+        Tree srcType = TreeUtilFunctions.findByLocationInfo(srcTree, inlineType.getLocationInfo(), LANG1);
+        Tree dstDeclaration = TreeUtilFunctions.findByLocationInfo(dstTree, typeAlias.getLocationInfo(), LANG2);
+        if (srcType == null || dstDeclaration == null) return;
+        Tree dstType = null;
+        for (Tree descendant : dstDeclaration.getDescendants()) {
+            if (descendant.isIsomorphicTo(srcType)) {
+                dstType = descendant;
+                break;
+            }
+        }
+        if (dstType == null || mappingStore.isDstMapped(dstType)) return;
+        for (Tree srcNode : srcType.preOrder()) {
+            for (Tree mappedNode : new ArrayList<>(mappingStore.getDsts(srcNode) != null ? mappingStore.getDsts(srcNode) : Set.of())) {
+                mappingStore.removeMapping(srcNode, mappedNode);
+            }
+        }
+        mappingStore.addMappingRecursively(srcType, dstType);
     }
 
     static boolean involvesMultipleClasses(Refactoring refactoring) {

@@ -311,7 +311,7 @@ As of **December 3, 2026** the precision and recall of RefactoringMiner on this 
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2111  |  4  |  0  | 0.998  | 1.000|
+|**Total**|2119  |  4  |  0  | 0.998  | 1.000|
 |Extract Method|10  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|53  |  0  |  0  | 1.000  | 1.000|
@@ -380,6 +380,7 @@ As of **December 3, 2026** the precision and recall of RefactoringMiner on this 
 |Invert Condition| 2  |  0  |  0  | 1.000  | 1.000|
 |Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 3  |  0  |  0  | 1.000  | 1.000|
+|Extract Type Alias| 8  |  0  |  0  | 1.000  | 1.000|
 
 ## JavaScript Benchmark
 **Source**: Mosabbir Khan Shiblu, "JsDiffer: Refactoring Detection in JavaScript," Master's thesis, Department of Computer Science and Software Engineering, Concordia University, November 2022. 

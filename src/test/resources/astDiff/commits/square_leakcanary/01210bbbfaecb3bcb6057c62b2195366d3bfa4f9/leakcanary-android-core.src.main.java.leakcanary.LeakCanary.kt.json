@@ -1440,6 +1440,105 @@
   "firstEndPos" : 2027,
   "secondEndPos" : 2059
 }, {
+  "firstType" : "function_type",
+  "secondType" : "function_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "class_parameter",
+  "secondParentType" : "type_alias",
+  "firstPos" : 2029,
+  "secondPos" : 199,
+  "firstEndPos" : 2064,
+  "secondEndPos" : 234
+}, {
+  "firstType" : "function_type_parameters",
+  "secondType" : "function_type_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_type",
+  "secondParentType" : "function_type",
+  "firstPos" : 2029,
+  "secondPos" : 199,
+  "firstEndPos" : 2056,
+  "secondEndPos" : 226
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "Application",
+  "secondLabel" : "Application",
+  "firstParentType" : "user_type",
+  "secondParentType" : "user_type",
+  "firstPos" : 2030,
+  "secondPos" : 200,
+  "firstEndPos" : 2041,
+  "secondEndPos" : 211
+}, {
+  "firstType" : "user_type",
+  "secondType" : "user_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_type_parameters",
+  "secondParentType" : "function_type_parameters",
+  "firstPos" : 2030,
+  "secondPos" : 200,
+  "firstEndPos" : 2041,
+  "secondEndPos" : 211
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "HeapAnalysis",
+  "secondLabel" : "HeapAnalysis",
+  "firstParentType" : "user_type",
+  "secondParentType" : "user_type",
+  "firstPos" : 2043,
+  "secondPos" : 213,
+  "firstEndPos" : 2055,
+  "secondEndPos" : 225
+}, {
+  "firstType" : "user_type",
+  "secondType" : "user_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_type_parameters",
+  "secondParentType" : "function_type_parameters",
+  "firstPos" : 2043,
+  "secondPos" : 213,
+  "firstEndPos" : 2055,
+  "secondEndPos" : 225
+}, {
+  "firstType" : "arrow",
+  "secondType" : "arrow",
+  "firstLabel" : "->",
+  "secondLabel" : "->",
+  "firstParentType" : "function_type",
+  "secondParentType" : "function_type",
+  "firstPos" : 2057,
+  "secondPos" : 227,
+  "firstEndPos" : 2059,
+  "secondEndPos" : 229
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "Unit",
+  "secondLabel" : "Unit",
+  "firstParentType" : "user_type",
+  "secondParentType" : "user_type",
+  "firstPos" : 2060,
+  "secondPos" : 230,
+  "firstEndPos" : 2064,
+  "secondEndPos" : 234
+}, {
+  "firstType" : "user_type",
+  "secondType" : "user_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_type",
+  "secondParentType" : "function_type",
+  "firstPos" : 2060,
+  "secondPos" : 230,
+  "firstEndPos" : 2064,
+  "secondEndPos" : 234
+}, {
   "firstType" : "affectation_operator",
   "secondType" : "affectation_operator",
   "firstLabel" : "=",

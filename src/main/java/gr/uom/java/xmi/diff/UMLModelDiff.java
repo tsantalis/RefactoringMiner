@@ -26,6 +26,7 @@ import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLPreprocessorStatement;
 import gr.uom.java.xmi.UMLRealization;
 import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.UMLTypeParameter;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
@@ -219,6 +220,34 @@ public class UMLModelDiff {
 	//the classes found by name, computed once per name since the class lists change only in addUnchangedFiles (read by the parallel candidate mappers)
 	private final Map<String, Optional<UMLAbstractClass>> parentClassByName = new ConcurrentHashMap<>();
 	private final Map<String, Optional<UMLAbstractClass>> childClassByName = new ConcurrentHashMap<>();
+
+	//the names of the type aliases of the classes, i.e., type Kind = 'a' | 'b' in a TypeScript module or typealias Handler = (Event) -> Unit in a Kotlin file
+	private volatile Set<String> parentTypeAliasNames;
+	private volatile Set<String> childTypeAliasNames;
+
+	public boolean isTypeAliasInParentModel(String name) {
+		if(parentTypeAliasNames == null) {
+			parentTypeAliasNames = typeAliasNames(parentModel);
+		}
+		return parentTypeAliasNames.contains(name);
+	}
+
+	public boolean isTypeAliasInChildModel(String name) {
+		if(childTypeAliasNames == null) {
+			childTypeAliasNames = typeAliasNames(childModel);
+		}
+		return childTypeAliasNames.contains(name);
+	}
+
+	private static Set<String> typeAliasNames(UMLModel model) {
+		Set<String> names = new HashSet<>();
+		for(UMLClass umlClass : model.getClassList()) {
+			for(UMLTypeAlias typeAlias : umlClass.getTypeAliasList()) {
+				names.add(typeAlias.getNonQualifiedName());
+			}
+		}
+		return names;
+	}
 
 	public UMLAbstractClass findClassInParentModel(String sourceFolder, String className) {
 		for(UMLClass umlClass : parentModel.getClassList()) {
@@ -434,6 +463,17 @@ public class UMLModelDiff {
 
 	public void addClassDiffWithProcessedOperations(UMLClassDiff classDiff) {
 		this.classDiffsWithProcessedOperations.add(classDiff);
+	}
+
+	//the classes declared as type aliases with the same name in the same file, or the reverse, i.e., interface Account extends User {} -> type Account = User
+	private List<UMLClassTypeAliasDiff> classTypeAliasDiffList = new ArrayList<>();
+
+	public void addUMLClassTypeAliasDiff(UMLClassTypeAliasDiff classTypeAliasDiff) {
+		this.classTypeAliasDiffList.add(classTypeAliasDiff);
+	}
+
+	public List<UMLClassTypeAliasDiff> getClassTypeAliasDiffList() {
+		return classTypeAliasDiffList;
 	}
 
 	public void addUMLClassDiff(UMLClassDiff classDiff) {
@@ -3182,6 +3222,9 @@ public class UMLModelDiff {
 			addedAttributes.addAll(classDiff.getAddedAttributes());
 			addedAttributes.addAll(classDiff.getAddedEnumConstants());
 		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			addedAttributes.addAll(classTypeAliasDiff.getAddedAttributes());
+		}
 		return addedAttributes;
 	}
 
@@ -3198,6 +3241,9 @@ public class UMLModelDiff {
 		for(UMLClassRenameDiff classDiff : classRenameDiffList) {
 			removedAttributes.addAll(classDiff.getRemovedAttributes());
 			removedAttributes.addAll(classDiff.getRemovedEnumConstants());
+		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			removedAttributes.addAll(classTypeAliasDiff.getRemovedAttributes());
 		}
 		return removedAttributes;
 	}
@@ -3256,6 +3302,9 @@ public class UMLModelDiff {
 		for(UMLClassDiff classDiff : commonClassDiffList) {
 			addedOperations.addAll(classDiff.getAddedOperations());
 		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			addedOperations.addAll(classTypeAliasDiff.getAddedOperations());
+		}
 		return addedOperations;
 	}
 
@@ -3293,6 +3342,9 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			addedOperations.addAll(classTypeAliasDiff.getAddedOperations());
+		}
 		return addedOperations;
 	}
 
@@ -3307,6 +3359,9 @@ public class UMLModelDiff {
 		for(UMLClassRenameDiff classDiff : classRenameDiffList) {
 			addedOperations.addAll(classDiff.getAddedOperations());
 		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			addedOperations.addAll(classTypeAliasDiff.getAddedOperations());
+		}
 		return addedOperations;
 	}
 
@@ -3314,6 +3369,9 @@ public class UMLModelDiff {
 		List<UMLOperation> removedOperations = new ArrayList<UMLOperation>();
 		for(UMLClassDiff classDiff : commonClassDiffList) {
 			removedOperations.addAll(classDiff.getRemovedOperations());
+		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			removedOperations.addAll(classTypeAliasDiff.getRemovedOperations());
 		}
 		return removedOperations;
 	}
@@ -3345,6 +3403,9 @@ public class UMLModelDiff {
 		for(UMLClassRenameDiff classDiff : classRenameDiffList) {
 			removedOperations.addAll(classDiff.getRemovedOperations());
 		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			removedOperations.addAll(classTypeAliasDiff.getRemovedOperations());
+		}
 		return removedOperations;
 	}
 
@@ -3358,6 +3419,9 @@ public class UMLModelDiff {
 					removedOperations.add(extractRef.getInlinedOperation());
 				}
 			}
+		}
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			removedOperations.addAll(classTypeAliasDiff.getRemovedOperations());
 		}
 		return removedOperations;
 	}
@@ -4702,6 +4766,90 @@ public class UMLModelDiff {
 		return true;
 	}
 
+	//the refactorings of the type aliases: the renamed type aliases and the type aliases with changed visibility of each pair of classes,
+	//the type aliases of a pair of classes in different files (a moved or renamed module) as moved, and the type aliases removed from a class
+	//and added to another class with the same name, when the name is unique among the removed and among the added type aliases,
+	//i.e., export type NotFoundCode = ... moved from contract.ts to http.ts
+	private List<Refactoring> identifyTypeAliasRefactorings() {
+		List<Refactoring> typeAliasRefactorings = new ArrayList<>();
+		List<UMLTypeAlias> removedTypeAliases = new ArrayList<>();
+		List<UMLTypeAlias> addedTypeAliases = new ArrayList<>();
+		List<UMLClassBaseDiff> classDiffs = new ArrayList<>();
+		classDiffs.addAll(commonClassDiffList);
+		classDiffs.addAll(classMoveDiffList);
+		classDiffs.addAll(innerClassMoveDiffList);
+		classDiffs.addAll(classRenameDiffList);
+		for(UMLClassBaseDiff classDiff : classDiffs) {
+			Optional<UMLTypeAliasListDiff> typeAliasListDiff = classDiff.getTypeAliasListDiff();
+			if(typeAliasListDiff.isEmpty()) {
+				//one of the classes has no type aliases
+				removedTypeAliases.addAll(classDiff.getOriginalClass().getTypeAliasList());
+				addedTypeAliases.addAll(classDiff.getNextClass().getTypeAliasList());
+				continue;
+			}
+			boolean moved = !classDiff.getOriginalClass().getSourceFile().equals(classDiff.getNextClass().getSourceFile());
+			if(moved) {
+				for(Pair<UMLTypeAlias, UMLTypeAlias> pair : typeAliasListDiff.get().getCommonTypeAliases()) {
+					typeAliasRefactorings.add(new MoveTypeAliasRefactoring(pair.getLeft(), pair.getRight()));
+				}
+			}
+			for(UMLTypeAliasDiff typeAliasDiff : typeAliasListDiff.get().getTypeAliasDiffs()) {
+				UMLTypeAlias typeAlias1 = typeAliasDiff.getRemovedTypeAlias();
+				UMLTypeAlias typeAlias2 = typeAliasDiff.getAddedTypeAlias();
+				if(typeAliasDiff.isNameChanged() && typeAliasDiff.isTypeChanged()) {
+					//the leftover type aliases paired by their position, which may be type aliases moved to or from other classes
+					removedTypeAliases.add(typeAlias1);
+					addedTypeAliases.add(typeAlias2);
+					continue;
+				}
+				if(typeAliasDiff.isNameChanged()) {
+					typeAliasRefactorings.add(moved ? new MoveAndRenameTypeAliasRefactoring(typeAlias1, typeAlias2) : new RenameTypeAliasRefactoring(typeAlias1, typeAlias2));
+				}
+				else if(moved) {
+					typeAliasRefactorings.add(new MoveTypeAliasRefactoring(typeAlias1, typeAlias2));
+				}
+				if(typeAliasDiff.isVisibilityChanged()) {
+					typeAliasRefactorings.add(new ChangeTypeAliasAccessModifierRefactoring(typeAlias1.getVisibility(), typeAlias2.getVisibility(), typeAlias1, typeAlias2));
+				}
+			}
+			removedTypeAliases.addAll(typeAliasListDiff.get().getRemovedTypeAliases());
+			addedTypeAliases.addAll(typeAliasListDiff.get().getAddedTypeAliases());
+		}
+		for(UMLClass removedClass : removedClasses) {
+			removedTypeAliases.addAll(removedClass.getTypeAliasList());
+		}
+		for(UMLClass addedClass : addedClasses) {
+			addedTypeAliases.addAll(addedClass.getTypeAliasList());
+		}
+		//the type aliases paired with classes are not removed or added
+		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
+			typeAliasRefactorings.addAll(classTypeAliasDiff.getRefactorings());
+			removedTypeAliases.removeIf(typeAlias -> typeAlias == classTypeAliasDiff.getOriginalDeclaration());
+			addedTypeAliases.removeIf(typeAlias -> typeAlias == classTypeAliasDiff.getNextDeclaration());
+		}
+		Map<String, List<UMLTypeAlias>> removedByName = new LinkedHashMap<>();
+		for(UMLTypeAlias typeAlias : removedTypeAliases) {
+			removedByName.computeIfAbsent(typeAlias.getNonQualifiedName(), k -> new ArrayList<>()).add(typeAlias);
+		}
+		Map<String, List<UMLTypeAlias>> addedByName = new LinkedHashMap<>();
+		for(UMLTypeAlias typeAlias : addedTypeAliases) {
+			addedByName.computeIfAbsent(typeAlias.getNonQualifiedName(), k -> new ArrayList<>()).add(typeAlias);
+		}
+		for(String name : removedByName.keySet()) {
+			List<UMLTypeAlias> removed = removedByName.get(name);
+			List<UMLTypeAlias> added = addedByName.get(name);
+			if(removed.size() == 1 && added != null && added.size() == 1) {
+				UMLTypeAlias typeAlias1 = removed.get(0);
+				UMLTypeAlias typeAlias2 = added.get(0);
+				typeAliasRefactorings.add(new MoveTypeAliasRefactoring(typeAlias1, typeAlias2));
+				if(typeAlias1.getVisibility() != typeAlias2.getVisibility()) {
+					typeAliasRefactorings.add(new ChangeTypeAliasAccessModifierRefactoring(typeAlias1.getVisibility(), typeAlias2.getVisibility(), typeAlias1, typeAlias2));
+				}
+			}
+		}
+		return typeAliasRefactorings;
+	}
+
 	public List<Refactoring> getRefactorings() throws RefactoringMinerTimedOutException {
 		refactorings.addAll(getMoveRenameClassRefactorings());
 		refactorings.addAll(identifyConvertAnonymousClassToTypeRefactorings());
@@ -5157,6 +5305,7 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		refactorings.addAll(identifyTypeAliasRefactorings());
 		refactorings.addAll(identifyExtractSuperclassRefactorings());
 		refactorings.addAll(identifyCollapseHierarchyRefactorings());
 		refactorings.addAll(identifyExtractClassRefactorings(commonClassDiffList));

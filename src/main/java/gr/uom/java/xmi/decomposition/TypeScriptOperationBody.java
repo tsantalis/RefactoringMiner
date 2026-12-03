@@ -152,6 +152,7 @@ import gr.uom.java.xmi.UMLNamedExport;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.UMLTypeParameter;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.Visibility;
@@ -982,6 +983,24 @@ public class TypeScriptOperationBody extends OperationBody {
 			parent.addStatement(child);
 			addStatementInVariableScopes(child);
 		}
+		else if(statement instanceof Swc4jAstTsTypeAliasDecl typeAliasDecl && container instanceof ModuleContainer module && !declaresMembers(typeAliasDecl.getTypeAnn())) {
+			//a type alias without an object type is a type alias, like in the other languages, i.e., type Kind = 'a' | 'b', type Handler = (e: Event) => void,
+			//while a type alias of an object type is a class, as it is interchangeable with an interface, i.e., type P = { a: A } and interface P { a: A }
+			String typeName = typeAliasDecl.getId().getSym();
+			LocationInfo location = new LocationInfo(sourceFolder, filePath, typeAliasDecl, CodeElementType.TYPE_DECLARATION, fileContent);
+			UMLType type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeAliasDecl.getTypeAnn(), 0);
+			UMLTypeAlias typeAlias = new UMLTypeAlias(typeName, type, location);
+			processComments(comments, typeAlias);
+			typeAlias.setVisibility(typeAliasDecl.getParent() instanceof Swc4jAstExportDecl ? Visibility.PUBLIC : Visibility.PRIVATE);
+			Optional<Swc4jAstTsTypeParamDecl> typeParams = typeAliasDecl.getTypeParams();
+			if(typeParams.isPresent()) {
+				for(Swc4jAstTsTypeParam param : typeParams.get().getParams()) {
+					LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
+					typeAlias.addTypeParameter(new UMLTypeParameter(param.getName().getSym(), locationInfo));
+				}
+			}
+			module.addTypeAlias(typeAlias);
+		}
 		else if(statement instanceof Swc4jAstTsTypeAliasDecl typeAliasDecl) {
 			String typeName = typeAliasDecl.getId().getSym();
 			LocationInfo location = new LocationInfo(sourceFolder, filePath, typeAliasDecl, CodeElementType.TYPE_DECLARATION, fileContent);
@@ -1349,6 +1368,20 @@ public class TypeScriptOperationBody extends OperationBody {
 
 	private static boolean declaredInModuleCallback(VariableDeclarationContainer container) {
 		return container instanceof LambdaExpressionObject lambda && !(lambda.getOwner() instanceof UMLOperation);
+	}
+
+	//the aliased type declares members: an object type, or an intersection or union with an object type member
+	private static boolean declaresMembers(ISwc4jAstTsType typeAnnotation) {
+		if(typeAnnotation instanceof Swc4jAstTsTypeLit) {
+			return true;
+		}
+		if(typeAnnotation instanceof Swc4jAstTsIntersectionType intersectionType) {
+			return intersectionType.getTypes().stream().anyMatch(type -> memberTypeLiteral(type) != null);
+		}
+		if(typeAnnotation instanceof Swc4jAstTsUnionType unionType) {
+			return unionType.getTypes().stream().anyMatch(type -> memberTypeLiteral(type) != null);
+		}
+		return false;
 	}
 
 	private static void addToContainer(VariableDeclarationContainer container, UMLClass umlClass) {

@@ -892,6 +892,9 @@ public class OperationInvocation extends AbstractCall {
 	    	if(classInChildModel != null && classInChildModel instanceof UMLClass umlClass && umlClass.isTypeAlias()) {
 	    		return true;
 	    	}
+	    	if(modelDiff.isTypeAliasInParentModel(type1) || modelDiff.isTypeAliasInChildModel(type1)) {
+	    		return true;
+	    	}
     	}
     	//Kotlin Any is the root of the class hierarchy, like Java Object
     	if(!varargsParameter && (type1.endsWith("Object") || parameterType.getClassType().equals("Any")) && !type2.endsWith("Object"))

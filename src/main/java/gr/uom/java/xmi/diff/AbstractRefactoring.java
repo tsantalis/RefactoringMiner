@@ -11,6 +11,8 @@ import gr.uom.java.xmi.UMLEnumConstant;
 import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.UMLTypeAlias;
+import gr.uom.java.xmi.UMLTypeDeclaration;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 
@@ -27,6 +29,8 @@ public abstract class AbstractRefactoring implements Refactoring {
 			return "enum constant";
 		else if (provider instanceof UMLAbstractClass)
 			return "class";
+		else if (provider instanceof UMLTypeAlias)
+			return "type alias";
 		else if (provider instanceof UMLOperation)
 			return "method";
 		else if (provider instanceof VariableDeclaration vd)
@@ -42,8 +46,8 @@ public abstract class AbstractRefactoring implements Refactoring {
 	private static String codeElementDescription(AnnotationProvider provider) {
 		if (provider instanceof UMLOperation op)
 			return op.toQualifiedString();
-		else if (provider instanceof UMLAbstractClass clazz)
-			return clazz.getName();
+		else if (provider instanceof UMLTypeDeclaration typeDeclaration)
+			return typeDeclaration.getName();
 		return provider.toString();
 	}
 
@@ -116,7 +120,7 @@ public abstract class AbstractRefactoring implements Refactoring {
 		} else if (provider != null) {
 			className = provider.getClassName();
 		}
-		if (className != null && !codeElementType.equals("class") && !getRefactoringType().equals(RefactoringType.MOVE_ANNOTATION)) {
+		if (className != null && !codeElementType.equals("class") && !codeElementType.equals("type alias") && !getRefactoringType().equals(RefactoringType.MOVE_ANNOTATION)) {
 			appendTextForClassName(sb);
 			sb.append(decorator.LINK_OPEN).append(className).append(decorator.LINK_CLOSE);
 		}
@@ -166,9 +170,11 @@ public abstract class AbstractRefactoring implements Refactoring {
 
 	private void appendTextForTemplateParameterBefore(StringBuilder sb) {
 		if(getRefactoringType().equals(RefactoringType.RENAME_METHOD) ||
-				getRefactoringType().equals(RefactoringType.RENAME_CLASS))
+				getRefactoringType().equals(RefactoringType.RENAME_CLASS) ||
+				getRefactoringType().equals(RefactoringType.RENAME_TYPE_ALIAS))
 			sb.append(" renamed to ");
-		else if(getRefactoringType().equals(RefactoringType.MOVE_RENAME_CLASS))
+		else if(getRefactoringType().equals(RefactoringType.MOVE_RENAME_CLASS) ||
+				getRefactoringType().equals(RefactoringType.MOVE_RENAME_TYPE_ALIAS))
 			sb.append(" moved and renamed to ");
 		else if(getRefactoringType().equals(RefactoringType.MERGE_CLASS))
 			sb.append(" merged to ");

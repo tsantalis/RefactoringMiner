@@ -9,15 +9,19 @@ public class UMLTypeAliasDiff {
 	private UMLTypeAlias addedTypeAlias;
 	private boolean nameChanged;
 	private boolean typeChanged;
+	private boolean visibilityChanged;
 
 	public UMLTypeAliasDiff(UMLTypeAlias removedTypeAlias, UMLTypeAlias addedTypeAlias) {
 		this.removedTypeAlias = removedTypeAlias;
 		this.addedTypeAlias = addedTypeAlias;
-		if(!removedTypeAlias.getName().equals(addedTypeAlias.getName())) {
+		if(!removedTypeAlias.getNonQualifiedName().equals(addedTypeAlias.getNonQualifiedName())) {
 			nameChanged = true;
 		}
 		if(!removedTypeAlias.getRightType().equals(addedTypeAlias.getRightType())) {
 			typeChanged = true;
+		}
+		if(removedTypeAlias.getVisibility() != addedTypeAlias.getVisibility()) {
+			visibilityChanged = true;
 		}
 	}
 
@@ -37,8 +41,12 @@ public class UMLTypeAliasDiff {
 		return typeChanged;
 	}
 
+	public boolean isVisibilityChanged() {
+		return visibilityChanged;
+	}
+
 	public boolean isEmpty() {
-		return !nameChanged && !typeChanged;
+		return !nameChanged && !typeChanged && !visibilityChanged;
 	}
 
 	@Override

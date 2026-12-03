@@ -816,7 +816,7 @@ class CppFileProcessorTest {
 				"#endif") + "\n";
 
 		List<UMLTypeAlias> aliases = findClass(processCppModel(filePath, fileContent).getClassList(), "conditional-alias").getTypeAliasList().stream()
-				.filter(alias -> alias.getName().equals("Size"))
+				.filter(alias -> alias.getNonQualifiedName().equals("Size"))
 				.toList();
 
 		assertEquals(1, aliases.size());
@@ -1732,7 +1732,7 @@ class CppFileProcessorTest {
 
 	private static UMLTypeAlias findTypeAlias(UMLClass umlClass, String name) {
 		return umlClass.getTypeAliasList().stream()
-				.filter(typeAlias -> typeAlias.getName().equals(name))
+				.filter(typeAlias -> typeAlias.getNonQualifiedName().equals(name))
 				.findFirst()
 				.orElseThrow(() -> new AssertionError("Expected type alias: " + name));
 	}

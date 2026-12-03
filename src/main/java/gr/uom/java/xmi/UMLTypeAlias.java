@@ -7,11 +7,18 @@ import java.util.Objects;
 
 import gr.uom.java.xmi.diff.CodeRange;
 
-public class UMLTypeAlias implements Serializable, LocationInfoProvider, TypeParameterProvider {
+public class UMLTypeAlias implements Serializable, UMLTypeDeclaration, TypeParameterProvider, CommentProvider {
 	private LocationInfo locationInfo;
 	private String name;
+	//the qualified name of the module or class declaring the type alias, i.e., api for a type alias of api.ts
+	private String packageName = "";
 	private List<UMLTypeParameter> typeParameters = new ArrayList<>();
 	private UMLType rightType;
+	//the visibility of the type alias, i.e., private typealias in Kotlin, a using declaration in the private section of a C++ class,
+	//or a TypeScript type alias that is not exported; public when the language has none (Python)
+	private Visibility visibility = Visibility.PUBLIC;
+	//the comments of the type alias, i.e., its doc comment /** The two requirement texts a course stores ... */ before type RequirementKind = ...
+	private List<UMLComment> comments = new ArrayList<>();
 
 	public UMLTypeAlias(String name, UMLType rightType, LocationInfo locationInfo) {
 		this.name = name;
@@ -19,12 +26,55 @@ public class UMLTypeAlias implements Serializable, LocationInfoProvider, TypePar
 		this.locationInfo = locationInfo;
 	}
 
+	@Override
 	public String getName() {
+		return packageName.isEmpty() ? name : packageName + "." + name;
+	}
+
+	@Override
+	public String getNonQualifiedName() {
 		return name;
+	}
+
+	@Override
+	public String getPackageName() {
+		return packageName;
+	}
+
+	public void setPackageName(String packageName) {
+		this.packageName = packageName;
+	}
+
+	@Override
+	public String getSourceFile() {
+		return locationInfo.getFilePath();
+	}
+
+	@Override
+	public String getTypeDeclarationKind() {
+		return "type alias";
+	}
+
+	@Override
+	public List<UMLAnnotation> getAnnotations() {
+		return List.of();
 	}
 
 	public UMLType getRightType() {
 		return rightType;
+	}
+
+	public Visibility getVisibility() {
+		return visibility;
+	}
+
+	public void setVisibility(Visibility visibility) {
+		this.visibility = visibility;
+	}
+
+	@Override
+	public List<UMLComment> getComments() {
+		return comments;
 	}
 
 	public List<UMLTypeParameter> getTypeParameters() {

@@ -648,7 +648,7 @@ public class CppPreprocessor {
 
 	void addTypeAlias(UMLClass umlClass, UMLTypeAlias typeAlias, IASTNode origin) {
 		if(retainModelElement(typeAlias, origin, umlClass.getTypeAliasList(), typeAliasOrigins,
-				(first, second) -> first.getName().equals(second.getName()),
+				(first, second) -> first.getNonQualifiedName().equals(second.getNonQualifiedName()),
 				inactiveSibling -> removeByIdentity(umlClass.getTypeAliasList(), inactiveSibling))) {
 			umlClass.addTypeAlias(typeAlias);
 		}

@@ -2487,7 +2487,7 @@ public class CppFileProcessor {
 		}
 		else if(declaration instanceof CPPASTAliasDeclaration cppAliasDeclaration) {
 			//A C++ alias declaration (introduced in C++11) uses the using keyword to create a readable, interchangeable synonym for an existing type or template. It is the modern, preferred alternative to typedef.
-			processCppAliasDeclaration(cppAliasDeclaration, sourceFolder, parentContainer, templateParameters);
+			processCppAliasDeclaration(cppAliasDeclaration, sourceFolder, parentContainer, currentVisibility, templateParameters);
 		}
 		else if(declaration instanceof CASTASMDeclaration cASMDeclaration) {
 			//An asm statement (or asm declaration) in C and C++ allows developers to embed raw assembly language source code directly into a high-level program.
@@ -3209,7 +3209,7 @@ public class CppFileProcessor {
 		distributeComments(comments, locationInfo, umlAttribute.getComments());
 	}
 
-	private void processCppAliasDeclaration(CPPASTAliasDeclaration aliasDeclaration, String sourceFolder, UMLAbstractClass parentContainer, ICPPASTTemplateParameter[] templateParameters) {
+	private void processCppAliasDeclaration(CPPASTAliasDeclaration aliasDeclaration, String sourceFolder, UMLAbstractClass parentContainer, Visibility currentVisibility, ICPPASTTemplateParameter[] templateParameters) {
 		if(!(parentContainer instanceof UMLClass umlClass)) {
 			return;
 		}
@@ -3217,6 +3217,7 @@ public class CppFileProcessor {
 		if(umlTypeAlias == null) {
 			return;
 		}
+		umlTypeAlias.setVisibility(currentVisibility != null ? currentVisibility : Visibility.PUBLIC);
 		addTemplateParameters(umlTypeAlias, templateParameters, sourceFolder);
 		preprocessor.addTypeAlias(umlClass, umlTypeAlias, aliasDeclaration);
 	}

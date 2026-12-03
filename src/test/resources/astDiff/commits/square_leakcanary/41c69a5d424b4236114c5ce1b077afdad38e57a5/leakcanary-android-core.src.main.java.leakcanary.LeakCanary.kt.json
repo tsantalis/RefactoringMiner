@@ -409,17 +409,6 @@
   "firstType" : "multiline_comment",
   "secondType" : "multiline_comment",
   "firstLabel" : "/**\n     * The debugger can create temporary memory leaks (for instance if a thread is blocked on a\n     * breakpoint) so by default LeakCanary does not dump the heap when the debugger is attached.\n     */",
-  "secondLabel" : "/**\n     * Whether LeakCanary should dump the heap when enough retained instances are found. This needs\n     * to be true for LeakCanary to work, but sometimes you may want to temporarily disable\n     * LeakCanary (e.g. for a product demo).\n     *\n     * Defaults to true.\n     */",
-  "firstParentType" : "class_parameter",
-  "secondParentType" : "class_parameter",
-  "firstPos" : 280,
-  "secondPos" : 657,
-  "firstEndPos" : 485,
-  "secondEndPos" : 937
-}, {
-  "firstType" : "multiline_comment",
-  "secondType" : "multiline_comment",
-  "firstLabel" : "/**\n     * The debugger can create temporary memory leaks (for instance if a thread is blocked on a\n     * breakpoint) so by default LeakCanary does not dump the heap when the debugger is attached.\n     */",
   "secondLabel" : "/**\n     * If [dumpHeapWhenDebugging] is false then LeakCanary will not dump the heap\n     * when the debugger is attached. The debugger can create temporary memory leaks (for instance\n     * if a thread is blocked on a breakpoint).\n     *\n     * Defaults to false.\n     */",
   "firstParentType" : "class_parameter",
   "secondParentType" : "class_parameter",

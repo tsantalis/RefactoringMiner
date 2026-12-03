@@ -177,17 +177,17 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 
 	private static UMLAttribute attributeReplacingTypeAlias(UMLTypeAlias typeAlias, UMLClass otherClass, UMLClass aliasClass) {
 		for(UMLTypeAlias otherTypeAlias : otherClass.getTypeAliasList()) {
-			if(otherTypeAlias.getName().equals(typeAlias.getName())) {
+			if(otherTypeAlias.getNonQualifiedName().equals(typeAlias.getNonQualifiedName())) {
 				return null;
 			}
 		}
 		for(UMLAttribute attribute : aliasClass.getAttributes()) {
-			if(attribute.getName().equals(typeAlias.getName())) {
+			if(attribute.getName().equals(typeAlias.getNonQualifiedName())) {
 				return null;
 			}
 		}
 		for(UMLAttribute attribute : otherClass.getAttributes()) {
-			if(attribute.getName().equals(typeAlias.getName())) {
+			if(attribute.getName().equals(typeAlias.getNonQualifiedName())) {
 				return attribute;
 			}
 		}

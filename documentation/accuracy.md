@@ -307,11 +307,11 @@ Python commits may not always be syntactically valid, leading to parsing errors.
 
 **File**: [kotlin-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/kotlin-dataset/data.json)
 
-As of **November 29, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 3, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2107  |  4  |  0  | 0.998  | 1.000|
+|**Total**|2111  |  4  |  0  | 0.998  | 1.000|
 |Extract Method|10  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|53  |  0  |  0  | 1.000  | 1.000|
@@ -374,7 +374,7 @@ As of **November 29, 2026** the precision and recall of RefactoringMiner on this
 |Change Class Access Modifier|34  |  0  |  0  | 1.000  | 1.000|
 |Add Class Modifier| 7  |  0  |  0  | 1.000  | 1.000|
 |Remove Class Modifier| 2  |  0  |  0  | 1.000  | 1.000|
-|Change Type Declaration Kind|13  |  0  |  0  | 1.000  | 1.000|
+|Change Type Declaration Kind|17  |  0  |  0  | 1.000  | 1.000|
 |Replace Loop With Pipeline| 9  |  0  |  0  | 1.000  | 1.000|
 |Merge Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Invert Condition| 2  |  0  |  0  | 1.000  | 1.000|

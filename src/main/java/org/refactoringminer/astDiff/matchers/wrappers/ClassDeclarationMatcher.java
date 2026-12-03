@@ -18,6 +18,7 @@ import gr.uom.java.xmi.UMLProblemDeclaration;
 import gr.uom.java.xmi.UMLStaticAssertionDeclaration;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.UMLTypeAlias;
+import gr.uom.java.xmi.UMLTypeDeclaration;
 import gr.uom.java.xmi.UMLTypeParameter;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.LeafExpression;
@@ -28,6 +29,7 @@ import gr.uom.java.xmi.diff.UMLAttributeDiff;
 import gr.uom.java.xmi.diff.UMLClassBaseDiff;
 import gr.uom.java.xmi.diff.UMLClassMoveDiff;
 import gr.uom.java.xmi.diff.UMLClassRenameDiff;
+import gr.uom.java.xmi.diff.UMLClassTypeAliasDiff;
 import gr.uom.java.xmi.diff.UMLCommentListDiff;
 import gr.uom.java.xmi.diff.UMLForwardDeclarationListDiff;
 import gr.uom.java.xmi.diff.UMLJavadocDiff;
@@ -423,65 +425,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         }
         if (classDiff.getCommonFunctionType().isPresent()) {
             org.apache.commons.lang3.tuple.Pair<UMLType, UMLType> pair = classDiff.getCommonFunctionType().get();
-            Tree srcFunctionType = TreeUtilFunctions.findByLocationInfo(srcTypeDeclaration, pair.getLeft().getLocationInfo(), LANG1);
-            Tree dstFunctionType = TreeUtilFunctions.findByLocationInfo(dstTypeDeclaration, pair.getRight().getLocationInfo(), LANG2);
-            if (srcFunctionType != null && dstFunctionType != null) {
-                if(!srcFunctionType.isIsomorphicTo(dstFunctionType) && pair.getLeft() instanceof ListCompositeType listType1 && pair.getRight() instanceof ListCompositeType listType2) {
-                    List<UMLType> types1 = listType1.getTypes();
-                    List<UMLType> types2 = listType2.getTypes();
-                    boolean matchFound = false;
-                    if(types1.size() <= types2.size()) {
-                        for(UMLType type1 : types1) {
-                            int index = types2.indexOf(type1);
-                            if(index != -1) {
-                                matchFound = true;
-                                UMLType type2 = types2.get(index);
-                                Tree t1 = TreeUtilFunctions.findByLocationInfo(srcFunctionType, type1.getLocationInfo(), LANG1);
-                                Tree t2 = TreeUtilFunctions.findByLocationInfo(dstFunctionType, type2.getLocationInfo(), LANG2);
-                                mappingStore.addMappingRecursively(t1, t2);
-                                int index1 = t1.getParent().getChildPosition(t1);
-                                int index2 = t2.getParent().getChildPosition(t2);
-                                if(index1 > 0 && t1.getParent().getChild(index1-1).getType().name.equals(LANG1.UNION) &&
-                                        index2 > 0 && t2.getParent().getChild(index2-1).getType().name.equals(LANG2.UNION)) {
-                                    Tree tt1 = t1.getParent().getChild(index1-1);
-                                    Tree tt2 = t2.getParent().getChild(index2-1);
-                                    mappingStore.addMapping(tt1,tt2);
-                                    //parent is a union type
-                                    mappingStore.addMapping(t1.getParent(),t2.getParent());
-                                }
-                            }
-                        }
-                    }
-                    else {
-                        for(UMLType type2 : types2) {
-                            int index = types1.indexOf(type2);
-                            if(index != -1) {
-                                matchFound = true;
-                                UMLType type1 = types1.get(index);
-                                Tree t1 = TreeUtilFunctions.findByLocationInfo(srcFunctionType, type1.getLocationInfo(), LANG1);
-                                Tree t2 = TreeUtilFunctions.findByLocationInfo(dstFunctionType, type2.getLocationInfo(), LANG2);
-                                mappingStore.addMappingRecursively(t1, t2);
-                                int index1 = t1.getParent().getChildPosition(t1);
-                                int index2 = t2.getParent().getChildPosition(t2);
-                                if(index1 > 0 && t1.getParent().getChild(index1-1).getType().name.equals(LANG1.UNION) &&
-                                        index2 > 0 && t2.getParent().getChild(index2-1).getType().name.equals(LANG2.UNION)) {
-                                    Tree tt1 = t1.getParent().getChild(index1-1);
-                                    Tree tt2 = t2.getParent().getChild(index2-1);
-                                    mappingStore.addMapping(tt1,tt2);
-                                    //parent is a union type
-                                    mappingStore.addMapping(t1.getParent(),t2.getParent());
-                                }
-                            }
-                        }
-                    }
-                    if(matchFound) {
-                        mappingStore.addMapping(srcFunctionType, dstFunctionType);
-                    }
-                }
-                else {
-                    mappingStore.addMappingRecursively(srcFunctionType, dstFunctionType);
-                }
-            }
+            processFunctionTypePair(srcTypeDeclaration, dstTypeDeclaration, pair.getLeft(), pair.getRight(), mappingStore);
         }
         if(classDiff.getPreprocessorStatementListDiff().isPresent()) {
             for (org.apache.commons.lang3.tuple.Pair<UMLPreprocessorStatement, UMLPreprocessorStatement> statementPair : classDiff.getPreprocessorStatementListDiff().get().getCommonStatements()) {
@@ -887,6 +831,69 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         }
     }
 
+    //the aliased types of two type aliases, whose union members are paired by the model, each with the | before it, i.e., | 'username' -> | 'username' of reordered members
+    private void processFunctionTypePair(Tree srcScope, Tree dstScope, UMLType functionType1, UMLType functionType2, ExtendedMultiMappingStore mappingStore) {
+        Tree srcFunctionType = TreeUtilFunctions.findByLocationInfo(srcScope, functionType1.getLocationInfo(), LANG1);
+        Tree dstFunctionType = TreeUtilFunctions.findByLocationInfo(dstScope, functionType2.getLocationInfo(), LANG2);
+        if (srcFunctionType != null && dstFunctionType != null) {
+            if(!srcFunctionType.isIsomorphicTo(dstFunctionType) && functionType1 instanceof ListCompositeType listType1 && functionType2 instanceof ListCompositeType listType2) {
+                List<UMLType> types1 = listType1.getTypes();
+                List<UMLType> types2 = listType2.getTypes();
+                boolean matchFound = false;
+                if(types1.size() <= types2.size()) {
+                    for(UMLType type1 : types1) {
+                        int index = types2.indexOf(type1);
+                        if(index != -1) {
+                            matchFound = true;
+                            UMLType type2 = types2.get(index);
+                            Tree t1 = TreeUtilFunctions.findByLocationInfo(srcFunctionType, type1.getLocationInfo(), LANG1);
+                            Tree t2 = TreeUtilFunctions.findByLocationInfo(dstFunctionType, type2.getLocationInfo(), LANG2);
+                            mappingStore.addMappingRecursively(t1, t2);
+                            int index1 = t1.getParent().getChildPosition(t1);
+                            int index2 = t2.getParent().getChildPosition(t2);
+                            if(index1 > 0 && t1.getParent().getChild(index1-1).getType().name.equals(LANG1.UNION) &&
+                                    index2 > 0 && t2.getParent().getChild(index2-1).getType().name.equals(LANG2.UNION)) {
+                                Tree tt1 = t1.getParent().getChild(index1-1);
+                                Tree tt2 = t2.getParent().getChild(index2-1);
+                                mappingStore.addMapping(tt1,tt2);
+                                //parent is a union type
+                                mappingStore.addMapping(t1.getParent(),t2.getParent());
+                            }
+                        }
+                    }
+                }
+                else {
+                    for(UMLType type2 : types2) {
+                        int index = types1.indexOf(type2);
+                        if(index != -1) {
+                            matchFound = true;
+                            UMLType type1 = types1.get(index);
+                            Tree t1 = TreeUtilFunctions.findByLocationInfo(srcFunctionType, type1.getLocationInfo(), LANG1);
+                            Tree t2 = TreeUtilFunctions.findByLocationInfo(dstFunctionType, type2.getLocationInfo(), LANG2);
+                            mappingStore.addMappingRecursively(t1, t2);
+                            int index1 = t1.getParent().getChildPosition(t1);
+                            int index2 = t2.getParent().getChildPosition(t2);
+                            if(index1 > 0 && t1.getParent().getChild(index1-1).getType().name.equals(LANG1.UNION) &&
+                                    index2 > 0 && t2.getParent().getChild(index2-1).getType().name.equals(LANG2.UNION)) {
+                                Tree tt1 = t1.getParent().getChild(index1-1);
+                                Tree tt2 = t2.getParent().getChild(index2-1);
+                                mappingStore.addMapping(tt1,tt2);
+                                //parent is a union type
+                                mappingStore.addMapping(t1.getParent(),t2.getParent());
+                            }
+                        }
+                    }
+                }
+                if(matchFound) {
+                    mappingStore.addMapping(srcFunctionType, dstFunctionType);
+                }
+            }
+            else {
+                mappingStore.addMappingRecursively(srcFunctionType, dstFunctionType);
+            }
+        }
+    }
+
     //the type aliases have the same aliased object type without attributes, i.e., the same mapped type { [P in keyof T]?: T[P] }, whose members are not paired by the model
     private static boolean sameMemberlessObjectType(UMLClassBaseDiff classDiff) {
         UMLClass originalClass = classDiff.getOriginalClass();
@@ -943,65 +950,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             }
         }
         if (srcTypeDeclaration.getType().name.equals(LANG1.TYPE_ALIAS_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.TYPE_ALIAS_DECLARATION)) {
-            Pair<Tree, Tree> object_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.OBJECT_TYPE, LANG2.OBJECT_TYPE);
-            if (object_types != null && sameMemberlessObjectType(classDiff) && object_types.first.isIsomorphicTo(object_types.second)) {
-                mappingStore.addMappingRecursively(object_types.first, object_types.second);
-            }
-            else if (object_types != null) {
-                mappingStore.addMapping(object_types.first, object_types.second);
-                Pair<Tree,Tree> opening = Helpers.findPairOfType(object_types.first,object_types.second, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
-                if (opening != null) {
-                    mappingStore.addMapping(opening.first,opening.second);
-                }
-                Pair<Tree,Tree> closing = Helpers.findPairOfType(object_types.first,object_types.second, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
-                if (closing != null) {
-                    mappingStore.addMapping(closing.first,closing.second);
-                }
-            }
-            else {
-                Pair<Tree, Tree> wrappedObjectTypes = objectTypeWrappedInComposite(srcTypeDeclaration, dstTypeDeclaration);
-                if(wrappedObjectTypes != null) {
-                    processObjectTypePair(wrappedObjectTypes.first, wrappedObjectTypes.second, mappingStore);
-                }
-                Pair<Tree, Tree> intersection_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.INTERSECTION_TYPE, LANG2.INTERSECTION_TYPE);
-                if(intersection_types != null) {
-                    processTypeAliasMembers(intersection_types.first, intersection_types.second, mappingStore);
-                }
-                Pair<Tree, Tree> union_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.UNION_TYPE, LANG2.UNION_TYPE);
-                if(union_types != null) {
-                    processTypeAliasMembers(union_types.first, union_types.second, mappingStore);
-                }
-                Pair<Tree, Tree> generic_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.GENERIC_TYPE, LANG2.GENERIC_TYPE);
-                if(generic_types != null) {
-                    if(generic_types.first.isIsoStructuralTo(generic_types.second)) {
-                        mappingStore.addMappingRecursively(generic_types.first, generic_types.second);
-                    }
-                    else {
-                        mappingStore.addMapping(generic_types.first, generic_types.second);
-                    }
-                }
-            }
-            Pair<Tree, Tree> types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.TYPE_KEYWORD, LANG2.TYPE_KEYWORD);
-            if(types != null) {
-                mappingStore.addMapping(types.first, types.second);
-            }
-            Pair<Tree, Tree> equalOperators = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.EQUAL_OPERATOR, LANG2.EQUAL_OPERATOR);
-            if(equalOperators != null) {
-                mappingStore.addMapping(equalOperators.first, equalOperators.second);
-                //check if the aliased type is just a type_identifier
-                int index1 = srcTypeDeclaration.getChildPosition(equalOperators.first);
-                int index2 = dstTypeDeclaration.getChildPosition(equalOperators.second);
-                if(srcTypeDeclaration.getChildren().size() > index1+1 && srcTypeDeclaration.getChild(index1+1).getType().name.equals(LANG1.TYPE_IDENTIFIER) &&
-                        dstTypeDeclaration.getChildren().size() > index2+1 && dstTypeDeclaration.getChild(index2+1).getType().name.equals(LANG2.TYPE_IDENTIFIER)) {
-                    Tree t1 = srcTypeDeclaration.getChild(index1+1);
-                    Tree t2 = dstTypeDeclaration.getChild(index2+1);
-                    mappingStore.addMapping(t1,t2);
-                }
-            }
-            Pair<Tree, Tree> semicolons = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.SEMICOLON, LANG2.SEMICOLON);
-            if(semicolons != null) {
-                mappingStore.addMapping(semicolons.first, semicolons.second);
-            }
+            processTypeAliasDeclaration(srcTypeDeclaration, dstTypeDeclaration, sameMemberlessObjectType(classDiff), mappingStore);
         }
         if (srcTypeDeclaration.getType().name.equals(LANG1.INTERFACE_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.INTERFACE_DECLARATION)) {
             Pair<Tree, Tree> types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.INTERFACE_KEYWORD, LANG2.INTERFACE_KEYWORD);
@@ -1707,43 +1656,181 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
 
     private void processTypeAliasList(Tree srcTree, Tree dstTree, UMLTypeAliasListDiff typeAliasListDiff, ExtendedMultiMappingStore mappingStore) {
         for (org.apache.commons.lang3.tuple.Pair<UMLTypeAlias, UMLTypeAlias> typeAliasPair : typeAliasListDiff.getCommonTypeAliases()) {
-            Tree srcSubTree = TreeUtilFunctions.findByLocationInfo(srcTree, typeAliasPair.getLeft().getLocationInfo(), LANG1);
-            Tree dstSubTree = TreeUtilFunctions.findByLocationInfo(dstTree, typeAliasPair.getRight().getLocationInfo(), LANG2);
-            if (srcSubTree == null || dstSubTree == null) return;
-            if (processPythonTypeAlias(srcSubTree, dstSubTree, mappingStore)) continue;
-            mappingStore.addMappingRecursively(srcSubTree,dstSubTree);
-            if(srcSubTree.getParent().getType().name.equals(LANG1.TEMPLATE_DECLARATION) && dstSubTree.getParent().getType().name.equals(LANG2.TEMPLATE_DECLARATION)) {
-                mappingStore.addMapping(srcSubTree.getParent(), dstSubTree.getParent());
-                Pair<Tree, Tree> templates = Helpers.findPairOfType(srcSubTree.getParent(), dstSubTree.getParent(),LANG1.TEMPLATE_KEYWORD,LANG2.TEMPLATE_KEYWORD);
-                if (templates != null) {
-                    mappingStore.addMapping(templates.first,templates.second);
-                }
-                Pair<Tree, Tree> templateParameterLists = Helpers.findPairOfType(srcSubTree.getParent(), dstSubTree.getParent(),LANG1.TEMPLATE_PARAMETER_LIST,LANG2.TEMPLATE_PARAMETER_LIST);
-                if (templateParameterLists != null) {
-                    mappingStore.addMappingRecursively(templateParameterLists.first,templateParameterLists.second);
-                }
-            }
+            if (!processTypeAliasPair(srcTree, dstTree, typeAliasPair.getLeft(), typeAliasPair.getRight(), mappingStore)) return;
         }
         for (UMLTypeAliasDiff aliasDiff : typeAliasListDiff.getTypeAliasDiffs()) {
-            UMLTypeAlias alias1 = aliasDiff.getRemovedTypeAlias();
-            UMLTypeAlias alias2 = aliasDiff.getAddedTypeAlias();
-            Tree srcSubTree = TreeUtilFunctions.findByLocationInfo(srcTree, alias1.getLocationInfo(), LANG1);
-            Tree dstSubTree = TreeUtilFunctions.findByLocationInfo(dstTree, alias2.getLocationInfo(), LANG2);
-            if (srcSubTree == null || dstSubTree == null) return;
-            if (processPythonTypeAlias(srcSubTree, dstSubTree, mappingStore)) continue;
-            mappingStore.addMappingRecursively(srcSubTree,dstSubTree);
-            if(srcSubTree.getParent().getType().name.equals(LANG1.TEMPLATE_DECLARATION) && dstSubTree.getParent().getType().name.equals(LANG2.TEMPLATE_DECLARATION)) {
-                mappingStore.addMapping(srcSubTree.getParent(), dstSubTree.getParent());
-                Pair<Tree, Tree> templates = Helpers.findPairOfType(srcSubTree.getParent(), dstSubTree.getParent(),LANG1.TEMPLATE_KEYWORD,LANG2.TEMPLATE_KEYWORD);
-                if (templates != null) {
-                    mappingStore.addMapping(templates.first,templates.second);
+            if (!processTypeAliasPair(srcTree, dstTree, aliasDiff.getRemovedTypeAlias(), aliasDiff.getAddedTypeAlias(), mappingStore)) return;
+        }
+    }
+
+    //a pair of type aliases, also of different files (a type alias moved to another file); false when a type alias is not found in its tree
+    public boolean processTypeAliasPair(Tree srcTree, Tree dstTree, UMLTypeAlias alias1, UMLTypeAlias alias2, ExtendedMultiMappingStore mappingStore) {
+        Tree srcSubTree = TreeUtilFunctions.findByLocationInfo(srcTree, alias1.getLocationInfo(), LANG1);
+        Tree dstSubTree = TreeUtilFunctions.findByLocationInfo(dstTree, alias2.getLocationInfo(), LANG2);
+        if (srcSubTree == null || dstSubTree == null) return false;
+        //the comments of the type aliases, i.e., the doc comment of a type alias moved to another file
+        new CommentMatcher(optimizationData, new UMLCommentListDiff(alias1.getComments(), alias2.getComments()), LANG1, LANG2).match(srcTree, dstTree, mappingStore);
+        if (processPythonTypeAlias(srcSubTree, dstSubTree, mappingStore)) return true;
+        if (processTypeScriptTypeAlias(srcSubTree, dstSubTree, alias1, alias2, mappingStore)) return true;
+        mappingStore.addMappingRecursively(srcSubTree,dstSubTree);
+        if(srcSubTree.getParent().getType().name.equals(LANG1.TEMPLATE_DECLARATION) && dstSubTree.getParent().getType().name.equals(LANG2.TEMPLATE_DECLARATION)) {
+            mappingStore.addMapping(srcSubTree.getParent(), dstSubTree.getParent());
+            Pair<Tree, Tree> templates = Helpers.findPairOfType(srcSubTree.getParent(), dstSubTree.getParent(),LANG1.TEMPLATE_KEYWORD,LANG2.TEMPLATE_KEYWORD);
+            if (templates != null) {
+                mappingStore.addMapping(templates.first,templates.second);
+            }
+            Pair<Tree, Tree> templateParameterLists = Helpers.findPairOfType(srcSubTree.getParent(), dstSubTree.getParent(),LANG1.TEMPLATE_PARAMETER_LIST,LANG2.TEMPLATE_PARAMETER_LIST);
+            if (templateParameterLists != null) {
+                mappingStore.addMappingRecursively(templateParameterLists.first,templateParameterLists.second);
+            }
+        }
+        return true;
+    }
+
+    //the parts of the TypeScript type alias declarations, i.e., the type keywords, the equal operators, and the members of their union and intersection types
+    private void processTypeAliasDeclaration(Tree srcTypeDeclaration, Tree dstTypeDeclaration, boolean sameMemberlessObjectType, ExtendedMultiMappingStore mappingStore) {
+        Pair<Tree, Tree> object_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.OBJECT_TYPE, LANG2.OBJECT_TYPE);
+        if (object_types != null && sameMemberlessObjectType && object_types.first.isIsomorphicTo(object_types.second)) {
+            mappingStore.addMappingRecursively(object_types.first, object_types.second);
+        }
+        else if (object_types != null) {
+            mappingStore.addMapping(object_types.first, object_types.second);
+            Pair<Tree,Tree> opening = Helpers.findPairOfType(object_types.first,object_types.second, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
+            if (opening != null) {
+                mappingStore.addMapping(opening.first,opening.second);
+            }
+            Pair<Tree,Tree> closing = Helpers.findPairOfType(object_types.first,object_types.second, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
+            if (closing != null) {
+                mappingStore.addMapping(closing.first,closing.second);
+            }
+        }
+        else {
+            Pair<Tree, Tree> wrappedObjectTypes = objectTypeWrappedInComposite(srcTypeDeclaration, dstTypeDeclaration);
+            if(wrappedObjectTypes != null) {
+                processObjectTypePair(wrappedObjectTypes.first, wrappedObjectTypes.second, mappingStore);
+            }
+            Pair<Tree, Tree> intersection_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.INTERSECTION_TYPE, LANG2.INTERSECTION_TYPE);
+            if(intersection_types != null) {
+                processTypeAliasMembers(intersection_types.first, intersection_types.second, mappingStore);
+            }
+            Pair<Tree, Tree> union_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.UNION_TYPE, LANG2.UNION_TYPE);
+            if(union_types != null) {
+                processTypeAliasMembers(union_types.first, union_types.second, mappingStore);
+            }
+            Pair<Tree, Tree> generic_types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.GENERIC_TYPE, LANG2.GENERIC_TYPE);
+            if(generic_types != null) {
+                if(generic_types.first.isIsoStructuralTo(generic_types.second)) {
+                    mappingStore.addMappingRecursively(generic_types.first, generic_types.second);
                 }
-                Pair<Tree, Tree> templateParameterLists = Helpers.findPairOfType(srcSubTree.getParent(), dstSubTree.getParent(),LANG1.TEMPLATE_PARAMETER_LIST,LANG2.TEMPLATE_PARAMETER_LIST);
-                if (templateParameterLists != null) {
-                    mappingStore.addMappingRecursively(templateParameterLists.first,templateParameterLists.second);
+                else {
+                    mappingStore.addMapping(generic_types.first, generic_types.second);
                 }
             }
         }
+        Pair<Tree, Tree> types = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.TYPE_KEYWORD, LANG2.TYPE_KEYWORD);
+        if(types != null) {
+            mappingStore.addMapping(types.first, types.second);
+        }
+        Pair<Tree, Tree> equalOperators = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.EQUAL_OPERATOR, LANG2.EQUAL_OPERATOR);
+        if(equalOperators != null) {
+            mappingStore.addMapping(equalOperators.first, equalOperators.second);
+            //check if the aliased type is just a type_identifier
+            int index1 = srcTypeDeclaration.getChildPosition(equalOperators.first);
+            int index2 = dstTypeDeclaration.getChildPosition(equalOperators.second);
+            if(srcTypeDeclaration.getChildren().size() > index1+1 && srcTypeDeclaration.getChild(index1+1).getType().name.equals(LANG1.TYPE_IDENTIFIER) &&
+                    dstTypeDeclaration.getChildren().size() > index2+1 && dstTypeDeclaration.getChild(index2+1).getType().name.equals(LANG2.TYPE_IDENTIFIER)) {
+                Tree t1 = srcTypeDeclaration.getChild(index1+1);
+                Tree t2 = dstTypeDeclaration.getChild(index2+1);
+                mappingStore.addMapping(t1,t2);
+            }
+        }
+        Pair<Tree, Tree> semicolons = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.SEMICOLON, LANG2.SEMICOLON);
+        if(semicolons != null) {
+            mappingStore.addMapping(semicolons.first, semicolons.second);
+        }
+    }
+
+    //the TypeScript type aliases, whose aliased types are matched, and their export statements, i.e., export type Kind = 'a' | 'b' -> export type Kind = 'a' | 'b' | 'c'
+    private boolean processTypeScriptTypeAlias(Tree srcSubTree, Tree dstSubTree, UMLTypeAlias alias1, UMLTypeAlias alias2, ExtendedMultiMappingStore mappingStore) {
+        if (!srcSubTree.getType().name.equals(LANG1.TYPE_ALIAS_DECLARATION) || !dstSubTree.getType().name.equals(LANG2.TYPE_ALIAS_DECLARATION)) return false;
+        if (srcSubTree.isIsomorphicTo(dstSubTree)) {
+            mappingStore.addMappingRecursively(srcSubTree, dstSubTree);
+        }
+        else {
+            //the aliased types, whose union members are paired by the model, and then the parts of the declarations, like for the type aliases modeled as classes
+            processFunctionTypePair(srcSubTree, dstSubTree, alias1.getRightType(), alias2.getRightType(), mappingStore);
+            mappingStore.addMapping(srcSubTree, dstSubTree);
+            processNameAndTypeParameters(srcSubTree, dstSubTree, mappingStore);
+            processTypeAliasDeclaration(srcSubTree, dstSubTree, false, mappingStore);
+        }
+        processExportStatements(srcSubTree, dstSubTree, mappingStore);
+        return true;
+    }
+
+    //a class declared as a type alias with the same name in the same file, or the reverse, i.e., export interface Account extends User {} -> export type Account = User,
+    //whose declarations, names, type parameters and export statements are matched; the members of the class are matched by the refactorings moving them
+    public void processClassTypeAliasPair(Tree srcTree, Tree dstTree, UMLClassTypeAliasDiff classTypeAliasDiff, ExtendedMultiMappingStore mappingStore) {
+        Tree srcSubTree = declarationTree(srcTree, classTypeAliasDiff.getOriginalDeclaration(), LANG1);
+        Tree dstSubTree = declarationTree(dstTree, classTypeAliasDiff.getNextDeclaration(), LANG2);
+        if (srcSubTree == null || dstSubTree == null) return;
+        new CommentMatcher(optimizationData, classTypeAliasDiff.getCommentListDiff(), LANG1, LANG2).match(srcTree, dstTree, mappingStore);
+        mappingStore.addMapping(srcSubTree, dstSubTree);
+        processNameAndTypeParameters(srcSubTree, dstSubTree, mappingStore);
+        //a type alias of an object type, which is a class, i.e., type Options = ReturnType<...> -> type Options = X & { ... }
+        if (srcSubTree.getType().name.equals(LANG1.TYPE_ALIAS_DECLARATION) && dstSubTree.getType().name.equals(LANG2.TYPE_ALIAS_DECLARATION)) {
+            processTypeAliasDeclaration(srcSubTree, dstSubTree, false, mappingStore);
+        }
+        processExportStatements(srcSubTree, dstSubTree, mappingStore);
+    }
+
+    //the names and the type parameters of two type declarations, i.e., FetchMoreFunction<TData, TVariables extends OperationVariables> of two type aliases
+    private void processNameAndTypeParameters(Tree srcSubTree, Tree dstSubTree, ExtendedMultiMappingStore mappingStore) {
+        Pair<Tree, Tree> names = Helpers.findPairOfType(srcSubTree, dstSubTree, LANG1.TYPE_IDENTIFIER, LANG2.TYPE_IDENTIFIER);
+        if (names != null) {
+            mappingStore.addMapping(names.first, names.second);
+        }
+        Pair<Tree, Tree> typeParameters = Helpers.findPairOfType(srcSubTree, dstSubTree, LANG1.TYPE_PARAMETERS, LANG2.TYPE_PARAMETERS);
+        if (typeParameters != null) {
+            if (typeParameters.first.isIsomorphicTo(typeParameters.second)) {
+                mappingStore.addMappingRecursively(typeParameters.first, typeParameters.second);
+            }
+            else {
+                new LeafMatcher(LANG1, LANG2).match(typeParameters.first, typeParameters.second, mappingStore);
+                mappingStore.addMapping(typeParameters.first, typeParameters.second);
+            }
+        }
+    }
+
+    private Tree declarationTree(Tree tree, UMLTypeDeclaration declaration, Constants LANG) {
+        if (declaration instanceof UMLClass umlClass)
+            return TreeUtilFunctions.findByLocationInfo(tree, umlClass.getLocationInfo(), LANG, astTypes(umlClass, LANG));
+        return TreeUtilFunctions.findByLocationInfo(tree, declaration.getLocationInfo(), LANG);
+    }
+
+    //the export statements and the namespaces declaring the type declarations, like for the classes
+    private void processExportStatements(Tree srcSubTree, Tree dstSubTree, ExtendedMultiMappingStore mappingStore) {
+        Tree export1 = srcSubTree.getParent();
+        Tree export2 = dstSubTree.getParent();
+        if (export1 != null && export2 != null && export1.getType().name.equals(LANG1.EXPORT_STATEMENT) && export2.getType().name.equals(LANG2.EXPORT_STATEMENT)) {
+            mappingStore.addMapping(export1, export2);
+            Pair<Tree,Tree> exportKeywords = Helpers.findPairOfType(export1, export2, LANG1.EXPORT_KEYWORD, LANG2.EXPORT_KEYWORD);
+            if (exportKeywords != null) {
+                mappingStore.addMapping(exportKeywords.first, exportKeywords.second);
+            }
+            processParentInternalModule(export1, export2, mappingStore, LANG1, LANG2);
+        }
+        else if (export1 != null && export2 != null && !export1.getType().name.equals(LANG1.EXPORT_STATEMENT) && export2.getType().name.equals(LANG2.EXPORT_STATEMENT) &&
+                export2.getParent() != null) {
+            //the exported type alias has the same parent as the original type alias, i.e., type X = ... -> export type X = ...
+            //the export statement is replaced with its children, so that the type alias is not moved
+            Tree parent2 = export2.getParent();
+            int index = parent2.getChildPosition(export2);
+            parent2.getChildren().remove(index);
+            for (Tree child : new ArrayList<>(export2.getChildren())) {
+                parent2.insertChild(child, index++);
+            }
+        }
+        processParentInternalModule(srcSubTree, dstSubTree, mappingStore, LANG1, LANG2);
     }
 
     //the Python type aliases, a PEP 695 type statement or a PEP 613 annotated assignment, also replacing one another,
@@ -2075,6 +2162,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
     //i.e., { type: 'connected'; ... } | { type: 'disconnected' } | { type: 'update-namespace'; ... } and { type: 'connected'; ... } | { type: 'disconnected' },
     //which are the binary trees ((| A) | B) | C and (| A) | B
     private boolean processObjectTypeMembersByAttributes(Tree composite1, Tree composite2, ExtendedMultiMappingStore mappingStore) {
+        //the type aliases moved to another file have no class diff, and declare no object types
+        if(baseClassDiff == null) return false;
         List<Tree> objectTypes1 = new ArrayList<>();
         List<Tree> objectTypes2 = new ArrayList<>();
         collectObjectTypeMembers(composite1, composite1.getType().name, LANG1, objectTypes1);

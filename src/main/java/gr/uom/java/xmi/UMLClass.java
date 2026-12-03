@@ -144,6 +144,8 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
 	}
 
 	public void addTypeAlias(UMLTypeAlias typeAlias) {
+		//the type aliases of a module are qualified by the module, i.e., api.RequirementKind and not api.__module__.RequirementKind
+		typeAlias.setPackageName(isModule() && getName().contains(".") ? getName().substring(0, getName().lastIndexOf(".")) : getName());
 		this.typeAliasList.add(typeAlias);
 	}
 

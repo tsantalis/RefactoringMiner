@@ -6,6 +6,7 @@ import com.github.gumtreediff.utils.Pair;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLComment;
+import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.diff.*;
@@ -48,6 +49,7 @@ public class UnifiedModelDiffRefactoringsMatcher {
     }
 
     private void process() {
+        processModelDiffClassTypeAliasDiffs();
         processModelDiffCommentsMovedBetweenClasses();
         processModeldiffRefactorings();
         processModeldiffMovedAttributes();
@@ -77,6 +79,22 @@ public class UnifiedModelDiffRefactoringsMatcher {
                 //Basically, need to take one pair to find the locations of the comments. The For loop is just overkill.
 
             }
+        }
+    }
+
+    //the classes declared as type aliases in the same file, or the reverse, i.e., export interface Account extends User {} -> export type Account = User
+    private void processModelDiffClassTypeAliasDiffs() {
+        for (UMLClassTypeAliasDiff classTypeAliasDiff : modelDiff.getClassTypeAliasDiffList()) {
+            String srcPath = classTypeAliasDiff.getOriginalDeclaration().getLocationInfo().getFilePath();
+            String dstPath = classTypeAliasDiff.getNextDeclaration().getLocationInfo().getFilePath();
+            Constants LANG1 = new Constants(srcPath);
+            Constants LANG2 = new Constants(dstPath);
+            findDiffsAndApplyMatcher(srcPath, dstPath, new OptimizationAwareMatcher() {
+                @Override
+                void matchAndUpdateOptimizationStore(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+                    new ClassDeclarationMatcher(optimizationData, null, LANG1, LANG2).processClassTypeAliasPair(src, dst, classTypeAliasDiff, mappingStore);
+                }
+            });
         }
     }
 
@@ -112,6 +130,22 @@ public class UnifiedModelDiffRefactoringsMatcher {
                         findDiffsAndApplyMatcher(srcPath, dstPath, new JavaDocMatcher(originalClass.getJavadoc(), moveOperationRefactoring.getMovedOperation().getJavadoc(), moveOperationRefactoring.getBodyMapper().getJavadocDiff(), LANG1, LANG2));
                     }
                 }
+            }
+            else if (refactoring instanceof MoveTypeAliasRefactoring || refactoring instanceof MoveAndRenameTypeAliasRefactoring)
+            {
+                //a type alias moved to another file, i.e., export type NotFoundCode = ... from contract.ts to http.ts
+                UMLTypeAlias typeAlias1 = refactoring instanceof MoveTypeAliasRefactoring move ? move.getOriginalTypeAlias() : ((MoveAndRenameTypeAliasRefactoring) refactoring).getOriginalTypeAlias();
+                UMLTypeAlias typeAlias2 = refactoring instanceof MoveTypeAliasRefactoring move ? move.getMovedTypeAlias() : ((MoveAndRenameTypeAliasRefactoring) refactoring).getRenamedTypeAlias();
+                String srcPath = typeAlias1.getLocationInfo().getFilePath();
+                String dstPath = typeAlias2.getLocationInfo().getFilePath();
+                Constants LANG1 = new Constants(srcPath);
+                Constants LANG2 = new Constants(dstPath);
+                findDiffsAndApplyMatcher(srcPath, dstPath, new OptimizationAwareMatcher() {
+                    @Override
+                    void matchAndUpdateOptimizationStore(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+                        new ClassDeclarationMatcher(optimizationData, null, LANG1, LANG2).processTypeAliasPair(src, dst, typeAlias1, typeAlias2, mappingStore);
+                    }
+                });
             }
             else if (refactoring instanceof MoveAttributeRefactoring)
             {

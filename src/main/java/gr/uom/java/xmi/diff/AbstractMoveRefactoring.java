@@ -4,7 +4,7 @@ import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringType;
 
 import gr.uom.java.xmi.AnnotationProvider;
-import gr.uom.java.xmi.UMLAbstractClass;
+import gr.uom.java.xmi.UMLTypeDeclaration;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.diff.MoveCodeRefactoring.Type;
@@ -18,13 +18,13 @@ public abstract class AbstractMoveRefactoring implements Refactoring {
 			return op.toQualifiedString();
 		else if (provider instanceof UMLAttribute attr)
 			return attr.toQualifiedString();
-		else if (provider instanceof UMLAbstractClass clazz)
-			return clazz.getName();
+		else if (provider instanceof UMLTypeDeclaration typeDeclaration)
+			return typeDeclaration.getName();
 		return provider.toString();
 	}
 
 	private static boolean addClassName(AnnotationProvider provider, RefactoringType refactoringType) {
-		return !(provider instanceof UMLAbstractClass) && !refactoringType.equals(RefactoringType.MOVE_RENAME_ATTRIBUTE) &&
+		return !(provider instanceof UMLTypeDeclaration) && !refactoringType.equals(RefactoringType.MOVE_RENAME_ATTRIBUTE) &&
 				!refactoringType.equals(RefactoringType.MOVE_CODE) && !fixtureExtraction(refactoringType);
 	}
 
@@ -92,7 +92,7 @@ public abstract class AbstractMoveRefactoring implements Refactoring {
 	}
 
 	private void appendTextBetweenMovedElements(StringBuilder sb) {
-		if(getRefactoringType().equals(RefactoringType.MOVE_CLASS))
+		if(getRefactoringType().equals(RefactoringType.MOVE_CLASS) || getRefactoringType().equals(RefactoringType.MOVE_TYPE_ALIAS))
 			sb.append(" moved to ");
 		else if(getName().startsWith("Replace"))
 			sb.append(" with ");

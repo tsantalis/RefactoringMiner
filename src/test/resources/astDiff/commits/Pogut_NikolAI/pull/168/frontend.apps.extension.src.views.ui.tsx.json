@@ -439,6 +439,83 @@
   "firstEndPos" : 275,
   "secondEndPos" : 273
 }, {
+  "firstType" : "union_type",
+  "secondType" : "union_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_alias_declaration",
+  "secondParentType" : "union_type",
+  "firstPos" : 262,
+  "secondPos" : 218,
+  "firstEndPos" : 275,
+  "secondEndPos" : 261
+}, {
+  "firstType" : "|",
+  "secondType" : "|",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "union_type",
+  "secondParentType" : "union_type",
+  "firstPos" : 267,
+  "secondPos" : 253,
+  "firstEndPos" : 268,
+  "secondEndPos" : 254
+}, {
+  "firstType" : "literal_type",
+  "secondType" : "literal_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "union_type",
+  "secondParentType" : "union_type",
+  "firstPos" : 269,
+  "secondPos" : 255,
+  "firstEndPos" : 275,
+  "secondEndPos" : 261
+}, {
+  "firstType" : "string",
+  "secondType" : "string",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "literal_type",
+  "secondParentType" : "literal_type",
+  "firstPos" : 269,
+  "secondPos" : 255,
+  "firstEndPos" : 275,
+  "secondEndPos" : 261
+}, {
+  "firstType" : "\"",
+  "secondType" : "\"",
+  "firstLabel" : "\"",
+  "secondLabel" : "\"",
+  "firstParentType" : "string",
+  "secondParentType" : "string",
+  "firstPos" : 269,
+  "secondPos" : 255,
+  "firstEndPos" : 270,
+  "secondEndPos" : 256
+}, {
+  "firstType" : "string_fragment",
+  "secondType" : "string_fragment",
+  "firstLabel" : "info",
+  "secondLabel" : "info",
+  "firstParentType" : "string",
+  "secondParentType" : "string",
+  "firstPos" : 270,
+  "secondPos" : 256,
+  "firstEndPos" : 274,
+  "secondEndPos" : 260
+}, {
+  "firstType" : "\"",
+  "secondType" : "\"",
+  "firstLabel" : "\"",
+  "secondLabel" : "\"",
+  "firstParentType" : "string",
+  "secondParentType" : "string",
+  "firstPos" : 274,
+  "secondPos" : 260,
+  "firstEndPos" : 275,
+  "secondEndPos" : 261
+}, {
   "firstType" : ";",
   "secondType" : ";",
   "firstLabel" : ";",

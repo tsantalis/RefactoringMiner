@@ -295,6 +295,12 @@ public class KotlinFileProcessor {
 				LocationInfo typeAliasLocationInfo = new LocationInfo(ktFile, sourceFolder, filePath, typeAlias, CodeElementType.TYPE_ALIAS);
 				UMLType rightType = UMLType.extractTypeObject(ktFile, sourceFolder, filePath, fileContent, typeReference, 0);
 				UMLTypeAlias umlTypeAlias = new UMLTypeAlias(typeAlias.getName(), rightType, typeAliasLocationInfo);
+				if (typeAlias.hasModifier(PRIVATE_KEYWORD)) {
+					umlTypeAlias.setVisibility(Visibility.PRIVATE);
+				}
+				else if (typeAlias.hasModifier(INTERNAL_KEYWORD)) {
+					umlTypeAlias.setVisibility(Visibility.INTERNAL);
+				}
 				for(KtTypeParameter typeParameter : typeAlias.getTypeParameters()) {
 					LocationInfo typeParameterLocation = generateLocationInfo(ktFile, sourceFolder, filePath, typeParameter, CodeElementType.TYPE_PARAMETER);
 					UMLTypeParameter umlTypeParameter = new UMLTypeParameter(typeParameter.getName(), typeParameterLocation);

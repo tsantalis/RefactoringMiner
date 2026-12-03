@@ -31,6 +31,7 @@ public class ModuleContainer implements VariableDeclarationContainer {
 	//all comments of the module, including the ones distributed to the code elements of the module
 	private List<UMLComment> allComments = new ArrayList<>();
 	private List<UMLClass> nestedClasses = new ArrayList<>();
+	private List<UMLTypeAlias> typeAliases = new ArrayList<>();
 	//a list, as the classes are equal by name, i.e., interface Variables declared in several tests
 	private List<NestedClassDeclaredInCallback> nestedClassesDeclaredInCallbacks = new ArrayList<>();
 	private record NestedClassDeclaredInCallback(UMLClass nestedClass, LambdaExpressionObject callback) {}
@@ -187,6 +188,14 @@ public class ModuleContainer implements VariableDeclarationContainer {
 			}
 		}
 		nestedClassesDeclaredInCallbacks.clear();
+	}
+
+	public void addTypeAlias(UMLTypeAlias typeAlias) {
+		this.typeAliases.add(typeAlias);
+	}
+
+	public List<UMLTypeAlias> getTypeAliases() {
+		return typeAliases;
 	}
 
 	public List<UMLClass> getNestedClasses() {

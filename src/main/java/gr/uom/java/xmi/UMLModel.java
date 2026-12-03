@@ -1,6 +1,7 @@
 package gr.uom.java.xmi;
 
 import gr.uom.java.xmi.diff.UMLClassDiff;
+import gr.uom.java.xmi.diff.UMLClassTypeAliasDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 import gr.uom.java.xmi.diff.UMLModuleDiff;
 import gr.uom.java.xmi.diff.UMLPackageInfoDiff;
@@ -221,16 +222,41 @@ public class UMLModel {
 		return pairs;
 	}
 
+	//the type aliases by their file and qualified name, i.e., src/app/account/account.types.ts#account.types.Account for type Account = User
+	private Map<String, UMLTypeAlias> typeAliasesBySourceFileAndName() {
+		Map<String, UMLTypeAlias> typeAliases = new LinkedHashMap<>();
+		for(UMLClass umlClass : classList) {
+			for(UMLTypeAlias typeAlias : umlClass.getTypeAliasList()) {
+				typeAliases.put(typeAlias.getSourceFile() + "#" + typeAlias.getName(), typeAlias);
+			}
+		}
+		return typeAliases;
+	}
+
 	public UMLModelDiff diff(UMLModel umlModel) throws RefactoringMinerTimedOutException {
     	UMLModelDiff modelDiff = new UMLModelDiff(this, umlModel);
     	Map<UMLClass, UMLClass> preprocessorVariants = preprocessorVariants(umlModel);
+    	//a class declared as a type alias with the same name in the same file of the other model is paired with the type alias, like a common class,
+    	//i.e., export interface Account extends User {} -> export type Account = User
+    	Map<String, UMLTypeAlias> parentTypeAliases = this.typeAliasesBySourceFileAndName();
+    	Map<String, UMLTypeAlias> childTypeAliases = umlModel.typeAliasesBySourceFileAndName();
     	for(UMLClass umlClass : classList) {
-    		if(!umlModel.classList.contains(umlClass) && !preprocessorVariants.containsKey(umlClass))
-    			modelDiff.reportRemovedClass(umlClass);
+    		if(!umlModel.classList.contains(umlClass) && !preprocessorVariants.containsKey(umlClass)) {
+    			UMLTypeAlias typeAlias = umlClass.isModule() ? null : childTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
+    			if(typeAlias != null)
+    				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(umlClass, typeAlias));
+    			else
+    				modelDiff.reportRemovedClass(umlClass);
+    		}
     	}
     	for(UMLClass umlClass : umlModel.classList) {
-    		if(!this.classList.contains(umlClass) && !preprocessorVariants.containsValue(umlClass))
-    			modelDiff.reportAddedClass(umlClass);
+    		if(!this.classList.contains(umlClass) && !preprocessorVariants.containsValue(umlClass)) {
+    			UMLTypeAlias typeAlias = umlClass.isModule() ? null : parentTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
+    			if(typeAlias != null)
+    				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(typeAlias, umlClass));
+    			else
+    				modelDiff.reportAddedClass(umlClass);
+    		}
     	}
     	modelDiff.checkForMovedClasses(umlModel.repositoryDirectories, new UMLClassMatcher.Move());
     	modelDiff.checkForMovedClasses(umlModel.repositoryDirectories, new UMLClassMatcher.RelaxedMove());

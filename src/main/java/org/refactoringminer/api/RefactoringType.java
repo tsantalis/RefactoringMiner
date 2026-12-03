@@ -122,7 +122,11 @@ public enum RefactoringType {
 	EXTRACT_FIXTURE("Extract Fixture", "Extract Fixture (.+) extracted from (.+) in class (.+)"),
 	MOVE_ANNOTATION("Move Annotation", "Move Annotation (.+) from (.+) to (.+)"),
 	SPLIT_FIXTURE("Split Fixture", "Split Fixture (.+) split from (.+) in class (.+)"),
-	EXTRACT_TYPE_ALIAS("Extract Type Alias", "Extract Type Alias (.+) in method (.+) from class (.+)");
+	EXTRACT_TYPE_ALIAS("Extract Type Alias", "Extract Type Alias (.+) in method (.+) from class (.+)"),
+	MOVE_TYPE_ALIAS("Move Type Alias", "Move Type Alias (.+) moved to (.+)"),
+	RENAME_TYPE_ALIAS("Rename Type Alias", "Rename Type Alias (.+) renamed to (.+)"),
+	MOVE_RENAME_TYPE_ALIAS("Move And Rename Type Alias", "Move And Rename Type Alias (.+) moved and renamed to (.+)"),
+	CHANGE_TYPE_ALIAS_ACCESS_MODIFIER("Change Type Alias Access Modifier", "Change Type Alias Access Modifier (.+) to (.+) in type alias (.+)");
 
 	private String displayName;
 	private Pattern regex;
@@ -239,7 +243,11 @@ public enum RefactoringType {
 		EXTRACT_FIXTURE,
 		MOVE_ANNOTATION,
 		SPLIT_FIXTURE,
-		EXTRACT_TYPE_ALIAS
+		EXTRACT_TYPE_ALIAS,
+		MOVE_TYPE_ALIAS,
+		RENAME_TYPE_ALIAS,
+		MOVE_RENAME_TYPE_ALIAS,
+		CHANGE_TYPE_ALIAS_ACCESS_MODIFIER
 	};
 
 	private RefactoringType(String displayName, String regex, int ... aggregateGroups) {
@@ -297,6 +305,9 @@ public enum RefactoringType {
             switch (refType) {
             case RENAME_CLASS:
             case MOVE_CLASS:
+            case MOVE_TYPE_ALIAS:
+            case RENAME_TYPE_ALIAS:
+            case MOVE_RENAME_TYPE_ALIAS:
             case RENAME_PACKAGE: {
                 String entityBefore = m.group(1);
                 String entityAfter = m.group(2);

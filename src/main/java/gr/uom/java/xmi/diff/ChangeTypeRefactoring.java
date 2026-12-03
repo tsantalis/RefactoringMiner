@@ -5,6 +5,7 @@ import java.util.Optional;
 import gr.uom.java.xmi.AnnotationProvider;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 
 public abstract class ChangeTypeRefactoring extends AbstractRefactoring {
@@ -23,6 +24,8 @@ public abstract class ChangeTypeRefactoring extends AbstractRefactoring {
 			return qualified ? vd.toQualifiedString() : vd.toString();
 		else if(provider instanceof UMLType type)
 			return qualified ? type.toQualifiedString() : type.toString();
+		else if(provider instanceof UMLTypeAlias typeAlias)
+			return typeAlias.getName();
 		return provider.toString();
 	}
 

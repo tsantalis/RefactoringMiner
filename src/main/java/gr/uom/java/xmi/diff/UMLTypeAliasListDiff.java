@@ -32,7 +32,7 @@ public class UMLTypeAliasListDiff {
 			}
 			if(!found) {
 				for(UMLTypeAlias typeAlias2 : typeAliases2) {
-					if(typeAlias1.getName().equals(typeAlias2.getName())) {
+					if(typeAlias1.getNonQualifiedName().equals(typeAlias2.getNonQualifiedName())) {
 						matchedTypeAliases.add(Pair.of(typeAlias1, typeAlias2));
 						found = true;
 						break;
@@ -54,7 +54,7 @@ public class UMLTypeAliasListDiff {
 			}
 			if(!found) {
 				for(UMLTypeAlias typeParameter1 : typeAliases1) {
-					if(typeParameter1.getName().equals(typeAlias2.getName())) {
+					if(typeParameter1.getNonQualifiedName().equals(typeAlias2.getNonQualifiedName())) {
 						matchedTypeAliases.add(Pair.of(typeParameter1, typeAlias2));
 						found = true;
 						break;

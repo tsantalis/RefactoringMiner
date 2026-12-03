@@ -200,6 +200,9 @@ public class TypeScriptFileProcessor {
 				moduleClass.operations.addAll(moduleContainer.getNestedOperations());
 				moduleClass.attributes.addAll(moduleContainer.getNestedAttributes());
 				moduleClass.getImportedTypes().addAll(moduleContainer.getNestedImports());
+				for(UMLTypeAlias typeAlias : moduleContainer.getTypeAliases()) {
+					moduleClass.addTypeAlias(typeAlias);
+				}
 				umlModel.getClassList().addAll(moduleContainer.getNestedClasses());
 				umlModel.addClass(moduleClass);
 			}

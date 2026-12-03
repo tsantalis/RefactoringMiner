@@ -10,16 +10,17 @@ import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.refactoringminer.api.RefactoringType;
 
 import gr.uom.java.xmi.AnnotationProvider;
-import gr.uom.java.xmi.UMLAbstractClass;
+import gr.uom.java.xmi.UMLTypeDeclaration;
 
-public class ChangeTypeDeclarationKindRefactoring extends AbstractRefactoring implements ClassLevelRefactoring {
+//the kind of a type declaration changed, i.e., class -> interface, or interface -> type alias (interface Account extends User {} -> type Account = User)
+public class ChangeTypeDeclarationKindRefactoring extends AbstractRefactoring {
 	private String originalTypeDeclarationKind;
 	private String changedTypeDeclarationKind;
-	private UMLAbstractClass classBefore;
-	private UMLAbstractClass classAfter;
+	private UMLTypeDeclaration classBefore;
+	private UMLTypeDeclaration classAfter;
 
 	public ChangeTypeDeclarationKindRefactoring(String originalTypeDeclarationKind, String changedTypeDeclarationKind,
-			UMLAbstractClass classBefore, UMLAbstractClass classAfter) {
+			UMLTypeDeclaration classBefore, UMLTypeDeclaration classAfter) {
 		this.originalTypeDeclarationKind = originalTypeDeclarationKind;
 		this.changedTypeDeclarationKind = changedTypeDeclarationKind;
 		this.classBefore = classBefore;
@@ -50,11 +51,11 @@ public class ChangeTypeDeclarationKindRefactoring extends AbstractRefactoring im
 		return changedTypeDeclarationKind;
 	}
 
-	public UMLAbstractClass getClassBefore() {
+	public UMLTypeDeclaration getClassBefore() {
 		return classBefore;
 	}
 
-	public UMLAbstractClass getClassAfter() {
+	public UMLTypeDeclaration getClassAfter() {
 		return classAfter;
 	}
 

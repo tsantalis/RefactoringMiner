@@ -19,6 +19,13 @@ import org.jetbrains.kotlin.com.intellij.psi.PsiElement;
 import org.jetbrains.kotlin.com.intellij.psi.PsiFile;
 import org.jetbrains.kotlin.com.intellij.psi.PsiRecursiveElementVisitor;
 import org.jetbrains.kotlin.com.intellij.psi.impl.PsiFileFactoryImpl;
+import org.jetbrains.kotlin.com.intellij.psi.PsiFileFactory;
+import org.jetbrains.kotlin.com.intellij.psi.util.PsiTreeUtil;
+import org.jetbrains.kotlin.com.intellij.openapi.util.Disposer;
+import org.jetbrains.kotlin.cli.CompilerConfigurationCreationKt;
+import org.jetbrains.kotlin.cli.jvm.compiler.EnvironmentConfigFiles;
+import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment;
+import org.jetbrains.kotlin.config.CompilerConfiguration;
 import org.jetbrains.kotlin.idea.KotlinLanguage;
 import org.jetbrains.kotlin.kdoc.psi.api.KDoc;
 import org.jetbrains.kotlin.name.FqName;
@@ -149,6 +156,32 @@ public class KotlinFileProcessor {
 			//doc.addTag(tagElement);
 		}
 		return doc;
+	}
+
+	//a single environment for parsing commented code, created when the first comment is parsed
+	private static PsiFileFactoryImpl commentedCodeFactory;
+
+	//the operations declared in the code of a comment, as the model represents them, or null when the code has syntax errors,
+	//i.e., // fun close() { socket.close() }; synchronized, since the PSI factory is shared by the threads
+	public static synchronized List<UMLOperation> parseOperations(String filePath, String code) {
+		if(commentedCodeFactory == null) {
+			KotlinCoreEnvironment environment = KotlinCoreEnvironment.createForProduction(
+					Disposer.newDisposable(),
+					CompilerConfigurationCreationKt.create(CompilerConfiguration.Companion),
+					EnvironmentConfigFiles.JVM_CONFIG_FILES);
+			commentedCodeFactory = (PsiFileFactoryImpl) PsiFileFactory.getInstance(environment.getProject());
+		}
+		PsiFile psiFile = commentedCodeFactory.createFileFromText(filePath, KotlinLanguage.INSTANCE, code);
+		if(PsiTreeUtil.hasErrorElements(psiFile)) {
+			return null;
+		}
+		UMLModel model = new UMLModel(Set.of());
+		new KotlinFileProcessor(model).processKotlinFile(filePath, code, false, commentedCodeFactory);
+		List<UMLOperation> operations = new ArrayList<UMLOperation>();
+		for(UMLClass umlClass : model.getClassList()) {
+			operations.addAll(umlClass.getOperations());
+		}
+		return operations;
 	}
 
 	public void processKotlinFile(String filePath, String fileContent, boolean astDiff, PsiFileFactoryImpl factory) {

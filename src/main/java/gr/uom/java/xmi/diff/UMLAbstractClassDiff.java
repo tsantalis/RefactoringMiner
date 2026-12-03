@@ -1,7 +1,5 @@
 package gr.uom.java.xmi.diff;
 
-import static gr.uom.java.xmi.decomposition.Visitor.METHOD_SIGNATURE_PATTERN;
-import static gr.uom.java.xmi.decomposition.Visitor.stringify;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,7 +15,6 @@ import java.util.Comparator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Scanner;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.function.Consumer;
@@ -29,7 +26,6 @@ import com.github.difflib.DiffUtils;
 import com.github.difflib.patch.AbstractDelta;
 import com.github.difflib.patch.Patch;
 import org.apache.commons.lang3.tuple.Pair;
-import org.eclipse.jdt.core.dom.ASTNode;
 import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringMinerTimedOutException;
 import org.refactoringminer.api.RefactoringType;
@@ -38,7 +34,6 @@ import org.refactoringminer.util.PrefixSuffixUtils;
 
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.InferredType;
-import gr.uom.java.xmi.JavaFileProcessor;
 import gr.uom.java.xmi.LeafType;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
@@ -4973,13 +4968,10 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
-	//the removed operation is commented out in the next class, when the code of a comment declares it with the same body,
-	//which is parsed by UMLComment.commentedOperations for the languages it supports, and scanned for method signatures for Java
+	//the removed operation is commented out in the next class, when the code of a comment declares it with the same name and body,
+	//which is parsed by UMLComment.commentedOperations with the parser of the language
 	private boolean isCommentedOut(UMLOperation removedOperation) {
 		String filePath = removedOperation.getLocationInfo().getFilePath();
-		if(PathFileUtils.isJavaFile(filePath)) {
-			return isCommentedOutJavaMethod(removedOperation);
-		}
 		List<UMLComment> comments = new ArrayList<>(nextClass.getComments());
 		//the comments directly above a declaration are attached to it
 		for(UMLOperation operation : nextClass.getOperations()) {
@@ -4994,95 +4986,6 @@ public abstract class UMLAbstractClassDiff {
 						operation.getBody().getCompositeStatement().stringRepresentation().equals(removedOperation.getBody().getCompositeStatement().stringRepresentation())) {
 					return true;
 				}
-			}
-		}
-		return false;
-	}
-
-	private boolean isCommentedOutJavaMethod(UMLOperation removedOperation) {
-		List<UMLComment> nextClassComments = nextClass.getComments();
-		for(UMLComment nextClassComment : nextClassComments) {
-			String comment = nextClassComment.getFullText();
-			boolean commentedOut = false;
-			Scanner scanner = new Scanner(comment);
-			int openCurlyBrackets = 0;
-			int closeCurlyBrackets = 0;
-			String methodSignature = null;
-			int bodyStartOffset = -1;
-			while (scanner.hasNextLine()) {
-				String line = scanner.nextLine();
-				line = line.trim();
-				if(line.startsWith("/*")) {
-					line = line.substring(2);
-				}
-				if(line.endsWith("*/")) {
-					line = line.substring(0, line.length()-2);
-				}
-				if(line.startsWith("//")) {
-					line = line.substring(2);
-				}
-				if(line.startsWith("*")) {
-					line = line.substring(1);
-				}
-				line = line.trim();
-				if(METHOD_SIGNATURE_PATTERN.matcher(line).matches()) {
-					//method signature starts
-					methodSignature = line;
-					openCurlyBrackets = 0;
-					closeCurlyBrackets = 0;
-				}
-				for(int i=0; i<line.length(); i++) {
-					if(line.charAt(i) == '{') {
-						if(methodSignature != null && openCurlyBrackets == 0) {
-							int indexOfSignature = comment.indexOf(methodSignature);
-							String commentSubString = comment.substring(indexOfSignature, comment.length());
-							int indexOfOpenCurlyBracket = commentSubString.indexOf(LANG2.OPEN_BLOCK);
-							bodyStartOffset = indexOfSignature + indexOfOpenCurlyBracket;
-						}
-						openCurlyBrackets++;
-					}
-					else if(line.charAt(i) == '}') {
-						closeCurlyBrackets++;
-					}
-				}
-				if(openCurlyBrackets > 0 && openCurlyBrackets == closeCurlyBrackets) {
-					//method ends
-					if(methodSignature != null) {
-						int indexOfSignature = comment.indexOf(methodSignature);
-						String commentSubString = comment.substring(indexOfSignature, comment.length());
-						int indexOfCloseCurlyBracket = -1;
-						int occurrences = 0;
-						for(int i=0; i<commentSubString.length(); i++) {
-							if(commentSubString.charAt(i) == '}') {
-								indexOfCloseCurlyBracket = i;
-								occurrences++;
-								if(occurrences == closeCurlyBrackets) {
-									break;
-								}
-							}
-						}
-						int bodyEndOffset = indexOfSignature + indexOfCloseCurlyBracket;
-						if(bodyStartOffset >= 0 && comment.charAt(bodyStartOffset) == '{' &&
-								bodyEndOffset >= 0 && comment.charAt(bodyEndOffset) == '}') {
-							// +1 to include the closing curly bracket
-							String methodBody = comment.substring(bodyStartOffset, bodyEndOffset + 1);
-							if(PathFileUtils.isJavaFile(nextClassComment.getLocationInfo().getFilePath())) {
-								ASTNode methodBodyBlock = JavaFileProcessor.processJavaBlock(methodBody);
-								if(methodBodyBlock != null) {
-									int methodBodyHashCode = stringify(methodBodyBlock).hashCode();
-									if(methodBodyHashCode == removedOperation.getBodyHashCode()) {
-										commentedOut = true;
-										break;
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			scanner.close();
-			if(commentedOut) {
-				return true;
 			}
 		}
 		return false;

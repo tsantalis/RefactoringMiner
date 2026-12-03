@@ -156,6 +156,25 @@ public class JavaFileProcessor {
 		}
 	}
 
+	//the methods declared in the code of a comment, parsed in a class, as the model represents them, or null when the code has syntax errors,
+	//i.e., /*public void close() { socket.close(); }*/
+	public static List<UMLOperation> parseOperations(String filePath, String code) {
+		String content = "class __CommentedCode__ {\n" + code + "\n}\n";
+		CompilationUnit compilationUnit = getCompilationUnit(VERSION_21, ASTParser.newParser(AST.getJLSLatest()), content.toCharArray(), filePath);
+		for(IProblem problem : compilationUnit.getProblems()) {
+			if(problem.isError()) {
+				return null;
+			}
+		}
+		UMLModel model = new UMLModel(Set.of());
+		new JavaFileProcessor(model).processCompilationUnit(filePath, compilationUnit, content);
+		List<UMLOperation> operations = new ArrayList<UMLOperation>();
+		for(UMLClass umlClass : model.getClassList()) {
+			operations.addAll(umlClass.getOperations());
+		}
+		return operations;
+	}
+
 	public static ASTNode processJavaBlock(String methodBody) {
 		ASTParser parser = ASTParser.newParser(AST.getJLSLatest());
 		Map<String, String> options = JavaCore.getOptions();

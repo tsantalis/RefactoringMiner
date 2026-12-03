@@ -14,10 +14,11 @@ import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.UMLModel;
+import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.diff.UMLClassBaseDiff;
 
-//commented code is detected only for Java, Python, TypeScript and JavaScript (PR #1233)
+//commented code is detected for all the languages, each parsed by the parser of its language (PR #1233)
 public class TestCommentedCodeLanguages {
 	//JSDoc from third-culture-software/bhima server/lib/errors/NotFound.js, which made the statement recovery of JDT throw IllegalArgumentException (negative length)
 	private static final String JSDOC = """
@@ -52,12 +53,35 @@ public class TestCommentedCodeLanguages {
 			 */""";
 
 	@Test
-	public void testCodeStatementOnlySupportedLanguages() {
+	public void testCodeStatementAllLanguages() {
 		assertEquals(Optional.of("x=y;\n"), comment("A.java", "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement());
 		assertEquals(Optional.of("x=y\n"), comment("a.py", "# x = y", CodeElementType.LINE_COMMENT).getCodeStatement());
-		for(String filePath : List.of("a.kt", "a.c", "a.cpp", "a.h")) {
-			assertEquals(Optional.empty(), comment(filePath, "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement(), filePath);
+		assertEquals(Optional.of("x = y\n"), comment("a.kt", "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement());
+		for(String filePath : List.of("a.ts", "a.tsx", "a.js", "a.c", "a.cpp", "a.h")) {
+			assertEquals(Optional.of("x = y;\n"), comment(filePath, "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement(), filePath);
 		}
+		//not code
+		for(String filePath : List.of("a.ts", "a.js", "a.kt", "a.c", "a.cpp", "a.h")) {
+			assertEquals(Optional.empty(), comment(filePath, "// this may be a short option (single char),", CodeElementType.LINE_COMMENT).getCodeStatement(), filePath);
+		}
+	}
+
+	@Test
+	public void testCommentedOperations() {
+		assertEquals(List.of("close"), names(UMLComment.commentedOperations("A.java", "public void close() {\n  socket.close();\n}\n")));
+		assertEquals(List.of("counts"), names(UMLComment.commentedOperations("A.java", "Map<String, Integer> counts() {\n  return map;\n}\n")));
+		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.py", "def close(self):\n    self.socket.close()\n")));
+		//a method is parsed in a class
+		assertEquals(List.of("getLoss"), names(UMLComment.commentedOperations("a.ts", "getLoss(): number {\n  return this.loss;\n}\n")));
+		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.js", "function close() {\n  socket.close();\n}\n")));
+		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.kt", "override fun close() {\n  socket.close()\n}\n")));
+		assertEquals(List.of("Close"), names(UMLComment.commentedOperations("a.cpp", "void Close() {\n  socket_.Close();\n}\n")));
+		//not code
+		assertEquals(List.of(), names(UMLComment.commentedOperations("A.java", "this is not code at all")));
+	}
+
+	private static List<String> names(List<UMLOperation> operations) {
+		return operations.stream().map(UMLOperation::getName).toList();
 	}
 
 	@Test

@@ -753,6 +753,26 @@ public class CppFileProcessor {
 		return fileContent.substring(lineStart, offset).strip().startsWith("#");
 	}
 
+	//the functions declared in the code of a comment, as the model represents them, or null when the code has syntax problems,
+	//i.e., // void Close() { socket_.Close(); }
+	public static List<UMLOperation> parseOperations(String filePath, String code) {
+		try {
+			if(problems(parse(filePath, code, false)) > 0) {
+				return null;
+			}
+		}
+		catch(CoreException e) {
+			return null;
+		}
+		UMLModel model = new UMLModel(Set.of());
+		new CppFileProcessor(model).processCppFile(filePath, code, false);
+		List<UMLOperation> operations = new ArrayList<UMLOperation>();
+		for(UMLClass umlClass : model.getClassList()) {
+			operations.addAll(umlClass.getOperations());
+		}
+		return operations;
+	}
+
 	public static IASTTranslationUnit parse(String filePath, String fileContent, boolean astDiff) throws CoreException {
 		return parseWithPreamble(filePath, fileContent, astDiff).translationUnit();
 	}

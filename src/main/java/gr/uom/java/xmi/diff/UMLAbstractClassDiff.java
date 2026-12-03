@@ -13,6 +13,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -4935,7 +4936,33 @@ public abstract class UMLAbstractClassDiff {
 		return foundInRemoved && foundInAdded;
 	}
 
+	//the removed operation is commented out in the next class, when the code of a comment declares it with the same body,
+	//which is parsed by UMLComment.commentedOperations for the languages it supports, and scanned for method signatures for Java
 	private boolean isCommentedOut(UMLOperation removedOperation) {
+		String filePath = removedOperation.getLocationInfo().getFilePath();
+		if(PathFileUtils.isJavaFile(filePath)) {
+			return isCommentedOutJavaMethod(removedOperation);
+		}
+		List<UMLComment> comments = new ArrayList<>(nextClass.getComments());
+		//the comments directly above a declaration are attached to it
+		for(UMLOperation operation : nextClass.getOperations()) {
+			comments.addAll(operation.getComments());
+		}
+		for(String code : commentedCode(comments)) {
+			if(!code.contains(removedOperation.getName())) {
+				continue;
+			}
+			for(UMLOperation operation : UMLComment.commentedOperations(filePath, code)) {
+				if(operation.getName().equals(removedOperation.getName()) && operation.getBody() != null && removedOperation.getBody() != null &&
+						operation.getBody().getCompositeStatement().stringRepresentation().equals(removedOperation.getBody().getCompositeStatement().stringRepresentation())) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private boolean isCommentedOutJavaMethod(UMLOperation removedOperation) {
 		List<UMLComment> nextClassComments = nextClass.getComments();
 		for(UMLComment nextClassComment : nextClassComments) {
 			String comment = nextClassComment.getFullText();
@@ -5022,6 +5049,88 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		return false;
+	}
+
+	//the text of each block comment and of each run of consecutive line comments without the comment markers and their common indentation,
+	//i.e., #def build(self, *args, **kwargs): ... #    raise NotImplementedError (texar fde48c93 texar/models/model_base.py);
+	//a run is also continued across the empty lines between its comments, like the empty lines of a commented docstring, as long as no member of the class is declared between them
+	private List<String> commentedCode(List<UMLComment> comments) {
+		List<UMLComment> sorted = new ArrayList<>(comments);
+		sorted.sort(Comparator.comparingInt(c -> c.getLocationInfo().getStartOffset()));
+		Set<String> code = new LinkedHashSet<>();
+		List<String> run = new ArrayList<>();
+		List<String> runAcrossEmptyLines = new ArrayList<>();
+		int previousEndLine = -1;
+		for(UMLComment comment : sorted) {
+			if(!comment.getLocationInfo().getCodeElementType().equals(CodeElementType.LINE_COMMENT)) {
+				code.add(comment.getText());
+				continue;
+			}
+			int startLine = comment.getLocationInfo().getStartLine();
+			if(!run.isEmpty() && startLine != previousEndLine + 1) {
+				code.add(joinCommentLines(run));
+				run.clear();
+				if(memberDeclaredBetween(previousEndLine, startLine)) {
+					code.add(joinCommentLines(runAcrossEmptyLines));
+					runAcrossEmptyLines.clear();
+				}
+				else {
+					for(int line = previousEndLine + 1; line < startLine; line++) {
+						runAcrossEmptyLines.add("");
+					}
+				}
+			}
+			run.add(comment.getFullText());
+			runAcrossEmptyLines.add(comment.getFullText());
+			previousEndLine = comment.getLocationInfo().getEndLine();
+		}
+		if(!run.isEmpty()) {
+			code.add(joinCommentLines(run));
+			code.add(joinCommentLines(runAcrossEmptyLines));
+		}
+		return new ArrayList<>(code);
+	}
+
+	private boolean memberDeclaredBetween(int endLine, int startLine) {
+		for(UMLOperation operation : nextClass.getOperations()) {
+			int line = operation.getLocationInfo().getStartLine();
+			if(line > endLine && line < startLine) {
+				return true;
+			}
+		}
+		for(UMLAttribute attribute : nextClass.getAttributes()) {
+			int line = attribute.getLocationInfo().getStartLine();
+			if(line > endLine && line < startLine) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//one line comment marker is removed from each line, i.e., # or //
+	private static String joinCommentLines(List<String> lines) {
+		List<String> uncommented = new ArrayList<>();
+		for(String line : lines) {
+			String text = line.strip();
+			if(text.startsWith("//")) {
+				text = line.substring(line.indexOf("//") + 2);
+			}
+			else if(text.startsWith("#")) {
+				text = line.substring(line.indexOf('#') + 1);
+			}
+			uncommented.add(text.stripTrailing());
+		}
+		int indentation = Integer.MAX_VALUE;
+		for(String text : uncommented) {
+			if(!text.isBlank()) {
+				indentation = Math.min(indentation, text.length() - text.stripLeading().length());
+			}
+		}
+		StringBuilder sb = new StringBuilder();
+		for(String text : uncommented) {
+			sb.append(text.isBlank() ? "" : text.substring(indentation)).append("\n");
+		}
+		return sb.toString();
 	}
 
 	private Set<MethodInvocationReplacement> getCallReferences(UMLOperation removedOperation, UMLOperation addedOperation) {

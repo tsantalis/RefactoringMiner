@@ -1,6 +1,7 @@
 package gr.uom.java.xmi;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -112,6 +113,23 @@ public class UMLComment extends UMLAbstractDocumentation {
 			return Optional.empty();
 		}
 		return singleStatement(TypeScriptFileProcessor.parseOperations(filePath, "async function __commented_code__() {\n" + code + "\n}\n"));
+	}
+
+	//the operations declared in commented code, as the model represents them, or none when the commented code of the language is not parsed,
+	//i.e., #def build(self): ... in Python, or // getLoss(): number { ... } in TypeScript, where a commented method is parsed in a class;
+	//a language is supported by adding its parser here
+	public static List<UMLOperation> commentedOperations(String filePath, String code) {
+		List<UMLOperation> operations = null;
+		if(PathFileUtils.isPythonFile(filePath)) {
+			operations = PythonFileProcessor.parseOperations(filePath, code);
+		}
+		else if(PathFileUtils.isTypeScriptFile(filePath)) {
+			operations = TypeScriptFileProcessor.parseOperations(filePath, code);
+			if(operations == null || operations.isEmpty()) {
+				operations = TypeScriptFileProcessor.parseOperations(filePath, "class __CommentedCode__ {\n" + code + "\n}\n");
+			}
+		}
+		return operations != null ? operations : Collections.emptyList();
 	}
 
 	private static Optional<String> singleStatement(List<UMLOperation> operations) {

@@ -13619,50 +13619,6 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "// something `subscribe`s to the observable, which kicks off a network",
-  "secondLabel" : "// query + variables combination, we need to manually insert the previous",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9509,
-  "secondPos" : 3355,
-  "firstEndPos" : 9579,
-  "secondEndPos" : 3428
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// something `subscribe`s to the observable, which kicks off a network",
-  "secondLabel" : "// data into the returned result to mimic the behavior when changing",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9509,
-  "secondPos" : 3435,
-  "firstEndPos" : 9579,
-  "secondEndPos" : 3503
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// request. This creates a problem for suspense because we need to begin",
-  "secondLabel" : "// query + variables combination, we need to manually insert the previous",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9586,
-  "secondPos" : 3355,
-  "firstEndPos" : 9658,
-  "secondEndPos" : 3428
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// request. This creates a problem for suspense because we need to begin",
-  "secondLabel" : "// data into the returned result to mimic the behavior when changing",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9586,
-  "secondPos" : 3435,
-  "firstEndPos" : 9658,
-  "secondEndPos" : 3503
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
   "firstLabel" : "// render. Since we don't subscribe until after we've unsuspended, we need",
   "secondLabel" : "// query + variables combination, we need to manually insert the previous",
   "firstParentType" : "object",
@@ -13671,83 +13627,6 @@
   "secondPos" : 3355,
   "firstEndPos" : 9819,
   "secondEndPos" : 3428
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// render. Since we don't subscribe until after we've unsuspended, we need",
-  "secondLabel" : "// data into the returned result to mimic the behavior when changing",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9745,
-  "secondPos" : 3435,
-  "firstEndPos" : 9819,
-  "secondEndPos" : 3503
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// to avoid kicking off another network request for the same data we just",
-  "secondLabel" : "// query + variables combination, we need to manually insert the previous",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9826,
-  "secondPos" : 3355,
-  "firstEndPos" : 9899,
-  "secondEndPos" : 3428
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// to avoid kicking off another network request for the same data we just",
-  "secondLabel" : "// data into the returned result to mimic the behavior when changing",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9826,
-  "secondPos" : 3435,
-  "firstEndPos" : 9899,
-  "secondEndPos" : 3503
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// fetched. This option toggles that behavior off to avoid the `reobserve`",
-  "secondLabel" : "// query + variables combination, we need to manually insert the previous",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9906,
-  "secondPos" : 3355,
-  "firstEndPos" : 9980,
-  "secondEndPos" : 3428
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// fetched. This option toggles that behavior off to avoid the `reobserve`",
-  "secondLabel" : "// data into the returned result to mimic the behavior when changing",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9906,
-  "secondPos" : 3435,
-  "firstEndPos" : 9980,
-  "secondEndPos" : 3503
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// when the observable is first subscribed to.",
-  "secondLabel" : "// query + variables combination, we need to manually insert the previous",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9987,
-  "secondPos" : 3355,
-  "firstEndPos" : 10033,
-  "secondEndPos" : 3428
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// when the observable is first subscribed to.",
-  "secondLabel" : "// data into the returned result to mimic the behavior when changing",
-  "firstParentType" : "object",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9987,
-  "secondPos" : 3435,
-  "firstEndPos" : 10033,
-  "secondEndPos" : 3503
 }, {
   "firstType" : "}",
   "secondType" : "}",

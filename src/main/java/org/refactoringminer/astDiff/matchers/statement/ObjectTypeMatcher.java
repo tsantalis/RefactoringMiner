@@ -99,6 +99,13 @@ public class ObjectTypeMatcher implements TreeMatcher {
             mappingStore.addMappingRecursively(tree1, tree2);
             return;
         }
+        //a changed object type nested in a member, whose members are matched by their names too,
+        //i.e., PlanningSessionView: { ...; round: ...; ... } -> PlanningSessionView: { ...; round: ...; rounds: ...; ... }, where the ; after round is not the one after the added rounds
+        //(NikolAI pull request 271 frontend/packages/api-client/src/schema.d.ts L1586 -> R1673)
+        if(tree1.getType().name.equals(LANG1.OBJECT_TYPE) && tree2.getType().name.equals(LANG2.OBJECT_TYPE)) {
+            match(tree1, tree2, mappingStore);
+            return;
+        }
         if(tree1.getType().name.equals(tree2.getType().name) && tree1.getChildren().size() == tree2.getChildren().size() && !tree1.isLeaf()) {
             mappingStore.addMapping(tree1, tree2);
             for(int i=0; i<tree1.getChildren().size(); i++) {
@@ -131,9 +138,29 @@ public class ObjectTypeMatcher implements TreeMatcher {
         return index + 1 < parent.getChildren().size() ? parent.getChild(index + 1) : null;
     }
 
+    //the name of the member, an identifier, a number or a string, i.e., 200 and "application/json" in responses: { 200: { content: { "application/json": unknown } } }
+    //(NikolAI pull request 168 frontend/packages/api-client/src/schema.d.ts L1925 -> R1927, besides the added 422)
     private static String memberName(Tree member, Constants LANG) {
         Tree name = childOfType(member, LANG.PROPERTY_IDENTIFIER);
-        return name != null ? name.getLabel() : null;
+        if(name != null) {
+            return name.getLabel();
+        }
+        if(member.getChildren().size() > 0) {
+            Tree first = member.getChild(0);
+            if(first.getType().name.equals(LANG.STRING)) {
+                StringBuilder sb = new StringBuilder();
+                for(Tree leaf : first.preOrder()) {
+                    if(leaf.isLeaf()) {
+                        sb.append(leaf.getLabel());
+                    }
+                }
+                return sb.toString();
+            }
+            if(first.isLeaf() && !first.getLabel().isEmpty() && Character.isDigit(first.getLabel().charAt(0))) {
+                return first.getLabel();
+            }
+        }
+        return null;
     }
     private static Tree childOfType(Tree parent, String type) {
         for(Tree child : parent.getChildren()) {

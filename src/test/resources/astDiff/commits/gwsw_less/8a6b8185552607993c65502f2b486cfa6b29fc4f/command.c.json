@@ -18867,28 +18867,6 @@
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/*\n * Add a char to a long option name.\n * See if we've got a match for an option name yet.\n * If so, display the complete name and stop \n * accepting chars until user hits RETURN.\n */",
-  "secondLabel" : "/*\n * Handle a char of an option toggle command.\n */",
-  "firstParentType" : "translation_unit",
-  "secondParentType" : "translation_unit",
-  "firstPos" : 6456,
-  "secondPos" : 7483,
-  "firstEndPos" : 6640,
-  "secondEndPos" : 7535
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n * Add a char to a long option name.\n * See if we've got a match for an option name yet.\n * If so, display the complete name and stop \n * accepting chars until user hits RETURN.\n */",
-  "secondLabel" : "/*\n     * This may be a short option (single char),\n     * or one char of a long option name,\n     * or one char of the option parameter.\n     */",
-  "firstParentType" : "translation_unit",
-  "secondParentType" : "compound_statement",
-  "firstPos" : 6456,
-  "secondPos" : 7594,
-  "firstEndPos" : 6640,
-  "secondEndPos" : 7739
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n * Add a char to a long option name.\n * See if we've got a match for an option name yet.\n * If so, display the complete name and stop \n * accepting chars until user hits RETURN.\n */",
   "secondLabel" : "/* We're getting a long option name.  */",
   "firstParentType" : "translation_unit",
   "secondParentType" : "compound_statement",
@@ -21738,28 +21716,6 @@
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/*\n * Add a character to a multi-character command.\n */",
-  "secondLabel" : "/*\n * Handle a char of a search command.\n */",
-  "firstParentType" : "translation_unit",
-  "secondParentType" : "translation_unit",
-  "firstPos" : 7468,
-  "secondPos" : 9187,
-  "firstEndPos" : 7523,
-  "secondEndPos" : 9231
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n * Add a character to a multi-character command.\n */",
-  "secondLabel" : "/*\n     * Certain characters as the first char of \n     * the pattern have special meaning:\n     *\t!  Toggle the NO_MATCH flag\n     *\t*  Toggle the PAST_EOF flag\n     *\t@  Toggle the FIRST_FILE flag\n     */",
-  "firstParentType" : "translation_unit",
-  "secondParentType" : "compound_statement",
-  "firstPos" : 7468,
-  "secondPos" : 9302,
-  "firstEndPos" : 7523,
-  "secondEndPos" : 9508
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n * Add a character to a multi-character command.\n */",
   "secondLabel" : "/*\n * Handle a character of a multi-character command.\n */",
   "firstParentType" : "translation_unit",
   "secondParentType" : "translation_unit",
@@ -22196,28 +22152,6 @@
   "secondPos" : 11450,
   "firstEndPos" : 7641,
   "secondEndPos" : 11451
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n\t\t * Not in a multicharacter command.\n\t\t */",
-  "secondLabel" : "/*\n * Handle a char of a search command.\n */",
-  "firstParentType" : "compound_statement",
-  "secondParentType" : "translation_unit",
-  "firstPos" : 7644,
-  "secondPos" : 9187,
-  "firstEndPos" : 7690,
-  "secondEndPos" : 9231
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n\t\t * Not in a multicharacter command.\n\t\t */",
-  "secondLabel" : "/*\n     * Certain characters as the first char of \n     * the pattern have special meaning:\n     *\t!  Toggle the NO_MATCH flag\n     *\t*  Toggle the PAST_EOF flag\n     *\t@  Toggle the FIRST_FILE flag\n     */",
-  "firstParentType" : "compound_statement",
-  "secondParentType" : "compound_statement",
-  "firstPos" : 7644,
-  "secondPos" : 9302,
-  "firstEndPos" : 7690,
-  "secondEndPos" : 9508
 }, {
   "firstType" : "return_statement",
   "secondType" : "return_statement",
@@ -23164,28 +23098,6 @@
   "secondPos" : 10954,
   "firstEndPos" : 8143,
   "secondEndPos" : 10955
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n\t\t\t * Not part of the number.\n\t\t\t * Treat as a normal command character.\n\t\t\t */",
-  "secondLabel" : "/*\n * Handle a char of a search command.\n */",
-  "firstParentType" : "compound_statement",
-  "secondParentType" : "translation_unit",
-  "firstPos" : 8147,
-  "secondPos" : 9187,
-  "firstEndPos" : 8229,
-  "secondEndPos" : 9231
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/*\n\t\t\t * Not part of the number.\n\t\t\t * Treat as a normal command character.\n\t\t\t */",
-  "secondLabel" : "/*\n     * Certain characters as the first char of \n     * the pattern have special meaning:\n     *\t!  Toggle the NO_MATCH flag\n     *\t*  Toggle the PAST_EOF flag\n     *\t@  Toggle the FIRST_FILE flag\n     */",
-  "firstParentType" : "compound_statement",
-  "secondParentType" : "compound_statement",
-  "firstPos" : 8147,
-  "secondPos" : 9302,
-  "firstEndPos" : 8229,
-  "secondEndPos" : 9508
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",
@@ -27388,6 +27300,17 @@
   "secondPos" : 11343,
   "firstEndPos" : 9767,
   "secondEndPos" : 11344
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/*\n\t\t * Special case for search commands.\n\t\t * Certain characters as the first char of \n\t\t * the pattern have special meaning:\n\t\t *\t!  Toggle the NO_MATCH flag\n\t\t *\t*  Toggle the PAST_EOF flag\n\t\t *\t@  Toggle the FIRST_FILE flag\n\t\t */",
+  "secondLabel" : "/*\n     * Certain characters as the first char of \n     * the pattern have special meaning:\n     *\t!  Toggle the NO_MATCH flag\n     *\t*  Toggle the PAST_EOF flag\n     *\t@  Toggle the FIRST_FILE flag\n     */",
+  "firstParentType" : "compound_statement",
+  "secondParentType" : "compound_statement",
+  "firstPos" : 9770,
+  "secondPos" : 9302,
+  "firstEndPos" : 10003,
+  "secondEndPos" : 9508
 }, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",

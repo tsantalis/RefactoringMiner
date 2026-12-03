@@ -1348,20 +1348,37 @@ public class UMLCommentListDiff {
 		return matchLengths;
 	}
 
+	private static boolean onlyPunctuation(List<String> tokens) {
+		for(String token : tokens) {
+			for(int i=0; i<token.length(); i++) {
+				if(Character.isLetterOrDigit(token.charAt(i))) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
 	private List<String> containsAnySubSequence(List<String> list, List<String> longestSubSequence) {
 		if(list.size() > 1 && Collections.indexOfSubList(longestSubSequence, list) != -1)
 			return longestSubSequence;
-		for(int i=longestSubSequence.size(); i>1; i--) {
+		if(Collections.indexOfSubList(list, longestSubSequence) != -1) {
+			return longestSubSequence;
+		}
+		//a piece of the subsequence continued in the next or previous comment, i.e., a prefix of the subsequence ending the comment or a suffix of the subsequence starting it,
+		//while a piece found in the middle of the comment is unrelated to the subsequence, i.e., planning session of PlanningSessionView @description A planning session in Abandon Planning Session @description Abandon a planning session
+		//(NikolAI pull request 271 frontend/packages/api-client/src/schema.d.ts L1572 -> R530, besides R1659)
+		for(int i=longestSubSequence.size()-1; i>1; i--) {
 			List<String> subList = longestSubSequence.subList(0,i);
-			int index = Collections.indexOfSubList(list, subList);
-			if(index != -1) {
+			int index = Collections.lastIndexOfSubList(list, subList);
+			if(index != -1 && onlyPunctuation(list.subList(index + i, list.size()))) {
 				return subList;
 			}
 		}
-		for(int i=0; i<longestSubSequence.size(); i++) {
+		for(int i=1; i<longestSubSequence.size()-1; i++) {
 			List<String> subList = longestSubSequence.subList(i,longestSubSequence.size());
 			int index = Collections.indexOfSubList(list, subList);
-			if(index != -1) {
+			if(index != -1 && onlyPunctuation(list.subList(0, index))) {
 				return subList;
 			}
 		}

@@ -4885,6 +4885,7 @@ public class UMLModelDiff {
 				containers.put(typeAlias, addedClass);
 			}
 		}
+		pairTypeAliasClassesAcrossFiles(removedTypeAliases, addedTypeAliases);
 		//the type aliases paired with classes are not removed or added
 		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
 			typeAliasRefactorings.addAll(classTypeAliasDiff.getRefactorings());
@@ -4919,6 +4920,52 @@ public class UMLModelDiff {
 			}
 		}
 		return typeAliasRefactorings;
+	}
+
+	//an object type alias, which is a class, removed from one file and declared with the same name as a type alias in another file, or the reverse, when no other
+	//removed or added declaration has the name, i.e., export type AtlasUserConfig = { enabledAIFeature: boolean } in util.ts moved to user-config-store.ts as
+	//export type AtlasUserConfig = z.infer<typeof AtlasUserConfigSchema> (compass 63036d30)
+	private void pairTypeAliasClassesAcrossFiles(List<UMLTypeAlias> removedTypeAliases, List<UMLTypeAlias> addedTypeAliases) {
+		for(UMLClass removedClass : new ArrayList<>(removedClasses)) {
+			UMLTypeAlias addedTypeAlias = removedClass.isTypeAlias() && !removedClass.isModule() ? onlyTypeAliasNamed(addedTypeAliases, removedClass.getNonQualifiedName()) : null;
+			if(addedTypeAlias != null && onlyTypeAliasNamed(removedTypeAliases, removedClass.getNonQualifiedName()) == null &&
+					typeAliasClassesNamed(removedClasses, removedClass.getNonQualifiedName()) == 1 && typeAliasClassesNamed(addedClasses, removedClass.getNonQualifiedName()) == 0) {
+				classTypeAliasDiffList.add(new UMLClassTypeAliasDiff(removedClass, addedTypeAlias));
+				removedClasses.remove(removedClass);
+			}
+		}
+		for(UMLClass addedClass : new ArrayList<>(addedClasses)) {
+			UMLTypeAlias removedTypeAlias = addedClass.isTypeAlias() && !addedClass.isModule() ? onlyTypeAliasNamed(removedTypeAliases, addedClass.getNonQualifiedName()) : null;
+			if(removedTypeAlias != null && onlyTypeAliasNamed(addedTypeAliases, addedClass.getNonQualifiedName()) == null &&
+					typeAliasClassesNamed(addedClasses, addedClass.getNonQualifiedName()) == 1 && typeAliasClassesNamed(removedClasses, addedClass.getNonQualifiedName()) == 0) {
+				classTypeAliasDiffList.add(new UMLClassTypeAliasDiff(removedTypeAlias, addedClass));
+				addedClasses.remove(addedClass);
+			}
+		}
+	}
+
+	//the only type alias with the name, or null when none or several have it
+	private static UMLTypeAlias onlyTypeAliasNamed(List<UMLTypeAlias> typeAliases, String name) {
+		UMLTypeAlias found = null;
+		for(UMLTypeAlias typeAlias : typeAliases) {
+			if(typeAlias.getNonQualifiedName().equals(name)) {
+				if(found != null) {
+					return null;
+				}
+				found = typeAlias;
+			}
+		}
+		return found;
+	}
+
+	private static int typeAliasClassesNamed(List<UMLClass> classes, String name) {
+		int count = 0;
+		for(UMLClass umlClass : classes) {
+			if(umlClass.isTypeAlias() && umlClass.getNonQualifiedName().equals(name)) {
+				count++;
+			}
+		}
+		return count;
 	}
 
 	//the namespace of the type aliases of a module: the package of a Kotlin file, i.e., private typealias Action stays in mockwebserver3.internal.duplex,

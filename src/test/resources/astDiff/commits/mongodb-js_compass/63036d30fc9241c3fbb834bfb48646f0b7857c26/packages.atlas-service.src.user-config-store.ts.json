@@ -417,6 +417,28 @@
   "firstEndPos" : 466,
   "secondEndPos" : 563
 }, {
+  "firstType" : "export_statement",
+  "secondType" : "export_statement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 465,
+  "secondPos" : 156,
+  "firstEndPos" : 528,
+  "secondEndPos" : 224
+}, {
+  "firstType" : "export",
+  "secondType" : "export",
+  "firstLabel" : "export",
+  "secondLabel" : "export",
+  "firstParentType" : "export_statement",
+  "secondParentType" : "export_statement",
+  "firstPos" : 465,
+  "secondPos" : 156,
+  "firstEndPos" : 471,
+  "secondEndPos" : 162
+}, {
   "firstType" : "formal_parameters",
   "secondType" : "formal_parameters",
   "firstLabel" : "",
@@ -504,6 +526,39 @@
   "secondPos" : 568,
   "firstEndPos" : 477,
   "secondEndPos" : 574
+}, {
+  "firstType" : "type_alias_declaration",
+  "secondType" : "type_alias_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "export_statement",
+  "secondParentType" : "export_statement",
+  "firstPos" : 472,
+  "secondPos" : 163,
+  "firstEndPos" : 528,
+  "secondEndPos" : 224
+}, {
+  "firstType" : "type",
+  "secondType" : "type",
+  "firstLabel" : "type",
+  "secondLabel" : "type",
+  "firstParentType" : "type_alias_declaration",
+  "secondParentType" : "type_alias_declaration",
+  "firstPos" : 472,
+  "secondPos" : 163,
+  "firstEndPos" : 476,
+  "secondEndPos" : 167
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "AtlasUserConfig",
+  "secondLabel" : "AtlasUserConfig",
+  "firstParentType" : "type_alias_declaration",
+  "secondParentType" : "type_alias_declaration",
+  "firstPos" : 477,
+  "secondPos" : 168,
+  "firstEndPos" : 492,
+  "secondEndPos" : 183
 }, {
   "firstType" : ")",
   "secondType" : ")",
@@ -593,6 +648,17 @@
   "firstEndPos" : 503,
   "secondEndPos" : 600
 }, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "type_alias_declaration",
+  "secondParentType" : "type_alias_declaration",
+  "firstPos" : 493,
+  "secondPos" : 184,
+  "firstEndPos" : 494,
+  "secondEndPos" : 185
+}, {
   "firstType" : ">",
   "secondType" : ">",
   "firstLabel" : ">",
@@ -669,6 +735,17 @@
   "secondPos" : 614,
   "firstEndPos" : 529,
   "secondEndPos" : 626
+}, {
+  "firstType" : ";",
+  "secondType" : ";",
+  "firstLabel" : ";",
+  "secondLabel" : ";",
+  "firstParentType" : "type_alias_declaration",
+  "secondParentType" : "type_alias_declaration",
+  "firstPos" : 527,
+  "secondPos" : 223,
+  "firstEndPos" : 528,
+  "secondEndPos" : 224
 }, {
   "firstType" : "=",
   "secondType" : "=",

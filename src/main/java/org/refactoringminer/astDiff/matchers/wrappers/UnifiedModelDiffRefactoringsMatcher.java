@@ -152,11 +152,13 @@ public class UnifiedModelDiffRefactoringsMatcher {
                     }
                 }
             }
-            else if (refactoring instanceof MoveTypeAliasRefactoring || refactoring instanceof MoveAndRenameTypeAliasRefactoring)
+            else if ((refactoring instanceof MoveTypeAliasRefactoring move && move.getOriginalTypeAlias() instanceof UMLTypeAlias && move.getMovedTypeAlias() instanceof UMLTypeAlias) ||
+                    refactoring instanceof MoveAndRenameTypeAliasRefactoring)
             {
-                //a type alias moved to another file, i.e., export type NotFoundCode = ... from contract.ts to http.ts
-                UMLTypeAlias typeAlias1 = refactoring instanceof MoveTypeAliasRefactoring move ? move.getOriginalTypeAlias() : ((MoveAndRenameTypeAliasRefactoring) refactoring).getOriginalTypeAlias();
-                UMLTypeAlias typeAlias2 = refactoring instanceof MoveTypeAliasRefactoring move ? move.getMovedTypeAlias() : ((MoveAndRenameTypeAliasRefactoring) refactoring).getRenamedTypeAlias();
+                //a type alias moved to another file, i.e., export type NotFoundCode = ... from contract.ts to http.ts (an object type alias moved as a type alias,
+                //which is a class, is matched with its UMLClassTypeAliasDiff)
+                UMLTypeAlias typeAlias1 = refactoring instanceof MoveTypeAliasRefactoring move ? (UMLTypeAlias) move.getOriginalTypeAlias() : ((MoveAndRenameTypeAliasRefactoring) refactoring).getOriginalTypeAlias();
+                UMLTypeAlias typeAlias2 = refactoring instanceof MoveTypeAliasRefactoring move ? (UMLTypeAlias) move.getMovedTypeAlias() : ((MoveAndRenameTypeAliasRefactoring) refactoring).getRenamedTypeAlias();
                 String srcPath = typeAlias1.getLocationInfo().getFilePath();
                 String dstPath = typeAlias2.getLocationInfo().getFilePath();
                 Constants LANG1 = new Constants(srcPath);

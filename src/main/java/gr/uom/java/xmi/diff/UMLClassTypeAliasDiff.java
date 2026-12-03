@@ -13,6 +13,8 @@ import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.UMLTypeDeclaration;
 
 //a class declared as a type alias with the same name in the same file, or the reverse, i.e., export interface Account extends User {} -> export type Account = User;
+//or an object type alias moved to another file as a type alias, or the reverse, i.e., export type AtlasUserConfig = { enabledAIFeature: boolean } in util.ts ->
+//export type AtlasUserConfig = z.infer<typeof AtlasUserConfigSchema> in user-config-store.ts (compass 63036d30)
 //the members of the class are removed (or added), as a type alias declares none, and they may be moved to other classes
 public class UMLClassTypeAliasDiff {
 	private final UMLTypeDeclaration originalDeclaration;
@@ -76,6 +78,9 @@ public class UMLClassTypeAliasDiff {
 		String nextKind = nextDeclaration.getTypeDeclarationKind();
 		if(!originalKind.equals(nextKind)) {
 			refactorings.add(new ChangeTypeDeclarationKindRefactoring(originalKind, nextKind, originalDeclaration, nextDeclaration));
+		}
+		if(!originalDeclaration.getLocationInfo().getFilePath().equals(nextDeclaration.getLocationInfo().getFilePath())) {
+			refactorings.add(new MoveTypeAliasRefactoring(originalDeclaration, nextDeclaration));
 		}
 		return refactorings;
 	}

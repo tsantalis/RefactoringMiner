@@ -51,7 +51,13 @@ public class TestPythonDatasetRefactorings {
 					.or(Refactorings.ParameterizeVariable.getValue())
 					.or(Refactorings.EncapsulateAttribute.getValue())
 					.or(Refactorings.InvertCondition.getValue())
-					.or(Refactorings.SplitParameter.getValue());
+					.or(Refactorings.SplitParameter.getValue())
+					.or(Refactorings.ChangeTypeDeclarationKind.getValue())
+					.or(Refactorings.ExtractTypeAlias.getValue())
+					.or(Refactorings.MoveTypeAlias.getValue())
+					.or(Refactorings.RenameTypeAlias.getValue())
+					.or(Refactorings.MoveAndRenameTypeAlias.getValue())
+					.or(Refactorings.ChangeTypeAliasAccessModifier.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.preparePythonRefactorings(test, types);
 		test.assertExpectationsWithGitHubAPI(1169, 3, 2);

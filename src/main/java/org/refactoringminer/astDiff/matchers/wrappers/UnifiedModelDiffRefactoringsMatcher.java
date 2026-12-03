@@ -7,6 +7,7 @@ import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.UMLTypeAlias;
+import gr.uom.java.xmi.diff.UMLTypeAliasDiff;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.diff.*;
@@ -50,6 +51,7 @@ public class UnifiedModelDiffRefactoringsMatcher {
 
     private void process() {
         processModelDiffClassTypeAliasDiffs();
+        processModelDiffTypeAliasDiffs();
         processModelDiffCommentsMovedBetweenClasses();
         processModeldiffRefactorings();
         processModeldiffMovedAttributes();
@@ -93,6 +95,25 @@ public class UnifiedModelDiffRefactoringsMatcher {
                 @Override
                 void matchAndUpdateOptimizationStore(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
                     new ClassDeclarationMatcher(optimizationData, null, LANG1, LANG2).processClassTypeAliasPair(src, dst, classTypeAliasDiff, mappingStore);
+                }
+            });
+        }
+    }
+
+    //the type aliases that stay in their file, which is renamed or moved together with a class declared in it, i.e., private typealias Action
+    //in MockDuplexResponseBody.kt, renamed to MockStreamHandler.kt with its class (okhttp 34bb1253)
+    private void processModelDiffTypeAliasDiffs() {
+        for (UMLTypeAliasDiff typeAliasDiff : modelDiff.getTypeAliasDiffList()) {
+            UMLTypeAlias typeAlias1 = typeAliasDiff.getRemovedTypeAlias();
+            UMLTypeAlias typeAlias2 = typeAliasDiff.getAddedTypeAlias();
+            String srcPath = typeAlias1.getLocationInfo().getFilePath();
+            String dstPath = typeAlias2.getLocationInfo().getFilePath();
+            Constants LANG1 = new Constants(srcPath);
+            Constants LANG2 = new Constants(dstPath);
+            findDiffsAndApplyMatcher(srcPath, dstPath, new OptimizationAwareMatcher() {
+                @Override
+                void matchAndUpdateOptimizationStore(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+                    new ClassDeclarationMatcher(optimizationData, null, LANG1, LANG2).processTypeAliasPair(src, dst, typeAlias1, typeAlias2, mappingStore);
                 }
             });
         }

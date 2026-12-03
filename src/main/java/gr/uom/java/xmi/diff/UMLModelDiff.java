@@ -473,6 +473,8 @@ public class UMLModelDiff {
 
 	//the classes declared as type aliases with the same name in the same file, or the reverse, i.e., interface Account extends User {} -> type Account = User
 	private List<UMLClassTypeAliasDiff> classTypeAliasDiffList = new ArrayList<>();
+	//the type aliases that stay in their file, which is renamed or moved together with a class declared in it, like the inner classes of a moved or renamed class
+	private List<UMLTypeAliasDiff> typeAliasDiffList = new ArrayList<>();
 
 	public void addUMLClassTypeAliasDiff(UMLClassTypeAliasDiff classTypeAliasDiff) {
 		this.classTypeAliasDiffList.add(classTypeAliasDiff);
@@ -480,6 +482,10 @@ public class UMLModelDiff {
 
 	public List<UMLClassTypeAliasDiff> getClassTypeAliasDiffList() {
 		return classTypeAliasDiffList;
+	}
+
+	public List<UMLTypeAliasDiff> getTypeAliasDiffList() {
+		return typeAliasDiffList;
 	}
 
 	public void addUMLClassDiff(UMLClassDiff classDiff) {
@@ -4825,12 +4831,7 @@ public class UMLModelDiff {
 				addedTypeAliases.addAll(classDiff.getNextClass().getTypeAliasList());
 				continue;
 			}
-			boolean moved = !classDiff.getOriginalClass().getSourceFile().equals(classDiff.getNextClass().getSourceFile());
-			if(moved) {
-				for(Pair<UMLTypeAlias, UMLTypeAlias> pair : typeAliasListDiff.get().getCommonTypeAliases()) {
-					typeAliasRefactorings.add(new MoveTypeAliasRefactoring(pair.getLeft(), pair.getRight()));
-				}
-			}
+			//the type aliases of a moved or renamed class move with it, like its inner classes
 			for(UMLTypeAliasDiff typeAliasDiff : typeAliasListDiff.get().getTypeAliasDiffs()) {
 				UMLTypeAlias typeAlias1 = typeAliasDiff.getRemovedTypeAlias();
 				UMLTypeAlias typeAlias2 = typeAliasDiff.getAddedTypeAlias();
@@ -4841,10 +4842,7 @@ public class UMLModelDiff {
 					continue;
 				}
 				if(typeAliasDiff.isNameChanged()) {
-					typeAliasRefactorings.add(moved ? new MoveAndRenameTypeAliasRefactoring(typeAlias1, typeAlias2) : new RenameTypeAliasRefactoring(typeAlias1, typeAlias2));
-				}
-				else if(moved) {
-					typeAliasRefactorings.add(new MoveTypeAliasRefactoring(typeAlias1, typeAlias2));
+					typeAliasRefactorings.add(new RenameTypeAliasRefactoring(typeAlias1, typeAlias2));
 				}
 				if(typeAliasDiff.isVisibilityChanged()) {
 					typeAliasRefactorings.add(new ChangeTypeAliasAccessModifierRefactoring(typeAlias1.getVisibility(), typeAlias2.getVisibility(), typeAlias1, typeAlias2));
@@ -4879,13 +4877,32 @@ public class UMLModelDiff {
 			if(removed.size() == 1 && added != null && added.size() == 1) {
 				UMLTypeAlias typeAlias1 = removed.get(0);
 				UMLTypeAlias typeAlias2 = added.get(0);
-				typeAliasRefactorings.add(new MoveTypeAliasRefactoring(typeAlias1, typeAlias2));
+				if(fileRenamedOrMovedWithClass(typeAlias1.getSourceFile(), typeAlias2.getSourceFile())) {
+					typeAliasDiffList.add(new UMLTypeAliasDiff(typeAlias1, typeAlias2));
+				}
+				else {
+					typeAliasRefactorings.add(new MoveTypeAliasRefactoring(typeAlias1, typeAlias2));
+				}
 				if(typeAlias1.getVisibility() != typeAlias2.getVisibility()) {
 					typeAliasRefactorings.add(new ChangeTypeAliasAccessModifierRefactoring(typeAlias1.getVisibility(), typeAlias2.getVisibility(), typeAlias1, typeAlias2));
 				}
 			}
 		}
 		return typeAliasRefactorings;
+	}
+
+	//the type alias stays in its file, which is renamed or moved together with a class declared in it, i.e., private typealias Action in
+	//MockDuplexResponseBody.kt, renamed to MockStreamHandler.kt with its class MockDuplexResponseBody (okhttp 34bb1253)
+	private boolean fileRenamedOrMovedWithClass(String originalFile, String nextFile) {
+		List<UMLClassBaseDiff> classDiffs = new ArrayList<>();
+		classDiffs.addAll(classMoveDiffList);
+		classDiffs.addAll(classRenameDiffList);
+		for(UMLClassBaseDiff classDiff : classDiffs) {
+			if(classDiff.getOriginalClass().getSourceFile().equals(originalFile) && classDiff.getNextClass().getSourceFile().equals(nextFile)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	public List<Refactoring> getRefactorings() throws RefactoringMinerTimedOutException {

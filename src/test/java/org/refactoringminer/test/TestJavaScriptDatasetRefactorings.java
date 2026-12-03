@@ -54,7 +54,13 @@ public class TestJavaScriptDatasetRefactorings {
 					.or(Refactorings.SplitParameter.getValue())
 					.or(Refactorings.ChangeMethodAccessModifier.getValue())
 					.or(Refactorings.ReplaceConditionalWithTernary.getValue())
-					.or(Refactorings.MergeConditional.getValue());
+					.or(Refactorings.MergeConditional.getValue())
+					.or(Refactorings.ChangeTypeDeclarationKind.getValue())
+					.or(Refactorings.ExtractTypeAlias.getValue())
+					.or(Refactorings.MoveTypeAlias.getValue())
+					.or(Refactorings.RenameTypeAlias.getValue())
+					.or(Refactorings.MoveAndRenameTypeAlias.getValue())
+					.or(Refactorings.ChangeTypeAliasAccessModifier.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareJavaScriptRefactorings(test, types);
 		test.assertExpectationsWithGitHubAPI(171, 2, 0);

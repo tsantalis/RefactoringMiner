@@ -93,7 +93,7 @@ Currently, it supports the detection of the following refactorings:
 79. Split Package
 80. Merge Package
 81. Localize Parameter
-82. Change Type Declaration Kind (`class`, `interface`, `enum`, `annotation`, `record`)
+82. Change Type Declaration Kind (`class`, `interface`, `enum`, `annotation`, `record`, `type alias`)
 83. Collapse Hierarchy
 84. Replace Loop with Pipeline
 85. Replace Anonymous with Lambda
@@ -138,3 +138,7 @@ Currently, it supports the detection of the following refactorings:
 109. Migrate Parameterized Test (JUnit 4 @RunWith(Parameterized.class) to JUnit 5 @ParameterizedTest)
 110. Split Fixture
 111. Extract Type Alias (TypeScript inline object type to a type alias)
+112. Move Type Alias
+113. Rename Type Alias
+114. Move and Rename Type Alias
+115. Change Type Alias Access Modifier

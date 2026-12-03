@@ -185,7 +185,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 </details>
 
 <details>
-<summary>API changes (54)</summary>
+<summary>API changes (58)</summary>
 
 	1. Rename Variable
 	2. Rename Parameter
@@ -238,9 +238,13 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 	49. Change Class Access Modifier
 	50. Add Class Modifier (final, static, abstract)
 	51. Remove Class Modifier (final, static, abstract)
-	52. Change Type Declaration Kind (class, interface, enum, annotation, record)
+	52. Change Type Declaration Kind (class, interface, enum, annotation, record, type alias)
 	53. Move Annotation
 	54. Extract Type Alias (TypeScript inline object type to a type alias)
+	55. Move Type Alias
+	56. Rename Type Alias
+	57. Move and Rename Type Alias
+	58. Change Type Alias Access Modifier
 </details>
 
 <details>

@@ -100,8 +100,8 @@ public class UnifiedModelDiffRefactoringsMatcher {
         }
     }
 
-    //the type aliases that stay in their file, which is renamed or moved together with a class declared in it, i.e., private typealias Action
-    //in MockDuplexResponseBody.kt, renamed to MockStreamHandler.kt with its class (okhttp 34bb1253)
+    //the type aliases that stay in their namespace, while their file is renamed or moved, i.e., private typealias Action in the package
+    //mockwebserver3.internal.duplex, when MockDuplexResponseBody.kt is renamed to MockStreamHandler.kt (okhttp 34bb1253)
     private void processModelDiffTypeAliasDiffs() {
         for (UMLTypeAliasDiff typeAliasDiff : modelDiff.getTypeAliasDiffList()) {
             UMLTypeAlias typeAlias1 = typeAliasDiff.getRemovedTypeAlias();

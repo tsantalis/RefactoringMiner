@@ -473,7 +473,7 @@ public class UMLModelDiff {
 
 	//the classes declared as type aliases with the same name in the same file, or the reverse, i.e., interface Account extends User {} -> type Account = User
 	private List<UMLClassTypeAliasDiff> classTypeAliasDiffList = new ArrayList<>();
-	//the type aliases that stay in their file, which is renamed or moved together with a class declared in it, like the inner classes of a moved or renamed class
+	//the type aliases that stay in their namespace, while their file is renamed or moved, i.e., a Kotlin type alias in a file renamed in the same package
 	private List<UMLTypeAliasDiff> typeAliasDiffList = new ArrayList<>();
 
 	public void addUMLClassTypeAliasDiff(UMLClassTypeAliasDiff classTypeAliasDiff) {
@@ -4818,12 +4818,19 @@ public class UMLModelDiff {
 		List<Refactoring> typeAliasRefactorings = new ArrayList<>();
 		List<UMLTypeAlias> removedTypeAliases = new ArrayList<>();
 		List<UMLTypeAlias> addedTypeAliases = new ArrayList<>();
+		Map<UMLTypeAlias, UMLClass> containers = new IdentityHashMap<>();
 		List<UMLClassBaseDiff> classDiffs = new ArrayList<>();
 		classDiffs.addAll(commonClassDiffList);
 		classDiffs.addAll(classMoveDiffList);
 		classDiffs.addAll(innerClassMoveDiffList);
 		classDiffs.addAll(classRenameDiffList);
 		for(UMLClassBaseDiff classDiff : classDiffs) {
+			for(UMLTypeAlias typeAlias : classDiff.getOriginalClass().getTypeAliasList()) {
+				containers.put(typeAlias, classDiff.getOriginalClass());
+			}
+			for(UMLTypeAlias typeAlias : classDiff.getNextClass().getTypeAliasList()) {
+				containers.put(typeAlias, classDiff.getNextClass());
+			}
 			Optional<UMLTypeAliasListDiff> typeAliasListDiff = classDiff.getTypeAliasListDiff();
 			if(typeAliasListDiff.isEmpty()) {
 				//one of the classes has no type aliases
@@ -4831,7 +4838,13 @@ public class UMLModelDiff {
 				addedTypeAliases.addAll(classDiff.getNextClass().getTypeAliasList());
 				continue;
 			}
-			//the type aliases of a moved or renamed class move with it, like its inner classes
+			//the type aliases of a moved or renamed class move with it, like its inner classes, while those of a module move when its namespace changes
+			boolean moved = classDiff.getOriginalClass().isModule() && classDiff.getNextClass().isModule() && namespaceChanged(classDiff.getOriginalClass(), classDiff.getNextClass());
+			if(moved) {
+				for(Pair<UMLTypeAlias, UMLTypeAlias> pair : typeAliasListDiff.get().getCommonTypeAliases()) {
+					typeAliasRefactorings.add(new MoveTypeAliasRefactoring(pair.getLeft(), pair.getRight()));
+				}
+			}
 			for(UMLTypeAliasDiff typeAliasDiff : typeAliasListDiff.get().getTypeAliasDiffs()) {
 				UMLTypeAlias typeAlias1 = typeAliasDiff.getRemovedTypeAlias();
 				UMLTypeAlias typeAlias2 = typeAliasDiff.getAddedTypeAlias();
@@ -4842,7 +4855,10 @@ public class UMLModelDiff {
 					continue;
 				}
 				if(typeAliasDiff.isNameChanged()) {
-					typeAliasRefactorings.add(new RenameTypeAliasRefactoring(typeAlias1, typeAlias2));
+					typeAliasRefactorings.add(moved ? new MoveAndRenameTypeAliasRefactoring(typeAlias1, typeAlias2) : new RenameTypeAliasRefactoring(typeAlias1, typeAlias2));
+				}
+				else if(moved) {
+					typeAliasRefactorings.add(new MoveTypeAliasRefactoring(typeAlias1, typeAlias2));
 				}
 				if(typeAliasDiff.isVisibilityChanged()) {
 					typeAliasRefactorings.add(new ChangeTypeAliasAccessModifierRefactoring(typeAlias1.getVisibility(), typeAlias2.getVisibility(), typeAlias1, typeAlias2));
@@ -4852,10 +4868,16 @@ public class UMLModelDiff {
 			addedTypeAliases.addAll(typeAliasListDiff.get().getAddedTypeAliases());
 		}
 		for(UMLClass removedClass : removedClasses) {
-			removedTypeAliases.addAll(removedClass.getTypeAliasList());
+			for(UMLTypeAlias typeAlias : removedClass.getTypeAliasList()) {
+				removedTypeAliases.add(typeAlias);
+				containers.put(typeAlias, removedClass);
+			}
 		}
 		for(UMLClass addedClass : addedClasses) {
-			addedTypeAliases.addAll(addedClass.getTypeAliasList());
+			for(UMLTypeAlias typeAlias : addedClass.getTypeAliasList()) {
+				addedTypeAliases.add(typeAlias);
+				containers.put(typeAlias, addedClass);
+			}
 		}
 		//the type aliases paired with classes are not removed or added
 		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
@@ -4877,7 +4899,9 @@ public class UMLModelDiff {
 			if(removed.size() == 1 && added != null && added.size() == 1) {
 				UMLTypeAlias typeAlias1 = removed.get(0);
 				UMLTypeAlias typeAlias2 = added.get(0);
-				if(fileRenamedOrMovedWithClass(typeAlias1.getSourceFile(), typeAlias2.getSourceFile())) {
+				UMLClass container1 = containers.get(typeAlias1);
+				UMLClass container2 = containers.get(typeAlias2);
+				if(container1 != null && container2 != null && container1.isModule() && container2.isModule() && !namespaceChanged(container1, container2)) {
 					typeAliasDiffList.add(new UMLTypeAliasDiff(typeAlias1, typeAlias2));
 				}
 				else {
@@ -4891,18 +4915,13 @@ public class UMLModelDiff {
 		return typeAliasRefactorings;
 	}
 
-	//the type alias stays in its file, which is renamed or moved together with a class declared in it, i.e., private typealias Action in
-	//MockDuplexResponseBody.kt, renamed to MockStreamHandler.kt with its class MockDuplexResponseBody (okhttp 34bb1253)
-	private boolean fileRenamedOrMovedWithClass(String originalFile, String nextFile) {
-		List<UMLClassBaseDiff> classDiffs = new ArrayList<>();
-		classDiffs.addAll(classMoveDiffList);
-		classDiffs.addAll(classRenameDiffList);
-		for(UMLClassBaseDiff classDiff : classDiffs) {
-			if(classDiff.getOriginalClass().getSourceFile().equals(originalFile) && classDiff.getNextClass().getSourceFile().equals(nextFile)) {
-				return true;
-			}
+	//the namespace of the type aliases of a module: the package of a Kotlin file, i.e., private typealias Action stays in mockwebserver3.internal.duplex,
+	//when MockDuplexResponseBody.kt is renamed to MockStreamHandler.kt (okhttp 34bb1253), and the file of a TypeScript or Python module
+	private static boolean namespaceChanged(UMLClass module1, UMLClass module2) {
+		if(module1.getSourceFile().endsWith(".kt") && module2.getSourceFile().endsWith(".kt")) {
+			return !module1.getPackageName().equals(module2.getPackageName());
 		}
-		return false;
+		return !module1.getSourceFile().equals(module2.getSourceFile());
 	}
 
 	public List<Refactoring> getRefactorings() throws RefactoringMinerTimedOutException {

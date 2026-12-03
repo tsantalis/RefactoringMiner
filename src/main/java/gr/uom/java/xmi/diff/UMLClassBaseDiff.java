@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -28,6 +29,7 @@ import gr.uom.java.xmi.ModuleContainer;
 import gr.uom.java.xmi.UMLAnnotation;
 import gr.uom.java.xmi.UMLAnonymousClass;
 import gr.uom.java.xmi.LocationInfoProvider;
+import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import org.refactoringminer.util.PathFileUtils;
@@ -1281,7 +1283,9 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			UMLAttribute removedAttribute = removedAttributeIterator.next();
 			for(Iterator<UMLAttribute> addedAttributeIterator = addedAttributes.iterator(); addedAttributeIterator.hasNext();) {
 				UMLAttribute addedAttribute = addedAttributeIterator.next();
-				if(removedAttribute.getName().equals(addedAttribute.getName())) {
+				//the attributes of union members are paired only within the paired members, i.e., not type of { type: 'set-connection-string-error'; errorMessage }
+				//with type of { type: 'set-enable-editing-connection-string'; enableEditing } (compass 199d4255)
+				if(removedAttribute.getName().equals(addedAttribute.getName()) && !(inUnionMembers(removedAttribute) && inUnionMembers(addedAttribute))) {
 					UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, addedAttribute, this, modelDiff);
 					refactorings.addAll(attributeDiff.getRefactorings());
 					addedAttributeIterator.remove();
@@ -1401,7 +1405,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			if(attribute.getName().isEmpty()) {
 				continue;
 			}
-    		UMLAttribute attributeWithTheSameName = nextClass.attributeWithTheSameNameIgnoringChangedType(attribute);
+    		UMLAttribute attributeWithTheSameName = attributeWithTheSameNameInPairedUnionMember(attribute, nextClass, true);
 			if(attributeWithTheSameName == null) {
     			this.removedAttributes.add(attribute);
     		}
@@ -1425,7 +1429,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			if(attribute.getName().isEmpty()) {
 				continue;
 			}
-    		UMLAttribute attributeWithTheSameName = originalClass.attributeWithTheSameNameIgnoringChangedType(attribute);
+    		UMLAttribute attributeWithTheSameName = attributeWithTheSameNameInPairedUnionMember(attribute, originalClass, false);
 			if(attributeWithTheSameName == null) {
     			this.addedAttributes.add(attribute);
     		}
@@ -1445,6 +1449,137 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
     			}
 			}
     	}
+	}
+
+	//the members of the two unions paired in processAttributes, computed once
+	private UnionMemberPairs unionMemberPairs;
+
+	//the attribute with the same name of the other class, or, when both classes are unions with object type members, of the paired member of the other union,
+	//since several members declare attributes with the same name, i.e., type in each member of type Action = { type: 'set-connection-string-error'; errorMessage } | ...
+	private UMLAttribute attributeWithTheSameNameInPairedUnionMember(UMLAttribute attribute, UMLAbstractClass otherClass, boolean original) {
+		if(!inUnionMembers(attribute)) {
+			return otherClass.attributeWithTheSameNameIgnoringChangedType(attribute);
+		}
+		return attributeInPairedUnionMember(attribute, original);
+	}
+
+	//the attribute is declared by a member of a union, and the other class is also a union
+	protected boolean inUnionMembers(UMLAttribute attribute) {
+		return attribute.getUnionMember() >= 0 && hasUnionMembers(originalClass) && hasUnionMembers(nextClass);
+	}
+
+	//the attribute with the same name in the member of the other union paired with the member of the attribute, or null when the member is not paired
+	protected UMLAttribute attributeInPairedUnionMember(UMLAttribute attribute, boolean original) {
+		UMLAbstractClass otherClass = original ? nextClass : originalClass;
+		if(unionMemberPairs == null) {
+			unionMemberPairs = pairUnionMembers(unionMembers(originalClass), unionMembers(nextClass));
+		}
+		Integer otherMember = original ? unionMemberPairs.get(attribute.getUnionMember()) : unionMemberPairs.inverse(attribute.getUnionMember());
+		if(otherMember == null) {
+			return null;
+		}
+		for(UMLAttribute otherAttribute : otherClass.getAttributes()) {
+			if(otherAttribute.getUnionMember() == otherMember && otherAttribute.getName().equals(attribute.getName())) {
+				return otherAttribute;
+			}
+		}
+		return null;
+	}
+
+	private static boolean hasUnionMembers(UMLAbstractClass umlClass) {
+		return umlClass.getAttributes().stream().anyMatch(attribute -> attribute.getUnionMember() >= 0);
+	}
+
+	private static Map<Integer, List<UMLAttribute>> unionMembers(UMLAbstractClass umlClass) {
+		Map<Integer, List<UMLAttribute>> members = new LinkedHashMap<>();
+		for(UMLAttribute attribute : umlClass.getAttributes()) {
+			if(attribute.getUnionMember() >= 0) {
+				members.computeIfAbsent(attribute.getUnionMember(), k -> new ArrayList<>()).add(attribute);
+			}
+		}
+		return members;
+	}
+
+	private record UnionMemberPairs(Map<Integer, Integer> pairs) {
+		Integer get(int member1) {
+			return pairs.get(member1);
+		}
+		Integer inverse(int member2) {
+			for(Map.Entry<Integer, Integer> entry : pairs.entrySet()) {
+				if(entry.getValue() == member2) {
+					return entry.getKey();
+				}
+			}
+			return null;
+		}
+	}
+
+	//the members of two unions paired by their identical attributes, when each one is the only best match of the other, i.e., { type: 'set-form-errors'; errors } with itself
+	//and { type: 'set-connection-string-state'; newState } with { type: 'set-connection-form-state'; newState }, but not { type: 'set-connection-string-error'; errorMessage }
+	//with { type: 'set-enable-editing-connection-string'; enableEditing }, which share no identical attribute (compass 199d4255), then the remaining members with the same
+	//attribute names, when no other remaining member has them
+	private static UnionMemberPairs pairUnionMembers(Map<Integer, List<UMLAttribute>> members1, Map<Integer, List<UMLAttribute>> members2) {
+		Map<Integer, Integer> pairs = new LinkedHashMap<>();
+		for(Map.Entry<Integer, List<UMLAttribute>> member1 : members1.entrySet()) {
+			Integer best2 = bestUnionMember(member1.getValue(), members2);
+			if(best2 != null && member1.getKey().equals(bestUnionMember(members2.get(best2), members1))) {
+				pairs.put(member1.getKey(), best2);
+			}
+		}
+		Map<Set<String>, List<Integer>> remaining1 = new LinkedHashMap<>();
+		for(Map.Entry<Integer, List<UMLAttribute>> member1 : members1.entrySet()) {
+			if(!pairs.containsKey(member1.getKey())) {
+				remaining1.computeIfAbsent(attributeNames(member1.getValue()), k -> new ArrayList<>()).add(member1.getKey());
+			}
+		}
+		Map<Set<String>, List<Integer>> remaining2 = new LinkedHashMap<>();
+		for(Map.Entry<Integer, List<UMLAttribute>> member2 : members2.entrySet()) {
+			if(!pairs.containsValue(member2.getKey())) {
+				remaining2.computeIfAbsent(attributeNames(member2.getValue()), k -> new ArrayList<>()).add(member2.getKey());
+			}
+		}
+		for(Map.Entry<Set<String>, List<Integer>> names : remaining1.entrySet()) {
+			List<Integer> others = remaining2.get(names.getKey());
+			if(names.getValue().size() == 1 && others != null && others.size() == 1) {
+				pairs.put(names.getValue().get(0), others.get(0));
+			}
+		}
+		return new UnionMemberPairs(pairs);
+	}
+
+	//the only member of the other union with the most identical attributes, or null when none has any or several have as many
+	private static Integer bestUnionMember(List<UMLAttribute> member, Map<Integer, List<UMLAttribute>> otherMembers) {
+		Integer best = null;
+		int max = 0;
+		boolean unique = false;
+		for(Map.Entry<Integer, List<UMLAttribute>> otherMember : otherMembers.entrySet()) {
+			int identical = 0;
+			for(UMLAttribute attribute : member) {
+				for(UMLAttribute otherAttribute : otherMember.getValue()) {
+					if(attribute.getName().equals(otherAttribute.getName()) && attribute.getType() != null && attribute.getType().equals(otherAttribute.getType())) {
+						identical++;
+						break;
+					}
+				}
+			}
+			if(identical > max) {
+				max = identical;
+				best = otherMember.getKey();
+				unique = true;
+			}
+			else if(identical == max && identical > 0) {
+				unique = false;
+			}
+		}
+		return unique ? best : null;
+	}
+
+	private static Set<String> attributeNames(List<UMLAttribute> member) {
+		Set<String> names = new TreeSet<>();
+		for(UMLAttribute attribute : member) {
+			names.add(attribute.getName());
+		}
+		return names;
 	}
 
 	//a C/C++ function defined in a branch of a conditional group, whose counterpart in a sibling branch is matched with a function of the same name

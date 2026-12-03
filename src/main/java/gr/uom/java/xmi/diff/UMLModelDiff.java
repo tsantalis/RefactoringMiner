@@ -3521,6 +3521,12 @@ public class UMLModelDiff {
 			UMLType addedClassSuperType = addedClass.getSuperclass();
 			if(!addedClass.isInterface()) {
 				for(UMLClassBaseDiff classDiff : classDiffs) {
+					//an object literal (not a Kotlin object declaration) is a value, and not extracted from the members of a type, i.e., const tabsProps = { namespace, initialAggregation, ... }
+					//in the component CollectionTab is not extracted from type CollectionState = { ...; initialAggregation?: unknown; ... } (compass 63036d30)
+					if(addedClass.isObject() && addedClass.getLocationInfo().getCodeElementType() != CodeElementType.OBJECT_DECLARATION &&
+							(classDiff.getOriginalClass().isTypeAlias() || classDiff.getOriginalClass().isInterface())) {
+						continue;
+					}
 					UMLType classDiffSuperType = classDiff.getNewSuperclass();
 					boolean commonSuperType = addedClassSuperType != null && classDiffSuperType != null &&
 							addedClassSuperType.getClassType().equals(classDiffSuperType.getClassType());

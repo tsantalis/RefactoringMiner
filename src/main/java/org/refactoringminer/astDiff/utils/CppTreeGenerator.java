@@ -2221,6 +2221,41 @@ public class CppTreeGenerator {
 		return regions;
 	}
 
+	//the labeled statement followed by the statements of the branches that are not taken between the label and its statement, i.e., f(p); and g: in
+	//out: #ifdef X f(p); g: #endif h(p);, which the model parses with the code of the branches, so that the label has f(p) and h(p); is the statement of g, or null
+	private Node labelWithInactiveBranches(Node name, Node nested) {
+		List<Node> branches = new ArrayList<>();
+		for(int[] region : inactiveRegions(source.translationUnit)) {
+			if(region[0] >= name.end && region[1] <= nested.start) {
+				//a label at the end of the branch is parsed with an empty statement, which the statement of the code replaces
+				String code = content.substring(region[0], region[1]).stripTrailing();
+				Map<Integer, String> insertions = code.endsWith(":") ? Map.of(region[0] + code.length(), ";") : Map.of();
+				List<Node> nodes = reparse(region[0], region[1], Context.BLOCK, Set.of(), insertions);
+				if(nodes.isEmpty() || failed(nodes)) {
+					return null;
+				}
+				branches.addAll(nodes);
+			}
+		}
+		if(branches.isEmpty()) {
+			return null;
+		}
+		Node last = branches.get(branches.size() - 1);
+		if(last.type.equals("labeled_statement") && last.last() != null && last.last().start == last.last().end) {
+			last.children.set(last.children.size() - 1, nested);
+			nested.parent = last;
+			last.end = nested.end;
+		}
+		else {
+			branches.add(nested);
+		}
+		Node first = branches.remove(0);
+		List<Node> nodes = new ArrayList<>();
+		nodes.add(node("labeled_statement", name.start, first.end, name, first));
+		nodes.addAll(branches);
+		return inline(nodes);
+	}
+
 	//the else clauses of a branch that is not taken, which continue the if statement right before the branch, i.e., else if (c) z; in
 	//if (a) x; else if (b) y; #ifdef NAS else if (c) z; #endif, are in the last if statement of its else clauses, like in the model,
 	//which parses the code of the branch with the code before it, and the if statements and the else clauses containing it end with the branch
@@ -4194,7 +4229,13 @@ public class CppTreeGenerator {
 			return node("goto_statement", statement, name(gotoStatement.getName(), NameKind.LABEL));
 		}
 		if(statement instanceof IASTLabelStatement label) {
-			return node("labeled_statement", statement, name(label.getName(), NameKind.LABEL), statement(label.getNestedStatement()));
+			Node name = name(label.getName(), NameKind.LABEL);
+			Node nested = statement(label.getNestedStatement());
+			Node withBranches = nested != null ? labelWithInactiveBranches(name, nested) : null;
+			if(withBranches != null) {
+				return withBranches;
+			}
+			return node("labeled_statement", statement, name, nested);
 		}
 		if(statement instanceof ICPPASTTryBlockStatement tryStatement) {
 			List<Node> children = new ArrayList<>();
@@ -4336,9 +4377,41 @@ public class CppTreeGenerator {
 				nodes.addAll(branches);
 				return inline(nodes);
 			}
+			Node continued = elseContinuations(start(ifStatement), children, then.end, elseStart);
+			if(continued != null && appendToIfChain(continued, List.of(elseClauseNode))) {
+				return continued;
+			}
 			children.add(elseClauseNode);
 		}
 		return node("if_statement", ifStatement, children);
+	}
+
+	//the if statement continued by the branches that are not taken between its statement and its else clause, which all start with else,
+	//i.e., else if (c) z; in if (b) y; #ifdef NAS else if (c) z; #endif else w;, which the model parses with the code before them,
+	//so that the else clause continues the last if statement of the branches, or null
+	private Node elseContinuations(int start, List<Node> children, int thenEnd, int elseStart) {
+		List<int[]> regions = new ArrayList<>();
+		for(int[] region : inactiveRegions(source.translationUnit)) {
+			if(region[0] >= thenEnd && region[1] <= elseStart) {
+				regions.add(region);
+			}
+		}
+		if(regions.isEmpty()) {
+			return null;
+		}
+		Node ifNode = node("if_statement", start, thenEnd, new ArrayList<>(children));
+		for(int[] region : regions) {
+			int regionElse = elseContinuation(region[0], region[1]);
+			List<Node> nodes = regionElse >= 0 ? reparse(region[0], region[1], Context.BLOCK) : List.of();
+			if(nodes.size() != 1 || !nodes.get(0).type.equals(INLINE) || nodes.get(0).children.size() != 2 || !nodes.get(0).last().type.equals("if_statement")) {
+				return null;
+			}
+			Node elseClause = node("else_clause", regionElse, nodes.get(0).last().end, nodes.get(0).children);
+			if(!appendToIfChain(ifNode, List.of(elseClause))) {
+				return null;
+			}
+		}
+		return ifNode;
 	}
 
 	private List<Node> inactiveBeforeElse(int start, int end) {

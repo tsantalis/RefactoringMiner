@@ -940,7 +940,7 @@ public class CppFileProcessor {
 		return new ParsedFile(translationUnit, preamble, content, knrDeclarations, prototypeMacros, untakenDirectives);
 	}
 
-	//the code of the branches taken by the parser without nested directives with a problem that continues past the end of the branch, by the offsets of their directives,
+	//the code of the branches taken by the parser without nested directives with a problem that continues past the end of the branch or is the code of the branch, by the offsets of their directives,
 	//i.e., Call UPDATE_HASH() MIN_MATCH-3 more times after #if MIN_MATCH != 3, whose problem continues into the while statement after the #endif
 	private static Map<Integer, int[]> unparsedTakenBranches(IASTTranslationUnit translationUnit, String content) {
 		List<int[]> problems = new ArrayList<>();
@@ -974,7 +974,18 @@ public class CppFileProcessor {
 			int start = statement.getFileLocation().getNodeOffset() + statement.getFileLocation().getNodeLength();
 			int end = next.getFileLocation().getNodeOffset();
 			int endifEnd = next.getFileLocation().getNodeOffset() + next.getFileLocation().getNodeLength();
-			if(problems.stream().anyMatch(problem -> problem[0] >= start && problem[0] < end && problem[1] > endifEnd)) {
+			//or the code of the branch is one problem, i.e., the same text in the #if MIN_MATCH != 3 of deflate_fast, which only a comment and the end of the block follow
+			int codeStart = start;
+			while(codeStart < end && Character.isWhitespace(content.charAt(codeStart))) {
+				codeStart++;
+			}
+			int codeEnd = end;
+			while(codeEnd > codeStart && Character.isWhitespace(content.charAt(codeEnd - 1))) {
+				codeEnd--;
+			}
+			int branchStart = codeStart, branchEnd = codeEnd;
+			if(problems.stream().anyMatch(problem -> problem[0] >= start && problem[0] < end && problem[1] > endifEnd
+					|| branchStart < branchEnd && problem[0] == branchStart && problem[1] >= branchEnd)) {
 				branches.put(statement.getFileLocation().getNodeOffset(), new int[] {start, end});
 			}
 		}

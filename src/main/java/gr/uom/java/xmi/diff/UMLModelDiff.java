@@ -47,6 +47,7 @@ import gr.uom.java.xmi.decomposition.TernaryOperatorExpression;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapperComparator;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
+import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.VariableReferenceExtractor;
 import gr.uom.java.xmi.decomposition.replacement.ClassInstanceCreationWithMethodInvocationReplacement;
 import gr.uom.java.xmi.decomposition.replacement.IntersectionReplacement;
@@ -8050,6 +8051,72 @@ public class UMLModelDiff {
 		return StringDistance.isNumeric(anonymousID) || Character.isLowerCase(anonymousID.charAt(0));
 	}
 
+	//the scope functions pass their receiver as the implicit lambda parameter, the other functions taking a lambda pass the elements of their receiver
+	private static final Set<String> KOTLIN_SCOPE_FUNCTIONS_WITH_IT = Set.of("let", "also", "takeIf", "takeUnless");
+
+	private static UMLType implicitLambdaParameterType(AbstractCall invocation, Map<String, Set<VariableDeclaration>> variableDeclarationMap, Map<String, VariableDeclaration> childFieldDeclarationMap) {
+		VariableDeclarationContainer container = invocation.getContainer();
+		//the innermost lambda without parameters enclosing the call, which is the container of the call made directly in its body
+		LambdaExpressionObject lambda = null;
+		if(container instanceof LambdaExpressionObject enclosingLambda) {
+			if(!enclosingLambda.getParameters().isEmpty()) {
+				return null;
+			}
+			lambda = enclosingLambda;
+			container = enclosingLambda.getOwner();
+		}
+		if(container == null) {
+			return null;
+		}
+		for(LambdaExpressionObject l : lambda != null ? List.<LambdaExpressionObject>of() : container.getAllLambdas()) {
+			if(l.getParameters().isEmpty() && l.getLocationInfo().subsumes(invocation.getLocationInfo()) &&
+					(lambda == null || lambda.getLocationInfo().subsumes(l.getLocationInfo()))) {
+				lambda = l;
+			}
+		}
+		if(lambda == null) {
+			return null;
+		}
+		//the innermost call taking the lambda
+		AbstractCall caller = null;
+		for(AbstractCall call : container.getAllOperationInvocations()) {
+			if(call != invocation && call.getLocationInfo().subsumes(lambda.getLocationInfo()) && !lambda.getLocationInfo().subsumes(call.getLocationInfo()) &&
+					(caller == null || caller.getLocationInfo().subsumes(call.getLocationInfo()))) {
+				caller = call;
+			}
+		}
+		if(caller == null || caller.getExpression() == null) {
+			return null;
+		}
+		VariableDeclaration receiver = null;
+		if(variableDeclarationMap.containsKey(caller.getExpression())) {
+			Set<VariableDeclaration> declarations = variableDeclarationMap.get(caller.getExpression());
+			if(declarations.size() == 1) {
+				receiver = declarations.iterator().next();
+			}
+		}
+		else if(childFieldDeclarationMap != null) {
+			receiver = childFieldDeclarationMap.get(caller.getExpression());
+		}
+		if(receiver == null) {
+			return null;
+		}
+		UMLType receiverType = receiver.getType();
+		List<UMLType> elementTypes = receiverType != null && !(receiverType instanceof InferredType) ? receiverType.getTypeArguments() : List.of();
+		if((receiverType == null || receiverType instanceof InferredType) && receiver.getInitializer() != null) {
+			//a collection created by a factory function with its element type, i.e., mutableListOf<Closeable>()
+			AbstractCall factory = receiver.getInitializer().invocationCoveringEntireFragment();
+			if(factory != null && factory.getExpression() == null && factory.getName().endsWith("Of")) {
+				elementTypes = factory.getTypeArguments();
+			}
+			receiverType = null;
+		}
+		if(KOTLIN_SCOPE_FUNCTIONS_WITH_IT.contains(caller.getName())) {
+			return receiverType;
+		}
+		return elementTypes.size() == 1 ? elementTypes.get(0) : null;
+	}
+
 	private boolean conflictingExpression(AbstractCall invocation, UMLOperation addedOperation, Map<String, Set<VariableDeclaration>> variableDeclarationMap, Map<String, VariableDeclaration> childFieldDeclarationMap) {
 		String expression = invocation.getExpression();
 		if(expression != null && expression.startsWith(invocation.getLANG().THIS_DOT)) {
@@ -8058,6 +8125,12 @@ public class UMLModelDiff {
 		if(expression != null && expression.startsWith("((") && expression.contains(")")) {
 			expression = expression.substring(2, expression.indexOf(")"));
 		}
+		//the implicit lambda parameter has the type of the element of the collection the lambda iterates, i.e., it in closeables.forEach { it.close() } with closeables = mutableListOf<Closeable>()
+		UMLType implicitParameterType = expression != null && expression.equals("it") && invocation.getLANG().equals(Constants.KOTLIN) ?
+				implicitLambdaParameterType(invocation, variableDeclarationMap, childFieldDeclarationMap) : null;
+		if(implicitParameterType != null) {
+			return !addedOperation.getNonQualifiedClassName().equals(implicitParameterType.getClassType()) && !superclassRelationship(addedOperation, implicitParameterType);
+		}
 		if(expression != null && variableDeclarationMap.containsKey(expression)) {
 			Set<VariableDeclaration> variableDeclarations = variableDeclarationMap.get(expression);
 			UMLClassBaseDiff classDiff = getUMLClassDiff(addedOperation.getClassName());
@@ -8065,7 +8138,7 @@ public class UMLModelDiff {
 			for(VariableDeclaration variableDeclaration : variableDeclarations) {
 				UMLType type = variableDeclaration.getType();
 				if(classDiff != null && type != null && classDiff.getNewSuperclass() != null &&
-						classDiff.getNewSuperclass().equals(type)) {
+						classDiff.getNewSuperclass().equals(type) && callThroughSupertype(addedOperation, type)) {
 					superclassRelationship = true;
 				}
 				if(type != null && !(type instanceof InferredType) && !addedOperation.getNonQualifiedClassName().equals(type.getClassType()) && !superclassRelationship) {
@@ -8095,9 +8168,21 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	private static boolean overridesSupertypeMethod(UMLOperation operation) {
+		return operation.hasOverrideAnnotation() || operation.getModifiers().stream().anyMatch(modifier -> modifier.getKeyword().equals("override"));
+	}
+
+	//a call on a receiver of a library supertype dispatches to the overriding methods of all its implementations, so it is not a call to an extracted method overriding the library method,
+	//i.e., it.close() on a Closeable in closeables.forEach { it.close() } is not a call to RandomAccessHprofReader.close() overriding Closeable.close(),
+	//while a call on a supertype of the project is, i.e., params.getSerializer(...) on NetworkParameters calling AbstractBitcoinNetParams.getSerializer(...)
+	private boolean callThroughSupertype(UMLOperation addedOperation, UMLType type) {
+		return type == null || !overridesSupertypeMethod(addedOperation) || findClassInChildModel(type.getClassType()) != null;
+	}
+
 	private boolean superclassRelationship(UMLOperation addedOperation, UMLType type) {
+		boolean supertypeCall = callThroughSupertype(addedOperation, type);
 		UMLClassBaseDiff classDiff = getUMLClassDiff(addedOperation.getClassName());
-		if(classDiff != null && type != null) {
+		if(supertypeCall && classDiff != null && type != null) {
 			if(classDiff.getNewSuperclass() != null && classDiff.getNewSuperclass().equals(type)) {
 				return true;
 			}
@@ -8129,7 +8214,7 @@ public class UMLModelDiff {
 			}
 		}
 		UMLClass addedClass = getAddedClass(addedOperation.getClassName());
-		if(addedClass != null && type != null) {
+		if(supertypeCall && addedClass != null && type != null) {
 			if(addedClass.getSuperclass() != null && addedClass.getSuperclass().equals(type)) {
 				return true;
 			}

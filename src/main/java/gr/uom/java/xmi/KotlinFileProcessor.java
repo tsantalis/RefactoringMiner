@@ -70,6 +70,7 @@ import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.AbstractStatement;
+import gr.uom.java.xmi.decomposition.KotlinFlattener;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.KotlinOperationBody;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
@@ -647,7 +648,7 @@ public class KotlinFileProcessor {
 						for(PsiElement element : argument.getChildren()) {
 							if(element instanceof KtValueArgumentList argumentList) {
 								for(KtValueArgument valueArgument : argumentList.getArguments()) {
-									enumConstant.addArgument(valueArgument.getText());
+									enumConstant.addArgument(KotlinFlattener.flatten(valueArgument));
 								}
 							}
 							

@@ -4367,6 +4367,83 @@
   "secondEndPos" : 5340
 }, {
   "firstType" : "ExpressionStatement",
+  "secondType" : "assignment",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "control_structure_body",
+  "firstPos" : 5232,
+  "secondPos" : 5158,
+  "firstEndPos" : 5406,
+  "secondEndPos" : 5334
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "message",
+  "secondLabel" : "message",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 5232,
+  "secondPos" : 5114,
+  "firstEndPos" : 5239,
+  "secondEndPos" : 5121
+}, {
+  "firstType" : "ASSIGNMENT_OPERATOR",
+  "secondType" : "affectation_operator",
+  "firstLabel" : "+=",
+  "secondLabel" : "+=",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "assignment",
+  "firstPos" : 5240,
+  "secondPos" : 5169,
+  "firstEndPos" : 5242,
+  "secondEndPos" : 5171
+}, {
+  "firstType" : "InfixExpression",
+  "secondType" : "additive_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "assignment",
+  "firstPos" : 5243,
+  "secondPos" : 5172,
+  "firstEndPos" : 5405,
+  "secondEndPos" : 5334
+}, {
+  "firstType" : "StringLiteral",
+  "secondType" : "string_literal",
+  "firstLabel" : "\" To see where this was allocated, set the OkHttpClient logger level to FINE: \"",
+  "secondLabel" : "\" To see where this was allocated, set the OkHttpClient logger level to FINE: \"",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "additive_expression",
+  "firstPos" : 5243,
+  "secondPos" : 5172,
+  "firstEndPos" : 5322,
+  "secondEndPos" : 5245
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "arithmetic_operator",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "additive_expression",
+  "firstPos" : 5333,
+  "secondPos" : 5246,
+  "firstEndPos" : 5334,
+  "secondEndPos" : 5247
+}, {
+  "firstType" : "StringLiteral",
+  "secondType" : "string_literal",
+  "firstLabel" : "\"Logger.getLogger(OkHttpClient.class.getName()).setLevel(Level.FINE);\"",
+  "secondLabel" : "\"Logger.getLogger(OkHttpClient.class.getName()).setLevel(Level.FINE);\"",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "additive_expression",
+  "firstPos" : 5335,
+  "secondPos" : 5258,
+  "firstEndPos" : 5405,
+  "secondEndPos" : 5334
+}, {
+  "firstType" : "ExpressionStatement",
   "secondType" : "call_expression",
   "firstLabel" : "",
   "secondLabel" : "",

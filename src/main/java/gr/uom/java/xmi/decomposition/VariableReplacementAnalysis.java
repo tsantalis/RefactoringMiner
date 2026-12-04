@@ -2303,8 +2303,10 @@ public class VariableReplacementAnalysis {
 			VariableDeclaration variableDeclaration2 = vdReplacement.getVariableDeclaration2();
 			VariableDeclarationContainer operation1 = vdReplacement.getOperation1();
 			VariableDeclarationContainer operation2 = vdReplacement.getOperation2();
+			//an unnamed lambda parameter cannot be referenced and is not renamed, i.e., _ in { _, requestBody, _, _ -> ... } -> { stream -> ... }
 			boolean lambdaParameter = variableDeclaration1.getLocationInfo().getCodeElementType().equals(CodeElementType.LAMBDA_EXPRESSION_PARAMETER) &&
-					variableDeclaration2.getLocationInfo().getCodeElementType().equals(CodeElementType.LAMBDA_EXPRESSION_PARAMETER);
+					variableDeclaration2.getLocationInfo().getCodeElementType().equals(CodeElementType.LAMBDA_EXPRESSION_PARAMETER) &&
+					!variableDeclaration1.getVariableName().equals("_") && !variableDeclaration2.getVariableName().equals("_");
 			if((variableReferences.size() > 1 && consistencyCheck(variableDeclaration1, variableDeclaration2, variableReferences)) ||
 					(variableReferences.size() == 1 && (replacementInLocalVariableDeclaration(vdReplacement.getVariableNameReplacement(), variableReferences) || lambdaParameter))) {
 				Set<AbstractCodeMapping> additionalReferences = VariableReferenceExtractor.findReferences(variableDeclaration1, variableDeclaration2, mappings);
@@ -2312,7 +2314,8 @@ public class VariableReplacementAnalysis {
 				allReferences.addAll(variableReferences);
 				allReferences.addAll(additionalReferences);
 				RenameVariableRefactoring ref = new RenameVariableRefactoring(variableDeclaration1, variableDeclaration2, operation1, operation2, allReferences, insideExtractedOrInlinedMethod);
-				if(!existsConflictingExtractVariableRefactoring(ref) && !existsConflictingMergeVariableRefactoring(ref) && !existsConflictingSplitVariableRefactoring(ref) && !existsConflictingParameter(ref)) {
+				if(!existsConflictingExtractVariableRefactoring(ref) && !existsConflictingMergeVariableRefactoring(ref) && !existsConflictingSplitVariableRefactoring(ref) && !existsConflictingParameter(ref) &&
+						!parameterOfNestedFunction(variableDeclaration1, operation1)) {
 					variableRenames.add(ref);
 					removedVariables.remove(variableDeclaration1);
 					addedVariables.remove(variableDeclaration2);
@@ -2328,6 +2331,10 @@ public class VariableReplacementAnalysis {
 		}
 		Map<Replacement, Set<AbstractCodeMapping>> replacementOccurrenceMap = getReplacementOccurrenceMap(ReplacementType.VARIABLE_NAME);
 		Set<Replacement> allConsistentRenames = allConsistentRenames(replacementOccurrenceMap);
+		//a rename to a variable, whose same-name member replaces another variable, is not consistent,
+		//i.e., computeRetainedSize -> heapDump in checkForLeaks, where heapDumpFile -> heapDump.heapDumpFile in heapDumpFile.exists() -> heapDump.heapDumpFile.exists()
+		Set<Replacement> memberReplacements = replacementsWithMemberOfNewVariable();
+		allConsistentRenames.removeIf(rename -> memberReplacements.stream().anyMatch(r -> r.getAfter().equals(rename.getAfter()) && !r.getBefore().equals(rename.getBefore())));
 		findAttributeMergesAcrossStatements(replacementOccurrenceMap, allConsistentRenames);
 		Map<Replacement, Set<AbstractCodeMapping>> finalConsistentRenames = new LinkedHashMap<Replacement, Set<AbstractCodeMapping>>();
 		for(Replacement replacement : allConsistentRenames) {
@@ -2369,7 +2376,7 @@ public class VariableReplacementAnalysis {
 					actualReferences.addAll(additionalReferences);
 					RenameVariableRefactoring ref = new RenameVariableRefactoring(variableDeclaration1, variableDeclaration2, operation1, operation2, actualReferences, insideExtractedOrInlinedMethod);
 					if(!existsConflictingExtractVariableRefactoring(ref) && !existsConflictingMergeVariableRefactoring(ref) && !existsConflictingSplitVariableRefactoring(ref) && !existsConflictingParameter(ref) &&
-							!replacedWithPreexistingParameterOfNestedFunction(variableDeclaration1, operation1, variableDeclaration2, operation2) &&
+							!replacedWithPreexistingParameterOfNestedFunction(variableDeclaration1, operation1, variableDeclaration2, operation2) && !parameterOfNestedFunction(variableDeclaration1, operation1) &&
 							variableDeclaration1.isVarargsParameter() == variableDeclaration2.isVarargsParameter() && matchedEnhancedForLoopFormalParameter(variableDeclaration1, variableDeclaration2)) {
 						variableRenames.add(ref);
 						removedVariables.remove(variableDeclaration1);
@@ -2490,6 +2497,22 @@ public class VariableReplacementAnalysis {
 
 	//a local variable of a function nested in the mapped container replaced with a parameter the function already had is not a rename, i.e., chartEvent -> e
 	//in eventHandler(e) of Chart.js 312773ba, where var chartEvent = Chart.platform.createEvent(e, me.chart); is inlined
+	//a parameter of a function nested in the analysed container, which is a container of its own, is renamed by the mapper of the nested function,
+	//i.e., context -> item in var Chart = function(context, config) {...} nested in module.exports = function() {...}
+	private boolean parameterOfNestedFunction(VariableDeclaration variableDeclaration, VariableDeclarationContainer container) {
+		return variableDeclaration.isParameter() && container.equals(this.operation1) && container instanceof UMLOperation operation &&
+				parameterOfNestedOperation(variableDeclaration, operation);
+	}
+
+	private static boolean parameterOfNestedOperation(VariableDeclaration variableDeclaration, UMLOperation operation) {
+		for(UMLOperation nestedOperation : operation.getNestedOperations()) {
+			if(nestedOperation.getParameterDeclarationList().contains(variableDeclaration) || parameterOfNestedOperation(variableDeclaration, nestedOperation)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private boolean replacedWithPreexistingParameterOfNestedFunction(VariableDeclaration variableDeclaration1, VariableDeclarationContainer function1,
 			VariableDeclaration variableDeclaration2, VariableDeclarationContainer function2) {
 		return !variableDeclaration1.isParameter() && variableDeclaration2.isParameter() && !function2.equals(this.operation2) &&
@@ -2702,6 +2725,57 @@ public class VariableReplacementAnalysis {
 		return false;
 	}
 
+	//a variable replaced with the same-name member of another variable, as the receiver or as an argument in the same position of a call,
+	//i.e., heapDumpFile -> heapDump in heapDumpFile.exists() -> heapDump.heapDumpFile.exists() and MemoryMappedFileBuffer(heapDumpFile) -> MemoryMappedFileBuffer(heapDump.heapDumpFile)
+	private Set<Replacement> replacementsWithMemberOfNewVariable() {
+		Set<Replacement> replacements = new LinkedHashSet<>();
+		for(AbstractCodeMapping mapping : mappings) {
+			for(Replacement replacement : mapping.getReplacements()) {
+				if(replacement instanceof MethodInvocationReplacement methodInvocationReplacement) {
+					replacements.addAll(replacementsWithMemberOfNewVariable(methodInvocationReplacement.getInvokedOperationBefore(), methodInvocationReplacement.getInvokedOperationAfter(),
+							mapping.getFragment1().getVariables(), mapping.getFragment2().getVariables()));
+				}
+			}
+		}
+		return replacements;
+	}
+
+	private Set<Replacement> replacementsWithMemberOfNewVariable(AbstractCall invocation1, AbstractCall invocation2, List<LeafExpression> variables1, List<LeafExpression> variables2) {
+		Set<Replacement> replacements = new LinkedHashSet<>();
+		if(invocation1.getExpression() != null && invocation2.getExpression() != null) {
+			Replacement replacement = replacementWithMemberOfNewVariable(invocation1.getExpression(), invocation2.getExpression(), variables1, variables2);
+			if(replacement != null) {
+				replacements.add(replacement);
+			}
+		}
+		if(invocation1.identicalName(invocation2) && invocation1.arguments().size() == invocation2.arguments().size()) {
+			for(int i=0; i<invocation1.arguments().size(); i++) {
+				Replacement replacement = replacementWithMemberOfNewVariable(invocation1.arguments().get(i), invocation2.arguments().get(i), variables1, variables2);
+				if(replacement != null) {
+					replacements.add(replacement);
+				}
+			}
+		}
+		return replacements;
+	}
+
+	private Replacement replacementWithMemberOfNewVariable(String before, String after, List<LeafExpression> variables1, List<LeafExpression> variables2) {
+		String suffix = "." + before;
+		if(after.endsWith(suffix) && after.length() > suffix.length()) {
+			String newVariable = after.substring(0, after.length() - suffix.length());
+			if(!newVariable.equals(before) && variables1.stream().anyMatch(variable -> variable.getString().equals(before)) &&
+					variables2.stream().anyMatch(variable -> variable.getString().equals(newVariable))) {
+				return new Replacement(before, newVariable, ReplacementType.VARIABLE_NAME, true);
+			}
+		}
+		return null;
+	}
+
+	private static boolean propertyOfCallResult(AbstractCodeMapping mapping, Replacement replacement) {
+		return mapping.getFragment1().getMethodInvocations().stream().noneMatch(call -> call.actualString().equals(replacement.getBefore())) &&
+				mapping.getFragment2().getMethodInvocations().stream().noneMatch(call -> call.actualString().equals(replacement.getAfter()));
+	}
+
 	private Map<Replacement, Set<AbstractCodeMapping>> getReplacementOccurrenceMap(ReplacementType type) {
 		Map<Replacement, Set<AbstractCodeMapping>> map = new LinkedHashMap<Replacement, Set<AbstractCodeMapping>>();
 		for(AbstractCodeMapping mapping : mappings) {
@@ -2720,7 +2794,9 @@ public class VariableReplacementAnalysis {
 						map.put(replacement, list);
 					}
 				}
-				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_ARRAY_ACCESS)) {
+				//an element replaced by a property of a call result is evidence for the array, i.e., keys -> pq.top().current().key in keys[0] -> pq.top().current().key
+				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_ARRAY_ACCESS) ||
+						(replacement.getType().equals(ReplacementType.ARRAY_ACCESS_REPLACED_WITH_METHOD_INVOCATION) && propertyOfCallResult(mapping, replacement))) {
 					String before = replacement.getBefore().contains("[") ? replacement.getBefore().substring(0, replacement.getBefore().indexOf("[")) : replacement.getBefore();
 					String after = replacement.getAfter().contains("[") ? replacement.getAfter().substring(0, replacement.getAfter().indexOf("[")) : replacement.getAfter();
 					Replacement variableReplacement = new Replacement(before, after, ReplacementType.VARIABLE_NAME, true);
@@ -2845,6 +2921,30 @@ public class VariableReplacementAnalysis {
 							Set<AbstractCodeMapping> list = new LinkedHashSet<AbstractCodeMapping>();
 							list.add(mapping);
 							map.put(variableReplacement, list);
+						}
+					}
+					else if(invocation1.getExpression() != null && invocation1.identicalExpression(invocation2) && invocation1.arguments().size() == invocation2.arguments().size()) {
+						//a variable passed in the same position of a call replaced on the same receiver joins the variables of the same statement replaced with the argument of the new call,
+						//i.e., FILE_PATH -> EVENT_BYTES in dataBuilder.putString(FILE_PATH, file.absolutePath).putLong(DURATION_MILLIS, durationMillis).putString(REASON, reason) -> dataBuilder.putByteArray(EVENT_BYTES, toByteArray())
+						for(int i=0; i<invocation1.arguments().size(); i++) {
+							String argument1 = invocation1.arguments().get(i);
+							String argument2 = invocation2.arguments().get(i);
+							if(!argument1.equals(argument2) &&
+									variables1.stream().anyMatch(variable -> variable.getString().equals(argument1)) &&
+									variables2.stream().anyMatch(variable -> variable.getString().equals(argument2)) &&
+									mapping.getReplacements().stream().anyMatch(r -> r.getType().equals(type) && r.getAfter().equals(argument2) && !r.getBefore().equals(argument1)) &&
+									!returnVariableMapping(mapping, replacement) &&
+									replacementNotInsideMethodSignatureOfAnonymousClass(mapping, replacement)) {
+								Replacement variableReplacement = new Replacement(argument1, argument2, ReplacementType.VARIABLE_NAME, true);
+								if(map.containsKey(variableReplacement)) {
+									map.get(variableReplacement).add(mapping);
+								}
+								else {
+									Set<AbstractCodeMapping> list = new LinkedHashSet<AbstractCodeMapping>();
+									list.add(mapping);
+									map.put(variableReplacement, list);
+								}
+							}
 						}
 					}
 				}

@@ -296,7 +296,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                         if (eligible)
                             for (AbstractCodeMapping abstractCodeMapping : renameVariableRefactoring.getReferences())
                                 if (abstractCodeMapping instanceof LeafMapping && !inOtherFiles(abstractCodeMapping.getFragment1(), abstractCodeMapping.getFragment2()))
-                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring.getOriginalVariable().getVariableName(), renameVariableRefactoring.getRenamedVariable().getVariableName(), LANG1, LANG2);
+                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring.getOriginalVariable().getVariableName(), renameVariableRefactoring.getRenamedVariable().getVariableName(), mappingStore, LANG1, LANG2);
                         break;
                     case RENAME_VARIABLE:
                         Set<AbstractCodeMapping> references = renameVariableRefactoring.getReferences();
@@ -309,7 +309,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                             }
                             if (eligible) {
                                 if (abstractCodeMapping instanceof LeafMapping && !inOtherFiles(abstractCodeMapping.getFragment1(), abstractCodeMapping.getFragment2())) {
-                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring.getOriginalVariable().getVariableName(), renameVariableRefactoring.getRenamedVariable().getVariableName(), LANG1, LANG2);
+                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring.getOriginalVariable().getVariableName(), renameVariableRefactoring.getRenamedVariable().getVariableName(), mappingStore, LANG1, LANG2);
                                 }
                             }
                         }
@@ -517,7 +517,30 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
         mappingStore.addMapping(srcAnnotationTree,dstAnnotationTree);
     }
 
-    private void findVariablesAndMatch(Tree srcStatement, Tree dstStatement, String originalVariableName, String renamedVariableName, Constants LANG1, Constants LANG2) {
+    private static boolean mappedNestedStatements(Tree srcRef, Tree dstRef, Tree srcStatement, Tree dstStatement, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
+        Tree nested1 = nestedStatement(srcRef, srcStatement, LANG1);
+        Tree nested2 = nestedStatement(dstRef, dstStatement, LANG2);
+        if (nested1 == null && nested2 == null)
+            return true;
+        if (nested1 == null || nested2 == null)
+            return false;
+        Set<Tree> dsts = mappingStore.getDsts(nested1);
+        return dsts != null && dsts.contains(nested2);
+    }
+
+    //the innermost statement nested in the given statement that contains the reference, i.e., val task = result.data in the lambda body of
+    //tasksRepository.getTask(taskId).let { result -> if (result is Success) { val task = result.data ... } }
+    private static Tree nestedStatement(Tree ref, Tree statement, Constants LANG) {
+        for (Tree current = ref; current != null && current != statement; current = current.getParent()) {
+            Tree parent = current.getParent();
+            if (parent != null && (parent.getType().name.equals(LANG.STATEMENTS) || parent.getType().name.equals(LANG.BLOCK))) {
+                return current;
+            }
+        }
+        return null;
+    }
+
+    private void findVariablesAndMatch(Tree srcStatement, Tree dstStatement, String originalVariableName, String renamedVariableName, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
         List<Tree> srcRefs = TreeUtilFunctions.findVariable(srcStatement,originalVariableName,LANG1);
         List<Tree> dstRefs = TreeUtilFunctions.findVariable(dstStatement,renamedVariableName,LANG2);
         if (srcRefs == null || dstRefs == null) return;
@@ -532,11 +555,16 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
             }
             else {
                 //TODO: Begin with the one with fewer occurrences, find the match with the exact same parent type
+                //each reference is matched once, and only with a reference of the same nested statement mapping, i.e., the references inside the statements
+                //of detectedLeaks.forEach { detectedLeak -> ... } -> applicationLeaks.forEach { applicationLeak -> ... } are matched only if their statements are mapped
+                Set<Tree> matchedDstRefs = new HashSet<>();
                 for (Tree srcRef : srcRefs) {
                     for (Tree dstRef : dstRefs) {
-                        if (srcRef.getParent() != null && dstRef.getParent() != null &&
-                                srcRef.getParent().getType().name.equals(dstRef.getParent().getType().name)) {
+                        if (!matchedDstRefs.contains(dstRef) && srcRef.getParent() != null && dstRef.getParent() != null &&
+                                srcRef.getParent().getType().name.equals(dstRef.getParent().getType().name) &&
+                                mappedNestedStatements(srcRef, dstRef, srcStatement, dstStatement, mappingStore, LANG1, LANG2)) {
                             addVariableMapping(srcRef, dstRef, originalVariableName, renamedVariableName, LANG1, LANG2);
+                            matchedDstRefs.add(dstRef);
                             break;
                         }
                     }

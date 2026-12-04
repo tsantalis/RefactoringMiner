@@ -1181,6 +1181,13 @@
         "validators": null
     }, {
         "type": "Rename Variable",
+        "description": "Rename Variable result : Inferred to task : Inferred in method private loadTask(taskId String) from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskViewModel",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
         "description": "Rename Variable result : Inferred to task : Inferred in method public saveTask_retrievesTask() from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSourceTest",
         "comment": null,
         "validation": "TP",
@@ -3747,14 +3754,14 @@
         "validators": null
     }, {
         "type": "Merge Conditional",
-        "description": "Merge Conditional [super.displayLoadStateAsItem(loadState) || (loadState is LoadState.NotLoading && loadState.endOfPaginationReached), if(isLoadEndDisplay)] to return super.displayLoadStateAsItem(loadState) in method public displayLoadStateAsItem(loadState LoadState) : Boolean from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
+        "description": "Merge Conditional [super.displayLoadStateAsItem(loadState) || (loadState is LoadState.NotLoading && loadState.endOfPaginationReached), if(isLoadEndDisplay)] to return super.displayLoadStateAsItem(loadState) || (!isAutoLoadMore && (loadState is LoadState.NotLoading && !loadState.endOfPaginationReached)) || (isLoadEndDisplay && (loadState is LoadState.NotLoading && loadState.endOfPaginationReached)) in method public displayLoadStateAsItem(loadState LoadState) : Boolean from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Merge Conditional",
-        "description": "Merge Conditional [super.displayLoadStateAsItem(loadState), if(isLoadEndDisplay)] to return super.displayLoadStateAsItem(loadState) in method public displayLoadStateAsItem(loadState LoadState) : Boolean from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
+        "description": "Merge Conditional [super.displayLoadStateAsItem(loadState), if(isLoadEndDisplay)] to return super.displayLoadStateAsItem(loadState) || (!isAutoLoadMore && (loadState is LoadState.NotLoading && !loadState.endOfPaginationReached)) || (isLoadEndDisplay && (loadState is LoadState.NotLoading && loadState.endOfPaginationReached)) in method public displayLoadStateAsItem(loadState LoadState) : Boolean from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -7812,7 +7819,7 @@
         "validators": null
     }, {
         "type": "Add Method Annotation",
-        "description": "Add Method Annotation @Deprecated(\"Replaced by HprofIndex.indexRecordsOf().openHeapGraph() or File.openHeapGraph()\", replaceWith = ReplaceWith( \"HprofIndex.indexRecordsOf(hprof, proguardMapping, indexedGcRootTypes)\" + \".openHeapGraph()\" )) in method public indexHprof(hprof Hprof, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HeapGraph from class shark.HprofHeapGraph.Companion",
+        "description": "Add Method Annotation @Deprecated(\"Replaced by HprofIndex.indexRecordsOf().openHeapGraph() or File.openHeapGraph()\", replaceWith = ReplaceWith(\"HprofIndex.indexRecordsOf(hprof, proguardMapping, indexedGcRootTypes)\" + \".openHeapGraph()\")) in method public indexHprof(hprof Hprof, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HeapGraph from class shark.HprofHeapGraph.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -8918,6 +8925,13 @@
     }, {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public readSize() : Int extracted from public computeShallowSize(graphObject GraphObjectRecord) : Int in class leakcanary.HprofGraph & moved to class leakcanary.GraphObjectRecord.GraphPrimitiveArrayRecord",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable reader : Inferred in method public render(context Context, heapDumpFile File, sourceWidth Int, sourceHeight Int, sourceBytesPerPixel Int) : Bitmap from class leakcanary.internal.activity.screen.HeapDumpRenderer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10796,7 +10810,7 @@
         "validators": null
     }, {
         "type": "Replace Loop With Pipeline",
-        "description": "Replace Loop With Pipeline for((key, value) in classObj!!.staticFieldValues) with hydratedClass.staticFieldNames.forEachIndexed { index, fieldName -> in method private describeFields(parser HprofParser, record ObjectRecord) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
+        "description": "Replace Loop With Pipeline for((key, value) in classObj!!.staticFieldValues) with hydratedClass.staticFieldNames.forEachIndexed { index, fieldName -> leakReferences.add(LeakReference(STATIC_FIELD, fieldName, hydratedClass.record.staticFields[index].value)) } in method private describeFields(parser HprofParser, record ObjectRecord) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10810,14 +10824,14 @@
         "validators": null
     }, {
         "type": "Replace Loop With Pipeline",
-        "description": "Replace Loop With Pipeline for((key, value) in classObj.staticFieldValues) with instance.classHierarchy[0].staticFieldNames.forEachIndexed { index, fieldName -> in method private describeFields(parser HprofParser, record ObjectRecord) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
+        "description": "Replace Loop With Pipeline for((key, value) in classObj.staticFieldValues) with instance.classHierarchy[0].staticFieldNames.forEachIndexed { index, fieldName -> leakReferences.add(LeakReference(STATIC_FIELD, fieldName, instance.classHierarchy[0].record.staticFields[index].value)) } in method private describeFields(parser HprofParser, record ObjectRecord) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Replace Loop With Pipeline",
-        "description": "Replace Loop With Pipeline for(field in classInstance!!.values) with instance.fieldValues.forEachIndexed { classIndex, fieldValues -> in method private describeFields(parser HprofParser, record ObjectRecord) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
+        "description": "Replace Loop With Pipeline for(field in classInstance!!.values) with instance.fieldValues.forEachIndexed { classIndex, fieldValues -> fieldValues.forEachIndexed { fieldIndex, heapValue -> leakReferences.add(LeakReference(INSTANCE_FIELD, instance.classHierarchy[classIndex].fieldNames[fieldIndex], heapValue)) } } in method private describeFields(parser HprofParser, record ObjectRecord) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10853,6 +10867,27 @@
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable snapshot : Inferred to parser : Inferred in method public checkForLeaks(heapDump HeapDump) : HeapAnalysis from class leakcanary.updated.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable className : Inferred in method private addRemainingInstancesWithNoPath(hprofParser HprofParser, leakingWeakRefs List<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>) from class leakcanary.updated.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable key : Inferred in method private addRemainingInstancesWithNoPath(hprofParser HprofParser, leakingWeakRefs List<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>) from class leakcanary.updated.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable name : Inferred in method private addRemainingInstancesWithNoPath(hprofParser HprofParser, leakingWeakRefs List<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>) from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11172,8 +11207,8 @@
     }, {
         "type": "Add Parameter",
         "description": "Add Parameter heapAnalysis : HeapAnalysis in method protected buildLeakDetectedMessage(heapAnalysis HeapAnalysis, applicationLeaks List<LeakingInstance>) : String from class leakcanary.FailTestOnLeakRunListener",
-        "comment": "<div style='color: #000000; background-color: #fffffe; font-family: Menlo, Monaco, 'Courier New', monospace; font-weight: normal; font-size: 12px; line-height: 18px; white-space: pre;'><div><span style='color: #000000;'>Based on the following mapping detectedLeak becomes heapAnalysis<br />failureMessage.append(</span><span style='color: #008080;'>LeakCanary</span><span style='color: #000000;'>.leakInfo(</span><span style='color: #000000;'>context, detectedLeak.heapDump, detectedLeak.analysisResult, </span><span style='color: #0000ff;'>false</span><span style='color: #000000;'>)</span><span style='color: #000000;'>)</span></div></div><div style='color: #000000; background-color: #fffffe; font-family: Menlo, Monaco, 'Courier New', monospace; font-weight: normal; font-size: 12px; line-height: 18px; white-space: pre;'><div><span style='color: #000000;'>failureMessage.append(</span><span style='color: #008080;'>LeakCanary</span><span style='color: #000000;'>.leakInfo(context, heapAnalysis.heapDump, result, </span><span style='color: #0000ff;'>false</span><span style='color: #000000;'>))</span></div></div><p>Parameterize Variable detectedLeak : Inferred to heapAnalysis : HeapAnalysis in method protected buildLeakDetectedMessage(heapAnalysis HeapAnalysis, applicationLeaks List&lt;LeakingInstance&gt;) : String from class leakcanary.FailTestOnLeakRunListener</p>",
-        "validation": "FP",
+        "comment": "TP: heapAnalysis is a new parameter. In the mapping failureMessage.append(LeakCanary.leakInfo(context, detectedLeak.heapDump, detectedLeak.analysisResult, false)) -> failureMessage.append(LeakCanary.leakInfo(context, heapAnalysis.heapDump, result, false)) only detectedLeak.heapDump becomes heapAnalysis.heapDump. detectedLeak is the per-leak lambda parameter of detectedLeaks.forEach, renamed to applicationLeak in applicationLeaks.forEach, and detectedLeak.analysisResult becomes the local variable result built from applicationLeak. Thus detectedLeak is not parameterized to heapAnalysis.",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
     }, {
@@ -11313,6 +11348,13 @@
         "type": "Parameterize Variable",
         "description": "Parameterize Variable detectedLeak : Inferred to heapAnalysis : HeapAnalysis in method protected buildLeakDetectedMessage(heapAnalysis HeapAnalysis, applicationLeaks List<LeakingInstance>) : String from class leakcanary.FailTestOnLeakRunListener",
         "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable detectedLeak : Inferred to applicationLeak : Inferred in method protected buildLeakDetectedMessage(heapAnalysis HeapAnalysis, applicationLeaks List<LeakingInstance>) : String from class leakcanary.FailTestOnLeakRunListener",
+        "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
@@ -11320,7 +11362,7 @@
         "type": "Change Variable Type",
         "description": "Change Variable Type detectedLeak : Inferred to heapAnalysis : HeapAnalysis in method protected buildLeakDetectedMessage(heapAnalysis HeapAnalysis, applicationLeaks List<LeakingInstance>) : String from class leakcanary.FailTestOnLeakRunListener",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
@@ -12042,6 +12084,13 @@
     "author": "pyricau",
     "time": "7/10/19 08:32 PM",
     "refactorings": [{
+        "type": "Rename Variable",
+        "description": "Rename Variable record : Inferred to instance : Inferred in method private scan(hprofFile File, computeRetainedSize Boolean) : ScanResult from class leakcanary.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+      },{
         "type": "Rename Variable",
         "description": "Rename Variable stringInstance : Inferred to graphObject : Inferred in method private updateDominatorWithSkips(graph HprofGraph, parentObjectId Long, objectId Long) from class leakcanary.internal.ShortestPathFinder",
         "comment": null,
@@ -12937,6 +12986,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract Variable",
+        "description": "Extract Variable gcRootRecord : Inferred in method private SeekableHprofReader.readHprofRecords(listeners Set<OnRecordListener>) from class leakcanary.HprofPushRecordsParser",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -13516,6 +13572,13 @@
     }, {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public createFor(heapGraph HeapGraph) : ReferenceReader<HeapObject> extracted from public analyze(heapDumpFile File, graph HeapGraph, leakingObjectFinder LeakingObjectFinder, referenceMatchers List<ReferenceMatcher>, computeRetainedHeapSize Boolean, objectInspectors List<ObjectInspector>, metadataExtractor MetadataExtractor) : HeapAnalysis in class shark.HeapAnalyzer & moved to class shark.ActualMatchingReferenceReaderFactory",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method public readHprofRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) moved from class shark.HprofReader to class shark.HprofReaderPrimitiveArrayTest & inlined to public reads_primitive_arrays_correctly()",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -14594,6 +14657,48 @@
     }, {
         "type": "Change Variable Type",
         "description": "Change Variable Type in : InputStream to inputStream : Inferred in method public responseTimeout() from class mockwebserver3.MockWebServerTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type in : InputStream to inputStream : Inferred in method public http100Continue() from class mockwebserver3.MockWebServerTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable in : InputStream to inputStream : Inferred in method public http100Continue() from class mockwebserver3.MockWebServerTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type in : InputStream to inputStream : Inferred in method public multiple1xxResponses() from class mockwebserver3.MockWebServerTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable in : InputStream to inputStream : Inferred in method public multiple1xxResponses() from class mockwebserver3.MockWebServerTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type in : InputStream to inputStream : Inferred in method public requestUrlReconstructed() from class mockwebserver3.MockWebServerTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable in : InputStream to inputStream : Inferred in method public requestUrlReconstructed() from class mockwebserver3.MockWebServerTest",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

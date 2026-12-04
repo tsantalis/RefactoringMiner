@@ -262,8 +262,7 @@ public class StatementObject extends AbstractStatement {
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
-		// TODO pretty-print with stringify
-		this.statement = statement.getText();
+		this.statement = KotlinFlattener.flatten(statement);
 		if(!this.statement.endsWith("\n")) {
 			this.statement += "\n";
 		}

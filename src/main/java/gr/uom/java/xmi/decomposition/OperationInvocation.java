@@ -1389,23 +1389,20 @@ public class OperationInvocation extends AbstractCall {
 		}
 		List<KtValueArgument> args = invocation.getValueArguments();
 		for(KtValueArgument argument : args) {
-			// TODO replace with stringify
-			this.arguments.add(argument.getText());
+			this.arguments.add(KotlinFlattener.flatten(argument));
 		}
 		//the receiver of the call is the receiver of the qualified expression the call is selected from, while the first call of a chain has no receiver, i.e., assertThat(x) in assertThat(x).isEqualTo(y)
 		if(invocation.getParent() instanceof KtDotQualifiedExpression dotQualifiedExpression && dotQualifiedExpression.getSelectorExpression() == invocation) {
 			KtExpression receiver = dotQualifiedExpression.getReceiverExpression();
 			if(receiver != null) {
-				// TODO replace with stringify
-				this.expression = receiver.getText();
+					this.expression = KotlinFlattener.flatten(receiver);
 				processExpression(receiver, newSubExpressions());
 			}
 		}
 		else if(invocation.getParent() instanceof KtSafeQualifiedExpression safeQualifiedExpression && safeQualifiedExpression.getSelectorExpression() == invocation) {
 			KtExpression receiver = safeQualifiedExpression.getReceiverExpression();
 			if(receiver != null) {
-				// TODO replace with stringify
-				this.expression = receiver.getText();
+					this.expression = KotlinFlattener.flatten(receiver);
 				processExpression(receiver, newSubExpressions());
 			}
 		}
@@ -1413,13 +1410,12 @@ public class OperationInvocation extends AbstractCall {
 
 	public OperationInvocation(KtFile cu, String sourceFolder, String filePath, KtDotQualifiedExpression invocation, VariableDeclarationContainer container, String fileContent) {
 		super(cu, sourceFolder, filePath, invocation, CodeElementType.METHOD_INVOCATION, container);
-		this.methodName = invocation.getSelectorExpression().getText();
+		this.methodName = KotlinFlattener.flatten(invocation.getSelectorExpression());
 		this.numberOfArguments = 0;
 		this.arguments = new ArrayList<String>();
 		KtExpression receiver = invocation.getReceiverExpression();
 		if(receiver != null) {
-			// TODO replace with stringify
-			this.expression = receiver.getText();
+			this.expression = KotlinFlattener.flatten(receiver);
 			processExpression(receiver, newSubExpressions());
 		}
 	}
@@ -1436,18 +1432,16 @@ public class OperationInvocation extends AbstractCall {
 	private void processExpression(KtExpression expression, List<String> subExpressions) {
 		if(expression instanceof KtDotQualifiedExpression dotQualified && KotlinVisitor.isPackageQualifiedCreation(dotQualified)) {
 			//a creation qualified with a package is a single sub-expression, like a Java creation, i.e., leakcanary.updated.HeapAnalyzer(listener)
-			subExpressions.add(0, expression.getText());
+			subExpressions.add(0, KotlinFlattener.flatten(expression));
 		}
 		else if(expression instanceof KtDotQualifiedExpression dotQualified) {
-			String expressionAsString = dotQualified.getReceiverExpression().getText();
-			String invocationAsString = expression.getText();
+			String expressionAsString = KotlinFlattener.flatten(dotQualified.getReceiverExpression());
+			String invocationAsString = KotlinFlattener.flatten(expression);
 			String suffix = invocationAsString.substring(expressionAsString.length() + 1, invocationAsString.length());
 			subExpressions.add(0, suffix);
 			processExpression(dotQualified.getReceiverExpression(), subExpressions);
 		}
-		else if(expression instanceof KtNameReferenceExpression nameReference) {
-			subExpressions.add(0, nameReference.getText());
-		}
+		//the variable starting the chain is not a sub-expression, like in Java, i.e., [putString(FILE_PATH, path), build()] in dataBuilder.putString(FILE_PATH, path).build()
 	}
 
 	public OperationInvocation(String sourceFolder, String filePath, Swc4jAstIdent invocation, VariableDeclarationContainer container, String fileContent) {

@@ -65,7 +65,7 @@ public class AnonymousClassDeclarationObject implements LocationInfoProvider {
 
 	public AnonymousClassDeclarationObject(KtFile cu, String sourceFolder, String filePath, KtObjectDeclaration objectDeclaration) {
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, objectDeclaration, CodeElementType.ANONYMOUS_CLASS_DECLARATION);
-		this.astNodeString = objectDeclaration.getText();
+		this.astNodeString = KotlinFlattener.flatten(objectDeclaration);
 	}
 
 	public AnonymousClassDeclarationObject(String sourceFolder, String filePath, Swc4jAstObjectLit objectLiteral, String fileContent) {

@@ -83,6 +83,42 @@ public class ReplacementAlgorithm {
 		return null;
 	}
 
+	private static String argumentEndingWithDotVariable(AbstractCodeFragment statement, Set<String> variables, String variable) {
+		for(LeafExpression argument : statement.getArguments()) {
+			String s = argument.getString();
+			if(s.endsWith("."+variable) && variables.contains(s.substring(0, s.length() - variable.length() - 1))) {
+				return s;
+			}
+		}
+		return null;
+	}
+
+	//the calls followed by the property (field) accesses of the statement, i.e., leakTrace.referencePath.last().originObject for leakTrace.referencePath.last()
+	private static Set<String> invocationsWithPropertyAccess(Set<String> invocations, AbstractCodeFragment statement) {
+		Set<String> result = new LinkedHashSet<>();
+		String s = statement.getString();
+		for(String invocation : invocations) {
+			String extended = invocation;
+			boolean found = true;
+			while(found) {
+				found = false;
+				for(LeafExpression variable : statement.getVariables()) {
+					String candidate = extended + "." + variable.getString();
+					int index = s.indexOf(candidate);
+					if(index != -1 && (index + candidate.length() == s.length() || !Character.isJavaIdentifierPart(s.charAt(index + candidate.length())))) {
+						extended = candidate;
+						found = true;
+						break;
+					}
+				}
+			}
+			if(!extended.equals(invocation)) {
+				result.add(extended);
+			}
+		}
+		return result;
+	}
+
 	private static Pair<AbstractExpression, AbstractExpression> sameConditionInIfAndWhenEntry(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
 		if(statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT) &&
 				statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.WHEN_ENTRY)) {
@@ -1305,6 +1341,15 @@ public class ReplacementAlgorithm {
 					else if(s2 != null && !variables1.contains(s2))
 						variablesToBeRemovedFromTheIntersection.add(variable);
 				}
+				else if(!variable.contains(".") && s1 == null && s2 == null) {
+					//Kotlin records a property access only as an argument, i.e., the index refWithNoPath.key in analysisResults[refWithNoPath.key]
+					String a1 = LANG1.equals(Constants.KOTLIN) ? argumentEndingWithDotVariable(statement1, variables1, variable) : null;
+					String a2 = LANG2.equals(Constants.KOTLIN) ? argumentEndingWithDotVariable(statement2, variables2, variable) : null;
+					if(a1 != null && a2 == null && !variables2.contains(a1.substring(0, a1.lastIndexOf("."))))
+						variablesToBeRemovedFromTheIntersection.add(variable);
+					else if(a2 != null && a1 == null && !variables1.contains(a2.substring(0, a2.lastIndexOf("."))))
+						variablesToBeRemovedFromTheIntersection.add(variable);
+				}
 				if(s1 != null && s2 != null) {
 					if(statement1.getString().endsWith(LANG1.ASSIGNMENT + variable + LANG1.STATEMENT_TERMINATION) &&
 							!statement2.getString().endsWith(LANG2.ASSIGNMENT + variable + LANG2.STATEMENT_TERMINATION)) {
@@ -1762,6 +1807,63 @@ public class ReplacementAlgorithm {
 			variablesAndMethodInvocations1.addAll(variables1);
 			//perform creation replacements
 			findReplacements(creations1, creations2, replacementInfo, ReplacementType.CLASS_INSTANCE_CREATION, container1, container2, classDiff);
+			//a creation of the same type has its arguments replaced one by one, when they explain the whole replacement,
+			//i.e., name -> fieldName in LeakReference(STATIC_FIELD, name, stringValue) -> LeakReference(STATIC_FIELD, fieldName, hydratedClass.record.staticFields[index].value)
+			for(Replacement replacement : replacementInfo.getReplacements(ReplacementType.CLASS_INSTANCE_CREATION)) {
+				if(creationMap1.containsKey(replacement.getBefore()) && creationMap2.containsKey(replacement.getAfter())) {
+					Set<Replacement> argumentReplacements = argumentReplacements(creationMap1.get(replacement.getBefore()).get(0), creationMap2.get(replacement.getAfter()).get(0));
+					if(argumentReplacements != null) {
+						replacementInfo.removeReplacements(Set.of(replacement));
+						replacementInfo.addReplacements(argumentReplacements);
+					}
+				}
+			}
+		}
+
+		private Set<Replacement> argumentReplacements(AbstractCall creation1, AbstractCall creation2) {
+			if(!creation1.identicalName(creation2) || creation1.arguments().size() != creation2.arguments().size() || creation1.arguments().size() == 0) {
+				return null;
+			}
+			Set<Replacement> replacements = new LinkedHashSet<Replacement>();
+			String temp = creation1.actualString();
+			for(int i=0; i<creation1.arguments().size(); i++) {
+				String argument1 = creation1.arguments().get(i);
+				String argument2 = creation2.arguments().get(i);
+				if(!argument1.equals(argument2)) {
+					temp = ReplacementUtil.performReplacement(temp, argument1, argument2);
+					if(variables1.contains(argument1) && variables2.contains(argument2)) {
+						replacements.add(new Replacement(argument1, argument2, ReplacementType.VARIABLE_NAME));
+					}
+					else if(variables1.contains(argument1) && methodInvocationMap2.containsKey(argument2)) {
+						replacements.add(new VariableReplacementWithMethodInvocation(argument1, argument2, methodInvocationMap2.get(argument2).get(0), Direction.VARIABLE_TO_INVOCATION));
+					}
+					else if(methodInvocationMap1.containsKey(argument1) && variables2.contains(argument2)) {
+						replacements.add(new VariableReplacementWithMethodInvocation(argument1, argument2, methodInvocationMap1.get(argument1).get(0), Direction.INVOCATION_TO_VARIABLE));
+					}
+					else if(methodInvocationMap1.containsKey(argument1) && methodInvocationMap2.containsKey(argument2)) {
+						replacements.add(new MethodInvocationReplacement(argument1, argument2, methodInvocationMap1.get(argument1).get(0), methodInvocationMap2.get(argument2).get(0), ReplacementType.METHOD_INVOCATION));
+					}
+					else if((variables1.contains(argument1) && stringLiterals2.contains(argument2)) || (stringLiterals1.contains(argument1) && variables2.contains(argument2))) {
+						replacements.add(new Replacement(argument1, argument2, ReplacementType.VARIABLE_REPLACED_WITH_STRING_LITERAL));
+					}
+					else if((variables1.contains(argument1) && numberLiterals2.contains(argument2)) || (numberLiterals1.contains(argument1) && variables2.contains(argument2))) {
+						replacements.add(new Replacement(argument1, argument2, ReplacementType.VARIABLE_REPLACED_WITH_NUMBER_LITERAL));
+					}
+					else if((variables1.contains(argument1) && argument2.equals(LANG2.NULL)) || (argument1.equals(LANG1.NULL) && variables2.contains(argument2))) {
+						replacements.add(new Replacement(argument1, argument2, ReplacementType.VARIABLE_REPLACED_WITH_NULL_LITERAL));
+					}
+					else if(stringLiterals1.contains(argument1) && stringLiterals2.contains(argument2)) {
+						replacements.add(new Replacement(argument1, argument2, ReplacementType.STRING_LITERAL));
+					}
+					else if(numberLiterals1.contains(argument1) && numberLiterals2.contains(argument2)) {
+						replacements.add(new Replacement(argument1, argument2, ReplacementType.NUMBER_LITERAL));
+					}
+					else {
+						replacements.add(new Replacement(argument1, argument2, ReplacementType.ARGUMENT));
+					}
+				}
+			}
+			return temp.equals(creation2.actualString()) ? replacements : null;
 		}
 
 		//the creations within a call extracted to a variable of the second statement are replaced with the call as a whole, not with the variable,
@@ -1961,7 +2063,6 @@ public class ReplacementAlgorithm {
 					}
 				}
 			}
-			
 			if(replacementInfo.getReplacements().size() > 0 && replacementInfo.getReplacements(ReplacementType.VARIABLE_NAME).size() == 0) {
 				boolean atLeastOneUpperCaseVariable1 = false;
 				for(String variable1 : variables1) {
@@ -2060,6 +2161,13 @@ public class ReplacementAlgorithm {
 			
 			findReplacements(methodInvocations1, arrayAccesses2, replacementInfo, ReplacementType.ARRAY_ACCESS_REPLACED_WITH_METHOD_INVOCATION, container1, container2, classDiff);
 			findReplacements(arrayAccesses1, methodInvocations2, replacementInfo, ReplacementType.ARRAY_ACCESS_REPLACED_WITH_METHOD_INVOCATION, container1, container2, classDiff);
+			//the element is replaced by a property of the call result, i.e., leakTrace.elements[elementIndex(position - 1)] -> leakTrace.referencePath.last().originObject
+			if(!arrayAccesses2.isEmpty()) {
+				findReplacements(invocationsWithPropertyAccess(methodInvocations1, statement1), arrayAccesses2, replacementInfo, ReplacementType.ARRAY_ACCESS_REPLACED_WITH_METHOD_INVOCATION, container1, container2, classDiff);
+			}
+			if(!arrayAccesses1.isEmpty()) {
+				findReplacements(arrayAccesses1, invocationsWithPropertyAccess(methodInvocations2, statement2), replacementInfo, ReplacementType.ARRAY_ACCESS_REPLACED_WITH_METHOD_INVOCATION, container1, container2, classDiff);
+			}
 			
 			findReplacements(variables1, prefixExpressions2, replacementInfo, ReplacementType.VARIABLE_REPLACED_WITH_PREFIX_EXPRESSION, container1, container2, classDiff);
 			findReplacements(prefixExpressions1, variables2, replacementInfo, ReplacementType.VARIABLE_REPLACED_WITH_PREFIX_EXPRESSION, container1, container2, classDiff);
@@ -2700,9 +2808,14 @@ public class ReplacementAlgorithm {
 			replacementsToBeAdded = new LinkedHashSet<Replacement>();
 			for(Replacement replacement : replacementInfo.getReplacements()) {
 				s1 = ReplacementUtil.performReplacement(s1, s2, replacement.getBefore(), replacement.getAfter(), LANG1, LANG2);
+				//an element replaced by a property of a call result is not decomposed, i.e., keys[0] -> pq.top().current().key is not keys -> pq.top()
+				boolean propertyOfCallResult = replacement.getType().equals(ReplacementType.ARRAY_ACCESS_REPLACED_WITH_METHOD_INVOCATION) &&
+						!methodInvocations1.contains(replacement.getBefore()) && !methodInvocations2.contains(replacement.getAfter());
 				//find method invocation replacements within method invocation replacements, the boolean value indicates if the remaining part of the original replacement is identical or not
-				Map<Replacement, Boolean> nestedReplacementMap = replacementsWithinMethodInvocations(replacement.getBefore(), replacement.getAfter(), methodInvocations1, methodInvocations2, methodInvocationMap1, methodInvocationMap2, LANG1);
-				nestedReplacementMap.putAll(replacementsWithinMethodInvocations(replacement.getBefore(), replacement.getAfter(), creations1, creations2, creationMap1, creationMap2, LANG1));
+				Map<Replacement, Boolean> nestedReplacementMap = propertyOfCallResult ? new LinkedHashMap<>() : replacementsWithinMethodInvocations(replacement.getBefore(), replacement.getAfter(), methodInvocations1, methodInvocations2, methodInvocationMap1, methodInvocationMap2, LANG1);
+				if(!propertyOfCallResult) {
+					nestedReplacementMap.putAll(replacementsWithinMethodInvocations(replacement.getBefore(), replacement.getAfter(), creations1, creations2, creationMap1, creationMap2, LANG1));
+				}
 				if(!nestedReplacementMap.isEmpty()) {
 					if(!nestedReplacementMap.values().contains(false)) {
 						replacementsToBeRemoved.add(replacement);
@@ -2710,7 +2823,7 @@ public class ReplacementAlgorithm {
 					replacementsToBeAdded.addAll(nestedReplacementMap.keySet());
 				}
 				//find variable-to-method-invocation replacements within method invocation replacements, the boolean value indicates if the remaining part of the original replacement is identical or not
-				if(nestedReplacementMap.isEmpty()) {
+				if(nestedReplacementMap.isEmpty() && !propertyOfCallResult) {
 					nestedReplacementMap.putAll(replacementsWithinMethodInvocations(replacement.getBefore(), replacement.getAfter(), variables1, methodInvocations2, methodInvocationMap2, Direction.VARIABLE_TO_INVOCATION, LANG1));
 					nestedReplacementMap.putAll(replacementsWithinMethodInvocations(replacement.getBefore(), replacement.getAfter(), methodInvocations1, variables2, methodInvocationMap1, Direction.INVOCATION_TO_VARIABLE, LANG1));
 				}
@@ -4892,7 +5005,8 @@ public class ReplacementAlgorithm {
 								}
 								for(AbstractCodeFragment codeFragment : replacementInfo.getStatements2()) { 
 									AbstractCall invocation = codeFragment.invocationCoveringEntireFragment(); 
-									if(invocation != null) { 
+									//a statement with its own builder call chain is the counterpart of the first statement, not a step merged into its chain
+									if(invocation != null && !invocation.getName().equals(invocationCoveringTheEntireStatement1.getName())) { 
 										if(invocation.identical(invocation1, replacementInfo, parameterToArgumentMap, replacementInfo.getLambdaMappers())) { 
 											additionallyMatchedStatements2.add(codeFragment); 
 										} 
@@ -4956,7 +5070,9 @@ public class ReplacementAlgorithm {
 								}
 								for(AbstractCodeFragment codeFragment : replacementInfo.getStatements1()) {
 									AbstractCall invocation = codeFragment.invocationCoveringEntireFragment();
-									if(invocation != null) {
+									//a statement with its own builder call chain is the counterpart of the second statement, not a step merged into its chain,
+									//i.e., new Http2Connection.Builder(false).socket(socket).listener(handler).build() -> Http2Connection.Builder(false).socket(socket).listener(handler).build()
+									if(invocation != null && !invocation.getName().equals(invocationCoveringTheEntireStatement2.getName())) {
 										if(invocation.identical(invocation2, replacementInfo, parameterToArgumentMap, replacementInfo.getLambdaMappers())) {
 											additionallyMatchedStatements1.add(codeFragment);
 										}

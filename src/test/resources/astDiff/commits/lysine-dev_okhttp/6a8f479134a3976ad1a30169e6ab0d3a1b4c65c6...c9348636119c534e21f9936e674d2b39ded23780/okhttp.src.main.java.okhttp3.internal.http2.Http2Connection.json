@@ -24067,6 +24067,61 @@
   "firstEndPos" : 26140,
   "secondEndPos" : 23120
 }, {
+  "firstType" : "ExpressionStatement",
+  "secondType" : "call_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "control_structure_body",
+  "firstPos" : 26151,
+  "secondPos" : 23129,
+  "firstEndPos" : 26218,
+  "secondEndPos" : 23243
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "navigation_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "call_expression",
+  "firstPos" : 26151,
+  "secondPos" : 23129,
+  "firstEndPos" : 26165,
+  "secondEndPos" : 23154
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "writerExecutor",
+  "secondLabel" : "writerExecutor",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "navigation_expression",
+  "firstPos" : 26151,
+  "secondPos" : 23129,
+  "firstEndPos" : 26165,
+  "secondEndPos" : 23143
+}, {
+  "firstType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondType" : "value_arguments",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "call_expression",
+  "firstPos" : 26174,
+  "secondPos" : 23154,
+  "firstEndPos" : 26216,
+  "secondEndPos" : 23185
+}, {
+  "firstType" : "BooleanLiteral",
+  "secondType" : "boolean_literal",
+  "firstLabel" : "true",
+  "secondLabel" : "true",
+  "firstParentType" : "ClassInstanceCreation",
+  "secondParentType" : "value_arguments",
+  "firstPos" : 26191,
+  "secondPos" : 23208,
+  "firstEndPos" : 26195,
+  "secondEndPos" : 23212
+}, {
   "firstType" : "MethodDeclaration",
   "secondType" : "function_declaration",
   "firstLabel" : "",

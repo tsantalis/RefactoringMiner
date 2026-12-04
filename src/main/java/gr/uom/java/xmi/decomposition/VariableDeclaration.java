@@ -72,6 +72,7 @@ import org.jetbrains.kotlin.psi.KtDestructuringDeclarationEntry;
 import org.jetbrains.kotlin.psi.KtEnumEntry;
 import org.jetbrains.kotlin.psi.KtFile;
 import org.jetbrains.kotlin.psi.KtModifierList;
+import org.jetbrains.kotlin.psi.KtFunctionLiteral;
 import org.jetbrains.kotlin.psi.KtParameter;
 import org.jetbrains.kotlin.psi.KtProperty;
 import org.jetbrains.kotlin.psi.KtTypeReference;
@@ -1235,7 +1236,9 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 	public VariableDeclaration(KtFile ktFile, String sourceFolder, String filePath, KtParameter parameter, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, LocationInfo parentLocation) {
 		this.annotations = new ArrayList<UMLAnnotation>();
 		this.modifiers = new ArrayList<UMLModifier>();
-		this.locationInfo = new LocationInfo(ktFile, sourceFolder, filePath, parameter, CodeElementType.SINGLE_VARIABLE_DECLARATION);
+		//an untyped lambda parameter is a lambda expression parameter, as in Java, i.e., detectedLeak in detectedLeaks.forEach { detectedLeak -> ... }
+		boolean lambdaExpressionParameter = parameter.getParent() != null && parameter.getParent().getParent() instanceof KtFunctionLiteral && parameter.getTypeReference() == null;
+		this.locationInfo = new LocationInfo(ktFile, sourceFolder, filePath, parameter, lambdaExpressionParameter ? CodeElementType.LAMBDA_EXPRESSION_PARAMETER : CodeElementType.SINGLE_VARIABLE_DECLARATION);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		//the KDoc of the parameter, i.e., class A(/** doc */ val x: Int)
 		this.javadoc = Optional.ofNullable(KotlinFileProcessor.generateDocComment(ktFile, sourceFolder, filePath, fileContent, parameter.getDocComment()));

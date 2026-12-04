@@ -41,10 +41,9 @@ public class LeafExpression extends AbstractCodeFragment {
 
 	public LeafExpression(KtFile cu, String sourceFolder, String filePath, KtElement expression, CodeElementType codeElementType, VariableDeclarationContainer container) {
 		super(new LocationInfo(cu, sourceFolder, filePath, expression, codeElementType));
-		// TODO pretty-print with stringify
-		this.string = expression.getText();
+		this.string = KotlinFlattener.flatten(expression);
 		if(expression.getParent() instanceof KtSuperTypeList parent && parent.getParent() instanceof KtObjectDeclaration anonymous) {
-			this.string = anonymous.getText();
+			this.string = KotlinFlattener.flatten(anonymous);
 		}
 		this.container = container;
 	}

@@ -11098,17 +11098,6 @@
   "firstEndPos" : 5143,
   "secondEndPos" : 4648
 }, {
-  "firstType" : "simple_identifier",
-  "secondType" : "simple_identifier",
-  "firstLabel" : "edge",
-  "secondLabel" : "edge",
-  "firstParentType" : "navigation_expression",
-  "secondParentType" : "value_argument",
-  "firstPos" : 5139,
-  "secondPos" : 5883,
-  "firstEndPos" : 5143,
-  "secondEndPos" : 5887
-}, {
   "firstType" : "navigation_suffix",
   "secondType" : "navigation_suffix",
   "firstLabel" : "",
@@ -11351,17 +11340,6 @@
   "firstEndPos" : 5243,
   "secondEndPos" : 4744
 }, {
-  "firstType" : "simple_identifier",
-  "secondType" : "simple_identifier",
-  "firstLabel" : "previousEdgeAngle",
-  "secondLabel" : "previousEdgeAngle",
-  "firstParentType" : "equality_expression",
-  "secondParentType" : "value_argument",
-  "firstPos" : 5226,
-  "secondPos" : 5889,
-  "firstEndPos" : 5243,
-  "secondEndPos" : 5906
-}, {
   "firstType" : "comparison_operator",
   "secondType" : "comparison_operator",
   "firstLabel" : "==",
@@ -11516,17 +11494,6 @@
   "firstEndPos" : 5327,
   "secondEndPos" : 4820
 }, {
-  "firstType" : "binding_pattern_kind",
-  "secondType" : "binding_pattern_kind",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
-  "firstPos" : 5324,
-  "secondPos" : 5846,
-  "firstEndPos" : 5327,
-  "secondEndPos" : 5849
-}, {
   "firstType" : "property_declaration_keyword",
   "secondType" : "property_declaration_keyword",
   "firstLabel" : "val",
@@ -11537,17 +11504,6 @@
   "secondPos" : 4817,
   "firstEndPos" : 5327,
   "secondEndPos" : 4820
-}, {
-  "firstType" : "property_declaration_keyword",
-  "secondType" : "property_declaration_keyword",
-  "firstLabel" : "val",
-  "secondLabel" : "val",
-  "firstParentType" : "binding_pattern_kind",
-  "secondParentType" : "binding_pattern_kind",
-  "firstPos" : 5324,
-  "secondPos" : 5846,
-  "firstEndPos" : 5327,
-  "secondEndPos" : 5849
 }, {
   "firstType" : "simple_identifier",
   "secondType" : "simple_identifier",
@@ -11581,17 +11537,6 @@
   "secondPos" : 4831,
   "firstEndPos" : 5339,
   "secondEndPos" : 4832
-}, {
-  "firstType" : "affectation_operator",
-  "secondType" : "affectation_operator",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
-  "firstPos" : 5338,
-  "secondPos" : 5864,
-  "firstEndPos" : 5339,
-  "secondEndPos" : 5865
 }, {
   "firstType" : "additive_expression",
   "secondType" : "additive_expression",
@@ -11669,17 +11614,6 @@
   "secondPos" : 4835,
   "firstEndPos" : 5354,
   "secondEndPos" : 4847
-}, {
-  "firstType" : "simple_identifier",
-  "secondType" : "simple_identifier",
-  "firstLabel" : "currentAngle",
-  "secondLabel" : "currentAngle",
-  "firstParentType" : "additive_expression",
-  "secondParentType" : "value_argument",
-  "firstPos" : 5342,
-  "secondPos" : 5908,
-  "firstEndPos" : 5354,
-  "secondEndPos" : 5920
 }, {
   "firstType" : "arithmetic_operator",
   "secondType" : "arithmetic_operator",

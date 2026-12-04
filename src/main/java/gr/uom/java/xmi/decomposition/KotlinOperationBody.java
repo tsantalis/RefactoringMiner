@@ -565,6 +565,11 @@ public class KotlinOperationBody extends OperationBody {
 					if(expression instanceof KtWhenExpression nestedWhen) {
 						processWhenStatement(ktFile, sourceFolder, filePath, grandChild, fileContent, nestedWhen);
 					}
+					//an if without else as the expression of the entry is a statement, as in "sun.misc.Cleaner" -> if (computeRetainedSize) cleaners.add(record.id),
+					//while an if with else can be the value of the entry, like a conditional expression
+					else if(expression instanceof KtIfExpression nestedIf && nestedIf.getElse() == null) {
+						processIfStatement(ktFile, sourceFolder, filePath, grandChild, fileContent, nestedIf);
+					}
 					AbstractExpression expr = new AbstractExpression(ktFile, sourceFolder, filePath, expression, CodeElementType.WHEN_ENTRY_EXPRESSION, container, activeVariableDeclarations, fileContent);
 					grandChild.addExpression(expr);
 				}

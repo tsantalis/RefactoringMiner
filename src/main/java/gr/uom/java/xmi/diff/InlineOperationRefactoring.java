@@ -109,7 +109,9 @@ public class InlineOperationRefactoring extends ChangeTypeRefactoring {
 		}
 		else if(invocation2 instanceof OperationInvocation && invocation2.arguments().size() > 0) {
 			for(AbstractCodeMapping m : this.bodyMapper.getParentMapper().getMappings()) {
-				if(m.getFragment1().getLocationInfo().subsumes(this.bodyMapper.getOperationInvocation().getLocationInfo())) {
+				//the statement with the call must be mapped to the statement with the inlined code, otherwise the call is another call to a method with the same signature, i.e., remote.completeTask(taskId) when inlining local.completeTask(taskId)
+				if(m.getFragment1().getLocationInfo().subsumes(this.bodyMapper.getOperationInvocation().getLocationInfo()) &&
+						m.getFragment2().getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
 					AbstractCall invocation1 = m.getFragment1().invocationCoveringEntireFragment();
 					if(invocation1 == null) {
 						invocation1 = m.getFragment1().assignmentInvocationCoveringEntireStatement();

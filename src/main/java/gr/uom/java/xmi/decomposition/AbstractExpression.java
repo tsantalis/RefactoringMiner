@@ -169,8 +169,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
-		// TODO pretty-print with stringify
-		this.expression = expression.getText();
+		this.expression = KotlinFlattener.flatten(expression);
 		this.owner = null;
 		this.lambdaOwner = null;
 	}

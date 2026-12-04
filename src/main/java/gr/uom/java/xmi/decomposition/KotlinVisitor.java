@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.com.intellij.psi.stubs.IStubElementType;
 import org.jetbrains.kotlin.com.intellij.psi.tree.IElementType;
 import org.jetbrains.kotlin.lexer.KtSingleValueToken;
 import org.jetbrains.kotlin.psi.KtArrayAccessExpression;
+import org.jetbrains.kotlin.psi.KtContainerNode;
 import org.jetbrains.kotlin.psi.KtWhenConditionIsPattern;
 import org.jetbrains.kotlin.psi.KtWhenConditionInRange;
 import org.jetbrains.kotlin.psi.KtWhenConditionWithExpression;
@@ -182,13 +183,13 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 			type = UMLType.extractTypeObject(cu, sourceFolder, filePath, fileContent, entry.getTypeReference(), 0);
 			ObjectCreation invocation = new ObjectCreation(cu, sourceFolder, filePath, entry, container, fileContent);
 			creations.add(invocation);
-			invocation.setAnonymousClassDeclaration(objectDeclaration.getBody().getText());
+			invocation.setAnonymousClassDeclaration(KotlinFlattener.flatten(objectDeclaration.getBody()));
 			break;
 		}
 		LocationInfo anonymousLocationInfo = new LocationInfo(cu, sourceFolder, filePath, objectDeclaration, CodeElementType.ANONYMOUS_CLASS_DECLARATION);
 		String leftSide = null;
 		if(objectLiteralExpression.getParent() instanceof KtBinaryExpression binary) {
-			leftSide = "." + binary.getLeft().getText() + ".";
+			leftSide = "." + KotlinFlattener.flatten(binary.getLeft()) + ".";
 		}
 		else {
 			leftSide = ".";
@@ -336,7 +337,9 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 		}
 		OperationInvocation invocation = new OperationInvocation(cu, sourceFolder, filePath, expression, container, fileContent);
 		methodInvocations.add(invocation);
-		if(invocation.getExpression() != null && Character.isUpperCase(invocation.getExpression().charAt(0))) {
+		//the class receiving a static call is a type, i.e., Platform in Platform.get(), but not a creation receiving the call, i.e., Intent(context, A::class.java) in Intent(context, A::class.java).apply {...}
+		if(invocation.getExpression() != null && Character.isUpperCase(invocation.getExpression().charAt(0)) &&
+				!(expression.getParent() instanceof KtQualifiedExpression qualified && qualified.getSelectorExpression() == expression && !isNameChain(qualified.getReceiverExpression()))) {
 			types.add(invocation.getExpression());
 		}
 		if(expression.getCalleeExpression() != null) {
@@ -436,8 +439,9 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 	}
 
 	private void processDotQualifiedExpression(KtDotQualifiedExpression expression, Object data) {
+		//an index is the argument of the get/set operator call, i.e., refWithNoPath.key in analysisResults[refWithNoPath.key] like in analysisResults.get(refWithNoPath.key)
 		if(expression.getReceiverExpression() instanceof KtNameReferenceExpression && expression.getSelectorExpression() instanceof KtNameReferenceExpression &&
-				expression.getParent() instanceof KtValueArgument) {
+				(expression.getParent() instanceof KtValueArgument || expression.getParent() instanceof KtContainerNode indices && indices.getParent() instanceof KtArrayAccessExpression)) {
 			LeafExpression valueArgument = new LeafExpression(cu, sourceFolder, filePath, expression, CodeElementType.FIELD_ACCESS, container);
 			arguments.add(valueArgument);
 		}
@@ -480,6 +484,14 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 			return !Character.isUpperCase(name.getReferencedName().charAt(0));
 		return expression instanceof KtDotQualifiedExpression qualified && qualified.getSelectorExpression() instanceof KtNameReferenceExpression &&
 				isPropertyChain(qualified.getReceiverExpression());
+	}
+
+	//a name optionally qualified with names, i.e., Platform or android.util.Log, without calls
+	private static boolean isNameChain(KtExpression expression) {
+		if(expression instanceof KtNameReferenceExpression)
+			return true;
+		return expression instanceof KtDotQualifiedExpression qualified && qualified.getSelectorExpression() instanceof KtNameReferenceExpression &&
+				isNameChain(qualified.getReceiverExpression());
 	}
 
 	private void processSafeQualifiedExpression(KtSafeQualifiedExpression safeQualifiedExpression, Object data) {

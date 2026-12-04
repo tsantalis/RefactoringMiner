@@ -1299,6 +1299,12 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 		for(VariableDeclaration declaration : statement.getVariableDeclarations()) {
 			AbstractExpression initializer = declaration.getInitializer();
 			String variableName = declaration.getVariableName();
+			//like Extract Variable, a statement outside the scope of the declaration cannot use the inlined variable, i.e., same-name variables declared in different if/when branches,
+			//unless the declaration is nested in the statement, i.e., in the body of an anonymous class or lambda of the statement, or the language has function-scoped variables (Python)
+			if(!insideExtractedOrInlinedMethod && !LANG1.equals(Constants.PYTHON) && !declaration.getScope().subsumes(this.getFragment1().getLocationInfo()) &&
+					!this.getFragment1().getLocationInfo().subsumes(declaration.getLocationInfo())) {
+				continue;
+			}
 			Set<Replacement> replacements = new LinkedHashSet<>();
 			for(UMLOperationBodyMapper lambdaMapper : lambdaMappers) {
 				for(AbstractCodeMapping mapping : lambdaMapper.getMappings()) {
@@ -1359,6 +1365,11 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 						}
 					}
 				}
+				//the call taking the variable as argument is replaced with an argument of the initializer, i.e., val s = HeapDumpScreen(id); f(app, arrayListOf(HeapDumpsScreen(), s)) -> g(app, id)
+				if(initializer != null && replacement instanceof VariableReplacementWithMethodInvocation r && r.getDirection().equals(Direction.INVOCATION_TO_VARIABLE) &&
+						r.getInvokedOperation().arguments().contains(variableName) && wrappedAsArgument(initializer, after)) {
+					before = variableName;
+				}
 				if(initializer != null && replacement.getType().equals(ReplacementType.CLASS_INSTANCE_CREATION)) {
 					if(after.contains("(" + initializer.getString()) && before.contains("(" + variableName)) {
 						before = variableName;
@@ -1373,19 +1384,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 						}
 					}
 					if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN)) {
-						List<AbstractCall> methodInvocations1 = initializer.getMethodInvocations();
-						List<AbstractCall> methodInvocations2 = getFragment2().getMethodInvocations();
-						String temp = new String(initializer.getString());
-						for(AbstractCall call : methodInvocations1) {
-							if(initializer.getString().contains(call.toString()) && call.arguments().size() == 0 && !methodInvocations2.contains(call)) {
-								String fieldName = call.getName();
-								if(call.getName().startsWith("get") && call.getName().length() > "get".length()) {
-									fieldName = call.getName().substring(3, call.getName().length());
-									fieldName = Character.toLowerCase(fieldName.charAt(0)) + fieldName.substring(1, fieldName.length());
-								}
-								temp = ReplacementUtil.performReplacement(temp, call.getName() + "()", fieldName);
-							}
-						}
+						String temp = kotlinPropertyAccesses(initializer);
 						if(after.contains("(" + temp) && before.contains("(" + variableName)) {
 							before = variableName;
 							after = initializer.getString();
@@ -1457,6 +1456,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 					if(initializer.toString().equals(after) ||
 							initializer.toString().equals(LANG1.THIS_DOT + after) ||
 							nonNullAssertionMatch(initializer, after, LANG1) ||
+							(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN) && kotlinPropertyAccesses(initializer).equals(after)) ||
 							overlappingExtractVariable(initializer, after, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + after) ||
 							ternaryMatch(initializer, after) ||
@@ -1934,6 +1934,24 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			}
 		}
 		return false;
+	}
+
+	//the Java initializer with its getter calls migrated to Kotlin property accesses, i.e., connection.getInputStream() -> connection.inputStream
+	private String kotlinPropertyAccesses(AbstractExpression initializer) {
+		List<AbstractCall> methodInvocations1 = initializer.getMethodInvocations();
+		List<AbstractCall> methodInvocations2 = getFragment2().getMethodInvocations();
+		String temp = new String(initializer.getString());
+		for(AbstractCall call : methodInvocations1) {
+			if(initializer.getString().contains(call.toString()) && call.arguments().size() == 0 && !methodInvocations2.contains(call)) {
+				String fieldName = call.getName();
+				if(call.getName().startsWith("get") && call.getName().length() > "get".length()) {
+					fieldName = call.getName().substring(3, call.getName().length());
+					fieldName = Character.toLowerCase(fieldName.charAt(0)) + fieldName.substring(1, fieldName.length());
+				}
+				temp = ReplacementUtil.performReplacement(temp, call.getName() + "()", fieldName);
+			}
+		}
+		return temp;
 	}
 
 	private boolean fieldAccessReplacedWithGetter(AbstractExpression initializer, String replacedExpression) {

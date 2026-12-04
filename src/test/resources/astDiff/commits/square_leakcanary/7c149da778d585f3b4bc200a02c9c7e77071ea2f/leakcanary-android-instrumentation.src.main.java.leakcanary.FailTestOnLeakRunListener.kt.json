@@ -5279,6 +5279,94 @@
   "firstEndPos" : 4168,
   "secondEndPos" : 4448
 }, {
+  "firstType" : "parameter",
+  "secondType" : "parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_value_parameters",
+  "secondParentType" : "function_value_parameters",
+  "firstPos" : 4110,
+  "secondPos" : 4405,
+  "firstEndPos" : 4164,
+  "secondEndPos" : 4444
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "detectedLeaks",
+  "secondLabel" : "applicationLeaks",
+  "firstParentType" : "parameter",
+  "secondParentType" : "parameter",
+  "firstPos" : 4110,
+  "secondPos" : 4405,
+  "firstEndPos" : 4123,
+  "secondEndPos" : 4421
+}, {
+  "firstType" : "user_type",
+  "secondType" : "user_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "parameter",
+  "secondParentType" : "parameter",
+  "firstPos" : 4125,
+  "secondPos" : 4423,
+  "firstEndPos" : 4164,
+  "secondEndPos" : 4444
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "List",
+  "secondLabel" : "List",
+  "firstParentType" : "user_type",
+  "secondParentType" : "user_type",
+  "firstPos" : 4125,
+  "secondPos" : 4423,
+  "firstEndPos" : 4129,
+  "secondEndPos" : 4427
+}, {
+  "firstType" : "type_arguments",
+  "secondType" : "type_arguments",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "user_type",
+  "secondParentType" : "user_type",
+  "firstPos" : 4129,
+  "secondPos" : 4427,
+  "firstEndPos" : 4164,
+  "secondEndPos" : 4444
+}, {
+  "firstType" : "type_projection",
+  "secondType" : "type_projection",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_arguments",
+  "secondParentType" : "type_arguments",
+  "firstPos" : 4130,
+  "secondPos" : 4428,
+  "firstEndPos" : 4163,
+  "secondEndPos" : 4443
+}, {
+  "firstType" : "user_type",
+  "secondType" : "user_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_projection",
+  "secondParentType" : "type_projection",
+  "firstPos" : 4130,
+  "secondPos" : 4428,
+  "firstEndPos" : 4163,
+  "secondEndPos" : 4443
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "InstrumentationLeakResults",
+  "secondLabel" : "LeakingInstance",
+  "firstParentType" : "user_type",
+  "secondParentType" : "user_type",
+  "firstPos" : 4130,
+  "secondPos" : 4428,
+  "firstEndPos" : 4156,
+  "secondEndPos" : 4443
+}, {
   "firstType" : "type_identifier",
   "secondType" : "type_identifier",
   "firstLabel" : "String",

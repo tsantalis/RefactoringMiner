@@ -222,7 +222,7 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 
 	public LambdaExpressionObject(KtFile ktFile, String sourceFolder, String filePath, KtLambdaExpression lambda, VariableDeclarationContainer owner, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
 		this.owner = owner;
-		this.asString = lambda.getText();
+		this.asString = KotlinFlattener.flatten(lambda);
 		this.locationInfo = new LocationInfo(ktFile, sourceFolder, filePath, lambda, CodeElementType.LAMBDA_EXPRESSION);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		List<KtParameter> parameters = lambda.getValueParameters();

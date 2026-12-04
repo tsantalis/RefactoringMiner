@@ -386,27 +386,24 @@ public class ObjectCreation extends AbstractCall {
 		}
 		List<KtValueArgument> args = invocation.getValueArguments();
 		for(KtValueArgument argument : args) {
-			// TODO replace with stringify
-			this.arguments.add(argument.getText());
+			this.arguments.add(KotlinFlattener.flatten(argument));
 		}
 		//the receiver of the creation is the receiver of the qualified expression it is selected from, while the first creation of a chain has no receiver, i.e., ContentValues() in ContentValues().apply {...}
 		if(invocation.getParent() instanceof KtDotQualifiedExpression dotQualifiedExpression && dotQualifiedExpression.getSelectorExpression() == invocation &&
 				KotlinVisitor.isPackageQualifiedCreation(dotQualifiedExpression)) {
 			//the package is part of the created type, like in a Java creation, i.e., leakcanary.updated.HeapAnalyzer(listener)
-			this.type = UMLType.extractTypeObject(dotQualifiedExpression.getReceiverExpression().getText() + "." + this.type.toString(), "<", ">", this.locationInfo, LANG);
+			this.type = UMLType.extractTypeObject(KotlinFlattener.flatten(dotQualifiedExpression.getReceiverExpression()) + "." + this.type.toString(), "<", ">", this.locationInfo, LANG);
 		}
 		else if(invocation.getParent() instanceof KtDotQualifiedExpression dotQualifiedExpression && dotQualifiedExpression.getSelectorExpression() == invocation) {
 			KtExpression receiver = dotQualifiedExpression.getReceiverExpression();
 			if(receiver != null) {
-				// TODO replace with stringify
-				this.expression = receiver.getText();
+					this.expression = KotlinFlattener.flatten(receiver);
 			}
 		}
 		else if(invocation.getParent() instanceof KtSafeQualifiedExpression safeQualifiedExpression && safeQualifiedExpression.getSelectorExpression() == invocation) {
 			KtExpression receiver = safeQualifiedExpression.getReceiverExpression();
 			if(receiver != null) {
-				// TODO replace with stringify
-				this.expression = receiver.getText();
+					this.expression = KotlinFlattener.flatten(receiver);
 			}
 		}
 	}
@@ -431,8 +428,7 @@ public class ObjectCreation extends AbstractCall {
 		}
 		List<? extends ValueArgument> args = invocation.getValueArguments();
 		for(ValueArgument argument : args) {
-			// TODO replace with stringify
-			this.arguments.add(argument.getArgumentExpression().getText());
+			this.arguments.add(KotlinFlattener.flatten(argument.getArgumentExpression()));
 		}
 	}
 

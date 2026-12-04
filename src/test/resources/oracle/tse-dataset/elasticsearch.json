@@ -255,6 +255,11 @@
           "type": "EXTRACT_VARIABLE",
           "description": "Extract Variable\ttimeout : TimeValue in method private retry(currentStateVersion long, failure Throwable, statePredicate Predicate<ClusterState>) : void from class org.elasticsearch.action.support.master.TransportMasterNodeAction.AsyncSingleAction",
           "validation": true
+        },
+        {
+          "type": "EXTRACT_VARIABLE",
+          "description": "Extract Variable\tackTimeout : var in method public removeGlobalRetention(request DeleteDataStreamGlobalRetentionAction.Request, affectedDataStreams List<UpdateDataStreamGlobalRetentionResponse.AffectedDataStream>, listener ActionListener<UpdateDataStreamGlobalRetentionResponse>) : void from class org.elasticsearch.datastreams.lifecycle.UpdateDataStreamGlobalRetentionService",
+          "validation": true
         }
       ]
     },

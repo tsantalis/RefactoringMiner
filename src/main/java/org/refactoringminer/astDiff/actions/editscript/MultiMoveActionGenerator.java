@@ -16,7 +16,13 @@ public class MultiMoveActionGenerator implements ExtendedEditScriptGenerator {
 	protected Map<Tree, List<MultiMove>> actionMapSrc = new HashMap<>();
 	protected Map<Tree, List<MultiMove>> actionMapDst = new HashMap<>();
 	private final List<Action> actions = new ArrayList<>();
-	private static int counter = 0;
+	//the multi-mapping store keeps its nodes in hash sets of identity-hashed trees, whose order differs between runs, so the
+	//nodes are visited in source order and the actions (and the group ids the WebDiff marks show) do not depend on that order
+	private static final Comparator<Tree> SOURCE_ORDER = Comparator.<Tree>comparingInt(Tree::getPos)
+			.thenComparingInt(Tree::getEndPos)
+			.thenComparingInt(t -> t.getParents().size())
+			.thenComparing(t -> t.getType().name)
+			.thenComparing(Tree::getLabel);
 
 	@Override
 	public EditScript computeActions(ExtendedMultiMappingStore mappings, Map<String, TreeContext> parentContextMap, Map<String, TreeContext> childContextMap) {
@@ -24,40 +30,54 @@ public class MultiMoveActionGenerator implements ExtendedEditScriptGenerator {
 		return toEditScript(actions);
 	}
 
+	/**
+	 * One action per multi-mapping; the multi-mappings connected through a shared node form a group,
+	 * i.e., a source mapped to two destinations, one of which is also mapped to another source.
+	 */
 	private void addMultiMappings(ExtendedMultiMappingStore mappings) {
-		Map<Tree, Set<Tree>> dstToSrcMulti = mappings.dstToSrcMultis();
-		for (Map.Entry<Tree, Set<Tree>> entry : dstToSrcMulti.entrySet()) {
-			Set<Tree> srcTrees = entry.getValue();
-			Set<Tree> dstTrees = mappings.getDsts(srcTrees.iterator().next());
-			this.addMapping(srcTrees, dstTrees);
+		List<Tree> dsts = new ArrayList<>(mappings.dstToSrcMultis().keySet());
+		dsts.sort(SOURCE_ORDER);
+		Map<Tree, Tree> groupRoots = new IdentityHashMap<>();
+		for (Tree dst : dsts)
+			for (Tree src : mappings.getSrcs(dst))
+				union(groupRoots, src, dst);
+		Map<Tree, Integer> groupIds = new IdentityHashMap<>();
+		for (Tree dst : dsts) {
+			int groupId = groupIds.computeIfAbsent(find(groupRoots, dst), root -> groupIds.size() + 1);
+			List<Tree> srcs = new ArrayList<>(mappings.getSrcs(dst));
+			srcs.sort(SOURCE_ORDER);
+			for (Tree src : srcs)
+				addAction(src, dst, groupId);
 		}
 	}
 
-	public void addMapping(Set<Tree> srcTrees, Set<Tree> dstTrees) {
-		for (Tree srcTree : srcTrees) {
-			if (srcTree == null)
-				continue;
-			for (Tree dstTree : dstTrees) {
-				if (dstTree == null)
-					continue;
-				boolean updated = false;
-				//compare the labels and not the hashes, as the hashes include the types, which differ in cross-language mappings (e.g., Java SimpleName and Kotlin simple_identifier)
-				if (srcTree.isLeaf() && dstTree.isLeaf())
-					updated = !srcTree.getLabel().equals(dstTree.getLabel());
-				MultiMove action = new MultiMove(srcTree, dstTree, -1, counter + 1, updated);
-				if (!actions.contains(action)) {
-					actions.add(action);
-					if (!actionMapSrc.containsKey(srcTree))
-						actionMapSrc.put(srcTree, new ArrayList<>());
-					if (!actionMapDst.containsKey(dstTree))
-						actionMapDst.put(dstTree, new ArrayList<>());
+	private static Tree find(Map<Tree, Tree> roots, Tree node) {
+		Tree root = node;
+		while (roots.containsKey(root) && roots.get(root) != root)
+			root = roots.get(root);
+		roots.put(node, root);
+		return root;
+	}
 
-					actionMapSrc.get(srcTree).add(action);
-					actionMapDst.get(dstTree).add(action);
-				}
-			}
+	private static void union(Map<Tree, Tree> roots, Tree a, Tree b) {
+		Tree rootA = find(roots, a);
+		Tree rootB = find(roots, b);
+		roots.putIfAbsent(rootA, rootA);
+		if (rootA != rootB)
+			roots.put(rootB, rootA);
+	}
+
+	private void addAction(Tree srcTree, Tree dstTree, int groupId) {
+		boolean updated = false;
+		//compare the labels and not the hashes, as the hashes include the types, which differ in cross-language mappings (e.g., Java SimpleName and Kotlin simple_identifier)
+		if (srcTree.isLeaf() && dstTree.isLeaf())
+			updated = !srcTree.getLabel().equals(dstTree.getLabel());
+		MultiMove action = new MultiMove(srcTree, dstTree, -1, groupId, updated);
+		if (!actions.contains(action)) {
+			actions.add(action);
+			actionMapSrc.computeIfAbsent(srcTree, k -> new ArrayList<>()).add(action);
+			actionMapDst.computeIfAbsent(dstTree, k -> new ArrayList<>()).add(action);
 		}
-		counter += 1;
 	}
 
 	protected static EditScript toEditScript(List<Action> actions) {

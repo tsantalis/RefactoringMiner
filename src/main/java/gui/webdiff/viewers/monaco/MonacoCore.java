@@ -76,8 +76,8 @@ public class MonacoCore {
 
     public MonacoCore(DirComparator comparator, Diff diff, int id, boolean isMovedDiff, String srcFileContent, String dstFileContent, List<Refactoring> refactorings, Map<String, List<PullRequestReviewComment>> comments) {
         this.comparator = comparator;
-        this.srcFileContent = srcFileContent;
-        this.dstFileContent = dstFileContent;
+        this.srcFileContent = replaceLoneCarriageReturns(srcFileContent);
+        this.dstFileContent = replaceLoneCarriageReturns(dstFileContent);
         this.showFilenames = true;
         this.diff = diff;
         this.id = id;
@@ -126,6 +126,17 @@ public class MonacoCore {
                 ._div();
         String code = "mymonaco(" + makeDiffConfig() + ");";
         html.macros().script(code); // Pass the config to the main function
+    }
+
+    /**
+     * Monaco supports only LF and CRLF line endings: it rewrites each lone CR
+     * (classic Mac line ending) as CRLF, which shifts every character offset after it.
+     * Replacing a lone CR with LF keeps the line structure and the length of the content.
+     */
+    public static String replaceLoneCarriageReturns(String content) {
+        if (content == null || content.indexOf('\r') < 0)
+            return content;
+        return content.replaceAll("\r(?!\n)", "\n");
     }
 
     String getLeftJsConfig() {

@@ -39,7 +39,7 @@ public class SingleMonacoContent implements Renderable {
         this.metaInfo = metaInfo;
         this.isAdded = isAdded;
         this.path = path;
-        this.content = content;
+        this.content = MonacoCore.replaceLoneCarriageReturns(content);
         this.comments = metaInfo.getComments();
         this.deletedFilePaths = deletedFilePaths;
         this.addedFilePaths = addedFilePaths;

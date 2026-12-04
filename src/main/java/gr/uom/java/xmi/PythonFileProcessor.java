@@ -10,9 +10,7 @@ import org.antlr.v4.runtime.RecognitionException;
 import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.Token;
 import org.refactoringminer.astDiff.utils.PythonTreeGenerator;
-import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
 
-import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.tree.TreeContext;
 
 import extension.ast.builder.python.PyASTBuilder;
@@ -40,20 +38,28 @@ public class PythonFileProcessor {
 		CommonTokenStream tokens = result.tokens;
 		PythonParser.File_inputContext parseTree = result.parseTree;
 		LangASTNode ast = new PyASTBuilder().build(parseTree);
+		this.umlModel.getCommentMap().put(filePath, comments(filePath, fileContent, result.content, tokens));
 		if (astDiff) {
 			TreeContext treeContext = PythonTreeGenerator.generate(result.content, tokens, parseTree);
-			List<Tree> trees = TreeUtilFunctions.findChildrenByTypeRecursively(treeContext.getRoot(), "comment");
-			List<UMLComment> comments = new ArrayList<UMLComment>();
-			for(Tree t : trees) {
-				String sourceFolder = UMLAdapterUtil.extractSourceFolder(filePath);
-				LocationInfo location = new LocationInfo(sourceFolder, filePath, t, CodeElementType.LINE_COMMENT, fileContent);
-				UMLComment comment = new UMLComment(t.getLabel(), location);
-				comments.add(comment);
-			}
-			this.umlModel.getCommentMap().put(filePath, comments);
 			this.umlModel.getTreeContextMap().put(filePath, treeContext);
 		}
 		UMLModelAdapter.extractUMLEntities(ast, umlModel, filePath, fileContent);
+	}
+
+	//the comments and type comments of the token stream, so that the refactoring detection has them without the AST diff tree
+	private static List<UMLComment> comments(String filePath, String fileContent, String content, CommonTokenStream tokens) {
+		List<UMLComment> comments = new ArrayList<UMLComment>();
+		String sourceFolder = UMLAdapterUtil.extractSourceFolder(filePath);
+		tokens.fill();
+		for(Token token : tokens.getTokens()) {
+			if(token.getType() == PythonLexer.COMMENT || token.getType() == PythonLexer.TYPE_COMMENT) {
+				int start = token.getStartIndex();
+				int end = token.getStopIndex() + 1;
+				LocationInfo location = new LocationInfo(sourceFolder, filePath, start, end - start, end, CodeElementType.LINE_COMMENT, fileContent);
+				comments.add(new UMLComment(content.substring(start, end), location));
+			}
+		}
+		return comments;
 	}
 
 	private record ParseResult(String content, CommonTokenStream tokens, PythonParser.File_inputContext parseTree, List<Token> errors) {}

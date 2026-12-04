@@ -3,7 +3,6 @@ const maxAllowedHeight = 10000;
 function mymonaco(config) {
     require.config({paths: {'vs': MONACO_VS_URL}});
     require(['vs/editor/editor.main'], function () {
-        pinCodiconFont();
         openMoveLinksInPlace();
         initializeEditors();
     });

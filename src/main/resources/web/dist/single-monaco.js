@@ -4,7 +4,6 @@ function loadSingleMonacoEditor({ id, value, language = 'java', comments = [] })
             paths: { vs: MONACO_VS_URL }
         });
         require(['vs/editor/editor.main'], function () {
-            pinCodiconFont();
             const editor = _createEditor(id, value, language);
             addInlineComments(editor, comments || []);
         });

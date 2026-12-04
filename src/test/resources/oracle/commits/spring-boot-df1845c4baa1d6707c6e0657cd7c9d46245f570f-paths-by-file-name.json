@@ -1,22 +1,47 @@
 {
+  "ArrayList.java": [],
   "Authentication.java": [],
+  "AutoClusterFailover.java": [],
+  "AutoClusterFailoverBuilderImpl.java": [],
+  "BDDMockito.java": [],
+  "BackupCluster.java": [],
   "CharSequence.java": [],
+  "Consumer.java": [
+    "spring-boot-tests/spring-boot-smoke-tests/spring-boot-smoke-test-activemq/src/main/java/smoketest/activemq/Consumer.java",
+    "spring-boot-tests/spring-boot-smoke-tests/spring-boot-smoke-test-kafka/src/main/java/smoketest/kafka/Consumer.java"
+  ],
+  "DeadLetterPolicy.java": [],
   "Entry.java": [],
+  "Failover.java": [],
+  "IllegalStateException.java": [],
+  "LinkedHashMap.java": [],
   "Map.java": [],
+  "PropertiesPulsarConnectionDetails.java": [
+    "spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/pulsar/PropertiesPulsarConnectionDetails.java"
+  ],
+  "PulsarContainerProperties.java": [],
   "PulsarProperties.java": [
     "spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/pulsar/PulsarProperties.java"
   ],
   "PulsarPropertiesMapper.java": [
     "spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/pulsar/PulsarPropertiesMapper.java"
   ],
-  "PulsarPropertiesMapperTests.java": [
-    "spring-boot-project/spring-boot-autoconfigure/src/test/java/org/springframework/boot/autoconfigure/pulsar/PulsarPropertiesMapperTests.java"
-  ],
+  "PulsarTemplate.java": [],
   "Set.java": [],
   "Stream.java": [],
   "String.java": [],
+  "TreeMap.java": [],
+  "apache.java": [],
+  "api.java": [],
+  "client.java": [],
+  "core.java": [],
+  "impl.java": [],
   "java.java": [],
   "lang.java": [],
+  "listener.java": [],
+  "mockito.java": [],
+  "pulsar.java": [],
+  "springframework.java": [],
   "stream.java": [],
   "util.java": []
 }

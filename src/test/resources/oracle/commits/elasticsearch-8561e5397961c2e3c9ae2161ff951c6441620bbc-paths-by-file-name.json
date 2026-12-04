@@ -8,13 +8,34 @@
   "ActionPlugin.java": [
     "server/src/main/java/org/elasticsearch/plugins/ActionPlugin.java"
   ],
+  "ActionResponse.java": [
+    "server/src/main/java/org/elasticsearch/action/ActionResponse.java"
+  ],
+  "ActionType.java": [
+    "server/src/main/java/org/elasticsearch/action/ActionType.java"
+  ],
+  "ArrayList.java": [],
   "BaseRestHandler.java": [
     "server/src/main/java/org/elasticsearch/rest/BaseRestHandler.java"
+  ],
+  "BytesArray.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesArray.java"
+  ],
+  "CheckedConsumer.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/CheckedConsumer.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/CheckedConsumer.java"
+  ],
+  "ChunkedRestResponseBodyPart.java": [
+    "server/src/main/java/org/elasticsearch/rest/ChunkedRestResponseBodyPart.java"
   ],
   "Client.java": [
     "server/src/main/java/org/elasticsearch/client/internal/Client.java"
   ],
   "Closeable.java": [],
+  "CountDownActionListener.java": [
+    "server/src/main/java/org/elasticsearch/action/support/CountDownActionListener.java"
+  ],
+  "CountDownLatch.java": [],
   "ESIntegTestCase.java": [
     "test/framework/src/main/java/org/elasticsearch/test/ESIntegTestCase.java"
   ],
@@ -27,24 +48,58 @@
   "ElasticsearchClient.java": [
     "server/src/main/java/org/elasticsearch/client/internal/ElasticsearchClient.java"
   ],
+  "ElasticsearchException.java": [
+    "server/src/main/java/org/elasticsearch/ElasticsearchException.java"
+  ],
+  "HttpRouteStatsTracker.java": [
+    "server/src/main/java/org/elasticsearch/http/HttpRouteStatsTracker.java"
+  ],
+  "InputStreamReader.java": [],
+  "LoggingExpectation.java": [],
   "LuceneTestCase.java": [],
-  "Netty4ChunkedContinuationsIT.java": [
-    "modules/transport-netty4/src/internalClusterTest/java/org/elasticsearch/http/netty4/Netty4ChunkedContinuationsIT.java"
+  "MockLog.java": [
+    "test/framework/src/main/java/org/elasticsearch/test/MockLog.java"
+  ],
+  "Netty4HttpClient.java": [
+    "modules/transport-netty4/src/test/java/org/elasticsearch/http/netty4/Netty4HttpClient.java"
   ],
   "NodeClient.java": [
     "server/src/main/java/org/elasticsearch/client/internal/node/NodeClient.java"
   ],
+  "OutputStreamWriter.java": [],
   "Params.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/Params.java"
   ],
   "Plugin.java": [
     "server/src/main/java/org/elasticsearch/plugins/Plugin.java"
   ],
+  "ReachabilityChecker.java": [
+    "test/framework/src/main/java/org/elasticsearch/test/ReachabilityChecker.java"
+  ],
+  "RecyclerBytesStreamOutput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/RecyclerBytesStreamOutput.java"
+  ],
   "RefCounted.java": [
     "libs/core/src/main/java/org/elasticsearch/core/RefCounted.java"
   ],
+  "Releasable.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/Releasable.java"
+  ],
+  "ReleasableBytesReference.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/ReleasableBytesReference.java"
+  ],
+  "Request.java": [
+    "client/rest/src/main/java/org/elasticsearch/client/Request.java",
+    "x-pack/plugin/inference/src/main/java/org/elasticsearch/xpack/inference/external/request/Request.java"
+  ],
+  "ResponseListener.java": [
+    "client/rest/src/main/java/org/elasticsearch/client/ResponseListener.java"
+  ],
   "RestActionListener.java": [
     "server/src/main/java/org/elasticsearch/rest/action/RestActionListener.java"
+  ],
+  "RestChannel.java": [
+    "server/src/main/java/org/elasticsearch/rest/RestChannel.java"
   ],
   "RestChannelConsumer.java": [],
   "RestHandler.java": [
@@ -53,13 +108,35 @@
   "RestRequest.java": [
     "server/src/main/java/org/elasticsearch/rest/RestRequest.java"
   ],
+  "SubscribableListener.java": [
+    "server/src/main/java/org/elasticsearch/action/support/SubscribableListener.java"
+  ],
+  "TaskCancelledException.java": [
+    "server/src/main/java/org/elasticsearch/tasks/TaskCancelledException.java"
+  ],
+  "ThreadContext.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/ThreadContext.java"
+  ],
   "ToXContent.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContent.java"
   ],
   "Traceable.java": [
     "server/src/main/java/org/elasticsearch/telemetry/tracing/Traceable.java"
   ],
+  "TransportAction.java": [
+    "server/src/main/java/org/elasticsearch/action/support/TransportAction.java"
+  ],
+  "TransportMessage.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportMessage.java"
+  ],
+  "TransportResponse.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportResponse.java"
+  ],
+  "Writeable.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/Writeable.java"
+  ],
   "apache.java": [],
+  "concurrent.java": [],
   "io.java": [],
   "lucene.java": [],
   "tests.java": [],

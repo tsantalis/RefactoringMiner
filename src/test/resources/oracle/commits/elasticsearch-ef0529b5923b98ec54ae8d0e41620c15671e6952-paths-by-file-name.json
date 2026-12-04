@@ -1,32 +1,65 @@
 {
+  "AggNameInput.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/pipeline/AggNameInput.java"
+  ],
   "AggregateFunction.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/aggregate/AggregateFunction.java"
   ],
-  "AggregateMapper.java": [
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/AggregateMapper.java"
+  "Alias.java": [
+    "server/src/main/java/org/elasticsearch/action/admin/indices/alias/Alias.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Alias.java"
   ],
-  "AnalyzerTests.java": [
-    "x-pack/plugin/eql/src/test/java/org/elasticsearch/xpack/eql/analysis/AnalyzerTests.java",
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/analysis/AnalyzerTests.java",
-    "x-pack/plugin/sql/src/test/java/org/elasticsearch/xpack/sql/analysis/analyzer/AnalyzerTests.java"
+  "Analyzer.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/Analyzer.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/Analyzer.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/Analyzer.java"
   ],
+  "AnalyzerContext.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/AnalyzerContext.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/AnalyzerContext.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/AnalyzerContext.java"
+  ],
+  "AnalyzerTestUtils.java": [
+    "x-pack/plugin/eql/src/test/java/org/elasticsearch/xpack/eql/analysis/AnalyzerTestUtils.java",
+    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/analysis/AnalyzerTestUtils.java",
+    "x-pack/plugin/sql/src/test/java/org/elasticsearch/xpack/sql/analysis/analyzer/AnalyzerTestUtils.java"
+  ],
+  "ArrayList.java": [],
   "Attribute.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Attribute.java"
+  ],
+  "AttributeMap.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/AttributeMap.java"
   ],
   "Avg.java": [
     "server/src/main/java/org/elasticsearch/search/aggregations/metrics/Avg.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Avg.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/aggregate/Avg.java"
   ],
+  "BitSet.java": [],
   "Class.java": [],
-  "Collection.java": [],
-  "CollectionUtils.java": [
-    "server/src/main/java/org/elasticsearch/common/util/CollectionUtils.java",
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/util/CollectionUtils.java"
-  ],
   "Collections.java": [],
+  "Count.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Count.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/aggregate/Count.java"
+  ],
   "CountDistinct.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/CountDistinct.java"
+  ],
+  "CountDistinctBooleanAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/CountDistinctBooleanAggregatorFunctionSupplier.java"
+  ],
+  "CountDistinctBytesRefAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/CountDistinctBytesRefAggregatorFunctionSupplier.java"
+  ],
+  "CountDistinctDoubleAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/CountDistinctDoubleAggregatorFunctionSupplier.java"
+  ],
+  "CountDistinctIntAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/CountDistinctIntAggregatorFunctionSupplier.java"
+  ],
+  "CountDistinctLongAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/CountDistinctLongAggregatorFunctionSupplier.java"
   ],
   "DataType.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataType.java"
@@ -34,18 +67,51 @@
   "DataTypes.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataTypes.java"
   ],
+  "Div.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/arithmetic/Div.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/arithmetic/Div.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/predicate/operator/arithmetic/Div.java"
+  ],
   "ESTestCase.java": [
     "test/framework/src/main/java/org/elasticsearch/test/ESTestCase.java"
   ],
+  "EnrichResolution.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/EnrichResolution.java"
+  ],
+  "Enum.java": [],
   "EsField.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/EsField.java"
+  ],
+  "EsIndex.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/index/EsIndex.java"
+  ],
+  "EsRelation.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/EsRelation.java"
+  ],
+  "EsqlFunctionRegistry.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/EsqlFunctionRegistry.java"
+  ],
+  "EsqlIllegalArgumentException.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/EsqlIllegalArgumentException.java"
+  ],
+  "EsqlParser.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/parser/EsqlParser.java"
   ],
   "EsqlTypeResolutions.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/EsqlTypeResolutions.java"
   ],
+  "EsqlUnresolvedRelation.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/EsqlUnresolvedRelation.java"
+  ],
+  "Eval.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Eval.java"
+  ],
   "Exact.java": [],
   "Expression.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Expression.java"
+  ],
+  "Expressions.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Expressions.java"
   ],
   "FieldAttribute.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/FieldAttribute.java"
@@ -54,6 +120,8 @@
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/Function.java",
     "x-pack/plugin/transform/src/main/java/org/elasticsearch/xpack/transform/transforms/Function.java"
   ],
+  "HashMap.java": [],
+  "IllegalArgumentException.java": [],
   "Integer.java": [],
   "LeafExpression.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/LeafExpression.java"
@@ -62,14 +130,27 @@
   "Literal.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Literal.java"
   ],
+  "Locale.java": [],
   "LoggerMessageFormat.java": [
     "server/src/main/java/org/elasticsearch/common/logging/LoggerMessageFormat.java"
   ],
   "LuceneTestCase.java": [],
+  "Matchers.java": [
+    "server/src/main/java/org/elasticsearch/common/inject/matcher/Matchers.java"
+  ],
   "Max.java": [
     "server/src/main/java/org/elasticsearch/search/aggregations/metrics/Max.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Max.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/aggregate/Max.java"
+  ],
+  "MaxDoubleAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MaxDoubleAggregatorFunctionSupplier.java"
+  ],
+  "MaxIntAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MaxIntAggregatorFunctionSupplier.java"
+  ],
+  "MaxLongAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MaxLongAggregatorFunctionSupplier.java"
   ],
   "Median.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Median.java"
@@ -79,10 +160,28 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/MedianAbsoluteDeviation.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/aggregate/MedianAbsoluteDeviation.java"
   ],
+  "MedianAbsoluteDeviationDoubleAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MedianAbsoluteDeviationDoubleAggregatorFunctionSupplier.java"
+  ],
+  "MedianAbsoluteDeviationIntAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MedianAbsoluteDeviationIntAggregatorFunctionSupplier.java"
+  ],
+  "MedianAbsoluteDeviationLongAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MedianAbsoluteDeviationLongAggregatorFunctionSupplier.java"
+  ],
   "Min.java": [
     "server/src/main/java/org/elasticsearch/search/aggregations/metrics/Min.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Min.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/aggregate/Min.java"
+  ],
+  "MinDoubleAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MinDoubleAggregatorFunctionSupplier.java"
+  ],
+  "MinIntAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MinIntAggregatorFunctionSupplier.java"
+  ],
+  "MinLongAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/MinLongAggregatorFunctionSupplier.java"
   ],
   "NamedExpression.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/NamedExpression.java"
@@ -97,6 +196,7 @@
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/aggregate/NumericAggregate.java"
   ],
   "Object.java": [],
+  "Objects.java": [],
   "OptionalArgument.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/OptionalArgument.java"
   ],
@@ -106,46 +206,93 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Percentile.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/aggregate/Percentile.java"
   ],
+  "PercentileDoubleAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/PercentileDoubleAggregatorFunctionSupplier.java"
+  ],
+  "PercentileIntAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/PercentileIntAggregatorFunctionSupplier.java"
+  ],
+  "PercentileLongAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/PercentileLongAggregatorFunctionSupplier.java"
+  ],
   "Predicate.java": [],
+  "QlIllegalArgumentException.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/QlIllegalArgumentException.java"
+  ],
+  "ReferenceAttribute.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/ReferenceAttribute.java"
+  ],
   "Resolvable.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/capabilities/Resolvable.java"
+  ],
+  "ResolvedEnrichPolicy.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/enrich/ResolvedEnrichPolicy.java"
+  ],
+  "Row.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Row.java"
   ],
   "Source.java": [
     "server/src/main/java/org/elasticsearch/search/lookup/Source.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/Source.java"
   ],
   "StackTraceElement.java": [],
-  "Stream.java": [],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringJoiner.java": [],
+  "StringUtils.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/expression/function/scalar/string/StringUtils.java",
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/util/StringUtils.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/StringUtils.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/util/StringUtils.java",
+    "x-pack/plugin/sql/sql-client/src/main/java/org/elasticsearch/xpack/sql/client/StringUtils.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/StringUtils.java"
+  ],
   "Sum.java": [
     "server/src/main/java/org/elasticsearch/search/aggregations/metrics/Sum.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Sum.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/aggregate/Sum.java"
   ],
+  "SumDoubleAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/SumDoubleAggregatorFunctionSupplier.java"
+  ],
+  "SumIntAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/SumIntAggregatorFunctionSupplier.java"
+  ],
+  "SumLongAggregatorFunctionSupplier.java": [
+    "x-pack/plugin/esql/compute/src/main/generated/org/elasticsearch/compute/aggregation/SumLongAggregatorFunctionSupplier.java"
+  ],
   "SurrogateExpression.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/SurrogateExpression.java"
   ],
-  "T.java": [],
+  "TableIdentifier.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/TableIdentifier.java"
+  ],
   "ToAggregator.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/ToAggregator.java"
   ],
+  "Tuple.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/Tuple.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/Tuple.java"
+  ],
+  "TypeResolution.java": [],
   "TypeResolutions.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/TypeResolutions.java"
   ],
   "TypedAttribute.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/TypedAttribute.java"
   ],
-  "VerifierTests.java": [
-    "x-pack/plugin/eql/src/test/java/org/elasticsearch/xpack/eql/analysis/VerifierTests.java",
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/analysis/VerifierTests.java",
-    "x-pack/plugin/sql/src/test/java/org/elasticsearch/xpack/sql/planner/VerifierTests.java"
+  "TypedParamValue.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/parser/TypedParamValue.java"
+  ],
+  "UnresolvedAttribute.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/UnresolvedAttribute.java"
   ],
   "apache.java": [],
   "function.java": [],
+  "hamcrest.java": [],
   "java.java": [],
   "lang.java": [],
   "lucene.java": [],
-  "stream.java": [],
   "tests.java": [],
   "util.java": []
 }

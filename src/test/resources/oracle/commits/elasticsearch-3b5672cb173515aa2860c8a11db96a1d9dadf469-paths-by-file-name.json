@@ -1,22 +1,47 @@
 {
+  "AbstractAppender.java": [],
+  "AbstractPageMappingOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/AbstractPageMappingOperator.java"
+  ],
   "AbstractRunnable.java": [
     "server/src/main/java/org/elasticsearch/common/util/concurrent/AbstractRunnable.java"
   ],
   "ActionListener.java": [
     "server/src/main/java/org/elasticsearch/action/ActionListener.java"
   ],
+  "AnalysisModule.java": [
+    "server/src/main/java/org/elasticsearch/indices/analysis/AnalysisModule.java"
+  ],
   "ArrayList.java": [],
+  "AssertionError.java": [],
+  "AtomicBoolean.java": [],
+  "AtomicInteger.java": [],
+  "AtomicReference.java": [],
   "BigArrays.java": [
     "server/src/main/java/org/elasticsearch/common/util/BigArrays.java"
   ],
+  "BigInteger.java": [],
+  "Block.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Block.java"
+  ],
+  "BlockFactory.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/BlockFactory.java"
+  ],
+  "Builder.java": [],
   "ByteSizeValue.java": [
     "server/src/main/java/org/elasticsearch/common/unit/ByteSizeValue.java"
   ],
+  "BytesArray.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesArray.java"
+  ],
+  "BytesReference.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesReference.java"
+  ],
+  "BytesStreamOutput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/BytesStreamOutput.java"
+  ],
   "CannedSourceOperator.java": [
     "x-pack/plugin/esql/compute/test/src/main/java/org/elasticsearch/compute/test/CannedSourceOperator.java"
-  ],
-  "CheckedRunnable.java": [
-    "libs/core/src/main/java/org/elasticsearch/core/CheckedRunnable.java"
   ],
   "ChunkedToXContent.java": [
     "server/src/main/java/org/elasticsearch/common/xcontent/ChunkedToXContent.java"
@@ -30,9 +55,19 @@
   "CircuitBreakerService.java": [
     "server/src/main/java/org/elasticsearch/indices/breaker/CircuitBreakerService.java"
   ],
+  "Class.java": [],
   "Closeable.java": [],
   "Comparable.java": [],
   "Consumer.java": [],
+  "ContextPreservingActionListener.java": [
+    "server/src/main/java/org/elasticsearch/action/support/ContextPreservingActionListener.java"
+  ],
+  "CopyOnWriteArrayList.java": [],
+  "CountDownLatch.java": [],
+  "CyclicBarrier.java": [],
+  "DelegatingActionListener.java": [
+    "server/src/main/java/org/elasticsearch/action/DelegatingActionListener.java"
+  ],
   "Describable.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/Describable.java"
   ],
@@ -42,8 +77,17 @@
   "DriverContext.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverContext.java"
   ],
+  "DriverEarlyTerminationException.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverEarlyTerminationException.java"
+  ],
   "DriverProfile.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverProfile.java"
+  ],
+  "DriverScheduler.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverScheduler.java"
+  ],
+  "DriverSleeps.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverSleeps.java"
   ],
   "DriverStatus.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverStatus.java"
@@ -51,16 +95,52 @@
   "DriverTests.java": [
     "x-pack/plugin/esql/compute/src/test/java/org/elasticsearch/compute/operator/DriverTests.java"
   ],
+  "E.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/math/E.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/math/E.java"
+  ],
   "ESTestCase.java": [
     "test/framework/src/main/java/org/elasticsearch/test/ESTestCase.java"
   ],
+  "ElementType.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/ElementType.java"
+  ],
+  "Entry.java": [],
+  "Enum.java": [],
+  "EvalOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/EvalOperator.java"
+  ],
+  "Exception.java": [],
+  "ExchangeSinkHandler.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSinkHandler.java"
+  ],
+  "ExchangeSinkOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSinkOperator.java"
+  ],
+  "ExchangeSourceHandler.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSourceHandler.java"
+  ],
+  "ExchangeSourceOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSourceOperator.java"
+  ],
+  "ExpressionEvaluator.java": [],
+  "FixedExecutorBuilder.java": [
+    "server/src/main/java/org/elasticsearch/threadpool/FixedExecutorBuilder.java"
+  ],
   "FutureTask.java": [],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
   "Integer.java": [],
   "IsBlockedResult.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/IsBlockedResult.java"
   ],
   "Iterator.java": [],
+  "LimitedBreaker.java": [],
+  "LinkedHashMap.java": [],
   "List.java": [],
+  "Locale.java": [],
   "LogManager.java": [
     "libs/logging/src/main/java/org/elasticsearch/logging/LogManager.java"
   ],
@@ -70,45 +150,103 @@
   "Long.java": [],
   "LongSupplier.java": [],
   "LuceneTestCase.java": [],
+  "Map.java": [],
   "Matchers.java": [
     "server/src/main/java/org/elasticsearch/injection/guice/matcher/Matchers.java"
   ],
   "MockBigArrays.java": [
     "test/framework/src/main/java/org/elasticsearch/common/util/MockBigArrays.java"
   ],
+  "NamedWriteableAwareStreamInput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteableAwareStreamInput.java"
+  ],
+  "NamedWriteableRegistry.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteableRegistry.java"
+  ],
+  "NamedXContentRegistry.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/NamedXContentRegistry.java"
+  ],
+  "NodeEnvironment.java": [
+    "server/src/main/java/org/elasticsearch/env/NodeEnvironment.java"
+  ],
   "Operator.java": [
     "server/src/main/java/org/elasticsearch/index/query/Operator.java",
     "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/job/config/Operator.java",
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/Operator.java"
   ],
+  "OperatorStatus.java": [],
   "Page.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Page.java"
+  ],
+  "PageCacheRecycler.java": [
+    "server/src/main/java/org/elasticsearch/common/util/PageCacheRecycler.java"
   ],
   "PageConsumerOperator.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/PageConsumerOperator.java"
   ],
+  "PlainActionFuture.java": [
+    "server/src/main/java/org/elasticsearch/action/support/PlainActionFuture.java"
+  ],
+  "R.java": [],
+  "Random.java": [
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/math/Random.java"
+  ],
   "RandomBlock.java": [
     "x-pack/plugin/esql/compute/test/src/main/java/org/elasticsearch/compute/test/RandomBlock.java"
   ],
+  "RandomNumbers.java": [],
+  "Reader.java": [],
   "Releasable.java": [
     "libs/core/src/main/java/org/elasticsearch/core/Releasable.java"
   ],
   "Runnable.java": [],
+  "Script.java": [
+    "server/src/main/java/org/elasticsearch/script/Script.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/Script.java"
+  ],
+  "SecureString.java": [
+    "server/src/main/java/org/elasticsearch/common/settings/SecureString.java"
+  ],
+  "SetOnce.java": [],
   "SinkOperator.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/SinkOperator.java"
   ],
   "SourceOperator.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/SourceOperator.java"
   ],
+  "StablePluginsRegistry.java": [
+    "server/src/main/java/org/elasticsearch/plugins/scanners/StablePluginsRegistry.java"
+  ],
   "Status.java": [],
+  "StatusConsoleListener.java": [],
+  "Stream.java": [],
   "String.java": [],
+  "StringBuilder.java": [],
+  "SubscribableListener.java": [
+    "server/src/main/java/org/elasticsearch/action/support/SubscribableListener.java"
+  ],
   "Supplier.java": [],
   "System.java": [],
+  "T.java": [],
   "Task.java": [
     "server/src/main/java/org/elasticsearch/tasks/Task.java"
   ],
+  "TaskCancelledException.java": [
+    "server/src/main/java/org/elasticsearch/tasks/TaskCancelledException.java"
+  ],
+  "TestPlainActionFuture.java": [
+    "test/framework/src/main/java/org/elasticsearch/action/support/TestPlainActionFuture.java"
+  ],
   "TestResultPageSinkOperator.java": [
     "x-pack/plugin/esql/compute/test/src/main/java/org/elasticsearch/compute/test/TestResultPageSinkOperator.java"
+  ],
+  "TestRuleAdapter.java": [],
+  "TestThreadPool.java": [
+    "test/framework/src/main/java/org/elasticsearch/threadpool/TestThreadPool.java"
+  ],
+  "Thread.java": [],
+  "ThreadContext.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/ThreadContext.java"
   ],
   "TimeUnit.java": [],
   "TimeValue.java": [
@@ -121,20 +259,43 @@
   "ToXContentFragment.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentFragment.java"
   ],
+  "ToXContentObject.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentObject.java"
+  ],
+  "TraceContext.java": [
+    "server/src/main/java/org/elasticsearch/telemetry/tracing/TraceContext.java",
+    "x-pack/plugin/inference/src/main/java/org/elasticsearch/xpack/inference/telemetry/TraceContext.java"
+  ],
+  "TransportAddress.java": [
+    "server/src/main/java/org/elasticsearch/common/transport/TransportAddress.java"
+  ],
   "Writeable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/Writeable.java"
   ],
   "apache.java": [],
+  "appender.java": [],
+  "atomic.java": [],
+  "byte.java": [],
+  "carrotsearch.java": [],
+  "char.java": [],
   "concurrent.java": [],
+  "core.java": [],
   "function.java": [],
+  "generators.java": [],
   "hamcrest.java": [],
   "int.java": [],
   "io.java": [],
   "java.java": [],
+  "lang.java": [],
   "log4j.java": [],
   "logging.java": [],
   "long.java": [],
   "lucene.java": [],
+  "math.java": [],
+  "randomizedtesting.java": [],
+  "rules.java": [],
+  "status.java": [],
+  "stream.java": [],
   "tests.java": [],
   "util.java": []
 }

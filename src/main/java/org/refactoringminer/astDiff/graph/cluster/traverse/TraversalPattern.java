@@ -4,6 +4,7 @@ import com.github.gumtreediff.tree.Tree;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import org.refactoringminer.astDiff.graph.Edge;
+import org.refactoringminer.astDiff.graph.LanguageKnowledge;
 import org.refactoringminer.astDiff.graph.Node;
 import org.refactoringminer.astDiff.graph.NodeType;
 import org.refactoringminer.astDiff.graph.cluster.GraphWrapper;
@@ -203,32 +204,11 @@ public class TraversalPattern extends GraphWrapper {
             List<Node> mains = flatten().stream()
                     .filter(fl -> fl instanceof Leaf).map(TraversalPattern::getMains).flatMap(List::stream).toList();
             cachedSortKey = mains.stream()
-                    .map(n -> new SortKey(isTest(n.getPath()), n.getPath(), n.getTree().getPos()))
+                    .map(n -> new SortKey(LanguageKnowledge.isTest(n.getPath()), n.getPath(), n.getTree().getPos()))
                     .min(Comparator.naturalOrder())
                     .orElse(new SortKey(false, "", 0));
         }
         return cachedSortKey;
-    }
-
-    // Code of the test source sets, by the layouts of their build tools (src/test, src/javaRestTest, testsuite) or the
-    // names of test classes, which a reviewer reads after the code they test. The first source set segment of the path
-    // tells: a test module keeps its code in src/main (test/framework/src/main), and production code may have a package
-    // named test (src/main/java/.../analysis/test)
-    public static boolean isTest(String path) {
-        String[] segments = path.split("/");
-        for (int i = 0; i < segments.length - 1; i++) {
-            String segment = segments[i];
-            if (segment.equals("test") || segment.equals("tests") || segment.equals("testsuite") || segment.endsWith("Test")
-                    || segment.equals("testFixtures")) {
-                return true;
-            }
-            if (segment.equals("main") && i > 0 && segments[i - 1].equals("src")) {
-                break;
-            }
-        }
-
-        String name = segments[segments.length - 1].replaceFirst("\\.[^.]*$", "");
-        return name.endsWith("Test") || name.endsWith("Tests") || name.endsWith("IT") || name.endsWith("TestCase");
     }
 
     // Unrelated code is read in the order of its files, the code under test first

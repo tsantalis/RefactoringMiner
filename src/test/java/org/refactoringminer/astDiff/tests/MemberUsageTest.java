@@ -75,7 +75,14 @@ public class MemberUsageTest {
             }
         }
         for (UMLAbstractClass umlClass : usage.kind.equals("write") ? List.<UMLAbstractClass>of() : classesOf(model)) {
-            if (usage.kind.equals("invocation")) {
+            if (usage.kind.equals("accessor")) {
+                // A call of the accessor a record class declares for a component binds to the component
+                for (UMLAttribute attribute : umlClass.getAttributes()) {
+                    if (finder.findAccessorCalls(attribute, model).stream().anyMatch(call -> call.getLocationInfo().equals(node.getLocationInfo()))) {
+                        targets.add(describe(attribute));
+                    }
+                }
+            } else if (usage.kind.equals("invocation")) {
                 for (UMLOperation operation : umlClass.getOperations()) {
                     if (finder.findInvocations(operation, model).stream().anyMatch(call -> call.getLocationInfo().equals(node.getLocationInfo()))) {
                         targets.add(describe(operation));
@@ -117,7 +124,7 @@ public class MemberUsageTest {
             for (VariableDeclarationContainer member : members) {
                 for (AbstractCodeFragment fragment : fragmentsOf(member)) {
                     List<LeafExpression> nodes = new ArrayList<>();
-                    if (usage.kind.equals("invocation")) {
+                    if (usage.kind.equals("invocation") || usage.kind.equals("accessor")) {
                         nodes.addAll(fragment.getMethodInvocations());
                         nodes.addAll(fragment.getCreations());
                     } else {

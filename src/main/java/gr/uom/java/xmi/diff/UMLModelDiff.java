@@ -164,7 +164,12 @@ public class UMLModelDiff {
 		parentClassByName.clear();
 		childClassByName.clear();
 		Set<String> repositoryDirectories = GitHistoryRefactoringMinerImpl.populateDirectories(fileContents);
-		UMLModel newModel = new UMLModelASTReader(fileContents, repositoryDirectories, astDiff).getUmlModel();
+		addUnchangedModel(new UMLModelASTReader(fileContents, repositoryDirectories, astDiff).getUmlModel(), astDiff);
+	}
+
+	//the classes, modules, generalizations, realizations and, with astDiff, trees of a model of files the two revisions hold
+	//as they are, added to both models: a model already parsed is added as it is
+	public void addUnchangedModel(UMLModel newModel, boolean astDiff) {
 		for(UMLClass umlClass : newModel.getClassList()) {
 			childModel.addClass(umlClass);
 			parentModel.addClass(umlClass);

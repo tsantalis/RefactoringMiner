@@ -1,37 +1,71 @@
 {
   "ArrayList.java": [],
   "Builder.java": [],
-  "Closeable.java": [],
+  "ContentPath.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/ContentPath.java"
+  ],
   "DocumentParserContext.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/DocumentParserContext.java"
   ],
+  "DocumentParsingException.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/DocumentParsingException.java"
+  ],
   "Dynamic.java": [],
+  "ElasticsearchParseException.java": [
+    "server/src/main/java/org/elasticsearch/ElasticsearchParseException.java"
+  ],
+  "Enum.java": [],
+  "FeatureFlag.java": [
+    "server/src/main/java/org/elasticsearch/common/util/FeatureFlag.java",
+    "test/test-clusters/src/main/java/org/elasticsearch/test/cluster/FeatureFlag.java"
+  ],
   "Field.java": [
     "server/src/main/java/org/elasticsearch/script/field/Field.java",
     "x-pack/plugin/watcher/src/main/java/org/elasticsearch/xpack/watcher/notification/slack/message/Field.java"
   ],
+  "FieldLoader.java": [],
   "FieldMapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/FieldMapper.java"
   ],
-  "FilterXContentParser.java": [
-    "libs/x-content/src/main/java/org/elasticsearch/xcontent/FilterXContentParser.java"
-  ],
-  "FilterXContentParserWrapper.java": [
-    "libs/x-content/src/main/java/org/elasticsearch/xcontent/FilterXContentParserWrapper.java"
+  "FieldWriter.java": [],
+  "FlatteningXContentParser.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/FlatteningXContentParser.java"
   ],
   "HashMap.java": [],
   "HashSet.java": [],
+  "IgnoredSource.java": [],
+  "IgnoredSourceFieldMapper.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/IgnoredSourceFieldMapper.java"
+  ],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
   "IndexSettings.java": [
     "server/src/main/java/org/elasticsearch/index/IndexSettings.java"
   ],
   "Iterable.java": [],
   "List.java": [],
+  "LuceneDocument.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/LuceneDocument.java"
+  ],
   "Map.java": [],
   "Mapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/Mapper.java",
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/planner/Mapper.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/mapper/Mapper.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/planner/Mapper.java"
+  ],
+  "MapperBuilderContext.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MapperBuilderContext.java"
+  ],
+  "MapperException.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MapperException.java"
+  ],
+  "MapperParsingException.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MapperParsingException.java"
+  ],
+  "Mapping.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/Mapping.java",
+    "test/framework/src/main/java/org/elasticsearch/logsdb/datageneration/Mapping.java"
   ],
   "MappingLookup.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/MappingLookup.java"
@@ -42,6 +76,10 @@
   "MetadataFieldMapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/MetadataFieldMapper.java"
   ],
+  "NameValue.java": [],
+  "NodeFeature.java": [
+    "server/src/main/java/org/elasticsearch/features/NodeFeature.java"
+  ],
   "ObjectMapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/ObjectMapper.java"
   ],
@@ -51,27 +89,37 @@
   "RoutingFields.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/RoutingFields.java"
   ],
+  "RuntimeField.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/RuntimeField.java"
+  ],
   "SeqNoFieldMapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/SeqNoFieldMapper.java"
   ],
   "SequenceIDFields.java": [],
   "Set.java": [],
+  "SourceLoader.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/SourceLoader.java"
+  ],
   "SourceToParse.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/SourceToParse.java"
   ],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringField.java": [],
+  "SyntheticFieldLoader.java": [],
   "ToXContent.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContent.java"
   ],
   "ToXContentFragment.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentFragment.java"
   ],
-  "XContentParser.java": [
-    "libs/x-content/src/main/java/org/elasticsearch/xcontent/XContentParser.java"
-  ],
+  "TreeMap.java": [],
+  "TypeParser.java": [],
+  "UnsupportedOperationException.java": [],
   "apache.java": [],
   "document.java": [],
-  "io.java": [],
+  "java.java": [],
+  "lang.java": [],
   "lucene.java": [],
   "util.java": []
 }

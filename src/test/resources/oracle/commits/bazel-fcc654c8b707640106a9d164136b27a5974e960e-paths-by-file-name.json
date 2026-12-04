@@ -1,7 +1,11 @@
 {
   "ArgumentMatchers.java": [],
   "ArrayDeque.java": [],
+  "ArrayList.java": [],
   "AsyncSubject.java": [],
+  "AtomicBoolean.java": [],
+  "AtomicInteger.java": [],
+  "AtomicReference.java": [],
   "CallOptions.java": [],
   "ClientCall.java": [],
   "Closeable.java": [],
@@ -15,9 +19,11 @@
     "src/main/java/com/google/devtools/build/lib/remote/grpc/ConnectionPool.java"
   ],
   "DEFAULT.java": [],
+  "Errors.java": [],
   "ForwardingClientCall.java": [],
   "ForwardingClientCallListener.java": [],
-  "ImmutableList.java": [],
+  "IOException.java": [],
+  "IllegalStateException.java": [],
   "List.java": [],
   "Listener.java": [],
   "Marshaller.java": [],
@@ -27,36 +33,43 @@
   ],
   "MethodType.java": [],
   "Mockito.java": [],
+  "NativeIoException.java": [],
   "Queue.java": [],
   "Runnable.java": [],
+  "RxNoGlobalErrorsRule.java": [
+    "src/test/java/com/google/devtools/build/lib/remote/util/RxNoGlobalErrorsRule.java"
+  ],
+  "Semaphore.java": [],
   "SharedConnection.java": [],
   "SharedConnectionFactory.java": [
     "src/main/java/com/google/devtools/build/lib/remote/grpc/SharedConnectionFactory.java"
-  ],
-  "SharedConnectionFactoryTest.java": [
-    "src/test/java/com/google/devtools/build/lib/remote/grpc/SharedConnectionFactoryTest.java"
   ],
   "SimpleForwardingClientCall.java": [],
   "SimpleForwardingClientCallListener.java": [],
   "Single.java": [],
   "Status.java": [],
   "TestObserver.java": [],
+  "Thread.java": [],
   "TokenBucket.java": [
     "src/main/java/com/google/devtools/build/lib/remote/grpc/TokenBucket.java"
   ],
   "Truth.java": [],
-  "collect.java": [],
+  "atomic.java": [],
+  "channel.java": [],
   "common.java": [],
+  "concurrent.java": [],
   "core.java": [],
   "google.java": [],
   "grpc.java": [],
   "io.java": [],
   "mockito.java": [],
+  "netty.java": [],
   "observers.java": [],
   "reactivex.java": [],
   "rxjava3.java": [],
   "status.java": [],
   "subjects.java": [],
   "truth.java": [],
+  "unix.java": [],
   "util.java": []
 }

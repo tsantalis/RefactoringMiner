@@ -1,54 +1,182 @@
 {
+  "AbstractCompilationTask.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/AbstractCompilationTask.java"
+  ],
+  "Accessor.java": [
+    "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/impl/Accessor.java"
+  ],
+  "ArrayIndexOutOfBoundsException.java": [],
+  "ArrayList.java": [],
+  "AssertionError.java": [],
+  "AtomicBoolean.java": [],
+  "AtomicLong.java": [],
   "BackgroundCompileQueue.java": [
     "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/BackgroundCompileQueue.java"
   ],
+  "BailoutException.java": [],
   "CallTarget.java": [
     "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/CallTarget.java"
   ],
+  "Callable.java": [],
+  "CharArrayWriter.java": [],
   "CharSequence.java": [],
   "Class.java": [],
+  "ClassCastException.java": [],
+  "Closeable.java": [],
+  "Comparable.java": [],
+  "CompilationTask.java": [
+    "compiler/src/jdk.graal.compiler/src/jdk/graal/compiler/hotspot/CompilationTask.java",
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/CompilationTask.java"
+  ],
+  "ConcurrentHashMap.java": [],
+  "Consumer.java": [],
+  "Disabled.java": [],
+  "DynamicThresholdsQueue.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/DynamicThresholdsQueue.java"
+  ],
+  "EngineCacheSupport.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/EngineCacheSupport.java"
+  ],
   "EngineData.java": [
     "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/EngineData.java"
+  ],
+  "Enum.java": [],
+  "ExecutorService.java": [],
+  "ExecutorServiceWrapper.java": [],
+  "FrameDescriptor.java": [
+    "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/frame/FrameDescriptor.java"
+  ],
+  "FrameInstanceVisitor.java": [
+    "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/frame/FrameInstanceVisitor.java"
+  ],
+  "FrameWithoutBoxing.java": [
+    "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/impl/FrameWithoutBoxing.java"
   ],
   "Function.java": [
     "sulong/projects/com.oracle.truffle.llvm.parser/src/com/oracle/truffle/llvm/parser/listeners/Function.java"
   ],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "HostMethodInfo.java": [
+    "truffle/src/com.oracle.truffle.compiler/src/com/oracle/truffle/compiler/HostMethodInfo.java"
+  ],
   "HotSpotJVMCIRuntime.java": [],
+  "HotSpotOptimizedCallTarget.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/hotspot/HotSpotOptimizedCallTarget.java"
+  ],
+  "HotSpotSpeculationLog.java": [],
   "HotSpotTruffleRuntime.java": [
     "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/hotspot/HotSpotTruffleRuntime.java"
   ],
+  "HotSpotVMConfigAccess.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
+  "InspectedFrameVisitor.java": [],
+  "InternalError.java": [],
+  "Iterable.java": [],
+  "LanguageAccessor.java": [
+    "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/LanguageAccessor.java"
+  ],
   "Level.java": [],
+  "LinkedHashMap.java": [],
   "Lookup.java": [],
   "MethodHandle.java": [],
   "MethodHandles.java": [],
   "MethodType.java": [],
+  "NoClassDefFoundError.java": [],
+  "NullPointerException.java": [],
+  "Object.java": [],
+  "OptimizationFailedException.java": [
+    "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/OptimizationFailedException.java"
+  ],
+  "OptimizedAssumption.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedAssumption.java"
+  ],
   "OptimizedCallTarget.java": [
     "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedCallTarget.java"
+  ],
+  "OptimizedFrameInstance.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedFrameInstance.java"
+  ],
+  "OptimizedOSRFrameInstance.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedOSRFrameInstance.java"
   ],
   "OptimizedRuntimeOptions.java": [
     "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedRuntimeOptions.java"
   ],
+  "OptimizedRuntimeOptionsOptionDescriptors.java": [],
+  "OptimizedTVMCI.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedTVMCI.java"
+  ],
+  "OptimizedTestTVMCI.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedTestTVMCI.java"
+  ],
   "OptimizedTruffleRuntime.java": [
     "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedTruffleRuntime.java"
+  ],
+  "OptimizedTruffleRuntimeListener.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedTruffleRuntimeListener.java"
+  ],
+  "OptimizedTruffleRuntimeListenerDispatcher.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/OptimizedTruffleRuntimeListenerDispatcher.java"
+  ],
+  "OptionDescriptors.java": [
+    "compiler/src/jdk.graal.compiler/src/jdk/graal/compiler/options/OptionDescriptors.java",
+    "sdk/src/org.graalvm.options/src/org/graalvm/options/OptionDescriptors.java"
   ],
   "OptionKey.java": [
     "compiler/src/jdk.graal.compiler/src/jdk/graal/compiler/options/OptionKey.java",
     "sdk/src/org.graalvm.options/src/org/graalvm/options/OptionKey.java"
   ],
+  "OptionType.java": [
+    "compiler/src/jdk.graal.compiler/src/jdk/graal/compiler/options/OptionType.java",
+    "sdk/src/org.graalvm.options/src/org/graalvm/options/OptionType.java"
+  ],
+  "OptionValues.java": [
+    "compiler/src/jdk.graal.compiler/src/jdk/graal/compiler/options/OptionValues.java",
+    "compiler/src/org.graalvm.profdiff/src/org/graalvm/profdiff/core/OptionValues.java",
+    "sdk/src/org.graalvm.options/src/org/graalvm/options/OptionValues.java"
+  ],
+  "PartialEvaluationMethodInfo.java": [
+    "truffle/src/com.oracle.truffle.compiler/src/com/oracle/truffle/compiler/PartialEvaluationMethodInfo.java"
+  ],
+  "PrintWriter.java": [],
   "Priority.java": [],
+  "ReferenceQueue.java": [],
+  "RejectedExecutionException.java": [],
   "ReplaceObserver.java": [
     "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/ReplaceObserver.java"
   ],
+  "ResolvedJavaMethod.java": [],
   "RootCallTarget.java": [
     "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/RootCallTarget.java"
   ],
   "RuntimeException.java": [],
+  "SplitStatisticsData.java": [],
   "String.java": [],
+  "StringBuilder.java": [],
   "Supplier.java": [],
   "System.java": [],
+  "Thread.java": [
+    "tools/src/com.oracle.truffle.tools.dap/src/com/oracle/truffle/tools/dap/types/Thread.java"
+  ],
+  "ThreadFactory.java": [],
+  "ThreadPoolExecutor.java": [],
+  "Throwable.java": [],
   "Tier.java": [],
+  "TimeUnit.java": [],
+  "TraversingBlockingQueue.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/TraversingBlockingQueue.java"
+  ],
+  "TreeSet.java": [],
+  "Truffle.java": [
+    "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/Truffle.java"
+  ],
   "TruffleCompilable.java": [
     "truffle/src/com.oracle.truffle.compiler/src/com/oracle/truffle/compiler/TruffleCompilable.java"
+  ],
+  "TruffleCompilationTask.java": [
+    "truffle/src/com.oracle.truffle.compiler/src/com/oracle/truffle/compiler/TruffleCompilationTask.java"
   ],
   "TruffleCompilerRuntime.java": [
     "truffle/src/com.oracle.truffle.compiler/src/com/oracle/truffle/compiler/TruffleCompilerRuntime.java"
@@ -59,13 +187,27 @@
   "TruffleRuntime.java": [
     "truffle/src/com.oracle.truffle.api/src/com/oracle/truffle/api/TruffleRuntime.java"
   ],
+  "TruffleSplittingStrategy.java": [
+    "truffle/src/com.oracle.truffle.runtime/src/com/oracle/truffle/runtime/TruffleSplittingStrategy.java"
+  ],
+  "UnsupportedOperationException.java": [],
+  "WeakReference.java": [],
+  "atomic.java": [],
+  "char.java": [],
   "ci.java": [],
+  "code.java": [],
+  "concurrent.java": [],
   "function.java": [],
   "hotspot.java": [],
+  "int.java": [],
   "invoke.java": [],
+  "io.java": [],
   "java.java": [],
   "lang.java": [],
   "logging.java": [],
+  "meta.java": [],
+  "ref.java": [],
+  "stack.java": [],
   "util.java": [],
   "vm.java": []
 }

@@ -12,11 +12,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 import org.apache.commons.io.FileUtils;
 
@@ -363,7 +361,7 @@ public class TreeUtilFunctions {
 	}
 
 	public static LineRange getLineRange(Tree tree, String fileContent) {
-		int[] lineEnds = LINE_ENDS.computeIfAbsent(fileContent, TreeUtilFunctions::lineEnds);
+		int[] lineEnds = LINE_ENDS.get(fileContent, TreeUtilFunctions::lineEnds);
 
 		int pos = tree.getPos();
 		int endPos = tree.getEndPos();
@@ -381,7 +379,7 @@ public class TreeUtilFunctions {
 	}
 
 	// For each file content, the offset just past every line and its line break
-	private static final Map<String, int[]> LINE_ENDS = Collections.synchronizedMap(new WeakHashMap<>());
+	private static final IdentityWeakCache<String, int[]> LINE_ENDS = new IdentityWeakCache<>();
 
 	private static int[] lineEnds(String fileContent) {
 		List<Integer> ends = new ArrayList<>();

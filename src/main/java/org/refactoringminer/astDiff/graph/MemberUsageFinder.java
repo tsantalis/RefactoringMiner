@@ -15,7 +15,9 @@ import javax.annotation.Nullable;
  * Only the calls and names reaching the changes are bound, overlapping them outside the bodies of the lambdas and
  * anonymous classes within them (the others reach no change node), and the names a changed value is assigned to. Binding one attaches the
  * file declaring its target to the model diff when it is not there yet, so the model gets exactly the unchanged files
- * declaring what the changes use.
+ * declaring what the changes use. The searches for the uses of given members ({@link #bindUses}, {@link #findWrites},
+ * {@link #findCalls}) bind without attaching: a target they find in a file the model does not hold is no member they
+ * look for, which the model holds, so attaching its file would only grow the model the later searches scan.
  *
  * <h2>Not represented by RM, so not found or not decided here</h2>
  * <ul>
@@ -37,11 +39,13 @@ import javax.annotation.Nullable;
  *   <li>TypeScript super calls are recorded as plain method invocations named {@code super} ({@code super(...)}) or
  *   {@code super.m} ({@code super.m()}), not as a SUPER_CONSTRUCTOR_INVOCATION or a SUPER_METHOD_INVOCATION named
  *   {@code m}, so they are not bound.</li>
- *   <li>The type of a cast and the operator of a postfix expression (Kotlin {@code x!!}) are recorded only as the
- *   expression's text, so they are read from that text; besides names, call receivers, arguments and literals (which RM
- *   keeps as strings), this is the only text read.</li>
+ *   <li>The qualifiers of a name chain, the type of a cast, the class a type literal names, the operator of a prefix or
+ *   postfix expression ({@code x++}, Kotlin {@code x!!}) and {@code super} as a receiver are recorded only as text, so
+ *   they are read from that text by the syntax of the language (see the RM gaps atop LanguageKnowledge); besides the
+ *   names, call receivers, arguments and literals RM keeps as strings, compared as they are, this is the only text
+ *   read.</li>
  * </ul>
- * Members of supertypes outside the repository and the JDK are not visible either.
+ * Members of supertypes outside the repository and the platform library are not visible either.
  *
  * <h2>Derivable from RM, not derived here yet</h2>
  * <ul>
@@ -52,9 +56,10 @@ import javax.annotation.Nullable;
  *   can leave a call between overloads undecided.</li>
  *   <li>The functional type a method or creation reference is converted to gives the arity of the referenced method
  *   (less the receiver for an instance method referred to through a type). It is found for a reference passed as an
- *   argument, from the parameter of the call taking it, when that parameter has a written functional interface type; not
- *   yet for a reference given as an initializer, an assigned or a returned value, or passed to a parameter typed by a
- *   type variable. Otherwise a reference is bound only when the receiver type has a single member method (constructor)
+ *   argument, from the parameter of the call taking it, when that parameter has a written functional interface type or
+ *   a type variable the receiver's type binds (the T of BiConsumer#accept); not yet for a reference given as an
+ *   initializer, an assigned or a returned value, or passed to a parameter typed by a type variable of the called method,
+ *   which only inference from the other arguments binds. Otherwise a reference is bound only when the receiver type has a single member method (constructor)
  *   with the name.</li>
  * </ul>
  * <p>
@@ -84,14 +89,35 @@ public class MemberUsageFinder {
     return indexes.get(umlModel).invocations().getOrDefault(operation, List.of());
   }
 
-  /** The code holding a call {@link #findInvocations} or {@link #findUnchangedInvocations} gives, as RM records it. */
+  /**
+   * The references to the operation outside the changes passed as they are to a call reaching a change, as the
+   * EsStatsQueryExec::new a changed NodeInfo.create(this, EsStatsQueryExec::new, indexName, ...) passes the changed
+   * indexName on to: what the call passes reaches the operation (see ArgumentLocations#forwardedArgument).
+   */
+  public List<AbstractCall> findPassedReferences(UMLOperation operation, UMLModel umlModel) {
+    return indexes.get(umlModel).passedReferences().getOrDefault(operation, List.of());
+  }
+
+  /** The code holding a call {@link #findInvocations}, {@link #findPassedReferences} or {@link #findUnchangedInvocations} gives, as RM records it. */
   @Nullable
   public AbstractCodeFragment fragmentOf(AbstractCall call) {
     return callFragments.get(call);
   }
 
+  // TODO: a call of an accessor returning or assigning a field (a one-line getter, a setter storing its parameter) is no
+  //  access of the field, so changes reading and writing a field through its accessors relate by nothing (rocketmq_8130)
   public List<LeafExpression> findAccesses(UMLAttribute attribute, UMLModel umlModel) {
     return indexes.get(umlModel).accesses().getOrDefault(attribute, List.of());
+  }
+
+  /** The calls of the changes running the accessor a record class declares for the component (see ReceiverTypeResolver#recordAccessorOf). */
+  public List<AbstractCall> findAccessorCalls(UMLAttribute component, UMLModel umlModel) {
+    return indexes.get(umlModel).accessorCalls().getOrDefault(component, List.of());
+  }
+
+  /** The creations of the changes running the canonical constructor a record declares implicitly (see ReceiverTypeResolver#canonicalRecordOf). */
+  public List<AbstractCall> findCanonicalCreations(UMLClass record, UMLModel umlModel) {
+    return indexes.get(umlModel).canonicalCreations().getOrDefault(record, List.of());
   }
 
   /**
@@ -156,46 +182,38 @@ public class MemberUsageFinder {
     Set<String> attributeNames = new HashSet<>();
     attributes.forEach(attribute -> attributeNames.add(attribute.getName()));
 
-    Index index = new Index(new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>());
+    Index index = new Index(new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>(),
+            new IdentityHashMap<>());
     Set<LocationInfo> seenCalls = new HashSet<>();
     Set<LocationInfo> seenVariables = new HashSet<>();
-    Set<UMLAbstractClass> seenClasses = Collections.newSetFromMap(new IdentityHashMap<>());
-    for (UMLClass umlClass : new ArrayList<>(umlModel.getClassList())) {
-      List<UMLAbstractClass> classes = new ArrayList<>(List.of(umlClass));
-      classes.addAll(umlClass.getAnonymousClassList());
-      for (UMLAbstractClass context : classes) {
-        if (!seenClasses.add(context)) {
+    for (Site site : sitesOf(umlModel).named(callCandidates.keys(), attributeNames)) {
+      AbstractCodeFragment fragment = site.fragment();
+      UMLAbstractClass context = site.context();
+      if (site.code() instanceof AbstractCall call) {
+        if (!seenCalls.add(call.getLocationInfo()) || inChange.test(umlModel, call.getLocationInfo())
+                || !callCandidates.mayBindTo(call, targetOperations)) {
           continue;
         }
-        for (AbstractCodeFragment fragment : fragmentsOf(context)) {
-          for (AbstractCall call : callsOf(fragment)) {
-            if (!callCandidates.test(call) || !seenCalls.add(call.getLocationInfo())
-                    || inChange.test(umlModel, call.getLocationInfo())) {
-              continue;
-            }
-            UMLOperation target = resolver.resolveInvocationTarget(call, context, umlModel);
-            if (target != null && targetOperations.contains(target)) {
-              index.invocations().computeIfAbsent(target, key -> new ArrayList<>()).add(call);
-              callFragments.put(call, fragment);
-            }
-          }
-          for (LeafExpression variable : accessCandidatesOf(fragment)) {
-            if (!attributeNames.contains(ReceiverTypeResolver.memberName(variable)) || !seenVariables.add(variable.getLocationInfo())
-                    || inChange.test(umlModel, variable.getLocationInfo())) {
-              continue;
-            }
-            AbstractCodeFragment selector = switchSelectorOf(fragment);
-            UMLAttribute target = selector != null && variable.getLocationInfo().getCodeElementType().equals(LocationInfo.CodeElementType.SIMPLE_NAME)
-                    ? resolver.resolveCaseLabelTarget(variable, selector, context, umlModel)
-                    : resolver.resolveAccessTarget(variable, context, umlModel);
-            if (target != null && targetAttributes.contains(target)) {
-              index.accesses().computeIfAbsent(target, key -> new ArrayList<>()).add(variable);
-              LocationInfo assignment = assignmentOf(variable, fragment);
-              if (assignment != null) {
-                writes.put(variable.getLocationInfo(), assignment);
-              }
-            }
-          }
+        UMLOperation target = resolver.bindInvocationTargetAmong(call, context, umlModel, targetOperations).target();
+        if (target != null && targetOperations.contains(target)) {
+          index.invocations().computeIfAbsent(target, key -> new ArrayList<>()).add(call);
+          callFragments.put(call, fragment);
+        }
+        continue;
+      }
+      LeafExpression variable = (LeafExpression) site.code();
+      if (!seenVariables.add(variable.getLocationInfo()) || inChange.test(umlModel, variable.getLocationInfo())) {
+        continue;
+      }
+      AbstractCodeFragment selector = switchSelectorOf(fragment);
+      UMLAttribute target = selector != null && variable.getLocationInfo().getCodeElementType().equals(LocationInfo.CodeElementType.SIMPLE_NAME)
+              ? resolver.bindCaseLabelTarget(variable, selector, context, umlModel)
+              : resolver.bindAccessTarget(variable, context, umlModel);
+      if (target != null && targetAttributes.contains(target)) {
+        index.accesses().computeIfAbsent(target, key -> new ArrayList<>()).add(variable);
+        LocationInfo assignment = assignmentOf(variable, fragment);
+        if (assignment != null) {
+          writes.put(variable.getLocationInfo(), assignment);
         }
       }
     }
@@ -217,27 +235,15 @@ public class MemberUsageFinder {
       return found;
     }
     Set<LocationInfo> seenVariables = new HashSet<>();
-    Set<UMLAbstractClass> seenClasses = Collections.newSetFromMap(new IdentityHashMap<>());
-    for (UMLClass umlClass : new ArrayList<>(umlModel.getClassList())) {
-      List<UMLAbstractClass> classes = new ArrayList<>(List.of(umlClass));
-      classes.addAll(umlClass.getAnonymousClassList());
-      for (UMLAbstractClass context : classes) {
-        if (!seenClasses.add(context)) {
-          continue;
-        }
-        for (AbstractCodeFragment fragment : fragmentsOf(context)) {
-          for (LeafExpression variable : accessCandidatesOf(fragment)) {
-            LocationInfo assignment = assignmentOf(variable, fragment);
-            if (assignment == null || !attributeNames.contains(ReceiverTypeResolver.memberName(variable))
-                    || !seenVariables.add(variable.getLocationInfo())) {
-              continue;
-            }
-            UMLAttribute target = resolver.resolveAccessTarget(variable, context, umlModel);
-            if (target != null && targetAttributes.contains(target)) {
-              found.computeIfAbsent(target, key -> new ArrayList<>()).add(new Write(variable, assignment, fragment, context));
-            }
-          }
-        }
+    for (Site site : sitesOf(umlModel).named(Set.of(), attributeNames)) {
+      LeafExpression variable = (LeafExpression) site.code();
+      LocationInfo assignment = assignmentOf(variable, site.fragment());
+      if (assignment == null || !seenVariables.add(variable.getLocationInfo())) {
+        continue;
+      }
+      UMLAttribute target = resolver.bindAccessTarget(variable, site.context(), umlModel);
+      if (target != null && targetAttributes.contains(target)) {
+        found.computeIfAbsent(target, key -> new ArrayList<>()).add(new Write(variable, assignment, site.fragment(), site.context()));
       }
     }
     return found;
@@ -256,28 +262,114 @@ public class MemberUsageFinder {
       return found;
     }
     Set<LocationInfo> seenCalls = new HashSet<>();
-    Set<UMLAbstractClass> seenClasses = Collections.newSetFromMap(new IdentityHashMap<>());
-    for (UMLClass umlClass : new ArrayList<>(umlModel.getClassList())) {
+    for (Site site : sitesOf(umlModel).named(callCandidates.keys(), Set.of())) {
+      AbstractCall call = (AbstractCall) site.code();
+      if (!seenCalls.add(call.getLocationInfo()) || !callCandidates.mayBindTo(call, targetOperations)) {
+        continue;
+      }
+      UMLOperation target = boundTarget(call, site.context(), umlModel, targetOperations);
+      if (target != null && targetOperations.contains(target)) {
+        found.computeIfAbsent(target, key -> new ArrayList<>()).add(new Call(call, site.fragment(), site.context()));
+      }
+    }
+    return found;
+  }
+
+  // The target each call findCalls bound was bound to, with the classes the model held then: a call is bound for every
+  // operation of its name looked for, and binds the same way as long as the model holds the same classes (a file
+  // attached since may bind it anew)
+  private final Map<UMLModel, Map<AbstractCall, BoundTarget>> boundTargets = new IdentityHashMap<>();
+
+  private record BoundTarget(int modelClasses, @Nullable UMLOperation target) {
+  }
+
+  // The target of the call when it may be one of the wanted operations: a call none of whose candidates is wanted binds
+  // to none of them, which is told without choosing among its candidates (see ReceiverTypeResolver#bindInvocationTargetAmong)
+  // and is not kept, as other operations may be wanted of it later
+  @Nullable
+  private UMLOperation boundTarget(AbstractCall call, UMLAbstractClass context, UMLModel umlModel, Set<UMLOperation> wanted) {
+    Map<AbstractCall, BoundTarget> modelTargets = boundTargets.computeIfAbsent(umlModel, key -> new IdentityHashMap<>());
+    BoundTarget bound = modelTargets.get(call);
+    if (bound == null || bound.modelClasses() != umlModel.getClassList().size()) {
+      ReceiverTypeResolver.WantedBinding binding = resolver.bindInvocationTargetAmong(call, context, umlModel, wanted);
+      if (!binding.wantedCandidate()) {
+        return null;
+      }
+      bound = new BoundTarget(umlModel.getClassList().size(), binding.target());
+      modelTargets.put(call, bound);
+    }
+    return bound.target();
+  }
+
+  // The code of each class, made once: the scans over the model (bindUses, findWrites, findCalls) visit the same classes
+  // again and again
+  private final Map<UMLAbstractClass, List<FragmentCode>> classCode = new IdentityHashMap<>();
+
+  /** A fragment of the code of a class, with its calls and the names that may access an attribute. */
+  private record FragmentCode(AbstractCodeFragment fragment, List<AbstractCall> calls, List<LeafExpression> accessCandidates) {
+  }
+
+  private List<FragmentCode> codeOf(UMLAbstractClass umlClass) {
+    return classCode.computeIfAbsent(umlClass, key -> fragmentsOf(key).stream()
+            .map(fragment -> new FragmentCode(fragment, RMCode.callsOf(fragment), accessCandidatesOf(fragment))).toList());
+  }
+
+  // The calls and names of the classes of each model, in the order a scan over its classes visits them, by what they may
+  // bind by (see CallKey, ReceiverTypeResolver#memberName)
+  private final Map<UMLModel, Sites> sites = new IdentityHashMap<>();
+
+  /** A call (or creation) or a name of a model, the fragment and the class holding it, and its place in the scan order. */
+  private record Site(int order, Object code, AbstractCodeFragment fragment, UMLAbstractClass context) {
+  }
+
+  /**
+   * The calls and names of a prefix of the class list of a model, which only grows (files are attached at its end): a
+   * scan reads the classes the model holds when it starts, as the scans over a copy of the list did.
+   */
+  private static final class Sites {
+    private int indexedClasses = 0;
+    private int order = 0;
+    private final Set<UMLAbstractClass> seenClasses = Collections.newSetFromMap(new IdentityHashMap<>());
+    private final Map<CallKey, List<Site>> calls = new HashMap<>();
+    private final Map<String, List<Site>> accesses = new HashMap<>();
+
+    // The calls with one of the keys and the names with one of the member names, in scan order (a fragment's calls
+    // before its names)
+    List<Site> named(Set<CallKey> callKeys, Set<String> memberNames) {
+      List<Site> named = new ArrayList<>();
+      callKeys.forEach(key -> named.addAll(calls.getOrDefault(key, List.of())));
+      memberNames.forEach(name -> named.addAll(accesses.getOrDefault(name, List.of())));
+      named.sort(Comparator.comparingInt(Site::order));
+      return named;
+    }
+  }
+
+  private Sites sitesOf(UMLModel umlModel) {
+    Sites modelSites = sites.computeIfAbsent(umlModel, key -> new Sites());
+    List<UMLClass> classList = umlModel.getClassList();
+    for (; modelSites.indexedClasses < classList.size(); modelSites.indexedClasses++) {
+      UMLClass umlClass = classList.get(modelSites.indexedClasses);
       List<UMLAbstractClass> classes = new ArrayList<>(List.of(umlClass));
       classes.addAll(umlClass.getAnonymousClassList());
       for (UMLAbstractClass context : classes) {
-        if (!seenClasses.add(context)) {
+        if (!modelSites.seenClasses.add(context)) {
           continue;
         }
-        for (AbstractCodeFragment fragment : fragmentsOf(context)) {
-          for (AbstractCall call : callsOf(fragment)) {
-            if (!callCandidates.test(call) || !seenCalls.add(call.getLocationInfo())) {
-              continue;
+        for (FragmentCode code : codeOf(context)) {
+          for (AbstractCall call : code.calls()) {
+            CallKey key = CallKey.of(call);
+            if (key != null) {
+              modelSites.calls.computeIfAbsent(key, k -> new ArrayList<>()).add(new Site(modelSites.order++, call, code.fragment(), context));
             }
-            UMLOperation target = resolver.resolveInvocationTarget(call, context, umlModel);
-            if (target != null && targetOperations.contains(target)) {
-              found.computeIfAbsent(target, key -> new ArrayList<>()).add(new Call(call, fragment, context));
-            }
+          }
+          for (LeafExpression variable : code.accessCandidates()) {
+            modelSites.accesses.computeIfAbsent(ReceiverTypeResolver.memberName(variable), k -> new ArrayList<>())
+                    .add(new Site(modelSites.order++, variable, code.fragment(), context));
           }
         }
       }
     }
-    return found;
+    return modelSites;
   }
 
   /** A call of an operation, the fragment holding it and its class. */
@@ -288,7 +380,13 @@ public class MemberUsageFinder {
   public record Write(LeafExpression name, LocationInfo assignment, AbstractCodeFragment fragment, UMLAbstractClass context) {
   }
 
-  // The assignment of the fragment the name is the target of, which starts with it
+  // The assignment of the fragment the name is the target of, which starts with it, or the increment or the decrement of
+  // it: a step assigns the variable too (JLS 15.14.2, 15.15.1), though RM records it as a postfix or a prefix expression
+  // (AbstractCodeFragment#getPostfixExpressions, #getPrefixExpressions), not as an assignment, its operator told by its
+  // text (see DataFlow#stepOperator). Taken for no write, `this.messageCount++` of GetMessageResult#addMessage read as no
+  // definition of the count the new pop checks of rocketmq_9048 decide by, which then read as always 0, and the new
+  // `numRead++` of read() of netty_14480 as no write of the count checkMaxBytesRead checks. A step a member keeps as it
+  // was stores what it stored (see BehaviorChanges#keepsStep)
   @Nullable
   private static LocationInfo assignmentOf(LeafExpression variable, AbstractCodeFragment fragment) {
     LocationInfo location = variable.getLocationInfo();
@@ -298,46 +396,82 @@ public class MemberUsageFinder {
         return assigned;
       }
     }
+    List<LeafExpression> steps = new ArrayList<>(fragment.getPostfixExpressions());
+    steps.addAll(fragment.getPrefixExpressions());
+    for (LeafExpression step : steps) {
+      if (DataFlow.steps(step, variable)) {
+        return step.getLocationInfo();
+      }
+    }
     return null;
   }
 
+  /** The kinds of calls, told apart the way {@link ReceiverTypeResolver} binds them. */
+  private enum CallKind {
+    /** A call of a method, by its name. */
+    METHOD,
+    /** A creation of an object or a creation reference, by the class it creates. */
+    CREATION,
+    /** A call of a constructor of the same class or of the superclass, which RM records with no class. */
+    CONSTRUCTOR_INVOCATION
+  }
+
   /**
-   * The calls that may bind to one of the operations, told apart the way {@link ReceiverTypeResolver} binds them: a
-   * creation by the class it creates, a constructor invocation ({@code this(...)}, {@code super(...)}) by its kind, as RM
-   * records no class with it, and any other call by its name.
+   * What a call may bind by, which it is indexed by among the sites of a model (see Sites): its kind, with the name of
+   * the method or of the class created (by RM's non-qualified class name); none for a constructor invocation.
    */
-  private record CallCandidates(Set<String> methodNames, Set<String> constructedClasses) {
+  private record CallKey(CallKind kind, @Nullable String name) {
+    private static final CallKey CONSTRUCTOR_INVOCATION = new CallKey(CallKind.CONSTRUCTOR_INVOCATION, null);
 
-    static CallCandidates of(Collection<UMLOperation> operations) {
-      Set<String> methodNames = new HashSet<>();
-      Set<String> constructedClasses = new HashSet<>();
-      for (UMLOperation operation : operations) {
-        if (operation.isConstructor()) {
-          constructedClasses.add(ReceiverTypeResolver.lastSegment(operation.getClassName()));
-        } else {
-          methodNames.add(operation.getName());
-        }
-      }
-      return new CallCandidates(methodNames, constructedClasses);
-    }
-
-    boolean test(AbstractCall call) {
+    @Nullable
+    static CallKey of(AbstractCall call) {
       if (call instanceof ObjectCreation || call instanceof CreationReference) {
         UMLType created = call instanceof ObjectCreation creation ? (creation.isArray() ? null : creation.getType())
                 : ((CreationReference) call).getType();
-        return created != null && constructedClasses.contains(ReceiverTypeResolver.lastSegment(created.getClassType()));
+        return created == null ? null : new CallKey(CallKind.CREATION, ReceiverTypeResolver.nonQualifiedName(created.getClassType()));
       }
       LocationInfo.CodeElementType kind = call.getLocationInfo().getCodeElementType();
       if (kind.equals(LocationInfo.CodeElementType.CONSTRUCTOR_INVOCATION)
               || kind.equals(LocationInfo.CodeElementType.SUPER_CONSTRUCTOR_INVOCATION)) {
-        return !constructedClasses.isEmpty();
+        return CONSTRUCTOR_INVOCATION;
       }
-      return methodNames.contains(call.getName());
+      return new CallKey(CallKind.METHOD, call.getName());
+    }
+
+    // The keys of the calls that may bind to the operation: a constructor is run by creations of its class and by
+    // constructor invocations
+    static List<CallKey> of(UMLOperation operation) {
+      return operation.isConstructor()
+              ? List.of(new CallKey(CallKind.CREATION, operation.getNonQualifiedClassName()), CONSTRUCTOR_INVOCATION)
+              : List.of(new CallKey(CallKind.METHOD, operation.getName()));
+    }
+  }
+
+  /** The calls that may bind to one of the operations, by their keys. */
+  private record CallCandidates(Set<CallKey> keys) {
+
+    static CallCandidates of(Collection<UMLOperation> operations) {
+      Set<CallKey> keys = new HashSet<>();
+      operations.forEach(operation -> keys.addAll(CallKey.of(operation)));
+      return new CallCandidates(keys);
+    }
+
+    // Whether the call, one of the keys, passes as many arguments as one of the operations of its key may take
+    // (see ReceiverTypeResolver#mayTake)
+    boolean mayBindTo(AbstractCall call, Set<UMLOperation> operations) {
+      CallKey key = CallKey.of(call);
+      for (UMLOperation operation : operations) {
+        if (CallKey.of(operation).contains(key) && ReceiverTypeResolver.mayTake(call, operation)) {
+          return true;
+        }
+      }
+      return false;
     }
   }
 
   private Index buildIndex(UMLModel umlModel) {
-    Index index = new Index(new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>());
+    Index index = new Index(new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>(), new IdentityHashMap<>(),
+            new IdentityHashMap<>());
     Set<LocationInfo> seenCalls = new HashSet<>();
     Set<LocationInfo> seenVariables = new HashSet<>();
     Set<UMLAbstractClass> seenClasses = Collections.newSetFromMap(new IdentityHashMap<>());
@@ -348,18 +482,37 @@ public class MemberUsageFinder {
         if (!seenClasses.add(context)) {
           continue;
         }
-        for (AbstractCodeFragment fragment : fragmentsOf(context)) {
-          for (AbstractCall call : callsOf(fragment)) {
-            if (!seenCalls.add(call.getLocationInfo()) || !inChange.test(umlModel, call.getLocationInfo())) {
+        for (FragmentCode code : codeOf(context)) {
+          AbstractCodeFragment fragment = code.fragment();
+          for (AbstractCall call : code.calls()) {
+            if (!seenCalls.add(call.getLocationInfo())) {
+              continue;
+            }
+            boolean passed = !inChange.test(umlModel, call.getLocationInfo()) && passedToChangedCall(call, fragment, umlModel);
+            if (!passed && !inChange.test(umlModel, call.getLocationInfo())) {
               continue;
             }
             UMLOperation target = resolver.resolveInvocationTarget(call, context, umlModel);
             if (target != null) {
-              index.invocations().computeIfAbsent(target, key -> new ArrayList<>()).add(call);
+              (passed ? index.passedReferences() : index.invocations()).computeIfAbsent(target, key -> new ArrayList<>()).add(call);
+              callFragments.put(call, fragment);
+            }
+            // A call of the accessor a record class declares for a component reads the component (see
+            // ReceiverTypeResolver#recordAccessorOf)
+            UMLAttribute component = target == null && !passed ? resolver.recordAccessorOf(call, context, umlModel) : null;
+            if (component != null) {
+              index.accessorCalls().computeIfAbsent(component, key -> new ArrayList<>()).add(call);
+              callFragments.put(call, fragment);
+            }
+            // A creation running the canonical constructor a record declares implicitly passes its arguments to the
+            // components its header names (see ReceiverTypeResolver#canonicalRecordOf)
+            UMLClass record = target == null && !passed ? resolver.canonicalRecordOf(call, context, umlModel) : null;
+            if (record != null) {
+              index.canonicalCreations().computeIfAbsent(record, key -> new ArrayList<>()).add(call);
               callFragments.put(call, fragment);
             }
           }
-          for (LeafExpression variable : accessCandidatesOf(fragment)) {
+          for (LeafExpression variable : code.accessCandidates()) {
             // A name a changed value is assigned to reaches the change through its assignment
             LocationInfo assignment = assignmentOf(variable, fragment);
             if (!seenVariables.add(variable.getLocationInfo()) || !(inChange.test(umlModel, variable.getLocationInfo())
@@ -434,11 +587,6 @@ public class MemberUsageFinder {
     return statement.getParent().getExpressions().get(0);
   }
 
-  private static List<AbstractCall> callsOf(AbstractCodeFragment fragment) {
-    List<AbstractCall> calls = new ArrayList<>(fragment.getMethodInvocations());
-    calls.addAll(fragment.getCreations());
-    return calls;
-  }
 
   /**
    * The simple names, qualified names and field accesses of a fragment, leaving out a simple name recorded for the member
@@ -467,6 +615,28 @@ public class MemberUsageFinder {
   }
 
   private record Index(Map<UMLOperation, List<AbstractCall>> invocations, Map<UMLAttribute, List<LeafExpression>> accesses,
-                       Map<VariableDeclaration, List<LeafExpression>> anonymousClassAccesses) {
+                       Map<VariableDeclaration, List<LeafExpression>> anonymousClassAccesses,
+                       Map<UMLOperation, List<AbstractCall>> passedReferences, Map<UMLAttribute, List<AbstractCall>> accessorCalls,
+                       Map<UMLClass, List<AbstractCall>> canonicalCreations) {
+  }
+
+  // Whether the call is a reference passed as it is to the innermost call holding it, a call reaching a change: the
+  // arguments that call passes reach the referent through the function the reference stands for
+  private boolean passedToChangedCall(AbstractCall call, AbstractCodeFragment fragment, UMLModel umlModel) {
+    if (!(call instanceof MethodReference || call instanceof CreationReference)) {
+      return false;
+    }
+    LocationInfo location = call.getLocationInfo();
+    AbstractCall taking = null;
+    for (AbstractCall other : RMCode.callsOf(fragment)) {
+      LocationInfo otherLocation = other.getLocationInfo();
+      if (other != call && otherLocation.subsumes(location) && !otherLocation.equals(location)
+              && (taking == null || taking.getLocationInfo().subsumes(otherLocation))) {
+        taking = other;
+      }
+    }
+    String text = call.getString();
+    return taking != null && taking.arguments().stream().anyMatch(argument -> argument.equals(text))
+            && inChange.test(umlModel, taking.getLocationInfo());
   }
 }

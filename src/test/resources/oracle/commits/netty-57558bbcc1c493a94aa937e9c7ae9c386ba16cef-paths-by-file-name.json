@@ -29,9 +29,18 @@
   "AdaptivePoolingAllocator.java": [
     "buffer/src/main/java/io/netty/buffer/AdaptivePoolingAllocator.java"
   ],
+  "ArrayDeque.java": [],
+  "ArrayList.java": [],
   "Assertions.java": [],
   "Assumptions.java": [],
+  "AtomicBoolean.java": [],
+  "AtomicInteger.java": [],
+  "AtomicLong.java": [],
   "AtomicReference.java": [],
+  "AtomicReferenceFieldUpdater.java": [],
+  "AttributeMap.java": [
+    "common/src/main/java/io/netty/util/AttributeMap.java"
+  ],
   "Bootstrap.java": [
     "transport/src/main/java/io/netty/bootstrap/Bootstrap.java"
   ],
@@ -51,6 +60,27 @@
     "buffer/src/main/java/io/netty/buffer/ByteBufConvertible.java"
   ],
   "ByteBuffer.java": [],
+  "Channel.java": [
+    "transport/src/main/java/io/netty/channel/Channel.java"
+  ],
+  "ChannelHandler.java": [
+    "transport/src/main/java/io/netty/channel/ChannelHandler.java"
+  ],
+  "ChannelHandlerAdapter.java": [
+    "transport/src/main/java/io/netty/channel/ChannelHandlerAdapter.java"
+  ],
+  "ChannelInboundHandler.java": [
+    "transport/src/main/java/io/netty/channel/ChannelInboundHandler.java"
+  ],
+  "ChannelInboundHandlerAdapter.java": [
+    "transport/src/main/java/io/netty/channel/ChannelInboundHandlerAdapter.java"
+  ],
+  "ChannelInitializer.java": [
+    "transport/src/main/java/io/netty/channel/ChannelInitializer.java"
+  ],
+  "ChannelOutboundInvoker.java": [
+    "transport/src/main/java/io/netty/channel/ChannelOutboundInvoker.java"
+  ],
   "Class.java": [],
   "Cloneable.java": [],
   "Collections.java": [],
@@ -58,24 +88,48 @@
   "CompositeByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/CompositeByteBuf.java"
   ],
-  "DatagramUnicastTest.java": [
-    "testsuite/src/main/java/io/netty/testsuite/transport/socket/DatagramUnicastTest.java"
+  "ConcurrentLinkedQueue.java": [],
+  "CopyOnWriteArraySet.java": [],
+  "CountDownLatch.java": [],
+  "DatagramPacket.java": [
+    "transport/src/main/java/io/netty/channel/socket/DatagramPacket.java"
   ],
+  "DatagramSocket.java": [],
   "DuplicatedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/DuplicatedByteBuf.java"
   ],
   "EmptyByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/EmptyByteBuf.java"
   ],
+  "Enum.java": [],
+  "Error.java": [],
+  "FastThreadLocal.java": [
+    "common/src/main/java/io/netty/util/concurrent/FastThreadLocal.java"
+  ],
   "FastThreadLocalThread.java": [
     "common/src/main/java/io/netty/util/concurrent/FastThreadLocalThread.java"
+  ],
+  "IllegalReferenceCountException.java": [
+    "common/src/main/java/io/netty/util/IllegalReferenceCountException.java"
+  ],
+  "IllegalStateException.java": [],
+  "InetSocketAddress.java": [],
+  "IntPriorityQueue.java": [
+    "buffer/src/main/java/io/netty/buffer/IntPriorityQueue.java"
   ],
   "Integer.java": [],
   "Iterable.java": [],
   "List.java": [],
+  "LongLongHashMap.java": [
+    "buffer/src/main/java/io/netty/buffer/LongLongHashMap.java"
+  ],
   "ManagementFactory.java": [],
   "Math.java": [],
   "Method.java": [],
+  "ObjectCreator.java": [],
+  "ObjectPool.java": [
+    "common/src/main/java/io/netty/util/internal/ObjectPool.java"
+  ],
   "PlatformDependent.java": [
     "common/src/main/java/io/netty/util/internal/PlatformDependent.java"
   ],
@@ -100,72 +154,68 @@
   "PoolSubpage.java": [
     "buffer/src/main/java/io/netty/buffer/PoolSubpage.java"
   ],
-  "PoolSubpageMetric.java": [
-    "buffer/src/main/java/io/netty/buffer/PoolSubpageMetric.java"
+  "PoolThreadCache.java": [
+    "buffer/src/main/java/io/netty/buffer/PoolThreadCache.java"
+  ],
+  "PooledByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/PooledByteBuf.java"
   ],
   "PooledByteBufAllocator.java": [
     "buffer/src/main/java/io/netty/buffer/PooledByteBufAllocator.java"
   ],
-  "PooledByteBufAllocatorTest.java": [
-    "buffer/src/test/java/io/netty/buffer/PooledByteBufAllocatorTest.java"
-  ],
+  "Queue.java": [],
+  "Random.java": [],
+  "ReentrantLock.java": [],
   "ReferenceCounted.java": [
     "common/src/main/java/io/netty/util/ReferenceCounted.java"
   ],
   "Runnable.java": [],
-  "SB.java": [],
+  "Semaphore.java": [],
+  "SimpleChannelInboundHandler.java": [
+    "transport/src/main/java/io/netty/channel/SimpleChannelInboundHandler.java"
+  ],
   "SizeClasses.java": [
     "buffer/src/main/java/io/netty/buffer/SizeClasses.java"
   ],
   "SizeClassesMetric.java": [
     "buffer/src/main/java/io/netty/buffer/SizeClassesMetric.java"
   ],
+  "SocketAddress.java": [],
   "StampedLock.java": [],
   "String.java": [],
-  "TestInfo.java": [],
+  "StringBuilder.java": [],
+  "TestAbortedException.java": [],
   "Thread.java": [],
+  "Throwable.java": [],
   "Unpooled.java": [
     "buffer/src/main/java/io/netty/buffer/Unpooled.java"
   ],
   "UnpooledByteBufAllocator.java": [
     "buffer/src/main/java/io/netty/buffer/UnpooledByteBufAllocator.java"
   ],
-  "UnpooledByteBufAllocatorTest.java": [
-    "buffer/src/test/java/io/netty/buffer/UnpooledByteBufAllocatorTest.java"
-  ],
-  "UnpooledDirectByteBuf.java": [
-    "buffer/src/main/java/io/netty/buffer/UnpooledDirectByteBuf.java"
-  ],
   "UnpooledDuplicatedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/UnpooledDuplicatedByteBuf.java"
   ],
-  "UnpooledHeapByteBuf.java": [
-    "buffer/src/main/java/io/netty/buffer/UnpooledHeapByteBuf.java"
-  ],
   "UnpooledSlicedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/UnpooledSlicedByteBuf.java"
-  ],
-  "UnpooledUnsafeDirectByteBuf.java": [
-    "buffer/src/main/java/io/netty/buffer/UnpooledUnsafeDirectByteBuf.java"
-  ],
-  "UnpooledUnsafeHeapByteBuf.java": [
-    "buffer/src/main/java/io/netty/buffer/UnpooledUnsafeHeapByteBuf.java"
-  ],
-  "UnpooledUnsafeNoCleanerDirectByteBuf.java": [
-    "buffer/src/main/java/io/netty/buffer/UnpooledUnsafeNoCleanerDirectByteBuf.java"
   ],
   "api.java": [],
   "assertj.java": [],
   "atomic.java": [],
   "concurrent.java": [],
   "core.java": [],
+  "int.java": [],
   "java.java": [],
   "junit.java": [],
   "jupiter.java": [],
   "lang.java": [],
   "locks.java": [],
+  "long.java": [],
   "management.java": [],
+  "net.java": [],
   "nio.java": [],
+  "opentest4j.java": [],
   "reflect.java": [],
+  "short.java": [],
   "util.java": []
 }

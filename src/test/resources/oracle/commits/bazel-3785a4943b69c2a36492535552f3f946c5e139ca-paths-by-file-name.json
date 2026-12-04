@@ -1,23 +1,35 @@
 {
-  "AbstractFileSystem.java": [
-    "src/main/java/com/google/devtools/build/lib/vfs/AbstractFileSystem.java"
+  "ArrayList.java": [],
+  "AutoValue_Label_PackageContextImpl.java": [],
+  "AutoValue_Label_RepoContextImpl.java": [],
+  "BooleanConverter.java": [],
+  "BuildConfigurationApi.java": [
+    "src/main/java/com/google/devtools/build/lib/starlarkbuildapi/BuildConfigurationApi.java"
   ],
-  "AbstractFileSystemWithCustomStat.java": [
-    "src/main/java/com/google/devtools/build/lib/vfs/AbstractFileSystemWithCustomStat.java"
+  "BuildConfigurationInfo.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/config/BuildConfigurationInfo.java"
   ],
-  "BuildConfigurationValueTest.java": [
-    "src/test/java/com/google/devtools/build/lib/analysis/config/BuildConfigurationValueTest.java"
+  "BuildConfigurationValue.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/config/BuildConfigurationValue.java"
   ],
   "BuildOptions.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/config/BuildOptions.java"
   ],
+  "Builder.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/Builder.java"
+  ],
+  "ByteSink.java": [],
+  "Callable.java": [],
+  "Charset.java": [],
   "Class.java": [],
   "Cloneable.java": [],
   "Collectors.java": [],
+  "CommaSeparatedOptionListConverter.java": [],
   "CommandLineItem.java": [
     "src/main/java/com/google/devtools/build/lib/actions/CommandLineItem.java"
   ],
   "Comparable.java": [],
+  "Comparator.java": [],
   "ConfigurationTestCase.java": [
     "src/test/java/com/google/devtools/build/lib/analysis/util/ConfigurationTestCase.java"
   ],
@@ -28,18 +40,34 @@
   "Converter.java": [
     "src/main/java/com/google/devtools/common/options/Converter.java"
   ],
+  "Converters.java": [
+    "src/main/java/com/google/devtools/common/options/Converters.java"
+  ],
   "CoreOptionConverters.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/config/CoreOptionConverters.java"
   ],
-  "CoreOptions.java": [
-    "src/main/java/com/google/devtools/build/lib/analysis/config/CoreOptions.java"
-  ],
   "CustomFlagConverter.java": [],
+  "DeferredObjectCodec.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/serialization/DeferredObjectCodec.java"
+  ],
+  "DeferredValue.java": [],
+  "Entry.java": [],
   "EnumConverter.java": [
     "src/main/java/com/google/devtools/common/options/EnumConverter.java"
   ],
+  "EqualsTester.java": [],
+  "EventBus.java": [],
+  "EventCollector.java": [
+    "src/main/java/com/google/devtools/build/lib/events/EventCollector.java"
+  ],
+  "EventHandler.java": [
+    "src/main/java/com/google/devtools/build/lib/events/EventHandler.java"
+  ],
   "FileSystem.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/FileSystem.java"
+  ],
+  "FileSystemUtils.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/FileSystemUtils.java"
   ],
   "FileType.java": [
     "src/main/java/com/google/devtools/build/lib/util/FileType.java"
@@ -47,28 +75,43 @@
   "FoundationTestCase.java": [
     "src/test/java/com/google/devtools/build/lib/testutil/FoundationTestCase.java"
   ],
+  "Fragment.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/config/Fragment.java"
+  ],
   "FragmentOptions.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/config/FragmentOptions.java"
   ],
-  "FunctionTransitionUtil.java": [
-    "src/main/java/com/google/devtools/build/lib/analysis/starlark/FunctionTransitionUtil.java"
-  ],
   "HasFileType.java": [],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "IOException.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
   "ImmutableMap.java": [],
   "InMemoryFileSystem.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/inmemoryfs/InMemoryFileSystem.java"
   ],
   "Interner.java": [],
+  "K.java": [],
   "Label.java": [
     "src/main/java/com/google/devtools/build/lib/cmdline/Label.java"
   ],
   "LabelParser.java": [
     "src/main/java/com/google/devtools/build/lib/cmdline/LabelParser.java"
   ],
+  "LeafObjectCodec.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/serialization/LeafObjectCodec.java"
+  ],
+  "LinkedHashMap.java": [],
   "List.java": [],
+  "Locale.java": [],
   "Map.java": [],
+  "MapBackedChecksumCache.java": [],
   "Object.java": [
     "third_party/ijar/test/Object.java"
+  ],
+  "ObjectCodec.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/serialization/ObjectCodec.java"
   ],
   "OptionDefinition.java": [
     "src/main/java/com/google/devtools/common/options/OptionDefinition.java"
@@ -79,11 +122,20 @@
   "OptionsBase.java": [
     "src/main/java/com/google/devtools/common/options/OptionsBase.java"
   ],
+  "OptionsParsingException.java": [
+    "src/main/java/com/google/devtools/common/options/OptionsParsingException.java"
+  ],
+  "OsPathPolicy.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/OsPathPolicy.java"
+  ],
   "PackageContext.java": [],
   "PackageIdentifier.java": [
     "src/main/java/com/google/devtools/build/lib/cmdline/PackageIdentifier.java"
   ],
   "Parts.java": [],
+  "Path.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/Path.java"
+  ],
   "PathFragment.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/PathFragment.java"
   ],
@@ -93,19 +145,33 @@
   "PooledInterner.java": [
     "src/main/java/com/google/devtools/build/lib/concurrent/PooledInterner.java"
   ],
+  "Preconditions.java": [],
   "RepoContext.java": [],
+  "Reporter.java": [
+    "src/main/java/com/google/devtools/build/lib/events/Reporter.java"
+  ],
   "RepositoryMapping.java": [
     "src/main/java/com/google/devtools/build/lib/cmdline/RepositoryMapping.java"
   ],
   "RepositoryName.java": [
     "src/main/java/com/google/devtools/build/lib/cmdline/RepositoryName.java"
   ],
+  "Scope.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/config/Scope.java"
+  ],
+  "ScopeType.java": [],
   "Scratch.java": [
     "src/test/java/com/google/devtools/build/lib/testutil/Scratch.java"
   ],
   "Serializable.java": [],
+  "SerializationTester.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/serialization/testutils/SerializationTester.java"
+  ],
   "SkyKey.java": [
     "src/main/java/com/google/devtools/build/skyframe/SkyKey.java"
+  ],
+  "SkyValue.java": [
+    "src/main/java/com/google/devtools/build/skyframe/SkyValue.java"
   ],
   "StarlarkDefinedConfigTransition.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/config/StarlarkDefinedConfigTransition.java"
@@ -115,13 +181,33 @@
   ],
   "Stream.java": [],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringConverter.java": [],
   "T.java": [],
+  "TestConfiguration.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/test/TestConfiguration.java"
+  ],
+  "TestOptions.java": [
+    "src/test/java/com/google/devtools/common/options/TestOptions.java"
+  ],
+  "TreeSet.java": [],
+  "Truth.java": [],
+  "V.java": [],
+  "ValidationException.java": [],
+  "VerifyException.java": [],
+  "base.java": [],
+  "charset.java": [],
   "collect.java": [],
   "common.java": [],
+  "concurrent.java": [],
+  "eventbus.java": [],
   "google.java": [],
   "io.java": [],
   "java.java": [],
   "lang.java": [],
+  "nio.java": [],
   "stream.java": [],
+  "testing.java": [],
+  "truth.java": [],
   "util.java": []
 }

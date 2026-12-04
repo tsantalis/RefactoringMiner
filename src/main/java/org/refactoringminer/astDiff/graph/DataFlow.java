@@ -35,7 +35,9 @@ import java.util.function.Predicate;
  * <h2>Not decided here</h2>
  * <ul>
  *   <li>A definition within a try reaching its catch clauses: what the body of the try throws is not followed, so the
- *   code after a try is reached by the definitions of its body only along the path completing it.</li>
+ *   code after a try is reached by the definitions of its body only along the path completing it. A throw the changes
+ *   add is the one point a catch clause is known to be entered from: its conditions read with the definitions reaching
+ *   that throw (see {@link #statementsReached}, StatementFlow#definitionsAt).</li>
  *   <li>A definition replacing another within a try, a catch clause, a loop or a switch: they may not run, so the earlier
  *   definition still reaches the code after them.</li>
  *   <li>The fields and the elements of arrays: only locals and parameters are followed.</li>
@@ -54,16 +56,10 @@ final class DataFlow {
   private DataFlow() {
   }
 
-  private static final Set<String> STEPS = Set.of("++", "--");
-
   private static CodeElementType type(AbstractStatement statement) {
     return statement.getLocationInfo().getCodeElementType();
   }
 
-  // The code of the statement itself: a leaf statement, or the header of a composite statement
-  private static List<AbstractCodeFragment> ownCode(AbstractStatement statement) {
-    return statement instanceof CompositeStatementObject composite ? new ArrayList<>(composite.getExpressions()) : List.of(statement);
-  }
 
   // A name in the code referring to the local, the name of a variable RM gives or the receiver of a call, which RM gives
   // only as the text of the call
@@ -72,18 +68,17 @@ final class DataFlow {
 
   // Whether the text names the local: the name itself or a name it qualifies, as RM finds the statements using a
   // variable (VariableDeclaration#addStatementInScope)
-  private static boolean names(String text, String name) {
-    return text.equals(name) || text.startsWith(name + ".");
+  private static boolean names(String text, String name, Constants lang) {
+    return referredLocal(text, lang).equals(name);
   }
 
   /**
    * The local a name RM gives (a variable, the receiver of a call) refers to by RM's rule (see {@link #names}): the name
-   * itself, or the name it qualifies.
+   * itself, or the name it qualifies, before the first member separator of the language (an RM gap, see
+   * LanguageKnowledge#leadingPart).
    */
-  static String referredLocal(String text) {
-    String trimmed = text.trim();
-    int qualified = trimmed.indexOf('.');
-    return qualified < 0 ? trimmed : trimmed.substring(0, qualified);
+  static String referredLocal(String text, Constants lang) {
+    return LanguageKnowledge.leadingPart(text, lang);
   }
 
   /**
@@ -91,8 +86,7 @@ final class DataFlow {
    * may be named by the reference of the language to the object itself ({@code this.}, {@code self.}).
    */
   static String referredName(String text, Constants lang) {
-    String trimmed = text.trim();
-    return referredLocal(trimmed.startsWith(lang.THIS_DOT) ? trimmed.substring(lang.THIS_DOT.length()) : trimmed);
+    return referredLocal(text.startsWith(lang.THIS_DOT) ? text.substring(lang.THIS_DOT.length()) : text, lang);
   }
 
   /**
@@ -100,7 +94,7 @@ final class DataFlow {
    * the local is the target of an assignment that is not plain (see {@link #isPlainTarget}).
    */
   static boolean accumulates(AbstractStatement statement, VariableDeclaration local) {
-    for (AbstractCodeFragment fragment : ownCode(statement)) {
+    for (AbstractCodeFragment fragment : RMCode.ownCode(statement)) {
       for (Occurrence occurrence : occurrences(fragment, local)) {
         LeafExpression name = occurrence.variable();
         if (name != null && name.getString().equals(local.getVariableName()) && assignmentOf(name, fragment) != null
@@ -124,13 +118,13 @@ final class DataFlow {
             && location.getStartOffset() != local.getLocationInfo().getStartOffset();
     List<Occurrence> occurrences = new ArrayList<>();
     for (LeafExpression variable : fragment.getVariables()) {
-      if (names(variable.getString(), name) && inScope.test(variable.getLocationInfo())) {
+      if (names(variable.getString(), name, fragment.getLANG()) && inScope.test(variable.getLocationInfo())) {
         occurrences.add(new Occurrence(variable.getLocationInfo(), variable));
       }
     }
     for (AbstractCall call : fragment.getMethodInvocations()) {
       String receiver = call.getExpression();
-      if (receiver != null && names(receiver, name) && inScope.test(call.getLocationInfo())
+      if (receiver != null && names(receiver, name, fragment.getLANG()) && inScope.test(call.getLocationInfo())
               && occurrences.stream().noneMatch(occurrence -> occurrence.location().getStartOffset() == call.getLocationInfo().getStartOffset())) {
         occurrences.add(new Occurrence(call.getLocationInfo(), null));
       }
@@ -187,12 +181,21 @@ final class DataFlow {
    * language ({@code variable + ASSIGNMENT}); a compound assignment puts an operator of its own there.
    */
   static boolean assignsPlainly(LeafExpression assignment, String target) {
-    String text = assignment.getString();
-    return text.startsWith(target) && text.substring(target.length()).trim().startsWith(assignment.getLANG().ASSIGNMENT.trim());
+    return assignment.getString().startsWith(target + assignment.getLANG().ASSIGNMENT);
   }
 
-  // Whether the prefix or postfix expression increments or decrements the name, its operand
-  private static boolean steps(LeafExpression step, LeafExpression name) {
+  // Whether the prefix or postfix expression increments or decrements the name, its operand, by a step operator of the
+  // language (LanguageKnowledge.Language#stepOperators): RM records no operator for prefix and postfix expressions, so
+  // the operator is the text of the expression around the operand
+  static boolean steps(LeafExpression step, LeafExpression name) {
+    return stepOperator(step, name) != null;
+  }
+
+  // The operator by which the prefix or postfix expression increments or decrements the name, its operand, the same
+  // whether it comes before or after the name: both store the value of the variable one up or one down (JLS 15.14.2,
+  // 15.15.1), and differ only in the value of the expression; null when the expression does not step the name
+  @Nullable
+  static String stepOperator(LeafExpression step, LeafExpression name) {
     LocationInfo location = step.getLocationInfo();
     LocationInfo operand = name.getLocationInfo();
     String text = step.getString();
@@ -203,12 +206,12 @@ final class DataFlow {
     else if (operand.getEndOffset() == location.getEndOffset() && text.endsWith(name.getString())) {
       operator = text.substring(0, text.length() - name.getString().length());
     }
-    return operator != null && STEPS.contains(operator.trim());
+    return operator != null && LanguageKnowledge.of(step.getLANG()).stepOperators().contains(operator.trim()) ? operator.trim() : null;
   }
 
   /** Whether the code of the statement itself writes the local: declares it with an initializer, assigns or increments it. */
   static boolean writes(AbstractStatement statement, VariableDeclaration local) {
-    for (AbstractCodeFragment fragment : ownCode(statement)) {
+    for (AbstractCodeFragment fragment : RMCode.ownCode(statement)) {
       if (fragment.getVariableDeclarations().stream().anyMatch(declared -> declared == local) && local.getInitializer() != null) {
         return true;
       }
@@ -227,7 +230,7 @@ final class DataFlow {
 
   /** Whether the code of the statement itself reads the local: names it other than as the target of a plain assignment. */
   static boolean reads(AbstractStatement statement, VariableDeclaration local) {
-    return ownCode(statement).stream().anyMatch(fragment -> readsIn(fragment, local));
+    return RMCode.ownCode(statement).stream().anyMatch(fragment -> readsIn(fragment, local));
   }
 
   /** The names in the code of the fragment reading the local (see {@link #reads}). */
@@ -246,6 +249,22 @@ final class DataFlow {
    * they run once; within a loop, the next round reaches its condition and the code of its body before the definition.
    */
   static List<AbstractStatement> readersReached(AbstractStatement definition, VariableDeclaration local) {
+    return reached(definition, local, null);
+  }
+
+  /**
+   * The statements the definition at the statement reaches whether they read the local or not: the ones running after it
+   * on some path before a statement replacing the local on every path, as {@link #readersReached} walks them; a point a
+   * value is taken at without being read there, as the throw whose catch clause reads the local.
+   */
+  static Set<AbstractStatement> statementsReached(AbstractStatement definition, VariableDeclaration local) {
+    Set<AbstractStatement> passed = Collections.newSetFromMap(new IdentityHashMap<>());
+    reached(definition, local, passed);
+    return passed;
+  }
+
+  private static List<AbstractStatement> reached(AbstractStatement definition, VariableDeclaration local,
+                                                 @Nullable Set<AbstractStatement> passed) {
     Set<AbstractStatement> readers = Collections.newSetFromMap(new IdentityHashMap<>());
     List<AbstractStatement> ordered = new ArrayList<>();
     List<AbstractStatement> chain = new ArrayList<>();
@@ -255,17 +274,20 @@ final class DataFlow {
       chain.add(current);
       if (ControlFlow.isSequence(parent)) {
         for (AbstractStatement later : laterStatements(parent, current)) {
-          if (visit(later, local, readers, ordered)) {
+          if (visit(later, local, readers, ordered, passed)) {
             return ordered;
           }
         }
       }
       if (parent.isLoop()) {
         // The next round runs the condition of the loop, then its body up to the definition
+        if (passed != null) {
+          passed.add(parent);
+        }
         if (reads(parent, local) && readers.add(parent)) {
           ordered.add(parent);
         }
-        if (visitBefore(chain, local, readers, ordered)) {
+        if (visitBefore(chain, local, readers, ordered, passed)) {
           return ordered;
         }
       }
@@ -277,7 +299,7 @@ final class DataFlow {
   // Visits, within the loop holding the chain, the statements of each body of the chain before the statement of the
   // chain it holds, outermost first; whether they replace the local on every path
   private static boolean visitBefore(List<AbstractStatement> chain, VariableDeclaration local, Set<AbstractStatement> readers,
-                                     List<AbstractStatement> ordered) {
+                                     List<AbstractStatement> ordered, @Nullable Set<AbstractStatement> passed) {
     for (int i = chain.size() - 1; i >= 0; i--) {
       AbstractStatement held = chain.get(i);
       CompositeStatementObject holder = held.getParent();
@@ -288,7 +310,7 @@ final class DataFlow {
         if (earlier == held) {
           break;
         }
-        if (visit(earlier, local, readers, ordered)) {
+        if (visit(earlier, local, readers, ordered, passed)) {
           return true;
         }
       }
@@ -298,7 +320,10 @@ final class DataFlow {
 
   // Visits the statement, running after the definition; whether it replaces the local, or leaves, on every path
   private static boolean visit(AbstractStatement statement, VariableDeclaration local, Set<AbstractStatement> readers,
-                               List<AbstractStatement> ordered) {
+                               List<AbstractStatement> ordered, @Nullable Set<AbstractStatement> passed) {
+    if (passed != null) {
+      passed.add(statement);
+    }
     if (reads(statement, local) && readers.add(statement)) {
       ordered.add(statement);
     }
@@ -312,13 +337,13 @@ final class DataFlow {
     if (type(statement) == CodeElementType.IF_STATEMENT) {
       boolean replaced = children.size() == 2;
       for (AbstractStatement branch : children) {
-        replaced &= visit(branch, local, readers, ordered);
+        replaced &= visit(branch, local, readers, ordered, passed);
       }
       return replaced;
     }
     if (ControlFlow.passesThrough(composite)) {
       for (AbstractStatement child : children) {
-        if (visit(child, local, readers, ordered)) {
+        if (visit(child, local, readers, ordered, passed)) {
           return true;
         }
       }
@@ -326,7 +351,7 @@ final class DataFlow {
     }
     // A loop, a switch, a try, a catch clause or a finally block may not run its statements (or not to their end)
     for (AbstractStatement child : children) {
-      if (visit(child, local, readers, ordered)) {
+      if (visit(child, local, readers, ordered, passed)) {
         break;
       }
     }

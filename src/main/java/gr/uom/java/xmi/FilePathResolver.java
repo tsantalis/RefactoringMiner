@@ -4,10 +4,12 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -45,10 +47,13 @@ public class FilePathResolver {
 	//    reachable by resolving the return type of the called declaration (resolveType with the declaring class).
 	//  - Python: the relative level of from-imports (LangImportStatement.getRelativeLevel()) is not recorded,
 	//    so relative imports are only resolved within the importing file's own package.
-	//  - Python: "import a.b" and "from a import b" are both recorded as "a.b", so names are matched against both bindings.
+	//  - Python: "import a.b" and "from a import b" are both recorded as "a.b", so names are matched against both bindings,
+	//    and a package re-exporting through "import a.b" (binding a) is followed as if it bound b.
 	//  - Python: importlib.import_module(...) / __import__(...) do not create a UMLImport.
 	//  - TypeScript: named imports record the local identifier, not the imported one ("import { a as b }" records b),
 	//    so "export { a } from" re-exports are missed.
+	//  - TypeScript: a re-export specifier records the original name, not the exported one ("export { a as b } from"
+	//    records a; UMLNamedExport), so names re-exported under an alias are not followed.
 	//  - TypeScript: side-effect imports ("import './x'"), "import x = require('./x')" (only the identifier is recorded),
 	//    require(...), and dynamic import(...) do not provide a module source.
 	// TODO missing resolution cases with direct clues:
@@ -74,13 +79,16 @@ public class FilePathResolver {
 	private static final String[] PACKAGE_CONDITIONS = {"types", "import", "module", "default", "require", "node"};
 	private static final String[] CPP_HEADER_EXTENSIONS = {".h", ".hpp", ".hh", ".hxx"};
 	private static final String[] CPP_SOURCE_EXTENSIONS = {".cpp", ".cc", ".cxx", ".c"};
-	private static final Set<String> BUILT_IN_TYPES = Set.of(
-			"void", "boolean", "byte", "char", "short", "int", "long", "float", "double", "var", "Inferred",
-			"string", "number", "bigint", "symbol", "any", "unknown", "never", "object", "undefined", "null", "this",
-			"bool", "signed", "unsigned", "auto", "None", "str", "bytes");
-	private static final Pattern TS_RE_EXPORT = Pattern.compile("\\bexport\\s+(?:type\\s+)?(?:\\*\\s+as\\s+([\\w$]+)|\\{([^}]*)\\})\\s*from\\s*['\"]([^'\"]+)['\"]");
+	// The types each language gives, which no file declares: Java's void, primitives and var, TypeScript's primitive and
+	// special types, Python's, C++'s fundamental types and auto; RM's inferred type for every language
+	private static final Map<Constants, Set<String>> BUILT_IN_TYPES = Map.of(
+			Constants.JAVA, Set.of("void", "boolean", "byte", "char", "short", "int", "long", "float", "double", "var"),
+			Constants.TYPESCRIPT, Set.of("void", "boolean", "string", "number", "bigint", "symbol", "any", "unknown", "never",
+					"object", "undefined", "null", "this"),
+			Constants.PYTHON, Set.of("None", "bool", "int", "float", "str", "bytes"),
+			Constants.CPP, Set.of("void", "bool", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "auto"));
+	private static final String INFERRED_TYPE = new InferredType().getClassType();
 	private static final Pattern TS_REFERENCE = Pattern.compile("<reference\\s+(path|types)\\s*=\\s*['\"]([^'\"]+)['\"]");
-	private static final Pattern PYTHON_FROM_IMPORT = Pattern.compile("(?m)^[ \\t]*from[ \\t]+(\\.*[\\w.]*)[ \\t]+import[ \\t]+(\\([^)]*\\)|[^\\n#]*)");
 	private static final Pattern CPP_INCLUDE = Pattern.compile("#\\s*include\\s*([<\"][^>\"]+[>\"])");
 
 	private final RepositoryStateFiles files;
@@ -90,19 +98,31 @@ public class FilePathResolver {
 	// paths that revision holds otherwise (changed, added, deleted), cached here alone
 	private final Map<String, Optional<JsonObject>> ownJsonCache = new HashMap<>();
 	private final Map<String, List<UMLClass>> ownClassesByFile = new HashMap<>();
+	// The model of each file parsed here, with its trees, as a model attaching the file takes it (see unchangedModelOf)
+	private final Map<String, UMLModel> modelByFile;
+	private final Map<String, UMLModel> ownModelByFile = new HashMap<>();
 	private final Set<String> differingPaths;
-	// The classes of the differing files that a model of this revision already holds, by path
+	// The classes of the differing files that a model of this revision already holds, by path: they are not parsed again
 	private final java.util.function.Function<String, List<UMLClass>> modelClasses;
 	private final Map<String, List<UMLAbstractClass>> supertypesByClass = new HashMap<>();
 
 	private record TsConfig(String baseUrl, String pathsBase, JsonObject paths) {}
 
-	public FilePathResolver(RepositoryStateFiles files) {
+	/**
+	 * A resolver of the revision of a model holding the files a change alters in it, which are not parsed again: the
+	 * classes of the model stand for them.
+	 *
+	 * @param changedPaths the paths whose files the change alters, adds or deletes
+	 * @param modelClasses the classes the model holds of a changed file
+	 */
+	public FilePathResolver(RepositoryStateFiles files, Set<String> changedPaths,
+							java.util.function.Function<String, List<UMLClass>> modelClasses) {
 		this.files = files;
 		this.jsonCache = new HashMap<>();
 		this.classesByFile = new HashMap<>();
-		this.differingPaths = Set.of();
-		this.modelClasses = path -> List.of();
+		this.modelByFile = new HashMap<>();
+		this.differingPaths = changedPaths;
+		this.modelClasses = modelClasses;
 	}
 
 	/**
@@ -117,12 +137,17 @@ public class FilePathResolver {
 		this.files = files;
 		this.jsonCache = sameFiles.jsonCache;
 		this.classesByFile = sameFiles.classesByFile;
+		this.modelByFile = sameFiles.modelByFile;
 		this.differingPaths = differingPaths;
 		this.modelClasses = modelClasses;
 	}
 
 	private Map<String, List<UMLClass>> classesByFile(String path) {
 		return differingPaths.contains(path) ? ownClassesByFile : classesByFile;
+	}
+
+	private Map<String, UMLModel> modelByFile(String path) {
+		return differingPaths.contains(path) ? ownModelByFile : modelByFile;
 	}
 
 	public Set<String> resolvePaths(UMLImport umlImport) throws Exception {
@@ -135,11 +160,7 @@ public class FilePathResolver {
 				paths.addAll(resolvePaths(currentFilePath, umlImport.isOnDemand() ? name + ".*" : name));
 				break;
 			case PYTHON:
-				// "from . import x" is recorded as "null.x" and "from . import *" as null
-				if (name == null)
-					paths.addAll(resolvePaths(currentFilePath, "."));
-				else
-					paths.addAll(resolvePaths(currentFilePath, name.startsWith("null.") ? name.substring("null".length()) : name));
+				paths.addAll(resolvePaths(currentFilePath, pythonModuleSpec(name)));
 				break;
 			case TYPESCRIPT:
 				// recorded as "<module source>.<local identifier>"; named imports are recorded as static
@@ -226,7 +247,7 @@ public class FilePathResolver {
 		collectTypeNames(type, names);
 		Set<String> paths = new LinkedHashSet<>();
 		for (String name : names) {
-			if (!BUILT_IN_TYPES.contains(name))
+			if (!name.equals(INFERRED_TYPE) && !BUILT_IN_TYPES.getOrDefault(context.getLANG(), Set.of()).contains(name))
 				paths.addAll(resolveName(name, context));
 		}
 		return paths;
@@ -239,14 +260,30 @@ public class FilePathResolver {
 	 * Declarations of the class's own file are not reported.
 	 */
 	public Set<String> resolveName(String name, UMLAbstractClass context) throws Exception {
-		Set<String> paths = resolveNameInScope(name, context);
-		paths.remove(context.getSourceFile());
-		return paths;
+		Map<String, Set<String>> contextNames = resolvedNames.computeIfAbsent(context, key -> new HashMap<>());
+		Set<String> resolved = contextNames.get(name);
+		if (resolved == null) {
+			Set<String> paths = resolveNameInScope(name, context);
+			paths.remove(context.getSourceFile());
+			resolved = Collections.unmodifiableSet(paths);
+			contextNames.put(name, resolved);
+		}
+		return resolved;
 	}
 
+	// The files each name written in a class resolves to, looked up on every binding of code naming it: they follow from
+	// the imports and the package of its file and from the paths of the revision, none of which change
+	private final Map<UMLAbstractClass, Map<String, Set<String>>> resolvedNames = new IdentityHashMap<>();
+
+	// The packages whose types the code of a language names without importing them: java.lang for Java (JLS 7.3) and for
+	// Kotlin, whose own default imports (kotlin.*, kotlin.collections.*, ...) are to be added once Kotlin is supported
+	private static final Map<Constants, List<String>> IMPLICIT_PACKAGES = Map.of(
+			Constants.JAVA, List.of("java.lang"),
+			Constants.KOTLIN, List.of("java.lang"));
+
 	/**
-	 * Java: the qualified names that a simple type name written in the file of the class may stand for: the single-type
-	 * import binding it, or else the packages imported on demand and java.lang.
+	 * The qualified names that a simple type name written in the file of the class may stand for: the single-type
+	 * import binding it, or else the packages imported on demand and the packages the language imports implicitly.
 	 */
 	public List<String> qualifiedNameCandidates(String simpleName, UMLAbstractClass context) throws Exception {
 		List<String> candidates = new ArrayList<>();
@@ -260,7 +297,8 @@ public class FilePathResolver {
 			if (umlImport.getName() != null && !umlImport.isStatic() && umlImport.isOnDemand())
 				candidates.add(umlImport.getName() + "." + simpleName);
 		}
-		candidates.add("java.lang." + simpleName);
+		for (String implicitPackage : IMPLICIT_PACKAGES.getOrDefault(context.getLANG(), List.of()))
+			candidates.add(implicitPackage + "." + simpleName);
 		return candidates;
 	}
 
@@ -402,23 +440,30 @@ public class FilePathResolver {
 		return packages;
 	}
 
+	// The module specifier of a Python import as RM records it: "from . import x" is recorded as "null.x" and
+	// "from . import *" as null
+	private static String pythonModuleSpec(String name) {
+		if (name == null)
+			return ".";
+		return name.startsWith("null.") ? name.substring("null".length()) : name;
+	}
+
 	private Set<String> pythonReExports(String initFile, String importedName, Set<String> visited) throws Exception {
-		// follows "from m import name [as alias]" lines of a package exporting the imported name
+		// follows the imports of a package binding the imported name ("from m import name [as alias]"), by the imports RM
+		// records of the package's file: each binds its alias, or else the last segment of its name
 		Set<String> resolved = new LinkedHashSet<>();
 		if (!visited.add(initFile + "#" + importedName))
 			return resolved;
-		Matcher fromImport = PYTHON_FROM_IMPORT.matcher(files.content(initFile));
-		while (fromImport.find()) {
-			String module = fromImport.group(1);
-			for (String item : fromImport.group(2).replaceAll("[()\\\\]", " ").split(",")) {
-				String[] parts = item.trim().split("\\s+as\\s+");
-				String original = parts[0].trim();
-				String exported = parts.length > 1 ? parts[1].trim() : original;
-				if (!original.isEmpty() && !original.equals("*") && exported.equals(importedName)) {
-					String spec = module.endsWith(".") ? module + original : module + "." + original;
-					resolved.addAll(resolvePython(initFile, spec, visited));
-				}
-			}
+		Set<UMLImport> imports = new LinkedHashSet<>();
+		for (UMLClass umlClass : classesOf(initFile))
+			imports.addAll(umlClass.getImportedTypes());
+		for (UMLImport umlImport : imports) {
+			String name = umlImport.getName();
+			if (name == null || umlImport.isOnDemand())
+				continue;
+			String exported = umlImport.getAlias().orElse(name.substring(name.lastIndexOf('.') + 1));
+			if (exported.equals(importedName))
+				resolved.addAll(resolvePython(initFile, pythonModuleSpec(name), visited));
 		}
 		return resolved;
 	}
@@ -434,26 +479,21 @@ public class FilePathResolver {
 	}
 
 	private Set<String> tsReExports(String path, String importedName, Set<String> visited) throws Exception {
-		// follows "export { a as importedName } from" and "export * as importedName from" re-exports of the imported name
+		// follows "export { importedName } from" and "export * as importedName from" re-exports of the imported name, by
+		// the named exports RM records of the module; "export * from" (no specifiers) is not followed, by design
 		Set<String> resolved = new LinkedHashSet<>();
 		if (!isTsSource(path) || !visited.add(path + "#" + importedName))
 			return resolved;
-		Matcher reExport = TS_RE_EXPORT.matcher(files.content(path));
-		while (reExport.find()) {
-			String namespace = reExport.group(1);
-			String names = reExport.group(2);
-			String source = reExport.group(3);
-			if (names == null) {
-				if (importedName.equals(namespace))
-					resolved.addAll(resolveTypeScript(path, source, null, visited));
+		Set<UMLNamedExport> exports = new LinkedHashSet<>();
+		for (UMLClass umlClass : classesOf(path))
+			umlClass.getContainer().ifPresent(module -> exports.addAll(module.getNamedExports()));
+		for (UMLNamedExport export : exports) {
+			if (export.getSource() == null)
 				continue;
-			}
-			for (String entry : names.split(",")) {
-				String[] parts = entry.trim().replaceFirst("^type\\s+", "").split("\\s+as\\s+");
-				String original = parts[0].trim();
-				String exported = parts.length > 1 ? parts[1].trim() : original;
-				if (exported.equals(importedName))
-					resolved.addAll(resolveTypeScript(path, source, original, visited));
+			String source = unquote(export.getSource().getString());
+			for (LeafExpression specifier : export.getSpecifiers()) {
+				if (unquote(specifier.getString()).equals(importedName))
+					resolved.addAll(resolveTypeScript(path, source, importedName, visited));
 			}
 		}
 		return resolved;
@@ -915,11 +955,20 @@ public class FilePathResolver {
 		}
 	}
 
+	// The imports of the file of the class, read on every name lookup in it: they are made once per class, as neither the
+	// imports a class has nor the classes the file is parsed into change
+	private final Map<UMLAbstractClass, List<UMLImport>> fileImports = new IdentityHashMap<>();
+
 	private List<UMLImport> fileImports(UMLAbstractClass context) throws Exception {
-		Set<UMLImport> imports = new LinkedHashSet<>(context.getImportedTypes());
-		for (UMLClass umlClass : classesOf(context.getSourceFile()))
-			imports.addAll(umlClass.getImportedTypes());
-		return new ArrayList<>(imports);
+		List<UMLImport> cached = fileImports.get(context);
+		if (cached == null) {
+			Set<UMLImport> imports = new LinkedHashSet<>(context.getImportedTypes());
+			for (UMLClass umlClass : classesOf(context.getSourceFile()))
+				imports.addAll(umlClass.getImportedTypes());
+			cached = Collections.unmodifiableList(new ArrayList<>(imports));
+			fileImports.put(context, cached);
+		}
+		return cached;
 	}
 
 	private String filePackage(String path) throws Exception {
@@ -928,6 +977,42 @@ public class FilePathResolver {
 				return umlClass.getPackageName();
 		}
 		return "";
+	}
+
+	/**
+	 * The model of files of the repository the given model does not hold, as parsed here with their trees (see
+	 * {@link #classesOf}), to attach them to that model without parsing them again
+	 * ({@link gr.uom.java.xmi.diff.UMLModelDiff#addUnchangedModel}): their classes, modules, generalizations, realizations
+	 * and trees, file by file in the order given. Null when a file is no file parsed here, such as one the model holds.
+	 */
+	public UMLModel unchangedModelOf(Collection<String> paths) throws Exception {
+		classesOf(paths);
+		UMLModel model = new UMLModel(new LinkedHashSet<>());
+		for (String path : paths) {
+			UMLModel fileModel = modelByFile(path).get(path);
+			if (fileModel == null)
+				return null;
+			fileModel.getClassList().forEach(model::addClass);
+			fileModel.getModuleList().forEach(model::addModule);
+			fileModel.getGeneralizationList().forEach(model::addGeneralization);
+			fileModel.getRealizationList().forEach(model::addRealization);
+			model.getTreeContextMap().putAll(fileModel.getTreeContextMap());
+		}
+		return model;
+	}
+
+	// The parts of a parsed model that a file declares
+	private static UMLModel fileModel(UMLModel model, String path) {
+		UMLModel fileModel = new UMLModel(new LinkedHashSet<>());
+		model.getClassList().stream().filter(umlClass -> umlClass.getSourceFile().equals(path)).forEach(fileModel::addClass);
+		model.getModuleList().stream().filter(umlModule -> umlModule.getLocationInfo().getFilePath().equals(path)).forEach(fileModel::addModule);
+		model.getGeneralizationList().stream().filter(generalization -> generalization.getChild().getSourceFile().equals(path))
+				.forEach(fileModel::addGeneralization);
+		model.getRealizationList().stream().filter(realization -> realization.getClient().getSourceFile().equals(path))
+				.forEach(fileModel::addRealization);
+		if (model.getTreeContextMap().containsKey(path))
+			fileModel.getTreeContextMap().put(path, model.getTreeContextMap().get(path));
+		return fileModel;
 	}
 
 	/**
@@ -950,9 +1035,12 @@ public class FilePathResolver {
 				unparsed.put(path, files.content(path));
 		}
 		if (!unparsed.isEmpty()) {
-			UMLModel model = new UMLModelASTReader(unparsed, new LinkedHashSet<>(), false).getUmlModel();
-			for (String path : unparsed.keySet())
+			// parsed with their trees, as a model attaching a file takes them (see unchangedModelOf)
+			UMLModel model = new UMLModelASTReader(unparsed, new LinkedHashSet<>(), true).getUmlModel();
+			for (String path : unparsed.keySet()) {
 				classesByFile(path).put(path, new ArrayList<>());
+				modelByFile(path).put(path, fileModel(model, path));
+			}
 			for (UMLClass umlClass : model.getClassList())
 				classesByFile(umlClass.getSourceFile()).computeIfAbsent(umlClass.getSourceFile(), k -> new ArrayList<>()).add(umlClass);
 		}

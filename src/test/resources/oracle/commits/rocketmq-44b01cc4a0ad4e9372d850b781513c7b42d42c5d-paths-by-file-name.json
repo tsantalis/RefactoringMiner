@@ -1,25 +1,183 @@
 {
+  "AbstractBrokerRunnable.java": [
+    "common/src/main/java/org/apache/rocketmq/common/AbstractBrokerRunnable.java"
+  ],
+  "AbstractMap.java": [],
+  "AckMessageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/AckMessageProcessor.java"
+  ],
+  "AdminBrokerProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/AdminBrokerProcessor.java"
+  ],
+  "ArrayList.java": [],
+  "AtomicBoolean.java": [],
+  "AtomicLong.java": [],
+  "AuthConfig.java": [
+    "auth/src/main/java/org/apache/rocketmq/auth/config/AuthConfig.java"
+  ],
+  "AuthMigrator.java": [
+    "auth/src/main/java/org/apache/rocketmq/auth/migration/AuthMigrator.java"
+  ],
+  "AuthenticationPipeline.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/auth/pipeline/AuthenticationPipeline.java",
+    "proxy/src/main/java/org/apache/rocketmq/proxy/grpc/pipeline/AuthenticationPipeline.java",
+    "proxy/src/main/java/org/apache/rocketmq/proxy/remoting/pipeline/AuthenticationPipeline.java"
+  ],
+  "AuthorizationPipeline.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/auth/pipeline/AuthorizationPipeline.java",
+    "proxy/src/main/java/org/apache/rocketmq/proxy/grpc/pipeline/AuthorizationPipeline.java",
+    "proxy/src/main/java/org/apache/rocketmq/proxy/remoting/pipeline/AuthorizationPipeline.java"
+  ],
+  "BroadcastOffsetManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/offset/BroadcastOffsetManager.java"
+  ],
+  "Broker2Client.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/client/net/Broker2Client.java"
+  ],
+  "BrokerConfig.java": [
+    "common/src/main/java/org/apache/rocketmq/common/BrokerConfig.java"
+  ],
   "BrokerController.java": [
     "broker/src/main/java/org/apache/rocketmq/broker/BrokerController.java"
   ],
+  "BrokerFastFailure.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/latency/BrokerFastFailure.java"
+  ],
+  "BrokerIdentity.java": [
+    "common/src/main/java/org/apache/rocketmq/common/BrokerIdentity.java"
+  ],
+  "BrokerMemberGroup.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/body/BrokerMemberGroup.java"
+  ],
+  "BrokerMetricsManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/metrics/BrokerMetricsManager.java"
+  ],
+  "BrokerOuterAPI.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/out/BrokerOuterAPI.java"
+  ],
+  "BrokerPreOnlineService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/BrokerPreOnlineService.java"
+  ],
+  "BrokerStats.java": [
+    "store/src/main/java/org/apache/rocketmq/store/stats/BrokerStats.java"
+  ],
+  "BrokerStatsManager.java": [
+    "store/src/main/java/org/apache/rocketmq/store/stats/BrokerStatsManager.java"
+  ],
+  "ChangeInvisibleTimeProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/ChangeInvisibleTimeProcessor.java"
+  ],
   "Channel.java": [],
+  "ChannelHandlerContext.java": [],
+  "Class.java": [],
+  "ClientHousekeepingService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/client/ClientHousekeepingService.java",
+    "proxy/src/main/java/org/apache/rocketmq/proxy/remoting/ClientHousekeepingService.java"
+  ],
+  "ClientManageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/ClientManageProcessor.java"
+  ],
+  "Cloneable.java": [],
+  "ColdDataCgCtrService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/coldctr/ColdDataCgCtrService.java"
+  ],
+  "ColdDataPullRequestHoldService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/coldctr/ColdDataPullRequestHoldService.java"
+  ],
   "CommandCustomHeader.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/CommandCustomHeader.java"
   ],
+  "CommitLogDispatcherCalcBitMap.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/filter/CommitLogDispatcherCalcBitMap.java"
+  ],
   "CompletableFuture.java": [],
+  "ConcurrentHashMap.java": [],
   "ConfigManager.java": [
     "common/src/main/java/org/apache/rocketmq/common/ConfigManager.java"
+  ],
+  "Configuration.java": [
+    "proxy/src/main/java/org/apache/rocketmq/proxy/config/Configuration.java",
+    "remoting/src/main/java/org/apache/rocketmq/remoting/Configuration.java"
+  ],
+  "ConsumerFilterManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/filter/ConsumerFilterManager.java"
+  ],
+  "ConsumerManageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/ConsumerManageProcessor.java"
+  ],
+  "ConsumerManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/client/ConsumerManager.java"
+  ],
+  "ConsumerOffsetManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/offset/ConsumerOffsetManager.java"
+  ],
+  "ConsumerOrderInfoLockManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/offset/ConsumerOrderInfoLockManager.java"
   ],
   "ConsumerOrderInfoManager.java": [
     "broker/src/main/java/org/apache/rocketmq/broker/offset/ConsumerOrderInfoManager.java"
   ],
+  "DLedgerRoleChangeHandler.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/dledger/DLedgerRoleChangeHandler.java"
+  ],
+  "DefaultConsumerIdsChangeListener.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/client/DefaultConsumerIdsChangeListener.java"
+  ],
+  "DefaultMessageStore.java": [
+    "store/src/main/java/org/apache/rocketmq/store/DefaultMessageStore.java"
+  ],
+  "DefaultTransactionalMessageCheckListener.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/transaction/queue/DefaultTransactionalMessageCheckListener.java"
+  ],
+  "EndTransactionProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/EndTransactionProcessor.java"
+  ],
+  "EscapeBridge.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/failover/EscapeBridge.java"
+  ],
   "ExpressionMessageFilter.java": [
     "broker/src/main/java/org/apache/rocketmq/broker/filter/ExpressionMessageFilter.java"
+  ],
+  "FileWatchService.java": [
+    "srvutil/src/main/java/org/apache/rocketmq/srvutil/FileWatchService.java"
+  ],
+  "FilterAPI.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/filter/FilterAPI.java"
   ],
   "GetMessageResult.java": [
     "store/src/main/java/org/apache/rocketmq/store/GetMessageResult.java"
   ],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "InetSocketAddress.java": [],
+  "KeyBuilder.java": [
+    "common/src/main/java/org/apache/rocketmq/common/KeyBuilder.java"
+  ],
+  "LinkedBlockingQueue.java": [],
+  "Listener.java": [],
+  "LmqBrokerStatsManager.java": [
+    "store/src/main/java/org/apache/rocketmq/store/stats/LmqBrokerStatsManager.java"
+  ],
+  "LmqConsumerOffsetManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/offset/LmqConsumerOffsetManager.java"
+  ],
+  "LmqPullRequestHoldService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/longpolling/LmqPullRequestHoldService.java"
+  ],
+  "LmqSubscriptionGroupManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/subscription/LmqSubscriptionGroupManager.java"
+  ],
+  "LmqTopicConfigManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/topic/LmqTopicConfigManager.java"
+  ],
   "Long.java": [],
+  "ManyMessageTransfer.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/pagecache/ManyMessageTransfer.java"
+  ],
+  "Math.java": [],
+  "MessageExtBrokerInner.java": [
+    "common/src/main/java/org/apache/rocketmq/common/message/MessageExtBrokerInner.java"
+  ],
   "MessageFilter.java": [
     "common/src/main/java/org/apache/rocketmq/common/filter/MessageFilter.java",
     "store/src/main/java/org/apache/rocketmq/store/MessageFilter.java"
@@ -27,8 +185,54 @@
   "MessageStore.java": [
     "store/src/main/java/org/apache/rocketmq/store/MessageStore.java"
   ],
+  "MessageStoreConfig.java": [
+    "store/src/main/java/org/apache/rocketmq/store/config/MessageStoreConfig.java",
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/MessageStoreConfig.java"
+  ],
+  "MessageStorePluginContext.java": [
+    "store/src/main/java/org/apache/rocketmq/store/plugin/MessageStorePluginContext.java"
+  ],
+  "NettyClientConfig.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/netty/NettyClientConfig.java"
+  ],
+  "NettyRemotingServer.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/netty/NettyRemotingServer.java"
+  ],
   "NettyRequestProcessor.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/netty/NettyRequestProcessor.java"
+  ],
+  "NettyServerConfig.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/netty/NettyServerConfig.java"
+  ],
+  "NotificationProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/NotificationProcessor.java"
+  ],
+  "NotifyMessageArrivingListener.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/longpolling/NotifyMessageArrivingListener.java"
+  ],
+  "PeekMessageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/PeekMessageProcessor.java"
+  ],
+  "PlainAccessValidator.java": [
+    "acl/src/main/java/org/apache/rocketmq/acl/plain/PlainAccessValidator.java"
+  ],
+  "PollingHeader.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/longpolling/PollingHeader.java"
+  ],
+  "PollingInfoProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/PollingInfoProcessor.java"
+  ],
+  "PopBufferMergeService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/PopBufferMergeService.java"
+  ],
+  "PopCheckPoint.java": [
+    "store/src/main/java/org/apache/rocketmq/store/pop/PopCheckPoint.java"
+  ],
+  "PopInflightMessageCounter.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/PopInflightMessageCounter.java"
+  ],
+  "PopLongPollingService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/longpolling/PopLongPollingService.java"
   ],
   "PopMessageProcessor.java": [
     "broker/src/main/java/org/apache/rocketmq/broker/processor/PopMessageProcessor.java"
@@ -36,13 +240,120 @@
   "PopMessageRequestHeader.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/header/PopMessageRequestHeader.java"
   ],
+  "ProducerManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/client/ProducerManager.java"
+  ],
+  "PullMessageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/PullMessageProcessor.java"
+  ],
+  "PullRequestHoldService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/longpolling/PullRequestHoldService.java"
+  ],
+  "PutMessageHook.java": [
+    "store/src/main/java/org/apache/rocketmq/store/hook/PutMessageHook.java"
+  ],
+  "QueryAssignmentProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/QueryAssignmentProcessor.java"
+  ],
+  "QueryMessageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/QueryMessageProcessor.java"
+  ],
+  "RPCHook.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/RPCHook.java"
+  ],
+  "Random.java": [],
+  "RebalanceLockManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/client/rebalance/RebalanceLockManager.java"
+  ],
+  "ReentrantLock.java": [],
+  "RemotingCommand.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/RemotingCommand.java"
+  ],
+  "ReplicasManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/controller/ReplicasManager.java"
+  ],
+  "ReplyMessageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/ReplyMessageProcessor.java"
+  ],
+  "RocksDBConsumerOffsetManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/offset/RocksDBConsumerOffsetManager.java"
+  ],
+  "RocksDBLmqConsumerOffsetManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/offset/RocksDBLmqConsumerOffsetManager.java"
+  ],
+  "RocksDBLmqSubscriptionGroupManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/subscription/RocksDBLmqSubscriptionGroupManager.java"
+  ],
+  "RocksDBLmqTopicConfigManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/topic/RocksDBLmqTopicConfigManager.java"
+  ],
+  "RocksDBMessageStore.java": [
+    "store/src/main/java/org/apache/rocketmq/store/RocksDBMessageStore.java"
+  ],
+  "RocksDBSubscriptionGroupManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/subscription/RocksDBSubscriptionGroupManager.java"
+  ],
+  "RocksDBTopicConfigManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/topic/RocksDBTopicConfigManager.java"
+  ],
   "RpcRequestHeader.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/rpc/RpcRequestHeader.java"
   ],
+  "Runnable.java": [],
+  "RuntimeException.java": [],
+  "ScheduleMessageService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/schedule/ScheduleMessageService.java"
+  ],
+  "SelectMappedBufferResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/SelectMappedBufferResult.java"
+  ],
+  "SendMessageBackHook.java": [
+    "store/src/main/java/org/apache/rocketmq/store/hook/SendMessageBackHook.java"
+  ],
+  "SendMessageProcessor.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/processor/SendMessageProcessor.java"
+  ],
+  "ServiceThread.java": [
+    "common/src/main/java/org/apache/rocketmq/common/ServiceThread.java",
+    "remoting/src/main/java/org/apache/rocketmq/remoting/common/ServiceThread.java"
+  ],
+  "SimpleImmutableEntry.java": [],
+  "SlaveSynchronize.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/slave/SlaveSynchronize.java"
+  ],
+  "StateGetter.java": [],
   "String.java": [],
   "StringBuilder.java": [],
+  "SubscriptionGroupManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/subscription/SubscriptionGroupManager.java"
+  ],
+  "System.java": [],
+  "ThreadFactoryImpl.java": [
+    "common/src/main/java/org/apache/rocketmq/common/ThreadFactoryImpl.java"
+  ],
+  "TimerCheckpoint.java": [
+    "store/src/main/java/org/apache/rocketmq/store/timer/TimerCheckpoint.java"
+  ],
+  "TimerMessageStore.java": [
+    "store/src/main/java/org/apache/rocketmq/store/timer/TimerMessageStore.java"
+  ],
+  "TimerMetrics.java": [
+    "store/src/main/java/org/apache/rocketmq/store/timer/TimerMetrics.java"
+  ],
   "TopicConfig.java": [
     "common/src/main/java/org/apache/rocketmq/common/TopicConfig.java"
+  ],
+  "TopicConfigAndMappingSerializeWrapper.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/body/TopicConfigAndMappingSerializeWrapper.java"
+  ],
+  "TopicConfigManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/topic/TopicConfigManager.java"
+  ],
+  "TopicQueueMappingCleanService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/topic/TopicQueueMappingCleanService.java"
+  ],
+  "TopicQueueMappingManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/topic/TopicQueueMappingManager.java"
   ],
   "TopicQueueRequestHeader.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/rpc/TopicQueueRequestHeader.java"
@@ -50,10 +361,29 @@
   "TopicRequestHeader.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/rpc/TopicRequestHeader.java"
   ],
+  "TopicRouteInfoManager.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/topic/TopicRouteInfoManager.java"
+  ],
+  "TransactionMetricsFlushService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/transaction/TransactionMetricsFlushService.java"
+  ],
+  "TransactionalMessageBridge.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/transaction/queue/TransactionalMessageBridge.java"
+  ],
+  "TransactionalMessageCheckService.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/transaction/TransactionalMessageCheckService.java"
+  ],
+  "TransactionalMessageServiceImpl.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/transaction/queue/TransactionalMessageServiceImpl.java",
+    "broker/src/test/java/org/apache/rocketmq/broker/util/TransactionalMessageServiceImpl.java"
+  ],
+  "atomic.java": [],
   "channel.java": [],
   "concurrent.java": [],
   "java.java": [],
   "lang.java": [],
+  "locks.java": [],
+  "net.java": [],
   "netty.java": [],
   "util.java": []
 }

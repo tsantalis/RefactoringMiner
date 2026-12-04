@@ -2,12 +2,24 @@
   "AccessResource.java": [
     "acl/src/main/java/org/apache/rocketmq/acl/AccessResource.java"
   ],
+  "AclException.java": [
+    "acl/src/main/java/org/apache/rocketmq/acl/common/AclException.java"
+  ],
+  "ArrayList.java": [],
   "AuthorizationContextBuilder.java": [
     "auth/src/main/java/org/apache/rocketmq/auth/authorization/builder/AuthorizationContextBuilder.java"
   ],
-  "DefaultAuthorizationContextBuilder.java": [
-    "auth/src/main/java/org/apache/rocketmq/auth/authorization/builder/DefaultAuthorizationContextBuilder.java"
+  "AuthorizationException.java": [
+    "auth/src/main/java/org/apache/rocketmq/auth/authorization/exception/AuthorizationException.java"
   ],
+  "AuthorizationHeader.java": [
+    "acl/src/main/java/org/apache/rocketmq/acl/common/AuthorizationHeader.java"
+  ],
+  "Byte.java": [],
+  "Enum.java": [],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "Map.java": [],
   "Metadata.java": [],
   "NotifyClientTerminationRequest.java": [],
   "Permission.java": [
@@ -16,11 +28,22 @@
   "PlainAccessResource.java": [
     "acl/src/main/java/org/apache/rocketmq/acl/plain/PlainAccessResource.java"
   ],
+  "Resource.java": [
+    "auth/src/main/java/org/apache/rocketmq/auth/authorization/model/Resource.java"
+  ],
+  "ResourceType.java": [
+    "common/src/main/java/org/apache/rocketmq/common/resource/ResourceType.java"
+  ],
+  "String.java": [],
   "StringUtils.java": [],
+  "TreeMap.java": [],
   "apache.java": [],
   "commons.java": [],
   "grpc.java": [],
+  "java.java": [],
+  "lang.java": [],
   "lang3.java": [],
   "rocketmq.java": [],
+  "util.java": [],
   "v2.java": []
 }

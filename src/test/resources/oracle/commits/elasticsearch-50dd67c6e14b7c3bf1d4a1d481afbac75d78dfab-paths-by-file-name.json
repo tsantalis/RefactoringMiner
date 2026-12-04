@@ -1,4 +1,11 @@
 {
+  "? extends E.java": [],
+  "? extends K.java": [],
+  "? extends T.java": [],
+  "? extends V.java": [],
+  "? super T.java": [],
+  "?.java": [],
+  "AbstractAppender.java": [],
   "AbstractClient.java": [
     "server/src/main/java/org/elasticsearch/client/internal/support/AbstractClient.java"
   ],
@@ -12,26 +19,14 @@
   "AbstractRunnable.java": [
     "server/src/main/java/org/elasticsearch/common/util/concurrent/AbstractRunnable.java"
   ],
-  "AbstractScopedSettings.java": [
-    "server/src/main/java/org/elasticsearch/common/settings/AbstractScopedSettings.java"
-  ],
   "AbstractSnapshotIntegTestCase.java": [
     "test/framework/src/main/java/org/elasticsearch/snapshots/AbstractSnapshotIntegTestCase.java"
-  ],
-  "AbstractThreadedActionListener.java": [
-    "server/src/main/java/org/elasticsearch/action/support/AbstractThreadedActionListener.java"
   ],
   "AckedRequest.java": [
     "server/src/main/java/org/elasticsearch/cluster/ack/AckedRequest.java"
   ],
   "AcknowledgedRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/support/master/AcknowledgedRequestBuilder.java"
-  ],
-  "AcknowledgedTransportMasterNodeAction.java": [
-    "server/src/main/java/org/elasticsearch/action/support/master/AcknowledgedTransportMasterNodeAction.java"
-  ],
-  "ActionFilters.java": [
-    "server/src/main/java/org/elasticsearch/action/support/ActionFilters.java"
   ],
   "ActionFuture.java": [
     "server/src/main/java/org/elasticsearch/action/ActionFuture.java"
@@ -69,19 +64,32 @@
   "AdminClient.java": [
     "server/src/main/java/org/elasticsearch/client/internal/AdminClient.java"
   ],
+  "Alias.java": [
+    "server/src/main/java/org/elasticsearch/action/admin/indices/alias/Alias.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Alias.java"
+  ],
+  "AliasMetadata.java": [
+    "server/src/main/java/org/elasticsearch/cluster/metadata/AliasMetadata.java"
+  ],
+  "AlreadyClosedException.java": [],
+  "AnalysisModule.java": [
+    "server/src/main/java/org/elasticsearch/indices/analysis/AnalysisModule.java"
+  ],
   "ArrayList.java": [],
   "Arrays.java": [],
   "Assert.java": [],
+  "AssertionError.java": [],
   "AtomicBoolean.java": [],
+  "AtomicInteger.java": [],
+  "AtomicLong.java": [],
+  "AtomicReference.java": [],
   "BiConsumer.java": [],
+  "BigInteger.java": [],
   "BlobPath.java": [
     "server/src/main/java/org/elasticsearch/common/blobstore/BlobPath.java"
   ],
   "BlobStoreIndexShardSnapshot.java": [
     "server/src/main/java/org/elasticsearch/index/snapshots/blobstore/BlobStoreIndexShardSnapshot.java"
-  ],
-  "BlobStoreIndexShardSnapshots.java": [
-    "server/src/main/java/org/elasticsearch/index/snapshots/blobstore/BlobStoreIndexShardSnapshots.java"
   ],
   "BlobStoreRepository.java": [
     "server/src/main/java/org/elasticsearch/repositories/blobstore/BlobStoreRepository.java"
@@ -91,8 +99,23 @@
     "server/src/main/java/org/elasticsearch/action/support/broadcast/BroadcastOperationRequestBuilder.java"
   ],
   "Builder.java": [],
-  "ChannelActionListener.java": [
-    "server/src/main/java/org/elasticsearch/action/support/ChannelActionListener.java"
+  "ByRepo.java": [],
+  "ByRepoDiff.java": [],
+  "ByteSizeValue.java": [
+    "server/src/main/java/org/elasticsearch/common/unit/ByteSizeValue.java"
+  ],
+  "BytesArray.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesArray.java"
+  ],
+  "BytesRef.java": [],
+  "BytesReference.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesReference.java"
+  ],
+  "BytesStreamOutput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/BytesStreamOutput.java"
+  ],
+  "BytesTransportRequest.java": [
+    "server/src/main/java/org/elasticsearch/transport/BytesTransportRequest.java"
   ],
   "CheckedBiConsumer.java": [
     "server/src/main/java/org/elasticsearch/common/CheckedBiConsumer.java",
@@ -106,8 +129,8 @@
     "libs/core/src/main/java/org/elasticsearch/core/CheckedFunction.java",
     "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/CheckedFunction.java"
   ],
-  "CheckedRunnable.java": [
-    "libs/core/src/main/java/org/elasticsearch/core/CheckedRunnable.java"
+  "ChecksumBlobStoreFormat.java": [
+    "server/src/main/java/org/elasticsearch/repositories/blobstore/ChecksumBlobStoreFormat.java"
   ],
   "ChunkedToXContent.java": [
     "server/src/main/java/org/elasticsearch/common/xcontent/ChunkedToXContent.java"
@@ -122,9 +145,6 @@
   "Client.java": [
     "server/src/main/java/org/elasticsearch/client/internal/Client.java"
   ],
-  "CloneSnapshotRequestBuilder.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/cluster/snapshots/clone/CloneSnapshotRequestBuilder.java"
-  ],
   "Closeable.java": [],
   "ClusterAdminClient.java": [
     "server/src/main/java/org/elasticsearch/client/internal/ClusterAdminClient.java"
@@ -132,11 +152,11 @@
   "ClusterAllocationExplainRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/admin/cluster/allocation/ClusterAllocationExplainRequestBuilder.java"
   ],
-  "ClusterApplier.java": [
-    "server/src/main/java/org/elasticsearch/cluster/service/ClusterApplier.java"
-  ],
   "ClusterApplierService.java": [
     "server/src/main/java/org/elasticsearch/cluster/service/ClusterApplierService.java"
+  ],
+  "ClusterBlock.java": [
+    "server/src/main/java/org/elasticsearch/cluster/block/ClusterBlock.java"
   ],
   "ClusterBlocks.java": [
     "server/src/main/java/org/elasticsearch/cluster/block/ClusterBlocks.java"
@@ -146,6 +166,9 @@
   ],
   "ClusterFeatures.java": [
     "server/src/main/java/org/elasticsearch/cluster/ClusterFeatures.java"
+  ],
+  "ClusterHealthRequest.java": [
+    "server/src/main/java/org/elasticsearch/action/admin/cluster/health/ClusterHealthRequest.java"
   ],
   "ClusterName.java": [
     "server/src/main/java/org/elasticsearch/cluster/ClusterName.java"
@@ -168,6 +191,12 @@
   "ClusterStateApplier.java": [
     "server/src/main/java/org/elasticsearch/cluster/ClusterStateApplier.java"
   ],
+  "ClusterStateListener.java": [
+    "server/src/main/java/org/elasticsearch/cluster/ClusterStateListener.java"
+  ],
+  "ClusterStateObserver.java": [
+    "server/src/main/java/org/elasticsearch/cluster/ClusterStateObserver.java"
+  ],
   "ClusterStateRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/admin/cluster/state/ClusterStateRequestBuilder.java"
   ],
@@ -183,7 +212,6 @@
   "ClusterStateUpdateTask.java": [
     "server/src/main/java/org/elasticsearch/cluster/ClusterStateUpdateTask.java"
   ],
-  "CodepointSetGenerator.java": [],
   "Collection.java": [],
   "CollectionUtils.java": [
     "server/src/main/java/org/elasticsearch/common/util/CollectionUtils.java",
@@ -194,23 +222,49 @@
     "x-pack/plugin/monitoring/src/main/java/org/elasticsearch/xpack/monitoring/collector/Collector.java"
   ],
   "Collectors.java": [],
-  "Comparable.java": [],
-  "ConcurrentSnapshotsIT.java": [
-    "server/src/internalClusterTest/java/org/elasticsearch/snapshots/ConcurrentSnapshotsIT.java"
+  "CommonStatsFlags.java": [
+    "server/src/main/java/org/elasticsearch/action/admin/indices/stats/CommonStatsFlags.java"
   ],
-  "ConnectionManager.java": [
-    "server/src/main/java/org/elasticsearch/transport/ConnectionManager.java"
+  "Comparable.java": [],
+  "CompatibilityVersions.java": [
+    "server/src/main/java/org/elasticsearch/cluster/version/CompatibilityVersions.java"
+  ],
+  "CompleteDiff.java": [],
+  "ComponentTemplateMetadata.java": [
+    "server/src/main/java/org/elasticsearch/cluster/metadata/ComponentTemplateMetadata.java"
+  ],
+  "ComposableIndexTemplateMetadata.java": [
+    "server/src/main/java/org/elasticsearch/cluster/metadata/ComposableIndexTemplateMetadata.java"
+  ],
+  "CompressedXContent.java": [
+    "server/src/main/java/org/elasticsearch/common/compress/CompressedXContent.java"
+  ],
+  "ConcreteIndex.java": [],
+  "ConcurrentHashMap.java": [],
+  "ConcurrentSnapshotExecutionException.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/ConcurrentSnapshotExecutionException.java"
+  ],
+  "ConnectTransportException.java": [
+    "server/src/main/java/org/elasticsearch/transport/ConnectTransportException.java"
+  ],
+  "ConstructingObjectParser.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ConstructingObjectParser.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/content/ConstructingObjectParser.java"
   ],
   "Consumer.java": [],
   "ContextPreservingActionListener.java": [
     "server/src/main/java/org/elasticsearch/action/support/ContextPreservingActionListener.java"
   ],
+  "CoordinationMetadata.java": [
+    "server/src/main/java/org/elasticsearch/cluster/coordination/CoordinationMetadata.java"
+  ],
+  "CopyOnWriteArrayList.java": [],
   "CountDownLatch.java": [],
+  "CounterMetric.java": [
+    "server/src/main/java/org/elasticsearch/common/metrics/CounterMetric.java"
+  ],
   "CreateIndexRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/admin/indices/create/CreateIndexRequestBuilder.java"
-  ],
-  "CreateSnapshotAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/cluster/snapshots/create/CreateSnapshotAction.java"
   ],
   "CreateSnapshotRequest.java": [
     "server/src/main/java/org/elasticsearch/action/admin/cluster/snapshots/create/CreateSnapshotRequest.java"
@@ -223,15 +277,14 @@
   ],
   "Custom.java": [],
   "CyclicBarrier.java": [],
-  "DataStream.java": [
-    "server/src/main/java/org/elasticsearch/cluster/metadata/DataStream.java"
+  "DataStreamMetadata.java": [
+    "server/src/main/java/org/elasticsearch/cluster/metadata/DataStreamMetadata.java"
   ],
   "DelegatingActionListener.java": [
     "server/src/main/java/org/elasticsearch/action/DelegatingActionListener.java"
   ],
-  "DeleteDataStreamAction.java": [
-    "server/src/main/java/org/elasticsearch/action/datastreams/DeleteDataStreamAction.java"
-  ],
+  "DelegatingFailureActionListener.java": [],
+  "DelegatingResponseActionListener.java": [],
   "DeleteIndexClusterStateUpdateRequest.java": [
     "server/src/main/java/org/elasticsearch/action/admin/indices/delete/DeleteIndexClusterStateUpdateRequest.java"
   ],
@@ -241,14 +294,22 @@
   "DeleteSnapshotRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/admin/cluster/snapshots/delete/DeleteSnapshotRequestBuilder.java"
   ],
+  "Deque.java": [],
   "Diff.java": [
     "server/src/main/java/org/elasticsearch/cluster/Diff.java"
   ],
   "Diffable.java": [
     "server/src/main/java/org/elasticsearch/cluster/Diffable.java"
   ],
+  "DiffableStringMap.java": [
+    "server/src/main/java/org/elasticsearch/cluster/metadata/DiffableStringMap.java"
+  ],
   "DiffableUtils.java": [
     "server/src/main/java/org/elasticsearch/cluster/DiffableUtils.java"
+  ],
+  "DiffableValueReader.java": [],
+  "DiscoveryNode.java": [
+    "server/src/main/java/org/elasticsearch/cluster/node/DiscoveryNode.java"
   ],
   "DiscoveryNodeRole.java": [
     "server/src/main/java/org/elasticsearch/cluster/node/DiscoveryNodeRole.java"
@@ -275,19 +336,31 @@
   "ElasticsearchException.java": [
     "server/src/main/java/org/elasticsearch/ElasticsearchException.java"
   ],
+  "ElasticsearchTimeoutException.java": [
+    "server/src/main/java/org/elasticsearch/ElasticsearchTimeoutException.java"
+  ],
   "Entry.java": [],
+  "Enum.java": [],
   "EsExecutors.java": [
     "server/src/main/java/org/elasticsearch/common/util/concurrent/EsExecutors.java"
   ],
   "Exception.java": [],
+  "ExceptionsHelper.java": [
+    "server/src/main/java/org/elasticsearch/ExceptionsHelper.java",
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/utils/ExceptionsHelper.java",
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/transform/utils/ExceptionsHelper.java"
+  ],
+  "ExecutionException.java": [],
   "Executor.java": [],
   "ExecutorService.java": [],
+  "FileInfo.java": [],
   "FileRestoreContext.java": [
     "server/src/main/java/org/elasticsearch/repositories/blobstore/FileRestoreContext.java"
   ],
   "FilterClient.java": [
     "server/src/main/java/org/elasticsearch/client/internal/FilterClient.java"
   ],
+  "FilterInputStream.java": [],
   "FinalizeSnapshotContext.java": [
     "server/src/main/java/org/elasticsearch/repositories/FinalizeSnapshotContext.java"
   ],
@@ -297,19 +370,13 @@
   "ForceMergeRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/admin/indices/forcemerge/ForceMergeRequestBuilder.java"
   ],
-  "ForkingResponseHandlerRunnable.java": [
-    "server/src/main/java/org/elasticsearch/transport/ForkingResponseHandlerRunnable.java"
-  ],
   "Function.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/Function.java",
     "x-pack/plugin/transform/src/main/java/org/elasticsearch/xpack/transform/transforms/Function.java"
   ],
   "Future.java": [],
-  "GetComponentTemplateAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/indices/template/get/GetComponentTemplateAction.java"
-  ],
-  "GetComposableIndexTemplateAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/indices/template/get/GetComposableIndexTemplateAction.java"
+  "GetSnapshotInfoContext.java": [
+    "server/src/main/java/org/elasticsearch/repositories/GetSnapshotInfoContext.java"
   ],
   "GetSnapshotsRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/admin/cluster/snapshots/get/GetSnapshotsRequestBuilder.java"
@@ -322,8 +389,18 @@
   ],
   "HashMap.java": [],
   "HashSet.java": [],
+  "HotThreads.java": [
+    "server/src/main/java/org/elasticsearch/monitor/jvm/HotThreads.java"
+  ],
+  "HttpHost.java": [],
+  "IdentityHashMap.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
   "ImmutableOpenMap.java": [
     "server/src/main/java/org/elasticsearch/common/collect/ImmutableOpenMap.java"
+  ],
+  "IncompatibleClusterStateVersionException.java": [
+    "server/src/main/java/org/elasticsearch/cluster/IncompatibleClusterStateVersionException.java"
   ],
   "Index.java": [
     "server/src/main/java/org/elasticsearch/index/Index.java"
@@ -337,12 +414,25 @@
   "IndexMetadata.java": [
     "server/src/main/java/org/elasticsearch/cluster/metadata/IndexMetadata.java"
   ],
+  "IndexMetadataStats.java": [
+    "server/src/main/java/org/elasticsearch/cluster/metadata/IndexMetadataStats.java"
+  ],
   "IndexNameExpressionResolver.java": [
     "server/src/main/java/org/elasticsearch/cluster/metadata/IndexNameExpressionResolver.java"
+  ],
+  "IndexNotFoundException.java": [
+    "server/src/main/java/org/elasticsearch/index/IndexNotFoundException.java"
   ],
   "IndexRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/index/IndexRequestBuilder.java"
   ],
+  "IndexShardRestoreFailedException.java": [
+    "server/src/main/java/org/elasticsearch/index/snapshots/IndexShardRestoreFailedException.java"
+  ],
+  "IndexShardSnapshotFailedException.java": [
+    "server/src/main/java/org/elasticsearch/index/snapshots/IndexShardSnapshotFailedException.java"
+  ],
+  "IndexSnapshotDetails.java": [],
   "IndexVersion.java": [
     "server/src/main/java/org/elasticsearch/index/IndexVersion.java"
   ],
@@ -358,41 +448,67 @@
   "IndicesRequest.java": [
     "server/src/main/java/org/elasticsearch/action/IndicesRequest.java"
   ],
+  "InetSocketAddress.java": [],
   "InputStream.java": [],
+  "InputStreamIndexInput.java": [
+    "server/src/main/java/org/elasticsearch/common/lucene/store/InputStreamIndexInput.java"
+  ],
+  "IntFunction.java": [],
   "IntStream.java": [],
+  "Integer.java": [],
   "InternalTestCluster.java": [
     "test/framework/src/main/java/org/elasticsearch/test/InternalTestCluster.java"
   ],
+  "InvalidSnapshotNameException.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/InvalidSnapshotNameException.java"
+  ],
   "Iterable.java": [],
   "Iterator.java": [],
+  "K.java": [],
+  "KType.java": [],
+  "KeySerializer.java": [],
   "L.java": [],
   "LifecycleComponent.java": [
     "server/src/main/java/org/elasticsearch/common/component/LifecycleComponent.java"
   ],
+  "LifecycleListener.java": [
+    "server/src/main/java/org/elasticsearch/common/component/LifecycleListener.java"
+  ],
+  "LinkedBlockingDeque.java": [],
+  "LinkedBlockingQueue.java": [],
+  "LinkedHashMap.java": [],
+  "LinkedList.java": [],
   "List.java": [],
   "ListenableFuture.java": [
     "server/src/main/java/org/elasticsearch/common/util/concurrent/ListenableFuture.java"
   ],
+  "Listener.java": [],
+  "Locale.java": [],
   "Logger.java": [
     "libs/logging/src/main/java/org/elasticsearch/logging/Logger.java"
   ],
   "LuceneTestCase.java": [],
   "Map.java": [],
   "MapDiff.java": [],
+  "MapParams.java": [],
+  "MappedActionListener.java": [],
+  "MappingMetadata.java": [
+    "server/src/main/java/org/elasticsearch/cluster/metadata/MappingMetadata.java"
+  ],
   "MasterNodeOperationRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/support/master/MasterNodeOperationRequestBuilder.java"
   ],
   "MasterNodeReadOperationRequestBuilder.java": [
     "server/src/main/java/org/elasticsearch/action/support/master/MasterNodeReadOperationRequestBuilder.java"
   ],
-  "MasterNodeReadRequest.java": [
-    "server/src/main/java/org/elasticsearch/action/support/master/MasterNodeReadRequest.java"
-  ],
   "MasterNodeRequest.java": [
     "server/src/main/java/org/elasticsearch/action/support/master/MasterNodeRequest.java"
   ],
   "MasterService.java": [
     "server/src/main/java/org/elasticsearch/cluster/service/MasterService.java"
+  ],
+  "MasterServiceTaskQueue.java": [
+    "server/src/main/java/org/elasticsearch/cluster/service/MasterServiceTaskQueue.java"
   ],
   "Matchers.java": [
     "server/src/main/java/org/elasticsearch/common/inject/matcher/Matchers.java"
@@ -404,36 +520,105 @@
   "MetadataDeleteIndexService.java": [
     "server/src/main/java/org/elasticsearch/cluster/metadata/MetadataDeleteIndexService.java"
   ],
+  "MetadataStateFormat.java": [
+    "server/src/main/java/org/elasticsearch/gateway/MetadataStateFormat.java"
+  ],
+  "MetadataWriteResult.java": [],
   "MockNode.java": [
     "test/framework/src/main/java/org/elasticsearch/node/MockNode.java"
+  ],
+  "MockPageCacheRecycler.java": [
+    "test/framework/src/main/java/org/elasticsearch/common/util/MockPageCacheRecycler.java"
+  ],
+  "MockTaskManager.java": [
+    "test/framework/src/main/java/org/elasticsearch/test/tasks/MockTaskManager.java"
   ],
   "MockTransportService.java": [
     "test/framework/src/main/java/org/elasticsearch/test/transport/MockTransportService.java"
   ],
+  "NamedDiff.java": [
+    "server/src/main/java/org/elasticsearch/cluster/NamedDiff.java"
+  ],
   "NamedDiffable.java": [
     "server/src/main/java/org/elasticsearch/cluster/NamedDiffable.java"
+  ],
+  "NamedDiffableValueSerializer.java": [
+    "server/src/main/java/org/elasticsearch/cluster/NamedDiffableValueSerializer.java"
   ],
   "NamedWriteable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteable.java"
   ],
+  "NamedWriteableAwareStreamInput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteableAwareStreamInput.java"
+  ],
+  "NamedWriteableRegistry.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteableRegistry.java"
+  ],
+  "NamedXContentRegistry.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/NamedXContentRegistry.java"
+  ],
   "Names.java": [],
   "NavigableMap.java": [],
+  "Netty4Transport.java": [
+    "modules/transport-netty4/src/main/java/org/elasticsearch/transport/netty4/Netty4Transport.java"
+  ],
+  "NetworkDisruption.java": [
+    "test/framework/src/main/java/org/elasticsearch/test/disruption/NetworkDisruption.java"
+  ],
+  "NetworkPlugin.java": [
+    "server/src/main/java/org/elasticsearch/plugins/NetworkPlugin.java"
+  ],
+  "NetworkService.java": [
+    "server/src/main/java/org/elasticsearch/common/network/NetworkService.java"
+  ],
   "Node.java": [
     "client/rest/src/main/java/org/elasticsearch/client/Node.java",
     "server/src/main/java/org/elasticsearch/node/Node.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/Node.java"
   ],
+  "NodeClosedException.java": [
+    "server/src/main/java/org/elasticsearch/node/NodeClosedException.java"
+  ],
   "NodeConfigurationSource.java": [
     "test/framework/src/main/java/org/elasticsearch/test/NodeConfigurationSource.java"
   ],
+  "NodeConnectionsService.java": [
+    "server/src/main/java/org/elasticsearch/cluster/NodeConnectionsService.java"
+  ],
+  "NodeEnvironment.java": [
+    "server/src/main/java/org/elasticsearch/env/NodeEnvironment.java"
+  ],
+  "NonDiffableValueSerializer.java": [],
+  "NoneCircuitBreakerService.java": [
+    "server/src/main/java/org/elasticsearch/indices/breaker/NoneCircuitBreakerService.java"
+  ],
+  "NotMasterException.java": [
+    "server/src/main/java/org/elasticsearch/cluster/NotMasterException.java"
+  ],
+  "NotifyOnceActionListener.java": [],
+  "Object.java": [],
+  "ObjectObjectHashMap.java": [],
+  "ObjectParser.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ObjectParser.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/content/ObjectParser.java"
+  ],
   "Objects.java": [],
+  "OpenConnectionBehavior.java": [],
+  "OperationRouting.java": [
+    "server/src/main/java/org/elasticsearch/cluster/routing/OperationRouting.java"
+  ],
   "OptionalInt.java": [],
-  "Path.java": [],
+  "ParseField.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ParseField.java"
+  ],
   "PendingClusterTasksRequest.java": [
     "server/src/main/java/org/elasticsearch/action/admin/cluster/tasks/PendingClusterTasksRequest.java"
   ],
   "PlainActionFuture.java": [
     "server/src/main/java/org/elasticsearch/action/support/PlainActionFuture.java"
+  ],
+  "Plugin.java": [
+    "server/src/main/java/org/elasticsearch/plugins/Plugin.java"
   ],
   "Predicate.java": [],
   "R.java": [],
@@ -445,7 +630,10 @@
   "RandomizingClient.java": [
     "test/framework/src/main/java/org/elasticsearch/test/client/RandomizingClient.java"
   ],
-  "Reader.java": [],
+  "RateLimiter.java": [],
+  "RateLimitingInputStream.java": [
+    "server/src/main/java/org/elasticsearch/index/snapshots/blobstore/RateLimitingInputStream.java"
+  ],
   "RefCounted.java": [
     "libs/core/src/main/java/org/elasticsearch/core/RefCounted.java"
   ],
@@ -474,38 +662,70 @@
   "RepositoryData.java": [
     "server/src/main/java/org/elasticsearch/repositories/RepositoryData.java"
   ],
+  "RepositoryException.java": [
+    "server/src/main/java/org/elasticsearch/repositories/RepositoryException.java"
+  ],
+  "RepositoryMissingException.java": [
+    "server/src/main/java/org/elasticsearch/repositories/RepositoryMissingException.java"
+  ],
   "RepositoryOperation.java": [
     "server/src/main/java/org/elasticsearch/repositories/RepositoryOperation.java"
   ],
   "RepositoryShardId.java": [
     "server/src/main/java/org/elasticsearch/repositories/RepositoryShardId.java"
   ],
-  "Request.java": [
-    "client/rest/src/main/java/org/elasticsearch/client/Request.java",
-    "x-pack/plugin/inference/src/main/java/org/elasticsearch/xpack/inference/external/request/Request.java"
+  "RepositoryStats.java": [
+    "server/src/main/java/org/elasticsearch/repositories/RepositoryStats.java"
+  ],
+  "RepositoryVerificationException.java": [
+    "server/src/main/java/org/elasticsearch/repositories/RepositoryVerificationException.java"
   ],
   "RequestHandlingBehavior.java": [],
   "Response.java": [
     "client/rest/src/main/java/org/elasticsearch/client/Response.java"
   ],
-  "RestoreInProgress.java": [
-    "server/src/main/java/org/elasticsearch/cluster/RestoreInProgress.java"
+  "ResponseListener.java": [
+    "client/rest/src/main/java/org/elasticsearch/client/ResponseListener.java"
   ],
-  "RestoreSnapshotRequestBuilder.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/cluster/snapshots/restore/RestoreSnapshotRequestBuilder.java"
+  "ResponseWrappingActionListener.java": [],
+  "RestartCallback.java": [],
+  "RolloverInfo.java": [
+    "server/src/main/java/org/elasticsearch/action/admin/indices/rollover/RolloverInfo.java"
   ],
+  "RootBlobUpdateResult.java": [],
   "RoutingNodes.java": [
     "server/src/main/java/org/elasticsearch/cluster/routing/RoutingNodes.java"
   ],
   "RoutingTable.java": [
     "server/src/main/java/org/elasticsearch/cluster/routing/RoutingTable.java"
   ],
+  "RunAfterActionListener.java": [],
+  "RunBeforeActionListener.java": [],
+  "RunOnce.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/RunOnce.java"
+  ],
   "Runnable.java": [],
   "RuntimeException.java": [],
+  "SafeMappedActionListener.java": [],
   "Scheduler.java": [
     "server/src/main/java/org/elasticsearch/threadpool/Scheduler.java"
   ],
+  "Script.java": [
+    "server/src/main/java/org/elasticsearch/script/Script.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/Script.java"
+  ],
+  "SearchModule.java": [
+    "server/src/main/java/org/elasticsearch/search/SearchModule.java"
+  ],
+  "SearchSourceBuilder.java": [
+    "server/src/main/java/org/elasticsearch/search/builder/SearchSourceBuilder.java"
+  ],
+  "SendRequestBehavior.java": [],
   "Set.java": [],
+  "SetOnce.java": [],
+  "Setting.java": [
+    "server/src/main/java/org/elasticsearch/common/settings/Setting.java"
+  ],
   "Settings.java": [
     "server/src/main/java/org/elasticsearch/common/settings/Settings.java"
   ],
@@ -515,16 +735,42 @@
   "ShardGenerations.java": [
     "server/src/main/java/org/elasticsearch/repositories/ShardGenerations.java"
   ],
+  "ShardId.java": [
+    "server/src/main/java/org/elasticsearch/index/shard/ShardId.java"
+  ],
+  "ShardOperationFailedException.java": [
+    "server/src/main/java/org/elasticsearch/action/ShardOperationFailedException.java"
+  ],
+  "ShardSnapshotResult.java": [
+    "server/src/main/java/org/elasticsearch/repositories/ShardSnapshotResult.java"
+  ],
   "ShardSnapshotStatus.java": [],
+  "ShardSnapshotTaskRunner.java": [
+    "server/src/main/java/org/elasticsearch/repositories/blobstore/ShardSnapshotTaskRunner.java"
+  ],
   "ShardState.java": [],
+  "SharedGroupFactory.java": [
+    "modules/transport-netty4/src/main/java/org/elasticsearch/transport/netty4/SharedGroupFactory.java"
+  ],
+  "SimpleBatchedAckListenerTaskExecutor.java": [
+    "server/src/main/java/org/elasticsearch/cluster/SimpleBatchedAckListenerTaskExecutor.java"
+  ],
   "SimpleDiffable.java": [
     "server/src/main/java/org/elasticsearch/cluster/SimpleDiffable.java"
   ],
+  "SimpleFileVisitor.java": [],
+  "SimpleRateLimiter.java": [],
   "SingleResultDeduplicator.java": [
     "server/src/main/java/org/elasticsearch/action/SingleResultDeduplicator.java"
   ],
+  "SlicedInputStream.java": [
+    "server/src/main/java/org/elasticsearch/index/snapshots/blobstore/SlicedInputStream.java"
+  ],
   "Snapshot.java": [
     "server/src/main/java/org/elasticsearch/snapshots/Snapshot.java"
+  ],
+  "SnapshotDeleteListener.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/SnapshotDeleteListener.java"
   ],
   "SnapshotDeletionsInProgress.java": [
     "server/src/main/java/org/elasticsearch/cluster/SnapshotDeletionsInProgress.java"
@@ -532,14 +778,32 @@
   "SnapshotException.java": [
     "server/src/main/java/org/elasticsearch/snapshots/SnapshotException.java"
   ],
+  "SnapshotFeatureInfo.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/SnapshotFeatureInfo.java"
+  ],
   "SnapshotFiles.java": [
     "server/src/main/java/org/elasticsearch/index/snapshots/blobstore/SnapshotFiles.java"
   ],
   "SnapshotId.java": [
     "server/src/main/java/org/elasticsearch/snapshots/SnapshotId.java"
   ],
+  "SnapshotInProgressException.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/SnapshotInProgressException.java"
+  ],
   "SnapshotInfo.java": [
     "server/src/main/java/org/elasticsearch/snapshots/SnapshotInfo.java"
+  ],
+  "SnapshotMissingException.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/SnapshotMissingException.java"
+  ],
+  "SnapshotNameAlreadyInUseException.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/SnapshotNameAlreadyInUseException.java"
+  ],
+  "SnapshotShardContext.java": [
+    "server/src/main/java/org/elasticsearch/repositories/SnapshotShardContext.java"
+  ],
+  "SnapshotShardFailure.java": [
+    "server/src/main/java/org/elasticsearch/snapshots/SnapshotShardFailure.java"
   ],
   "SnapshotState.java": [
     "server/src/main/java/org/elasticsearch/snapshots/SnapshotState.java"
@@ -550,15 +814,18 @@
   "SnapshotsService.java": [
     "server/src/main/java/org/elasticsearch/snapshots/SnapshotsService.java"
   ],
-  "StackTraceElement.java": [],
-  "State.java": [
-    "server/src/main/java/org/elasticsearch/common/inject/State.java"
+  "StablePluginsRegistry.java": [
+    "server/src/main/java/org/elasticsearch/plugins/scanners/StablePluginsRegistry.java"
   ],
+  "StackTraceElement.java": [],
+  "StatusConsoleListener.java": [],
   "Stream.java": [],
   "StreamInput.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/StreamInput.java"
   ],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringWriter.java": [],
   "Strings.java": [
     "libs/core/src/main/java/org/elasticsearch/core/Strings.java",
     "server/src/main/java/org/elasticsearch/common/Strings.java",
@@ -575,14 +842,11 @@
     "server/src/main/java/org/elasticsearch/action/support/SubscribableListener.java"
   ],
   "T.java": [],
-  "Task.java": [
-    "server/src/main/java/org/elasticsearch/tasks/Task.java"
-  ],
   "TaskAwareRequest.java": [
     "server/src/main/java/org/elasticsearch/tasks/TaskAwareRequest.java"
   ],
-  "TaskId.java": [
-    "server/src/main/java/org/elasticsearch/tasks/TaskId.java"
+  "TaskCancelledException.java": [
+    "server/src/main/java/org/elasticsearch/tasks/TaskCancelledException.java"
   ],
   "TaskManager.java": [
     "server/src/main/java/org/elasticsearch/tasks/TaskManager.java"
@@ -590,6 +854,11 @@
   "TestCluster.java": [
     "test/framework/src/main/java/org/elasticsearch/test/TestCluster.java"
   ],
+  "TestRuleAdapter.java": [],
+  "TestThreadPool.java": [
+    "test/framework/src/main/java/org/elasticsearch/threadpool/TestThreadPool.java"
+  ],
+  "Thread.java": [],
   "ThreadContext.java": [
     "server/src/main/java/org/elasticsearch/common/util/concurrent/ThreadContext.java"
   ],
@@ -598,6 +867,9 @@
   ],
   "ThreadedActionListener.java": [
     "server/src/main/java/org/elasticsearch/action/support/ThreadedActionListener.java"
+  ],
+  "ThrottledTaskRunner.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/ThrottledTaskRunner.java"
   ],
   "Throwable.java": [],
   "TimeUnit.java": [],
@@ -617,35 +889,17 @@
   "TraceContext.java": [
     "server/src/main/java/org/elasticsearch/telemetry/tracing/TraceContext.java"
   ],
-  "Traceable.java": [
-    "server/src/main/java/org/elasticsearch/telemetry/tracing/Traceable.java"
-  ],
-  "Tracer.java": [
-    "server/src/main/java/org/elasticsearch/telemetry/tracing/Tracer.java"
-  ],
   "Transport.java": [
     "server/src/main/java/org/elasticsearch/transport/Transport.java"
   ],
   "TransportAction.java": [
     "server/src/main/java/org/elasticsearch/action/support/TransportAction.java"
   ],
-  "TransportAddVotingConfigExclusionsAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/cluster/configuration/TransportAddVotingConfigExclusionsAction.java"
-  ],
-  "TransportChannel.java": [
-    "server/src/main/java/org/elasticsearch/transport/TransportChannel.java"
-  ],
-  "TransportClearVotingConfigExclusionsAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/cluster/configuration/TransportClearVotingConfigExclusionsAction.java"
+  "TransportAddress.java": [
+    "server/src/main/java/org/elasticsearch/common/transport/TransportAddress.java"
   ],
   "TransportConnectionListener.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportConnectionListener.java"
-  ],
-  "TransportDeleteComponentTemplateAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/indices/template/delete/TransportDeleteComponentTemplateAction.java"
-  ],
-  "TransportDeleteComposableIndexTemplateAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/indices/template/delete/TransportDeleteComposableIndexTemplateAction.java"
   ],
   "TransportInterceptor.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportInterceptor.java"
@@ -653,17 +907,11 @@
   "TransportMasterNodeAction.java": [
     "server/src/main/java/org/elasticsearch/action/support/master/TransportMasterNodeAction.java"
   ],
-  "TransportMasterNodeReadAction.java": [
-    "server/src/main/java/org/elasticsearch/action/support/master/TransportMasterNodeReadAction.java"
-  ],
   "TransportMessage.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportMessage.java"
   ],
   "TransportMessageListener.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportMessageListener.java"
-  ],
-  "TransportPendingClusterTasksAction.java": [
-    "server/src/main/java/org/elasticsearch/action/admin/cluster/tasks/TransportPendingClusterTasksAction.java"
   ],
   "TransportRequest.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportRequest.java"
@@ -674,20 +922,28 @@
   "TransportResponse.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportResponse.java"
   ],
-  "TransportResponseHandler.java": [
-    "server/src/main/java/org/elasticsearch/transport/TransportResponseHandler.java"
-  ],
   "TransportService.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportService.java"
   ],
+  "TreeMap.java": [],
+  "TreeSet.java": [],
   "Tuple.java": [
     "libs/core/src/main/java/org/elasticsearch/core/Tuple.java",
     "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/Tuple.java"
   ],
+  "TwoPartitions.java": [],
   "U.java": [],
+  "UncategorizedExecutionException.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/UncategorizedExecutionException.java"
+  ],
+  "UncheckedIOException.java": [],
+  "UnsupportedOperationException.java": [],
   "UpdateIndexShardSnapshotStatusRequest.java": [
     "server/src/main/java/org/elasticsearch/snapshots/UpdateIndexShardSnapshotStatusRequest.java"
   ],
+  "V.java": [],
+  "VType.java": [],
+  "Validator.java": [],
   "VarHandle.java": [],
   "VersionId.java": [
     "server/src/main/java/org/elasticsearch/common/VersionId.java"
@@ -703,14 +959,23 @@
     "server/src/main/java/org/elasticsearch/common/io/stream/Writeable.java"
   ],
   "apache.java": [],
+  "appender.java": [],
   "atomic.java": [],
+  "boolean.java": [],
+  "byte.java": [],
   "carrotsearch.java": [],
+  "char.java": [],
   "concurrent.java": [],
+  "core.java": [],
   "currentState.java": [],
+  "deletionToRun.java": [],
+  "elasticsearch.java": [],
   "file.java": [],
   "function.java": [],
   "generators.java": [],
   "hamcrest.java": [],
+  "hppc.java": [],
+  "http.java": [],
   "invoke.java": [],
   "io.java": [],
   "java.java": [],
@@ -718,9 +983,17 @@
   "lang.java": [],
   "log4j.java": [],
   "logging.java": [],
+  "long.java": [],
   "lucene.java": [],
+  "math.java": [],
+  "net.java": [],
+  "newState.java": [],
   "nio.java": [],
+  "org.java": [],
   "randomizedtesting.java": [],
+  "rules.java": [],
+  "status.java": [],
+  "store.java": [],
   "stream.java": [],
   "tests.java": [],
   "util.java": []

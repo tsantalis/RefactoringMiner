@@ -1,18 +1,34 @@
 {
+  "ArrayList.java": [],
   "Assertions.java": [],
   "CharSequence.java": [],
+  "DefaultFullHttpRequest.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultFullHttpRequest.java"
+  ],
+  "DefaultFullHttpResponse.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultFullHttpResponse.java"
+  ],
+  "DefaultHttpHeaders.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultHttpHeaders.java"
+  ],
+  "DefaultHttpRequest.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultHttpRequest.java"
+  ],
+  "DefaultHttpResponse.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultHttpResponse.java"
+  ],
+  "Executable.java": [],
   "HttpUtil.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/HttpUtil.java"
   ],
-  "HttpUtilTest.java": [
-    "codec-http/src/test/java/io/netty/handler/codec/http/HttpUtilTest.java"
-  ],
+  "IllegalArgumentException.java": [],
   "InetAddress.java": [],
   "InetSocketAddress.java": [],
   "Integer.java": [],
   "NetUtil.java": [
     "common/src/main/java/io/netty/util/NetUtil.java"
   ],
+  "NumberFormatException.java": [],
   "Object.java": [],
   "PlatformDependent.java": [
     "common/src/main/java/io/netty/util/internal/PlatformDependent.java"
@@ -21,9 +37,11 @@
   "StringBuffer.java": [],
   "StringBuilder.java": [],
   "api.java": [],
+  "function.java": [],
   "java.java": [],
   "junit.java": [],
   "jupiter.java": [],
   "lang.java": [],
-  "net.java": []
+  "net.java": [],
+  "util.java": []
 }

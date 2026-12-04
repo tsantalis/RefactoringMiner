@@ -1,4 +1,16 @@
 {
+  "AbstractAction.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/AbstractAction.java"
+  ],
+  "Action.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/Action.java"
+  ],
+  "ActionAnalysisMetadata.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/ActionAnalysisMetadata.java"
+  ],
+  "ActionApi.java": [
+    "src/main/java/com/google/devtools/build/lib/starlarkbuildapi/ActionApi.java"
+  ],
   "ActionContext.java": [
     "src/main/java/com/google/devtools/build/lib/actions/ActionContext.java"
   ],
@@ -6,6 +18,26 @@
   "ActionExecutionContext.java": [
     "src/main/java/com/google/devtools/build/lib/actions/ActionExecutionContext.java"
   ],
+  "ActionExecutionMetadata.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/ActionExecutionMetadata.java"
+  ],
+  "ActionInput.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/ActionInput.java"
+  ],
+  "ActionInputHelper.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/ActionInputHelper.java"
+  ],
+  "ActionKeyComputer.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/ActionKeyComputer.java"
+  ],
+  "ActionKeyContext.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/ActionKeyContext.java"
+  ],
+  "ArrayList.java": [],
+  "Artifact.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/Artifact.java"
+  ],
+  "AssertionError.java": [],
   "BuildEvent.java": [
     "src/main/java/com/google/devtools/build/lib/buildeventstream/BuildEvent.java"
   ],
@@ -22,8 +54,23 @@
   "ChainableEvent.java": [
     "src/main/java/com/google/devtools/build/lib/buildeventstream/ChainableEvent.java"
   ],
+  "Class.java": [],
   "Closeable.java": [],
+  "CommandAction.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/CommandAction.java"
+  ],
+  "CommandLineItem.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/CommandLineItem.java"
+  ],
   "Comparable.java": [],
+  "DescribableExecutionUnit.java": [
+    "src/main/java/com/google/devtools/build/lib/util/DescribableExecutionUnit.java"
+  ],
+  "E.java": [],
+  "Enum.java": [],
+  "EnvironmentalExecException.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/EnvironmentalExecException.java"
+  ],
   "Event.java": [
     "src/main/java/com/google/devtools/build/lib/events/Event.java"
   ],
@@ -40,8 +87,18 @@
   "ExecutionInfo.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/test/ExecutionInfo.java"
   ],
+  "ExecutionPhaseSkyKey.java": [
+    "src/main/java/com/google/devtools/build/skyframe/ExecutionPhaseSkyKey.java"
+  ],
   "ExtendedEventHandler.java": [
     "src/main/java/com/google/devtools/build/lib/events/ExtendedEventHandler.java"
+  ],
+  "FakeActionInputFileCache.java": [
+    "src/test/java/com/google/devtools/build/lib/exec/util/FakeActionInputFileCache.java",
+    "src/test/java/com/google/devtools/build/lib/remote/FakeActionInputFileCache.java"
+  ],
+  "FileApi.java": [
+    "src/main/java/com/google/devtools/build/lib/starlarkbuildapi/FileApi.java"
   ],
   "FileOutErr.java": [
     "src/main/java/com/google/devtools/build/lib/util/io/FileOutErr.java"
@@ -53,19 +110,55 @@
     "src/test/java/com/google/devtools/build/lib/testutil/FoundationTestCase.java"
   ],
   "HasFileType.java": [],
+  "IllegalStateException.java": [],
   "ImmutableList.java": [],
+  "ImmutableMap.java": [],
+  "ImmutableSet.java": [],
+  "Integer.java": [],
   "InterruptedException.java": [],
   "Iterable.java": [],
+  "NestedSetBuilder.java": [
+    "src/main/java/com/google/devtools/build/lib/collect/nestedset/NestedSetBuilder.java"
+  ],
+  "NotifyOnActionCacheHit.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/NotifyOnActionCacheHit.java"
+  ],
+  "OS.java": [
+    "src/main/java/com/google/devtools/build/lib/util/OS.java"
+  ],
+  "Order.java": [
+    "src/main/java/com/google/devtools/build/lib/collect/nestedset/Order.java"
+  ],
   "OutErr.java": [
     "src/main/java/com/google/devtools/build/lib/util/io/OutErr.java"
   ],
   "Path.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/Path.java"
   ],
+  "PathFragment.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/PathFragment.java"
+  ],
+  "PathStrippable.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/PathStrippable.java"
+  ],
   "Postable.java": [],
   "Preconditions.java": [],
   "Reportable.java": [
     "src/main/java/com/google/devtools/build/lib/events/Reportable.java"
+  ],
+  "ResolvedPaths.java": [],
+  "Serializable.java": [],
+  "SimpleSpawn.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/SimpleSpawn.java"
+  ],
+  "SkyKey.java": [
+    "src/main/java/com/google/devtools/build/skyframe/SkyKey.java"
+  ],
+  "Spawn.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/Spawn.java"
+  ],
+  "SpawnAction.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/actions/SpawnAction.java"
   ],
   "SpawnExecException.java": [
     "src/main/java/com/google/devtools/build/lib/exec/SpawnExecException.java"
@@ -73,44 +166,74 @@
   "SpawnResult.java": [
     "src/main/java/com/google/devtools/build/lib/actions/SpawnResult.java"
   ],
+  "SpawnStrategyResolver.java": [
+    "src/main/java/com/google/devtools/build/lib/exec/SpawnStrategyResolver.java"
+  ],
   "StandaloneProcessedAttemptResult.java": [],
+  "StandaloneTestResult.java": [
+    "src/main/java/com/google/devtools/build/lib/exec/StandaloneTestResult.java"
+  ],
   "StandaloneTestStrategy.java": [
     "src/main/java/com/google/devtools/build/lib/exec/StandaloneTestStrategy.java"
   ],
-  "StandaloneTestStrategyTest.java": [
-    "src/test/java/com/google/devtools/build/lib/exec/StandaloneTestStrategyTest.java"
+  "StarlarkValue.java": [
+    "src/main/java/net/starlark/java/eval/StarlarkValue.java"
   ],
   "StoredEventHandler.java": [
     "src/main/java/com/google/devtools/build/lib/events/StoredEventHandler.java"
   ],
   "String.java": [],
+  "TerminationStatus.java": [
+    "src/main/java/com/google/devtools/build/lib/shell/TerminationStatus.java"
+  ],
   "TestActionContext.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/test/TestActionContext.java"
   ],
   "TestAttempt.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/test/TestAttempt.java"
   ],
+  "TestAttemptResult.java": [],
+  "TestExecException.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/TestExecException.java"
+  ],
+  "TestExecutorBuilder.java": [
+    "src/test/java/com/google/devtools/build/lib/exec/util/TestExecutorBuilder.java"
+  ],
+  "TestPolicy.java": [
+    "src/main/java/com/google/devtools/build/lib/exec/TestPolicy.java"
+  ],
   "TestResult.java": [
     "src/java_tools/junitrunner/java/com/google/testing/junit/runner/model/TestResult.java",
     "src/main/java/com/google/devtools/build/lib/analysis/test/TestResult.java"
   ],
   "TestResultData.java": [],
+  "TestRunnerAction.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/test/TestRunnerAction.java"
+  ],
   "TestStatus.java": [],
   "TestStrategy.java": [
     "src/main/java/com/google/devtools/build/lib/analysis/test/TestStrategy.java"
   ],
+  "TestTargetExecutionSettings.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/test/TestTargetExecutionSettings.java"
+  ],
   "Throwable.java": [],
+  "TreeMap.java": [],
   "Truth.java": [],
   "base.java": [],
   "build.java": [],
   "buildeventstream.java": [],
   "collect.java": [],
+  "com.java": [],
   "common.java": [],
   "devtools.java": [],
   "google.java": [],
   "io.java": [],
+  "java.java": [],
+  "lang.java": [],
   "lib.java": [],
   "test.java": [],
   "truth.java": [],
+  "util.java": [],
   "view.java": []
 }

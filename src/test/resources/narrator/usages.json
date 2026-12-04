@@ -1998,7 +1998,8 @@
     "repository": "elastic/elasticsearch",
     "commit": "e4bbc25e0c77a97d51650be840def70a91b9cd95",
     "files": [
-      "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/OrdinalsGroupingOperator.java"
+      "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/OrdinalsGroupingOperator.java",
+      "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/aggregation/FilteredGroupingAggregatorFunction.java"
     ],
     "usages": [
       {
@@ -2014,6 +2015,33 @@
         },
         "aspects": [
           "overload:method reference argument against a primitive parameter (JLS 15.12.2.1)"
+        ]
+      },
+      {
+        "description": "call of the accessor a record class declares for a component, on a cast to the record",
+        "kind": "accessor",
+        "file": "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/aggregation/FilteredGroupingAggregatorFunction.java",
+        "line": 100,
+        "code": "((FilteredGroupingAggregatorFunction)input).next()",
+        "target": {
+          "file": "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/aggregation/FilteredGroupingAggregatorFunction.java",
+          "className": "org.elasticsearch.compute.aggregation.FilteredGroupingAggregatorFunction",
+          "member": "next"
+        },
+        "aspects": [
+          "form:qualified on a cast",
+          "target:record component (implicit accessor, JLS 8.10.3)"
+        ]
+      },
+      {
+        "description": "negative: a call taking no argument on a component typed by an interface runs a method of the interface, no accessor",
+        "kind": "accessor",
+        "file": "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/aggregation/FilteredGroupingAggregatorFunction.java",
+        "line": 115,
+        "code": "next.intermediateBlockCount()",
+        "target": null,
+        "aspects": [
+          "neg:receiver is no record class"
         ]
       }
     ]
@@ -2049,7 +2077,8 @@
     "repository": "elastic/elasticsearch",
     "commit": "9ca2afb97519e237d5463e71ccd62786028ef321",
     "files": [
-      "server/src/main/java/org/elasticsearch/search/fetch/subphase/highlight/AbstractHighlighterBuilder.java"
+      "server/src/main/java/org/elasticsearch/search/fetch/subphase/highlight/AbstractHighlighterBuilder.java",
+      "server/src/test/java/org/elasticsearch/search/fetch/subphase/highlight/HighlightBuilderTests.java"
     ],
     "usages": [
       {
@@ -2066,6 +2095,22 @@
         "aspects": [
           "form:method reference through a type variable",
           "overload:arity of the target functional type (BiConsumer) less the receiver"
+        ]
+      },
+      {
+        "description": "method reference through a type to an overloaded instance method, passed to a parameter typed by a type variable of a JDK interface (BiConsumer#accept's T), chosen by the arity of the functional interface the receiver's type binds it to (Function), less the receiver",
+        "kind": "invocation",
+        "file": "server/src/test/java/org/elasticsearch/search/fetch/subphase/highlight/HighlightBuilderTests.java",
+        "line": 345,
+        "code": "AbstractHighlighterBuilder::encoder",
+        "target": {
+          "file": "server/src/main/java/org/elasticsearch/search/fetch/subphase/highlight/AbstractHighlighterBuilder.java",
+          "className": "org.elasticsearch.search.fetch.subphase.highlight.AbstractHighlighterBuilder",
+          "member": "encoder()"
+        },
+        "aspects": [
+          "form:method reference through a type",
+          "overload:arity of the functional type a receiver type argument binds to a JDK type variable, less the receiver"
         ]
       }
     ]
@@ -2146,6 +2191,21 @@
         ]
       },
       {
+        "description": "field incremented by a postfix expression through its simple name: an increment assigns the variable (JLS 15.14.2), which RM records as a postfix expression, not as an assignment",
+        "kind": "write",
+        "file": "common/src/main/java/io/netty/util/internal/BoundedInputStream.java",
+        "line": 44,
+        "code": "numRead",
+        "target": {
+          "file": "common/src/main/java/io/netty/util/internal/BoundedInputStream.java",
+          "className": "io.netty.util.internal.BoundedInputStream",
+          "member": "numRead"
+        },
+        "aspects": [
+          "form:field++"
+        ]
+      },
+      {
         "description": "field updated by a compound assignment through its simple name",
         "kind": "write",
         "file": "common/src/main/java/io/netty/util/internal/BoundedInputStream.java",
@@ -2194,6 +2254,125 @@
         "aspects": [
           "form:field = null",
           "container:constructor of a nested class"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "elastic_elasticsearch_116964",
+    "repository": "elastic/elasticsearch",
+    "commit": "80762bcb5c2ea39ebb67c3b41910c10d688f3ae3",
+    "files": [
+      "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/EsqlFunctionRegistry.java"
+    ],
+    "usages": [
+      {
+        "description": "constructor reference passed to a method overloaded by functional interfaces: of the two constructors only the public one is accessible from the registry, so the reference is exact and decides the overload, whose BiFunction then picks the constructor by arity",
+        "kind": "invocation",
+        "file": "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/EsqlFunctionRegistry.java",
+        "line": 423,
+        "code": "Delay::new",
+        "target": {
+          "file": "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/util/Delay.java",
+          "className": "org.elasticsearch.xpack.esql.expression.function.scalar.util.Delay",
+          "member": "Delay(Source,Expression)"
+        },
+        "aspects": [
+          "form:constructor reference",
+          "overload:arity of the target functional type, once the overload taking the reference is bound"
+        ]
+      },
+      {
+        "description": "overloads differing only in the functional interface of an argument: an exact constructor reference fits only the interface whose function takes the parameters of the constructor",
+        "kind": "invocation",
+        "file": "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/EsqlFunctionRegistry.java",
+        "line": 423,
+        "code": "def(Delay.class,Delay::new,\"delay\")",
+        "target": {
+          "file": "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/EsqlFunctionRegistry.java",
+          "className": "org.elasticsearch.xpack.esql.expression.function.EsqlFunctionRegistry",
+          "member": "def(Class<T>,BiFunction<Source,Expression,T>,String[])"
+        },
+        "aspects": [
+          "overload:exact method reference argument pertinent to applicability (JLS 15.12.2.2)",
+          "overload:variable arity"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "elastic_elasticsearch_107987",
+    "repository": "elastic/elasticsearch",
+    "commit": "3ed2bf56d6b9556d98270a8721dfe1feeec43a9b",
+    "files": [
+      "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/TableColumnAttribute.java"
+    ],
+    "usages": [
+      {
+        "description": "overloads by the arity of a generic functional interface: the exact constructor reference fits the NodeCtor4 whose function takes the source and four values of type variables of the method, which tell nothing against the constructor's parameter types",
+        "kind": "invocation",
+        "file": "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/TableColumnAttribute.java",
+        "line": 57,
+        "code": "NodeInfo.create(this,TableColumnAttribute::new,name(),dataType(),id(),block)",
+        "target": {
+          "file": "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/NodeInfo.java",
+          "className": "org.elasticsearch.xpack.ql.tree.NodeInfo",
+          "member": "create(T,NodeCtor4<P1,P2,P3,P4,T>,P1,P2,P3,P4)"
+        },
+        "aspects": [
+          "overload:exact method reference argument pertinent to applicability (JLS 15.12.2.2)",
+          "overload:function parameters typed by type variables of the method"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "bazelbuild_bazel_24714",
+    "repository": "bazelbuild/bazel",
+    "commit": "b01e1451ff022d8e098acc4e1db684b5ad235d62",
+    "files": [
+      "src/test/java/com/google/devtools/build/lib/sandbox/cgroups/CpuTest.java"
+    ],
+    "usages": [
+      {
+        "description": "a qualified JDK type is no class of the scope's file sharing its last segment: File#toPath() returns java.nio.file.Path, read in the file of Bazel's own vfs Path (getPathFile is declared there), so the argument fits the constructor taking java.nio.file.Path",
+        "kind": "invocation",
+        "file": "src/test/java/com/google/devtools/build/lib/sandbox/cgroups/CpuTest.java",
+        "line": 64,
+        "code": "new UnifiedCpu(scratch.path(\"cgroup/cpu\").getPathFile().toPath())",
+        "target": {
+          "file": "src/main/java/com/google/devtools/build/lib/sandbox/cgroups/controller/v2/UnifiedCpu.java",
+          "className": "com.google.devtools.build.lib.sandbox.cgroups.controller.v2.UnifiedCpu",
+          "member": "UnifiedCpu(Path)"
+        },
+        "aspects": [
+          "form:creation",
+          "type:JDK return type named by a qualified name (JLS 6.5.5.2)"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "elastic_elasticsearch_113613",
+    "repository": "elastic/elasticsearch",
+    "commit": "9b323fb20a5886715faa880017bf0ce7cccff28f",
+    "files": [
+      "libs/tdigest/src/main/java/org/elasticsearch/tdigest/AVLTreeDigest.java"
+    ],
+    "usages": [
+      {
+        "description": "an argument fits a parameterized parameter only when its parameterization of that type fits the type arguments: AVLGroupTree, an AbstractCollection<Centroid>, is an Iterable<Centroid>, no Iterable<? extends Releasable>, so the call binds to close(Releasable) rather than being ambiguous with close(Iterable<? extends Releasable>)",
+        "kind": "invocation",
+        "file": "libs/tdigest/src/main/java/org/elasticsearch/tdigest/AVLTreeDigest.java",
+        "line": 386,
+        "code": "Releasables.close(summary)",
+        "target": {
+          "file": "libs/core/src/main/java/org/elasticsearch/core/Releasables.java",
+          "className": "org.elasticsearch.core.Releasables",
+          "member": "close(Releasable)"
+        },
+        "aspects": [
+          "overload:type arguments of a parameterized JDK supertype (JLS 4.10.2)"
         ]
       }
     ]

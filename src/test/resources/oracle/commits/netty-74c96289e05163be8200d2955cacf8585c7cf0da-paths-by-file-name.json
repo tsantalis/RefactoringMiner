@@ -18,7 +18,20 @@
   ],
   "Class.java": [],
   "Comparable.java": [],
+  "CopyOnWriteArraySet.java": [],
+  "FastThreadLocal.java": [
+    "common/src/main/java/io/netty/util/concurrent/FastThreadLocal.java"
+  ],
+  "Handle.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalReferenceCountException.java": [
+    "common/src/main/java/io/netty/util/IllegalReferenceCountException.java"
+  ],
   "Math.java": [],
+  "ObjectCreator.java": [],
+  "ObjectPool.java": [
+    "common/src/main/java/io/netty/util/internal/ObjectPool.java"
+  ],
   "Queue.java": [],
   "ReferenceCountUpdater.java": [
     "common/src/main/java/io/netty/util/internal/ReferenceCountUpdater.java"
@@ -26,11 +39,15 @@
   "ReferenceCounted.java": [
     "common/src/main/java/io/netty/util/ReferenceCounted.java"
   ],
+  "StampedLock.java": [],
   "String.java": [],
   "Thread.java": [],
   "atomic.java": [],
   "concurrent.java": [],
+  "int.java": [],
   "java.java": [],
   "lang.java": [],
+  "locks.java": [],
+  "short.java": [],
   "util.java": []
 }

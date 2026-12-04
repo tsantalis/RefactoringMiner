@@ -2,11 +2,14 @@
   "AbstractBytesReference.java": [
     "server/src/main/java/org/elasticsearch/common/bytes/AbstractBytesReference.java"
   ],
+  "ArrayList.java": [],
+  "AssertionError.java": [],
   "BigDecimal.java": [],
   "BigInteger.java": [],
   "Boolean.java": [],
   "Byte.java": [],
   "ByteArrayOutputStream.java": [],
+  "ByteBuffer.java": [],
   "BytesArray.java": [
     "server/src/main/java/org/elasticsearch/common/bytes/BytesArray.java"
   ],
@@ -35,6 +38,10 @@
   ],
   "Float.java": [],
   "Flushable.java": [],
+  "HashMap.java": [],
+  "IdentityHashMap.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
   "InputStream.java": [],
   "Integer.java": [],
   "Iterable.java": [],
@@ -44,15 +51,14 @@
   "MediaType.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/MediaType.java"
   ],
+  "MediaTypeRegistry.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/MediaTypeRegistry.java"
+  ],
   "Number.java": [],
   "Object.java": [],
   "OutputStream.java": [],
-  "ParsedMediaType.java": [
-    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ParsedMediaType.java",
-    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/content/ParsedMediaType.java"
-  ],
-  "RestApiVersion.java": [
-    "libs/core/src/main/java/org/elasticsearch/core/RestApiVersion.java"
+  "PagedBytesReference.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/PagedBytesReference.java"
   ],
   "Set.java": [],
   "Short.java": [],
@@ -63,12 +69,14 @@
     "server/src/main/java/org/elasticsearch/common/io/stream/StreamOutput.java"
   ],
   "String.java": [],
+  "T.java": [],
   "ToXContent.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContent.java"
   ],
   "ToXContentFragment.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentFragment.java"
   ],
+  "UnsupportedOperationException.java": [],
   "XContent.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/XContent.java"
   ],
@@ -77,9 +85,6 @@
   ],
   "XContentGenerator.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/XContentGenerator.java"
-  ],
-  "XContentGeneratorTests.java": [
-    "libs/x-content/impl/src/test/java/org/elasticsearch/xcontent/XContentGeneratorTests.java"
   ],
   "XContentParser.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/XContentParser.java"
@@ -93,8 +98,10 @@
   "apache.java": [],
   "io.java": [],
   "java.java": [],
+  "lang.java": [],
   "lucene.java": [],
   "math.java": [],
+  "nio.java": [],
   "tests.java": [],
   "util.java": []
 }

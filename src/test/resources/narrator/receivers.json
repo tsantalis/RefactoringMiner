@@ -1753,5 +1753,53 @@
         "intermediates": []
       }
     ]
+  },
+  {
+    "dataset": "elastic_elasticsearch_109386",
+    "repository": "elastic/elasticsearch",
+    "commit": "aa26899fbb39cf425668f8fddb416f3d50cfa983",
+    "files": [
+      "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanNamedTypes.java"
+    ],
+    "receivers": [
+      {
+        "description": "implicitly typed lambda parameter of a functional interface whose type variable only an exact method reference argument gives (Entry.of(Class<T>, Class<C>, PlanWriter<S>, PlanReader<S>) with TopValuesList::readFrom, JLS 18.2.1)",
+        "kind": "invocation",
+        "file": "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanNamedTypes.java",
+        "line": 352,
+        "code": "prefix.writeTo(out)",
+        "type": "TopValuesList",
+        "files": [
+          "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/TopValuesList.java"
+        ],
+        "intermediates": [
+          "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanNameRegistry.java"
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "elastic_elasticsearch_107987",
+    "repository": "elastic/elasticsearch",
+    "commit": "3ed2bf56d6b9556d98270a8721dfe1feeec43a9b",
+    "files": [
+      "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/Analyzer.java"
+    ],
+    "receivers": [
+      {
+        "description": "the result of the accessor a record declares implicitly for a component (AnalyzerContext#configuration, JLS 8.10.3) has the type the header declares for the component",
+        "kind": "invocation",
+        "file": "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/Analyzer.java",
+        "line": 330,
+        "code": "context.configuration().tables()",
+        "type": "EsqlConfiguration",
+        "files": [
+          "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/session/EsqlConfiguration.java"
+        ],
+        "intermediates": [
+          "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/AnalyzerContext.java"
+        ]
+      }
+    ]
   }
 ]

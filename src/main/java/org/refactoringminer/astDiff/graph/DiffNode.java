@@ -17,14 +17,15 @@ public class DiffNode implements ReviewNode {
   private final String dstPath;
   private final List<Node> srcChanges;
   private final List<Node> dstChanges;
-  private String location;
+  private DiffLocation location;
   private List<DiffNode.DiffLine> diffLines;
-  private List<String> movedTo = null;
-  private List<String> movedFrom = null;
+  private List<DiffLink> movedTo = null;
+  private List<DiffLink> movedFrom = null;
   private List<String> serves = null;
+  private List<DiffLink> reliesOn = null;
 
   private DiffNode(String id, String promptId, @Nullable String srcPath, @Nullable String dstPath,
-                   List<Node> srcChanges, List<Node> dstChanges, String location, List<DiffNode.DiffLine> diffLines) {
+                   List<Node> srcChanges, List<Node> dstChanges, DiffLocation location, List<DiffNode.DiffLine> diffLines) {
     this.id = id;
     this.promptId = promptId;
     this.srcPath = srcPath;
@@ -35,11 +36,11 @@ public class DiffNode implements ReviewNode {
     this.diffLines = diffLines;
   }
 
-  public void setMovedTo(List<String> movedTo) {
+  public void setMovedTo(List<DiffLink> movedTo) {
     this.movedTo = movedTo;
   }
 
-  public void setMovedFrom(List<String> movedFrom) {
+  public void setMovedFrom(List<DiffLink> movedFrom) {
     this.movedFrom = movedFrom;
   }
 
@@ -47,8 +48,34 @@ public class DiffNode implements ReviewNode {
     this.serves = serves;
   }
 
+  public void setReliesOn(List<DiffLink> reliesOn) {
+    this.reliesOn = reliesOn;
+  }
+
+  public List<DiffLink> getMovedTo() {
+    return movedTo == null ? List.of() : movedTo;
+  }
+
+  public List<DiffLink> getMovedFrom() {
+    return movedFrom == null ? List.of() : movedFrom;
+  }
+
+  public List<DiffLink> getReliesOn() {
+    return reliesOn == null ? List.of() : reliesOn;
+  }
+
+  // The diff as it is, apart from this one: a unit printing it sets its links (see ElementBlocks#elementBlocks)
+  public DiffNode copy() {
+    DiffNode copy = new DiffNode(id, promptId, srcPath, dstPath, srcChanges, dstChanges, location, diffLines);
+    copy.movedTo = movedTo;
+    copy.movedFrom = movedFrom;
+    copy.serves = serves;
+    copy.reliesOn = reliesOn;
+    return copy;
+  }
+
   public static DiffNode of(@Nullable String srcPath, @Nullable String dstPath, List<Node> srcChanges, List<Node> dstChanges,
-                            String location, List<DiffNode.DiffLine> diffLines, int length) {
+                            DiffLocation location, List<DiffNode.DiffLine> diffLines, int length) {
     List<Node> sortedSrcChanges = srcChanges.stream().sorted(Node.COMPARATOR).toList();
     List<Node> sortedDstChanges = dstChanges.stream().sorted(Node.COMPARATOR).toList();
     String id = formatId(srcPath, dstPath, sortedSrcChanges, sortedDstChanges);
@@ -126,12 +153,16 @@ public class DiffNode implements ReviewNode {
     return false;
   }
 
-  public String getLocation() {
+  public DiffLocation getLocation() {
     return location;
   }
 
   public List<DiffNode.DiffLine> getDiffLines() {
     return diffLines;
+  }
+
+  public void setDiffLines(List<DiffNode.DiffLine> diffLines) {
+    this.diffLines = diffLines;
   }
 
   public String renderBody() {
@@ -151,21 +182,30 @@ public class DiffNode implements ReviewNode {
     String body = renderBody();
 
     StringBuilder sb = new StringBuilder("<diff id=\"").append(this.getPromptId()).append("\"");
-    if (!this.location.isEmpty()) {
-      sb.append(" location=\"").append(this.location).append("\"");
+    String location = this.location.toString();
+    if (!location.isEmpty()) {
+      sb.append(" location=\"").append(location).append("\"");
     }
     if (movedFrom != null && !movedFrom.isEmpty()) {
-      sb.append(" moved_from=\"").append(String.join(", ", movedFrom)).append("\"");
+      sb.append(" moved_from=\"").append(joined(movedFrom)).append("\"");
     }
     if (movedTo != null && !movedTo.isEmpty()) {
-      sb.append(" moved_to=\"").append(String.join(", ", movedTo)).append("\"");
+      sb.append(" moved_to=\"").append(joined(movedTo)).append("\"");
     }
     if (serves != null && !serves.isEmpty()) {
       sb.append(" serves=\"").append(String.join(", ", serves)).append("\"");
     }
+    if (reliesOn != null && !reliesOn.isEmpty()) {
+      sb.append(" relies_on=\"").append(joined(reliesOn)).append("\"");
+    }
     sb.append(">\n").append(body).append("\n</diff>");
 
     return sb.toString();
+  }
+
+  // The links as a list of the ids they name, as an attribute of a diff prints them
+  public static String joined(List<DiffLink> links) {
+    return String.join(", ", links.stream().map(DiffLink::toString).toList());
   }
 
   @Override
@@ -206,6 +246,23 @@ public class DiffNode implements ReviewNode {
     return changesArr;
   }
 
-  public record DiffLine(char prefix, String text) {
+  /**
+   * A line of a diff: its marker, its text and the lines of the file of each revision it prints, 0 where it prints none
+   * (the other revision of a removed or added line, a line of ... standing for lines left out), so that a dependency on
+   * a part of the diff can print the lines of the diff lying in that part (see PartWindows#partWindow).
+   */
+  public record DiffLine(char prefix, String text, int srcLine, int dstLine) {
+    public DiffLine(char prefix, String text) {
+      this(prefix, text, 0, 0);
+    }
+
+    public DiffLine withPrefix(char other) {
+      return new DiffLine(other, text, srcLine, dstLine);
+    }
+
+    // The line of the file of the given revision it prints, 0 if none
+    public int line(boolean src) {
+      return src ? srcLine : dstLine;
+    }
   }
 }

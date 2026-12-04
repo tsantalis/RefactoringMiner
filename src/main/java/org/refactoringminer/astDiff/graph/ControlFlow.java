@@ -123,6 +123,8 @@ final class ControlFlow {
    * An exit deeper within the branches of the statement belongs to the logic of those branches (the validation of one
    * case of a dispatch), which tells nothing of when the code after the statement runs.
    */
+  // TODO: an if without else nested in an if without else is one conjunction of conditions on the way out, not logic of
+  //  a branch, yet its exits count as deeper ones, so the check guards nothing (es_115624)
   static List<AbstractStatement> checkExitsOf(AbstractStatement statement, Predicate<AbstractCall> throwing) {
     List<AbstractStatement> exits = new ArrayList<>();
     collectExits(statement, statement, throwing, 1, 0, exits);
@@ -224,7 +226,7 @@ final class ControlFlow {
    * {@code decidesCase}). A dispatch comparing a value with constants is not told apart from checks of that value.
    *
    * @param decidesCase whether the code the guards are of lies in (or edits) the condition of the composite statement
-   * @param bearsOn     whether a check, with its exits, bears on the code the guards are of (see RMIndex#guardParts)
+   * @param bearsOn     whether a check, with its exits, bears on the code the guards are of (see Slices#guardParts)
    */
   static List<Guard> guardsOf(AbstractStatement statement, Predicate<AbstractCall> throwing,
                               Predicate<CompositeStatementObject> decidesCase,
@@ -390,6 +392,43 @@ final class ControlFlow {
       return alwaysExits(statements.get(statements.size() - 1));
     }
     return false;
+  }
+
+  /**
+   * The cases of the chain of ifs the statement opens, when it is an if whose else is an if (`if (a) {...} else if (b)
+   * {...} ...`): the if of each case, outermost first, as RM nests each else if in the else of the case before. None for
+   * another statement.
+   */
+  static List<CompositeStatementObject> chainCases(AbstractStatement statement) {
+    List<CompositeStatementObject> cases = new ArrayList<>();
+    AbstractStatement current = statement;
+    while (type(current) == CodeElementType.IF_STATEMENT && current instanceof CompositeStatementObject composite) {
+      cases.add(composite);
+      List<AbstractStatement> statements = composite.getStatements();
+      if (statements.size() != 2 || type(statements.get(1)) != CodeElementType.IF_STATEMENT) {
+        break;
+      }
+      current = statements.get(1);
+    }
+    return cases.size() > 1 ? cases : List.of();
+  }
+
+  /**
+   * The code the values no case of a chain of ifs takes run (see chainCases): the else ending the chain, or, when the
+   * chain ends with no else and every case leaves on every path, the statements after the chain in its body, which run
+   * as an else would. None when the values no case takes go on past the chain as every other value does.
+   */
+  static List<AbstractStatement> chainFallthrough(List<CompositeStatementObject> cases) {
+    CompositeStatementObject last = cases.get(cases.size() - 1);
+    if (last.getStatements().size() == 2) {
+      return List.of(last.getStatements().get(1));
+    }
+    CompositeStatementObject outer = cases.get(0);
+    if (cases.stream().allMatch(chainCase -> !chainCase.getStatements().isEmpty() && alwaysExits(chainCase.getStatements().get(0)))
+            && outer.getParent() != null && isSequence(outer.getParent())) {
+      return laterStatements(outer.getParent(), outer);
+    }
+    return List.of();
   }
 
   /**

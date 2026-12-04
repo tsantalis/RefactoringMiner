@@ -1,4 +1,11 @@
 {
+  "ArrayList.java": [],
+  "AssertionError.java": [],
+  "ByteSink.java": [],
+  "CharSequence.java": [],
+  "CommandLineItem.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/CommandLineItem.java"
+  ],
   "Comparable.java": [],
   "Controller.java": [
     "src/main/java/com/google/devtools/build/lib/sandbox/cgroups/controller/Controller.java"
@@ -8,26 +15,55 @@
     "src/test/java/com/google/devtools/build/lib/sandbox/cgroups/CpuTest.java"
   ],
   "File.java": [],
+  "FileSystem.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/FileSystem.java"
+  ],
+  "FileSystemUtils.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/FileSystemUtils.java"
+  ],
   "FileType.java": [
     "src/main/java/com/google/devtools/build/lib/util/FileType.java"
   ],
+  "Files.java": [],
   "FsApparatus.java": [
     "src/test/java/com/google/devtools/build/lib/vfs/util/FsApparatus.java"
   ],
   "HasFileType.java": [],
+  "IOException.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
+  "InMemoryFileSystem.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/inmemoryfs/InMemoryFileSystem.java"
+  ],
+  "Joiner.java": [],
   "LegacyController.java": [
     "src/main/java/com/google/devtools/build/lib/sandbox/cgroups/controller/v1/LegacyController.java"
   ],
   "LegacyCpu.java": [
     "src/main/java/com/google/devtools/build/lib/sandbox/cgroups/controller/v1/LegacyCpu.java"
   ],
+  "Locale.java": [],
+  "OsPathPolicy.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/OsPathPolicy.java"
+  ],
   "Path.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/Path.java"
   ],
+  "PathFragment.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/PathFragment.java"
+  ],
+  "PathStrippable.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/PathStrippable.java"
+  ],
   "Pattern.java": [],
+  "Preconditions.java": [],
   "Runtime.java": [],
   "Scanner.java": [],
+  "StandardCharsets.java": [],
   "String.java": [],
+  "StringUtilities.java": [
+    "src/main/java/com/google/devtools/build/lib/util/StringUtilities.java"
+  ],
   "Truth.java": [],
   "UnifiedController.java": [
     "src/main/java/com/google/devtools/build/lib/sandbox/cgroups/controller/v2/UnifiedController.java"
@@ -35,6 +71,8 @@
   "UnifiedCpu.java": [
     "src/main/java/com/google/devtools/build/lib/sandbox/cgroups/controller/v2/UnifiedCpu.java"
   ],
+  "base.java": [],
+  "charset.java": [],
   "common.java": [],
   "file.java": [],
   "google.java": [],

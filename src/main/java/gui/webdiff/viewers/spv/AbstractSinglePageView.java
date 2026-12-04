@@ -48,6 +48,10 @@ public abstract class AbstractSinglePageView extends DirectoryDiffView {
                     .div(class_("col-2 bg-light dir-diff"))
                     .render(new DirectoryDiffView(comparator, true, metaInfo, showMergeParentBar))
                     ._div()
+                    // Monaco's AMD loader comes after the libraries of the directory view: Bootstrap's
+                    // bundle registers itself as an anonymous AMD module once a loader is present,
+                    // which hides window.bootstrap and clashes with vs/editor/editor.main
+                    .macros().javascript("/monaco/min/vs/loader.js")
                     // Monaco editors 4/5 width
                     .div(class_("col-10 monaco-panel"))
                     .div(id("accordion").style(viewedFilesEnabled ? "visibility:hidden;" : null));

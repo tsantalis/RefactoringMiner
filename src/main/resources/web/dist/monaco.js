@@ -1,8 +1,7 @@
 const maxAllowedHeight = 10000;
 
 function mymonaco(config) {
-    require.config({paths: {'vs': MONACO_VS_URL}});
-    require(['vs/editor/editor.main'], function () {
+    loadMonaco(function () {
         openMoveLinksInPlace();
         initializeEditors();
     });
@@ -13,8 +12,8 @@ function mymonaco(config) {
         const rightContainer = document.getElementById(right_container_id);
 
         Promise.all([
-            Promise.resolve(monaco.editor.create(leftContainer, getEditorOptions(config, config.left.content))),
-            Promise.resolve(monaco.editor.create(rightContainer, getEditorOptions(config, config.right.content)))
+            Promise.resolve(monaco.editor.create(leftContainer, getEditorOptions(config, config.left.content, config.file))),
+            Promise.resolve(monaco.editor.create(rightContainer, getEditorOptions(config, config.right.content, config.dstFile)))
         ]).then(([leftEditor, rightEditor]) => {
             config.mappings = config.mappings.map(mapping =>
                 [

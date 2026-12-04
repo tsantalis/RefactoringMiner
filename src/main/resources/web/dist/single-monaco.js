@@ -1,16 +1,8 @@
-function loadSingleMonacoEditor({ id, value, language = 'java', comments = [] }) {
-    if (!window.monaco) {
-        require.config({
-            paths: { vs: MONACO_VS_URL }
-        });
-        require(['vs/editor/editor.main'], function () {
-            const editor = _createEditor(id, value, language);
-            addInlineComments(editor, comments || []);
-        });
-    } else {
+function loadSingleMonacoEditor({ id, value, language, comments = [] }) {
+    loadMonaco(function () {
         const editor = _createEditor(id, value, language);
         addInlineComments(editor, comments || []);
-    }
+    });
 }
 
 function _createEditor(id, value, language) {

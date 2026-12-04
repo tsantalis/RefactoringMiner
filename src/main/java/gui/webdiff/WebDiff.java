@@ -2,7 +2,7 @@ package gui.webdiff;
 
 import com.github.gumtreediff.matchers.CompositeMatchers;
 import com.github.gumtreediff.matchers.Mapping;
-import com.github.gumtreediff.matchers.MappingStore;
+import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.tree.TreeContext;
 import com.github.gumtreediff.utils.Pair;
 import gui.webdiff.dir.DirComparator;
@@ -31,7 +31,11 @@ import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
@@ -462,8 +466,8 @@ public class WebDiff  {
                 Constants LANG1 = new Constants(srcPath);
                 Constants LANG2 = new Constants(dstPath);
                 ExtendedMultiMappingStore extendedMappingStore = new ExtendedMultiMappingStore(srcContext.getRoot(), dstContext.getRoot(), LANG1, LANG2);
-                MappingStore match = new CompositeMatchers.SimpleGumtree().match(srcContext.getRoot(), dstContext.getRoot());
-                for (Mapping mapping : match) extendedMappingStore.addMapping(mapping.first, mapping.second);
+                for (Mapping mapping : matchWithFreshMetrics(srcContext.getRoot(), dstContext.getRoot()))
+                    extendedMappingStore.addMapping(mapping.first, mapping.second);
                 astDiff = new ASTDiff(srcPath, dstPath, srcContext, dstContext, extendedMappingStore);
                 astDiff.computeVanillaEditScript();
             }
@@ -473,6 +477,31 @@ public class WebDiff  {
             view.setDecorate(true);
             return render(view);
         });
+    }
+
+    /**
+     * Matches two trees with GumTree on deep copies and returns the mappings between the original nodes.
+     * The AST diff phase reshapes the trees after GumTree cached its metrics (hash, size, depth) in their
+     * nodes, and the subtree matcher trusts the stale hashes: it pairs subtrees that are no longer
+     * isomorphic and fails mapping their children. The copies compute their metrics from scratch, and the
+     * shared trees of the other pages stay as they are.
+     */
+    private static List<Mapping> matchWithFreshMetrics(Tree src, Tree dst) {
+        Tree srcCopy = src.deepCopy();
+        Tree dstCopy = dst.deepCopy();
+        Map<Tree, Tree> originals = new IdentityHashMap<>();
+        mapCopies(srcCopy, src, originals);
+        mapCopies(dstCopy, dst, originals);
+        List<Mapping> mappings = new ArrayList<>();
+        for (Mapping mapping : new CompositeMatchers.SimpleGumtree().match(srcCopy, dstCopy))
+            mappings.add(new Mapping(originals.get(mapping.first), originals.get(mapping.second)));
+        return mappings;
+    }
+
+    private static void mapCopies(Tree copy, Tree original, Map<Tree, Tree> originals) {
+        Iterator<Tree> originalNodes = original.preOrder().iterator();
+        for (Tree copyNode : copy.preOrder())
+            originals.put(copyNode, originalNodes.next());
     }
 
     private String getVanillaDiff(Request request) throws IOException {

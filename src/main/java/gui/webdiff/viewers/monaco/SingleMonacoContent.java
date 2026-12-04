@@ -64,6 +64,12 @@ public class SingleMonacoContent implements Renderable {
         } catch (JsonProcessingException e) {
             escapedContent = "\"\"";
         }
+        String escapedPath;
+        try {
+            escapedPath = new ObjectMapper().writeValueAsString(this.path).replace("</", "<\\/");
+        } catch (JsonProcessingException e) {
+            escapedPath = "\"\"";
+        }
 
         String monacoHook = """
             (function() {
@@ -71,11 +77,11 @@ public class SingleMonacoContent implements Renderable {
                 loadSingleMonacoEditor({
                     id: '%s',
                     value: rawCode,
-                    language: 'java',
+                    language: getLanguage(%s),
                     comments: %s
                 });
             })();
-            """.formatted(escapedContent, editorId, comments);
+            """.formatted(escapedContent, editorId, escapedPath, comments);
         html
                 .render(DocType.HTML5)
                 .html(lang("en").class_("h-100"))
@@ -134,6 +140,7 @@ public class SingleMonacoContent implements Renderable {
                     .macros().stylesheet("/dist/monaco.css")
                     .macros().javascript("/dist/marked.min.js")
                     .macros().javascript("/dist/pr-utils.js")
+                    .macros().javascript("/dist/utils.js")
                     .macros().javascript("/dist/monaco-cdn.js")
                     .macros().javascript("/dist/single-monaco.js")
                     .macros().javascript(WebDiff.JQUERY_JS_URL)

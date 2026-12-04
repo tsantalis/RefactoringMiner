@@ -1,8 +1,8 @@
-function getEditorOptions(config, text) {
+function getEditorOptions(config, text, filePath) {
     return {
         value: text,
         readOnly: true,
-        language: getLanguage(config),
+        language: getLanguage(filePath),
         automaticLayout: config.spv !== true,
         scrollBeyondLastLine: false,
         lineDecorationsWidth: 0,
@@ -18,8 +18,8 @@ function getEditorOptions(config, text) {
         wordWrap: 'on' // Enables word wrap
     };
 }
-function getLanguage(config) {
-    let extension = config.file.split('.').pop().toLowerCase();
+function getLanguage(filePath) {
+    let extension = filePath.split('.').pop().toLowerCase();
     switch (extension) {
         case "java":
             return "java";

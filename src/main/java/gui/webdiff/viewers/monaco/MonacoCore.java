@@ -887,6 +887,14 @@ public class MonacoCore {
         return srcFileName + " -> " + dstFileName;
     }
 
+    private static String toJsonString(String value) {
+        try {
+            return new ObjectMapper().writeValueAsString(value);
+        } catch (JsonProcessingException e) {
+            return "\"\"";
+        }
+    }
+
     public String makeDiffConfig() {
         boolean spv = !showFilenames;
         if (minimal) spv = false;
@@ -894,7 +902,8 @@ public class MonacoCore {
                + "moved: " + this.isMoved
                + ", id: " + id
                + ", spv: " + spv
-               + ", file: \"" + srcFileName + "\""
+               + ", file: " + toJsonString(srcFileName)
+               + ", dstFile: " + toJsonString(dstFileName)
                + ", left: " + this.getLeftJsConfig()
                + ", lcid: \"" + this.getLeftContainerId() + "\""
                + ", right: " + this.getRightJsConfig()

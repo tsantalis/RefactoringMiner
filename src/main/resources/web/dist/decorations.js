@@ -58,7 +58,7 @@ function getTooltipDecorations(ranges, editor) {
         node.tooltips.add(range.tooltip);
         node.messages.push({
             value: range.requestPath
-                ? `[${range.tooltip}](${new URL(range.requestPath, window.location.href).href})`
+                ? `[${range.tooltip}](${moveLinkUrl(range.requestPath)})`
                 : range.tooltip,
             isTrusted: true
         });
@@ -109,6 +109,15 @@ function openMoveLinksInPlace() {
         }
     });
 }
+//the tooltip link of code moved to/from another file; in a saved WebDiff (exported pages are <page>/index.html files),
+//point to the target page's index.html, as the exporter does for the other page links, since file:// does not resolve folders
+function moveLinkUrl(requestPath) {
+    const url = new URL(requestPath, window.location.href);
+    if (window.location.pathname.endsWith('/index.html')) {
+        url.pathname = url.pathname.replace(/\/?$/, '/index.html');
+    }
+    return url.href;
+}
 function getDecoration(range, pos, endPos) {
     return {
         range: new monaco.Range(pos.lineNumber, pos.column, endPos.lineNumber, endPos.column),
@@ -118,7 +127,7 @@ function getDecoration(range, pos, endPos) {
             zIndex: range.index,
             hoverMessage: {
                 value: range.requestPath
-                    ? `[${range.tooltip}](${new URL(range.requestPath, window.location.href).href})`
+                    ? `[${range.tooltip}](${moveLinkUrl(range.requestPath)})`
                     : range.tooltip,
                 isTrusted: true
             },

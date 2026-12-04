@@ -567,6 +567,10 @@ public class CppOperationBody extends OperationBody {
 				next++;
 			}
 			IASTStatement call = macroCall(fileContent, start, end, null);
+			//a call without semicolon, whose macro ends with the semicolon of its last statement, i.e., TFLITE_SHUFFLED_FC_ACCUM(0) expanded to 12 statements
+			if(call == null && next == j && !fileContent.substring(start, end).stripTrailing().endsWith(";")) {
+				call = macroCall(fileContent, start, end, null, true);
+			}
 			if(call != null) {
 				result.add(call);
 				i = next - 1;

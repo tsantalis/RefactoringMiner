@@ -4335,11 +4335,60 @@ public class CppTreeGenerator {
 				children.addAll(nodes);
 			}
 		}
+		children.addAll(macroCallsWithoutStatements(start(compound) + 1, end(compound) - 1, children));
 		//the body without its closing brace, which CDT gives as empty at the opening brace, i.e., TEST(A, B) { in an inactive branch
 		if(end(compound) == start(compound) && content.startsWith("{", start(compound))) {
 			return node("compound_statement", start(compound), start(compound) + 1, children);
 		}
 		return node("compound_statement", compound, children);
+	}
+
+	//the calls of macros without semicolon in the code between the statements that CDT gives no statement for, i.e., TFLITE_SHUFFLED_FC_ACCUM(0) in a branch
+	//that is not taken, which is parsed again without the definition of the macro, while the model parses it with the definition as one call statement
+	private List<Node> macroCallsWithoutStatements(int start, int end, List<Node> statements) {
+		List<Node> sorted = new ArrayList<>();
+		for(Node statement : statements) {
+			if(statement != null) {
+				sorted.add(statement);
+			}
+		}
+		sorted.sort(Comparator.comparingInt((Node n) -> n.start));
+		List<Node> calls = new ArrayList<>();
+		int gapStart = start;
+		for(int i = 0; i <= sorted.size(); i++) {
+			int gapEnd = i < sorted.size() ? Math.max(gapStart, sorted.get(i).start) : end;
+			calls.addAll(macroCallsInGap(gapStart, gapEnd));
+			if(i < sorted.size()) {
+				gapStart = Math.max(gapStart, sorted.get(i).end);
+			}
+		}
+		return calls;
+	}
+
+	//the calls between the offsets when the code between them is only calls of macros without semicolon
+	private List<Node> macroCallsInGap(int start, int end) {
+		List<Node> calls = new ArrayList<>();
+		int offset = skip(start, end);
+		while(offset < end) {
+			if(!isIdentifierStart(content.charAt(offset)) || KEYWORDS.contains(tokenAt(offset))) {
+				return List.of();
+			}
+			int open = skip(offset + tokenAt(offset).length(), end);
+			if(open >= end || !tokenAt(open).equals("(")) {
+				return List.of();
+			}
+			int close = matching(open, end);
+			if(close >= end) {
+				return List.of();
+			}
+			Node call = macroCallStatement(offset, close + 1, true);
+			if(call == null) {
+				return List.of();
+			}
+			calls.add(call);
+			offset = skip(close + 1, end);
+		}
+		return calls;
 	}
 
 	//a block written in the code, whose statements are converted, unlike the block of an expansion, i.e., { if (x) return y; } of FLATBUFFERS_GET_FIELD_BIT_WIDTH(u, 8);

@@ -137,7 +137,7 @@ public class MethodMatcher extends BodyMapperMatcher{
                                         arguments.second.getChildren().size() > index2+2 && arguments.second.getChild(index2+2).getType().name.equals(LANG2.ARRAY)) {
                                     Tree t1 = arguments.first.getChild(index1+2);
                                     Tree t2 = arguments.second.getChild(index2+2);
-                                    mappingStore.addMappingRecursively(t1,t2);
+                                    matchDependencyArray(t1,t2,mappingStore);
                                 }
                                 if(arguments.first.getChildren().size() > index1+3 && arguments.first.getChild(index1+3).getType().name.equals(LANG1.COMMA) &&
                                         arguments.second.getChildren().size() > index2+3 && arguments.second.getChild(index2+3).getType().name.equals(LANG2.COMMA)) {
@@ -899,6 +899,68 @@ public class MethodMatcher extends BodyMapperMatcher{
         while (node.getType().name.endsWith("_declarator") && node.getParent() != null)
             node = node.getParent();
         return node;
+    }
+
+    //the dependency array of a React hook, i.e., [setLoaded, refresh] -> [setLoaded, refresh, onWeekSaved], where elements with the same name are mapped,
+    //and elements with different names only position by position in arrays of the same length, when neither name occurs elsewhere in the other array
+    private void matchDependencyArray(Tree array1, Tree array2, ExtendedMultiMappingStore mappingStore) {
+        mappingStore.addMapping(array1, array2);
+        List<Tree> elements1 = new ArrayList<>();
+        List<Tree> elements2 = new ArrayList<>();
+        for (Tree child : array1.getChildren()) {
+            String type = child.getType().name;
+            if (type.equals(LANG1.OPENING_SQUARE_BRACKET) || type.equals(LANG1.CLOSING_SQUARE_BRACKET)) {
+                Tree bracket = TreeUtilFunctions.findChildByType(array2, type);
+                if (bracket != null)
+                    mappingStore.addMapping(child, bracket);
+            }
+            else if (!type.equals(LANG1.COMMA))
+                elements1.add(child);
+        }
+        for (Tree child : array2.getChildren()) {
+            String type = child.getType().name;
+            if (!type.equals(LANG2.OPENING_SQUARE_BRACKET) && !type.equals(LANG2.CLOSING_SQUARE_BRACKET) && !type.equals(LANG2.COMMA))
+                elements2.add(child);
+        }
+        Tree[] partners = new Tree[elements1.size()];
+        Set<Tree> matched2 = new HashSet<>();
+        for (int i = 0; i < elements1.size(); i++) {
+            for (Tree element2 : elements2) {
+                if (!matched2.contains(element2) && TreeUtilFunctions.isIsomorphicTo(elements1.get(i), element2)) {
+                    partners[i] = element2;
+                    matched2.add(element2);
+                    break;
+                }
+            }
+        }
+        if (elements1.size() == elements2.size()) {
+            for (int i = 0; i < elements1.size(); i++) {
+                Tree element1 = elements1.get(i);
+                Tree element2 = elements2.get(i);
+                if (partners[i] == null && !matched2.contains(element2) &&
+                        elements2.stream().noneMatch(e -> TreeUtilFunctions.isIsomorphicTo(element1, e)) &&
+                        elements1.stream().noneMatch(e -> TreeUtilFunctions.isIsomorphicTo(e, element2))) {
+                    partners[i] = element2;
+                    matched2.add(element2);
+                }
+            }
+        }
+        for (int i = 0; i < elements1.size(); i++) {
+            Tree element1 = elements1.get(i);
+            Tree element2 = partners[i];
+            if (element2 == null)
+                continue;
+            if (TreeUtilFunctions.hasSameType(element1, element2))
+                mappingStore.addMappingRecursively(element1, element2);
+            else
+                new LeafMatcher(LANG1, LANG2).match(element1, element2, mappingStore);
+            //the comma following the element
+            int index1 = array1.getChildPosition(element1);
+            int index2 = array2.getChildPosition(element2);
+            if (index1 + 1 < array1.getChildren().size() && array1.getChild(index1 + 1).getType().name.equals(LANG1.COMMA) &&
+                    index2 + 1 < array2.getChildren().size() && array2.getChild(index2 + 1).getType().name.equals(LANG2.COMMA))
+                mappingStore.addMapping(array1.getChild(index1 + 1), array2.getChild(index2 + 1));
+        }
     }
 
     //the separators of the Python keyword-only and positional-only parameters are not parameters, i.e., def f(a, /, b, *, c)

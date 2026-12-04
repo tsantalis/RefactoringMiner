@@ -77,7 +77,7 @@ public class UMLModel {
     	realizationList.add(umlRealization);
     }
 
-    public UMLClass getClass(UMLClass umlClassFromOtherModel) {
+    public UMLClass getClass(UMLClass umlClassFromOtherModel, List<UMLClass> otherClassList) {
         List<UMLClass> matches = new ArrayList<>();
         for(UMLClass umlClass : classList) {
             if(umlClass.equals(umlClassFromOtherModel))
@@ -92,7 +92,18 @@ public class UMLModel {
             if(umlClass.isInterface() == umlClassFromOtherModel.isInterface())
                 sameKind.add(umlClass);
         }
-        return sameKind.isEmpty() ? matches.get(0) : sameKind.get(0);
+        if(sameKind.isEmpty())
+            return matches.get(0);
+        //the declarations merged under the same name and of the same kind, i.e., interface X {...} declared twice in a file of TypeScript,
+        //are matched in the order they are declared
+        int ordinal = 0;
+        for(UMLClass umlClass : otherClassList) {
+            if(umlClass == umlClassFromOtherModel)
+                break;
+            if(umlClass.equals(umlClassFromOtherModel) && umlClass.isInterface() == umlClassFromOtherModel.isInterface())
+                ordinal++;
+        }
+        return ordinal < sameKind.size() ? sameKind.get(ordinal) : sameKind.get(0);
     }
 
     public UMLPackageInfo getPackageInfo(UMLPackageInfo packageInfoFromOtherModel) {
@@ -299,7 +310,7 @@ public class UMLModel {
     			if(classJ.explicitStaticImportOrCall(classI.getName())) {
     				boolean cyclic = false;
     				if(umlModel.classList.contains(classI)) {
-    					UMLClass otherClassI = umlModel.getClass(classI);
+    					UMLClass otherClassI = umlModel.getClass(classI, classList);
     					if(otherClassI.explicitStaticImportOrCall(classJ.getName())) {
     						cyclic = true;
     					}
@@ -331,7 +342,7 @@ public class UMLModel {
     	//the removed and added operations of all classes are known before the bodies of the operations are mapped
     	List<UMLClassDiff> classDiffs = new ArrayList<>();
     	for(UMLClass umlClass : list) {
-    		UMLClass otherClass = umlModel.classList.contains(umlClass) ? umlModel.getClass(umlClass) : preprocessorVariants.get(umlClass);
+    		UMLClass otherClass = umlModel.classList.contains(umlClass) ? umlModel.getClass(umlClass, classList) : preprocessorVariants.get(umlClass);
     		if(otherClass != null) {
     			UMLClassDiff classDiff = new UMLClassDiff(umlClass, otherClass, modelDiff);
     			classDiff.processOperationsBeforeBodies();

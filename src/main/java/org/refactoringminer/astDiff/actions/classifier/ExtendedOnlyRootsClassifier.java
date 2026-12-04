@@ -59,9 +59,9 @@ public class ExtendedOnlyRootsClassifier extends ExtendedAbstractITreeClassifier
             else if (a instanceof MultiMove)
             {
                 srcMmTrees.computeIfAbsent(a.getNode(), k -> new ArrayList<>()).add(a);
-                for (Tree tree : astDiff.getAllMappings().getDsts(a.getNode())) {
-                    dstMmTrees.computeIfAbsent(tree, k -> new ArrayList<>()).add(a);
-                }
+                //the action of a multi-mapping belongs to its own destination, not to the other destinations of its source,
+                //so a destination is marked updated only if its own mapping is
+                dstMmTrees.computeIfAbsent(((MultiMove) a).getParent(), k -> new ArrayList<>()).add(a);
             }
             else if (a instanceof MoveIn)
             {

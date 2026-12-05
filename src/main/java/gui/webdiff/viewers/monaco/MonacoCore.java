@@ -630,7 +630,7 @@ public class MonacoCore {
     			if(isDeclaration(t) || isMovedAttributeStatementOrComment(t, r)) {
     				String tooltipLeft = "moved to file: " + r.getInvolvedClassesAfterRefactoring().iterator().next().left;
     				String tooltipRight = "moved from file: " + r.getInvolvedClassesBeforeRefactoring().iterator().next().left;
-    				String tooltip = moveTooltip(t, c, tooltipLeft, tooltipRight);
+    				String tooltip = moveTooltip(t, c, tooltipLeft, tooltipRight, r.leftSide(), r.rightSide());
 					if(tooltip != null)
 						tooltips.add(tooltip);
     			}
@@ -769,7 +769,10 @@ public class MonacoCore {
     }
 
 	//the move of a declaration or of the statement or comments of a moved attribute, as the actions of the tree classifier report it
-	private static String moveTooltip(Tree tree, ExtendedTreeClassifier classifier, String tooltipLeft, String tooltipRight) {
+	//the tooltip of a multi-mapped declaration belongs only to the refactorings involving that declaration, i.e., the Parameterize Test of another removed test
+	//is not shown on testGetActualData_withValidBytes_ReturnsActualBytes(), which is multi-mapped as one of the three methods moved and renamed to getAvroBytes()
+	private static String moveTooltip(Tree tree, ExtendedTreeClassifier classifier, String tooltipLeft, String tooltipRight,
+			List<CodeRange> leftDeclarations, List<CodeRange> rightDeclarations) {
 		if(classifier.getSrcMoveOutTreeMap().get(tree) != null) {
 			List<Action> actions = classifier.getSrcMoveOutTreeMap().get(tree);
 			for(Action action : actions) {
@@ -781,7 +784,7 @@ public class MonacoCore {
 				}
 			}
 		}
-		else if(classifier.getMultiMapSrc().containsKey(tree)) {
+		else if(classifier.getMultiMapSrc().containsKey(tree) && leftDeclarations.stream().anyMatch(range -> sameRange(range, tree))) {
 			return tooltipLeft;
 		}
 		if(classifier.getDstMoveInTreeMap().get(tree) != null) {
@@ -795,7 +798,7 @@ public class MonacoCore {
 				}
 			}
 		}
-		else if(classifier.getMultiMapDst().containsKey(tree)) {
+		else if(classifier.getMultiMapDst().containsKey(tree) && rightDeclarations.stream().anyMatch(range -> sameRange(range, tree))) {
 			return tooltipRight;
 		}
 		return null;
@@ -825,7 +828,9 @@ public class MonacoCore {
 	private String generateTooltip(Tree tree, ExtendedTreeClassifier classifier, UMLOperationBodyMapper bodyMapper,
 			String tooltipLeft, String tooltipRight) {
 		if(isDeclaration(tree)) {
-			String tooltip = moveTooltip(tree, classifier, tooltipLeft, tooltipRight);
+			List<CodeRange> leftDeclarations = bodyMapper != null ? List.of(bodyMapper.getContainer1().getLocationInfo().codeRange()) : List.of();
+			List<CodeRange> rightDeclarations = bodyMapper != null ? List.of(bodyMapper.getContainer2().getLocationInfo().codeRange()) : List.of();
+			String tooltip = moveTooltip(tree, classifier, tooltipLeft, tooltipRight, leftDeclarations, rightDeclarations);
 			if(tooltip != null)
 				return tooltip;
 		}

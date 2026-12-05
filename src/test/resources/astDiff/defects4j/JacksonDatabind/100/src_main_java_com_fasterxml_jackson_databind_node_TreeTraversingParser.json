@@ -13133,6 +13133,17 @@
   "firstEndPos" : 11880,
   "secondEndPos" : 11719
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 11880,
+  "secondPos" : 11719,
+  "firstEndPos" : 11881,
+  "secondEndPos" : 11720
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\") not numeric, cannot use numeric value accessors\"",

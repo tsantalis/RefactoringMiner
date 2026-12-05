@@ -8557,6 +8557,17 @@
   "firstEndPos" : 6795,
   "secondEndPos" : 7731
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6805,
+  "secondPos" : 7741,
+  "firstEndPos" : 6807,
+  "secondEndPos" : 7743
+}, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",
   "firstLabel" : "",
@@ -16026,12 +16037,23 @@
   "firstEndPos" : 12500,
   "secondEndPos" : 13436
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12513,
+  "secondPos" : 13449,
+  "firstEndPos" : 12578,
+  "secondEndPos" : 13514
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// NOTE(nicksantos): Make sure that the regexp isn't longer than",
   "secondLabel" : "// NOTE(nicksantos): Make sure that the regexp isn't longer than",
-  "firstParentType" : "InfixExpression",
-  "secondParentType" : "InfixExpression",
+  "firstParentType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondParentType" : "INFIX_EXPRESSION_OPERATOR",
   "firstPos" : 12513,
   "secondPos" : 13449,
   "firstEndPos" : 12577,
@@ -27795,6 +27817,17 @@
   "secondPos" : 21444,
   "firstEndPos" : 20516,
   "secondEndPos" : 21452
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "-",
+  "secondLabel" : "-",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20517,
+  "secondPos" : 21453,
+  "firstEndPos" : 20518,
+  "secondEndPos" : 21454
 }, {
   "firstType" : "NumberLiteral",
   "secondType" : "NumberLiteral",

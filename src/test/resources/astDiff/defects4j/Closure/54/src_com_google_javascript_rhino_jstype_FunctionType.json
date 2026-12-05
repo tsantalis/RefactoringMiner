@@ -11494,6 +11494,17 @@
   "firstEndPos" : 10773,
   "secondEndPos" : 10737
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10776,
+  "secondPos" : 10740,
+  "firstEndPos" : 10778,
+  "secondEndPos" : 10742
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -11537,6 +11548,17 @@
   "secondPos" : 10760,
   "firstEndPos" : 10819,
   "secondEndPos" : 10783
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10822,
+  "secondPos" : 10786,
+  "firstEndPos" : 10824,
+  "secondEndPos" : 10788
 }, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",
@@ -34429,6 +34451,17 @@
   "firstEndPos" : 29437,
   "secondEndPos" : 29540
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 29440,
+  "secondPos" : 29543,
+  "firstEndPos" : 29442,
+  "secondEndPos" : 29545
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// An interface 'this'-type is non-restrictive.",
@@ -34704,6 +34737,17 @@
   "firstEndPos" : 29788,
   "secondEndPos" : 29891
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 29792,
+  "secondPos" : 29895,
+  "firstEndPos" : 29794,
+  "secondEndPos" : 29897
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// If one of the 'this' types is covariant of the other,",
@@ -34835,6 +34879,17 @@
   "secondPos" : 30071,
   "firstEndPos" : 29978,
   "secondEndPos" : 30081
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 29980,
+  "secondPos" : 30083,
+  "firstEndPos" : 29982,
+  "secondEndPos" : 30085
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

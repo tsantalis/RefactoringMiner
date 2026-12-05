@@ -270,6 +270,25 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 		}
 	}
 
+	//like replaceWithOptimizedMappings, with the mappings of shared destinations, which keep their other sources, as each destination is shared by several sources,
+	//i.e., the expression returned by an extracted method, which is mapped with the expression replaced by each call of the method
+	public void replaceWithOptimizedMappings(ExtendedMultiMappingStore optimizationMappings, ExtendedMultiMappingStore sharedDestinationMappings) {
+		for (Mapping optimizationMapping : sharedDestinationMappings) {
+			Tree srcMapped = optimizationMapping.first;
+			Tree dstMapped = optimizationMapping.second;
+			if (this.getDsts(srcMapped) != null) {
+				for (Tree dstForSrc : new LinkedHashSet<>(this.getDsts(srcMapped))) {
+					if (sameFile(dstMapped, dstForSrc))
+						removeMapping(srcMapped, dstForSrc);
+				}
+			}
+		}
+		replaceWithOptimizedMappings(optimizationMappings);
+		for (Mapping optimizationMapping : sharedDestinationMappings) {
+			this.addMapping(optimizationMapping.first, optimizationMapping.second);
+		}
+	}
+
     private boolean sameFile(Tree t1, Tree t2) {
         // find the most parent of both, and compare
         Tree t1_p = TreeUtilFunctions.getParentUntilType(t1, LANG1.COMPILATION_UNIT);

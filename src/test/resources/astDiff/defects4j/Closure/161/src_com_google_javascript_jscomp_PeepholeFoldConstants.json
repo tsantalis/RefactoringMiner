@@ -32163,6 +32163,17 @@
   "firstEndPos" : 20664,
   "secondEndPos" : 20664
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20667,
+  "secondPos" : 20667,
+  "firstEndPos" : 20668,
+  "secondEndPos" : 20668
+}, {
   "firstType" : "NumberLiteral",
   "secondType" : "NumberLiteral",
   "firstLabel" : "1",

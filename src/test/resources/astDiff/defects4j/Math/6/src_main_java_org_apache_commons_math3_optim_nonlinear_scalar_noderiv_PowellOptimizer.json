@@ -11626,6 +11626,17 @@
   "firstEndPos" : 9742,
   "secondEndPos" : 9750
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "-",
+  "secondLabel" : "-",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 9743,
+  "secondPos" : 9751,
+  "firstEndPos" : 9744,
+  "secondEndPos" : 9752
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "delta",
@@ -11900,6 +11911,17 @@
   "secondPos" : 9856,
   "firstEndPos" : 9852,
   "secondEndPos" : 9860
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 9853,
+  "secondPos" : 9861,
+  "firstEndPos" : 9854,
+  "secondEndPos" : 9862
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

@@ -8898,12 +8898,23 @@
   "firstEndPos" : 9342,
   "secondEndPos" : 9342
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 9374,
+  "secondPos" : 9374,
+  "firstEndPos" : 9399,
+  "secondEndPos" : 9399
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// MS-DOS directory flag",
   "secondLabel" : "// MS-DOS directory flag",
-  "firstParentType" : "InfixExpression",
-  "secondParentType" : "InfixExpression",
+  "firstParentType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondParentType" : "INFIX_EXPRESSION_OPERATOR",
   "firstPos" : 9374,
   "secondPos" : 9374,
   "firstEndPos" : 9398,
@@ -20228,6 +20239,17 @@
   "firstEndPos" : 18704,
   "secondEndPos" : 18709
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 18707,
+  "secondPos" : 18712,
+  "firstEndPos" : 18708,
+  "secondEndPos" : 18713
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" - \"",
@@ -20238,6 +20260,17 @@
   "secondPos" : 18714,
   "firstEndPos" : 18714,
   "secondEndPos" : 18719
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 18715,
+  "secondPos" : 18720,
+  "firstEndPos" : 18716,
+  "secondEndPos" : 18721
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

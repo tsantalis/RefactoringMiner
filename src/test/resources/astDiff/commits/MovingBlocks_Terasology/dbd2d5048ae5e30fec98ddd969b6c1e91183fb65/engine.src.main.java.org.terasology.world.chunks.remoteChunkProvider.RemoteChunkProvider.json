@@ -12407,6 +12407,17 @@
   "firstEndPos" : 8021,
   "secondEndPos" : 8039
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 8022,
+  "secondPos" : 8040,
+  "firstEndPos" : 8023,
+  "secondEndPos" : 8041
+}, {
   "firstType" : "FieldAccess",
   "secondType" : "FieldAccess",
   "firstLabel" : "",

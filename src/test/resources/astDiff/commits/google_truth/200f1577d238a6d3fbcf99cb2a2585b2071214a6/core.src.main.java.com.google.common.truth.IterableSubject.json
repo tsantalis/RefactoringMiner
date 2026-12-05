@@ -11956,6 +11956,17 @@
   "firstEndPos" : 9995,
   "secondEndPos" : 9995
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10008,
+  "secondPos" : 10008,
+  "firstEndPos" : 10009,
+  "secondEndPos" : 10009
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"containsExactlyElementsIn(Iterable) instead?\"",

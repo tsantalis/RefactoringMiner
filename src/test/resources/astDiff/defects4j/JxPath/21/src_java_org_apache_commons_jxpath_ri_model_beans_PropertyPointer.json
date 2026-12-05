@@ -5752,6 +5752,17 @@
   "firstEndPos" : 5320,
   "secondEndPos" : 5382
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 5345,
+  "secondPos" : 5407,
+  "firstEndPos" : 5346,
+  "secondEndPos" : 5408
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" could not create an object for path: \"",
@@ -5762,6 +5773,17 @@
   "secondPos" : 5409,
   "firstEndPos" : 5387,
   "secondEndPos" : 5449
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 5388,
+  "secondPos" : 5450,
+  "firstEndPos" : 5389,
+  "secondEndPos" : 5451
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -7709,6 +7731,17 @@
   "secondPos" : 6572,
   "firstEndPos" : 6523,
   "secondEndPos" : 6585
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6524,
+  "secondPos" : 6586,
+  "firstEndPos" : 6525,
+  "secondEndPos" : 6587
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

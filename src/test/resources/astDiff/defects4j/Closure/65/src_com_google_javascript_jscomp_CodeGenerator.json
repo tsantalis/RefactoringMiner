@@ -16675,6 +16675,17 @@
   "firstEndPos" : 10205,
   "secondEndPos" : 10205
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10207,
+  "secondPos" : 10207,
+  "firstEndPos" : 10209,
+  "secondEndPos" : 10209
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// do not encode literally any non-literal characters that were",
@@ -32867,6 +32878,17 @@
   "firstEndPos" : 20149,
   "secondEndPos" : 20149
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20151,
+  "secondPos" : 20151,
+  "firstEndPos" : 20153,
+  "secondEndPos" : 20153
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -32932,6 +32954,17 @@
   "secondPos" : 20197,
   "firstEndPos" : 20200,
   "secondEndPos" : 20200
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20202,
+  "secondPos" : 20202,
+  "firstEndPos" : 20204,
+  "secondEndPos" : 20204
 }, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
@@ -35606,6 +35639,17 @@
   "firstEndPos" : 21960,
   "secondEndPos" : 21960
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 21961,
+  "secondPos" : 21961,
+  "firstEndPos" : 21962,
+  "secondEndPos" : 21962
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"\\n\"",
@@ -35616,6 +35660,17 @@
   "secondPos" : 21963,
   "firstEndPos" : 21967,
   "secondEndPos" : 21967
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 21968,
+  "secondPos" : 21968,
+  "firstEndPos" : 21969,
+  "secondEndPos" : 21969
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

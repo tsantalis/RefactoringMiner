@@ -1495,6 +1495,17 @@
   "firstEndPos" : 1153,
   "secondEndPos" : 1381
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1156,
+  "secondPos" : 1384,
+  "firstEndPos" : 1157,
+  "secondEndPos" : 1385
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"'.\\nPlease ensure that the outer instance has correct type and that the target class has parameter-less constructor.\"",
@@ -1956,6 +1967,17 @@
   "secondPos" : 2107,
   "firstEndPos" : 1553,
   "secondEndPos" : 2120
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1556,
+  "secondPos" : 2123,
+  "firstEndPos" : 1557,
+  "secondEndPos" : 2124
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

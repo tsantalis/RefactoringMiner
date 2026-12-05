@@ -1407,6 +1407,17 @@
   "firstEndPos" : 1135,
   "secondEndPos" : 1135
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1150,
+  "secondPos" : 1150,
+  "firstEndPos" : 1151,
+  "secondEndPos" : 1151
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -15685,6 +15696,17 @@
   "firstEndPos" : 15684,
   "secondEndPos" : 16264
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15685,
+  "secondPos" : 16265,
+  "firstEndPos" : 15686,
+  "secondEndPos" : 16266
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\", second 0x\"",
@@ -15695,6 +15717,17 @@
   "secondPos" : 16266,
   "firstEndPos" : 15699,
   "secondEndPos" : 16279
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15699,
+  "secondPos" : 16279,
+  "firstEndPos" : 15700,
+  "secondEndPos" : 16280
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -15992,6 +16025,17 @@
   "secondPos" : 16401,
   "firstEndPos" : 15823,
   "secondEndPos" : 16403
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15825,
+  "secondPos" : 16405,
+  "firstEndPos" : 15826,
+  "secondEndPos" : 16406
 }, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",

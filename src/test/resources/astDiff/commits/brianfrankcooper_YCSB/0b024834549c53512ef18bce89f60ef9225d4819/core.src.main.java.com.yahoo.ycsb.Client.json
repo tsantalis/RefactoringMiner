@@ -14101,6 +14101,17 @@
   "firstEndPos" : 12580,
   "secondEndPos" : 12245
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12580,
+  "secondPos" : 12245,
+  "firstEndPos" : 12581,
+  "secondEndPos" : 12246
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\": the name of the workload class to use (e.g. com.yahoo.ycsb.workloads.CoreWorkload)\"",
@@ -16366,6 +16377,17 @@
   "secondPos" : 13982,
   "firstEndPos" : 14328,
   "secondEndPos" : 13993
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 14335,
+  "secondPos" : 14000,
+  "firstEndPos" : 14336,
+  "secondEndPos" : 14001
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

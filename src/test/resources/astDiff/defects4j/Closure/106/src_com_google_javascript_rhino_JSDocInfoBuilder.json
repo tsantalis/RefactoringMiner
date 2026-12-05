@@ -19447,6 +19447,17 @@
   "firstEndPos" : 16307,
   "secondEndPos" : 16271
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 16310,
+  "secondPos" : 16274,
+  "firstEndPos" : 16312,
+  "secondEndPos" : 16276
+}, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",
   "firstLabel" : "",
@@ -22592,6 +22603,17 @@
   "secondPos" : 18450,
   "firstEndPos" : 18499,
   "secondEndPos" : 18463
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 18502,
+  "secondPos" : 18466,
+  "firstEndPos" : 18504,
+  "secondEndPos" : 18468
 }, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",
@@ -26157,6 +26179,17 @@
   "firstEndPos" : 20978,
   "secondEndPos" : 20942
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20981,
+  "secondPos" : 20945,
+  "firstEndPos" : 20983,
+  "secondEndPos" : 20947
+}, {
   "firstType" : "InfixExpression",
   "secondType" : "InfixExpression",
   "firstLabel" : "",
@@ -26739,6 +26772,17 @@
   "secondPos" : 21423,
   "firstEndPos" : 21473,
   "secondEndPos" : 21437
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 21476,
+  "secondPos" : 21440,
+  "firstEndPos" : 21478,
+  "secondEndPos" : 21442
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

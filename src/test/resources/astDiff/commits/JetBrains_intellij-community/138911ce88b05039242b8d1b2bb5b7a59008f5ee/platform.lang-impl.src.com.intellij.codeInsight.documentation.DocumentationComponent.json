@@ -10548,6 +10548,17 @@
   "firstEndPos" : 6794,
   "secondEndPos" : 6794
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6795,
+  "secondPos" : 6795,
+  "firstEndPos" : 6796,
+  "secondEndPos" : 6796
+}, {
   "firstType" : "QualifiedName",
   "secondType" : "QualifiedName",
   "firstLabel" : "",
@@ -10580,6 +10591,17 @@
   "secondPos" : 6801,
   "firstEndPos" : 6804,
   "secondEndPos" : 6804
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6805,
+  "secondPos" : 6805,
+  "firstEndPos" : 6806,
+  "secondEndPos" : 6806
 }, {
   "firstType" : "FieldAccess",
   "secondType" : "FieldAccess",
@@ -17686,6 +17708,17 @@
   "secondPos" : 11134,
   "firstEndPos" : 11134,
   "secondEndPos" : 11139
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "-",
+  "secondLabel" : "-",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 11135,
+  "secondPos" : 11140,
+  "firstEndPos" : 11136,
+  "secondEndPos" : 11141
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

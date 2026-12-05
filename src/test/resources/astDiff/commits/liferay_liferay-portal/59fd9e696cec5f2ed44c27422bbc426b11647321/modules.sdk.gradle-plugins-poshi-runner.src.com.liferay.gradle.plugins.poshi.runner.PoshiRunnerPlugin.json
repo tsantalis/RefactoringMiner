@@ -5752,6 +5752,17 @@
   "firstEndPos" : 4329,
   "secondEndPos" : 4438
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4330,
+  "secondPos" : 4439,
+  "firstEndPos" : 4331,
+  "secondEndPos" : 4440
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "bitMode",

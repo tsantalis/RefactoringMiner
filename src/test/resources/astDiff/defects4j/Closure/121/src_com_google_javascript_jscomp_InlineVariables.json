@@ -10075,6 +10075,17 @@
   "firstEndPos" : 8796,
   "secondEndPos" : 8796
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 8809,
+  "secondPos" : 8809,
+  "firstEndPos" : 8811,
+  "secondEndPos" : 8811
+}, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
   "firstLabel" : "",
@@ -13122,6 +13133,17 @@
   "firstEndPos" : 11109,
   "secondEndPos" : 11109
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 11111,
+  "secondPos" : 11111,
+  "firstEndPos" : 11113,
+  "secondEndPos" : 11113
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -13165,6 +13187,17 @@
   "secondPos" : 11138,
   "firstEndPos" : 11151,
   "secondEndPos" : 11151
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 11154,
+  "secondPos" : 11154,
+  "firstEndPos" : 11156,
+  "secondEndPos" : 11156
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -15872,6 +15905,17 @@
   "firstEndPos" : 13324,
   "secondEndPos" : 13455
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 13336,
+  "secondPos" : 13467,
+  "firstEndPos" : 13338,
+  "secondEndPos" : 13469
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -15981,6 +16025,17 @@
   "secondPos" : 13528,
   "firstEndPos" : 13401,
   "secondEndPos" : 13532
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 13413,
+  "secondPos" : 13544,
+  "firstEndPos" : 13415,
+  "secondEndPos" : 13546
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -22758,6 +22813,17 @@
   "firstEndPos" : 18091,
   "secondEndPos" : 18222
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 18092,
+  "secondPos" : 18223,
+  "firstEndPos" : 18093,
+  "secondEndPos" : 18224
+}, {
   "firstType" : "InfixExpression",
   "secondType" : "InfixExpression",
   "firstLabel" : "",
@@ -23637,6 +23703,17 @@
   "secondPos" : 19063,
   "firstEndPos" : 18946,
   "secondEndPos" : 19077
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 18958,
+  "secondPos" : 19089,
+  "firstEndPos" : 18960,
+  "secondEndPos" : 19091
 }, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",
@@ -24748,6 +24825,17 @@
   "secondPos" : 20231,
   "firstEndPos" : 20106,
   "secondEndPos" : 20237
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20119,
+  "secondPos" : 20250,
+  "firstEndPos" : 20121,
+  "secondEndPos" : 20252
 }, {
   "firstType" : "InfixExpression",
   "secondType" : "InfixExpression",

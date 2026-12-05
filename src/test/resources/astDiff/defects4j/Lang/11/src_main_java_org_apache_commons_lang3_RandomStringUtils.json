@@ -6929,6 +6929,17 @@
   "firstEndPos" : 8944,
   "secondEndPos" : 8944
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 8945,
+  "secondPos" : 8945,
+  "firstEndPos" : 8946,
+  "secondEndPos" : 8946
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" is less than 0.\"",

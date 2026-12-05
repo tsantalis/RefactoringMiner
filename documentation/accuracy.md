@@ -144,11 +144,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Merge Parameter`
 * `Invert Condition`
 
-As of **December 4, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 5, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3594  | 26  | 52  | 0.993  | 0.986|
+|**Total**|3595  | 26  | 51  | 0.993  | 0.986|
 |Extract Method|375  |  1  |  4  | 0.997  | 0.989|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|79  |  0  |  3  | 1.000  | 0.963|
@@ -167,7 +167,7 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 |Extract Superclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|47  |  1  |  1  | 0.979  | 0.979|
-|Extract And Move Method|141  |  0  |  4  | 1.000  | 0.972|
+|Extract And Move Method|142  |  0  |  3  | 1.000  | 0.979|
 |Move And Inline Method|28  |  1  |  6  | 0.966  | 0.824|
 |Replace Anonymous With Class| 5  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|295  |  0  |  3  | 1.000  | 0.990|

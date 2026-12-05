@@ -11296,6 +11296,17 @@
   "firstEndPos" : 10559,
   "secondEndPos" : 10771
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10615,
+  "secondPos" : 10827,
+  "firstEndPos" : 10616,
+  "secondEndPos" : 10828
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" chars, read \"",
@@ -11306,6 +11317,17 @@
   "secondPos" : 10829,
   "firstEndPos" : 10632,
   "secondEndPos" : 10844
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10687,
+  "secondPos" : 10899,
+  "firstEndPos" : 10688,
+  "secondEndPos" : 10900
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -11482,6 +11504,17 @@
   "secondPos" : 11108,
   "firstEndPos" : 10900,
   "secondEndPos" : 11112
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "-",
+  "secondLabel" : "-",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10901,
+  "secondPos" : 11113,
+  "firstEndPos" : 10902,
+  "secondEndPos" : 11114
 }, {
   "firstType" : "NumberLiteral",
   "secondType" : "NumberLiteral",
@@ -17016,6 +17049,17 @@
   "firstEndPos" : 15280,
   "secondEndPos" : 15492
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15319,
+  "secondPos" : 15531,
+  "firstEndPos" : 15320,
+  "secondEndPos" : 15532
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" bytes unread. Occured at byte: \"",
@@ -17026,6 +17070,17 @@
   "secondPos" : 15533,
   "firstEndPos" : 15355,
   "secondEndPos" : 15567
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15356,
+  "secondPos" : 15568,
+  "firstEndPos" : 15357,
+  "secondEndPos" : 15569
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

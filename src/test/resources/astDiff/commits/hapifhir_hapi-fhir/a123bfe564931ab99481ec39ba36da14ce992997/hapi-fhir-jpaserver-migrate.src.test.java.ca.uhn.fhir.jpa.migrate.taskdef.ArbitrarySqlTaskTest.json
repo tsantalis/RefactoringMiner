@@ -1561,6 +1561,17 @@
   "firstEndPos" : 1458,
   "secondEndPos" : 1484
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1459,
+  "secondPos" : 1485,
+  "firstEndPos" : 1460,
+  "secondEndPos" : 1486
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"HFJ_RES_PARAM_PRESENT.PID PID, HFJ_RES_PARAM_PRESENT.SP_ID SP_ID, HFJ_RES_PARAM_PRESENT.SP_PRESENT SP_PRESENT, HFJ_RES_PARAM_PRESENT.HASH_PRESENT HASH_PRESENT \"",
@@ -1571,6 +1582,17 @@
   "secondPos" : 1490,
   "firstEndPos" : 1625,
   "secondEndPos" : 1651
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1626,
+  "secondPos" : 1652,
+  "firstEndPos" : 1627,
+  "secondEndPos" : 1653
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
@@ -1583,6 +1605,17 @@
   "firstEndPos" : 1660,
   "secondEndPos" : 1686
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1661,
+  "secondPos" : 1687,
+  "firstEndPos" : 1662,
+  "secondEndPos" : 1688
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"join HFJ_SEARCH_PARM ON (HFJ_SEARCH_PARM.PID = HFJ_RES_PARAM_PRESENT.SP_ID) \"",
@@ -1593,6 +1626,17 @@
   "secondPos" : 1692,
   "firstEndPos" : 1744,
   "secondEndPos" : 1770
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1745,
+  "secondPos" : 1771,
+  "firstEndPos" : 1746,
+  "secondEndPos" : 1772
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

@@ -4223,6 +4223,17 @@
   "firstEndPos" : 4734,
   "secondEndPos" : 4077
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4737,
+  "secondPos" : 4080,
+  "firstEndPos" : 4738,
+  "secondEndPos" : 4081
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"' operator is not being used.\"",

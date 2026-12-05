@@ -2661,6 +2661,17 @@
   "firstEndPos" : 1929,
   "secondEndPos" : 1983
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1939,
+  "secondPos" : 1993,
+  "firstEndPos" : 1941,
+  "secondEndPos" : 1995
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",

@@ -14442,6 +14442,17 @@
   "firstEndPos" : 10734,
   "secondEndPos" : 10977
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10735,
+  "secondPos" : 10978,
+  "firstEndPos" : 10736,
+  "secondEndPos" : 10979
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"$$\"",

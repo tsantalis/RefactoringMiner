@@ -12803,6 +12803,17 @@
   "firstEndPos" : 15209,
   "secondEndPos" : 15350
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15210,
+  "secondPos" : 15351,
+  "firstEndPos" : 15211,
+  "secondEndPos" : 15352
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "cosine",
@@ -12967,6 +12978,17 @@
   "secondPos" : 15418,
   "firstEndPos" : 15285,
   "secondEndPos" : 15426
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15286,
+  "secondPos" : 15427,
+  "firstEndPos" : 15287,
+  "secondEndPos" : 15428
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

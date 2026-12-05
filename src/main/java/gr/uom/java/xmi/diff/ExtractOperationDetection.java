@@ -188,14 +188,14 @@ public class ExtractOperationDetection {
 				if((otherAddedMethodsCalledWithSameOrMoreCallSites == 0 || moduleWithTestSuites) && (otherAddedMethodsCalled == 0 || mapper.getContainer1().stringRepresentation().size() > addedOperationInvocations.size() * addedOperation.stringRepresentation().size())) {
 					List<AbstractCall> sortedInvocations = sortInvocationsBasedOnArgumentOccurrences(addedOperationInvocations);
 					for(AbstractCall addedOperationInvocation : sortedInvocations) {
-						processAddedOperation(addedOperation, refactorings, sortedInvocations, addedOperationInvocation);
+						processAddedOperation(addedOperation, refactorings, sortedInvocations, addedOperationInvocation, sortedInvocations.size() == 1);
 						if(sortedInvocations.size() == 1 && addedOperationInvocation.arguments().size() == 1) {
 							String argument = addedOperationInvocation.arguments().get(0);
 							Set<VariableDeclaration> declarations = mapper.getContainer2().variableDeclarationMap().get(argument);
 							if(declarations != null && declarations.size() == 1) {
 								VariableDeclaration declaration = declarations.iterator().next();
 								if(declaration.getInitializer() != null && declaration.getInitializer().getTernaryOperatorExpressions().size() == 1) {
-									processAddedOperation(addedOperation, refactorings, sortedInvocations, addedOperationInvocation);
+									processAddedOperation(addedOperation, refactorings, sortedInvocations, addedOperationInvocation, sortedInvocations.size() == 1);
 								}
 							}
 						}
@@ -217,7 +217,7 @@ public class ExtractOperationDetection {
 							}
 						}
 					}
-					processAddedOperation(addedOperation, refactorings, addedOperationInvocations, invocation);
+					processAddedOperation(addedOperation, refactorings, addedOperationInvocations, invocation, true);
 				}
 			}
 		}
@@ -301,7 +301,7 @@ public class ExtractOperationDetection {
 
 	private void processAddedOperation(UMLOperation addedOperation,
 			List<ExtractOperationRefactoring> refactorings,
-			List<AbstractCall> addedOperationInvocations, AbstractCall addedOperationInvocation)
+			List<AbstractCall> addedOperationInvocations, AbstractCall addedOperationInvocation, boolean allCallSites)
 			throws RefactoringMinerTimedOutException {
 		if(addedOperationInvocation.isSuperCall()) {
 			return;
@@ -382,6 +382,8 @@ public class ExtractOperationDetection {
 					extractOperationRefactoring = new ExtractOperationRefactoring(operationBodyMapper, addedOperation,
 							mapper.getContainer1(), mapper.getContainer2(), addedOperationInvocations);
 				}
+				//a refactoring created for one of several calls covers that call, and a refactoring created for the call representing all calls covers all of them
+				extractOperationRefactoring.mapReturnedExpressionAtCallSites(allCallSites ? addedOperationInvocations : List.of(addedOperationInvocation));
 				refactorings.add(extractOperationRefactoring);
 			}
 			else {

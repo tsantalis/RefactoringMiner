@@ -9085,6 +9085,17 @@
   "firstEndPos" : 6144,
   "secondEndPos" : 6042
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6145,
+  "secondPos" : 6043,
+  "firstEndPos" : 6146,
+  "secondEndPos" : 6044
+}, {
   "firstType" : "QualifiedName",
   "secondType" : "QualifiedName",
   "firstLabel" : "",

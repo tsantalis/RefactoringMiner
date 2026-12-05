@@ -6346,6 +6346,17 @@
   "firstEndPos" : 4616,
   "secondEndPos" : 4542
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4616,
+  "secondPos" : 4542,
+  "firstEndPos" : 4617,
+  "secondEndPos" : 4543
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "m2",

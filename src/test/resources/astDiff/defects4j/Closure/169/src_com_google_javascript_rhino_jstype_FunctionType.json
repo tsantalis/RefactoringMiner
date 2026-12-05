@@ -14255,6 +14255,17 @@
   "firstEndPos" : 13001,
   "secondEndPos" : 13001
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 13004,
+  "secondPos" : 13004,
+  "firstEndPos" : 13006,
+  "secondEndPos" : 13006
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -26982,6 +26993,17 @@
   "firstEndPos" : 23948,
   "secondEndPos" : 23948
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23951,
+  "secondPos" : 23951,
+  "firstEndPos" : 23953,
+  "secondEndPos" : 23953
+}, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",
   "firstLabel" : "",
@@ -27069,6 +27091,17 @@
   "secondPos" : 23973,
   "firstEndPos" : 23997,
   "secondEndPos" : 23997
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 24000,
+  "secondPos" : 24000,
+  "firstEndPos" : 24002,
+  "secondEndPos" : 24002
 }, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",
@@ -40182,6 +40215,17 @@
   "firstEndPos" : 34058,
   "secondEndPos" : 34095
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 34061,
+  "secondPos" : 34098,
+  "firstEndPos" : 34063,
+  "secondEndPos" : 34100
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// An interface 'this'-type is non-restrictive.",
@@ -40457,6 +40501,17 @@
   "firstEndPos" : 34409,
   "secondEndPos" : 34446
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 34413,
+  "secondPos" : 34450,
+  "firstEndPos" : 34415,
+  "secondEndPos" : 34452
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// If one of the 'this' types is covariant of the other,",
@@ -40588,6 +40643,17 @@
   "secondPos" : 34626,
   "firstEndPos" : 34599,
   "secondEndPos" : 34636
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 34601,
+  "secondPos" : 34638,
+  "firstEndPos" : 34603,
+  "secondEndPos" : 34640
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -50224,6 +50290,17 @@
   "secondPos" : 41348,
   "firstEndPos" : 41325,
   "secondEndPos" : 41362
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 41336,
+  "secondPos" : 41373,
+  "firstEndPos" : 41338,
+  "secondEndPos" : 41375
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

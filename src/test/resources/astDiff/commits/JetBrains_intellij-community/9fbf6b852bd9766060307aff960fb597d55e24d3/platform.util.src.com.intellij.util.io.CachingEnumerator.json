@@ -6148,6 +6148,17 @@
   "firstEndPos" : 3626,
   "secondEndPos" : 3595
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "^",
+  "secondLabel" : "^",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 3628,
+  "secondPos" : 3597,
+  "firstEndPos" : 3629,
+  "secondEndPos" : 3598
+}, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
   "firstLabel" : "",

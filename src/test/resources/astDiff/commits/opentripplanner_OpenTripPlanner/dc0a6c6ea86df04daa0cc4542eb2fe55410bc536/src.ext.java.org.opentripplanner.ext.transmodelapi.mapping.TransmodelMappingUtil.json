@@ -3739,6 +3739,17 @@
   "firstEndPos" : 3082,
   "secondEndPos" : 2889
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 3083,
+  "secondPos" : 2890,
+  "firstEndPos" : 3084,
+  "secondEndPos" : 2891
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"'. All FeedScopedIds in API will be assumed to belong to this agency.\"",
@@ -5630,6 +5641,17 @@
   "secondPos" : 5077,
   "firstEndPos" : 4847,
   "secondEndPos" : 5086
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4848,
+  "secondPos" : 5087,
+  "firstEndPos" : 4849,
+  "secondEndPos" : 5088
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

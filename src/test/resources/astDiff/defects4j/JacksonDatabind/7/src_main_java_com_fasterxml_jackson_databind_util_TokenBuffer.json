@@ -12638,6 +12638,17 @@
   "firstEndPos" : 12464,
   "secondEndPos" : 12464
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12466,
+  "secondPos" : 12466,
+  "firstEndPos" : 12467,
+  "secondEndPos" : 12467
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\", can not serialize\"",
@@ -51952,6 +51963,17 @@
   "firstEndPos" : 46412,
   "secondEndPos" : 46883
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 46412,
+  "secondPos" : 46883,
+  "firstEndPos" : 46413,
+  "secondEndPos" : 46884
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\") not VALUE_STRING (or VALUE_EMBEDDED_OBJECT with byte[]), can not access as binary\"",
@@ -54217,6 +54239,17 @@
   "secondPos" : 48973,
   "firstEndPos" : 48512,
   "secondEndPos" : 48983
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 48512,
+  "secondPos" : 48983,
+  "firstEndPos" : 48513,
+  "secondEndPos" : 48984
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
@@ -66086,6 +66119,17 @@
   "secondPos" : 57060,
   "firstEndPos" : 56590,
   "secondEndPos" : 57061
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 56590,
+  "secondPos" : 57061,
+  "firstEndPos" : 56591,
+  "secondEndPos" : 57062
 }, {
   "firstType" : "NumberLiteral",
   "secondType" : "NumberLiteral",

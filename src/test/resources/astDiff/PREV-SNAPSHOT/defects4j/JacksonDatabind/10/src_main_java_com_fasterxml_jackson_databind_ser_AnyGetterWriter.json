@@ -2012,6 +2012,17 @@
   "firstEndPos" : 1375,
   "secondEndPos" : 1549
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1377,
+  "secondPos" : 1551,
+  "firstEndPos" : 1378,
+  "secondEndPos" : 1552
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"()) not java.util.Map but \"",
@@ -2022,6 +2033,17 @@
   "secondPos" : 1552,
   "firstEndPos" : 1406,
   "secondEndPos" : 1580
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1406,
+  "secondPos" : 1580,
+  "firstEndPos" : 1407,
+  "secondEndPos" : 1581
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -3112,6 +3134,17 @@
   "firstEndPos" : 2129,
   "secondEndPos" : 2356
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2131,
+  "secondPos" : 2358,
+  "firstEndPos" : 2132,
+  "secondEndPos" : 2359
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"()) not java.util.Map but \"",
@@ -3122,6 +3155,17 @@
   "secondPos" : 2359,
   "firstEndPos" : 2160,
   "secondEndPos" : 2387
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2160,
+  "secondPos" : 2387,
+  "firstEndPos" : 2161,
+  "secondEndPos" : 2388
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

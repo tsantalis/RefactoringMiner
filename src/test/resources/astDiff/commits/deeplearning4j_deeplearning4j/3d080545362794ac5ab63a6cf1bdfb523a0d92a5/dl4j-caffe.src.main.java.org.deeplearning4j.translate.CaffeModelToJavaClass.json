@@ -1000,6 +1000,17 @@
   "firstEndPos" : 725,
   "secondEndPos" : 821
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 726,
+  "secondPos" : 822,
+  "firstEndPos" : 727,
+  "secondEndPos" : 823
+}, {
   "firstType" : "NumberLiteral",
   "secondType" : "NumberLiteral",
   "firstLabel" : "1024",

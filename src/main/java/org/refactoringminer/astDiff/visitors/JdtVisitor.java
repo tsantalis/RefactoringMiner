@@ -329,11 +329,26 @@ public class JdtVisitor  extends AbstractJdtVisitor {
         s.setLength(pl.length);
         t.getChildren().add(1, s);
         s.setParent(t);
+        //the operator before each extended operand, i.e., the second && in negated && isStartMin() && isEndMax()
+        for (int i = 3; i < t.getChildren().size(); i += 2) {
+            PosAndLength operator = searchInfixOperatorPosition(t.getChild(i - 1), t.getChild(i));
+            if (operator.length == 0)
+                break;
+            Tree extendedOperator = context.createTree(INFIX_EXPRESSION_OPERATOR, label);
+            extendedOperator.setPos(operator.pos);
+            extendedOperator.setLength(operator.length);
+            t.getChildren().add(i, extendedOperator);
+            extendedOperator.setParent(t);
+        }
     }
 
     private PosAndLength searchInfixOperatorPosition(InfixExpression e) {
         Tree t = this.trees.peek();
-        scanner.resetTo(t.getChild(0).getEndPos(), t.getChild(1).getPos());
+        return searchInfixOperatorPosition(t.getChild(0), t.getChild(1));
+    }
+
+    private PosAndLength searchInfixOperatorPosition(Tree operand1, Tree operand2) {
+        scanner.resetTo(operand1.getEndPos(), operand2.getPos());
         int pos = 0;
         int length = 0;
         try {

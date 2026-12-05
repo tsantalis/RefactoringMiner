@@ -24771,6 +24771,17 @@
   "firstEndPos" : 23793,
   "secondEndPos" : 23803
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23794,
+  "secondPos" : 23804,
+  "firstEndPos" : 23795,
+  "secondEndPos" : 23805
+}, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
   "firstLabel" : "",
@@ -25068,6 +25079,17 @@
   "firstEndPos" : 24070,
   "secondEndPos" : 24080
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 24072,
+  "secondPos" : 24082,
+  "firstEndPos" : 24073,
+  "secondEndPos" : 24083
+}, {
   "firstType" : "NumberLiteral",
   "secondType" : "NumberLiteral",
   "firstLabel" : "0x000fffffffffffffL",
@@ -25199,6 +25221,17 @@
   "secondPos" : 24273,
   "firstEndPos" : 24271,
   "secondEndPos" : 24281
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 24272,
+  "secondPos" : 24282,
+  "firstEndPos" : 24273,
+  "secondEndPos" : 24283
 }, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
@@ -25771,6 +25804,17 @@
   "secondPos" : 24821,
   "firstEndPos" : 24812,
   "secondEndPos" : 24822
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 24814,
+  "secondPos" : 24824,
+  "firstEndPos" : 24816,
+  "secondEndPos" : 24826
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

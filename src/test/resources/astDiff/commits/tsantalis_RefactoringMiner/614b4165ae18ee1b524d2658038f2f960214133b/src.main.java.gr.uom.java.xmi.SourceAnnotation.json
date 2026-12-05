@@ -3013,6 +3013,17 @@
   "firstEndPos" : 1950,
   "secondEndPos" : 1950
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1951,
+  "secondPos" : 1951,
+  "firstEndPos" : 1952,
+  "secondEndPos" : 1952
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" annotation\"",
@@ -3991,6 +4002,17 @@
   "secondPos" : 2677,
   "firstEndPos" : 2538,
   "secondEndPos" : 2688
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2541,
+  "secondPos" : 2691,
+  "firstEndPos" : 2542,
+  "secondEndPos" : 2692
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

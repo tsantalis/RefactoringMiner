@@ -9294,6 +9294,17 @@
   "firstEndPos" : 9596,
   "secondEndPos" : 9611
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 9598,
+  "secondPos" : 9613,
+  "firstEndPos" : 9599,
+  "secondEndPos" : 9614
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"; expected type Converter or Class<Converter> instead\"",
@@ -9931,6 +9942,17 @@
   "secondPos" : 10125,
   "firstEndPos" : 10117,
   "secondEndPos" : 10132
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10119,
+  "secondPos" : 10134,
+  "firstEndPos" : 10120,
+  "secondEndPos" : 10135
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
@@ -12528,6 +12550,17 @@
   "firstEndPos" : 12055,
   "secondEndPos" : 12070
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12056,
+  "secondPos" : 12071,
+  "firstEndPos" : 12057,
+  "secondEndPos" : 12072
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -13374,6 +13407,17 @@
   "secondPos" : 12621,
   "firstEndPos" : 12610,
   "secondEndPos" : 12625
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12611,
+  "secondPos" : 12626,
+  "firstEndPos" : 12612,
+  "secondEndPos" : 12627
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

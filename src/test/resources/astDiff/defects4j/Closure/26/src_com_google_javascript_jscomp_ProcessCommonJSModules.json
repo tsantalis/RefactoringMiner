@@ -13727,6 +13727,17 @@
   "firstEndPos" : 9146,
   "secondEndPos" : 9330
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 9147,
+  "secondPos" : 9331,
+  "firstEndPos" : 9148,
+  "secondEndPos" : 9332
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "suffix",

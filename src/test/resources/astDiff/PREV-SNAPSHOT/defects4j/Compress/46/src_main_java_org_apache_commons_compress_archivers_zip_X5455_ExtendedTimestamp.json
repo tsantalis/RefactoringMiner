@@ -2694,6 +2694,17 @@
   "firstEndPos" : 5520,
   "secondEndPos" : 5520
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 5522,
+  "secondPos" : 5522,
+  "firstEndPos" : 5523,
+  "secondEndPos" : 5523
+}, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
   "firstLabel" : "",
@@ -2814,6 +2825,17 @@
   "secondPos" : 5592,
   "firstEndPos" : 5593,
   "secondEndPos" : 5593
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 5595,
+  "secondPos" : 5595,
+  "firstEndPos" : 5596,
+  "secondEndPos" : 5596
 }, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
@@ -17753,6 +17775,17 @@
   "firstEndPos" : 20760,
   "secondEndPos" : 20747
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20764,
+  "secondPos" : 20751,
+  "firstEndPos" : 20766,
+  "secondEndPos" : 20753
+}, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
   "firstLabel" : "",
@@ -18016,6 +18049,17 @@
   "secondPos" : 20850,
   "firstEndPos" : 20873,
   "secondEndPos" : 20860
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20877,
+  "secondPos" : 20864,
+  "firstEndPos" : 20879,
+  "secondEndPos" : 20866
 }, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",

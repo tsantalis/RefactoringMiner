@@ -6775,12 +6775,23 @@
   "firstEndPos" : 6642,
   "secondEndPos" : 6665
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6674,
+  "secondPos" : 6697,
+  "firstEndPos" : 6699,
+  "secondEndPos" : 6722
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// MS-DOS directory flag",
   "secondLabel" : "// MS-DOS directory flag",
-  "firstParentType" : "InfixExpression",
-  "secondParentType" : "InfixExpression",
+  "firstParentType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondParentType" : "INFIX_EXPRESSION_OPERATOR",
   "firstPos" : 6674,
   "secondPos" : 6697,
   "firstEndPos" : 6698,

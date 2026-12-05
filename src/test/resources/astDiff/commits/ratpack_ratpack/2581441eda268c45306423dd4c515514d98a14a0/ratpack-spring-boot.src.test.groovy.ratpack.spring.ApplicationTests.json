@@ -2518,6 +2518,17 @@
   "firstEndPos" : 2279,
   "secondEndPos" : 2285
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2281,
+  "secondPos" : 2287,
+  "firstEndPos" : 2282,
+  "secondEndPos" : 2288
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"  \\\"message\\\" : \\\"Hello World\\\"\"",
@@ -2528,6 +2539,17 @@
   "secondPos" : 2289,
   "firstEndPos" : 2316,
   "secondEndPos" : 2322
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2329,
+  "secondPos" : 2335,
+  "firstEndPos" : 2330,
+  "secondEndPos" : 2336
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -2594,6 +2616,17 @@
   "secondPos" : 2356,
   "firstEndPos" : 2366,
   "secondEndPos" : 2372
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2368,
+  "secondPos" : 2374,
+  "firstEndPos" : 2369,
+  "secondEndPos" : 2375
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
@@ -3067,6 +3100,17 @@
   "secondPos" : 2608,
   "firstEndPos" : 2613,
   "secondEndPos" : 2619
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2616,
+  "secondPos" : 2622,
+  "firstEndPos" : 2617,
+  "secondEndPos" : 2623
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

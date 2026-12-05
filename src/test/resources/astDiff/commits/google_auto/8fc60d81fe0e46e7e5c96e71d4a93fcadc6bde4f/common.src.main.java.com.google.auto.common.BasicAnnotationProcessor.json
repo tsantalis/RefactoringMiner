@@ -6159,6 +6159,17 @@
   "firstEndPos" : 5662,
   "secondEndPos" : 5662
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 5669,
+  "secondPos" : 5669,
+  "firstEndPos" : 5670,
+  "secondEndPos" : 5670
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" circular dependency with generated code.\"",

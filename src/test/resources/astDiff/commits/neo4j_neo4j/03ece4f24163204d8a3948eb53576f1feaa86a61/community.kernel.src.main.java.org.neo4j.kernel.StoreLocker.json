@@ -1704,6 +1704,17 @@
   "firstEndPos" : 2325,
   "secondEndPos" : 2298
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2325,
+  "secondPos" : 3343,
+  "firstEndPos" : 2326,
+  "secondEndPos" : 3344
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\". Please ensure no other process is using this database, and that the directory is writable (required even for read-only access)\"",
@@ -2143,6 +2154,17 @@
   "secondPos" : 2939,
   "firstEndPos" : 2869,
   "secondEndPos" : 2952
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2869,
+  "secondPos" : 3343,
+  "firstEndPos" : 2870,
+  "secondEndPos" : 3344
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

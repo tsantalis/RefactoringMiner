@@ -6654,6 +6654,17 @@
   "firstEndPos" : 4477,
   "secondEndPos" : 4562
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4502,
+  "secondPos" : 4587,
+  "firstEndPos" : 4503,
+  "secondEndPos" : 4588
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"] that wasn't previously seen as unresolved.\"",

@@ -8260,6 +8260,17 @@
   "firstEndPos" : 6584,
   "secondEndPos" : 6633
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6585,
+  "secondPos" : 6634,
+  "firstEndPos" : 6586,
+  "secondEndPos" : 6635
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "r",

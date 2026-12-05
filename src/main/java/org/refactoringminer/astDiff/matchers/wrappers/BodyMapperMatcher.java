@@ -5,6 +5,8 @@ import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.utils.Pair;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.UMLAttribute;
+import gr.uom.java.xmi.UMLOperation;
+import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.*;
 import gr.uom.java.xmi.decomposition.replacement.CompositeReplacement;
@@ -1377,6 +1379,15 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         }
         return false;
     }
+    //the fragment is the returned expression of a method with a single return statement, or within it
+    private static boolean withinSingleReturnStatement(AbstractCodeFragment fragment, VariableDeclarationContainer container) {
+        if (container instanceof UMLOperation operation) {
+            StatementObject returnStatement = operation.singleReturnStatement();
+            return returnStatement != null && returnStatement.getLocationInfo().subsumes(fragment.getLocationInfo());
+        }
+        return false;
+    }
+
     private void processLeafMapping(Tree srcTree, Tree dstTree, AbstractCodeMapping abstractCodeMapping, UMLOperationBodyMapper bodyMapper, ExtendedMultiMappingStore mappingStore, boolean isPartOfExtractedMethod) {
         LeafMapping leafMapping = (LeafMapping) abstractCodeMapping;
         Tree srcStatementNode = TreeUtilFunctions.findByLocationInfo(srcTree,leafMapping.getFragment1().getLocationInfo(),LANG1);
@@ -1590,8 +1601,11 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             //i.e., body: JSON.stringify({ origin: ... }) -> body: JSON.stringify(this.buildRequestBody(origin, destination)) keeps origin mapped in the extracted method
             if (declaredInAnonymousClass(bodyMapper))
                 matchUnmappedLeaves(srcTree, dstTree, srcStatementNode, dstStatementNode, mappingStore);
-            else if (matchedAnonymousClassDiffs.isEmpty())
+            else if (matchedAnonymousClassDiffs.isEmpty()) {
                 optimizationData.getLastStepMappings().add(abstractCodeMapping);
+                if (isPartOfExtractedMethod && withinSingleReturnStatement(abstractCodeMapping.getFragment2(), bodyMapper.getContainer2()))
+                    optimizationData.getSharedReturnedExpressionMappings().add(abstractCodeMapping);
+            }
             else
                 matchLeavesAroundAnonymousClasses(srcTree, dstTree, srcStatementNode, dstStatementNode, matchedAnonymousClassDiffs, mappingStore);
         } else {

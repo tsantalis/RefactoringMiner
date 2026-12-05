@@ -18061,6 +18061,17 @@
   "firstEndPos" : 9545,
   "secondEndPos" : 10472
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 9546,
+  "secondPos" : 10506,
+  "firstEndPos" : 9547,
+  "secondEndPos" : 10507
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\") as _nutz_tmp_\"",
@@ -18071,6 +18082,17 @@
   "secondPos" : 10508,
   "firstEndPos" : 9565,
   "secondEndPos" : 10525
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 9566,
+  "secondPos" : 10559,
+  "firstEndPos" : 9567,
+  "secondEndPos" : 10560
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -32383,6 +32405,17 @@
   "firstEndPos" : 16659,
   "secondEndPos" : 18543
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 16660,
+  "secondPos" : 18544,
+  "firstEndPos" : 16662,
+  "secondEndPos" : 18546
+}, {
   "firstType" : "InstanceofExpression",
   "secondType" : "InstanceofExpression",
   "firstLabel" : "",
@@ -36760,6 +36793,17 @@
   "secondPos" : 21698,
   "firstEndPos" : 19012,
   "secondEndPos" : 21710
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 19015,
+  "secondPos" : 21713,
+  "firstEndPos" : 19016,
+  "secondEndPos" : 21714
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

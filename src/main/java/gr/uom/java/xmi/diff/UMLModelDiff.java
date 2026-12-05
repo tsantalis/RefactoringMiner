@@ -74,6 +74,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
@@ -7885,6 +7886,8 @@ public class UMLModelDiff {
 			throws RefactoringMinerTimedOutException {
 		ExtractOperationRefactoring extractOperationRefactoring =
 				new ExtractOperationRefactoring(operationBodyMapper, mapper.getContainer2(), addedOperationInvocations);
+		//each call has its own refactoring, which covers that call
+		extractOperationRefactoring.mapReturnedExpressionAtCallSites(operationBodyMapper.getOperationInvocation() != null ? List.of(operationBodyMapper.getOperationInvocation()) : addedOperationInvocations);
 		refactorings.add(extractOperationRefactoring);
 		//compute refactorings
 		operationBodyMapper.getRefactorings();
@@ -8248,6 +8251,22 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	//a return statement of a single variable, i.e., return added; or return this.attributes;
+	private static boolean returnsVariable(AbstractCodeFragment fragment, Constants LANG) {
+		return fragment.getVariables().size() == 1 &&
+				fragment.getString().equals(LANG.RETURN_SPACE + fragment.getVariables().get(0).getString() + LANG.STATEMENT_TERMINATION);
+	}
+
+	//a call in the statement with the receiver and the arguments of the given call, which is the same call under another name
+	private static boolean callWithSameReceiverAndArguments(AbstractCodeFragment fragment, AbstractCall call) {
+		for(AbstractCall invocation : fragment.getMethodInvocations()) {
+			if(Objects.equals(invocation.getExpression(), call.getExpression()) && invocation.equalArguments(call)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private boolean extractAndMoveMatchCondition(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper, AbstractCall addedOperationInvocation) {
 		Constants LANG1 = operationBodyMapper.LANG1;
 		Constants LANG2 = operationBodyMapper.LANG2;
@@ -8272,17 +8291,25 @@ public class UMLModelDiff {
 				if(mapping.getFragment1().equals(mappingList.get(0).getFragment1()) && mapping.isExact()) {
 					return false;
 				}
+				//the expression of a composite statement is extracted only if the composite statement calls the extracted method in its place and the extracted method
+				//computes more than a returned variable, i.e., if(range.start == Character.MIN_VALUE) -> if(range.isStartMin()) in the inner class CharRange.CharacterIterator
+				//(commons-lang e66ad3dd), but not for(nuri : added) -> for(nuri : assignment.getAdded()) for getAdded() returning added (voltdb 7527cfc7),
+				//and not if the expression is still in place, i.e., if(ser == null) -> if(ser == null && !delegateType.isJavaLangObject()) (JacksonDatabind 15)
 				if(mapping instanceof CompositeStatementObjectMapping) {
 					CompositeStatementObjectMapping compositeMapping = (CompositeStatementObjectMapping)mapping;
 					CompositeStatementObject fragment1 = (CompositeStatementObject)compositeMapping.getFragment1();
 					for(AbstractExpression expression : fragment1.getExpressions()) {
-						if(expression.equals(mappingList.get(0).getFragment1())) {
+						if(expression.equals(mappingList.get(0).getFragment1()) &&
+								(!compositeMapping.getFragment2().getMethodInvocations().contains(addedOperationInvocation) || returnsVariable(mappingList.get(0).getFragment2(), LANG2) ||
+								compositeMapping.getFragment2().getString().contains(expression.getString()))) {
 							return false;
 						}
 					}
 				}
 			}
-			if(callerMapping != null && (callerMapping.isExact() || callerMapping.getReplacements().isEmpty())) {
+			//the caller statement called the method before, i.e., overrideMetadata.getExpectedBeanName() -> overrideMetadata.getBeanName() for getExpectedBeanName renamed to
+			//getBeanName (spring-framework 2d33aac3), and not a statement mapped by its identical body, whose replaced condition is the extracted code
+			if(callerMapping != null && (callerMapping.isExact() || (callerMapping.getReplacements().isEmpty() && callWithSameReceiverAndArguments(callerMapping.getFragment1(), addedOperationInvocation)))) {
 				return false;
 			}
 			String fragment1 = mappingList.get(0).getFragment1().getString();

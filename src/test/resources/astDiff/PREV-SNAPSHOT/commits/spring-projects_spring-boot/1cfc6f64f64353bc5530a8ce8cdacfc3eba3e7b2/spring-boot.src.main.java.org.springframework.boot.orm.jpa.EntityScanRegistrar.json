@@ -6104,6 +6104,17 @@
   "firstEndPos" : 4881,
   "secondEndPos" : 5887
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4887,
+  "secondPos" : 5893,
+  "firstEndPos" : 4888,
+  "secondEndPos" : 5894
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"ensure an appropriate bean is registered.\"",

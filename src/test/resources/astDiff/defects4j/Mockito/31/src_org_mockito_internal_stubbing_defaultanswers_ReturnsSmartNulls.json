@@ -2342,6 +2342,17 @@
   "firstEndPos" : 2252,
   "secondEndPos" : 2278
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2256,
+  "secondPos" : 2282,
+  "firstEndPos" : 2257,
+  "secondEndPos" : 2283
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" method on mock\"",

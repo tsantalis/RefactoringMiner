@@ -4124,6 +4124,17 @@
   "firstEndPos" : 5294,
   "secondEndPos" : 5294
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 5297,
+  "secondPos" : 5297,
+  "firstEndPos" : 5299,
+  "secondEndPos" : 5299
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -4145,6 +4156,17 @@
   "secondPos" : 5300,
   "firstEndPos" : 5316,
   "secondEndPos" : 5316
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 5319,
+  "secondPos" : 5319,
+  "firstEndPos" : 5321,
+  "secondEndPos" : 5321
 }, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
@@ -13738,6 +13760,17 @@
   "firstEndPos" : 14485,
   "secondEndPos" : 14657
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 14486,
+  "secondPos" : 14658,
+  "firstEndPos" : 14488,
+  "secondEndPos" : 14660
+}, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
   "firstLabel" : "",
@@ -22868,6 +22901,17 @@
   "firstEndPos" : 23241,
   "secondEndPos" : 23379
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23244,
+  "secondPos" : 23382,
+  "firstEndPos" : 23246,
+  "secondEndPos" : 23384
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -22911,6 +22955,17 @@
   "secondPos" : 23399,
   "firstEndPos" : 23277,
   "secondEndPos" : 23415
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23280,
+  "secondPos" : 23418,
+  "firstEndPos" : 23282,
+  "secondEndPos" : 23420
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -22956,6 +23011,17 @@
   "firstEndPos" : 23306,
   "secondEndPos" : 23444
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23309,
+  "secondPos" : 23447,
+  "firstEndPos" : 23311,
+  "secondEndPos" : 23449
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -22999,6 +23065,17 @@
   "secondPos" : 23456,
   "firstEndPos" : 23331,
   "secondEndPos" : 23469
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23334,
+  "secondPos" : 23472,
+  "firstEndPos" : 23336,
+  "secondEndPos" : 23474
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -45274,6 +45351,17 @@
   "secondPos" : 42215,
   "firstEndPos" : 42085,
   "secondEndPos" : 42223
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 42088,
+  "secondPos" : 42226,
+  "firstEndPos" : 42089,
+  "secondEndPos" : 42227
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

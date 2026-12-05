@@ -3871,6 +3871,17 @@
   "firstEndPos" : 2864,
   "secondEndPos" : 3072
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2865,
+  "secondPos" : 3073,
+  "firstEndPos" : 2867,
+  "secondEndPos" : 3075
+}, {
   "firstType" : "InstanceofExpression",
   "secondType" : "InstanceofExpression",
   "firstLabel" : "",

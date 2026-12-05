@@ -15751,6 +15751,17 @@
   "firstEndPos" : 15675,
   "secondEndPos" : 15903
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 15678,
+  "secondPos" : 15906,
+  "firstEndPos" : 15679,
+  "secondEndPos" : 15907
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\") invalid parse sequence\"",

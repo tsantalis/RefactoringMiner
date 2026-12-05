@@ -34748,6 +34748,17 @@
   "firstEndPos" : 37603,
   "secondEndPos" : 37973
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 37604,
+  "secondPos" : 37974,
+  "firstEndPos" : 37605,
+  "secondEndPos" : 37975
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"' is not supported\"",

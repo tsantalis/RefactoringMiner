@@ -9646,6 +9646,17 @@
   "firstEndPos" : 12869,
   "secondEndPos" : 12869
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12872,
+  "secondPos" : 12872,
+  "firstEndPos" : 12874,
+  "secondEndPos" : 12874
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -21405,6 +21416,17 @@
   "firstEndPos" : 23255,
   "secondEndPos" : 23505
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23255,
+  "secondPos" : 23505,
+  "firstEndPos" : 23256,
+  "secondEndPos" : 23506
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"() returned value of type \"",
@@ -21415,6 +21437,17 @@
   "secondPos" : 23506,
   "firstEndPos" : 23284,
   "secondEndPos" : 23534
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23284,
+  "secondPos" : 23534,
+  "firstEndPos" : 23285,
+  "secondEndPos" : 23535
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -21492,6 +21525,17 @@
   "secondPos" : 23550,
   "firstEndPos" : 23307,
   "secondEndPos" : 23557
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23309,
+  "secondPos" : 23559,
+  "firstEndPos" : 23310,
+  "secondEndPos" : 23560
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

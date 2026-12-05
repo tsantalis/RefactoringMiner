@@ -1516,7 +1516,7 @@ public class JavaToKotlinMigration {
     }
 
     //align Kotlin left-nested binary expressions, i.e., multiplicative_expression -> [multiplicative_expression -> [16, *, 1024], *, 1024],
-    //with Java InfixExpression -> [16, *, 1024, 1024], where the extended operands share the operator of the first two operands
+    //with Java InfixExpression -> [16, *, 1024, *, 1024], where the extended operands share the operator of the first two operands
     private static void nestExtendedOperands(Tree srcStatementNode, Constants LANG1) {
         List<Tree> infixExpressions1 = TreeUtilFunctions.findChildrenByTypeRecursively(srcStatementNode, LANG1.INFIX_EXPRESSION);
         if(srcStatementNode.getType().name.equals(LANG1.INFIX_EXPRESSION)) {
@@ -1524,21 +1524,14 @@ public class JavaToKotlinMigration {
         }
         for(Tree infix1 : infixExpressions1) {
             List<Tree> children1 = new ArrayList<>(infix1.getChildren());
-            if(children1.size() <= 3 || !children1.get(1).getType().name.equals(LANG1.INFIX_EXPRESSION_OPERATOR))
+            //the operands alternate with their operators, i.e., [16, *, 1024, *, 1024]
+            if(children1.size() <= 3 || children1.size() % 2 == 0 || !operatorsBetweenOperands(children1, LANG1))
                 continue;
-            Tree operator1 = children1.get(1);
-            //the extended operators are not in the tree, so they are placed at the same distance from their left operand as the first operator
-            int distance = operator1.getPos() - children1.get(0).getEndPos();
-            Tree left = createInfixExpression(infix1.getType(), children1.get(0), operator1, children1.get(2));
-            for(int i=3; i<children1.size(); i++) {
-                Tree operand = children1.get(i);
-                DefaultTree operator = new DefaultTree(operator1.getType(), operator1.getLabel());
-                int pos = left.getEndPos() + distance;
-                if(pos < left.getEndPos() || pos + operator1.getLength() > operand.getPos())
-                    pos = Math.max(left.getEndPos(), operand.getPos() - operator1.getLength());
-                operator.setPos(pos);
-                operator.setLength(operator1.getLength());
-                if(i < children1.size() - 1) {
+            Tree left = createInfixExpression(infix1.getType(), children1.get(0), children1.get(1), children1.get(2));
+            for(int i=3; i<children1.size(); i+=2) {
+                Tree operator = children1.get(i);
+                Tree operand = children1.get(i+1);
+                if(i+1 < children1.size() - 1) {
                     left = createInfixExpression(infix1.getType(), left, operator, operand);
                 }
                 else {
@@ -1549,6 +1542,14 @@ public class JavaToKotlinMigration {
                 }
             }
         }
+    }
+
+    private static boolean operatorsBetweenOperands(List<Tree> children, Constants LANG) {
+        for(int i=1; i<children.size(); i+=2) {
+            if(!children.get(i).getType().name.equals(LANG.INFIX_EXPRESSION_OPERATOR))
+                return false;
+        }
+        return true;
     }
 
     private static Tree createInfixExpression(com.github.gumtreediff.tree.Type type, Tree left, Tree operator, Tree right) {

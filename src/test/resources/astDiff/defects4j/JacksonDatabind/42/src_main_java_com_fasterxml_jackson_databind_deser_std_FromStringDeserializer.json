@@ -5488,6 +5488,17 @@
   "firstEndPos" : 3735,
   "secondEndPos" : 3735
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 3738,
+  "secondPos" : 3738,
+  "firstEndPos" : 3739,
+  "secondEndPos" : 3739
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"' value but there was more than a single value in the array\"",
@@ -6818,6 +6829,17 @@
   "secondPos" : 4765,
   "firstEndPos" : 4778,
   "secondEndPos" : 4778
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4778,
+  "secondPos" : 4778,
+  "firstEndPos" : 4779,
+  "secondEndPos" : 4779
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

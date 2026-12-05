@@ -560,6 +560,17 @@
   "firstEndPos" : 2351,
   "secondEndPos" : 2380
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2365,
+  "secondPos" : 2396,
+  "firstEndPos" : 2366,
+  "secondEndPos" : 2397
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"\\\" alt=\\\"\\\"\"",

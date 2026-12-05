@@ -18589,6 +18589,17 @@
   "firstEndPos" : 20379,
   "secondEndPos" : 20377
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 20380,
+  "secondPos" : 20378,
+  "firstEndPos" : 20381,
+  "secondEndPos" : 20379
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "lmNorm",
@@ -22658,6 +22669,17 @@
   "secondPos" : 23418,
   "firstEndPos" : 23419,
   "secondEndPos" : 23428
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 23421,
+  "secondPos" : 23430,
+  "firstEndPos" : 23423,
+  "secondEndPos" : 23432
 }, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
@@ -31821,6 +31843,17 @@
   "secondPos" : 29213,
   "firstEndPos" : 29214,
   "secondEndPos" : 29223
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 29216,
+  "secondPos" : 29225,
+  "firstEndPos" : 29218,
+  "secondEndPos" : 29227
 }, {
   "firstType" : "ParenthesizedExpression",
   "secondType" : "ParenthesizedExpression",
@@ -45835,6 +45868,17 @@
   "secondPos" : 39002,
   "firstEndPos" : 38994,
   "secondEndPos" : 39003
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "-",
+  "secondLabel" : "-",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 38995,
+  "secondPos" : 39004,
+  "firstEndPos" : 38996,
+  "secondEndPos" : 39005
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",

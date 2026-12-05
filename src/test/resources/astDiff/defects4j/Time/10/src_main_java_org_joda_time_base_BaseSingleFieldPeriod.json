@@ -6049,6 +6049,17 @@
   "firstEndPos" : 6145,
   "secondEndPos" : 6232
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6148,
+  "secondPos" : 6235,
+  "firstEndPos" : 6149,
+  "secondEndPos" : 6236
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" is not precise in the period \"",
@@ -6059,6 +6070,17 @@
   "secondPos" : 6265,
   "firstEndPos" : 6210,
   "secondEndPos" : 6297
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 6211,
+  "secondPos" : 6298,
+  "firstEndPos" : 6212,
+  "secondEndPos" : 6299
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -11482,6 +11504,17 @@
   "secondPos" : 12461,
   "firstEndPos" : 12399,
   "secondEndPos" : 12486
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12400,
+  "secondPos" : 12487,
+  "firstEndPos" : 12401,
+  "secondEndPos" : 12488
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

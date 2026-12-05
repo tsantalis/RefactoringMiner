@@ -1935,6 +1935,17 @@
   "firstEndPos" : 2196,
   "secondEndPos" : 2205
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2197,
+  "secondPos" : 2206,
+  "firstEndPos" : 2198,
+  "secondEndPos" : 2207
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"\\\\\\\\* Licensed under the Apache License, Version 2.0 \\\\(the \\\"License\\\"\\\\); you may.*\"",
@@ -2892,6 +2903,17 @@
   "firstEndPos" : 2789,
   "secondEndPos" : 2798
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2792,
+  "secondPos" : 2801,
+  "firstEndPos" : 2794,
+  "secondEndPos" : 2803
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -2957,6 +2979,17 @@
   "secondPos" : 2852,
   "firstEndPos" : 2855,
   "secondEndPos" : 2864
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2857,
+  "secondPos" : 2866,
+  "firstEndPos" : 2859,
+  "secondEndPos" : 2868
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

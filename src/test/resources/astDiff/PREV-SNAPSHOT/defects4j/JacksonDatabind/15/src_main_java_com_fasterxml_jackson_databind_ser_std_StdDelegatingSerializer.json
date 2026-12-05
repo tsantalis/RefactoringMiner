@@ -3805,6 +3805,17 @@
   "firstEndPos" : 3035,
   "secondEndPos" : 3035
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 3037,
+  "secondPos" : 3037,
+  "firstEndPos" : 3038,
+  "secondEndPos" : 3038
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" must override 'withDelegate'\"",

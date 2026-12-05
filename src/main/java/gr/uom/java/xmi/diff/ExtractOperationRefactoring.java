@@ -4,11 +4,14 @@ import static gr.uom.java.xmi.decomposition.ReplacementUtil.isDefaultValue;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.refactoringminer.api.Refactoring;
@@ -30,6 +33,7 @@ import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.LeafMapping;
 import gr.uom.java.xmi.decomposition.ObjectCreation;
 import gr.uom.java.xmi.decomposition.OperationInvocation;
+import gr.uom.java.xmi.decomposition.StatementObject;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
@@ -128,6 +132,129 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 			}
 		}
 		return null;
+	}
+
+	//the expression returned by the extracted method is mapped with the expression each of the given calls replaced, i.e., start == Character.MIN_VALUE in isStartMin()
+	//with start == Character.MIN_VALUE for isStartMin() and range.start == Character.MIN_VALUE for range.isStartMin() (commons-lang e66ad3dd)
+	public void mapReturnedExpressionAtCallSites(List<AbstractCall> calls) {
+		UMLOperationBodyMapper parentMapper = bodyMapper.getParentMapper();
+		if(parentMapper == null || !(extractedOperation instanceof UMLOperation operation)) {
+			return;
+		}
+		StatementObject returnStatement = operation.singleReturnStatement();
+		if(returnStatement == null) {
+			return;
+		}
+		String statement = returnStatement.getString();
+		if(!statement.startsWith(LANG2.RETURN_SPACE) || !statement.endsWith(LANG2.STATEMENT_TERMINATION)) {
+			return;
+		}
+		String returnedExpression = statement.substring(LANG2.RETURN_SPACE.length(), statement.length() - LANG2.STATEMENT_TERMINATION.length());
+		List<LeafExpression> expressions2 = returnStatement.findExpression(returnedExpression);
+		if(expressions2.size() != 1) {
+			return;
+		}
+		for(AbstractCall call : calls) {
+			String expression1 = expressionAtCallSite(returnedExpression, returnStatement, operation, call);
+			if(expression1 == null) {
+				continue;
+			}
+			for(AbstractCodeMapping parentMapping : parentMapper.getMappings()) {
+				if(containsCall(parentMapping.getFragment2(), call) && !callsMethodNamed(parentMapping.getFragment1(), call.getName())) {
+					for(LeafExpression leafExpression1 : parentMapping.getFragment1().findExpression(expression1)) {
+						if(!containsMapping(leafExpression1, expressions2.get(0)) && !withinMappedStatement(leafExpression1)) {
+							bodyMapper.addMapping(new LeafMapping(leafExpression1, expressions2.get(0), sourceOperationBeforeExtraction, extractedOperation));
+							extractedCodeFragmentsFromSourceOperation.add(leafExpression1);
+							extractedCodeFragmentsToExtractedOperation.add(expressions2.get(0));
+						}
+					}
+				}
+			}
+		}
+	}
+
+	//the returned expression with the arguments of the call in place of the parameters, and the fields qualified with the receiver of the call
+	private String expressionAtCallSite(String returnedExpression, StatementObject returnStatement, UMLOperation operation, AbstractCall call) {
+		List<String> parameterNames = operation.getParameterNameList();
+		if(parameterNames.size() != call.arguments().size()) {
+			return null;
+		}
+		String receiver = call.getExpression();
+		Map<String, String> replacements = new LinkedHashMap<>();
+		for(int i=0; i<parameterNames.size(); i++) {
+			replacements.put(parameterNames.get(i), call.arguments().get(i));
+		}
+		if(receiver != null && !receiver.equals(LANG2.THIS)) {
+			//the parts of a qualified name are not fields, i.e., Character and MIN_VALUE in Character.MIN_VALUE
+			Set<String> qualifiedNameParts = new LinkedHashSet<>();
+			for(LeafExpression variable : returnStatement.getVariables()) {
+				String name = variable.getString();
+				if(name.contains(".") && !name.startsWith(LANG2.THIS_DOT)) {
+					qualifiedNameParts.addAll(List.of(name.split("\\.")));
+				}
+			}
+			for(LeafExpression variable : returnStatement.getVariables()) {
+				String name = variable.getString();
+				if(name.startsWith(LANG2.THIS_DOT)) {
+					name = name.substring(LANG2.THIS_DOT.length());
+				}
+				if(!parameterNames.contains(name) && !name.contains(".") && !qualifiedNameParts.contains(name) && operation.getVariableDeclaration(name) == null) {
+					replacements.put(name, receiver + "." + name);
+				}
+			}
+		}
+		String expression = returnedExpression;
+		for(Map.Entry<String, String> entry : replacements.entrySet()) {
+			if(!entry.getKey().equals(entry.getValue())) {
+				Pattern name = Pattern.compile("(?<![\\w.$])(" + Pattern.quote(LANG2.THIS_DOT) + ")?" + Pattern.quote(entry.getKey()) + "(?![\\w$(])");
+				expression = name.matcher(expression).replaceAll(Matcher.quoteReplacement(entry.getValue()));
+			}
+		}
+		return expression;
+	}
+
+	//the statement already called the method before, so the call replaced no code, i.e., parameters = matchClause.resolveParameters(parameters)
+	//with matchClause.resolveParameters(parameters) before, where resolveParameters returning parameters is added to MatchClause (spring-data-neo4j 4a8f404c)
+	private static boolean callsMethodNamed(AbstractCodeFragment fragment, String name) {
+		for(AbstractCall invocation : fragment.getMethodInvocations()) {
+			if(invocation.getName().equals(name)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean containsCall(AbstractCodeFragment fragment, AbstractCall call) {
+		if(fragment instanceof CompositeStatementObject composite) {
+			for(AbstractExpression expression : composite.getExpressions()) {
+				if(expression.getLocationInfo().subsumes(call.getLocationInfo())) {
+					return true;
+				}
+			}
+			return false;
+		}
+		return fragment.getLocationInfo().subsumes(call.getLocationInfo());
+	}
+
+	//the expression is within a statement already mapped with the extracted code, whose leaves are matched through the statement mapping, i.e., session in
+	//setStatus(session ? 'connected' : 'error') mapped with return currentSession ? 'connected' : 'error', which is the argument of getErrorStatus(session),
+	//and not the expression itself mapped with the return statement, i.e., the condition range.start == Character.MIN_VALUE with return start == Character.MIN_VALUE;
+	private boolean withinMappedStatement(LeafExpression expression) {
+		for(AbstractCodeMapping mapping : bodyMapper.getMappings()) {
+			if(!mapping.getFragment1().getLocationInfo().equals(expression.getLocationInfo()) && mapping.getFragment1().getLocationInfo().subsumes(expression.getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean containsMapping(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		for(AbstractCodeMapping mapping : bodyMapper.getMappings()) {
+			if(mapping.getFragment1().getLocationInfo().equals(fragment1.getLocationInfo()) && mapping.getFragment2().getLocationInfo().equals(fragment2.getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private void checkForMatchingCallChain(AbstractCodeMapping mapping) {

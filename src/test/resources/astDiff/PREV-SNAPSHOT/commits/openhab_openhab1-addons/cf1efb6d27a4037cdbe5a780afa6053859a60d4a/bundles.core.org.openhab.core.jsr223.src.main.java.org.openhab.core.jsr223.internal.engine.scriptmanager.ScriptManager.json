@@ -7501,6 +7501,17 @@
   "firstEndPos" : 4327,
   "secondEndPos" : 4689
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 4328,
+  "secondPos" : 4690,
+  "firstEndPos" : 4329,
+  "secondEndPos" : 4691
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "foldername",

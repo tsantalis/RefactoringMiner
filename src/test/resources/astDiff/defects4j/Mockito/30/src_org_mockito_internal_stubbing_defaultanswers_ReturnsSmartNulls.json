@@ -2397,6 +2397,17 @@
   "firstEndPos" : 2278,
   "secondEndPos" : 2278
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2282,
+  "secondPos" : 2282,
+  "firstEndPos" : 2283,
+  "secondEndPos" : 2283
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\" method on mock\"",
@@ -2870,6 +2881,17 @@
   "firstEndPos" : 2574,
   "secondEndPos" : 2579
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2575,
+  "secondPos" : 2580,
+  "firstEndPos" : 2576,
+  "secondEndPos" : 2581
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",
@@ -3012,6 +3034,17 @@
   "secondPos" : 2616,
   "firstEndPos" : 2612,
   "secondEndPos" : 2617
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2614,
+  "secondPos" : 2619,
+  "firstEndPos" : 2615,
+  "secondEndPos" : 2620
 }, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",

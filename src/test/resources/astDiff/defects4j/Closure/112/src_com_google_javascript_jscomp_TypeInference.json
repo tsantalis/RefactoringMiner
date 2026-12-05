@@ -38059,6 +38059,17 @@
   "firstEndPos" : 27695,
   "secondEndPos" : 27695
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 27696,
+  "secondPos" : 27696,
+  "firstEndPos" : 27697,
+  "secondEndPos" : 27697
+}, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
   "firstLabel" : "memberName",
@@ -50180,6 +50191,17 @@
   "secondPos" : 36270,
   "firstEndPos" : 36284,
   "secondEndPos" : 36284
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 36287,
+  "secondPos" : 36287,
+  "firstEndPos" : 36289,
+  "secondEndPos" : 36289
 }, {
   "firstType" : "InfixExpression",
   "secondType" : "InfixExpression",

@@ -11303,9 +11303,9 @@
   "firstParentType" : "InfixExpression",
   "secondParentType" : "InfixExpression",
   "firstPos" : 10017,
-  "secondPos" : 11147,
+  "secondPos" : 11183,
   "firstEndPos" : 10019,
-  "secondEndPos" : 11149
+  "secondEndPos" : 11185
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -11350,6 +11350,17 @@
   "secondPos" : 11200,
   "firstEndPos" : 10047,
   "secondEndPos" : 11213
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 10050,
+  "secondPos" : 11216,
+  "firstEndPos" : 10052,
+  "secondEndPos" : 11218
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -14144,6 +14155,17 @@
   "secondPos" : 13249,
   "firstEndPos" : 12087,
   "secondEndPos" : 13253
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 12099,
+  "secondPos" : 13265,
+  "firstEndPos" : 12101,
+  "secondEndPos" : 13267
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
@@ -20800,6 +20822,17 @@
   "firstEndPos" : 16804,
   "secondEndPos" : 17970
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 16805,
+  "secondPos" : 17971,
+  "firstEndPos" : 16806,
+  "secondEndPos" : 17972
+}, {
   "firstType" : "InfixExpression",
   "secondType" : "InfixExpression",
   "firstLabel" : "",
@@ -21679,6 +21712,17 @@
   "secondPos" : 18811,
   "firstEndPos" : 17659,
   "secondEndPos" : 18825
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 17671,
+  "secondPos" : 18837,
+  "firstEndPos" : 17673,
+  "secondEndPos" : 18839
 }, {
   "firstType" : "PrefixExpression",
   "secondType" : "PrefixExpression",

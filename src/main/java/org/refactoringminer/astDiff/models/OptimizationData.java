@@ -12,6 +12,9 @@ public class OptimizationData {
     private final ExtendedMultiMappingStore subtreeMappings;
     //the same leaf mapping may belong to more than one body mapper (e.g., a refactoring body mapper and the enclosing method body mapper)
     private final Set<AbstractCodeMapping> processedLeafMappings = Collections.newSetFromMap(new IdentityHashMap<>());
+    //the last step mappings to the expression returned by an extracted method, which is shared by the expressions its calls replaced,
+    //so they keep the other mappings of their nodes, i.e., the mappings of the other call sites and of the arguments of the call
+    private final Set<AbstractCodeMapping> sharedReturnedExpressionMappings = Collections.newSetFromMap(new IdentityHashMap<>());
     //the flattenings of the source trees, shared by all OptimizationData of the project and applied after all diffs are matched
     private DeferredFlattenings deferredFlattenings;
 
@@ -25,6 +28,10 @@ public class OptimizationData {
 
     public Set<AbstractCodeMapping> getProcessedLeafMappings() {
         return processedLeafMappings;
+    }
+
+    public Set<AbstractCodeMapping> getSharedReturnedExpressionMappings() {
+        return sharedReturnedExpressionMappings;
     }
 
     public DeferredFlattenings getDeferredFlattenings() {

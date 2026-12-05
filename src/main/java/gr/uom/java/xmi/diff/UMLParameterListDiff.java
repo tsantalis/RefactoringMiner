@@ -14,9 +14,16 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.refactoringminer.api.Refactoring;
 
 import gr.uom.java.xmi.LeafType;
+import gr.uom.java.xmi.UMLOperation;
+import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.VariableDeclarationContainer;
+import gr.uom.java.xmi.decomposition.AbstractCall;
+import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
+import gr.uom.java.xmi.decomposition.ObjectCreation;
+import gr.uom.java.xmi.decomposition.StringBasedHeuristics;
+import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
 import gr.uom.java.xmi.decomposition.replacement.Replacement.ReplacementType;
@@ -103,7 +110,8 @@ public class UMLParameterListDiff {
 				//i.e., not the removed callback onTabChange and the added data collectionInfo of the destructured props of a React component
 				boolean destructured = removedParameter.isDestructuredFromObjectPattern() && addedParameter.isDestructuredFromObjectPattern();
 				if((removedParameter.equalQualifiedType(addedParameter) || typeParameterRename) && (declaredTypes ||
-						(!renamedOtherwise(removedParameter, addedParameter) && (!destructured || renamedInBody(removedParameter, addedParameter))))) {
+						(!renamedOtherwise(removedParameter, addedParameter) && (!destructured || renamedInBody(removedParameter, addedParameter)) &&
+						!argumentReplacedWithLiteral(removedOperation, addedOperation, removedParameter, addedParameter)))) {
 					if(!existsAnotherAddedParameterWithTheSameType(removedOperation, addedOperation, addedParameter)) {
 						UMLParameterDiff parameterDiff = new UMLParameterDiff(removedParameter, addedParameter, removedOperation, addedOperation, mappings, refactorings, classDiff);
 						if(!parameterDiff.isEmpty()) {
@@ -152,7 +160,8 @@ public class UMLParameterListDiff {
 					VariableDeclaration addedParameter = addedParameterIterator.next();
 					int indexOfAddedParameter = indexOfParameter(addedParametersWithoutReturnType, addedParameter);
 					if(indexOfRemovedParameter == indexOfAddedParameter &&
-							usedParameters(removedOperation, addedOperation, removedParameter, addedParameter)) {
+							usedParameters(removedOperation, addedOperation, removedParameter, addedParameter) &&
+							!argumentReplacedWithLiteral(removedOperation, addedOperation, removedParameter, addedParameter)) {
 						UMLParameterDiff parameterDiff = new UMLParameterDiff(removedParameter, addedParameter, removedOperation, addedOperation, mappings, refactorings, classDiff);
 						if(!parameterDiff.isEmpty()) {
 							parameterDiffList.add(parameterDiff);
@@ -172,7 +181,8 @@ public class UMLParameterListDiff {
 					VariableDeclaration addedParameter = addedParameterIterator.next();
 					int indexOfAddedParameter = indexOfParameter(addedParametersWithoutReturnType, addedParameter);
 					if(indexOfRemovedParameter == indexOfAddedParameter &&
-							commonTokens(removedParameter.getVariableName(), addedParameter.getVariableName())) {
+							commonTokens(removedParameter.getVariableName(), addedParameter.getVariableName()) &&
+							!argumentReplacedWithLiteral(removedOperation, addedOperation, removedParameter, addedParameter)) {
 						UMLParameterDiff parameterDiff = new UMLParameterDiff(removedParameter, addedParameter, removedOperation, addedOperation, mappings, refactorings, classDiff);
 						if(!parameterDiff.isEmpty()) {
 							parameterDiffList.add(parameterDiff);
@@ -245,6 +255,72 @@ public class UMLParameterListDiff {
 			}
 		}
 		return false;
+	}
+
+	//a mapped call passes a variable before and a literal after, or a literal before and a variable after, to parameters without declared types, so the added parameter receives another value,
+	//i.e., raise Error(stream_spec, out, err) -> raise Error('ffmpeg', out, err) for Error.__init__(stream_spec, stdout, stderr) -> Error.__init__(cmd, stdout, stderr),
+	//while declared types explain the other values passed by the calls, i.e., relationshipCreate(long startNodeId, ...) -> relationshipCreate(NodeItem startNode, ...)
+	private boolean argumentReplacedWithLiteral(VariableDeclarationContainer removedOperation, VariableDeclarationContainer addedOperation,
+			VariableDeclaration removedParameter, VariableDeclaration addedParameter) {
+		UMLModelDiff modelDiff = classDiff != null ? classDiff.getModelDiff() : null;
+		if(modelDiff == null || (removedParameter.hasDeclaredType() && addedParameter.hasDeclaredType()) || !(removedOperation instanceof UMLOperation operation1) || !(addedOperation instanceof UMLOperation operation2)) {
+			return false;
+		}
+		int index1 = parameterIndex(operation1.getParametersWithoutReturnType(), removedParameter);
+		int index2 = parameterIndex(operation2.getParametersWithoutReturnType(), addedParameter);
+		if(index1 == -1 || index2 == -1) {
+			return false;
+		}
+		for(UMLClassDiff callerClassDiff : modelDiff.getCommonClassDiffList()) {
+			for(UMLOperationBodyMapper mapper : callerClassDiff.getOperationBodyMapperList()) {
+				for(AbstractCodeMapping mapping : mapper.getMappings()) {
+					AbstractCodeFragment fragment1 = mapping.getFragment1();
+					AbstractCodeFragment fragment2 = mapping.getFragment2();
+					AbstractCall call1 = callTo(operation1, fragment1, mapper.getContainer1(), callerClassDiff, modelDiff);
+					AbstractCall call2 = call1 != null ? callTo(operation2, fragment2, mapper.getContainer2(), callerClassDiff, modelDiff) : null;
+					if(call2 != null) {
+						List<String> arguments1 = call1.argumentsOfParameters(operation1.getParametersWithoutReturnType());
+						List<String> arguments2 = call2.argumentsOfParameters(operation2.getParametersWithoutReturnType());
+						String argument1 = arguments1.get(index1);
+						String argument2 = arguments2.get(index2);
+						if(argument1 != null && argument2 != null &&
+								StringBasedHeuristics.isLiteral(argument1, fragment1) != StringBasedHeuristics.isLiteral(argument2, fragment2)) {
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	private static int parameterIndex(List<UMLParameter> parameters, VariableDeclaration parameter) {
+		for(int i=0; i<parameters.size(); i++) {
+			if(parameter.equals(parameters.get(i).getVariableDeclaration())) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	//the call of the operation in the statement, or the creation of the class of a constructor, i.e., Error(...) for Error.__init__,
+	//but not a call of a constructor by its name, which may call the constructor of the superclass, i.e., super(InputNode, self).__init__(...) does not call GlobalNode.__init__
+	private static AbstractCall callTo(UMLOperation operation, AbstractCodeFragment fragment, VariableDeclarationContainer caller,
+			UMLAbstractClassDiff callerClassDiff, UMLModelDiff modelDiff) {
+		for(AbstractCall call : fragment.getMethodInvocations()) {
+			if(operation.isConstructor() ? call.getName().equals(operation.getNonQualifiedClassName()) :
+					call.getName().equals(operation.getName()) && call.matchesOperation(operation, caller, callerClassDiff, modelDiff)) {
+				return call;
+			}
+		}
+		if(operation.isConstructor()) {
+			for(AbstractCall call : fragment.getCreations()) {
+				if(call instanceof ObjectCreation creation && creation.getType().getClassType().equals(operation.getNonQualifiedClassName())) {
+					return call;
+				}
+			}
+		}
+		return null;
 	}
 
 	//the body renames one of the parameters to, or from, another parameter, i.e., zero_pad=False, scope=s -> variable_scope=s renames scope

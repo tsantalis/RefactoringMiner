@@ -3778,7 +3778,7 @@ public class StringBasedHeuristics {
 		return true;
 	}
 
-	private static boolean isLiteral(String expression, AbstractCodeFragment statement) {
+	public static boolean isLiteral(String expression, AbstractCodeFragment statement) {
 		for(List<LeafExpression> literals : List.of(statement.getStringLiterals(), statement.getCharLiterals(), statement.getNumberLiterals(), statement.getNullLiterals(), statement.getBooleanLiterals())) {
 			for(LeafExpression literal : literals) {
 				if(literal.getString().equals(expression)) {

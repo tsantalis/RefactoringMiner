@@ -234,11 +234,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Invert Condition`
 * `Split Parameter`
 
-As of **December 1, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 5, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1169  |  3  |  2  | 0.997  | 0.998|
+|**Total**|1171  |  2  |  2  | 0.998  | 0.998|
 |Extract Method|40  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|13  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
@@ -259,7 +259,7 @@ As of **December 1, 2026** the precision and recall of RefactoringMiner on this 
 |Extract Variable|69  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|20  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|121  |  0  |  1  | 1.000  | 0.992|
-|Rename Parameter|136  |  1  |  0  | 0.993  | 1.000|
+|Rename Parameter|136  |  0  |  0  | 1.000  | 1.000|
 |Rename Attribute|28  |  0  |  0  | 1.000  | 1.000|
 |Split Parameter| 3  |  0  |  0  | 1.000  | 1.000|
 |Replace Variable With Attribute| 3  |  0  |  0  | 1.000  | 1.000|
@@ -271,8 +271,8 @@ As of **December 1, 2026** the precision and recall of RefactoringMiner on this 
 |Add Method Annotation|26  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Annotation|19  |  0  |  0  | 1.000  | 1.000|
 |Add Class Annotation| 1  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|258  |  0  |  0  | 1.000  | 1.000|
-|Remove Parameter|81  |  0  |  0  | 1.000  | 1.000|
+|Add Parameter|259  |  0  |  0  | 1.000  | 1.000|
+|Remove Parameter|82  |  0  |  0  | 1.000  | 1.000|
 |Reorder Parameter|18  |  0  |  0  | 1.000  | 1.000|
 |Encapsulate Attribute| 3  |  0  |  0  | 1.000  | 1.000|
 |Split Conditional| 3  |  0  |  0  | 1.000  | 1.000|

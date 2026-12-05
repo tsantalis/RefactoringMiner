@@ -3916,6 +3916,20 @@
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter stream_spec in method public __init__(stream_spec, stdout, stderr) from class _run.Error",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter cmd in method public __init__(cmd, stdout, stderr) from class _run.Error",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {

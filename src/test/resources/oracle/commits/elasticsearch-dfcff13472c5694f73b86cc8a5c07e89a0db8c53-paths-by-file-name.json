@@ -2,6 +2,42 @@
   "AbstractRefCounted.java": [
     "libs/core/src/main/java/org/elasticsearch/core/AbstractRefCounted.java"
   ],
+  "ActionListener.java": [
+    "server/src/main/java/org/elasticsearch/action/ActionListener.java"
+  ],
+  "AssertionError.java": [],
+  "AtomicBoolean.java": [],
+  "AtomicInteger.java": [],
+  "AtomicLong.java": [],
+  "AtomicReference.java": [],
+  "CancellableThreads.java": [
+    "server/src/main/java/org/elasticsearch/common/util/CancellableThreads.java"
+  ],
+  "Closeable.java": [],
+  "CountDownLatch.java": [],
+  "Enum.java": [],
+  "Exception.java": [],
+  "FilterInputStream.java": [],
+  "FlushRequest.java": [
+    "server/src/main/java/org/elasticsearch/action/admin/indices/flush/FlushRequest.java"
+  ],
+  "IllegalStateException.java": [],
+  "IndexShardNotRecoveringException.java": [
+    "server/src/main/java/org/elasticsearch/index/shard/IndexShardNotRecoveringException.java"
+  ],
+  "Iterable.java": [],
+  "MapperException.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MapperException.java"
+  ],
+  "MultiFileWriter.java": [
+    "server/src/main/java/org/elasticsearch/indices/recovery/MultiFileWriter.java"
+  ],
+  "RecoveryFailedException.java": [
+    "server/src/main/java/org/elasticsearch/indices/recovery/RecoveryFailedException.java"
+  ],
+  "RecoveryRequestTracker.java": [
+    "server/src/main/java/org/elasticsearch/indices/recovery/RecoveryRequestTracker.java"
+  ],
   "RecoveryTarget.java": [
     "server/src/main/java/org/elasticsearch/indices/recovery/RecoveryTarget.java"
   ],
@@ -11,7 +47,18 @@
   "RefCounted.java": [
     "libs/core/src/main/java/org/elasticsearch/core/RefCounted.java"
   ],
+  "Releasable.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/Releasable.java"
+  ],
   "Releasables.java": [
     "libs/core/src/main/java/org/elasticsearch/core/Releasables.java"
-  ]
+  ],
+  "RuntimeException.java": [],
+  "UncheckedIOException.java": [],
+  "atomic.java": [],
+  "concurrent.java": [],
+  "io.java": [],
+  "java.java": [],
+  "lang.java": [],
+  "util.java": []
 }

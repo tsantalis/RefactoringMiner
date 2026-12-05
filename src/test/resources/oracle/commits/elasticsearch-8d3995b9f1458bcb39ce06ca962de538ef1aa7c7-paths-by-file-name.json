@@ -1,4 +1,6 @@
 {
+  "? extends E.java": [],
+  "AbstractAppender.java": [],
   "AbstractNodeSerializationTests.java": [
     "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/plan/AbstractNodeSerializationTests.java"
   ],
@@ -6,13 +8,22 @@
     "x-pack/plugin/esql-core/src/test/java/org/elasticsearch/xpack/esql/core/tree/AbstractNodeTestCase.java",
     "x-pack/plugin/ql/src/test/java/org/elasticsearch/xpack/ql/tree/AbstractNodeTestCase.java"
   ],
+  "AbstractPhysicalOperationProviders.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/AbstractPhysicalOperationProviders.java"
+  ],
   "AbstractPhysicalPlanSerializationTests.java": [
     "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/plan/physical/AbstractPhysicalPlanSerializationTests.java"
+  ],
+  "AbstractRunnable.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/AbstractRunnable.java"
   ],
   "AbstractWireTestCase.java": [
     "test/framework/src/main/java/org/elasticsearch/test/AbstractWireTestCase.java"
   ],
   "Accountable.java": [],
+  "AddDefaultTopN.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/AddDefaultTopN.java"
+  ],
   "Aggregate.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Aggregate.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/Aggregate.java"
@@ -26,12 +37,46 @@
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/Alias.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Alias.java"
   ],
+  "AnalysisModule.java": [
+    "server/src/main/java/org/elasticsearch/indices/analysis/AnalysisModule.java"
+  ],
+  "Analyzer.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/Analyzer.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/Analyzer.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/Analyzer.java"
+  ],
+  "AnalyzerContext.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/AnalyzerContext.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/AnalyzerContext.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/AnalyzerContext.java"
+  ],
   "ArrayList.java": [],
+  "Arrays.java": [],
+  "AssertionError.java": [],
+  "AtomicInteger.java": [],
+  "AtomicLong.java": [],
+  "Attribute.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/Attribute.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Attribute.java"
+  ],
+  "AttributeMap.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/AttributeMap.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/AttributeMap.java"
+  ],
+  "AttributeSet.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/AttributeSet.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/AttributeSet.java"
+  ],
   "BiFunction.java": [],
+  "BigArrays.java": [
+    "server/src/main/java/org/elasticsearch/common/util/BigArrays.java"
+  ],
+  "BigInteger.java": [],
   "BinaryExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/BinaryExec.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/plan/physical/BinaryExec.java"
   ],
+  "BitSet.java": [],
   "Block.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Block.java"
   ],
@@ -48,22 +93,79 @@
     "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/data/BooleanBlock.java"
   ],
   "BooleanBuilder.java": [],
+  "BooleanFunctionEqualsElimination.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/BooleanFunctionEqualsElimination.java"
+  ],
+  "BooleanSimplification.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/BooleanSimplification.java"
+  ],
+  "BufferedReader.java": [],
   "Builder.java": [],
+  "ByteBufferStreamInput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/ByteBufferStreamInput.java"
+  ],
+  "ByteSizeValue.java": [
+    "server/src/main/java/org/elasticsearch/common/unit/ByteSizeValue.java"
+  ],
+  "BytesArray.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesArray.java"
+  ],
   "BytesRef.java": [],
   "BytesRefBlock.java": [
     "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/data/BytesRefBlock.java"
   ],
   "BytesRefBuilder.java": [],
+  "BytesReference.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesReference.java"
+  ],
   "BytesRefs.java": [
     "server/src/main/java/org/elasticsearch/common/lucene/BytesRefs.java"
   ],
+  "BytesStreamOutput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/BytesStreamOutput.java"
+  ],
+  "ChannelSet.java": [],
+  "CircuitBreaker.java": [
+    "server/src/main/java/org/elasticsearch/common/breaker/CircuitBreaker.java"
+  ],
   "Class.java": [],
   "Closeable.java": [],
-  "CodepointSetGenerator.java": [],
   "Collection.java": [],
-  "Collections.java": [],
+  "Column.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/Column.java"
+  ],
+  "ColumnExtractOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/ColumnExtractOperator.java"
+  ],
+  "ColumnLoadOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/ColumnLoadOperator.java"
+  ],
+  "CombineBinaryComparisons.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/CombineBinaryComparisons.java"
+  ],
+  "CombineDisjunctions.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/CombineDisjunctions.java"
+  ],
+  "CombineEvals.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/CombineEvals.java"
+  ],
+  "CombineProjections.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/CombineProjections.java"
+  ],
   "Comparable.java": [],
+  "Configuration.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/session/Configuration.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/session/Configuration.java"
+  ],
+  "ConstantFolding.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ConstantFolding.java"
+  ],
   "Consumer.java": [],
+  "ConvertStringToByteRef.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ConvertStringToByteRef.java"
+  ],
+  "CopyOnWriteArrayList.java": [],
+  "CyclicBarrier.java": [],
   "DataType.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/type/DataType.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataType.java"
@@ -72,61 +174,140 @@
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/type/DataTypeConverter.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataTypeConverter.java"
   ],
+  "Date.java": [],
+  "DefaultLayout.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/DefaultLayout.java"
+  ],
   "Describable.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/Describable.java"
   ],
+  "Dissect.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Dissect.java"
+  ],
   "DissectExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/DissectExec.java"
+  ],
+  "Div.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/arithmetic/Div.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/arithmetic/Div.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/predicate/operator/arithmetic/Div.java"
   ],
   "DoubleBlock.java": [
     "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/data/DoubleBlock.java"
   ],
   "DoubleBuilder.java": [],
+  "Driver.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/Driver.java"
+  ],
+  "DriverContext.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverContext.java"
+  ],
+  "E.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/math/E.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/math/E.java"
+  ],
+  "EOFException.java": [],
   "ESTestCase.java": [
     "test/framework/src/main/java/org/elasticsearch/test/ESTestCase.java"
   ],
   "ElementType.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/ElementType.java"
   ],
+  "Enrich.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Enrich.java"
+  ],
   "EnrichExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/EnrichExec.java"
   ],
+  "EnrichLookupOperator.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/enrich/EnrichLookupOperator.java"
+  ],
+  "EnrichResolution.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/EnrichResolution.java"
+  ],
   "Entry.java": [],
+  "Enum.java": [],
+  "Equals.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/comparison/Equals.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/comparison/Equals.java"
+  ],
+  "EsField.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/type/EsField.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/EsField.java"
+  ],
+  "EsIndex.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/index/EsIndex.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/index/EsIndex.java"
+  ],
+  "EsPhysicalOperationProviders.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/EsPhysicalOperationProviders.java"
+  ],
   "EsQueryExec.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/physical/EsQueryExec.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/EsQueryExec.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/plan/physical/EsQueryExec.java"
   ],
+  "EsRelation.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/EsRelation.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/EsRelation.java"
+  ],
   "EsSourceExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/EsSourceExec.java"
+  ],
+  "EsStatsQueryExec.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/EsStatsQueryExec.java"
+  ],
+  "EsqlFunctionRegistry.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/EsqlFunctionRegistry.java"
+  ],
+  "EsqlIllegalArgumentException.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/EsqlIllegalArgumentException.java"
+  ],
+  "EsqlParser.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/parser/EsqlParser.java"
   ],
   "EsqlProject.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/local/EsqlProject.java"
   ],
-  "EsqlScalarFunction.java": [
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/EsqlScalarFunction.java"
-  ],
   "EsqlTestUtils.java": [
     "x-pack/plugin/esql/qa/testFixtures/src/main/java/org/elasticsearch/xpack/esql/EsqlTestUtils.java"
+  ],
+  "EsqlTranslatorHandler.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/EsqlTranslatorHandler.java"
   ],
   "EstimatesRowSize.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/EstimatesRowSize.java"
   ],
+  "Eval.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Eval.java"
+  ],
   "EvalExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/EvalExec.java"
   ],
-  "EvaluatorMapper.java": [
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/evaluator/mapper/EvaluatorMapper.java"
+  "EvalOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/EvalOperator.java"
   ],
+  "EvalOperatorFactory.java": [],
   "ExchangeExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/ExchangeExec.java"
+  ],
+  "ExchangeLayout.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/ExchangeLayout.java"
   ],
   "ExchangeSinkExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/ExchangeSinkExec.java"
   ],
+  "ExchangeSinkOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSinkOperator.java"
+  ],
+  "ExchangeSinkOperatorFactory.java": [],
   "ExchangeSourceExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/ExchangeSourceExec.java"
   ],
+  "ExchangeSourceOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSourceOperator.java"
+  ],
+  "ExchangeSourceOperatorFactory.java": [],
   "Expression.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/Expression.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Expression.java"
@@ -134,6 +315,14 @@
   "Expressions.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/Expressions.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Expressions.java"
+  ],
+  "ExtractAggregateCommonFilter.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ExtractAggregateCommonFilter.java"
+  ],
+  "Factory.java": [],
+  "FieldAttribute.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/FieldAttribute.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/FieldAttribute.java"
   ],
   "FieldExtractExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/FieldExtractExec.java"
@@ -148,6 +337,10 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/FilterExec.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/plan/physical/FilterExec.java"
   ],
+  "FilterOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/FilterOperator.java"
+  ],
+  "FilterOperatorFactory.java": [],
   "FilterStreamInput.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/FilterStreamInput.java"
   ],
@@ -155,6 +348,10 @@
     "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/data/FloatBlock.java"
   ],
   "FloatBuilder.java": [],
+  "FoldNull.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/FoldNull.java",
+    "x-pack/plugin/sql/src/test/java/org/elasticsearch/xpack/sql/optimizer/FoldNull.java"
+  ],
   "FragmentExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/FragmentExec.java"
   ],
@@ -163,24 +360,71 @@
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/Function.java",
     "x-pack/plugin/transform/src/main/java/org/elasticsearch/xpack/transform/transforms/Function.java"
   ],
+  "FutureTask.java": [],
+  "GeoPoint.java": [
+    "server/src/main/java/org/elasticsearch/common/geo/GeoPoint.java"
+  ],
+  "GreaterThan.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/comparison/GreaterThan.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/comparison/GreaterThan.java"
+  ],
+  "GreaterThanOrEqual.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/comparison/GreaterThanOrEqual.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/comparison/GreaterThanOrEqual.java"
+  ],
+  "Grok.java": [
+    "libs/grok/src/main/java/org/elasticsearch/grok/Grok.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Grok.java"
+  ],
+  "GrokEvaluatorExtracter.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/evaluator/command/GrokEvaluatorExtracter.java"
+  ],
   "GrokExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/GrokExec.java"
   ],
   "HashJoinExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/HashJoinExec.java"
   ],
+  "HashMap.java": [],
   "HashSet.java": [],
+  "Holder.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/util/Holder.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/util/Holder.java"
+  ],
+  "IOException.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
+  "ImmediateLocalSupplier.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/local/ImmediateLocalSupplier.java"
+  ],
   "In.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/comparison/In.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/comparison/In.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/predicate/operator/comparison/In.java"
   ],
+  "InlineJoin.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/join/InlineJoin.java"
+  ],
+  "InlineStats.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/InlineStats.java"
+  ],
   "InputStream.java": [],
+  "InputStreamReader.java": [],
   "IntBlock.java": [
     "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/data/IntBlock.java"
   ],
   "IntBuilder.java": [],
   "Integer.java": [],
+  "JarInputStream.java": [],
+  "Join.java": [
+    "server/src/main/java/org/elasticsearch/cluster/coordination/Join.java",
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/logical/Join.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/join/Join.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/plan/logical/Join.java"
+  ],
+  "Key.java": [
+    "server/src/main/java/org/elasticsearch/injection/guice/Key.java"
+  ],
   "Layout.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/Layout.java"
   ],
@@ -193,6 +437,14 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/LeafPlan.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/LeafPlan.java"
   ],
+  "LessThan.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/comparison/LessThan.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/comparison/LessThan.java"
+  ],
+  "LessThanOrEqual.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/comparison/LessThanOrEqual.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/comparison/LessThanOrEqual.java"
+  ],
   "Limit.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/execution/search/Limit.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Limit.java",
@@ -202,6 +454,12 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/LimitExec.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/plan/physical/LimitExec.java"
   ],
+  "LimitOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/LimitOperator.java"
+  ],
+  "LimitedBreaker.java": [],
+  "LinkedHashMap.java": [],
+  "LinkedHashSet.java": [],
   "List.java": [],
   "Literal.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/Literal.java",
@@ -214,8 +472,27 @@
   "LiteralsOnTheRight.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/LiteralsOnTheRight.java"
   ],
+  "LocalCircuitBreaker.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/LocalCircuitBreaker.java"
+  ],
   "LocalExecutionPlanner.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/LocalExecutionPlanner.java"
+  ],
+  "LocalExecutionPlannerContext.java": [],
+  "LocalLogicalOptimizerContext.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LocalLogicalOptimizerContext.java"
+  ],
+  "LocalLogicalPlanOptimizer.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LocalLogicalPlanOptimizer.java"
+  ],
+  "LocalMapper.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/mapper/LocalMapper.java"
+  ],
+  "LocalPhysicalOptimizerContext.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LocalPhysicalOptimizerContext.java"
+  ],
+  "LocalPhysicalPlanOptimizer.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LocalPhysicalPlanOptimizer.java"
   ],
   "LocalRelation.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/physical/LocalRelation.java",
@@ -225,12 +502,14 @@
   "LocalSourceExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/LocalSourceExec.java"
   ],
+  "LocalSourceFactory.java": [],
   "LocalSourceOperator.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/LocalSourceOperator.java"
   ],
   "LocalSupplier.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/local/LocalSupplier.java"
   ],
+  "Locale.java": [],
   "Location.java": [
     "modules/lang-painless/src/main/java/org/elasticsearch/painless/Location.java",
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/tree/Location.java",
@@ -246,25 +525,46 @@
   "LogicalPlanOptimizer.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LogicalPlanOptimizer.java"
   ],
-  "LogicalPlanOptimizerTests.java": [
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/optimizer/LogicalPlanOptimizerTests.java"
-  ],
   "LongBlock.java": [
     "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/data/LongBlock.java"
   ],
   "LongBuilder.java": [],
+  "Lookup.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Lookup.java"
+  ],
+  "LookupFromIndexOperator.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/enrich/LookupFromIndexOperator.java"
+  ],
   "LookupJoinExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/LookupJoinExec.java"
   ],
   "LuceneTestCase.java": [],
+  "Map.java": [],
   "Matchers.java": [
     "server/src/main/java/org/elasticsearch/injection/guice/matcher/Matchers.java"
+  ],
+  "Metrics.java": [
+    "client/benchmark/src/main/java/org/elasticsearch/client/benchmark/metrics/Metrics.java",
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/stats/Metrics.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/stats/Metrics.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/stats/Metrics.java"
+  ],
+  "MockBigArrays.java": [
+    "test/framework/src/main/java/org/elasticsearch/common/util/MockBigArrays.java"
+  ],
+  "Mul.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/arithmetic/Mul.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/arithmetic/Mul.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/predicate/operator/arithmetic/Mul.java"
   ],
   "MvExpand.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/MvExpand.java"
   ],
   "MvExpandExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/MvExpandExec.java"
+  ],
+  "MvExpandOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/MvExpandOperator.java"
   ],
   "MvOrdering.java": [],
   "NameId.java": [
@@ -284,16 +584,30 @@
   "NamedWriteableRegistry.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteableRegistry.java"
   ],
+  "NamedXContentRegistry.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/NamedXContentRegistry.java"
+  ],
+  "NegativeArraySizeException.java": [],
   "Node.java": [
     "client/rest/src/main/java/org/elasticsearch/client/Node.java",
     "server/src/main/java/org/elasticsearch/node/Node.java",
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/tree/Node.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/Node.java"
   ],
+  "NodeEnvironment.java": [
+    "server/src/main/java/org/elasticsearch/env/NodeEnvironment.java"
+  ],
   "NodeInfo.java": [
     "server/src/main/java/org/elasticsearch/action/admin/cluster/node/info/NodeInfo.java",
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/tree/NodeInfo.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/NodeInfo.java"
+  ],
+  "NoopCircuitBreaker.java": [
+    "server/src/main/java/org/elasticsearch/common/breaker/NoopCircuitBreaker.java"
+  ],
+  "NotEquals.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/predicate/operator/comparison/NotEquals.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/operator/comparison/NotEquals.java"
   ],
   "Object.java": [],
   "Objects.java": [],
@@ -308,6 +622,18 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/OptimizerRules.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/optimizer/OptimizerRules.java"
   ],
+  "Or.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/predicate/logical/Or.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/logical/Or.java"
+  ],
+  "Order.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/Order.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Order.java"
+  ],
+  "OrderBy.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/OrderBy.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/OrderBy.java"
+  ],
   "OrderExec.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/physical/OrderExec.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/OrderExec.java",
@@ -316,14 +642,24 @@
   "OutputExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/OutputExec.java"
   ],
+  "OutputOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/OutputOperator.java"
+  ],
+  "OutputOperatorFactory.java": [],
   "OutputStream.java": [],
-  "ParameterizedRule.java": [
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/rule/ParameterizedRule.java",
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/rule/ParameterizedRule.java"
+  "Page.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Page.java"
   ],
   "ParameterizedRuleExecutor.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/rule/ParameterizedRuleExecutor.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/rule/ParameterizedRuleExecutor.java"
+  ],
+  "PartiallyFoldCase.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PartiallyFoldCase.java"
+  ],
+  "PhysicalOperation.java": [],
+  "PhysicalOperationProviders.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/PhysicalOperationProviders.java"
   ],
   "PhysicalPlan.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/physical/PhysicalPlan.java",
@@ -333,6 +669,10 @@
   "PlanStreamInput.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/util/PlanStreamInput.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanStreamInput.java"
+  ],
+  "PlanStreamOutput.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/util/PlanStreamOutput.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanStreamOutput.java"
   ],
   "PlannerUtils.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/PlannerUtils.java"
@@ -346,12 +686,86 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/ProjectExec.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/plan/physical/ProjectExec.java"
   ],
+  "ProjectOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/ProjectOperator.java"
+  ],
+  "ProjectOperatorFactory.java": [],
+  "PropagateEmptyRelation.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PropagateEmptyRelation.java"
+  ],
+  "PropagateEquals.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PropagateEquals.java"
+  ],
+  "PropagateEvalFoldables.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PropagateEvalFoldables.java"
+  ],
+  "PropagateInlineEvals.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PropagateInlineEvals.java"
+  ],
+  "PropagateNullable.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PropagateNullable.java"
+  ],
+  "PruneColumns.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PruneColumns.java"
+  ],
+  "PruneEmptyPlans.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PruneEmptyPlans.java"
+  ],
+  "PruneFilters.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PruneFilters.java"
+  ],
+  "PruneLiteralsInOrderBy.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PruneLiteralsInOrderBy.java"
+  ],
+  "PruneOrderByBeforeStats.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PruneOrderByBeforeStats.java"
+  ],
+  "PruneRedundantSortClauses.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PruneRedundantSortClauses.java"
+  ],
+  "PushDownAndCombineFilters.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PushDownAndCombineFilters.java"
+  ],
   "PushDownAndCombineLimits.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PushDownAndCombineLimits.java"
+  ],
+  "PushDownAndCombineOrderBy.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PushDownAndCombineOrderBy.java"
+  ],
+  "PushDownEnrich.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PushDownEnrich.java"
+  ],
+  "PushDownEval.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PushDownEval.java"
+  ],
+  "PushDownRegexExtract.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/PushDownRegexExtract.java"
+  ],
+  "QlIllegalArgumentException.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/QlIllegalArgumentException.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/QlIllegalArgumentException.java"
+  ],
+  "QueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/QueryBuilder.java"
+  ],
+  "QueryParam.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/parser/QueryParam.java"
   ],
   "QueryPlan.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/QueryPlan.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/QueryPlan.java"
+  ],
+  "QueryPragmas.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plugin/QueryPragmas.java"
+  ],
+  "RLike.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/predicate/regex/RLike.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/string/RLike.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/regex/RLike.java"
+  ],
+  "RLikePattern.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/predicate/regex/RLikePattern.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/regex/RLikePattern.java"
   ],
   "Random.java": [
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/math/Random.java"
@@ -361,9 +775,18 @@
   "Randomness.java": [
     "server/src/main/java/org/elasticsearch/common/Randomness.java"
   ],
+  "Range.java": [
+    "server/src/main/java/org/elasticsearch/search/aggregations/bucket/range/Range.java",
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/predicate/Range.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/Range.java"
+  ],
   "Reader.java": [],
   "RefCounted.java": [
     "libs/core/src/main/java/org/elasticsearch/core/RefCounted.java"
+  ],
+  "ReferenceAttribute.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/ReferenceAttribute.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/ReferenceAttribute.java"
   ],
   "RegexExtractExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/RegexExtractExec.java"
@@ -374,21 +797,51 @@
   "Releasables.java": [
     "libs/core/src/main/java/org/elasticsearch/core/Releasables.java"
   ],
+  "RemoveStatsOverride.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/RemoveStatsOverride.java"
+  ],
+  "ReplaceAggregateAggExpressionWithEval.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceAggregateAggExpressionWithEval.java"
+  ],
+  "ReplaceAggregateNestedExpressionWithEval.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceAggregateNestedExpressionWithEval.java"
+  ],
+  "ReplaceAliasingEvalWithProject.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceAliasingEvalWithProject.java"
+  ],
   "ReplaceLimitAndSortAsTopN.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceLimitAndSortAsTopN.java"
+  ],
+  "ReplaceOrderByExpressionWithEval.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceOrderByExpressionWithEval.java"
+  ],
+  "ReplaceRegexMatch.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceRegexMatch.java"
   ],
   "ReplaceRowAsLocalRelation.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceRowAsLocalRelation.java"
   ],
+  "ReplaceStatsFilteredAggWithEval.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceStatsFilteredAggWithEval.java"
+  ],
+  "ReplaceTrivialTypeConversions.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/ReplaceTrivialTypeConversions.java"
+  ],
   "Resolvable.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/capabilities/Resolvable.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/capabilities/Resolvable.java"
+  ],
+  "Rewriteable.java": [
+    "server/src/main/java/org/elasticsearch/index/query/Rewriteable.java"
   ],
   "Row.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Row.java"
   ],
   "RowExec.java": [],
   "RowExecSerializationTests.java": [],
+  "RowInTableLookupOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/RowInTableLookupOperator.java"
+  ],
   "RowOperator.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/RowOperator.java"
   ],
@@ -397,16 +850,50 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/rule/Rule.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/rule/Rule.java"
   ],
+  "RuleExecutionException.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/rule/RuleExecutionException.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/rule/RuleExecutionException.java"
+  ],
   "RuleExecutor.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/rule/RuleExecutor.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/rule/RuleExecutor.java"
   ],
-  "ScalarFunction.java": [
-    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/function/scalar/ScalarFunction.java",
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/scalar/ScalarFunction.java"
+  "RuntimeException.java": [],
+  "Script.java": [
+    "server/src/main/java/org/elasticsearch/script/Script.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/Script.java"
   ],
+  "SearchStats.java": [
+    "server/src/main/java/org/elasticsearch/index/search/stats/SearchStats.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/stats/SearchStats.java"
+  ],
+  "SecureString.java": [
+    "server/src/main/java/org/elasticsearch/common/settings/SecureString.java"
+  ],
+  "SetAsOptimized.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SetAsOptimized.java"
+  ],
+  "SetOnce.java": [],
   "ShowExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/ShowExec.java"
+  ],
+  "ShowOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/ShowOperator.java"
+  ],
+  "ShowOperatorFactory.java": [],
+  "SimpleFileVisitor.java": [],
+  "SimplifyComparisonsArithmetics.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SimplifyComparisonsArithmetics.java"
+  ],
+  "SizeSettings.java": [],
+  "SkipQueryOnEmptyMappings.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SkipQueryOnEmptyMappings.java"
+  ],
+  "SkipQueryOnLimitZero.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SkipQueryOnLimitZero.java"
+  ],
+  "SortOrder.java": [
+    "server/src/main/java/org/elasticsearch/search/sort/SortOrder.java"
   ],
   "Source.java": [
     "build-tools-internal/src/main/java/org/elasticsearch/gradle/internal/doc/Source.java",
@@ -425,8 +912,12 @@
   "SplitInWithFoldableValue.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SplitInWithFoldableValue.java"
   ],
+  "StablePluginsRegistry.java": [
+    "server/src/main/java/org/elasticsearch/plugins/scanners/StablePluginsRegistry.java"
+  ],
+  "Stat.java": [],
+  "StatusConsoleListener.java": [],
   "Stream.java": [],
-  "StreamInput \u0026 PlanStreamInput.java": [],
   "StreamInput.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/StreamInput.java"
   ],
@@ -434,18 +925,81 @@
     "server/src/main/java/org/elasticsearch/common/io/stream/StreamOutput.java"
   ],
   "String.java": [],
-  "SubPlan.java": [],
+  "StringBuilder.java": [],
+  "StringExtractOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/StringExtractOperator.java"
+  ],
+  "StringExtractOperatorFactory.java": [],
   "SubqueryExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/SubqueryExec.java"
   ],
+  "SubstituteFilteredExpression.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SubstituteFilteredExpression.java"
+  ],
+  "SubstituteSpatialSurrogates.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SubstituteSpatialSurrogates.java"
+  ],
+  "SubstituteSurrogatePlans.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SubstituteSurrogatePlans.java"
+  ],
+  "SubstituteSurrogates.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/SubstituteSurrogates.java"
+  ],
   "Supplier.java": [],
   "T.java": [],
+  "TestPlainActionFuture.java": [
+    "test/framework/src/main/java/org/elasticsearch/action/support/TestPlainActionFuture.java"
+  ],
+  "TestRuleAdapter.java": [],
+  "TestThreadPool.java": [
+    "test/framework/src/main/java/org/elasticsearch/threadpool/TestThreadPool.java"
+  ],
+  "Text.java": [
+    "server/src/main/java/org/elasticsearch/common/text/Text.java"
+  ],
+  "Thread.java": [],
+  "ThreadContext.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/ThreadContext.java"
+  ],
+  "TimeUnit.java": [],
+  "TimeValue.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/TimeValue.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/TimeValue.java"
+  ],
+  "ToXContent.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContent.java"
+  ],
+  "ToXContentFragment.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentFragment.java"
+  ],
+  "ToXContentObject.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentObject.java"
+  ],
   "TopN.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/TopN.java"
+  ],
+  "TopNEncoder.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/topn/TopNEncoder.java"
   ],
   "TopNExec.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/TopNExec.java"
   ],
+  "TopNOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/topn/TopNOperator.java"
+  ],
+  "TopNOperatorFactory.java": [],
+  "TranslateMetricsAggregate.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/rules/logical/TranslateMetricsAggregate.java"
+  ],
+  "TransportAddress.java": [
+    "server/src/main/java/org/elasticsearch/common/transport/TransportAddress.java"
+  ],
+  "TreeMap.java": [],
+  "Tuple.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/Tuple.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/Tuple.java"
+  ],
+  "URL.java": [],
   "UnaryExec.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/physical/UnaryExec.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/UnaryExec.java",
@@ -455,24 +1009,84 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/UnaryPlan.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/UnaryPlan.java"
   ],
+  "UncheckedIOException.java": [],
+  "UnresolvedAttribute.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/UnresolvedAttribute.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/UnresolvedAttribute.java"
+  ],
+  "UnsupportedOperationException.java": [],
+  "Values.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/aggregate/Values.java"
+  ],
+  "VerificationException.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/VerificationException.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/VerificationException.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/VerificationException.java"
+  ],
+  "Verifier.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/Verifier.java",
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/planner/Verifier.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/Verifier.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/Verifier.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/planner/Verifier.java"
+  ],
+  "Version.java": [
+    "build-tools/src/main/java/org/elasticsearch/gradle/Version.java",
+    "server/src/main/java/org/elasticsearch/Version.java",
+    "test/test-clusters/src/main/java/org/elasticsearch/test/cluster/util/Version.java",
+    "x-pack/plugin/mapper-version/src/main/java/org/elasticsearch/xpack/versionfield/Version.java"
+  ],
+  "VersionedNamedWriteable.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/VersionedNamedWriteable.java"
+  ],
+  "WildcardLike.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/predicate/regex/WildcardLike.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/string/WildcardLike.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/regex/WildcardLike.java"
+  ],
+  "WildcardPattern.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/predicate/regex/WildcardPattern.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/predicate/regex/WildcardPattern.java"
+  ],
   "Writeable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/Writeable.java"
   ],
+  "XPackLicenseState.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/license/XPackLicenseState.java"
+  ],
   "apache.java": [],
+  "appender.java": [],
+  "atomic.java": [],
   "boolean.java": [],
+  "byte.java": [],
   "carrotsearch.java": [],
+  "char.java": [],
+  "concurrent.java": [],
   "core.java": [],
+  "double.java": [],
   "elasticsearch.java": [],
   "esql.java": [],
+  "file.java": [],
+  "float.java": [],
   "function.java": [],
   "generators.java": [],
   "hamcrest.java": [],
+  "int.java": [],
   "io.java": [],
+  "jar.java": [],
   "java.java": [],
   "lang.java": [],
+  "log4j.java": [],
+  "logging.java": [],
+  "long.java": [],
   "lucene.java": [],
+  "math.java": [],
+  "net.java": [],
+  "nio.java": [],
   "org.java": [],
   "randomizedtesting.java": [],
+  "rules.java": [],
+  "status.java": [],
   "stream.java": [],
   "tests.java": [],
   "util.java": [],

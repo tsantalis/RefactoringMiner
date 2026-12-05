@@ -78,6 +78,9 @@ public class JdtVisitor  extends AbstractJdtVisitor {
             return n.toString();
         else if (n instanceof StringLiteral)
             return ((StringLiteral) n).getEscapedValue();
+        //a text block is a string literal over lines, which an edit of its content changes as it changes a string literal
+        else if (n instanceof TextBlock)
+            return ((TextBlock) n).getEscapedValue();
         else if (n instanceof NumberLiteral)
             return ((NumberLiteral) n).getToken();
         else if (n instanceof CharacterLiteral)

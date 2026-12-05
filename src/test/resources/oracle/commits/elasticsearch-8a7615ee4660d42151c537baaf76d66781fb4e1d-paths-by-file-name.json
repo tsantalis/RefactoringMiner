@@ -1,36 +1,167 @@
 {
+  "AbstractLifecycleComponent.java": [
+    "server/src/main/java/org/elasticsearch/common/component/AbstractLifecycleComponent.java"
+  ],
   "AbstractLookupService.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/enrich/AbstractLookupService.java"
   ],
   "Accountable.java": [],
+  "ActionListenerResponseHandler.java": [
+    "server/src/main/java/org/elasticsearch/action/ActionListenerResponseHandler.java"
+  ],
+  "ApplicationResourcePrivileges.java": [],
+  "ArrayList.java": [],
+  "AssertionError.java": [],
+  "AtomicReference.java": [],
+  "BigArrays.java": [
+    "server/src/main/java/org/elasticsearch/common/util/BigArrays.java"
+  ],
+  "BigInteger.java": [],
   "Block.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Block.java"
+  ],
+  "BlockFactory.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/BlockFactory.java"
   ],
   "BlockLoader.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/BlockLoader.java"
   ],
+  "BlockStreamInput.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/BlockStreamInput.java"
+  ],
+  "ByteBufferStreamInput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/ByteBufferStreamInput.java"
+  ],
+  "BytesArray.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesArray.java"
+  ],
+  "BytesRef.java": [],
+  "CancellableTask.java": [
+    "server/src/main/java/org/elasticsearch/tasks/CancellableTask.java"
+  ],
+  "ChannelActionListener.java": [
+    "server/src/main/java/org/elasticsearch/action/support/ChannelActionListener.java"
+  ],
+  "CheckedBiFunction.java": [
+    "server/src/main/java/org/elasticsearch/common/CheckedBiFunction.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/CheckedBiFunction.java"
+  ],
   "Closeable.java": [],
+  "ClusterPrivilege.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authz/privilege/ClusterPrivilege.java"
+  ],
+  "ClusterPrivilegeResolver.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authz/privilege/ClusterPrivilegeResolver.java"
+  ],
+  "ClusterService.java": [
+    "server/src/main/java/org/elasticsearch/cluster/service/ClusterService.java"
+  ],
   "Comparable.java": [],
   "DataType.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/type/DataType.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataType.java"
   ],
+  "Date.java": [],
+  "DefaultShardContext.java": [],
+  "Driver.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/Driver.java"
+  ],
+  "DriverContext.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverContext.java"
+  ],
+  "EOFException.java": [],
+  "ElementType.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/ElementType.java"
+  ],
   "EnrichLookupService.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/enrich/EnrichLookupService.java"
   ],
+  "EnrichQuerySourceOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/lookup/EnrichQuerySourceOperator.java"
+  ],
+  "Entry.java": [],
+  "Enum.java": [],
+  "EsPhysicalOperationProviders.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/EsPhysicalOperationProviders.java"
+  ],
+  "EsqlIllegalArgumentException.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/EsqlIllegalArgumentException.java"
+  ],
+  "EsqlQueryAction.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/action/EsqlQueryAction.java"
+  ],
+  "Expression.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/Expression.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Expression.java"
+  ],
+  "FieldInfo.java": [],
+  "GeoPoint.java": [
+    "server/src/main/java/org/elasticsearch/common/geo/GeoPoint.java"
+  ],
+  "HasPrivilegesRequest.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/action/user/HasPrivilegesRequest.java"
+  ],
+  "HasPrivilegesResponse.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/action/user/HasPrivilegesResponse.java"
+  ],
+  "HashMap.java": [],
+  "IOException.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
+  "IndexEventListener.java": [
+    "server/src/main/java/org/elasticsearch/index/shard/IndexEventListener.java"
+  ],
+  "IndicesPrivileges.java": [],
   "IndicesRequest.java": [
     "server/src/main/java/org/elasticsearch/action/IndicesRequest.java"
   ],
   "InputStream.java": [],
+  "LifecycleComponent.java": [
+    "server/src/main/java/org/elasticsearch/common/component/LifecycleComponent.java"
+  ],
+  "List.java": [],
+  "LocalCircuitBreaker.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/LocalCircuitBreaker.java"
+  ],
+  "Locale.java": [],
+  "Map.java": [],
   "MappedFieldType.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/MappedFieldType.java"
+  ],
+  "MergePositionsOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/lookup/MergePositionsOperator.java"
+  ],
+  "NamedClusterPrivilege.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authz/privilege/NamedClusterPrivilege.java"
+  ],
+  "NamedExpression.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/expression/NamedExpression.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/NamedExpression.java"
   ],
   "NamedWriteable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteable.java"
   ],
+  "NegativeArraySizeException.java": [],
+  "Node.java": [
+    "client/rest/src/main/java/org/elasticsearch/client/Node.java",
+    "server/src/main/java/org/elasticsearch/node/Node.java",
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/tree/Node.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/Node.java"
+  ],
+  "Object.java": [],
+  "OutputOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/OutputOperator.java"
+  ],
+  "Page.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Page.java"
+  ],
   "PlanStreamInput.java": [
     "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/util/PlanStreamInput.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanStreamInput.java"
+  ],
+  "PlanStreamOutput.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/util/PlanStreamOutput.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanStreamOutput.java"
   ],
   "QueryRewriteContext.java": [
     "server/src/main/java/org/elasticsearch/index/query/QueryRewriteContext.java"
@@ -41,21 +172,95 @@
   "Releasable.java": [
     "libs/core/src/main/java/org/elasticsearch/core/Releasable.java"
   ],
+  "ReportingService.java": [
+    "server/src/main/java/org/elasticsearch/node/ReportingService.java"
+  ],
+  "Request.java": [
+    "client/rest/src/main/java/org/elasticsearch/client/Request.java",
+    "x-pack/plugin/inference/src/main/java/org/elasticsearch/xpack/inference/external/request/Request.java"
+  ],
+  "Resolvable.java": [
+    "x-pack/plugin/esql-core/src/main/java/org/elasticsearch/xpack/esql/core/capabilities/Resolvable.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/capabilities/Resolvable.java"
+  ],
+  "RoleDescriptor.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authz/RoleDescriptor.java"
+  ],
   "SearchExecutionContext.java": [
     "server/src/main/java/org/elasticsearch/index/query/SearchExecutionContext.java"
   ],
+  "SearchService.java": [
+    "server/src/main/java/org/elasticsearch/search/SearchService.java"
+  ],
+  "SecureString.java": [
+    "server/src/main/java/org/elasticsearch/common/settings/SecureString.java"
+  ],
+  "SecurityContext.java": [
+    "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/SecurityContext.java"
+  ],
+  "ShardContext.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/lucene/ShardContext.java"
+  ],
+  "ShardId.java": [
+    "server/src/main/java/org/elasticsearch/index/shard/ShardId.java"
+  ],
+  "ShardSearchRequest.java": [
+    "server/src/main/java/org/elasticsearch/search/internal/ShardSearchRequest.java"
+  ],
+  "SizeSettings.java": [],
   "StreamInput.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/StreamInput.java"
   ],
   "String.java": [],
+  "Text.java": [
+    "server/src/main/java/org/elasticsearch/common/text/Text.java"
+  ],
+  "TimeUnit.java": [],
+  "TimeValue.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/TimeValue.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/TimeValue.java"
+  ],
+  "ToXContent.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContent.java"
+  ],
+  "ToXContentFragment.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentFragment.java"
+  ],
+  "TransportConnectionListener.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportConnectionListener.java"
+  ],
+  "TransportMessage.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportMessage.java"
+  ],
+  "TransportMessageListener.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportMessageListener.java"
+  ],
   "TransportRequest.java": [
     "server/src/main/java/org/elasticsearch/transport/TransportRequest.java"
+  ],
+  "TransportRequestHandler.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportRequestHandler.java"
+  ],
+  "TransportResponse.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportResponse.java"
+  ],
+  "TransportService.java": [
+    "server/src/main/java/org/elasticsearch/transport/TransportService.java"
   ],
   "TransportVersion.java": [
     "server/src/main/java/org/elasticsearch/TransportVersion.java"
   ],
   "TransportVersions.java": [
     "server/src/main/java/org/elasticsearch/TransportVersions.java"
+  ],
+  "TreeMap.java": [],
+  "TreeSet.java": [],
+  "UnavailableShardsException.java": [
+    "server/src/main/java/org/elasticsearch/action/UnavailableShardsException.java"
+  ],
+  "UnsupportedOperationException.java": [],
+  "ValuesSourceReaderOperator.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/lucene/ValuesSourceReaderOperator.java"
   ],
   "VersionId.java": [
     "server/src/main/java/org/elasticsearch/common/VersionId.java"
@@ -64,9 +269,20 @@
     "server/src/main/java/org/elasticsearch/common/io/stream/Writeable.java"
   ],
   "apache.java": [],
+  "atomic.java": [],
+  "byte.java": [],
+  "char.java": [],
+  "concurrent.java": [],
+  "double.java": [],
   "elasticsearch.java": [],
+  "float.java": [],
+  "int.java": [],
   "io.java": [],
+  "java.java": [],
+  "lang.java": [],
+  "long.java": [],
   "lucene.java": [],
+  "math.java": [],
   "org.java": [],
   "transport.java": [],
   "util.java": []

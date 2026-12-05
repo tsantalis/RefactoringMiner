@@ -3,17 +3,11 @@
     "codec-http2/src/main/java/io/netty/handler/codec/http2/AbstractHttp2StreamFrame.java"
   ],
   "Boolean.java": [],
-  "ByteBuf.java": [
-    "buffer/src/main/java/io/netty/buffer/ByteBuf.java"
-  ],
-  "ByteBufConvertible.java": [
-    "buffer/src/main/java/io/netty/buffer/ByteBufConvertible.java"
-  ],
-  "ByteBufUtil.java": [
-    "buffer/src/main/java/io/netty/buffer/ByteBufUtil.java"
-  ],
   "ByteToMessageDecoder.java": [
     "codec/src/main/java/io/netty/handler/codec/ByteToMessageDecoder.java"
+  ],
+  "ChannelFutureListener.java": [
+    "transport/src/main/java/io/netty/channel/ChannelFutureListener.java"
   ],
   "ChannelHandler.java": [
     "transport/src/main/java/io/netty/channel/ChannelHandler.java"
@@ -32,15 +26,37 @@
   ],
   "CharObjectHashMap.java": [],
   "CharSequence.java": [],
-  "Charset.java": [],
-  "CharsetUtil.java": [
-    "common/src/main/java/io/netty/util/CharsetUtil.java"
-  ],
   "Closeable.java": [],
   "Collection.java": [],
-  "Comparable.java": [],
+  "DefaultHttp2DataFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2DataFrame.java"
+  ],
+  "DefaultHttp2GoAwayFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2GoAwayFrame.java"
+  ],
+  "DefaultHttp2HeadersFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2HeadersFrame.java"
+  ],
   "DefaultHttp2PingFrame.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2PingFrame.java"
+  ],
+  "DefaultHttp2PriorityFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2PriorityFrame.java"
+  ],
+  "DefaultHttp2PushPromiseFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2PushPromiseFrame.java"
+  ],
+  "DefaultHttp2ResetFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2ResetFrame.java"
+  ],
+  "DefaultHttp2SettingsFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2SettingsFrame.java"
+  ],
+  "DefaultHttp2UnknownFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2UnknownFrame.java"
+  ],
+  "DefaultHttp2WindowUpdateFrame.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/DefaultHttp2WindowUpdateFrame.java"
   ],
   "Http2CodecUtil.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2CodecUtil.java"
@@ -66,20 +82,23 @@
   "Http2Frame.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2Frame.java"
   ],
-  "Http2FrameCodec.java": [
-    "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2FrameCodec.java"
-  ],
   "Http2FrameListener.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2FrameListener.java"
   ],
   "Http2FrameStream.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2FrameStream.java"
   ],
+  "Http2FrameStreamException.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2FrameStreamException.java"
+  ],
   "Http2FrameWriter.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2FrameWriter.java"
   ],
   "Http2LifecycleManager.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2LifecycleManager.java"
+  ],
+  "Http2NoMoreStreamIdsException.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2NoMoreStreamIdsException.java"
   ],
   "Http2PingFrame.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2PingFrame.java"
@@ -93,22 +112,27 @@
   "Http2StreamFrame.java": [
     "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2StreamFrame.java"
   ],
+  "Http2StreamVisitor.java": [
+    "codec-http2/src/main/java/io/netty/handler/codec/http2/Http2StreamVisitor.java"
+  ],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
+  "IntObjectHashMap.java": [],
   "Listener.java": [],
   "Object.java": [],
   "ObjectUtil.java": [
     "common/src/main/java/io/netty/util/internal/ObjectUtil.java"
   ],
   "PropertyKey.java": [],
-  "ReferenceCounted.java": [
-    "common/src/main/java/io/netty/util/ReferenceCounted.java"
-  ],
+  "Runnable.java": [],
   "String.java": [],
-  "charset.java": [],
+  "UnsupportedMessageTypeException.java": [
+    "codec/src/main/java/io/netty/handler/codec/UnsupportedMessageTypeException.java"
+  ],
   "collection.java": [],
   "io.java": [],
   "java.java": [],
   "lang.java": [],
   "netty.java": [],
-  "nio.java": [],
   "util.java": []
 }

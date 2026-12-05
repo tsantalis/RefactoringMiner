@@ -1,15 +1,32 @@
 {
-  "AsciiString.java": [
-    "common/src/main/java/io/netty/util/AsciiString.java"
+  "AbstractByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/AbstractByteBuf.java"
+  ],
+  "AbstractChannel.java": [
+    "transport/src/main/java/io/netty/channel/AbstractChannel.java"
+  ],
+  "ArrayList.java": [],
+  "AttributeMap.java": [
+    "common/src/main/java/io/netty/util/AttributeMap.java"
   ],
   "ByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBuf.java"
   ],
+  "ByteBufAllocator.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBufAllocator.java"
+  ],
   "ByteBufConvertible.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBufConvertible.java"
   ],
+  "ByteBufUtil.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBufUtil.java"
+  ],
+  "ByteBuffer.java": [],
   "ByteToMessageDecoder.java": [
     "codec/src/main/java/io/netty/handler/codec/ByteToMessageDecoder.java"
+  ],
+  "Channel.java": [
+    "transport/src/main/java/io/netty/channel/Channel.java"
   ],
   "ChannelHandler.java": [
     "transport/src/main/java/io/netty/channel/ChannelHandler.java"
@@ -23,20 +40,39 @@
   "ChannelInboundHandlerAdapter.java": [
     "transport/src/main/java/io/netty/channel/ChannelInboundHandlerAdapter.java"
   ],
+  "ChannelInboundInvoker.java": [
+    "transport/src/main/java/io/netty/channel/ChannelInboundInvoker.java"
+  ],
+  "ChannelOutboundInvoker.java": [
+    "transport/src/main/java/io/netty/channel/ChannelOutboundInvoker.java"
+  ],
+  "ChannelPipeline.java": [
+    "transport/src/main/java/io/netty/channel/ChannelPipeline.java"
+  ],
   "CharBuffer.java": [],
   "CharSequence.java": [],
   "Charset.java": [],
+  "CharsetEncoder.java": [],
   "CharsetUtil.java": [
     "common/src/main/java/io/netty/util/CharsetUtil.java"
   ],
-  "Cloneable.java": [],
+  "CodingErrorAction.java": [],
   "Collection.java": [],
   "Comparable.java": [],
+  "CompositeByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/CompositeByteBuf.java"
+  ],
   "DecoderResultProvider.java": [
     "codec/src/main/java/io/netty/handler/codec/DecoderResultProvider.java"
   ],
-  "DefaultHttpHeadersFactory.java": [
-    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultHttpHeadersFactory.java"
+  "DefaultAttributeMap.java": [
+    "common/src/main/java/io/netty/util/DefaultAttributeMap.java"
+  ],
+  "DefaultFullHttpRequest.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultFullHttpRequest.java"
+  ],
+  "DefaultFullHttpResponse.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultFullHttpResponse.java"
   ],
   "DefaultHttpMessage.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/DefaultHttpMessage.java"
@@ -49,6 +85,12 @@
   ],
   "DefaultHttpResponse.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/DefaultHttpResponse.java"
+  ],
+  "EmbeddedChannel.java": [
+    "transport/src/main/java/io/netty/channel/embedded/EmbeddedChannel.java"
+  ],
+  "FixedCompositeByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/FixedCompositeByteBuf.java"
   ],
   "HttpDecoderConfig.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/HttpDecoderConfig.java"
@@ -80,23 +122,14 @@
   "HttpRequestDecoder.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/HttpRequestDecoder.java"
   ],
-  "HttpRequestDecoderTest.java": [
-    "codec-http/src/test/java/io/netty/handler/codec/http/HttpRequestDecoderTest.java"
-  ],
   "HttpResponse.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/HttpResponse.java"
   ],
   "HttpResponseDecoder.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/HttpResponseDecoder.java"
   ],
-  "HttpResponseDecoderTest.java": [
-    "codec-http/src/test/java/io/netty/handler/codec/http/HttpResponseDecoderTest.java"
-  ],
   "HttpResponseStatus.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/HttpResponseStatus.java"
-  ],
-  "HttpStatusClass.java": [
-    "codec-http/src/main/java/io/netty/handler/codec/http/HttpStatusClass.java"
   ],
   "HttpVersion.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/HttpVersion.java"
@@ -104,18 +137,55 @@
   "IllegalArgumentException.java": [],
   "Integer.java": [],
   "Iterable.java": [],
+  "Map.java": [],
   "Matcher.java": [],
+  "Math.java": [],
+  "NullPointerException.java": [],
   "ObjectUtil.java": [
     "common/src/main/java/io/netty/util/internal/ObjectUtil.java"
   ],
   "Pattern.java": [],
+  "PlatformDependent.java": [
+    "common/src/main/java/io/netty/util/internal/PlatformDependent.java"
+  ],
+  "Random.java": [],
+  "ReadOnlyByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/ReadOnlyByteBuf.java"
+  ],
+  "ReadOnlyByteBufferBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/ReadOnlyByteBufferBuf.java"
+  ],
+  "ReadOnlyUnsafeDirectByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/ReadOnlyUnsafeDirectByteBuf.java"
+  ],
   "ReferenceCounted.java": [
     "common/src/main/java/io/netty/util/ReferenceCounted.java"
   ],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringUtil.java": [
+    "common/src/main/java/io/netty/util/internal/StringUtil.java"
+  ],
   "Unpooled.java": [
     "buffer/src/main/java/io/netty/buffer/Unpooled.java"
   ],
+  "UnpooledDirectByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/UnpooledDirectByteBuf.java"
+  ],
+  "UnpooledHeapByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/UnpooledHeapByteBuf.java"
+  ],
+  "UnpooledUnsafeDirectByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/UnpooledUnsafeDirectByteBuf.java"
+  ],
+  "UnreleasableByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/UnreleasableByteBuf.java"
+  ],
+  "WrappedUnpooledUnsafeDirectByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/WrappedUnpooledUnsafeDirectByteBuf.java"
+  ],
+  "byte.java": [],
+  "char.java": [],
   "charset.java": [],
   "java.java": [],
   "lang.java": [],

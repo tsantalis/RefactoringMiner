@@ -1,4 +1,5 @@
 {
+  "?.java": [],
   "AbstractAppender.java": [],
   "AbstractConfigurationFunctionTestCase.java": [
     "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/scalar/AbstractConfigurationFunctionTestCase.java"
@@ -6,18 +7,21 @@
   "AbstractFunctionTestCase.java": [
     "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/AbstractFunctionTestCase.java"
   ],
+  "AbstractMap.java": [],
   "AbstractPageMappingOperator.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/AbstractPageMappingOperator.java"
   ],
   "AbstractScopedSettings.java": [
     "server/src/main/java/org/elasticsearch/common/settings/AbstractScopedSettings.java"
   ],
+  "AbstractSet.java": [],
   "Accountable.java": [],
   "ActionPlugin.java": [
     "server/src/main/java/org/elasticsearch/plugins/ActionPlugin.java"
   ],
-  "AggregateFunction.java": [
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/aggregate/AggregateFunction.java"
+  "ActualResults.java": [],
+  "AnalysisModule.java": [
+    "server/src/main/java/org/elasticsearch/indices/analysis/AnalysisModule.java"
   ],
   "AnalysisRegistry.java": [
     "server/src/main/java/org/elasticsearch/index/analysis/AnalysisRegistry.java"
@@ -27,11 +31,28 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/Analyzer.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/Analyzer.java"
   ],
+  "AnalyzerContext.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/AnalyzerContext.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/AnalyzerContext.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/AnalyzerContext.java"
+  ],
+  "ArgSignature.java": [],
+  "ArithmeticException.java": [],
+  "ArrayList.java": [],
   "Arrays.java": [],
+  "AssertionError.java": [],
+  "AtomicInteger.java": [],
   "Attribute.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Attribute.java"
   ],
-  "BiFunction.java": [],
+  "AttributeSet.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/AttributeSet.java"
+  ],
+  "BigArrays.java": [
+    "server/src/main/java/org/elasticsearch/common/util/BigArrays.java"
+  ],
+  "BigInteger.java": [],
+  "BitSet.java": [],
   "Block.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Block.java"
   ],
@@ -41,29 +62,62 @@
   "BlockLoader.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/BlockLoader.java"
   ],
+  "BlockUtils.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/BlockUtils.java"
+  ],
+  "BoolQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/BoolQueryBuilder.java"
+  ],
+  "Boolean.java": [],
   "Builder.java": [],
-  "ByteSizeValue.java": [
-    "server/src/main/java/org/elasticsearch/common/unit/ByteSizeValue.java"
+  "BytesArray.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesArray.java"
   ],
   "BytesRef.java": [],
-  "Class.java": [],
-  "Closeable.java": [],
-  "CodepointSetGenerator.java": [],
-  "Collection.java": [],
-  "CollectionUtils.java": [
-    "server/src/main/java/org/elasticsearch/common/util/CollectionUtils.java",
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/util/CollectionUtils.java"
+  "BytesRefBuilder.java": [],
+  "BytesReference.java": [
+    "server/src/main/java/org/elasticsearch/common/bytes/BytesReference.java"
   ],
-  "Collections.java": [],
-  "Comparable.java": [],
+  "BytesStreamOutput.java": [
+    "server/src/main/java/org/elasticsearch/common/io/stream/BytesStreamOutput.java"
+  ],
+  "CancellableTask.java": [
+    "server/src/main/java/org/elasticsearch/tasks/CancellableTask.java"
+  ],
+  "CircuitBreaker.java": [
+    "server/src/main/java/org/elasticsearch/common/breaker/CircuitBreaker.java"
+  ],
+  "Class.java": [],
+  "ClassModel.java": [],
+  "Closeable.java": [],
+  "Collection.java": [],
+  "Collector.java": [
+    "x-pack/plugin/monitoring/src/main/java/org/elasticsearch/xpack/monitoring/collector/Collector.java"
+  ],
+  "Collectors.java": [],
+  "Comparator.java": [],
   "Configuration.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/session/Configuration.java"
   ],
-  "CsvTests.java": [
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/CsvTests.java"
+  "ConstantInput.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/pipeline/ConstantInput.java"
+  ],
+  "CopyOnWriteArrayList.java": [],
+  "CrankyCircuitBreakerService.java": [
+    "test/framework/src/main/java/org/elasticsearch/indices/CrankyCircuitBreakerService.java"
+  ],
+  "CsvTestUtils.java": [
+    "x-pack/plugin/esql/qa/testFixtures/src/main/java/org/elasticsearch/xpack/esql/CsvTestUtils.java",
+    "x-pack/plugin/sql/qa/server/src/main/java/org/elasticsearch/xpack/sql/qa/jdbc/CsvTestUtils.java"
+  ],
+  "CsvTestsDataLoader.java": [
+    "x-pack/plugin/esql/qa/testFixtures/src/main/java/org/elasticsearch/xpack/esql/CsvTestsDataLoader.java"
   ],
   "DataType.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataType.java"
+  ],
+  "DataTypeRegistry.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataTypeRegistry.java"
   ],
   "DataTypes.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/DataTypes.java"
@@ -71,17 +125,22 @@
   "DateExtract.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateExtract.java"
   ],
-  "DateExtractTests.java": [
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateExtractTests.java"
+  "DateExtractConstantEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateExtractConstantEvaluator.java"
+  ],
+  "DateExtractEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateExtractEvaluator.java"
   ],
   "DateFormat.java": [
     "modules/ingest-common/src/main/java/org/elasticsearch/ingest/common/DateFormat.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateFormat.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/datetime/DateFormat.java"
   ],
-  "DateFormatTests.java": [
-    "modules/ingest-common/src/test/java/org/elasticsearch/ingest/common/DateFormatTests.java",
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateFormatTests.java"
+  "DateFormatConstantEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateFormatConstantEvaluator.java"
+  ],
+  "DateFormatEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/date/DateFormatEvaluator.java"
   ],
   "DateUtils.java": [
     "server/src/main/java/org/elasticsearch/common/time/DateUtils.java",
@@ -90,23 +149,58 @@
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/util/DateUtils.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/util/DateUtils.java"
   ],
+  "DeepCopy.java": [
+    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/DeepCopy.java"
+  ],
   "Diffable.java": [
     "server/src/main/java/org/elasticsearch/cluster/Diffable.java"
+  ],
+  "DiffableUtils.java": [
+    "server/src/main/java/org/elasticsearch/cluster/DiffableUtils.java"
+  ],
+  "DisabledSearchStats.java": [
+    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/stats/DisabledSearchStats.java"
+  ],
+  "DriverContext.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverContext.java"
+  ],
+  "DriverRunner.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/DriverRunner.java"
+  ],
+  "E.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/math/E.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/math/E.java"
   ],
   "ERROR.java": [],
   "ESTestCase.java": [
     "test/framework/src/main/java/org/elasticsearch/test/ESTestCase.java"
   ],
-  "ElementType.java": [
-    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/ElementType.java"
+  "ElasticsearchException.java": [
+    "server/src/main/java/org/elasticsearch/ElasticsearchException.java"
   ],
+  "ElasticsearchGenerationException.java": [
+    "server/src/main/java/org/elasticsearch/ElasticsearchGenerationException.java"
+  ],
+  "ElasticsearchParseException.java": [
+    "server/src/main/java/org/elasticsearch/ElasticsearchParseException.java"
+  ],
+  "Enrich.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/Enrich.java"
+  ],
+  "EnrichConfig.java": [],
+  "EnrichResolution.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/EnrichResolution.java"
+  ],
+  "Entry.java": [],
   "Enum.java": [],
-  "EnumSet.java": [],
-  "Environment.java": [
-    "server/src/main/java/org/elasticsearch/env/Environment.java"
-  ],
   "EqualsHashCodeTestUtils.java": [
     "test/framework/src/main/java/org/elasticsearch/test/EqualsHashCodeTestUtils.java"
+  ],
+  "EsField.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/type/EsField.java"
+  ],
+  "EsIndex.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/index/EsIndex.java"
   ],
   "EsqlConfiguration.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/session/EsqlConfiguration.java"
@@ -114,8 +208,20 @@
   "EsqlConfigurationFunction.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/EsqlConfigurationFunction.java"
   ],
+  "EsqlDataTypeRegistry.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/type/EsqlDataTypeRegistry.java"
+  ],
   "EsqlDataTypes.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/type/EsqlDataTypes.java"
+  ],
+  "EsqlFunctionRegistry.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/EsqlFunctionRegistry.java"
+  ],
+  "EsqlIndexResolver.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/session/EsqlIndexResolver.java"
+  ],
+  "EsqlParser.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/parser/EsqlParser.java"
   ],
   "EsqlPlugin.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plugin/EsqlPlugin.java"
@@ -132,14 +238,27 @@
   "EstimatesRowSize.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/EstimatesRowSize.java"
   ],
-  "EvalMapper.java": [
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/evaluator/EvalMapper.java"
-  ],
   "EvalOperator.java": [
     "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/EvalOperator.java"
   ],
+  "Evaluator.java": [
+    "x-pack/plugin/esql/compute/ann/src/main/java/org/elasticsearch/compute/ann/Evaluator.java"
+  ],
+  "EvaluatorFactory.java": [],
   "EvaluatorMapper.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/evaluator/mapper/EvaluatorMapper.java"
+  ],
+  "ExchangeService.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeService.java"
+  ],
+  "ExchangeSinkHandler.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSinkHandler.java"
+  ],
+  "ExchangeSourceHandler.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/exchange/ExchangeSourceHandler.java"
+  ],
+  "ExistsQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/ExistsQueryBuilder.java"
   ],
   "Expression.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Expression.java"
@@ -152,6 +271,9 @@
   "FilterStreamInput.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/FilterStreamInput.java"
   ],
+  "FixedExecutorBuilder.java": [
+    "server/src/main/java/org/elasticsearch/threadpool/FixedExecutorBuilder.java"
+  ],
   "FoldNull.java": [
     "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/optimizer/FoldNull.java",
     "x-pack/plugin/sql/src/test/java/org/elasticsearch/xpack/sql/optimizer/FoldNull.java"
@@ -163,28 +285,23 @@
   "FunctionDefinition.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/FunctionDefinition.java"
   ],
-  "GroupingFunction.java": [
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/grouping/GroupingFunction.java",
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/grouping/GroupingFunction.java"
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "IOException.java": [],
+  "IdentityHashMap.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
+  "IndexResolution.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/index/IndexResolution.java"
   ],
-  "IndexCreationContext.java": [],
-  "IndexMetadata.java": [
-    "server/src/main/java/org/elasticsearch/cluster/metadata/IndexMetadata.java"
-  ],
-  "IndexService.java": [
-    "server/src/main/java/org/elasticsearch/index/IndexService.java"
-  ],
-  "IndexSettings.java": [
-    "server/src/main/java/org/elasticsearch/index/IndexSettings.java"
-  ],
-  "IndexVersion.java": [
-    "server/src/main/java/org/elasticsearch/index/IndexVersion.java"
+  "IndexResolver.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/index/IndexResolver.java"
   ],
   "InputStream.java": [],
-  "Instant.java": [],
-  "IntervalScripting.java": [
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/scalar/IntervalScripting.java"
+  "InvalidArgumentException.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/InvalidArgumentException.java"
   ],
+  "Iterator.java": [],
   "Layout.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/Layout.java"
   ],
@@ -203,22 +320,50 @@
     "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/common/notifications/Level.java",
     "x-pack/plugin/ml/src/main/java/org/elasticsearch/xpack/ml/job/process/normalizer/Level.java"
   ],
+  "LevenshteinDistance.java": [],
+  "LinkedHashMap.java": [],
   "List.java": [],
   "Literal.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Literal.java"
+  ],
+  "LocalExecutionPlanner.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/LocalExecutionPlanner.java"
+  ],
+  "LocalLogicalOptimizerContext.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LocalLogicalOptimizerContext.java"
+  ],
+  "LocalLogicalPlanOptimizer.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LocalLogicalPlanOptimizer.java"
+  ],
+  "LocalPhysicalOptimizerContext.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LocalPhysicalOptimizerContext.java"
+  ],
+  "LocalRelation.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/physical/LocalRelation.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/logical/local/LocalRelation.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/plan/logical/LocalRelation.java"
   ],
   "Locale.java": [],
   "Log.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/math/Log.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/math/Log.java"
   ],
-  "LogEvent.java": [],
+  "LogConstantEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/LogConstantEvaluator.java"
+  ],
+  "LogEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/LogEvaluator.java"
+  ],
+  "LogicalOptimizerContext.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LogicalOptimizerContext.java"
+  ],
   "LogicalPlan.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/LogicalPlan.java"
   ],
   "LogicalPlanOptimizer.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/LogicalPlanOptimizer.java"
   ],
+  "LongFunction.java": [],
   "LuceneTestCase.java": [],
   "Map.java": [],
   "Mapper.java": [
@@ -227,20 +372,62 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/Mapper.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/planner/Mapper.java"
   ],
-  "Matcher.java": [
-    "server/src/main/java/org/elasticsearch/common/inject/matcher/Matcher.java"
+  "MatchAllQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/MatchAllQueryBuilder.java"
   ],
-  "Matchers.java": [
-    "server/src/main/java/org/elasticsearch/common/inject/matcher/Matchers.java"
+  "Metrics.java": [
+    "client/benchmark/src/main/java/org/elasticsearch/client/benchmark/metrics/Metrics.java",
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/stats/Metrics.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/stats/Metrics.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/stats/Metrics.java"
+  ],
+  "MockBigArrays.java": [
+    "test/framework/src/main/java/org/elasticsearch/common/util/MockBigArrays.java"
+  ],
+  "Mode.java": [
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/Mode.java"
+  ],
+  "MultivalueDedupeBoolean.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/operator/mvdedupe/MultivalueDedupeBoolean.java"
+  ],
+  "MultivalueDedupeBytesRef.java": [
+    "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/operator/mvdedupe/MultivalueDedupeBytesRef.java"
+  ],
+  "MultivalueDedupeDouble.java": [
+    "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/operator/mvdedupe/MultivalueDedupeDouble.java"
+  ],
+  "MultivalueDedupeInt.java": [
+    "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/operator/mvdedupe/MultivalueDedupeInt.java"
+  ],
+  "MultivalueDedupeLong.java": [
+    "x-pack/plugin/esql/compute/src/main/generated-src/org/elasticsearch/compute/operator/mvdedupe/MultivalueDedupeLong.java"
   ],
   "MvSlice.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvSlice.java"
+  ],
+  "MvSliceBooleanEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvSliceBooleanEvaluator.java"
+  ],
+  "MvSliceBytesRefEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvSliceBytesRefEvaluator.java"
+  ],
+  "MvSliceDoubleEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvSliceDoubleEvaluator.java"
+  ],
+  "MvSliceIntEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvSliceIntEvaluator.java"
+  ],
+  "MvSliceLongEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvSliceLongEvaluator.java"
   ],
   "MvSort.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvSort.java"
   ],
   "MvZip.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvZip.java"
+  ],
+  "MvZipEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/multivalue/MvZipEvaluator.java"
   ],
   "NameId.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/NameId.java"
@@ -257,19 +444,21 @@
   "NamedWriteableRegistry.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteableRegistry.java"
   ],
+  "NamedXContentRegistry.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/NamedXContentRegistry.java"
+  ],
   "NavigableMap.java": [],
   "Node.java": [
     "client/rest/src/main/java/org/elasticsearch/client/Node.java",
     "server/src/main/java/org/elasticsearch/node/Node.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/Node.java"
   ],
-  "Nullability.java": [
-    "server/src/main/java/org/elasticsearch/common/inject/internal/Nullability.java",
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/Nullability.java"
+  "NodeEnvironment.java": [
+    "server/src/main/java/org/elasticsearch/env/NodeEnvironment.java"
   ],
+  "NonDiffableValueSerializer.java": [],
   "Object.java": [],
   "Objects.java": [],
-  "OffsetTime.java": [],
   "Operator.java": [
     "server/src/main/java/org/elasticsearch/index/query/Operator.java",
     "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/ml/job/config/Operator.java",
@@ -278,19 +467,20 @@
   "OptionalArgument.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/OptionalArgument.java"
   ],
+  "OutputExec.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/OutputExec.java"
+  ],
   "OutputStream.java": [],
+  "Page.java": [
+    "x-pack/plugin/esql/compute/src/main/java/org/elasticsearch/compute/data/Page.java"
+  ],
   "ParamOrdinal.java": [],
   "ParameterizedRuleExecutor.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/rule/ParameterizedRuleExecutor.java"
   ],
-  "Params.java": [
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/Params.java"
+  "PhysicalOptimizerContext.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/PhysicalOptimizerContext.java"
   ],
-  "ParamsBuilder.java": [
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/ParamsBuilder.java"
-  ],
-  "Path.java": [],
-  "PatternLayout.java": [],
   "PhysicalPlan.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/plan/physical/PhysicalPlan.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plan/physical/PhysicalPlan.java",
@@ -299,13 +489,19 @@
   "PhysicalPlanOptimizer.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/optimizer/PhysicalPlanOptimizer.java"
   ],
+  "PlaceholderResolver.java": [],
+  "PlainActionFuture.java": [
+    "server/src/main/java/org/elasticsearch/action/support/PlainActionFuture.java"
+  ],
+  "PlanExecutor.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/execution/PlanExecutor.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/execution/PlanExecutor.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/execution/PlanExecutor.java"
+  ],
   "PlanNameRegistry.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanNameRegistry.java"
   ],
   "PlanNamedReader.java": [],
-  "PlanNamedTypes.java": [
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanNamedTypes.java"
-  ],
   "PlanReader.java": [],
   "PlanStreamInput.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/io/stream/PlanStreamInput.java"
@@ -319,22 +515,58 @@
   "Pow.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/math/Pow.java"
   ],
+  "PowEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/PowEvaluator.java"
+  ],
+  "PreAnalyzer.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/PreAnalyzer.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/PreAnalyzer.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/analyzer/PreAnalyzer.java"
+  ],
   "Predicate.java": [],
+  "PropertyPlaceholder.java": [
+    "server/src/main/java/org/elasticsearch/common/settings/PropertyPlaceholder.java"
+  ],
+  "QlIllegalArgumentException.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/QlIllegalArgumentException.java"
+  ],
   "QueryPlan.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/QueryPlan.java"
   ],
   "QueryPragmas.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/plugin/QueryPragmas.java"
   ],
+  "R.java": [],
+  "RangeQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/RangeQueryBuilder.java"
+  ],
   "Reader.java": [],
   "RefCounted.java": [
     "libs/core/src/main/java/org/elasticsearch/core/RefCounted.java"
+  ],
+  "RegexpQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/RegexpQueryBuilder.java"
   ],
   "Releasable.java": [
     "libs/core/src/main/java/org/elasticsearch/core/Releasable.java"
   ],
   "Resolvable.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/capabilities/Resolvable.java"
+  ],
+  "ResolvedEnrichPolicy.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/enrich/ResolvedEnrichPolicy.java"
+  ],
+  "RestEsqlAsyncQueryAction.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/action/RestEsqlAsyncQueryAction.java"
+  ],
+  "RestEsqlDeleteAsyncResultAction.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/action/RestEsqlDeleteAsyncResultAction.java"
+  ],
+  "RestEsqlGetAsyncResultAction.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/action/RestEsqlGetAsyncResultAction.java"
+  ],
+  "RestEsqlQueryAction.java": [
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/action/RestEsqlQueryAction.java"
   ],
   "Right.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/string/Right.java",
@@ -347,22 +579,40 @@
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/math/Round.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/expression/function/scalar/math/Round.java"
   ],
+  "RoundDoubleEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/RoundDoubleEvaluator.java"
+  ],
+  "RoundDoubleNoDecimalsEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/RoundDoubleNoDecimalsEvaluator.java"
+  ],
+  "RoundIntEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/RoundIntEvaluator.java"
+  ],
+  "RoundLongEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/RoundLongEvaluator.java"
+  ],
+  "RoundUnsignedLongEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/math/RoundUnsignedLongEvaluator.java"
+  ],
   "RuleExecutor.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/rule/RuleExecutor.java"
   ],
+  "RuntimeException.java": [],
   "ScalarFunction.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/scalar/ScalarFunction.java"
   ],
-  "ScriptTemplate.java": [
-    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/ScriptTemplate.java"
+  "Script.java": [
+    "server/src/main/java/org/elasticsearch/script/Script.java",
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/gen/script/Script.java"
   ],
-  "SearchStats.java": [
-    "server/src/main/java/org/elasticsearch/index/search/stats/SearchStats.java",
-    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/stats/SearchStats.java"
+  "SecureSettings.java": [
+    "server/src/main/java/org/elasticsearch/common/settings/SecureSettings.java"
   ],
   "SerializationTestUtils.java": [
     "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/SerializationTestUtils.java"
   ],
+  "Set.java": [],
+  "SetOnce.java": [],
   "Setting.java": [
     "server/src/main/java/org/elasticsearch/common/settings/Setting.java"
   ],
@@ -370,11 +620,19 @@
   "Settings.java": [
     "server/src/main/java/org/elasticsearch/common/settings/Settings.java"
   ],
+  "SettingsException.java": [
+    "server/src/main/java/org/elasticsearch/common/settings/SettingsException.java"
+  ],
   "Source.java": [
     "build-tools-internal/src/main/java/org/elasticsearch/gradle/internal/doc/Source.java",
     "server/src/main/java/org/elasticsearch/search/lookup/Source.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/tree/Source.java"
   ],
+  "StablePluginsRegistry.java": [
+    "server/src/main/java/org/elasticsearch/plugins/scanners/StablePluginsRegistry.java"
+  ],
+  "StackTraceElement.java": [],
+  "StatusConsoleListener.java": [],
   "Stream.java": [],
   "StreamInput.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/StreamInput.java"
@@ -383,6 +641,11 @@
     "server/src/main/java/org/elasticsearch/common/io/stream/StreamOutput.java"
   ],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringJoiner.java": [],
+  "StringLiteralDeduplicator.java": [
+    "server/src/main/java/org/elasticsearch/common/util/StringLiteralDeduplicator.java"
+  ],
   "StringUtils.java": [
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/expression/function/scalar/string/StringUtils.java",
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/util/StringUtils.java",
@@ -393,9 +656,33 @@
   ],
   "Supplier.java": [],
   "T.java": [],
+  "TermQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/TermQueryBuilder.java"
+  ],
+  "TermsQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/TermsQueryBuilder.java"
+  ],
   "TestCase.java": [],
   "TestCaseSupplier.java": [
     "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/TestCaseSupplier.java"
+  ],
+  "TestLocalPhysicalPlanOptimizer.java": [
+    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/optimizer/TestLocalPhysicalPlanOptimizer.java"
+  ],
+  "TestPhysicalOperationProviders.java": [
+    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/planner/TestPhysicalOperationProviders.java"
+  ],
+  "TestPhysicalPlanOptimizer.java": [
+    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/optimizer/TestPhysicalPlanOptimizer.java"
+  ],
+  "TestRuleAdapter.java": [],
+  "TestThreadPool.java": [
+    "test/framework/src/main/java/org/elasticsearch/threadpool/TestThreadPool.java"
+  ],
+  "TestsDataset.java": [],
+  "Thread.java": [],
+  "ThreadContext.java": [
+    "server/src/main/java/org/elasticsearch/common/util/concurrent/ThreadContext.java"
   ],
   "TimeValue.java": [
     "libs/core/src/main/java/org/elasticsearch/core/TimeValue.java",
@@ -404,14 +691,14 @@
   "ToLower.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/string/ToLower.java"
   ],
-  "ToLowerTests.java": [
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/scalar/string/ToLowerTests.java"
+  "ToLowerEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/string/ToLowerEvaluator.java"
   ],
   "ToUpper.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/string/ToUpper.java"
   ],
-  "ToUpperTests.java": [
-    "x-pack/plugin/esql/src/test/java/org/elasticsearch/xpack/esql/expression/function/scalar/string/ToUpperTests.java"
+  "ToUpperEvaluator.java": [
+    "x-pack/plugin/esql/src/main/generated/org/elasticsearch/xpack/esql/expression/function/scalar/string/ToUpperEvaluator.java"
   ],
   "ToXContent.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContent.java"
@@ -422,21 +709,47 @@
   "ToXContentObject.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentObject.java"
   ],
-  "TriFunction.java": [
-    "server/src/main/java/org/elasticsearch/common/TriFunction.java"
+  "TransportAddress.java": [
+    "server/src/main/java/org/elasticsearch/common/transport/TransportAddress.java"
   ],
+  "TreeMap.java": [],
+  "TreeSet.java": [],
+  "Tuple.java": [
+    "libs/core/src/main/java/org/elasticsearch/core/Tuple.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/core/Tuple.java"
+  ],
+  "TypeResolution.java": [],
   "TypeResolutions.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/TypeResolutions.java"
   ],
   "TypedAttribute.java": [
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/TypedAttribute.java"
   ],
+  "TypedData.java": [],
+  "TypesTests.java": [
+    "x-pack/plugin/core/src/test/java/org/elasticsearch/xpack/core/ml/dataframe/analyses/TypesTests.java",
+    "x-pack/plugin/ql/src/test/java/org/elasticsearch/xpack/ql/type/TypesTests.java"
+  ],
+  "UTF8CodePoint.java": [],
+  "UnaryPlan.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/plan/logical/UnaryPlan.java"
+  ],
   "UnaryScalarFunction.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/expression/function/scalar/UnaryScalarFunction.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/expression/function/scalar/UnaryScalarFunction.java"
   ],
+  "UncheckedIOException.java": [],
+  "UnicodeUtil.java": [],
+  "UnsupportedOperationException.java": [],
   "Validatable.java": [
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/capabilities/Validatable.java"
+  ],
+  "Verifier.java": [
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/analysis/Verifier.java",
+    "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/planner/Verifier.java",
+    "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/analysis/Verifier.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/analysis/analyzer/Verifier.java",
+    "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/planner/Verifier.java"
   ],
   "Version.java": [
     "build-tools/src/main/java/org/elasticsearch/gradle/Version.java",
@@ -444,32 +757,34 @@
     "test/test-clusters/src/main/java/org/elasticsearch/test/cluster/util/Version.java",
     "x-pack/plugin/mapper-version/src/main/java/org/elasticsearch/xpack/versionfield/Version.java"
   ],
-  "VersionId.java": [
-    "server/src/main/java/org/elasticsearch/common/VersionId.java"
-  ],
   "WARN.java": [],
+  "WildcardQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/index/query/WildcardQueryBuilder.java"
+  ],
   "Writeable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/Writeable.java"
   ],
   "ZoneId.java": [],
   "apache.java": [],
   "appender.java": [],
+  "atomic.java": [],
+  "byte.java": [],
   "carrotsearch.java": [],
+  "concurrent.java": [],
   "core.java": [],
-  "file.java": [],
   "function.java": [],
-  "generators.java": [],
-  "hamcrest.java": [],
   "io.java": [],
   "java.java": [],
   "lang.java": [],
-  "layout.java": [],
   "log4j.java": [],
   "logging.java": [],
   "lucene.java": [],
-  "nio.java": [],
-  "org.java": [],
+  "math.java": [],
   "randomizedtesting.java": [],
+  "rules.java": [],
+  "search.java": [],
+  "spell.java": [],
+  "status.java": [],
   "stream.java": [],
   "tests.java": [],
   "time.java": [],

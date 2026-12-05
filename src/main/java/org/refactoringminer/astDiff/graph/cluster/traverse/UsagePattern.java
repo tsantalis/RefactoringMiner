@@ -91,31 +91,4 @@ public class UsagePattern extends AggregatorPattern implements Leaf {
     public List<Node> getSides() {
         return getUsedNodes().stream().sorted(Node.COMPARATOR).toList();
     }
-
-    @Override
-    public String base() {
-        String subject = useNode.mapping(this.getGraph());
-        Set<Node> usedNodes = getUsedNodes();
-
-        StringBuilder prompt = new StringBuilder();
-        prompt.append("# Subject:\n```\n").append(subject).append("\n```\n");
-
-        // Add immediate semantic context (surrounding code)
-        List<Node> semanticContexts = useNode.getSemanticContexts(this.getGraph());
-        if (!semanticContexts.isEmpty()) {
-            prompt.append("\n# Surrounding:\n```\n")
-                    .append(semanticContexts.get(0).mapping(this.getGraph())).append("\n```\n");
-        }
-
-        if (!usedNodes.isEmpty()) {
-            prompt.append("\n# Context:\n```\n");
-            List<String> mappings = usedNodes.stream()
-                    .map(n -> n.mapping(this.getGraph()))
-                    .toList();
-            prompt.append(String.join("\n", mappings));
-            prompt.append("\n```\n");
-        }
-
-        return prompt.toString();
-    }
 }

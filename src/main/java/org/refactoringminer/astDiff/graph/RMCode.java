@@ -30,7 +30,7 @@ final class RMCode {
             + lang.STATEMENT_TERMINATION)) {
       return null;
     }
-    VariableDeclaration local = fragment.searchVariableDeclaration(values.get(0).getString().trim());
+    VariableDeclaration local = fragment.searchVariableDeclaration(values.get(0).getString());
     return local == null || member.getParameterDeclarationList().contains(local) ? null : local;
   }
 
@@ -51,6 +51,13 @@ final class RMCode {
   // The code of the statement itself: a leaf statement, or the header of a composite statement
   static List<AbstractCodeFragment> ownCode(AbstractStatement statement) {
     return statement instanceof CompositeStatementObject composite ? new ArrayList<>(composite.getExpressions()) : List.of(statement);
+  }
+
+  // The calls and the creations of the fragment
+  static List<AbstractCall> callsOf(AbstractCodeFragment fragment) {
+    List<AbstractCall> calls = new ArrayList<>(fragment.getMethodInvocations());
+    calls.addAll(fragment.getCreations());
+    return calls;
   }
 
   // The call made on the value of the code at the location, as the receiver it starts with (`mode.getDefaultMapping()`
@@ -116,6 +123,13 @@ final class RMCode {
     return null;
   }
 
+  // Where the field is declared, as RM locates it: its field declaration, which holds its type and modifiers with every
+  // field it declares; the field itself where RM gives no field declaration (an enum constant, a record component, the
+  // fields of a language whose model records none)
+  static LocationInfo fieldDeclaration(UMLAttribute attribute) {
+    return attribute.getFieldDeclarationLocationInfo() != null ? attribute.getFieldDeclarationLocationInfo() : attribute.getLocationInfo();
+  }
+
   static boolean isConstant(@Nullable UMLAttribute attribute) {
     return attribute instanceof UMLEnumConstant || attribute != null && attribute.isStatic() && attribute.isFinal();
   }
@@ -146,7 +160,7 @@ final class RMCode {
   static LeafExpression expressionOf(AbstractCodeFragment fragment, String text) {
     List<LeafExpression> candidates = new ArrayList<>(fragment.getVariables());
     candidates.addAll(fragment.getMethodInvocations());
-    List<LeafExpression> matching = candidates.stream().filter(candidate -> candidate.getString().trim().equals(text.trim())).toList();
+    List<LeafExpression> matching = candidates.stream().filter(candidate -> candidate.getString().equals(text)).toList();
     return matching.size() == 1 ? matching.get(0) : null;
   }
 
@@ -158,8 +172,7 @@ final class RMCode {
             .noneMatch(argument -> argument.getLocationInfo().subsumes(location) && location.subsumes(argument.getLocationInfo()))) {
       return false;
     }
-    List<AbstractCall> calls = new ArrayList<>(fragment.getMethodInvocations());
-    calls.addAll(fragment.getCreations());
+    List<AbstractCall> calls = RMCode.callsOf(fragment);
     return calls.stream().noneMatch(other -> other != call && callLocation.subsumes(other.getLocationInfo())
             && !other.getLocationInfo().subsumes(callLocation) && other.getLocationInfo().subsumes(location));
   }
@@ -167,15 +180,17 @@ final class RMCode {
   // The reads of the value a local holding a CompletionStage completes with, by a lambda the code passes to a method of
   // the stage called on the local: the reads of the lambda's first parameter in its body, as the `restNum > 0` of
   // `getMessageFuture.thenApply(restNum -> ...)` deciding whether a popped message wakes the waiting consumers. Knowing
-  // CompletionStage is knowledge of the platform, as knowing the JDK
-  static List<LocationInfo> stageValueReads(AbstractCodeFragment user, VariableDeclaration local) {
-    if (local.getType() == null || !PlatformKnowledge.STAGE_TYPES.contains(local.getType().getClassType())) {
+  // CompletionStage is knowledge of the platform, as knowing the JDK. The local's type is given as the qualified name of
+  // the class of the platform library it names
+  static List<LocationInfo> stageValueReads(AbstractCodeFragment user, VariableDeclaration local, @Nullable String localType) {
+    PlatformKnowledge.Platform platform = PlatformKnowledge.of(user.getLANG());
+    if (localType == null || !platform.stageTypes().contains(localType)) {
       return List.of();
     }
     List<LocationInfo> reads = new ArrayList<>();
     for (AbstractCall call : user.getMethodInvocations()) {
-      if (call.getExpression() == null || !call.getExpression().trim().equals(local.getVariableName())
-              || !PlatformKnowledge.STAGE_VALUE_METHODS.contains(call.getName())) {
+      if (call.getExpression() == null || !call.getExpression().equals(local.getVariableName())
+              || !platform.stageValueMethods().contains(call.getName())) {
         continue;
       }
       for (LambdaExpressionObject lambda : user.getLambdas()) {
@@ -275,10 +290,15 @@ final class RMCode {
   // The qualified name of the type the class names, as written when qualified, else by a single-type import of its file
   @Nullable
   static String importedName(UMLAbstractClass context, String type, UMLModel umlModel) {
+    return importedName(context.getLocationInfo().getFilePath(), type, umlModel);
+  }
+
+  // The qualified name of the type the code of the file names (see importedName)
+  @Nullable
+  static String importedName(String path, String type, UMLModel umlModel) {
     if (type.contains(".")) {
       return type;
     }
-    String path = context.getLocationInfo().getFilePath();
     for (UMLClass umlClass : umlModel.getClassList()) {
       if (!umlClass.getLocationInfo().getFilePath().equals(path)) {
         continue;

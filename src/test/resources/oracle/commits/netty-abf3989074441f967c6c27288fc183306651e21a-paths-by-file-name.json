@@ -18,9 +18,14 @@
   "AdaptivePoolingAllocator.java": [
     "buffer/src/main/java/io/netty/buffer/AdaptivePoolingAllocator.java"
   ],
+  "ArithmeticException.java": [],
   "Arrays.java": [],
+  "AsciiString.java": [
+    "common/src/main/java/io/netty/util/AsciiString.java"
+  ],
   "AtomicLong.java": [],
   "AtomicReferenceFieldUpdater.java": [],
+  "BufferedReader.java": [],
   "ByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBuf.java"
   ],
@@ -38,23 +43,60 @@
   ],
   "ByteBuffer.java": [],
   "ChunkAllocator.java": [],
+  "Cleaner.java": [
+    "common/src/main/java/io/netty/util/internal/Cleaner.java"
+  ],
+  "CleanerJava6.java": [
+    "common/src/main/java/io/netty/util/internal/CleanerJava6.java"
+  ],
+  "CleanerJava9.java": [
+    "common/src/main/java/io/netty/util/internal/CleanerJava9.java"
+  ],
   "Comparable.java": [],
+  "ConcurrentHashMap.java": [],
+  "ConcurrentLinkedDeque.java": [],
+  "CopyOnWriteArraySet.java": [],
+  "Enum.java": [],
   "FastThreadLocal.java": [
     "common/src/main/java/io/netty/util/concurrent/FastThreadLocal.java"
   ],
   "FastThreadLocalThread.java": [
     "common/src/main/java/io/netty/util/concurrent/FastThreadLocalThread.java"
   ],
+  "File.java": [],
+  "FileInputStream.java": [],
   "Handle.java": [],
+  "HashSet.java": [],
+  "IOException.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalReferenceCountException.java": [
+    "common/src/main/java/io/netty/util/IllegalReferenceCountException.java"
+  ],
+  "IndexOutOfBoundsException.java": [],
+  "InputStreamReader.java": [],
   "Integer.java": [],
+  "LinkedBlockingDeque.java": [],
+  "LinkedHashSet.java": [],
   "Locale.java": [],
+  "LongAdderCounter.java": [
+    "common/src/main/java/io/netty/util/internal/LongAdderCounter.java"
+  ],
   "MagazineCaching.java": [],
   "Math.java": [],
+  "MpmcArrayQueue.java": [],
+  "MpmcAtomicArrayQueue.java": [],
   "MpscArrayQueue.java": [],
   "MpscAtomicArrayQueue.java": [],
+  "MpscChunkedArrayQueue.java": [],
+  "MpscChunkedAtomicArrayQueue.java": [],
+  "MpscUnboundedArrayQueue.java": [],
+  "MpscUnboundedAtomicArrayQueue.java": [],
   "ObjectCreator.java": [],
   "ObjectPool.java": [
     "common/src/main/java/io/netty/util/internal/ObjectPool.java"
+  ],
+  "OutOfDirectMemoryError.java": [
+    "common/src/main/java/io/netty/util/internal/OutOfDirectMemoryError.java"
   ],
   "PlatformDependent.java": [
     "common/src/main/java/io/netty/util/internal/PlatformDependent.java"
@@ -65,26 +107,49 @@
   "PooledSlicedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/PooledSlicedByteBuf.java"
   ],
+  "PrivilegedAction.java": [],
   "Queue.java": [],
+  "Recycler.java": [
+    "common/src/main/java/io/netty/util/Recycler.java"
+  ],
   "ReferenceCountUpdater.java": [
     "common/src/main/java/io/netty/util/internal/ReferenceCountUpdater.java"
   ],
   "ReferenceCounted.java": [
     "common/src/main/java/io/netty/util/ReferenceCounted.java"
   ],
+  "RuntimeException.java": [],
+  "SpscLinkedAtomicQueue.java": [],
+  "SpscLinkedQueue.java": [],
   "StampedLock.java": [],
   "String.java": [],
+  "StringBuilder.java": [],
+  "SwappedByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/SwappedByteBuf.java"
+  ],
   "SystemPropertyUtil.java": [
     "common/src/main/java/io/netty/util/internal/SystemPropertyUtil.java"
   ],
   "Thread.java": [],
+  "UnpooledDuplicatedByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/UnpooledDuplicatedByteBuf.java"
+  ],
+  "UnpooledSlicedByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/UnpooledSlicedByteBuf.java"
+  ],
+  "UnsupportedOperationException.java": [],
   "atomic.java": [],
+  "byte.java": [],
   "concurrent.java": [],
+  "int.java": [],
+  "io.java": [],
   "java.java": [],
   "jctools.java": [],
   "lang.java": [],
   "locks.java": [],
   "nio.java": [],
   "queues.java": [],
+  "security.java": [],
+  "short.java": [],
   "util.java": []
 }

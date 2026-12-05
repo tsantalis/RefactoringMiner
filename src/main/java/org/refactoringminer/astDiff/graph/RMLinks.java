@@ -9,6 +9,8 @@ import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
+import gr.uom.java.xmi.decomposition.LeafExpression;
+import gr.uom.java.xmi.decomposition.replacement.Replacement;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.diff.ExtractVariableRefactoring;
 import gr.uom.java.xmi.diff.InlineVariableRefactoring;
@@ -19,7 +21,10 @@ import gr.uom.java.xmi.diff.UMLModelDiff;
 import org.refactoringminer.api.Refactoring;
 
 import javax.annotation.Nullable;
+
 import java.util.*;
+
+import static org.refactoringminer.astDiff.graph.RMGeometry.holds;
 
 /**
  * The statements RM gives as the same statement in both revisions: the ones the body mappers of the members it matches
@@ -52,6 +57,21 @@ class RMLinks {
       return true;
     }
     return matchedMembers().getOrDefault(srcMember, Set.of()).contains(dstMember);
+  }
+
+  // The member of the old revision a body mapper matches the member of the new revision to, if it matches one alone
+  @Nullable
+  VariableDeclarationContainer matchedMember(VariableDeclarationContainer dstMember) {
+    VariableDeclarationContainer matched = null;
+    for (Map.Entry<VariableDeclarationContainer, Set<VariableDeclarationContainer>> members : matchedMembers().entrySet()) {
+      if (members.getValue().contains(dstMember)) {
+        if (matched != null) {
+          return null;
+        }
+        matched = members.getKey();
+      }
+    }
+    return matched;
   }
 
   private Map<VariableDeclarationContainer, Set<VariableDeclarationContainer>> matchedMembers() {
@@ -105,30 +125,34 @@ class RMLinks {
 
   // Whether the tree is code RM gives as computing what an inlined (extracted) variable held where it was, only kept or
   // handed on differently (see #pushStatements): the declaration of the variable, with nothing else of its statement,
-  // its name in a statement it is inlined into (extracted from), or its value there, which the counterpart is
+  // its name in a statement it is inlined into (extracted from), or its value there, which the counterpart is, or which
+  // RM's mapping of that statement replaces the name with (the AST diff may leave both unmapped, as the argument
+  // finalOrderCountInfo becoming orderCountInfo, the local the removed copy held, in rocketmq_9048)
   boolean restatesVariable(SrcDst srcDst, String path, Tree tree, @Nullable Tree counterpart) {
     for (Refactoring refactoring : variableRefactorings()) {
       VariableDeclaration variable;
       VariableDeclarationContainer container;
-      List<AbstractCodeFragment> references = new ArrayList<>();
+      Set<AbstractCodeMapping> mappings;
       boolean declaringSide;
       if (refactoring instanceof InlineVariableRefactoring inline) {
         variable = inline.getVariableDeclaration();
         container = srcDst.equals(SrcDst.SRC) ? inline.getOperationBefore() : inline.getOperationAfter();
         declaringSide = srcDst.equals(SrcDst.SRC);
-        inline.getReferences().forEach(reference -> references.add(declaringSide ? reference.getFragment1() : reference.getFragment2()));
+        mappings = inline.getReferences();
       } else if (refactoring instanceof ExtractVariableRefactoring extract) {
         variable = extract.getVariableDeclaration();
         container = srcDst.equals(SrcDst.SRC) ? extract.getOperationBefore() : extract.getOperationAfter();
         declaringSide = srcDst.equals(SrcDst.DST);
-        extract.getReferences().forEach(reference -> references.add(declaringSide ? reference.getFragment2() : reference.getFragment1()));
+        mappings = extract.getReferences();
       } else {
         continue;
       }
       if (!container.getLocationInfo().getFilePath().equals(path) || variable.getInitializer() == null) {
         continue;
       }
-      boolean inReference = references.stream().anyMatch(reference -> holds(reference.getLocationInfo(), tree));
+      boolean fragment1 = srcDst.equals(SrcDst.SRC);
+      boolean inReference = mappings.stream()
+              .anyMatch(mapping -> holds((fragment1 ? mapping.getFragment1() : mapping.getFragment2()).getLocationInfo(), tree));
       if (declaringSide) {
         Statement declaring = held(srcDst, path, tree);
         if (holds(variable.getLocationInfo(), tree) && declaring != null && declaring.isWhole(tree)
@@ -139,6 +163,31 @@ class RMLinks {
         LocationInfo value = variable.getInitializer().getLocationInfo();
         if (inReference && counterpart != null && counterpart.getPos() == value.getStartOffset()
                 && counterpart.getEndPos() == value.getEndOffset()) {
+          return true;
+        }
+        if (inReference && replacesWithValue(mappings, variable, fragment1, tree)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  // Whether a mapping of a reference replaces the name of the variable with its value, as RM records the replacements of a
+  // mapping, and that value, in the code of the given side, holds the tree
+  private static boolean replacesWithValue(Set<AbstractCodeMapping> mappings, VariableDeclaration variable, boolean fragment1, Tree tree) {
+    String name = variable.getVariableName();
+    String value = variable.getInitializer().getString();
+    for (AbstractCodeMapping mapping : mappings) {
+      AbstractCodeFragment fragment = fragment1 ? mapping.getFragment1() : mapping.getFragment2();
+      for (Replacement replacement : mapping.getReplacements()) {
+        String own = fragment1 ? replacement.getBefore() : replacement.getAfter();
+        String other = fragment1 ? replacement.getAfter() : replacement.getBefore();
+        if (!other.equals(name) || !own.equals(value)) {
+          continue;
+        }
+        LeafExpression expression = RMCode.expressionOf(fragment, own);
+        if (expression != null && holds(expression.getLocationInfo(), tree)) {
           return true;
         }
       }
@@ -160,10 +209,6 @@ class RMLinks {
     return location.getFilePath().equals(path) && holds(location, name)
             && (holds(variable.getLocationInfo(), name)
             || variable.getScope().getStartOffset() <= name.getPos() && name.getEndPos() <= variable.getScope().getEndOffset());
-  }
-
-  private static boolean holds(LocationInfo location, Tree tree) {
-    return location.getStartOffset() <= tree.getPos() && tree.getEndPos() <= location.getEndOffset();
   }
 
   private List<Refactoring> variableRefactorings() {
@@ -238,7 +283,29 @@ class RMLinks {
     return mappers;
   }
 
-  private List<UMLAbstractClassDiff> classDiffs() {
+  // A string literal RM gives as replaced by another in a statement it maps, with that mapping
+  record LiteralEdit(AbstractCodeMapping mapping, Replacement replacement) {
+  }
+
+  // The string literals RM gives as replaced in the statements it maps
+  List<LiteralEdit> literalEdits() {
+    List<LiteralEdit> edits = new ArrayList<>();
+    for (UMLAbstractClassDiff classDiff : classDiffs()) {
+      for (UMLOperationBodyMapper mapper : mappers(classDiff)) {
+        for (AbstractCodeMapping mapping : mapper.getMappings()) {
+          for (Replacement replacement : mapping.getReplacements()) {
+            if (replacement.getType().equals(Replacement.ReplacementType.STRING_LITERAL)) {
+              edits.add(new LiteralEdit(mapping, replacement));
+            }
+          }
+        }
+      }
+    }
+    return edits;
+  }
+
+  // The diffs RM gives of the classes in both revisions: common, moved and renamed ones
+  List<UMLAbstractClassDiff> classDiffs() {
     List<UMLAbstractClassDiff> classDiffs = new ArrayList<>(modelDiff.getCommonClassDiffList());
     classDiffs.addAll(modelDiff.getClassMoveDiffList());
     classDiffs.addAll(modelDiff.getInnerClassMoveDiffList());
@@ -286,8 +353,8 @@ class RMLinks {
       classDiff.getCommonEnumConstants().forEach(pair -> attributes.add(new UMLAttribute[]{pair.getLeft(), pair.getRight()}));
       classDiff.getEnumConstantDiffList().forEach(diff -> attributes.add(new UMLAttribute[]{diff.getRemovedEnumConstant(), diff.getAddedEnumConstant()}));
       for (UMLAttribute[] attribute : attributes) {
-        link(statement(SrcDst.SRC, declarationLocation(attribute[0]), located),
-                statement(SrcDst.DST, declarationLocation(attribute[1]), located));
+        link(statement(SrcDst.SRC, RMCode.fieldDeclaration(attribute[0]), located),
+                statement(SrcDst.DST, RMCode.fieldDeclaration(attribute[1]), located));
       }
     }
     return statements;
@@ -333,9 +400,6 @@ class RMLinks {
     }
   }
 
-  private static LocationInfo declarationLocation(UMLAttribute attribute) {
-    return attribute.getFieldDeclarationLocationInfo() != null ? attribute.getFieldDeclarationLocationInfo() : attribute.getLocationInfo();
-  }
 
   private Statement statement(SrcDst srcDst, LocationInfo location, Map<String, Statement> located) {
     String key = srcDst + ":" + location.getFilePath() + ":" + location.getStartOffset() + ":" + location.getEndOffset();

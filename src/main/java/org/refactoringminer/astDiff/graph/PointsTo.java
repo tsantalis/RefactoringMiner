@@ -11,11 +11,14 @@ import javax.annotation.Nullable;
  */
 final class PointsTo {
   private final RMIndex rmIndex;
+  private final StatementFlow statementFlow;
   private final ReceiverTypeResolver receiverTypeResolver;
   private final MemberUsageFinder memberUsageFinder;
 
-  PointsTo(RMIndex rmIndex, ReceiverTypeResolver receiverTypeResolver, MemberUsageFinder memberUsageFinder) {
+  PointsTo(RMIndex rmIndex, StatementFlow statementFlow, ReceiverTypeResolver receiverTypeResolver,
+           MemberUsageFinder memberUsageFinder) {
     this.rmIndex = rmIndex;
+    this.statementFlow = statementFlow;
     this.receiverTypeResolver = receiverTypeResolver;
     this.memberUsageFinder = memberUsageFinder;
   }
@@ -28,7 +31,7 @@ final class PointsTo {
     if (index >= arguments.size()) {
       return null;
     }
-    String argument = arguments.get(index).trim();
+    String argument = arguments.get(index);
     LocationInfo callLocation = call.getLocationInfo();
     List<LeafExpression> leaves = new ArrayList<>(fragment.getCreations());
     leaves.addAll(fragment.getMethodInvocations());
@@ -38,7 +41,7 @@ final class PointsTo {
     LeafExpression passed = null;
     for (LeafExpression leaf : leaves) {
       LocationInfo location = leaf.getLocationInfo();
-      if (leaf != call && callLocation.subsumes(location) && leaf.getString().trim().equals(argument)
+      if (leaf != call && callLocation.subsumes(location) && leaf.getString().equals(argument)
               && (passed == null || location.getStartOffset() < passed.getLocationInfo().getStartOffset())) {
         passed = leaf;
       }
@@ -99,14 +102,14 @@ final class PointsTo {
     for (LeafExpression leaf : leaves) {
       LocationInfo leafLocation = leaf.getLocationInfo();
       if (leaf != call && leafLocation.getStartOffset() == location.getStartOffset() && leafLocation.getEndOffset() < location.getEndOffset()
-              && leaf.getString().trim().equals(receiver.trim())) {
+              && leaf.getString().equals(receiver)) {
         return new Value(fragment, leafLocation.getStartOffset(), leafLocation.getEndOffset(), context, RMCode.memberOf(context, location));
       }
     }
-    // A receiver RM gives only as the text of the call (see RMIndex, not represented by RM): the range of the call holding
-    // it, which classesOf reads by that text as the name of a local, a parameter or a field the model declares; a text
-    // naming none of them (an array access, a qualified name) gives no class
-    String name = receiver.trim();
+    // A receiver RM gives only as the text of the call (see Slices, not represented by RM): the range of the call
+    // holding it, which classesOf reads by that text as the name of a local, a parameter or a field the model declares;
+    // a text naming none of them (an array access, a qualified name) gives no class
+    String name = receiver;
     return name.isEmpty() ? null : new Value(fragment, location.getStartOffset(), -1, context, RMCode.memberOf(context, location), name);
   }
 
@@ -117,6 +120,10 @@ final class PointsTo {
   // initializer and the values assigned to it, a call of what the methods it may run return, each run on the classes of
   // its receiver, and a conditional expression of what its branches give. A value of no known class (a method reference,
   // a value of a library) adds none. A value reaching itself through a cycle adds nothing more
+  // TODO: `this`, named or implied by a call with no receiver (see callClasses), reads as the class of the code alone,
+  //  not as any concrete class of the model extending it, whose overrides it may run (es_104911, es_110118)
+  // TODO: an array reads as the classes of its creation alone, not of the elements stored in it (es_115312; values held
+  //  in collections and maps: stage 4 of the TODO on data and control flow)
   Set<UMLAbstractClass> classesOf(Value value, UMLModel umlModel) {
     String key = value.fragment().getLocationInfo().getFilePath() + ":" + value.start() + ":" + value.end()
             + (value.name() == null ? "" : ":" + value.name());
@@ -165,7 +172,7 @@ final class PointsTo {
     if (fragment.getThisExpressions().contains(outermost)) {
       return Set.of(value.context());
     }
-    return nameClasses(outermost.getString().trim(), outermost, value, umlModel);
+    return nameClasses(outermost.getString(), outermost, value, umlModel);
   }
 
   // The classes of what the methods a call may run return: the method it binds to, or the implementations the classes of
@@ -222,28 +229,26 @@ final class PointsTo {
   private Set<UMLAbstractClass> nameClasses(String text, @Nullable LeafExpression name, Value value, UMLModel umlModel) {
     AbstractCodeFragment fragment = value.fragment();
     VariableDeclarationContainer member = value.member();
-    if (!text.contains(".")) {
-      VariableDeclaration local = fragment.searchVariableDeclaration(text);
-      List<VariableDeclaration> parameters = member == null ? List.of() : member.getParameterDeclarationList();
-      for (int i = 0; i < parameters.size(); i++) {
-        if (parameters.get(i).getVariableName().equals(text) && (local == null || local == parameters.get(i))) {
-          return parameterClasses(member, i, umlModel);
+    VariableDeclaration local = fragment.searchVariableDeclaration(text);
+    List<VariableDeclaration> parameters = member == null ? List.of() : member.getParameterDeclarationList();
+    for (int i = 0; i < parameters.size(); i++) {
+      if (parameters.get(i).getVariableName().equals(text) && (local == null || local == parameters.get(i))) {
+        return parameterClasses(member, i, umlModel);
+      }
+    }
+    if (local != null) {
+      AbstractStatement reader = fragment instanceof AbstractStatement statement ? statement
+              : rmIndex.statementHolding(SrcDst.DST, fragment.getLocationInfo());
+      Set<UMLAbstractClass> classes = Collections.newSetFromMap(new IdentityHashMap<>());
+      for (AbstractStatement definition : reader == null ? List.<AbstractStatement>of() : statementFlow.definitionsReaching(SrcDst.DST, reader, local)) {
+        int[] defined = RMCode.valueOf(definition, local);
+        UMLAbstractClass context = rmIndex.ownerOf(SrcDst.DST, definition.getLocationInfo());
+        if (defined != null && context != null) {
+          classes.addAll(classesOf(new Value(definition, defined[0], defined[1], context,
+                  RMCode.memberOf(context, definition.getLocationInfo())), umlModel));
         }
       }
-      if (local != null) {
-        AbstractStatement reader = fragment instanceof AbstractStatement statement ? statement
-                : rmIndex.statementHolding(SrcDst.DST, fragment.getLocationInfo());
-        Set<UMLAbstractClass> classes = Collections.newSetFromMap(new IdentityHashMap<>());
-        for (AbstractStatement definition : reader == null ? List.<AbstractStatement>of() : rmIndex.definitionsReaching(SrcDst.DST, reader, local)) {
-          int[] defined = RMCode.valueOf(definition, local);
-          UMLAbstractClass context = rmIndex.ownerOf(SrcDst.DST, definition.getLocationInfo());
-          if (defined != null && context != null) {
-            classes.addAll(classesOf(new Value(definition, defined[0], defined[1], context,
-                    RMCode.memberOf(context, definition.getLocationInfo())), umlModel));
-          }
-        }
-        return classes;
-      }
+      return classes;
     }
     UMLAttribute field = name != null ? receiverTypeResolver.resolveAccessTarget(name, value.context(), umlModel)
             : RMCode.enclosingField(text, fragment.getLocationInfo(), umlModel);

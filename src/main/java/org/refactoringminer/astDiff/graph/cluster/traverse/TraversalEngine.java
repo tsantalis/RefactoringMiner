@@ -91,7 +91,7 @@ public class TraversalEngine {
         }
 
         // A source mapped to targets is presented with them, through what they use, unless it uses what none of them
-        // uses: code the change carries over uses nothing anew (see HunkNetwork#carriesOver), so a deleted wrapper may
+        // uses: code the change carries over uses nothing anew (see EditSemantics#carriesOver), so a deleted wrapper may
         // rely on what its carried over code does not
         if (node.isSrc() && !util.getMappingTargets(node).isEmpty() && targetsUseWhatItUses(node)) {
             return;

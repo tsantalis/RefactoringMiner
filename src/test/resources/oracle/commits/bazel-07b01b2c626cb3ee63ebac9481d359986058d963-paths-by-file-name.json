@@ -2,11 +2,35 @@
   "ActionLookupKey.java": [
     "src/main/java/com/google/devtools/build/lib/actions/ActionLookupKey.java"
   ],
+  "ArrayDeque.java": [],
+  "ArrayList.java": [],
   "ArtifactOwner.java": [
     "src/main/java/com/google/devtools/build/lib/actions/ArtifactOwner.java"
   ],
+  "AssertExitCode.py": [],
+  "AssertExitCode.pyi": [],
+  "AssertFileContentContains.py": [],
+  "AssertFileContentContains.pyi": [],
+  "AssertPathIsSymlink.py": [],
+  "AssertPathIsSymlink.pyi": [],
+  "BazelFetchAllValue.java": [
+    "src/main/java/com/google/devtools/build/lib/bazel/bzlmod/BazelFetchAllValue.java"
+  ],
+  "BazelRegistry.py": [],
+  "BazelRegistry.pyi": [],
   "BlazeCommand.java": [
     "src/main/java/com/google/devtools/build/lib/runtime/BlazeCommand.java"
+  ],
+  "BlazeCommandResult.java": [
+    "src/main/java/com/google/devtools/build/lib/runtime/BlazeCommandResult.java"
+  ],
+  "BlazeRuntime.java": [
+    "src/main/java/com/google/devtools/build/lib/runtime/BlazeRuntime.java"
+  ],
+  "BlazeRuntimeInterface.java": [],
+  "Boolean.java": [],
+  "BugReport.java": [
+    "src/main/java/com/google/devtools/build/lib/bugreport/BugReport.java"
   ],
   "BuildConfigurationKey.java": [
     "src/main/java/com/google/devtools/build/lib/skyframe/config/BuildConfigurationKey.java"
@@ -18,6 +42,13 @@
     "src/main/java/com/google/devtools/build/skyframe/CPUHeavySkyKey.java"
   ],
   "Callable.java": [],
+  "Class.java": [],
+  "Clock.java": [
+    "src/main/java/com/google/devtools/build/lib/clock/Clock.java"
+  ],
+  "Code.java": [
+    "third_party/android_dex/java/com/android/dex/Code.java"
+  ],
   "Collection.java": [],
   "CommandEnvironment.java": [
     "src/main/java/com/google/devtools/build/lib/runtime/CommandEnvironment.java"
@@ -28,6 +59,8 @@
   "ConfiguredTargetKey.java": [
     "src/main/java/com/google/devtools/build/lib/skyframe/ConfiguredTargetKey.java"
   ],
+  "CopyFile.py": [],
+  "CopyFile.pyi": [],
   "CqueryNode.java": [
     "src/main/java/com/google/devtools/build/lib/query2/common/CqueryNode.java"
   ],
@@ -35,13 +68,62 @@
     "src/main/java/com/google/devtools/build/lib/skyframe/serialization/DeferredObjectCodec.java"
   ],
   "DeferredValue.java": [],
+  "DetailedExitCode.java": [
+    "src/main/java/com/google/devtools/build/lib/util/DetailedExitCode.java"
+  ],
+  "Entry.java": [],
+  "ErrorInfo.java": [
+    "src/main/java/com/google/devtools/build/skyframe/ErrorInfo.java"
+  ],
+  "EvaluationContext.java": [
+    "src/main/java/com/google/devtools/build/skyframe/EvaluationContext.java"
+  ],
+  "EvaluationResult.java": [
+    "src/main/java/com/google/devtools/build/skyframe/EvaluationResult.java"
+  ],
+  "EventBus.java": [],
+  "EventHandler.java": [
+    "src/main/java/com/google/devtools/build/lib/events/EventHandler.java"
+  ],
+  "Exception.java": [],
+  "ExceptionInInitializerError.java": [],
+  "ExtendedEventHandler.java": [
+    "src/main/java/com/google/devtools/build/lib/events/ExtendedEventHandler.java"
+  ],
+  "FailureDetails.java": [],
+  "FetchCommand.java": [
+    "src/main/java/com/google/devtools/build/lib/bazel/commands/FetchCommand.java"
+  ],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "IOException.java": [],
   "ImmutableList.java": [],
+  "ImmutableMap.java": [],
+  "ImmutableSet.java": [],
   "InMemoryGraph.java": [
     "src/main/java/com/google/devtools/build/skyframe/InMemoryGraph.java"
   ],
+  "InterruptedFailureDetails.java": [
+    "src/main/java/com/google/devtools/build/lib/util/InterruptedFailureDetails.java"
+  ],
+  "IsWindows.py": [],
+  "IsWindows.pyi": [],
   "List.java": [],
+  "LoadingPhaseThreadsOption.java": [
+    "src/main/java/com/google/devtools/build/lib/runtime/LoadingPhaseThreadsOption.java"
+  ],
+  "Map.java": [],
+  "NoBuildEvent.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/NoBuildEvent.java"
+  ],
+  "NoBuildRequestFinishedEvent.java": [
+    "src/main/java/com/google/devtools/build/lib/analysis/NoBuildRequestFinishedEvent.java"
+  ],
   "ObjectCodec.java": [
     "src/main/java/com/google/devtools/build/lib/skyframe/serialization/ObjectCodec.java"
+  ],
+  "OptionsBase.java": [
+    "src/main/java/com/google/devtools/common/options/OptionsBase.java"
   ],
   "OptionsParsingResult.java": [
     "src/main/java/com/google/devtools/common/options/OptionsParsingResult.java"
@@ -58,6 +140,22 @@
   "QueryableGraph.java": [
     "src/main/java/com/google/devtools/build/skyframe/QueryableGraph.java"
   ],
+  "Reporter.java": [
+    "src/main/java/com/google/devtools/build/lib/events/Reporter.java"
+  ],
+  "RepositoryDirectoryValue.java": [
+    "src/main/java/com/google/devtools/build/lib/rules/repository/RepositoryDirectoryValue.java"
+  ],
+  "RepositoryFetcher.java": [
+    "src/main/java/com/google/devtools/build/lib/bazel/commands/RepositoryFetcher.java"
+  ],
+  "RepositoryFetcherException.java": [],
+  "RepositoryMappingResolutionException.java": [],
+  "RepositoryMappingValue.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/RepositoryMappingValue.java"
+  ],
+  "Rlocation.py": [],
+  "Rlocation.pyi": [],
   "RunBazel.py": [],
   "RunBazel.pyi": [],
   "ScratchFile.py": [],
@@ -66,6 +164,12 @@
   "SkyKey.java": [
     "src/main/java/com/google/devtools/build/skyframe/SkyKey.java"
   ],
+  "SkyValue.java": [
+    "src/main/java/com/google/devtools/build/skyframe/SkyValue.java"
+  ],
+  "SkyframeExecutor.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/SkyframeExecutor.java"
+  ],
   "StarlarkIndexable.java": [
     "src/main/java/net/starlark/java/eval/StarlarkIndexable.java"
   ],
@@ -73,6 +177,7 @@
     "src/main/java/net/starlark/java/eval/StarlarkValue.java"
   ],
   "Stream.java": [],
+  "String.java": [],
   "Structure.java": [
     "src/main/java/net/starlark/java/eval/Structure.java"
   ],
@@ -82,9 +187,16 @@
   "TransitiveInfoCollectionApi.java": [
     "src/main/java/com/google/devtools/build/lib/starlarkbuildapi/core/TransitiveInfoCollectionApi.java"
   ],
-  "VendorCommand.java": [
-    "src/main/java/com/google/devtools/build/lib/bazel/commands/VendorCommand.java"
+  "VendorManager.java": [
+    "src/main/java/com/google/devtools/build/lib/bazel/bzlmod/VendorManager.java"
   ],
+  "VendorOptions.java": [
+    "src/main/java/com/google/devtools/build/lib/bazel/commands/VendorOptions.java"
+  ],
+  "WalkableGraph.java": [
+    "src/main/java/com/google/devtools/build/skyframe/WalkableGraph.java"
+  ],
+  "WalkableGraphFactory.java": [],
   "__init__.py": [
     "third_party/py/abseil/absl/__init__.py",
     "third_party/py/abseil/absl/flags/__init__.py",
@@ -98,17 +210,24 @@
     "third_party/py/mock/tests/__init__.py"
   ],
   "__init__.pyi": [],
-  "bazel_vendor_test.py": [
-    "src/test/py/bazel/bzlmod/bazel_vendor_test.py"
-  ],
+  "build.java": [],
   "collect.java": [],
   "common.java": [],
   "concurrent.java": [],
+  "devtools.java": [],
+  "eventbus.java": [],
   "google.java": [],
   "io.java": [],
   "java.java": [],
+  "lang.java": [],
+  "lib.java": [],
   "self.py": [],
   "self.pyi": [],
+  "server.java": [],
   "stream.java": [],
+  "test_utils.py": [
+    "src/test/py/bazel/bzlmod/test_utils.py"
+  ],
+  "test_utils.pyi": [],
   "util.java": []
 }

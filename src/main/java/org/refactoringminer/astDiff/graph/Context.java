@@ -4,16 +4,34 @@ import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.utils.Pair;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.BiFunction;
 import javax.annotation.Nullable;
 import org.jgrapht.Graph;
 import org.refactoringminer.astDiff.utils.Constants;
 import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
+import org.refactoringminer.util.PathFileUtils;
 
 public class Context {
 
+  // The semantic contexts of a tree, by the type of the tree, are the types of the trees holding it that a reviewer reads
+  // it within (the call holding an argument, the statement holding a literal): each language has its own table, by the
+  // tree types of RM's AST diff (utils.Constants) and, where RM names no such type, by the type the language's parser
+  // gives; a language without a table has no semantic contexts
+  private static final Map<gr.uom.java.xmi.Constants, BiFunction<Constants, String, List<String>>> SEMANTIC_CONTEXTS = Map.of(
+      gr.uom.java.xmi.Constants.JAVA, Context::javaSemanticContext,
+      gr.uom.java.xmi.Constants.PYTHON, Context::pythonSemanticContext);
+
+  @Nullable
   private static List<String> getSemanticContext(String path, String treeType) {
-    Constants constants = new Constants(path);
+    BiFunction<Constants, String, List<String>> table = SEMANTIC_CONTEXTS.get(PathFileUtils.getLang(path));
+    return table == null ? null : table.apply(new Constants(path), treeType);
+  }
+
+  // Java's semantic contexts, by the types of JDT's AST
+  @Nullable
+  private static List<String> javaSemanticContext(Constants constants, String treeType) {
     if (treeType.equals(constants.CLASS_INSTANCE_CREATION)) {
       return List.of(constants.CLASS_INSTANCE_CREATION, constants.METHOD_INVOCATION,
           constants.METHOD_INVOCATION_RECEIVER, constants.EXPRESSION_STATEMENT);
@@ -26,8 +44,7 @@ public class Context {
           constants.CLASS_INSTANCE_CREATION, constants.EXPRESSION_STATEMENT, constants.IF_STATEMENT,
           constants.RETURN_STATEMENT, constants.SUPER_CONSTRUCTOR_INVOCATION,
           constants.FIELD_DECLARATION, constants.TAG_ELEMENT, constants.ENHANCED_FOR_STATEMENT,
-          constants.RECORD_COMPONENT, constants.METHOD_DECLARATION, constants.METHOD_DECLARATION,
-          constants.SUBSCRIPT, "binary_operator", constants.ARGUMENT_LIST, constants.PARAMETERS);
+          constants.RECORD_COMPONENT, constants.METHOD_DECLARATION);
     }
     if (treeType.equals(constants.RECORD_COMPONENT)) {
       return List.of(constants.METHOD_DECLARATION);
@@ -40,29 +57,18 @@ public class Context {
           constants.CLASS_INSTANCE_CREATION, constants.IF_STATEMENT,
           constants.VARIABLE_DECLARATION_STATEMENT);
     }
-    if (treeType.equals("FieldAccess")) {
+    if (treeType.equals(JDT_FIELD_ACCESS)) {
       return List.of(constants.METHOD_INVOCATION, constants.CLASS_INSTANCE_CREATION,
           constants.ENHANCED_FOR_STATEMENT);
     }
-    if (treeType.equals("NullLiteral")) {
+    if (treeType.equals(constants.NULL_LITERAL)) {
       return List.of(constants.CONSTRUCTOR_INVOCATION,
           constants.VARIABLE_DECLARATION_STATEMENT, constants.METHOD_INVOCATION,
           constants.CLASS_INSTANCE_CREATION, constants.ENUM_CONSTANT_DECLARATION,
           constants.IF_STATEMENT, constants.RETURN_STATEMENT);
     }
-    if (treeType.equals(constants.BOOLEAN_LITERAL)) {
-      return List.of(constants.CONSTRUCTOR_INVOCATION,
-          constants.VARIABLE_DECLARATION_STATEMENT, constants.METHOD_INVOCATION,
-          constants.CLASS_INSTANCE_CREATION, constants.ENUM_CONSTANT_DECLARATION,
-          constants.IF_STATEMENT, constants.RETURN_STATEMENT, constants.FIELD_DECLARATION);
-    }
-    if (treeType.equals(constants.NUMBER_LITERAL)) {
-      return List.of(constants.CONSTRUCTOR_INVOCATION,
-          constants.VARIABLE_DECLARATION_STATEMENT, constants.METHOD_INVOCATION,
-          constants.CLASS_INSTANCE_CREATION, constants.ENUM_CONSTANT_DECLARATION,
-          constants.IF_STATEMENT, constants.RETURN_STATEMENT, constants.FIELD_DECLARATION);
-    }
-    if (treeType.equals(constants.STRING_LITERAL)) {
+    if (treeType.equals(constants.BOOLEAN_LITERAL) || treeType.equals(constants.NUMBER_LITERAL)
+        || treeType.equals(constants.STRING_LITERAL)) {
       return List.of(constants.CONSTRUCTOR_INVOCATION,
           constants.VARIABLE_DECLARATION_STATEMENT, constants.METHOD_INVOCATION,
           constants.CLASS_INSTANCE_CREATION, constants.ENUM_CONSTANT_DECLARATION,
@@ -73,20 +79,16 @@ public class Context {
           constants.FIELD_DECLARATION, constants.CLASS_INSTANCE_CREATION,
           constants.FOR_STATEMENT, constants.RETURN_STATEMENT, constants.BLOCK);
     }
-    if (treeType.equals("LambdaExpression")) {
+    if (treeType.equals(constants.LAMBDA_EXPRESSION)) {
       return List.of(constants.METHOD_INVOCATION, constants.VARIABLE_DECLARATION_STATEMENT);
     }
     if (treeType.equals(constants.MODIFIER)) {
       return List.of(constants.FIELD_DECLARATION, constants.METHOD_DECLARATION);
     }
-    if (treeType.equals(constants.BREAK_STATEMENT)) {
+    if (treeType.equals(constants.BREAK_STATEMENT) || treeType.equals(constants.SWITCH_CASE)) {
       return List.of(constants.SWITCH_STATEMENT);
     }
-    if (treeType.equals(constants.SWITCH_CASE)) {
-      return List.of(constants.SWITCH_STATEMENT);
-    }
-    if (treeType.equals(constants.MARKER_ANNOTATION) || treeType.equals("SingleMemberAnnotation")
-        || treeType.equals("NormalAnnotation")) {
+    if (isAnnotation(treeType, constants)) {
       return List.of(constants.FIELD_DECLARATION, constants.VARIABLE_DECLARATION_STATEMENT,
           constants.METHOD_DECLARATION);
     }
@@ -97,10 +99,7 @@ public class Context {
         || treeType.equals(constants.SWITCH_STATEMENT)) {
       return List.of(constants.BLOCK);
     }
-    if (treeType.equals(constants.METHOD_INVOCATION_RECEIVER)) {
-      return List.of(constants.METHOD_INVOCATION);
-    }
-    if (treeType.equals(constants.METHOD_INVOCATION_ARGUMENTS)) {
+    if (treeType.equals(constants.METHOD_INVOCATION_RECEIVER) || treeType.equals(constants.METHOD_INVOCATION_ARGUMENTS)) {
       return List.of(constants.METHOD_INVOCATION);
     }
     if (treeType.equals(constants.TAG_ELEMENT)) {
@@ -109,40 +108,40 @@ public class Context {
     if (treeType.equals(constants.TEXT_ELEMENT)) {
       return List.of(constants.JAVA_DOC, constants.TAG_ELEMENT);
     }
-    if (treeType.equals("CastExpression")) {
+    if (treeType.equals(constants.CAST_EXPRESSION)) {
       return List.of(constants.CLASS_INSTANCE_CREATION, constants.ENUM_CONSTANT_DECLARATION);
     }
-    if (treeType.equals("ArrayCreation")) {
+    if (treeType.equals(JDT_ARRAY_CREATION)) {
       return List.of(constants.EXPRESSION_STATEMENT);
     }
-    if (treeType.equals("ParameterizedType")) {
+    if (treeType.equals(constants.PARAMETERIZED_TYPE)) {
       return List.of(constants.VARIABLE_DECLARATION_STATEMENT, constants.RECORD_COMPONENT,
           constants.ENHANCED_FOR_STATEMENT);
     }
     if (treeType.equals(constants.CATCH_CLAUSE)) {
       return List.of(constants.TRY_STATEMENT);
     }
-    if (treeType.equals("ParenthesizedExpression")) {
+    if (treeType.equals(constants.PARENTHESIZED_EXPRESSION)) {
       return List.of(constants.VARIABLE_DECLARATION_STATEMENT, constants.IF_STATEMENT);
     }
     if (treeType.equals(constants.THROW_STATEMENT)) {
       return List.of(constants.TRY_STATEMENT, constants.IF_STATEMENT, constants.METHOD_DECLARATION);
     }
     if (treeType.equals(constants.QUALIFIED_NAME)) {
-      return List.of(constants.FIELD_DECLARATION, "NormalAnnotation", constants.IF_STATEMENT,
+      return List.of(constants.FIELD_DECLARATION, constants.NORMAL_ANNOTATION, constants.IF_STATEMENT,
           constants.METHOD_INVOCATION);
     }
     if (treeType.equals(constants.CONDITIONAL_EXPRESSION)) {
       return List.of(constants.VARIABLE_DECLARATION_STATEMENT, constants.RETURN_STATEMENT,
           constants.METHOD_INVOCATION);
     }
-    if (treeType.equals("MethodRefParameter")) {
+    if (treeType.equals(constants.METHOD_REF_PARAMETER)) {
       return List.of(constants.TAG_ELEMENT);
     }
-    if (treeType.equals("ThisExpression")) {
+    if (treeType.equals(constants.THIS_EXPRESSION)) {
       return List.of(constants.METHOD_INVOCATION, constants.CLASS_INSTANCE_CREATION);
     }
-    if (treeType.equals("ArrayAccess")) {
+    if (treeType.equals(JDT_ARRAY_ACCESS)) {
       return List.of(constants.INFIX_EXPRESSION);
     }
     if (treeType.equals(constants.BLOCK)) {
@@ -151,20 +150,69 @@ public class Context {
     if (treeType.equals(constants.ASSERT_STATEMENT)) {
       return List.of(constants.BLOCK, constants.METHOD_DECLARATION);
     }
-    if (treeType.equals("ellipsis")) {
+    return null;
+  }
+
+  // The JDT types RM's AST diff names no constant for
+  private static final String JDT_FIELD_ACCESS = "FieldAccess";
+  private static final String JDT_ARRAY_CREATION = "ArrayCreation";
+  private static final String JDT_ARRAY_ACCESS = "ArrayAccess";
+
+  // Python's semantic contexts, by the types of tree-sitter's Python grammar
+  @Nullable
+  private static List<String> pythonSemanticContext(Constants constants, String treeType) {
+    if (treeType.equals(constants.RETURN_STATEMENT)) {
+      return List.of(constants.METHOD_DECLARATION);
+    }
+    if (treeType.equals(constants.SIMPLE_NAME)) {
+      return List.of(constants.METHOD_INVOCATION, constants.EXPRESSION_STATEMENT, constants.IF_STATEMENT,
+          constants.RETURN_STATEMENT, constants.ENHANCED_FOR_STATEMENT, constants.METHOD_DECLARATION, constants.SUBSCRIPT,
+          PYTHON_BINARY_OPERATOR, constants.ARGUMENT_LIST, constants.PARAMETERS);
+    }
+    if (treeType.equals(constants.PREFIX_EXPRESSION)) {
+      return List.of(constants.METHOD_INVOCATION, constants.IF_STATEMENT);
+    }
+    if (treeType.equals(constants.BOOLEAN_LITERAL) || treeType.equals(constants.NUMBER_LITERAL)
+        || treeType.equals(constants.STRING_LITERAL)) {
+      return List.of(constants.METHOD_INVOCATION, constants.IF_STATEMENT, constants.RETURN_STATEMENT);
+    }
+    if (treeType.equals(constants.METHOD_INVOCATION)) {
+      return List.of(constants.IF_STATEMENT, constants.METHOD_INVOCATION, constants.FOR_STATEMENT, constants.RETURN_STATEMENT);
+    }
+    if (treeType.equals(constants.METHOD_INVOCATION_ARGUMENTS)) {
+      return List.of(constants.METHOD_INVOCATION);
+    }
+    if (treeType.equals(constants.CATCH_CLAUSE)) {
+      return List.of(constants.TRY_STATEMENT);
+    }
+    if (treeType.equals(constants.THROW_STATEMENT)) {
+      return List.of(constants.TRY_STATEMENT, constants.IF_STATEMENT, constants.METHOD_DECLARATION);
+    }
+    if (treeType.equals(constants.CONDITIONAL_EXPRESSION)) {
+      return List.of(constants.RETURN_STATEMENT, constants.METHOD_INVOCATION);
+    }
+    if (treeType.equals(PYTHON_ELLIPSIS) || treeType.equals(PYTHON_SLICE)) {
       return List.of(constants.SUBSCRIPT);
     }
-    if (treeType.equals("slice")) {
-      return List.of(constants.SUBSCRIPT);
-    }
-    if (treeType.equals("integer")) {
-      return List.of(constants.ARGUMENT_LIST, constants.METHOD_INVOCATION, "binary_operator",
+    if (treeType.equals(PYTHON_INTEGER)) {
+      return List.of(constants.ARGUMENT_LIST, constants.METHOD_INVOCATION, PYTHON_BINARY_OPERATOR,
               constants.EXPRESSION_STATEMENT, constants.METHOD_DECLARATION, constants.SUBSCRIPT);
     }
-    if (treeType.equals("keyword_argument")) {
+    if (treeType.equals(constants.KEYWORD_ARGUMENT)) {
       return List.of(constants.CALL, constants.EXPRESSION_STATEMENT);
     }
     return null;
+  }
+
+  // The tree-sitter Python types RM's AST diff names no constant for
+  private static final String PYTHON_BINARY_OPERATOR = "binary_operator";
+  private static final String PYTHON_ELLIPSIS = "ellipsis";
+  private static final String PYTHON_SLICE = "slice";
+  private static final String PYTHON_INTEGER = "integer";
+
+  private static boolean isAnnotation(String treeType, Constants constants) {
+    return treeType.equals(constants.MARKER_ANNOTATION) || treeType.equals(constants.SINGLE_MEMBER_ANNOTATION)
+        || treeType.equals(constants.NORMAL_ANNOTATION);
   }
 
   public static boolean isLocationContext(String path, String treeType) {
@@ -250,7 +298,7 @@ public class Context {
   private static boolean isMemberBody(Tree tree, Constants constants) {
     Tree owner = tree.getParent();
     return tree.getType().name.equals(constants.BLOCK) && owner != null && (constants.isMethod(owner.getType().name)
-        || owner.getType().name.equals("Initializer") || isCallback(owner.getType().name, constants));
+        || owner.getType().name.equals(constants.INITIALIZER) || isCallback(owner.getType().name, constants));
   }
 
   private static boolean isCallback(String treeType, Constants constants) {
@@ -259,8 +307,7 @@ public class Context {
 
   private static boolean isHolder(Tree tree, Constants constants) {
     String type = tree.getType().name;
-    return type.equals(constants.FIELD_DECLARATION) || type.equals(constants.BLOCK)
-        || type.equals(constants.MARKER_ANNOTATION) || type.equals("SingleMemberAnnotation") || type.equals("NormalAnnotation")
+    return type.equals(constants.FIELD_DECLARATION) || type.equals(constants.BLOCK) || isAnnotation(type, constants)
         || (tree.getParent() != null && tree.getParent().getType().name.equals(constants.BLOCK));
   }
 

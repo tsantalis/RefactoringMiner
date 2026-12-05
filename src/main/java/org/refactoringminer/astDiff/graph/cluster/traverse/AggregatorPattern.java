@@ -42,7 +42,7 @@ public class AggregatorPattern extends TraversalPattern {
             return false;
         }
 
-        boolean isRootNode = getGraph().vertexSet().stream().anyMatch(coreNode -> coreNode.equals(node));
+        boolean isRootNode = getGraph().vertexSet().contains(node);
         if (isRootNode) {
             return true;
         }

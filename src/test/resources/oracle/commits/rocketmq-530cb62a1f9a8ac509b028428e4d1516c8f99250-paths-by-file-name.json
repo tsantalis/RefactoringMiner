@@ -1,45 +1,103 @@
 {
   "1.java": [],
+  "AbortPolicy.java": [],
+  "AbstractBrokerRunnable.java": [
+    "common/src/main/java/org/apache/rocketmq/common/AbstractBrokerRunnable.java"
+  ],
   "AdaptiveBackOffSpinLock.java": [
     "store/src/main/java/org/apache/rocketmq/store/lock/AdaptiveBackOffSpinLock.java"
   ],
   "AdaptiveBackOffSpinLockImpl.java": [
     "store/src/main/java/org/apache/rocketmq/store/lock/AdaptiveBackOffSpinLockImpl.java"
   ],
-  "AdaptiveLockTest.java": [
-    "store/src/test/java/org/apache/rocketmq/store/lock/AdaptiveLockTest.java"
+  "AllocateMappedFileService.java": [
+    "store/src/main/java/org/apache/rocketmq/store/AllocateMappedFileService.java"
+  ],
+  "AppendMessageCallback.java": [
+    "store/src/main/java/org/apache/rocketmq/store/AppendMessageCallback.java"
+  ],
+  "AppendMessageResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/AppendMessageResult.java"
   ],
   "ArrayList.java": [],
   "Assert.java": [],
   "AtomicBoolean.java": [],
   "AtomicInteger.java": [],
+  "AtomicLong.java": [],
+  "AutoSwitchHAService.java": [
+    "store/src/main/java/org/apache/rocketmq/store/ha/autoswitch/AutoSwitchHAService.java"
+  ],
   "BackOffReentrantLock.java": [
     "store/src/main/java/org/apache/rocketmq/store/lock/BackOffReentrantLock.java"
   ],
   "BackOffSpinLock.java": [
     "store/src/main/java/org/apache/rocketmq/store/lock/BackOffSpinLock.java"
   ],
+  "BrokerIdentity.java": [
+    "common/src/main/java/org/apache/rocketmq/common/BrokerIdentity.java"
+  ],
   "Byte.java": [],
   "CommitLog.java": [
     "store/src/main/java/org/apache/rocketmq/store/CommitLog.java"
   ],
+  "CommitLogDispatcherCompaction.java": [
+    "store/src/main/java/org/apache/rocketmq/store/kv/CommitLogDispatcherCompaction.java"
+  ],
+  "CommitRealTimeService.java": [],
+  "CompactionService.java": [
+    "store/src/main/java/org/apache/rocketmq/store/kv/CompactionService.java"
+  ],
+  "CompactionStore.java": [
+    "store/src/main/java/org/apache/rocketmq/store/kv/CompactionStore.java"
+  ],
+  "CompletableFuture.java": [],
   "ConcurrentHashMap.java": [],
+  "ConcurrentLinkedQueue.java": [],
+  "ConcurrentSkipListMap.java": [],
+  "ConsumeQueueStore.java": [
+    "store/src/main/java/org/apache/rocketmq/store/queue/ConsumeQueueStore.java"
+  ],
   "CountDownLatch.java": [],
+  "DLedgerCommitLog.java": [
+    "store/src/main/java/org/apache/rocketmq/store/dledger/DLedgerCommitLog.java"
+  ],
+  "DefaultHAService.java": [
+    "store/src/main/java/org/apache/rocketmq/store/ha/DefaultHAService.java"
+  ],
   "DefaultMessageStore.java": [
     "store/src/main/java/org/apache/rocketmq/store/DefaultMessageStore.java"
   ],
-  "DefaultStoreMetricsManager.java": [
-    "store/src/main/java/org/apache/rocketmq/store/metrics/DefaultStoreMetricsManager.java"
+  "DispatchRequest.java": [
+    "store/src/main/java/org/apache/rocketmq/store/DispatchRequest.java"
   ],
   "Duration.java": [],
-  "HAService.java": [
-    "store/src/main/java/org/apache/rocketmq/store/ha/HAService.java"
+  "File.java": [],
+  "FlushDiskWatcher.java": [
+    "store/src/main/java/org/apache/rocketmq/store/FlushDiskWatcher.java"
   ],
+  "FlushManager.java": [
+    "store/src/main/java/org/apache/rocketmq/store/FlushManager.java"
+  ],
+  "FlushRealTimeService.java": [],
+  "GetMessageResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/GetMessageResult.java"
+  ],
+  "GroupCommitService.java": [],
   "HashMap.java": [],
+  "HashSet.java": [],
+  "IndexService.java": [
+    "store/src/main/java/org/apache/rocketmq/store/index/IndexService.java",
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/index/IndexService.java"
+  ],
   "InterruptedException.java": [],
+  "LinkedBlockingQueue.java": [],
+  "LinkedList.java": [],
   "List.java": [],
   "LocalTime.java": [],
   "Map.java": [],
+  "MappedFileQueue.java": [
+    "store/src/main/java/org/apache/rocketmq/store/MappedFileQueue.java"
+  ],
   "MessageExtEncoder.java": [
     "store/src/main/java/org/apache/rocketmq/store/MessageExtEncoder.java"
   ],
@@ -50,45 +108,91 @@
     "store/src/main/java/org/apache/rocketmq/store/config/MessageStoreConfig.java",
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/MessageStoreConfig.java"
   ],
-  "Meter.java": [],
+  "MultiDispatch.java": [
+    "store/src/main/java/org/apache/rocketmq/store/MultiDispatch.java"
+  ],
+  "MultiPathMappedFileQueue.java": [
+    "store/src/main/java/org/apache/rocketmq/store/MultiPathMappedFileQueue.java"
+  ],
+  "NativeLong.java": [],
+  "PerfCounter.java": [
+    "store/src/main/java/org/apache/rocketmq/store/util/PerfCounter.java"
+  ],
+  "Pointer.java": [],
+  "PutMessageContext.java": [
+    "store/src/main/java/org/apache/rocketmq/store/PutMessageContext.java"
+  ],
   "PutMessageLock.java": [
     "store/src/main/java/org/apache/rocketmq/store/PutMessageLock.java"
   ],
   "PutMessageReentrantLock.java": [
     "store/src/main/java/org/apache/rocketmq/store/PutMessageReentrantLock.java"
   ],
+  "PutMessageResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/PutMessageResult.java"
+  ],
   "PutMessageSpinLock.java": [
     "store/src/main/java/org/apache/rocketmq/store/PutMessageSpinLock.java"
   ],
   "PutMessageThreadLocal.java": [],
+  "QueryMessageResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/QueryMessageResult.java"
+  ],
+  "RandomAccessFile.java": [],
   "ReentrantLock.java": [],
+  "RocksDBMessageStore.java": [
+    "store/src/main/java/org/apache/rocketmq/store/RocksDBMessageStore.java"
+  ],
   "Runnable.java": [],
+  "RunningFlags.java": [
+    "store/src/main/java/org/apache/rocketmq/store/RunningFlags.java"
+  ],
+  "RuntimeException.java": [],
+  "SelectMappedFileResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/SelectMappedFileResult.java"
+  ],
   "ServiceThread.java": [
     "common/src/main/java/org/apache/rocketmq/common/ServiceThread.java",
     "remoting/src/main/java/org/apache/rocketmq/remoting/common/ServiceThread.java"
   ],
+  "StoreCheckpoint.java": [
+    "store/src/main/java/org/apache/rocketmq/store/StoreCheckpoint.java"
+  ],
+  "StoreStatsService.java": [
+    "store/src/main/java/org/apache/rocketmq/store/StoreStatsService.java"
+  ],
   "String.java": [],
-  "Supplier.java": [],
+  "StringBuilder.java": [],
   "Swappable.java": [
     "store/src/main/java/org/apache/rocketmq/store/Swappable.java"
   ],
+  "SystemClock.java": [
+    "common/src/main/java/org/apache/rocketmq/common/SystemClock.java"
+  ],
   "Thread.java": [],
+  "ThreadFactoryImpl.java": [
+    "common/src/main/java/org/apache/rocketmq/common/ThreadFactoryImpl.java"
+  ],
+  "ThreadLocal.java": [],
+  "ThreadPoolExecutor.java": [],
+  "Ticks.java": [],
   "TopicQueueLock.java": [
     "store/src/main/java/org/apache/rocketmq/store/TopicQueueLock.java"
   ],
   "TransientStorePool.java": [
     "store/src/main/java/org/apache/rocketmq/store/TransientStorePool.java"
   ],
-  "api.java": [],
   "atomic.java": [],
+  "byte.java": [],
   "concurrent.java": [],
-  "function.java": [],
+  "int.java": [],
+  "io.java": [],
   "java.java": [],
+  "jna.java": [],
   "junit.java": [],
   "lang.java": [],
   "locks.java": [],
-  "metrics.java": [],
-  "opentelemetry.java": [],
+  "sun.java": [],
   "time.java": [],
   "util.java": []
 }

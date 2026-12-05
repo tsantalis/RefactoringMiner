@@ -69,7 +69,7 @@ final class ValueRelays {
       if (!inValue.test(variable.getLocationInfo())) {
         continue;
       }
-      String name = DataFlow.referredLocal(variable.getString());
+      String name = DataFlow.referredLocal(variable.getString(), fragment.getLANG());
       VariableDeclaration local = fragment.searchVariableDeclaration(name);
       if (parameters.contains(name) && (local == null || member.getParameterDeclarationList().contains(local))) {
         readsParameter = true;
@@ -93,7 +93,7 @@ final class ValueRelays {
       // method is called on (a receiver that is a call is a call of the value itself)
       String receiver = call.getExpression();
       if (receiver != null) {
-        String name = DataFlow.referredLocal(receiver);
+        String name = DataFlow.referredLocal(receiver, fragment.getLANG());
         VariableDeclaration local = fragment.searchVariableDeclaration(name);
         if (parameters.contains(name) && (local == null || member.getParameterDeclarationList().contains(local))) {
           readsParameter = true;
@@ -132,8 +132,7 @@ final class ValueRelays {
   // the reader compare with, as the polling result a new branch tests for: those returns are where the condition holds
   boolean returnsConstantOf(UMLOperation operation, AbstractStatement reader, UMLAbstractClass readerContext,
                                     SrcDst srcDst, UMLModel umlModel) {
-    List<AbstractCodeFragment> conditions = reader instanceof CompositeStatementObject composite
-            ? new ArrayList<>(composite.getExpressions()) : List.of(reader);
+    List<AbstractCodeFragment> conditions = RMCode.ownCode(reader);
     Set<UMLAttribute> compared = Collections.newSetFromMap(new IdentityHashMap<>());
     for (AbstractCodeFragment condition : conditions) {
       for (LeafExpression variable : condition.getVariables()) {
@@ -187,7 +186,7 @@ final class ValueRelays {
     Set<String> parameters = new HashSet<>();
     operation.getParameterDeclarationList().forEach(parameter -> parameters.add(parameter.getVariableName()));
     if (statement.getVariables().stream().anyMatch(variable -> within.test(variable.getLocationInfo())
-            && !parameters.contains(variable.getString().trim()))) {
+            && !parameters.contains(variable.getString()))) {
       return null;
     }
     UMLOperation target = receiverTypeResolver.bindInvocationTarget(delegated, declaring, umlModel);
@@ -309,8 +308,8 @@ final class ValueRelays {
         UMLAbstractClass delegatedClass = delegated == null || !delegated.isConstructor() ? null
                 : receiverTypeResolver.declaringClass(delegated, umlModel);
         Integer index = delegatedClass == null ? null : heldParameter(field, delegated, delegatedClass, umlModel, visited);
-        if (index != null && index < call.arguments().size() && parameters.contains(call.arguments().get(index).trim())) {
-          return parameters.indexOf(call.arguments().get(index).trim());
+        if (index != null && index < call.arguments().size() && parameters.contains(call.arguments().get(index))) {
+          return parameters.indexOf(call.arguments().get(index));
         }
       }
     }

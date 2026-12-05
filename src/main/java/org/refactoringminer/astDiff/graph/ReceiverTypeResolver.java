@@ -8,27 +8,24 @@ import java.util.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.IntFunction;
+import java.util.function.IntPredicate;
 import java.util.function.Predicate;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
 
+import org.refactoringminer.astDiff.graph.PlatformLibrary.LibraryClass;
+import org.refactoringminer.astDiff.graph.PlatformLibrary.LibraryMethod;
 import org.refactoringminer.util.PathFileUtils;
 
 public class ReceiverTypeResolver {
 
-  private static final String[] MEMBER_SEPARATORS = {"?.", "->", "::", "."};
-  private static final Set<String> INFERRED_TYPE_NAMES = Set.of("var", "val", "auto", "Inferred");
-  private static final Map<String, String> BOXES = Map.of("boolean", "Boolean", "byte", "Byte", "char", "Character",
-          "short", "Short", "int", "Integer", "long", "Long", "float", "Float", "double", "Double");
-  private static final Map<String, List<String>> WIDENINGS = Map.of(
-          "byte", List.of("short", "int", "long", "float", "double"),
-          "short", List.of("int", "long", "float", "double"),
-          "char", List.of("int", "long", "float", "double"),
-          "int", List.of("long", "float", "double"),
-          "long", List.of("float", "double"),
-          "float", List.of("double"));
-  private static final Pattern NAME_CHAIN =Pattern.compile("[\\w$]+(?:(?:\\.|::)[\\w$]+)*");
+  // The class type of RM's InferredType, which a type read again from its text has
+  private static final String INFERRED_TYPE = new InferredType().getClassType();
+  // How RM's WildcardType gives a wildcard bounding no type, as its text and its class type, and the text a wildcard with
+  // a lower bound starts with: RM gives no accessor for the bound of a wildcard, so these are read from RM's own forms
+  private static final WildcardType UNBOUNDED_WILDCARD = new WildcardType(null, false);
+  private static final String LOWER_BOUNDED_WILDCARD = new WildcardType(new InferredType(), false).toQualifiedString()
+          .replace(new InferredType().toQualifiedString(), "");
   private final UMLModelDiff modelDiff;
   private final RepositoryStateFiles repositoryStateFiles;
   private final FilePathResolver filePathResolver;
@@ -40,8 +37,8 @@ public class ReceiverTypeResolver {
   private final ContentsContexts contentsContexts;
   private final Map<Object, NodePool> nodePools = new IdentityHashMap<>();
   private final Map<UMLAnonymousClass, UMLType> anonymousSupertypes = new IdentityHashMap<>();
-  private final Map<UMLAbstractClass, Set<String>> nonMemberTypes = new IdentityHashMap<>();
-  private final Set<UMLAbstractClass> memberTypeLookups = Collections.newSetFromMap(new IdentityHashMap<>());
+  // The classes of the models by file, looked up on every binding
+  private final ModelFiles modelFiles = new ModelFiles();
 
   public ReceiverTypeResolver(UMLModelDiff modelDiff, RepositoryStateFiles repositoryStateFiles) {
     this(modelDiff, repositoryStateFiles, null);
@@ -64,16 +61,101 @@ public class ReceiverTypeResolver {
                               @Nullable ContentsContexts contentsContexts) {
     this.modelDiff = modelDiff;
     this.repositoryStateFiles = repositoryStateFiles;
-    this.filePathResolver = new FilePathResolver(repositoryStateFiles);
+    // The files the change alters are read from the models, which hold their classes, rather than parsed again
+    this.filePathResolver = new FilePathResolver(repositoryStateFiles, differingPaths,
+            path -> modelFiles.classesOf(modelDiff.getChildModel(), path));
     this.parentFilePathResolver = parentRepositoryStateFiles == null ? filePathResolver
-            : new FilePathResolver(parentRepositoryStateFiles, filePathResolver, differingPaths, path -> modelDiff.getParentModel()
-                    .getClassList().stream().filter(umlClass -> umlClass.getSourceFile().equals(path)).toList());
+            : new FilePathResolver(parentRepositoryStateFiles, filePathResolver, differingPaths,
+            path -> modelFiles.classesOf(modelDiff.getParentModel(), path));
     this.contentsContexts = contentsContexts;
+  }
+
+  // The binding rules of each language, made for this resolver once (see BindingRules); none for a language without
+  private final Map<Constants, Optional<BindingRules>> bindingRules = new EnumMap<>(Constants.class);
+
+  @Nullable
+  private BindingRules rules(Constants language) {
+    return bindingRules.computeIfAbsent(language, key -> Optional.ofNullable(LanguageKnowledge.of(key).bindingRules())
+            .map(factory -> factory.apply(this))).orElse(null);
+  }
+
+  // The candidate the call binds to, as the rules of the language of the code decide; none without rules
+  @Nullable
+  Candidate selectCandidate(AbstractCall call, List<Candidate> candidates, ReceiverScope scope) {
+    BindingRules rules = rules(scope.context().getLANG());
+    return rules == null ? null : rules.selectCandidate(call, candidates, scope);
+  }
+
+  private List<Candidate> unqualifiedCandidates(String name, ReceiverScope scope) {
+    BindingRules rules = rules(scope.context().getLANG());
+    return rules == null ? List.of() : rules.unqualifiedCandidates(name, scope);
+  }
+
+  // Whether a field of a supertype is a member of the subtypes, as the rules of the language of its class tell
+  private boolean inherits(UMLAttribute field) {
+    BindingRules rules = rules(PathFileUtils.getLang(field.getLocationInfo().getFilePath()));
+    return rules != null && rules.inherits(field);
+  }
+
+  // The class and its supertypes, in the order of the rules of the language of the class; the class alone without rules
+  void walkHierarchy(ClassRef start, UMLModel umlModel, Predicate<ClassRef> visitor, Consumer<ReceiverType> externalVisitor) {
+    BindingRules rules = rules(start.umlClass().getLANG());
+    if (rules == null) {
+      visitor.test(start);
+      return;
+    }
+    rules.walkHierarchy(start, umlModel, visitor, externalVisitor);
+  }
+
+  @Nullable
+  private ReceiverType getLambdaParameterType(VariableDeclaration parameter, VariableDeclarationContainer container, ReceiverScope scope) {
+    BindingRules rules = rules(scope.context().getLANG());
+    return rules == null ? null : rules.getLambdaParameterType(parameter, container, scope);
+  }
+
+  @Nullable
+  private ReceiverType inferTypeParameter(UMLOperation operation, @Nullable ClassRef declaring, String typeParameter, AbstractCall call,
+                                          ReceiverScope scope) {
+    BindingRules rules = rules(scope.context().getLANG());
+    return rules == null ? null : rules.inferTypeParameter(operation, declaring, typeParameter, call, scope);
+  }
+
+  /**
+   * The methods of the supertypes of its class that the operation overrides or implements, as the rules of the language
+   * of the class tell (see BindingRules); none without rules.
+   */
+  public List<UMLOperation> findOverridden(UMLOperation operation, UMLAbstractClass declaring, UMLModel umlModel) {
+    BindingRules rules = rules(declaring.getLANG());
+    return rules == null ? List.of() : rules.findOverridden(operation, declaring, umlModel);
+  }
+
+  @Nullable
+  private UMLOperation dispatchTarget(UMLOperation called, UMLAbstractClass runtime, UMLModel umlModel) {
+    BindingRules rules = rules(runtime.getLANG());
+    return rules == null ? null : rules.dispatchTarget(called, runtime, umlModel);
+  }
+
+  @Nullable
+  private UMLOperation dispatchTarget(String name, int arity, UMLAbstractClass runtime, UMLModel umlModel) {
+    BindingRules rules = rules(runtime.getLANG());
+    return rules == null ? null : rules.dispatchTarget(name, arity, runtime, umlModel);
+  }
+
+  @Nullable
+  private ClassRef memberType(ReceiverType receiverType, UMLModel umlModel) {
+    BindingRules rules = rules(receiverType.context().getLANG());
+    return rules == null ? null : rules.memberType(receiverType, umlModel);
+  }
+
+  @Nullable
+  private Map.Entry<UMLOperation, ClassRef> functionalMethod(ClassRef functionalInterface, UMLModel umlModel) {
+    BindingRules rules = rules(functionalInterface.umlClass().getLANG());
+    return rules == null ? null : rules.functionalMethod(functionalInterface, umlModel);
   }
 
   // The files a name in the code of the class refers to are the ones of the revision of that code: a class of the
   // parent model only is code before the change, the other classes are in both revisions or after the change
-  private FilePathResolver filePathResolver(UMLAbstractClass context) {
+  FilePathResolver filePathResolver(UMLAbstractClass context) {
     if (parentFilePathResolver == filePathResolver) {
       return filePathResolver;
     }
@@ -120,11 +202,88 @@ public class ReceiverTypeResolver {
   }
 
   /**
+   * The component of a record class a call binding to no operation runs the accessor of: a record class declares an
+   * accessor for each of its components, named as it and taking no argument, unless it declares one itself (JLS
+   * 8.10.3), which RM represents as the component alone (UMLRecordComponent). The call is bound by its receiver's type,
+   * as a call of a method is; null when the receiver is no record class of the model or has no such component.
+   */
+  @Nullable
+  public UMLAttribute recordAccessorOf(AbstractCall call, UMLAbstractClass context, UMLModel umlModel) {
+    if (!call.arguments().isEmpty() || call instanceof MethodReference || call.getExpression() == null) {
+      return null;
+    }
+    ReceiverType type = resolveInvocationReceiver(call, context, umlModel);
+    UMLAbstractClass owner = type == null ? null : modelClassOf(type, umlModel);
+    return implicitAccessorOf(owner, call);
+  }
+
+  // The component a call of no argument on an instance of the class reads through the accessor the record declares
+  // implicitly for it, null when the class is no record or declares that accessor itself (JLS 8.10.3)
+  @Nullable
+  private static UMLAttribute implicitAccessorOf(@Nullable UMLAbstractClass owner, AbstractCall call) {
+    if (!(owner instanceof UMLClass record) || !record.isRecord() || !call.arguments().isEmpty()
+            || record.getOperations().stream().anyMatch(operation -> operation.getName().equals(call.getName())
+            && operation.getParameterTypeList().isEmpty())) {
+      return null;
+    }
+    return record.getAttributes().stream().filter(attribute -> attribute instanceof UMLRecordComponent
+            && attribute.getName().equals(call.getName())).findFirst().orElse(null);
+  }
+
+  /**
+   * The record class a creation runs the canonical constructor of, which the record declares implicitly when it
+   * declares no constructor taking its components (JLS 8.10.4): RM gives no operation for it, so the creation binds to
+   * none, while the header of the record, naming each component in the order of the arguments, is what the creation
+   * passes its arguments to. The file declaring the record is attached to the model, as for a call binding to a
+   * declared constructor; null for a creation of any other class, or of a record declaring a constructor of that arity.
+   */
+  @Nullable
+  public UMLClass canonicalRecordOf(AbstractCall call, UMLAbstractClass context, UMLModel umlModel) {
+    if (!(call instanceof ObjectCreation creation) || creation.isArray() || creation.getAnonymousClassDeclaration() != null) {
+      return null;
+    }
+    // looked up as binding the creation does, attached only once it is such a record
+    ClassRef created = getModelClass(new ReceiverType(creation.getType(), context), umlModel);
+    if (created == null || !runsImplicitCanonical(created.umlClass(), call.arguments().size())) {
+      return null;
+    }
+    UMLAbstractClass attached = resolveAttachedClass(creation.getType(), context, umlModel);
+    return attached instanceof UMLClass record && runsImplicitCanonical(record, call.arguments().size()) ? record : null;
+  }
+
+  private static boolean runsImplicitCanonical(UMLAbstractClass created, int arity) {
+    if (!(created instanceof UMLClass record) || !record.isRecord()) {
+      return false;
+    }
+    long components = record.getAttributes().stream().filter(attribute -> attribute instanceof UMLRecordComponent).count();
+    return components == arity && record.getOperations().stream().noneMatch(operation -> operation.isConstructor()
+            && operation.getParameterDeclarationList().size() == arity);
+  }
+
+  /**
    * The attribute the name binds to, as {@link #resolveAccessTarget} gives it, without attaching the file declaring it.
    */
   @Nullable
   public UMLAttribute bindAccessTarget(LeafExpression variable, UMLAbstractClass context, UMLModel umlModel) {
     return bindAccess(variable, context, umlModel);
+  }
+
+  /**
+   * The one abstract method of the functional interface a parameter of the operation is declared as, a method a call
+   * of the function runs (as apply of the NodeCtor5 NodeInfo.create takes); null when the type is no interface of the
+   * model or no functional one. The interfaces of the platform library are not looked into.
+   */
+  @Nullable
+  public UMLOperation functionOf(VariableDeclaration parameter, UMLOperation operation, UMLAbstractClass declaring, UMLModel umlModel) {
+    if (!isWrittenType(parameter.getType(), declaring.getLANG())) {
+      return null;
+    }
+    ClassRef functionalInterface = getModelClass(declaredType(parameter.getType(), operation, new ClassRef(declaring, Set.of())), umlModel);
+    if (functionalInterface == null || !(functionalInterface.umlClass() instanceof UMLClass umlClass) || !umlClass.isInterface()) {
+      return null;
+    }
+    Map.Entry<UMLOperation, ClassRef> function = functionalMethod(functionalInterface, umlModel);
+    return function == null ? null : function.getKey();
   }
 
   @Nullable
@@ -136,7 +295,7 @@ public class ReceiverTypeResolver {
   /**
    * The class the type written in the context names, as a class of the model: the file declaring it is attached to the
    * model, as the files of the members a call or a name binds to are. None for a type no file of the repository
-   * declares, as a class of the JDK.
+   * declares, as a class of the platform library (the JDK).
    */
   @Nullable
   public UMLAbstractClass resolveAttachedClass(UMLType type, UMLAbstractClass context, UMLModel umlModel) {
@@ -158,60 +317,37 @@ public class ReceiverTypeResolver {
     return attach(paths) ? findOverridden(operation, declaring, umlModel) : overridden;
   }
 
-  /**
-   * Java: the methods of the supertypes of its class that the operation overrides or implements, those of its name and
-   * parameter types (a type variable of the supertype method standing for any type) that are not private nor static.
-   */
-  public List<UMLOperation> findOverridden(UMLOperation operation, UMLAbstractClass declaring, UMLModel umlModel) {
-    if (!declaring.getLANG().equals(Constants.JAVA) || operation.isConstructor() || operation.isStatic()
-            || operation.getVisibility() == Visibility.PRIVATE) {
-      return List.of();
-    }
-
-    ClassRef declaringRef = new ClassRef(declaring, Set.of());
-    List<String> signature = candidate(operation, declaringRef).signature();
-    List<UMLOperation> overridden = new ArrayList<>();
-    walkHierarchy(declaringRef, umlModel, current -> {
-      if (current.umlClass() == declaring) {
-        return false;
-      }
-      for (UMLOperation superOperation : current.umlClass().getOperations()) {
-        if (!superOperation.getName().equals(operation.getName()) || superOperation.isConstructor() || superOperation.isStatic()
-                || superOperation.getVisibility() == Visibility.PRIVATE) {
-          continue;
-        }
-        Candidate superCandidate = candidate(superOperation, current);
-        if (superCandidate.signature().size() != signature.size()) {
-          continue;
-        }
-        // The parameter types of the supertype method as the hierarchy binds its type variables (JLS 8.4.2: a method
-        // overrides one whose signature, after the type arguments of the supertype are substituted, has the same
-        // erasure), as recycle(AdaptiveByteBuf) of an anonymous Handle<AdaptiveByteBuf> overrides recycle(T)
-        boolean overrides = true;
-        for (int i = 0; i < signature.size() && overrides; i++) {
-          ReceiverType parameter = superCandidate.parameters().get(i);
-          overrides = parameter == null || superCandidate.signature().get(i).equals(signature.get(i))
-                  || erasure(parameter.type()).equals(signature.get(i));
-        }
-        if (overrides) {
-          overridden.add(superOperation);
-        }
-      }
-      return false;
-    }, external -> {});
-    return overridden;
-  }
 
   /**
-   * Java: the method a call of the operation runs on an instance of the class (JLS 15.12.4.4): the first method with a
-   * body that is the operation or overrides it, looked up from the class through its superclasses, then the default
-   * methods of its interfaces, as the final release of a derived buffer its read-only subclasses inherit. The file
-   * declaring it is attached to the model. None when no such method is found.
+   * The method a call of the operation runs on an instance of the class, as the rules of its language tell (see
+   * BindingRules; Java: the first method with a body that is the operation or overrides it, looked up from the class
+   * through its superclasses, then the default methods of its interfaces, as the final release of a derived buffer its
+   * read-only subclasses inherit). The file declaring it is attached to the model. None when no such
+   * method is found.
    */
   @Nullable
   public UMLOperation findAttachedDispatchTarget(UMLOperation called, UMLAbstractClass runtime, UMLModel umlModel) {
     UMLOperation target = dispatchTarget(called, runtime, umlModel);
     return target != null && attach(Set.of(target.getLocationInfo().getFilePath())) ? dispatchTarget(called, runtime, umlModel) : target;
+  }
+
+  /**
+   * The class of the model the type names, as a receiver of that type is looked up in; null for a type outside the
+   * model (the platform library, another library) or none known.
+   */
+  @Nullable
+  public UMLAbstractClass modelClassOf(ReceiverType type, UMLModel umlModel) {
+    ClassRef found = getModelClass(type, umlModel);
+    return found == null ? null : found.umlClass();
+  }
+
+  /**
+   * Whether the class is the supertype or extends or implements it, through the supertypes the model declares.
+   */
+  public boolean isSubtypeOf(UMLAbstractClass subtype, UMLAbstractClass supertype, UMLModel umlModel) {
+    boolean[] found = {false};
+    walkHierarchy(new ClassRef(subtype, Set.of()), umlModel, current -> found[0] = current.umlClass() == supertype, external -> {});
+    return found[0];
   }
 
   /**
@@ -226,57 +362,61 @@ public class ReceiverTypeResolver {
     return target != null && attach(Set.of(target.getLocationInfo().getFilePath())) ? dispatchTarget(name, arity, runtime, umlModel) : target;
   }
 
-  @Nullable
-  private UMLOperation dispatchTarget(String name, int arity, UMLAbstractClass runtime, UMLModel umlModel) {
-    if (!runtime.getLANG().equals(Constants.JAVA)) {
-      return null;
-    }
-    UMLOperation[] found = {null};
-    Set<List<String>> signatures = new HashSet<>();
-    walkHierarchy(new ClassRef(runtime, Set.of()), umlModel, current -> {
-      for (UMLOperation operation : current.umlClass().getOperations()) {
-        if (operation.getName().equals(name) && !operation.isStatic() && operation.getParametersWithoutReturnType().size() == arity) {
-          signatures.add(candidate(operation, current).signature());
-          if (found[0] == null && operation.getBody() != null) {
-            found[0] = operation;
-          }
-        }
-      }
-      return false;
-    }, external -> {});
-    return signatures.size() == 1 ? found[0] : null;
-  }
 
-  @Nullable
-  private UMLOperation dispatchTarget(UMLOperation called, UMLAbstractClass runtime, UMLModel umlModel) {
-    if (!runtime.getLANG().equals(Constants.JAVA) || called.isStatic() || called.isConstructor()) {
-      return null;
-    }
-    LocationInfo calledLocation = called.getLocationInfo();
-    UMLOperation[] found = {null};
-    walkHierarchy(new ClassRef(runtime, Set.of()), umlModel, current -> {
-      for (UMLOperation operation : current.umlClass().getOperations()) {
-        if (!operation.getName().equals(called.getName()) || operation.getBody() == null) {
-          continue;
-        }
-        LocationInfo location = operation.getLocationInfo();
-        boolean same = location.getFilePath().equals(calledLocation.getFilePath()) && location.getStartOffset() == calledLocation.getStartOffset();
-        if (same || findOverridden(operation, current.umlClass(), umlModel).stream().anyMatch(overridden ->
-                overridden.getLocationInfo().getFilePath().equals(calledLocation.getFilePath())
-                        && overridden.getLocationInfo().getStartOffset() == calledLocation.getStartOffset())) {
-          found[0] = operation;
-          return true;
-        }
-      }
-      return false;
-    }, external -> {});
-    return found[0];
-  }
 
   /** The local variable or parameter a simple name refers to, looked up through the anonymous classes enclosing it. */
   @Nullable
   public VariableDeclaration resolveLocal(LeafExpression name, UMLAbstractClass context, UMLModel umlModel) {
-    return lookupName(name.getString().trim(), scopeOf(name.getContainer(), name.getLocationInfo(), context, umlModel)).local();
+    return lookupName(name.getString(), scopeOf(name.getContainer(), name.getLocationInfo(), context, umlModel)).local();
+  }
+
+  /**
+   * The operation the call binds to, as {@link #bindInvocationTarget} gives it, when one of the methods (constructors) it
+   * may bind to is one of the wanted operations. When none is, the call binds to none of them whichever it binds to, so
+   * no choice among them is made (the types of its arguments are not read): the binding tells only that.
+   */
+  public WantedBinding bindInvocationTargetAmong(AbstractCall call, UMLAbstractClass context, UMLModel umlModel,
+                                                 Set<UMLOperation> wanted) {
+    ReceiverScope scope = scopeOf(call.getContainer(), call.getLocationInfo(), context, umlModel);
+    List<Candidate> candidates = invocationCandidates(call, scope);
+    if (candidates.stream().noneMatch(candidate -> candidate.operation() != null && wanted.contains(candidate.operation()))) {
+      return new WantedBinding(false, null);
+    }
+    return new WantedBinding(true, select(call, candidates, scope));
+  }
+
+  /**
+   * A binding by {@link #bindInvocationTargetAmong}: whether a wanted operation is among the candidates, and if so the
+   * operation the call binds to, as {@link #bindInvocationTarget} gives it.
+   */
+  public record WantedBinding(boolean wantedCandidate, @Nullable UMLOperation target) {
+  }
+
+  /**
+   * Whether the call passes as many arguments as the operation may take (JLS 15.12.2.2-4: its parameters, those having
+   * no default value, or for a variable arity method one less at least), which a call binding to it does. A method or
+   * creation reference passes none of its own, so it may refer to any.
+   */
+  public static boolean mayTake(AbstractCall call, UMLOperation operation) {
+    if (call instanceof MethodReference || call instanceof CreationReference) {
+      return true;
+    }
+    int count = call.arguments().size();
+    List<UMLParameter> parameters = operation.getParametersWithoutReturnType();
+    int required = 0;
+    for (UMLParameter parameter : parameters) {
+      // parameters with a default value may be left out (see candidate)
+      if (parameter.getVariableDeclaration() == null || parameter.getVariableDeclaration().getInitializer() == null) {
+        required++;
+      }
+    }
+    return count <= parameters.size() && count >= required || operation.hasVarargsParameter() && count >= parameters.size() - 1;
+  }
+
+  /** The constant a case label binds to, as {@link #resolveCaseLabelTarget} gives it, without attaching its file. */
+  @Nullable
+  public UMLAttribute bindCaseLabelTarget(LeafExpression label, AbstractCodeFragment selector, UMLAbstractClass context, UMLModel umlModel) {
+    return bindCaseLabel(label, selector, context, umlModel);
   }
 
   @Nullable
@@ -285,19 +425,18 @@ public class ReceiverTypeResolver {
     return target != null && attach(Set.of(target.getLocationInfo().getFilePath())) ? bindCaseLabel(label, selector, context, umlModel) : target;
   }
 
+  // The constant a name written alone in a case label names by the type of the switch selector, as the rules of the
+  // language of the code tell (see BindingRules#selectorConstant); else what the name names in its scope
   @Nullable
   private UMLAttribute bindCaseLabel(LeafExpression label, AbstractCodeFragment selector, UMLAbstractClass context, UMLModel umlModel) {
-    ReceiverScope scope = scopeOf(label.getContainer(), selector.getLocationInfo(), context, umlModel);
-    ReceiverType selectorType = getFragmentType(selector, scope);
-    ClassRef selectorClass = selectorType == null ? null : getModelClass(selectorType, umlModel);
-    if (selectorClass != null && selectorClass.umlClass() instanceof UMLClass umlClass && umlClass.isEnum()) {
-      DeclaredField constant = findOwnField(selectorClass, label.getString().trim());
-      return constant == null ? null : constant.member();
-    }
-    Class<?> selectorJdkClass = selectorType == null || selectorClass != null ? null : jdkClassOf(selectorType);
-    if (selectorJdkClass != null && selectorJdkClass.isEnum()) {
-      // a constant of a JDK enum
-      return null;
+    BindingRules rules = rules(context.getLANG());
+    if (rules != null) {
+      ReceiverScope scope = scopeOf(label.getContainer(), selector.getLocationInfo(), context, umlModel);
+      ReceiverType selectorType = getFragmentType(selector, scope);
+      BindingRules.SelectorConstant constant = selectorType == null ? null : rules.selectorConstant(label, selectorType, umlModel);
+      if (constant != null) {
+        return constant.constant();
+      }
     }
     return bindAccess(label, context, umlModel);
   }
@@ -314,11 +453,11 @@ public class ReceiverTypeResolver {
     LocationInfo.CodeElementType kind = variable.getLocationInfo().getCodeElementType();
     Found<DeclaredField> field;
     if (kind.equals(LocationInfo.CodeElementType.SIMPLE_NAME)) {
-      NameLookup lookup = lookupName(variable.getString().trim(), scope);
+      NameLookup lookup = lookupName(variable.getString(), scope);
       field = lookup.local() != null || lookup.field() == null ? null : lookup.field().field();
     } else if (kind.equals(LocationInfo.CodeElementType.QUALIFIED_NAME) || kind.equals(LocationInfo.CodeElementType.FIELD_ACCESS)) {
-      String member = trailingIdentifier(variable.getString());
-      ReceiverType qualifierType = getQualifierType(variable, member, scope);
+      String member = trailingIdentifier(variable.getString(), context.getLANG());
+      ReceiverType qualifierType = memberAccessQualifierType(variable, scope);
       ClassRef owner = qualifierType == null ? null : getModelClass(qualifierType, umlModel);
       field = owner == null ? null : findField(owner, member, umlModel);
     } else {
@@ -333,7 +472,7 @@ public class ReceiverTypeResolver {
     LocationInfo.CodeElementType kind = location.getCodeElementType();
     if (kind.equals(LocationInfo.CodeElementType.SIMPLE_NAME)) {
       // a field used by its simple name has the implicit receiver declaring it; local variables have none
-      NameLookup lookup = lookupName(variable.getString().trim(), scope);
+      NameLookup lookup = lookupName(variable.getString(), scope);
       if (lookup.local() != null || lookup.field() == null || lookup.field().field() == null) {
         return null;
       }
@@ -343,18 +482,19 @@ public class ReceiverTypeResolver {
     if (!kind.equals(LocationInfo.CodeElementType.QUALIFIED_NAME) && !kind.equals(LocationInfo.CodeElementType.FIELD_ACCESS)) {
       return null;
     }
-    return getQualifierType(variable, trailingIdentifier(variable.getString()), scope);
+    return memberAccessQualifierType(variable, scope);
   }
 
+  // The type of the code a qualified name or a field access accesses its member on
   @Nullable
-  private ReceiverType getQualifierType(LeafExpression memberAccess, String member, ReceiverScope scope) {
+  private ReceiverType memberAccessQualifierType(LeafExpression memberAccess, ReceiverScope scope) {
     LocationInfo location = memberAccess.getLocationInfo();
-    String qualifier = qualifierName(memberAccess.getString(), member);
+    String qualifier = LanguageKnowledge.receiverOf(memberAccess.getString(), scope.context().getLANG());
     if (qualifier == null) {
       return null;
     }
     LeafExpression qualifierNode = scope.nodes().longestStartingAt(location.getStartOffset(), location.getEndOffset(), memberAccess);
-    boolean wholeQualifier = qualifierNode != null && qualifierNode.getString().trim().equals(qualifier);
+    boolean wholeQualifier = qualifierNode != null && qualifierNode.getString().equals(qualifier);
     return wholeQualifier ? getNodeType(qualifierNode, scope) : getNameType(qualifier, scope);
   }
 
@@ -373,7 +513,18 @@ public class ReceiverTypeResolver {
     if (unchangedContents.isEmpty()) {
       return false;
     }
-    modelDiff.addUnchangedFiles(unchangedContents, true);
+    // the files as the resolver parsed them to bind to them, else parsed here
+    UMLModel parsed;
+    try {
+      parsed = filePathResolver.unchangedModelOf(unchangedContents.keySet());
+    } catch (Exception e) {
+      throw new RuntimeException(e);
+    }
+    if (parsed != null) {
+      modelDiff.addUnchangedModel(parsed, true);
+    } else {
+      modelDiff.addUnchangedFiles(unchangedContents, true);
+    }
     if (contentsContexts != null) {
       unchangedContents.forEach(contentsContexts::addUnchangedContent);
     }
@@ -384,8 +535,8 @@ public class ReceiverTypeResolver {
     return isInModel(modelDiff.getParentModel(), path) || isInModel(modelDiff.getChildModel(), path);
   }
 
-  private static boolean isInModel(UMLModel umlModel, String path) {
-    return umlModel.getClassList().stream().anyMatch(umlClass -> umlClass.getSourceFile().equals(path))
+  private boolean isInModel(UMLModel umlModel, String path) {
+    return modelFiles.holds(umlModel, path)
             || umlModel.getModuleList().stream().anyMatch(umlModule -> umlModule.getLocationInfo().getFilePath().equals(path));
   }
 
@@ -394,7 +545,7 @@ public class ReceiverTypeResolver {
     return new ReceiverScope(nodePool(container), container, location, context, umlModel, new HashSet<>());
   }
 
-  private NodePool nodePool(@Nullable VariableDeclarationContainer container) {
+  NodePool nodePool(@Nullable VariableDeclarationContainer container) {
     return nodePools.computeIfAbsent(container, key -> NodePool.of(container));
   }
 
@@ -412,12 +563,12 @@ public class ReceiverTypeResolver {
   }
 
   @Nullable
-  private static String mainTypeName(UMLType type) {
+  static String mainTypeName(UMLType type) {
     return FilePathResolver.mainTypeName(type);
   }
 
   @Nullable
-  private ReceiverType getNodeType(LeafExpression node, ReceiverScope scope) {
+  ReceiverType getNodeType(LeafExpression node, ReceiverScope scope) {
     UMLAbstractClass context = scope.context();
     if (node instanceof ObjectCreation creation) {
       return new ReceiverType(creation.getType(), context);
@@ -437,31 +588,25 @@ public class ReceiverTypeResolver {
         return getNameType(node.getString(), scope);
       case FIELD_ACCESS: {
         // the qualifier is the node the field access starts with (e.g., a call), or else a name or this
-        String member = trailingIdentifier(node.getString());
-        ReceiverType qualifierType = getQualifierType(node, member, scope);
+        String member = trailingIdentifier(node.getString(), context.getLANG());
+        ReceiverType qualifierType = memberAccessQualifierType(node, scope);
         return qualifierType == null ? null : getMemberType(qualifierType, member, scope);
       }
       case TYPE_LITERAL: {
-        // Java "Foo.class" has the type Class<Foo>
-        String literal = node.getString();
-        if (!context.getLANG().equals(Constants.JAVA) || !literal.endsWith(".class")) {
-          return null;
-        }
-        String typeName = literal.substring(0, literal.length() - ".class".length());
-        return new ReceiverType(UMLType.extractTypeObject("Class<" + typeName + ">", context.getLANG()), context);
+        // a class literal (Java "Foo.class") has the type of the language taking the class (Class<Foo>)
+        LanguageKnowledge.ClassLiteral classLiteral = LanguageKnowledge.of(context.getLANG()).classLiteral();
+        String typeName = classLiteral == null ? null : classLiteral.typeOf(node.getString());
+        return typeName == null ? null : new ReceiverType(UMLType.extractTypeObject(typeName, context.getLANG()), context);
       }
       case STRING_LITERAL:
       case TEXT_BLOCK:
-        return isJvm(context) ? new ReceiverType(UMLType.extractTypeObject("String", context.getLANG()), context) : null;
+        return literalType(LanguageKnowledge.LiteralTypes::string, context);
       case NUMBER_LITERAL:
-        return isJvm(context) ? new ReceiverType(UMLType.extractTypeObject(numberLiteralType(node.getString().trim(), context.getLANG()),
-                context.getLANG()), context) : null;
+        return literalType(literalTypes -> literalTypes.numberType(node.getString()), context);
       case BOOLEAN_LITERAL:
-        return isJvm(context) ? new ReceiverType(UMLType.extractTypeObject(context.getLANG().equals(Constants.JAVA) ? "boolean" : "Boolean",
-                context.getLANG()), context) : null;
+        return literalType(LanguageKnowledge.LiteralTypes::bool, context);
       case CHAR_LITERAL:
-        return isJvm(context) ? new ReceiverType(UMLType.extractTypeObject(context.getLANG().equals(Constants.JAVA) ? "char" : "Char",
-                context.getLANG()), context) : null;
+        return literalType(LanguageKnowledge.LiteralTypes::character, context);
       case INFIX_EXPRESSION:
         return getInfixType(node, scope);
       case PARENTHESIZED_EXPRESSION: {
@@ -476,11 +621,11 @@ public class ReceiverTypeResolver {
         return arrayType == null ? null : getIndexedElementType(arrayType);
       }
       case POSTFIX_EXPRESSION: {
-        // Kotlin "x!!" and TypeScript "x!" assert that the operand is not null, keeping its type; RM records no operator
-        // for postfix expressions, so it is the text after the operand node
+        // a non-null assertion of the language (Kotlin "x!!", TypeScript "x!") keeps the type of its operand; RM records
+        // no operator for postfix expressions, so it is the text after the operand node
         LeafExpression operand = scope.nodes().longestStartingAt(location.getStartOffset(), location.getEndOffset(), node);
         boolean nonNullAssertion = operand != null && node.getString().startsWith(operand.getString())
-                && node.getString().substring(operand.getString().length()).trim().matches("!!?");
+                && LanguageKnowledge.of(context.getLANG()).nonNullAssertions().contains(node.getString().substring(operand.getString().length()).trim());
         return nonNullAssertion ? getNodeType(operand, scope) : null;
       }
       default:
@@ -489,41 +634,35 @@ public class ReceiverTypeResolver {
   }
 
   @Nullable
-  private ReceiverType getNameType(String name, ReceiverScope scope) {
+  ReceiverType getNameType(String name, ReceiverScope scope) {
     UMLAbstractClass context = scope.context();
     if (name.equals(context.getLANG().THIS)) {
       return new ReceiverType(typeOf(context), context);
     }
-    if (name.equals("super")) {
-      // the type an anonymous class extends is the type of its creation
-      UMLType superclass = superclassOf(context);
-      return superclass == null ? null : new ReceiverType(superclass, context);
+    String superKeyword = LanguageKnowledge.of(context.getLANG()).superKeyword();
+    if (name.equals(superKeyword)) {
+      return superType(null, scope);
     }
-    if (!NAME_CHAIN.matcher(name).matches()) {
+    List<int[]> separators = nameSeparators(name, context.getLANG());
+    if (separators == null) {
       return null;
     }
-    int separator = Math.max(name.lastIndexOf('.'), name.lastIndexOf("::"));
-    if (separator < 0) {
+    if (separators.isEmpty()) {
       SimpleName simpleName = resolveSimpleName(name, scope);
       // a type variable of the scope names the type of its bound
       return simpleName.typeName() ? new ReceiverType(boundOf(UMLType.extractTypeObject(name, context.getLANG()), scope.container(), context), context)
               : simpleName.type();
     }
-    String qualifier = name.substring(0, separator);
-    String member = name.substring(name.charAt(separator) == ':' ? separator + 2 : separator + 1);
+    int[] last = separators.get(separators.size() - 1);
+    String qualifier = name.substring(0, last[0]);
+    String member = name.substring(last[1]);
     if (member.equals(context.getLANG().THIS)) {
       // the enclosing class named by the qualifier
-      ClassRef enclosing = enclosingClass(lastSegment(qualifier), scope);
+      ClassRef enclosing = enclosingClass(nonQualifiedName(qualifier), scope);
       return enclosing == null ? null : new ReceiverType(typeOf(enclosing.umlClass()), enclosing.umlClass());
     }
-    if (member.equals("super")) {
-      // the superclass of an enclosing class, or else a superinterface of the class
-      ClassRef enclosing = enclosingClass(lastSegment(qualifier), scope);
-      if (enclosing != null) {
-        UMLType superclass = superclassOf(enclosing.umlClass());
-        return superclass == null ? null : new ReceiverType(superclass, enclosing.umlClass());
-      }
-      return new ReceiverType(UMLType.extractTypeObject(qualifier, context.getLANG()), context);
+    if (member.equals(superKeyword)) {
+      return superType(qualifier, scope);
     }
     ReceiverType qualifierType = getNameType(qualifier, scope);
     ReceiverType memberType = qualifierType == null ? null : getMemberType(qualifierType, member, scope);
@@ -536,11 +675,36 @@ public class ReceiverTypeResolver {
     return null;
   }
 
+  // The type super names, alone or qualified: the superclass of the class (the type an anonymous class extends is the
+  // type of its creation), or with a qualifier the superclass of the enclosing class it names, or else the
+  // superinterface of the class it names
+  @Nullable
+  private ReceiverType superType(@Nullable String qualifier, ReceiverScope scope) {
+    UMLAbstractClass context = scope.context();
+    if (qualifier == null) {
+      UMLType superclass = superclassOf(context);
+      return superclass == null ? null : new ReceiverType(superclass, context);
+    }
+    ClassRef enclosing = enclosingClass(nonQualifiedName(qualifier), scope);
+    if (enclosing != null) {
+      UMLType superclass = superclassOf(enclosing.umlClass());
+      return superclass == null ? null : new ReceiverType(superclass, enclosing.umlClass());
+    }
+    return new ReceiverType(UMLType.extractTypeObject(qualifier, context.getLANG()), context);
+  }
+
+  // The type of the literal the language gives the part of the literal types, none when it gives no literal types
+  @Nullable
+  private static ReceiverType literalType(Function<LanguageKnowledge.LiteralTypes, String> part, UMLAbstractClass context) {
+    LanguageKnowledge.LiteralTypes literalTypes = LanguageKnowledge.of(context.getLANG()).literalTypes();
+    return literalTypes == null ? null : new ReceiverType(UMLType.extractTypeObject(part.apply(literalTypes), context.getLANG()), context);
+  }
+
   @Nullable
   private ReceiverType getMemberType(ReceiverType qualifierType, String member, ReceiverScope scope) {
     ClassRef owner = getModelClass(qualifierType, scope.umlModel());
     if (owner == null) {
-      return getJdkFieldType(qualifierType, member);
+      return getLibraryFieldType(qualifierType, member);
     }
     ReceiverType fieldType = getFieldType(findField(owner, member, scope.umlModel()), scope);
     if (fieldType != null) {
@@ -607,82 +771,72 @@ public class ReceiverTypeResolver {
   private ReceiverType getInfixType(LeafExpression infixExpression, ReceiverScope scope) {
     UMLAbstractClass context = scope.context();
     String operator = scope.nodes().operator(infixExpression);
-    if (operator == null || !context.getLANG().equals(Constants.JAVA)) {
+    LanguageKnowledge.Language language = LanguageKnowledge.of(context.getLANG());
+    LanguageKnowledge.Operators operators = language.operators();
+    LanguageKnowledge.Primitives primitives = language.primitives();
+    if (operator == null || operators == null || primitives == null || language.literalTypes() == null) {
       return null;
     }
-    if (Set.of("==", "!=", "<", ">", "<=", ">=", "&&", "||").contains(operator)) {
-      return new ReceiverType(UMLType.extractTypeObject("boolean", context.getLANG()), context);
+    if (operators.booleans().contains(operator)) {
+      return new ReceiverType(UMLType.extractTypeObject(primitives.bool(), context.getLANG()), context);
     }
     LocationInfo location = infixExpression.getLocationInfo();
     LeafExpression first = scope.nodes().longestStartingAt(location.getStartOffset(), location.getEndOffset(), infixExpression);
     LeafExpression last = scope.nodes().earliestEndingAt(location.getStartOffset(), location.getEndOffset());
     ReceiverType firstType = first == null ? null : getNodeType(first, scope);
     ReceiverType lastType = last == null ? null : getNodeType(last, scope);
-    if (operator.equals("+") && (isString(firstType) || isString(lastType))) {
-      return new ReceiverType(UMLType.extractTypeObject("String", context.getLANG()), context);
+    if (operator.equals(operators.concatenation()) && (isString(firstType) || isString(lastType))) {
+      return literalType(LanguageKnowledge.LiteralTypes::string, context);
     }
     String firstNumeric = numericType(firstType);
     String lastNumeric = numericType(lastType);
     if (firstNumeric == null || lastNumeric == null) {
       return null;
     }
-    if (Set.of("<<", ">>", ">>>").contains(operator)) {
-      return new ReceiverType(UMLType.extractTypeObject(promoted(firstNumeric, "int"), context.getLANG()), context);
+    if (operators.shifts().contains(operator)) {
+      return new ReceiverType(UMLType.extractTypeObject(primitives.promoted(firstNumeric, primitives.minimum()), context.getLANG()), context);
     }
-    if (Set.of("&", "|", "^").contains(operator) && firstNumeric.equals("boolean") && lastNumeric.equals("boolean")) {
-      return new ReceiverType(UMLType.extractTypeObject("boolean", context.getLANG()), context);
+    if (operators.bitwise().contains(operator) && firstNumeric.equals(primitives.bool()) && lastNumeric.equals(primitives.bool())) {
+      return new ReceiverType(UMLType.extractTypeObject(primitives.bool(), context.getLANG()), context);
     }
-    if (firstNumeric.equals("boolean") || lastNumeric.equals("boolean")) {
+    if (firstNumeric.equals(primitives.bool()) || lastNumeric.equals(primitives.bool())) {
       return null;
     }
-    return new ReceiverType(UMLType.extractTypeObject(promoted(firstNumeric, lastNumeric), context.getLANG()), context);
+    return new ReceiverType(UMLType.extractTypeObject(primitives.promoted(firstNumeric, lastNumeric), context.getLANG()), context);
   }
 
+  // Whether the type is the class string literals have
   private boolean isString(@Nullable ReceiverType type) {
-    return type != null && type.type().getArrayDimension() == 0 && jdkClassOf(type) == String.class;
+    if (type == null || type.type().getArrayDimension() > 0) {
+      return false;
+    }
+    LanguageKnowledge.LiteralTypes literalTypes = LanguageKnowledge.of(type.context().getLANG()).literalTypes();
+    LibraryClass typeClass = libraryClassOf(type);
+    return literalTypes != null && typeClass != null && typeClass.equals(libraryClass(literalTypes.string(), type.context()));
   }
 
+  // The primitive type of the type, or the one it boxes
   @Nullable
   private String numericType(@Nullable ReceiverType type) {
-    if (type == null || type.type().getArrayDimension() > 0) {
+    LanguageKnowledge.Primitives primitives = type == null ? null : LanguageKnowledge.of(type.context().getLANG()).primitives();
+    if (primitives == null || type.type().getArrayDimension() > 0) {
       return null;
     }
-    if (isPrimitive(type.type())) {
+    if (isPrimitive(type)) {
       return type.type().getClassType();
     }
-    Class<?> boxed = jdkClassOf(type);
-    return boxed == null ? null : BOXES.entrySet().stream().filter(entry -> boxed.getName().equals("java.lang." + entry.getValue()))
-            .map(Map.Entry::getKey).findFirst().orElse(null);
+    LibraryClass boxed = libraryClassOf(type);
+    return boxed == null ? null : primitives.unboxed(boxed.qualifiedName());
   }
 
-  private static String promoted(String type, String other) {
-    for (String wider : List.of("double", "float", "long")) {
-      if (type.equals(wider) || other.equals(wider)) {
-        return wider;
-      }
-    }
-    return "int";
-  }
-
+  // Whether the fragment is a null literal alone: its one null literal is where the fragment is
   private static boolean isNullLiteral(AbstractCodeFragment fragment) {
-    return fragment.getNullLiterals().size() == 1 && fragment.getString().trim().equals(fragment.getNullLiterals().get(0).getString().trim());
-  }
-
-  private static String numberLiteralType(String literal, Constants language) {
-    // the suffix, or else a fraction or an exponent of a decimal literal, gives the type; other literals are ints
-    String text = literal.replace("_", "").toLowerCase();
-    boolean java = language.equals(Constants.JAVA);
-    boolean decimal = !text.startsWith("0x") && !text.startsWith("0b");
-    if (text.endsWith("l")) {
-      return java ? "long" : "Long";
+    if (fragment.getNullLiterals().size() != 1) {
+      return false;
     }
-    if (decimal && text.endsWith("f")) {
-      return java ? "float" : "Float";
-    }
-    if (decimal && (text.endsWith("d") || text.contains(".") || text.contains("e"))) {
-      return java ? "double" : "Double";
-    }
-    return java ? "int" : "Int";
+    LocationInfo literal = fragment.getNullLiterals().get(0).getLocationInfo();
+    LocationInfo location = fragment.getLocationInfo();
+    return literal.getStartOffset() == location.getStartOffset() && literal.getEndOffset() == location.getEndOffset();
   }
 
   private static ReceiverType getIndexedElementType(ReceiverType indexedType) {
@@ -693,7 +847,7 @@ public class ReceiverTypeResolver {
             indexedType.files(), indexedType.bindings());
   }
 
-  private static UMLType arrayComponent(UMLType arrayType, Constants language) {
+  static UMLType arrayComponent(UMLType arrayType, Constants language) {
     String qualified = arrayType.toQualifiedString();
     return UMLType.extractTypeObject(qualified.substring(0, qualified.lastIndexOf("[]")), language);
   }
@@ -702,22 +856,22 @@ public class ReceiverTypeResolver {
   private ReceiverType getCastType(LeafExpression cast, ReceiverScope scope) {
     // RM records a cast only as an expression with its text (no UMLType), so the type is the text around its operand node
     LocationInfo location = cast.getLocationInfo();
-    // the operand ends the Java cast "(Foo) x", and starts the TypeScript/Kotlin cast "x as Foo"
+    // the type is written before the operand (Java "(Foo) x") or after it (Kotlin "x as Foo"), as the cast syntax of the
+    // language tells
+    LanguageKnowledge.Cast syntax = LanguageKnowledge.of(scope.context().getLANG()).cast();
+    if (syntax == null) {
+      return null;
+    }
     LeafExpression operand = scope.nodes().earliestEndingAt(location.getStartOffset(), location.getEndOffset());
     if (operand == null) {
       operand = scope.nodes().longestStartingAt(location.getStartOffset(), location.getEndOffset(), cast);
     }
-    String text = cast.getString().trim();
+    String text = cast.getString();
     String typeText = null;
-    if (operand != null && text.endsWith(operand.getString().trim())) {
-      // "(Foo) x"
-      typeText = text.substring(0, text.length() - operand.getString().trim().length()).trim();
-      if (typeText.startsWith("(") && typeText.endsWith(")")) {
-        typeText = typeText.substring(1, typeText.length() - 1).trim();
-      }
-    } else if (operand != null && text.startsWith(operand.getString().trim())) {
-      // "x as Foo", "x as? Foo"
-      typeText = text.substring(operand.getString().trim().length()).trim().replaceFirst("^as\\??\\s+", "");
+    if (operand != null && text.endsWith(operand.getString())) {
+      typeText = syntax.typeBefore(text.substring(0, text.length() - operand.getString().length()));
+    } else if (operand != null && text.startsWith(operand.getString())) {
+      typeText = syntax.typeAfter(text.substring(operand.getString().length()));
     }
     if (typeText == null || typeText.isEmpty()) {
       return null;
@@ -750,14 +904,14 @@ public class ReceiverTypeResolver {
     LocationInfo location = call.getLocationInfo();
     LeafExpression receiver = scope.nodes().longestStartingAt(location.getStartOffset(), location.getEndOffset(), call);
     if (location.getCodeElementType().equals(LocationInfo.CodeElementType.SUPER_METHOD_INVOCATION)) {
-      return getNameType(receiver == null ? "super" : receiver.getString() + ".super", scope);
+      return superType(receiver == null ? null : receiver.getString(), scope);
     }
     // a node starting the call may be only a part of a receiver not recorded as a node (e.g., the package of a.b.C)
-    boolean wholeReceiver = receiver != null && receiver.getString().trim().equals(call.getExpression().trim());
-    return wholeReceiver ? getNodeType(receiver, scope) : getNameType(call.getExpression().trim(), scope);
+    boolean wholeReceiver = receiver != null && receiver.getString().equals(call.getExpression());
+    return wholeReceiver ? getNodeType(receiver, scope) : getNameType(call.getExpression(), scope);
   }
 
-  private List<Candidate> invocationCandidates(AbstractCall call, ReceiverScope scope) {
+  List<Candidate> invocationCandidates(AbstractCall call, ReceiverScope scope) {
     UMLModel umlModel = scope.umlModel();
     UMLAbstractClass context = scope.context();
     if (call instanceof ObjectCreation || call instanceof CreationReference) {
@@ -785,32 +939,9 @@ public class ReceiverTypeResolver {
       return List.of();
     }
     ClassRef owner = getModelClass(receiverType, umlModel);
-    return owner != null ? methods(owner, call.getName(), umlModel) : jdkMethods(receiverType, call.getName());
+    return owner != null ? methods(owner, call.getName(), umlModel) : libraryMethods(receiverType, call.getName());
   }
 
-  private List<Candidate> unqualifiedCandidates(String name, ReceiverScope scope) {
-    // the methods of the innermost class having a member method with the name, or else the statically imported ones
-    for (ClassRef umlClass : enclosingClasses(scope)) {
-      List<Candidate> members = methods(umlClass, name, scope.umlModel());
-      if (!members.isEmpty()) {
-        return members;
-      }
-    }
-    UMLAbstractClass context = scope.context();
-    Optional<String> staticOwner = singleStaticImportOwner(name, context);
-    if (staticOwner.isPresent()) {
-      ClassRef importedClass = getImportedClass(staticOwner.get(), scope);
-      return importedClass == null ? List.of() : methods(importedClass, name, scope.umlModel());
-    }
-    List<Candidate> imported = new ArrayList<>();
-    for (String onDemandOwner : onDemandStaticImportOwners(context)) {
-      ClassRef importedClass = getImportedClass(onDemandOwner, scope);
-      if (importedClass != null) {
-        imported.addAll(methods(importedClass, name, scope.umlModel()));
-      }
-    }
-    return imported;
-  }
 
   private List<Candidate> constructors(ClassRef owner) {
     List<Candidate> candidates = new ArrayList<>();
@@ -822,7 +953,7 @@ public class ReceiverTypeResolver {
     return candidates;
   }
 
-  private List<Candidate> methods(ClassRef owner, String name, UMLModel umlModel) {
+  List<Candidate> methods(ClassRef owner, String name, UMLModel umlModel) {
     List<Candidate> candidates = new ArrayList<>();
     Set<List<String>> signatures = new HashSet<>();
     List<ReceiverType> externals = new ArrayList<>();
@@ -838,56 +969,62 @@ public class ReceiverTypeResolver {
       return false;
     }, externals::add);
     for (ReceiverType external : externals) {
-      Class<?> jdkClass = jdkClassOf(external);
-      if (jdkClass != null) {
-        candidates.addAll(jdkCandidates(jdkClass, external, name, signatures));
+      LibraryClass libraryClass = libraryClassOf(external);
+      if (libraryClass != null) {
+        candidates.addAll(libraryCandidates(libraryClass, external, name, signatures));
       }
     }
-    if (owner.umlClass().getLANG().equals(Constants.JAVA)) {
-      candidates.addAll(jdkCandidates(Object.class, objectType(owner.umlClass(), owner.files()), name, signatures));
+    LibraryClass root = rootClass(owner.umlClass());
+    if (root != null) {
+      candidates.addAll(libraryCandidates(root, rootType(owner.umlClass(), owner.files()), name, signatures));
     }
     return candidates;
   }
 
-  private List<Candidate> jdkMethods(ReceiverType type, String name) {
-    Class<?> jdkClass = type.type().getArrayDimension() > 0 ? null : jdkClassOf(type);
-    if (jdkClass != null) {
-      return jdkCandidates(jdkClass, type, name, new HashSet<>());
+  private List<Candidate> libraryMethods(ReceiverType type, String name) {
+    LibraryClass libraryClass = type.type().getArrayDimension() > 0 ? null : libraryClassOf(type);
+    if (libraryClass != null) {
+      return libraryCandidates(libraryClass, type, name, new HashSet<>());
     }
-    return type.context().getLANG().equals(Constants.JAVA)
-            ? jdkCandidates(Object.class, objectType(type.context(), type.files()), name, new HashSet<>()) : List.of();
+    LibraryClass root = rootClass(type.context());
+    return root != null ? libraryCandidates(root, rootType(type.context(), type.files()), name, new HashSet<>()) : List.of();
   }
 
-  private List<Candidate> jdkCandidates(Class<?> jdkClass, ReceiverType owner, String name, Set<List<String>> signatures) {
-    Map<java.lang.reflect.TypeVariable<?>, ReceiverType> bindings = jdkTypeBindings(jdkClass, owner);
-    List<java.lang.reflect.Method> methods = new ArrayList<>(Arrays.asList(jdkClass.getMethods()));
-    if (jdkClass.isInterface() && owner.context().getLANG().equals(Constants.JAVA)) {
-      // the public methods of Object are members of interfaces too
-      methods.addAll(Arrays.asList(Object.class.getMethods()));
+  private List<Candidate> libraryCandidates(LibraryClass libraryClass, ReceiverType owner, String name, Set<List<String>> signatures) {
+    List<LibraryMethod> methods = new ArrayList<>(libraryClass.methods(name, owner));
+    LibraryClass root = libraryClass.isInterface() ? rootClass(owner.context()) : null;
+    if (root != null) {
+      // the public methods of the root class are members of interfaces too
+      methods.addAll(root.methods(name, owner));
     }
     List<Candidate> candidates = new ArrayList<>();
-    for (java.lang.reflect.Method method : methods) {
-      if (!method.getName().equals(name) || method.isBridge()) {
-        continue;
+    for (LibraryMethod method : methods) {
+      if (signatures.add(method.signature())) {
+        candidates.add(new Candidate(null, null, method, method.parameters(), method.parameters().size(), method.isVarargs(),
+                method.signature()));
       }
-      List<String> signature = Arrays.stream(method.getParameterTypes()).map(Class::getSimpleName).toList();
-      if (!signatures.add(signature)) {
-        continue;
-      }
-      List<ReceiverType> parameters = new ArrayList<>();
-      for (java.lang.reflect.Type parameterType : method.getGenericParameterTypes()) {
-        parameters.add(fromJdkType(parameterType, bindings, owner.context(), owner.files()));
-      }
-      candidates.add(new Candidate(null, null, method, owner, bindings, parameters, parameters.size(), method.isVarArgs(), signature));
     }
     return candidates;
   }
 
-  private static ReceiverType objectType(UMLAbstractClass context, Set<String> files) {
-    return new ReceiverType(UMLType.extractTypeObject("java.lang.Object", context.getLANG()), context, files);
+  private static ReceiverType rootType(UMLAbstractClass context, Set<String> files) {
+    return new ReceiverType(UMLType.extractTypeObject(LanguageKnowledge.of(context.getLANG()).rootClass(), context.getLANG()), context, files);
   }
 
-  private static Candidate candidate(UMLOperation operation, ClassRef declaring) {
+  // The class of the platform library of the language that every class and interface has as a supertype
+  @Nullable
+  static LibraryClass rootClass(UMLAbstractClass context) {
+    return libraryClassNamed(context.getLANG(), LanguageKnowledge.of(context.getLANG()).rootClass());
+  }
+
+  // The class of the platform library of the language by its qualified name
+  @Nullable
+  private static LibraryClass libraryClassNamed(Constants language, @Nullable String qualifiedName) {
+    PlatformLibrary library = LanguageKnowledge.of(language).library();
+    return library == null || qualifiedName == null ? null : library.classNamed(qualifiedName);
+  }
+
+  static Candidate candidate(UMLOperation operation, ClassRef declaring) {
     List<ReceiverType> parameters = new ArrayList<>();
     List<String> signature = new ArrayList<>();
     int required = 0;
@@ -900,10 +1037,10 @@ public class ReceiverTypeResolver {
         required++;
       }
     }
-    return new Candidate(operation, declaring, null, null, Map.of(), parameters, required, operation.hasVarargsParameter(), signature);
+    return new Candidate(operation, declaring, null, parameters, required, operation.hasVarargsParameter(), signature);
   }
 
-  private static boolean isUnboundTypeVariable(UMLType type, UMLOperation operation, ClassRef declaring) {
+  static boolean isUnboundTypeVariable(UMLType type, UMLOperation operation, ClassRef declaring) {
     String name = typeVariableName(type);
     if (name == null || declaring.bindings().containsKey(name)) {
       return false;
@@ -915,9 +1052,9 @@ public class ReceiverTypeResolver {
     return declared && boundOf(type, operation, declaring.umlClass()) == type;
   }
 
-  private static String erasure(UMLType type) {
+  static String erasure(UMLType type) {
     String name = mainTypeName(type);
-    return (name == null ? type.toString() : lastSegment(name)) + "[]".repeat(type.getArrayDimension());
+    return (name == null ? type.toString() : nonQualifiedName(name)) + "[]".repeat(type.getArrayDimension());
   }
 
   @Nullable
@@ -927,399 +1064,22 @@ public class ReceiverTypeResolver {
   }
 
   @Nullable
-  private Candidate selectCandidate(AbstractCall call, List<Candidate> candidates, ReceiverScope scope) {
-    if (candidates.isEmpty()) {
-      return null;
-    }
-    if (call instanceof MethodReference || call instanceof CreationReference) {
-      return candidates.size() == 1 ? candidates.get(0) : selectByTargetArity(call, candidates, scope);
-    }
-    List<Argument> arguments = argumentsOf(call, scope);
-    Set<Candidate> possibleInAnyPhase = new LinkedHashSet<>();
-    boolean undecidedEarlierPhase = false;
-    for (Phase phase : Phase.values()) {
-      List<Candidate> possible = new ArrayList<>();
-      List<Candidate> applicable = new ArrayList<>();
-      for (Candidate candidate : candidates) {
-        Fit fit = applicability(candidate, arguments, phase, scope.umlModel());
-        if (fit != Fit.NO) {
-          possible.add(candidate);
-        }
-        if (fit == Fit.YES) {
-          applicable.add(candidate);
-        }
-      }
-      possibleInAnyPhase.addAll(possible);
-      if (possible.isEmpty()) {
-        continue;
-      }
-      if (applicable.isEmpty() || undecidedEarlierPhase) {
-        // the call may be bound in this phase or in a later one
-        undecidedEarlierPhase = true;
-        continue;
-      }
-      for (Candidate candidate : applicable) {
-        if (possible.stream().allMatch(other -> other == candidate
-                || strictlyMoreSpecific(candidate, other, phase, arguments.size(), scope.umlModel()))) {
-          return candidate;
-        }
-      }
-      return null;
-    }
-    return possibleInAnyPhase.size() == 1 ? possibleInAnyPhase.iterator().next() : null;
-  }
-
-  /**
-   * The method or constructor a reference passed as an argument refers to, among the candidates of its name: the one
-   * taking as many parameters as the single abstract method of the functional interface of the parameter it is passed
-   * to (JLS 15.13.1). A reference through a type to an instance method takes the receiver as the first of them. A
-   * reference given as anything else than an argument (an initializer, a returned value) is not decided.
-   */
-  @Nullable
-  private Candidate selectByTargetArity(AbstractCall reference, List<Candidate> candidates, ReceiverScope scope) {
-    Map.Entry<AbstractCall, Integer> taking = scope.nodes().callTaking(reference.getLocationInfo(), reference.getString());
-    if (taking == null) {
-      return null;
-    }
-    AbstractCall call = taking.getKey();
-    Candidate called = selectCandidate(call, invocationCandidates(call, scope), scope);
-    if (called == null) {
-      return null;
-    }
-    Integer arity;
-    if (called.jdkMethod() != null) {
-      java.lang.reflect.Type[] parameterTypes = called.jdkMethod().getGenericParameterTypes();
-      int last = parameterTypes.length - 1;
-      if (taking.getValue() > last && !called.varargs()) {
-        return null;
-      }
-      java.lang.reflect.Type parameterType = !called.varargs() || taking.getValue() < last ? parameterTypes[taking.getValue()]
-              : parameterTypes[last] instanceof java.lang.reflect.GenericArrayType array ? array.getGenericComponentType()
-              : ((Class<?>) parameterTypes[last]).getComponentType();
-      Class<?> functionalInterface = parameterType instanceof Class<?> typeClass ? typeClass
-              : parameterType instanceof java.lang.reflect.ParameterizedType parameterized && parameterized.getRawType() instanceof Class<?> raw
-              ? raw : null;
-      java.lang.reflect.Method method = singleAbstractMethod(functionalInterface);
-      arity = method == null ? null : method.getParameterCount();
-    } else {
-      ReceiverType functionalType = calledParameterType(called, taking.getValue());
-      arity = functionalType == null ? null : functionalArity(functionalType, scope.umlModel());
-    }
-    if (arity == null || arity < 0) {
-      return null;
-    }
-    // Type::method may name a static method taking them all, or an instance method of the type taking all but the first
-    boolean throughType = reference instanceof MethodReference && reference.getExpression() != null
-            && isStaticName(reference.getExpression().trim(), scope);
-    List<Candidate> fitting = new ArrayList<>();
-    for (Candidate candidate : candidates) {
-      boolean isStatic = candidate.operation() != null ? candidate.operation().isStatic()
-              : candidate.jdkMethod() != null && java.lang.reflect.Modifier.isStatic(candidate.jdkMethod().getModifiers());
-      boolean constructor = candidate.operation() != null && candidate.operation().isConstructor();
-      if (takesArity(candidate, arity) && (!throughType || isStatic || constructor)
-              || throughType && !isStatic && !constructor && takesArity(candidate, arity - 1)) {
-        fitting.add(candidate);
-      }
-    }
-    return fitting.size() == 1 ? fitting.get(0) : null;
-  }
-
-  // Whether the candidate can be called with as many arguments
-  private static boolean takesArity(Candidate candidate, int arity) {
-    int parameters = candidate.parameters().size();
-    return arity >= 0 && (candidate.required() <= arity && arity <= parameters || candidate.varargs() && arity >= parameters - 1);
-  }
-
-  /**
-   * The number of parameters of the single abstract method of the type, a functional interface; -1 when the type is no
-   * functional interface (a primitive, an array, a class, an interface with several abstract methods), null when it is
-   * not known (a type outside the model and the JDK, a hierarchy reaching such types).
-   */
-  @Nullable
-  private Integer functionalArity(ReceiverType type, UMLModel umlModel) {
-    if (isPrimitive(type.type()) || type.type().getArrayDimension() > 0) {
-      return -1;
-    }
-    ClassRef modelClass = getModelClass(type, umlModel);
-    if (modelClass != null) {
-      if (!(modelClass.umlClass() instanceof UMLClass umlClass) || !umlClass.isInterface()) {
-        return -1;
-      }
-      List<UMLOperation> abstractMethods = new ArrayList<>();
-      Set<List<String>> signatures = new HashSet<>();
-      boolean[] external = {false};
-      walkHierarchy(modelClass, umlModel, current -> {
-        for (UMLOperation operation : current.umlClass().getOperations()) {
-          if (operation.isStatic() || operation.isConstructor() || !signatures.add(candidate(operation, current).signature())) {
-            continue;
-          }
-          if (operation.getBody() == null && !operation.isDefault() && !isObjectMethod(operation)) {
-            abstractMethods.add(operation);
-          }
-        }
-        return false;
-      }, supertype -> external[0] = true);
-      if (abstractMethods.size() == 1) {
-        return abstractMethods.get(0).getParametersWithoutReturnType().size();
-      }
-      if (abstractMethods.size() > 1 || !external[0]) {
-        return -1;
-      }
-      return null;
-    }
-    Class<?> jdkClass = jdkClassOf(type);
-    if (jdkClass == null) {
-      return null;
-    }
-    java.lang.reflect.Method method = singleAbstractMethod(jdkClass);
-    return method == null ? -1 : method.getParameterCount();
-  }
-
-  private List<Argument> argumentsOf(AbstractCall call, ReceiverScope scope) {
-    List<LeafExpression> nodes = scope.nodes().argumentsOf(call);
-    List<Argument> arguments = new ArrayList<>();
-    for (int i = 0; i < call.arguments().size(); i++) {
-      LeafExpression node = nodes.get(i);
-      if (node != null && node.getLocationInfo().getCodeElementType().equals(LocationInfo.CodeElementType.NULL_LITERAL)) {
-        arguments.add(new Argument(null, true, false));
-      } else {
-        boolean reference = node instanceof MethodReference || node instanceof CreationReference;
-        arguments.add(new Argument(node != null ? getNodeType(node, scope) : getNameType(call.arguments().get(i).trim(), scope), false,
-                reference));
-      }
-    }
-    return arguments;
-  }
-
-  private Fit applicability(Candidate candidate, List<Argument> arguments, Phase phase, UMLModel umlModel) {
-    int count = arguments.size();
-    int parameters = candidate.parameters().size();
-    if (!phase.equals(Phase.VARIABLE_ARITY)) {
-      if (count > parameters || count < candidate.required()) {
-        return Fit.NO;
-      }
-      return fitAll(arguments, i -> candidate.parameters().get(i), phase.equals(Phase.LOOSE), umlModel);
-    }
-    if (!candidate.varargs() || count < parameters - 1) {
-      return Fit.NO;
-    }
-    ReceiverType last = candidate.parameters().get(parameters - 1);
-    ReceiverType component = last == null || last.type().getArrayDimension() == 0 ? null
-            : new ReceiverType(arrayComponent(last.type(), last.context().getLANG()), last.context(), last.files(), last.bindings());
-    return fitAll(arguments, i -> i < parameters - 1 ? candidate.parameters().get(i) : component, true, umlModel);
-  }
-
-  private Fit fitAll(List<Argument> arguments, IntFunction<ReceiverType> parameterAt, boolean loose, UMLModel umlModel) {
-    Fit result = Fit.YES;
-    for (int i = 0; i < arguments.size(); i++) {
-      Fit fit = fit(arguments.get(i), parameterAt.apply(i), loose, umlModel);
-      if (fit == Fit.NO) {
-        return Fit.NO;
-      }
-      if (fit == Fit.UNKNOWN) {
-        result = Fit.UNKNOWN;
-      }
-    }
-    return result;
-  }
-
-  private Fit fit(Argument argument, @Nullable ReceiverType parameter, boolean loose, UMLModel umlModel) {
-    if (argument.nullLiteral()) {
-      return parameter != null && isPrimitive(parameter.type()) ? Fit.NO : Fit.YES;
-    }
-    if (argument.reference() && parameter != null) {
-      // a reference is potentially compatible with a functional interface only (JLS 15.12.2.1), as which method it refers
-      // to follows from that interface
-      Integer arity = functionalArity(parameter, umlModel);
-      return arity != null && arity < 0 ? Fit.NO : Fit.UNKNOWN;
-    }
-    if (parameter == null) {
-      // a type variable takes any reference, and a primitive by boxing
-      if (argument.type() == null) {
-        return loose ? Fit.YES : Fit.UNKNOWN;
-      }
-      return loose || !isPrimitive(argument.type().type()) ? Fit.YES : Fit.NO;
-    }
-    return argument.type() == null ? Fit.UNKNOWN : fitType(argument.type(), parameter, loose, umlModel);
-  }
-
-  private boolean strictlyMoreSpecific(Candidate candidate, Candidate other, Phase phase, int arguments, UMLModel umlModel) {
-    return moreSpecific(candidate, other, phase, arguments, umlModel) && !moreSpecific(other, candidate, phase, arguments, umlModel);
-  }
-
-  private boolean moreSpecific(Candidate candidate, Candidate other, Phase phase, int arguments, UMLModel umlModel) {
-    if (!phase.equals(Phase.VARIABLE_ARITY)) {
-      if (candidate.parameters().size() != other.parameters().size()) {
-        return false;
-      }
-      for (int i = 0; i < candidate.parameters().size(); i++) {
-        if (!parameterMoreSpecific(candidate.parameters().get(i), other.parameters().get(i), umlModel)) {
-          return false;
-        }
-      }
-      return true;
-    }
-    for (int i = 0; i < arguments; i++) {
-      if (!parameterMoreSpecific(variableArityParameter(candidate, i), variableArityParameter(other, i), umlModel)) {
-        return false;
-      }
-    }
-    return other.parameters().size() != arguments + 1
-            || parameterMoreSpecific(variableArityParameter(candidate, arguments), variableArityParameter(other, arguments), umlModel);
-  }
-
-  @Nullable
-  private static ReceiverType variableArityParameter(Candidate candidate, int index) {
-    int last = candidate.parameters().size() - 1;
-    if (index < last) {
-      return candidate.parameters().get(index);
-    }
-    ReceiverType varargs = candidate.parameters().get(last);
-    return varargs == null || varargs.type().getArrayDimension() == 0 ? varargs
-            : new ReceiverType(arrayComponent(varargs.type(), varargs.context().getLANG()), varargs.context(), varargs.files(), varargs.bindings());
-  }
-
-  private boolean parameterMoreSpecific(@Nullable ReceiverType parameter, @Nullable ReceiverType otherParameter, UMLModel umlModel) {
-    if (otherParameter == null) {
-      return parameter == null || !isPrimitive(parameter.type());
-    }
-    if (parameter == null) {
-      return jdkClassOf(otherParameter) == Object.class;
-    }
-    return fitType(parameter, otherParameter, false, umlModel) == Fit.YES;
-  }
-
-  private Fit fitType(ReceiverType argument, ReceiverType parameter, boolean loose, UMLModel umlModel) {
-    UMLType argumentType = argument.type();
-    UMLType parameterType = parameter.type();
-    String argumentName = mainTypeName(argumentType);
-    String parameterName = mainTypeName(parameterType);
-    if (argumentName == null || parameterName == null) {
-      return Fit.UNKNOWN;
-    }
-    int argumentDimension = argumentType.getArrayDimension();
-    int parameterDimension = parameterType.getArrayDimension();
-    if (argumentDimension != parameterDimension) {
-      // an array is an Object, a Cloneable and a Serializable
-      if (argumentDimension < parameterDimension) {
-        return Fit.NO;
-      }
-      Class<?> parameterClass = jdkClassOf(parameter);
-      return parameterClass == Object.class || parameterClass == Cloneable.class || parameterClass == java.io.Serializable.class
-              ? Fit.YES : parameterClass != null || getModelClass(parameter, umlModel) != null ? Fit.NO : Fit.UNKNOWN;
-    }
-    if (argumentDimension > 0) {
-      if (isPrimitive(argumentName) || isPrimitive(parameterName)) {
-        return argumentName.equals(parameterName) ? Fit.YES : Fit.NO;
-      }
-      return fitReference(component(argument), component(parameter), umlModel);
-    }
-    boolean primitiveArgument = isPrimitive(argumentName);
-    boolean primitiveParameter = isPrimitive(parameterName);
-    if (primitiveArgument && primitiveParameter) {
-      return argumentName.equals(parameterName) || widens(argumentName, parameterName) ? Fit.YES : Fit.NO;
-    }
-    if (primitiveArgument) {
-      if (!loose) {
-        return Fit.NO;
-      }
-      UMLType boxed = UMLType.extractTypeObject("java.lang." + BOXES.get(argumentName), argument.context().getLANG());
-      return fitReference(new ReceiverType(boxed, argument.context()), parameter, umlModel);
-    }
-    if (primitiveParameter) {
-      if (!loose) {
-        return Fit.NO;
-      }
-      Class<?> argumentClass = jdkClassOf(argument);
-      if (argumentClass == null) {
-        return getModelClass(argument, umlModel) != null ? Fit.NO : Fit.UNKNOWN;
-      }
-      String unboxed = BOXES.entrySet().stream().filter(entry -> argumentClass.getSimpleName().equals(entry.getValue())
-              && argumentClass.getPackageName().equals("java.lang")).map(Map.Entry::getKey).findFirst().orElse(null);
-      return unboxed != null && (unboxed.equals(parameterName) || widens(unboxed, parameterName)) ? Fit.YES : Fit.NO;
-    }
-    return fitReference(argument, parameter, umlModel);
-  }
-
-  private Fit fitReference(ReceiverType argument, ReceiverType parameter, UMLModel umlModel) {
-    Class<?> parameterClass = jdkClassOf(parameter);
-    if (parameterClass == Object.class) {
-      return Fit.YES;
-    }
-    ClassRef parameterModelClass = getModelClass(parameter, umlModel);
-    ClassRef argumentModelClass = getModelClass(argument, umlModel);
-    if (parameterModelClass == null && parameterClass != null && java.lang.reflect.Modifier.isFinal(parameterClass.getModifiers())) {
-      // a final class has no subtypes
-      return argumentModelClass == null && jdkClassOf(argument) == parameterClass ? Fit.YES : Fit.NO;
-    }
-    if (argumentModelClass != null) {
-      Hierarchy hierarchy = hierarchyOf(argumentModelClass, umlModel);
-      if (parameterModelClass != null && hierarchy.classes().contains(parameterModelClass.umlClass())) {
-        return Fit.YES;
-      }
-      if (parameterModelClass == null && parameterClass != null && hierarchy.jdkClasses().stream().anyMatch(parameterClass::isAssignableFrom)) {
-        return Fit.YES;
-      }
-      return hierarchy.complete() ? Fit.NO : Fit.UNKNOWN;
-    }
-    Class<?> argumentClass = jdkClassOf(argument);
-    if (argumentClass == null) {
-      // types outside the repository and the JDK are the same type when their names stand for the same imported type
-      return parameterModelClass == null && parameterClass == null && sameImportedType(argument, parameter) ? Fit.YES : Fit.UNKNOWN;
-    }
-    // a JDK class has no supertype outside the JDK
-    return parameterModelClass == null && parameterClass != null && parameterClass.isAssignableFrom(argumentClass) ? Fit.YES : Fit.NO;
-  }
-
-  private boolean sameImportedType(ReceiverType type, ReceiverType other) {
-    String name = mainTypeName(type.type());
-    String otherName = mainTypeName(other.type());
-    if (name == null || otherName == null) {
-      return false;
-    }
-    List<String> qualified = qualifiedNames(name, type.context());
-    return qualified.size() == 1 && qualified.equals(qualifiedNames(otherName, other.context()));
-  }
-
-  private List<String> qualifiedNames(String name, UMLAbstractClass context) {
-    try {
-      String first = name.split("\\.")[0];
-      String rest = name.substring(first.length());
-      return filePathResolver(context).qualifiedNameCandidates(first, context).stream().map(candidate -> candidate + rest).toList();
-    } catch (Exception e) {
-      throw new RuntimeException(e);
-    }
-  }
-
-  private static ReceiverType component(ReceiverType arrayType) {
-    UMLType type = arrayType.type();
-    UMLType component = UMLType.extractTypeObject(type.toQualifiedString().replaceAll("(\\[])+$", ""), arrayType.context().getLANG());
-    return new ReceiverType(component, arrayType.context(), arrayType.files(), arrayType.bindings());
-  }
-
-  @Nullable
-  private Class<?> jdkClassOf(ReceiverType receiverType) {
+  LibraryClass libraryClassOf(ReceiverType receiverType) {
     String name = mainTypeName(receiverType.type());
-    return name == null ? null : jdkClass(name, receiverType.context());
+    return name == null ? null : libraryClass(name, receiverType.context());
   }
 
-  private static boolean isPrimitive(UMLType type) {
-    return type.getArrayDimension() == 0 && isPrimitive(type.getClassType());
-  }
-
-  private static boolean isPrimitive(String name) {
-    return BOXES.containsKey(name);
-  }
-
-  private static boolean widens(String from, String to) {
-    return WIDENINGS.getOrDefault(from, List.of()).contains(to);
+  // Whether the type is a primitive type of the language of its context
+  static boolean isPrimitive(ReceiverType type) {
+    LanguageKnowledge.Primitives primitives = LanguageKnowledge.of(type.context().getLANG()).primitives();
+    return primitives != null && type.type().getArrayDimension() == 0 && primitives.isPrimitive(type.type().getClassType());
   }
 
   @Nullable
   private ReceiverType getFragmentType(AbstractCodeFragment fragment, ReceiverScope scope) {
     LocationInfo location = fragment.getLocationInfo();
     LeafExpression node = scope.nodes().exactly(location.getStartOffset(), location.getEndOffset());
-    return node != null ? getNodeType(node, scope) : getNameType(fragment.getString().trim(), scope);
+    return node != null ? getNodeType(node, scope) : getNameType(fragment.getString(), scope);
   }
 
   /**
@@ -1328,26 +1088,25 @@ public class ReceiverTypeResolver {
    */
   static String memberName(LeafExpression name) {
     return name.getLocationInfo().getCodeElementType().equals(LocationInfo.CodeElementType.SIMPLE_NAME)
-            ? name.getString().trim() : trailingIdentifier(name.getString());
+            ? name.getString() : trailingIdentifier(name.getString(), PathFileUtils.getLang(name.getLocationInfo().getFilePath()));
   }
 
-  private static String trailingIdentifier(String text) {
-    int start = text.length();
-    while (start > 0 && (Character.isJavaIdentifierPart(text.charAt(start - 1)))) {
-      start--;
-    }
-    return text.substring(start);
+  private static String trailingIdentifier(String text, Constants language) {
+    return LanguageKnowledge.trailingIdentifier(text, language);
   }
 
   @Nullable
-  private static String qualifierName(String text, String member) {
-    String qualifier = text.substring(0, text.length() - member.length()).trim();
-    for (String separator : MEMBER_SEPARATORS) {
-      if (qualifier.endsWith(separator)) {
-        return qualifier.substring(0, qualifier.length() - separator.length()).trim();
-      }
-    }
-    return null;
+  private static List<int[]> nameSeparators(String name, Constants language) {
+    return LanguageKnowledge.nameSeparators(name, language);
+  }
+
+  /**
+   * The first segment of a qualified type name, before the first '.', which joins the segments of qualified names in
+   * RM's model of every language (see nonQualifiedName).
+   */
+  static String firstSegment(String name) {
+    int dot = name.indexOf('.');
+    return dot < 0 ? name : name.substring(0, dot);
   }
 
   private SimpleName resolveSimpleName(String name, ReceiverScope scope) {
@@ -1407,6 +1166,14 @@ public class ReceiverTypeResolver {
     return new ReceiverScope(nodePool(container), container, location, owner, scope.umlModel(), scope.visiting());
   }
 
+  // The class declaring the member, from the model or from the file read to bind a call when the model does not hold it
+  // (a method a call binds to in a file read only to resolve names, as IOUtils for the close Releasables passes its
+  // arguments on to)
+  @Nullable
+  public UMLAbstractClass declaringClassOf(VariableDeclarationContainer member, UMLModel umlModel) {
+    return declaringClass(member, umlModel);
+  }
+
   @Nullable
   private UMLAbstractClass declaringClass(VariableDeclarationContainer member, UMLModel umlModel) {
     for (UMLClass umlClass : classesOfFile(member.getLocationInfo().getFilePath(), umlModel)) {
@@ -1422,7 +1189,7 @@ public class ReceiverTypeResolver {
     return null;
   }
 
-  private List<ClassRef> enclosingClasses(ReceiverScope scope) {
+  List<ClassRef> enclosingClasses(ReceiverScope scope) {
     List<ClassRef> classes = new ArrayList<>();
     ReceiverScope current = scope;
     while (current.context() instanceof UMLAnonymousClass anonymous) {
@@ -1493,13 +1260,13 @@ public class ReceiverTypeResolver {
       UMLAbstractClass declaringClass = candidate.declaring().umlClass();
       return new ReceiverType(typeOf(declaringClass), declaringClass, candidate.declaring().files());
     }
-    ReceiverType owner = candidate.jdkOwner();
-    return new ReceiverType(UMLType.extractTypeObject(jdkTypeName(candidate.jdkMethod().getDeclaringClass()), owner.context().getLANG()),
+    ReceiverType owner = candidate.libraryMethod().owner();
+    return new ReceiverType(UMLType.extractTypeObject(candidate.libraryMethod().declaringClass().qualifiedName(), owner.context().getLANG()),
             owner.context(), owner.files());
   }
 
   private static Object declarer(Candidate candidate) {
-    return candidate.declaring() != null ? candidate.declaring().umlClass() : candidate.jdkMethod().getDeclaringClass();
+    return candidate.declaring() != null ? candidate.declaring().umlClass() : candidate.libraryMethod().declaringClass();
   }
 
   @Nullable
@@ -1508,15 +1275,18 @@ public class ReceiverTypeResolver {
     return new ReceiverType(typeOf(declaringClass), declaringClass, declaring.files());
   }
 
-  private List<ClassRef> classAndEnclosingClasses(UMLAbstractClass umlClass, UMLModel umlModel) {
+  // The class and the classes of its file enclosing it, innermost first, as RM tells an inner class (isInnerClass)
+  List<ClassRef> classAndEnclosingClasses(UMLAbstractClass umlClass, UMLModel umlModel) {
     List<ClassRef> classes = new ArrayList<>();
     classes.add(new ClassRef(umlClass, Set.of()));
-    String name = umlClass.getName();
     List<UMLClass> fileClasses = classesOfFile(umlClass.getSourceFile(), umlModel);
-    for (int dot = name.lastIndexOf('.'); dot > 0; dot = name.lastIndexOf('.', dot - 1)) {
-      String enclosingName = name.substring(0, dot);
-      fileClasses.stream().filter(fileClass -> fileClass.getName().equals(enclosingName)).findFirst()
-              .ifPresent(enclosing -> classes.add(new ClassRef(enclosing, Set.of())));
+    Set<UMLAbstractClass> visited = Collections.newSetFromMap(new IdentityHashMap<>());
+    for (UMLAbstractClass inner = umlClass; inner != null && visited.add(inner); ) {
+      UMLAbstractClass current = inner;
+      inner = fileClasses.stream().filter(fileClass -> fileClass != current && fileClass.isInnerClass(current)).findFirst().orElse(null);
+      if (inner != null) {
+        classes.add(new ClassRef(inner, Set.of()));
+      }
     }
     return classes;
   }
@@ -1524,25 +1294,21 @@ public class ReceiverTypeResolver {
   @Nullable
   private ClassRef enclosingClass(String simpleName, ReceiverScope scope) {
     return classAndEnclosingClasses(scope.context(), scope.umlModel()).stream()
-            .filter(umlClass -> lastSegment(umlClass.umlClass().getNonQualifiedName()).equals(simpleName)).findFirst().orElse(null);
-  }
-
-  private static boolean isJvm(UMLAbstractClass umlClass) {
-    return umlClass.getLANG().equals(Constants.JAVA) || umlClass.getLANG().equals(Constants.KOTLIN);
+            .filter(umlClass -> nonQualifiedName(umlClass.umlClass().getNonQualifiedName()).equals(simpleName)).findFirst().orElse(null);
   }
 
   @Nullable
-  private ClassRef getImportedClass(String qualifiedName, ReceiverScope scope) {
+  ClassRef getImportedClass(String qualifiedName, ReceiverScope scope) {
     try {
       // the qualified name of an import is resolved as the import itself
       Set<String> paths = filePathResolver(scope.context()).resolvePaths(scope.context().getSourceFile(), qualifiedName);
-      return findClass(paths, lastSegment(qualifiedName), Set.of(), scope.umlModel());
+      return findClass(paths, nonQualifiedName(qualifiedName), Set.of(), scope.umlModel());
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
   }
 
-  private Optional<String> singleStaticImportOwner(String name, UMLAbstractClass context) {
+  Optional<String> singleStaticImportOwner(String name, UMLAbstractClass context) {
     try {
       return filePathResolver(context).singleStaticImportOwner(name, context);
     } catch (Exception e) {
@@ -1550,7 +1316,7 @@ public class ReceiverTypeResolver {
     }
   }
 
-  private List<String> onDemandStaticImportOwners(UMLAbstractClass context) {
+  List<String> onDemandStaticImportOwners(UMLAbstractClass context) {
     try {
       return filePathResolver(context).onDemandStaticImportOwners(context);
     } catch (Exception e) {
@@ -1560,7 +1326,7 @@ public class ReceiverTypeResolver {
 
   private boolean hasNestedClass(UMLAbstractClass owner, String name, UMLModel umlModel) {
     return classesOfFile(owner.getSourceFile(), umlModel).stream()
-            .anyMatch(umlClass -> umlClass.getName().equals(owner.getName() + "." + name));
+            .anyMatch(umlClass -> owner.isInnerClass(umlClass) && umlClass.getNonQualifiedName().equals(name));
   }
 
   @Nullable
@@ -1586,12 +1352,12 @@ public class ReceiverTypeResolver {
     return findInHierarchy(owner, umlModel, umlClass -> {
       DeclaredField field = findOwnField(umlClass, name);
       return field != null && umlClass.umlClass() != owner.umlClass() && field.member() != null
-              && field.member().getVisibility() == Visibility.PRIVATE ? null : field;
+              && !inherits(field.member()) ? null : field;
     });
   }
 
   @Nullable
-  private static DeclaredField findOwnField(ClassRef umlClass, String name) {
+  static DeclaredField findOwnField(ClassRef umlClass, String name) {
     for (UMLEnumConstant enumConstant : umlClass.umlClass().getEnumConstants()) {
       if (enumConstant.getName().equals(name)) {
         return new DeclaredField(null, umlClass, enumConstant);
@@ -1606,7 +1372,7 @@ public class ReceiverTypeResolver {
   }
 
   @Nullable
-  private <T> Found<T> findInHierarchy(ClassRef start, UMLModel umlModel, Function<ClassRef, T> finder) {
+  <T> Found<T> findInHierarchy(ClassRef start, UMLModel umlModel, Function<ClassRef, T> finder) {
     List<Found<T>> found = new ArrayList<>();
     walkHierarchy(start, umlModel, current -> {
       T value = finder.apply(current);
@@ -1618,71 +1384,42 @@ public class ReceiverTypeResolver {
     return found.isEmpty() ? null : found.get(0);
   }
 
-  private void walkHierarchy(ClassRef start, UMLModel umlModel, Predicate<ClassRef> visitor, Consumer<ReceiverType> externalVisitor) {
-    Set<UMLAbstractClass> visited = new HashSet<>();
-    Deque<PendingSupertype> interfaces = new ArrayDeque<>();
-    for (ClassRef current = start; current != null && visited.add(current.umlClass()); ) {
-      if (visitor.test(current)) {
-        return;
-      }
-      for (UMLType implementedInterface : current.umlClass().getImplementedInterfaces()) {
-        interfaces.add(new PendingSupertype(implementedInterface, current));
-      }
-      UMLType superclass = superclassOf(current.umlClass());
-      ReceiverType superclassType = superclass == null ? null : supertypeOf(superclass, current);
-      ClassRef next = superclassType == null ? null : getModelClass(superclassType, umlModel);
-      if (superclassType != null && next == null) {
-        externalVisitor.accept(superclassType);
-      }
-      current = next;
-    }
-    while (!interfaces.isEmpty()) {
-      PendingSupertype pending = interfaces.poll();
-      ReceiverType supertype = supertypeOf(pending.type(), pending.subtype());
-      ClassRef current = getModelClass(supertype, umlModel);
-      if (current == null) {
-        externalVisitor.accept(supertype);
-        continue;
-      }
-      if (!visited.add(current.umlClass())) {
-        continue;
-      }
-      if (visitor.test(current)) {
-        return;
-      }
-      if (current.umlClass().getSuperclass() != null) {
-        interfaces.add(new PendingSupertype(current.umlClass().getSuperclass(), current));
-      }
-      for (UMLType implementedInterface : current.umlClass().getImplementedInterfaces()) {
-        interfaces.add(new PendingSupertype(implementedInterface, current));
-      }
-    }
-  }
 
-  private Hierarchy hierarchyOf(ClassRef start, UMLModel umlModel) {
+  Hierarchy hierarchyOf(ClassRef start, UMLModel umlModel) {
     Set<UMLAbstractClass> classes = new HashSet<>();
-    Set<Class<?>> jdkClasses = new LinkedHashSet<>();
+    Set<LibraryClass> libraryClasses = new LinkedHashSet<>();
     boolean[] complete = {true};
     walkHierarchy(start, umlModel, current -> {
       classes.add(current.umlClass());
       return false;
     }, external -> {
-      Class<?> jdkClass = jdkClassOf(external);
-      if (jdkClass != null) {
-        jdkClasses.add(jdkClass);
+      LibraryClass libraryClass = libraryClassOf(external);
+      if (libraryClass != null) {
+        libraryClasses.add(libraryClass);
       } else {
         complete[0] = false;
       }
     });
-    if (start.umlClass().getLANG().equals(Constants.JAVA)) {
-      jdkClasses.add(Object.class);
+    LibraryClass root = rootClass(start.umlClass());
+    if (root != null) {
+      libraryClasses.add(root);
     }
-    return new Hierarchy(classes, jdkClasses, complete[0]);
+    return new Hierarchy(classes, libraryClasses, complete[0]);
   }
 
+  // The superclass the class declares, or the one the language gives it: an enum extends the enum superclass of the
+  // language of itself (Java: java.lang.Enum, JLS 8.9), whose methods (name(), ordinal(), compareTo) are members of
+  // every enum
   @Nullable
-  private UMLType superclassOf(UMLAbstractClass umlClass) {
-    return umlClass instanceof UMLAnonymousClass anonymous ? anonymousSupertype(anonymous) : umlClass.getSuperclass();
+  UMLType superclassOf(UMLAbstractClass umlClass) {
+    if (umlClass instanceof UMLAnonymousClass anonymous) {
+      return anonymousSupertype(anonymous);
+    }
+    String enumSuperclass = LanguageKnowledge.of(umlClass.getLANG()).enumSuperclass();
+    if (umlClass.getSuperclass() == null && umlClass instanceof UMLClass declared && declared.isEnum() && enumSuperclass != null) {
+      return UMLType.extractTypeObject(enumSuperclass + "<" + declared.getNonQualifiedName() + ">", declared.getLANG());
+    }
+    return umlClass.getSuperclass();
   }
 
   @Nullable
@@ -1691,7 +1428,7 @@ public class ReceiverTypeResolver {
       ObjectCreation innermost = null;
       for (VariableDeclarationContainer parent : anonymous.getParentContainers()) {
         if (parent instanceof UMLEnumConstant enumConstant) {
-          return UMLType.extractTypeObject(lastSegment(enumConstant.getClassName()), anonymous.getLANG());
+          return UMLType.extractTypeObject(enumConstant.getNonQualifiedClassName(), anonymous.getLANG());
         }
         for (VariableDeclarationContainer container : containerAndLambdas(parent)) {
           for (AbstractCall creation : container.getAllCreations()) {
@@ -1707,15 +1444,19 @@ public class ReceiverTypeResolver {
     });
   }
 
-  private static ReceiverType supertypeOf(UMLType supertype, ClassRef subtype) {
+  static ReceiverType supertypeOf(UMLType supertype, ClassRef subtype) {
     return new ReceiverType(supertype, subtype.umlClass(), subtype.files(), subtype.bindings());
   }
 
   private static UMLType typeOf(UMLAbstractClass umlClass) {
     // the simple name, as the class is referred to in its own scope
-    return UMLType.extractTypeObject(lastSegment(umlClass.getNonQualifiedName()), umlClass.getLANG());
+    return UMLType.extractTypeObject(nonQualifiedName(umlClass.getNonQualifiedName()), umlClass.getLANG());
   }
 
+  // A call binding to no operation may run the accessor a record declares implicitly for a component (see
+  // recordAccessorOf), which returns the component, so it has the type the header declares for it: without it the calls
+  // on its result bind to nothing, as `context.configuration().tables()` on the configuration an AnalyzerContext holds
+  // (es_107987), and the code reading what such a call returns relates to nothing it reads
   @Nullable
   private ReceiverType getReturnType(AbstractCall call, ReceiverScope scope) {
     if (call instanceof MethodReference || call instanceof CreationReference) {
@@ -1724,61 +1465,37 @@ public class ReceiverTypeResolver {
     }
     Candidate bound = selectCandidate(call, invocationCandidates(call, scope), scope);
     if (bound == null) {
-      return null;
+      return implicitAccessorType(call, scope);
     }
-    if (bound.jdkMethod() != null) {
-      return fromJdkType(bound.jdkMethod().getGenericReturnType(), bound.jdkBindings(), bound.jdkOwner().context(), bound.jdkOwner().files());
+    if (bound.libraryMethod() != null) {
+      return bound.libraryMethod().returnType();
     }
     UMLOperation operation = bound.operation();
-    if (operation.getReturnParameter() == null || !isWrittenType(operation.getReturnParameter().getType())) {
+    if (operation.getReturnParameter() == null || !isWrittenType(operation.getReturnParameter().getType(), bound.declaring().umlClass().getLANG())) {
       return null;
     }
     UMLType returnType = operation.getReturnParameter().getType();
     String returnTypeVariable = typeVariableName(returnType);
-    ReceiverType inferred = returnTypeVariable == null ? null : inferTypeParameter(operation, returnTypeVariable, call, scope);
+    ReceiverType inferred = returnTypeVariable == null ? null : inferTypeParameter(operation, bound.declaring(), returnTypeVariable, call, scope);
     return (inferred != null ? inferred : declaredType(returnType, operation, bound.declaring())).withFiles(bound.declaring().files());
   }
 
+  // The type of the component a call on a record reads through its implicit accessor, as the record declares it, a type
+  // variable of the record standing for what the receiver's type binds it to
   @Nullable
-  private ReceiverType inferTypeParameter(UMLOperation operation, String typeParameter, AbstractCall call, ReceiverScope scope) {
-    if (operation.getTypeParameters().stream().noneMatch(parameter -> parameter.getName().equals(typeParameter))) {
+  private ReceiverType implicitAccessorType(AbstractCall call, ReceiverScope scope) {
+    if (call instanceof ObjectCreation || call.getExpression() == null || !call.arguments().isEmpty()) {
       return null;
     }
-    List<VariableDeclaration> parameters = operation.getParameterDeclarationList();
-    List<LeafExpression> arguments = scope.nodes().argumentsOf(call);
-    for (int i = 0; i < parameters.size() && i < call.arguments().size(); i++) {
-      UMLType parameterType = parameters.get(i).getType();
-      if (parameterType == null) {
-        continue;
-      }
-      List<UMLType> parameterArguments = parameterType.getTypeArguments() == null ? List.of() : parameterType.getTypeArguments();
-      int argumentIndex = -1;
-      for (int j = 0; j < parameterArguments.size(); j++) {
-        if (typeParameter.equals(typeVariableName(parameterArguments.get(j)))) {
-          argumentIndex = j;
-        }
-      }
-      if (!typeParameter.equals(typeVariableName(parameterType)) && argumentIndex < 0) {
-        continue;
-      }
-      ReceiverType argumentType = arguments.get(i) != null ? getNodeType(arguments.get(i), scope)
-              : getNameType(call.arguments().get(i).trim(), scope);
-      if (argumentType == null) {
-        continue;
-      }
-      if (argumentIndex < 0) {
-        return argumentType;
-      }
-      List<UMLType> argumentArguments = argumentType.type().getTypeArguments();
-      if (argumentArguments != null && argumentIndex < argumentArguments.size()) {
-        ReceiverType inferred = typeArgument(argumentType, argumentArguments.get(argumentIndex));
-        if (inferred != null) {
-          return inferred;
-        }
-      }
+    ReceiverType receiverType = getCallReceiverType(call, scope);
+    ClassRef owner = receiverType == null ? null : getModelClass(receiverType, scope.umlModel());
+    UMLAttribute component = owner == null ? null : implicitAccessorOf(owner.umlClass(), call);
+    if (component == null || !isWrittenType(component.getType(), owner.umlClass().getLANG())) {
+      return null;
     }
-    return null;
+    return declaredType(component.getType(), null, owner).withFiles(owner.files());
   }
+
 
   private static UMLType boundOf(UMLType type, @Nullable VariableDeclarationContainer declaration, UMLAbstractClass umlClass) {
     List<UMLTypeParameter> typeParameters = new ArrayList<>();
@@ -1809,7 +1526,7 @@ public class ReceiverTypeResolver {
     if (declaration == null) {
       return null;
     }
-    if (isWrittenType(declaration.getType())) {
+    if (isWrittenType(declaration.getType(), declaring.umlClass().getLANG())) {
       return declaredType(declaration.getType(), container, declaring);
     }
     if (!scope.visiting().add(declaration)) {
@@ -1837,280 +1554,20 @@ public class ReceiverTypeResolver {
     return initializerType == null ? null : initializerType.withFiles(declaring.files());
   }
 
+
+
+
+
+
+
+
+
+  // The type a type argument of the type gives a lambda parameter: none for a wildcard bounding no type, else its bound or
+  // itself, as the type binds the type variables in it
   @Nullable
-  private ReceiverType getLambdaParameterType(VariableDeclaration parameter, VariableDeclarationContainer container, ReceiverScope scope) {
-    LambdaExpressionObject lambda = lambdaDeclaring(parameter, container);
-    if (lambda == null || lambda.getOwner() == null) {
-      return null;
-    }
-    int index = -1;
-    for (int i = 0; i < lambda.getParameters().size(); i++) {
-      if (lambda.getParameters().get(i) == parameter) {
-        index = i;
-      }
-    }
-    NodePool nodes = nodePool(lambda.getOwner());
-    Map.Entry<AbstractCall, Integer> taking = nodes.callTaking(lambda);
-    if (index < 0 || taking == null) {
-      return null;
-    }
-    AbstractCall call = taking.getKey();
-    ReceiverScope callScope = new ReceiverScope(nodes, lambda.getOwner(), call.getLocationInfo(), scope.context(), scope.umlModel(), scope.visiting());
-    Candidate candidate = selectCandidate(call, invocationCandidates(call, callScope), callScope);
-    if (candidate == null) {
-      return null;
-    }
-    if (candidate.jdkMethod() != null) {
-      // the parameter of a JDK method stays a reflected type, with what the type variables in it stand for
-      java.lang.reflect.Type[] parameterTypes = candidate.jdkMethod().getGenericParameterTypes();
-      int last = parameterTypes.length - 1;
-      java.lang.reflect.Type parameterType = !candidate.varargs() || taking.getValue() < last ? parameterTypes[taking.getValue()]
-              : parameterTypes[last] instanceof java.lang.reflect.GenericArrayType array ? array.getGenericComponentType()
-              : ((Class<?>) parameterTypes[last]).getComponentType();
-      return getJdkFunctionalParameterType(parameterType, candidate.jdkBindings(), candidate.jdkOwner(), index);
-    }
-    ReceiverType functionalType = calledParameterType(candidate, taking.getValue());
-    if (functionalType == null) {
-      return null;
-    }
-    // the type parameters of the called method stand for what the other arguments give them, as a Class<E> argument
-    // Foo.class gives E the type Foo in the Consumer<? super E> the lambda is
-    Map<String, ReceiverType> bindings = new HashMap<>(functionalType.bindings());
-    for (UMLTypeParameter typeParameter : candidate.operation().getTypeParameters()) {
-      ReceiverType inferred = bindings.containsKey(typeParameter.getName()) ? null
-              : inferTypeParameter(candidate.operation(), typeParameter.getName(), call, callScope);
-      if (inferred != null) {
-        bindings.put(typeParameter.getName(), inferred);
-      }
-    }
-    functionalType = new ReceiverType(functionalType.type(), functionalType.context(), functionalType.files(), bindings);
-    return getFunctionalParameterType(functionalType, index, scope.umlModel());
-  }
-
-  @Nullable
-  private static LambdaExpressionObject lambdaDeclaring(VariableDeclaration parameter, VariableDeclarationContainer container) {
-    VariableDeclarationContainer outermost = container;
-    while (outermost instanceof LambdaExpressionObject lambda && lambda.getOwner() != null) {
-      outermost = lambda.getOwner();
-    }
-    for (VariableDeclarationContainer candidate : containerAndLambdas(outermost)) {
-      if (candidate instanceof LambdaExpressionObject lambda && lambda.getParameters().stream().anyMatch(declared -> declared == parameter)) {
-        return lambda;
-      }
-    }
-    return null;
-  }
-
-  @Nullable
-  private static ReceiverType calledParameterType(Candidate candidate, int argument) {
-    int parameters = candidate.parameters().size();
-    if (candidate.varargs() && argument >= parameters - 1) {
-      return variableArityParameter(candidate, argument);
-    }
-    return argument < parameters ? candidate.parameters().get(argument) : null;
-  }
-
-  @Nullable
-  private ReceiverType getJdkFunctionalParameterType(java.lang.reflect.Type functionalType,
-                                                     Map<java.lang.reflect.TypeVariable<?>, ReceiverType> bindings, ReceiverType owner, int index) {
-    Class<?> functionalInterface = functionalType instanceof Class<?> typeClass ? typeClass
-            : functionalType instanceof java.lang.reflect.ParameterizedType parameterized && parameterized.getRawType() instanceof Class<?> raw ? raw
-            : null;
-    java.lang.reflect.Method method = singleAbstractMethod(functionalInterface);
-    if (method == null || index >= method.getParameterCount()) {
-      return null;
-    }
-    Map<java.lang.reflect.TypeVariable<?>, ReceiverType> interfaceBindings = new HashMap<>();
-    if (functionalType instanceof java.lang.reflect.ParameterizedType parameterized) {
-      java.lang.reflect.TypeVariable<?>[] variables = functionalInterface.getTypeParameters();
-      java.lang.reflect.Type[] arguments = parameterized.getActualTypeArguments();
-      for (int i = 0; i < variables.length && i < arguments.length; i++) {
-        // "? super T" and "? extends T" give the lambda parameter the type T
-        ReceiverType bound = fromJdkType(arguments[i], bindings, owner.context(), owner.files());
-        if (bound != null) {
-          interfaceBindings.put(variables[i], bound);
-        }
-      }
-    }
-    bindSupertypes(functionalInterface, interfaceBindings, owner, new HashSet<>());
-    return fromJdkType(method.getGenericParameterTypes()[index], interfaceBindings, owner.context(), owner.files());
-  }
-
-  @Nullable
-  private ReceiverType getFunctionalParameterType(ReceiverType functionalType, int index, UMLModel umlModel) {
-    ClassRef modelInterface = getModelClass(functionalType, umlModel);
-    if (modelInterface != null) {
-      if (!(modelInterface.umlClass() instanceof UMLClass umlClass) || !umlClass.isInterface()) {
-        return null;
-      }
-      // the type arguments of a lambda's target bind the interface's type parameters, also through wildcards
-      Map<String, ReceiverType> bindings = new HashMap<>();
-      List<UMLType> arguments = functionalType.type().getTypeArguments();
-      if (arguments != null && arguments.size() == umlClass.getTypeParameters().size()) {
-        for (int i = 0; i < arguments.size(); i++) {
-          ReceiverType bound = lambdaTypeArgument(functionalType, arguments.get(i));
-          if (bound != null) {
-            bindings.put(umlClass.getTypeParameters().get(i).getName(), bound);
-          }
-        }
-      }
-      List<Map.Entry<UMLOperation, ClassRef>> abstractMethods = new ArrayList<>();
-      Set<List<String>> signatures = new HashSet<>();
-      walkHierarchy(new ClassRef(umlClass, modelInterface.files(), bindings), umlModel, current -> {
-        for (UMLOperation operation : current.umlClass().getOperations()) {
-          if (operation.isStatic() || operation.isConstructor() || !signatures.add(candidate(operation, current).signature())) {
-            continue;
-          }
-          if (operation.getBody() == null && !operation.isDefault() && !isObjectMethod(operation)) {
-            abstractMethods.add(Map.entry(operation, current));
-          }
-        }
-        return false;
-      }, external -> {});
-      if (abstractMethods.size() != 1) {
-        return null;
-      }
-      UMLOperation method = abstractMethods.get(0).getKey();
-      List<UMLParameter> parameters = method.getParametersWithoutReturnType();
-      if (index >= parameters.size() || parameters.get(index).getType() == null
-              || isUnboundTypeVariable(parameters.get(index).getType(), method, abstractMethods.get(0).getValue())) {
-        return null;
-      }
-      return declaredType(parameters.get(index).getType(), method, abstractMethods.get(0).getValue());
-    }
-    Class<?> jdkInterface = jdkClassOf(functionalType);
-    java.lang.reflect.Method method = singleAbstractMethod(jdkInterface);
-    if (method == null || index >= method.getParameterCount()) {
-      return null;
-    }
-    return fromJdkType(method.getGenericParameterTypes()[index], jdkTypeBindings(jdkInterface, functionalType), functionalType.context(),
-            functionalType.files());
-  }
-
-  private static boolean isObjectMethod(UMLOperation operation) {
-    return Arrays.stream(Object.class.getMethods()).anyMatch(method -> method.getName().equals(operation.getName())
-            && method.getParameterCount() == operation.getParametersWithoutReturnType().size());
-  }
-
-  @Nullable
-  private static java.lang.reflect.Method singleAbstractMethod(@Nullable Class<?> type) {
-    if (type == null || !type.isInterface()) {
-      return null;
-    }
-    List<java.lang.reflect.Method> abstractMethods = new ArrayList<>();
-    for (java.lang.reflect.Method method : type.getMethods()) {
-      if (!java.lang.reflect.Modifier.isAbstract(method.getModifiers())) {
-        continue;
-      }
-      try {
-        Object.class.getMethod(method.getName(), method.getParameterTypes());
-        continue;
-      } catch (NoSuchMethodException e) {
-        // not a method of Object
-      }
-      if (abstractMethods.stream().noneMatch(other -> other.getName().equals(method.getName())
-              && Arrays.equals(other.getParameterTypes(), method.getParameterTypes()))) {
-        abstractMethods.add(method);
-      }
-    }
-    return abstractMethods.size() == 1 ? abstractMethods.get(0) : null;
-  }
-
-  private Map<java.lang.reflect.TypeVariable<?>, ReceiverType> jdkTypeBindings(Class<?> rawType, ReceiverType type) {
-    Map<java.lang.reflect.TypeVariable<?>, ReceiverType> bindings = new HashMap<>();
-    java.lang.reflect.TypeVariable<?>[] variables = rawType.getTypeParameters();
-    List<UMLType> arguments = type.type().getTypeArguments();
-    if (arguments != null && arguments.size() == variables.length) {
-      for (int i = 0; i < variables.length; i++) {
-        ReceiverType bound = lambdaTypeArgument(type, arguments.get(i));
-        if (bound != null) {
-          bindings.put(variables[i], bound);
-        }
-      }
-    }
-    bindSupertypes(rawType, bindings, type, new HashSet<>());
-    return bindings;
-  }
-
-  private void bindSupertypes(Class<?> rawType, Map<java.lang.reflect.TypeVariable<?>, ReceiverType> bindings, ReceiverType type,
-                              Set<Class<?>> visited) {
-    if (!visited.add(rawType)) {
-      return;
-    }
-    List<java.lang.reflect.Type> supertypes = new ArrayList<>(Arrays.asList(rawType.getGenericInterfaces()));
-    if (rawType.getGenericSuperclass() != null) {
-      supertypes.add(rawType.getGenericSuperclass());
-    }
-    for (java.lang.reflect.Type supertype : supertypes) {
-      if (supertype instanceof java.lang.reflect.ParameterizedType parameterized && parameterized.getRawType() instanceof Class<?> superclass) {
-        java.lang.reflect.TypeVariable<?>[] variables = superclass.getTypeParameters();
-        java.lang.reflect.Type[] arguments = parameterized.getActualTypeArguments();
-        for (int i = 0; i < variables.length && i < arguments.length; i++) {
-          ReceiverType bound = fromJdkType(arguments[i], bindings, type.context(), type.files());
-          if (bound != null) {
-            bindings.put(variables[i], bound);
-          }
-        }
-        bindSupertypes(superclass, bindings, type, visited);
-      } else if (supertype instanceof Class<?> superclass) {
-        bindSupertypes(superclass, bindings, type, visited);
-      }
-    }
-  }
-
-  @Nullable
-  private static ReceiverType fromJdkType(java.lang.reflect.Type type, Map<java.lang.reflect.TypeVariable<?>, ReceiverType> bindings,
-                                          UMLAbstractClass context, Set<String> files) {
-    if (type instanceof java.lang.reflect.TypeVariable<?> variable) {
-      return bindings.get(variable);
-    }
-    if (type instanceof java.lang.reflect.WildcardType wildcard) {
-      // the type a lambda parameter gets from "? super T" or "? extends T" is T
-      if (wildcard.getLowerBounds().length > 0) {
-        return fromJdkType(wildcard.getLowerBounds()[0], bindings, context, files);
-      }
-      return wildcard.getUpperBounds().length > 0 && wildcard.getUpperBounds()[0] != Object.class
-              ? fromJdkType(wildcard.getUpperBounds()[0], bindings, context, files) : null;
-    }
-    if (type instanceof java.lang.reflect.GenericArrayType array) {
-      ReceiverType component = fromJdkType(array.getGenericComponentType(), bindings, context, files);
-      return component == null ? null : new ReceiverType(UMLType.extractTypeObject(component.type().toQualifiedString() + "[]",
-              component.context().getLANG()), component.context(), component.files(), component.bindings());
-    }
-    String name = jdkTypeName(type);
-    if (name.equals("void")) {
-      return null;
-    }
-    Map<String, ReceiverType> typeBindings = new HashMap<>();
-    for (java.lang.reflect.TypeVariable<?> variable : typeVariablesOf(type, new LinkedHashSet<>())) {
-      ReceiverType bound = bindings.get(variable);
-      if (bound != null) {
-        typeBindings.put(variable.getName(), bound);
-      }
-    }
-    return new ReceiverType(UMLType.extractTypeObject(name, context.getLANG()), context, files, typeBindings);
-  }
-
-  private static Set<java.lang.reflect.TypeVariable<?>> typeVariablesOf(java.lang.reflect.Type type, Set<java.lang.reflect.TypeVariable<?>> variables) {
-    if (type instanceof java.lang.reflect.TypeVariable<?> variable) {
-      variables.add(variable);
-    } else if (type instanceof java.lang.reflect.ParameterizedType parameterized) {
-      for (java.lang.reflect.Type argument : parameterized.getActualTypeArguments()) {
-        typeVariablesOf(argument, variables);
-      }
-    } else if (type instanceof java.lang.reflect.WildcardType wildcard) {
-      Arrays.stream(wildcard.getLowerBounds()).forEach(bound -> typeVariablesOf(bound, variables));
-      Arrays.stream(wildcard.getUpperBounds()).forEach(bound -> typeVariablesOf(bound, variables));
-    } else if (type instanceof java.lang.reflect.GenericArrayType array) {
-      typeVariablesOf(array.getGenericComponentType(), variables);
-    }
-    return variables;
-  }
-
-  @Nullable
-  private static ReceiverType lambdaTypeArgument(ReceiverType type, UMLType argument) {
+  static ReceiverType lambdaTypeArgument(ReceiverType type, UMLType argument) {
     if (argument instanceof WildcardType wildcard) {
-      if (wildcard.getClassType().equals("Object") || wildcard.getClassType().equals("?")) {
+      if (boundsNoType(wildcard)) {
         return null;
       }
       argument = UMLType.extractTypeObject(wildcard.getClassType(), type.context().getLANG());
@@ -2118,7 +1575,12 @@ public class ReceiverTypeResolver {
     return typeArgument(type, argument);
   }
 
-  private static ReceiverType declaredType(UMLType type, @Nullable VariableDeclarationContainer declaration, ClassRef declaring) {
+  // Whether the wildcard bounds no type, as RM gives one without a bound
+  private static boolean boundsNoType(WildcardType wildcard) {
+    return wildcard.getClassType().equals(UNBOUNDED_WILDCARD.getClassType()) || wildcard.getClassType().equals(UNBOUNDED_WILDCARD.toQualifiedString());
+  }
+
+  static ReceiverType declaredType(UMLType type, @Nullable VariableDeclarationContainer declaration, ClassRef declaring) {
     String typeParameter = type instanceof LeafType leaf && (type.getTypeArguments() == null || type.getTypeArguments().isEmpty())
             ? leaf.getClassType() : null;
     boolean declarationTypeParameter = declaration != null && typeParameter != null
@@ -2137,12 +1599,11 @@ public class ReceiverTypeResolver {
   }
 
   @Nullable
-  private static ReceiverType typeArgument(ReceiverType receiverType, UMLType argument) {
+  static ReceiverType typeArgument(ReceiverType receiverType, UMLType argument) {
     if (argument instanceof WildcardType wildcard) {
       // "? extends Foo" stands for its upper bound, while "?" and "? super Foo" bound no type to read from (an unbounded
       // wildcard reads as Object, as a lambda's does, see lambdaTypeArgument)
-      if (wildcard.getClassType().equals("Object") || wildcard.getClassType().equals("?")
-              || wildcard.toQualifiedString().contains(" super ")) {
+      if (boundsNoType(wildcard) || wildcard.toQualifiedString().startsWith(LOWER_BOUNDED_WILDCARD)) {
         return null;
       }
       argument = UMLType.extractTypeObject(wildcard.getClassType(), receiverType.context().getLANG());
@@ -2156,7 +1617,7 @@ public class ReceiverTypeResolver {
   }
 
   @Nullable
-  private static String typeVariableName(UMLType type) {
+  static String typeVariableName(UMLType type) {
     if (!(type instanceof LeafType leaf) || type.getArrayDimension() > 0
             || (type.getTypeArguments() != null && !type.getTypeArguments().isEmpty())) {
       return null;
@@ -2205,7 +1666,7 @@ public class ReceiverTypeResolver {
     }
     ClassRef iterableClass = getModelClass(iterableType, umlModel);
     if (iterableClass == null) {
-      return getJdkElementType(iterableType);
+      return getLibraryElementType(iterableType);
     }
     Found<ReceiverType> found = findInHierarchy(iterableClass, umlModel, umlClass -> {
       List<UMLType> supertypes = new ArrayList<>();
@@ -2216,7 +1677,7 @@ public class ReceiverTypeResolver {
       for (UMLType supertype : supertypes) {
         ReceiverType supertypeType = supertypeOf(supertype, umlClass);
         if (getModelClass(supertypeType, umlModel) == null) {
-          ReceiverType elementType = getJdkElementType(supertypeType);
+          ReceiverType elementType = getLibraryElementType(supertypeType);
           if (elementType != null) {
             return elementType;
           }
@@ -2227,22 +1688,26 @@ public class ReceiverTypeResolver {
     return found == null ? null : found.value().withFiles(found.files());
   }
 
+  // The element type of a type of the library its enhanced for loop iterates over: the type argument it gives the
+  // iterable type of the language
   @Nullable
-  private ReceiverType getJdkElementType(ReceiverType iterableType) {
-    Class<?> rawType = jdkClassOf(iterableType);
-    if (rawType == null || !Iterable.class.isAssignableFrom(rawType)) {
-      return null;
-    }
-    return jdkTypeBindings(rawType, iterableType).get(Iterable.class.getTypeParameters()[0]);
+  private ReceiverType getLibraryElementType(ReceiverType iterableType) {
+    LibraryClass rawType = libraryClassOf(iterableType);
+    UMLAbstractClass context = iterableType.context();
+    LibraryClass iterable = libraryClassNamed(context.getLANG(), LanguageKnowledge.of(context.getLANG()).iterable());
+    return rawType == null || iterable == null ? null : rawType.typeArgument(iterableType, iterable, 0);
   }
 
+  // The class of the platform library of the language of the context the name names there: the name as the imports of the
+  // context qualify its first segment, or else as written
   @Nullable
-  private Class<?> jdkClass(String name, UMLAbstractClass context) {
-    if (!context.getLANG().equals(Constants.JAVA)) {
+  private LibraryClass libraryClass(String name, UMLAbstractClass context) {
+    PlatformLibrary library = LanguageKnowledge.of(context.getLANG()).library();
+    if (library == null) {
       return null;
     }
     try {
-      String first = name.split("\\.")[0];
+      String first = firstSegment(name);
       String rest = name.substring(first.length());
       List<String> candidates = new ArrayList<>();
       for (String candidate : filePathResolver(context).qualifiedNameCandidates(first, context)) {
@@ -2250,18 +1715,9 @@ public class ReceiverTypeResolver {
       }
       candidates.add(name);
       for (String candidate : candidates) {
-        // nested classes are named with $ in their binary names
-        for (String binaryName = candidate; ; ) {
-          try {
-            return Class.forName(binaryName, false, ClassLoader.getPlatformClassLoader());
-          } catch (ClassNotFoundException | LinkageError e) {
-            // not a JDK class
-          }
-          int dot = binaryName.lastIndexOf('.');
-          if (dot < 0) {
-            break;
-          }
-          binaryName = binaryName.substring(0, dot) + "$" + binaryName.substring(dot + 1);
+        LibraryClass found = library.classNamed(candidate);
+        if (found != null) {
+          return found;
         }
       }
       return null;
@@ -2270,48 +1726,25 @@ public class ReceiverTypeResolver {
     }
   }
 
+  /**
+   * The qualified name of the class of the platform library the name names in the code of the context (a class the
+   * language gives every file, an imported one); null when it names no class of the library.
+   */
   @Nullable
-  private ReceiverType getJdkFieldType(ReceiverType ownerType, String name) {
-    Class<?> rawType = jdkClassOf(ownerType);
-    if (rawType == null) {
-      return null;
-    }
-    try {
-      return fromJdkType(rawType.getField(name).getGenericType(), jdkTypeBindings(rawType, ownerType), ownerType.context(), ownerType.files());
-    } catch (NoSuchFieldException e) {
-      return null;
-    }
-  }
-
-  private static String jdkTypeName(java.lang.reflect.Type type) {
-    if (type instanceof Class<?> typeClass) {
-      return typeClass.isArray() ? jdkTypeName(typeClass.getComponentType()) + "[]"
-              : typeClass.getCanonicalName() != null ? typeClass.getCanonicalName() : typeClass.getName();
-    }
-    if (type instanceof java.lang.reflect.ParameterizedType parameterized) {
-      StringBuilder name = new StringBuilder(jdkTypeName(parameterized.getRawType())).append('<');
-      java.lang.reflect.Type[] arguments = parameterized.getActualTypeArguments();
-      for (int i = 0; i < arguments.length; i++) {
-        name.append(i > 0 ? "," : "").append(jdkTypeName(arguments[i]));
-      }
-      return name.append('>').toString();
-    }
-    if (type instanceof java.lang.reflect.GenericArrayType array) {
-      return jdkTypeName(array.getGenericComponentType()) + "[]";
-    }
-    if (type instanceof java.lang.reflect.WildcardType wildcard) {
-      if (wildcard.getLowerBounds().length > 0) {
-        return "? super " + jdkTypeName(wildcard.getLowerBounds()[0]);
-      }
-      return wildcard.getUpperBounds().length > 0 && wildcard.getUpperBounds()[0] != Object.class
-              ? "? extends " + jdkTypeName(wildcard.getUpperBounds()[0]) : "?";
-    }
-    return type.getTypeName();
+  public String libraryClassName(String name, UMLAbstractClass context) {
+    LibraryClass libraryClass = libraryClass(name, context);
+    return libraryClass == null ? null : libraryClass.qualifiedName();
   }
 
   @Nullable
-  private ClassRef getModelClass(ReceiverType receiverType, UMLModel umlModel) {
-    if (!isWrittenType(receiverType.type())) {
+  private ReceiverType getLibraryFieldType(ReceiverType ownerType, String name) {
+    LibraryClass rawType = libraryClassOf(ownerType);
+    return rawType == null ? null : rawType.fieldType(name, ownerType);
+  }
+
+  @Nullable
+  ClassRef getModelClass(ReceiverType receiverType, UMLModel umlModel) {
+    if (!isWrittenType(receiverType.type(), receiverType.context().getLANG())) {
       return null;
     }
     if (receiverType.context() instanceof UMLAnonymousClass anonymous && receiverType.type().getArrayDimension() == 0
@@ -2324,7 +1757,16 @@ public class ReceiverTypeResolver {
       // the class may be declared in the file of the scope, which the resolver does not report
       Set<String> paths = new HashSet<>(resolvePaths(receiverType));
       paths.add(receiverType.context().getSourceFile());
-      found = findClass(paths, lastSegment(receiverType.type().getClassType()), receiverType.files(), umlModel);
+      found = findClass(paths, nonQualifiedName(receiverType.type().getClassType()), receiverType.files(), umlModel);
+      // A qualified name names the class it qualifies (JLS 6.5.5.2), not every class of its last segment: the
+      // java.nio.file.Path that File#toPath returns, read in the file of Bazel's own vfs Path, is not that class
+      // (bazel_24714: the creation new UnifiedCpu(...toPath()) bound to no constructor, so the test calling getCpus()
+      // on it through the Cpu interface read no changed override)
+      String written = receiverType.type().getClassType();
+      if (found != null && written.contains(".") && !(found.umlClass().getName().equals(written)
+              || found.umlClass().getName().endsWith("." + written))) {
+        found = null;
+      }
     }
     if (found == null || !(found.umlClass() instanceof UMLClass umlClass)) {
       return found;
@@ -2344,51 +1786,9 @@ public class ReceiverTypeResolver {
     return new ClassRef(found.umlClass(), found.files(), bindings);
   }
 
-  // Java: a simple type name names first a member type, declared or inherited, of the class using it or of a class
-  // enclosing that class, which shadows the imports; an inherited one is bound by no import nor by the package of the
-  // file, but by the supertypes of the class. A class whose supertypes are being looked up is skipped, as its own
-  // members are not in the scope of its supertype names.
-  @Nullable
-  private ClassRef memberType(ReceiverType receiverType, UMLModel umlModel) {
-    String name = receiverType.type().getClassType();
-    UMLAbstractClass context = receiverType.context();
-    if (!context.getLANG().equals(Constants.JAVA) || name.contains(".")) {
-      return null;
-    }
 
-    // A name found is looked up again, as the class it names may be attached to the model since
-    Set<String> contextNonMemberTypes = nonMemberTypes.computeIfAbsent(context, key -> new HashSet<>());
-    if (contextNonMemberTypes.contains(name)) {
-      return null;
-    }
 
-    for (ClassRef scopeClass : classAndEnclosingClasses(context, umlModel)) {
-      if (!memberTypeLookups.add(scopeClass.umlClass())) {
-        continue;
-      }
-      try {
-        Found<ClassRef> found = findInHierarchy(scopeClass, umlModel, current -> nestedClass(current, name, umlModel));
-        if (found != null) {
-          return new ClassRef(found.value().umlClass(), union(receiverType.files(), found.value().files()));
-        }
-      } finally {
-        memberTypeLookups.remove(scopeClass.umlClass());
-      }
-    }
-    if (memberTypeLookups.isEmpty()) {
-      contextNonMemberTypes.add(name);
-    }
-    return null;
-  }
-
-  @Nullable
-  private ClassRef nestedClass(ClassRef owner, String name, UMLModel umlModel) {
-    String path = owner.umlClass().getSourceFile();
-    return classesOfFile(path, umlModel).stream().filter(umlClass -> umlClass.getName().equals(owner.umlClass().getName() + "." + name))
-            .findFirst().map(umlClass -> new ClassRef(umlClass, union(owner.files(), Set.of(path)))).orElse(null);
-  }
-
-  private static Set<String> union(Set<String> files, Set<String> moreFiles) {
+  static Set<String> union(Set<String> files, Set<String> moreFiles) {
     Set<String> union = new LinkedHashSet<>(files);
     union.addAll(moreFiles);
     return union;
@@ -2398,7 +1798,7 @@ public class ReceiverTypeResolver {
   private ClassRef findClass(Set<String> paths, String simpleName, Set<String> files, UMLModel umlModel) {
     for (String path : paths) {
       for (UMLClass umlClass : classesOfFile(path, umlModel)) {
-        if (lastSegment(umlClass.getNonQualifiedName()).equals(simpleName)) {
+        if (nonQualifiedName(umlClass.getNonQualifiedName()).equals(simpleName)) {
           Set<String> classFiles = new LinkedHashSet<>(files);
           classFiles.add(path);
           return new ClassRef(umlClass, classFiles);
@@ -2421,8 +1821,8 @@ public class ReceiverTypeResolver {
     return null;
   }
 
-  private List<UMLClass> classesOfFile(String path, UMLModel umlModel) {
-    List<UMLClass> modelClasses = umlModel.getClassList().stream().filter(umlClass -> umlClass.getSourceFile().equals(path)).toList();
+  List<UMLClass> classesOfFile(String path, UMLModel umlModel) {
+    List<UMLClass> modelClasses = modelFiles.classesOf(umlModel, path);
     if (!modelClasses.isEmpty() || !PathFileUtils.isSupportedFile(path)) {
       return modelClasses;
     }
@@ -2433,24 +1833,31 @@ public class ReceiverTypeResolver {
     }
   }
 
-  private boolean isStaticName(String expression, ReceiverScope scope) {
-    if (!NAME_CHAIN.matcher(expression).matches()) {
+  boolean isStaticName(String expression, ReceiverScope scope) {
+    List<int[]> separators = nameSeparators(expression, scope.context().getLANG());
+    if (separators == null) {
       return false;
     }
-    String first = expression.split("\\.|::")[0];
-    if (first.equals(scope.context().getLANG().THIS) || first.equals("super")) {
+    String first = separators.isEmpty() ? expression : expression.substring(0, separators.get(0)[0]);
+    if (first.equals(scope.context().getLANG().THIS) || first.equals(LanguageKnowledge.of(scope.context().getLANG()).superKeyword())) {
       return false;
     }
     return resolveSimpleName(first, scope).typeName();
   }
 
-  private static boolean isWrittenType(@Nullable UMLType type) {
-    return type != null && !(type instanceof InferredType) && !INFERRED_TYPE_NAMES.contains(type.getClassType());
+  // Whether the type is written, not left to be inferred, in code of the language
+  static boolean isWrittenType(@Nullable UMLType type, Constants language) {
+    return type != null && !(type instanceof InferredType) && !type.getClassType().equals(INFERRED_TYPE)
+            && !type.getClassType().equals(LanguageKnowledge.of(language).inferredTypeName());
   }
 
-  static String lastSegment(String name) {
-    String[] segments = name.split("::|\\.");
-    return segments.length == 0 ? name : segments[segments.length - 1];
+  /**
+   * The simple name of a class or type name, taken as RM takes it (UMLOperation#getNonQualifiedClassName,
+   * UMLModel#matchGeneralization): after the last '.', which joins qualified names in RM's model of every
+   * language (UMLType#extractTypeObject and the C++ import names turn '::' into '.').
+   */
+  static String nonQualifiedName(String name) {
+    return name.contains(".") ? name.substring(name.lastIndexOf(".") + 1) : name;
   }
 
   public record ReceiverType(UMLType type, UMLAbstractClass context, Set<String> files, Map<String, ReceiverType> bindings) {
@@ -2472,22 +1879,22 @@ public class ReceiverTypeResolver {
     }
   }
 
-  private record ClassRef(UMLAbstractClass umlClass, Set<String> files, Map<String, ReceiverType> bindings) {
+  record ClassRef(UMLAbstractClass umlClass, Set<String> files, Map<String, ReceiverType> bindings) {
     ClassRef(UMLAbstractClass umlClass, Set<String> files) {
       this(umlClass, files, Map.of());
     }
   }
 
-  private record Found<T>(T value, Set<String> files) {
+  record Found<T>(T value, Set<String> files) {
   }
 
   private record UnqualifiedField(@Nullable Found<DeclaredField> field) {
   }
 
-  private record PendingSupertype(UMLType type, ClassRef subtype) {
+  record PendingSupertype(UMLType type, ClassRef subtype) {
   }
 
-  private record DeclaredField(@Nullable UMLAttribute attribute, ClassRef declaringClass, @Nullable UMLEnumConstant enumConstant) {
+  record DeclaredField(@Nullable UMLAttribute attribute, ClassRef declaringClass, @Nullable UMLEnumConstant enumConstant) {
     UMLAttribute member() {
       return attribute != null ? attribute : enumConstant;
     }
@@ -2496,24 +1903,15 @@ public class ReceiverTypeResolver {
   private record NameLookup(@Nullable VariableDeclaration local, @Nullable UnqualifiedField field, ReceiverScope scope) {
   }
 
-  private record Hierarchy(Set<UMLAbstractClass> classes, Set<Class<?>> jdkClasses, boolean complete) {
+  record Hierarchy(Set<UMLAbstractClass> classes, Set<LibraryClass> libraryClasses, boolean complete) {
   }
 
-  private record Candidate(@Nullable UMLOperation operation, @Nullable ClassRef declaring, @Nullable java.lang.reflect.Method jdkMethod,
-                           @Nullable ReceiverType jdkOwner, Map<java.lang.reflect.TypeVariable<?>, ReceiverType> jdkBindings,
+  // A method or constructor a call may bind to: an operation of the model, or a method of the platform library
+  record Candidate(@Nullable UMLOperation operation, @Nullable ClassRef declaring, @Nullable LibraryMethod libraryMethod,
                            List<ReceiverType> parameters, int required, boolean varargs, List<String> signature) {
   }
 
-  // A method or creation reference has no type of its own: it is a value of the functional interface it is passed as
-  private record Argument(@Nullable ReceiverType type, boolean nullLiteral, boolean reference) {
-  }
-
-  private enum Fit { YES, NO, UNKNOWN }
-
-  // the phases of Java overload resolution: subtyping, then boxing, then variable arity
-  private enum Phase { STRICT, LOOSE, VARIABLE_ARITY }
-
-  private static final class NodePool {
+  static final class NodePool {
     private final List<LeafExpression> nodes = new ArrayList<>();
     private final Map<LeafExpression, TernaryOperatorExpression> conditionals = new IdentityHashMap<>();
     private final Map<LeafExpression, String> operators = new IdentityHashMap<>();
@@ -2528,17 +1926,17 @@ public class ReceiverTypeResolver {
       return callTaking(lambda.getLocationInfo(), lambda.getString());
     }
 
-    // The innermost call taking the code at the location as an argument, with the index of that argument
+    // The innermost call taking the code at the location as an argument, with the index of that argument: the argument
+    // RM records as the code's text, as RM core matches a lambda to an argument (AbstractCodeFragment)
     @Nullable
     Map.Entry<AbstractCall, Integer> callTaking(LocationInfo location, String code) {
-      String text = code.replaceAll("\\s+", "");
       Map.Entry<AbstractCall, Integer> innermost = null;
       for (LeafExpression node : nodes) {
         if (!(node instanceof AbstractCall call) || !call.getLocationInfo().subsumes(location)) {
           continue;
         }
         for (int i = 0; i < call.arguments().size(); i++) {
-          if (call.arguments().get(i).replaceAll("\\s+", "").equals(text)
+          if (call.arguments().get(i).equals(code)
                   && (innermost == null || innermost.getKey().getLocationInfo().subsumes(call.getLocationInfo()))) {
             innermost = Map.entry(call, i);
           }
@@ -2694,7 +2092,7 @@ public class ReceiverTypeResolver {
         for (LeafExpression node : nodes) {
           LocationInfo location = node.getLocationInfo();
           if (location.getStartOffset() <= after || location.getEndOffset() >= callLocation.getEndOffset()
-                  || !node.getString().trim().equals(argument.trim())) {
+                  || !node.getString().equals(argument)) {
             continue;
           }
           boolean nested = nodes.stream().anyMatch(other -> other instanceof AbstractCall otherCall && otherCall != call
@@ -2724,7 +2122,7 @@ public class ReceiverTypeResolver {
     }
   }
 
-  private record ReceiverScope(NodePool nodes, @Nullable VariableDeclarationContainer container, LocationInfo location,
+  record ReceiverScope(NodePool nodes, @Nullable VariableDeclarationContainer container, LocationInfo location,
                                UMLAbstractClass context, UMLModel umlModel, Set<VariableDeclaration> visiting) {
   }
 }

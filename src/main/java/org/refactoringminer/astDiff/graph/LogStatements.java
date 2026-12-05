@@ -24,8 +24,8 @@ final class LogStatements {
 
   // Whether the change lies in a statement only logging (see isLogStatement): a log message edited, an argument added to
   // it, a log statement added or removed. It gives the callers of its member nothing, as no value they get or state they
-  // read changes, so they are no usages of it (rocketmq_8685: the callers of closeChannel, about 85 lines, for the channel
-  // ids added to its log messages); a reviewer judges the message itself, which the diff shows
+  // read changes, so they are no usages of it (rocketmq_8685: the callers of closeChannel(String, Channel), about 85
+  // lines, for the channel ids added to its log messages); a reviewer judges the message itself, which the diff shows
   boolean logsOnly(Node change) {
     Tree tree = change.getTree();
     AbstractStatement statement = rmIndex.statementHolding(change.getSrcDst(), change.getPath(), tree);
@@ -42,6 +42,8 @@ final class LogStatements {
   // (parseChannelRemoteAddr) nor the definitions of a local logged anew tell a reviewer anything of the change; whether
   // the placeholders and the arguments line up is in the diff. Knowing the logging libraries is knowledge of the
   // platform, as knowing the JDK
+  // TODO: a call on a local holding a logger, and a logger of a type outside a logging package (a framework's own
+  //  logger type), are no log statements (graal_10135)
   boolean isLogStatement(SrcDst srcDst, @Nullable AbstractStatement statement) {
     if (statement instanceof CompositeStatementObject composite) {
       LocationInfo.CodeElementType type = composite.getLocationInfo().getCodeElementType();
@@ -56,7 +58,7 @@ final class LogStatements {
     if (context == null) {
       return false;
     }
-    UMLModel umlModel = srcDst.equals(SrcDst.SRC) ? modelDiff.getParentModel() : modelDiff.getChildModel();
+    UMLModel umlModel = srcDst.model(modelDiff);
     String thisDot = PathFileUtils.getLang(statement.getLocationInfo().getFilePath()).THIS_DOT;
     // The call the statement only makes, as RM finds it with the statement termination of the language
     AbstractCall call = statement.invocationCoveringEntireFragment();
@@ -80,26 +82,10 @@ final class LogStatements {
     if (field.getType() == null) {
       return false;
     }
-    String type = field.getType().getClassType();
-    String qualified = type.contains(".") ? type : null;
-    if (qualified == null) {
-      for (UMLClass umlClass : umlModel.getClassList()) {
-        if (!umlClass.getLocationInfo().getFilePath().equals(field.getLocationInfo().getFilePath())) {
-          continue;
-        }
-        for (UMLImport umlImport : umlClass.getImportedTypes()) {
-          if (!umlImport.isOnDemand() && umlImport.getName().endsWith("." + type)) {
-            qualified = umlImport.getName();
-          }
-        }
-      }
-    }
-    if (qualified == null) {
-      return false;
-    }
-    String[] segments = qualified.split("\\.");
-    for (int i = 0; i < segments.length - 1; i++) {
-      if (PlatformKnowledge.LOGGING_PACKAGES.contains(segments[i])) {
+    String qualified = RMCode.importedName(field.getLocationInfo().getFilePath(), field.getType().getClassType(), umlModel);
+    // a package segment of the qualified name, which RM joins with '.' in every language
+    for (int start = 0, dot; qualified != null && (dot = qualified.indexOf('.', start)) >= 0; start = dot + 1) {
+      if (PlatformKnowledge.of(PathFileUtils.getLang(field.getLocationInfo().getFilePath())).loggingPackages().contains(qualified.substring(start, dot))) {
         return true;
       }
     }

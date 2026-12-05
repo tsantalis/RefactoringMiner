@@ -11,9 +11,6 @@
   "AbstractChannel.java": [
     "transport/src/main/java/io/netty/channel/AbstractChannel.java"
   ],
-  "AbstractConstant.java": [
-    "common/src/main/java/io/netty/util/AbstractConstant.java"
-  ],
   "AbstractEventExecutor.java": [
     "common/src/main/java/io/netty/util/concurrent/AbstractEventExecutor.java"
   ],
@@ -33,12 +30,10 @@
   "AbstractScheduledEventExecutor.java": [
     "common/src/main/java/io/netty/util/concurrent/AbstractScheduledEventExecutor.java"
   ],
-  "AccessController.java": [],
+  "AlreadyConnectedException.java": [],
+  "ArrayBlockingQueue.java": [],
   "Assertions.java": [],
   "Assumptions.java": [],
-  "AttributeKey.java": [
-    "common/src/main/java/io/netty/util/AttributeKey.java"
-  ],
   "AttributeMap.java": [
     "common/src/main/java/io/netty/util/AttributeMap.java"
   ],
@@ -62,15 +57,14 @@
   "ByteBufConvertible.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBufConvertible.java"
   ],
+  "ByteBufUtil.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBufUtil.java"
+  ],
   "Channel.java": [
     "transport/src/main/java/io/netty/channel/Channel.java"
   ],
   "ChannelConfig.java": [
     "transport/src/main/java/io/netty/channel/ChannelConfig.java"
-  ],
-  "ChannelFactory.java": [
-    "transport/src/main/java/io/netty/bootstrap/ChannelFactory.java",
-    "transport/src/main/java/io/netty/channel/ChannelFactory.java"
   ],
   "ChannelFlushPromiseNotifier.java": [
     "transport/src/main/java/io/netty/channel/ChannelFlushPromiseNotifier.java"
@@ -81,32 +75,23 @@
   "ChannelFutureListener.java": [
     "transport/src/main/java/io/netty/channel/ChannelFutureListener.java"
   ],
-  "ChannelHandler.java": [
-    "transport/src/main/java/io/netty/channel/ChannelHandler.java"
-  ],
-  "ChannelHandlerAdapter.java": [
-    "transport/src/main/java/io/netty/channel/ChannelHandlerAdapter.java"
-  ],
-  "ChannelHandlerContext.java": [
-    "transport/src/main/java/io/netty/channel/ChannelHandlerContext.java"
-  ],
-  "ChannelInboundHandler.java": [
-    "transport/src/main/java/io/netty/channel/ChannelInboundHandler.java"
-  ],
   "ChannelInboundHandlerAdapter.java": [
     "transport/src/main/java/io/netty/channel/ChannelInboundHandlerAdapter.java"
   ],
   "ChannelInboundInvoker.java": [
     "transport/src/main/java/io/netty/channel/ChannelInboundInvoker.java"
   ],
-  "ChannelInitializer.java": [
-    "transport/src/main/java/io/netty/channel/ChannelInitializer.java"
+  "ChannelMetadata.java": [
+    "transport/src/main/java/io/netty/channel/ChannelMetadata.java"
   ],
-  "ChannelOption.java": [
-    "transport/src/main/java/io/netty/channel/ChannelOption.java"
+  "ChannelOutboundBuffer.java": [
+    "transport/src/main/java/io/netty/channel/ChannelOutboundBuffer.java"
   ],
   "ChannelOutboundInvoker.java": [
     "transport/src/main/java/io/netty/channel/ChannelOutboundInvoker.java"
+  ],
+  "ChannelOutputShutdownException.java": [
+    "transport/src/main/java/io/netty/channel/socket/ChannelOutputShutdownException.java"
   ],
   "ChannelPipeline.java": [
     "transport/src/main/java/io/netty/channel/ChannelPipeline.java"
@@ -115,14 +100,18 @@
     "transport/src/main/java/io/netty/channel/ChannelPromise.java"
   ],
   "CharSequence.java": [],
-  "Class.java": [],
   "Cloneable.java": [],
+  "ClosedChannelException.java": [],
   "Collection.java": [],
   "Comparable.java": [],
-  "ConnectException.java": [],
-  "Constant.java": [
-    "common/src/main/java/io/netty/util/Constant.java"
+  "CompletionQueue.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/CompletionQueue.java"
   ],
+  "ConnectException.java": [],
+  "ConnectTimeoutException.java": [
+    "transport/src/main/java/io/netty/channel/ConnectTimeoutException.java"
+  ],
+  "ConnectionPendingException.java": [],
   "DefaultAttributeMap.java": [
     "common/src/main/java/io/netty/util/DefaultAttributeMap.java"
   ],
@@ -139,6 +128,9 @@
   "DuplexChannel.java": [
     "transport/src/main/java/io/netty/channel/socket/DuplexChannel.java"
   ],
+  "DuplexChannelConfig.java": [
+    "transport/src/main/java/io/netty/channel/socket/DuplexChannelConfig.java"
+  ],
   "EmptyByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/EmptyByteBuf.java"
   ],
@@ -149,9 +141,6 @@
     "common/src/main/java/io/netty/util/concurrent/EventExecutorGroup.java"
   ],
   "EventListener.java": [],
-  "EventLoop.java": [
-    "transport/src/main/java/io/netty/channel/EventLoop.java"
-  ],
   "EventLoopGroup.java": [
     "transport/src/main/java/io/netty/channel/EventLoopGroup.java"
   ],
@@ -173,13 +162,12 @@
   "GlobalEventExecutor.java": [
     "common/src/main/java/io/netty/util/concurrent/GlobalEventExecutor.java"
   ],
-  "InetAddress.java": [],
-  "InetSocketAddress.java": [],
+  "IllegalStateException.java": [],
   "InternalLogger.java": [
     "common/src/main/java/io/netty/util/internal/logging/InternalLogger.java"
   ],
-  "IoEventLoop.java": [
-    "transport/src/main/java/io/netty/channel/IoEventLoop.java"
+  "IoEvent.java": [
+    "transport/src/main/java/io/netty/channel/IoEvent.java"
   ],
   "IoEventLoopGroup.java": [
     "transport/src/main/java/io/netty/channel/IoEventLoopGroup.java"
@@ -205,11 +193,17 @@
   "IoUringBufferRing.java": [
     "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringBufferRing.java"
   ],
-  "IoUringBufferRingTest.java": [
-    "transport-native-io_uring/src/test/java/io/netty/channel/uring/IoUringBufferRingTest.java"
+  "IoUringBufferRingConfig.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringBufferRingConfig.java"
   ],
-  "IoUringChannelOption.java": [
-    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringChannelOption.java"
+  "IoUringBufferRingExhaustedEvent.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringBufferRingExhaustedEvent.java"
+  ],
+  "IoUringFileRegion.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringFileRegion.java"
+  ],
+  "IoUringIoEvent.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringIoEvent.java"
   ],
   "IoUringIoHandle.java": [
     "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringIoHandle.java"
@@ -226,11 +220,17 @@
   "IoUringRecvByteAllocatorHandle.java": [
     "transport-classes-io_uring/src/main/java/io/netty/channel/uring/IoUringRecvByteAllocatorHandle.java"
   ],
+  "IovArray.java": [
+    "transport-native-unix-common/src/main/java/io/netty/channel/unix/IovArray.java"
+  ],
   "Iterable.java": [],
   "LinkedBlockingQueue.java": [],
   "LinuxSocket.java": [
     "transport-classes-epoll/src/main/java/io/netty/channel/epoll/LinuxSocket.java",
     "transport-classes-io_uring/src/main/java/io/netty/channel/uring/LinuxSocket.java"
+  ],
+  "MsgHdrMemoryArray.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/MsgHdrMemoryArray.java"
   ],
   "MultiThreadIoEventLoopGroup.java": [
     "transport/src/main/java/io/netty/channel/MultiThreadIoEventLoopGroup.java"
@@ -246,10 +246,8 @@
     "transport-classes-io_uring/src/main/java/io/netty/channel/uring/Native.java",
     "transport-classes-kqueue/src/main/java/io/netty/channel/kqueue/Native.java"
   ],
-  "NetUtil.java": [
-    "common/src/main/java/io/netty/util/NetUtil.java"
-  ],
   "NoRouteToHostException.java": [],
+  "NotYetConnectedException.java": [],
   "ObjectUtil.java": [
     "common/src/main/java/io/netty/util/internal/ObjectUtil.java"
   ],
@@ -262,10 +260,11 @@
   "PreferredDirectByteBufAllocator.java": [
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/PreferredDirectByteBufAllocator.java"
   ],
-  "PrivilegedAction.java": [],
-  "PrivilegedExceptionAction.java": [],
   "Promise.java": [
     "common/src/main/java/io/netty/util/concurrent/Promise.java"
+  ],
+  "PromiseNotifier.java": [
+    "common/src/main/java/io/netty/util/concurrent/PromiseNotifier.java"
   ],
   "RecvByteBufAllocator.java": [
     "transport/src/main/java/io/netty/channel/RecvByteBufAllocator.java"
@@ -273,26 +272,27 @@
   "ReferenceCounted.java": [
     "common/src/main/java/io/netty/util/ReferenceCounted.java"
   ],
-  "ReflectiveChannelFactory.java": [
-    "transport/src/main/java/io/netty/channel/ReflectiveChannelFactory.java"
+  "RingBuffer.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/RingBuffer.java"
   ],
   "Runnable.java": [],
   "ScheduledExecutorService.java": [],
   "ServerBootstrap.java": [
     "transport/src/main/java/io/netty/bootstrap/ServerBootstrap.java"
   ],
-  "ServerBootstrapConfig.java": [
-    "transport/src/main/java/io/netty/bootstrap/ServerBootstrapConfig.java"
-  ],
   "Socket.java": [
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/Socket.java"
   ],
   "SocketAddress.java": [],
-  "SocketException.java": [],
-  "SocketUtils.java": [
-    "common/src/main/java/io/netty/util/internal/SocketUtils.java"
+  "SocketChannelConfig.java": [
+    "transport/src/main/java/io/netty/channel/socket/SocketChannelConfig.java"
   ],
+  "SocketException.java": [],
   "String.java": [],
+  "StringBuilder.java": [],
+  "SubmissionQueue.java": [
+    "transport-classes-io_uring/src/main/java/io/netty/channel/uring/SubmissionQueue.java"
+  ],
   "ThreadAwareExecutor.java": [
     "common/src/main/java/io/netty/util/concurrent/ThreadAwareExecutor.java"
   ],
@@ -300,25 +300,26 @@
   "UnixChannel.java": [
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/UnixChannel.java"
   ],
-  "UnixChannelOption.java": [
-    "transport-native-unix-common/src/main/java/io/netty/channel/unix/UnixChannelOption.java"
-  ],
   "Unpooled.java": [
     "buffer/src/main/java/io/netty/buffer/Unpooled.java"
   ],
   "UnpooledByteBufAllocator.java": [
     "buffer/src/main/java/io/netty/buffer/UnpooledByteBufAllocator.java"
   ],
+  "UnresolvedAddressException.java": [],
+  "UnsatisfiedLinkError.java": [],
+  "UnsupportedOperationException.java": [],
+  "VoidChannelPromise.java": [
+    "transport/src/main/java/io/netty/channel/VoidChannelPromise.java"
+  ],
   "api.java": [],
-  "bootstrap.java": [],
+  "channels.java": [],
   "concurrent.java": [],
-  "io.java": [],
+  "int.java": [],
   "java.java": [],
   "junit.java": [],
   "jupiter.java": [],
-  "lang.java": [],
   "net.java": [],
-  "netty.java": [],
-  "security.java": [],
+  "nio.java": [],
   "util.java": []
 }

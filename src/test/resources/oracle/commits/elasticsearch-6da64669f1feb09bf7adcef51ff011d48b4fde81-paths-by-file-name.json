@@ -2,24 +2,74 @@
   "AbstractQueryBuilder.java": [
     "server/src/main/java/org/elasticsearch/index/query/AbstractQueryBuilder.java"
   ],
+  "ArrayList.java": [],
+  "BitSetProducer.java": [],
+  "BooleanClause.java": [],
+  "BooleanQuery.java": [],
+  "Builder.java": [],
+  "BytesRef.java": [],
   "Collections.java": [],
+  "ConstructingObjectParser.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ConstructingObjectParser.java",
+    "x-pack/plugin/sql/sql-proto/src/main/java/org/elasticsearch/xpack/sql/proto/content/ConstructingObjectParser.java"
+  ],
+  "DelegatingAnalyzerWrapper.java": [],
+  "DenseVectorFieldMapper.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/vectors/DenseVectorFieldMapper.java"
+  ],
+  "DenseVectorFieldType.java": [],
+  "ExactKnnQueryBuilder.java": [
+    "server/src/main/java/org/elasticsearch/search/vectors/ExactKnnQueryBuilder.java"
+  ],
+  "FieldDataContext.java": [
+    "server/src/main/java/org/elasticsearch/index/fielddata/FieldDataContext.java"
+  ],
+  "FieldExistsQuery.java": [],
+  "FieldMapper.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/FieldMapper.java"
+  ],
+  "Float.java": [],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "IllegalArgumentException.java": [],
+  "Index.java": [
+    "server/src/main/java/org/elasticsearch/index/Index.java"
+  ],
   "Iterable.java": [],
   "KnnVectorQueryBuilder.java": [
     "server/src/main/java/org/elasticsearch/search/vectors/KnnVectorQueryBuilder.java"
   ],
   "List.java": [],
   "Map.java": [],
+  "MappedFieldType.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MappedFieldType.java"
+  ],
   "Mapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/Mapper.java",
     "x-pack/plugin/eql/src/main/java/org/elasticsearch/xpack/eql/planner/Mapper.java",
     "x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/planner/Mapper.java",
     "x-pack/plugin/sql/src/main/java/org/elasticsearch/xpack/sql/planner/Mapper.java"
   ],
+  "MapperBuilderContext.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MapperBuilderContext.java"
+  ],
+  "MapperException.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MapperException.java"
+  ],
+  "MapperParsingException.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/MapperParsingException.java"
+  ],
   "MappingLookup.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/MappingLookup.java"
   ],
+  "MatchAllDocsQuery.java": [],
+  "MatchNoDocsQuery.java": [],
+  "NamedMatches.java": [],
   "NamedWriteable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/NamedWriteable.java"
+  ],
+  "NestedDocuments.java": [
+    "server/src/main/java/org/elasticsearch/search/NestedDocuments.java"
   ],
   "NestedHelper.java": [
     "server/src/main/java/org/elasticsearch/index/search/NestedHelper.java"
@@ -30,11 +80,24 @@
   "NestedObjectMapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/NestedObjectMapper.java"
   ],
+  "NestedScope.java": [
+    "server/src/main/java/org/elasticsearch/index/query/support/NestedScope.java"
+  ],
   "ObjectMapper.java": [
     "server/src/main/java/org/elasticsearch/index/mapper/ObjectMapper.java"
   ],
   "Objects.java": [],
+  "ParseField.java": [
+    "libs/x-content/src/main/java/org/elasticsearch/xcontent/ParseField.java"
+  ],
+  "ParsedQuery.java": [
+    "server/src/main/java/org/elasticsearch/index/query/ParsedQuery.java"
+  ],
   "Predicate.java": [],
+  "PrefixCodedTerms.java": [],
+  "PrefixQuery.java": [
+    "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/querydsl/query/PrefixQuery.java"
+  ],
   "Queries.java": [
     "server/src/main/java/org/elasticsearch/common/lucene/search/Queries.java",
     "x-pack/plugin/ql/src/main/java/org/elasticsearch/xpack/ql/util/Queries.java"
@@ -48,13 +111,30 @@
   "QueryRewriteContext.java": [
     "server/src/main/java/org/elasticsearch/index/query/QueryRewriteContext.java"
   ],
+  "QueryShardException.java": [
+    "server/src/main/java/org/elasticsearch/index/query/QueryShardException.java"
+  ],
   "Rewriteable.java": [
     "server/src/main/java/org/elasticsearch/index/query/Rewriteable.java"
   ],
   "SearchExecutionContext.java": [
     "server/src/main/java/org/elasticsearch/index/query/SearchExecutionContext.java"
   ],
+  "SearchLookup.java": [
+    "server/src/main/java/org/elasticsearch/search/lookup/SearchLookup.java"
+  ],
+  "SetOnce.java": [],
+  "SimpleMappedFieldType.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/SimpleMappedFieldType.java"
+  ],
+  "SourceLoader.java": [
+    "server/src/main/java/org/elasticsearch/index/mapper/SourceLoader.java"
+  ],
   "String.java": [],
+  "Synthetic.java": [],
+  "Term.java": [],
+  "TermIterator.java": [],
+  "ToChildBlockJoinQuery.java": [],
   "ToXContent.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContent.java"
   ],
@@ -64,14 +144,18 @@
   "ToXContentObject.java": [
     "libs/x-content/src/main/java/org/elasticsearch/xcontent/ToXContentObject.java"
   ],
+  "TypeParser.java": [],
   "VersionedNamedWriteable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/VersionedNamedWriteable.java"
   ],
   "Writeable.java": [
     "server/src/main/java/org/elasticsearch/common/io/stream/Writeable.java"
   ],
+  "analysis.java": [],
   "apache.java": [],
   "function.java": [],
+  "index.java": [],
+  "join.java": [],
   "lucene.java": [],
   "search.java": [],
   "util.java": []

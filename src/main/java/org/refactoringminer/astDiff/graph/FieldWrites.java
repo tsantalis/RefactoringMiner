@@ -1,5 +1,6 @@
 package org.refactoringminer.astDiff.graph;
 
+import org.refactoringminer.util.PathFileUtils;
 import gr.uom.java.xmi.*;
 import gr.uom.java.xmi.decomposition.*;
 import java.util.*;
@@ -30,7 +31,10 @@ final class FieldWrites {
   // assignment. Knowing java.util.concurrent.atomic is knowledge of the platform, as knowing the JDK
   @Nullable
   LocationInfo atomicUpdate(LeafExpression access, UMLAttribute attribute) {
-    if (attribute.getType() == null || !PlatformKnowledge.ATOMIC_TYPES.contains(attribute.getType().getClassType())) {
+    PlatformKnowledge.Platform platform = PlatformKnowledge.of(PathFileUtils.getLang(attribute.getLocationInfo().getFilePath()));
+    UMLAbstractClass declaring = attribute.getType() == null || platform.atomicTypes().isEmpty() ? null : declaringClass(attribute);
+    String type = declaring == null ? null : receiverTypeResolver.libraryClassName(attribute.getType().getClassType(), declaring);
+    if (type == null || !platform.atomicTypes().contains(type)) {
       return null;
     }
     LocationInfo location = access.getLocationInfo();
@@ -38,14 +42,26 @@ final class FieldWrites {
     if (statement == null) {
       return null;
     }
-    List<AbstractCodeFragment> fragments = statement instanceof CompositeStatementObject composite
-            ? new ArrayList<>(composite.getExpressions()) : List.of(statement);
+    List<AbstractCodeFragment> fragments = RMCode.ownCode(statement);
     for (AbstractCodeFragment fragment : fragments) {
       for (AbstractCall call : fragment.getMethodInvocations()) {
-        if (call.getExpression() != null && call.getExpression().trim().equals(access.getString().trim())
-                && call.getLocationInfo().getStartOffset() == location.getStartOffset() && PlatformKnowledge.ATOMIC_UPDATES.contains(call.getName())) {
+        if (call.getExpression() != null && call.getExpression().equals(access.getString())
+                && call.getLocationInfo().getStartOffset() == location.getStartOffset() && platform.atomicUpdates().contains(call.getName())) {
           return call.getLocationInfo();
         }
+      }
+    }
+    return null;
+  }
+
+  // The class declaring the attribute, in the revision after the change or else in the one before it, in which the type
+  // the attribute declares is named
+  @Nullable
+  private UMLAbstractClass declaringClass(UMLAttribute attribute) {
+    for (SrcDst srcDst : List.of(SrcDst.DST, SrcDst.SRC)) {
+      UMLAbstractClass owner = rmIndex.ownerOf(srcDst, attribute.getLocationInfo());
+      if (owner != null && (owner.getAttributes().contains(attribute) || owner.getEnumConstants().contains(attribute))) {
+        return owner;
       }
     }
     return null;
@@ -95,7 +111,8 @@ final class FieldWrites {
         mask = infix;
       }
     }
-    if (mask == null || !PlatformKnowledge.BITWISE_AND.equals(RMCode.operatorOf(statement, mask))) {
+    String bitwiseAnd = LanguageKnowledge.of(statement.getLANG()).bitwiseAnd();
+    if (mask == null || bitwiseAnd == null || !bitwiseAnd.equals(RMCode.operatorOf(statement, mask))) {
       return false;
     }
     Set<UMLAttribute> tested = constantsWithin(statement, mask.getLocationInfo(), access, context, umlModel);
@@ -169,10 +186,10 @@ final class FieldWrites {
       if (index >= arguments.size()) {
         return null;
       }
-      String argument = arguments.get(index).trim();
+      String argument = arguments.get(index);
       LocationInfo callLocation = call.call().getLocationInfo();
       LeafExpression passed = call.fragment().getVariables().stream()
-              .filter(variable -> callLocation.subsumes(variable.getLocationInfo()) && variable.getString().trim().equals(argument))
+              .filter(variable -> callLocation.subsumes(variable.getLocationInfo()) && variable.getString().equals(argument))
               .findFirst().orElse(null);
       UMLAttribute constant = passed == null ? null : receiverTypeResolver.resolveAccessTarget(passed, call.context(), umlModel);
       if (!RMCode.isConstant(constant)) {

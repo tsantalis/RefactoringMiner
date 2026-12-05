@@ -9,6 +9,8 @@
   "AbstractScheduledEventExecutor.java": [
     "common/src/main/java/io/netty/util/concurrent/AbstractScheduledEventExecutor.java"
   ],
+  "ArrayList.java": [],
+  "CountDownLatch.java": [],
   "DefaultPromise.java": [
     "common/src/main/java/io/netty/util/concurrent/DefaultPromise.java"
   ],
@@ -28,6 +30,8 @@
   "Future.java": [
     "common/src/main/java/io/netty/util/concurrent/Future.java"
   ],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
   "IoEventLoop.java": [
     "transport/src/main/java/io/netty/channel/IoEventLoop.java"
   ],
@@ -37,11 +41,11 @@
   "IoExecutionContext.java": [
     "transport/src/main/java/io/netty/channel/IoExecutionContext.java"
   ],
-  "IoHandler.java": [
-    "transport/src/main/java/io/netty/channel/IoHandler.java"
-  ],
   "Iterable.java": [],
+  "LinkedBlockingQueue.java": [],
+  "LinkedHashSet.java": [],
   "Math.java": [],
+  "NullPointerException.java": [],
   "ObjectUtil.java": [
     "common/src/main/java/io/netty/util/internal/ObjectUtil.java"
   ],
@@ -51,13 +55,15 @@
   "PriorityQueueNode.java": [
     "common/src/main/java/io/netty/util/internal/PriorityQueueNode.java"
   ],
+  "PrivilegedAction.java": [],
   "Promise.java": [
     "common/src/main/java/io/netty/util/concurrent/Promise.java"
   ],
   "PromiseTask.java": [
     "common/src/main/java/io/netty/util/concurrent/PromiseTask.java"
   ],
-  "Queue.java": [],
+  "ReentrantLock.java": [],
+  "RejectedExecutionException.java": [],
   "RejectedExecutionHandler.java": [
     "common/src/main/java/io/netty/util/concurrent/RejectedExecutionHandler.java"
   ],
@@ -91,7 +97,10 @@
     "common/src/main/java/io/netty/util/concurrent/ThreadPerTaskExecutor.java"
   ],
   "TimeUnit.java": [],
+  "UnsupportedOperationException.java": [],
   "concurrent.java": [],
   "java.java": [],
+  "locks.java": [],
+  "security.java": [],
   "util.java": []
 }

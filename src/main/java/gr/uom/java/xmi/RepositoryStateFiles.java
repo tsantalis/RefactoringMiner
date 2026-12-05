@@ -146,6 +146,16 @@ public class RepositoryStateFiles {
     return new RevisionBefore(this, before, after);
   }
 
+  /**
+   * These files with the changed ones of this state given: a change comes with the contents of the files it changes, so
+   * reading one of them (for its imports, as the code of a changed file names what it uses) needs no fetch.
+   *
+   * @param changed the contents of the changed files in this state, by path
+   */
+  public RepositoryStateFiles withChangedFiles(Map<String, String> changed) {
+    return new WithChangedFiles(this, changed);
+  }
+
   /** The paths whose files differ between the revision before and this state, or exist in one of them only. */
   public static Set<String> differingPaths(Map<String, String> before, Map<String, String> after) {
     Set<String> paths = new HashSet<>();
@@ -160,6 +170,30 @@ public class RepositoryStateFiles {
       }
     });
     return paths;
+  }
+
+  private static final class WithChangedFiles extends RepositoryStateFiles {
+    private final RepositoryStateFiles state;
+    private final Map<String, String> changed;
+
+    private WithChangedFiles(RepositoryStateFiles state, Map<String, String> changed) {
+      super(() -> {
+        throw new IllegalStateException("The files with the changed ones given are read through the state");
+      }, null, state.stateSha, null);
+      this.state = state;
+      this.changed = changed;
+    }
+
+    @Override
+    public List<String> pathsNamed(String fileName) throws Exception {
+      return state.pathsNamed(fileName);
+    }
+
+    @Override
+    public String content(String path) throws Exception {
+      String content = changed.get(path);
+      return content != null ? content : state.content(path);
+    }
   }
 
   private static final class RevisionBefore extends RepositoryStateFiles {

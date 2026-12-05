@@ -1,18 +1,43 @@
 {
+  "? super T.java": [],
   "AbstractPluginMessageStore.java": [
     "store/src/main/java/org/apache/rocketmq/store/plugin/AbstractPluginMessageStore.java"
   ],
   "ArgumentMatchers.java": [],
+  "ArrayList.java": [],
   "Assert.java": [],
+  "AtomicLong.java": [],
+  "Attributes.java": [],
   "AttributesBuilder.java": [],
+  "BrokerConfig.java": [
+    "common/src/main/java/org/apache/rocketmq/common/BrokerConfig.java"
+  ],
   "Comparable.java": [],
   "CompletableFuture.java": [],
+  "ConcurrentHashMap.java": [],
   "ConcurrentMap.java": [],
+  "Configuration.java": [
+    "proxy/src/main/java/org/apache/rocketmq/proxy/config/Configuration.java",
+    "remoting/src/main/java/org/apache/rocketmq/remoting/Configuration.java"
+  ],
+  "CopyOnWriteArrayList.java": [],
+  "CqUnit.java": [
+    "store/src/main/java/org/apache/rocketmq/store/queue/CqUnit.java"
+  ],
   "DefaultMessageStore.java": [
     "store/src/main/java/org/apache/rocketmq/store/DefaultMessageStore.java"
   ],
+  "DefaultStoreMetricsConstant.java": [
+    "store/src/main/java/org/apache/rocketmq/store/metrics/DefaultStoreMetricsConstant.java"
+  ],
+  "DispatchRequest.java": [
+    "store/src/main/java/org/apache/rocketmq/store/DispatchRequest.java"
+  ],
   "FileSegmentFactory.java": [
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/provider/FileSegmentFactory.java"
+  ],
+  "FileSegmentMetadata.java": [
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/metadata/entity/FileSegmentMetadata.java"
   ],
   "FlatAppendFile.java": [
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/file/FlatAppendFile.java"
@@ -36,9 +61,18 @@
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/file/FlatMessageFile.java"
   ],
   "Function.java": [],
-  "IndexService.java": [
-    "store/src/main/java/org/apache/rocketmq/store/index/IndexService.java",
-    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/index/IndexService.java"
+  "GetMessageResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/GetMessageResult.java"
+  ],
+  "GetMessageResultExt.java": [
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/common/GetMessageResultExt.java"
+  ],
+  "HashMap.java": [],
+  "HashSet.java": [],
+  "IllegalStateException.java": [],
+  "ImmutableList.java": [],
+  "IndexStoreService.java": [
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/index/IndexStoreService.java"
   ],
   "Logger.java": [],
   "Long.java": [],
@@ -57,6 +91,9 @@
     "store/src/main/java/org/apache/rocketmq/store/config/MessageStoreConfig.java",
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/MessageStoreConfig.java"
   ],
+  "MessageStoreDispatcherImpl.java": [
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/core/MessageStoreDispatcherImpl.java"
+  ],
   "MessageStoreExecutor.java": [
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/MessageStoreExecutor.java"
   ],
@@ -69,21 +106,53 @@
   "MessageStorePluginContext.java": [
     "store/src/main/java/org/apache/rocketmq/store/plugin/MessageStorePluginContext.java"
   ],
+  "MessageStoreTopicFilter.java": [
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/core/MessageStoreTopicFilter.java"
+  ],
   "MessageStoreUtil.java": [
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/util/MessageStoreUtil.java"
   ],
   "MetadataStore.java": [
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/metadata/MetadataStore.java"
   ],
+  "Meter.java": [],
   "Mockito.java": [],
+  "NopLongCounter.java": [
+    "common/src/main/java/org/apache/rocketmq/common/metrics/NopLongCounter.java"
+  ],
+  "NopLongHistogram.java": [
+    "common/src/main/java/org/apache/rocketmq/common/metrics/NopLongHistogram.java"
+  ],
+  "NopObservableLongGauge.java": [
+    "common/src/main/java/org/apache/rocketmq/common/metrics/NopObservableLongGauge.java"
+  ],
+  "Pair.java": [
+    "common/src/main/java/org/apache/rocketmq/common/Pair.java"
+  ],
+  "Properties.java": [],
+  "QueryMessageResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/QueryMessageResult.java"
+  ],
+  "QueueMetadata.java": [
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/metadata/entity/QueueMetadata.java"
+  ],
+  "ReentrantLock.java": [],
+  "ReentrantReadWriteLock.java": [],
+  "RuntimeException.java": [],
+  "SelectBufferResult.java": [
+    "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/common/SelectBufferResult.java"
+  ],
+  "SelectMappedBufferResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/SelectMappedBufferResult.java"
+  ],
+  "Semaphore.java": [],
   "Serializable.java": [],
   "Stopwatch.java": [],
   "String.java": [],
+  "Supplier.java": [],
+  "System.java": [],
   "TieredMessageStore.java": [
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/TieredMessageStore.java"
-  ],
-  "TieredMessageStoreTest.java": [
-    "tieredstore/src/test/java/org/apache/rocketmq/tieredstore/TieredMessageStoreTest.java"
   ],
   "TieredStoreMetricsConstant.java": [
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/metrics/TieredStoreMetricsConstant.java"
@@ -92,8 +161,11 @@
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/metrics/TieredStoreMetricsManager.java"
   ],
   "TimeUnit.java": [],
+  "apache.java": [],
   "api.java": [],
+  "atomic.java": [],
   "base.java": [],
+  "collect.java": [],
   "common.java": [],
   "concurrent.java": [],
   "function.java": [],
@@ -101,9 +173,13 @@
   "io.java": [],
   "java.java": [],
   "junit.java": [],
+  "locks.java": [],
   "metrics.java": [],
   "mockito.java": [],
   "opentelemetry.java": [],
+  "org.java": [],
+  "rocketmq.java": [],
   "slf4j.java": [],
+  "tieredstore.java": [],
   "util.java": []
 }

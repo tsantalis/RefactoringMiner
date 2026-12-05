@@ -5,30 +5,53 @@
   "AllocateMappedFileService.java": [
     "store/src/main/java/org/apache/rocketmq/store/AllocateMappedFileService.java"
   ],
+  "AppendMessageResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/AppendMessageResult.java"
+  ],
+  "AtomicInteger.java": [],
   "AtomicIntegerFieldUpdater.java": [],
+  "AtomicLong.java": [],
   "BatchConsumeQueue.java": [
     "store/src/main/java/org/apache/rocketmq/store/queue/BatchConsumeQueue.java"
   ],
+  "BatchOffsetIndex.java": [
+    "store/src/main/java/org/apache/rocketmq/store/queue/BatchOffsetIndex.java"
+  ],
   "ByteBuffer.java": [],
   "Class.java": [],
+  "Comparable.java": [],
+  "ConcurrentMap.java": [],
+  "ConcurrentSkipListMap.java": [],
   "ConsumeQueue.java": [
     "store/src/main/java/org/apache/rocketmq/store/ConsumeQueue.java"
+  ],
+  "ConsumeQueueExt.java": [
+    "store/src/main/java/org/apache/rocketmq/store/ConsumeQueueExt.java"
   ],
   "ConsumeQueueInterface.java": [
     "store/src/main/java/org/apache/rocketmq/store/queue/ConsumeQueueInterface.java"
   ],
   "CopyOnWriteArrayList.java": [],
+  "CqExtUnit.java": [],
+  "CqUnit.java": [
+    "store/src/main/java/org/apache/rocketmq/store/queue/CqUnit.java"
+  ],
   "DefaultMappedFile.java": [
     "store/src/main/java/org/apache/rocketmq/store/logfile/DefaultMappedFile.java"
+  ],
+  "DefaultMessageStore.java": [
+    "store/src/main/java/org/apache/rocketmq/store/DefaultMessageStore.java"
   ],
   "DispatchRequest.java": [
     "store/src/main/java/org/apache/rocketmq/store/DispatchRequest.java"
   ],
   "EMPTY.java": [],
+  "File.java": [],
   "FileChannel.java": [],
   "FileQueueLifeCycle.java": [
     "store/src/main/java/org/apache/rocketmq/store/queue/FileQueueLifeCycle.java"
   ],
+  "Iterator.java": [],
   "Logger.java": [],
   "LoggerFactory.java": [],
   "MappedFile.java": [
@@ -44,11 +67,23 @@
     "store/src/main/java/org/apache/rocketmq/store/config/MessageStoreConfig.java",
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/MessageStoreConfig.java"
   ],
+  "NativeLong.java": [],
+  "Pair.java": [
+    "common/src/main/java/org/apache/rocketmq/common/Pair.java"
+  ],
+  "Pointer.java": [],
   "RandomAccessFile.java": [],
   "ReferenceResource.java": [
     "store/src/main/java/org/apache/rocketmq/store/ReferenceResource.java"
   ],
+  "ReferredIterator.java": [
+    "store/src/main/java/org/apache/rocketmq/store/queue/ReferredIterator.java"
+  ],
   "Runnable.java": [],
+  "SelectMappedBufferResult.java": [
+    "store/src/main/java/org/apache/rocketmq/store/SelectMappedBufferResult.java"
+  ],
+  "ServiceLoader.java": [],
   "ServiceThread.java": [
     "common/src/main/java/org/apache/rocketmq/common/ServiceThread.java",
     "remoting/src/main/java/org/apache/rocketmq/remoting/common/ServiceThread.java"
@@ -61,6 +96,10 @@
   "Swappable.java": [
     "store/src/main/java/org/apache/rocketmq/store/Swappable.java"
   ],
+  "TransientStorePool.java": [
+    "store/src/main/java/org/apache/rocketmq/store/TransientStorePool.java"
+  ],
+  "UnsupportedOperationException.java": [],
   "UtilAll.java": [
     "common/src/main/java/org/apache/rocketmq/common/UtilAll.java"
   ],
@@ -70,8 +109,10 @@
   "channels.java": [],
   "commons.java": [],
   "concurrent.java": [],
+  "int.java": [],
   "io.java": [],
   "java.java": [],
+  "jna.java": [],
   "lang.java": [],
   "lang3.java": [],
   "logging.java": [],
@@ -79,5 +120,6 @@
   "org.java": [],
   "rocketmq.java": [],
   "slf4j.java": [],
+  "sun.java": [],
   "util.java": []
 }

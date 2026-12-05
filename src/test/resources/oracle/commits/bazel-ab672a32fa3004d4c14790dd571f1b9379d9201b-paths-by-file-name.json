@@ -1,4 +1,5 @@
 {
+  "AbsoluteRoot.java": [],
   "AbstractFileSystem.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/AbstractFileSystem.java"
   ],
@@ -6,14 +7,17 @@
     "src/main/java/com/google/devtools/build/lib/vfs/AbstractFileSystemWithCustomStat.java"
   ],
   "AbstractReferenceCounted.java": [],
-  "ActionInput.java": [
-    "src/main/java/com/google/devtools/build/lib/actions/ActionInput.java"
+  "ActionInputMap.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/ActionInputMap.java"
   ],
+  "ActionKey.java": [],
   "ArgumentMatchers.java": [],
-  "Artifact.java": [
-    "src/main/java/com/google/devtools/build/lib/actions/Artifact.java"
-  ],
+  "ArrayList.java": [],
+  "ArtifactReceiver.java": [],
   "Assume.java": [],
+  "AtomicBoolean.java": [],
+  "AtomicInteger.java": [],
+  "Backoff.java": [],
   "BaseEncoding.java": [],
   "BuildEvent.java": [
     "src/main/java/com/google/devtools/build/lib/buildeventstream/BuildEvent.java"
@@ -21,17 +25,25 @@
   "BuildEventArtifactUploader.java": [
     "src/main/java/com/google/devtools/build/lib/buildeventstream/BuildEventArtifactUploader.java"
   ],
+  "Builder.java": [
+    "src/main/java/com/google/devtools/build/lib/skyframe/Builder.java"
+  ],
   "ByteArrayInputStream.java": [],
+  "ByteArrayOutputStream.java": [],
+  "ByteSource.java": [],
   "ByteStreamBuildEventArtifactUploader.java": [
     "src/main/java/com/google/devtools/build/lib/remote/ByteStreamBuildEventArtifactUploader.java"
   ],
-  "ByteStreamBuildEventArtifactUploaderTest.java": [
-    "src/test/java/com/google/devtools/build/lib/remote/ByteStreamBuildEventArtifactUploaderTest.java"
-  ],
   "ByteStreamGrpc.java": [],
   "ByteStreamImplBase.java": [],
+  "ByteStreamUploader.java": [
+    "src/main/java/com/google/devtools/build/lib/remote/ByteStreamUploader.java"
+  ],
   "ByteStreamUploaderTest.java": [
     "src/test/java/com/google/devtools/build/lib/remote/ByteStreamUploaderTest.java"
+  ],
+  "CallCredentialsProvider.java": [
+    "src/main/java/com/google/devtools/build/lib/authandtls/CallCredentialsProvider.java"
   ],
   "ChainableEvent.java": [
     "src/main/java/com/google/devtools/build/lib/buildeventstream/ChainableEvent.java"
@@ -49,21 +61,23 @@
   "Clock.java": [
     "src/main/java/com/google/devtools/build/lib/clock/Clock.java"
   ],
-  "Closeable.java": [],
   "CommandLineItem.java": [
     "src/main/java/com/google/devtools/build/lib/actions/CommandLineItem.java"
   ],
   "Comparable.java": [],
+  "CompletionContext.java": [
+    "src/main/java/com/google/devtools/build/lib/actions/CompletionContext.java"
+  ],
   "ConnectionFactory.java": [
     "src/main/java/com/google/devtools/build/lib/remote/grpc/ConnectionFactory.java"
-  ],
-  "ConnectionPool.java": [
-    "src/main/java/com/google/devtools/build/lib/remote/grpc/ConnectionPool.java"
   ],
   "Digest.java": [],
   "DigestFunction.java": [],
   "DigestHashFunction.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/DigestHashFunction.java"
+  ],
+  "DigestOutputStream.java": [
+    "src/main/java/com/google/devtools/build/lib/remote/util/DigestOutputStream.java"
   ],
   "DigestUtil.java": [
     "src/main/java/com/google/devtools/build/lib/remote/util/DigestUtil.java"
@@ -71,34 +85,30 @@
   "DigestUtils.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/DigestUtils.java"
   ],
+  "Dirent.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/Dirent.java"
+  ],
   "DynamicConnectionPool.java": [
     "src/main/java/com/google/devtools/build/lib/remote/grpc/DynamicConnectionPool.java"
   ],
+  "Enum.java": [],
+  "EventBus.java": [],
   "EventHandler.java": [
     "src/main/java/com/google/devtools/build/lib/events/EventHandler.java"
   ],
   "Exception.java": [],
-  "ExecutionPhaseSkyKey.java": [
-    "src/main/java/com/google/devtools/build/skyframe/ExecutionPhaseSkyKey.java"
-  ],
   "ExtendedEventHandler.java": [
     "src/main/java/com/google/devtools/build/lib/events/ExtendedEventHandler.java"
   ],
-  "FileApi.java": [
-    "src/main/java/com/google/devtools/build/lib/starlarkbuildapi/FileApi.java"
-  ],
-  "FileArtifactValue.java": [
-    "src/main/java/com/google/devtools/build/lib/actions/FileArtifactValue.java"
-  ],
-  "FileContentsProxy.java": [
-    "src/main/java/com/google/devtools/build/lib/actions/FileContentsProxy.java"
-  ],
-  "FileStateValue.java": [
-    "src/main/java/com/google/devtools/build/lib/actions/FileStateValue.java"
-  ],
+  "File.java": [],
+  "FileAlreadyExistsException.java": [],
+  "FileNotFoundException.java": [],
   "FileStatus.java": [
     "src/main/java/com/google/devtools/build/lib/unix/FileStatus.java",
     "src/main/java/com/google/devtools/build/lib/vfs/FileStatus.java"
+  ],
+  "FileSymlinkLoopException.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/FileSymlinkLoopException.java"
   ],
   "FileSystem.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/FileSystem.java",
@@ -107,22 +117,23 @@
   "FileType.java": [
     "src/main/java/com/google/devtools/build/lib/util/FileType.java"
   ],
-  "FileValue.java": [
-    "src/main/java/com/google/devtools/build/lib/actions/FileValue.java"
-  ],
   "FixedBackoff.java": [],
   "Flowable.java": [],
-  "HasDigest.java": [
-    "src/main/java/com/google/devtools/build/lib/actions/HasDigest.java"
+  "GrpcCacheClient.java": [
+    "src/main/java/com/google/devtools/build/lib/remote/GrpcCacheClient.java"
   ],
   "HasFileType.java": [],
   "HashCode.java": [],
   "HashMap.java": [],
+  "HashSet.java": [],
   "IOException.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
+  "ImmutableMap.java": [],
   "InMemoryFileSystem.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/inmemoryfs/InMemoryFileSystem.java"
   ],
-  "Iterator.java": [],
+  "InputStreamReader.java": [],
   "JavaClock.java": [
     "src/main/java/com/google/devtools/build/lib/clock/JavaClock.java"
   ],
@@ -134,16 +145,19 @@
   "Matcher.java": [],
   "MaybeFailOnceUploadService.java": [],
   "Message.java": [],
+  "Metadata.java": [],
   "MissingDigestsFinder.java": [
     "src/main/java/com/google/devtools/build/lib/remote/common/MissingDigestsFinder.java"
   ],
   "Mockito.java": [],
   "MoreExecutors.java": [],
   "MutableHandlerRegistry.java": [],
-  "NamedArtifactGroup.java": [
-    "src/main/java/com/google/devtools/build/lib/runtime/NamedArtifactGroup.java"
+  "NestedSetBuilder.java": [
+    "src/main/java/com/google/devtools/build/lib/collect/nestedset/NestedSetBuilder.java"
   ],
-  "Optional.java": [],
+  "OsPathPolicy.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/OsPathPolicy.java"
+  ],
   "OutputStream.java": [],
   "Path.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/Path.java"
@@ -153,9 +167,6 @@
   ],
   "PathFragment.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/PathFragment.java"
-  ],
-  "PathSegmentIterator.java": [
-    "src/main/java/com/google/devtools/build/lib/vfs/PathSegmentIterator.java"
   ],
   "PathStrippable.java": [
     "src/main/java/com/google/devtools/build/lib/actions/PathStrippable.java",
@@ -170,9 +181,8 @@
   "ReferenceCountedChannel.java": [
     "src/main/java/com/google/devtools/build/lib/remote/ReferenceCountedChannel.java"
   ],
-  "RegularFileValue.java": [],
-  "RemoteActionExecutionContext.java": [
-    "src/main/java/com/google/devtools/build/lib/remote/common/RemoteActionExecutionContext.java"
+  "RemoteActionFileSystem.java": [
+    "src/main/java/com/google/devtools/build/lib/remote/RemoteActionFileSystem.java"
   ],
   "RemoteBuildEventUploadMode.java": [
     "src/main/java/com/google/devtools/build/lib/remote/options/RemoteBuildEventUploadMode.java"
@@ -180,7 +190,9 @@
   "RemoteCache.java": [
     "src/main/java/com/google/devtools/build/lib/remote/RemoteCache.java"
   ],
-  "RemoteFileArtifactValue.java": [],
+  "RemoteCacheClient.java": [
+    "src/main/java/com/google/devtools/build/lib/remote/common/RemoteCacheClient.java"
+  ],
   "RemoteRetrier.java": [
     "src/main/java/com/google/devtools/build/lib/remote/RemoteRetrier.java"
   ],
@@ -190,29 +202,28 @@
   "Reporter.java": [
     "src/main/java/com/google/devtools/build/lib/events/Reporter.java"
   ],
-  "RequestMetadata.java": [],
   "Retrier.java": [
     "src/main/java/com/google/devtools/build/lib/remote/Retrier.java"
+  ],
+  "Root.java": [
+    "src/main/java/com/google/devtools/build/lib/vfs/Root.java"
   ],
   "RxFutures.java": [
     "src/main/java/com/google/devtools/build/lib/remote/util/RxFutures.java"
   ],
-  "Serializable.java": [],
-  "SettableFuture.java": [],
-  "SharedConnectionFactory.java": [
-    "src/main/java/com/google/devtools/build/lib/remote/grpc/SharedConnectionFactory.java"
+  "RxNoGlobalErrorsRule.java": [
+    "src/test/java/com/google/devtools/build/lib/remote/util/RxNoGlobalErrorsRule.java"
   ],
+  "SHA256.java": [],
+  "ServerHeadersInterceptor.java": [],
+  "ServerInterceptor.java": [],
   "Single.java": [],
-  "SkyKey.java": [
-    "src/main/java/com/google/devtools/build/skyframe/SkyKey.java"
-  ],
-  "SkyValue.java": [
-    "src/main/java/com/google/devtools/build/skyframe/SkyValue.java"
-  ],
-  "StarlarkValue.java": [
-    "src/main/java/net/starlark/java/eval/StarlarkValue.java"
-  ],
+  "SingleObserver.java": [],
   "Status.java": [],
+  "StoredEventHandler.java": [
+    "src/main/java/com/google/devtools/build/lib/events/StoredEventHandler.java"
+  ],
+  "StreamObserver.java": [],
   "String.java": [],
   "Supplier.java": [],
   "SyscallCache.java": [
@@ -223,7 +234,12 @@
     "src/test/java/com/google/devtools/build/lib/remote/util/TestUtils.java",
     "src/test/java/com/google/devtools/build/lib/testutil/TestUtils.java"
   ],
+  "TracingMetadataUtils.java": [
+    "src/main/java/com/google/devtools/build/lib/remote/util/TracingMetadataUtils.java"
+  ],
   "Truth.java": [],
+  "URI.java": [],
+  "UnsupportedOperationException.java": [],
   "Value.java": [
     "third_party/java/proguard/proguard6.2.2/src/proguard/evaluation/value/Value.java"
   ],
@@ -233,14 +249,18 @@
   "XattrProvider.java": [
     "src/main/java/com/google/devtools/build/lib/vfs/XattrProvider.java"
   ],
+  "atomic.java": [],
   "base.java": [],
   "bazel.java": [],
   "byte.java": [],
   "bytestream.java": [],
+  "collect.java": [],
   "common.java": [],
   "concurrent.java": [],
   "core.java": [],
+  "eventbus.java": [],
   "execution.java": [],
+  "file.java": [],
   "function.java": [],
   "google.java": [],
   "grpc.java": [],
@@ -250,14 +270,16 @@
   "java.java": [],
   "junit.java": [],
   "lang.java": [],
-  "long.java": [],
   "mockito.java": [],
+  "net.java": [],
   "netty.java": [],
+  "nio.java": [],
   "protobuf.java": [],
   "reactivex.java": [],
   "regex.java": [],
   "remote.java": [],
   "rxjava3.java": [],
+  "stub.java": [],
   "truth.java": [],
   "util.java": [],
   "v2.java": []

@@ -12,15 +12,17 @@
     "common/src/main/java/org/apache/rocketmq/common/BrokerIdentity.java"
   ],
   "Cloneable.java": [],
-  "Consumer.java": [
-    "example/src/main/java/org/apache/rocketmq/example/benchmark/Consumer.java",
-    "example/src/main/java/org/apache/rocketmq/example/operation/Consumer.java",
-    "example/src/main/java/org/apache/rocketmq/example/ordermessage/Consumer.java",
-    "example/src/main/java/org/apache/rocketmq/example/quickstart/Consumer.java"
-  ],
   "ConsumerLagCalculator.java": [
     "broker/src/main/java/org/apache/rocketmq/broker/metrics/ConsumerLagCalculator.java"
   ],
+  "DefaultMessageFilter.java": [
+    "store/src/main/java/org/apache/rocketmq/store/DefaultMessageFilter.java"
+  ],
+  "ExpressionMessageFilter.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/filter/ExpressionMessageFilter.java"
+  ],
+  "Long.java": [],
+  "Math.java": [],
   "MessageStoreConfig.java": [
     "store/src/main/java/org/apache/rocketmq/store/config/MessageStoreConfig.java",
     "tieredstore/src/main/java/org/apache/rocketmq/tieredstore/MessageStoreConfig.java"
@@ -31,7 +33,13 @@
   "NettyServerConfig.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/netty/NettyServerConfig.java"
   ],
+  "Pair.java": [
+    "common/src/main/java/org/apache/rocketmq/common/Pair.java"
+  ],
+  "PopCommandCallback.java": [
+    "broker/src/main/java/org/apache/rocketmq/broker/longpolling/PopCommandCallback.java"
+  ],
+  "Serializable.java": [],
   "String.java": [],
-  "function.java": [],
-  "util.java": []
+  "io.java": []
 }

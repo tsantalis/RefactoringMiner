@@ -2,9 +2,6 @@
   "AbstractBootstrap.java": [
     "transport/src/main/java/io/netty/bootstrap/AbstractBootstrap.java"
   ],
-  "AbstractBootstrapConfig.java": [
-    "transport/src/main/java/io/netty/bootstrap/AbstractBootstrapConfig.java"
-  ],
   "AbstractChannel.java": [
     "transport/src/main/java/io/netty/channel/AbstractChannel.java"
   ],
@@ -45,9 +42,8 @@
   "AdaptiveRecvByteBufAllocator.java": [
     "transport/src/main/java/io/netty/channel/AdaptiveRecvByteBufAllocator.java"
   ],
-  "AttributeKey.java": [
-    "common/src/main/java/io/netty/util/AttributeKey.java"
-  ],
+  "AlreadyConnectedException.java": [],
+  "ArrayList.java": [],
   "AttributeMap.java": [
     "common/src/main/java/io/netty/util/AttributeMap.java"
   ],
@@ -58,9 +54,16 @@
   "Bootstrap.java": [
     "transport/src/main/java/io/netty/bootstrap/Bootstrap.java"
   ],
+  "BootstrapComboFactory.java": [],
   "BootstrapFactory.java": [],
+  "ByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBuf.java"
+  ],
   "ByteBufAllocator.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBufAllocator.java"
+  ],
+  "ByteBufConvertible.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBufConvertible.java"
   ],
   "Channel.java": [
     "transport/src/main/java/io/netty/channel/Channel.java"
@@ -68,8 +71,8 @@
   "ChannelConfig.java": [
     "transport/src/main/java/io/netty/channel/ChannelConfig.java"
   ],
-  "ChannelDuplexHandler.java": [
-    "transport/src/main/java/io/netty/channel/ChannelDuplexHandler.java"
+  "ChannelException.java": [
+    "transport/src/main/java/io/netty/channel/ChannelException.java"
   ],
   "ChannelFactory.java": [
     "transport/src/main/java/io/netty/bootstrap/ChannelFactory.java",
@@ -111,14 +114,17 @@
   "ChannelOption.java": [
     "transport/src/main/java/io/netty/channel/ChannelOption.java"
   ],
+  "ChannelOutboundBuffer.java": [
+    "transport/src/main/java/io/netty/channel/ChannelOutboundBuffer.java"
+  ],
   "ChannelOutboundHandler.java": [
     "transport/src/main/java/io/netty/channel/ChannelOutboundHandler.java"
   ],
-  "ChannelOutboundHandlerAdapter.java": [
-    "transport/src/main/java/io/netty/channel/ChannelOutboundHandlerAdapter.java"
-  ],
   "ChannelOutboundInvoker.java": [
     "transport/src/main/java/io/netty/channel/ChannelOutboundInvoker.java"
+  ],
+  "ChannelOutputShutdownException.java": [
+    "transport/src/main/java/io/netty/channel/socket/ChannelOutputShutdownException.java"
   ],
   "ChannelPipeline.java": [
     "transport/src/main/java/io/netty/channel/ChannelPipeline.java"
@@ -129,20 +135,29 @@
   "CharSequence.java": [],
   "Class.java": [],
   "Cloneable.java": [],
+  "ClosedChannelException.java": [],
   "Collection.java": [],
   "Comparable.java": [],
+  "ConcurrentHashMap.java": [],
   "ConnectException.java": [],
+  "ConnectTimeoutException.java": [
+    "transport/src/main/java/io/netty/channel/ConnectTimeoutException.java"
+  ],
+  "ConnectionPendingException.java": [],
   "Constant.java": [
     "common/src/main/java/io/netty/util/Constant.java"
-  ],
-  "ConstantPool.java": [
-    "common/src/main/java/io/netty/util/ConstantPool.java"
   ],
   "DatagramChannel.java": [
     "transport/src/main/java/io/netty/channel/socket/DatagramChannel.java"
   ],
   "DatagramChannelConfig.java": [
     "transport/src/main/java/io/netty/channel/socket/DatagramChannelConfig.java"
+  ],
+  "DatagramPacket.java": [
+    "transport/src/main/java/io/netty/channel/socket/DatagramPacket.java"
+  ],
+  "DefaultAddressedEnvelope.java": [
+    "transport/src/main/java/io/netty/channel/DefaultAddressedEnvelope.java"
   ],
   "DefaultAttributeMap.java": [
     "common/src/main/java/io/netty/util/DefaultAttributeMap.java"
@@ -175,6 +190,15 @@
   "DomainDatagramChannelConfig.java": [
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/DomainDatagramChannelConfig.java"
   ],
+  "DomainDatagramPacket.java": [
+    "transport-native-unix-common/src/main/java/io/netty/channel/unix/DomainDatagramPacket.java"
+  ],
+  "DomainDatagramSocketAddress.java": [
+    "transport-native-unix-common/src/main/java/io/netty/channel/unix/DomainDatagramSocketAddress.java"
+  ],
+  "DomainSocketAddress.java": [
+    "transport-native-unix-common/src/main/java/io/netty/channel/unix/DomainSocketAddress.java"
+  ],
   "DomainSocketChannel.java": [
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/DomainSocketChannel.java"
   ],
@@ -188,6 +212,7 @@
     "transport/src/main/java/io/netty/channel/socket/DuplexChannelConfig.java"
   ],
   "Entry.java": [],
+  "Enum.java": [],
   "EpollChannelConfig.java": [
     "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollChannelConfig.java"
   ],
@@ -215,6 +240,9 @@
   "EpollEventLoopGroup.java": [
     "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollEventLoopGroup.java"
   ],
+  "EpollIoEvent.java": [
+    "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollIoEvent.java"
+  ],
   "EpollIoHandle.java": [
     "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollIoHandle.java"
   ],
@@ -227,26 +255,14 @@
   "EpollRecvByteAllocatorHandle.java": [
     "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollRecvByteAllocatorHandle.java"
   ],
-  "EpollServerSocketChannel.java": [
-    "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollServerSocketChannel.java"
+  "EpollRecvByteAllocatorStreamingHandle.java": [
+    "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollRecvByteAllocatorStreamingHandle.java"
   ],
-  "EpollSocketAutoReadTest.java": [
-    "transport-native-epoll/src/test/java/io/netty/channel/epoll/EpollSocketAutoReadTest.java"
+  "EpollServerSocketChannelConfig.java": [
+    "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollServerSocketChannelConfig.java"
   ],
-  "EpollSocketConditionalWritabilityTest.java": [
-    "transport-native-epoll/src/test/java/io/netty/channel/epoll/EpollSocketConditionalWritabilityTest.java"
-  ],
-  "EpollSocketDataReadInitialStateTest.java": [
-    "transport-native-epoll/src/test/java/io/netty/channel/epoll/EpollSocketDataReadInitialStateTest.java"
-  ],
-  "EpollSocketExceptionHandlingTest.java": [
-    "transport-native-epoll/src/test/java/io/netty/channel/epoll/EpollSocketExceptionHandlingTest.java"
-  ],
-  "EpollSocketHalfClosedTest.java": [
-    "transport-native-epoll/src/test/java/io/netty/channel/epoll/EpollSocketHalfClosedTest.java"
-  ],
-  "EpollSocketReadPendingTest.java": [
-    "transport-native-epoll/src/test/java/io/netty/channel/epoll/EpollSocketReadPendingTest.java"
+  "EpollSocketChannel.java": [
+    "transport-classes-epoll/src/main/java/io/netty/channel/epoll/EpollSocketChannel.java"
   ],
   "EpollSocketStringEchoBusyWaitTest.java": [
     "transport-native-epoll/src/test/java/io/netty/channel/epoll/EpollSocketStringEchoBusyWaitTest.java"
@@ -268,8 +284,12 @@
   "EventLoopGroup.java": [
     "transport/src/main/java/io/netty/channel/EventLoopGroup.java"
   ],
+  "ExceptionInInitializerError.java": [],
   "Executor.java": [],
   "ExtendedHandle.java": [],
+  "FailedChannel.java": [
+    "transport/src/main/java/io/netty/bootstrap/FailedChannel.java"
+  ],
   "FileDescriptor.java": [
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/FileDescriptor.java"
   ],
@@ -286,7 +306,10 @@
   "GenericFutureListener.java": [
     "common/src/main/java/io/netty/util/concurrent/GenericFutureListener.java"
   ],
-  "HeadContext.java": [],
+  "HashMap.java": [],
+  "IdentityHashMap.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [],
   "InetAddress.java": [],
   "InetSocketAddress.java": [],
   "Integer.java": [],
@@ -298,9 +321,6 @@
   ],
   "InternetProtocolFamily.java": [
     "transport/src/main/java/io/netty/channel/socket/InternetProtocolFamily.java"
-  ],
-  "IoEventLoop.java": [
-    "transport/src/main/java/io/netty/channel/IoEventLoop.java"
   ],
   "IoEventLoopGroup.java": [
     "transport/src/main/java/io/netty/channel/IoEventLoopGroup.java"
@@ -324,6 +344,7 @@
   "JdkLoggerFactory.java": [
     "common/src/main/java/io/netty/util/internal/logging/JdkLoggerFactory.java"
   ],
+  "LinkedHashMap.java": [],
   "LinuxSocket.java": [
     "transport-classes-epoll/src/main/java/io/netty/channel/epoll/LinuxSocket.java"
   ],
@@ -366,14 +387,13 @@
     "transport-classes-epoll/src/main/java/io/netty/channel/epoll/Native.java",
     "transport-classes-kqueue/src/main/java/io/netty/channel/kqueue/Native.java"
   ],
-  "NativeInetAddress.java": [
-    "transport-native-unix-common/src/main/java/io/netty/channel/unix/NativeInetAddress.java"
-  ],
   "NetworkInterface.java": [],
   "NioIoHandler.java": [
     "transport/src/main/java/io/netty/channel/nio/NioIoHandler.java"
   ],
   "NoRouteToHostException.java": [],
+  "NotYetConnectedException.java": [],
+  "NullPointerException.java": [],
   "ObjectUtil.java": [
     "common/src/main/java/io/netty/util/internal/ObjectUtil.java"
   ],
@@ -382,6 +402,10 @@
   ],
   "OrderedEventExecutor.java": [
     "common/src/main/java/io/netty/util/concurrent/OrderedEventExecutor.java"
+  ],
+  "PortUnreachableException.java": [],
+  "PreferredDirectByteBufAllocator.java": [
+    "transport-native-unix-common/src/main/java/io/netty/channel/unix/PreferredDirectByteBufAllocator.java"
   ],
   "PrivilegedAction.java": [],
   "PrivilegedExceptionAction.java": [],
@@ -460,6 +484,7 @@
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/SocketWritableByteChannel.java"
   ],
   "String.java": [],
+  "StringBuilder.java": [],
   "T.java": [],
   "TestsuitePermutation.java": [
     "testsuite/src/main/java/io/netty/testsuite/transport/TestsuitePermutation.java"
@@ -478,13 +503,18 @@
   "UnixChannelOption.java": [
     "transport-native-unix-common/src/main/java/io/netty/channel/unix/UnixChannelOption.java"
   ],
-  "Unsafe.java": [],
+  "UnresolvedAddressException.java": [],
+  "UnsupportedOperationException.java": [],
+  "VoidChannelPromise.java": [
+    "transport/src/main/java/io/netty/channel/VoidChannelPromise.java"
+  ],
   "WritableByteChannel.java": [],
   "WriteBufferWaterMark.java": [
     "transport/src/main/java/io/netty/channel/WriteBufferWaterMark.java"
   ],
   "apache.java": [],
   "bootstrap.java": [],
+  "byte.java": [],
   "channels.java": [],
   "concurrent.java": [],
   "io.java": [],

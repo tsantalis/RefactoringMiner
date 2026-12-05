@@ -5,7 +5,6 @@ import gr.uom.java.xmi.decomposition.*;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 import java.util.*;
 import javax.annotation.Nullable;
-import org.refactoringminer.astDiff.graph.cluster.traverse.TraversalPattern;
 
 /**
  * What test code tells a reviewer: whether a use of test support tells more of the test than its name (a use deciding
@@ -15,13 +14,15 @@ import org.refactoringminer.astDiff.graph.cluster.traverse.TraversalPattern;
 final class TestSupport {
   private final UMLModelDiff modelDiff;
   private final RMIndex rmIndex;
+  private final StatementFlow statementFlow;
   private final ReceiverTypeResolver receiverTypeResolver;
   // The files the change touches, in either revision
   private final Set<String> changedPaths;
 
-  TestSupport(UMLModelDiff modelDiff, RMIndex rmIndex, ReceiverTypeResolver receiverTypeResolver, Set<String> changedPaths) {
+  TestSupport(UMLModelDiff modelDiff, RMIndex rmIndex, StatementFlow statementFlow, ReceiverTypeResolver receiverTypeResolver, Set<String> changedPaths) {
     this.modelDiff = modelDiff;
     this.rmIndex = rmIndex;
+    this.statementFlow = statementFlow;
     this.receiverTypeResolver = receiverTypeResolver;
     this.changedPaths = changedPaths;
   }
@@ -37,12 +38,12 @@ final class TestSupport {
   // a method of an anonymous class), which runs when the code under test decides, as the consumer a changed
   // defaultRequest applies to every request. A fluent step such a call runs (writerIndex(4) setting the readable bytes of
   // a buffer) keeps a value and returns the receiver, which its name tells, as the fluent steps of test code with a body
-  // (see isFluentStep and processExtensions). A step of a class the change edits is no such input: it keeps state the
-  // changed code of its class works on, as the headers and the uri a request spec keeps, which its changed execution
-  // completes with the default request (see HunkNetwork#holdsChanges)
+  // (see isFluentStep and DependencyRelations#processExtensions). A step of a class the change edits is no such input:
+  // it keeps state the changed code of its class works on, as the headers and the uri a request spec keeps, which its
+  // changed execution completes with the default request (see ChangeLocator#holdsChanges)
   boolean setsUpTest(AbstractCall call, UMLOperation operation, UMLAbstractClass context, SrcDst srcDst) {
     LocationInfo location = call.getLocationInfo();
-    return TraversalPattern.isTest(location.getFilePath()) && !(context instanceof UMLAnonymousClass)
+    return LanguageKnowledge.isTest(location.getFilePath()) && !(context instanceof UMLAnonymousClass)
             && operation.getAllLambdas().stream().noneMatch(lambda -> lambda.getLocationInfo().subsumes(location))
             && !tellsOfTest(location, call, null, srcDst);
   }
@@ -50,7 +51,7 @@ final class TestSupport {
   // Whether the declaration is test support the change does not touch, as the assertions, random values and fixtures of a
   // test framework (see tellsOfTest)
   boolean isTestSupport(String declaringPath) {
-    return TraversalPattern.isTest(declaringPath) && !changedPaths.contains(declaringPath);
+    return LanguageKnowledge.isTest(declaringPath) && !changedPaths.contains(declaringPath);
   }
 
   // Whether a use of test support tells a reviewer of the test more than its name: a use by production code, one deciding
@@ -60,9 +61,10 @@ final class TestSupport {
   // random values and builders, read by their names, and their code tells nothing of the change
   boolean tellsOfTest(LocationInfo use, @Nullable AbstractCall call, @Nullable UMLOperation target, SrcDst srcDst) {
     String path = use.getFilePath();
-    UMLModel umlModel = srcDst.equals(SrcDst.SRC) ? modelDiff.getParentModel() : modelDiff.getChildModel();
-    return !TraversalPattern.isTest(path)
-            || rmIndex.isInCondition(srcDst, path, use) && !(target != null && drawsAtRandom(target, srcDst, umlModel))
+    UMLModel umlModel = srcDst.model(modelDiff);
+    return !LanguageKnowledge.isTest(path)
+            || statementFlow.isInCondition(srcDst, path, use)
+            && !(target != null && drawsAtRandom(target, srcDst, umlModel))
             || call != null && runsTestCode(srcDst, path, call, target);
   }
 
@@ -85,14 +87,22 @@ final class TestSupport {
     randomDraws.put(operation, false);
     boolean draws = false;
     UMLAbstractClass declaring = rmIndex.ownerOf(srcDst, operation.getLocationInfo());
+    if (declaring != null && givesRandomSource(operation, declaring, umlModel)) {
+      randomDraws.put(operation, true);
+      return true;
+    }
     if (declaring != null && operation.getBody() != null) {
+      PlatformKnowledge.Platform platform = PlatformKnowledge.of(declaring.getLANG());
       for (AbstractCall call : operation.getAllOperationInvocations()) {
         String receiver = call.getExpression();
-        if (receiver == null && call.getName().equals("random") && call.arguments().isEmpty()
+        // random() inherited from a randomized testing framework, the static random method of a class of the platform
+        // the receiver names (Math.random()), or a call on a random drawing type
+        boolean randomMethod = call.getName().equals(platform.randomMethod());
+        if (receiver == null && randomMethod && call.arguments().isEmpty()
                 && receiverTypeResolver.bindInvocationTarget(call, declaring, umlModel) == null
                 && inheritsRandomSource(declaring, umlModel)
-                || receiver != null && call.getName().equals("random") && receiver.equals("Math")
-                || receiver != null && PlatformKnowledge.isRandomDrawingType(RMCode.importedName(declaring, receiver, umlModel))) {
+                || receiver != null && randomMethod && isRandomStaticOwner(receiverTypeResolver.libraryClassName(receiver, declaring), platform)
+                || receiver != null && platform.isRandomDrawingType(qualifiedName(receiver, declaring, umlModel))) {
           draws = true;
           break;
         }
@@ -107,6 +117,31 @@ final class TestSupport {
     return draws;
   }
 
+  private static boolean isRandomStaticOwner(@Nullable String qualified, PlatformKnowledge.Platform platform) {
+    return qualified != null && platform.randomStaticOwners().contains(qualified);
+  }
+
+  // The qualified name of the class the type name names in the code of the context: the class of the platform library it
+  // names, as the language resolves the name (its imports, on demand too, and the packages it imports implicitly), or else
+  // the class written qualified or imported by a single-type import, as a class of a library outside the platform (the
+  // randomized testing frameworks)
+  @Nullable
+  private String qualifiedName(String name, UMLAbstractClass context, UMLModel umlModel) {
+    String library = receiverTypeResolver.libraryClassName(name, context);
+    return library != null ? library : RMCode.importedName(context, name, umlModel);
+  }
+
+  // Whether the operation gives a random source: its declared result is a random drawing type of the platform, as
+  // PlatformDependent#threadLocalRandom of netty returning a Random, whatever its body does to find the source (a provider
+  // whose implementations return ThreadLocalRandom.current()). A test filling its input from it draws that input at
+  // random, which the name tells as for random test support; told by the declaration alone, as the body of production
+  // code is not looked into (binding its calls reads the repository's file names)
+  boolean givesRandomSource(UMLOperation operation, UMLAbstractClass declaring, UMLModel umlModel) {
+    UMLParameter returned = operation.getReturnParameter();
+    return returned != null && returned.getType() != null
+            && PlatformKnowledge.of(declaring.getLANG()).isRandomDrawingType(qualifiedName(returned.getType().getClassType(), declaring, umlModel));
+  }
+
   // Whether the class inherits the random source of a randomized testing framework: its chain of superclasses in the model
   // ends at one of those frameworks' test bases, by the import naming it
   private boolean inheritsRandomSource(UMLAbstractClass declaring, UMLModel umlModel) {
@@ -114,27 +149,28 @@ final class TestSupport {
     UMLAbstractClass current = declaring;
     while (current instanceof UMLClass umlClass && visited.add(umlClass) && umlClass.getSuperclass() != null) {
       UMLType superclass = umlClass.getSuperclass();
-      String qualified = RMCode.importedName(umlClass, superclass.getClassType(), umlModel);
-      if (qualified != null && PlatformKnowledge.RANDOM_TEST_BASES.contains(qualified)) {
+      String qualified = qualifiedName(superclass.getClassType(), umlClass, umlModel);
+      if (qualified != null && PlatformKnowledge.of(umlClass.getLANG()).randomTestBases().contains(qualified)) {
         return true;
       }
       Set<String> paths = receiverTypeResolver.resolvePaths(new ReceiverTypeResolver.ReceiverType(superclass, umlClass));
-      String simple = superclass.getClassType().substring(superclass.getClassType().lastIndexOf('.') + 1);
+      String simple = ReceiverTypeResolver.nonQualifiedName(superclass.getClassType());
       current = umlModel.getClassList().stream().filter(candidate -> paths.contains(candidate.getLocationInfo().getFilePath())
               && candidate.getNonQualifiedName().equals(simple)).findFirst().orElse(null);
     }
     return false;
   }
 
-  // Whether the call runs code the test gives it (a lambda or a reference, see RMIndex#takesCode) as checks of the test:
-  // the method it binds gives nothing back, so the code runs for its own effect within the call, as the assertions a
-  // retrying assertion (assertBusy) runs until they hold, which is how the test checks the change. A method giving a value
-  // (a constructor gives the object it creates) takes the code as a part of that value: the entries a random supplier
-  // fills a list or a map with, the consumer a listener wraps, the builder steps of a mapping. That code is the test's
-  // input, which the test itself shows; the helper's body only tells how it assembles the value, which its name says. An
-  // agent reading the test then sees the checks it relies on and is not handed the helper code assembling its input
+  // Whether the call runs code the test gives it (a lambda or a reference, see StatementFlow#takesCode) as checks of
+  // the test: the method it binds gives nothing back, so the code runs for its own effect within the call, as the
+  // assertions a retrying assertion (assertBusy) runs until they hold, which is how the test checks the change. A
+  // method giving a value (a constructor gives the object it creates) takes the code as a part of that value: the
+  // entries a random supplier fills a list or a map with, the consumer a listener wraps, the builder steps of a
+  // mapping. That code is the test's input, which the test itself shows; the helper's body only tells how it assembles
+  // the value, which its name says. An agent reading the test then sees the checks it relies on and is not handed the
+  // helper code assembling its input
   boolean runsTestCode(SrcDst srcDst, String path, AbstractCall call, @Nullable UMLOperation target) {
-    if (!rmIndex.takesCode(srcDst, path, call)) {
+    if (!statementFlow.takesCode(srcDst, path, call)) {
       return false;
     }
     if (target == null) {
@@ -145,6 +181,60 @@ final class TestSupport {
     }
     UMLParameter returned = target.getReturnParameter();
     return returned == null || returned.getType() == null || target.isVoid();
+  }
+
+  // Whether test code only builds with the use (a call, or a name reading a field) a value it hands to the code it
+  // exercises: the use lies within an argument of a call or a creation of its statement binding to an operation of the
+  // model that is no test support (code under test, or a helper of the changed test passing it on), made by the test
+  // itself rather than within code it hands to other code (see setsUpTest), and telling nothing more of the test (see
+  // tellsOfTest). The value is the test's input, which the arguments of the use show; the code making it (encoding a
+  // string as the bytes of a buffer, the charset naming the encoding) tells nothing of what the test checks, which its
+  // names do not. An argument of an assertion of a library or of test support is no input: it is what the test checks
+  // TODO: a value configuring how the code under test reads its data is read by its name too, as the registry of Block
+  //  entries the serialization test of es_107987 builds for the round trip of the tables, whose list tells whether every
+  //  block type the random tables draw can be read back (es_107987)
+  boolean buildsInput(LocationInfo use, String text, UMLAbstractClass context, SrcDst srcDst) {
+    String path = use.getFilePath();
+    if (!LanguageKnowledge.isTest(path) || context instanceof UMLAnonymousClass || tellsOfTest(use, null, null, srcDst)) {
+      return false;
+    }
+    UMLModel umlModel = srcDst.model(modelDiff);
+    UMLOperation holding = context.getOperations().stream().filter(operation -> operation.getLocationInfo().subsumes(use))
+            .findFirst().orElse(null);
+    if (holding == null || holding.getBody() == null
+            || holding.getAllLambdas().stream().anyMatch(lambda -> lambda.getLocationInfo().subsumes(use))) {
+      return false;
+    }
+    AbstractCodeFragment fragment = null;
+    List<AbstractCodeFragment> fragments = new ArrayList<>();
+    for (AbstractStatement statement : holding.getBody().getCompositeStatement().getAllStatements()) {
+      if (statement instanceof CompositeStatementObject composite) {
+        fragments.addAll(composite.getExpressions());
+      } else {
+        fragments.add(statement);
+      }
+    }
+    for (AbstractCodeFragment candidate : fragments) {
+      LocationInfo at = candidate.getLocationInfo();
+      if (at.subsumes(use) && (fragment == null || fragment.getLocationInfo().subsumes(at))) {
+        fragment = candidate;
+      }
+    }
+    if (fragment == null) {
+      return false;
+    }
+    List<AbstractCall> calls = RMCode.callsOf(fragment);
+    for (AbstractCall enclosing : calls) {
+      LocationInfo at = enclosing.getLocationInfo();
+      if (at.equals(use) || !at.subsumes(use) || enclosing.arguments().stream().noneMatch(argument -> argument.contains(text))) {
+        continue;
+      }
+      UMLOperation target = receiverTypeResolver.bindInvocationTarget(enclosing, context, umlModel);
+      if (target != null && !isTestSupport(target.getLocationInfo().getFilePath())) {
+        return true;
+      }
+    }
+    return false;
   }
 
   // Whether the operation returns an object of the code under test: its return type is declared by code of the repository
@@ -203,7 +293,7 @@ final class TestSupport {
       return false;
     }
     Set<String> paths = receiverTypeResolver.resolvePaths(new ReceiverTypeResolver.ReceiverType(returned.getType(), declaring));
-    return !paths.isEmpty() && paths.stream().noneMatch(TraversalPattern::isTest);
+    return !paths.isEmpty() && paths.stream().noneMatch(LanguageKnowledge::isTest);
   }
 
   // Whether the operation is a step of a fluent API, as a setter of a builder: it returns the instance itself on every

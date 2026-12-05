@@ -12,16 +12,30 @@
   "AutoConfigurations.java": [
     "spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/AutoConfigurations.java"
   ],
+  "BuildOutput.java": [
+    "spring-boot-project/spring-boot-tools/spring-boot-test-support/src/main/java/org/springframework/boot/testsupport/BuildOutput.java"
+  ],
   "Class.java": [],
   "Configurations.java": [
     "spring-boot-project/spring-boot/src/main/java/org/springframework/boot/context/annotation/Configurations.java"
   ],
+  "DefaultPersistenceUnitManager.java": [],
   "EntityManager.java": [],
-  "Function.java": [],
-  "JpaBaseConfiguration.java": [
-    "spring-boot-project/spring-boot-autoconfigure/src/main/java/org/springframework/boot/autoconfigure/orm/jpa/JpaBaseConfiguration.java"
+  "EntityManagerFactoryBuilder.java": [
+    "spring-boot-project/spring-boot/src/main/java/org/springframework/boot/orm/jpa/EntityManagerFactoryBuilder.java"
   ],
+  "File.java": [],
+  "FilterRegistrationBean.java": [
+    "spring-boot-project/spring-boot/src/main/java/org/springframework/boot/web/servlet/FilterRegistrationBean.java"
+  ],
+  "Function.java": [],
+  "HashMap.java": [],
+  "JpaTransactionManager.java": [],
+  "LocalContainerEntityManagerFactoryBean.java": [],
+  "ManagedClassNameFilter.java": [],
   "ObjectProvider.java": [],
+  "OpenEntityManagerInViewFilter.java": [],
+  "OpenEntityManagerInViewInterceptor.java": [],
   "Ordered.java": [],
   "PersistenceManagedTypesScanner.java": [],
   "PriorityOrdered.java": [],
@@ -29,16 +43,26 @@
   "UserConfigurations.java": [
     "spring-boot-project/spring-boot/src/main/java/org/springframework/boot/context/annotation/UserConfigurations.java"
   ],
+  "WebApplicationContextRunner.java": [
+    "spring-boot-project/spring-boot-test/src/main/java/org/springframework/boot/test/context/runner/WebApplicationContextRunner.java"
+  ],
+  "WebMvcConfigurer.java": [],
+  "annotation.java": [],
   "api.java": [],
   "assertj.java": [],
   "beans.java": [],
+  "config.java": [],
   "core.java": [],
   "factory.java": [],
   "function.java": [],
+  "io.java": [],
   "jpa.java": [],
   "orm.java": [],
   "persistence.java": [],
   "persistenceunit.java": [],
+  "servlet.java": [],
   "springframework.java": [],
-  "util.java": []
+  "support.java": [],
+  "util.java": [],
+  "web.java": []
 }

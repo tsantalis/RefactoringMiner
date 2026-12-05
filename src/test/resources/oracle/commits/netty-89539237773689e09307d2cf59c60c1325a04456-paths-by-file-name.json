@@ -1,16 +1,27 @@
 {
   "AbstractList.java": [],
+  "ArrayList.java": [],
   "AttributeMap.java": [
     "common/src/main/java/io/netty/util/AttributeMap.java"
   ],
+  "BinaryProperty.java": [],
+  "BinaryWebSocketFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/BinaryWebSocketFrame.java"
+  ],
   "ByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBuf.java"
+  ],
+  "ByteBufAllocator.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBufAllocator.java"
   ],
   "ByteBufConvertible.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBufConvertible.java"
   ],
   "ByteBufHolder.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBufHolder.java"
+  ],
+  "ByteBufUtil.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBufUtil.java"
   ],
   "ByteToMessageDecoder.java": [
     "codec/src/main/java/io/netty/handler/codec/ByteToMessageDecoder.java"
@@ -36,6 +47,9 @@
   "ChannelOutboundInvoker.java": [
     "transport/src/main/java/io/netty/channel/ChannelOutboundInvoker.java"
   ],
+  "CloseWebSocketFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/CloseWebSocketFrame.java"
+  ],
   "CodecException.java": [
     "codec/src/main/java/io/netty/handler/codec/CodecException.java"
   ],
@@ -43,17 +57,91 @@
     "codec/src/main/java/io/netty/handler/codec/CodecOutputList.java"
   ],
   "Comparable.java": [],
+  "ContinuationWebSocketFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/ContinuationWebSocketFrame.java"
+  ],
+  "CorruptedWebSocketFrameException.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/CorruptedWebSocketFrameException.java"
+  ],
   "DecoderException.java": [
     "codec/src/main/java/io/netty/handler/codec/DecoderException.java"
   ],
+  "DefaultFullHttpRequest.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultFullHttpRequest.java"
+  ],
+  "DefaultFullHttpResponse.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/DefaultFullHttpResponse.java"
+  ],
+  "DefaultSpdyRstStreamFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/spdy/DefaultSpdyRstStreamFrame.java"
+  ],
+  "DefaultSpdySynReplyFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/spdy/DefaultSpdySynReplyFrame.java"
+  ],
+  "Error.java": [],
+  "HashMap.java": [],
   "HttpNames.java": [],
+  "IllegalArgumentException.java": [],
   "Integer.java": [],
+  "IntegerProperty.java": [],
   "List.java": [],
   "MessageToMessageDecoder.java": [
     "codec/src/main/java/io/netty/handler/codec/MessageToMessageDecoder.java"
   ],
-  "MqttDecoder.java": [
-    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttDecoder.java"
+  "MqttConnAckVariableHeader.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttConnAckVariableHeader.java"
+  ],
+  "MqttConnectPayload.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttConnectPayload.java"
+  ],
+  "MqttConnectVariableHeader.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttConnectVariableHeader.java"
+  ],
+  "MqttFixedHeader.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttFixedHeader.java"
+  ],
+  "MqttIdentifierRejectedException.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttIdentifierRejectedException.java"
+  ],
+  "MqttMessageIdAndPropertiesVariableHeader.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttMessageIdAndPropertiesVariableHeader.java"
+  ],
+  "MqttProperties.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttProperties.java"
+  ],
+  "MqttPubReplyMessageVariableHeader.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttPubReplyMessageVariableHeader.java"
+  ],
+  "MqttPublishVariableHeader.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttPublishVariableHeader.java"
+  ],
+  "MqttReasonCodeAndPropertiesVariableHeader.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttReasonCodeAndPropertiesVariableHeader.java"
+  ],
+  "MqttSubAckPayload.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttSubAckPayload.java"
+  ],
+  "MqttSubscribePayload.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttSubscribePayload.java"
+  ],
+  "MqttSubscriptionOption.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttSubscriptionOption.java"
+  ],
+  "MqttTopicSubscription.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttTopicSubscription.java"
+  ],
+  "MqttUnsubAckPayload.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttUnsubAckPayload.java"
+  ],
+  "MqttUnsubscribePayload.java": [
+    "codec-mqtt/src/main/java/io/netty/handler/codec/mqtt/MqttUnsubscribePayload.java"
+  ],
+  "Object.java": [],
+  "PingWebSocketFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/PingWebSocketFrame.java"
+  ],
+  "PongWebSocketFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/PongWebSocketFrame.java"
   ],
   "RandomAccess.java": [],
   "ReferenceCounted.java": [
@@ -69,25 +157,29 @@
   "SpdyFrame.java": [
     "codec-http/src/main/java/io/netty/handler/codec/spdy/SpdyFrame.java"
   ],
-  "SpdyHttpDecoder.java": [
-    "codec-http/src/main/java/io/netty/handler/codec/spdy/SpdyHttpDecoder.java"
-  ],
   "SpdyStreamFrame.java": [
     "codec-http/src/main/java/io/netty/handler/codec/spdy/SpdyStreamFrame.java"
   ],
   "String.java": [],
+  "StringProperty.java": [],
+  "TextWebSocketFrame.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/TextWebSocketFrame.java"
+  ],
   "Throwable.java": [],
   "TooLongFrameException.java": [
     "codec/src/main/java/io/netty/handler/codec/TooLongFrameException.java"
   ],
-  "WebSocket00FrameDecoder.java": [
-    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/WebSocket00FrameDecoder.java"
+  "Unpooled.java": [
+    "buffer/src/main/java/io/netty/buffer/Unpooled.java"
   ],
-  "WebSocket08FrameDecoder.java": [
-    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/WebSocket08FrameDecoder.java"
+  "UnsupportedOperationException.java": [],
+  "UserProperty.java": [],
+  "Utf8Validator.java": [
+    "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/Utf8Validator.java"
   ],
   "WebSocketFrameDecoder.java": [
     "codec-http/src/main/java/io/netty/handler/codec/http/websocketx/WebSocketFrameDecoder.java"
   ],
+  "byte.java": [],
   "util.java": []
 }

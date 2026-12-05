@@ -1,11 +1,50 @@
 {
+  "AckCallback.java": [
+    "client/src/main/java/org/apache/rocketmq/client/consumer/AckCallback.java"
+  ],
+  "AckMessageRequestHeader.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/header/AckMessageRequestHeader.java"
+  ],
+  "ArrayList.java": [],
+  "ByteArrayInputStream.java": [],
+  "ByteArrayOutputStream.java": [],
+  "CRC32.java": [],
+  "ChangeInvisibleTimeRequestHeader.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/header/ChangeInvisibleTimeRequestHeader.java"
+  ],
   "Comparable.java": [],
   "ConcurrentMap.java": [],
+  "ConsumeMessageConcurrentlyService.java": [
+    "client/src/main/java/org/apache/rocketmq/client/impl/consumer/ConsumeMessageConcurrentlyService.java"
+  ],
+  "ConsumeMessageOrderlyService.java": [
+    "client/src/main/java/org/apache/rocketmq/client/impl/consumer/ConsumeMessageOrderlyService.java"
+  ],
+  "ConsumeMessagePopConcurrentlyService.java": [
+    "client/src/main/java/org/apache/rocketmq/client/impl/consumer/ConsumeMessagePopConcurrentlyService.java"
+  ],
+  "ConsumeMessagePopOrderlyService.java": [
+    "client/src/main/java/org/apache/rocketmq/client/impl/consumer/ConsumeMessagePopOrderlyService.java"
+  ],
+  "ConsumerRunningInfo.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/body/ConsumerRunningInfo.java"
+  ],
   "DefaultMQPushConsumerImpl.java": [
     "client/src/main/java/org/apache/rocketmq/client/impl/consumer/DefaultMQPushConsumerImpl.java"
   ],
+  "Deflater.java": [],
+  "DeflaterOutputStream.java": [],
   "Exception.java": [],
+  "File.java": [],
+  "FilterMessageContext.java": [
+    "client/src/main/java/org/apache/rocketmq/client/hook/FilterMessageContext.java"
+  ],
   "HashMap.java": [],
+  "HashSet.java": [],
+  "InflaterInputStream.java": [],
+  "LocalFileOffsetStore.java": [
+    "client/src/main/java/org/apache/rocketmq/client/consumer/store/LocalFileOffsetStore.java"
+  ],
   "MQClientException.java": [
     "client/src/main/java/org/apache/rocketmq/client/exception/MQClientException.java"
   ],
@@ -27,19 +66,53 @@
   "MixAll.java": [
     "common/src/main/java/org/apache/rocketmq/common/MixAll.java"
   ],
+  "PopCallback.java": [
+    "client/src/main/java/org/apache/rocketmq/client/consumer/PopCallback.java"
+  ],
+  "PopProcessQueueInfo.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/body/PopProcessQueueInfo.java"
+  ],
+  "ProcessQueueInfo.java": [
+    "remoting/src/main/java/org/apache/rocketmq/remoting/protocol/body/ProcessQueueInfo.java"
+  ],
+  "PullAPIWrapper.java": [
+    "client/src/main/java/org/apache/rocketmq/client/impl/consumer/PullAPIWrapper.java"
+  ],
+  "PullCallback.java": [
+    "client/src/main/java/org/apache/rocketmq/client/consumer/PullCallback.java"
+  ],
+  "RebalancePushImpl.java": [
+    "client/src/main/java/org/apache/rocketmq/client/impl/consumer/RebalancePushImpl.java"
+  ],
+  "RemoteBrokerOffsetStore.java": [
+    "client/src/main/java/org/apache/rocketmq/client/consumer/store/RemoteBrokerOffsetStore.java"
+  ],
   "RemotingHelper.java": [
     "remoting/src/main/java/org/apache/rocketmq/remoting/common/RemotingHelper.java"
   ],
+  "Runnable.java": [],
+  "RuntimeException.java": [],
   "Serializable.java": [],
+  "SimpleDateFormat.java": [],
   "SocketAddress.java": [],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringUtils.java": [],
   "UtilAll.java": [
     "common/src/main/java/org/apache/rocketmq/common/UtilAll.java"
   ],
+  "apache.java": [],
+  "byte.java": [],
+  "char.java": [],
+  "commons.java": [],
   "concurrent.java": [],
+  "int.java": [],
   "io.java": [],
   "java.java": [],
   "lang.java": [],
+  "lang3.java": [],
   "net.java": [],
-  "util.java": []
+  "text.java": [],
+  "util.java": [],
+  "zip.java": []
 }

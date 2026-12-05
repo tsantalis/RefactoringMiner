@@ -1,13 +1,56 @@
 {
-  "AdaptivePoolingAllocator.java": [
-    "buffer/src/main/java/io/netty/buffer/AdaptivePoolingAllocator.java"
+  "AbstractByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/AbstractByteBuf.java"
   ],
+  "AbstractReferenceCountedByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/AbstractReferenceCountedByteBuf.java"
+  ],
+  "AtomicLong.java": [],
+  "ByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBuf.java"
+  ],
+  "ByteBufConvertible.java": [
+    "buffer/src/main/java/io/netty/buffer/ByteBufConvertible.java"
+  ],
+  "Comparable.java": [],
+  "CopyOnWriteArraySet.java": [],
+  "FastThreadLocal.java": [
+    "common/src/main/java/io/netty/util/concurrent/FastThreadLocal.java"
+  ],
+  "Handle.java": [],
+  "IllegalArgumentException.java": [],
+  "IllegalReferenceCountException.java": [
+    "common/src/main/java/io/netty/util/IllegalReferenceCountException.java"
+  ],
+  "IllegalStateException.java": [],
   "Math.java": [],
   "NettyRuntime.java": [
     "common/src/main/java/io/netty/util/NettyRuntime.java"
   ],
+  "ObjectCreator.java": [],
+  "ObjectPool.java": [
+    "common/src/main/java/io/netty/util/internal/ObjectPool.java"
+  ],
+  "PlatformDependent.java": [
+    "common/src/main/java/io/netty/util/internal/PlatformDependent.java"
+  ],
+  "PrivilegedAction.java": [],
+  "ReferenceCountUpdater.java": [
+    "common/src/main/java/io/netty/util/internal/ReferenceCountUpdater.java"
+  ],
+  "ReferenceCounted.java": [
+    "common/src/main/java/io/netty/util/ReferenceCounted.java"
+  ],
+  "StampedLock.java": [],
   "String.java": [],
   "SystemPropertyUtil.java": [
     "common/src/main/java/io/netty/util/internal/SystemPropertyUtil.java"
-  ]
+  ],
+  "atomic.java": [],
+  "concurrent.java": [],
+  "int.java": [],
+  "locks.java": [],
+  "security.java": [],
+  "short.java": [],
+  "util.java": []
 }

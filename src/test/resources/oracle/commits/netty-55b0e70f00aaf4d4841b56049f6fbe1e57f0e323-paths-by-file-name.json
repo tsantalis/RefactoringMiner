@@ -5,9 +5,6 @@
   "AbstractByteBufAllocator.java": [
     "buffer/src/main/java/io/netty/buffer/AbstractByteBufAllocator.java"
   ],
-  "AbstractByteBufTest.java": [
-    "buffer/src/test/java/io/netty/buffer/AbstractByteBufTest.java"
-  ],
   "AbstractDerivedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/AbstractDerivedByteBuf.java"
   ],
@@ -17,7 +14,12 @@
   "AbstractUnpooledSlicedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/AbstractUnpooledSlicedByteBuf.java"
   ],
+  "ArrayList.java": [],
   "Assertions.java": [],
+  "AtomicInteger.java": [],
+  "AtomicReference.java": [],
+  "ByteArrayInputStream.java": [],
+  "ByteArrayOutputStream.java": [],
   "ByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/ByteBuf.java"
   ],
@@ -32,8 +34,15 @@
   ],
   "ByteBuffer.java": [],
   "ByteOrder.java": [],
-  "CharBuffer.java": [],
+  "ByteProcessor.java": [
+    "common/src/main/java/io/netty/util/ByteProcessor.java"
+  ],
   "Comparable.java": [],
+  "CompositeByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/CompositeByteBuf.java"
+  ],
+  "CountDownLatch.java": [],
+  "CyclicBarrier.java": [],
   "DuplicatedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/DuplicatedByteBuf.java"
   ],
@@ -41,19 +50,35 @@
     "buffer/src/main/java/io/netty/buffer/EmptyByteBuf.java"
   ],
   "Executable.java": [],
+  "FileChannel.java": [],
+  "FixedCompositeByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/FixedCompositeByteBuf.java"
+  ],
   "GatheringByteChannel.java": [],
+  "HashSet.java": [],
+  "IllegalArgumentException.java": [],
+  "IndexOutOfBoundsException.java": [],
   "Integer.java": [],
+  "Locale.java": [],
+  "MapMode.java": [],
+  "MathUtil.java": [
+    "common/src/main/java/io/netty/util/internal/MathUtil.java"
+  ],
+  "Object.java": [],
+  "ObjectUtil.java": [
+    "common/src/main/java/io/netty/util/internal/ObjectUtil.java"
+  ],
   "PlatformDependent.java": [
     "common/src/main/java/io/netty/util/internal/PlatformDependent.java"
   ],
+  "Random.java": [],
+  "RandomAccessFile.java": [],
+  "ReadOnlyBufferException.java": [],
   "ReadOnlyByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/ReadOnlyByteBuf.java"
   ],
   "ReadOnlyByteBufferBuf.java": [
     "buffer/src/main/java/io/netty/buffer/ReadOnlyByteBufferBuf.java"
-  ],
-  "ReadOnlyDirectByteBufferBufTest.java": [
-    "buffer/src/test/java/io/netty/buffer/ReadOnlyDirectByteBufferBufTest.java"
   ],
   "ReadOnlyUnsafeDirectByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/ReadOnlyUnsafeDirectByteBuf.java"
@@ -65,12 +90,15 @@
     "common/src/main/java/io/netty/util/ReferenceCounted.java"
   ],
   "Runnable.java": [],
+  "ScatteringByteChannel.java": [],
   "SlicedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/SlicedByteBuf.java"
   ],
+  "String.java": [],
   "SwappedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/SwappedByteBuf.java"
   ],
+  "Thread.java": [],
   "Unpooled.java": [
     "buffer/src/main/java/io/netty/buffer/Unpooled.java"
   ],
@@ -98,16 +126,26 @@
   "UnreleasableByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/UnreleasableByteBuf.java"
   ],
+  "UnsupportedOperationException.java": [],
   "WrappedByteBuf.java": [
     "buffer/src/main/java/io/netty/buffer/WrappedByteBuf.java"
   ],
+  "WrappedUnpooledUnsafeDirectByteBuf.java": [
+    "buffer/src/main/java/io/netty/buffer/WrappedUnpooledUnsafeDirectByteBuf.java"
+  ],
   "api.java": [],
+  "atomic.java": [],
   "byte.java": [],
   "channels.java": [],
+  "char.java": [],
+  "concurrent.java": [],
   "function.java": [],
   "int.java": [],
+  "io.java": [],
   "java.java": [],
   "junit.java": [],
   "jupiter.java": [],
-  "nio.java": []
+  "lang.java": [],
+  "nio.java": [],
+  "util.java": []
 }

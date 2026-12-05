@@ -1,30 +1,68 @@
 {
+  "ArithmeticException.java": [],
   "Arrays.java": [],
   "Assertions.java": [],
+  "AtomicLong.java": [],
   "BoundedInputStream.java": [
     "common/src/main/java/io/netty/util/internal/BoundedInputStream.java"
   ],
-  "BoundedInputStreamTest.java": [
-    "common/src/test/java/io/netty/util/internal/BoundedInputStreamTest.java"
-  ],
+  "BufferedReader.java": [],
   "ByteArrayInputStream.java": [],
+  "Cleaner.java": [
+    "common/src/main/java/io/netty/util/internal/Cleaner.java"
+  ],
+  "CleanerJava6.java": [
+    "common/src/main/java/io/netty/util/internal/CleanerJava6.java"
+  ],
+  "CleanerJava9.java": [
+    "common/src/main/java/io/netty/util/internal/CleanerJava9.java"
+  ],
+  "ConcurrentHashMap.java": [],
+  "ConcurrentLinkedDeque.java": [],
   "Executable.java": [],
   "FastThreadLocalThread.java": [
     "common/src/main/java/io/netty/util/concurrent/FastThreadLocalThread.java"
   ],
+  "File.java": [],
+  "FileInputStream.java": [],
   "FilterInputStream.java": [],
+  "HashSet.java": [],
   "IOException.java": [],
+  "IllegalArgumentException.java": [],
   "InputStream.java": [],
+  "InputStreamReader.java": [],
   "InternalThreadLocalMap.java": [
     "common/src/main/java/io/netty/util/internal/InternalThreadLocalMap.java"
   ],
+  "LinkedBlockingDeque.java": [],
+  "LinkedHashSet.java": [],
+  "LongAdderCounter.java": [
+    "common/src/main/java/io/netty/util/internal/LongAdderCounter.java"
+  ],
+  "Math.java": [],
+  "MpmcArrayQueue.java": [],
+  "MpmcAtomicArrayQueue.java": [],
+  "MpscArrayQueue.java": [],
+  "MpscAtomicArrayQueue.java": [],
+  "MpscAtomicUnpaddedArrayQueue.java": [],
+  "MpscChunkedArrayQueue.java": [],
+  "MpscChunkedAtomicArrayQueue.java": [],
+  "MpscUnboundedArrayQueue.java": [],
+  "MpscUnboundedAtomicArrayQueue.java": [],
+  "MpscUnpaddedArrayQueue.java": [],
   "ObjectUtil.java": [
     "common/src/main/java/io/netty/util/internal/ObjectUtil.java"
+  ],
+  "OutOfDirectMemoryError.java": [
+    "common/src/main/java/io/netty/util/internal/OutOfDirectMemoryError.java"
   ],
   "PlatformDependent.java": [
     "common/src/main/java/io/netty/util/internal/PlatformDependent.java"
   ],
+  "PrivilegedAction.java": [],
   "Random.java": [],
+  "SpscLinkedAtomicQueue.java": [],
+  "SpscLinkedQueue.java": [],
   "String.java": [],
   "Thread.java": [],
   "ThreadLocal.java": [],
@@ -34,12 +72,19 @@
   "UnpaddedInternalThreadLocalMap.java": [
     "common/src/main/java/io/netty/util/internal/UnpaddedInternalThreadLocalMap.java"
   ],
+  "UnsupportedOperationException.java": [],
   "api.java": [],
+  "atomic.java": [],
+  "byte.java": [],
   "concurrent.java": [],
   "function.java": [],
   "io.java": [],
   "java.java": [],
+  "jctools.java": [],
   "junit.java": [],
   "jupiter.java": [],
+  "queues.java": [],
+  "security.java": [],
+  "unpadded.java": [],
   "util.java": []
 }

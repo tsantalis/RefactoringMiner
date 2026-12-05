@@ -1,13 +1,22 @@
 {
+  "AllEncompassingFormHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/support/AllEncompassingFormHttpMessageConverter.java"
+  ],
+  "ArrayList.java": [],
   "Assertions.java": [],
   "Builder.java": [],
-  "Charset.java": [],
+  "ByteArrayHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/ByteArrayHttpMessageConverter.java"
+  ],
   "ClientHttpRequest.java": [
     "spring-web/src/main/java/org/springframework/http/client/ClientHttpRequest.java",
     "spring-web/src/main/java/org/springframework/http/client/reactive/ClientHttpRequest.java"
   ],
   "ClientHttpRequestFactory.java": [
     "spring-web/src/main/java/org/springframework/http/client/ClientHttpRequestFactory.java"
+  ],
+  "ClientHttpRequestInitializer.java": [
+    "spring-web/src/main/java/org/springframework/http/client/ClientHttpRequestInitializer.java"
   ],
   "ClientHttpRequestInterceptor.java": [
     "spring-web/src/main/java/org/springframework/http/client/ClientHttpRequestInterceptor.java"
@@ -16,21 +25,26 @@
     "spring-web/src/main/java/org/springframework/http/client/ClientHttpResponse.java",
     "spring-web/src/main/java/org/springframework/http/client/reactive/ClientHttpResponse.java"
   ],
+  "ClientRequestObservationContext.java": [
+    "spring-web/src/main/java/org/springframework/http/client/observation/ClientRequestObservationContext.java",
+    "spring-webflux/src/main/java/org/springframework/web/reactive/function/client/ClientRequestObservationContext.java"
+  ],
   "ClientRequestObservationConvention.java": [
     "spring-web/src/main/java/org/springframework/http/client/observation/ClientRequestObservationConvention.java",
     "spring-webflux/src/main/java/org/springframework/web/reactive/function/client/ClientRequestObservationConvention.java"
   ],
-  "Cloneable.java": [],
   "Closeable.java": [],
-  "CollectionUtils.java": [
-    "spring-core/src/main/java/org/springframework/cglib/core/CollectionUtils.java",
-    "spring-core/src/main/java/org/springframework/util/CollectionUtils.java"
-  ],
-  "Collections.java": [],
   "Comparable.java": [],
   "Consumer.java": [],
   "ContentDisposition.java": [
     "spring-web/src/main/java/org/springframework/http/ContentDisposition.java"
+  ],
+  "DateTimeFormatter.java": [],
+  "DecimalFormat.java": [],
+  "DecimalFormatSymbols.java": [],
+  "DefaultClientRequestObservationConvention.java": [
+    "spring-web/src/main/java/org/springframework/http/client/observation/DefaultClientRequestObservationConvention.java",
+    "spring-webflux/src/main/java/org/springframework/web/reactive/function/client/DefaultClientRequestObservationConvention.java"
   ],
   "DefaultRestClient.java": [
     "spring-web/src/main/java/org/springframework/web/client/DefaultRestClient.java"
@@ -38,9 +52,17 @@
   "DefaultRestClientBuilder.java": [
     "spring-web/src/main/java/org/springframework/web/client/DefaultRestClientBuilder.java"
   ],
-  "Double.java": [],
+  "DefaultUriBuilderFactory.java": [
+    "spring-web/src/main/java/org/springframework/web/util/DefaultUriBuilderFactory.java"
+  ],
   "Function.java": [
     "spring-core/src/main/java/org/springframework/cglib/core/internal/Function.java"
+  ],
+  "GsonHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/json/GsonHttpMessageConverter.java"
+  ],
+  "HttpComponentsClientHttpRequestFactory.java": [
+    "spring-web/src/main/java/org/springframework/http/client/HttpComponentsClientHttpRequestFactory.java"
   ],
   "HttpEntity.java": [
     "spring-web/src/main/java/org/springframework/http/HttpEntity.java"
@@ -54,6 +76,9 @@
   "HttpMessage.java": [
     "spring-web/src/main/java/org/springframework/http/HttpMessage.java"
   ],
+  "HttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/HttpMessageConverter.java"
+  ],
   "HttpMethod.java": [
     "spring-web/src/main/java/org/springframework/http/HttpMethod.java"
   ],
@@ -66,11 +91,52 @@
   "HttpStatusCode.java": [
     "spring-web/src/main/java/org/springframework/http/HttpStatusCode.java"
   ],
+  "IllegalArgumentException.java": [],
+  "IllegalStateException.java": [
+    "spring-jms/src/main/java/org/springframework/jms/IllegalStateException.java"
+  ],
+  "InterceptingClientHttpRequestFactory.java": [
+    "spring-web/src/main/java/org/springframework/http/client/InterceptingClientHttpRequestFactory.java"
+  ],
+  "IntrospectingClientHttpResponse.java": [
+    "spring-web/src/main/java/org/springframework/web/client/IntrospectingClientHttpResponse.java"
+  ],
+  "InvalidMediaTypeException.java": [
+    "spring-web/src/main/java/org/springframework/http/InvalidMediaTypeException.java"
+  ],
+  "JdkClientHttpRequestFactory.java": [
+    "spring-web/src/main/java/org/springframework/http/client/JdkClientHttpRequestFactory.java"
+  ],
+  "JettyClientHttpRequestFactory.java": [
+    "spring-web/src/main/java/org/springframework/http/client/JettyClientHttpRequestFactory.java"
+  ],
+  "JsonbHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/json/JsonbHttpMessageConverter.java"
+  ],
+  "KotlinSerializationJsonHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/json/KotlinSerializationJsonHttpMessageConverter.java"
+  ],
+  "LanguageRange.java": [],
   "LinkedCaseInsensitiveMap.java": [
     "spring-core/src/main/java/org/springframework/util/LinkedCaseInsensitiveMap.java"
   ],
+  "LinkedHashMap.java": [],
+  "LinkedHashSet.java": [],
+  "LinkedMultiValueMap.java": [
+    "spring-core/src/main/java/org/springframework/util/LinkedMultiValueMap.java"
+  ],
   "List.java": [],
+  "Locale.java": [],
   "Map.java": [],
+  "MappingJackson2CborHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/cbor/MappingJackson2CborHttpMessageConverter.java"
+  ],
+  "MappingJackson2HttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/json/MappingJackson2HttpMessageConverter.java"
+  ],
+  "MappingJackson2SmileHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/smile/MappingJackson2SmileHttpMessageConverter.java"
+  ],
   "MediaType.java": [
     "spring-web/src/main/java/org/springframework/http/MediaType.java"
   ],
@@ -84,12 +150,37 @@
   ],
   "ObservationConvention.java": [],
   "ObservationRegistry.java": [],
+  "OkHttp3ClientHttpRequestFactory.java": [
+    "spring-web/src/main/java/org/springframework/http/client/OkHttp3ClientHttpRequestFactory.java"
+  ],
+  "ParameterizedTypeReference.java": [
+    "spring-core/src/main/java/org/springframework/core/ParameterizedTypeReference.java"
+  ],
+  "Pojo.java": [
+    "spring-web/src/testFixtures/java/org/springframework/web/testfixture/xml/Pojo.java"
+  ],
+  "ReactorNettyClientRequestFactory.java": [
+    "spring-web/src/main/java/org/springframework/http/client/ReactorNettyClientRequestFactory.java"
+  ],
+  "ReadOnlyHttpHeaders.java": [
+    "spring-web/src/main/java/org/springframework/http/ReadOnlyHttpHeaders.java"
+  ],
   "RecordedRequest.java": [],
+  "RequestHeadersSpec.java": [],
+  "ResourceAccessException.java": [
+    "spring-web/src/main/java/org/springframework/web/client/ResourceAccessException.java"
+  ],
+  "ResourceHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/ResourceHttpMessageConverter.java"
+  ],
   "ResponseEntity.java": [
     "spring-web/src/main/java/org/springframework/http/ResponseEntity.java"
   ],
   "RestClient.java": [
     "spring-web/src/main/java/org/springframework/web/client/RestClient.java"
+  ],
+  "RestClientException.java": [
+    "spring-web/src/main/java/org/springframework/web/client/RestClientException.java"
   ],
   "RestClientIntegrationTests.java": [
     "spring-web/src/test/java/org/springframework/web/client/RestClientIntegrationTests.java"
@@ -97,11 +188,25 @@
   "RestTemplate.java": [
     "spring-web/src/main/java/org/springframework/web/client/RestTemplate.java"
   ],
-  "RuntimeException.java": [],
   "S.java": [],
   "Serializable.java": [],
+  "SimpleClientHttpRequestFactory.java": [
+    "spring-web/src/main/java/org/springframework/http/client/SimpleClientHttpRequestFactory.java"
+  ],
+  "StatusHandler.java": [
+    "spring-web/src/main/java/org/springframework/web/client/StatusHandler.java"
+  ],
   "String.java": [],
+  "StringBuilder.java": [],
+  "StringHttpMessageConverter.java": [
+    "spring-web/src/main/java/org/springframework/http/converter/StringHttpMessageConverter.java"
+  ],
+  "StringJoiner.java": [],
   "URI.java": [],
+  "UncheckedIOException.java": [],
+  "UnknownContentTypeException.java": [
+    "spring-web/src/main/java/org/springframework/web/client/UnknownContentTypeException.java"
+  ],
   "UriBuilderFactory.java": [
     "spring-web/src/main/java/org/springframework/web/util/UriBuilderFactory.java"
   ],
@@ -110,15 +215,19 @@
   ],
   "api.java": [],
   "assertj.java": [],
-  "charset.java": [],
+  "client.java": [],
   "core.java": [],
+  "format.java": [],
   "function.java": [],
+  "http.java": [],
   "io.java": [],
-  "java.java": [],
   "micrometer.java": [],
   "mockwebserver.java": [],
   "net.java": [],
-  "nio.java": [],
   "observation.java": [],
+  "org.java": [],
+  "springframework.java": [],
+  "text.java": [],
+  "time.java": [],
   "util.java": []
 }

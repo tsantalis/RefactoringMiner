@@ -193,6 +193,16 @@
           "type": "MERGE_VARIABLE",
           "description": "Merge Variable\t[packageName : String, typeName : String] to declaration : Declaration in method protected printDeclarationTableRow(declaration Declaration, out PrintWriter) : void from class org.junit.api.tools.AsciidocApiReportWriter",
           "validation": true
+        },
+        {
+          "type": "CHANGE_ATTRIBUTE_TYPE",
+          "description": "Change Attribute Type\ttypes : List<Class<?>> to types : SortedSet<ClassInfo> in class org.junit.api.tools.ApiReport",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_TYPE_DECLARATION_KIND",
+          "description": "Change Type Declaration Kind\tclass to record in type org.junit.api.tools.ApiReport",
+          "validation": true
         }
       ]
     },

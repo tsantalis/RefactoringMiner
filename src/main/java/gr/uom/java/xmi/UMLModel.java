@@ -244,9 +244,22 @@ public class UMLModel {
 		return typeAliases;
 	}
 
+	//build variants declare the same qualified name in several source folders, i.e., src/debug and src/release
+	private void markClassesDeclaredInSeveralSourceFolders() {
+		Map<String, Set<String>> sourceFilesByQualifiedName = new LinkedHashMap<>();
+		for(UMLClass umlClass : classList) {
+			sourceFilesByQualifiedName.computeIfAbsent(umlClass.getName(), k -> new HashSet<>()).add(umlClass.getSourceFile());
+		}
+		for(UMLClass umlClass : classList) {
+			umlClass.setDeclaredInSeveralSourceFolders(sourceFilesByQualifiedName.get(umlClass.getName()).size() > 1);
+		}
+	}
+
 	public UMLModelDiff diff(UMLModel umlModel) throws RefactoringMinerTimedOutException {
     	UMLModelDiff modelDiff = new UMLModelDiff(this, umlModel);
     	Map<UMLClass, UMLClass> preprocessorVariants = preprocessorVariants(umlModel);
+    	this.markClassesDeclaredInSeveralSourceFolders();
+    	umlModel.markClassesDeclaredInSeveralSourceFolders();
     	//a class declared as a type alias with the same name in the same file of the other model is paired with the type alias, like a common class,
     	//i.e., export interface Account extends User {} -> export type Account = User
     	Map<String, UMLTypeAlias> parentTypeAliases = this.typeAliasesBySourceFileAndName();

@@ -28,6 +28,8 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 	protected String packageName;
 	protected String name;
 	private String sourceFolder;
+	//the qualified name is declared in several source folders of the same version, i.e., build variants in src/debug and src/release
+	private boolean declaredInSeveralSourceFolders;
 	protected List<UMLOperation> operations;
 	protected List<UMLAttribute> attributes;
 	protected List<UMLComment> comments;
@@ -144,6 +146,10 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 
 	public String getSourceFolder() {
 		return sourceFolder;
+	}
+
+	public void setDeclaredInSeveralSourceFolders(boolean declaredInSeveralSourceFolders) {
+		this.declaredInSeveralSourceFolders = declaredInSeveralSourceFolders;
 	}
 
 	public void addOperation(UMLOperation operation) {
@@ -1158,7 +1164,7 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 				}
 			}
 		}
-		if(this.getNonQualifiedName().equals(umlClass.getNonQualifiedName()) && this.getSourceFile().equals(umlClass.getSourceFile())) {
+		if(this.getNonQualifiedName().equals(umlClass.getNonQualifiedName()) && (this.getSourceFile().equals(umlClass.getSourceFile()) || sameFileInMovedSourceFolder(umlClass))) {
 			if(commonAttributes.size() > 0 || commonOperations.size() > 0 || commonTypeAttributes.size() > 0) {
 				return new MatchResult(commonOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, true);
 			}
@@ -1294,6 +1300,22 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 			return new MatchResult(commonOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, true);
 		}
 		return new MatchResult(commonOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, false);
+	}
+
+	//the same file of the same declared package in another source folder, i.e., a module renamed from avro-serializer-deserializer to serializer-deserializer
+	//moves avro-serializer-deserializer/src/test/java/com/amazonaws/services/schemaregistry/utils/RecordGenerator.java to
+	//serializer-deserializer/src/test/java/com/amazonaws/services/schemaregistry/utils/RecordGenerator.java
+	//(JavaScript/TypeScript/Python packages are derived from the file path, so they say nothing about the identity of the file;
+	//a qualified name declared in several source folders of a version, i.e., src/debug/.../ExampleTvApplication.kt and src/release/.../ExampleTvApplication.kt,
+	//belongs to build variants, as a moved source folder moves one file to one file)
+	private boolean sameFileInMovedSourceFolder(UMLAbstractClass umlClass) {
+		boolean declaredPackages = (this.LANG.equals(Constants.JAVA) || this.LANG.equals(Constants.KOTLIN)) && this.LANG.equals(umlClass.LANG);
+		if(!declaredPackages || this.declaredInSeveralSourceFolders || umlClass.declaredInSeveralSourceFolders || this.packageName.isEmpty() || !this.packageName.equals(umlClass.packageName) || this.sourceFolder.isEmpty() || umlClass.sourceFolder.isEmpty()) {
+			return false;
+		}
+		String pathInSourceFolder1 = this.getSourceFile().substring(this.sourceFolder.length());
+		String pathInSourceFolder2 = umlClass.getSourceFile().substring(umlClass.sourceFolder.length());
+		return pathInSourceFolder1.equals(pathInSourceFolder2);
 	}
 
 	//the rename of the files of two modules, i.e., is-columnstore -> has-columnstore-projection for is-columnstore.ts renamed to has-columnstore-projection.ts

@@ -110,6 +110,13 @@ public class CppOperationBody extends OperationBody {
 		this.container = container;
 		this.bodyHashCode = methodBody.getRawSignature().hashCode();
 		this.activeVariableDeclarations = new HashMap<>(activeVariableDeclarations);
+		//a lambda parameter shadows the enclosing variable with the same name, i.e., [](common_params & params) {...} in an operation with parameter params,
+		//and its own set keeps the parameter out of the enclosing scope
+		if(container != null) {
+			for(VariableDeclaration parameter : container.getParameterDeclarationList()) {
+				this.activeVariableDeclarations.remove(parameter.getVariableName());
+			}
+		}
 		addAllInActiveVariableDeclarations(container != null ? container.getParameterDeclarationList() : Collections.emptyList());
 		if(container.isDeclaredInAnonymousClass()) {
 			UMLAnonymousClass anonymousClassContainer = container.getAnonymousClassContainer().get();

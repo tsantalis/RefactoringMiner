@@ -12316,8 +12316,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					counter++;
 				}
+				//the lambdas without an arrow, i.e., C++ [](common_params & params) {...}, are found in the lambdas of the statements
 				if(mapping.getFragment1().getString().contains(LANG1.LAMBDA_ARROW) || mapping.getFragment2().getString().contains(LANG2.LAMBDA_ARROW) ||
-						mapping.getFragment1().getString().contains(LANG1.METHOD_REFERENCE) || mapping.getFragment2().getString().contains(LANG2.METHOD_REFERENCE)) {
+						mapping.getFragment1().getString().contains(LANG1.METHOD_REFERENCE) || mapping.getFragment2().getString().contains(LANG2.METHOD_REFERENCE) ||
+						!mapping.getFragment1().getLambdas().isEmpty() || !mapping.getFragment2().getLambdas().isEmpty()) {
 					removeAllMappings(mappingsToBeRemoved);
 					restoreHashcodesOfRemainingMappings(mappingsToBeRemoved);
 					removeLoserLambdaMappers(leafMapping, mapping);

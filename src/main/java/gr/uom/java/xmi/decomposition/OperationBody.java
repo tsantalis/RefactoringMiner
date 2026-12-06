@@ -127,6 +127,8 @@ public abstract class OperationBody {
 
 	protected void addStatementInVariableScopes(AbstractStatement statement) {
 		List<AbstractCodeFragment> nestedStatements = new ArrayList<>();
+		//the parameter names of the lambda declaring each nested statement, which shadow the variables with the same name
+		Map<AbstractCodeFragment, Set<String>> shadowedNames = new IdentityHashMap<>();
 		if(container != null && !activeVariableDeclarations.isEmpty()) {
 			for(AnonymousClassDeclarationObject anonymous : statement.getAnonymousClassDeclarations()) {
 				UMLAnonymousClass anonymousClass = container.findAnonymousClass(anonymous);
@@ -139,15 +141,24 @@ public abstract class OperationBody {
 				}
 			}
 			for(LambdaExpressionObject lambda : statement.getLambdas()) {
+				Set<String> parameterNames = new HashSet<>();
+				for(VariableDeclaration parameter : lambda.getParameters()) {
+					parameterNames.add(parameter.getVariableName());
+				}
+				List<AbstractCodeFragment> lambdaStatements = new ArrayList<>();
 				OperationBody lambdaBody = lambda.getBody();
 				if(lambdaBody != null) {
 					CompositeStatementObject composite = lambdaBody.getCompositeStatement();
-					nestedStatements.addAll(composite.getInnerNodes());
-					nestedStatements.addAll(composite.getLeaves());
+					lambdaStatements.addAll(composite.getInnerNodes());
+					lambdaStatements.addAll(composite.getLeaves());
 				}
 				AbstractExpression lambdaExpression = lambda.getExpression();
 				if(lambdaExpression != null) {
-					nestedStatements.add(lambdaExpression);
+					lambdaStatements.add(lambdaExpression);
+				}
+				nestedStatements.addAll(lambdaStatements);
+				for(AbstractCodeFragment lambdaStatement : lambdaStatements) {
+					shadowedNames.put(lambdaStatement, parameterNames);
 				}
 			}
 		}
@@ -175,6 +186,11 @@ public abstract class OperationBody {
 					variableDeclaration.addStatementInScope(statement, localVariableWithSameName);
 				}
 				for(AbstractCodeFragment nestedStatement : nestedStatements) {
+					//the statements of a lambda use its parameter, not the variable with the same name, i.e., [](common_params & params) {...} in an operation with parameter params
+					Set<String> shadowed = shadowedNames.get(nestedStatement);
+					if(shadowed != null && shadowed.contains(name)) {
+						continue;
+					}
 					if(namesUsed.computeIfAbsent(nestedStatement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name)) {
 						variableDeclaration.addStatementInScope(nestedStatement, localVariableWithSameName);
 					}

@@ -322,6 +322,14 @@ public abstract class PythonLexerBase extends Lexer {
             case PythonLexer.TSTRING_END:
                 this.popLexerMode();
                 return;
+            case Token.EOF:
+            case PythonLexer.ERRORTOKEN:
+                //the line end or the end of the input inside an unterminated f/t-string outside any brace expression,
+                //i.e., the comment # t"unterminated parsed as code, is not part of a brace expression, and the parser reports the missing string end
+                if (this.braceExpressionStack.isEmpty()) {
+                    return;
+                }
+                break;
             default:
                 if (this.lexerModeStack.isEmpty()) {
                     return; // Not in f/t-string mode

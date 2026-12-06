@@ -2748,6 +2748,11 @@
           "validation": true
         },
         {
+          "type": "MOVE_CODE",
+          "description": "Move Code\tfrom package closeOnFailure() : void to public closeOnFailure() : void in class org.hibernate.search.mapper.pojo.mapping.impl.AbstractPojoTypeManager.Builder",
+          "validation": true
+        },
+        {
           "type": "CHANGE_ATTRIBUTE_TYPE",
           "description": "Change Attribute Type\tidentifierMapping : IdentifierMappingImplementor<I,E> to identifierMapping : IdentifierMappingImplementor<?,E> in class org.hibernate.search.mapper.pojo.mapping.impl.AbstractPojoTypeManager.Builder",
           "validation": true

@@ -862,6 +862,16 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 					}
 				}
 			}
+			else {
+				for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
+					UMLOperationBodyMapper moveCodeMapper = codeMovedToAddedCaller(mapper, addedOperation, this);
+					if(moveCodeMapper != null) {
+						if(!moveCodeMappers.contains(moveCodeMapper))
+							moveCodeMappers.add(moveCodeMapper);
+						refactorings.add(new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_TO_ADDED));
+					}
+				}
+			}
 		}
 		//move from deprecated method to new one
 		for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
@@ -2523,6 +2533,58 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			}
 		}
 		return false;
+	}
+
+	//the statements of a method left behind in an added method calling it, the mirror of an extracted method, whose call site is in the added method,
+	//i.e., var relativePosition = helpers.getRelativePosition(e, chart); of createEvent(e, chart) -> var pos = helpers.getRelativePosition(event, chart);
+	//of the added fromNativeEvent(event, chart), which calls createEvent(type, chart, pos.x, pos.y, event) (Chart.js 312773ba)
+	static UMLOperationBodyMapper codeMovedToAddedCaller(UMLOperationBodyMapper mapper, UMLOperation addedOperation, UMLAbstractClassDiff classDiff) throws RefactoringMinerTimedOutException {
+		if(mapper.nonMappedElementsT1() == 0 || addedOperation.equals(mapper.getContainer2()) || addedOperation.getBody() == null) {
+			return null;
+		}
+		List<String> argumentsOfTargetCalls = new ArrayList<String>();
+		for(AbstractCall invocation : addedOperation.getAllOperationInvocations()) {
+			if(invocation.getName().equals(mapper.getContainer2().getName()) &&
+					invocation.matchesOperation(mapper.getContainer2(), addedOperation, classDiff, classDiff != null ? classDiff.getModelDiff() : null)) {
+				argumentsOfTargetCalls.addAll(invocation.arguments());
+			}
+		}
+		if(argumentsOfTargetCalls.isEmpty()) {
+			return null;
+		}
+		UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(mapper, addedOperation, classDiff);
+		if(moveCodeMapper.getMappings().isEmpty()) {
+			return null;
+		}
+		List<String> parameters1 = mapper.getContainer1().getParameterNameList();
+		List<String> parameters2 = addedOperation.getParameterNameList();
+		//the value computed by the moved code is passed to the method, i.e., pos in createEvent(type, chart, pos.x, pos.y, event)
+		boolean passedToTarget = false;
+		for(AbstractCodeMapping mapping : moveCodeMapper.getMappings()) {
+			for(VariableDeclaration declaration : mapping.getFragment2().getVariableDeclarations()) {
+				Pattern name = Pattern.compile("(?<![\\w$.])" + Pattern.quote(declaration.getVariableName()) + "(?![\\w$])");
+				for(String argument : argumentsOfTargetCalls) {
+					if(name.matcher(argument).find()) {
+						passedToTarget = true;
+					}
+				}
+			}
+		}
+		if(!passedToTarget) {
+			return null;
+		}
+		for(AbstractCodeMapping mapping : moveCodeMapper.getMappings()) {
+			for(Replacement replacement : mapping.getReplacements()) {
+				//a parameter of the method passed to the parameter of the added method at the same position, or the variable declared by the moved statement renamed
+				boolean parameter = parameters1.indexOf(replacement.getBefore()) != -1 && parameters1.indexOf(replacement.getBefore()) == parameters2.indexOf(replacement.getAfter());
+				boolean declaredVariable = mapping.getFragment1().getVariableDeclaration(replacement.getBefore()) != null &&
+						mapping.getFragment2().getVariableDeclaration(replacement.getAfter()) != null;
+				if(!replacement.getType().equals(ReplacementType.VARIABLE_NAME) || !(parameter || declaredVariable)) {
+					return null;
+				}
+			}
+		}
+		return moveCodeMapper;
 	}
 
 	//a function of the class (module) moved into a function of the same class as a nested function, the opposite of checkForNestedOperationsMovedToContainer,

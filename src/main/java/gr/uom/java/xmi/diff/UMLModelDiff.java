@@ -3376,6 +3376,23 @@ public class UMLModelDiff {
 		return removedOperations;
 	}
 
+	//the statements of a moved method left behind in an added method calling it, like UMLClassBaseDiff.codeMovedToAddedCaller for the methods of a class,
+	//i.e., createEvent(e, chart) of the object returned by platform.dom moved to a function of the module, whose added fromNativeEvent(event, chart)
+	//keeps var relativePosition = helpers.getRelativePosition(e, chart); and calls createEvent(type, chart, pos.x, pos.y, event) (Chart.js 312773ba)
+	private void checkForCodeMovedToAddedCallers(List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
+		for(Refactoring r : new ArrayList<>(refactorings)) {
+			if(r instanceof MoveOperationRefactoring move) {
+				UMLOperationBodyMapper mapper = move.getBodyMapper();
+				for(UMLOperation addedOperation : addedOperations) {
+					UMLOperationBodyMapper moveCodeMapper = UMLClassBaseDiff.codeMovedToAddedCaller(mapper, addedOperation, mapper.getClassDiff());
+					if(moveCodeMapper != null) {
+						refactorings.add(new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_TO_ADDED));
+					}
+				}
+			}
+		}
+	}
+
 	private List<UMLOperation> getAddedAndExtractedOperationsInCommonClasses() throws RefactoringMinerTimedOutException {
 		List<UMLOperation> addedOperations = new ArrayList<UMLOperation>();
 		for(UMLClassDiff classDiff : commonClassDiffList) {
@@ -5550,6 +5567,7 @@ public class UMLModelDiff {
 		if(addedOperationsInMovedAndRenamedClasses.size() <= MAXIMUM_NUMBER_OF_COMPARED_METHODS) {
 			checkForExtractedAndMovedOperations(getOperationBodyMappersInMovedAndRenamedClasses(), allAddedOperations);
 		}
+		checkForCodeMovedToAddedCallers(allAddedOperations);
 		List<UMLOperation> removedAndInlinedOperationsInCommonClasses = getRemovedAndInlinedOperationsInCommonClasses();
 		if(removedAndInlinedOperationsInCommonClasses.size() <= MAXIMUM_NUMBER_OF_COMPARED_METHODS) {
 			checkForMovedAndInlinedOperations(getOperationBodyMappersInCommonClasses(), removedAndInlinedOperationsInCommonClasses);

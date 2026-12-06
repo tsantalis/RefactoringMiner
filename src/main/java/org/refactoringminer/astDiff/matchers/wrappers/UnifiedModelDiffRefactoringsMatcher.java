@@ -222,9 +222,12 @@ public class UnifiedModelDiffRefactoringsMatcher {
             }
             else if (refactoring.getRefactoringType().equals(RefactoringType.MOVE_CODE)) {
                 MoveCodeRefactoring moveCodeRefactoring = (MoveCodeRefactoring) refactoring;
-                if (moveCodeRefactoring.getMoveType().equals(Type.MOVE_BETWEEN_FILES) || moveCodeRefactoring.getMoveType().equals(Type.REACT_COMPONENT_MIGRATION)) {
-                    String srcPath = moveCodeRefactoring.getBodyMapper().getContainer1().getLocationInfo().getFilePath();
-                    String dstPath = moveCodeRefactoring.getBodyMapper().getContainer2().getLocationInfo().getFilePath();
+                String srcPath = moveCodeRefactoring.getBodyMapper().getContainer1().getLocationInfo().getFilePath();
+                String dstPath = moveCodeRefactoring.getBodyMapper().getContainer2().getLocationInfo().getFilePath();
+                //the code of a moved method left behind in an added method of another file calling it, i.e., closeOnFailure() of PojoIndexedTypeManagerBuilder
+                //moved to doCloseOnFailure(closer) and the closer statements to the added closeOnFailure() of AbstractPojoTypeManager.Builder (hibernate-search 9a25c9dd)
+                boolean movedToAddedInOtherFile = moveCodeRefactoring.getMoveType().equals(Type.MOVE_TO_ADDED) && !srcPath.equals(dstPath);
+                if (moveCodeRefactoring.getMoveType().equals(Type.MOVE_BETWEEN_FILES) || moveCodeRefactoring.getMoveType().equals(Type.REACT_COMPONENT_MIGRATION) || movedToAddedInOtherFile) {
                     Constants LANG1 = new Constants(srcPath);
                     Constants LANG2 = new Constants(dstPath);
                     findDiffsAndApplyMatcher(srcPath, dstPath, new BodyMapperMatcher(moveCodeRefactoring.getBodyMapper(), true, LANG1, LANG2));

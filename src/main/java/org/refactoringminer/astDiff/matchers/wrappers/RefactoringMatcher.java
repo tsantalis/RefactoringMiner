@@ -169,8 +169,12 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                     new ArgumentMappingsMatcher(optimizationData, inlineOperationRefactoring.getArgumentMappings()).match(srcTree, dstTree, mappingStore);
             } else if (refactoring instanceof MoveCodeRefactoring) {
                 MoveCodeRefactoring moveCodeRefactoring = (MoveCodeRefactoring) refactoring;
-                if (!moveCodeRefactoring.getMoveType().equals(Type.MOVE_BETWEEN_FILES)) {
-                    UMLOperationBodyMapper bodyMapper = moveCodeRefactoring.getBodyMapper();
+                UMLOperationBodyMapper moveCodeMapper = moveCodeRefactoring.getBodyMapper();
+                //a move to an added method of another file is matched with the model diff refactorings
+                boolean movedToAddedInOtherFile = moveCodeRefactoring.getMoveType().equals(Type.MOVE_TO_ADDED) &&
+                        !moveCodeMapper.getContainer1().getLocationInfo().getFilePath().equals(moveCodeMapper.getContainer2().getLocationInfo().getFilePath());
+                if (!moveCodeRefactoring.getMoveType().equals(Type.MOVE_BETWEEN_FILES) && !movedToAddedInOtherFile) {
+                    UMLOperationBodyMapper bodyMapper = moveCodeMapper;
                     Constants LANG1 = new Constants(bodyMapper.getContainer1().getLocationInfo().getFilePath());
                     Constants LANG2 = new Constants(bodyMapper.getContainer2().getLocationInfo().getFilePath());
                     new BodyMapperMatcher(optimizationData, bodyMapper, false, LANG1, LANG2).match(srcTree,dstTree,mappingStore);

@@ -129,6 +129,13 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
+        "type": "Move Code",
+        "description": "Move Code from public createEvent(e, chart) to public fromNativeEvent(event, chart) in class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
         "type": "Move Method",
         "description": "Move Method private notify() from class core.helpers.helpers.addResizeListener to private notify() from class platform.dom.addResizeListener",
         "comment": null,

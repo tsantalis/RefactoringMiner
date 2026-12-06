@@ -144,14 +144,14 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Merge Parameter`
 * `Invert Condition`
 
-As of **December 5, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3595  | 26  | 51  | 0.993  | 0.986|
+|**Total**|3597  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|375  |  1  |  4  | 0.997  | 0.989|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
-|Move Attribute|79  |  0  |  3  | 1.000  | 0.963|
+|Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
 |Move And Rename Attribute| 7  |  0  |  1  | 1.000  | 0.875|
 |Rename Method|303  |  4  |  2  | 0.987  | 0.993|
 |Inline Method|74  |  1  |  2  | 0.987  | 0.974|
@@ -189,7 +189,7 @@ As of **December 5, 2026** the precision and recall of RefactoringMiner on this 
 |Invert Condition|23  |  0  |  0  | 1.000  | 1.000|
 |Merge Method| 1  |  0  |  0  | 1.000  | 1.000|
 |Split Method| 8  |  0  |  0  | 1.000  | 1.000|
-|Move Code|12  |  0  |  0  | 1.000  | 1.000|
+|Move Code|13  |  0  |  0  | 1.000  | 1.000|
 |Move Annotation| 3  |  0  |  0  | 1.000  | 1.000|
 
 ## Python Benchmark
@@ -392,11 +392,11 @@ As of **December 5, 2026** the precision and recall of RefactoringMiner on this 
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/javascript-dataset/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **December 5, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|172  |  2  |  0  | 0.989  | 1.000|
+|**Total**|173  |  2  |  0  | 0.989  | 1.000|
 |Extract Method|24  |  0  |  0  | 1.000  | 1.000|
 |Rename Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|10  |  0  |  0  | 1.000  | 1.000|
@@ -416,5 +416,5 @@ As of **December 5, 2026** the precision and recall of RefactoringMiner on this 
 |Remove Parameter| 4  |  0  |  0  | 1.000  | 1.000|
 |Change Method Access Modifier| 8  |  0  |  0  | 1.000  | 1.000|
 |Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
-|Move Code| 1  |  0  |  0  | 1.000  | 1.000|
+|Move Code| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Conditional With Ternary| 3  |  0  |  0  | 1.000  | 1.000|

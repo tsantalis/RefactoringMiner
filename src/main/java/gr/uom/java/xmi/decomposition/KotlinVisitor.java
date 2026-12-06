@@ -38,6 +38,10 @@ import org.jetbrains.kotlin.psi.KtParenthesizedExpression;
 import org.jetbrains.kotlin.psi.KtPostfixExpression;
 import org.jetbrains.kotlin.psi.KtPrefixExpression;
 import org.jetbrains.kotlin.psi.KtProperty;
+import org.jetbrains.kotlin.com.intellij.psi.PsiElement;
+import org.jetbrains.kotlin.psi.KtPsiUtil;
+import org.jetbrains.kotlin.psi.KtDeclaration;
+import org.jetbrains.kotlin.psi.KtClassOrObject;
 import org.jetbrains.kotlin.psi.KtReferenceExpression;
 import org.jetbrains.kotlin.psi.KtReturnExpression;
 import org.jetbrains.kotlin.psi.KtSafeQualifiedExpression;
@@ -464,12 +468,38 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 		}
 		if (expression.getSelectorExpression() != null)
 			this.visitExpression(expression.getSelectorExpression(), data);
+		if(customGetterRead(expression)) {
+			OperationInvocation invocation = new OperationInvocation(cu, sourceFolder, filePath, expression, container, fileContent);
+			methodInvocations.add(invocation);
+		}
 		//the receiver of a property access through a chain of properties is a qualified name, like the qualifier of a Java QualifiedName, i.e., hprof.reader in hprof.reader.identifierByteSize
 		if(expression.getSelectorExpression() instanceof KtNameReferenceExpression && expression.getReceiverExpression() instanceof KtDotQualifiedExpression receiver &&
 				isPropertyChain(receiver) && !(expression.getParent() instanceof KtQualifiedExpression parent && parent.getReceiverExpression() == expression)) {
 			LeafExpression qualifiedName = new LeafExpression(cu, sourceFolder, filePath, receiver, CodeElementType.QUALIFIED_NAME, container);
 			variables.add(qualifiedName);
 		}
+	}
+
+	//a read of a property with a custom getter declared by the enclosing class or object calls the getter, like a read of a Python @property,
+	//i.e., transaction.db.dialect.isH2Oracle for private val DatabaseDialect.isH2Oracle: Boolean get() = h2Mode == H2Dialect.H2CompatibilityMode.Oracle (Exposed deb65b96),
+	//while an assignment of the property calls its setter
+	private static boolean customGetterRead(KtDotQualifiedExpression expression) {
+		if(!(expression.getSelectorExpression() instanceof KtNameReferenceExpression selector) ||
+				expression.getParent() instanceof KtBinaryExpression assignment && assignment.getLeft() == expression && KtPsiUtil.isAssignment(assignment)) {
+			return false;
+		}
+		String name = selector.getReferencedName();
+		for(PsiElement parent = expression.getParent(); parent != null; parent = parent.getParent()) {
+			if(parent instanceof KtClassOrObject type) {
+				for(KtDeclaration declaration : type.getDeclarations()) {
+					if(declaration instanceof KtProperty property && name.equals(property.getName()) && property.getGetter() != null && property.getGetter().hasBody()) {
+						return true;
+					}
+				}
+				return false;
+			}
+		}
+		return false;
 	}
 
 	//a creation qualified with a package, i.e., leakcanary.updated.HeapAnalyzer(listener), since packages and properties are lower case while classes are upper case

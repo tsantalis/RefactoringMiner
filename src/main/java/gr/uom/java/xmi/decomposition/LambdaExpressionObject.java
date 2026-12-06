@@ -560,9 +560,10 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 		return asString;
 	}
 
-	//a lambda with code, unlike a method reference, i.e., x -> f(x) or the function expression function(x) { f(x); } of TypeScript, but not String::length
+	//a lambda with code, unlike a method reference, i.e., x -> f(x) or the function expression function(x) { f(x); } of TypeScript, but not String::length,
+	//and every Kotlin lambda, since a Kotlin lambda without parameters has no arrow, i.e., with(QueryBuilder(true)) { ... }, and Kotlin callable references are not lambdas
 	public boolean hasCode() {
-		return asString.contains(LANG.LAMBDA_ARROW) || LANG.equals(Constants.TYPESCRIPT);
+		return asString.contains(LANG.LAMBDA_ARROW) || LANG.equals(Constants.TYPESCRIPT) || LANG.equals(Constants.KOTLIN);
 	}
 
 	public LeafExpression asLeafExpression() {

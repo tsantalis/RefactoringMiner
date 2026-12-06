@@ -826,9 +826,32 @@ public class ExtractOperationDetection {
 			UMLOperation delegateMethod = findDelegateMethod(originalOperation, addedOperation, addedOperationInvocation);
 			return new UMLOperationBodyMapper(mapper,
 					delegateMethod != null ? delegateMethod : addedOperation,
-					new LinkedHashMap<String, String>(), parameterToArgumentMap, classDiff, addedOperationInvocation, nested, Optional.empty(), Optional.empty());
+					extensionReceiverToImplicitReceiverMap(mapper, addedOperation, addedOperationInvocation), parameterToArgumentMap, classDiff, addedOperationInvocation, nested, Optional.empty(), Optional.empty());
 		}
 		return null;
+	}
+
+	//the receiver of a call to an extracted Kotlin extension function is the implicit receiver of its body, also when the original code casts it,
+	//i.e., d.mode == Mode.Oracle or (d as H2Dialect).mode == Mode.Oracle extracted to fun Dialect.isOracle() = mode == Mode.Oracle called as d.isOracle()
+	private static Map<String, String> extensionReceiverToImplicitReceiverMap(UMLOperationBodyMapper mapper, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
+		Map<String, String> parameterToArgumentMap = new LinkedHashMap<String, String>();
+		String receiver = addedOperationInvocation.getExpression();
+		if(addedOperation.getReceiver().isPresent() && receiver != null) {
+			List<AbstractCodeFragment> fragments1 = new ArrayList<AbstractCodeFragment>(mapper.getNonMappedLeavesT1());
+			fragments1.addAll(mapper.getNonMappedInnerNodesT1());
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				fragments1.add(mapping.getFragment1());
+			}
+			for(AbstractCodeFragment fragment1 : fragments1) {
+				for(LeafExpression cast : fragment1.getCastExpressions()) {
+					if(cast.getString().startsWith(receiver + " as ")) {
+						parameterToArgumentMap.put("(" + cast.getString() + ").", "");
+					}
+				}
+			}
+			parameterToArgumentMap.put(receiver + ".", "");
+		}
+		return parameterToArgumentMap;
 	}
 
 	//a returned expression extracted into a variable that is returned after more statements use it, i.e., return sign_in_problem_page(message, status) ->

@@ -6726,6 +6726,12 @@ public abstract class UMLAbstractClassDiff {
 			allAddedOperations.addAll(addedOp.getNestedOperations());
 		}
 		allAddedOperations.addAll(outerClassAddedOperations);
+		//the custom getter of an added Kotlin property, whose reads call it, i.e., private val DatabaseDialect.isH2Oracle: Boolean get() = ... (Exposed deb65b96)
+		for(UMLAttribute addedAttribute : addedAttributes) {
+			if(addedAttribute.getCustomGetter().isPresent()) {
+				allAddedOperations.add(addedAttribute.getCustomGetter().get());
+			}
+		}
 		for(UMLOperationBodyMapper mapper : allMappers) {
 			ExtractOperationDetection detection = new ExtractOperationDetection(mapper, allAddedOperations, this, modelDiff);
 			List<UMLOperation> sortedAddedOperations = detection.getAddedOperationsSortedByCalls();

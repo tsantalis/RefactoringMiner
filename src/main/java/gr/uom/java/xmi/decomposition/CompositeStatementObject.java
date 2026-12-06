@@ -745,7 +745,7 @@ public class CompositeStatementObject extends AbstractStatement {
 				StatementObject statementObject = (StatementObject)statement;
 				list.addAll(statementObject.getMethodInvocations());
 				for(LambdaExpressionObject lambda : statementObject.getLambdas()) {
-					if(lambda.hasCode() || LANG.equals(Constants.KOTLIN)) {
+					if(lambda.hasCode()) {
 						list.addAll(lambda.getAllOperationInvocations());
 					}
 				}

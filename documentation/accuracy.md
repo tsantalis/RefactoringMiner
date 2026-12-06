@@ -307,7 +307,7 @@ Python commits may not always be syntactically valid, leading to parsing errors.
 
 **File**: [kotlin-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/kotlin-dataset/data.json)
 
-As of **December 5, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
@@ -318,8 +318,8 @@ As of **December 5, 2026** the precision and recall of RefactoringMiner on this 
 |Move And Rename Attribute| 3  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|144  |  0  |  0  | 1.000  | 1.000|
 |Inline Method|15  |  0  |  0  | 1.000  | 1.000|
-|Move Method|79  |  0  |  0  | 1.000  | 1.000|
-|Move And Rename Method| 8  |  0  |  0  | 1.000  | 1.000|
+|Move Method|78  |  0  |  0  | 1.000  | 1.000|
+|Move And Rename Method| 9  |  0  |  0  | 1.000  | 1.000|
 |Pull Up Method|46  |  0  |  0  | 1.000  | 1.000|
 |Move Class|179  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Class|18  |  0  |  0  | 1.000  | 1.000|
@@ -418,3 +418,43 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Conditional With Ternary| 3  |  0  |  0  | 1.000  | 1.000|
+
+## SMART Diff Benchmark
+**Source**: SMART Diff, an IntelliJ plugin for structure-aware diffs, [real-commit relationship labels](https://github.com/agadek/smart-diff/tree/main/src/test/testData) (`src/test/testData/<language>/relationships/commits`)
+
+**Properties**: 90 commits (30 Java, 30 Kotlin, 30 Python) from 8 open-source projects (commons-lang, guava, spring-petclinic, moshi, okhttp, Exposed, flask, attrs); 110 labelled files (30 Java, 30 Kotlin, 50 Python), 25 labelled refactorings (22 Java, 3 Kotlin, 0 Python), 97 files labelled with no refactoring
+
+**Commit dates**: between March 11th, 2013 and October 30th, 2026 (most commits from 2025-2026)
+
+**Scope**: SMART Diff labels are per file, so only refactorings whose old and new code are both in the labelled file are counted.
+The commits are recent commits of each project, not commits selected for containing refactorings.
+SMART Diff labels a move of code into a new method as an extraction, so `Extract Method`, `Extract And Move Method` and `Move Code` reported by RefactoringMiner are all counted as `Extract Method`.
+
+As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|22  |  0  |  3  | 1.000  | 0.880|
+|Extract Method|18  |  0  |  2  | 1.000  | 0.900|
+|Rename Method| 2  |  0  |  1  | 1.000  | 0.667|
+|Rename Attribute| 2  |  0  |  0  | 1.000  | 1.000|
+
+**Java** (30 commits, 30 files):
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|20  |  0  |  2  | 1.000  | 0.909|
+|Extract Method|17  |  0  |  2  | 1.000  | 0.895|
+|Rename Method| 2  |  0  |  0  | 1.000  | 1.000|
+|Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
+
+**Kotlin** (30 commits, 30 files):
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**| 2  |  0  |  1  | 1.000  | 0.667|
+|Extract Method| 1  |  0  |  0  | 1.000  | 1.000|
+|Rename Method| 0  |  0  |  1  | -  | 0.000|
+|Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
+
+**Python** (30 commits, 50 files): no file has a labelled refactoring, and RefactoringMiner reports no refactoring of the labelled types in these files (0 FP).

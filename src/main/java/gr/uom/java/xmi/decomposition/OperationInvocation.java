@@ -398,6 +398,10 @@ public class OperationInvocation extends AbstractCall {
     	if(operationName.contains(".")) {
     		operationName = operationName.substring(operationName.lastIndexOf(".") + 1, operationName.length());
     	}
+    	//a read of a Kotlin property with a custom getter calls the getter, i.e., response.context calls getContext() of val context get() = ...
+    	if(operation instanceof UMLOperation umlOperation && umlOperation.getPropertyAccessor().isPresent() && umlOperation.getParametersWithoutReturnType().isEmpty() && this.numberOfArguments == 0) {
+    		operationName = umlOperation.getPropertyAccessor().get().getName();
+    	}
 		if(this.methodName.equals(LANG.THIS) && operation.getClassName().equals(callerOperation.getClassName()) && operationName.equals(callerOperation.getName())) {
     		constructorCall = true;
     	}

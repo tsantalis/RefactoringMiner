@@ -1056,14 +1056,31 @@ public class KotlinFileProcessor {
 		return umlAttribute;
 	}
 
+	//the JVM name of a property accessor: getX/setX for property x, and isX/setX for property isX, i.e., getContext() for val context, isH2Oracle() for val isH2Oracle
+	private static String accessorName(String propertyName, boolean getter) {
+		boolean isPrefixed = propertyName.length() > 2 && propertyName.startsWith("is") && !Character.isLowerCase(propertyName.charAt(2));
+		if(getter && isPrefixed) {
+			return propertyName;
+		}
+		String baseName = isPrefixed ? propertyName.substring(2) : propertyName;
+		String capitalized = baseName.isEmpty() ? baseName : Character.toUpperCase(baseName.charAt(0)) + baseName.substring(1);
+		return (getter ? "get" : "set") + capitalized;
+	}
+
 	private static UMLOperation processPropertyAccessor(KtFile ktFile, KtPropertyAccessor function, String sourceFolder, String filePath, String fileContent, List<UMLAttribute> attributes, List<UMLComment> comments, String className) {
-		String methodName = "";
-		if(function.isGetter())
-			methodName = "get";
-		else if(function.isSetter())
-			methodName = "set";
+		KtProperty property = function.getProperty();
+		String methodName = accessorName(property.getName() != null ? property.getName() : "", function.isGetter());
+		//the receiver of an extension property is the implicit receiver of its accessors, like of an extension function,
+		//i.e., DatabaseDialect for private val DatabaseDialect.isH2Oracle: Boolean get() = h2Mode == H2Dialect.H2CompatibilityMode.Oracle
+		UMLType receiver = null;
+		if(property.getReceiverTypeReference() != null) {
+			receiver = UMLType.extractTypeObject(ktFile, sourceFolder, filePath, fileContent, property.getReceiverTypeReference(), 0);
+		}
 		LocationInfo locationInfo = generateLocationInfo(ktFile, sourceFolder, filePath, function, CodeElementType.METHOD_DECLARATION);
 		UMLOperation umlOperation = new UMLOperation(methodName, locationInfo, className);
+		if(receiver != null) {
+			umlOperation.setReceiver(receiver);
+		}
 		UMLJavadoc javadoc = generateDocComment(ktFile, sourceFolder, filePath, fileContent, function.getDocComment());
 		umlOperation.setJavadoc(javadoc);
 		distributeComments(comments, locationInfo, umlOperation.getComments());

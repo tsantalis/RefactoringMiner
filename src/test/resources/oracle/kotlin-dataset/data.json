@@ -2623,7 +2623,7 @@
         "validators": "Nikos"
     }, {
         "type": "Pull Up Method",
-        "description": "Pull Up Method public getIsEmptyViewHolder() from class com.chad.library.adapter.base.BaseQuickAdapter to public getIsEmptyViewHolder() from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Method public isEmptyViewHolder() from class com.chad.library.adapter.base.BaseQuickAdapter to public isEmptyViewHolder() from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": "<p>property&nbsp;accessor</p>",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -7489,8 +7489,8 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
-        "type": "Move Method",
-        "description": "Move Method internal setPosition() from class shark.HprofReader to private setBytesRead() from class shark.HprofRecordReader",
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method internal setPosition() from class shark.HprofReader to private setBytesRead() from class shark.HprofRecordReader",
         "comment": "<p>This is an accessor method moved along with moved renamed attribute<br />Move And Rename Attribute public position : Inferred renamed to public bytesRead : Inferred and moved from class shark.HprofReader to class shark.HprofRecordReader<br /><br /></p>",
         "validation": "CTP",
         "detectionTools": "RefactoringMiner",

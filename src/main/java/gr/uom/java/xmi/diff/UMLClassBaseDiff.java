@@ -2262,12 +2262,36 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			List<UMLOperation> sortedRemovedOperations = detection.getRemovedOperationsSortedByCalls();
 			for(UMLOperation removedOperation : sortedRemovedOperations) {
 				List<InlineOperationRefactoring> refs = detection.check(removedOperation);
+				//like checkForExtractedOperations, a refactoring with the same mappings as an earlier one is a duplicate, and one including all mappings of an earlier one
+				//with the same description replaces it, i.e., updateLastDiff() inlined as nested call of getDiff() and as removed operation (apollo-client c3fceda8)
+				List<InlineOperationRefactoring> duplicates = new ArrayList<>();
+				List<InlineOperationRefactoring> superSets = new ArrayList<>();
+				List<InlineOperationRefactoring> subSets = new ArrayList<>();
 				for(InlineOperationRefactoring refactoring : refs) {
-					refactorings.add(refactoring);
-					UMLOperationBodyMapper operationBodyMapper = refactoring.getBodyMapper();
-					inlinedOperationMappers.add(operationBodyMapper);
-					mapper.addChildMapper(operationBodyMapper);
-					operationsToBeRemoved.add(removedOperation);
+					for(Refactoring r : refactorings) {
+						if(r instanceof InlineOperationRefactoring inline) {
+							if(inline.getBodyMapper().getMappings().equals(refactoring.getBodyMapper().getMappings())) {
+								duplicates.add(refactoring);
+							}
+							else if(inline.toString().equals(refactoring.toString()) &&
+									refactoring.getBodyMapper().getMappings().containsAll(inline.getBodyMapper().getMappings())) {
+								superSets.add(refactoring);
+								subSets.add(inline);
+							}
+						}
+					}
+				}
+				for(InlineOperationRefactoring refactoring : refs) {
+					if(!duplicates.contains(refactoring)) {
+						if(superSets.contains(refactoring)) {
+							refactorings.removeAll(subSets);
+						}
+						refactorings.add(refactoring);
+						UMLOperationBodyMapper operationBodyMapper = refactoring.getBodyMapper();
+						inlinedOperationMappers.add(operationBodyMapper);
+						mapper.addChildMapper(operationBodyMapper);
+						operationsToBeRemoved.add(removedOperation);
+					}
 				}
 			}
 		}

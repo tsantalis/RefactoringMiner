@@ -43,7 +43,7 @@ public class CustomBottomUpMatcher implements Matcher {
 
 				for (var candidate : candidates) {
 					//t is from src, candidate is from dst
-					if (operatorMappedElsewhere(mappings, t, candidate) || leftOperandOfNestedChain(mappings, t, candidate))
+					if (operatorMappedElsewhere(mappings, t, candidate) || leftOperandOfNestedChain(mappings, t, candidate) || leftOperandOfNestedCandidate(mappings, t, candidate))
 						continue;
 					List<Tree> candidateDescendants = descendants(candidate, LANG2);
 					var threshold = 1D / (1D + Math.log(candidateDescendants.size() + tDescendants.size()));
@@ -123,13 +123,20 @@ public class CustomBottomUpMatcher implements Matcher {
 			return false;
 		Tree a = TreeUtilFunctions.findChildByType(t, LANG1.INFIX_EXPRESSION_OPERATOR);
 		Tree b = TreeUtilFunctions.findChildByType(candidate, LANG2.INFIX_EXPRESSION_OPERATOR);
-		return a != null && mappings.isSrcMapped(a) && mappings.getDstForSrc(a) != b && !operatorOfFlatChain(mappings, t, a, candidate, LANG1);
+		return a != null && mappings.isSrcMapped(a) && mappings.getDstForSrc(a) != b && !operatorOfFlatChain(mappings, t, a, candidate, LANG1) &&
+				!(b != null && operatorOfNestedChain(mappings, t, candidate, b, LANG2));
 	}
 
 	//JDT parses some chains nested, i.e., (!x && p != null) && m() in !x && p != null && m(), and others flat, i.e., !x && (p != null) && m(),
 	//so the operator of a nested chain is the counterpart of a later operator of the flat chain
 	private static boolean operatorOfFlatChain(MappingStore mappings, Tree t, Tree operator, Tree candidate, Constants LANG1) {
 		return !t.getChildren().isEmpty() && isNestedOperand(t.getChild(0), operator, LANG1) && mappings.isSrcMapped(operator) && mappings.getDstForSrc(operator).getParent() == candidate;
+	}
+
+	//the other way around, the operator of a nested chain is the counterpart of a later operator of the flat chain t,
+	//i.e., negated && isStartMin() && isEndMax() -> (negated && start == Character.MIN_VALUE) && end == Character.MAX_VALUE (commons-lang 13e38e1f)
+	private static boolean operatorOfNestedChain(MappingStore mappings, Tree t, Tree candidate, Tree operator, Constants LANG2) {
+		return !candidate.getChildren().isEmpty() && isNestedOperand(candidate.getChild(0), operator, LANG2) && mappings.isDstMapped(operator) && mappings.getSrcForDst(operator).getParent() == t;
 	}
 
 	//the left operand of a nested chain with the same operator, i.e., !x && p != null in (!x && p != null) && m()
@@ -154,6 +161,20 @@ public class CustomBottomUpMatcher implements Matcher {
 		return false;
 	}
 
+	//the other way around, the left operand of a nested candidate chain is not the counterpart of the flat chain t, whose later operator is the counterpart of the operator of an enclosing level
+	private boolean leftOperandOfNestedCandidate(MappingStore mappings, Tree t, Tree candidate) {
+		if (!t.getType().name.equals(LANG1.INFIX_EXPRESSION) || !candidate.getType().name.equals(LANG2.INFIX_EXPRESSION))
+			return false;
+		for (Tree operand = candidate; operand.getParent() != null && operand.getParent().getType().name.equals(LANG2.INFIX_EXPRESSION); operand = operand.getParent()) {
+			Tree parentOperator = TreeUtilFunctions.findChildByType(operand.getParent(), LANG2.INFIX_EXPRESSION_OPERATOR);
+			if (parentOperator == null || !isNestedOperand(operand, parentOperator, LANG2))
+				return false;
+			if (operatorOfNestedChain(mappings, t, operand.getParent(), parentOperator, LANG2))
+				return true;
+		}
+		return false;
+	}
+
 	private static boolean checkInfixExpression(MappingStore mappings, Tree t, Tree best, Constants LANG1, Constants LANG2) {
 		boolean checkOperatorOfInfixExpression = true;
 		if (t.getType().name.equals(LANG1.INFIX_EXPRESSION))
@@ -161,7 +182,7 @@ public class CustomBottomUpMatcher implements Matcher {
 			checkOperatorOfInfixExpression = false;
 			Tree a = TreeUtilFunctions.findChildByType(t, LANG1.INFIX_EXPRESSION_OPERATOR);
 			Tree b = TreeUtilFunctions.findChildByType(best, LANG2.INFIX_EXPRESSION_OPERATOR);
-			if (mappings.getDstForSrc(a) == b || (a != null && operatorOfFlatChain(mappings, t, a, best, LANG1))) checkOperatorOfInfixExpression = true;
+			if (mappings.getDstForSrc(a) == b || (a != null && operatorOfFlatChain(mappings, t, a, best, LANG1)) || (b != null && operatorOfNestedChain(mappings, t, best, b, LANG2))) checkOperatorOfInfixExpression = true;
 		}
 		return checkOperatorOfInfixExpression;
 	}

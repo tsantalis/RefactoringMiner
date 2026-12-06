@@ -7871,6 +7871,36 @@ public class ReplacementAlgorithm {
 		return false;
 	}
 
+	//a lambda inside an anonymous class declaration of its own statement, i.e., (s) => {...} in a method of { displayName: ..., withMockServices() {...} },
+	//belongs to the body of the anonymous class, which is matched with the anonymous class of the other side (compass 63036d30)
+	private static boolean withinAnonymousClassDeclaration(LambdaExpressionObject lambda, List<AnonymousClassDeclarationObject> anonymousClassDeclarations) {
+		for(AnonymousClassDeclarationObject anonymous : anonymousClassDeclarations) {
+			if(anonymous.getLocationInfo().subsumes(lambda.getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//a lambda returning an anonymous class declaration, i.e., listener -> new Parser.Listener.Wrapper(listener) {...}, wraps the anonymous class replacing or replaced by
+	//the anonymous class of the other side, which is matched as anonymous class, and not its body (jetty.project 420ec7cc)
+	private static boolean wrapsAnonymousClassDeclaration(LambdaExpressionObject lambda) {
+		return lambda.getBody() == null && lambda.getExpression() != null && !lambda.getExpression().getAnonymousClassDeclarations().isEmpty();
+	}
+
+	//an anonymous class matched with an anonymous class of the other side, i.e., the unchanged tap({ subscribe: () => {...} }) object literal, is not replaced by or replacing a lambda (apollo-client c3fceda8)
+	private static boolean matchedAnonymousClass(UMLAnonymousClass anonymousClass, UMLOperationBodyMapper operationBodyMapper, boolean originalSide) {
+		if(anonymousClass != null) {
+			for(UMLAnonymousClassDiff anonymousClassDiff : operationBodyMapper.getAnonymousClassDiffs()) {
+				UMLAbstractClass matched = originalSide ? anonymousClassDiff.getOriginalClass() : anonymousClassDiff.getNextClass();
+				if(matched.getLocationInfo().equals(anonymousClass.getLocationInfo())) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	private static Set<Replacement> processAnonymousAndLambdas(AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			Map<String, String> parameterToArgumentMap, ReplacementInfo replacementInfo,
 			AbstractCall invocationCoveringTheEntireStatement1,
@@ -8064,9 +8094,15 @@ public class ReplacementAlgorithm {
 			for(int i=0; i<anonymousClassDeclarations1.size(); i++) {
 				AnonymousClassDeclarationObject anonymousClassDeclaration1 = anonymousClassDeclarations1.get(i);
 				UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
+				if(matchedAnonymousClass(anonymousClass1, operationBodyMapper, true)) {
+					continue;
+				}
 				for(UMLOperation anonymousClass1Operation : anonymousClass1.getOperations()) {
 					for(int j=0; j<lambdas2.size(); j++) {
 						LambdaExpressionObject lambda2 = lambdas2.get(j);
+						if(wrapsAnonymousClassDeclaration(lambda2)) {
+							continue;
+						}
 						UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(anonymousClass1Operation, lambda2, operationBodyMapper);
 						int mappings = mapper.mappingsWithoutBlocks();
 						if(mappings > 0) {
@@ -8085,6 +8121,48 @@ public class ReplacementAlgorithm {
 									operationBodyMapper.getRefactoringsAfterPostProcessing().addAll(mapper.getRefactorings());
 								}
 								Replacement replacement = new Replacement(anonymousClassDeclaration1.toString(), lambda2.toString(), ReplacementType.ANONYMOUS_CLASS_DECLARATION_REPLACED_WITH_LAMBDA);
+								replacementInfo.addReplacement(replacement);
+								replacementAdded = true;
+								replacementInfo.addLambdaMapper(mapper);
+							}
+						}
+					}
+				}
+			}
+		}
+		//the mirror of the anonymous class declaration replaced with a lambda, i.e., a lambda passed as argument replaced with an object literal holding the lambda as method,
+		//this.cache.performTransaction((cache) => {...}) -> this.cache.batch({ update: (cache) => {...}, ... }) (apollo-client c3fceda8)
+		if(anonymousClassDeclarations2.size() >= 1 && container2 != null && lambdas1.size() >= 1 &&
+				lambdas1.size() != lambdas2.size() &&
+				!lambdas2.stream().map(l -> l.toString()).collect(Collectors.toList()).containsAll(lambdas1.stream().map(l -> l.toString()).collect(Collectors.toList()))) {
+			for(int i=0; i<anonymousClassDeclarations2.size(); i++) {
+				AnonymousClassDeclarationObject anonymousClassDeclaration2 = anonymousClassDeclarations2.get(i);
+				UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+				if(matchedAnonymousClass(anonymousClass2, operationBodyMapper, false)) {
+					continue;
+				}
+				for(UMLOperation anonymousClass2Operation : anonymousClass2.getOperations()) {
+					for(int j=0; j<lambdas1.size(); j++) {
+						LambdaExpressionObject lambda1 = lambdas1.get(j);
+						if(wrapsAnonymousClassDeclaration(lambda1) || withinAnonymousClassDeclaration(lambda1, anonymousClassDeclarations1)) {
+							continue;
+						}
+						UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(lambda1, anonymousClass2Operation, operationBodyMapper);
+						int mappings = mapper.mappingsWithoutBlocks();
+						if(mappings > 0) {
+							int nonMappedElementsT1 = mapper.nonMappedElementsT1();
+							int nonMappedElementsT2 = mapper.nonMappedElementsT2();
+							if((mappings > nonMappedElementsT1 && mappings > nonMappedElementsT2) ||
+									nonMappedElementsT1 == 0 || nonMappedElementsT2 == 0) {
+								operationBodyMapper.addAllMappings(mapper.getMappings());
+								operationBodyMapper.getNonMappedInnerNodesT1().addAll(mapper.getNonMappedInnerNodesT1());
+								operationBodyMapper.getNonMappedInnerNodesT2().addAll(mapper.getNonMappedInnerNodesT2());
+								operationBodyMapper.getNonMappedLeavesT1().addAll(mapper.getNonMappedLeavesT1());
+								operationBodyMapper.getNonMappedLeavesT2().addAll(mapper.getNonMappedLeavesT2());
+								if(operationBodyMapper.getContainer1() != null && operationBodyMapper.getContainer2() != null) {
+									operationBodyMapper.getRefactoringsAfterPostProcessing().addAll(mapper.getRefactorings());
+								}
+								Replacement replacement = new Replacement(lambda1.toString(), anonymousClassDeclaration2.toString(), ReplacementType.LAMBDA_REPLACED_WITH_ANONYMOUS_CLASS_DECLARATION);
 								replacementInfo.addReplacement(replacement);
 								replacementAdded = true;
 								replacementInfo.addLambdaMapper(mapper);

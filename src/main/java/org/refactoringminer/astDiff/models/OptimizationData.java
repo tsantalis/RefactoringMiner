@@ -14,7 +14,10 @@ public class OptimizationData {
     private final Set<AbstractCodeMapping> processedLeafMappings = Collections.newSetFromMap(new IdentityHashMap<>());
     //the last step mappings to the expression returned by an extracted method, which is shared by the expressions its calls replaced,
     //so they keep the other mappings of their nodes, i.e., the mappings of the other call sites and of the arguments of the call
-    private final Set<AbstractCodeMapping> sharedReturnedExpressionMappings = Collections.newSetFromMap(new IdentityHashMap<>());
+    private final Set<AbstractCodeMapping> sharedExtractedReturnedExpressionMappings = Collections.newSetFromMap(new IdentityHashMap<>());
+    //the last step mappings from the expression returned by an inlined method, which is shared by the expressions replacing its calls,
+    //so they keep the other mappings of their nodes, i.e., the mappings to the other call sites
+    private final Set<AbstractCodeMapping> sharedInlinedReturnedExpressionMappings = Collections.newSetFromMap(new IdentityHashMap<>());
     //the flattenings of the source trees, shared by all OptimizationData of the project and applied after all diffs are matched
     private DeferredFlattenings deferredFlattenings;
 
@@ -30,8 +33,12 @@ public class OptimizationData {
         return processedLeafMappings;
     }
 
-    public Set<AbstractCodeMapping> getSharedReturnedExpressionMappings() {
-        return sharedReturnedExpressionMappings;
+    public Set<AbstractCodeMapping> getSharedExtractedReturnedExpressionMappings() {
+        return sharedExtractedReturnedExpressionMappings;
+    }
+
+    public Set<AbstractCodeMapping> getSharedInlinedReturnedExpressionMappings() {
+        return sharedInlinedReturnedExpressionMappings;
     }
 
     public DeferredFlattenings getDeferredFlattenings() {

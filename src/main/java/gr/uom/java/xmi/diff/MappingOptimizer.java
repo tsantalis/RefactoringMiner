@@ -18,6 +18,7 @@ import org.refactoringminer.api.Refactoring;
 
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
@@ -576,9 +577,12 @@ public class MappingOptimizer {
 				boolean callerToExtractedMethodHasCompositeReplacement = false;
 				for(int i=0; i<callsExtractedInlinedMethod.size(); i++) {
 					if(callsExtractedInlinedMethod.get(i) == false) {
-						if(mappers.get(i).getContainer2().isGetter())
+						//the extracted method is the container2 of its mapper, and the inlined method is the container1 of its mapper,
+						//i.e., isEndMax() { return end == Character.MAX_VALUE; } inlined to contains(range) (commons-lang 13e38e1f)
+						VariableDeclarationContainer extractedOrInlined = inlineMapper(mappers.get(i)) ? mappers.get(i).getContainer1() : mappers.get(i).getContainer2();
+						if(extractedOrInlined.isGetter())
 							getterCount++;
-						if(mappers.get(i).getContainer2().isSetter())
+						if(extractedOrInlined.isSetter())
 							setterCount++;
 					}
 					else {
@@ -760,6 +764,10 @@ public class MappingOptimizer {
 			}
 		}
 		updateRefactorings(updatedMappers, refactorings);
+	}
+
+	private static boolean inlineMapper(UMLOperationBodyMapper mapper) {
+		return mapper.getParentMapper() != null && !mapper.getContainer1().equals(mapper.getParentMapper().getContainer1()) && mapper.getContainer2().equals(mapper.getParentMapper().getContainer2());
 	}
 
 	private boolean returnsValueReceivedInVariable(AbstractCodeMapping extractedMapping, UMLOperationBodyMapper extractedMapper, AbstractCodeMapping parentMapping, UMLOperationBodyMapper parentMapper) {

@@ -20,6 +20,7 @@ import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.AbstractStatement;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
+import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.LeafMapping;
 import gr.uom.java.xmi.decomposition.ReplacementUtil;
@@ -105,12 +106,26 @@ public class InlineOperationDetection {
 				}
 				if(otherAddedMethodsCalledWithSameOrMoreCallSites == 0 && (otherAddedMethodsCalled == 0 || mapper.getContainer2().stringRepresentation().size() > removedOperationInvocations.size() * removedOperation.stringRepresentation().size())) {
 					for(AbstractCall removedOperationInvocation : removedOperationInvocations) {
-						processRemovedOperation(removedOperation, refactorings, removedOperationInvocations, removedOperationInvocation);
+						processRemovedOperation(removedOperation, refactorings, removedOperationInvocations, removedOperationInvocation, removedOperationInvocations.size() == 1);
 					}
 				}
 				else {
+					//like ExtractOperationDetection, the call under the composite statement matched with the highest score, i.e., isStartMin() in
+					//return isStartMin() && end + 1 >= range.start; under if(range.isEndMax()), and not in the condition if(range.isStartMin()) (commons-lang 13e38e1f)
 					AbstractCall removedOperationInvocation = removedOperationInvocations.get(0);
-					processRemovedOperation(removedOperation, refactorings, removedOperationInvocations, removedOperationInvocation);
+					if(removedOperationInvocations.size() > 1) {
+						double maxScore = 0;
+						for(AbstractCall invocation : removedOperationInvocations) {
+							if(findParentMapping(invocation) instanceof CompositeStatementObjectMapping compositeMapping) {
+								double score = compositeMapping.getCompositeChildMatchingScore();
+								if(score > maxScore && score > 0.5) {
+									removedOperationInvocation = invocation;
+									maxScore = score;
+								}
+							}
+						}
+					}
+					processRemovedOperation(removedOperation, refactorings, removedOperationInvocations, removedOperationInvocation, true);
 				}
 			}
 		}
@@ -118,7 +133,7 @@ public class InlineOperationDetection {
 	}
 
 	private void processRemovedOperation(UMLOperation removedOperation, List<InlineOperationRefactoring> refactorings,
-			List<AbstractCall> removedOperationInvocations, AbstractCall removedOperationInvocation)
+			List<AbstractCall> removedOperationInvocations, AbstractCall removedOperationInvocation, boolean allCallSites)
 			throws RefactoringMinerTimedOutException {
 		if(removedOperationInvocation.isSuperCall()) {
 			return;
@@ -134,6 +149,9 @@ public class InlineOperationDetection {
 			callTreeMap.put(root, callTree);
 		}
 		UMLOperationBodyMapper operationBodyMapper = createMapperForInlinedMethod(mapper, removedOperation, removedOperationInvocation, false);
+		if(operationBodyMapper != null) {
+			ExtractOperationDetection.removeMappingsAssigningReturnedExpressionToAnotherVariable(operationBodyMapper, mapper, removedOperationInvocation, false);
+		}
 		StatementObject singleReturnStatement = removedOperation.singleReturnStatement();
 		if(operationBodyMapper != null && (operationBodyMapper.getMappings().isEmpty() || containsRefactoringWithIdenticalMappings(refactorings, operationBodyMapper)) && singleReturnStatement != null) {
 			String s = singleReturnStatement.getString();
@@ -185,6 +203,8 @@ public class InlineOperationDetection {
 			}
 			if(inlineMatchCondition(operationBodyMapper, mapper)) {
 				InlineOperationRefactoring inlineOperationRefactoring =	new InlineOperationRefactoring(operationBodyMapper, mapper.getContainer1(), removedOperationInvocations);
+				//a refactoring created for one of several calls covers that call, and a refactoring created for the call representing all calls covers all of them
+				inlineOperationRefactoring.mapReturnedExpressionAtCallSites(allCallSites ? removedOperationInvocations : List.of(removedOperationInvocation));
 				refactorings.add(inlineOperationRefactoring);
 			}
 			else {
@@ -257,6 +277,38 @@ public class InlineOperationDetection {
 			}
 		}
 		return removedOperationInvocations;
+	}
+
+	//like ExtractOperationDetection.findParentMapping, the mapping of the composite statement containing the statement with the call in the target method before the inline
+	private AbstractCodeMapping findParentMapping(AbstractCall operationInvocation) {
+		AbstractCodeFragment statementContainingOperationInvocation = null;
+		for(AbstractCodeFragment leaf : mapper.getNonMappedLeavesT1()) {
+			if(leaf.getLocationInfo().subsumes(operationInvocation.getLocationInfo())) {
+				statementContainingOperationInvocation = leaf;
+				break;
+			}
+		}
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(mapping instanceof LeafMapping) {
+				if(mapping.getFragment1().getLocationInfo().subsumes(operationInvocation.getLocationInfo())) {
+					statementContainingOperationInvocation = mapping.getFragment1();
+				}
+			}
+			if(statementContainingOperationInvocation != null) {
+				if(mapping.getFragment1().equals(statementContainingOperationInvocation.getParent())) {
+					return mapping;
+				}
+				if(statementContainingOperationInvocation.getParent() != null && statementContainingOperationInvocation.getParent().getParent() != null &&
+						statementContainingOperationInvocation.getParent().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) &&
+						mapping.getFragment1().equals(statementContainingOperationInvocation.getParent().getParent())) {
+					return mapping;
+				}
+				if(operationInvocation.getContainer() instanceof LambdaExpressionObject && mapping.getFragment1().getLambdas().contains(operationInvocation.getContainer())) {
+					return mapping;
+				}
+			}
+		}
+		return null;
 	}
 
 	private UMLOperationBodyMapper createMapperForInlinedMethod(UMLOperationBodyMapper mapper,

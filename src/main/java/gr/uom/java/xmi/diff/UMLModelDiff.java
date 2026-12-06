@@ -3468,9 +3468,9 @@ public class UMLModelDiff {
 		for(UMLClassDiff classDiff : commonClassDiffList) {
 			removedOperations.addAll(classDiff.getRemovedOperations());
 			for(Refactoring ref : classDiff.getRefactoringsBeforePostProcessing()) {
-				if(ref instanceof InlineOperationRefactoring) {
-					InlineOperationRefactoring extractRef = (InlineOperationRefactoring)ref;
-					removedOperations.add(extractRef.getInlinedOperation());
+				//a method inlined to several methods is listed once, i.e., isStartMin() inlined to contains(range) and isEmpty() (commons-lang 13e38e1f)
+				if(ref instanceof InlineOperationRefactoring inlineRef && !removedOperations.contains(inlineRef.getInlinedOperation())) {
+					removedOperations.add(inlineRef.getInlinedOperation());
 				}
 			}
 		}
@@ -6812,7 +6812,7 @@ public class UMLModelDiff {
 				if(localFunction && !mapper.getContainer1().getLocationInfo().getFilePath().equals(removedOperation.getLocationInfo().getFilePath())) {
 					continue;
 				}
-				if((mapper.nonMappedElementsT2() > 0 || includesReplacementInvolvingRemovedMethod(mapper.getReplacementsInvolvingMethodInvocation(), removedOperation, mapper.getContainer1(), mapper.getClassDiff())) && !mapper.containsInlineOperationRefactoring(removedOperation)) {
+				if((mapper.nonMappedElementsT2() > 0 || includesReplacementInvolvingRemovedMethod(mapper, removedOperation, mapper.getContainer1(), mapper.getClassDiff())) && !mapper.containsInlineOperationRefactoring(removedOperation)) {
 					List<AbstractCall> operationInvocations = mapper.getContainer1().getAllOperationInvocations();
 					List<AbstractCall> removedOperationInvocations = new ArrayList<AbstractCall>();
 					for(AbstractCall invocation : operationInvocations) {
@@ -6895,6 +6895,8 @@ public class UMLModelDiff {
 								UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap1, parameterToArgumentMap2, getUMLClassDiff(removedOperation.getClassName()), removedOperationInvocation, false);
 								if(moveAndInlineMatchCondition(operationBodyMapper, mapper)) {
 									InlineOperationRefactoring inlineOperationRefactoring =	new InlineOperationRefactoring(operationBodyMapper, mapper.getContainer1(), removedOperationInvocations);
+									//each call has its own refactoring, which covers that call
+									inlineOperationRefactoring.mapReturnedExpressionAtCallSites(List.of(removedOperationInvocation));
 									Set<Refactoring> refactoringsToBeRemoved = new LinkedHashSet<Refactoring>();
 									boolean skip = false;
 									for(Refactoring r : refactorings) {
@@ -7083,6 +7085,39 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	//like includesReplacementInvolvingAddedMethod, a non-exact mapping of a statement calling the removed method, which returns a single expression found in place of the call,
+	//i.e., if(range.isStartMin()) -> if(range.start == Character.MIN_VALUE) in the inner class CharRange.CharacterIterator, where isStartMin() of CharRange returns
+	//start == Character.MIN_VALUE (commons-lang 13e38e1f), and not return counter.count(cache.get(key)) -> return cache.get(key) for count(item) counting before return item
+	//(neo4j a26b6120), nor if(!graph.isJavaString(record)) -> if(className != "java.lang.String") (leakcanary 9e84be45)
+	private boolean includesReplacementInvolvingRemovedMethod(UMLOperationBodyMapper mapper, UMLOperation removedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
+		if(includesReplacementInvolvingRemovedMethod(mapper.getReplacementsInvolvingMethodInvocation(), removedOperation, caller, classDiff)) {
+			return true;
+		}
+		StatementObject returnStatement = removedOperation.singleReturnStatement();
+		if(returnStatement == null) {
+			return false;
+		}
+		Constants LANG = mapper.LANG1;
+		String statement = returnStatement.getString();
+		if(!statement.endsWith(LANG.STATEMENT_TERMINATION)) {
+			return false;
+		}
+		String returnedExpression = statement.substring(LANG.RETURN_SPACE.length(), statement.length() - LANG.STATEMENT_TERMINATION.length());
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(!mapping.isExact()) {
+				for(AbstractCall call : mapping.getFragment1().getMethodInvocations()) {
+					if(call.matchesOperation(removedOperation, caller, classDiff, this)) {
+						String expressionAtCallSite = ExtractOperationRefactoring.expressionAtCallSite(returnedExpression, returnStatement, removedOperation, call, LANG);
+						if(expressionAtCallSite != null && !mapping.getFragment2().findExpression(expressionAtCallSite).isEmpty()) {
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	private boolean includesReplacementInvolvingRemovedMethod(Set<Replacement> replacements, UMLOperation removedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
 		for(Replacement replacement : replacements) {
 			if(replacement instanceof MethodInvocationWithClassInstanceCreationReplacement) {
@@ -7198,18 +7233,27 @@ public class UMLModelDiff {
 
 	private boolean moveAndInlineMatchCondition(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) {
 		List<AbstractCodeMapping> mappingList = new ArrayList<AbstractCodeMapping>(operationBodyMapper.getMappings());
+		boolean inlinedIntoCallingComposite = false;
 		if((operationBodyMapper.getContainer1().isGetter() || operationBodyMapper.getContainer1().isDelegate() != null) && mappingList.size() == 1) {
+			AbstractCall invocation = operationBodyMapper.getOperationInvocation();
 			List<AbstractCodeMapping> parentMappingList = new ArrayList<AbstractCodeMapping>(parentMapper.getMappings());
 			for(AbstractCodeMapping mapping : parentMappingList) {
 				if(mapping.getFragment2().equals(mappingList.get(0).getFragment2())) {
 					return false;
 				}
+				//like extractAndMoveMatchCondition, the expression of a composite statement is inlined only if the composite statement called the inlined method in its place
+				//and the inlined method computes more than a returned variable, i.e., if(range.isStartMin()) -> if(range.start == Character.MIN_VALUE) in the inner class
+				//CharRange.CharacterIterator (commons-lang 13e38e1f), and not if the expression was already in place
 				if(mapping instanceof CompositeStatementObjectMapping) {
 					CompositeStatementObjectMapping compositeMapping = (CompositeStatementObjectMapping)mapping;
 					CompositeStatementObject fragment2 = (CompositeStatementObject)compositeMapping.getFragment2();
 					for(AbstractExpression expression : fragment2.getExpressions()) {
 						if(expression.equals(mappingList.get(0).getFragment2())) {
-							return false;
+							if(invocation == null || !compositeMapping.getFragment1().getMethodInvocations().contains(invocation) || returnsVariable(mappingList.get(0).getFragment1(), operationBodyMapper.LANG1) ||
+									compositeMapping.getFragment1().getString().contains(expression.getString())) {
+								return false;
+							}
+							inlinedIntoCallingComposite = true;
 						}
 					}
 				}
@@ -7247,7 +7291,7 @@ public class UMLModelDiff {
 				}
 			}
 			if(mapping.getFragment1() instanceof StatementObject && mapping.getFragment2() instanceof AbstractExpression &&
-					(mapping.getFragment2().getString().endsWith("++") || mapping.getFragment2().getString().contains(" == "))) {
+					(mapping.getFragment2().getString().endsWith("++") || (mapping.getFragment2().getString().contains(" == ") && !inlinedIntoCallingComposite))) {
 				mappings--;
 			}
 			else if(mapping.getFragment1() instanceof StatementObject && mapping.getFragment2() instanceof StatementObject &&

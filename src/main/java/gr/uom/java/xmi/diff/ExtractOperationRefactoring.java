@@ -155,7 +155,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 			return;
 		}
 		for(AbstractCall call : calls) {
-			String expression1 = expressionAtCallSite(returnedExpression, returnStatement, operation, call);
+			String expression1 = expressionAtCallSite(returnedExpression, returnStatement, operation, call, LANG2);
 			if(expression1 == null) {
 				continue;
 			}
@@ -174,7 +174,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 	}
 
 	//the returned expression with the arguments of the call in place of the parameters, and the fields qualified with the receiver of the call
-	private String expressionAtCallSite(String returnedExpression, StatementObject returnStatement, UMLOperation operation, AbstractCall call) {
+	static String expressionAtCallSite(String returnedExpression, StatementObject returnStatement, UMLOperation operation, AbstractCall call, Constants LANG) {
 		List<String> parameterNames = operation.getParameterNameList();
 		if(parameterNames.size() != call.arguments().size()) {
 			return null;
@@ -184,19 +184,19 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 		for(int i=0; i<parameterNames.size(); i++) {
 			replacements.put(parameterNames.get(i), call.arguments().get(i));
 		}
-		if(receiver != null && !receiver.equals(LANG2.THIS)) {
+		if(receiver != null && !receiver.equals(LANG.THIS)) {
 			//the parts of a qualified name are not fields, i.e., Character and MIN_VALUE in Character.MIN_VALUE
 			Set<String> qualifiedNameParts = new LinkedHashSet<>();
 			for(LeafExpression variable : returnStatement.getVariables()) {
 				String name = variable.getString();
-				if(name.contains(".") && !name.startsWith(LANG2.THIS_DOT)) {
+				if(name.contains(".") && !name.startsWith(LANG.THIS_DOT)) {
 					qualifiedNameParts.addAll(List.of(name.split("\\.")));
 				}
 			}
 			for(LeafExpression variable : returnStatement.getVariables()) {
 				String name = variable.getString();
-				if(name.startsWith(LANG2.THIS_DOT)) {
-					name = name.substring(LANG2.THIS_DOT.length());
+				if(name.startsWith(LANG.THIS_DOT)) {
+					name = name.substring(LANG.THIS_DOT.length());
 				}
 				if(!parameterNames.contains(name) && !name.contains(".") && !qualifiedNameParts.contains(name) && operation.getVariableDeclaration(name) == null) {
 					replacements.put(name, receiver + "." + name);
@@ -206,7 +206,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 		String expression = returnedExpression;
 		for(Map.Entry<String, String> entry : replacements.entrySet()) {
 			if(!entry.getKey().equals(entry.getValue())) {
-				Pattern name = Pattern.compile("(?<![\\w.$])(" + Pattern.quote(LANG2.THIS_DOT) + ")?" + Pattern.quote(entry.getKey()) + "(?![\\w$(])");
+				Pattern name = Pattern.compile("(?<![\\w.$])(" + Pattern.quote(LANG.THIS_DOT) + ")?" + Pattern.quote(entry.getKey()) + "(?![\\w$(])");
 				expression = name.matcher(expression).replaceAll(Matcher.quoteReplacement(entry.getValue()));
 			}
 		}
@@ -215,7 +215,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 
 	//the statement already called the method before, so the call replaced no code, i.e., parameters = matchClause.resolveParameters(parameters)
 	//with matchClause.resolveParameters(parameters) before, where resolveParameters returning parameters is added to MatchClause (spring-data-neo4j 4a8f404c)
-	private static boolean callsMethodNamed(AbstractCodeFragment fragment, String name) {
+	static boolean callsMethodNamed(AbstractCodeFragment fragment, String name) {
 		for(AbstractCall invocation : fragment.getMethodInvocations()) {
 			if(invocation.getName().equals(name)) {
 				return true;
@@ -224,7 +224,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 		return false;
 	}
 
-	private static boolean containsCall(AbstractCodeFragment fragment, AbstractCall call) {
+	static boolean containsCall(AbstractCodeFragment fragment, AbstractCall call) {
 		if(fragment instanceof CompositeStatementObject composite) {
 			for(AbstractExpression expression : composite.getExpressions()) {
 				if(expression.getLocationInfo().subsumes(call.getLocationInfo())) {

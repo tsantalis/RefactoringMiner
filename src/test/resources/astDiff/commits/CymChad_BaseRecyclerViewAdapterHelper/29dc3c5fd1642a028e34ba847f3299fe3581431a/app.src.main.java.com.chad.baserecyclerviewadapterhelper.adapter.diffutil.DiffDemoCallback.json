@@ -1605,6 +1605,17 @@
   "firstEndPos" : 1158,
   "secondEndPos" : 1119
 }, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "&&",
+  "secondLabel" : "&&",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 1178,
+  "secondPos" : 1139,
+  "firstEndPos" : 1180,
+  "secondEndPos" : 1141
+}, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",
   "firstLabel" : "",

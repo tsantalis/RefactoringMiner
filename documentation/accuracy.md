@@ -307,7 +307,7 @@ Python commits may not always be syntactically valid, leading to parsing errors.
 
 **File**: [kotlin-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/kotlin-dataset/data.json)
 
-As of **December 4, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 5, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
@@ -331,10 +331,10 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 |Extract Subclass| 2  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|13  |  0  |  0  | 1.000  | 1.000|
 |Extract And Move Method|25  |  0  |  0  | 1.000  | 1.000|
-|Move And Inline Method|26  |  0  |  0  | 1.000  | 1.000|
+|Move And Inline Method|27  |  0  |  0  | 1.000  | 1.000|
 |Rename Package| 3  |  0  |  0  | 1.000  | 1.000|
 |Move Package| 5  |  0  |  0  | 1.000  | 1.000|
-|Extract Variable|19  |  0  |  0  | 1.000  | 1.000|
+|Extract Variable|18  |  0  |  0  | 1.000  | 1.000|
 |Extract Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|16  |  1  |  0  | 0.941  | 1.000|
 |Inline Attribute| 3  |  0  |  0  | 1.000  | 1.000|
@@ -392,15 +392,15 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/javascript-dataset/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **November 13, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 5, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|171  |  2  |  0  | 0.988  | 1.000|
+|**Total**|172  |  2  |  0  | 0.989  | 1.000|
 |Extract Method|24  |  0  |  0  | 1.000  | 1.000|
 |Rename Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|10  |  0  |  0  | 1.000  | 1.000|
-|Move Method| 6  |  0  |  0  | 1.000  | 1.000|
+|Move Method| 7  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Method|13  |  0  |  0  | 1.000  | 1.000|
 |Move Class| 2  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Class| 1  |  0  |  0  | 1.000  | 1.000|

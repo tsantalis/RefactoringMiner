@@ -3223,6 +3223,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.nonMappedInnerNodesT2 = new ArrayList<CompositeStatementObject>();
 		this.parameterNameList1 = container1.getParameterNameList();
 		this.parameterNameList2 = container2.getParameterNameList();
+		//the parent mapper collapsing the anonymous class and lambda maps their statements with the operations declaring them,
+		//the same mappings found here get the same operations, i.e., they are equal and not added twice to the parent mapper (jabref ConsistencyCheckAction)
+		this.codeFragmentOperationMap1.putAll(parentMapper.codeFragmentOperationMap1);
+		this.codeFragmentOperationMap2.putAll(parentMapper.codeFragmentOperationMap2);
 		if(anonymousClassOperation.getBody() != null) {
 			CompositeStatementObject composite1 = anonymousClassOperation.getBody().getCompositeStatement();
 			if(lambda2.getBody() != null) {
@@ -3237,6 +3241,43 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		checkUnmatchedStatementsBeingCommented(anonymousClassOperation.getComments(), lambda2.getComments());
 		this.commentListDiff = new UMLCommentListDiff(anonymousClassOperation.getComments(), lambda2.getComments(), this);
+	}
+
+	//the mirror of the anonymous class operation replaced with a lambda, i.e., a lambda passed as argument replaced with an object literal holding the lambda as method,
+	//this.cache.performTransaction((cache) => {...}) -> this.cache.batch({ update: (cache) => {...}, ... }) (apollo-client c3fceda8)
+	protected UMLOperationBodyMapper(LambdaExpressionObject lambda1, UMLOperation anonymousClassOperation, UMLOperationBodyMapper parentMapper) throws RefactoringMinerTimedOutException {
+		this.argumentization = new Argumentization(parentMapper.argumentization);
+		this.classDiff = parentMapper.classDiff;
+		this.modelDiff = classDiff != null ? classDiff.getModelDiff() : null;
+		this.container1 = parentMapper.container1;
+		this.container2 = parentMapper.container2;
+		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
+		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
+		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
+		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
+		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
+		this.nonMappedInnerNodesT2 = new ArrayList<CompositeStatementObject>();
+		this.parameterNameList1 = container1.getParameterNameList();
+		this.parameterNameList2 = container2.getParameterNameList();
+		//the parent mapper collapsing the anonymous class and lambda maps their statements with the operations declaring them,
+		//the same mappings found here get the same operations, i.e., they are equal and not added twice to the parent mapper (jabref ConsistencyCheckAction)
+		this.codeFragmentOperationMap1.putAll(parentMapper.codeFragmentOperationMap1);
+		this.codeFragmentOperationMap2.putAll(parentMapper.codeFragmentOperationMap2);
+		if(anonymousClassOperation.getBody() != null) {
+			CompositeStatementObject composite2 = anonymousClassOperation.getBody().getCompositeStatement();
+			if(lambda1.getBody() != null) {
+				CompositeStatementObject composite1 = lambda1.getBody().getCompositeStatement();
+				processCompositeStatements(composite1.getLeaves(), composite2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
+			}
+			else if(lambda1.getExpression() != null) {
+				List<AbstractCodeFragment> leaves1 = new ArrayList<AbstractCodeFragment>();
+				leaves1.add(lambda1.getExpression());
+				processCompositeStatements(leaves1, composite2.getLeaves(), new ArrayList<CompositeStatementObject>(), composite2.getInnerNodes());
+			}
+		}
+		checkUnmatchedStatementsBeingCommented(lambda1.getComments(), anonymousClassOperation.getComments());
+		this.commentListDiff = new UMLCommentListDiff(lambda1.getComments(), anonymousClassOperation.getComments(), this);
 	}
 
 	private static boolean declaredInBody(AbstractCodeFragment statement, VariableDeclarationContainer container) {
@@ -10910,94 +10951,102 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		if(operationInvocation == null) {
 			return null;
 		}
-		//Extract Method scenario 
+		//the call is in the target method of an extracted method (fragment2 side), and in the source method of an inlined method (fragment1 side),
+		//and the location of a call on one side may be subsumed by an unrelated statement at the same offsets on the other side of the same file (apollo-client c3fceda8)
+		boolean extractScenario = callSiteOperation == null || callSiteOperation == parentMapper.container2;
+		boolean inlineScenario = callSiteOperation == null || callSiteOperation == parentMapper.container1;
 		AbstractCodeFragment statementContainingOperationInvocation = null; 
-		for(AbstractCodeFragment leaf : parentMapper.getNonMappedLeavesT2()) { 
-			if(leaf.getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
-				statementContainingOperationInvocation = leaf; 
-				break; 
-			} 
-		} 
-		for(AbstractCodeMapping mapping : parentMapper.getMappings()) { 
-			if(mapping instanceof LeafMapping) { 
-				if(mapping.getFragment2().getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
-					statementContainingOperationInvocation = mapping.getFragment2(); 
-				} 
-			} 
-			if(statementContainingOperationInvocation != null) { 
-				if(mapping.getFragment2().equals(statementContainingOperationInvocation.getParent())) { 
-					boolean extractedStatement = parentMapper.extractedStatements.containsKey(this.container2) && parentMapper.extractedStatements.get(this.container2).contains(mapping.getFragment1());
-					for(UMLOperationBodyMapper childMapper : parentMapper.getChildMappers()) {
-						if(childMapper.mappingHashcodesT1.contains(mapping.getFragment1().hashCode())) {
-							extractedStatement = true;
-						}
-					}
-					if(!extractedStatement)
-						return mapping; 
-				} 
-				if(statementContainingOperationInvocation.getParent() != null && statementContainingOperationInvocation.getParent().getParent() != null && 
-						statementContainingOperationInvocation.getParent().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) && 
-						mapping.getFragment2().equals(statementContainingOperationInvocation.getParent().getParent())) { 
-					return mapping; 
-				} 
-				if(operationInvocation.getContainer() instanceof LambdaExpressionObject && mapping.getFragment2().getLambdas().contains(operationInvocation.getContainer())) {
-					return mapping;
-				}
-			} 
-		} 
-		if(nested && parentMapper.getParentMapper() != null) {
-			for(AbstractCodeFragment leaf : parentMapper.getParentMapper().getNonMappedLeavesT2()) { 
-				AbstractCall call = leaf.invocationCoveringEntireFragment();
-				if(call != null && call.matchesOperation(parentMapper.getContainer2(), parentMapper.getParentMapper().getContainer2(), classDiff, modelDiff)) {
+		if(extractScenario) {
+			//Extract Method scenario 
+			for(AbstractCodeFragment leaf : parentMapper.getNonMappedLeavesT2()) { 
+				if(leaf.getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
 					statementContainingOperationInvocation = leaf; 
 					break; 
-				}
-			}
-			for(AbstractCodeMapping mapping : parentMapper.getParentMapper().getMappings()) { 
+				} 
+			} 
+			for(AbstractCodeMapping mapping : parentMapper.getMappings()) { 
+				if(mapping instanceof LeafMapping) { 
+					if(mapping.getFragment2().getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
+						statementContainingOperationInvocation = mapping.getFragment2(); 
+					} 
+				} 
 				if(statementContainingOperationInvocation != null) { 
 					if(mapping.getFragment2().equals(statementContainingOperationInvocation.getParent())) { 
-						return mapping; 
+						boolean extractedStatement = parentMapper.extractedStatements.containsKey(this.container2) && parentMapper.extractedStatements.get(this.container2).contains(mapping.getFragment1());
+						for(UMLOperationBodyMapper childMapper : parentMapper.getChildMappers()) {
+							if(childMapper.mappingHashcodesT1.contains(mapping.getFragment1().hashCode())) {
+								extractedStatement = true;
+							}
+						}
+						if(!extractedStatement)
+							return mapping; 
 					} 
 					if(statementContainingOperationInvocation.getParent() != null && statementContainingOperationInvocation.getParent().getParent() != null && 
 							statementContainingOperationInvocation.getParent().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) && 
 							mapping.getFragment2().equals(statementContainingOperationInvocation.getParent().getParent())) { 
 						return mapping; 
 					} 
+					if(operationInvocation.getContainer() instanceof LambdaExpressionObject && mapping.getFragment2().getLambdas().contains(operationInvocation.getContainer())) {
+						return mapping;
+					}
+				} 
+			} 
+			if(nested && parentMapper.getParentMapper() != null) {
+				for(AbstractCodeFragment leaf : parentMapper.getParentMapper().getNonMappedLeavesT2()) { 
+					AbstractCall call = leaf.invocationCoveringEntireFragment();
+					if(call != null && call.matchesOperation(parentMapper.getContainer2(), parentMapper.getParentMapper().getContainer2(), classDiff, modelDiff)) {
+						statementContainingOperationInvocation = leaf; 
+						break; 
+					}
+				}
+				for(AbstractCodeMapping mapping : parentMapper.getParentMapper().getMappings()) { 
+					if(statementContainingOperationInvocation != null) { 
+						if(mapping.getFragment2().equals(statementContainingOperationInvocation.getParent())) { 
+							return mapping; 
+						} 
+						if(statementContainingOperationInvocation.getParent() != null && statementContainingOperationInvocation.getParent().getParent() != null && 
+								statementContainingOperationInvocation.getParent().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) && 
+								mapping.getFragment2().equals(statementContainingOperationInvocation.getParent().getParent())) { 
+							return mapping; 
+						} 
+					}
 				}
 			}
+			//check if the parent statement is the body of parentMapper.container2
+			if(statementContainingOperationInvocation != null && statementContainingOperationInvocation.getParent() != null && parentMapper.container2.getBody() != null &&
+					statementContainingOperationInvocation.getParent().equals(parentMapper.container2.getBody().getCompositeStatement())) {
+				return null;
+			}
 		}
-		//check if the parent statement is the body of parentMapper.container2
-		if(statementContainingOperationInvocation != null && statementContainingOperationInvocation.getParent() != null && parentMapper.container2.getBody() != null &&
-				statementContainingOperationInvocation.getParent().equals(parentMapper.container2.getBody().getCompositeStatement())) {
-			return null;
+		if(inlineScenario) {
+			//Inline Method scenario 
+			for(AbstractCodeFragment leaf : parentMapper.getNonMappedLeavesT1()) { 
+				if(leaf.getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
+					statementContainingOperationInvocation = leaf; 
+					break; 
+				} 
+			} 
+			for(AbstractCodeMapping mapping : parentMapper.getMappings()) { 
+				if(mapping instanceof LeafMapping) { 
+					if(mapping.getFragment1().getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
+						statementContainingOperationInvocation = mapping.getFragment1(); 
+					} 
+				} 
+				if(statementContainingOperationInvocation != null) { 
+					if(mapping.getFragment1().equals(statementContainingOperationInvocation.getParent())) { 
+						return mapping; 
+					} 
+					if(statementContainingOperationInvocation.getParent() != null && statementContainingOperationInvocation.getParent().getParent() != null && 
+							statementContainingOperationInvocation.getParent().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) && 
+							mapping.getFragment1().equals(statementContainingOperationInvocation.getParent().getParent())) { 
+						return mapping; 
+					} 
+					if(operationInvocation.getContainer() instanceof LambdaExpressionObject && mapping.getFragment1().getLambdas().contains(operationInvocation.getContainer())) {
+						return mapping;
+					}
+				} 
+			}
 		}
-		//Inline Method scenario 
-		for(AbstractCodeFragment leaf : parentMapper.getNonMappedLeavesT1()) { 
-			if(leaf.getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
-				statementContainingOperationInvocation = leaf; 
-				break; 
-			} 
-		} 
-		for(AbstractCodeMapping mapping : parentMapper.getMappings()) { 
-			if(mapping instanceof LeafMapping) { 
-				if(mapping.getFragment1().getLocationInfo().subsumes(operationInvocation.getLocationInfo())) { 
-					statementContainingOperationInvocation = mapping.getFragment1(); 
-				} 
-			} 
-			if(statementContainingOperationInvocation != null) { 
-				if(mapping.getFragment1().equals(statementContainingOperationInvocation.getParent())) { 
-					return mapping; 
-				} 
-				if(statementContainingOperationInvocation.getParent() != null && statementContainingOperationInvocation.getParent().getParent() != null && 
-						statementContainingOperationInvocation.getParent().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) && 
-						mapping.getFragment1().equals(statementContainingOperationInvocation.getParent().getParent())) { 
-					return mapping; 
-				} 
-				if(operationInvocation.getContainer() instanceof LambdaExpressionObject && mapping.getFragment1().getLambdas().contains(operationInvocation.getContainer())) {
-					return mapping;
-				}
-			} 
-		} 
 		return null; 
 	} 
 
@@ -11834,7 +11883,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 			else if(parentMapping != null) {
-				if(mappingToCheck.getFragment2().getLocationInfo().getStartLine() >= parentMapping.getFragment2().getLocationInfo().getStartLine() &&
+				if(callsToInlinedMethod > 0) {
+					//the mirror of the Extract Method scenario below, as the inlined statements are on the side of fragment2
+					if(mappingToCheck.getFragment1().getLocationInfo().getStartLine() >= parentMapping.getFragment1().getLocationInfo().getStartLine() &&
+							mappingToCheck.getFragment1().getLocationInfo().getStartLine() <= parentMapping.getFragment1().getLocationInfo().getEndLine()) {
+						return mappingToCheck.getFragment2().getLocationInfo().getStartLine() >= parentMapping.getFragment2().getLocationInfo().getStartLine() &&
+								mappingToCheck.getFragment2().getLocationInfo().getStartLine() <= parentMapping.getFragment2().getLocationInfo().getEndLine();
+					}
+				}
+				else if(mappingToCheck.getFragment2().getLocationInfo().getStartLine() >= parentMapping.getFragment2().getLocationInfo().getStartLine() &&
 						mappingToCheck.getFragment2().getLocationInfo().getStartLine() <= parentMapping.getFragment2().getLocationInfo().getEndLine()) {
 					return mappingToCheck.getFragment1().getLocationInfo().getStartLine() >= parentMapping.getFragment1().getLocationInfo().getStartLine() &&
 							mappingToCheck.getFragment1().getLocationInfo().getStartLine() <= parentMapping.getFragment1().getLocationInfo().getEndLine();
@@ -12650,6 +12707,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					else if(mapping.getReplacementTypes().equals(replacementTypes)) {
 						if(!(replacementTypes.size() == 1 && replacementTypes.contains(ReplacementType.ANONYMOUS_CLASS_DECLARATION_REPLACED_WITH_LAMBDA)) &&
+								!(replacementTypes.size() == 1 && replacementTypes.contains(ReplacementType.LAMBDA_REPLACED_WITH_ANONYMOUS_CLASS_DECLARATION)) &&
 								!(replacementTypes.size() == 1 && replacementTypes.contains(ReplacementType.TYPE))) {
 							mappingsWithSameReplacementTypes.add(mapping);
 						}

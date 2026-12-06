@@ -73,7 +73,8 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
         Tree srcTree = input.src.getRoot();
         Tree dstTree = input.dst.getRoot();
         ExtendedMultiMappingStore lastStepMappingStore = new ExtendedMultiMappingStore(srcTree,dstTree,astDiff.LANG1,astDiff.LANG2);
-        ExtendedMultiMappingStore sharedReturnedExpressionStore = new ExtendedMultiMappingStore(srcTree,dstTree,astDiff.LANG1,astDiff.LANG2);
+        ExtendedMultiMappingStore sharedExtractedReturnedExpressionStore = new ExtendedMultiMappingStore(srcTree,dstTree,astDiff.LANG1,astDiff.LANG2);
+        ExtendedMultiMappingStore sharedInlinedReturnedExpressionStore = new ExtendedMultiMappingStore(srcTree,dstTree,astDiff.LANG1,astDiff.LANG2);
         for (AbstractCodeMapping lastStepMapping : optimizationData.getLastStepMappings()) {
             if (lastStepMapping.getFragment1().getLocationInfo().getCodeElementType().equals(LocationInfo.CodeElementType.STRING_LITERAL)
                     && lastStepMapping.getFragment2().getLocationInfo().getCodeElementType().equals(LocationInfo.CodeElementType.STRING_LITERAL))
@@ -113,7 +114,9 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
                 //the expression returned by an extracted method is shared by all its call sites, so its sources do not replace each other,
                 //i.e., start == Character.MIN_VALUE in isStartMin() mapped with start == Character.MIN_VALUE for isStartMin()
                 //and range.start == Character.MIN_VALUE for range.isStartMin() (commons-lang e66ad3dd)
-                ExtendedMultiMappingStore overrideStore = optimizationData.getSharedReturnedExpressionMappings().contains(lastStepMapping) ? sharedReturnedExpressionStore : lastStepMappingStore;
+                //and likewise, the expression returned by an inlined method is shared by all the expressions replacing its calls (commons-lang 13e38e1f)
+                ExtendedMultiMappingStore overrideStore = optimizationData.getSharedExtractedReturnedExpressionMappings().contains(lastStepMapping) ? sharedExtractedReturnedExpressionStore :
+                        optimizationData.getSharedInlinedReturnedExpressionMappings().contains(lastStepMapping) ? sharedInlinedReturnedExpressionStore : lastStepMappingStore;
                 ExtendedMultiMappingStore store = needToOverride(input, srcExp, dstExp) ? overrideStore : input.getAllMappings();
                 if (store == overrideStore)
                     new IgnoringCommentsLeafMatcher(astDiff.LANG1, astDiff.LANG2).match(srcExp, dstExp, overrideStore);
@@ -138,7 +141,7 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
             }
         }
         ExtendedMultiMappingStore allMappings = input.getAllMappings();
-        allMappings.replaceWithOptimizedMappings(lastStepMappingStore, sharedReturnedExpressionStore);
+        allMappings.replaceWithOptimizedMappings(lastStepMappingStore, sharedExtractedReturnedExpressionStore, sharedInlinedReturnedExpressionStore);
         allMappings.replaceWithOptimizedMappings(optimizationData.getSubtreeMappings());
     }
 

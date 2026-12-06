@@ -317,6 +317,9 @@ public class ExtractOperationDetection {
 			callTreeMap.put(root, callTree);
 		}
 		UMLOperationBodyMapper operationBodyMapper = createMapperForExtractedMethod(mapper, mapper.getContainer1(), addedOperation, addedOperationInvocation, false);
+		if(operationBodyMapper != null) {
+			removeMappingsAssigningReturnedExpressionToAnotherVariable(operationBodyMapper, mapper, addedOperationInvocation, true);
+		}
 		StatementObject singleReturnStatement = addedOperation.singleReturnStatement();
 		if(operationBodyMapper != null && (operationBodyMapper.getMappings().isEmpty() || containsRefactoringWithIdenticalMappings(refactorings, operationBodyMapper)) && singleReturnStatement != null) {
 			String s = singleReturnStatement.getString();
@@ -533,7 +536,7 @@ public class ExtractOperationDetection {
 			}
 		}
 		for(AbstractCodeMapping mapping : mapper.getMappings()) {
-			if(mapping.isExact() && mapping.getReplacementsInvolvingMethodInvocation().isEmpty() && mapping.getFragment1().getLambdas().size() == mapping.getFragment2().getLambdas().size()) {
+			if(exactlyMappedInvocations(mapping)) {
 				for(AbstractCall invocation : mapping.getFragment2().getMethodInvocations()) {
 					for(ListIterator<AbstractCall> iterator = operationInvocations.listIterator(); iterator.hasNext();) {
 						AbstractCall matchingInvocation = iterator.next();
@@ -548,9 +551,121 @@ public class ExtractOperationDetection {
 		for(AbstractCodeFragment statement : mapper.getNonMappedLeavesT2()) {
 			addStatementInvocations(operationInvocations, statement);
 		}
+		removeInvocationsInExactLambdaMappings(operationInvocations, mapper);
 		addFunctionReferencesInJsxElements(operationInvocations, mapper);
 		addPytestFixtureParameters(operationInvocations, mapper);
 		return operationInvocations;
+	}
+
+	//the expression returned by an extracted or inlined method replaces the call, so the caller assigns it to the variable the call is assigned to,
+	//or to the variable that variable is renamed to, i.e., the call of currentBatch = emptyBatch(), whose currentBatch is renamed to currentBatches,
+	//is not inlined to the new batchStartTimes = config.getCursors()...collect(Collectors.toMap(identity(), partition -> start)) (nakadi 25d26f5f)
+	static void removeMappingsAssigningReturnedExpressionToAnotherVariable(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper, AbstractCall invocation, boolean extract) {
+		//the call of a delegate, i.e., services = this.buildKernelServices() calling buildKernelServices(xml), does not assign the value returned by the mapped method (infinispan 8f446b6d)
+		VariableDeclarationContainer calledOperation = extract ? operationBodyMapper.getContainer2() : operationBodyMapper.getContainer1();
+		if(!invocation.getName().equals(calledOperation.getName()) || invocation.arguments().size() != calledOperation.getParameterNameList().size()) {
+			return;
+		}
+		VariableDeclarationContainer caller = extract ? parentMapper.getContainer2() : parentMapper.getContainer1();
+		AbstractCodeFragment callStatement = statementContaining(caller, invocation);
+		if(callStatement == null) {
+			return;
+		}
+		String callVariable = assignedVariable(callStatement, invocation.actualString());
+		if(callVariable == null) {
+			return;
+		}
+		Set<String> renamedVariables = new HashSet<String>();
+		for(AbstractCodeMapping mapping : parentMapper.getMappings()) {
+			for(Replacement r : mapping.getReplacements()) {
+				if(r.getType().equals(ReplacementType.VARIABLE_NAME)) {
+					if(extract && r.getAfter().equals(callVariable)) {
+						renamedVariables.add(r.getBefore());
+					}
+					else if(!extract && r.getBefore().equals(callVariable)) {
+						renamedVariables.add(r.getAfter());
+					}
+				}
+			}
+		}
+		if(renamedVariables.isEmpty()) {
+			return;
+		}
+		List<AbstractCodeMapping> contradictingStatementMappings = new ArrayList<AbstractCodeMapping>();
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			AbstractCodeFragment returnStatement = extract ? mapping.getFragment2() : mapping.getFragment1();
+			AbstractCodeFragment callerStatement = extract ? mapping.getFragment1() : mapping.getFragment2();
+			if(returnStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.RETURN_STATEMENT)) {
+				String variable = assignedVariable(callerStatement, null);
+				if(variable != null && !variable.equals(callVariable) && !renamedVariables.contains(variable)) {
+					contradictingStatementMappings.add(mapping);
+				}
+			}
+		}
+		List<AbstractCodeMapping> mappingsToRemove = new ArrayList<AbstractCodeMapping>();
+		for(AbstractCodeMapping statementMapping : contradictingStatementMappings) {
+			for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+				if(statementMapping.getFragment1().getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
+						statementMapping.getFragment2().getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+					mappingsToRemove.add(mapping);
+				}
+			}
+		}
+		for(AbstractCodeMapping mapping : mappingsToRemove) {
+			operationBodyMapper.removeMapping(mapping);
+		}
+	}
+
+	private static AbstractCodeFragment statementContaining(VariableDeclarationContainer container, AbstractCall invocation) {
+		if(container.getBody() == null) {
+			return null;
+		}
+		for(AbstractCodeFragment leaf : container.getBody().getCompositeStatement().getLeaves()) {
+			if(leaf.getLocationInfo().subsumes(invocation.getLocationInfo())) {
+				return leaf;
+			}
+		}
+		return null;
+	}
+
+	private static final java.util.regex.Pattern ASSIGNMENT = java.util.regex.Pattern.compile("([\\w$.]+)\\s*=\\s*([^=].*)", java.util.regex.Pattern.DOTALL);
+
+	//the variable a statement declares or assigns, with the given value when one is given
+	private static String assignedVariable(AbstractCodeFragment statement, String value) {
+		for(VariableDeclaration declaration : statement.getVariableDeclarations()) {
+			if(declaration.getInitializer() != null && (value == null || declaration.getInitializer().getString().equals(value))) {
+				return declaration.getVariableName();
+			}
+		}
+		String s = statement.getString().trim();
+		if(s.endsWith(";")) {
+			s = s.substring(0, s.length()-1).trim();
+		}
+		java.util.regex.Matcher matcher = ASSIGNMENT.matcher(s);
+		if(matcher.matches() && (value == null || matcher.group(2).equals(value))) {
+			return matcher.group(1);
+		}
+		return null;
+	}
+
+	private static boolean exactlyMappedInvocations(AbstractCodeMapping mapping) {
+		return mapping.isExact() && mapping.getReplacementsInvolvingMethodInvocation().isEmpty() && mapping.getFragment1().getLambdas().size() == mapping.getFragment2().getLambdas().size();
+	}
+
+	//the statements of nested callbacks are mapped by the lambda mappers, while the parent mapper may keep them (or the statement passing the callback)
+	//in its non-mapped leaves, i.e., the unchanged socket = useSecureConnection ? tls.connect({...}) : net.createConnection(connectOptions)
+	//in the callback of ws.on('message', async (data) => {...}), whose tls.connect({...}) is not a call to the extracted connect(connectionInfo) (compass 00209272)
+	private static void removeInvocationsInExactLambdaMappings(List<AbstractCall> operationInvocations, UMLOperationBodyMapper mapper) {
+		for(UMLOperationBodyMapper lambdaMapper : mapper.getLambdaMappers()) {
+			for(AbstractCodeMapping mapping : lambdaMapper.getMappings()) {
+				if(exactlyMappedInvocations(mapping)) {
+					for(AbstractCall invocation : mapping.getFragment2().getMethodInvocations()) {
+						operationInvocations.removeIf(i -> i.getLocationInfo().equals(invocation.getLocationInfo()));
+					}
+				}
+			}
+			removeInvocationsInExactLambdaMappings(operationInvocations, lambdaMapper);
+		}
 	}
 
 	//the pytest fixtures requested by the new parameters of a test or fixture, which pytest calls before it,

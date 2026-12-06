@@ -1303,6 +1303,8 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         private final List<LocationInfo> members2 = new ArrayList<>();
         private final Map<LocationInfo, LocationInfo> paired1 = new java.util.HashMap<>();
         private final Map<LocationInfo, LocationInfo> paired2 = new java.util.HashMap<>();
+        private final java.util.Set<LocationInfo> removed1 = new java.util.HashSet<>();
+        private final java.util.Set<LocationInfo> added2 = new java.util.HashSet<>();
 
         AnonymousClassMembers(UMLOperationBodyMapper mapper) {
             for (UMLAnonymousClassDiff diff : mapper.getAnonymousClassDiffs()) {
@@ -1318,6 +1320,14 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                     pair(operationMapper.getContainer1().getLocationInfo(), operationMapper.getContainer2().getLocationInfo());
                 for (gr.uom.java.xmi.diff.UMLAttributeDiff attributeDiff : diff.getAttributeDiffList())
                     pair(attributeDiff.getRemovedAttribute().getLocationInfo(), attributeDiff.getAddedAttribute().getLocationInfo());
+                for (gr.uom.java.xmi.UMLOperation operation : diff.getRemovedOperations())
+                    removed1.add(operation.getLocationInfo());
+                for (UMLAttribute attribute : diff.getRemovedAttributes())
+                    removed1.add(attribute.getLocationInfo());
+                for (gr.uom.java.xmi.UMLOperation operation : diff.getAddedOperations())
+                    added2.add(operation.getLocationInfo());
+                for (UMLAttribute attribute : diff.getAddedAttributes())
+                    added2.add(attribute.getLocationInfo());
             }
         }
 
@@ -1334,15 +1344,38 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         boolean crossMember(Tree src, Tree dst) {
             if (paired1.isEmpty())
                 return false;
-            LocationInfo member1 = innermost(members1, src);
-            LocationInfo member2 = innermost(members2, dst);
+            LocationInfo member1 = member(members1, src);
+            LocationInfo member2 = member(members2, dst);
             if (member1 == null || member2 == null)
                 return false;
+            //a member the anonymous class diff removed is not another member it added, i.e., createEvent: function(e, chart) {...} moved out of the
+            //object literal of Chart.js 312773ba is not mapped to the added addEventListener: function(chart, type, listener) {...}
+            if (removed1.contains(member1) && added2.contains(member2))
+                return true;
             LocationInfo pairOf1 = paired1.get(member1);
             if (pairOf1 != null && !pairOf1.equals(member2))
                 return true;
             LocationInfo pairOf2 = paired2.get(member2);
             return pairOf2 != null && !pairOf2.equals(member1);
+        }
+
+        //the member containing the node, or the member that is the value of the pair the node is or is the key of,
+        //i.e., the pair createEvent: function(e, chart) {...} and its key createEvent, as the member starts at function
+        private static LocationInfo member(List<LocationInfo> members, Tree node) {
+            LocationInfo innermost = innermost(members, node);
+            if (innermost != null)
+                return innermost;
+            Tree pair = node.getType().name.equals("pair") ? node :
+                    node.getParent() != null && node.getParent().getType().name.equals("pair") ? node.getParent() : null;
+            if (pair != null) {
+                for (Tree child : pair.getChildren()) {
+                    for (LocationInfo member : members) {
+                        if (member.getStartOffset() == child.getPos() && member.getEndOffset() == child.getEndPos())
+                            return member;
+                    }
+                }
+            }
+            return null;
         }
 
         private static LocationInfo innermost(List<LocationInfo> members, Tree node) {
@@ -1379,6 +1412,12 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         }
         return false;
     }
+    //the mapper of an inlined method, whose code is in the method of the parent mapper after the inline
+    private static boolean inlinedMethodMapper(UMLOperationBodyMapper bodyMapper) {
+        UMLOperationBodyMapper parentMapper = bodyMapper.getParentMapper();
+        return parentMapper != null && bodyMapper.getContainer2().equals(parentMapper.getContainer2()) && !bodyMapper.getContainer1().equals(parentMapper.getContainer1());
+    }
+
     //the fragment is the returned expression of a method with a single return statement, or within it
     private static boolean withinSingleReturnStatement(AbstractCodeFragment fragment, VariableDeclarationContainer container) {
         if (container instanceof UMLOperation operation) {
@@ -1604,7 +1643,9 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             else if (matchedAnonymousClassDiffs.isEmpty()) {
                 optimizationData.getLastStepMappings().add(abstractCodeMapping);
                 if (isPartOfExtractedMethod && withinSingleReturnStatement(abstractCodeMapping.getFragment2(), bodyMapper.getContainer2()))
-                    optimizationData.getSharedReturnedExpressionMappings().add(abstractCodeMapping);
+                    optimizationData.getSharedExtractedReturnedExpressionMappings().add(abstractCodeMapping);
+                else if (inlinedMethodMapper(bodyMapper) && withinSingleReturnStatement(abstractCodeMapping.getFragment1(), bodyMapper.getContainer1()))
+                    optimizationData.getSharedInlinedReturnedExpressionMappings().add(abstractCodeMapping);
             }
             else
                 matchLeavesAroundAnonymousClasses(srcTree, dstTree, srcStatementNode, dstStatementNode, matchedAnonymousClassDiffs, mappingStore);
@@ -1619,7 +1660,9 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         }
         matchReplacedStringLiterals(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         optimizeVariableDeclarations(abstractCodeMapping);
-        if (!isPartOfExtractedMethod && srcStatementNode.getType().name.equals(LANG1.RETURN_STATEMENT) && dstStatementNode.getType().name.equals(LANG2.RETURN_STATEMENT)) {
+        //like the return statement of an extracted method, the return statement of an inlined method is not the return statement of the call site,
+        //i.e., return end == Character.MAX_VALUE; of isEndMax() and return end == Character.MAX_VALUE && start <= range.end + 1; (commons-lang 13e38e1f)
+        if (!isPartOfExtractedMethod && !inlinedMethodMapper(bodyMapper) && srcStatementNode.getType().name.equals(LANG1.RETURN_STATEMENT) && dstStatementNode.getType().name.equals(LANG2.RETURN_STATEMENT)) {
             optimizationData.getSubtreeMappings().addMapping(srcStatementNode,dstStatementNode);
         }
         if (!abstractCodeMapping.getRefactorings().isEmpty()) {

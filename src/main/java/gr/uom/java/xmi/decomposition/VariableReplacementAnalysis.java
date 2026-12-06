@@ -972,6 +972,13 @@ public class VariableReplacementAnalysis {
 		if(matchedNestedScopes.containsValue(scope2)) {
 			return true;
 		}
+		//the operations an anonymous class diff reports as removed and added are different scopes,
+		//i.e., chart of createEvent: function(e, chart) moved out of the object literal is not chart of the added addEventListener: function(chart, type, listener) (Chart.js 312773ba)
+		for(UMLAnonymousClassDiff anonymousClassDiff : mapper.getAnonymousClassDiffs()) {
+			if(anonymousClassDiff.getRemovedOperations().contains(scope1) && anonymousClassDiff.getAddedOperations().contains(scope2)) {
+				return true;
+			}
+		}
 		//the scopes are within mapped statements, whose counterparts do not contain the other scope,
 		//i.e., the callbacks of this.commandHandler.resolver.addType('tag', ...) and addType('existingTag', ...)
 		for(AbstractCodeMapping mapping : mappings) {

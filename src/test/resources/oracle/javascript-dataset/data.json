@@ -123,6 +123,13 @@
         "validators": null
     }, {
         "type": "Move Method",
+        "description": "Move Method public createEvent(e, chart) from class platform.dom to public createEvent(type, chart, x, y, native) from class platform.dom",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Method",
         "description": "Move Method private notify() from class core.helpers.helpers.addResizeListener to private notify() from class platform.dom.addResizeListener",
         "comment": null,
         "validation": "TP",

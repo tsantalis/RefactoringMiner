@@ -271,8 +271,9 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 	}
 
 	//like replaceWithOptimizedMappings, with the mappings of shared destinations, which keep their other sources, as each destination is shared by several sources,
-	//i.e., the expression returned by an extracted method, which is mapped with the expression replaced by each call of the method
-	public void replaceWithOptimizedMappings(ExtendedMultiMappingStore optimizationMappings, ExtendedMultiMappingStore sharedDestinationMappings) {
+	//i.e., the expression returned by an extracted method, which is mapped with the expression replaced by each call of the method,
+	//and the mappings of shared sources, which keep their other destinations, i.e., the expression returned by an inlined method, which is mapped with the expression replacing each call
+	public void replaceWithOptimizedMappings(ExtendedMultiMappingStore optimizationMappings, ExtendedMultiMappingStore sharedDestinationMappings, ExtendedMultiMappingStore sharedSourceMappings) {
 		for (Mapping optimizationMapping : sharedDestinationMappings) {
 			Tree srcMapped = optimizationMapping.first;
 			Tree dstMapped = optimizationMapping.second;
@@ -283,8 +284,21 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 				}
 			}
 		}
+		for (Mapping optimizationMapping : sharedSourceMappings) {
+			Tree srcMapped = optimizationMapping.first;
+			Tree dstMapped = optimizationMapping.second;
+			if (this.getSrcs(dstMapped) != null) {
+				for (Tree srcForDst : new LinkedHashSet<>(this.getSrcs(dstMapped))) {
+					if (sameFile(srcMapped, srcForDst))
+						removeMapping(srcForDst, dstMapped);
+				}
+			}
+		}
 		replaceWithOptimizedMappings(optimizationMappings);
 		for (Mapping optimizationMapping : sharedDestinationMappings) {
+			this.addMapping(optimizationMapping.first, optimizationMapping.second);
+		}
+		for (Mapping optimizationMapping : sharedSourceMappings) {
 			this.addMapping(optimizationMapping.first, optimizationMapping.second);
 		}
 	}

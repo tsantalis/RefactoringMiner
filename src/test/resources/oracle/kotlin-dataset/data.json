@@ -3047,6 +3047,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method public startSwipe(position Int) moved from class com.chad.library.adapter.base.QuickAdapterHelper to class com.chad.baserecyclerviewadapterhelper.activity.ManualDragAndSwipeUseActivity & inlined to protected onCreate(savedInstanceState Bundle) : void",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -12703,7 +12710,7 @@
         "type": "Extract Variable",
         "description": "Extract Variable reader : Inferred in method public render(context Context, heapDumpFile File, sourceWidth Int, sourceHeight Int, sourceBytesPerPixel Int) : Bitmap from class leakcanary.internal.activity.screen.HeapDumpRenderer",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {

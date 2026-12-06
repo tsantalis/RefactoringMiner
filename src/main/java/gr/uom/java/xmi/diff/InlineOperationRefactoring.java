@@ -25,6 +25,7 @@ import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.LeafMapping;
 import gr.uom.java.xmi.decomposition.OperationInvocation;
+import gr.uom.java.xmi.decomposition.StatementObject;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
@@ -84,6 +85,64 @@ public class InlineOperationRefactoring extends ChangeTypeRefactoring {
 		if(getRefactoringType().equals(RefactoringType.MOVE_AND_INLINE_OPERATION))
 			return inlinedOperation.getClassName();
 		return targetOperationAfterInline.toQualifiedString();
+	}
+
+	//like ExtractOperationRefactoring.mapReturnedExpressionAtCallSites, the expression returned by the inlined method is mapped with the expression replacing each of the given calls,
+	//i.e., start == Character.MIN_VALUE in isStartMin() with start == Character.MIN_VALUE for isStartMin() and range.start == Character.MIN_VALUE for range.isStartMin() (commons-lang 13e38e1f)
+	public void mapReturnedExpressionAtCallSites(List<AbstractCall> calls) {
+		UMLOperationBodyMapper parentMapper = bodyMapper.getParentMapper();
+		if(parentMapper == null || inlinedOperation == null) {
+			return;
+		}
+		StatementObject returnStatement = inlinedOperation.singleReturnStatement();
+		if(returnStatement == null) {
+			return;
+		}
+		String statement = returnStatement.getString();
+		if(!statement.startsWith(LANG1.RETURN_SPACE) || !statement.endsWith(LANG1.STATEMENT_TERMINATION)) {
+			return;
+		}
+		String returnedExpression = statement.substring(LANG1.RETURN_SPACE.length(), statement.length() - LANG1.STATEMENT_TERMINATION.length());
+		List<LeafExpression> expressions1 = returnStatement.findExpression(returnedExpression);
+		if(expressions1.size() != 1) {
+			return;
+		}
+		for(AbstractCall call : calls) {
+			String expression2 = ExtractOperationRefactoring.expressionAtCallSite(returnedExpression, returnStatement, inlinedOperation, call, LANG1);
+			if(expression2 == null) {
+				continue;
+			}
+			for(AbstractCodeMapping parentMapping : parentMapper.getMappings()) {
+				if(ExtractOperationRefactoring.containsCall(parentMapping.getFragment1(), call) && !ExtractOperationRefactoring.callsMethodNamed(parentMapping.getFragment2(), call.getName())) {
+					for(LeafExpression leafExpression2 : parentMapping.getFragment2().findExpression(expression2)) {
+						if(!containsMapping(expressions1.get(0), leafExpression2) && !withinMappedStatement(leafExpression2)) {
+							bodyMapper.addMapping(new LeafMapping(expressions1.get(0), leafExpression2, inlinedOperation, targetOperationAfterInline));
+							inlinedCodeFragmentsFromInlinedOperation.add(expressions1.get(0));
+							inlinedCodeFragmentsInTargetOperation.add(leafExpression2);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	//like ExtractOperationRefactoring.withinMappedStatement, the expression is within a statement already mapped with the inlined code, whose leaves are matched through the statement mapping
+	private boolean withinMappedStatement(LeafExpression expression) {
+		for(AbstractCodeMapping mapping : bodyMapper.getMappings()) {
+			if(!mapping.getFragment2().getLocationInfo().equals(expression.getLocationInfo()) && mapping.getFragment2().getLocationInfo().subsumes(expression.getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean containsMapping(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		for(AbstractCodeMapping mapping : bodyMapper.getMappings()) {
+			if(mapping.getFragment1().getLocationInfo().equals(fragment1.getLocationInfo()) && mapping.getFragment2().getLocationInfo().equals(fragment2.getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private void checkForMatchingCallChain(AbstractCodeMapping mapping) {

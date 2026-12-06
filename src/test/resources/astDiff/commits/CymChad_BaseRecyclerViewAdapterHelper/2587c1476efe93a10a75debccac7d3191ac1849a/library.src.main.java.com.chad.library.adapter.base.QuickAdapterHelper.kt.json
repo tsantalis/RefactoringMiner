@@ -11087,6 +11087,83 @@
   "firstEndPos" : 6602,
   "secondEndPos" : 6105
 }, {
+  "firstType" : "call_expression",
+  "secondType" : "ExpressionStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_body",
+  "secondParentType" : "Block",
+  "firstPos" : 6905,
+  "secondPos" : 5540,
+  "firstEndPos" : 6961,
+  "secondEndPos" : 5734
+}, {
+  "firstType" : "call_expression",
+  "secondType" : "ExpressionStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statements",
+  "secondParentType" : "Block",
+  "firstPos" : 6921,
+  "secondPos" : 5681,
+  "firstEndPos" : 6955,
+  "secondEndPos" : 5722
+}, {
+  "firstType" : "call_expression",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statements",
+  "secondParentType" : "ExpressionStatement",
+  "firstPos" : 6921,
+  "secondPos" : 5681,
+  "firstEndPos" : 6955,
+  "secondEndPos" : 5721
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "SimpleName",
+  "firstLabel" : "dragAndSwipe",
+  "secondLabel" : "defaultDragAndSwipe",
+  "firstParentType" : "navigation_expression",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 6921,
+  "secondPos" : 5681,
+  "firstEndPos" : 6933,
+  "secondEndPos" : 5700
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "SimpleName",
+  "firstLabel" : "startSwipe",
+  "secondLabel" : "startSwipe",
+  "firstParentType" : "navigation_suffix",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 6935,
+  "secondPos" : 5701,
+  "firstEndPos" : 6945,
+  "secondEndPos" : 5711
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "SimpleName",
+  "firstLabel" : "position",
+  "secondLabel" : "position",
+  "firstParentType" : "value_argument",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 6946,
+  "secondPos" : 5588,
+  "firstEndPos" : 6954,
+  "secondEndPos" : 5596
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "SimpleName",
+  "firstLabel" : "position",
+  "secondLabel" : "position",
+  "firstParentType" : "value_argument",
+  "secondParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "firstPos" : 6946,
+  "secondPos" : 5712,
+  "firstEndPos" : 6954,
+  "secondEndPos" : 5720
+}, {
   "firstType" : "class_declaration",
   "secondType" : "class_declaration",
   "firstLabel" : "",

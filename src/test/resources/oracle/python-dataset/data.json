@@ -4506,10 +4506,17 @@
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method protected _build_pooling_hparams() to protected _build_pool_hparams() in class modules.encoders.conv_encoders.SimpleConv1DEncoder",
+        "description": "Rename Method protected _build_pooling_hparams() renamed to protected _build_pool_hparams() in class modules.encoders.conv_encoders.SimpleConv1DEncoder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "PyRef",
+        "validators": null
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type None to Object in method protected _build_pool_hparams() from class modules.encoders.conv_encoders.SimpleConv1DEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": null
     }],
     "refDiffExecutionTime": 0

@@ -238,11 +238,11 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1176  |  0  |  2  | 1.000  | 0.998|
+|**Total**|1177  |  0  |  1  | 1.000  | 0.999|
 |Extract Method|40  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|13  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
-|Rename Method|146  |  0  |  1  | 1.000  | 0.993|
+|Rename Method|147  |  0  |  0  | 1.000  | 1.000|
 |Inline Method| 6  |  0  |  0  | 1.000  | 1.000|
 |Move Method|23  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Method| 9  |  0  |  0  | 1.000  | 1.000|

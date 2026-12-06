@@ -5248,7 +5248,7 @@ public abstract class UMLAbstractClassDiff {
 			if(exactMappings(operationBodyMapper) || (operationBodyMapper.allMappingsHaveSameDepthAndIndex() && !removedOperation.hasTestAnnotation() && !addedOperation.hasTestAnnotation())) {
 				mapperSet.add(operationBodyMapper);
 			}
-			else if(mappedElementsMoreThanNonMappedT1AndT2(mappings, operationBodyMapper) &&
+			else if((mappedElementsMoreThanNonMappedT1AndT2(mappings, operationBodyMapper) || bodyGrewAroundEntireRemovedBody(removedOperation, addedOperation, operationBodyMapper)) &&
 					(relativePositionCheck(differenceInPosition, absoluteDifferenceInPosition) || zeroNonMapped || containsAnonymousClassDiff || operationsBeforeOrAfterMatch(removedOperation, addedOperation)) &&
 					(compatibleSignatures(removedOperation, addedOperation, absoluteDifferenceInPosition) || operationsBeforeAndAfterMatch(removedOperation, addedOperation)) &&
 					removedOperation.testMethodCheck(addedOperation)) {
@@ -5812,6 +5812,25 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		return false;
+	}
+
+	//the removed operation's entire body is reproduced exactly in the added operation, which took its place between the same operations and grew around it
+	private boolean bodyGrewAroundEntireRemovedBody(UMLOperation removedOperation, UMLOperation addedOperation, UMLOperationBodyMapper operationBodyMapper) {
+		if(operationBodyMapper.nonMappedElementsT1() > 0 || operationBodyMapper.getMappings().isEmpty()) {
+			return false;
+		}
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			if(!mapping.isExact()) {
+				return false;
+			}
+			//the body moved into an operation nested in the added operation
+			for(UMLOperation nestedOperation : addedOperation.getNestedOperations()) {
+				if(nestedOperation.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+					return false;
+				}
+			}
+		}
+		return operationsBeforeAndAfterMatch(removedOperation, addedOperation);
 	}
 
 	private boolean mappedElementsMoreThanNonMappedT1AndT2(int mappings, UMLOperationBodyMapper operationBodyMapper) {

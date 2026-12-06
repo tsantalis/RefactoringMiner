@@ -846,9 +846,12 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			}
 		}
 		for(UMLOperation addedOperation : addedOperations) {
-			if(addedOperation.isSetUpMethod() || addedOperation.isTearDownMethod()) {
+			boolean invokedBeforeRequestHandlers = addedOperation.isInvokedBeforeRequestHandlers();
+			if(addedOperation.isSetUpMethod() || addedOperation.isTearDownMethod() || invokedBeforeRequestHandlers) {
 				for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
-					if(mapper.nonMappedElementsT1() > 0) {
+					//the code of the request handlers moved to a method Spring invokes before them, like the code of tests moved to a set-up method
+					boolean requestHandler = mapper.getOperation1() != null && mapper.getOperation1().isRequestHandler();
+					if(mapper.nonMappedElementsT1() > 0 && (!invokedBeforeRequestHandlers || requestHandler)) {
 						UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(mapper, addedOperation, this);
 						moveCodeMapper.removeMappingsToPreexistingStatements();
 						if(moveCodeMapper.containsMovedCode()) {

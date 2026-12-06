@@ -635,6 +635,28 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		return false;
 	}
 
+	//a method of a Spring MVC controller that the framework invokes before each request handler of the controller,
+	//i.e., @ModelAttribute("visit") loadPetWithVisit(petId), called before initNewVisitForm(petId, model) (spring-petclinic f0bf6927)
+	public boolean isInvokedBeforeRequestHandlers() {
+		for(UMLAnnotation annotation : annotations) {
+			if(annotation.getTypeName().equals("ModelAttribute") || annotation.getTypeName().equals("InitBinder")) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//a request handler of a Spring MVC controller
+	public boolean isRequestHandler() {
+		for(UMLAnnotation annotation : annotations) {
+			switch(annotation.getTypeName()) {
+				case "RequestMapping", "GetMapping", "PostMapping", "PutMapping", "DeleteMapping", "PatchMapping":
+					return true;
+			}
+		}
+		return false;
+	}
+
 	public boolean hasDeprecatedAnnotation() {
 		for(UMLAnnotation annotation : annotations) {
 			if(annotation.getTypeName().equals("Deprecated")) {

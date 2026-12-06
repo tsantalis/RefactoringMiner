@@ -853,6 +853,10 @@ public class UMLCommentListDiff {
 
 	private void processModifiedComments(List<UMLComment> deletedComments, List<UMLComment> addedComments) {
 		processModifiedCommentsInMappedStatements(deletedComments, addedComments);
+		matchModifiedComments(deletedComments, addedComments);
+	}
+
+	private void matchModifiedComments(List<UMLComment> deletedComments, List<UMLComment> addedComments) {
 		if(deletedComments.isEmpty() || addedComments.isEmpty()) {
 			this.deletedComments.addAll(deletedComments);
 			this.addedComments.addAll(addedComments);
@@ -941,15 +945,40 @@ public class UMLCommentListDiff {
 	}
 
 	//the modified comments that are the only deleted and the only added comment in the statements of a mapping, i.e., /*disable_x=*/true -> /*enable_x=*/false in the arguments of a mapped call
+	//several modified comments in the statements of a mapping are matched only with each other, by their text without whitespace,
+	//i.e., the re-padded /* .model        = */ m, labels of the arguments of a mapped initializer list
 	private void processModifiedCommentsInMappedStatements(List<UMLComment> deletedComments, List<UMLComment> addedComments) {
 		for(AbstractCodeMapping mapping : mappings) {
 			if(mapping.getFragment1() instanceof StatementObject && mapping.getFragment2() instanceof StatementObject) {
 				List<UMLComment> before = commentsIn(deletedComments, mapping.getFragment1().getLocationInfo());
 				List<UMLComment> after = commentsIn(addedComments, mapping.getFragment2().getLocationInfo());
-				if(before.size() == 1 && after.size() == 1 && !identicalCommentInOtherVersion(before.get(0), true) && !identicalCommentInOtherVersion(after.get(0), false)) {
-					commonComments.add(Pair.of(before.get(0), after.get(0)));
-					deletedComments.remove(before.get(0));
-					addedComments.remove(after.get(0));
+				if(before.size() == 1 && after.size() == 1) {
+					if(!identicalCommentInOtherVersion(before.get(0), true) && !identicalCommentInOtherVersion(after.get(0), false)) {
+						commonComments.add(Pair.of(before.get(0), after.get(0)));
+						deletedComments.remove(before.get(0));
+						addedComments.remove(after.get(0));
+					}
+				}
+				else if(before.size() > 0 && after.size() > 0) {
+					List<UMLComment> remainingAfter = new ArrayList<UMLComment>(after);
+					for(UMLComment comment1 : before) {
+						String text1 = comment1.getText().replaceAll("\\s", "");
+						for(UMLComment comment2 : remainingAfter) {
+							if(text1.equals(comment2.getText().replaceAll("\\s", ""))) {
+								commonComments.add(Pair.of(comment1, comment2));
+								deletedComments.remove(comment1);
+								addedComments.remove(comment2);
+								remainingAfter.remove(comment2);
+								break;
+							}
+						}
+					}
+					//the comments left in the statements are matched only with each other
+					List<UMLComment> remainingBefore = new ArrayList<UMLComment>(before);
+					remainingBefore.retainAll(deletedComments);
+					deletedComments.removeAll(remainingBefore);
+					addedComments.removeAll(remainingAfter);
+					matchModifiedComments(remainingBefore, remainingAfter);
 				}
 			}
 		}

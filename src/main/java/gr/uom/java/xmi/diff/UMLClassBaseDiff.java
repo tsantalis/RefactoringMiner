@@ -2672,12 +2672,47 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	protected void createBodyMappers() throws RefactoringMinerTimedOutException {
 		List<UMLOperation> removedOperationsToBeRemoved = new ArrayList<UMLOperation>();
 		List<UMLOperation> addedOperationsToBeRemoved = new ArrayList<UMLOperation>();
+		Map<UMLOperation, UMLOperation> renamedWithIdenticalBody = operationsRenamedWithIdenticalBody();
+		Set<UMLOperation> originalOperationsToSkip = Collections.newSetFromMap(new IdentityHashMap<>());
+		Set<UMLOperation> nextOperationsToSkip = Collections.newSetFromMap(new IdentityHashMap<>());
+		for(Map.Entry<UMLOperation, UMLOperation> entry : renamedWithIdenticalBody.entrySet()) {
+			UMLOperation originalOperation = entry.getKey();
+			UMLOperation nextOperation = entry.getValue();
+			UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(originalOperation, nextOperation, this);
+			this.addOperationBodyMapper(operationBodyMapper);
+			refactorings.add(new RenameOperationRefactoring(operationBodyMapper, new HashSet<MethodInvocationReplacement>()));
+			removedOperations.remove(originalOperation);
+			addedOperations.remove(nextOperation);
+			originalOperationsToSkip.add(originalOperation);
+			nextOperationsToSkip.add(nextOperation);
+		}
+		//a method that loses its same-signature partner to a renamed method is removed or added, unless another method with its signature is left to pair with it,
+		//i.e., the first of two test_to_string4 in the old file is still paired with the new test_to_string4 when the second is renamed to test_to_string5
+		for(UMLOperation nextOperation : nextClass.getOperations()) {
+			if(!nextOperationsToSkip.contains(nextOperation) && partnersRenamedWithIdenticalBody(nextOperation, originalClass.getOperations(), originalOperationsToSkip)) {
+				nextOperationsToSkip.add(nextOperation);
+				if(!addedOperations.contains(nextOperation)) {
+					addedOperations.add(nextOperation);
+				}
+			}
+		}
+		for(UMLOperation originalOperation : originalClass.getOperations()) {
+			if(!originalOperationsToSkip.contains(originalOperation) && partnersRenamedWithIdenticalBody(originalOperation, nextClass.getOperations(), nextOperationsToSkip)) {
+				originalOperationsToSkip.add(originalOperation);
+				if(!removedOperations.contains(originalOperation)) {
+					removedOperations.add(originalOperation);
+				}
+			}
+		}
 		//the operations with identical signatures in both classes, i.e., a TypeScript overload signature and its implementation, are paired in order
 		Set<UMLOperation> nextOperationsWithMapper = Collections.newSetFromMap(new IdentityHashMap<>());
 		for(UMLOperation originalOperation : originalClass.getOperations()) {
+			if(originalOperationsToSkip.contains(originalOperation)) {
+				continue;
+			}
 			boolean pairInOrder = originalClass.operationsWithTheSameQualifiedSignature(originalOperation).size() > 1 && nextClass.operationsWithTheSameQualifiedSignature(originalOperation).size() > 1;
 			for(UMLOperation nextOperation : nextClass.getOperations()) {
-				if(pairInOrder && nextOperationsWithMapper.contains(nextOperation)) {
+				if(pairInOrder && nextOperationsWithMapper.contains(nextOperation) || nextOperationsToSkip.contains(nextOperation)) {
 					continue;
 				}
 				if(originalOperation.equalsQualified(nextOperation) && !differentParameterNames(originalOperation, nextOperation)) {
@@ -2718,7 +2753,8 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		}
 		for(UMLOperation operation : originalClass.getOperations()) {
 			int index = nextClass.getOperations().indexOf(operation);
-			if(!containsMapperForOperation1(operation) && index != -1 && !removedOperations.contains(operation) && !differentParameterNames(operation, nextClass.getOperations().get(index))) {
+			if(!containsMapperForOperation1(operation) && index != -1 && !removedOperations.contains(operation) && !originalOperationsToSkip.contains(operation) &&
+					!nextOperationsToSkip.contains(nextClass.getOperations().get(index)) && !differentParameterNames(operation, nextClass.getOperations().get(index))) {
 				int lastIndex = nextClass.getOperations().lastIndexOf(operation);
 				int finalIndex = index;
 				if(index != lastIndex) {
@@ -2986,6 +3022,111 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			common++;
 		}
 		return common;
+	}
+
+	//the methods renamed with an identical body while another method takes their old name or they take the name of another method, which pairing by signature misses,
+	//i.e., the tests renumbered by one after the second of two test_to_string4 is renamed to test_to_string5, test_to_string5 to test_to_string6, ... (dit cb2f63f0);
+	//a body counts only when no other method of either class has it, since methods sharing a body cannot be told apart, and when it has more than two statements
+	private Map<UMLOperation, UMLOperation> operationsRenamedWithIdenticalBody() {
+		Map<UMLOperation, UMLOperation> renamed = new LinkedHashMap<UMLOperation, UMLOperation>();
+		Map<Integer, List<UMLOperation>> originalOperationsByBody = operationsByBodyHashCode(originalClass.getOperations());
+		Map<Integer, List<UMLOperation>> nextOperationsByBody = operationsByBodyHashCode(nextClass.getOperations());
+		for(Map.Entry<Integer, List<UMLOperation>> entry : originalOperationsByBody.entrySet()) {
+			List<UMLOperation> nextOperations = nextOperationsByBody.get(entry.getKey());
+			if(entry.getValue().size() == 1 && nextOperations != null && nextOperations.size() == 1) {
+				UMLOperation originalOperation = entry.getValue().get(0);
+				UMLOperation nextOperation = nextOperations.get(0);
+				if(!originalOperation.getName().equals(nextOperation.getName()) && !originalOperation.isConstructor() && !nextOperation.isConstructor() &&
+						(nextClass.getOperations().contains(originalOperation) || originalClass.getOperations().contains(nextOperation))) {
+					List<String> originalStatements = originalOperation.stringRepresentation();
+					if(originalStatements.size() > 2 && originalStatements.equals(nextOperation.stringRepresentation()) &&
+							!callsBetweenSameSignatureOperations(originalOperation, nextOperation)) {
+						renamed.put(originalOperation, nextOperation);
+					}
+				}
+			}
+		}
+		//a renamed method displaces the methods with the same signature, which must be renamed too, as in a chain of renumbered tests,
+		//i.e., getFlushedLSN() is not renamed to log(OWALRecord) when the old log(OWALRecord) is not renamed (orientdb f50f234b, a coincidentally identical stub body)
+		boolean changed = true;
+		while(changed) {
+			changed = false;
+			Set<UMLOperation> renamedOriginalOperations = Collections.newSetFromMap(new IdentityHashMap<>());
+			renamedOriginalOperations.addAll(renamed.keySet());
+			Set<UMLOperation> renamedNextOperations = Collections.newSetFromMap(new IdentityHashMap<>());
+			renamedNextOperations.addAll(renamed.values());
+			for(Iterator<Map.Entry<UMLOperation, UMLOperation>> iterator = renamed.entrySet().iterator(); iterator.hasNext();) {
+				Map.Entry<UMLOperation, UMLOperation> entry = iterator.next();
+				if(!displacedOperationsRenamed(entry.getValue(), originalClass.getOperations(), renamedOriginalOperations, nextClass.getOperations(), renamedNextOperations) ||
+						!displacedOperationsRenamed(entry.getKey(), nextClass.getOperations(), renamedNextOperations, originalClass.getOperations(), renamedOriginalOperations)) {
+					iterator.remove();
+					changed = true;
+				}
+			}
+		}
+		return renamed;
+	}
+
+	//the operations with the signature of the given operation on the other side are renamed, or a duplicate of the given operation on its own side is left to pair with them,
+	//i.e., the first of two test_to_string4 in the old file pairs with the new test_to_string4 when the second is renamed to test_to_string5
+	private static boolean displacedOperationsRenamed(UMLOperation operation, List<UMLOperation> otherOperations, Set<UMLOperation> renamedOtherOperations,
+			List<UMLOperation> ownOperations, Set<UMLOperation> renamedOwnOperations) {
+		boolean displaced = false;
+		for(UMLOperation otherOperation : otherOperations) {
+			if(otherOperation.equals(operation) && !renamedOtherOperations.contains(otherOperation)) {
+				displaced = true;
+				break;
+			}
+		}
+		if(!displaced) {
+			return true;
+		}
+		for(UMLOperation ownOperation : ownOperations) {
+			if(ownOperation != operation && ownOperation.equals(operation) && !renamedOwnOperations.contains(ownOperation)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the body moved to a method that the method keeping the old name now calls is extracted, not renamed, i.e., close() { clear(); } with the old body of close() in clear(),
+	//and the body of a method that the method with its new name called before is inlined, i.e., runSketch() calling runSketchEDT() before and having its body after
+	private boolean callsBetweenSameSignatureOperations(UMLOperation originalOperation, UMLOperation nextOperation) {
+		for(UMLOperation operation : nextClass.getOperations()) {
+			if(operation.equals(originalOperation) && containCallToOperation(nextOperation, operation)) {
+				return true;
+			}
+		}
+		for(UMLOperation operation : originalClass.getOperations()) {
+			if(operation.equals(nextOperation) && containCallToOperation(originalOperation, operation)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static Map<Integer, List<UMLOperation>> operationsByBodyHashCode(List<UMLOperation> operations) {
+		Map<Integer, List<UMLOperation>> map = new LinkedHashMap<Integer, List<UMLOperation>>();
+		for(UMLOperation operation : operations) {
+			if(operation.getBody() != null) {
+				map.computeIfAbsent(operation.getBodyHashCode(), k -> new ArrayList<UMLOperation>()).add(operation);
+			}
+		}
+		return map;
+	}
+
+	//all the methods with the signature of the given method on the other side are paired with renamed methods
+	private static boolean partnersRenamedWithIdenticalBody(UMLOperation operation, List<UMLOperation> otherOperations, Set<UMLOperation> renamedOtherOperations) {
+		boolean partnerFound = false;
+		for(UMLOperation otherOperation : otherOperations) {
+			if(otherOperation.equals(operation)) {
+				if(!renamedOtherOperations.contains(otherOperation)) {
+					return false;
+				}
+				partnerFound = true;
+			}
+		}
+		return partnerFound;
 	}
 
 	private boolean removedOrAddedOperationWithIdenticalBody(UMLOperation originalOperation, UMLOperation nextOperation, List<UMLOperation> removedOperationsToBeRemoved, List<UMLOperation> addedOperationsToBeRemoved) throws RefactoringMinerTimedOutException {

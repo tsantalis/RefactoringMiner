@@ -576,6 +576,35 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void definesUnknownMacrosUsedOnlyInBranchesNotTaken() {
+		// OpenCV hal/ipp/src/resize_ipp.cpp: CV_OVERRIDE is used only in #ifdef HAVE_IPP_IW, whose problem ended the class early,
+		// leaving operator= in the file, while resize.cpp, which uses CV_OVERRIDE in its taken code too, kept it in the class
+		String filePath = "hal/ipp/src/resize_ipp.cpp";
+		String fileContent = String.join("\n",
+				"#include \"ipp_hal_imgproc.hpp\"",
+				"#ifdef HAVE_IPP_IW",
+				"class ipp_resizeParallel: public cv::ParallelLoopBody",
+				"{",
+				"public:",
+				"    virtual void operator() (const cv::Range& range) const CV_OVERRIDE",
+				"    {",
+				"        if(!m_ok)",
+				"            return;",
+				"    }",
+				"private:",
+				"    volatile bool &m_ok;",
+				"    const ipp_resizeParallel& operator= (const ipp_resizeParallel&);",
+				"};",
+				"#endif") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLClass parallel = findClass(model.getClassList(), "ipp_resizeParallel");
+
+		assertNotNull(findOperation(parallel.getOperations(), "operator ="));
+		assertTrue(findClass(model.getClassList(), "resize_ipp").getOperations().isEmpty());
+	}
+
+	@Test
 	void keepsCppOperationVariantsOfSiblingPreprocessorBranches() {
 		String filePath = "src/platform.cpp";
 		String fileContent = String.join("\n",

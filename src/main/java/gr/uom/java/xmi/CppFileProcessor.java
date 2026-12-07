@@ -846,6 +846,25 @@ public class CppFileProcessor {
 		else {
 			macros = keywords;
 		}
+		//the unknown macros used only in the branches that the parser does not take, i.e., CV_OVERRIDE in the classes of #ifdef HAVE_IPP_IW,
+		//whose problems end the classes early and leave their other members in the file, which a file with the code in a taken branch would not do,
+		//so they are defined when they remove problems of these branches without adding problems to the taken ones
+		if(problems(translationUnit, true) > problems(translationUnit)) {
+			String inactiveMacros = unknownDeclarationMacros(translationUnit, parsedContent, true);
+			Set<String> definitions = new LinkedHashSet<>(macros.isEmpty() ? List.of() : Arrays.asList(macros.split("\n")));
+			Set<String> inactivePrototypeMacros = new LinkedHashSet<>(prototypeMacros);
+			if(!inactiveMacros.isEmpty() && definitions.addAll(Arrays.asList(inactiveMacros.split("\n")))) {
+				String content = withoutPrototypeMacroCalls(parsedContent, definitions, inactivePrototypeMacros);
+				String extendedPreamble = String.join("\n", definitions);
+				IASTTranslationUnit reparsed = parse(filePath, content, astDiff, extendedPreamble);
+				if(problems(reparsed) <= problems(translationUnit) && problems(reparsed, true) < problems(translationUnit, true)) {
+					translationUnit = reparsed;
+					macros = extendedPreamble;
+					parsedContent = content;
+					prototypeMacros.addAll(inactivePrototypeMacros);
+				}
+			}
+		}
 		//CDT parses the calls of the function templates it does not know as comparisons, i.e., std::make_unique<T>(x) as (std::make_unique < T) > (x),
 		//so the file is parsed again with the declarations of these function templates in the included file
 		String preamble = macros;
@@ -1629,6 +1648,11 @@ public class CppFileProcessor {
 	//the definitions of the unknown macros at the start of declarations, which are followed by a declaration specifier that cannot follow a type,
 	//of the unknown macros in the heads of classes, and of the unknown macros between if or while and the condition, which CDT parses as problems
 	private static String unknownDeclarationMacros(IASTTranslationUnit translationUnit, String fileContent) {
+		return unknownDeclarationMacros(translationUnit, fileContent, false);
+	}
+
+	//the definitions of the unknown macros, also in the branches that the parser does not take when inactive is true
+	private static String unknownDeclarationMacros(IASTTranslationUnit translationUnit, String fileContent, boolean inactive) {
 		Set<String> expanded = new HashSet<>();
 		for(IASTPreprocessorMacroExpansion expansion : translationUnit.getMacroExpansions()) {
 			expanded.add(expansion.getMacroReference().toString());
@@ -1646,6 +1670,7 @@ public class CppFileProcessor {
 			{
 				shouldVisitDeclarations = true;
 				shouldVisitStatements = true;
+				includeInactiveNodes = inactive;
 			}
 
 			@Override

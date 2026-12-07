@@ -2318,7 +2318,9 @@ public class CppTreeGenerator {
 				//the preamble of the code parsed again
 				continue;
 			}
-			int lineEnd = lineEnd(end(statement));
+			//the code of a branch starts after the line of its directive, and after the comment that starts in the line and continues in the next lines,
+			//i.e., after */ of #ifdef _USRDLL /* This is only for building Windows DLLs\n * and not their static libraries\n */
+			int lineEnd = Math.min(directiveEnd(end(statement) - 1) + 1, length);
 			if(statement instanceof IASTPreprocessorIfStatement || statement instanceof IASTPreprocessorIfdefStatement || statement instanceof IASTPreprocessorIfndefStatement) {
 				depth++;
 				if(inactiveDepth < 0 && (!taken(statement) || untakenDirectives.contains(statementStart))) {

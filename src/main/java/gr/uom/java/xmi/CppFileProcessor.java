@@ -885,6 +885,19 @@ public class CppFileProcessor {
 		if(!functions.isEmpty()) {
 			String extendedPreamble = preamble.isEmpty() ? functions : preamble + "\n" + functions;
 			IASTTranslationUnit reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
+			//the declared functions can make CDT parse other calls as declarations, i.e., docOpenInNewInstance(TransferClone); of Notepad++ NppCommands.cpp,
+			//which it parses as a call without them, so the calls are declared until no other misparsed call is found
+			Set<String> declared = new LinkedHashSet<>(Arrays.asList(functions.split("\n")));
+			while(true) {
+				List<String> more = new ArrayList<>(Arrays.asList(misparsedCalls(reparsed, parsedContent, extendedPreamble).split("\n")));
+				more.removeIf(declaration -> declaration.isEmpty() || declared.contains(declaration));
+				if(more.isEmpty()) {
+					break;
+				}
+				declared.addAll(more);
+				extendedPreamble = extendedPreamble + "\n" + String.join("\n", more);
+				reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
+			}
 			if(problems(reparsed) <= problems(translationUnit)) {
 				translationUnit = reparsed;
 				preamble = extendedPreamble;
@@ -1282,6 +1295,9 @@ public class CppFileProcessor {
 	private static final String THREAD_SAFETY_STUB = stub("/cpp-stubs/threadsafety.h");
 	private static final String QT_STUB = stub("/cpp-stubs/qt.h");
 	private static final String CATCH2_STUB = stub("/cpp-stubs/catch2.h");
+	private static final String WINDOWS_STUB = stub("/cpp-stubs/windows.h");
+	//the include of windows.h, in any case, i.e., #include <windows.h> or #include <Windows.h>
+	private static final Pattern WINDOWS_INCLUDE = Pattern.compile("#include\\s*[<\"](?i:windows\\.h)[>\"]");
 	//the test cases of Catch2 at the start of a line, with their names, i.e., TEST_CASE("Insert", "[document]") or SCENARIO("Insert")
 	private static final Pattern CATCH2_TEST_CASE = Pattern.compile("^[ \\t]*(TEST_CASE|SCENARIO)\\s*\\(\\s*\"((?:[^\"\\\\\\n]|\\\\.)*)\"", Pattern.MULTILINE);
 	//the name of the functions of the test cases of Catch2 in its stub
@@ -1333,6 +1349,11 @@ public class CppFileProcessor {
 		//the tests of Catch2, found at their TEST_CASE( or SCENARIO(, since the files include Catch2 through different headers, i.e., catch.hpp or catch2/catch_test_macros.hpp
 		if((fileContent.contains("TEST_CASE") || fileContent.contains("SCENARIO")) && CATCH2_TEST_CASE.matcher(fileContent).find()) {
 			stubs.append("\n").append(CATCH2_STUB);
+		}
+		//the code of Windows, found at the include of windows.h or at the COM method macros and the calling convention of the Windows API,
+		//since the files of a project include windows.h through their own headers
+		if(fileContent.contains("STDMETHOD") || fileContent.contains("WINAPI") || (fileContent.contains("indows.h") && WINDOWS_INCLUDE.matcher(fileContent).find())) {
+			stubs.append("\n").append(WINDOWS_STUB);
 		}
 		//only for the files using Qt, since signals, slots and emit are ordinary names elsewhere
 		if(usesQt(fileContent)) {
@@ -1416,6 +1437,8 @@ public class CppFileProcessor {
 		//the declaration of each misparsed call and the class of the member function containing it, by the name of the call
 		Map<String, Set<String>> declarations = new LinkedHashMap<>();
 		Map<String, Set<OwnerPath>> owners = new HashMap<>();
+		//the unknown classes qualifying the misparsed calls of their static member functions, by the names of the calls
+		Map<String, Set<OwnerPath>> memberOwners = new HashMap<>();
 		Set<String> types = new HashSet<>();
 		Map<String, Boolean> usedAsTypes = new HashMap<>();
 		translationUnit.accept(new ASTVisitor() {
@@ -1427,8 +1450,13 @@ public class CppFileProcessor {
 			public int visit(IASTDeclSpecifier declSpecifier) {
 				if(declSpecifier instanceof IASTNamedTypeSpecifier named && isPartOfFile(named)) {
 					String name = named.getName().getLastName().toString();
-					String declaration = misparsedCall(named, fileContent) ? functionDeclaration(named.getName(), fileContent, usedAsTypes) : null;
-					if(declaration != null) {
+					boolean misparsedCall = misparsedCall(named, fileContent);
+					String declaration = misparsedCall ? functionDeclaration(named.getName(), fileContent, usedAsTypes) : null;
+					OwnerPath memberOwner = misparsedCall && declaration == null ? memberOwnerPath(named.getName(), fileContent, usedAsTypes) : null;
+					if(memberOwner != null) {
+						memberOwners.computeIfAbsent(name, key -> new LinkedHashSet<>()).add(memberOwner);
+					}
+					else if(declaration != null) {
 						declarations.computeIfAbsent(name, key -> new LinkedHashSet<>()).add(declaration);
 						OwnerPath owner = ownerPath(named, fileContent, usedAsTypes, true);
 						if(owner != null) {
@@ -1443,13 +1471,21 @@ public class CppFileProcessor {
 			}
 		});
 		declarations.keySet().removeAll(types);
+		memberOwners.keySet().removeAll(types);
 		Set<String> code = new LinkedHashSet<>();
 		Set<OwnerPath> paths = new LinkedHashSet<>();
 		for(String name : declarations.keySet()) {
 			code.addAll(declarations.get(name));
 			paths.addAll(owners.getOrDefault(name, Set.of()));
 		}
-		String classes = ownerClassDeclarations(paths, preamble);
+		Map<OwnerPath, Set<String>> members = new LinkedHashMap<>();
+		for(String name : memberOwners.keySet()) {
+			for(OwnerPath owner : memberOwners.get(name)) {
+				paths.add(owner);
+				members.computeIfAbsent(owner, key -> new LinkedHashSet<>()).add("static int " + name + "(...);");
+			}
+		}
+		String classes = ownerClassDeclarations(paths, members, preamble);
 		if(!classes.isEmpty()) {
 			code.add(classes);
 		}
@@ -1458,12 +1494,10 @@ public class CppFileProcessor {
 
 	//the declaration of the function named after the type of a misparsed call, in the namespaces of its qualifiers, i.e., namespace tsl { int BlockUntilReady(...); },
 	//or nothing when a qualifier is not a namespace, i.e., the class LayoutUtil used as a type in the file
+	//also of a fully qualified name, in the global namespace, i.e., int MessageBeep(...); for ::MessageBeep(MB_OK);
 	private static String functionDeclaration(IASTName name, String fileContent, Map<String, Boolean> types) {
 		if(!(name instanceof ICPPASTQualifiedName qualifiedName)) {
 			return "int " + name + "(...);";
-		}
-		if(qualifiedName.isFullyQualified()) {
-			return null;
 		}
 		List<String> namespaces = new ArrayList<>();
 		for(ICPPASTNameSpecifier specifier : qualifiedName.getQualifier()) {
@@ -1475,11 +1509,37 @@ public class CppFileProcessor {
 		return inNamespaces(namespaces, "int " + qualifiedName.getLastName() + "(...);");
 	}
 
+	//the namespaces and the unknown classes qualifying a misparsed call of a static member function, i.e., [] and [AutoCompletion] for AutoCompletion::drawAutocomplete(_pEditView);,
+	//where the first qualifiers that are namespaces are the namespaces, or nothing when a qualifier is a template or a known class
+	private static OwnerPath memberOwnerPath(IASTName name, String fileContent, Map<String, Boolean> types) {
+		if(!(name instanceof ICPPASTQualifiedName qualifiedName)) {
+			return null;
+		}
+		List<String> namespaces = new ArrayList<>();
+		List<String> classes = new ArrayList<>();
+		for(ICPPASTNameSpecifier specifier : qualifiedName.getQualifier()) {
+			if(!(specifier instanceof IASTName qualifier) || qualifier instanceof ICPPASTTemplateId) {
+				return null;
+			}
+			if(classes.isEmpty() && isNamespace(qualifier, fileContent, types)) {
+				namespaces.add(qualifier.toString());
+			}
+			else if(qualifier.resolveBinding() instanceof IProblemBinding) {
+				classes.add(qualifier.toString());
+			}
+			else {
+				return null;
+			}
+		}
+		return classes.isEmpty() ? null : new OwnerPath(namespaces, classes);
+	}
+
 	//the namespaces and the classes enclosing the unknown class of a member function, i.e., [xla] and [CommonPjRtBuffer, ScopedHold] for xla::CommonPjRtBuffer::ScopedHold::f
 	private record OwnerPath(List<String> namespaces, List<String> classes) {}
 
-	//the declarations of the classes of the paths, with the nested classes in the declarations of their enclosing classes, without the classes the preamble defines
-	private static String ownerClassDeclarations(Set<OwnerPath> paths, String preamble) {
+	//the declarations of the classes of the paths, with the nested classes in the declarations of their enclosing classes and the declarations of their members,
+	//i.e., struct AutoCompletion { static int drawAutocomplete(...); };, without the classes the preamble defines
+	private static String ownerClassDeclarations(Set<OwnerPath> paths, Map<OwnerPath, Set<String>> members, String preamble) {
 		Map<List<String>, Map<String, Object>> classesByNamespaces = new LinkedHashMap<>();
 		for(OwnerPath path : paths) {
 			if(preamble.contains("struct " + path.classes().get(0) + " {")) {
@@ -1490,6 +1550,10 @@ public class CppFileProcessor {
 				@SuppressWarnings("unchecked")
 				Map<String, Object> next = (Map<String, Object>)level.computeIfAbsent(name, key -> new LinkedHashMap<String, Object>());
 				level = next;
+			}
+			//the members are the entries without nested classes
+			for(String member : members.getOrDefault(path, Set.of())) {
+				level.put(member, null);
 			}
 		}
 		List<String> code = new ArrayList<>();
@@ -1503,6 +1567,10 @@ public class CppFileProcessor {
 	private static String structs(Map<String, Object> classes) {
 		StringBuilder code = new StringBuilder();
 		for(var entry : classes.entrySet()) {
+			if(entry.getValue() == null) {
+				code.append(entry.getKey()).append(" ");
+				continue;
+			}
 			Map<String, Object> nested = (Map<String, Object>)entry.getValue();
 			code.append("struct ").append(entry.getKey()).append(" {").append(nested.isEmpty() ? "" : " " + structs(nested) + " ").append("};");
 		}
@@ -1544,6 +1612,13 @@ public class CppFileProcessor {
 			expanded.add(expansion.getMacroReference().toString());
 		}
 		Set<String> types = initializedVariableTypes(translationUnit);
+		//the definitions of the macros called at the start of a declaration, by the offsets of the calls, i.e., YUV444_FUNC in YUV444_FUNC(WebPYuv444ToRgba_C, VP8YuvToRgba, 4)
+		Map<Integer, String> calledDefinitions = new HashMap<>();
+		for(IASTPreprocessorMacroExpansion expansion : translationUnit.getMacroExpansions()) {
+			if(expansion.getFileLocation() != null && isPartOfFile(expansion)) {
+				calledDefinitions.put(expansion.getFileLocation().getNodeOffset(), expansion.getMacroDefinition().getExpansion());
+			}
+		}
 		Set<String> definitions = new LinkedHashSet<>();
 		translationUnit.accept(new ASTVisitor() {
 			{
@@ -1660,10 +1735,37 @@ public class CppFileProcessor {
 								definitions.add("#define " + name);
 							}
 						}
+						//the unknown macros in the function defined by a known macro called at the start of the declaration,
+						//i.e., WEBP_RESTRICT in #define YUV444_FUNC(FUNC_NAME, FUNC, XSTEP) extern void FUNC_NAME(const uint8_t* WEBP_RESTRICT y, ...
+						String calledDefinition = calledDefinitions.get(location.getNodeOffset());
+						if(calledDefinition != null) {
+							List<String> names = new ArrayList<>(functionHeadMacros(calledDefinition, 0, types));
+							names.addAll(parameterMacros(calledDefinition, 0, types));
+							for(String name : names) {
+								if(!expanded.contains(name) && !KEYWORDS.contains(name)) {
+									definitions.add("#define " + name);
+								}
+							}
+						}
 						//a macro after the parameters of a function, where CDT ended the declaration before it, i.e., CV_OVERRIDE in void f() const CV_OVERRIDE {...}
 						Matcher specifier = TRAILING_SPECIFIER.matcher(fileContent).region(location.getNodeOffset(), fileContent.length());
 						if(specifier.lookingAt() && isMacroName(specifier.group(1)) && !expanded.contains(specifier.group(1)) && followsParameters(fileContent, location.getNodeOffset())) {
 							definitions.add("#define " + specifier.group(1));
+						}
+						//a macro defining the head of a function named by its argument, followed by the body of the function,
+						//i.e., WEBP_DSP_INIT_FUNC(VP8DspInit) {...}, which is the function VP8DspInit
+						Matcher functionMacro = FUNCTION_DEFINING_MACRO.matcher(fileContent).region(location.getNodeOffset(), fileContent.length());
+						if(functionMacro.lookingAt() && isMacroName(functionMacro.group(1)) && !expanded.contains(functionMacro.group(1))) {
+							definitions.add("#define " + functionMacro.group(1) + "(name) void name(void)");
+						}
+						//the calls of macros on their own lines, without semicolons, at the start of the declaration, i.e., WEBP_DSP_INIT_STUB(VP8DspInitMIPS32)
+						//or the lines GENERATE_PREDICTOR_ADD(VP8LPredictor2_C, PredictorAdd2_C) before a function, which define code the model does not have,
+						//but not a call followed by a body, i.e., SYSCALL_DEFINE1(unshare, unsigned long, unshare_flags) {...}, which defines a function
+						Matcher declarationCall = DECLARATION_MACRO_CALL.matcher(fileContent).region(location.getNodeOffset(), end);
+						while(declarationCall.lookingAt() && isMacroName(declarationCall.group(1)) && !expanded.contains(declarationCall.group(1))
+								&& (declarationCall.end() == end || fileContent.substring(declarationCall.end(2), declarationCall.end()).contains("\n") && fileContent.charAt(declarationCall.end()) != '{')) {
+							definitions.add("#define " + declarationCall.group(1) + "(...)");
+							declarationCall.region(declarationCall.end(), end);
 						}
 						//the macros between a type and a pointer in the head of the declaration, i.e., FAR in void f(struct inflate_state FAR *state) {
 						int headEnd = end;
@@ -1725,6 +1827,10 @@ public class CppFileProcessor {
 	private static final Pattern FUNCTION_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)(?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*~?[A-Za-z_][A-Za-z0-9_]*\\s*\\(");
 	//a name before the body or the end of a declaration, i.e., CV_OVERRIDE in CV_OVERRIDE {
 	private static final Pattern TRAILING_SPECIFIER = Pattern.compile("([A-Za-z_][A-Za-z0-9_]*)\\s*[{;]");
+	//a call of a macro with a name followed by a body, i.e., WEBP_DSP_INIT_FUNC(VP8DspInit) {
+	private static final Pattern FUNCTION_DEFINING_MACRO = Pattern.compile("([A-Za-z_][A-Za-z0-9_]*)\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\)\\s*\\{");
+	//a call of a macro without nested parentheses and without a semicolon, with the whitespace after it, i.e., WEBP_DSP_INIT_STUB(VP8DspInitMIPS32)
+	private static final Pattern DECLARATION_MACRO_CALL = Pattern.compile("\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\([^();{}]*(\\))\\s*");
 	//the keywords that can follow the parameters of a function
 	private static final Set<String> FUNCTION_QUALIFIERS = Set.of("const", "volatile", "noexcept", "override", "final");
 	//the comments

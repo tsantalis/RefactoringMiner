@@ -309,6 +309,104 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void definesFunctionDefiningAndGeneratingMacros() {
+		// libwebp dsp/lossless.c: macros of headers that are not available define and generate functions
+		String filePath = "src/dsp/lossless.c";
+		String fileContent = String.join("\n",
+				"#include \"src/dsp/lossless_common.h\"",
+				"#define YUV444_FUNC(FUNC_NAME, XSTEP) \\",
+				"void FUNC_NAME(const uint8_t* WEBP_RESTRICT y, int len) { \\",
+				"  int i; \\",
+				"}",
+				"YUV444_FUNC(Yuv444ToRgba, 4)",
+				"GENERATE_PREDICTOR_ADD(VP8LPredictor2_C, PredictorAdd2_C)",
+				"GENERATE_PREDICTOR_ADD(VP8LPredictor3_C, PredictorAdd3_C)",
+				"static void Predict(int x) {",
+				"  assert(x > 0);",
+				"}",
+				"WEBP_DSP_INIT_FUNC(VP8LDspInit) {",
+				"  assert(1);",
+				"  VP8LPredictors[0] = Predict;",
+				"}",
+				"WEBP_DSP_INIT_STUB(VP8LDspInitMIPS32)") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLClass module = findClass(model.getClassList(), "lossless");
+
+		assertTrue(module.getProblemDeclarations().isEmpty());
+		assertNotNull(findOperation(module.getOperations(), "Yuv444ToRgba"));
+		assertEquals(1, findOperation(module.getOperations(), "Predict").getBody().getCompositeStatement().getLeaves().size());
+		// the function defined by WEBP_DSP_INIT_FUNC is named after its argument
+		assertEquals(2, findOperation(module.getOperations(), "VP8LDspInit").getBody().getCompositeStatement().getLeaves().size());
+	}
+
+	@Test
+	void parsesComMethods() {
+		// Scintilla win32/SurfaceD2D.cxx: the COM methods with STDMETHODIMP and COM_DECLSPEC_NOTHROW are parsed
+		String filePath = "win32/SurfaceD2D.cxx";
+		String fileContent = String.join("\n",
+				"#include <windows.h>",
+				"class BlobInline : public IDWriteInlineObject {",
+				"  STDMETHODIMP QueryInterface(REFIID riid, PVOID *ppv) override;",
+				"  STDMETHODIMP_(ULONG)AddRef() override;",
+				"  COM_DECLSPEC_NOTHROW STDMETHODIMP GetMetrics(DWRITE_INLINE_OBJECT_METRICS *metrics) override;",
+				"};",
+				"COM_DECLSPEC_NOTHROW HRESULT STDMETHODCALLTYPE BlobInline::GetMetrics(DWRITE_INLINE_OBJECT_METRICS *metrics) {",
+				"  return S_OK;",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLClass blob = findClass(model.getClassList(), "BlobInline");
+
+		// the return types are the types as written, i.e., STDMETHODIMP, whose expansion HRESULT STDMETHODCALLTYPE keeps the declarations parsed
+		assertTrue(blob.getProblemDeclarations().isEmpty());
+		assertEquals("STDMETHODIMP", findOperation(blob.getOperations(), "QueryInterface").getReturnParameter().getType().toString());
+		assertEquals("ULONG", findOperation(blob.getOperations(), "AddRef").getReturnParameter().getType().toString());
+		assertEquals("STDMETHODIMP", findOperation(blob.getOperations(), "GetMetrics").getReturnParameter().getType().toString());
+	}
+
+	@Test
+	void parsesCallsOfUnknownGlobalAndStaticMemberFunctions() {
+		// Notepad++ Notepad_plus.cpp: ::MessageBeep(MB_OK); and AutoCompletion::drawAutocomplete(_pEditView); are calls, not declarations
+		String filePath = "PowerEditor/src/Notepad_plus.cpp";
+		String fileContent = String.join("\n",
+				"#include \"Notepad_plus.h\"",
+				"void Notepad_plus::activateDoc(ScintillaEditView *_pEditView) {",
+				"  ::MessageBeep(MB_OK);",
+				"  AutoCompletion::drawAutocomplete(_pEditView);",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLOperation activateDoc = model.getClassList().stream()
+				.flatMap(umlClass -> umlClass.getOperations().stream())
+				.filter(operation -> operation.getName().endsWith("activateDoc"))
+				.findFirst()
+				.orElseThrow(() -> new AssertionError("Expected operation: activateDoc"));
+		List<AbstractCodeFragment> leaves = activateDoc.getBody().getCompositeStatement().getLeaves();
+
+		assertEquals(2, leaves.size());
+		for(AbstractCodeFragment leaf : leaves) {
+			assertTrue(leaf.getVariableDeclarations().isEmpty(), leaf.getString());
+			assertEquals(1, leaf.getMethodInvocations().size(), leaf.getString());
+		}
+	}
+
+	@Test
+	void parsesTheInstantiationsOfParameterizedGoogleTests() {
+		String filePath = "modules/imgcodecs/test/test_exif.cpp";
+		String fileContent = String.join("\n",
+				"#include \"test_precomp.hpp\"",
+				"TEST_P(Exif, exif_orientation) {",
+				"  EXPECT_EQ(1, GetParam());",
+				"}",
+				"INSTANTIATE_TEST_CASE_P(Imgcodecs, Exif, testing::ValuesIn(exif_files));") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+
+		assertTrue(model.getClassList().stream().allMatch(umlClass -> umlClass.getProblemDeclarations().isEmpty()));
+	}
+
+	@Test
 	void keepsCppOperationVariantsOfSiblingPreprocessorBranches() {
 		String filePath = "src/platform.cpp";
 		String fileContent = String.join("\n",
@@ -1704,10 +1802,11 @@ class CppFileProcessorTest {
 
 	@Test
 	void endsCppProblemFunctionDefinitionWithItsBodyAcrossConditionalDirectives() {
-		// linux kernel/fork.c: CDT splits the definition of an unknown macro at the #ifdef in its body
+		// linux kernel/fork.c: CDT splits the definition of an unknown macro at the #ifdef in its body,
+		// with a macro of several arguments, since an unknown macro whose argument is a name, i.e., SYSCALL_DEFINE0(fork), is defined as the head of the function
 		String filePath = "kernel/fork.c";
 		String fileContent = String.join("\n",
-				"SYSCALL_DEFINE0(fork)",
+				"SYSCALL_DEFINE1(fork, unsigned long, flags)",
 				"{",
 				"#ifdef CONFIG_MMU",
 				"\treturn kernel_clone(&args);",

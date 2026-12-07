@@ -30,6 +30,11 @@ class MatchResultListener;
 #define TEST_P(test_suite_name, test_name) GTEST_STUB_TEST_(test_suite_name, test_name, test_suite_name)
 #define TYPED_TEST(CaseName, TestName) template <typename gtest_TypeParam_> class CaseName##_##TestName##_Test : public CaseName<gtest_TypeParam_> { typedef CaseName<gtest_TypeParam_> TestFixture; typedef gtest_TypeParam_ TypeParam; void TestBody() override; }; template <typename gtest_TypeParam_> [[Test]] void CaseName##_##TestName##_Test<gtest_TypeParam_>::TestBody()
 #define TYPED_TEST_P(SuiteName, TestName) namespace gtest_suite_##SuiteName##_ { template <typename gtest_TypeParam_> class TestName : public SuiteName<gtest_TypeParam_> { typedef SuiteName<gtest_TypeParam_> TestFixture; typedef gtest_TypeParam_ TypeParam; void TestBody() override; }; } template <typename gtest_TypeParam_> [[Test]] void gtest_suite_##SuiteName##_::TestName<gtest_TypeParam_>::TestBody()
+// INSTANTIATE_TEST_SUITE_P(Prefix, Suite, generator) is the variable that registers the instantiation, as in googletest, whose initializer holds the generator
+#define INSTANTIATE_TEST_SUITE_P(prefix, test_suite_name, ...) static int gtest_##prefix##test_suite_name##_dummy_ = ((void)(__VA_ARGS__), 0)
+#define INSTANTIATE_TEST_CASE_P(prefix, test_suite_name, ...) static int gtest_##prefix##test_suite_name##_dummy_ = ((void)(__VA_ARGS__), 0)
+#define INSTANTIATE_TYPED_TEST_SUITE_P(prefix, test_suite_name, ...) static int gtest_##prefix##test_suite_name##_dummy_ = 0
+#define INSTANTIATE_TYPED_TEST_CASE_P(prefix, test_suite_name, ...) static int gtest_##prefix##test_suite_name##_dummy_ = 0
 // MOCK_METHOD(ReturnType, Name, (Parameters), (Specifiers)) is the declaration of the method
 #define GMOCK_STUB_FIRST_(first, ...) first
 #define MOCK_METHOD(return_type, name, ...) return_type name GMOCK_STUB_FIRST_(__VA_ARGS__, )

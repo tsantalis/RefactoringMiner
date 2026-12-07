@@ -3456,7 +3456,7 @@ public class CppFileProcessor {
 					new LocationInfo(sourceFolder, filePath, simpleDeclaration, CodeElementType.FORWARD_DECLARATION, fileContent) :
 					UMLType.cppTypeLocation(sourceFolder, filePath, elaboratedTypeSpecifier, CodeElementType.FORWARD_DECLARATION, fileContent);
 			String[] tokens = elaboratedTypeSpecifier.toString().split("\s");
-			if(simpleDeclaration.getDeclarators().length > 0 && simpleDeclaration.getDeclarators()[0] instanceof IASTFunctionDeclarator functionDeclarator) {
+			if(simpleDeclaration.getDeclarators().length > 0 && simpleDeclaration.getDeclarators()[0] instanceof IASTFunctionDeclarator functionDeclarator && !isTypedef(simpleDeclaration)) {
 				fullName = fullName + "." + functionDeclarator.getName().toString();
 				operation = processFunctionDeclSpecifier(elaboratedTypeSpecifier, functionDeclarator, packageName, sourceFolder, parentContainer, currentVisibility, comments, templateParameters);
 			}
@@ -3528,7 +3528,7 @@ public class CppFileProcessor {
 		}
 		else if(declSpecifier instanceof IASTSimpleDeclSpecifier simpleDeclSpecifier) {
 			for(IASTDeclarator declarator : simpleDeclaration.getDeclarators()) {
-				if(!(declarator instanceof IASTFunctionDeclarator)) {
+				if(!(declarator instanceof IASTFunctionDeclarator) || isTypedef(simpleDeclaration)) {
 					processAttribute(packageName, sourceFolder, parentContainer, currentVisibility, comments, declSpecifier, declarator, templateParameters);
 				}
 				else if(declarator instanceof IASTFunctionDeclarator functionDeclarator) {
@@ -3539,7 +3539,7 @@ public class CppFileProcessor {
 		}
 		else if(declSpecifier instanceof ICPPASTNamedTypeSpecifier namedTypeSpecifier) {
 			for(IASTDeclarator declarator : simpleDeclaration.getDeclarators()) {
-				if(!(declarator instanceof IASTFunctionDeclarator)) {
+				if(!(declarator instanceof IASTFunctionDeclarator) || isTypedef(simpleDeclaration)) {
 					processAttribute(packageName, sourceFolder, parentContainer, currentVisibility, comments, declSpecifier, declarator, templateParameters);
 				}
 				else if(declarator instanceof IASTFunctionDeclarator functionDeclarator) {
@@ -3548,6 +3548,12 @@ public class CppFileProcessor {
 				}
 			}
 		}
+	}
+
+	//whether the declaration is a typedef, whose function declarators declare types of functions or of pointers to functions, i.e., typedef int (*fp)(int);
+	//or typedef void handler_t(int);, and not functions, so they are attributes like the other names declared by a typedef, i.e., MyInt in typedef int MyInt;
+	private static boolean isTypedef(IASTSimpleDeclaration simpleDeclaration) {
+		return simpleDeclaration.getDeclSpecifier().getStorageClass() == IASTDeclSpecifier.sc_typedef;
 	}
 
 	//the variables declared with the definition of their type are attributes, i.e., nic_packet in static struct nic_pkt_s {...} *nic_packet = 0; or v in enum {A, B} v;,
@@ -3583,6 +3589,9 @@ public class CppFileProcessor {
 			Visibility currentVisibility, List<UMLComment> comments, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator, ICPPASTTemplateParameter[] templateParameters) {
 		LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, declarator, CodeElementType.FIELD_DECLARATION, fileContent, VariableDeclaration.initializerOutsideDeclarator(declarator));
 		String fieldName = declarator.getName().toString();
+		//the type of pointers to functions declared by a typedef is named after its innermost declarator, i.e., fp in typedef int (*fp)(int);
+		if(fieldName.isEmpty() && declarator instanceof IASTFunctionDeclarator && declarator.getNestedDeclarator() != null)
+			fieldName = ASTQueries.findInnermostDeclarator(declarator).getName().toString();
 		if(fieldName.isEmpty() && declarator.getNestedDeclarator() != null)
 			fieldName = declarator.getNestedDeclarator().getRawSignature();
 		//an unnamed bit-field is an attribute without name, i.e., unsigned :0; forcing the alignment to the next boundary

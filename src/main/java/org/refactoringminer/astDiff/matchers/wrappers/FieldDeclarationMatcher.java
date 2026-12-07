@@ -71,6 +71,10 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
         return dstFieldDeclaration;
     }
 
+    private static boolean typedefFunctionDeclarator(Tree attribute, Constants LANG) {
+        return attribute.getType().name.equals(LANG.FUNCTION_DECLARATOR) && attribute.getParent() != null && attribute.getParent().getType().name.equals(LANG.TYPE_DEFINITION);
+    }
+
     //the template declarations around two concepts, with their keywords and parameters, i.e., template<typename T> in template<typename T> concept C = true;
     private void matchTemplateDeclarations(Tree parent1, Tree parent2, ExtendedMultiMappingStore mappingStore) {
         if (parent1 != null && parent1.getType().name.equals(LANG1.TEMPLATE_DECLARATION) &&
@@ -225,6 +229,8 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 (srcAttr.getType().name.equals(LANG1.ARRAY_DECLARATOR) && dstAttr.getType().name.equals(LANG2.ARRAY_DECLARATOR)) ||
                 (srcAttr.getType().name.equals(LANG1.FIELD_IDENTIFIER) && dstAttr.getType().name.equals(LANG2.FIELD_IDENTIFIER)) ||
                 (srcAttr.getType().name.equals(LANG1.TYPE_IDENTIFIER) && dstAttr.getType().name.equals(LANG2.TYPE_IDENTIFIER)) ||
+                //the C++ types of functions declared by a typedef, i.e., (*fp)(int x) in typedef int (*fp)(int x);
+                (typedefFunctionDeclarator(srcAttr, LANG1) && typedefFunctionDeclarator(dstAttr, LANG2)) ||
                 (srcAttr.getType().name.equals(LANG1.ENUMERATOR) && dstAttr.getType().name.equals(LANG2.ENUMERATOR)) ||
                 (srcAttr.getType().name.equals(LANG1.INDEX_SIGNATURE) && dstAttr.getType().name.equals(LANG2.INDEX_SIGNATURE))) {
             if(srcAttr.getParent() != null && dstAttr.getParent() != null) {
@@ -244,6 +250,12 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 }
                 if(srcAttr.getParent().getType().name.equals(LANG1.TYPE_DEFINITION) && dstAttr.getParent().getType().name.equals(LANG2.TYPE_DEFINITION)) {
                     mappingStore.addMapping(srcAttr.getParent(), dstAttr.getParent());
+                    //the semicolons ending the type definitions, also after the end of a prototype macro, i.e., ) ; of typedef int (*f) OF((int x));
+                    Tree lastChild1 = srcAttr.getParent().getChild(srcAttr.getParent().getChildren().size()-1);
+                    Tree lastChild2 = dstAttr.getParent().getChild(dstAttr.getParent().getChildren().size()-1);
+                    if(lastChild1.getType().name.equals(LANG1.SEMICOLON) && lastChild2.getType().name.equals(LANG2.SEMICOLON)) {
+                        mappingStore.addMapping(lastChild1,lastChild2);
+                    }
                     com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(srcAttr.getParent(),dstAttr.getParent(),LANG1.TYPEDEF,LANG2.TYPEDEF);
                     if(matched != null) {
                         mappingStore.addMapping(matched.first, matched.second);

@@ -605,6 +605,26 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void modelsTypedefsOfFunctionsAsTypesAndNotAsFunctions() {
+		// OpenCV hal/ipp/src/color_ipp.cpp: typedef IppStatus (CV_STDCALL* ippiGeneralFunc)(...); declares a type of pointers to functions
+		String filePath = "hal/ipp/src/color_ipp.cpp";
+		String fileContent = String.join("\n",
+				"#include \"ipp_hal_imgproc.hpp\"",
+				"typedef IppStatus (CV_STDCALL* ippiGeneralFunc)(const void *, int, void *, int, IppiSize);",
+				"typedef int (*fp)(int);",
+				"typedef void handler_t(int);",
+				"typedef int MyInt;",
+				"static IppStatus CV_STDCALL ippiSwapChannels_8u_C3C4Rf(const Ipp8u* pSrc, int srcStep) {",
+				"  return ippStsNoErr;",
+				"}") + "\n";
+
+		UMLClass module = findClass(processCppModel(filePath, fileContent).getClassList(), "color_ipp");
+
+		assertEquals(List.of("ippiSwapChannels_8u_C3C4Rf"), module.getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("ippiGeneralFunc", "fp", "handler_t", "MyInt"), module.getAttributes().stream().map(UMLAttribute::getName).toList());
+	}
+
+	@Test
 	void keepsCppOperationVariantsOfSiblingPreprocessorBranches() {
 		String filePath = "src/platform.cpp";
 		String fileContent = String.join("\n",

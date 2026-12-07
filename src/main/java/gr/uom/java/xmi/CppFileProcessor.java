@@ -77,6 +77,8 @@ import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTName;
 import org.eclipse.cdt.core.dom.ast.IASTNamedTypeSpecifier;
 import org.eclipse.cdt.core.dom.ast.IASTParameterDeclaration;
+import org.eclipse.cdt.core.dom.ast.IASTFieldReference;
+import org.eclipse.cdt.core.dom.ast.IVariable;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorElifStatement;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorElseStatement;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorEndifStatement;
@@ -847,10 +849,23 @@ public class CppFileProcessor {
 		//CDT parses the calls of the function templates it does not know as comparisons, i.e., std::make_unique<T>(x) as (std::make_unique < T) > (x),
 		//so the file is parsed again with the declarations of these function templates in the included file
 		String preamble = macros;
-		String templates = misparsedFunctionTemplates(translationUnit, parsedContent);
+		String templates = misparsedFunctionTemplates(translationUnit, parsedContent, preamble);
 		if(!templates.isEmpty()) {
 			String extendedPreamble = preamble.isEmpty() ? templates : preamble + "\n" + templates;
 			IASTTranslationUnit reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
+			//the declared classes can reveal the classes of other variables, i.e., Mat of bits in the body of Mat Dictionary::f(const Mat &bits),
+			//whose names CDT looks up once the class Dictionary is declared
+			Set<String> declared = new LinkedHashSet<>(Arrays.asList(templates.split("\n")));
+			while(true) {
+				List<String> more = new ArrayList<>(Arrays.asList(misparsedFunctionTemplates(reparsed, parsedContent, extendedPreamble).split("\n")));
+				more.removeIf(declaration -> declaration.isEmpty() || declared.contains(declaration));
+				if(more.isEmpty()) {
+					break;
+				}
+				declared.addAll(more);
+				extendedPreamble = extendedPreamble + "\n" + String.join("\n", more);
+				reparsed = parse(filePath, parsedContent, astDiff, extendedPreamble);
+			}
 			if(problems(reparsed) <= problems(translationUnit)) {
 				translationUnit = reparsed;
 				preamble = extendedPreamble;
@@ -1305,6 +1320,8 @@ public class CppFileProcessor {
 	//the tests of googletest at the start of a line, i.e., TEST(Suite, Name) or TEST_P(Fixture, Name)
 	private static final Pattern GOOGLE_TEST_MACRO = Pattern.compile("^[ \\t]*(?:TEST|TEST_F|TEST_P|TYPED_TEST|TYPED_TEST_P|GTEST_TEST)\\s*\\(\\s*[A-Za-z_][A-Za-z0-9_]*\\s*,", Pattern.MULTILINE);
 	//the Qt class macros and the includes of the headers of Qt
+	//a statement emitting a signal, i.e., emit owner->modify_attempt(); or emit this->changed();
+	private static final Pattern QT_EMIT = Pattern.compile("^[ \\t]*emit\\s+[A-Za-z_][A-Za-z0-9_]*\\s*(?:->|\\.)", Pattern.MULTILINE);
 	private static final Pattern QT_CLASS_MACRO = Pattern.compile("\\bQ_(?:OBJECT|GADGET|NAMESPACE)\\b");
 	private static final Pattern QT_INCLUDE = Pattern.compile("#include\\s*[<\"](?:Qt[A-Za-z]*/)?Q[A-Z][A-Za-z]*[>\"]");
 	//the thread safety annotations of Clang without a library prefix, i.e., EXCLUSIVE_LOCKS_REQUIRED(cs_main) but not ABSL_EXCLUSIVE_LOCKS_REQUIRED(mu)
@@ -1350,9 +1367,10 @@ public class CppFileProcessor {
 		if((fileContent.contains("TEST_CASE") || fileContent.contains("SCENARIO")) && CATCH2_TEST_CASE.matcher(fileContent).find()) {
 			stubs.append("\n").append(CATCH2_STUB);
 		}
-		//the code of Windows, found at the include of windows.h or at the COM method macros and the calling convention of the Windows API,
-		//since the files of a project include windows.h through their own headers
-		if(fileContent.contains("STDMETHOD") || fileContent.contains("WINAPI") || (fileContent.contains("indows.h") && WINDOWS_INCLUDE.matcher(fileContent).find())) {
+		//the code of Windows, found at the include of windows.h, at the COM method macros and the calling convention of the Windows API, at the calling conventions of MSVC
+		//or at LPARAM, the parameter type of the window procedures, since the files of a project include windows.h through their own headers
+		if(fileContent.contains("STDMETHOD") || fileContent.contains("WINAPI") || fileContent.contains("__cdecl") || fileContent.contains("__stdcall") || fileContent.contains("LPARAM")
+				|| (fileContent.contains("indows.h") && WINDOWS_INCLUDE.matcher(fileContent).find())) {
 			stubs.append("\n").append(WINDOWS_STUB);
 		}
 		//only for the files using Qt, since signals, slots and emit are ordinary names elsewhere
@@ -1362,10 +1380,14 @@ public class CppFileProcessor {
 		return stubs.toString();
 	}
 
-	//the files using Qt, i.e., the classes with Q_OBJECT or Q_GADGET and the files including the headers of Qt, such as <QObject> or <QtCore/QString>,
+	//the files using Qt, i.e., the classes with Q_OBJECT or Q_GADGET, the statements emitting signals and the files including the headers of Qt, such as <QObject> or <QtCore/QString>,
 	//where the includes are matched at their #include, which is much faster than finding the pattern in the whole file
 	private static boolean usesQt(String fileContent) {
 		if(fileContent.contains("Q_") && QT_CLASS_MACRO.matcher(fileContent).find()) {
+			return true;
+		}
+		//the signals emitted in the files that include Qt through their own headers, i.e., emit owner->modify_attempt();, which is not C++ without Qt
+		if(fileContent.contains("emit") && QT_EMIT.matcher(fileContent).find()) {
 			return true;
 		}
 		Matcher include = QT_INCLUDE.matcher(fileContent);
@@ -1638,6 +1660,23 @@ public class CppFileProcessor {
 							definitions.add("#define " + name);
 						}
 					}
+					//a macro called as a statement without a semicolon, which its definition ends, i.e., IOTRACE in IOTRACE(("UNLOCK %p\n", pPager)) of SQLite,
+					//where CDT reports the missing semicolon at the parenthesis closing the call, so the macro is defined as its call ending the statement
+					String statementMacro = statementMacroWithoutSemicolon(fileContent, location.getNodeOffset(), location.getNodeLength());
+					if(statementMacro != null && !expanded.contains(statementMacro)) {
+						definitions.add("#define " + statementMacro + "(...) " + statementMacro + "(__VA_ARGS__);");
+					}
+					//an attribute macro between the type and the name of a declaration, i.e., CV_DECL_ALIGNED in float CV_DECL_ALIGNED(16) buf[n];
+					String declaratorMacro = declaratorMacro(fileContent, location.getNodeOffset(), location.getNodeLength());
+					if(declaratorMacro != null && !expanded.contains(declaratorMacro)) {
+						definitions.add("#define " + declaratorMacro + "(...)");
+					}
+					//a macro whose argument is a part of the statement, which the configuration with the macro keeps, i.e., TESTONLY in TESTONLY( rc = ) f(x);
+					//or VVA_ONLY in VVA_ONLY( a = b; ), or TESTONLY( int rc2 );
+					String partMacro = statementPartMacro(fileContent, location.getNodeOffset());
+					if(partMacro != null && !expanded.contains(partMacro)) {
+						definitions.add("#define " + partMacro + "(...) __VA_ARGS__");
+					}
 					//a macro between a type and a pointer in the line of the problem, i.e., FAR in struct inflate_state FAR *state; or in (unsigned char FAR *)buf
 					int lineStart = fileContent.lastIndexOf('\n', location.getNodeOffset() - 1) + 1;
 					int lineEnd = fileContent.indexOf('\n', location.getNodeOffset() + location.getNodeLength());
@@ -1748,9 +1787,36 @@ public class CppFileProcessor {
 							}
 						}
 						//a macro after the parameters of a function, where CDT ended the declaration before it, i.e., CV_OVERRIDE in void f() const CV_OVERRIDE {...}
-						Matcher specifier = TRAILING_SPECIFIER.matcher(fileContent).region(location.getNodeOffset(), fileContent.length());
-						if(specifier.lookingAt() && isMacroName(specifier.group(1)) && !expanded.contains(specifier.group(1)) && followsParameters(fileContent, location.getNodeOffset())) {
+						//also when CDT starts the problem in the last word of the declaration, i.e., at t of const in void operator()(const Range& range) const CV_OVERRIDE;
+						int specifierStart = location.getNodeOffset();
+						if(specifierStart > 0 && Character.isJavaIdentifierPart(fileContent.charAt(specifierStart - 1))) {
+							while(specifierStart < fileContent.length() && Character.isJavaIdentifierPart(fileContent.charAt(specifierStart))) {
+								specifierStart++;
+							}
+							while(specifierStart < fileContent.length() && Character.isWhitespace(fileContent.charAt(specifierStart))) {
+								specifierStart++;
+							}
+						}
+						Matcher specifier = TRAILING_SPECIFIER.matcher(fileContent).region(specifierStart, fileContent.length());
+						if(specifier.lookingAt() && isMacroName(specifier.group(1)) && !expanded.contains(specifier.group(1)) && followsParameters(fileContent, specifierStart)) {
 							definitions.add("#define " + specifier.group(1));
+						}
+						//a macro name on its own line that is the whole declaration, i.e., CV__DNN_INLINE_NS_BEGIN, which opens a namespace, or SQLITE_EXTENSION_INIT1,
+						//which declares a variable, but not a type before a name in its line, i.e., LRESULT in LRESULT PASCAL f(
+						String lone = fileContent.substring(location.getNodeOffset(), end).strip();
+						int loneStart = fileContent.indexOf(lone, location.getNodeOffset());
+						if(isMacroName(lone) && !expanded.contains(lone) && !types.contains(lone) && ownLine(fileContent, loneStart, loneStart + lone.length())) {
+							definitions.add("#define " + lone);
+						}
+						//a macro before the pointer of a type of pointers to functions, which is a calling convention, i.e., CV_STDCALL in typedef IppStatus (CV_STDCALL *ippiSetFunc)(...);
+						if(TYPE_ALIAS_START.matcher(fileContent).region(location.getNodeOffset(), end).lookingAt()) {
+							Matcher callingConvention = CALLING_CONVENTION.matcher(fileContent).region(location.getNodeOffset(), end);
+							while(callingConvention.find()) {
+								String name = callingConvention.group(1);
+								if(isMacroName(name) && !expanded.contains(name) && !types.contains(name)) {
+									definitions.add("#define " + name);
+								}
+							}
 						}
 						//a macro defining the head of a function named by its argument, followed by the body of the function,
 						//i.e., WEBP_DSP_INIT_FUNC(VP8DspInit) {...}, which is the function VP8DspInit
@@ -1762,8 +1828,10 @@ public class CppFileProcessor {
 						//or the lines GENERATE_PREDICTOR_ADD(VP8LPredictor2_C, PredictorAdd2_C) before a function, which define code the model does not have,
 						//but not a call followed by a body, i.e., SYSCALL_DEFINE1(unshare, unsigned long, unshare_flags) {...}, which defines a function
 						Matcher declarationCall = DECLARATION_MACRO_CALL.matcher(fileContent).region(location.getNodeOffset(), end);
+						//and the calls of macros before the rest of the declaration in their line, i.e., CV_WRAP_AS(forwardAndRetrieve) in CV_WRAP_AS(forwardAndRetrieve) void forward(
 						while(declarationCall.lookingAt() && isMacroName(declarationCall.group(1)) && !expanded.contains(declarationCall.group(1))
-								&& (declarationCall.end() == end || fileContent.substring(declarationCall.end(2), declarationCall.end()).contains("\n") && fileContent.charAt(declarationCall.end()) != '{')) {
+								&& (declarationCall.end() == end || fileContent.charAt(declarationCall.end()) != '{'
+								&& (fileContent.substring(declarationCall.end(2), declarationCall.end()).contains("\n") || Character.isJavaIdentifierStart(fileContent.charAt(declarationCall.end()))))) {
 							definitions.add("#define " + declarationCall.group(1) + "(...)");
 							declarationCall.region(declarationCall.end(), end);
 						}
@@ -1827,12 +1895,24 @@ public class CppFileProcessor {
 	private static final Pattern FUNCTION_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)(?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*~?[A-Za-z_][A-Za-z0-9_]*\\s*\\(");
 	//a name before the body or the end of a declaration, i.e., CV_OVERRIDE in CV_OVERRIDE {
 	private static final Pattern TRAILING_SPECIFIER = Pattern.compile("([A-Za-z_][A-Za-z0-9_]*)\\s*[{;]");
+	//the start of a typedef or of an alias declaration
+	private static final Pattern TYPE_ALIAS_START = Pattern.compile("\\s*(?:typedef|using)\\b");
+	//a name before the pointer of a pointer to a function, i.e., CV_STDCALL in (CV_STDCALL *ippiSetFunc)( or in (CV_STDCALL *)(
+	private static final Pattern CALLING_CONVENTION = Pattern.compile("\\(\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\*\\s*(?:[A-Za-z_][A-Za-z0-9_]*\\s*)?\\)\\s*\\(");
 	//a call of a macro with a name followed by a body, i.e., WEBP_DSP_INIT_FUNC(VP8DspInit) {
 	private static final Pattern FUNCTION_DEFINING_MACRO = Pattern.compile("([A-Za-z_][A-Za-z0-9_]*)\\s*\\(\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\)\\s*\\{");
 	//a call of a macro without nested parentheses and without a semicolon, with the whitespace after it, i.e., WEBP_DSP_INIT_STUB(VP8DspInitMIPS32)
 	private static final Pattern DECLARATION_MACRO_CALL = Pattern.compile("\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*\\([^();{}]*(\\))\\s*");
 	//the keywords that can follow the parameters of a function
 	private static final Set<String> FUNCTION_QUALIFIERS = Set.of("const", "volatile", "noexcept", "override", "final");
+	//the start of a call of a macro, i.e., TESTONLY(
+	private static final Pattern MACRO_CALL_START = Pattern.compile("([A-Za-z_][A-Za-z0-9_]*)\\s*\\(");
+	//an assignment operator at the end, i.e., = in rc =, or |= in rc2 |=
+	private static final Pattern ASSIGNMENT_END = Pattern.compile("(?<![=!<>])(?:[-+*/%&|^]|<<|>>)?=$");
+	//the template arguments without nested template arguments, i.e., <Mat> in std::vector<std::vector<Mat> >
+	private static final Pattern TEMPLATE_ARGUMENTS = Pattern.compile("<[^<>]*>");
+	//the separator of the qualifiers of a name, i.e., :: in std::vector
+	private static final Pattern QUALIFIER_SEPARATOR = Pattern.compile("\\s*::\\s*");
 	//the comments
 	private static final Pattern COMMENT = Pattern.compile("/\\*.*?\\*/|//[^\\n]*", Pattern.DOTALL);
 	//the head of a function whose parameters are the argument of a prototype macro, i.e., ZEXTERN int ZEXPORT f OF((int x));
@@ -1919,15 +1999,14 @@ public class CppFileProcessor {
 	//the macro names in the parameters of a function, i.e., CV_OUT in bool f(CV_OUT int &idx), WEBP_RESTRICT in int f(T* WEBP_RESTRICT const it)
 	//or __inout in void f(__inout POINT *pPoint), and after its parameters, i.e., CV_OVERRIDE in void f() const CV_OVERRIDE {...}
 	private static List<String> parameterMacros(String fileContent, int offset, Set<String> types) {
-		Matcher head = FUNCTION_HEAD.matcher(fileContent);
-		head.region(offset, fileContent.length());
-		if(!head.lookingAt()) {
+		int open = parametersStart(fileContent, offset);
+		if(open < 0) {
 			return List.of();
 		}
 		List<String> macros = new ArrayList<>();
 		int depth = 0;
-		int start = head.end();
-		for(int i = head.end(); i < fileContent.length(); i++) {
+		int start = open + 1;
+		for(int i = start; i < fileContent.length(); i++) {
 			char c = fileContent.charAt(i);
 			if(c == '(' || c == '[' || c == '{' || c == '<') {
 				depth++;
@@ -1941,6 +2020,12 @@ public class CppFileProcessor {
 				if(initializer >= 0) {
 					parameter = parameter.substring(0, initializer);
 				}
+				//the template arguments and the qualifiers of the types are parts of their names, i.e., std::vector<Mat> in CV_OUT std::vector<Mat> &outputs
+				for(String previous = null; !parameter.equals(previous); ) {
+					previous = parameter;
+					parameter = TEMPLATE_ARGUMENTS.matcher(parameter).replaceAll("");
+				}
+				parameter = QUALIFIER_SEPARATOR.matcher(parameter).replaceAll("__");
 				//the parameters of the simple types, without the name of the parameter, i.e., CV_OUT int & in CV_OUT int &idx
 				if(parameter.chars().allMatch(ch -> Character.isJavaIdentifierPart(ch) || Character.isWhitespace(ch) || ch == '*' || ch == '&')) {
 					Matcher word = WORD.matcher(parameter);
@@ -1979,6 +2064,214 @@ public class CppFileProcessor {
 			}
 		}
 		return macros;
+	}
+
+	//the offset of the parenthesis starting the parameters of the function whose declaration starts at the offset, i.e., the parenthesis after f in
+	//inline it<const T*> f(const T& x), or -1 when the declaration ends before a parenthesis after a name, i.e., in int x = f(y); or in void (*f)(int x);
+	//where the parameters of operator() follow its name, i.e., void operator()(const Range& range)
+	private static int parametersStart(String fileContent, int offset) {
+		int angles = 0;
+		for(int i = offset; i < fileContent.length(); i++) {
+			char c = fileContent.charAt(i);
+			if(c == '<') {
+				angles++;
+			}
+			else if(c == '>' && angles > 0) {
+				angles--;
+			}
+			else if(c == ';' || c == '{' || c == '=' || c == ')') {
+				return -1;
+			}
+			else if(c == '(' && angles == 0) {
+				int nameEnd = i;
+				while(nameEnd > offset && Character.isWhitespace(fileContent.charAt(nameEnd - 1))) {
+					nameEnd--;
+				}
+				int nameStart = nameEnd;
+				while(nameStart > offset && Character.isJavaIdentifierPart(fileContent.charAt(nameStart - 1))) {
+					nameStart--;
+				}
+				if(nameStart == nameEnd) {
+					return -1;
+				}
+				int next = i + 1;
+				while(next < fileContent.length() && Character.isWhitespace(fileContent.charAt(next))) {
+					next++;
+				}
+				if(fileContent.substring(nameStart, nameEnd).equals("operator") && next < fileContent.length() && fileContent.charAt(next) == ')') {
+					i = next;
+					continue;
+				}
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	private static final Pattern ELSE_START = Pattern.compile("\\s*else\\b");
+
+	//the name of the macro whose call at the start of a statement ends with the parenthesis at the offset, without a semicolon after it,
+	//i.e., IOTRACE in IOTRACE(("LOCK %p\n", pPager)) followed by the next statement, unless a call of the file with a semicolon is followed by else,
+	//which the empty statement after the definition's semicolon would separate from its if statement
+	private static String statementMacroWithoutSemicolon(String fileContent, int offset, int length) {
+		if(length != 1 || fileContent.charAt(offset) != ')' || nextNonWhitespace(fileContent, offset + 1) == ';') {
+			return null;
+		}
+		int nameStart = macroCallStart(fileContent, offset);
+		if(nameStart < 0 || !atStatementStart(fileContent, nameStart)) {
+			return null;
+		}
+		String name = fileContent.substring(nameStart, fileContent.indexOf('(', nameStart)).strip();
+		Matcher call = Pattern.compile("\\b" + name + "\\s*\\(").matcher(fileContent);
+		while(call.find()) {
+			int close = closingParenthesis(fileContent, call.end() - 1);
+			if(close >= 0 && nextNonWhitespace(fileContent, close + 1) == ';') {
+				int semicolon = fileContent.indexOf(';', close);
+				if(ELSE_START.matcher(fileContent).region(semicolon + 1, fileContent.length()).lookingAt()) {
+					return null;
+				}
+			}
+		}
+		return name;
+	}
+
+	//the start of the name of the macro whose call ends with the parenthesis at the offset, or -1 when the name is not a macro name
+	private static int macroCallStart(String fileContent, int offset) {
+		int depth = 0;
+		int open = -1;
+		for(int i = offset; i >= 0; i--) {
+			char c = fileContent.charAt(i);
+			if(c == ')') {
+				depth++;
+			}
+			else if(c == '(' && --depth == 0) {
+				open = i;
+				break;
+			}
+		}
+		int nameEnd = open;
+		while(nameEnd > 0 && Character.isWhitespace(fileContent.charAt(nameEnd - 1))) {
+			nameEnd--;
+		}
+		int nameStart = nameEnd;
+		while(nameStart > 0 && Character.isJavaIdentifierPart(fileContent.charAt(nameStart - 1))) {
+			nameStart--;
+		}
+		return open >= 0 && nameStart < nameEnd && isMacroName(fileContent.substring(nameStart, nameEnd)) ? nameStart : -1;
+	}
+
+	//the name of the macro whose call between the type and the name of a declaration statement ends with the parenthesis at the offset,
+	//i.e., CV_DECL_ALIGNED in float CV_DECL_ALIGNED(16) buf[3*BLOCK_SIZE];, where CDT reports the missing semicolon at the parenthesis
+	private static String declaratorMacro(String fileContent, int offset, int length) {
+		if(length != 1 || fileContent.charAt(offset) != ')' || !Character.isJavaIdentifierStart(nextNonWhitespace(fileContent, offset + 1))) {
+			return null;
+		}
+		int nameStart = macroCallStart(fileContent, offset);
+		if(nameStart < 0 || atStatementStart(fileContent, nameStart)) {
+			return null;
+		}
+		int typeEnd = nameStart;
+		while(typeEnd > 0 && (fileContent.charAt(typeEnd - 1) == ' ' || fileContent.charAt(typeEnd - 1) == '\t')) {
+			typeEnd--;
+		}
+		int typeStart = typeEnd;
+		while(typeStart > 0 && Character.isJavaIdentifierPart(fileContent.charAt(typeStart - 1))) {
+			typeStart--;
+		}
+		//the type, a single name at the start of the statement, i.e., float, or the last name of a qualified type, i.e., uint32_t
+		String type = fileContent.substring(typeStart, typeEnd);
+		if(typeStart == typeEnd || typeEnd == nameStart || KEYWORDS.contains(type) && !TYPE_KEYWORDS.contains(type)
+				|| !atStatementStart(fileContent, typeStart) && fileContent.charAt(typeStart - 1) != ':') {
+			return null;
+		}
+		return fileContent.substring(nameStart, fileContent.indexOf('(', nameStart)).strip();
+	}
+
+	//whether the offset starts a statement, after a semicolon or a brace, or at the start of a line
+	private static boolean atStatementStart(String fileContent, int offset) {
+		int i = offset - 1;
+		while(i >= 0 && (fileContent.charAt(i) == ' ' || fileContent.charAt(i) == '\t')) {
+			i--;
+		}
+		return i < 0 || fileContent.charAt(i) == '\n' || fileContent.charAt(i) == ';' || fileContent.charAt(i) == '{' || fileContent.charAt(i) == '}';
+	}
+
+	//the offset of the parenthesis closing the one at the offset, or -1
+	private static int closingParenthesis(String fileContent, int open) {
+		int depth = 0;
+		for(int i = open; i < fileContent.length(); i++) {
+			char c = fileContent.charAt(i);
+			if(c == '(') {
+				depth++;
+			}
+			else if(c == ')' && --depth == 0) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	//the name of the macro called at the offset whose argument is not an expression but a part of a statement, i.e., TESTONLY in TESTONLY( rc = ) f(x);,
+	//where code follows the call, in VVA_ONLY( a = b; ), whose argument has statements, or in TESTONLY( int rc2 );, whose argument is a declaration,
+	//but not a block, i.e., ASSERT_NO_THROW({ f(); }), nor several arguments without statements, i.e., ASSIGN_OR_RETURN(auto x, f(y)), or nothing
+	private static String statementPartMacro(String fileContent, int offset) {
+		Matcher call = MACRO_CALL_START.matcher(fileContent).region(offset, fileContent.length());
+		if(!call.lookingAt() || !isMacroName(call.group(1))) {
+			return null;
+		}
+		int depth = 0;
+		int close = -1;
+		for(int i = call.end() - 1; i < fileContent.length(); i++) {
+			char c = fileContent.charAt(i);
+			if(c == '(') {
+				depth++;
+			}
+			else if(c == ')' && --depth == 0) {
+				close = i;
+				break;
+			}
+		}
+		if(close < 0) {
+			return null;
+		}
+		String argument = COMMENT.matcher(fileContent.substring(call.end(), close)).replaceAll(" ").strip();
+		int next = close + 1;
+		while(next < fileContent.length() && Character.isWhitespace(fileContent.charAt(next))) {
+			next++;
+		}
+		Matcher firstWord = WORD.matcher(argument);
+		boolean declaration = firstWord.lookingAt() && (TYPE_KEYWORDS.contains(firstWord.group()) || firstWord.group().equals("const") || firstWord.group().equals("static"));
+		boolean statements = hasTopLevel(argument, ';');
+		boolean partOfStatement = next < fileContent.length() && Character.isJavaIdentifierStart(fileContent.charAt(next)) || statements
+				|| ASSIGNMENT_END.matcher(argument).find() || declaration;
+		return !argument.startsWith("{") && partOfStatement && (statements || !hasTopLevel(argument, ',')) ? call.group(1) : null;
+	}
+
+	//whether the text has the character outside parentheses, brackets and braces, i.e., the comma separating the arguments of a macro
+	//in auto x, f(a, b) of the status macro ASSIGN_OR_RETURN(auto x, f(a, b)), but not the semicolons of a lambda in an argument
+	private static boolean hasTopLevel(String text, char character) {
+		int depth = 0;
+		for(int i = 0; i < text.length(); i++) {
+			char c = text.charAt(i);
+			if(c == '(' || c == '[' || c == '{') {
+				depth++;
+			}
+			else if(c == ')' || c == ']' || c == '}') {
+				depth--;
+			}
+			else if(c == character && depth == 0) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//whether the text between the offsets is the only code of its lines, without the comments after it, i.e., CV__DNN_INLINE_NS_END // namespace
+	private static boolean ownLine(String fileContent, int start, int end) {
+		int lineStart = fileContent.lastIndexOf('\n', start - 1) + 1;
+		int lineEnd = fileContent.indexOf('\n', end);
+		String after = fileContent.substring(end, lineEnd < 0 ? fileContent.length() : lineEnd).strip();
+		return fileContent.substring(lineStart, start).isBlank() && (after.isEmpty() || after.startsWith("//") || after.startsWith("/*"));
 	}
 
 	//whether the offset follows the parameters of a function and the keywords after them, i.e., CV_OVERRIDE after void f() const
@@ -2355,8 +2648,12 @@ public class CppFileProcessor {
 	}
 
 	//the declarations of the unknown functions called with template arguments, which CDT parsed as comparisons, i.e., name < T > (arguments)
-	private static String misparsedFunctionTemplates(IASTTranslationUnit translationUnit, String fileContent) {
+	//and the declarations of the unknown classes of the variables whose member functions are called with template arguments,
+	//i.e., struct Mat { template<class... __rm_t__> int at(...); }; for bits.at<uchar>(row, col) with Mat bits
+	private static String misparsedFunctionTemplates(IASTTranslationUnit translationUnit, String fileContent, String preamble) {
 		Set<String> declarations = new LinkedHashSet<>();
+		Set<OwnerPath> classes = new LinkedHashSet<>();
+		Map<OwnerPath, Set<String>> members = new LinkedHashMap<>();
 		//the names used as types in the file, which are computed once per name
 		Map<String, Boolean> types = new HashMap<>();
 		translationUnit.accept(new ASTVisitor() {
@@ -2372,16 +2669,81 @@ public class CppFileProcessor {
 					if(declaration != null) {
 						declarations.add(declaration);
 						//the names are not looked up in the bodies of the member functions of the classes that CDT does not know, i.e., void A::f() {...}
-						String owner = ownerClassDeclaration(expression, fileContent, types);
+						OwnerPath owner = ownerPath(expression, fileContent, types, false);
 						if(owner != null) {
-							declarations.add(owner);
+							classes.add(owner);
 						}
+					}
+				}
+				else if(expression instanceof IASTBinaryExpression binary && binary.getOperator() == IASTBinaryExpression.op_lessThan
+						&& binary.getOperand1() instanceof IASTFieldReference field && field.isPartOfTranslationUnitFile() && isMemberTemplateCall(field, fileContent)) {
+					//the variables are not looked up in the bodies of the member functions of the classes that CDT does not know either
+					OwnerPath memberFunctionOwner = ownerPath(expression, fileContent, types, false);
+					if(memberFunctionOwner != null) {
+						classes.add(memberFunctionOwner);
+					}
+					OwnerPath owner = unknownVariableClass(field, fileContent, types);
+					if(owner != null) {
+						classes.add(owner);
+						members.computeIfAbsent(owner, key -> new LinkedHashSet<>()).add("template<class... __rm_t__> int " + field.getFieldName() + "(...);");
 					}
 				}
 				return PROCESS_CONTINUE;
 			}
 		});
+		String classDeclarations = ownerClassDeclarations(classes, members, preamble);
+		if(!classDeclarations.isEmpty()) {
+			declarations.add(classDeclarations);
+		}
 		return String.join("\n", declarations);
+	}
+
+	//whether the field reference is an unknown member function followed by template arguments and the arguments of a call, i.e., bits.at in bits.at<uchar>(row, col),
+	//and not the expansion of a macro
+	private static boolean isMemberTemplateCall(IASTFieldReference field, String fileContent) {
+		IASTName fieldName = field.getFieldName();
+		IASTFileLocation location = fieldName.getFileLocation();
+		if(location == null || fieldName instanceof ICPPASTTemplateId || !(fieldName.resolveBinding() instanceof IProblemBinding)) {
+			return false;
+		}
+		int end = location.getNodeOffset() + location.getNodeLength();
+		if(end > fileContent.length() || !fileContent.substring(location.getNodeOffset(), end).equals(fieldName.toString())) {
+			return false;
+		}
+		int close = closingAngleBracket(fileContent, end);
+		return close >= 0 && nextNonWhitespace(fileContent, close + 1) == '(';
+	}
+
+	//the unknown class of the variable whose member function is called with template arguments, which CDT parsed as a comparison,
+	//i.e., Mat for bits.at < uchar > (row, col) with const Mat& bits, in the namespaces qualifying the class, or nothing when the class is known
+	private static OwnerPath unknownVariableClass(IASTFieldReference field, String fileContent, Map<String, Boolean> types) {
+		if(!(field.getFieldOwner() instanceof IASTIdExpression owner) || !(owner.getName().resolveBinding() instanceof IVariable variable)) {
+			return null;
+		}
+		IASTName[] definitions = field.getTranslationUnit().getDeclarationsInAST(variable);
+		if(definitions.length == 0) {
+			return null;
+		}
+		IASTNode declarator = definitions[0].getParent();
+		while(declarator != null && declarator.getParent() instanceof IASTDeclarator) {
+			declarator = declarator.getParent();
+		}
+		IASTDeclSpecifier specifier = declarator == null ? null : declarator.getParent() instanceof IASTSimpleDeclaration simple ? simple.getDeclSpecifier()
+				: declarator.getParent() instanceof IASTParameterDeclaration parameter ? parameter.getDeclSpecifier() : null;
+		if(!(specifier instanceof IASTNamedTypeSpecifier named) || !(named.getName().getLastName().resolveBinding() instanceof IProblemBinding)
+				|| named.getName().getLastName() instanceof ICPPASTTemplateId) {
+			return null;
+		}
+		List<String> namespaces = new ArrayList<>();
+		if(named.getName() instanceof ICPPASTQualifiedName qualifiedName) {
+			for(ICPPASTNameSpecifier qualifier : qualifiedName.getQualifier()) {
+				if(!(qualifier instanceof IASTName qualifierName) || qualifierName instanceof ICPPASTTemplateId || !isNamespace(qualifierName, fileContent, types)) {
+					return null;
+				}
+				namespaces.add(qualifierName.toString());
+			}
+		}
+		return new OwnerPath(namespaces, List.of(named.getName().getLastName().toString()));
 	}
 
 	//the declaration of the function template, when the name is unknown and followed by template arguments and the arguments of a call in the file

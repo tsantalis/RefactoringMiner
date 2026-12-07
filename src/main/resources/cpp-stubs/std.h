@@ -3,6 +3,8 @@
 // The classes are declared without members, the functions and the variables are declared as templates, so that they are parsed with template arguments,
 // i.e., std::make_unique<T>(x) or std::is_same_v<T, U>, and the macros used in the code stay unexpanded.
 // The lines starting with // are removed before parsing.
+// offsetof(T, member) is defined as in the compilers, since its first argument is a type, i.e., offsetof(struct ExprList_item, zEName)
+#define offsetof(type, member) __builtin_offsetof(type, member)
 typedef unsigned long size_t;
 typedef long ptrdiff_t;
 typedef signed char int8_t;

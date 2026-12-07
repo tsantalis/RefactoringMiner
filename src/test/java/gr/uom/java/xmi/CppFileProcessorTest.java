@@ -407,6 +407,175 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void definesStatementMacrosCalledWithoutSemicolon() {
+		// SQLite pager.c: IOTRACE((...)) is a statement with or without semicolon, since its definition ends with the semicolon of its call
+		String filePath = "src/pager.c";
+		String fileContent = String.join("\n",
+				"#include \"sqliteInt.h\"",
+				"static int pagerUnlockDb(Pager *pPager, int eLock){",
+				"  int rc = SQLITE_OK;",
+				"  if( isOpen(pPager->fd) ){",
+				"    rc = sqlite3OsUnlock(pPager->fd, eLock);",
+				"    IOTRACE((\"UNLOCK %p %d\\n\", pPager, eLock))",
+				"  }",
+				"  IOTRACE((\"PGIN %p\\n\", pPager));",
+				"  return rc;",
+				"}") + "\n";
+
+		UMLOperation pagerUnlockDb = findOperation(findClass(processCppModel(filePath, fileContent).getClassList(), "pager").getOperations(), "pagerUnlockDb");
+		List<AbstractCodeFragment> leaves = pagerUnlockDb.getBody().getCompositeStatement().getLeaves();
+
+		// the call with a semicolon is one statement, without an empty statement for the semicolon after the definition's semicolon
+		assertEquals(List.of("int rc = SQLITE_OK;", "rc = sqlite3OsUnlock(pPager->fd, eLock);", "IOTRACE((\"UNLOCK %p %d\\n\", pPager, eLock))",
+				"IOTRACE((\"PGIN %p\\n\", pPager));", "return rc;"), leaves.stream().map(leaf -> leaf.getString().strip()).toList());
+		assertTrue(leaves.stream().allMatch(leaf -> leaf.getLocationInfo().getCodeElementType() != CodeElementType.EMPTY_STATEMENT));
+	}
+
+	@Test
+	void definesAttributeMacrosBetweenTheTypesAndTheNamesOfDeclarations() {
+		// OpenCV color_lab.cpp: CV_DECL_ALIGNED(16) between float and buf
+		String filePath = "modules/imgproc/src/color_lab.cpp";
+		String fileContent = String.join("\n",
+				"#include \"precomp.hpp\"",
+				"void convert(const float* src, int n) {",
+				"  float CV_DECL_ALIGNED(16) buf[3*BLOCK_SIZE];",
+				"  process(buf, src, n);",
+				"}") + "\n";
+
+		UMLOperation convert = findOperation(findClass(processCppModel(filePath, fileContent).getClassList(), "color_lab").getOperations(), "convert");
+		List<AbstractCodeFragment> leaves = convert.getBody().getCompositeStatement().getLeaves();
+
+		assertEquals(2, leaves.size());
+		assertEquals("buf", leaves.get(0).getVariableDeclarations().get(0).getVariableName());
+		assertEquals(1, leaves.get(1).getMethodInvocations().size());
+	}
+
+	@Test
+	void definesStatementPartMacros() {
+		// SQLite: TESTONLY( rc = ) and VVA_ONLY( ... ) are parts of the statements of the test configuration, which the parsed configuration keeps
+		String filePath = "src/btree.c";
+		String fileContent = String.join("\n",
+				"#include \"sqliteInt.h\"",
+				"static int moveToRoot(BtCursor *pCur){",
+				"  int rc;",
+				"  TESTONLY( rc = ) releasePage(pCur->pPage);",
+				"  VVA_ONLY( pCur->iPage = 0; )",
+				"  return rc;",
+				"}") + "\n";
+
+		UMLOperation moveToRoot = findOperation(findClass(processCppModel(filePath, fileContent).getClassList(), "btree").getOperations(), "moveToRoot");
+		List<AbstractCodeFragment> leaves = moveToRoot.getBody().getCompositeStatement().getLeaves();
+
+		assertTrue(leaves.stream().anyMatch(leaf -> leaf.getString().contains("releasePage") && leaf.getMethodInvocations().size() == 1));
+		assertTrue(leaves.stream().anyMatch(leaf -> leaf.getString().strip().equals("return rc;")));
+		assertTrue(findClass(processCppModel(filePath, fileContent).getClassList(), "btree").getProblemDeclarations().isEmpty());
+	}
+
+	@Test
+	void definesMacrosOnTheirOwnLinesAndCallingConventionMacros() {
+		// OpenCV: CV__DNN_INLINE_NS_BEGIN opens a namespace, CV_STDCALL is the calling convention of a pointer to a function
+		String filePath = "modules/dnn/src/layer.cpp";
+		String fileContent = String.join("\n",
+				"#include \"precomp.hpp\"",
+				"namespace cv { namespace dnn {",
+				"CV__DNN_INLINE_NS_BEGIN",
+				"typedef IppStatus (CV_STDCALL *ippiSetFunc)(const void*, void*, int, IppiSize);",
+				"int Layer::outputNameToIndex(const String& outputName) {",
+				"  return -1;",
+				"}",
+				"CV__DNN_INLINE_NS_END",
+				"}}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+
+		assertTrue(model.getClassList().stream().allMatch(umlClass -> umlClass.getProblemDeclarations().isEmpty()));
+		assertTrue(model.getClassList().stream().flatMap(umlClass -> umlClass.getOperations().stream())
+				.anyMatch(operation -> operation.getName().endsWith("outputNameToIndex")));
+	}
+
+	@Test
+	void parsesQtSignalsSlotsAndLoops() {
+		// Notepad++ / Qt code: SIGNAL and SLOT are strings, foreach is a range-based for loop, emit owner->f(); is a call
+		String filePath = "src/editor.cpp";
+		String fileContent = String.join("\n",
+				"#include <QObject>",
+				"void Editor::setup(Owner *owner) {",
+				"  connect(button, SIGNAL(clicked()), this, SLOT(onClick()));",
+				"  foreach (QString name, names) {",
+				"    add(name);",
+				"  }",
+				"  emit owner->modify_attempt();",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLOperation setup = model.getClassList().stream().flatMap(umlClass -> umlClass.getOperations().stream())
+				.filter(operation -> operation.getName().endsWith("setup")).findFirst().orElseThrow();
+
+		assertTrue(model.getClassList().stream().allMatch(umlClass -> umlClass.getProblemDeclarations().isEmpty()));
+		assertTrue(setup.getBody().getCompositeStatement().getInnerNodes().stream()
+				.anyMatch(node -> node.getLocationInfo().getCodeElementType() == CodeElementType.ENHANCED_FOR_STATEMENT));
+		assertTrue(setup.getBody().getCompositeStatement().getLeaves().stream()
+				.anyMatch(leaf -> leaf.getString().contains("modify_attempt") && leaf.getMethodInvocations().size() == 1));
+	}
+
+	@Test
+	void parsesWindowsPointerQualifiersInFilesUsingWindowProcedures() {
+		// Notepad++ TaskListDlg.cpp: FAR in a cast, in a file including windows.h through its own headers, found at LPARAM
+		String filePath = "PowerEditor/src/WinControls/TaskList/TaskListDlg.cpp";
+		String fileContent = String.join("\n",
+				"#include \"TaskListDlg.h\"",
+				"intptr_t CALLBACK TaskListDlg::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam) {",
+				"  LV_ITEM &lvItem = reinterpret_cast<LV_DISPINFO FAR *>(lParam)->item;",
+				"  return lvItem.iItem;",
+				"}") + "\n";
+
+		UMLOperation runDlgProc = processCppModel(filePath, fileContent).getClassList().stream().flatMap(umlClass -> umlClass.getOperations().stream())
+				.filter(operation -> operation.getName().endsWith("run_dlgProc")).findFirst().orElseThrow();
+		List<AbstractCodeFragment> leaves = runDlgProc.getBody().getCompositeStatement().getLeaves();
+
+		assertEquals("lvItem", leaves.get(0).getVariableDeclarations().get(0).getVariableName());
+	}
+
+	@Test
+	void declaresTheClassesOfVariablesCallingMemberFunctionTemplates() {
+		// OpenCV aruco_dictionary.cpp: bits.at<uchar>(row, col) is a call, not comparisons, once Mat declares the member function template at
+		String filePath = "modules/objdetect/src/aruco/aruco_dictionary.cpp";
+		String fileContent = String.join("\n",
+				"#include \"../precomp.hpp\"",
+				"namespace cv { namespace aruco {",
+				"Mat Dictionary::getByteListFromBits(const Mat &bits) {",
+				"  Mat candidateByteList(1, 4, CV_8UC4, Scalar::all(0));",
+				"  for(int row = 0; row < bits.rows; row++) {",
+				"    candidateByteList.ptr()[0] |= bits.at<uchar>(row, 0);",
+				"  }",
+				"  return candidateByteList;",
+				"}",
+				"}}") + "\n";
+
+		UMLOperation getByteList = processCppModel(filePath, fileContent).getClassList().stream().flatMap(umlClass -> umlClass.getOperations().stream())
+				.filter(operation -> operation.getName().endsWith("getByteListFromBits")).findFirst().orElseThrow();
+
+		assertTrue(getByteList.getBody().getCompositeStatement().getLeaves().stream()
+				.anyMatch(leaf -> leaf.getString().contains("bits.at<uchar>") && leaf.getMethodInvocations().stream().anyMatch(call -> call.getName().equals("at<uchar>"))));
+	}
+
+	@Test
+	void definesOffsetofAsTheBuiltin() {
+		// SQLite: offsetof(type, member) in a C file that does not include stddef.h through a known header
+		String filePath = "src/vdbe.c";
+		String fileContent = String.join("\n",
+				"#include \"sqliteInt.h\"",
+				"static void reset(Vdbe *p){",
+				"  memset(&p->aOp, 0, sizeof(Vdbe)-offsetof(Vdbe,aOp));",
+				"}") + "\n";
+
+		UMLOperation reset = findOperation(findClass(processCppModel(filePath, fileContent).getClassList(), "vdbe").getOperations(), "reset");
+
+		assertEquals(1, reset.getBody().getCompositeStatement().getLeaves().size());
+		assertTrue(reset.getBody().getCompositeStatement().getLeaves().get(0).getMethodInvocations().stream().anyMatch(call -> call.getName().equals("memset")));
+	}
+
+	@Test
 	void keepsCppOperationVariantsOfSiblingPreprocessorBranches() {
 		String filePath = "src/platform.cpp";
 		String fileContent = String.join("\n",

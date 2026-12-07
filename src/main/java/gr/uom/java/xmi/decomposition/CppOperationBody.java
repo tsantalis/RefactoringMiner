@@ -561,10 +561,6 @@ public class CppOperationBody extends OperationBody {
 			while(j < statements.length && expansion.equals(fileMacroExpansion(statements[j]))) {
 				j++;
 			}
-			if(j == i + 1 && statements[i] instanceof IASTExpressionStatement) {
-				result.add(statements[i]);
-				continue;
-			}
 			int start = expansion.getNodeOffset();
 			int end = start + expansion.getNodeLength();
 			int next = j;
@@ -572,6 +568,12 @@ public class CppOperationBody extends OperationBody {
 					statements[next].getFileLocation().getNodeOffset() >= end && fileContent.substring(end, statements[next].getFileLocation().getNodeOffset()).isBlank()) {
 				end = statements[next].getFileLocation().getNodeOffset() + statements[next].getFileLocation().getNodeLength();
 				next++;
+			}
+			//an expression statement expanded from a call, unless the call's semicolon follows the expansion ending with its own semicolon,
+			//i.e., IOTRACE(("PGIN %p\n", pPager)); with IOTRACE(...) defined as IOTRACE(__VA_ARGS__); for its calls without semicolon
+			if(j == i + 1 && statements[i] instanceof IASTExpressionStatement && next == j) {
+				result.add(statements[i]);
+				continue;
 			}
 			IASTStatement call = macroCall(fileContent, start, end, null);
 			//a call without semicolon, whose macro ends with the semicolon of its last statement, i.e., TFLITE_SHUFFLED_FC_ACCUM(0) expanded to 12 statements

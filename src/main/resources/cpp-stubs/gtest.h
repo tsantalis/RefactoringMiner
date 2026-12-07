@@ -1,4 +1,4 @@
-// The parts of googletest and googlemock that define code, given to CDT before the C and C++ files that include gtest or gmock headers,
+// The parts of googletest and googlemock that define code, given to CDT before the C and C++ files that include gtest or gmock headers or start a line with TEST(,
 // so that the tests, the mocked methods and the matchers are functions of the model, as written in the file.
 // The test functions have the names of the expansions of googletest, i.e., Suite_Name_Test::TestBody for TEST(Suite, Name),
 // whose classes derive from the fixtures, so that CDT finds the names of the fixtures in the tests, and are not classes of the model.

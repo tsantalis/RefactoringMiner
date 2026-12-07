@@ -211,6 +211,104 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void namesCatch2TestCasesAfterTheirNames() {
+		String filePath = "test/unit/testDocument.cxx";
+		String fileContent = String.join("\n",
+				"#include \"catch.hpp\"",
+				"TEST_CASE(\"Document\", \"[document]\") {",
+				"  Document doc;",
+				"  SECTION(\"InsertOneLine\") {",
+				"    REQUIRE(doc.Length() == 0);",
+				"  }",
+				"}",
+				"SCENARIO(\"Undo\") {",
+				"  GIVEN(\"an empty document\") {",
+				"    REQUIRE(true);",
+				"  }",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLClass module = findClass(model.getClassList(), "testDocument");
+		UMLOperation document = findOperation(module.getOperations(), "Document");
+		UMLOperation undo = findOperation(module.getOperations(), "Scenario: Undo");
+
+		assertTrue(document.hasTestAnnotation());
+		assertTrue(undo.hasTestAnnotation());
+		assertEquals(2, module.getOperations().size());
+		// the sections are if statements whose conditions hold their names, with the assertions in their bodies
+		assertTrue(document.getBody().getCompositeStatement().getInnerNodes().stream()
+				.anyMatch(node -> node.getLocationInfo().getCodeElementType() == CodeElementType.IF_STATEMENT && node.getString().contains("InsertOneLine")));
+		assertTrue(document.getBody().getCompositeStatement().getLeaves().stream().anyMatch(leaf -> leaf.getString().contains("REQUIRE(doc.Length() == 0)")));
+	}
+
+	@Test
+	void processesGoogleTestsIncludedThroughAnotherHeader() {
+		String filePath = "modules/imgcodecs/test/test_exif.cpp";
+		String fileContent = String.join("\n",
+				"#include \"test_precomp.hpp\"",
+				"namespace opencv_test {",
+				"TEST(Imgcodecs_Exif, exif_orientation) {",
+				"  Mat m = imread(path);",
+				"  EXPECT_EQ(1, m.rows);",
+				"}",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLOperation test = model.getClassList().stream()
+				.flatMap(umlClass -> umlClass.getOperations().stream())
+				.filter(operation -> operation.getName().equals("Imgcodecs_Exif_exif_orientation_Test::TestBody"))
+				.findFirst()
+				.orElseThrow(() -> new AssertionError("Expected the test exif_orientation"));
+
+		assertTrue(test.hasTestAnnotation());
+		assertEquals(2, test.getBody().getCompositeStatement().getLeaves().size());
+	}
+
+	@Test
+	void definesUnknownMacrosInParametersAfterSignaturesAndBetweenSpecifiers() {
+		String filePath = "src/dictionary.cpp";
+		String fileContent = String.join("\n",
+				"#include \"precomp.hpp\"",
+				"bool Dictionary::identify(const Mat &bits, CV_OUT int &idx, double rate) const {",
+				"  idx = 1;",
+				"  return true;",
+				"}",
+				"static SQLITE_NOINLINE int walk(Walker *w) {",
+				"  return 0;",
+				"}",
+				"int decimate(Iterator* WEBP_RESTRICT const it) {",
+				"  return 0;",
+				"}",
+				"bool SCI_METHOD Document::SetStyleFor(char style) {",
+				"  return false;",
+				"}",
+				"void scalePoint(__inout POINT *point) {",
+				"  point->x = 0;",
+				"}",
+				"struct Body : public ParallelLoopBody {",
+				"  void operator()(const Range& range) const CV_OVERRIDE {",
+				"    int x = range.start;",
+				"  }",
+				"};",
+				"HRESULT check() {",
+				"  HRESULT hr = S_OK;",
+				"  return hr;",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		List<UMLOperation> operations = model.getClassList().stream().flatMap(umlClass -> umlClass.getOperations().stream()).toList();
+
+		assertEquals(List.of("const Mat&", "int&", "double"), parameterTypeNames(findOperation(operations, "Dictionary::identify")));
+		assertNotNull(findOperation(operations, "walk"));
+		assertEquals(1, findOperation(operations, "decimate").getParameterTypeList().size());
+		assertNotNull(findOperation(operations, "Document::SetStyleFor"));
+		assertEquals(List.of("POINT*"), parameterTypeNames(findOperation(operations, "scalePoint")));
+		assertNotNull(findOperation(operations, "operator ()"));
+		// HRESULT is the type of the variable hr, so it is not defined as a macro
+		assertEquals("HRESULT", findOperation(operations, "check").getReturnParameter().getType().toString());
+	}
+
+	@Test
 	void keepsCppOperationVariantsOfSiblingPreprocessorBranches() {
 		String filePath = "src/platform.cpp";
 		String fileContent = String.join("\n",

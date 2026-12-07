@@ -69,6 +69,7 @@ import org.eclipse.cdt.core.dom.ast.IASTDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTFieldDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTArrayDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTEnumerationSpecifier.IASTEnumerator;
+import org.eclipse.cdt.core.dom.ast.IASTEqualsInitializer;
 import org.eclipse.cdt.core.dom.ast.IASTCompoundStatement;
 import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier;
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDefinition;
@@ -1280,6 +1281,13 @@ public class CppFileProcessor {
 	private static final String LINUX_KERNEL_STUB = stub("/cpp-stubs/linux.h");
 	private static final String THREAD_SAFETY_STUB = stub("/cpp-stubs/threadsafety.h");
 	private static final String QT_STUB = stub("/cpp-stubs/qt.h");
+	private static final String CATCH2_STUB = stub("/cpp-stubs/catch2.h");
+	//the test cases of Catch2 at the start of a line, with their names, i.e., TEST_CASE("Insert", "[document]") or SCENARIO("Insert")
+	private static final Pattern CATCH2_TEST_CASE = Pattern.compile("^[ \\t]*(TEST_CASE|SCENARIO)\\s*\\(\\s*\"((?:[^\"\\\\\\n]|\\\\.)*)\"", Pattern.MULTILINE);
+	//the name of the functions of the test cases of Catch2 in its stub
+	private static final String CATCH2_TEST_CASE_FUNCTION = "__rm_catch2_test_case__";
+	//the tests of googletest at the start of a line, i.e., TEST(Suite, Name) or TEST_P(Fixture, Name)
+	private static final Pattern GOOGLE_TEST_MACRO = Pattern.compile("^[ \\t]*(?:TEST|TEST_F|TEST_P|TYPED_TEST|TYPED_TEST_P|GTEST_TEST)\\s*\\(\\s*[A-Za-z_][A-Za-z0-9_]*\\s*,", Pattern.MULTILINE);
 	//the Qt class macros and the includes of the headers of Qt
 	private static final Pattern QT_CLASS_MACRO = Pattern.compile("\\bQ_(?:OBJECT|GADGET|NAMESPACE)\\b");
 	private static final Pattern QT_INCLUDE = Pattern.compile("#include\\s*[<\"](?:Qt[A-Za-z]*/)?Q[A-Z][A-Za-z]*[>\"]");
@@ -1298,11 +1306,13 @@ public class CppFileProcessor {
 		}
 	}
 
-	//the stub of the file, with the parts of googletest and googlemock when the file includes their headers, and the parts of Abseil, Protocol Buffers and Qt when the file uses them
+	//the stub of the file, with the parts of googletest and googlemock when the file includes their headers or defines tests, the parts of Catch2 when the file defines tests, and the parts of Abseil, Protocol Buffers and Qt when the file uses them
 	private static String stubs(String fileContent) {
 		StringBuilder stubs = new StringBuilder(STANDARD_LIBRARY_STUB);
+		//also the tests that include gtest through another header, i.e., #include "test_precomp.hpp" of OpenCV, found at their TEST(
 		if(fileContent.contains("#include \"gtest/") || fileContent.contains("#include \"gmock/") ||
-				fileContent.contains("#include <gtest/") || fileContent.contains("#include <gmock/")) {
+				fileContent.contains("#include <gtest/") || fileContent.contains("#include <gmock/") ||
+				(fileContent.contains("TEST") && GOOGLE_TEST_MACRO.matcher(fileContent).find())) {
 			stubs.append("\n").append(GOOGLE_TEST_STUB);
 		}
 		if(fileContent.contains("absl") || fileContent.contains("ABSL_")) {
@@ -1319,6 +1329,10 @@ public class CppFileProcessor {
 		//the names of the annotations contain LOCK, GUARDED_BY or ACQUIRED_, which are found much faster than the pattern, run on every parse of the file
 		if((fileContent.contains("LOCK") || fileContent.contains("GUARDED_BY") || fileContent.contains("ACQUIRED_")) && THREAD_SAFETY_ANNOTATION.matcher(fileContent).find()) {
 			stubs.append("\n").append(THREAD_SAFETY_STUB);
+		}
+		//the tests of Catch2, found at their TEST_CASE( or SCENARIO(, since the files include Catch2 through different headers, i.e., catch.hpp or catch2/catch_test_macros.hpp
+		if((fileContent.contains("TEST_CASE") || fileContent.contains("SCENARIO")) && CATCH2_TEST_CASE.matcher(fileContent).find()) {
+			stubs.append("\n").append(CATCH2_STUB);
 		}
 		//only for the files using Qt, since signals, slots and emit are ordinary names elsewhere
 		if(usesQt(fileContent)) {
@@ -1529,6 +1543,7 @@ public class CppFileProcessor {
 		for(IASTPreprocessorMacroExpansion expansion : translationUnit.getMacroExpansions()) {
 			expanded.add(expansion.getMacroReference().toString());
 		}
+		Set<String> types = initializedVariableTypes(translationUnit);
 		Set<String> definitions = new LinkedHashSet<>();
 		translationUnit.accept(new ASTVisitor() {
 			{
@@ -1635,10 +1650,20 @@ public class CppFileProcessor {
 					//the unknown macros between the return type and the name of a function that CDT did not parse, i.e., ZEXPORT in int ZEXPORT f(int x) {...}
 					//or FAR and ZEXPORT in const z_crc_t FAR * ZEXPORT f(void) {...}, or between the type and the name of a variable, i.e., constant in extern void constant *x;
 					if(declaration instanceof IASTProblemDeclaration) {
-						for(String name : functionHeadMacros(fileContent, location.getNodeOffset())) {
+						for(String name : functionHeadMacros(fileContent, location.getNodeOffset(), types)) {
 							if(!expanded.contains(name)) {
 								definitions.add("#define " + name);
 							}
+						}
+						for(String name : parameterMacros(fileContent, location.getNodeOffset(), types)) {
+							if(!expanded.contains(name) && !KEYWORDS.contains(name)) {
+								definitions.add("#define " + name);
+							}
+						}
+						//a macro after the parameters of a function, where CDT ended the declaration before it, i.e., CV_OVERRIDE in void f() const CV_OVERRIDE {...}
+						Matcher specifier = TRAILING_SPECIFIER.matcher(fileContent).region(location.getNodeOffset(), fileContent.length());
+						if(specifier.lookingAt() && isMacroName(specifier.group(1)) && !expanded.contains(specifier.group(1)) && followsParameters(fileContent, location.getNodeOffset())) {
+							definitions.add("#define " + specifier.group(1));
 						}
 						//the macros between a type and a pointer in the head of the declaration, i.e., FAR in void f(struct inflate_state FAR *state) {
 						int headEnd = end;
@@ -1670,11 +1695,40 @@ public class CppFileProcessor {
 				return PROCESS_CONTINUE;
 			}
 		});
+		//the types of the variables of the file are not macros, i.e., HRESULT in HRESULT hr = S_OK;
+		definitions.removeIf(definition -> types.contains(definition.substring("#define ".length()).split("\\(")[0]));
 		return String.join("\n", definitions);
 	}
 
+	//the names of the types of the variables declared with an initializer in the file, which are not macros, i.e., HRESULT in HRESULT hr = S_OK;
+	private static Set<String> initializedVariableTypes(IASTTranslationUnit translationUnit) {
+		Set<String> types = new HashSet<>();
+		translationUnit.accept(new ASTVisitor() {
+			{
+				shouldVisitDeclarations = true;
+			}
+
+			@Override
+			public int visit(IASTDeclaration declaration) {
+				if(declaration instanceof IASTSimpleDeclaration simple && simple.getDeclSpecifier() instanceof IASTNamedTypeSpecifier named && isPartOfFile(declaration)
+						&& Arrays.stream(simple.getDeclarators()).anyMatch(declarator -> declarator.getInitializer() instanceof IASTEqualsInitializer)) {
+					types.add(named.getName().getLastName().toString());
+				}
+				return PROCESS_CONTINUE;
+			}
+		});
+		return types;
+	}
+
 	//the head of a function up to the parenthesis after its name, with the words and the pointers before the name, i.e., const z_crc_t FAR * ZEXPORT f(
-	private static final Pattern FUNCTION_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)[A-Za-z_][A-Za-z0-9_]*\\s*\\(");
+	//also with a qualified name, i.e., bool SCI_METHOD Document::SetStyleFor(
+	private static final Pattern FUNCTION_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)(?:[A-Za-z_][A-Za-z0-9_]*\\s*::\\s*)*~?[A-Za-z_][A-Za-z0-9_]*\\s*\\(");
+	//a name before the body or the end of a declaration, i.e., CV_OVERRIDE in CV_OVERRIDE {
+	private static final Pattern TRAILING_SPECIFIER = Pattern.compile("([A-Za-z_][A-Za-z0-9_]*)\\s*[{;]");
+	//the keywords that can follow the parameters of a function
+	private static final Set<String> FUNCTION_QUALIFIERS = Set.of("const", "volatile", "noexcept", "override", "final");
+	//the comments
+	private static final Pattern COMMENT = Pattern.compile("/\\*.*?\\*/|//[^\\n]*", Pattern.DOTALL);
 	//the head of a function whose parameters are the argument of a prototype macro, i.e., ZEXTERN int ZEXPORT f OF((int x));
 	private static final Pattern PROTOTYPE_HEAD = Pattern.compile("((?:[A-Za-z_][A-Za-z0-9_]*[\\s*]+)+)[A-Za-z_][A-Za-z0-9_]*\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*\\(\\(");
 	//the head of a variable up to the end of its name, i.e., extern void constant *x;
@@ -1692,7 +1746,7 @@ public class CppFileProcessor {
 	//the first word that is not a keyword, unless the keywords are the return type, i.e., ZEXPORT in unsigned long ZEXPORT f(, also when the parameters
 	//are the argument of a prototype macro, i.e., ZEXPORT in int ZEXPORT f OF((int x));, and between the type and the name of a variable,
 	//where any name after a type made of keywords is a macro, since a type of keywords cannot be followed by another type, i.e., constant in extern void constant *x;
-	private static List<String> functionHeadMacros(String fileContent, int offset) {
+	private static List<String> functionHeadMacros(String fileContent, int offset, Set<String> types) {
 		Matcher head = PROTOTYPE_HEAD.matcher(fileContent);
 		head.region(offset, fileContent.length());
 		if(!head.lookingAt() || !isMacroName(head.group(2))) {
@@ -1706,16 +1760,26 @@ public class CppFileProcessor {
 				}
 			}
 		}
+		return macrosBeforeName(head.group(1), types);
+	}
+
+	//the macro names in the words before the name of a declaration, i.e., FAR and ZEXPORT in const z_crc_t FAR * ZEXPORT, or nothing when a name is not a macro
+	private static List<String> macrosBeforeName(String head, Set<String> types) {
 		List<String> macros = new ArrayList<>();
 		boolean type = false;
 		boolean tag = false;
 		boolean keywordType = false;
 		//the name taken as the type, which is a macro when a name that is not a macro follows it, i.e., ZEXTERN in ZEXTERN gzFile ZEXPORT f OF((...));
 		String typeName = null;
-		Matcher word = WORD.matcher(head.group(1));
+		Matcher word = WORD.matcher(head);
 		while(word.find()) {
 			String name = word.group();
 			if(KEYWORDS.contains(name)) {
+				//a type keyword after the name taken as the type, which is then a macro, i.e., SQLITE_NOINLINE in static SQLITE_NOINLINE int f( or CV_OUT in CV_OUT int &idx
+				if(TYPE_KEYWORDS.contains(name) && typeName != null && !keywordType) {
+					macros.add(typeName);
+					typeName = null;
+				}
 				type |= TYPE_KEYWORDS.contains(name);
 				keywordType |= TYPE_KEYWORDS.contains(name);
 				//the name of a struct, enum or union is a type, i.e., struct node in struct node *f(
@@ -1724,6 +1788,12 @@ public class CppFileProcessor {
 			else if(!type || tag) {
 				type = true;
 				tag = false;
+				typeName = name;
+			}
+			//a reserved name or a name that is not a type taken as the type before a type, which is then a macro, i.e., __inout in __inout POINT *pPoint
+			//or COM_DECLSPEC_NOTHROW in COM_DECLSPEC_NOTHROW HRESULT STDMETHODCALLTYPE f(, where HRESULT is the type of the variables of the file
+			else if(typeName != null && (typeName.startsWith("__") || types.contains(name) && !types.contains(typeName)) && !keywordType && macros.isEmpty()) {
+				macros.add(typeName);
 				typeName = name;
 			}
 			else if(isMacroName(name) || keywordType) {
@@ -1738,6 +1808,92 @@ public class CppFileProcessor {
 			}
 		}
 		return macros;
+	}
+
+	//the macro names in the parameters of a function, i.e., CV_OUT in bool f(CV_OUT int &idx), WEBP_RESTRICT in int f(T* WEBP_RESTRICT const it)
+	//or __inout in void f(__inout POINT *pPoint), and after its parameters, i.e., CV_OVERRIDE in void f() const CV_OVERRIDE {...}
+	private static List<String> parameterMacros(String fileContent, int offset, Set<String> types) {
+		Matcher head = FUNCTION_HEAD.matcher(fileContent);
+		head.region(offset, fileContent.length());
+		if(!head.lookingAt()) {
+			return List.of();
+		}
+		List<String> macros = new ArrayList<>();
+		int depth = 0;
+		int start = head.end();
+		for(int i = head.end(); i < fileContent.length(); i++) {
+			char c = fileContent.charAt(i);
+			if(c == '(' || c == '[' || c == '{' || c == '<') {
+				depth++;
+			}
+			else if((c == ']' || c == '}' || c == '>') && depth > 0 || c == ')' && depth > 0) {
+				depth--;
+			}
+			else if(c == ',' || c == ')') {
+				String parameter = COMMENT.matcher(fileContent.substring(start, i)).replaceAll(" ");
+				int initializer = parameter.indexOf('=');
+				if(initializer >= 0) {
+					parameter = parameter.substring(0, initializer);
+				}
+				//the parameters of the simple types, without the name of the parameter, i.e., CV_OUT int & in CV_OUT int &idx
+				if(parameter.chars().allMatch(ch -> Character.isJavaIdentifierPart(ch) || Character.isWhitespace(ch) || ch == '*' || ch == '&')) {
+					Matcher word = WORD.matcher(parameter);
+					int words = 0;
+					int lastWord = 0;
+					while(word.find()) {
+						words++;
+						lastWord = word.start();
+					}
+					String parameterTypes = words > 1 && parameter.substring(lastWord).strip().chars().allMatch(Character::isJavaIdentifierPart) ? parameter.substring(0, lastWord) : parameter;
+					macros.addAll(macrosBeforeName(parameterTypes, types));
+				}
+				start = i + 1;
+				if(c == ')') {
+					//the macro names between the parameters and the body or the end of the declaration, i.e., CV_OVERRIDE in const CV_OVERRIDE {
+					int end = i + 1;
+					while(end < fileContent.length() && (Character.isJavaIdentifierPart(fileContent.charAt(end)) || Character.isWhitespace(fileContent.charAt(end)))) {
+						end++;
+					}
+					if(end < fileContent.length() && (fileContent.charAt(end) == '{' || fileContent.charAt(end) == ';')) {
+						List<String> trailing = new ArrayList<>();
+						Matcher word = WORD.matcher(fileContent).region(i + 1, end);
+						while(word.find()) {
+							if(isMacroName(word.group())) {
+								trailing.add(word.group());
+							}
+							else if(!FUNCTION_QUALIFIERS.contains(word.group())) {
+								trailing.clear();
+								break;
+							}
+						}
+						macros.addAll(trailing);
+					}
+					break;
+				}
+			}
+		}
+		return macros;
+	}
+
+	//whether the offset follows the parameters of a function and the keywords after them, i.e., CV_OVERRIDE after void f() const
+	private static boolean followsParameters(String fileContent, int offset) {
+		int i = offset - 1;
+		while(i >= 0) {
+			while(i >= 0 && Character.isWhitespace(fileContent.charAt(i))) {
+				i--;
+			}
+			if(i < 0 || fileContent.charAt(i) == ')') {
+				return i >= 0;
+			}
+			int end = i + 1;
+			while(i >= 0 && Character.isJavaIdentifierPart(fileContent.charAt(i))) {
+				i--;
+			}
+			if(!FUNCTION_QUALIFIERS.contains(fileContent.substring(i + 1, end))) {
+				return false;
+			}
+		}
+		return false;
 	}
 
 	//whether a name starts at the offset, and not in the middle of a name, i.e., the problem of CDT at e of T in DUCKDB_API virtual T f();
@@ -3052,6 +3208,15 @@ public class CppFileProcessor {
 			}
 		}
 		LocationInfo locationInfo = withEmptyMacros(new LocationInfo(sourceFolder, filePath, functionDefinition, CodeElementType.METHOD_DECLARATION, fileContent));
+		//a test case of Catch2 is named after the name of its test case, which identifies it in Catch2, i.e., Insert in TEST_CASE("Insert", "[document]") {...},
+		//and SCENARIO("Insert") is the test case named Scenario: Insert
+		if(operationName.equals(CATCH2_TEST_CASE_FUNCTION)) {
+			Matcher testCase = CATCH2_TEST_CASE.matcher(fileContent);
+			testCase.region(fileContent.lastIndexOf('\n', locationInfo.getStartOffset()) + 1, fileContent.length());
+			if(testCase.lookingAt()) {
+				operationName = testCase.group(1).equals("SCENARIO") ? "Scenario: " + testCase.group(2) : testCase.group(2);
+			}
+		}
 		UMLOperation operation = new UMLOperation(operationName, locationInfo, className);
 		for(UMLAnnotation annotation : annotations(functionDefinition, functionDefinition.getDeclSpecifier(), sourceFolder)) {
 			operation.addAnnotation(annotation);

@@ -38,12 +38,23 @@ function getLanguage(filePath) {
         case "c":
             return "c";
         case "cpp":
-            return "cpp";
-        case "h":
-            return "cpp";
-        case "hpp":
-            return "cpp";
         case "cc":
+        case "cxx":
+        case "c++":
+        case "cp":
+        case "cppm":
+        case "ixx":
+        case "h":
+        case "hpp":
+        case "hh":
+        case "hxx":
+        case "h++":
+        case "hp":
+        case "inl":
+        case "ipp":
+        case "tpp":
+        case "tcc":
+        case "txx":
             return "cpp";
         default:
             return undefined;

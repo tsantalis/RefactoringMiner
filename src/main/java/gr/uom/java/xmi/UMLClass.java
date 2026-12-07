@@ -395,7 +395,7 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
 	}
 
 	public boolean isHeader() {
-		return sourceFile.toLowerCase().endsWith(".hpp") || sourceFile.toLowerCase().endsWith(".h");
+		return PathFileUtils.isCppHeaderFile(sourceFile);
 	}
 
     public UMLOperation matchOperation(UMLOperation otherOperation) {

@@ -18,6 +18,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import org.refactoringminer.util.PathFileUtils;
 
@@ -77,8 +78,8 @@ public class FilePathResolver {
 			".mjs", new String[] {".mts"},
 			".cjs", new String[] {".cts"});
 	private static final String[] PACKAGE_CONDITIONS = {"types", "import", "module", "default", "require", "node"};
-	private static final String[] CPP_HEADER_EXTENSIONS = {".h", ".hpp", ".hh", ".hxx"};
-	private static final String[] CPP_SOURCE_EXTENSIONS = {".cpp", ".cc", ".cxx", ".c"};
+	private static final List<String> CPP_HEADER_EXTENSIONS = PathFileUtils.CPP_HEADER_EXTENSIONS;
+	private static final List<String> CPP_SOURCE_EXTENSIONS = Stream.concat(PathFileUtils.CPP_SOURCE_EXTENSIONS.stream(), Stream.of(".c")).toList();
 	// The types each language gives, which no file declares: Java's void, primitives and var, TypeScript's primitive and
 	// special types, Python's, C++'s fundamental types and auto; RM's inferred type for every language
 	private static final Map<Constants, Set<String>> BUILT_IN_TYPES = Map.of(

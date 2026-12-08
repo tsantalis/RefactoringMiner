@@ -21,6 +21,17 @@
   "firstEndPos" : 15,
   "secondEndPos" : 23
 }, {
+  "firstType" : "var",
+  "secondType" : "var",
+  "firstLabel" : "var",
+  "secondLabel" : "var",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 3,
+  "secondEndPos" : 3
+}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "_initProto",
@@ -42,6 +53,17 @@
   "secondPos" : 4,
   "firstEndPos" : 14,
   "secondEndPos" : 14
+}, {
+  "firstType" : ";",
+  "secondType" : ";",
+  "firstLabel" : ";",
+  "secondLabel" : ";",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 14,
+  "secondPos" : 22,
+  "firstEndPos" : 15,
+  "secondEndPos" : 23
 }, {
   "firstType" : "lexical_declaration",
   "secondType" : "lexical_declaration",

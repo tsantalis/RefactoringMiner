@@ -322,6 +322,17 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 mappingStore.addMapping(semicolons.first, semicolons.second);
             }
         }
+        //the modified var declarations, i.e., var game: Game<...>; with other type arguments in namespace globalThis {...} (pf2e)
+        if(srcFieldDeclaration != null && srcFieldDeclaration.getType().name.equals(LANG1.VARIABLE_DECLARATION) && dstFieldDeclaration != null && dstFieldDeclaration.getType().name.equals(LANG2.VARIABLE_DECLARATION)) {
+            com.github.gumtreediff.utils.Pair<Tree, Tree> varKeywords = Helpers.findPairOfType(srcFieldDeclaration,dstFieldDeclaration, LANG1.VAR_KEYWORD, LANG2.VAR_KEYWORD);
+            if(varKeywords != null) {
+                mappingStore.addMapping(varKeywords.first, varKeywords.second);
+            }
+            com.github.gumtreediff.utils.Pair<Tree, Tree> semicolons = Helpers.findPairOfType(srcFieldDeclaration,dstFieldDeclaration, LANG1.SEMICOLON, LANG2.SEMICOLON);
+            if(semicolons != null) {
+                mappingStore.addMapping(semicolons.first, semicolons.second);
+            }
+        }
         matchFieldAllModifiers(srcFieldDeclaration,dstFieldDeclaration,srcUMLAttribute,dstUMLAttribute,mappingStore);
         matchFieldAnnotations(srcFieldDeclaration, dstFieldDeclaration, mappingStore);
         if (srcUMLAttribute.getType().getLocationInfo() == null || dstUMLAttribute.getType().getLocationInfo() == null) {

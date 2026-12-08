@@ -21,6 +21,17 @@
   "firstEndPos" : 8,
   "secondEndPos" : 16
 }, {
+  "firstType" : "var",
+  "secondType" : "var",
+  "firstLabel" : "var",
+  "secondLabel" : "var",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 3,
+  "secondEndPos" : 3
+}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "_m2",
@@ -42,6 +53,17 @@
   "secondPos" : 4,
   "firstEndPos" : 7,
   "secondEndPos" : 7
+}, {
+  "firstType" : ";",
+  "secondType" : ";",
+  "firstLabel" : ";",
+  "secondLabel" : ";",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 7,
+  "secondPos" : 15,
+  "firstEndPos" : 8,
+  "secondEndPos" : 16
 }, {
   "firstType" : "lexical_declaration",
   "secondType" : "lexical_declaration",

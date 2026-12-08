@@ -9,7 +9,6 @@ import static org.refactoringminer.astDiff.utils.ExportUtils.getSrcASTDiffFromFi
 
 import java.io.File;
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -20,7 +19,6 @@ import java.util.Set;
 
 import org.apache.commons.io.FileUtils;
 import org.refactoringminer.astDiff.models.ASTDiff;
-import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -48,12 +46,14 @@ public class MappingAssertions {
 		}
 	}
 
-	//a case cached as a before and an after directory (Defects4J, FEMP), with one expected file per diffed file in the folder of its repo and commit
-	public static void assertDirectoryCase(String mappingsDir, String repo, String commit, String beforeDir, String afterDir) throws Exception {
+	//a case cached as a before and an after directory (Defects4J, FEMP), with one expected file per diffed file in the mappings folder of its repo and commit
+	public static void assertDirectoryCase(String mappingsDir, CaseInfo info, String beforeDir, String afterDir) throws Exception {
+		String repo = info.getRepo();
+		String commit = info.getMappingsFolder();
 		Failures failures = new Failures();
 		File mappingsDirFile = new File(getFinalFolderPath(mappingsDir, repo, commit));
 		List<String> expectedFilesList = new ArrayList<>(List.of(Objects.requireNonNull(mappingsDirFile.list())));
-		Set<ASTDiff> astDiffs = new GitHistoryRefactoringMinerImpl().diffAtDirectories(Path.of(beforeDir), Path.of(afterDir)).getDiffSet();
+		Set<ASTDiff> astDiffs = UtilMethods.getDirectoryDiffs(info, beforeDir, afterDir);
 		for (ASTDiff astDiff : astDiffs) {
 			String finalFilePath = getFinalFilePath(astDiff, astDiffs, mappingsDir, repo, commit);
 			String calculated = MappingExportModel.exportString(astDiff.getAllMappings()).replaceAll("\\r\\n", "\n").replaceAll("\\r", "\n");

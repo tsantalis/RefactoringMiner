@@ -111,6 +111,12 @@ public class UtilMethods {
         else
             return getProjectDiffLocally(info.makeURL());
     }
+    //the diffs of a case cached as a before and an after directory (Defects4J, FEMP), from the after to the before directory when the case is reversed
+    public static Set<ASTDiff> getDirectoryDiffs(CaseInfo info, String beforeDir, String afterDir) throws Exception {
+        Path before = Path.of(info.isReversed() ? afterDir : beforeDir);
+        Path after = Path.of(info.isReversed() ? beforeDir : afterDir);
+        return new GitHistoryRefactoringMinerImpl().diffAtDirectories(before, after).getDiffSet();
+    }
     public static String getDefect4jAfterDir(String projectDir, String bugID) {
         return getProperDir("after",projectDir,bugID);
     }

@@ -17,7 +17,7 @@ public class Defects4JPerfectDiffTest extends ConsideringCommentsVisitorTest {
 //    @JsonFileSource(resources = "/astDiff/defects4j/cases-problematic.json")
     @JsonFileSource(resources = "/astDiff/defects4j/cases.json")
     public void testSubTreeMappings(@ConvertWith(CaseInfo.CaseInfoConverter.class) CaseInfo info) throws Exception {
-        MappingAssertions.assertDirectoryCase(dir, info.getRepo(), info.getCommit(),
+        MappingAssertions.assertDirectoryCase(dir, info,
                 getDefect4jBeforeDir(info.getRepo(), info.getCommit()), getDefect4jAfterDir(info.getRepo(), info.getCommit()));
     }
 }

@@ -5,6 +5,7 @@ import static org.refactoringminer.astDiff.utils.UtilMethods.getCommitsMappingsP
 import static org.refactoringminer.astDiff.utils.UtilMethods.getDefect4jAfterDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getDefect4jBeforeDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getDefects4jMappingPath;
+import static org.refactoringminer.astDiff.utils.UtilMethods.getDirectoryDiffs;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getFempAfterDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getFempBeforeDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getFempMappingPath;
@@ -12,7 +13,6 @@ import static org.refactoringminer.astDiff.utils.UtilMethods.getProjectDiffLocal
 import static org.refactoringminer.astDiff.utils.UtilMethods.getSnapShotPath;
 
 import java.io.File;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -21,7 +21,6 @@ import java.util.Set;
 
 import org.apache.commons.io.FileUtils;
 import org.refactoringminer.astDiff.models.ASTDiff;
-import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -61,10 +60,11 @@ public class RegenerateExpectedMappings {
 				continue;
 			@SuppressWarnings("unchecked")
 			List<String> srcFiles = (List<String>) c.get("src_files");
-			List<String> written = defects4j ? regenerateDirectories(getDefects4jMappingPath(), repo, commit, getDefect4jBeforeDir(repo, commit), getDefect4jAfterDir(repo, commit), problematic) :
-				femp ? regenerateDirectories(getFempMappingPath(), repo, commit, getFempBeforeDir(repo, commit), getFempAfterDir(repo, commit), problematic) :
+			CaseInfo info = new ObjectMapper().convertValue(c, CaseInfo.class);
+			List<String> written = defects4j ? regenerateDirectories(getDefects4jMappingPath(), info, getDefect4jBeforeDir(repo, commit), getDefect4jAfterDir(repo, commit), problematic) :
+				femp ? regenerateDirectories(getFempMappingPath(), info, getFempBeforeDir(repo, commit), getFempAfterDir(repo, commit), problematic) :
 				regenerateCommit(dataset, repo, commit, srcFiles, problematic);
-			System.out.println(repo + " " + commit + ": " + written.size() + " file(s)");
+			System.out.println(repo + " " + info.getMappingsFolder() + ": " + written.size() + " file(s)");
 			regenerated++;
 		}
 		System.out.println(regenerated + " case(s) regenerated");
@@ -96,12 +96,12 @@ public class RegenerateExpectedMappings {
 	}
 
 	//as in Defects4JPerfectDiffTest and FEMPDiffTest, the bug or pair id is the commit
-	private static List<String> regenerateDirectories(String mappingsDir, String project, String bugId, String beforeDir, String afterDir, boolean problematic) throws Exception {
-		Set<ASTDiff> astDiffs = new GitHistoryRefactoringMinerImpl().diffAtDirectories(Path.of(beforeDir), Path.of(afterDir)).getDiffSet();
+	private static List<String> regenerateDirectories(String mappingsDir, CaseInfo info, String beforeDir, String afterDir, boolean problematic) throws Exception {
+		Set<ASTDiff> astDiffs = getDirectoryDiffs(info, beforeDir, afterDir);
 		List<String> written = new ArrayList<>();
 		for (ASTDiff astDiff : astDiffs)
 		{
-			String path = getFinalFilePath(astDiff, astDiffs, mappingsDir, project, bugId);
+			String path = getFinalFilePath(astDiff, astDiffs, mappingsDir, info.getRepo(), info.getMappingsFolder());
 			written.add(write(astDiff, problematic ? getSnapShotPath(path) : path));
 		}
 		return written;

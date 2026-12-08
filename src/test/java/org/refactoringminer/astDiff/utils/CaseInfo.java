@@ -21,6 +21,10 @@ public class CaseInfo implements Serializable {
     //Only consider these files for the diff, if empty, consider all files
     Set<String> src_files;
 
+    //diff the after directory against the before directory, with the expected mappings in a <commit>-reversed folder (directory cases, i.e., Defects4J and FEMP)
+    boolean reversed;
+    private static final String REVERSED_SUFFIX = "-reversed";
+
     public CaseInfo(String repo, String commit) {
         this.repo = repo;
         this.commit = commit;
@@ -40,9 +44,22 @@ public class CaseInfo implements Serializable {
         return src_files;
     }
 
+    public boolean isReversed() {
+        return reversed;
+    }
+
+    public void setReversed(boolean reversed) {
+        this.reversed = reversed;
+    }
+
+    //the folder of the expected mappings, i.e., 10998 or 10998-reversed
+    public String getMappingsFolder() {
+        return reversed ? commit + REVERSED_SUFFIX : commit;
+    }
+
     @Override
     public int hashCode() {
-        return Objects.hash(repo, commit);
+        return Objects.hash(repo, commit, reversed);
     }
 
     public CaseInfo() {
@@ -69,7 +86,8 @@ public class CaseInfo implements Serializable {
         if (!(obj instanceof CaseInfo)) return false;
         CaseInfo second = (CaseInfo) obj;
         return second.getRepo().equals(this.getRepo()) &&
-                second.getCommit().equals(this.getCommit());
+                second.getCommit().equals(this.getCommit()) &&
+                second.isReversed() == this.isReversed();
     }
 
     public String makeURL() {
@@ -95,9 +113,11 @@ public class CaseInfo implements Serializable {
                         if (jsonValue.getValueType() == JsonValue.ValueType.STRING) {
                             src_files.add(((JsonString) jsonValue).getString());
                         }
-                return new CaseInfo(json.getString("repo"),
+                CaseInfo info = new CaseInfo(json.getString("repo"),
                         json.getString("commit"),
                         src_files);
+                info.setReversed(json.getBoolean("reversed", false));
+                return info;
             } else if (type == String.class) {
                 return json.getString(name);
             } else if (type == int.class) {
@@ -114,6 +134,7 @@ public class CaseInfo implements Serializable {
         return "CaseInfo{" +
                 "repo='" + repo + '\'' +
                 ", commit='" + commit + '\'' +
+                (reversed ? ", reversed" : "") +
                 '}';
     }
 }

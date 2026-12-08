@@ -16,6 +16,8 @@ public class CaseInfoSerializer extends JsonSerializer<CaseInfo> {
         // Serialize other properties
         jsonGenerator.writeStringField("repo", caseInfo.getRepo());
         jsonGenerator.writeStringField("commit", caseInfo.getCommit());
+        if (caseInfo.isReversed())
+            jsonGenerator.writeBooleanField("reversed", true);
         // Add other properties as needed
 
         if (caseInfo.getSrc_files() != null && !caseInfo.getSrc_files().isEmpty()) {

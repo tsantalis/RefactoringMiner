@@ -5563,13 +5563,14 @@ public class StringBasedHeuristics {
 				subConditionMap = new LinkedHashMap<>();
 				for(String s : subConditions) {
 					String trimmed = s.trim();
-					String temp1 = new String(trimmed);
 					List<LeafExpression> leafExpressions = ifNode1.findExpression(trimmed);
+					List<Replacement> nonIntersectionReplacements = new ArrayList<>();
 					for(Replacement replacement : info.getReplacements()) {
 						if(!(replacement instanceof IntersectionReplacement)) {
-							temp1 = ReplacementUtil.performReplacement(temp1, replacement.getBefore(), replacement.getAfter());
+							nonIntersectionReplacements.add(replacement);
 						}
 					}
+					String temp1 = ReplacementUtil.performReplacements(trimmed, nonIntersectionReplacements);
 					subConditionsAsList.add(temp1);
 					if(leafExpressions.size() > 0) {
 						subConditionMap.put(temp1, leafExpressions);

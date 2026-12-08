@@ -8188,7 +8188,7 @@ public class ReplacementAlgorithm {
 			for(int i=0; i<anonymousClassDeclarations1.size(); i++) {
 				AnonymousClassDeclarationObject anonymousClassDeclaration1 = anonymousClassDeclarations1.get(i);
 				UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
-				if(matchedAnonymousClass(anonymousClass1, operationBodyMapper, true)) {
+				if(anonymousClass1 == null || matchedAnonymousClass(anonymousClass1, operationBodyMapper, true)) {
 					continue;
 				}
 				for(UMLOperation anonymousClass1Operation : anonymousClass1.getOperations()) {

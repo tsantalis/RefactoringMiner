@@ -1795,8 +1795,8 @@ public class VariableReplacementAnalysis {
 					//check if a variable remains with the same initializer
 					boolean variableRenamedWithSameInitializer = false;
 					for(AbstractCodeMapping m : mappings) {
-						if(m.getFragment1().getVariableDeclaration(replacement.getBefore()) != null && m.getFragment2().getVariableDeclarations().size() > 0) {
-							VariableDeclaration v1 = m.getFragment1().getVariableDeclarations().get(0);
+						VariableDeclaration v1 = m.getFragment1().getVariableDeclaration(replacement.getBefore());
+						if(v1 != null && m.getFragment2().getVariableDeclarations().size() > 0) {
 							VariableDeclaration v2 = m.getFragment2().getVariableDeclarations().get(0);
 							if(v1.getInitializer() != null && v2.getInitializer() != null && splitVariables.contains(v2.getVariableName())) {
 								if(v1.getInitializer().getString().equals(v2.getInitializer().getString()) && !ReplacementUtil.isDefaultValue(v1.getInitializer().getString(), LANG1)) {

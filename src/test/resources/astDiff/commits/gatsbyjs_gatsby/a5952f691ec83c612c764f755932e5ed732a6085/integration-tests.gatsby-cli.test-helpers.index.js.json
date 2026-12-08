@@ -1,0 +1,100 @@
+[ {
+  "firstType" : "program",
+  "secondType" : "program",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "",
+  "secondParentType" : "",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 55,
+  "secondEndPos" : 29
+}, {
+  "firstType" : "export_statement",
+  "secondType" : "export_statement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 28,
+  "secondEndPos" : 28
+}, {
+  "firstType" : "export",
+  "secondType" : "export",
+  "firstLabel" : "export",
+  "secondLabel" : "export",
+  "firstParentType" : "export_statement",
+  "secondParentType" : "export_statement",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 6,
+  "secondEndPos" : 6
+}, {
+  "firstType" : "*",
+  "secondType" : "*",
+  "firstLabel" : "*",
+  "secondLabel" : "*",
+  "firstParentType" : "export_statement",
+  "secondParentType" : "export_statement",
+  "firstPos" : 7,
+  "secondPos" : 7,
+  "firstEndPos" : 8,
+  "secondEndPos" : 8
+}, {
+  "firstType" : "from",
+  "secondType" : "from",
+  "firstLabel" : "from",
+  "secondLabel" : "from",
+  "firstParentType" : "export_statement",
+  "secondParentType" : "export_statement",
+  "firstPos" : 9,
+  "secondPos" : 9,
+  "firstEndPos" : 13,
+  "secondEndPos" : 13
+}, {
+  "firstType" : "string",
+  "secondType" : "string",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "export_statement",
+  "secondParentType" : "export_statement",
+  "firstPos" : 14,
+  "secondPos" : 14,
+  "firstEndPos" : 28,
+  "secondEndPos" : 28
+}, {
+  "firstType" : "\"",
+  "secondType" : "\"",
+  "firstLabel" : "\"",
+  "secondLabel" : "\"",
+  "firstParentType" : "string",
+  "secondParentType" : "string",
+  "firstPos" : 14,
+  "secondPos" : 14,
+  "firstEndPos" : 15,
+  "secondEndPos" : 15
+}, {
+  "firstType" : "string_fragment",
+  "secondType" : "string_fragment",
+  "firstLabel" : "./invoke-cli",
+  "secondLabel" : "./invoke-cli",
+  "firstParentType" : "string",
+  "secondParentType" : "string",
+  "firstPos" : 15,
+  "secondPos" : 15,
+  "firstEndPos" : 27,
+  "secondEndPos" : 27
+}, {
+  "firstType" : "\"",
+  "secondType" : "\"",
+  "firstLabel" : "\"",
+  "secondLabel" : "\"",
+  "firstParentType" : "string",
+  "secondParentType" : "string",
+  "firstPos" : 27,
+  "secondPos" : 27,
+  "firstEndPos" : 28,
+  "secondEndPos" : 28
+} ]

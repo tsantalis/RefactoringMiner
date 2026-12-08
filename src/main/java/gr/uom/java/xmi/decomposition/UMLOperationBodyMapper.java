@@ -5305,28 +5305,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
-	//the variable renames of the composite mappings enclosing the given mapping
-	private Set<Replacement> enclosingRenames(AbstractCodeMapping mapping) {
-		Set<Replacement> renames = new LinkedHashSet<>();
-		for(AbstractCodeMapping enclosing : getMappings()) {
-			if(enclosing != mapping && enclosing instanceof CompositeStatementObjectMapping &&
-					enclosing.getFragment1().getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
-					enclosing.getFragment2().getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
-				for(Replacement r : enclosing.getReplacements()) {
-					if(r.getType().equals(ReplacementType.VARIABLE_NAME)) {
-						renames.add(r);
-					}
-				}
-			}
-		}
-		return renames;
-	}
-
 	private void inlinedVariableAssignment(AbstractCodeFragment statement, List<AbstractCodeFragment> nonMappedLeavesT2) throws RefactoringMinerTimedOutException {
 		UMLAbstractClassDiff classDiff = this.classDiff != null ? this.classDiff : parentMapper != null ? parentMapper.classDiff : null;
 		for(AbstractCodeMapping mapping : getMappings()) {
 			int refactoringCount = mapping.getRefactorings().size();
-			mapping.inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, parentMapper != null, enclosingRenames(mapping));
+			mapping.inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, parentMapper != null, AbstractCodeMapping.enclosingRenames(mapping, getMappings()));
 			if(refactoringCount < mapping.getRefactorings().size()) {
 				this.anonymousClassDiffs.addAll(mapping.getAnonymousClassDiffs());
 				for(Refactoring newRefactoring : mapping.getRefactorings()) {

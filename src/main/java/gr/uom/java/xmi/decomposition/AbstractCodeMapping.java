@@ -866,6 +866,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 							overlappingExtractVariable(initializer, before, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + before) ||
 							ternaryMatch(initializer, before) ||
+							matchWithEnclosingRenames(before, initializer.getString(), enclosingRenames(this, currentMappings)) ||
 							callChainMatch(initializer, before) ||
 							fieldAccessReplacedWithGetter(initializer, before) ||
 							infixOperandMatch(initializer, before) ||
@@ -1468,7 +1469,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 							overlappingExtractVariable(initializer, after, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + after) ||
 							ternaryMatch(initializer, after) ||
-							initializerMatchWithEnclosingRenames(initializer, after, enclosingRenames) ||
+							matchWithEnclosingRenames(initializer.getString(), after, enclosingRenames) ||
 							callChainMatch(initializer, after) ||
 							fieldAccessReplacedWithGetter(initializer, after) ||
 							infixOperandMatch(initializer, after) ||
@@ -1924,9 +1925,10 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 		return false;
 	}
 
-	//the initializer with the variable renames of the enclosing mappings applied is the replaced expression, i.e., subarray[j] -> searchbuffer[l]
-	private boolean initializerMatchWithEnclosingRenames(AbstractExpression initializer, String replacedExpression, Set<Replacement> enclosingRenames) {
-		String temp = initializer.getString();
+	//the old code with the variable renames of the enclosing mappings applied is the new code, i.e., subarray[j] -> searchbuffer[l] with j -> l, subarray -> searchbuffer,
+	//for an inlined initializer and the expression replacing the variable, or for the expression replaced by the variable and an extracted initializer
+	private static boolean matchWithEnclosingRenames(String oldCode, String newCode, Set<Replacement> enclosingRenames) {
+		String temp = oldCode;
 		boolean renamed = false;
 		for(Replacement rename : enclosingRenames) {
 			if(ReplacementUtil.contains(temp, rename.getBefore())) {
@@ -1934,7 +1936,24 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 				renamed = true;
 			}
 		}
-		return renamed && temp.equals(replacedExpression);
+		return renamed && temp.equals(newCode);
+	}
+
+	//the variable renames of the composite mappings enclosing the given mapping
+	public static Set<Replacement> enclosingRenames(AbstractCodeMapping mapping, Set<AbstractCodeMapping> mappings) {
+		Set<Replacement> renames = new LinkedHashSet<>();
+		for(AbstractCodeMapping enclosing : mappings) {
+			if(enclosing != mapping && enclosing instanceof CompositeStatementObjectMapping &&
+					enclosing.getFragment1().getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
+					enclosing.getFragment2().getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+				for(Replacement r : enclosing.getReplacements()) {
+					if(r.getType().equals(ReplacementType.VARIABLE_NAME)) {
+						renames.add(r);
+					}
+				}
+			}
+		}
+		return renames;
 	}
 
 	private boolean infixOperandMatch(AbstractExpression initializer, String replacedExpression) {

@@ -79,6 +79,7 @@ import com.caoccao.javet.swc4j.ast.pat.Swc4jAstObjectPat;
 import com.caoccao.javet.swc4j.ast.pat.Swc4jAstRestPat;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsArrayType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsConditionalType;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsConstructorType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsExprWithTypeArgs;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsFnType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsImportType;
@@ -719,6 +720,18 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return umlType;
 	}
 
+	private static List<UMLType> extractParameterTypes(List<ISwc4jAstTsFnParam> params, String sourceFolder, String filePath, String fileContent) {
+		List<UMLType> parameterTypeList = new ArrayList<>();
+		for (ISwc4jAstTsFnParam fnParam : params) {
+			Swc4jAstTsTypeAnn typeAnnotation = extractTypeAnnotation(fnParam);
+			if(typeAnnotation != null) {
+				UMLType umlType = extractTypeObject(typeAnnotation.getTypeAnn(), sourceFolder, filePath, fileContent);
+				parameterTypeList.add(umlType);
+			}
+		}
+		return parameterTypeList;
+	}
+
 	private static UMLType extractTypeObject(ISwc4jAstTsType type, String sourceFolder, String filePath, String fileContent) {
 		if (type == null) {
 			return new InferredType();
@@ -851,19 +864,15 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			return leafType;
 		}
 		else if(type instanceof Swc4jAstTsFnType functionType) {
-			List<ISwc4jAstTsFnParam> functionParams = functionType.getParams();
-			List<UMLType> parameterTypeList = new ArrayList<>();
-			for (ISwc4jAstTsFnParam fnParam : functionParams) {
-				Swc4jAstTsTypeAnn typeAnnotation = extractTypeAnnotation(fnParam);
-				if(typeAnnotation != null) {
-					UMLType umlType = extractTypeObject(typeAnnotation.getTypeAnn(), sourceFolder, filePath, fileContent);
-					parameterTypeList.add(umlType);
-				}
-			}
-			Swc4jAstTsTypeAnn typeAnnotation = functionType.getTypeAnn();
-			UMLType returnType = extractTypeObject(typeAnnotation.getTypeAnn(), sourceFolder, filePath, fileContent);
-			FunctionType umlType = new FunctionType(null, returnType, parameterTypeList);
-			return umlType;
+			List<UMLType> parameterTypeList = extractParameterTypes(functionType.getParams(), sourceFolder, filePath, fileContent);
+			UMLType returnType = extractTypeObject(functionType.getTypeAnn().getTypeAnn(), sourceFolder, filePath, fileContent);
+			return new FunctionType(null, returnType, parameterTypeList);
+		}
+		//the constructor type, i.e., new (...args: any[]) => DocumentData (pf2e 9f1447ab)
+		else if(type instanceof Swc4jAstTsConstructorType constructorType) {
+			List<UMLType> parameterTypeList = extractParameterTypes(constructorType.getParams(), sourceFolder, filePath, fileContent);
+			UMLType returnType = extractTypeObject(constructorType.getTypeAnn().getTypeAnn(), sourceFolder, filePath, fileContent);
+			return new ConstructorType(returnType, parameterTypeList);
 		}
 		else if(type instanceof Swc4jAstTsTypeQuery typeQuery) {
 			ISwc4jAstTsTypeQueryExpr expr = typeQuery.getExprName();

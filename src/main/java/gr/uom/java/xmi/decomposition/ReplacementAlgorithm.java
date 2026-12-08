@@ -7805,9 +7805,11 @@ public class ReplacementAlgorithm {
 							UMLAnonymousClass anonymousClass = addedOperation.findAnonymousClass(anonymous);
 							if(anonymousClass != null) {
 								for(UMLOperation anonymousOperation : anonymousClass.getOperations()) {
-									for(AbstractCodeFragment anonymousFragment : anonymousOperation.getBody().getCompositeStatement().getLeaves()) {
-										if(anonymousFragment.getString().equals(statement1.getString())) {
-											return true;
+									if(anonymousOperation.getBody() != null) {
+										for(AbstractCodeFragment anonymousFragment : anonymousOperation.getBody().getCompositeStatement().getLeaves()) {
+											if(anonymousFragment.getString().equals(statement1.getString())) {
+												return true;
+											}
 										}
 									}
 								}

@@ -1676,6 +1676,7 @@ public class CppFileProcessor {
 			expanded.add(expansion.getMacroReference().toString());
 		}
 		Set<String> types = initializedVariableTypes(translationUnit);
+		Set<String> declaredTypes = declaredTypes(translationUnit);
 		//the definitions of the macros called at the start of a declaration, by the offsets of the calls, i.e., YUV444_FUNC in YUV444_FUNC(WebPYuv444ToRgba_C, VP8YuvToRgba, 4)
 		Map<Integer, String> calledDefinitions = new HashMap<>();
 		for(IASTPreprocessorMacroExpansion expansion : translationUnit.getMacroExpansions()) {
@@ -1795,11 +1796,16 @@ public class CppFileProcessor {
 						}
 					}
 					//a single name that CDT did not parse before a declaration it parsed, i.e., local in local uLong f(uLong x) {...} of zlib adler32.c,
-					//which CDT splits into the problem local and the definition of f, unless the next name is the macro, i.e., ZEXPORT in uLong ZEXPORT f(uLong x) {...}
+					//which CDT splits into the problem local and the definition of f, unless the next name is the macro, i.e., ZEXPORT in uLong ZEXPORT f(uLong x) {...},
+					//or the single name is the type of a declaration that CDT parsed, i.e., u64 in u64 __weak f(void) {...} with static u64 g(int x) {...} of Linux kernel/sched/clock.c,
+					//where the next name is the macro
 					Matcher nextWord = WORD.matcher(fileContent).region(end, fileContent.length());
 					if(declaration instanceof IASTProblemDeclaration && LONE_NAME.matcher(fileContent).region(location.getNodeOffset(), end).matches()
 							&& NEXT_NAME.matcher(fileContent).region(end, fileContent.length()).lookingAt() && nextWord.find() && !isMacroName(nextWord.group())) {
 						String name = fileContent.substring(location.getNodeOffset(), end).strip();
+						if(declaredTypes.contains(name)) {
+							name = nextWord.group();
+						}
 						if(!expanded.contains(name) && !KEYWORDS.contains(name)) {
 							definitions.add("#define " + name);
 						}
@@ -1916,6 +1922,27 @@ public class CppFileProcessor {
 	//the names of the types of the variables declared with an initializer in the file, which are not macros, i.e., HRESULT in HRESULT hr = S_OK;,
 	//but not of the declarators in parentheses, which is how CDT reads a macro call with an initializer, i.e., DUCKDB_GUARDED_BY(lock) = e
 	//in ExternalInputEventState state DUCKDB_GUARDED_BY(lock) = e;
+	//the names of the types of the functions and variables that CDT parsed in the file, i.e., u64 of static u64 f(int x) {...}
+	private static Set<String> declaredTypes(IASTTranslationUnit translationUnit) {
+		Set<String> types = new HashSet<>();
+		translationUnit.accept(new ASTVisitor() {
+			{
+				shouldVisitDeclarations = true;
+			}
+
+			@Override
+			public int visit(IASTDeclaration declaration) {
+				IASTDeclSpecifier specifier = declaration instanceof IASTFunctionDefinition definition ? definition.getDeclSpecifier() :
+					declaration instanceof IASTSimpleDeclaration simple && simple.getDeclarators().length > 0 ? simple.getDeclSpecifier() : null;
+				if(specifier instanceof IASTNamedTypeSpecifier named && isPartOfFile(declaration)) {
+					types.add(named.getName().getLastName().toString());
+				}
+				return PROCESS_CONTINUE;
+			}
+		});
+		return types;
+	}
+
 	private static Set<String> initializedVariableTypes(IASTTranslationUnit translationUnit) {
 		Set<String> types = new HashSet<>();
 		translationUnit.accept(new ASTVisitor() {

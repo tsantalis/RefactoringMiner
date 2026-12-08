@@ -2262,6 +2262,33 @@ class CppFileProcessorTest {
 				.orElseThrow(() -> new AssertionError("Expected type alias: " + name));
 	}
 
+	//issue #1249: u64 is the type of static u64 a(int x), so the unknown name in u64 __weak d(void) is __weak, not u64,
+	//whose empty definition left a without a type and dropped it from the model
+	@Test
+	void keepsFunctionsReturningTypeUsedBeforeUnknownAttribute() {
+		String fileContent = String.join("\n",
+				"#include \"sched.h\"",
+				"",
+				"static u64 a(int x)",
+				"{",
+				"\treturn x;",
+				"}",
+				"",
+				"void b(void)",
+				"{",
+				"}",
+				"",
+				"u64 __weak d(void)",
+				"{",
+				"\treturn 0;",
+				"}") + "\n";
+
+		UMLModel model = processCppModel("src/x.c", fileContent);
+
+		assertEquals(1, model.getClassList().size());
+		assertEquals(List.of("a", "b", "d"), model.getClassList().get(0).getOperations().stream().map(UMLOperation::getName).toList());
+	}
+
 	private static UMLAttribute findAttribute(List<UMLAttribute> attributes, String name) {
 		return attributes.stream()
 				.filter(attribute -> attribute.getName().equals(name))

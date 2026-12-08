@@ -39,6 +39,7 @@ Table of Contents
          * [Single Page View](#single-page-view)
          * [Embedded GitHub Code Review Comments](#embedded-github-code-review-comments)
          * [Diff for code moved between different files](#diff-for-code-moved-between-different-files)
+         * [Tolerance for overlapping refactorings](#tolerance-for-overlapping-refactorings)
          * [On-demand diff generation](#on-demand-diff-generation)
          * [Javadoc and comment reformatting](#javadoc-and-comment-reformatting)
       * [MCP server](#mcp-server)
@@ -123,6 +124,20 @@ The diffs show also overlapping refactorings within the moved code
 <img width="1920" height="1080" alt="MoveDiff" src="https://github.com/user-attachments/assets/5a6de2ed-9535-4a89-b025-b9f4f41e8a69" />
 <img width="1920" height="1080" alt="MoveDiff2" src="https://github.com/user-attachments/assets/2a1bd916-7fd7-4bf9-ad3e-e319b7452fb5" />
 <img width="1920" height="1080" alt="MoveDiff3" src="https://github.com/user-attachments/assets/170779c2-68f7-4ef6-aebd-67fcc0fb7e70" />
+
+### Tolerance for overlapping refactorings
+The diff matches the statements of a method even when several refactorings overlap in them.
+In method pair #10998 of the [FEMP dataset](https://github.com/YoshikiHigo/FEMPDataset), 8 refactorings took place in a single method, while an if-break guard was merged into the loop condition:
+1. Rename Method `indexOfSubArray` to `find`
+2. Rename Parameter `array` to `buffer`
+3. Rename Parameter `subarray` to `searchbuffer`
+4. Rename Parameter `startIndex` to `startpos`
+5. Rename Variable `j` to `l`
+6. Inline Variable `a`
+7. Inline Variable `b`
+8. Extract Variable `retval`
+
+<img alt="OverlappingRefactorings" src="https://github.com/user-attachments/assets/188cdde7-efbb-4e0f-9dec-5a7ae390e07a" />
 
 ### On-demand diff generation
 The user can select any pair of files (between modified, added and deleted files) and generate a diff

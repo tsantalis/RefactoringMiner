@@ -144,6 +144,13 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
         if (dstFieldDeclaration == null && dstAttr.getType().name.equals(LANG2.VARIABLE_DECLARATOR)) {
             dstFieldDeclaration = TreeUtilFunctions.getParentUntilType(dstAttr, LANG2.LEXICAL_DECLARATION);
         }
+        //and the var declarations, i.e., var game: Game<...>; in namespace globalThis {...} (pf2e 9f1447ab)
+        if (srcFieldDeclaration == null && srcAttr.getType().name.equals(LANG1.VARIABLE_DECLARATOR) && srcAttr.getParent() != null && srcAttr.getParent().getType().name.equals(LANG1.VARIABLE_DECLARATION)) {
+            srcFieldDeclaration = srcAttr.getParent();
+        }
+        if (dstFieldDeclaration == null && dstAttr.getType().name.equals(LANG2.VARIABLE_DECLARATOR) && dstAttr.getParent() != null && dstAttr.getParent().getType().name.equals(LANG2.VARIABLE_DECLARATION)) {
+            dstFieldDeclaration = dstAttr.getParent();
+        }
         //a C++ concept is its own declaration in its template declaration, i.e., concept C = true; in template<typename T> concept C = true;
         if (srcFieldDeclaration == null && srcAttr.getType().name.equals(LANG1.CONCEPT_DEFINITION) && dstAttr.getType().name.equals(LANG2.CONCEPT_DEFINITION)) {
             srcFieldDeclaration = srcAttr;

@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -117,6 +118,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	private int arrayDimension;
 	private boolean parameterized;
 	private boolean nullable;
+	//the C++ text written after the type arguments, which are not the end of the type, i.e., & in const std::vector<int>&, or null
+	private String suffix;
 	//most types have no type arguments or annotations, the lists are created on the first element (Issue #1220)
 	private List<UMLType> typeArguments = Collections.emptyList();
 	protected List<UMLAnnotation> annotations = Collections.emptyList();
@@ -141,6 +144,10 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			annotations = new ArrayList<>();
 		}
 		annotations.add(annotation);
+	}
+
+	String getSuffix() {
+		return suffix;
 	}
 
 	public List<UMLType> getTypeArguments() {
@@ -189,6 +196,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		StringBuilder sb = new StringBuilder();
 		if(isParameterized())
 			sb.append(typeArgumentsToString());
+		if(suffix != null)
+			sb.append(suffix);
 		for(int i=0; i<getArrayDimension(); i++) {
 			for(int j=0; j<annotations.size(); j++) {
 				if(i == j) {
@@ -225,6 +234,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	protected boolean equalTypeArgumentsAndArrayDimension(UMLType typeObject) {
+		if(!Objects.equals(this.suffix, typeObject.suffix))
+			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
 			return this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
@@ -235,6 +246,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	protected boolean equalTypeArgumentsAndArrayDimensionForSubType(UMLType typeObject) {
+		if(!Objects.equals(this.suffix, typeObject.suffix))
+			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
 			return this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
@@ -318,6 +331,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 
 	public static LeafType extractTypeObject(String qualifiedName, String openingTag, String closingTag, LocationInfo location, Constants LANG) {
 		int arrayDimension = 0;
+		String suffix = null;
 		boolean parameterized = false;
 		List<UMLType> typeArgumentDecomposition = new ArrayList<UMLType>();
 		if(qualifiedName.endsWith("[]")) {
@@ -352,9 +366,15 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			if(sb.length() > 0) {
 				typeArgumentDecomposition.add(extractTypeObject(sb.toString(), openingTag, closingTag, location, LANG));
 			}
+			//a C++ type goes on after its type arguments with its pointer and reference operators or a nested name, i.e., & in const std.vector<int>&
+			//without the spaces around it, i.e., A<B<C> > is A<B<C>> and std.vector<int> & is std.vector<int>&
+			if(LANG == Constants.CPP && !qualifiedName.substring(qualifiedName.lastIndexOf(closingTag) + 1).isBlank()) {
+				suffix = qualifiedName.substring(qualifiedName.lastIndexOf(closingTag) + 1).strip();
+			}
 			qualifiedName = qualifiedName.substring(0, qualifiedName.indexOf(openingTag));
 		}
 		UMLType typeObject = new LeafType(qualifiedName, LANG);
+		typeObject.suffix = suffix;
 		typeObject.arrayDimension = arrayDimension;
 		typeObject.typeArguments = typeArgumentDecomposition.isEmpty() ? Collections.emptyList() : typeArgumentDecomposition;
 		typeObject.parameterized = parameterized;

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -1802,6 +1803,27 @@ class CppFileProcessorTest {
 		UMLClass module = findClass(model.getClassList(), "signal");
 		assertEquals(List.of("sig_sicodes"), module.getAttributes().stream().map(UMLAttribute::getName).toList());
 		assertTrue(model.getClassList().stream().anyMatch(c -> c.getName().equals("signal.sig_sicodes")));
+	}
+
+	@Test
+	void typesTemplateTypesWithWhatFollowsTheirTypeArguments() {
+		// the pointer and reference operators and the nested names after the type arguments are part of the type
+		String filePath = "containers.cpp";
+		String fileContent = String.join("\n",
+				"void f(const std::vector<int>& v, std::map<int, int>* m, std::vector<int>::iterator it, std::vector<int> w) {",
+				"}",
+				"void g(std::vector<std::vector<int> > a, const std::vector<int> & b) {",
+				"}") + "\n";
+
+		UMLOperation f = findOperation(findClass(processCppModel(filePath, fileContent).getClassList(), "containers").getOperations(), "f");
+
+		assertEquals(List.of("const std.vector<int>&", "std.map<int, int>*", "std.vector<int>.iterator", "std.vector<int>"),
+				f.getParameterTypeList().stream().map(UMLType::toString).toList());
+		assertNotEquals(f.getParameterTypeList().get(0), f.getParameterTypeList().get(3));
+		// the spaces before a closing tag or an operator are not part of the type
+		UMLOperation g = findOperation(findClass(processCppModel(filePath, fileContent).getClassList(), "containers").getOperations(), "g");
+		assertEquals(List.of("std.vector<std.vector<int>>", "const std.vector<int>&"), g.getParameterTypeList().stream().map(UMLType::toString).toList());
+		assertEquals(f.getParameterTypeList().get(0), g.getParameterTypeList().get(1));
 	}
 
 	@Test

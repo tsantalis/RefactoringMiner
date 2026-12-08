@@ -307,6 +307,8 @@ public class LeafType extends UMLType implements Cloneable {
 			if(isParameterized())
 				result = 37*result + typeArgumentsToString().hashCode();
 			result = 37*result + getArrayDimension();
+			if(getSuffix() != null)
+				result = 37*result + getSuffix().hashCode();
 			hashCode = result;
 		}
 		return hashCode;

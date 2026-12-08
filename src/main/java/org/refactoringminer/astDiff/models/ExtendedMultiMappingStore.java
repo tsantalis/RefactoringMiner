@@ -156,6 +156,18 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 	public void addMappingRecursively(Tree src, Tree dst) {
 		if (!src.getType().equals(dst.getType()) && !src.isLeaf() && !dst.isLeaf())
 			return;
+		//a leaf wrapped by the node of the other side is matched with the wrapped child, i.e., the type_identifier
+		//EncounterTrackerPF2e with the type_identifier of the generic_type EncounterTrackerPF2e<EncounterPF2e | null> (pf2e 9f1447ab)
+		if (!src.getType().equals(dst.getType())) {
+			Tree wrapped = src.isLeaf() ? identicalChild(dst, src) : identicalChild(src, dst);
+			if (wrapped != null) {
+				if (src.isLeaf())
+					addMapping(src, wrapped);
+				else
+					addMapping(wrapped, dst);
+				return;
+			}
+		}
 		addMapping(src, dst);
 		if (src.getChildren() != null)
 			for (int i = 0; i < src.getChildren().size(); i++)
@@ -163,6 +175,14 @@ public class ExtendedMultiMappingStore extends MultiMappingStore implements Iter
 					//TODO: Must investigate why the problem happens related to java docs:
 					//https://github.com/Graylog2/graylog2-server/commit/2ef067fc70055fc4d55c75937303414ddcf07e0e
 					addMappingRecursively(src.getChild(i), dst.getChild(i));
+	}
+
+	//the child of the node with the type and label of the leaf
+	private static Tree identicalChild(Tree node, Tree leaf) {
+		for (Tree child : node.getChildren())
+			if (child.isLeaf() && child.getType().equals(leaf.getType()) && child.getLabel().equals(leaf.getLabel()))
+				return child;
+		return null;
 	}
 
 	public void add(MappingStore match) {

@@ -1,7 +1,7 @@
 # Current precision and recall
 
 ## Java Benchmark 1
-**Source**: Nikolaos Tsantalis, Ameya Ketkar, and Danny Dig, "RefactoringMiner 2.0," IEEE Transactions on Software Engineering, vol. 48, no. 3, pp. 930-950, March 2022.
+**Source**: Nikolaos Tsantalis, Ameya Ketkar, and Danny Dig, "[RefactoringMiner 2.0](https://doi.org/10.1109/TSE.2020.3007722)," IEEE Transactions on Software Engineering, vol. 48, no. 3, pp. 930-950, March 2022.
 
 **Properties**: 548 commits from 188 open-source projects
 
@@ -119,7 +119,7 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 |Move Annotation|22  |  0  |  0  | 1.000  | 1.000|
 
 ## Java Benchmark 2
-**Source**: Bo Liu, Hui Liu, Nan Niu, Yuxia Zhang, Guangjie Li, He Jiang, and Yanjie Jiang, "An Automated Approach to Discovering Software Refactorings by Comparing Successive Versions," IEEE Transactions on Software Engineering, 2025.
+**Source**: Bo Liu, Hui Liu, Nan Niu, Yuxia Zhang, Guangjie Li, He Jiang, and Yanjie Jiang, "[An Automated Approach to Discovering Software Refactorings by Comparing Successive Versions](https://doi.org/10.1109/TSE.2025.3534239)," IEEE Transactions on Software Engineering, 2025.
 
 **Properties**: 400 commits from 20 open-source projects (20 commits per project)
 
@@ -193,7 +193,7 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Move Annotation| 3  |  0  |  0  | 1.000  | 1.000|
 
 ## Python Benchmark
-**Source**: Hassan Atwi, Bin Lin, Nikolaos Tsantalis, Yutaro Kashiwa, Yasutaka Kamei, Naoyasu Ubayashi, Gabriele Bavota, and Michele Lanza, "PyRef: Refactoring Detection in Python Projects," 21st IEEE International Working Conference on Source Code Analysis and Manipulation (SCAM'2021), Engineering Track, Luxembourg City, Luxembourg, September 27-28, 2021.
+**Source**: Hassan Atwi, Bin Lin, Nikolaos Tsantalis, Yutaro Kashiwa, Yasutaka Kamei, Naoyasu Ubayashi, Gabriele Bavota, and Michele Lanza, "[PyRef: Refactoring Detection in Python Projects](https://doi.org/10.1109/SCAM52516.2021.00025)," 21st IEEE International Working Conference on Source Code Analysis and Manipulation (SCAM'2021), Engineering Track, Luxembourg City, Luxembourg, September 27-28, 2021.
 
 **Properties**: 203 commits from 3 open-source projects
 
@@ -299,7 +299,7 @@ batch = sess.run([input_tensors],
 Python commits may not always be syntactically valid, leading to parsing errors. Make sure to consult the `System.error` logs printed by the tool for parsing errors, as commits with parsing errors may include incorrect refactoring information.
 
 ## Kotlin Benchmark
-**Source**: Iman Hemati Moghadam, Mohammad Mehdi Afkhami, Parsa Kamalipour, and Vadim Zaytsev, "Extending Refactoring Detection to Kotlin: A Dataset and Comparative Study," 2024 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER), Rovaniemi, Finland, 2024, pp. 267-271, doi: 10.1109/SANER60148.2024.00034
+**Source**: Iman Hemati Moghadam, Mohammad Mehdi Afkhami, Parsa Kamalipour, and Vadim Zaytsev, "[Extending Refactoring Detection to Kotlin: A Dataset and Comparative Study](https://doi.org/10.1109/SANER60148.2024.00034)," 2024 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER), Rovaniemi, Finland, 2024, pp. 267-271, doi: 10.1109/SANER60148.2024.00034
 
 **Properties**: 63 commits from 4 open-source projects
 
@@ -383,7 +383,7 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Extract Type Alias| 8  |  0  |  0  | 1.000  | 1.000|
 
 ## JavaScript Benchmark
-**Source**: Mosabbir Khan Shiblu, "JsDiffer: Refactoring Detection in JavaScript," Master's thesis, Department of Computer Science and Software Engineering, Concordia University, November 2022. 
+**Source**: Mosabbir Khan Shiblu, "[JsDiffer: Refactoring Detection in JavaScript](https://spectrum.library.concordia.ca/id/eprint/991306/)," Master's thesis, Department of Computer Science and Software Engineering, Concordia University, November 2022. 
 
 **Properties**: 25 commits from project Chart.js
 
@@ -420,7 +420,7 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Replace Conditional With Ternary| 3  |  0  |  0  | 1.000  | 1.000|
 
 ## C/C++ Benchmark
-**Source**: Nicholas Stafford, "srcMove: Detecting and Describing Source-Code Moves," Master's thesis, Kent State University, December 2026.
+**Source**: Nicholas Stafford, "[srcMove: Detecting and Describing Source-Code Moves](http://rave.ohiolink.edu/etdc/view?acc_num=kent1794257916409175)," Master's thesis, Kent State University, December 2026.
 
 **Properties**: 45 commits from 4 open-source projects (Notepad++, OpenCV, SQLite, zlib), the commits named in the thesis as move-related (sqlite 46a692c0, which replaces a file with a newer implementation, is excluded); 31 commits have refactorings of the types below
 

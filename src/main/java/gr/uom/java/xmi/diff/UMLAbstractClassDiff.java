@@ -5460,7 +5460,8 @@ public abstract class UMLAbstractClassDiff {
 								replacement.getInvokedOperationBefore().matchesOperation(removedOperation, mapper.getContainer1(), this, modelDiff) &&
 								replacement.getInvokedOperationAfter().matchesOperation(addedOperation, mapper.getContainer2(), this, modelDiff)) {
 							boolean skip = false;
-							if(mapper.getOperation1().equalSignature(operationBodyMapper.getOperation1()) && mapper.getOperation2().equalSignature(operationBodyMapper.getOperation2())) {
+							if(mapper.getContainer1() instanceof UMLOperation op1 && mapper.getContainer2() instanceof UMLOperation op2 &&
+									op1.equalSignature(removedOperation) && op2.equalSignature(addedOperation)) {
 								skip = true;
 							}
 							if(!skip) {

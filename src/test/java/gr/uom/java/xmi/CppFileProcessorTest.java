@@ -327,6 +327,22 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void parsesAbseilNullabilityQualifiers() {
+		// XLA service/gpu/gpu_compiler.cc: the Abseil nullability qualifiers after the pointers of parameters
+		String filePath = "xla/service/gpu/gpu_compiler.cc";
+		String fileContent = String.join("\n",
+				"#include \"absl/status/statusor.h\"",
+				"absl::StatusOr<int> InferGpuTopology(se::StreamExecutor* absl_nullable stream_exec, PjRtDevice* absl_nonnull device,",
+				"    Options* absl_nullability_unknown options) {",
+				"  return 0;",
+				"}") + "\n";
+
+		List<UMLOperation> operations = findClass(processCppModel(filePath, fileContent).getClassList(), "gpu_compiler").getOperations();
+
+		assertEquals(List.of("se.StreamExecutor*", "PjRtDevice*", "Options*"), parameterTypeNames(findOperation(operations, "InferGpuTopology")));
+	}
+
+	@Test
 	void definesFunctionDefiningAndGeneratingMacros() {
 		// libwebp dsp/lossless.c: macros of headers that are not available define and generate functions
 		String filePath = "src/dsp/lossless.c";

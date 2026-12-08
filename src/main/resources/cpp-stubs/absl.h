@@ -200,6 +200,10 @@ enum class MockLogDefault { kIgnoreUnexpected, kDisallowUnexpected };
 enum PadSpec { kNoPad, kZeroPad2, kZeroPad3, kZeroPad4, kZeroPad5, kZeroPad6, kZeroPad7, kZeroPad8, kZeroPad9, kZeroPad10, kZeroPad11, kZeroPad12, kZeroPad13, kZeroPad14, kZeroPad15, kZeroPad16, kSpacePad2, kSpacePad3, kSpacePad4, kSpacePad5, kSpacePad6, kSpacePad7, kSpacePad8, kSpacePad9, kSpacePad10, kSpacePad11, kSpacePad12, kSpacePad13, kSpacePad14, kSpacePad15, kSpacePad16 };
 enum ConstInitType { kConstInit };
 }
+// the nullability qualifiers of pointers, i.e., absl_nullable in se::StreamExecutor* absl_nullable stream_exec, which Abseil defines as the Clang qualifiers or as empty
+#define absl_nullable
+#define absl_nonnull
+#define absl_nullability_unknown
 // the attributes of the declarations
 #define ABSL_GUARDED_BY(x)
 #define ABSL_PT_GUARDED_BY(x)

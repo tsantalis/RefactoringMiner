@@ -40,7 +40,7 @@ Both tools are mature and actively maintained, and each is clearly better at som
 - **It is faster.** Single-threaded on the corpus, srcML takes 16.2 s, against 1.05 s for raw CDT and 5.1 s for RefactoringMiner's full CDT pipeline. Consuming srcML would also add XML parsing (1.7 s) and process or native-library overhead.
 - **It is easier to integrate.** CDT is pure Java on Maven Central under EPL-2.0. srcML is a native C++ executable or library under **GPL-3.0-only**, while RefactoringMiner is MIT-licensed.
 
-**Bottom line.** For AST diff generation and refactoring detection, the decisive requirements are expression-level structure, operator and node types, and declaration-aware disambiguation. CDT provides these and srcML, by design, does not. srcML's strengths (robustness, preprocessor-branch coverage, heuristics without headers) are real, but RefactoringMiner already gets most of their effect on top of CDT: stubs and re-parses cut problem text from 7.0% to 1.6% of the corpus (0.8% of the larger corpus cached on 2026-12-07, section 6), and inactive branches are re-parsed. Switching to srcML would mean rebuilding the expression trees and semantic disambiguation that CDT already provides. It would also bring back exactly the ambiguity problems srcML leaves to its consumer, and introduce a GPL native dependency. Keeping CDT is the better choice for these goals. Section 11 lists ideas worth borrowing from srcML.
+**Bottom line.** For AST diff generation and refactoring detection, the decisive requirements are expression-level structure, operator and node types, and declaration-aware disambiguation. CDT provides these and srcML, by design, does not. srcML's strengths (robustness, preprocessor-branch coverage, heuristics without headers) are real, but RefactoringMiner already gets most of their effect on top of CDT: stubs and re-parses cut problem text from 7.0% to 1.6% of the corpus (0.6% of the larger corpus cached on 2026-12-07, section 6), and inactive branches are re-parsed. Switching to srcML would mean rebuilding the expression trees and semantic disambiguation that CDT already provides. It would also bring back exactly the ambiguity problems srcML leaves to its consumer, and introduce a GPL native dependency. Keeping CDT is the better choice for these goals. Section 11 lists ideas worth borrowing from srcML.
 
 ## 2. Setup and method
 
@@ -418,7 +418,7 @@ int after(int b) { return b * 2; }
 - **srcML** keeps `broken` as a function and the `if` with its block (the condition `(a > 0` is marked up oddly). `@` is left as untagged text, with no error indication.
 - **CDT** keeps `before` and `after` intact. `broken` ends early: its `if` is a `ProblemStatement`, `return @ a;` and the stray `}` become problem declarations, and the problems are reported.
 
-**Verdict: srcML degrades more gracefully; CDT tells you where it failed.** RefactoringMiner depends on that signal: it drives the stub, forced-include and fragment re-parses that bring problem text down from 7.0% to 1.6% of the corpus (0.8% on 2026-12-07, section 6).
+**Verdict: srcML degrades more gracefully; CDT tells you where it failed.** RefactoringMiner depends on that signal: it drives the stub, forced-include and fragment re-parses that bring problem text down from 7.0% to 1.6% of the corpus (0.6% on 2026-12-07, section 6).
 
 ### S9. Positions and text fidelity
 
@@ -474,30 +474,34 @@ All numbers are for the 769-file corpus, **RM pipeline against srcML**, aligned 
 | RM pipeline after the Linux kernel stubs (941db409a, 2026-11-22) | ✅ 313,886 of 32,178,144 | **1.0%** |
 | RM pipeline on 2026-12-07 (94656d8bcb), the 799 files cached by 2026-11-21 | ✅ 282,467 of 32,524,142 | **0.87%** |
 | RM pipeline on 2026-12-07 (94656d8bcb), all 977 C/C++ files cached on 2026-12-07 | ✅ 283,067 of 37,105,918 | **0.76%** |
+| RM pipeline after the Abseil nullability qualifiers and the `DUCKDB_GUARDED_BY` fix (2026-12-07), the 799 files cached by 2026-11-21 | ✅ 237,137 of 32,524,142 | **0.73%** |
+| RM pipeline after the Abseil nullability qualifiers and the `DUCKDB_GUARDED_BY` fix (2026-12-07), all 977 files | ✅ 237,737 of 37,105,918 | **0.64%** |
 
 The last row was measured on the 795 C/C++ files cached on 2026-11-22: the corpus files plus those of test commits added since, with no file excluded for its encoding. On those files, the pipeline just before the fixes (7e7670b11) left 502,140 problem characters (1.56%), and the fixes cut them to 412,075 (1.28%). No file got more problem text. On the 779 files that already existed at `220530700`, the fixes cut problem text from 487,422 to 397,357 characters. The reduction comes from the bitcoin thread safety annotations (−55.1k), `if UNLIKELY (x)` in Hyprland (−22.8k), and the `PRI*` macros in llama.cpp (−12.2k), counted over both cached commits of each file. The class-head macro fix then removed the problem text of the two flatbuffers `flexbuffers.h` versions (−67.9k), leaving 344,154 characters (1.07%). The fixes of 4968cb41d and 4fa252151 change no problem text: they model the declaration in `ASSIGN_OR_RETURN(<declaration>, …)` and turn misread calls from declarations into calls. The Linux kernel stubs (941db409a) then cut the Linux files from 35.7k to 5.5k problem characters, leaving 313,886 (0.98%).
 
-**Remeasured on 2026-12-07.** Both rows of that day were measured with the code of 941db409a and of 94656d8bcb on the same files. On the 799 C/C++ files cached by 2026-11-21, the code of 941db409a leaves 317,932 problem characters, close to the 313,886 of the 795 files above, and the current code 282,467 (0.87%). The cache has grown to 977 C/C++ files since: openpbs f2c5f686 (128 files, with its parent commit), zlib e9d5486e (46), less 8a6b8185 (2) and linux de0d3dc0 (2) were added. On all of them, the code of 941db409a leaves 793,129 problem characters (2.14%), most of them in the old C code of zlib and less, whose K&R definitions and macros it did not parse, and the current code 283,067 (0.76%). Function definitions rose from 38,725 to 39,036. 104 files have less problem text, 871 the same and 2 more (see the last item below).
+**Remeasured on 2026-12-07.** The rows of that day were measured with the code of 941db409a, of 94656d8bcb and of the two fixes described below, on the same files. On the 799 C/C++ files cached by 2026-11-21, the code of 941db409a leaves 317,932 problem characters, close to the 313,886 of the 795 files above, and the current code 282,467 (0.87%). The cache has grown to 977 C/C++ files since: openpbs f2c5f686 (128 files, with its parent commit), zlib e9d5486e (46), less 8a6b8185 (2) and linux de0d3dc0 (2) were added. On all of them, the code of 941db409a leaves 793,129 problem characters (2.14%), most of them in the old C code of zlib and less, whose K&R definitions and macros it did not parse, and the current code 283,067 (0.76%). Function definitions rose from 38,725 to 39,036. 104 files have less problem text, 871 the same and 2 more (see the last item below). The two fixes below then leave 237,737 characters (0.64%) and 39,060 function definitions, with no file worse than in either earlier measurement.
 
-| Project | Files | 941db409a (2026-11-22) | 94656d8bcb (2026-12-07) | Main causes of the change |
-|---|---|---|---|---|
-| zlib | 46 | 417,573 | 250 | K&R definitions and the macros of old C code (S7) |
-| tensorflow | 179 | 283,207 | 257,488 | `logical_buffer_analysis_test.cc` in two versions (13.7k → 0.8k and 12.7k → 0.7k, with 10 and 8 more function definitions) |
-| less | 2 | 45,617 | 0 | K&R definitions, `public` defined as empty (S7) |
-| bitcoin | 8 | 15,957 | 12,634 | `validation_chainstate_tests.cpp` |
-| linux | 38 | 13,582 | 6,362 | `atari_pamsnet.c` (K&R), `arch/tile/kernel/process.c`, `mm/nommu.c` |
-| openpbs | 128 | 7,945 | 0 | C++ keywords used as names, `#ifdef NAS` branches (S5, S7) |
-| Hyprland | 124 | 5,341 | 5,339 | |
-| fallout2-ce | 230 | 2,946 | 212 | `win32.c`, `sound.c` |
-| duckdb | 110 | 300 | 712 | regression, see below |
-| googletest, Catch2, opencv, flatbuffers | 26 | 661 | 70 | `gmock-matchers.h`, Catch2 matchers |
-| drill, llama.cpp, rm-action-test, RefactoringMiner's own C++ test sources | 86 | 0 | 0 | |
+| Project | Files | 941db409a (2026-11-22) | 94656d8bcb (2026-12-07) | After the two fixes below | Main causes of the change |
+|---|---|---|---|---|---|
+| zlib | 46 | 417,573 | 250 | 250 | K&R definitions and the macros of old C code (S7) |
+| tensorflow | 179 | 283,207 | 257,488 | 212,570 | `logical_buffer_analysis_test.cc` in two versions (13.7k → 0.8k and 12.7k → 0.7k, with 10 and 8 more function definitions); then the Abseil nullability qualifiers (−44.9k, 24 more function definitions) |
+| less | 2 | 45,617 | 0 | 0 | K&R definitions, `public` defined as empty (S7) |
+| bitcoin | 8 | 15,957 | 12,634 | 12,634 | `validation_chainstate_tests.cpp` |
+| linux | 38 | 13,582 | 6,362 | 6,362 | `atari_pamsnet.c` (K&R), `arch/tile/kernel/process.c`, `mm/nommu.c` |
+| openpbs | 128 | 7,945 | 0 | 0 | C++ keywords used as names, `#ifdef NAS` branches (S5, S7) |
+| Hyprland | 124 | 5,341 | 5,339 | 5,339 | |
+| fallout2-ce | 230 | 2,946 | 212 | 212 | `win32.c`, `sound.c` |
+| duckdb | 110 | 300 | 712 | 300 | `DUCKDB_GUARDED_BY` regression and its fix, see below |
+| googletest, Catch2, opencv, flatbuffers | 26 | 661 | 70 | 70 | `gmock-matchers.h`, Catch2 matchers |
+| drill, llama.cpp, rm-action-test, RefactoringMiner's own C++ test sources | 86 | 0 | 0 | 0 | |
 
-What the 283,067 characters left are:
-- **69%: status macros with a declaration as argument**, `ASSIGN_OR_RETURN(auto x, f(y));` and `TF_ASSERT_OK_AND_ASSIGN(...)` (185.7k characters, 1,249 statements), plus `PJRT_ASSIGN_OR_RETURN` and `ABSL_ASSIGN_OR_RETURN` (8.6k). They stay problems for CDT by design: the model makes each one call statement with the declaration of its first argument (4968cb41d), and the AST diff tree parses it again as the macro name with an argument list.
-- **17%: Abseil's nullability qualifiers** after a pointer, `se::StreamExecutor* absl_nullable stream_exec` (49.4k characters, 46 problems in 22 tensorflow files). Each one leaves a whole function unparsed, i.e., `GpuCompiler::CompileToBackendResult` (6.1k characters). ⚠️ **Open**: the absl stub does not define `absl_nullable`, `absl_nonnull` and `absl_nullability_unknown`.
+What the 237,737 characters left are:
+- **84%: status macros with a declaration as argument**, `ASSIGN_OR_RETURN(auto x, f(y));` and `TF_ASSERT_OK_AND_ASSIGN(...)` (190.2k characters, 1,275 statements), plus `PJRT_ASSIGN_OR_RETURN` and `ABSL_ASSIGN_OR_RETURN` (8.6k). They stay problems for CDT by design: the model makes each one call statement with the declaration of its first argument (4968cb41d), and the AST diff tree parses it again as the macro name with an argument list. They grew from 185.7k characters in 1,249 statements, because the functions recovered by the nullability fix contain 26 more of them.
 - **The rest** is scattered: `template` declarations (8.8k), `BOOST_FIXTURE_TEST_CASE` (7.2k), `REGISTER_XLA_OP` (2.2k), Linux `__setup` and `DEFINE_PER_CPU`, which is deliberately not stubbed (S7), and others.
-- ⚠️ **Open regression**: duckdb's `pipeline.hpp` (both versions) now leaves its three `DUCKDB_GUARDED_BY(...)` members unparsed (206 characters per version), which 941db409a parsed. On `ExternalInputEventState external_input_event_state DUCKDB_GUARDED_BY(external_input_lock) = ...;`, CDT reads `DUCKDB_GUARDED_BY(external_input_lock) = ...` as a variable of type `DUCKDB_GUARDED_BY`, and since 206115765b the types of initialized variables are never defined as macros.
+
+Two problems found by this measurement were fixed on the same day:
+- **Abseil's nullability qualifiers** after a pointer, `se::StreamExecutor* absl_nullable stream_exec`, left 49.4k characters unparsed (17% of the text left before the fix, 46 problems in 22 tensorflow files), each one a whole function, i.e., `GpuCompiler::CompileToBackendResult` (6.1k characters). The absl stub never defined these recent qualifiers: ✅ **fixed (2026-12-07)**, it now defines `absl_nullable`, `absl_nonnull` and `absl_nullability_unknown` as empty. In `CppDiffTest`, the tensorflow b7886e52 expected files gain 129 mappings (`tuner.cc`, `tuner.h`, `config_assigner.cc`), and in 3cdc59a6 `gpu_executable.cc`, `absl::StatusOr<BufferAllocation* absl_nonnull>` is a type instead of a comparison. RefactoringMiner now also reports the Remove Parameter `orchestrator` of `Tuner::Create` in b7886e52, whose old declaration was unparsed.
+- **A regression of 206115765b**: duckdb's `pipeline.hpp` (both versions) left its three `DUCKDB_GUARDED_BY(...)` members unparsed (206 characters per version), which 941db409a parsed. On `ExternalInputEventState external_input_event_state DUCKDB_GUARDED_BY(external_input_lock) = ...;`, CDT reads `DUCKDB_GUARDED_BY(external_input_lock) = ...` as a variable of type `DUCKDB_GUARDED_BY`, and since 206115765b the types of initialized variables are never defined as macros: ✅ **fixed (2026-12-07)**. Only the variables declared by a name without parentheses count, i.e., `HRESULT hr = S_OK;`, since CDT reads a macro call with an initializer as a declarator in parentheses.
 
 srcML has no equivalent measure, because it never reports failures.
 
@@ -649,7 +653,7 @@ For a tool whose output is a **fine-grained AST diff and refactoring detection**
 
 1. **Expression structure is non-negotiable.** RefactoringMiner's statement mappings, replacements and refactorings work on typed sub-expressions. GumTree maps subtrees. srcML's flat expressions remove about 63,700 such nodes from our corpus, and rebuilding them would mean writing a C++ expression parser over srcML tokens. That parser would face the same cast-vs-expression and template-vs-comparison ambiguities that srcML sidesteps.
 2. **Disambiguation needs declarations.** CDT uses them when they are visible: in the file, from stubs, or from the forced-include declarations RefactoringMiner generates. srcML's output can't improve with more context.
-3. **Silent misparses are worse than reported ones for this use.** CDT's problem nodes let RefactoringMiner target repairs, which cut problem text from 7.0% to 1.6%, and to 0.8% by 2026-12-07. srcML's misparses (e.g., `auto &x = e;` on 2,440 lines, and 572 unrecognized definitions with occasional cascades) would go unnoticed into refactoring results.
+3. **Silent misparses are worse than reported ones for this use.** CDT's problem nodes let RefactoringMiner target repairs, which cut problem text from 7.0% to 1.6%, and to 0.6% by 2026-12-07. srcML's misparses (e.g., `auto &x = e;` on 2,440 lines, and 572 unrecognized definitions with occasional cascades) would go unnoticed into refactoring results.
 4. **Practicalities favor CDT:** it is 3.2–15× faster single-threaded, runs in-process in pure Java, and is EPL-2.0 rather than GPL-3.0-only.
 
 srcML is excellent at what it was designed for: lightweight, robust, language-uniform markup that keeps the source text losslessly and supports querying and transforming source text at scale, including incomplete code and all preprocessor branches. Those strengths point to ideas RefactoringMiner can **borrow** without changing parsers:

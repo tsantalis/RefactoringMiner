@@ -626,6 +626,38 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void modelsPointersToFunctionsAsVariablesAndNotAsFunctions() {
+		// Linux drivers declare structs of pointers to functions, i.e., struct file_operations { int (*open)(struct inode *, struct file *); ... };
+		String filePath = "drivers/char/mydrv.c";
+		String fileContent = String.join("\n",
+				"struct ops {",
+				"  int (*open)(int fd);",
+				"  struct page *(*alloc)(unsigned int order);",
+				"  void (*tbl[4])(int);",
+				"};",
+				"static int (*cb)(int);",
+				"static struct page *(*page_cb)(void);",
+				"void f(int);",
+				"int (*g(int))(int);",
+				"int (max)(int, int);",
+				"static int h(int x) {",
+				"  int (*local)(int) = cb;",
+				"  return local(x);",
+				"}") + "\n";
+
+		UMLModel model = processCppModel(filePath, fileContent);
+		UMLClass ops = findClass(model.getClassList(), "ops");
+		UMLClass module = findClass(model.getClassList(), "mydrv");
+
+		assertEquals(List.of(), ops.getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("open", "alloc", "tbl"), ops.getAttributes().stream().map(UMLAttribute::getName).toList());
+		assertEquals(List.of("f", "g", "max", "h"), module.getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("cb", "page_cb"), module.getAttributes().stream().map(UMLAttribute::getName).toList());
+		assertEquals(List.of("int (*)(int)", "struct page* (*)(unsigned int)"), ops.getAttributes().stream().limit(2).map(a -> a.getType().toString()).toList());
+		assertEquals(List.of("x", "local"), module.getOperations().get(3).getAllVariableDeclarations().stream().map(VariableDeclaration::getVariableName).toList());
+	}
+
+	@Test
 	void keepsCppOperationVariantsOfSiblingPreprocessorBranches() {
 		String filePath = "src/platform.cpp";
 		String fileContent = String.join("\n",
@@ -1840,9 +1872,11 @@ class CppFileProcessorTest {
 
 		UMLModel model = processCppModel(filePath, fileContent);
 
-		// a function pointer member is an operation with the return type of the function it points to
-		UMLOperation compare = findOperation(findClass(model.getClassList(), "callbacks.handlers").getOperations(), "compare");
-		assertEquals("int", compare.getReturnParameter().getType().toString());
+		// a function pointer member is an attribute typed like the function pointer variables
+		UMLClass handlers = findClass(model.getClassList(), "callbacks.handlers");
+		assertEquals(List.of(), handlers.getOperations());
+		assertEquals("compare", handlers.getAttributes().get(0).getName());
+		assertEquals("int (*)(const std.vector<int>&, long)", handlers.getAttributes().get(0).getType().toString());
 		UMLOperation once = findOperation(findClass(model.getClassList(), "callbacks").getOperations(), "once");
 		assertEquals(List.of("once_t*", "void (*)(void)"), once.getParameterTypeList().stream().map(UMLType::toString).toList());
 		assertEquals("void (*)(const char*, ...)", once.getBody().getAllVariableDeclarations().get(0).getType().toString());

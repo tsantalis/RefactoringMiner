@@ -977,8 +977,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, extraDimensions, true);
 	}
 
-	//the return type of an operation declared with the declarator, which is the return type of the function a function pointer member points to,
-	//i.e., int for the operation at_set of int (*at_set)(attribute *pattr, attribute *new, enum batch_op);
+	//the return type of an operation declared with the declarator, without the parameters of the declarator, which are the parameters of the operation,
+	//i.e., int for the operation f of int f(int x);
 	public static UMLType extractReturnTypeObject(String sourceFolder, String filePath, String fileContent, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator) {
 		return extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, 0, false);
 	}

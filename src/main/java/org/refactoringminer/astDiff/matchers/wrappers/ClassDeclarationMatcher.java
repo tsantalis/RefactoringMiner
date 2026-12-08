@@ -908,10 +908,53 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                     mappingStore.addMapping(srcFunctionType, dstFunctionType);
                 }
             }
+            else if(!srcFunctionType.isIsomorphicTo(dstFunctionType) && processTypeArguments(srcFunctionType, dstFunctionType, functionType1, functionType2, mappingStore)) {
+                return;
+            }
             else {
                 mappingStore.addMappingRecursively(srcFunctionType, dstFunctionType);
             }
         }
+    }
+
+    //the generic types with different numbers of type arguments, whose type arguments are paired by the model, first the equal ones and then the ones of the same class,
+    //i.e., Config<A, B, ActorDirectoryPF2e<ActorPF2e>, C, UserPF2e<ActorPF2e>> -> Config<A<X>, B, C, UserPF2e> (pf2e src/global.d.ts)
+    private boolean processTypeArguments(Tree srcType, Tree dstType, UMLType type1, UMLType type2, ExtendedMultiMappingStore mappingStore) {
+        List<UMLType> arguments1 = type1.getTypeArguments();
+        List<UMLType> arguments2 = type2.getTypeArguments();
+        if (arguments1.isEmpty() || arguments2.isEmpty() || arguments1.size() == arguments2.size()) return false;
+        if (!srcType.getType().name.equals(LANG1.GENERIC_TYPE) || !dstType.getType().name.equals(LANG2.GENERIC_TYPE)) return false;
+        Pair<Tree, Tree> typeArguments = Helpers.findPairOfType(srcType, dstType, LANG1.TYPE_ARGUMENTS, LANG2.TYPE_ARGUMENTS);
+        if (typeArguments == null || srcType.getChildren().isEmpty() || dstType.getChildren().isEmpty()) return false;
+        mappingStore.addMapping(srcType, dstType);
+        mappingStore.addMappingRecursively(srcType.getChild(0), dstType.getChild(0));
+        mappingStore.addMapping(typeArguments.first, typeArguments.second);
+        for (String bracket : new String[] {LANG1.OPENING_TAG, LANG1.CLOSING_TAG}) {
+            Pair<Tree, Tree> brackets = Helpers.findPairOfType(typeArguments.first, typeArguments.second, bracket, bracket);
+            if (brackets != null) {
+                mappingStore.addMapping(brackets.first, brackets.second);
+            }
+        }
+        List<UMLType> remaining1 = new ArrayList<>(arguments1);
+        List<UMLType> remaining2 = new ArrayList<>(arguments2);
+        for (boolean sameClass : new boolean[] {false, true}) {
+            for (UMLType argument1 : new ArrayList<>(remaining1)) {
+                for (UMLType argument2 : remaining2) {
+                    if (sameClass ? argument1.getClassType().equals(argument2.getClassType()) : argument1.equals(argument2)) {
+                        Tree t1 = TreeUtilFunctions.findByLocationInfo(typeArguments.first, argument1.getLocationInfo(), LANG1);
+                        Tree t2 = TreeUtilFunctions.findByLocationInfo(typeArguments.second, argument2.getLocationInfo(), LANG2);
+                        if (t1 != null && t2 != null) {
+                            processFunctionTypePair(t1.getParent(), t2.getParent(), argument1, argument2, mappingStore);
+                            matchFollowingCommas(typeArguments.first, typeArguments.second, t1, t2, mappingStore);
+                        }
+                        remaining1.remove(argument1);
+                        remaining2.remove(argument2);
+                        break;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     //the type aliases have the same aliased object type without attributes, i.e., the same mapped type { [P in keyof T]?: T[P] }, whose members are not paired by the model

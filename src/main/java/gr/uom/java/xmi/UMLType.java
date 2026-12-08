@@ -788,7 +788,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			if(instantiation.isPresent()) {
 				List<ISwc4jAstTsType> params = instantiation.get().getParams();
 				for(ISwc4jAstTsType param : params) {
-					UMLType paramType = extractTypeObject(param, sourceFolder, filePath, fileContent);
+					UMLType paramType = extractTypeObject(sourceFolder, filePath, fileContent, param, 0);
 					typeArguments.add(paramType);
 				}
 			}

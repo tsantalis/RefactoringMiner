@@ -234,11 +234,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Invert Condition`
 * `Split Parameter`
 
-As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 8, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1177  |  0  |  1  | 1.000  | 0.999|
+|**Total**|1180  |  0  |  1  | 1.000  | 0.999|
 |Extract Method|40  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|13  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
@@ -247,7 +247,7 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Move Method|23  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Method| 9  |  0  |  0  | 1.000  | 1.000|
 |Pull Up Method| 9  |  0  |  0  | 1.000  | 1.000|
-|Move Class|15  |  0  |  0  | 1.000  | 1.000|
+|Move Class|18  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Class|10  |  0  |  0  | 1.000  | 1.000|
 |Pull Up Attribute| 4  |  0  |  0  | 1.000  | 1.000|
 |Push Down Attribute| 1  |  0  |  0  | 1.000  | 1.000|
@@ -392,17 +392,17 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/javascript-dataset/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 8, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|173  |  2  |  0  | 0.989  | 1.000|
+|**Total**|174  |  2  |  0  | 0.989  | 1.000|
 |Extract Method|24  |  0  |  0  | 1.000  | 1.000|
 |Rename Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|10  |  0  |  0  | 1.000  | 1.000|
 |Move Method| 7  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Method|13  |  0  |  0  | 1.000  | 1.000|
-|Move Class| 2  |  0  |  0  | 1.000  | 1.000|
+|Move Class| 3  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Extract And Move Method| 1  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|22  |  1  |  0  | 0.957  | 1.000|

@@ -1249,6 +1249,13 @@
     "time": "1/9/18 08:12 AM",
     "refactorings": [{
         "type": "Move Class",
+        "description": "Move Class core.layout.__module__ moved to core.layouts.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Class",
         "description": "Move Class core.layoutService.tests.__module__ moved to core.layouts.tests.__module__",
         "comment": null,
         "validation": "TP",

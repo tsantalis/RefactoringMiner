@@ -175,13 +175,15 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 		Map<String, String> fileContentsCurrent = new LinkedHashMap<String, String>();
 
 		populateFileContentsForCommitRange(repository, commits, fileContentsBefore, repositoryDirectoriesBefore, fileContentsCurrent, repositoryDirectoriesCurrent);
-		List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false);
+		List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+		List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 		UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 		UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 
 		UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 		List<Refactoring> refactoringsAtRevision = modelDiff.getRefactorings();
 		refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+		refactoringsAtRevision.addAll(renamedModuleRefactorings);
 		refactoringsAtRevision = filter(refactoringsAtRevision);
 		return refactoringsAtRevision;
 	}
@@ -216,13 +218,15 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 		if (!filePathsBefore.isEmpty() && !filePathsCurrent.isEmpty()) {
 			populateFileContents(repository, parentCommit, filePathsBefore, fileContentsBefore, repositoryDirectoriesBefore);
 			populateFileContents(repository, currentCommit, filePathsCurrent, fileContentsCurrent, repositoryDirectoriesCurrent);
-			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false);
+			List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 			UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 			UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 
 			modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactoringsAtRevision = modelDiff.getRefactorings();
 			refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+			refactoringsAtRevision.addAll(renamedModuleRefactorings);
 			refactoringsAtRevision = filter(refactoringsAtRevision);
 		} else {
 			//logger.info(String.format("Ignored revision %s with no changes in java files", commitId));
@@ -236,6 +240,17 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 
 	public static List<MoveSourceFolderRefactoring> processIdenticalFiles(Map<String, String> fileContentsBefore, Map<String, String> fileContentsCurrent,
 			Map<String, String> renamedFilesHint, boolean astDiff) throws IOException {
+		return processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, astDiff, null, null, null);
+	}
+
+	//as above, and the identical (or trivially changed) renamed files of a language with a module class named after the file are diffed pair by pair,
+	//adding the Rename Class (or Move Class) refactorings to renamedModuleRefactorings, i.e., kernel/power/disk.c -> kernel/power/hibernate.c (issue #1250)
+	//diffing each pair alone keeps the pairing of the renamed file hint or the identical contents, which the model diff of all files could change
+	public static List<MoveSourceFolderRefactoring> processIdenticalFiles(Map<String, String> fileContentsBefore, Map<String, String> fileContentsCurrent,
+			Map<String, String> renamedFilesHint, boolean astDiff, Set<String> repositoryDirectoriesBefore, Set<String> repositoryDirectoriesCurrent,
+			List<Refactoring> renamedModuleRefactorings) throws IOException {
+		Map<String, String> originalContentsBefore = renamedModuleRefactorings != null ? new HashMap<>(fileContentsBefore) : null;
+		Map<String, String> originalContentsCurrent = renamedModuleRefactorings != null ? new HashMap<>(fileContentsCurrent) : null;
 		Map<String, String> identicalFiles = new HashMap<String, String>();
 		Map<Pair<String, String>, Integer> consistentSourceFolderChanges = new HashMap<>();
 		Map<String, String> nonIdenticalFiles = new HashMap<String, String>();
@@ -324,6 +339,21 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 		fileContentsBefore.keySet().removeAll(identicalFiles.keySet());
 		fileContentsCurrent.keySet().removeAll(identicalFiles.values());
 
+		if(renamedModuleRefactorings != null) {
+			for(String key : identicalFiles.keySet()) {
+				String renamedFile = identicalFiles.get(key);
+				if(renamedModuleFile(key, renamedFile)) {
+					try {
+						UMLModel parentUMLModel = createModel(Map.of(key, originalContentsBefore.get(key)), repositoryDirectoriesBefore);
+						UMLModel currentUMLModel = createModel(Map.of(renamedFile, originalContentsCurrent.get(renamedFile)), repositoryDirectoriesCurrent);
+						renamedModuleRefactorings.addAll(parentUMLModel.diff(currentUMLModel).getRefactorings());
+					}
+					catch(Exception e) {
+						logger.warn("Could not diff the renamed file {} -> {}", key, renamedFile, e);
+					}
+				}
+			}
+		}
 		List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = new ArrayList<MoveSourceFolderRefactoring>();
 		for(String key : identicalFiles.keySet()) {
 			String originalPath = key;
@@ -355,6 +385,18 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			}
 		}
 		return moveSourceFolderRefactorings;
+	}
+
+	//a renamed file of a language with a module class named after the file, i.e., all supported languages except Java, is a Rename Class even with identical contents
+	private static boolean renamedModuleFile(String path1, String path2) {
+		if(PathFileUtils.isJavaFile(path1) || PathFileUtils.isJavaFile(path2))
+			return false;
+		return !fileNameWithoutExtension(path1).equals(fileNameWithoutExtension(path2));
+	}
+
+	private static String fileNameWithoutExtension(String path) {
+		String fileName = path.contains("/") ? path.substring(path.lastIndexOf('/') + 1) : path;
+		return fileName.contains(".") ? fileName.substring(0, fileName.lastIndexOf('.')) : fileName;
 	}
 
 	private static boolean matchCondition(String fileBefore, String fileAfter, boolean astDiff) throws IOException {
@@ -527,12 +569,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			if (currentFolder.exists() && parentFolder.exists()) {
 				populateFileContents(currentFolder, filesCurrent, fileContentsCurrent, repositoryDirectoriesCurrent);
 				populateFileContents(parentFolder, filesBefore, fileContentsBefore, repositoryDirectoriesBefore);
-				List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false);
+				List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+				List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 				UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 				UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 				modelDiff = parentUMLModel.diff(currentUMLModel);
 				refactoringsAtRevision = modelDiff.getRefactorings();
 				refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+				refactoringsAtRevision.addAll(renamedModuleRefactorings);
 				refactoringsAtRevision = filter(refactoringsAtRevision);
 			}
 			else {
@@ -1021,12 +1065,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
                 .orElse("");
 		String id = rootDirBefore + " -> " + rootDirCurrent;
 		try {
-			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsAfter, Collections.emptyMap(), false);
+			List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsAfter, Collections.emptyMap(), false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 			UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 			UMLModel currentUMLModel = createModel(fileContentsAfter, repositoryDirectoriesCurrent);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactorings = modelDiff.getRefactorings();
 			refactorings.addAll(moveSourceFolderRefactorings);
+			refactorings.addAll(renamedModuleRefactorings);
 			refactorings = filter(refactorings);
 			handler.handleModelDiff(id, refactorings, modelDiff);
 		} catch (Exception e) {
@@ -1052,12 +1098,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			Map<String, String> fileContentsAfter = changes.afterFiles();
 			Set<String> repositoryDirectoriesBefore = populateDirectories(fileContentsBefore);
 			Set<String> repositoryDirectoriesCurrent = populateDirectories(fileContentsAfter);
-			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsAfter, Collections.emptyMap(), false);
+			List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsAfter, Collections.emptyMap(), false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 			UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 			UMLModel currentUMLModel = createModel(fileContentsAfter, repositoryDirectoriesCurrent);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactorings = modelDiff.getRefactorings();
 			refactorings.addAll(moveSourceFolderRefactorings);
+			refactorings.addAll(renamedModuleRefactorings);
 			refactorings = filter(refactorings);
 			handler.handleModelDiff(baseRef, refactorings, modelDiff);
 		} catch (Exception e) {
@@ -1087,12 +1135,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 					Map<String, String> fileContentsCurrent = new LinkedHashMap<String, String>();
 					populateFileContents(nextFile, getJavaFilePaths(nextFile), fileContentsCurrent, repositoryDirectoriesCurrent);
 					populateFileContents(previousFile, getJavaFilePaths(previousFile), fileContentsBefore, repositoryDirectoriesBefore);
-					List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false);
+					List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+					List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 					UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 					UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 					UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 					refactorings = modelDiff.getRefactorings();
 					refactorings.addAll(moveSourceFolderRefactorings);
+					refactorings.addAll(renamedModuleRefactorings);
 					refactorings = filter(refactorings);
 					handler.handleModelDiff(id, refactorings, modelDiff);
 				}
@@ -1106,12 +1156,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 						Map<String, String> fileContentsCurrent = new LinkedHashMap<String, String>();
 						populateFileContents(nextFile.getParentFile(), List.of(nextFileName), fileContentsCurrent, repositoryDirectoriesCurrent);
 						populateFileContents(previousFile.getParentFile(), List.of(previousFileName), fileContentsBefore, repositoryDirectoriesBefore);
-						List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false);
+						List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+						List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 						UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 						UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 						UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 						refactorings = modelDiff.getRefactorings();
 						refactorings.addAll(moveSourceFolderRefactorings);
+						refactorings.addAll(renamedModuleRefactorings);
 						refactorings = filter(refactorings);
 						handler.handleModelDiff(id, refactorings, modelDiff);
 					}
@@ -1319,12 +1371,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			repositoryDirectoriesCurrent = populateDirectories(fileContentsCurrent);
 			UMLModelDiff modelDiff;
 			if (!fileContentsBefore.isEmpty() && !fileContentsCurrent.isEmpty()) {
-				List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false);
+				List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+				List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 				UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 				UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 				modelDiff = parentUMLModel.diff(currentUMLModel);
 				refactoringsAtRevision = modelDiff.getRefactorings();
 				refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+				refactoringsAtRevision.addAll(renamedModuleRefactorings);
 				refactoringsAtRevision = filter(refactoringsAtRevision);
 			}
 			else {
@@ -1544,12 +1598,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			}
 			fileContentsBefore = filesBefore;
 			fileContentsCurrent = filesCurrent;
-			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false);
+			List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 			UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 			UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactoringsAtRevision = modelDiff.getRefactorings();
 			refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+			refactoringsAtRevision.addAll(renamedModuleRefactorings);
 			m.handle(commitId, refactoringsAtRevision);
 			m.handleModelDiff(commitId, refactoringsAtRevision, modelDiff);
 		} catch (Exception e) {
@@ -1581,12 +1637,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			}
 			fileContentsBefore = filesBefore;
 			fileContentsCurrent = filesCurrent;
-			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false);
+			List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+			List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, renamedFilesHint, false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 			UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 			UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactoringsAtRevision = modelDiff.getRefactorings();
 			refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+			refactoringsAtRevision.addAll(renamedModuleRefactorings);
 			return modelDiff;
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -2706,13 +2764,15 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 		Map<String, String> fileContentsCurrent = new LinkedHashMap<String, String>();
 
 		populateWithGitHubAPIForCommitRange(cloneURL, startCommit, endCommit, fileContentsBefore, fileContentsCurrent, repositoryDirectoriesBefore, repositoryDirectoriesCurrent);
-		List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false);
+		List<Refactoring> renamedModuleRefactorings = new ArrayList<Refactoring>();
+		List<MoveSourceFolderRefactoring> moveSourceFolderRefactorings = processIdenticalFiles(fileContentsBefore, fileContentsCurrent, Collections.emptyMap(), false, repositoryDirectoriesBefore, repositoryDirectoriesCurrent, renamedModuleRefactorings);
 		UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 		UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 
 		UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 		List<Refactoring> refactoringsAtRevision = modelDiff.getRefactorings();
 		refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+		refactoringsAtRevision.addAll(renamedModuleRefactorings);
 		refactoringsAtRevision = filter(refactoringsAtRevision);
 		return refactoringsAtRevision;
 	}

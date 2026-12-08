@@ -63,6 +63,6 @@ public class TestJavaScriptDatasetRefactorings {
 					.or(Refactorings.ChangeTypeAliasAccessModifier.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareJavaScriptRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(173, 2, 0);
+		test.assertExpectationsWithGitHubAPI(174, 2, 0);
 	}
 }

@@ -2018,6 +2018,20 @@
     "author": "Autoplectic",
     "time": "11/18/13 1:12 PM",
     "refactorings": [{
+        "type": "Move Class",
+        "description": "Move Class algorithms.jsd.__module__ moved to algorithms.jensen_shannon_divergence.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Class",
+        "description": "Move Class algorithms.binding.__module__ moved to algorithms.binding_information.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
         "type": "Rename Method",
         "description": "Rename Method public entropy2(dist, rvs, crvs, rv_names) renamed to public entropy(dist, rvs, crvs, rv_names) in class algorithms.entropy2.__module__",
         "comment": null,
@@ -4528,6 +4542,13 @@
     "author": "shore",
     "time": "12/22/17 1:23 AM",
     "refactorings": [{
+        "type": "Move Class",
+        "description": "Move Class eval.__module__ moved to transformer.dutil_eval.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
         "type": "Rename Method",
         "description": "Rename Method public normalize(inputs, epsilon, scope, reuse) renamed to public layer_normalize(inputs, epsilon, scope, reuse) in class core.layers.__module__",
         "comment": null,

@@ -637,6 +637,25 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 }
             }
         }
+        //declare global {...}, whose block is a child of the ambient declaration, without module
+        else if(block1.getType().name.equals(LANG1.STATEMENT_BLOCK) && block2.getType().name.equals(LANG2.STATEMENT_BLOCK) &&
+                block1.getParent() != null && block2.getParent() != null &&
+                block1.getParent().getType().name.equals(LANG1.AMBIENT_DECLARATION) && block2.getParent().getType().name.equals(LANG2.AMBIENT_DECLARATION)) {
+            mappingStore.addMapping(block1, block2);
+            Pair<Tree, Tree> matched = Helpers.findPairOfType(block1, block2, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
+            if (matched != null) {
+                mappingStore.addMapping(matched.first,matched.second);
+            }
+            matched = Helpers.findPairOfType(block1, block2, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
+            if (matched != null) {
+                mappingStore.addMapping(matched.first,matched.second);
+            }
+            matched = Helpers.findPairOfType(block1.getParent(), block2.getParent(), LANG1.GLOBAL_KEYWORD, LANG2.GLOBAL_KEYWORD);
+            if (matched != null) {
+                mappingStore.addMapping(matched.first,matched.second);
+            }
+            processAmbientDeclaration(block1.getParent(), block2.getParent(), mappingStore, LANG1, LANG2);
+        }
         else if(block1.getType().name.equals(LANG1.AMBIENT_DECLARATION) && block2.getType().name.equals(LANG2.AMBIENT_DECLARATION)) {
             processAmbientDeclaration(block1, block2, mappingStore, LANG1, LANG2);
         }

@@ -75,6 +75,10 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
         if (ctx.set() != null) return mainBuilder.visit(ctx.set());
         if (ctx.genexp() != null) return mainBuilder.visit(ctx.genexp());
 
+        if (ctx.exception != null && ctx.getChildCount() == 0) {
+            return null;
+        }
+
         throw new IllegalStateException("Unhandled atom: " + ctx.getText());
     }
 

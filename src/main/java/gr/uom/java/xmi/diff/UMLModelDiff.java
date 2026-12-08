@@ -2479,10 +2479,10 @@ public class UMLModelDiff {
 		for(UMLClass addedClass : addedClasses) {
 			addedClassNameMap.put(addedClass.getNonQualifiedName(), addedClass);
 		}
-		Map<String, UMLClass> renamedRemovedClassMap = new LinkedHashMap<>();
+		Map<String, UMLClassRenameDiff> renamedRemovedClassDiffMap = new LinkedHashMap<>();
 		Map<String, UMLClass> renamedAddedClassMap = new LinkedHashMap<>();
 		for(UMLClassRenameDiff classRenameDiff : classRenameDiffList) {
-			renamedRemovedClassMap.put(classRenameDiff.getOriginalClass().getNonQualifiedName(), classRenameDiff.getOriginalClass());
+			renamedRemovedClassDiffMap.put(classRenameDiff.getOriginalClass().getNonQualifiedName(), classRenameDiff);
 			renamedAddedClassMap.put(classRenameDiff.getNextClass().getNonQualifiedName(), classRenameDiff.getNextClass());
 		}
 		Set<String> removedClassNames = removedClassNameMap.keySet();
@@ -2495,7 +2495,7 @@ public class UMLModelDiff {
 						if(!AbstractCall.containsAnonymousClassDeclaration(r.getBefore(), mapper.LANG1) && !AbstractCall.containsAnonymousClassDeclaration(r.getAfter(), mapper.LANG2)) {
 							String matchingClassNameBefore = matches(r.getBefore(), removedClassNames, mapping.getFragment1());
 							if(matchingClassNameBefore == null) {
-								matchingClassNameBefore = matches(r.getBefore(), renamedRemovedClassMap.keySet(), mapping.getFragment1());
+								matchingClassNameBefore = matches(r.getBefore(), renamedRemovedClassDiffMap.keySet(), mapping.getFragment1());
 							}
 							String matchingClassNameAfter = matches(r.getAfter(), addedClassNames, mapping.getFragment2());
 							if(condition(matchingClassNameBefore, matchingClassNameAfter, r)) {
@@ -2546,8 +2546,8 @@ public class UMLModelDiff {
 				UMLClass removedClass = removedClassNameMap.get(pair.getLeft());
 				UMLClassRenameDiff oldClassRenameDiff = null;
 				if(removedClass == null) {
-					removedClass = renamedRemovedClassMap.get(pair.getLeft());
-					oldClassRenameDiff = (UMLClassRenameDiff) getUMLClassDiff(removedClass.getName());
+					oldClassRenameDiff = renamedRemovedClassDiffMap.get(pair.getLeft());
+					removedClass = oldClassRenameDiff.getOriginalClass();
 				}
 				UMLClass addedClass = addedClassNameMap.get(pair.getRight());
 				MatchResult matchResult = matcher.match(removedClass, addedClass);

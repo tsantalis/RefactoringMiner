@@ -6924,8 +6924,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						List<AbstractCodeMapping> mappings = new ArrayList<>(this.mappings);
 						for(int i = numberOfMappings; i < mappings.size(); i++) {
 							AbstractCodeMapping mapping = mappings.get(i);
-							innerNodes1.remove(mapping.getFragment1());
-							innerNodes2ToBeRemoved.add((CompositeStatementObject)mapping.getFragment2());
+							if(mapping instanceof CompositeStatementObjectMapping) {
+								innerNodes1.remove(mapping.getFragment1());
+								innerNodes2ToBeRemoved.add((CompositeStatementObject)mapping.getFragment2());
+							}
 						}
 						continue;
 					}

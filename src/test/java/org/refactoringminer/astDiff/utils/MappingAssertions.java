@@ -2,12 +2,25 @@ package org.refactoringminer.astDiff.utils;
 
 import static org.junit.jupiter.api.Assertions.fail;
 
+import static org.refactoringminer.astDiff.utils.ExportUtils.getFileNameFromDiff;
+import static org.refactoringminer.astDiff.utils.ExportUtils.getFinalFilePath;
+import static org.refactoringminer.astDiff.utils.ExportUtils.getFinalFolderPath;
+import static org.refactoringminer.astDiff.utils.ExportUtils.getSrcASTDiffFromFile;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+
+import org.apache.commons.io.FileUtils;
+import org.refactoringminer.astDiff.models.ASTDiff;
+import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -33,6 +46,30 @@ public class MappingAssertions {
 			if (!messages.isEmpty())
 				fail(messages.size() + " file(s) differ from the expected mappings\n\n" + String.join("\n\n", messages));
 		}
+	}
+
+	//a case cached as a before and an after directory (Defects4J, FEMP), with one expected file per diffed file in the folder of its repo and commit
+	public static void assertDirectoryCase(String mappingsDir, String repo, String commit, String beforeDir, String afterDir) throws Exception {
+		Failures failures = new Failures();
+		File mappingsDirFile = new File(getFinalFolderPath(mappingsDir, repo, commit));
+		List<String> expectedFilesList = new ArrayList<>(List.of(Objects.requireNonNull(mappingsDirFile.list())));
+		Set<ASTDiff> astDiffs = new GitHistoryRefactoringMinerImpl().diffAtDirectories(Path.of(beforeDir), Path.of(afterDir)).getDiffSet();
+		for (ASTDiff astDiff : astDiffs) {
+			String finalFilePath = getFinalFilePath(astDiff, astDiffs, mappingsDir, repo, commit);
+			String calculated = MappingExportModel.exportString(astDiff.getAllMappings()).replaceAll("\\r\\n", "\n").replaceAll("\\r", "\n");
+			String msg = String.format("Failed for %s/commit/%s , srcFileName: %s", repo.replace(".git", ""), commit, astDiff.getSrcPath());
+			String expected = null;
+			try {
+				expected = FileUtils.readFileToString(new File(finalFilePath), "utf-8");
+			} catch (IOException e) {
+				fail("File not found: " + finalFilePath + " for " + repo + "/commit/" + commit + " , srcFileName: " + astDiff.getSrcPath());
+			}
+			failures.check(expected, calculated, msg);
+			expectedFilesList.remove(getFileNameFromDiff(astDiff, astDiffs));
+		}
+		failures.assertNone();
+		for (String expectedButNotGeneratedFile : expectedFilesList)
+			fail(getSrcASTDiffFromFile(expectedButNotGeneratedFile));
 	}
 
 	//the mappings missing from (removed) or new in (added) the calculated mappings, compared as exported

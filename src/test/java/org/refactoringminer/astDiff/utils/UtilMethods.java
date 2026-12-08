@@ -33,6 +33,9 @@ public class UtilMethods {
     public static final String REPOS = System.getProperty("user.dir") + "/src/test/resources/oracle/commits";
     private static final String DEFECTS4J_MAPPING_PATH = DIFF_DATA_PATH + "defects4j/";
     public static String getDefects4jMappingPath() { return DEFECTS4J_MAPPING_PATH; }
+    //method pairs of the FEMP dataset (https://github.com/YoshikiHigo/FEMPDataset), cached like Defects4J with the pair id as commit
+    private static final String FEMP_MAPPING_PATH = DIFF_DATA_PATH + "femp/";
+    public static String getFempMappingPath() { return FEMP_MAPPING_PATH; }
 
     public static String getSnapShotPath(String path){
         return path.replace("/resources/astDiff/", "/resources/astDiff/PREV-SNAPSHOT/");
@@ -121,6 +124,12 @@ public class UtilMethods {
     }
     public static String getDefect4jDir() {
         return  REPOS + "/defects4j/";
+    }
+    public static String getFempBeforeDir(String repo, String pairID) {
+        return REPOS + "/femp/before/" + repo + "/" + pairID;
+    }
+    public static String getFempAfterDir(String repo, String pairID) {
+        return REPOS + "/femp/after/" + repo + "/" + pairID;
     }
     public static Tree getRefactoringMinerParsedTree(String code) {
         /// XXX this is a poor replica of {@link UMLModelASTReader#processJavaFileContents}

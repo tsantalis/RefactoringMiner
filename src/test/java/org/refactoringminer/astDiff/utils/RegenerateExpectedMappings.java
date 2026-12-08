@@ -5,6 +5,9 @@ import static org.refactoringminer.astDiff.utils.UtilMethods.getCommitsMappingsP
 import static org.refactoringminer.astDiff.utils.UtilMethods.getDefect4jAfterDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getDefect4jBeforeDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getDefects4jMappingPath;
+import static org.refactoringminer.astDiff.utils.UtilMethods.getFempAfterDir;
+import static org.refactoringminer.astDiff.utils.UtilMethods.getFempBeforeDir;
+import static org.refactoringminer.astDiff.utils.UtilMethods.getFempMappingPath;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getProjectDiffLocally;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getSnapShotPath;
 
@@ -26,6 +29,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  * Regenerates the expected mappings of AST diff test cases exactly as the tests compute and compare them,
  * i.e., ./gradlew regenerateExpectedMappings -Pdataset=commits/kotlin.json -Pcommits=6daac6d61c,297fa59817
  * or ./gradlew regenerateExpectedMappings -Pdataset=defects4j/cases.json -Pcommits=Compress:15
+ * or ./gradlew regenerateExpectedMappings -Pdataset=femp/cases.json -Pcommits=10998
  * The dataset is a path under src/test/resources/astDiff, and the commits are full ids or prefixes (all cases when omitted).
  * The files are written in output order, and git shows what changed.
  */
@@ -43,20 +47,23 @@ public class RegenerateExpectedMappings {
 		File datasetFile = new File(System.getProperty("user.dir") + "/src/test/resources/astDiff/" + dataset);
 		List<Map<String, Object>> cases = new ObjectMapper().readValue(datasetFile, List.class);
 		boolean defects4j = dataset.startsWith("defects4j/");
+		boolean femp = dataset.startsWith("femp/");
 		//the problematic cases are compared with their previous snapshot, while their expected files hold the curated mappings, which are never overwritten
 		boolean problematic = dataset.endsWith("-problematic.json");
-		//the Refactoring Oracle and Defects4J tests extend ConsideringCommentsVisitorTest, which parses the Java comments
-		if (defects4j || dataset.startsWith("commits/cases"))
+		//the Refactoring Oracle, Defects4J and FEMP tests extend ConsideringCommentsVisitorTest, which parses the Java comments
+		if (defects4j || femp || dataset.startsWith("commits/cases"))
 			System.setProperty("rm.jdt.comments", "true");
 		int regenerated = 0;
 		for (Map<String, Object> c : cases) {
 			String repo = (String) c.get("repo");
 			String commit = (String) c.get("commit");
-			if (!commits.isEmpty() && commits.stream().noneMatch(selector -> selects(selector, repo, commit, defects4j)))
+			if (!commits.isEmpty() && commits.stream().noneMatch(selector -> selects(selector, repo, commit, defects4j || femp)))
 				continue;
 			@SuppressWarnings("unchecked")
 			List<String> srcFiles = (List<String>) c.get("src_files");
-			List<String> written = defects4j ? regenerateDefects4j(repo, commit, problematic) : regenerateCommit(dataset, repo, commit, srcFiles, problematic);
+			List<String> written = defects4j ? regenerateDirectories(getDefects4jMappingPath(), repo, commit, getDefect4jBeforeDir(repo, commit), getDefect4jAfterDir(repo, commit), problematic) :
+				femp ? regenerateDirectories(getFempMappingPath(), repo, commit, getFempBeforeDir(repo, commit), getFempAfterDir(repo, commit), problematic) :
+				regenerateCommit(dataset, repo, commit, srcFiles, problematic);
 			System.out.println(repo + " " + commit + ": " + written.size() + " file(s)");
 			regenerated++;
 		}
@@ -88,14 +95,13 @@ public class RegenerateExpectedMappings {
 		return written;
 	}
 
-	//as in Defects4JPerfectDiffTest, the bug id is the commit
-	private static List<String> regenerateDefects4j(String project, String bugId, boolean problematic) throws Exception {
-		Set<ASTDiff> astDiffs = new GitHistoryRefactoringMinerImpl().diffAtDirectories(
-				Path.of(getDefect4jBeforeDir(project, bugId)), Path.of(getDefect4jAfterDir(project, bugId))).getDiffSet();
+	//as in Defects4JPerfectDiffTest and FEMPDiffTest, the bug or pair id is the commit
+	private static List<String> regenerateDirectories(String mappingsDir, String project, String bugId, String beforeDir, String afterDir, boolean problematic) throws Exception {
+		Set<ASTDiff> astDiffs = new GitHistoryRefactoringMinerImpl().diffAtDirectories(Path.of(beforeDir), Path.of(afterDir)).getDiffSet();
 		List<String> written = new ArrayList<>();
 		for (ASTDiff astDiff : astDiffs)
 		{
-			String path = getFinalFilePath(astDiff, astDiffs, getDefects4jMappingPath(), project, bugId);
+			String path = getFinalFilePath(astDiff, astDiffs, mappingsDir, project, bugId);
 			written.add(write(astDiff, problematic ? getSnapShotPath(path) : path));
 		}
 		return written;

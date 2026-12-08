@@ -758,6 +758,39 @@
   "firstEndPos" : 645,
   "secondEndPos" : 606
 }, {
+  "firstType" : "ArrayAccess",
+  "secondType" : "ArrayAccess",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 669,
+  "secondPos" : 611,
+  "firstEndPos" : 680,
+  "secondEndPos" : 626
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "subarray",
+  "secondLabel" : "searchbuffer",
+  "firstParentType" : "ArrayAccess",
+  "secondParentType" : "ArrayAccess",
+  "firstPos" : 669,
+  "secondPos" : 611,
+  "firstEndPos" : 677,
+  "secondEndPos" : 623
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "j",
+  "secondLabel" : "l",
+  "firstParentType" : "ArrayAccess",
+  "secondParentType" : "ArrayAccess",
+  "firstPos" : 678,
+  "secondPos" : 624,
+  "firstEndPos" : 679,
+  "secondEndPos" : 625
+}, {
   "firstType" : "IfStatement",
   "secondType" : "IfStatement",
   "firstLabel" : "",

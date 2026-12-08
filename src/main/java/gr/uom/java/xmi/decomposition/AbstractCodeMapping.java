@@ -1296,6 +1296,14 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 
 	public void inlinedVariableAssignment(AbstractCodeFragment statement,
 			List<? extends AbstractCodeFragment> nonMappedLeavesT2, UMLAbstractClassDiff classDiff, boolean insideExtractedOrInlinedMethod) throws RefactoringMinerTimedOutException {
+		inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, insideExtractedOrInlinedMethod, Set.of());
+	}
+
+	//the enclosing renames are the variable renames of the mappings enclosing this mapping, which the inlined initializer may contain,
+	//i.e., final byte b=subarray[j]; if(a != b) -> if(buffer[i + l] != searchbuffer[l]) within for(int j...) -> for(int l...) with j -> l, subarray -> searchbuffer
+	public void inlinedVariableAssignment(AbstractCodeFragment statement,
+			List<? extends AbstractCodeFragment> nonMappedLeavesT2, UMLAbstractClassDiff classDiff, boolean insideExtractedOrInlinedMethod,
+			Set<Replacement> enclosingRenames) throws RefactoringMinerTimedOutException {
 		for(VariableDeclaration declaration : statement.getVariableDeclarations()) {
 			AbstractExpression initializer = declaration.getInitializer();
 			String variableName = declaration.getVariableName();
@@ -1460,6 +1468,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 							overlappingExtractVariable(initializer, after, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + after) ||
 							ternaryMatch(initializer, after) ||
+							initializerMatchWithEnclosingRenames(initializer, after, enclosingRenames) ||
 							callChainMatch(initializer, after) ||
 							fieldAccessReplacedWithGetter(initializer, after) ||
 							infixOperandMatch(initializer, after) ||
@@ -1913,6 +1922,19 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			}
 		}
 		return false;
+	}
+
+	//the initializer with the variable renames of the enclosing mappings applied is the replaced expression, i.e., subarray[j] -> searchbuffer[l]
+	private boolean initializerMatchWithEnclosingRenames(AbstractExpression initializer, String replacedExpression, Set<Replacement> enclosingRenames) {
+		String temp = initializer.getString();
+		boolean renamed = false;
+		for(Replacement rename : enclosingRenames) {
+			if(ReplacementUtil.contains(temp, rename.getBefore())) {
+				temp = ReplacementUtil.performReplacement(temp, rename.getBefore(), rename.getAfter());
+				renamed = true;
+			}
+		}
+		return renamed && temp.equals(replacedExpression);
 	}
 
 	private boolean infixOperandMatch(AbstractExpression initializer, String replacedExpression) {

@@ -29,6 +29,7 @@ import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.AbstractStatement;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.diff.UMLClassBaseDiff;
+import gr.uom.java.xmi.diff.UMLPreprocessorStatementListDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 
 
@@ -1970,6 +1971,26 @@ class CppFileProcessorTest {
 		assertEquals(List.of("count_--;", "countChanged(count_);"), findOperation(catalog.getOperations(), "drop").getBody()
 				.getCompositeStatement().getStatements().stream().map(AbstractCodeFragment::getString).map(String::strip).toList());
 		assertEquals(Visibility.PRIVATE, findAttribute(catalog.getAttributes(), "count_").getVisibility());
+	}
+
+	@Test
+	void pairsDirectivesWithEqualValuesOnlyWhenTheyHaveTheSameType() {
+		UMLClass before = findClass(processCppModel("src/sample.c", String.join("\n",
+				"#define KEEP 1",
+				"#if 0",
+				"int unused;",
+				"#endif",
+				"#define OLD_LIMIT 8") + "\n").getClassList(), "sample");
+		UMLClass after = findClass(processCppModel("src/sample.c", String.join("\n",
+				"#define KEEP 1",
+				"#define PLATFORM_IS_WASM 0",
+				"#define NEW_LIMIT 8") + "\n").getClassList(), "sample");
+
+		UMLPreprocessorStatementListDiff diff = new UMLPreprocessorStatementListDiff(before.getPreprocessorStatements(), after.getPreprocessorStatements());
+
+		assertEquals(List.of("#define OLD_LIMIT 8 -> #define NEW_LIMIT 8"), diff.getChangedStatements().stream()
+				.map(pair -> pair.getLeft() + " -> " + pair.getRight())
+				.toList());
 	}
 
 	private static void assertContainsLocation(List<LocationInfo> locations, int startOffset, int length) {

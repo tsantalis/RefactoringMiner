@@ -109,11 +109,11 @@ public class UMLPreprocessorStatementListDiff {
 		oldToBeRemoved.clear();
 		newToBeRemoved.clear();
 		pairConditionalsWithChangedCondition(oldStatementsCopy, newStatementsCopy);
-		//check if some of the remaining statements have equal values
+		//check if some of the remaining statements of the same type have equal values, i.e., #define A 0 -> #define B 0, but not #if 0 -> #define B 0
 		for(UMLPreprocessorStatement oldStatement : oldStatementsCopy) {
 			if(oldStatement.getValue().isPresent()) {
 				for(UMLPreprocessorStatement newStatement : newStatementsCopy) {
-					if(newStatement.getValue().isPresent()) {
+					if(newStatement.getType() == oldStatement.getType() && newStatement.getValue().isPresent()) {
 						if(oldStatement.getValue().get().equals(newStatement.getValue().get())) {
 							Pair<UMLPreprocessorStatement, UMLPreprocessorStatement> pair = Pair.of(oldStatement, newStatement);
 							changedStatements.add(pair);

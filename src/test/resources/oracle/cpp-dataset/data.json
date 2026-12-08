@@ -1,0 +1,3542 @@
+[
+  {
+    "id": 1,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "e59774add26b0130d38aaf722aceb0259ccc0078",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/e59774add26b0130d38aaf722aceb0259ccc0078",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SetEnabled(isEnabled_ bool) : void extracted from public Editor::WndProc(iMessage Message, wParam uptr_t, lParam sptr_t) : sptr_t in class Editor & moved to class Document.Scintilla.Internal.HighlightDelimiter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public RunThreads(threads size_t, fun Func) : void extracted from public EditView::LayoutLine(model const EditModel&, surface Surface*, vstyle const ViewStyle&, ll LineLayout*, width int, callerMultiThreaded bool) : void in class EditView & moved to class RunThreads.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public RunThreads(threads size_t, fun Func) : void extracted from public Editor::WrapBlock(surface Surface*, lineToWrap Sci.Line, lineToWrapEnd Sci.Line) : bool in class Editor & moved to class RunThreads.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "a1f5405387df3f13d0addef8aba8a7ac5b484848",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/a1f5405387df3f13d0addef8aba8a7ac5b484848",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Code",
+        "description": "Move Code from public IndentationSubDlg::run_dlgProc(message UINT, wParam WPARAM, lParam LPARAM) : intptr_t to public LanguageSubDlg::run_dlgProc(message UINT, wParam WPARAM, lParam LPARAM) : intptr_t in class preferenceDlg",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "49340a87074dfc843c9634285fb14e905b9a24e0",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/49340a87074dfc843c9634285fb14e905b9a24e0",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 4,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "fb086bbcdaadc2b0c434948e0397c8395b6b3a94",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/fb086bbcdaadc2b0c434948e0397c8395b6b3a94",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public StaticDialog::moveForDpiChange() : bool extracted from public HashFromFilesDlg::doDialog(isRTL bool) : void in class md5Dlgs & moved to class StaticDialog",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public StaticDialog::moveForDpiChange() : bool extracted from public HashFromTextDlg::doDialog(isRTL bool) : void in class md5Dlgs & moved to class StaticDialog",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public StaticDialog::moveForDpiChange() : bool extracted from public AboutDlg::doDialog() : void in class AboutDlg & moved to class StaticDialog",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public StaticDialog::moveForDpiChange() : bool extracted from public DebugInfoDlg::doDialog() : void in class AboutDlg & moved to class StaticDialog",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public StaticDialog::moveForDpiChange() : bool extracted from public RunDlg::doDialog(isRTL bool) : void in class RunDlg & moved to class StaticDialog",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "c64d706871d1770793160c047cbcae06f09333d2",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/c64d706871d1770793160c047cbcae06f09333d2",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 6,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "560f29fc8c7220a9bbbcab98ea3bfff6213671e5",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/560f29fc8c7220a9bbbcab98ea3bfff6213671e5",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public WordStyleDlg::destroy() : void extracted from public WordStyleDlg::run_dlgProc(Message UINT, wParam WPARAM, lParam LPARAM) : intptr_t in class WordStyleDlg",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "5b8e13ab9be99f53c4848129ff1422a50012584e",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/5b8e13ab9be99f53c4848129ff1422a50012584e",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 8,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "e6b1ef272ebe4fb9f2e3b6c3b7020e915dc3e812",
+    "url": "https://github.com/opencv/opencv/commit/e6b1ef272ebe4fb9f2e3b6c3b7020e915dc3e812",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public getIppiHistogramFunction_C1(type int) : IppiHistogram_C1 from class histogram.cv to public getIppiHistogramFunction_C1(type int) : IppiHistogram_C1 from class histogram_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ipp_calchist(image const Mat&, hist Mat&, histSize int, ranges const float**, uniform bool, accumulate bool) : bool from class histogram.cv to public ipp_calchist(image const Mat&, hist Mat&, histSize int, ranges const float**, uniform bool, accumulate bool) : bool from class histogram_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "7230c1ce0872196e760907c0f9c8dbdaa955ed21",
+    "url": "https://github.com/opencv/opencv/commit/7230c1ce0872196e760907c0f9c8dbdaa955ed21",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public ipp_crossCorr(src const Mat&, tpl const Mat&, dst Mat&, normed bool) : bool from class templmatch.cv to public ipp_crossCorr(src const Mat&, tpl const Mat&, dst Mat&, normed bool) : bool from class matchtemplate_ipp",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ipp_sqrDistance(src const Mat&, tpl const Mat&, dst Mat&) : bool from class templmatch.cv to public ipp_sqrDistance(src const Mat&, tpl const Mat&, dst Mat&) : bool from class matchtemplate_ipp",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "dd541965e9fc406f03cd6b56f1d62ecfc6cac4ab",
+    "url": "https://github.com/opencv/opencv/commit/dd541965e9fc406f03cd6b56f1d62ecfc6cac4ab",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public CvtColorIPPLoop(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color.cv to public CvtColorIPPLoop(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public CvtColorIPPLoopCopy(src_data const uchar*, src_step size_t, src_type int, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color.cv to public CvtColorIPPLoopCopy(src_data const uchar*, src_step size_t, src_type int, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C3R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C3R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C3R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C3R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C3R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C3R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C4R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, aval Ipp8u) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C4R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, aval Ipp8u) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C4R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, aval Ipp16u) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C4R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, aval Ipp16u) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C4R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, aval Ipp32f) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C4R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, aval Ipp32f) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiSwapChannels_8u_C3C4Rf(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_rgb.dispatch.cv to public ippiSwapChannels_8u_C3C4Rf(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiSwapChannels_16u_C3C4Rf(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_rgb.dispatch.cv to public ippiSwapChannels_16u_C3C4Rf(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiSwapChannels_32f_C3C4Rf(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_rgb.dispatch.cv to public ippiSwapChannels_32f_C3C4Rf(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "ffd0cf49a71b9c2c65c371610d3e2f365db85d2d",
+    "url": "https://github.com/opencv/opencv/commit/ffd0cf49a71b9c2c65c371610d3e2f365db85d2d",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 12,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "3c1f727603ee27cc631048f48985f9adc4fb784c",
+    "url": "https://github.com/sqlite/sqlite/commit/3c1f727603ee27cc631048f48985f9adc4fb784c",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 13,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "deb5ad6297490ddb910a1fcec61875b109d0a34e",
+    "url": "https://github.com/sqlite/sqlite/commit/deb5ad6297490ddb910a1fcec61875b109d0a34e",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 14,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "bb51af68f404b0be76acd3173f6933520f75c71e",
+    "url": "https://github.com/sqlite/sqlite/commit/bb51af68f404b0be76acd3173f6933520f75c71e",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 15,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "80c438613a687d41ce820f113a2b20e1aade93a6",
+    "url": "https://github.com/sqlite/sqlite/commit/80c438613a687d41ce820f113a2b20e1aade93a6",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 16,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "e40cc16b472071f553700c7208394e6cf73d5688",
+    "url": "https://github.com/sqlite/sqlite/commit/e40cc16b472071f553700c7208394e6cf73d5688",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public analyzeAggregatesInSelect(pWalker Walker*, pSelect Select*) : int from class expr to public sqlite3WalkerDepthIncrease(pWalker Walker*, pSelect Select*) : int from class walker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public analyzeAggregatesInSelectEnd(pWalker Walker*, pSelect Select*) : void from class expr to public sqlite3WalkerDepthDecrease(pWalker Walker*, pSelect Select*) : void from class walker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sqlite3ExprWalkNoop(NotUsed Walker*, NotUsed2 Expr*) : int from class select to public sqlite3ExprWalkNoop(NotUsed Walker*, NotUsed2 Expr*) : int from class walker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sqlite3SelectWalkNoop(NotUsed Walker*, NotUsed2 Select*) : int from class select to public sqlite3SelectWalkNoop(NotUsed Walker*, NotUsed2 Select*) : int from class walker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "a5d0911546c0d41f142a33fc3622df7ef7d8a81d",
+    "url": "https://github.com/sqlite/sqlite/commit/a5d0911546c0d41f142a33fc3622df7ef7d8a81d",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public sqlite3LocateCollSeq(pParse Parse*, zName const char*) : CollSeq* from class build to public sqlite3LocateCollSeq(pParse Parse*, zName const char*) : CollSeq* from class callback",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "repository": "https://github.com/madler/zlib.git",
+    "sha1": "40d05192c770090d3ed267cc9ee9a155ef8ec1d4",
+    "url": "https://github.com/madler/zlib/commit/40d05192c770090d3ed267cc9ee9a155ef8ec1d4",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public set_uniq(gen set_rand_t*, ptr const void*) : void extracted from public set_start(set set_t*) : void in class skipset",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "repository": "https://github.com/madler/zlib.git",
+    "sha1": "e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca",
+    "url": "https://github.com/madler/zlib/commit/e3dc0a85b7032e98380dec011bc8f2c2ee0d8fca",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 20,
+    "repository": "https://github.com/madler/zlib.git",
+    "sha1": "a456d898bb5d81a5e33705bfe2d476af8d4fee98",
+    "url": "https://github.com/madler/zlib/commit/a456d898bb5d81a5e33705bfe2d476af8d4fee98",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method public copy_block(s deflate_state*, buf charf*, len unsigned, header int) : void inlined to public _tr_stored_block(s deflate_state*, buf charf*, stored_len ulg, last int) : void in class trees",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "51f7547bf152685660d44469a48c9d1ba25a0f39",
+    "url": "https://github.com/opencv/opencv/commit/51f7547bf152685660d44469a48c9d1ba25a0f39",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 22,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "2c14cc189756913ec11ee3be3e9d29675df93830",
+    "url": "https://github.com/opencv/opencv/commit/2c14cc189756913ec11ee3be3e9d29675df93830",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public getIppiHistogramFunction_C1(type int) : IppiHistogram_C1 from class histogram.cv to public getIppiHistogramFunction_C1(type int) : IppiHistogram_C1 from class histogram_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ipp_calchist(image const Mat&, hist Mat&, histSize int, ranges const float**, uniform bool, accumulate bool) : bool from class histogram.cv to public ipp_calchist(image const Mat&, hist Mat&, histSize int, ranges const float**, uniform bool, accumulate bool) : bool from class histogram_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "b864ee73356e8aab58b592ccf761ad715ad7d462",
+    "url": "https://github.com/opencv/opencv/commit/b864ee73356e8aab58b592ccf761ad715ad7d462",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public CvtColorIPPLoop(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color.cv to public CvtColorIPPLoop(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public CvtColorIPPLoopCopy(src_data const uchar*, src_step size_t, src_type int, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color.cv to public CvtColorIPPLoopCopy(src_data const uchar*, src_step size_t, src_type int, dst_data uchar*, dst_step size_t, width int, height int, cvt const Cvt&) : bool from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C3R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C3R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C3R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C3R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C3R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C3R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C4R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, aval Ipp8u) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C4R(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, aval Ipp8u) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C4R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, aval Ipp16u) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C4R(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, aval Ipp16u) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiGrayToRGB_C1C4R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, aval Ipp32f) : IppStatus from class color_rgb.dispatch.cv to public ippiGrayToRGB_C1C4R(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, aval Ipp32f) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiSwapChannels_8u_C3C4Rf(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_rgb.dispatch.cv to public ippiSwapChannels_8u_C3C4Rf(pSrc const Ipp8u*, srcStep int, pDst Ipp8u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiSwapChannels_16u_C3C4Rf(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_rgb.dispatch.cv to public ippiSwapChannels_16u_C3C4Rf(pSrc const Ipp16u*, srcStep int, pDst Ipp16u*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ippiSwapChannels_32f_C3C4Rf(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_rgb.dispatch.cv to public ippiSwapChannels_32f_C3C4Rf(pSrc const Ipp32f*, srcStep int, pDst Ipp32f*, dstStep int, roiSize IppiSize, dstOrder const int*) : IppStatus from class color_ipp.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "1de6e2046344152f9c43edb5561d0991431f75fc",
+    "url": "https://github.com/opencv/opencv/commit/1de6e2046344152f9c43edb5561d0991431f75fc",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public skipSmallImages<VX_KERNEL_FAST_CORNERS>(w int, h int) : bool from class fast.cv.ovx to public skipSmallImages<VX_KERNEL_FAST_CORNERS>(w int, h int) : bool from class openvx_hal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public openvx_FAST(_img InputArray, keypoints std.vector<KeyPoint>&, _threshold int, nonmaxSuppression bool, type int) : bool from class fast.cv to public ovx_hal_FAST(src_data const uchar*, src_step size_t, width int, height int, keypoints_data uchar*, keypoints_count size_t*, threshold int, nonmax_suppression bool, dtype int) : int from class openvx_hal",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "9e515caeac2e80fe2d04837f6abcacccbe404107",
+    "url": "https://github.com/opencv/opencv/commit/9e515caeac2e80fe2d04837f6abcacccbe404107",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public AllocateSpec(size int) : void extracted from private operator ()(range const cv.Range&) : void in class warp_ipp.IPPWarpPerspectiveInvoker & moved to class warp_ipp.IPPWarpPerspectiveInvoker.IPPWarpPerspectiveMem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public AllocateBuffer(size int) : void extracted from private operator ()(range const cv.Range&) : void in class warp_ipp.IPPWarpPerspectiveInvoker & moved to class warp_ipp.IPPWarpPerspectiveInvoker.IPPWarpPerspectiveMem",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "d06d0aa59aabeaa07a7e0eb703d877096e3562bf",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/d06d0aa59aabeaa07a7e0eb703d877096e3562bf",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public create_implemenation(p1 const charT*, p2 const charT*, f F, ptraits std.shared_ptr<boost.regex_traits_wrapper<Traits>>) : std.shared_ptr<BOOST_REGEX_DETAIL_NS.basic_regex_implementation<charT, Traits>> extracted from public basic_regex<charT, traits>::do_assign(p1 const charT*, p2 const charT*, f flag_type) : basic_regex<charT, traits>& in class basic_regex.boost & moved to class basic_regex.boost.detail",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "b9df41ad3354c0657ab7762a4a5b5a0991a6d1d8",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/b9df41ad3354c0657ab7762a4a5b5a0991a6d1d8",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public getMenuPosition(id const char*) : MenuPosition& from class localization to public getMenuPosition(id const char*) : const MenuPosition& from class localization.MenuPosition",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "c6aa7f9ec8ac512e12196d5df57013cf02be32b2",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/c6aa7f9ec8ac512e12196d5df57013cf02be32b2",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public TaskList::destroyFont() : void extracted from public TaskList::destroy() : void in class TaskList",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public TaskList::destroyFont() : void extracted from public TaskList::setFont(fontName const wchar_t*, fontSize int) : void in class TaskList",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method public scaleX(x int) : int moved from class dpiManager.DPIManager to class NppCommands & inlined to public Notepad_plus::command(id int) : void",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "e85c354135e62a18407280f58ddfcb4b45984d81",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/e85c354135e62a18407280f58ddfcb4b45984d81",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method public LineLayout::Free() : void inlined to public LineLayout::Resize(maxLineLength_ int) : void in class PositionCache",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ListBoxX::ListProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT extracted from public ListBoxX::ControlWndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT in class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScintillaGTK::MoveImeCarets(pos Sci.Position) : void from class ScintillaGTK to public ScintillaBase::MoveImeCarets(offset Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScintillaGTK::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaGTK to public ScintillaBase::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method private MoveImeCarets(pos Sci.Position) : void from class ScintillaGTK.Scintilla.Internal.ScintillaGTK to protected MoveImeCarets(offset Sci.Position) : void from class ScintillaBase.Scintilla.Internal.ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method private DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaGTK.Scintilla.Internal.ScintillaGTK to protected DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase.Scintilla.Internal.ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScintillaEditBase::MoveImeCarets(offset Scintilla.Position) : void from class ScintillaEditBase to public ScintillaBase::MoveImeCarets(offset Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScintillaEditBase::DrawImeIndicator(indicator int, len int) : void from class ScintillaEditBase to public ScintillaBase::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method private MoveImeCarets(offset Sci.Position) : void from class ScintillaWin.Scintilla.Internal.ScintillaWin to protected MoveImeCarets(offset Sci.Position) : void from class ScintillaBase.Scintilla.Internal.ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method private DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaWin.Scintilla.Internal.ScintillaWin to protected DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase.Scintilla.Internal.ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScintillaWin::MoveImeCarets(offset Sci.Position) : void from class ScintillaWin to public ScintillaBase::MoveImeCarets(offset Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScintillaWin::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaWin to public ScintillaBase::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScintillaWin::SetCandidateWindowPos() : void from class ScintillaWin to public SetCandidateWindowPos(pos Point, rcClient PRectangle, lineHeight int) : void from class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public FoldLevelFlags(levelLine int, levelNext int, white bool, headerPermitted bool) : int extracted from public LexerBash::Fold(startPos_ Sci_PositionU, length Sci_Position, initStyle int, pAccess IDocument*) : void in class LexBash & moved to class LexAccessor.Lexilla",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public FoldLevelStart(levelPrevious int) : int extracted from public LexerCPP::Fold(startPos Sci_PositionU, length Sci_Position, initStyle int, pAccess IDocument*) : void in class LexCPP & moved to class LexAccessor.Lexilla",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public FoldLevelForCurrentNext(levelCurrent int, levelNext int) : int extracted from public LexerCPP::Fold(startPos Sci_PositionU, length Sci_Position, initStyle int, pAccess IDocument*) : void in class LexCPP & moved to class LexAccessor.Lexilla",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SetCompositionWindow(pos Point) : void extracted from public ScintillaWin::HandleCompositionWindowed(wParam uptr_t, lParam sptr_t) : sptr_t in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SetCompositionWindow(pos Point) : void extracted from public ScintillaWin::ImeStartComposition() : void in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SetCompositionFont(vs const ViewStyle&, style int, dpi UINT) : void extracted from public ScintillaWin::ImeStartComposition() : void in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public Notify(complete bool) : void extracted from public ScintillaWin::HandleCompositionInline(arg0 uptr_t, lParam sptr_t) : sptr_t in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public Escape(hkl HKL, uEscape UINT, lpv LPVOID) : LRESULT extracted from public ScintillaWin::EscapeHanja() : void in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SetCandidateWindowPos(pos Point, rcClient PRectangle, lineHeight int) : void extracted from public ScintillaWin::SetCandidateWindowPos() : void in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "d5b5e5e1076658212f379e2ce1c2832579e657c0",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/d5b5e5e1076658212f379e2ce1c2832579e657c0",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public changeFluentIconColor(phIcon HICON*, colorMappings const std.vector<std.pair<COLORREF, COLORREF>>&, tolerance int) : bool from class NppDarkMode.NppDarkMode to public IconList::changeFluentIconColor(phIcon HICON*, colorMappings const std.vector<std.pair<COLORREF, COLORREF>>&, tolerance int) : bool from class ImageListSet",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public changeFluentIconColor(phIcon HICON*) : bool from class NppDarkMode.NppDarkMode to public IconList::changeFluentIconColor(phIcon HICON*) : bool from class ImageListSet",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public changeFluentIconColor(phIcon HICON*, colorMappings const std.vector<std.pair<COLORREF, COLORREF>>&, tolerance int) : bool from class NppDarkMode.NppDarkMode to private changeFluentIconColor(phIcon HICON*, colorMappings const std.vector<std.pair<COLORREF, COLORREF>>&, tolerance int) : bool from class ImageListSet.IconList",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public changeFluentIconColor(phIcon HICON*) : bool from class NppDarkMode.NppDarkMode to private changeFluentIconColor(phIcon HICON*) : bool from class ImageListSet.IconList",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "5c1813185aa111d6247de39e3d7049ebef0960e0",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/5c1813185aa111d6247de39e3d7049ebef0960e0",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ColourFromSys(nIndex int) : ColourRGBA extracted from public Platform::Chrome() : ColourRGBA in class PlatWin.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ColourFromSys(nIndex int) : ColourRGBA extracted from public Platform::ChromeHighlight() : ColourRGBA in class PlatWin.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Code",
+        "description": "Move Code from public DIBSection::~DIBSection() to public GDIBitMap::Release() : void in class PlatWin.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ScintillaWin::CTPaint(hWnd HWND) : void extracted from public ScintillaWin::CTWndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT in class ScintillaWin",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ScintillaWin::CTProcessMessage(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT extracted from public ScintillaWin::CTWndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT in class ScintillaWin",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBox::Allocate() : std.unique_ptr<ListBox> from class PlatWin.Scintilla.Internal to public ListBox::Allocate() : std.unique_ptr<ListBox> from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::Create(parent_ Window&, ctrlID_ int, location_ Point, lineHeight_ int, unicodeMode_ bool, technology_ Technology) : void from class PlatWin.Scintilla.Internal to public ListBoxX::Create(parent_ Window&, ctrlID_ int, location_ Point, lineHeight_ int, unicodeMode_ bool, technology_ Technology) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::SetFont(font const Font*) : void from class PlatWin.Scintilla.Internal to public ListBoxX::SetFont(font const Font*) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::SetAverageCharWidth(width int) : void from class PlatWin.Scintilla.Internal to public ListBoxX::SetAverageCharWidth(width int) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::SetVisibleRows(rows int) : void from class PlatWin.Scintilla.Internal to public ListBoxX::SetVisibleRows(rows int) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::GetVisibleRows() : int from class PlatWin.Scintilla.Internal to public ListBoxX::GetVisibleRows() : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::GetHWND() : HWND from class PlatWin.Scintilla.Internal to public ListBoxX::GetHWND() : HWND from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::GetDesiredRect() : PRectangle from class PlatWin.Scintilla.Internal to public ListBoxX::GetDesiredRect() : PRectangle from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::TextOffset() : int from class PlatWin.Scintilla.Internal to public ListBoxX::TextOffset() : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::CaretFromEdge() : int from class PlatWin.Scintilla.Internal to public ListBoxX::CaretFromEdge() : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::Clear() : void from class PlatWin.Scintilla.Internal to public ListBoxX::Clear() : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::Append(arg0 char*, arg1 int) : void from class PlatWin.Scintilla.Internal to public ListBoxX::Append(arg0 char*, arg1 int) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::Length() : int from class PlatWin.Scintilla.Internal to public ListBoxX::Length() : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::Select(n int) : void from class PlatWin.Scintilla.Internal to public ListBoxX::Select(n int) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::GetSelection() : int from class PlatWin.Scintilla.Internal to public ListBoxX::GetSelection() : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::Find(arg0 const char*) : int from class PlatWin.Scintilla.Internal to public ListBoxX::Find(arg0 const char*) : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::GetValue(n int) : std.string from class PlatWin.Scintilla.Internal to public ListBoxX::GetValue(n int) : std.string from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::RegisterImage(type int, xpm_data const char*) : void from class PlatWin.Scintilla.Internal to public ListBoxX::RegisterImage(type int, xpm_data const char*) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::RegisterRGBAImage(type int, width int, height int, pixelsImage const unsigned char*) : void from class PlatWin.Scintilla.Internal to public ListBoxX::RegisterRGBAImage(type int, width int, height int, pixelsImage const unsigned char*) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::ClearRegisteredImages() : void from class PlatWin.Scintilla.Internal to public ListBoxX::ClearRegisteredImages() : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::Draw(pDrawItem DRAWITEMSTRUCT*) : void from class PlatWin.Scintilla.Internal to public ListBoxX::Draw(pDrawItem DRAWITEMSTRUCT*) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::AppendListItem(text const char*, numword const char*) : void from class PlatWin.Scintilla.Internal to public ListBoxX::AppendListItem(text const char*, numword const char*) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::SetDelegate(lbDelegate IListBoxDelegate*) : void from class PlatWin.Scintilla.Internal to public ListBoxX::SetDelegate(lbDelegate IListBoxDelegate*) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::SetList(list const char*, separator char, typesep char) : void from class PlatWin.Scintilla.Internal to public ListBoxX::SetList(list const char*, separator char, typesep char) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::SetOptions(options_ ListOptions) : void from class PlatWin.Scintilla.Internal to public ListBoxX::SetOptions(options_ ListOptions) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::AdjustWindowRect(rc PRectangle*, dpiAdjust UINT) : void from class PlatWin.Scintilla.Internal to public ListBoxX::AdjustWindowRect(rc PRectangle*, dpiAdjust UINT) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::ItemHeight() : int from class PlatWin.Scintilla.Internal to public ListBoxX::ItemHeight() : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::MinClientWidth() : int from class PlatWin.Scintilla.Internal to public ListBoxX::MinClientWidth() : int from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::MinTrackSize() : POINT from class PlatWin.Scintilla.Internal to public ListBoxX::MinTrackSize() : POINT from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::MaxTrackSize() : POINT from class PlatWin.Scintilla.Internal to public ListBoxX::MaxTrackSize() : POINT from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::SetRedraw(on bool) : void from class PlatWin.Scintilla.Internal to public ListBoxX::SetRedraw(on bool) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::ResizeToCursor() : void from class PlatWin.Scintilla.Internal to public ListBoxX::ResizeToCursor() : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::StartResize(hitCode WPARAM) : void from class PlatWin.Scintilla.Internal to public ListBoxX::StartResize(hitCode WPARAM) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::NcHitTest(wParam WPARAM, lParam LPARAM) : LRESULT from class PlatWin.Scintilla.Internal to public ListBoxX::NcHitTest(wParam WPARAM, lParam LPARAM) : LRESULT from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::OnDoubleClick() : void from class PlatWin.Scintilla.Internal to public ListBoxX::OnDoubleClick() : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::OnSelChange() : void from class PlatWin.Scintilla.Internal to public ListBoxX::OnSelChange() : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::GetClientExtent() : POINT from class PlatWin.Scintilla.Internal to public ListBoxX::GetClientExtent() : POINT from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::CentreItem(n int) : void from class PlatWin.Scintilla.Internal to public ListBoxX::CentreItem(n int) : void from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::ControlWndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT from class PlatWin.Scintilla.Internal to public ListBoxX::ControlWndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::WndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT from class PlatWin.Scintilla.Internal to public ListBoxX::WndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX::StaticWndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT from class PlatWin.Scintilla.Internal to public ListBoxX::StaticWndProc(hWnd HWND, iMessage UINT, wParam WPARAM, lParam LPARAM) : LRESULT from class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX_Register() : bool from class PlatWin.Scintilla.Internal. to public ListBoxX_Register() : bool from class ListBox.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBoxX_Unregister() : void from class PlatWin.Scintilla.Internal. to public ListBoxX_Unregister() : void from class ListBox.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBox::ListBox() from class PlatWin.Scintilla.Internal to public ListBox::ListBox() from class ListBox.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ListBox::~ListBox() from class PlatWin.Scintilla.Internal to public ListBox::~ListBox() from class ListBox.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ListBoxX::AllocateBitMap() : void extracted from public ListBoxX::Draw(pDrawItem DRAWITEMSTRUCT*) : void in class ListBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public LoadD2DOnce() : void from class PlatWin.Scintilla.Internal. to public LoadD2DOnce() : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public DWriteMapFontQuality(extraFontFlag FontQuality) : D2D1_TEXT_ANTIALIAS_MODE from class PlatWin.Scintilla.Internal. to public DWriteMapFontQuality(extraFontFlag FontQuality) : D2D1_TEXT_ANTIALIAS_MODE from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public RectangleFromPRectangle(rc PRectangle) : D2D1_RECT_F from class PlatWin.Scintilla.Internal. to public RectangleFromPRectangle(rc PRectangle) : D2D1_RECT_F from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public DPointFromPoint(point Point) : D2D1_POINT_2F from class PlatWin.Scintilla.Internal. to public DPointFromPoint(point Point) : D2D1_POINT_2F from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public RectangleInset(rect D2D1_RECT_F, inset FLOAT) : D2D1_RECT_F from class PlatWin.Scintilla.Internal. to public RectangleInset(rect D2D1_RECT_F, inset FLOAT) : D2D1_RECT_F from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ColorFromColourAlpha(colour ColourRGBA) : D2D_COLOR_F from class PlatWin.Scintilla.Internal. to public ColorFromColourAlpha(colour ColourRGBA) : D2D_COLOR_F from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SurfaceD2D(pRenderTargetCompatible ID2D1RenderTarget*, width int, height int, mode_ SurfaceMode, logPixelsY_ int) from class PlatWin.Scintilla.Internal to public SurfaceD2D::SurfaceD2D(pRenderTargetCompatible ID2D1RenderTarget*, width int, height int, mode_ SurfaceMode, logPixelsY_ int) from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::~SurfaceD2D() from class PlatWin.Scintilla.Internal to public SurfaceD2D::~SurfaceD2D() from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Clear() : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Clear() : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Release() : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Release() : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SetScale(wid WindowID) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::SetScale(wid WindowID) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SupportsFeature(feature Supports) : int from class PlatWin.Scintilla.Internal to public SurfaceD2D::SupportsFeature(feature Supports) : int from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Initialised() : bool from class PlatWin.Scintilla.Internal to public SurfaceD2D::Initialised() : bool from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Init(wid WindowID) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Init(wid WindowID) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Init(sid SurfaceID, wid WindowID) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Init(sid SurfaceID, wid WindowID) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::AllocatePixMap(width int, height int) : std.unique_ptr<Surface> from class PlatWin.Scintilla.Internal to public SurfaceD2D::AllocatePixMap(width int, height int) : std.unique_ptr<Surface> from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SetMode(mode_ SurfaceMode) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::SetMode(mode_ SurfaceMode) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::GetBitmap(ppBitmap ID2D1Bitmap**) : HRESULT from class PlatWin.Scintilla.Internal to public SurfaceD2D::GetBitmap(ppBitmap ID2D1Bitmap**) : HRESULT from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::D2DPenColourAlpha(fore ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::D2DPenColourAlpha(fore ColourRGBA) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SetFontQuality(extraFontFlag FontQuality) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::SetFontQuality(extraFontFlag FontQuality) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::LogPixelsY() : int from class PlatWin.Scintilla.Internal to public SurfaceD2D::LogPixelsY() : int from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SetDeviceScaleFactor(pD2D1RenderTarget const ID2D1RenderTarget*const) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::SetDeviceScaleFactor(pD2D1RenderTarget const ID2D1RenderTarget*const) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::PixelDivisions() : int from class PlatWin.Scintilla.Internal to public SurfaceD2D::PixelDivisions() : int from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DeviceHeightFont(points int) : int from class PlatWin.Scintilla.Internal to public SurfaceD2D::DeviceHeightFont(points int) : int from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::LineDraw(start Point, end Point, stroke Stroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::LineDraw(start Point, end Point, stroke Stroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::GeometricFigure(pts const Point*, npts size_t, figureBegin D2D1_FIGURE_BEGIN) : Geometry from class PlatWin.Scintilla.Internal to public SurfaceD2D::GeometricFigure(pts const Point*, npts size_t, figureBegin D2D1_FIGURE_BEGIN) : Geometry from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::PolyLine(pts const Point*, npts size_t, stroke Stroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::PolyLine(pts const Point*, npts size_t, stroke Stroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Polygon(pts const Point*, npts size_t, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Polygon(pts const Point*, npts size_t, fillStroke FillStroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::RectangleDraw(rc PRectangle, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::RectangleDraw(rc PRectangle, fillStroke FillStroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::RectangleFrame(rc PRectangle, stroke Stroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::RectangleFrame(rc PRectangle, stroke Stroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::FillRectangle(rc PRectangle, fill Fill) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::FillRectangle(rc PRectangle, fill Fill) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::FillRectangleAligned(rc PRectangle, fill Fill) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::FillRectangleAligned(rc PRectangle, fill Fill) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::FillRectangle(rc PRectangle, surfacePattern Surface&) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::FillRectangle(rc PRectangle, surfacePattern Surface&) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::RoundedRectangle(rc PRectangle, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::RoundedRectangle(rc PRectangle, fillStroke FillStroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::AlphaRectangle(rc PRectangle, cornerSize XYPOSITION, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::AlphaRectangle(rc PRectangle, cornerSize XYPOSITION, fillStroke FillStroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::GradientRectangle(rc PRectangle, stops const std.vector<ColourStop>&, options GradientOptions) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::GradientRectangle(rc PRectangle, stops const std.vector<ColourStop>&, options GradientOptions) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawRGBAImage(rc PRectangle, width int, height int, pixelsImage const unsigned char*) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawRGBAImage(rc PRectangle, width int, height int, pixelsImage const unsigned char*) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Ellipse(rc PRectangle, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Ellipse(rc PRectangle, fillStroke FillStroke) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Stadium(rc PRectangle, fillStroke FillStroke, ends Ends) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Stadium(rc PRectangle, fillStroke FillStroke, ends Ends) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Copy(rc PRectangle, from Point, surfaceSource Surface&) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::Copy(rc PRectangle, from Point, surfaceSource Surface&) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BlobInline::QueryInterface(riid REFIID, ppv PVOID*) : STDMETHODIMP from class PlatWin.Scintilla.Internal to public BlobInline::QueryInterface(riid REFIID, ppv PVOID*) : STDMETHODIMP from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BlobInline::AddRef() : ULONG from class PlatWin.Scintilla.Internal to public BlobInline::AddRef() : ULONG from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BlobInline::Release() : ULONG from class PlatWin.Scintilla.Internal to public BlobInline::Release() : ULONG from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BlobInline::Draw(arg0 void*, arg1 IDWriteTextRenderer*, arg2 FLOAT, arg3 FLOAT, arg4 BOOL, arg5 BOOL, arg6 IUnknown*) : HRESULT from class PlatWin.Scintilla.Internal to public BlobInline::Draw(arg0 void*, arg1 IDWriteTextRenderer*, arg2 FLOAT, arg3 FLOAT, arg4 BOOL, arg5 BOOL, arg6 IUnknown*) : HRESULT from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BlobInline::GetMetrics(metrics DWRITE_INLINE_OBJECT_METRICS*) : HRESULT from class PlatWin.Scintilla.Internal to public BlobInline::GetMetrics(metrics DWRITE_INLINE_OBJECT_METRICS*) : HRESULT from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BlobInline::GetOverhangMetrics(overhangs DWRITE_OVERHANG_METRICS*) : HRESULT from class PlatWin.Scintilla.Internal to public BlobInline::GetOverhangMetrics(overhangs DWRITE_OVERHANG_METRICS*) : HRESULT from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BlobInline::GetBreakConditions(breakConditionBefore DWRITE_BREAK_CONDITION*, breakConditionAfter DWRITE_BREAK_CONDITION*) : HRESULT from class PlatWin.Scintilla.Internal to public BlobInline::GetBreakConditions(breakConditionBefore DWRITE_BREAK_CONDITION*, breakConditionAfter DWRITE_BREAK_CONDITION*) : HRESULT from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScreenLineLayout::FillTextLayoutFormats(screenLine const IScreenLine*, textLayout IDWriteTextLayout*, blobs std.vector<BlobInline>&) : void from class PlatWin.Scintilla.Internal to public ScreenLineLayout::FillTextLayoutFormats(screenLine const IScreenLine*, textLayout IDWriteTextLayout*, blobs std.vector<BlobInline>&) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScreenLineLayout::ReplaceRepresentation(text std.string_view) : std.wstring from class PlatWin.Scintilla.Internal to public ScreenLineLayout::ReplaceRepresentation(text std.string_view) : std.wstring from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScreenLineLayout::GetPositionInLayout(text std.string_view, position size_t) : size_t from class PlatWin.Scintilla.Internal to public ScreenLineLayout::GetPositionInLayout(text std.string_view, position size_t) : UINT32 from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScreenLineLayout::ScreenLineLayout(screenLine const IScreenLine*) from class PlatWin.Scintilla.Internal to public ScreenLineLayout::ScreenLineLayout(screenLine const IScreenLine*) from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScreenLineLayout::PositionFromX(xDistance XYPOSITION, charPosition bool) : size_t from class PlatWin.Scintilla.Internal to public ScreenLineLayout::PositionFromX(xDistance XYPOSITION, charPosition bool) : size_t from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScreenLineLayout::XFromPosition(caretPosition size_t) : XYPOSITION from class PlatWin.Scintilla.Internal to public ScreenLineLayout::XFromPosition(caretPosition size_t) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ScreenLineLayout::FindRangeIntervals(start size_t, end size_t) : std.vector<Interval> from class PlatWin.Scintilla.Internal to public ScreenLineLayout::FindRangeIntervals(start size_t, end size_t) : std.vector<Interval> from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Layout(screenLine const IScreenLine*) : std.unique_ptr<IScreenLineLayout> from class PlatWin.Scintilla.Internal to public SurfaceD2D::Layout(screenLine const IScreenLine*) : std.unique_ptr<IScreenLineLayout> from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawTextCommon(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, codePageOverride int, fuOptions UINT) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawTextCommon(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, codePageOverride int, fuOptions UINT) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawTextNoClip(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawTextNoClip(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawTextClipped(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawTextClipped(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawTextTransparent(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawTextTransparent(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public MeasurePositions(poses TextPositions&, tbuf const TextWide&, pTextFormat IDWriteTextFormat*) : HRESULT from class PlatWin.Scintilla.Internal. to public MeasurePositions(poses TextPositions&, tbuf const TextWide&, pTextFormat IDWriteTextFormat*) : HRESULT from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::MeasureWidths(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::MeasureWidths(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::WidthText(font_ const Font*, text std.string_view) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceD2D::WidthText(font_ const Font*, text std.string_view) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawTextNoClipUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawTextNoClipUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawTextClippedUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawTextClippedUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::DrawTextTransparentUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::DrawTextTransparentUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::MeasureWidthsUTF8(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::MeasureWidthsUTF8(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::WidthTextUTF8(font_ const Font*, text std.string_view) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceD2D::WidthTextUTF8(font_ const Font*, text std.string_view) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Ascent(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceD2D::Ascent(font_ const Font*) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Descent(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceD2D::Descent(font_ const Font*) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::InternalLeading(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceD2D::InternalLeading(font_ const Font*) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::Height(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceD2D::Height(font_ const Font*) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::AverageCharWidth(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceD2D::AverageCharWidth(font_ const Font*) : XYPOSITION from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SetClip(rc PRectangle) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::SetClip(rc PRectangle) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::PopClip() : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::PopClip() : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::FlushCachedState() : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::FlushCachedState() : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::FlushDrawing() : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::FlushDrawing() : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceD2D::SetRenderingParams(renderingParams_ std.shared_ptr<RenderingParams>) : void from class PlatWin.Scintilla.Internal to public SurfaceD2D::SetRenderingParams(renderingParams_ std.shared_ptr<RenderingParams>) : void from class SurfaceD2D.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public CreateD3D(device D3D11Device&) : HRESULT from class PlatWin.Scintilla.Internal to public CreateD3D(device D3D11Device&) : HRESULT from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public LoadD2D() : bool from class PlatWin.Scintilla.Internal to public LoadD2D() : bool from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public CreateDCRenderTarget(renderTargetProperties const D2D1_RENDER_TARGET_PROPERTIES*, dcRT DCRenderTarget&) : HRESULT from class PlatWin.Scintilla.Internal to public CreateDCRenderTarget(renderTargetProperties const D2D1_RENDER_TARGET_PROPERTIES*, dcRT DCRenderTarget&) : HRESULT from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public BrushSolidCreate(pTarget ID2D1RenderTarget*, colour COLORREF) : BrushSolid from class PlatWin.Scintilla.Internal. to public BrushSolidCreate(pTarget ID2D1RenderTarget*, colour COLORREF) : BrushSolid from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public GeometryCreate() : Geometry from class PlatWin.Scintilla.Internal. to public GeometryCreate() : Geometry from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public GeometrySinkCreate(geometry ID2D1PathGeometry*) : GeometrySink from class PlatWin.Scintilla.Internal. to public GeometrySinkCreate(geometry ID2D1PathGeometry*) : GeometrySink from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public StrokeStyleCreate(strokeStyleProperties const D2D1_STROKE_STYLE_PROPERTIES&) : StrokeStyle from class PlatWin.Scintilla.Internal. to public StrokeStyleCreate(strokeStyleProperties const D2D1_STROKE_STYLE_PROPERTIES&) : StrokeStyle from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public LayoutCreate(wsv std.wstring_view, pTextFormat IDWriteTextFormat*, maxWidth FLOAT, maxHeight FLOAT) : TextLayout from class PlatWin.Scintilla.Internal. to public LayoutCreate(wsv std.wstring_view, pTextFormat IDWriteTextFormat*, maxWidth FLOAT, maxHeight FLOAT) : TextLayout from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public Font::Allocate(fp const FontParameters&) : std.shared_ptr<Font> from class PlatWin.Scintilla.Internal to public Font::Allocate(fp const FontParameters&) : std.shared_ptr<Font> from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public Surface::Allocate(technology Technology) : std.unique_ptr<Surface> from class PlatWin.Scintilla.Internal to public Surface::Allocate(technology Technology) : std.unique_ptr<Surface> from class SurfaceD2D.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public Win32MapFontQuality(extraFontFlag FontQuality) : BYTE from class PlatWin.Scintilla.Internal. to public Win32MapFontQuality(extraFontFlag FontQuality) : BYTE from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SetLogFont(lf LOGFONTW&, faceName const char*, characterSet CharacterSet, size XYPOSITION, weight FontWeight, italic bool, extraFontFlag FontQuality) : void from class PlatWin.Scintilla.Internal. to public SetLogFont(lf LOGFONTW&, faceName const char*, characterSet CharacterSet, size XYPOSITION, weight FontWeight, italic bool, extraFontFlag FontQuality) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::SurfaceGDI(hdcCompatible HDC, width int, height int, mode_ SurfaceMode, logPixelsY_ int) from class PlatWin.Scintilla.Internal to public SurfaceGDI::SurfaceGDI(hdcCompatible HDC, width int, height int, mode_ SurfaceMode, logPixelsY_ int) from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Clear() : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Clear() : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Release() : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Release() : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::SupportsFeature(feature Supports) : int from class PlatWin.Scintilla.Internal to public SurfaceGDI::SupportsFeature(feature Supports) : int from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Initialised() : bool from class PlatWin.Scintilla.Internal to public SurfaceGDI::Initialised() : bool from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Init(wid WindowID) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Init(wid WindowID) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Init(sid SurfaceID, wid WindowID) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Init(sid SurfaceID, wid WindowID) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::AllocatePixMap(width int, height int) : std.unique_ptr<Surface> from class PlatWin.Scintilla.Internal to public SurfaceGDI::AllocatePixMap(width int, height int) : std.unique_ptr<Surface> from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::SetMode(mode_ SurfaceMode) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::SetMode(mode_ SurfaceMode) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::PenColour(fore ColourRGBA, widthStroke XYPOSITION) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::PenColour(fore ColourRGBA, widthStroke XYPOSITION) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::SetFont(font_ const Font*) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::SetFont(font_ const Font*) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::LogPixelsY() : int from class PlatWin.Scintilla.Internal to public SurfaceGDI::LogPixelsY() : int from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::PixelDivisions() : int from class PlatWin.Scintilla.Internal to public SurfaceGDI::PixelDivisions() : int from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DeviceHeightFont(points int) : int from class PlatWin.Scintilla.Internal to public SurfaceGDI::DeviceHeightFont(points int) : int from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::LineDraw(start Point, end Point, stroke Stroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::LineDraw(start Point, end Point, stroke Stroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::PolyLine(pts const Point*, npts size_t, stroke Stroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::PolyLine(pts const Point*, npts size_t, stroke Stroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Polygon(pts const Point*, npts size_t, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Polygon(pts const Point*, npts size_t, fillStroke FillStroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::RectangleDraw(rc PRectangle, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::RectangleDraw(rc PRectangle, fillStroke FillStroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::RectangleFrame(rc PRectangle, stroke Stroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::RectangleFrame(rc PRectangle, stroke Stroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::FillRectangle(rc PRectangle, fill Fill) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::FillRectangle(rc PRectangle, fill Fill) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::FillRectangleAligned(rc PRectangle, fill Fill) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::FillRectangleAligned(rc PRectangle, fill Fill) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::FillRectangle(rc PRectangle, surfacePattern Surface&) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::FillRectangle(rc PRectangle, surfacePattern Surface&) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::RoundedRectangle(rc PRectangle, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::RoundedRectangle(rc PRectangle, fillStroke FillStroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public DIBSection::DIBSection(hdc HDC, size_ SIZE) from class PlatWin.Scintilla.Internal. to public DIBSection::DIBSection(hdc HDC, size_ SIZE) from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public DIBSection::SetSymmetric(x LONG, y LONG, value DWORD) : void from class PlatWin.Scintilla.Internal. to public DIBSection::SetSymmetric(x LONG, y LONG, value DWORD) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public GradientValue(stops const std.vector<ColourStop>&, proportion XYPOSITION) : ColourRGBA from class PlatWin.Scintilla.Internal. to public GradientValue(stops const std.vector<ColourStop>&, proportion XYPOSITION) : ColourRGBA from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public dwordFromBGRA(b byte, g byte, r byte, a byte) : DWORD from class PlatWin.Scintilla.Internal. to public dwordFromBGRA(b byte, g byte, r byte, a byte) : DWORD from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public AlphaScaled(component unsigned char, alpha unsigned int) : byte from class PlatWin.Scintilla.Internal. to public AlphaScaled(component unsigned char, alpha unsigned int) : byte from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public dwordMultiplied(colour ColourRGBA) : DWORD from class PlatWin.Scintilla.Internal. to public dwordMultiplied(colour ColourRGBA) : DWORD from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::AlphaRectangle(rc PRectangle, cornerSize XYPOSITION, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::AlphaRectangle(rc PRectangle, cornerSize XYPOSITION, fillStroke FillStroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::GradientRectangle(rc PRectangle, stops const std.vector<ColourStop>&, options GradientOptions) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::GradientRectangle(rc PRectangle, stops const std.vector<ColourStop>&, options GradientOptions) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawRGBAImage(rc PRectangle, width int, height int, pixelsImage const unsigned char*) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawRGBAImage(rc PRectangle, width int, height int, pixelsImage const unsigned char*) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Ellipse(rc PRectangle, fillStroke FillStroke) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Ellipse(rc PRectangle, fillStroke FillStroke) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Stadium(rc PRectangle, fillStroke FillStroke, ends Ends) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Stadium(rc PRectangle, fillStroke FillStroke, ends Ends) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Copy(rc PRectangle, from Point, surfaceSource Surface&) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::Copy(rc PRectangle, from Point, surfaceSource Surface&) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Layout(arg0 const IScreenLine*) : std.unique_ptr<IScreenLineLayout> from class PlatWin.Scintilla.Internal to public SurfaceGDI::Layout(arg0 const IScreenLine*) : std.unique_ptr<IScreenLineLayout> from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextCommon(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fuOptions UINT) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextCommon(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fuOptions UINT) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextNoClip(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextNoClip(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextClipped(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextClipped(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextTransparent(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextTransparent(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::MeasureWidths(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::MeasureWidths(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::WidthText(font_ const Font*, text std.string_view) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceGDI::WidthText(font_ const Font*, text std.string_view) : XYPOSITION from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextCommonUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fuOptions UINT) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextCommonUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fuOptions UINT) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextNoClipUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextNoClipUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextClippedUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextClippedUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA, back ColourRGBA) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::DrawTextTransparentUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::DrawTextTransparentUTF8(rc PRectangle, font_ const Font*, ybase XYPOSITION, text std.string_view, fore ColourRGBA) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::MeasureWidthsUTF8(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::MeasureWidthsUTF8(font_ const Font*, text std.string_view, positions XYPOSITION*) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::WidthTextUTF8(font_ const Font*, text std.string_view) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceGDI::WidthTextUTF8(font_ const Font*, text std.string_view) : XYPOSITION from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Ascent(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceGDI::Ascent(font_ const Font*) : XYPOSITION from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Descent(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceGDI::Descent(font_ const Font*) : XYPOSITION from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::InternalLeading(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceGDI::InternalLeading(font_ const Font*) : XYPOSITION from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::Height(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceGDI::Height(font_ const Font*) : XYPOSITION from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::AverageCharWidth(font_ const Font*) : XYPOSITION from class PlatWin.Scintilla.Internal to public SurfaceGDI::AverageCharWidth(font_ const Font*) : XYPOSITION from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::SetClip(rc PRectangle) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::SetClip(rc PRectangle) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::PopClip() : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::PopClip() : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::FlushCachedState() : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::FlushCachedState() : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::FlushDrawing() : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::FlushDrawing() : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public FontGDI_Allocate(fp const FontParameters&) : std.shared_ptr<Font> extracted from public Font::Allocate(fp const FontParameters&) : std.shared_ptr<Font> in class PlatWin.Scintilla.Internal & moved to class SurfaceGDI.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SurfaceGDI_Allocate() : std.unique_ptr<Surface> extracted from public Surface::Allocate(technology Technology) : std.unique_ptr<Surface> in class PlatWin.Scintilla.Internal & moved to class SurfaceGDI.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public CodePageFromCharSet(characterSet CharacterSet, documentCodePage UINT) : UINT from class PlatWin.Scintilla.Internal to public CodePageFromCharSet(characterSet CharacterSet, documentCodePage UINT) : UINT from class PlatWin.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public ReleaseLibrary(hLib HMODULE&) : void from class PlatWin.Scintilla.Internal. to public ReleaseLibrary(hLib HMODULE&) : void from class WinTypes.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public DC() : HDC extracted from public DC() : HDC in class PlatWin.Scintilla.Internal..DIBSection & moved to class PlatWin.Scintilla.Internal.GDIBitMap",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "repository": "https://github.com/notepad-plus-plus/notepad-plus-plus.git",
+    "sha1": "df74c19269ff858a6c2963fc612c501bff07cfca",
+    "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/commit/df74c19269ff858a6c2963fc612c501bff07cfca",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public paintCombobox(hWnd HWND, hdc HDC, comboboxData ComboboxData&) : void extracted from public ComboBoxSubclass(hWnd HWND, uMsg UINT, wParam WPARAM, lParam LPARAM, uIdSubclass UINT_PTR, dwRefData DWORD_PTR) : LRESULT in class NppDarkMode.NppDarkMode",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "eca8ab3038e1700bbe51f98d54723de49ef2a926",
+    "url": "https://github.com/opencv/opencv/commit/eca8ab3038e1700bbe51f98d54723de49ef2a926",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public LU(A float*, astep size_t, m int, b float*, bstep size_t, n int) : int from class lapack.cv to public LU(A float*, astep size_t, m int, b float*, bstep size_t, n int) : int from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public LU(A double*, astep size_t, m int, b double*, bstep size_t, n int) : int from class lapack.cv to public LU(A double*, astep size_t, m int, b double*, bstep size_t, n int) : int from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public Cholesky(A float*, astep size_t, m int, b float*, bstep size_t, n int) : bool from class lapack.cv to public Cholesky(A float*, astep size_t, m int, b float*, bstep size_t, n int) : bool from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public Cholesky(A double*, astep size_t, m int, b double*, bstep size_t, n int) : bool from class lapack.cv to public Cholesky(A double*, astep size_t, m int, b double*, bstep size_t, n int) : bool from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public JacobiImpl_(A _Tp*, astep size_t, W _Tp*, V _Tp*, vstep size_t, n int, buf uchar*) : bool from class lapack.cv to public JacobiImpl_(A _Tp*, astep size_t, W _Tp*, V _Tp*, vstep size_t, n int, buf uchar*) : bool from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public Jacobi(S float*, sstep size_t, e float*, E float*, estep size_t, n int, buf uchar*) : bool from class lapack.cv to public Jacobi(S float*, sstep size_t, e float*, E float*, estep size_t, n int, buf uchar*) : bool from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public Jacobi(S double*, sstep size_t, e double*, E double*, estep size_t, n int, buf uchar*) : bool from class lapack.cv to public Jacobi(S double*, sstep size_t, e double*, E double*, estep size_t, n int, buf uchar*) : bool from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public JacobiSVD(At float*, astep size_t, W float*, Vt float*, vstep size_t, m int, n int, n1 int) : void from class lapack.cv to public JacobiSVD(At float*, astep size_t, W float*, Vt float*, vstep size_t, m int, n int, n1 int) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public JacobiSVD(At double*, astep size_t, W double*, Vt double*, vstep size_t, m int, n int, n1 int) : void from class lapack.cv to public JacobiSVD(At double*, astep size_t, W double*, Vt double*, vstep size_t, m int, n int, n1 int) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public decodeSVDParameters(U const fptype*, Vt const fptype*, m int, n int, n1 int) : int from class lapack.cv to public decodeSVDParameters(U const fptype*, Vt const fptype*, m int, n int, n1 int) : int from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public MatrAXPY(m int, n int, x const T1*, dx int, a const T2*, inca int, y T3*, dy int) : void from class lapack.cv to public MatrAXPY(m int, n int, x const T1*, dx int, a const T2*, inca int, y T3*, dy int) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVBkSbImpl_(m int, n int, w const T*, incw int, u const T*, ldu int, uT bool, v const T*, ldv int, vT bool, b const T*, ldb int, nb int, x T*, ldx int, buffer double*, eps T) : void from class lapack.cv to public SVBkSbImpl_(m int, n int, w const T*, incw int, u const T*, ldu int, uT bool, v const T*, ldv int, vT bool, b const T*, ldb int, nb int, x T*, ldx int, buffer double*, eps T) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVBkSb(m int, n int, w const float*, wstep size_t, u const float*, ustep size_t, uT bool, v const float*, vstep size_t, vT bool, b const float*, bstep size_t, nb int, x float*, xstep size_t, buffer uchar*) : void from class lapack.cv to public SVBkSb(m int, n int, w const float*, wstep size_t, u const float*, ustep size_t, uT bool, v const float*, vstep size_t, vT bool, b const float*, bstep size_t, nb int, x float*, xstep size_t, buffer uchar*) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVBkSb(m int, n int, w const double*, wstep size_t, u const double*, ustep size_t, uT bool, v const double*, vstep size_t, vT bool, b const double*, bstep size_t, nb int, x double*, xstep size_t, buffer uchar*) : void from class lapack.cv to public SVBkSb(m int, n int, w const double*, wstep size_t, u const double*, ustep size_t, uT bool, v const double*, vstep size_t, vT bool, b const double*, bstep size_t, nb int, x double*, xstep size_t, buffer uchar*) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public determinant(_mat InputArray) : double from class lapack.cv to public determinant(_mat InputArray) : double from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public invert(_src InputArray, _dst OutputArray, method int) : double from class lapack.cv to public invert(_src InputArray, _dst OutputArray, method int) : double from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public UMat::inv(method int) : UMat from class lapack.cv to public UMat::inv(method int) : UMat from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public solve(_src InputArray, _src2arg InputArray, _dst OutputArray, method int) : bool from class lapack.cv to public solve(_src InputArray, _src2arg InputArray, _dst OutputArray, method int) : bool from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public eigen(_src InputArray, _evals OutputArray, _evects OutputArray) : bool from class lapack.cv to public eigen(_src InputArray, _evals OutputArray, _evects OutputArray) : bool from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public _SVDcompute(_aarr InputArray, _w OutputArray, _u OutputArray, _vt OutputArray, flags int) : void from class lapack.cv to public _SVDcompute(_aarr InputArray, _w OutputArray, _u OutputArray, _vt OutputArray, flags int) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVD::compute(a InputArray, w OutputArray, u OutputArray, vt OutputArray, flags int) : void from class lapack.cv to public SVD::compute(a InputArray, w OutputArray, u OutputArray, vt OutputArray, flags int) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVD::compute(a InputArray, w OutputArray, flags int) : void from class lapack.cv to public SVD::compute(a InputArray, w OutputArray, flags int) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVD::backSubst(_w InputArray, _u InputArray, _vt InputArray, _rhs InputArray, _dst OutputArray) : void from class lapack.cv to public SVD::backSubst(_w InputArray, _u InputArray, _vt InputArray, _rhs InputArray, _dst OutputArray) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVD::operator ()(a InputArray, flags int) : SVD& from class lapack.cv to public SVD::operator ()(a InputArray, flags int) : SVD& from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SVD::backSubst(rhs InputArray, dst OutputArray) : void from class lapack.cv to public SVD::backSubst(rhs InputArray, dst OutputArray) : void from class lapack.dispatch.cv",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cv::SVDecomp(src InputArray, w OutputArray, u OutputArray, vt OutputArray, flags int) : void from class lapack to public cv::SVDecomp(src InputArray, w OutputArray, u OutputArray, vt OutputArray, flags int) : void from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cv::SVBackSubst(w InputArray, u InputArray, vt InputArray, rhs InputArray, dst OutputArray) : void from class lapack to public cv::SVBackSubst(w InputArray, u InputArray, vt InputArray, rhs InputArray, dst OutputArray) : void from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cvDet(arr const CvArr*) : double from class lapack to public cvDet(arr const CvArr*) : double from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cvInvert(srcarr const CvArr*, dstarr CvArr*, method int) : double from class lapack to public cvInvert(srcarr const CvArr*, dstarr CvArr*, method int) : double from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cvSolve(Aarr const CvArr*, barr const CvArr*, xarr CvArr*, method int) : int from class lapack to public cvSolve(Aarr const CvArr*, barr const CvArr*, xarr CvArr*, method int) : int from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cvEigenVV(srcarr CvArr*, evectsarr CvArr*, evalsarr CvArr*, arg3 double, arg4 int, arg5 int) : void from class lapack to public cvEigenVV(srcarr CvArr*, evectsarr CvArr*, evalsarr CvArr*, arg3 double, arg4 int, arg5 int) : void from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cvSVD(aarr CvArr*, warr CvArr*, uarr CvArr*, varr CvArr*, flags int) : void from class lapack to public cvSVD(aarr CvArr*, warr CvArr*, uarr CvArr*, varr CvArr*, flags int) : void from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cvSVBkSb(warr const CvArr*, uarr const CvArr*, varr const CvArr*, rhsarr const CvArr*, dstarr CvArr*, flags int) : void from class lapack to public cvSVBkSb(warr const CvArr*, uarr const CvArr*, varr const CvArr*, rhsarr const CvArr*, dstarr CvArr*, flags int) : void from class lapack.dispatch",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public JacobiSVDImpl_(At _Tp*, astep size_t, _W _Tp*, Vt _Tp*, vstep size_t, m int, n int, n1 int, minval double, eps _Tp) : void from class lapack.cv to public JacobiSVDImpl_(At _Tp*, astep size_t, _W _Tp*, Vt _Tp*, vstep size_t, m int, n int, n1 int, minval double, eps _Tp) : void from class lapack.simd.cv",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "37f3c7539b30fb5b124f750658f3ca79551f9518",
+    "url": "https://github.com/opencv/opencv/commit/37f3c7539b30fb5b124f750658f3ca79551f9518",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public CellBitMasks(onlyCellPixelRatio const Mat&, markerSize int, validBitIdThreshold float) extracted from public Dictionary::identify(onlyCellPixelRatio const Mat&, idx int&, rotation int&, maxCorrectionRate double, validBitIdThreshold float) : bool in class aruco_dictionary.cv.aruco & moved to class aruco_dictionary.cv.aruco.CellBitMasks",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "15367f7c52208c7107216c27e36207ba8188a016",
+    "url": "https://github.com/opencv/opencv/commit/15367f7c52208c7107216c27e36207ba8188a016",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move And Rename Method",
+        "description": "Move And Rename Method public ipp_resize(src_data const uchar*, src_step size_t, src_width int, src_height int, dst_data uchar*, dst_step size_t, dst_width int, dst_height int, inv_scale_x double, inv_scale_y double, depth int, channels int, interpolation int) : bool from class resize.cv to public ipp_hal_resize(src_type int, src_data const uchar*, src_step size_t, src_width int, src_height int, dst_data uchar*, dst_step size_t, dst_width int, dst_height int, inv_scale_x double, inv_scale_y double, interpolation int) : int from class resize_ipp",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "00833f98d0aed4e299a8ba5723d06456e6d077ee",
+    "url": "https://github.com/opencv/opencv/commit/00833f98d0aed4e299a8ba5723d06456e6d077ee",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public ScharrDerivInvoker_impl(src const Mat&, dst Mat&, range const Range&) : void extracted from public cv::detail::ScharrDerivInvoker::operator ()(range const Range&) : void in class lkpyramid & moved to class lkpyramid.dispatch.cv.detail",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public ScharrDerivInvoker_SIMD(src const Mat&, dst Mat&, range const Range&) : void extracted from public cv::detail::ScharrDerivInvoker::operator ()(range const Range&) : void in class lkpyramid & moved to class lkpyramid.simd.cv.detail",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "3eb143cc2238f73c5fb3df35340f7d2b89fb5dd9",
+    "url": "https://github.com/opencv/opencv/commit/3eb143cc2238f73c5fb3df35340f7d2b89fb5dd9",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public WebPCheckCropDimensionsBasic(x int, y int, w int, h int) : int extracted from public WebPCheckCropDimensions(image_width int, image_height int, x int, y int, w int, h int) : int in class webp_dec",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ComputeHistogramCost(h VP8LHistogram* const) : void extracted from public HistogramCombineEntropyBin(image_histo VP8LHistogramSet* const, num_used int*, clusters const uint16_t* const, cluster_mappings uint16_t* const, cur_combo VP8LHistogram*, bin_map const uint16_t* const, num_bins int, combine_cost_factor float, low_effort int) : void in class histogram_enc",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public HistoQueueFixPair(bad_id int, good_id int, pair HistogramPair* const) : void extracted from public HistogramCombineStochastic(image_histo VP8LHistogramSet* const, num_used int* const, min_cluster_size int, do_greedy int* const) : int in class histogram_enc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public UpdateHistogramCost(bit_cost uint64_t, costs uint64_t, h VP8LHistogram* const) : void extracted from public HistogramCombineStochastic(image_histo VP8LHistogramSet* const, num_used int* const, min_cluster_size int, do_greedy int* const) : int in class histogram_enc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public ClampBits(width int, height int, bits int, min_bits int, max_bits int, image_size_max int) : int extracted from public GetHistoBits(method int, use_palette int, width int, height int) : int in class vp8l_enc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method public VP8LHistogramAdd(a const VP8LHistogram* const, b const VP8LHistogram* const, out VP8LHistogram* const) : void moved from class lossless_enc to class histogram_enc & inlined to public HistogramAdd(h1 const VP8LHistogram* const, h2 const VP8LHistogram* const, hout VP8LHistogram* const) : void",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "32bd8c9632ffb4ff678fe4a3c70c9aa19a62b0dc",
+    "url": "https://github.com/opencv/opencv/commit/32bd8c9632ffb4ff678fe4a3c70c9aa19a62b0dc",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public getSampleExifData() : std.vector<uchar> extracted from public Imgcodecs_Avif_ReadWriteWithExif_Test::TestBody() : void in class test_exif.opencv_test.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public getSampleExifData() : std.vector<uchar> extracted from public Imgcodecs_Jpeg_ReadWriteWithExif_Test::TestBody() : void in class test_exif.opencv_test.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public getSampleExifData() : std.vector<uchar> extracted from public Imgcodecs_Png_ReadWriteWithExif_Test::TestBody() : void in class test_exif.opencv_test.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "547cef4e8810dc2a74482427faaf5be2e0e9efd0",
+    "url": "https://github.com/opencv/opencv/commit/547cef4e8810dc2a74482427faaf5be2e0e9efd0",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public morph(start int, end int, data Morph2D*, src_data const uchar*, src_step size_t, dst_data uchar*, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.morph to public morph(start int, end int, data Morph2D*, src_data const uchar*, src_step size_t, dst_data uchar*, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class morph.cv.rvv_hal.imgproc.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public morphInit(context cvhalFilter2D**, operation int, src_type int, dst_type int, arg4 int, arg5 int, kernel_type int, kernel_data uchar*, kernel_step size_t, kernel_width int, kernel_height int, anchor_x int, anchor_y int, borderType int, borderValue const double, iterations int, arg16 bool, arg17 bool) : int from class filter.cv.cv_hal_rvv.morph to public morphInit(context cvhalFilter2D**, operation int, src_type int, dst_type int, arg4 int, arg5 int, kernel_type int, kernel_data uchar*, kernel_step size_t, kernel_width int, kernel_height int, anchor_x int, anchor_y int, borderType int, borderValue const double, iterations int, arg16 bool, arg17 bool) : int from class morph.cv.rvv_hal.imgproc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public morph(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, src_full_width int, src_full_height int, src_roi_x int, src_roi_y int, arg11 int, arg12 int, arg13 int, arg14 int) : int from class filter.cv.cv_hal_rvv.morph to public morph(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, src_full_width int, src_full_height int, src_roi_x int, src_roi_y int, arg11 int, arg12 int, arg13 int, arg14 int) : int from class morph.cv.rvv_hal.imgproc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public morphFree(context cvhalFilter2D*) : int from class filter.cv.cv_hal_rvv.morph to public morphFree(context cvhalFilter2D*) : int from class morph.cv.rvv_hal.imgproc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public rvv_atan(vy VEC_T, vx VEC_T, vl size_t, params const AtanParams&) : VEC_T from class atan.cv.cv_hal_rvv.detail to public rvv_atan(vy VEC_T, vx VEC_T, vl size_t, params const AtanParams&) : VEC_T from class common.cv.rvv_hal.core.common",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sqrt(x VEC_T, vl size_t) : VEC_T from class sqrt.cv.cv_hal_rvv.detail to public sqrt(x VEC_T, vl size_t) : VEC_T from class common.cv.rvv_hal.core.common",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public invSqrt(x VEC_T, vl size_t) : VEC_T from class sqrt.cv.cv_hal_rvv.detail to public invSqrt(x VEC_T, vl size_t) : VEC_T from class common.cv.rvv_hal.core.common",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public filterInit(context cvhalFilter2D**, kernel_data uchar*, kernel_step size_t, kernel_type int, kernel_width int, kernel_height int, arg6 int, arg7 int, src_type int, dst_type int, borderType int, delta double, anchor_x int, anchor_y int, arg14 bool, arg15 bool) : int from class filter.cv.cv_hal_rvv.filter to public filterInit(context cvhalFilter2D**, kernel_data uchar*, kernel_step size_t, kernel_type int, kernel_width int, kernel_height int, arg6 int, arg7 int, src_type int, dst_type int, borderType int, delta double, anchor_x int, anchor_y int, arg14 bool, arg15 bool) : int from class filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public process3(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, dst uchar*) : void from class filter.cv.cv_hal_rvv.filter to public process3(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, dst uchar*) : void from class filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public process5(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, row3 const uchar*, row4 const uchar*, dst uchar*) : void from class filter.cv.cv_hal_rvv.filter to public process5(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, row3 const uchar*, row4 const uchar*, dst uchar*) : void from class filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public filter(start int, end int, data Filter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.filter to public filter(start int, end int, data Filter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public filter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.filter to public filter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public filterFree(context cvhalFilter2D*) : int from class filter.cv.cv_hal_rvv.filter to public filterFree(context cvhalFilter2D*) : int from class filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sepFilterInit(context cvhalFilter2D**, src_type int, dst_type int, kernel_type int, kernelx_data uchar*, kernelx_length int, kernely_data uchar*, kernely_length int, anchor_x int, anchor_y int, delta double, borderType int) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilterInit(context cvhalFilter2D**, src_type int, dst_type int, kernel_type int, kernelx_data uchar*, kernelx_length int, kernely_data uchar*, kernely_length int, anchor_x int, anchor_y int, delta double, borderType int) : int from class sep_filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sepFilter(start int, end int, data sepFilter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilter(start int, end int, data sepFilter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class sep_filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sepFilter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class sep_filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sepFilterFree(context cvhalFilter2D*) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilterFree(context cvhalFilter2D*) : int from class sep_filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public gaussianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class filter.cv.cv_hal_rvv.gaussianBlurBinomial to public gaussianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class gaussian_blur.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public gaussianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class filter.cv.cv_hal_rvv.gaussianBlurBinomial to public gaussianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class gaussian_blur.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public gaussianBlurBinomial(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, margin_left size_t, margin_top size_t, margin_right size_t, margin_bottom size_t, ksize size_t, border_type int) : int from class filter.cv.cv_hal_rvv.gaussianBlurBinomial to public gaussianBlurBinomial(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, margin_left size_t, margin_top size_t, margin_right size_t, margin_bottom size_t, ksize size_t, border_type int) : int from class gaussian_blur.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public medianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class filter.cv.cv_hal_rvv.medianBlur to public medianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class median_blur.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public medianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class filter.cv.cv_hal_rvv.medianBlur to public medianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class median_blur.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public medianBlur(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, ksize int) : int from class filter.cv.cv_hal_rvv.medianBlur to public medianBlur(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, ksize int) : int from class median_blur.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public boxFilterC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class filter.cv.cv_hal_rvv.boxFilter to public boxFilterC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class box_filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public boxFilterC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class filter.cv.cv_hal_rvv.boxFilter to public boxFilterC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class box_filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public boxFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, src_depth int, dst_depth int, cn int, margin_left int, margin_top int, margin_right int, margin_bottom int, ksize_width size_t, ksize_height size_t, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class filter.cv.cv_hal_rvv.boxFilter to public boxFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, src_depth int, dst_depth int, cn int, margin_left int, margin_top int, margin_right int, margin_bottom int, ksize_width size_t, ksize_height size_t, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class box_filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public bilateralFilter8UC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter8UC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public bilateralFilter8UC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter8UC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public bilateralFilter32FC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter32FC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public bilateralFilter32FC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter32FC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public bilateralFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, d int, sigma_color double, sigma_space double, border_type int) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, d int, sigma_color double, sigma_space double, border_type int) : int from class bilateral_filter.cv.rvv_hal.imgproc",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public invoke(height int, func std.function<int(int, int, Args...)>, args Args&&) : int from class filter.cv.cv_hal_rvv.filter to public invoke(height int, func std.function<int(int, int, Args...)>, args Args&&) : int from class common.cv.rvv_hal.imgproc.common",
+        "comment": "false negative of RefactoringMiner",
+        "validation": "TP",
+        "detectionTools": "",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "repository": "https://github.com/opencv/opencv.git",
+    "sha1": "e2803bee5cf6f3bd55f4e839a654e96d22b1a769",
+    "url": "https://github.com/opencv/opencv/commit/e2803bee5cf6f3bd55f4e839a654e96d22b1a769",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_(src const T*, mask const uchar*, _result ST*, len int, cn int) : int from class norm.cv to public normInf_(src const T*, mask const uchar*, _result ST*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_(src const T*, mask const uchar*, _result ST*, len int, cn int) : int from class norm.cv to public normL1_(src const T*, mask const uchar*, _result ST*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_(src const T*, mask const uchar*, _result ST*, len int, cn int) : int from class norm.cv to public normL2_(src const T*, mask const uchar*, _result ST*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_8u(src const uchar*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normInf_8u(src const uchar*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_8u(src const uchar*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normL1_8u(src const uchar*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_8u(src const uchar*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normL2_8u(src const uchar*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_8s(src const schar*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normInf_8s(src const schar*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_8s(src const schar*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normL1_8s(src const schar*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_8s(src const schar*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normL2_8s(src const schar*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_16u(src const ushort*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normInf_16u(src const ushort*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_16u(src const ushort*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normL1_16u(src const ushort*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_16u(src const ushort*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL2_16u(src const ushort*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_16s(src const short*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normInf_16s(src const short*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_16s(src const short*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normL1_16s(src const short*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_16s(src const short*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL2_16s(src const short*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_32s(src const int*, mask const uchar*, r int*, len int, cn int) : int from class norm.cv to public normInf_32s(src const int*, mask const uchar*, r int*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_32s(src const int*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL1_32s(src const int*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_32s(src const int*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL2_32s(src const int*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_32f(src const float*, mask const uchar*, r float*, len int, cn int) : int from class norm.cv to public normInf_32f(src const float*, mask const uchar*, r float*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_32f(src const float*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL1_32f(src const float*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_32f(src const float*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL2_32f(src const float*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normInf_64f(src const double*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normInf_64f(src const double*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL1_64f(src const double*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL1_64f(src const double*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public normL2_64f(src const double*, mask const uchar*, r double*, len int, cn int) : int from class norm.cv to public normL2_64f(src const double*, mask const uchar*, r double*, len int, cn int) : int from class norm.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "64459c87cc702d600704fb77ee40ca1782398a52",
+    "url": "https://github.com/sqlite/sqlite/commit/64459c87cc702d600704fb77ee40ca1782398a52",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 42,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "cfab83477533d12a01303e3f73eec7e3a8ef5e9f",
+    "url": "https://github.com/sqlite/sqlite/commit/cfab83477533d12a01303e3f73eec7e3a8ef5e9f",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public qrfColumnSeparator(pOut sqlite3_str*, p qrfColData*, colSep const char*, szColSep int, rowSep const char*, szRowSep int) : void extracted from public qrfColumnar(p Qrf*) : void in class qrf",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public qrfSimpleTitle(p Qrf*) : void extracted from public qrfOneSimpleRow(p Qrf*) : void in class qrf",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "9d60ae2b73a697b93e381668174f7784c6298bb2",
+    "url": "https://github.com/sqlite/sqlite/commit/9d60ae2b73a697b93e381668174f7784c6298bb2",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 44,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "3d006d0d00cc79bb8cfb9dc63f2db2acb080ac82",
+    "url": "https://github.com/sqlite/sqlite/commit/3d006d0d00cc79bb8cfb9dc63f2db2acb080ac82",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  },
+  {
+    "id": 45,
+    "repository": "https://github.com/sqlite/sqlite.git",
+    "sha1": "1d49bbc25edeb8f4daa27171c320d39ac17db85f",
+    "url": "https://github.com/sqlite/sqlite/commit/1d49bbc25edeb8f4daa27171c320d39ac17db85f",
+    "author": null,
+    "time": null,
+    "refactorings": []
+  }
+]

@@ -189,6 +189,16 @@ public class RefactoringPopulator {
 		}
 	}
 
+	public static void prepareCppRefactorings(TestBuilder test, BigInteger flag)
+			throws IOException {
+		List<Root> roots = getCppRefactorings(flag);
+		
+		for (Root root : roots) {
+			test.project(root.repository, "master").atCommit(root.sha1)
+					.containsOnly(extractRefactorings(root.refactorings));
+		}
+	}
+
 	public static void prepareJavaScriptRefactorings(TestBuilder test, BigInteger flag)
 			throws IOException {
 		List<Root> roots = getJavaScriptRefactorings(flag);
@@ -297,6 +307,10 @@ public class RefactoringPopulator {
 
 	public static List<Root> getJavaScriptRefactorings(BigInteger flag) throws IOException {
 		return getRefactorings(flag, "javascript-dataset/data.json");
+	}
+
+	public static List<Root> getCppRefactorings(BigInteger flag) throws IOException {
+		return getRefactorings(flag, "cpp-dataset/data.json");
 	}
 
 	public static List<Root> getKotlinRefactorings(BigInteger flag) throws IOException {

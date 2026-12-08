@@ -104,6 +104,61 @@
   "secondLabel" : "",
   "firstParentType" : "MethodDeclaration",
   "secondParentType" : "MethodDeclaration",
+  "firstPos" : 370,
+  "secondPos" : 359,
+  "firstEndPos" : 382,
+  "secondEndPos" : 372
+}, {
+  "firstType" : "ArrayType",
+  "secondType" : "ArrayType",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "SingleVariableDeclaration",
+  "secondParentType" : "SingleVariableDeclaration",
+  "firstPos" : 370,
+  "secondPos" : 359,
+  "firstEndPos" : 376,
+  "secondEndPos" : 365
+}, {
+  "firstType" : "PrimitiveType",
+  "secondType" : "PrimitiveType",
+  "firstLabel" : "byte",
+  "secondLabel" : "byte",
+  "firstParentType" : "ArrayType",
+  "secondParentType" : "ArrayType",
+  "firstPos" : 370,
+  "secondPos" : 359,
+  "firstEndPos" : 374,
+  "secondEndPos" : 363
+}, {
+  "firstType" : "Dimension",
+  "secondType" : "Dimension",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ArrayType",
+  "secondParentType" : "ArrayType",
+  "firstPos" : 374,
+  "secondPos" : 363,
+  "firstEndPos" : 376,
+  "secondEndPos" : 365
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "array",
+  "secondLabel" : "buffer",
+  "firstParentType" : "SingleVariableDeclaration",
+  "secondParentType" : "SingleVariableDeclaration",
+  "firstPos" : 377,
+  "secondPos" : 366,
+  "firstEndPos" : 382,
+  "secondEndPos" : 372
+}, {
+  "firstType" : "SingleVariableDeclaration",
+  "secondType" : "SingleVariableDeclaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodDeclaration",
+  "secondParentType" : "MethodDeclaration",
   "firstPos" : 383,
   "secondPos" : 373,
   "firstEndPos" : 398,
@@ -197,6 +252,171 @@
   "firstEndPos" : 831,
   "secondEndPos" : 744
 }, {
+  "firstType" : "ForStatement",
+  "secondType" : "ForStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 420,
+  "secondPos" : 431,
+  "firstEndPos" : 812,
+  "secondEndPos" : 721
+}, {
+  "firstType" : "VariableDeclarationExpression",
+  "secondType" : "VariableDeclarationExpression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ForStatement",
+  "secondParentType" : "ForStatement",
+  "firstPos" : 425,
+  "secondPos" : 436,
+  "firstEndPos" : 441,
+  "secondEndPos" : 450
+}, {
+  "firstType" : "PrimitiveType",
+  "secondType" : "PrimitiveType",
+  "firstLabel" : "int",
+  "secondLabel" : "int",
+  "firstParentType" : "VariableDeclarationExpression",
+  "secondParentType" : "VariableDeclarationExpression",
+  "firstPos" : 425,
+  "secondPos" : 436,
+  "firstEndPos" : 428,
+  "secondEndPos" : 439
+}, {
+  "firstType" : "VariableDeclarationFragment",
+  "secondType" : "VariableDeclarationFragment",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationExpression",
+  "secondParentType" : "VariableDeclarationExpression",
+  "firstPos" : 429,
+  "secondPos" : 440,
+  "firstEndPos" : 441,
+  "secondEndPos" : 450
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "i",
+  "secondLabel" : "i",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 429,
+  "secondPos" : 440,
+  "firstEndPos" : 430,
+  "secondEndPos" : 441
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "startIndex",
+  "secondLabel" : "startpos",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 431,
+  "secondPos" : 442,
+  "firstEndPos" : 441,
+  "secondEndPos" : 450
+}, {
+  "firstType" : "InfixExpression",
+  "secondType" : "InfixExpression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ForStatement",
+  "secondParentType" : "ForStatement",
+  "firstPos" : 443,
+  "secondPos" : 452,
+  "firstEndPos" : 459,
+  "secondEndPos" : 495
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "i",
+  "secondLabel" : "i",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 443,
+  "secondPos" : 452,
+  "firstEndPos" : 444,
+  "secondEndPos" : 453
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "<",
+  "secondLabel" : "<",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 445,
+  "secondPos" : 454,
+  "firstEndPos" : 446,
+  "secondEndPos" : 455
+}, {
+  "firstType" : "QualifiedName",
+  "secondType" : "QualifiedName",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 447,
+  "secondPos" : 456,
+  "firstEndPos" : 459,
+  "secondEndPos" : 469
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "array",
+  "secondLabel" : "buffer",
+  "firstParentType" : "QualifiedName",
+  "secondParentType" : "QualifiedName",
+  "firstPos" : 447,
+  "secondPos" : 456,
+  "firstEndPos" : 452,
+  "secondEndPos" : 462
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "length",
+  "secondLabel" : "length",
+  "firstParentType" : "QualifiedName",
+  "secondParentType" : "QualifiedName",
+  "firstPos" : 453,
+  "secondPos" : 463,
+  "firstEndPos" : 459,
+  "secondEndPos" : 469
+}, {
+  "firstType" : "PostfixExpression",
+  "secondType" : "PostfixExpression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ForStatement",
+  "secondParentType" : "ForStatement",
+  "firstPos" : 461,
+  "secondPos" : 497,
+  "firstEndPos" : 464,
+  "secondEndPos" : 500
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "i",
+  "secondLabel" : "i",
+  "firstParentType" : "PostfixExpression",
+  "secondParentType" : "PostfixExpression",
+  "firstPos" : 461,
+  "secondPos" : 497,
+  "firstEndPos" : 462,
+  "secondEndPos" : 498
+}, {
+  "firstType" : "POSTFIX_EXPRESSION_OPERATOR",
+  "secondType" : "POSTFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "++",
+  "secondLabel" : "++",
+  "firstParentType" : "PostfixExpression",
+  "secondParentType" : "PostfixExpression",
+  "firstPos" : 462,
+  "secondPos" : 498,
+  "firstEndPos" : 464,
+  "secondEndPos" : 500
+}, {
   "firstType" : "Block",
   "secondType" : "Block",
   "firstLabel" : "",
@@ -262,6 +482,39 @@
   "secondPos" : 524,
   "firstEndPos" : 492,
   "secondEndPos" : 528
+}, {
+  "firstType" : "QualifiedName",
+  "secondType" : "QualifiedName",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 508,
+  "secondPos" : 472,
+  "firstEndPos" : 523,
+  "secondEndPos" : 491
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "subarray",
+  "secondLabel" : "searchbuffer",
+  "firstParentType" : "QualifiedName",
+  "secondParentType" : "QualifiedName",
+  "firstPos" : 508,
+  "secondPos" : 472,
+  "firstEndPos" : 516,
+  "secondEndPos" : 484
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "length",
+  "secondLabel" : "length",
+  "firstParentType" : "QualifiedName",
+  "secondParentType" : "QualifiedName",
+  "firstPos" : 517,
+  "secondPos" : 485,
+  "firstEndPos" : 523,
+  "secondEndPos" : 491
 }, {
   "firstType" : "ForStatement",
   "secondType" : "ForStatement",
@@ -438,28 +691,6 @@
   "secondPos" : 580,
   "firstEndPos" : 761,
   "secondEndPos" : 670
-}, {
-  "firstType" : "PrimitiveType",
-  "secondType" : "PrimitiveType",
-  "firstLabel" : "byte",
-  "secondLabel" : "byte",
-  "firstParentType" : "VariableDeclarationStatement",
-  "secondParentType" : "ArrayType",
-  "firstPos" : 627,
-  "secondPos" : 359,
-  "firstEndPos" : 631,
-  "secondEndPos" : 363
-}, {
-  "firstType" : "SimpleName",
-  "secondType" : "SimpleName",
-  "firstLabel" : "a",
-  "secondLabel" : "buffer",
-  "firstParentType" : "VariableDeclarationFragment",
-  "secondParentType" : "SingleVariableDeclaration",
-  "firstPos" : 632,
-  "secondPos" : 366,
-  "firstEndPos" : 633,
-  "secondEndPos" : 372
 }, {
   "firstType" : "ArrayAccess",
   "secondType" : "ArrayAccess",

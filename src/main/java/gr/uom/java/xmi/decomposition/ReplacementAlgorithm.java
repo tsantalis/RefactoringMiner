@@ -3321,7 +3321,101 @@ public class ReplacementAlgorithm {
 					return replacementInfo.getReplacements();
 				}
 			}
+			//match loops where the if-break guard at the start of the body is merged into the loop condition as appended operands, or the reverse
+			if(breakGuardMergedIntoLoopCondition(statement1, statement2, true) || breakGuardMergedIntoLoopCondition(statement2, statement1, false)) {
+				return replacementInfo.getReplacements();
+			}
 			return CONTINUE_MATCHING;
+		}
+
+		//i.e., for(i=s; i < a.length; i++) { if(i + b.length > a.length) { break; } ... } -> for(i=s; i < c.length - d.length + 1; i++) { ... }
+		//with the operands mapped as sub-expressions, a.length -> c.length in the conditions and b.length -> d.length from the guard to the appended operands
+		private boolean breakGuardMergedIntoLoopCondition(AbstractCodeFragment loopWithGuard, AbstractCodeFragment loopWithMergedCondition, boolean guardInFirst) {
+			if(!(loopWithGuard instanceof CompositeStatementObject loop1) || !(loopWithMergedCondition instanceof CompositeStatementObject loop2))
+				return false;
+			CodeElementType type = loop1.getLocationInfo().getCodeElementType();
+			if(!type.equals(loop2.getLocationInfo().getCodeElementType()) || (!type.equals(CodeElementType.FOR_STATEMENT) && !type.equals(CodeElementType.WHILE_STATEMENT)))
+				return false;
+			CompositeStatementObject guard = leadingBreakGuard(loop1);
+			if(guard == null || leadingBreakGuard(loop2) != null)
+				return false;
+			AbstractExpression guardCondition = guard.getExpressions().get(0);
+			List<String> parts1 = loopHeaderParts(loop1.getString(), type);
+			List<String> parts2 = loopHeaderParts(loop2.getString(), type);
+			if(parts1 == null || parts2 == null || parts1.size() != parts2.size())
+				return false;
+			int conditionIndex = type.equals(CodeElementType.FOR_STATEMENT) ? 1 : 0;
+			AbstractExpression conditionExpression1 = loopConditionExpression(loop1, parts1.get(conditionIndex));
+			AbstractExpression conditionExpression2 = loopConditionExpression(loop2, parts2.get(conditionIndex));
+			if(conditionExpression1 == null || conditionExpression2 == null)
+				return false;
+			String condition1 = conditionExpression1.getString();
+			String condition2 = conditionExpression2.getString();
+			//the merged condition is the condition of the other loop followed by the appended operands, i.e., i < buffer.length - searchbuffer.length + 1
+			Matcher additive = ADDITIVE_OPERATOR.matcher(condition2);
+			while(additive.find()) {
+				String prefix = condition2.substring(0, additive.start());
+				String tail = condition2.substring(additive.start());
+				Map<String, String> renames = new LinkedHashMap<>();
+				if(!sameTokensWithRenames(condition1, prefix, renames))
+					continue;
+				boolean headersMatch = true;
+				for(int i=0; i<parts1.size(); i++) {
+					if(i != conditionIndex && !sameTokensWithRenames(parts1.get(i), parts2.get(i), renames)) {
+						headersMatch = false;
+						break;
+					}
+				}
+				if(!headersMatch)
+					continue;
+				List<String> operandPairs = guardExplainsAppendedOperands(guardCondition.getString(), condition1, tail);
+				if(operandPairs == null)
+					continue;
+				//the variable replacements found in the loop headers replace the conflicting ones, i.e., array -> searchbuffer
+				Set<Replacement> conflicting = new LinkedHashSet<>();
+				for(Replacement r : replacementInfo.getReplacements()) {
+					String before = guardInFirst ? r.getBefore() : r.getAfter();
+					String after = guardInFirst ? r.getAfter() : r.getBefore();
+					if((renames.containsKey(before) && !renames.get(before).equals(after)) || (renames.containsValue(after) && !after.equals(renames.get(before)))) {
+						conflicting.add(r);
+					}
+				}
+				replacementInfo.removeReplacements(conflicting);
+				for(Map.Entry<String, String> rename : renames.entrySet()) {
+					if(rename.getKey().equals(rename.getValue()))
+						continue;
+					Replacement r = guardInFirst ? new Replacement(rename.getKey(), rename.getValue(), ReplacementType.VARIABLE_NAME) : new Replacement(rename.getValue(), rename.getKey(), ReplacementType.VARIABLE_NAME);
+					if(!replacementInfo.getReplacements().contains(r)) {
+						replacementInfo.addReplacement(r);
+					}
+				}
+				String appended = tail.trim();
+				replacementInfo.addReplacement(guardInFirst ? new Replacement(guardCondition.getString(), appended, ReplacementType.BREAK_GUARD_MERGED_INTO_LOOP_CONDITION) :
+					new Replacement(appended, guardCondition.getString(), ReplacementType.BREAK_GUARD_MERGED_INTO_LOOP_CONDITION));
+				//the renamed operands of the conditions, i.e., array.length -> buffer.length
+				List<String> operands1 = Arrays.asList(LOOP_CONDITION_OPERATOR.split(condition1.trim()));
+				List<String> operands2 = Arrays.asList(LOOP_CONDITION_OPERATOR.split(prefix.trim()));
+				for(int i=0; i<operands1.size() && i<operands2.size(); i++) {
+					if(!operands1.get(i).equals(operands2.get(i))) {
+						addOperandMapping(conditionExpression1, operands1.get(i), conditionExpression2, operands2.get(i), guardInFirst);
+					}
+				}
+				//the guard operands explaining the appended operands, i.e., subarray.length -> searchbuffer.length
+				for(int i=0; i<operandPairs.size(); i+=2) {
+					addOperandMapping(guardCondition, operandPairs.get(i), conditionExpression2, operandPairs.get(i+1), guardInFirst);
+				}
+				return true;
+			}
+			return false;
+		}
+
+		private void addOperandMapping(AbstractExpression expressionWithGuard, String operandWithGuard, AbstractExpression mergedExpression, String mergedOperand, boolean guardInFirst) {
+			List<LeafExpression> leaves1 = expressionWithGuard.findExpression(operandWithGuard);
+			List<LeafExpression> leaves2 = mergedExpression.findExpression(mergedOperand);
+			if(leaves1.size() == 1 && leaves2.size() == 1) {
+				LeafMapping leafMapping = guardInFirst ? new LeafMapping(leaves1.get(0), leaves2.get(0), container1, container2) : new LeafMapping(leaves2.get(0), leaves1.get(0), container1, container2);
+				replacementInfo.addSubExpressionMapping(leafMapping);
+			}
 		}
 
 		private Set<Replacement> matchLoopsAndTryStatements() throws RefactoringMinerTimedOutException {
@@ -8668,4 +8762,138 @@ public class ReplacementAlgorithm {
 			parentMapper.addPendingAnonymousClassDiff(anonymousClassDiff, statement1, statement2);
 		}
 	}
+
+	private static final Pattern LOOP_CONDITION_TOKEN = Pattern.compile("[A-Za-z_$][A-Za-z0-9_$]*|\\d+|\\S");
+	private static final Pattern LOOP_CONDITION_OPERATOR = Pattern.compile("\\s(<=|>=|<|>|\\+|-)\\s");
+	private static final Pattern ADDITIVE_OPERATOR = Pattern.compile("\\s[+-]\\s");
+	private static final Pattern SIMPLE_OPERAND = Pattern.compile("\\d+|[A-Za-z_$][A-Za-z0-9_$]*(\\.[A-Za-z_$][A-Za-z0-9_$]*)*");
+
+	//the if statement without else containing only a break, preceded in the loop body only by variable declarations the guard does not use,
+	//i.e., boolean found = true; if(i + subarray.length > array.length) { break; }
+	private static CompositeStatementObject leadingBreakGuard(CompositeStatementObject loop) {
+		List<AbstractStatement> body = loop.getStatements();
+		if(body.size() == 1 && body.get(0).getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+			body = ((CompositeStatementObject)body.get(0)).getStatements();
+		}
+		int index = 0;
+		while(index < body.size() && body.get(index).getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT))
+			index++;
+		if(index == body.size() || !(body.get(index) instanceof CompositeStatementObject guard) || !guard.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT))
+			return null;
+		Set<String> guardVariables = new LinkedHashSet<>();
+		for(LeafExpression variable : guard.getExpressions().get(0).getVariables())
+			guardVariables.add(variable.getString());
+		for(int i=0; i<index; i++) {
+			for(VariableDeclaration declaration : body.get(i).getVariableDeclarations()) {
+				if(guardVariables.contains(declaration.getVariableName()))
+					return null;
+			}
+		}
+		List<AbstractCodeFragment> leaves = guard.getLeaves();
+		if(guard.getExpressions().size() != 1 || guard.getStatements().size() != 1 || leaves.size() != 1 ||
+				!leaves.get(0).getLocationInfo().getCodeElementType().equals(CodeElementType.BREAK_STATEMENT))
+			return null;
+		return guard;
+	}
+
+	//the initializers, condition and updaters of a for loop, or the condition of a while loop
+	private static List<String> loopHeaderParts(String loop, CodeElementType type) {
+		String keyword = type.equals(CodeElementType.FOR_STATEMENT) ? "for(" : "while(";
+		if(!loop.startsWith(keyword) || !loop.endsWith(")"))
+			return null;
+		String header = loop.substring(keyword.length(), loop.length()-1);
+		if(type.equals(CodeElementType.WHILE_STATEMENT))
+			return List.of(header.trim());
+		String[] parts = header.split(";", -1);
+		if(parts.length != 3)
+			return null;
+		List<String> result = new ArrayList<>();
+		for(String part : parts)
+			result.add(part.trim());
+		return result;
+	}
+
+	//the same tokens, except for identifiers consistently renamed, i.e., i < array.length -> i < buffer.length with array -> buffer
+	private static boolean sameTokensWithRenames(String s1, String s2, Map<String, String> renames) {
+		List<String> tokens1 = loopConditionTokens(s1);
+		List<String> tokens2 = loopConditionTokens(s2);
+		if(tokens1.size() != tokens2.size())
+			return false;
+		for(int i=0; i<tokens1.size(); i++) {
+			String t1 = tokens1.get(i);
+			String t2 = tokens2.get(i);
+			boolean identifiers = Character.isJavaIdentifierStart(t1.charAt(0)) && Character.isJavaIdentifierStart(t2.charAt(0));
+			boolean memberAccess = i > 0 && tokens1.get(i-1).equals(".");
+			if(!identifiers || memberAccess) {
+				if(!t1.equals(t2))
+					return false;
+				continue;
+			}
+			//unchanged identifiers are kept as identity pairs, so that no other identifier is renamed to them
+			if(renames.containsKey(t1)) {
+				if(!renames.get(t1).equals(t2))
+					return false;
+			}
+			else if(renames.containsValue(t2)) {
+				return false;
+			}
+			else {
+				renames.put(t1, t2);
+			}
+		}
+		return true;
+	}
+
+	private static List<String> loopConditionTokens(String s) {
+		List<String> tokens = new ArrayList<>();
+		Matcher m = LOOP_CONDITION_TOKEN.matcher(s);
+		while(m.find())
+			tokens.add(m.group());
+		return tokens;
+	}
+
+	//the operands of the guard not in the loop condition explain the appended operands one by one (the same member accesses, i.e., subarray.length -> searchbuffer.length),
+	//while the integer literals account for the strict and non-strict comparison change, i.e., i + n > m -> i < m - n + 1
+	//returns the guard and appended operands as consecutive pairs, or null
+	private static List<String> guardExplainsAppendedOperands(String guardCondition, String condition, String tail) {
+		List<String> guardOperands = Arrays.asList(LOOP_CONDITION_OPERATOR.split(guardCondition.trim()));
+		List<String> conditionOperands = Arrays.asList(LOOP_CONDITION_OPERATOR.split(condition.trim()));
+		if(guardOperands.size() < 2 || !guardOperands.containsAll(conditionOperands))
+			return null;
+		List<String> extraOperands = new ArrayList<>(guardOperands);
+		for(String operand : conditionOperands)
+			extraOperands.remove(operand);
+		List<String> appendedOperands = new ArrayList<>();
+		for(String operand : ADDITIVE_OPERATOR.split(tail.trim().substring(1).trim())) {
+			String trimmed = operand.trim();
+			if(!SIMPLE_OPERAND.matcher(trimmed).matches())
+				return null;
+			if(!Character.isDigit(trimmed.charAt(0)))
+				appendedOperands.add(trimmed);
+		}
+		if(appendedOperands.isEmpty() || appendedOperands.size() != extraOperands.size())
+			return null;
+		List<String> pairs = new ArrayList<>();
+		for(int i=0; i<appendedOperands.size(); i++) {
+			String extra = extraOperands.get(i);
+			String appended = appendedOperands.get(i);
+			String memberAccess1 = extra.contains(".") ? extra.substring(extra.indexOf(".")) : "";
+			String memberAccess2 = appended.contains(".") ? appended.substring(appended.indexOf(".")) : "";
+			if(!SIMPLE_OPERAND.matcher(extra).matches() || !memberAccess1.equals(memberAccess2))
+				return null;
+			pairs.add(extra);
+			pairs.add(appended);
+		}
+		return pairs;
+	}
+
+	//the expression of the loop condition, i.e., i < array.length in for(int i=startIndex; i < array.length; i++)
+	private static AbstractExpression loopConditionExpression(CompositeStatementObject loop, String condition) {
+		for(AbstractExpression expression : loop.getExpressions()) {
+			if(expression.getString().equals(condition))
+				return expression;
+		}
+		return null;
+	}
+
 }

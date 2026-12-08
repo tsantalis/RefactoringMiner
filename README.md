@@ -52,6 +52,8 @@ Table of Contents
       * [Python Benchmark](documentation/accuracy.md#python-benchmark)
 	  * [Kotlin Benchmark](documentation/accuracy.md#kotlin-benchmark)
       * [JavaScript Benchmark](documentation/accuracy.md#javascript-benchmark)
+      * [C/C++ Benchmark](documentation/accuracy.md#cc-benchmark)
+      * [SMART Diff Benchmark](documentation/accuracy.md#smart-diff-benchmark)
    * [How to build RefactoringMiner](documentation/how-to.md#how-to-build-refactoringminer)
    * [How to test RefactoringMiner](documentation/how-to.md#how-to-test-refactoringminer)
    * [How to use RefactoringMiner as a maven dependency](documentation/how-to.md#how-to-use-refactoringminer-as-a-maven-dependency)

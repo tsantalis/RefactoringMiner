@@ -419,6 +419,32 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Move Code| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Conditional With Ternary| 3  |  0  |  0  | 1.000  | 1.000|
 
+## C/C++ Benchmark
+**Source**: Nicholas Stafford, "srcMove: Detecting and Describing Source-Code Moves," Master's thesis, Kent State University, December 2026.
+
+**Properties**: 45 commits from 4 open-source projects (Notepad++, OpenCV, SQLite, zlib), the commits named in the thesis as move-related (sqlite 46a692c0, which replaces a file with a newer implementation, is excluded); 31 commits have refactorings of the types below
+
+**Commit dates**: between December 4th, 2016 and August 17th, 2026
+
+**File**: [cpp-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/cpp-dataset/data.json)
+
+**Scope**: the commits are labelled for function-level moves only, i.e., `Move Method`, `Move And Rename Method`, `Pull Up Method`, `Extract Method`, `Extract And Move Method`, `Inline Method`, `Move And Inline Method` and `Move Code`.
+The other 14 commits only reorder statements or struct fields, move or replace whole files, or have no move.
+
+As of **December 8, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|346  |  8  | 10  | 0.977  | 0.972|
+|Extract Method|17  |  1  |  3  | 0.944  | 0.850|
+|Inline Method| 2  |  0  |  0  | 1.000  | 1.000|
+|Move Method|296  |  5  |  2  | 0.983  | 0.993|
+|Move And Rename Method| 3  |  0  |  1  | 1.000  | 0.750|
+|Pull Up Method| 4  |  0  |  0  | 1.000  | 1.000|
+|Extract And Move Method|22  |  1  |  3  | 0.957  | 0.880|
+|Move And Inline Method| 1  |  1  |  0  | 0.500  | 1.000|
+|Move Code| 1  |  0  |  1  | 1.000  | 0.500|
+
 ## SMART Diff Benchmark
 **Source**: SMART Diff, an IntelliJ plugin for structure-aware diffs, [real-commit relationship labels](https://github.com/agadek/smart-diff/tree/main/src/test/testData) (`src/test/testData/<language>/relationships/commits`)
 

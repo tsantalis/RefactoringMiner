@@ -9,6 +9,7 @@ import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLModel;
 import gr.uom.java.xmi.UMLImport;
 import gr.uom.java.xmi.UMLOperation;
+import gr.uom.java.xmi.UMLTypeParameter;
 import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.VariableDeclarationContainer;
@@ -405,15 +406,18 @@ public class OperationInvocation extends AbstractCall {
 		if(this.methodName.equals(LANG.THIS) && operation.getClassName().equals(callerOperation.getClassName()) && operationName.equals(callerOperation.getName())) {
     		constructorCall = true;
     	}
-    	boolean equalName = this.methodName.equals(operationName);
-		if(this.methodName.contains("::") && !operationName.contains("::")) {
-			String lastName = this.methodName.substring(this.methodName.lastIndexOf("::") + 2, this.methodName.length());
+    	//the explicit template arguments of a C++ call are not part of the name of the called function,
+    	//i.e., magnitude<common::Sqrt32f<RVV_F32M8>>(x, y, dst, len) calls magnitude (opencv 547cef4e)
+    	String methodName = withoutTemplateArguments(this.methodName);
+    	boolean equalName = methodName.equals(operationName);
+		if(methodName.contains("::") && !operationName.contains("::")) {
+			String lastName = methodName.substring(methodName.lastIndexOf("::") + 2, methodName.length());
 			if(operationName.equals(lastName))
 				equalName = true;
 		}
-		else if(!this.methodName.contains("::") && operationName.contains("::")) {
+		else if(!methodName.contains("::") && operationName.contains("::")) {
 			String lastName = operationName.substring(operationName.lastIndexOf("::") + 2, operationName.length());
-			if(this.methodName.equals(lastName))
+			if(methodName.equals(lastName))
 				equalName = true;
 		}
 		if(!equalName && !constructorCall) {
@@ -627,7 +631,7 @@ public class OperationInvocation extends AbstractCall {
     			if(!parameterType.getClassType().equals(inferredArgumentTypes.get(i).toString()) &&
     					!parameterType.toString().equals(inferredArgumentTypes.get(i).toString()) &&
     					!compatibleTypes(parameter, inferredArgumentTypes.get(i), classDiff, modelDiff) &&
-    					!pythonMatch) {
+    					!pythonMatch && !templateParameterType(parameterType, operation)) {
     				return false;
     			}
     		}
@@ -793,6 +797,41 @@ public class OperationInvocation extends AbstractCall {
     	boolean varargsParameter = parameter.isVarargs();
 		return compatibleTypes(parameterType, type, classDiff, modelDiff, varargsParameter);
     }
+
+	private static String withoutTemplateArguments(String name) {
+		if(!name.endsWith(">")) {
+			return name;
+		}
+		int depth = 0;
+		for(int i=name.length()-1; i>0; i--) {
+			char c = name.charAt(i);
+			if(c == '>') {
+				depth++;
+			}
+			else if(c == '<') {
+				depth--;
+				if(depth == 0) {
+					return name.substring(0, i);
+				}
+			}
+		}
+		return name;
+	}
+
+	//a C/C++ parameter typed by a template parameter of the function, with its qualifiers and pointer or reference operators, deduced from any argument,
+	//i.e., const T* x of template <typename SQRT_T, typename T> int magnitude(const T* x, ...) called with const float* x (opencv 547cef4e)
+	private static boolean templateParameterType(UMLType parameterType, VariableDeclarationContainer operation) {
+		if(!(operation instanceof UMLOperation umlOperation) || umlOperation.getTypeParameters().isEmpty()) {
+			return false;
+		}
+		String baseType = parameterType.toString().replaceAll("\\b(const|volatile)\\b", "").replaceAll("[*&\\s]", "");
+		for(UMLTypeParameter typeParameter : umlOperation.getTypeParameters()) {
+			if(typeParameter.getName().equals(baseType)) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 	public static boolean compatibleTypes(UMLType parameterType, UMLType type, UMLAbstractClassDiff classDiff,
 			UMLModelDiff modelDiff, boolean varargsParameter) {

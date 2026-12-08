@@ -1111,7 +1111,8 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 					this.containsRenamedAttributeWithIdenticalTypeAndInitializer(attribute) ||
 					this.containsAttributeWithTheSameNameIgnoringCase(attribute) ||
 					(pattern != null && this.containsAttributeWithTheSameRenamePattern(attribute, pattern)) ||
-					(fileNamePattern != null && this.containsAttributeWithTheSameRenamePattern(attribute, fileNamePattern))) {
+					(fileNamePattern != null && this.containsAttributeWithTheSameRenamePattern(attribute, fileNamePattern)) ||
+					includedModuleContainsAttribute(attribute)) {
 				commonAttributes.add(attribute);
 				if(this.containsIdenticalAttributeIncludingAnnotation(attribute)) {
 					identicalAttributes.add(attribute);
@@ -1293,6 +1294,15 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 				}
 			}
 		}
+		//the added operations of a class with the same name calling the common operations, i.e., magnitude32f and magnitude64f calling the template magnitude
+		//in magnitude.hpp moved to magnitude.cpp (opencv 547cef4e)
+		if(this.getNonQualifiedName().equals(umlClass.getNonQualifiedName())) {
+			for(UMLOperation unmatchedOperation : unmatchedOperations) {
+				if(!unmatchedCalledOperations.contains(unmatchedOperation) && callsAnyOperation(unmatchedOperation, commonOperations)) {
+					unmatchedCalledOperations.add(unmatchedOperation);
+				}
+			}
+		}
 		if((commonOperations.size() + unmatchedCalledOperations.size() > Math.floor(totalOperations/2.0) && (commonAttributes.size() > 2 || totalAttributes == 0))) {
 			return new MatchResult(commonOperations.size() + unmatchedCalledOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, true);
 		}
@@ -1300,6 +1310,30 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 			return new MatchResult(commonOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, true);
 		}
 		return new MatchResult(commonOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, false);
+	}
+
+	//an attribute declared in a C/C++ file included by this file, which is textually part of this file,
+	//i.e., the constants of hal_rvv_1p0/sincos.hpp included by polar_to_cart.hpp and inlined in polar_to_cart.cpp (opencv 547cef4e)
+	private boolean includedModuleContainsAttribute(UMLAttribute attribute) {
+		if(this instanceof UMLClass umlClass) {
+			for(UMLClass includedModule : umlClass.getIncludedModules()) {
+				if(includedModule.containsAttributeWithTheSameNameIgnoringChangedType(attribute)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean callsAnyOperation(UMLOperation caller, List<UMLOperation> operations) {
+		for(AbstractCall invocation : caller.getAllOperationInvocations()) {
+			for(UMLOperation operation : operations) {
+				if(operation != caller && invocation.matchesOperation(operation, caller, null, null)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	//the same file of the same declared package in another source folder, i.e., a module renamed from avro-serializer-deserializer to serializer-deserializer

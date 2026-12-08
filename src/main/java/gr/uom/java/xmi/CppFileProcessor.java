@@ -788,17 +788,35 @@ public class CppFileProcessor {
 
 	static ParsedFile parseWithPreamble(String filePath, String fileContent, boolean astDiff) throws CoreException {
 		IASTTranslationUnit translationUnit = parse(filePath, fileContent, astDiff, "");
+		//a file whose code is all in a branch of a macro defined in another file, i.e., #if CV_HAL_RVV_1P0_ENABLED of opencv 547cef4e, has no active code,
+		//and the parser does not expand the macros defined and called in that branch, so the functions they define are missing from the model,
+		//while the same code without the condition in the parent commit has them, so the file is parsed again with the macro defined in the included file
+		String enabledConditions = enabledFileConditions(translationUnit, fileContent);
+		if(!enabledConditions.isEmpty()) {
+			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, enabledConditions);
+			if(problems(reparsed) <= problems(translationUnit, true)) {
+				translationUnit = reparsed;
+			}
+			else {
+				enabledConditions = "";
+			}
+		}
 		//C code uses as names the keywords of C++, i.e., new in attribute *new or class in int class of openpbs before its migration to C++,
 		//which CDT parses as problems, so the file is parsed again with these keywords defined as names in the included file
 		String keywords = keywordNames(filePath) ? keywordNames(translationUnit, fileContent, Set.of()) : "";
 		if(!keywords.isEmpty()) {
-			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, keywords);
+			String extendedPreamble = enabledConditions.isEmpty() ? keywords : enabledConditions + "\n" + keywords;
+			IASTTranslationUnit reparsed = parse(filePath, fileContent, astDiff, extendedPreamble);
 			if(problems(reparsed) < problems(translationUnit)) {
 				translationUnit = reparsed;
+				keywords = extendedPreamble;
 			}
 			else {
-				keywords = "";
+				keywords = enabledConditions;
 			}
+		}
+		else {
+			keywords = enabledConditions;
 		}
 		//CDT parses the string literals concatenated with the string macros defined in the headers it does not have, i.e., PARSE_A " and " PARSE_B,
 		//as several statements with problems, so the file is parsed again with these macros defined as empty strings in the included file
@@ -2976,6 +2994,67 @@ public class CppFileProcessor {
 	}
 
 	//the number of syntax problems in the file
+	//the definitions of the macros of the outermost branches not taken, when the file has no active code outside them but namespaces,
+	//and the file does not define the macro, i.e., #define CV_HAL_RVV_1P0_ENABLED 1 for namespace cv { #if CV_HAL_RVV_1P0_ENABLED ... #endif }
+	private static String enabledFileConditions(IASTTranslationUnit translationUnit, String fileContent) {
+		if(hasActiveCode(translationUnit.getDeclarations(), translationUnit.getFilePath())) {
+			return "";
+		}
+		Set<String> definitions = new LinkedHashSet<>();
+		Deque<Boolean> taken = new ArrayDeque<>();
+		for(IASTPreprocessorStatement statement : translationUnit.getAllPreprocessorStatements()) {
+			if(!inFile(statement, translationUnit.getFilePath())) {
+				continue;
+			}
+			if(statement instanceof IASTPreprocessorIfStatement ifStatement) {
+				String condition = String.valueOf(ifStatement.getCondition()).strip();
+				if(!ifStatement.taken() && !taken.contains(false) && condition.matches("[A-Za-z_]\\w*") &&
+						!Pattern.compile("#\\s*define\\s+" + condition + "\\b").matcher(fileContent).find()) {
+					definitions.add("#define " + condition + " 1");
+				}
+				taken.push(ifStatement.taken());
+			}
+			else if(statement instanceof IASTPreprocessorIfdefStatement ifdefStatement) {
+				taken.push(ifdefStatement.taken());
+			}
+			else if(statement instanceof IASTPreprocessorIfndefStatement ifndefStatement) {
+				taken.push(ifndefStatement.taken());
+			}
+			else if(statement instanceof IASTPreprocessorEndifStatement && !taken.isEmpty()) {
+				taken.pop();
+			}
+		}
+		return String.join("\n", definitions);
+	}
+
+	//whether the declarations of the file have code other than namespaces and linkage specifications without code
+	private static boolean hasActiveCode(IASTDeclaration[] declarations, String filePath) {
+		for(IASTDeclaration declaration : declarations) {
+			if(!inFile(declaration, filePath)) {
+				continue;
+			}
+			if(declaration instanceof ICPPASTNamespaceDefinition namespace) {
+				if(hasActiveCode(namespace.getDeclarations(), filePath)) {
+					return true;
+				}
+			}
+			else if(declaration instanceof ICPPASTLinkageSpecification linkage) {
+				if(hasActiveCode(linkage.getDeclarations(), filePath)) {
+					return true;
+				}
+			}
+			else {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//whether the node is in the file itself, not in the stubs or the declarations included before it
+	private static boolean inFile(IASTNode node, String filePath) {
+		return node.getFileLocation() != null && node.getFileLocation().getFileName().equals(filePath);
+	}
+
 	public static int problems(IASTTranslationUnit translationUnit) {
 		return problems(translationUnit, false);
 	}

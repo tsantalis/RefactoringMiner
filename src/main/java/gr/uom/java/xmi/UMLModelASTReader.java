@@ -1,5 +1,8 @@
 package gr.uom.java.xmi;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
@@ -83,6 +86,37 @@ public class UMLModelASTReader {
 			else if(PathFileUtils.isCppFile(filePath) || PathFileUtils.isCFile(filePath)) {
 				CppFileProcessor processor = new CppFileProcessor(umlModel);
 				processor.processCppFile(filePath, fileContent, astDiff);
+			}
+		}
+		resolveIncludedModules();
+	}
+
+	//the C/C++ files of the model included by each C/C++ file, i.e., hal_rvv_1p0/sincos.hpp included by hal/riscv-rvv/hal_rvv_1p0/polar_to_cart.hpp
+	private void resolveIncludedModules() {
+		Map<String, List<UMLClass>> modulesByFileName = new HashMap<>();
+		for(UMLClass umlClass : umlModel.getClassList()) {
+			String sourceFile = umlClass.getSourceFile();
+			if(umlClass.isModule() && (PathFileUtils.isCppFile(sourceFile) || PathFileUtils.isCFile(sourceFile))) {
+				modulesByFileName.computeIfAbsent(sourceFile.substring(sourceFile.lastIndexOf("/") + 1), k -> new ArrayList<>()).add(umlClass);
+			}
+		}
+		for(List<UMLClass> modules : modulesByFileName.values()) {
+			for(UMLClass module : modules) {
+				for(UMLPreprocessorStatement statement : module.getPreprocessorStatements()) {
+					if(statement.getType() == UMLPreprocessorStatement.Directive.INCLUDE && statement.getName().isPresent()) {
+						String includedPath = statement.getName().get();
+						List<UMLClass> included = new ArrayList<>();
+						for(UMLClass candidate : modulesByFileName.getOrDefault(includedPath.substring(includedPath.lastIndexOf("/") + 1), List.of())) {
+							if(candidate != module && (candidate.getSourceFile().equals(includedPath) || candidate.getSourceFile().endsWith("/" + includedPath))) {
+								included.add(candidate);
+							}
+						}
+						//an include matching several files of the model is ambiguous without the include paths
+						if(included.size() == 1) {
+							module.addIncludedModule(included.get(0));
+						}
+					}
+				}
 			}
 		}
 	}

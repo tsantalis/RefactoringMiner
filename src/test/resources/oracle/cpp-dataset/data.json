@@ -44,9 +44,9 @@
       {
         "type": "Move Code",
         "description": "Move Code from public IndentationSubDlg::run_dlgProc(message UINT, wParam WPARAM, lParam LPARAM) : intptr_t to public LanguageSubDlg::run_dlgProc(message UINT, wParam WPARAM, lParam LPARAM) : intptr_t in class preferenceDlg",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -412,9 +412,9 @@
       {
         "type": "Extract Method",
         "description": "Extract Method public set_uniq(gen set_rand_t*, ptr const void*) : void extracted from public set_start(set set_t*) : void in class skipset",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -598,9 +598,9 @@
       {
         "type": "Move And Rename Method",
         "description": "Move And Rename Method public openvx_FAST(_img InputArray, keypoints std.vector<KeyPoint>&, _threshold int, nonmaxSuppression bool, type int) : bool from class fast.cv to public ovx_hal_FAST(src_data const uchar*, src_step size_t, width int, height int, keypoints_data uchar*, keypoints_count size_t*, threshold int, nonmax_suppression bool, dtype int) : int from class openvx_hal",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -660,9 +660,9 @@
       {
         "type": "Move Method",
         "description": "Move Method public getMenuPosition(id const char*) : MenuPosition& from class localization to public getMenuPosition(id const char*) : const MenuPosition& from class localization.MenuPosition",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -880,9 +880,9 @@
       {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public SetCandidateWindowPos(pos Point, rcClient PRectangle, lineHeight int) : void extracted from public ScintillaWin::SetCandidateWindowPos() : void in class ScintillaWin & moved to class ScintillaWin..IMContext",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -2848,9 +2848,41 @@
       {
         "type": "Move Method",
         "description": "Move Method public JacobiSVDImpl_(At _Tp*, astep size_t, _W _Tp*, Vt _Tp*, vstep size_t, m int, n int, n1 int, minval double, eps _Tp) : void from class lapack.cv to public JacobiSVDImpl_(At _Tp*, astep size_t, _W _Tp*, Vt _Tp*, vstep size_t, m int, n int, n1 int, minval double, eps _Tp) : void from class lapack.simd.cv",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public VBLAS<double>::givens(a double*, b double*, n int, c double, s double) : int from class lapack.cv to public VBLAS<double>::givens(a double*, b double*, n int, c double, s double) : int from class lapack.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public VBLAS<float>::givens(a float*, b float*, n int, c float, s float) : int from class lapack.cv to public VBLAS<float>::givens(a float*, b float*, n int, c float, s float) : int from class lapack.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public VBLAS<double>::dot(a const double*, b const double*, n int, result double*) : int from class lapack.cv to public VBLAS<double>::dot(a const double*, b const double*, n int, result double*) : int from class lapack.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public VBLAS<float>::dot(a const float*, b const float*, n int, result float*) : int from class lapack.cv to public VBLAS<float>::dot(a const float*, b const float*, n int, result float*) : int from class lapack.simd.cv",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -2866,9 +2898,9 @@
       {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public CellBitMasks(onlyCellPixelRatio const Mat&, markerSize int, validBitIdThreshold float) extracted from public Dictionary::identify(onlyCellPixelRatio const Mat&, idx int&, rotation int&, maxCorrectionRate double, validBitIdThreshold float) : bool in class aruco_dictionary.cv.aruco & moved to class aruco_dictionary.cv.aruco.CellBitMasks",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -2910,9 +2942,9 @@
       {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public ScharrDerivInvoker_SIMD(src const Mat&, dst Mat&, range const Range&) : void extracted from public cv::detail::ScharrDerivInvoker::operator ()(range const Range&) : void in class lkpyramid & moved to class lkpyramid.simd.cv.detail",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -2994,17 +3026,17 @@
       {
         "type": "Extract Method",
         "description": "Extract Method public getSampleExifData() : std.vector<uchar> extracted from public Imgcodecs_Jpeg_ReadWriteWithExif_Test::TestBody() : void in class test_exif.opencv_test.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       },
       {
         "type": "Extract Method",
         "description": "Extract Method public getSampleExifData() : std.vector<uchar> extracted from public Imgcodecs_Png_ReadWriteWithExif_Test::TestBody() : void in class test_exif.opencv_test.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "Manual",
         "validators": "Nikos"
       }
     ]
@@ -3076,201 +3108,241 @@
       {
         "type": "Move Method",
         "description": "Move Method public filterInit(context cvhalFilter2D**, kernel_data uchar*, kernel_step size_t, kernel_type int, kernel_width int, kernel_height int, arg6 int, arg7 int, src_type int, dst_type int, borderType int, delta double, anchor_x int, anchor_y int, arg14 bool, arg15 bool) : int from class filter.cv.cv_hal_rvv.filter to public filterInit(context cvhalFilter2D**, kernel_data uchar*, kernel_step size_t, kernel_type int, kernel_width int, kernel_height int, arg6 int, arg7 int, src_type int, dst_type int, borderType int, delta double, anchor_x int, anchor_y int, arg14 bool, arg15 bool) : int from class filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public process3(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, dst uchar*) : void from class filter.cv.cv_hal_rvv.filter to public process3(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, dst uchar*) : void from class filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public process5(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, row3 const uchar*, row4 const uchar*, dst uchar*) : void from class filter.cv.cv_hal_rvv.filter to public process5(anchor int, left int, right int, delta float, kernel const float*, row0 const uchar*, row1 const uchar*, row2 const uchar*, row3 const uchar*, row4 const uchar*, dst uchar*) : void from class filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public filter(start int, end int, data Filter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.filter to public filter(start int, end int, data Filter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public filter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.filter to public filter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public filterFree(context cvhalFilter2D*) : int from class filter.cv.cv_hal_rvv.filter to public filterFree(context cvhalFilter2D*) : int from class filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public sepFilterInit(context cvhalFilter2D**, src_type int, dst_type int, kernel_type int, kernelx_data uchar*, kernelx_length int, kernely_data uchar*, kernely_length int, anchor_x int, anchor_y int, delta double, borderType int) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilterInit(context cvhalFilter2D**, src_type int, dst_type int, kernel_type int, kernelx_data uchar*, kernelx_length int, kernely_data uchar*, kernely_length int, anchor_x int, anchor_y int, delta double, borderType int) : int from class sep_filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public sepFilter(start int, end int, data sepFilter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilter(start int, end int, data sepFilter2D*, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class sep_filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public sepFilter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilter(context cvhalFilter2D*, src_data uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, full_width int, full_height int, offset_x int, offset_y int) : int from class sep_filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public sepFilterFree(context cvhalFilter2D*) : int from class filter.cv.cv_hal_rvv.sepFilter to public sepFilterFree(context cvhalFilter2D*) : int from class sep_filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public gaussianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class filter.cv.cv_hal_rvv.gaussianBlurBinomial to public gaussianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class gaussian_blur.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public gaussianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class filter.cv.cv_hal_rvv.gaussianBlurBinomial to public gaussianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, border_type int) : int from class gaussian_blur.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public gaussianBlurBinomial(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, margin_left size_t, margin_top size_t, margin_right size_t, margin_bottom size_t, ksize size_t, border_type int) : int from class filter.cv.cv_hal_rvv.gaussianBlurBinomial to public gaussianBlurBinomial(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, margin_left size_t, margin_top size_t, margin_right size_t, margin_bottom size_t, ksize size_t, border_type int) : int from class gaussian_blur.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public medianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class filter.cv.cv_hal_rvv.medianBlur to public medianBlurC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class median_blur.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public medianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class filter.cv.cv_hal_rvv.medianBlur to public medianBlurC4(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int) : int from class median_blur.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public medianBlur(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, ksize int) : int from class filter.cv.cv_hal_rvv.medianBlur to public medianBlur(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, ksize int) : int from class median_blur.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public boxFilterC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class filter.cv.cv_hal_rvv.boxFilter to public boxFilterC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class box_filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public boxFilterC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class filter.cv.cv_hal_rvv.boxFilter to public boxFilterC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, full_width int, full_height int, offset_x int, offset_y int, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class box_filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public boxFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, src_depth int, dst_depth int, cn int, margin_left int, margin_top int, margin_right int, margin_bottom int, ksize_width size_t, ksize_height size_t, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class filter.cv.cv_hal_rvv.boxFilter to public boxFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, src_depth int, dst_depth int, cn int, margin_left int, margin_top int, margin_right int, margin_bottom int, ksize_width size_t, ksize_height size_t, anchor_x int, anchor_y int, normalize bool, border_type int) : int from class box_filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public bilateralFilter8UC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter8UC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public bilateralFilter8UC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter8UC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, color_weight const float*) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public bilateralFilter32FC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter32FC1(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public bilateralFilter32FC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter32FC3(start int, end int, src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, radius int, maxk int, space_ofs const int*, space_weight const float*, expLUT const float*, scale_index float) : int from class bilateral_filter.cv.rvv_hal.imgproc.",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public bilateralFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, d int, sigma_color double, sigma_space double, border_type int) : int from class filter.cv.cv_hal_rvv.bilateralFilter to public bilateralFilter(src_data const uchar*, src_step size_t, dst_data uchar*, dst_step size_t, width int, height int, depth int, cn int, d int, sigma_color double, sigma_space double, border_type int) : int from class bilateral_filter.cv.rvv_hal.imgproc",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
       {
         "type": "Move Method",
         "description": "Move Method public invoke(height int, func std.function<int(int, int, Args...)>, args Args&&) : int from class filter.cv.cv_hal_rvv.filter to public invoke(height int, func std.function<int(int, int, Args...)>, args Args&&) : int from class common.cv.rvv_hal.imgproc.common",
-        "comment": "false negative of RefactoringMiner",
+        "comment": null,
         "validation": "TP",
-        "detectionTools": "",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public sBGRtoBGR(src const unsigned char*, dst unsigned char*, n int, scn int, dcn int, bi int) : void from class hal_rvv_071.cv.cv_hal_rvv to public sBGRtoBGR(src const unsigned char*, dst unsigned char*, n int, scn int, dcn int, bi int) : void from class color.cv.rvv_hal.imgproc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public borderInterpolate(p int, len int, borderType int) : int from class filter.cv.cv_hal_rvv.filter to public borderInterpolate(p int, len int, borderType int) : int from class common.cv.rvv_hal.imgproc.common",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public vBGRtoBGR(src const unsigned char*, dst unsigned char*, index const unsigned char*, n int, scn int, dcn int, vsize_pixels int, vsize const int) : void from class hal_rvv_071.cv.cv_hal_rvv to public vBGRtoBGR(src const unsigned char*, dst unsigned char*, index const unsigned char*, n int, scn int, dcn int, vsize_pixels int, vsize const int) : void from class color.cv.rvv_hal.imgproc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public cvtBGRtoBGR(src_data const unsigned char*, src_step size_t, dst_data unsigned char*, dst_step size_t, width int, height int, depth int, scn int, dcn int, swapBlue bool) : int from class hal_rvv_071.cv.cv_hal_rvv to public cvtBGRtoBGR(src_data const unsigned char*, src_step size_t, dst_data unsigned char*, dst_step size_t, width int, height int, depth int, scn int, dcn int, swapBlue bool) : int from class color.cv.rvv_hal.imgproc",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method public SinCos32f(angle T, sinval T&, cosval T&, scale float, cos_p2 T, cos_p0 T, vl size_t) : void from class sincos.cv.cv_hal_rvv.detail to public SinCos32f(angle T, sinval T&, cosval T&, scale float, cos_p2 T, cos_p0 T, vl size_t) : void from class polar_to_cart.cv.rvv_hal.core.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]

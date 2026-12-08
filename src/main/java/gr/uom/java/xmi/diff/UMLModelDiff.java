@@ -973,6 +973,24 @@ public class UMLModelDiff {
 		return null;
 	}
 
+	//the inner classes of the removed class moved to the added class or its package
+	private int matchingMovedInnerClasses(UMLClass removedClass, UMLClass addedClass) {
+		int count = 0;
+		for(UMLClassMoveDiff classMoveDiff : classMoveDiffList) {
+			UMLClass originalClass = classMoveDiff.getOriginalClass();
+			UMLClass movedClass = classMoveDiff.getMovedClass();
+			boolean innerClassOfRemovedClass = originalClass.getName().startsWith(removedClass.getName() + ".");
+			boolean movedToAddedClass = movedClass.getName().startsWith(addedClass.getName() + ".") || movedClass.getPackageName().equals(addedClass.getPackageName());
+			//a C/C++ struct or union moved out of a file does not tell where the rest of the file went, i.e., struct VBLAS moved from lapack.cpp to lapack.simd.hpp
+			//while the functions of lapack.cpp stayed in the renamed lapack.dispatch.cpp (opencv eca8ab30)
+			boolean cppRecord = originalClass.isStruct() || originalClass.isUnion();
+			if(innerClassOfRemovedClass && movedToAddedClass && !cppRecord) {
+				count++;
+			}
+		}
+		return count;
+	}
+
 	private String isRenamedClass(UMLClass umlClass) {
 		for(UMLClassRenameDiff renameDiff : classRenameDiffList) {
 			if(renameDiff.getOriginalClass().equals(umlClass))
@@ -1055,6 +1073,29 @@ public class UMLModelDiff {
 		return null;
 	}
 
+	//whether a class of the rename has a move with more matched members to or from another class with its name,
+	//i.e., atan.hpp renamed to core/common.hpp, while common.hpp moved to core/common.hpp matches more members (opencv 547cef4e)
+	private boolean betterMoveOfRenamedClass(UMLClassRenameDiff renameDiff, UMLClassMatcher matcher) throws RefactoringMinerTimedOutException {
+		UMLClass originalClass = renameDiff.getOriginalClass();
+		UMLClass renamedClass = renameDiff.getRenamedClass();
+		int renameMatchedMembers = renameDiff.getMatchResult().getMatchedOperations() + renameDiff.getMatchResult().getMatchedAttributes();
+		for(UMLClass removedClass : removedClasses) {
+			if(!removedClass.equals(originalClass) && removedClass.hasSameNameAndKind(renamedClass) && matchedMembers(matcher.match(removedClass, renamedClass)) > renameMatchedMembers) {
+				return true;
+			}
+		}
+		for(UMLClass addedClass : addedClasses) {
+			if(!addedClass.equals(renamedClass) && originalClass.hasSameNameAndKind(addedClass) && matchedMembers(matcher.match(originalClass, addedClass)) > renameMatchedMembers) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static int matchedMembers(MatchResult matchResult) {
+		return matchResult.isMatch() ? matchResult.getMatchedOperations() + matchResult.getMatchedAttributes() : 0;
+	}
+
 	public void checkForMovedClasses(Set<String> repositoryDirectories, UMLClassMatcher matcher) throws RefactoringMinerTimedOutException {
 		if(removedClasses.size() <= addedClasses.size()) {
 			for(Iterator<UMLClass> removedClassIterator = removedClasses.iterator(); removedClassIterator.hasNext();) {
@@ -1106,7 +1147,7 @@ public class UMLModelDiff {
 						UMLClassRenameDiff minClassRenameDiff = renameDiffSet.first();
 						int matchedMembers1 = minClassMoveDiff.getMatchResult().getMatchedOperations() + minClassMoveDiff.getMatchResult().getMatchedAttributes();
 						int matchedMembers2 = minClassRenameDiff.getMatchResult().getMatchedOperations() + minClassRenameDiff.getMatchResult().getMatchedAttributes();
-						if(matchedMembers2 > matchedMembers1) {
+						if(matchedMembers2 > matchedMembers1 && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
 							minClassRenameDiff.process();
 							classRenameDiffList.add(minClassRenameDiff);
 							addedClasses.remove(minClassRenameDiff.getRenamedClass());
@@ -1174,7 +1215,7 @@ public class UMLModelDiff {
 						UMLClassRenameDiff minClassRenameDiff = renameDiffSet.first();
 						int matchedMembers1 = minClassMoveDiff.getMatchResult().getMatchedOperations() + minClassMoveDiff.getMatchResult().getMatchedAttributes();
 						int matchedMembers2 = minClassRenameDiff.getMatchResult().getMatchedOperations() + minClassRenameDiff.getMatchResult().getMatchedAttributes();
-						if(matchedMembers2 > matchedMembers1) {
+						if(matchedMembers2 > matchedMembers1 && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
 							minClassRenameDiff.process();
 							classRenameDiffList.add(minClassRenameDiff);
 							removedClasses.remove(minClassRenameDiff.getOriginalClass());
@@ -1812,13 +1853,7 @@ public class UMLModelDiff {
 			if((addedClass.getAttributes().size() == 0 && addedClass.getOperations().size() == 0 &&
 					removedClass.getAttributes().size() == 0 && removedClass.getOperations().size() == 0) || 
 					matchResult.getMatchedOperations() >= 10) {
-				for(UMLClassMoveDiff classMoveDiff : classMoveDiffList) {
-					if(classMoveDiff.getOriginalClass().getName().startsWith(removedClass.getName() + ".") &&
-							(classMoveDiff.getMovedClass().getName().startsWith(addedClass.getName() + ".") ||
-									classMoveDiff.getMovedClass().getPackageName().equals(addedClass.getPackageName()))) {
-						matchingMovedInnerClasses++;
-					}
-				}
+				matchingMovedInnerClasses = matchingMovedInnerClasses(removedClass, addedClass);
 			}
 			if((matchResult.isMatch() || matchingMovedInnerClasses > 0) && !onlyRetypedTypeAliasMembers(removedClass, addedClass)) {
 				if(!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass)) {
@@ -1928,13 +1963,7 @@ public class UMLModelDiff {
 			if((addedClass.getAttributes().size() == 0 && addedClass.getOperations().size() == 0 &&
 					removedClass.getAttributes().size() == 0 && removedClass.getOperations().size() == 0) || 
 					matchResult.getMatchedOperations() >= 10) {
-				for(UMLClassMoveDiff classMoveDiff : classMoveDiffList) {
-					if(classMoveDiff.getOriginalClass().getName().startsWith(removedClass.getName() + ".") &&
-							(classMoveDiff.getMovedClass().getName().startsWith(addedClass.getName() + ".") ||
-									classMoveDiff.getMovedClass().getPackageName().equals(addedClass.getPackageName()))) {
-						matchingMovedInnerClasses++;
-					}
-				}
+				matchingMovedInnerClasses = matchingMovedInnerClasses(removedClass, addedClass);
 			}
 			if((matchResult.isMatch() || matchingMovedInnerClasses > 0) && !onlyRetypedTypeAliasMembers(removedClass, addedClass)) {
 				if(!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass)) {

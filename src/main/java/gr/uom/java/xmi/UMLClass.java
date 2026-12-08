@@ -53,6 +53,7 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
     private String preprocessorBranch;
     private Optional<AbstractStatement> parentStatement;
     private List<UMLPreprocessorStatement> preprocessorStatements;
+    private transient List<UMLClass> includedModules = List.of();
     private List<UMLForwardDeclaration> forwardDeclarations;
     private List<UMLProblemDeclaration> problemDeclarations;
     private List<UMLStaticAssertionDeclaration> staticAssertionDeclarations;
@@ -151,6 +152,18 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
 
 	public List<UMLPreprocessorStatement> getPreprocessorStatements() {
 		return preprocessorStatements;
+	}
+
+	//the C/C++ files of the model included by this file, whose declarations are textually part of it
+	public List<UMLClass> getIncludedModules() {
+		return includedModules;
+	}
+
+	public void addIncludedModule(UMLClass module) {
+		if(includedModules.isEmpty()) {
+			includedModules = new ArrayList<>();
+		}
+		includedModules.add(module);
 	}
 
 	public void addPreprocessorStatement(UMLPreprocessorStatement statement) {

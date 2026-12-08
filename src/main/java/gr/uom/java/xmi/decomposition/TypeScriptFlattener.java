@@ -1,5 +1,6 @@
 package gr.uom.java.xmi.decomposition;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -722,9 +723,18 @@ public class TypeScriptFlattener {
 			}
 		}
 		else if(node instanceof Swc4jAstBinExpr n) {
-			expression(n.getLeft());
-			sb.append(' ').append(n.getOp().getName()).append(' ');
-			expression(n.getRight());
+			List<Swc4jAstBinExpr> chain = new ArrayList<>();
+			ISwc4jAstExpr cur = n;
+			while(cur instanceof Swc4jAstBinExpr bin) {
+				chain.add(bin);
+				cur = bin.getLeft();
+			}
+			expression(cur);
+			for(int i = chain.size() - 1; i >= 0; i--) {
+				Swc4jAstBinExpr bin = chain.get(i);
+				sb.append(' ').append(bin.getOp().getName()).append(' ');
+				expression(bin.getRight());
+			}
 		}
 		else if(node instanceof Swc4jAstAssignExpr n) {
 			expression(n.getLeft());

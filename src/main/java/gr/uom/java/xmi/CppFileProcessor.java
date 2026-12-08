@@ -1895,7 +1895,9 @@ public class CppFileProcessor {
 		return String.join("\n", definitions);
 	}
 
-	//the names of the types of the variables declared with an initializer in the file, which are not macros, i.e., HRESULT in HRESULT hr = S_OK;
+	//the names of the types of the variables declared with an initializer in the file, which are not macros, i.e., HRESULT in HRESULT hr = S_OK;,
+	//but not of the declarators in parentheses, which is how CDT reads a macro call with an initializer, i.e., DUCKDB_GUARDED_BY(lock) = e
+	//in ExternalInputEventState state DUCKDB_GUARDED_BY(lock) = e;
 	private static Set<String> initializedVariableTypes(IASTTranslationUnit translationUnit) {
 		Set<String> types = new HashSet<>();
 		translationUnit.accept(new ASTVisitor() {
@@ -1906,7 +1908,7 @@ public class CppFileProcessor {
 			@Override
 			public int visit(IASTDeclaration declaration) {
 				if(declaration instanceof IASTSimpleDeclaration simple && simple.getDeclSpecifier() instanceof IASTNamedTypeSpecifier named && isPartOfFile(declaration)
-						&& Arrays.stream(simple.getDeclarators()).anyMatch(declarator -> declarator.getInitializer() instanceof IASTEqualsInitializer)) {
+						&& Arrays.stream(simple.getDeclarators()).anyMatch(declarator -> declarator.getInitializer() instanceof IASTEqualsInitializer && declarator.getNestedDeclarator() == null)) {
 					types.add(named.getName().getLastName().toString());
 				}
 				return PROCESS_CONTINUE;

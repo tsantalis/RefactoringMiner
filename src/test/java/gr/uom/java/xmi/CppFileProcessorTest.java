@@ -310,6 +310,23 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void definesAnnotationMacrosAfterTheNamesOfInitializedMembers() {
+		// duckdb parallel/pipeline.hpp: CDT reads DUCKDB_GUARDED_BY(lock) = e as a variable of type DUCKDB_GUARDED_BY, which is still a macro
+		String filePath = "src/include/duckdb/parallel/pipeline.hpp";
+		String fileContent = String.join("\n",
+				"#pragma once",
+				"class Pipeline {",
+				"  shared_ptr<GlobalSourceState> source_state DUCKDB_GUARDED_BY(source_state_lock);",
+				"  ExternalInputEventState external_input_event_state DUCKDB_GUARDED_BY(external_input_lock) =",
+				"      ExternalInputEventState::NONE;",
+				"};") + "\n";
+
+		UMLClass pipeline = findClass(processCppModel(filePath, fileContent).getClassList(), "Pipeline");
+
+		assertEquals(List.of("source_state", "external_input_event_state"), pipeline.getAttributes().stream().map(UMLAttribute::getName).toList());
+	}
+
+	@Test
 	void definesFunctionDefiningAndGeneratingMacros() {
 		// libwebp dsp/lossless.c: macros of headers that are not available define and generate functions
 		String filePath = "src/dsp/lossless.c";

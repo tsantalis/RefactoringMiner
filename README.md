@@ -133,8 +133,8 @@ In method pair #10998 of the [FEMP dataset](https://github.com/YoshikiHigo/FEMPD
 3. Rename Parameter `subarray` to `searchbuffer`
 4. Rename Parameter `startIndex` to `startpos`
 5. Rename Variable `j` to `l`
-6. Inline Variable `a`
-7. Inline Variable `b`
+6. Inline Variable `a`, with **two overlapping renames** in its initializer: `array[i + j]` is inlined as `buffer[i + l]` (Rename Parameter `array` to `buffer` and Rename Variable `j` to `l`)
+7. Inline Variable `b`, with **two overlapping renames** in its initializer: `subarray[j]` is inlined as `searchbuffer[l]` (Rename Parameter `subarray` to `searchbuffer` and Rename Variable `j` to `l`)
 8. Extract Variable `retval`
 
 <img alt="OverlappingRefactorings" src="https://github.com/user-attachments/assets/188cdde7-efbb-4e0f-9dec-5a7ae390e07a" />

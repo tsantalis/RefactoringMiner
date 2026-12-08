@@ -1468,6 +1468,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             if(semicolons != null) {
                 mappingStore.addMapping(semicolons.first, semicolons.second);
             }
+            processDeclarationExportStatements(tree1.getParent(), tree2.getParent(), mappingStore);
         }
         if(tree1.getParent().getType().name.equals(LANG1.VARIABLE_DECLARATION) && tree2.getParent().getType().name.equals(LANG2.VARIABLE_DECLARATION)) {
             mappingStore.addMapping(tree1.getParent(), tree2.getParent());
@@ -1478,6 +1479,21 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             Pair<Tree,Tree> semicolons = Helpers.findPairOfType(tree1.getParent(),tree2.getParent(),LANG1.SEMICOLON,LANG2.SEMICOLON);
             if(semicolons != null) {
                 mappingStore.addMapping(semicolons.first, semicolons.second);
+            }
+            processDeclarationExportStatements(tree1.getParent(), tree2.getParent(), mappingStore);
+        }
+    }
+
+    //the export statements of the object literal declarations exported on both sides, i.e., export const GatsbyCLI = {...} (gatsby a5952f69),
+    //without the replacement of a one-sided export statement in processExportStatements, since the declaration may have moved to another file
+    private void processDeclarationExportStatements(Tree declaration1, Tree declaration2, ExtendedMultiMappingStore mappingStore) {
+        Tree export1 = declaration1.getParent();
+        Tree export2 = declaration2.getParent();
+        if (export1 != null && export2 != null && export1.getType().name.equals(LANG1.EXPORT_STATEMENT) && export2.getType().name.equals(LANG2.EXPORT_STATEMENT)) {
+            mappingStore.addMapping(export1, export2);
+            Pair<Tree,Tree> exportKeywords = Helpers.findPairOfType(export1, export2, LANG1.EXPORT_KEYWORD, LANG2.EXPORT_KEYWORD);
+            if (exportKeywords != null) {
+                mappingStore.addMapping(exportKeywords.first, exportKeywords.second);
             }
         }
     }

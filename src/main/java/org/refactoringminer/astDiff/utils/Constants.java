@@ -354,6 +354,7 @@ public class Constants {
     public final String STRICTFP = "strictfp";
     public final String INLINE = "inline";
     public final String OVERRIDE = "override";
+    public final String OVERRIDE_MODIFIER = "override_modifier";
     public final String SUSPEND = "suspend";
     public final String EQUAL_OPERATOR = "=";
     public final String ANNOTATION = "annotation";

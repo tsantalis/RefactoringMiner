@@ -1238,6 +1238,11 @@ public class MethodMatcher extends BodyMapperMatcher{
             if (umlOperationBodyMapper.getOperation1().isInline() && umlOperationBodyMapper.getOperation2().isInline())
                 new SameModifierMatcher(LANG1, LANG2, LANG1.INLINE).match(srcModifiersOwner,dstModifiersOwner,mappingStore);
             new SameModifierMatcher(LANG1, LANG2, LANG1.OVERRIDE).match(srcOperationNode,dstOperationNode,mappingStore);
+            //the TypeScript override modifiers, i.e., override get itemTypes() (pf2e 9f1447ab)
+            com.github.gumtreediff.utils.Pair<Tree,Tree> overrideModifiers = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.OVERRIDE_MODIFIER,LANG2.OVERRIDE_MODIFIER);
+            if (overrideModifiers != null) {
+                mappingStore.addMappingRecursively(overrideModifiers.first, overrideModifiers.second);
+            }
             new SameModifierMatcher(LANG1, LANG2, LANG1.SUSPEND).match(srcOperationNode,dstOperationNode,mappingStore);
             new SameModifierMatcher(LANG1, LANG2, LANG1.OPEN).match(srcOperationNode,dstOperationNode,mappingStore);
             new SameModifierMatcher(LANG1, LANG2, LANG1.OPERATOR).match(srcOperationNode,dstOperationNode,mappingStore);

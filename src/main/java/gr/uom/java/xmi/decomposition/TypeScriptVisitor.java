@@ -2,11 +2,19 @@ package gr.uom.java.xmi.decomposition;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstClassMethod;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstConstructor;
+import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstFunction;
+import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstGetterProp;
+import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstMethodProp;
+import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstPrivateMethod;
+import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstSetterProp;
+import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstStaticBlock;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstKeyValueProp;
 import com.caoccao.javet.swc4j.ast.enums.Swc4jAstBinaryOp;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstArrowExpr;
@@ -89,6 +97,8 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 	private List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
 	private List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
 	private List<UMLClass> typeDeclarations = new ArrayList<>();
+	//the bodies of the operations of anonymous classes visited as part of the statement, by identity
+	private Set<Swc4jAstBlockStmt> anonymousClassOperationBodies = Collections.newSetFromMap(new IdentityHashMap<>());
 
 	public TypeScriptVisitor(String sourceFolder, String filePath, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
 		this.sourceFolder = sourceFolder;
@@ -109,9 +119,11 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 
 	public Swc4jAstVisitorResponse visitVarDeclarator(Swc4jAstVarDeclarator declarator) {
 		List<Swc4jAstBindingIdent> identifiers = VariableDeclaration.extractVariables(declarator.getName());
+		boolean declarationOfStatement = !insideAnonymousClassOperationBody(declarator);
 		if(identifiers.size() == 1) {
 			VariableDeclaration vd = new VariableDeclaration(sourceFolder, filePath, declarator, container, activeVariableDeclarations, fileContent, typeDeclarations);
-			variableDeclarations.add(vd);
+			if(declarationOfStatement)
+				variableDeclarations.add(vd);
 			//the identifier without its type annotation, i.e., promises in const promises: Promise<any>[] = []
 			LeafExpression name = new LeafExpression(sourceFolder, filePath, identifiers.get(0).getId(), CodeElementType.SIMPLE_NAME, container, fileContent);
 			variables.add(name);
@@ -120,12 +132,36 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 			Swc4jAstTsTypeAnn typeAnnotation = VariableDeclaration.extractTypeAnnotation(declarator.getName());
 			for(Swc4jAstBindingIdent identifier : identifiers) {
 				VariableDeclaration vd = new VariableDeclaration(sourceFolder, filePath, typeAnnotation, identifier, container, activeVariableDeclarations, fileContent);
-				variableDeclarations.add(vd);
+				if(declarationOfStatement)
+					variableDeclarations.add(vd);
 				LeafExpression name = new LeafExpression(sourceFolder, filePath, identifier.getId(), CodeElementType.SIMPLE_NAME, container, fileContent);
 				variables.add(name);
 			}
 		}
 		return super.visitVarDeclarator(declarator);
+	}
+
+	//like Java, the variables declared in the bodies of the methods, accessors, constructors and static blocks of object literals and class expressions
+	//are declarations of the operations of their anonymous class, not of the statement containing them, i.e., const results = sync(...) in
+	//return { invoke(args) { const results = sync(...) } } is not a declaration of the return statement (gatsby a5952f69)
+	public Swc4jAstVisitorResponse visitBlockStmt(Swc4jAstBlockStmt node) {
+		ISwc4jAst owner = node.getParent();
+		if((owner instanceof Swc4jAstFunction function && (function.getParent() instanceof Swc4jAstMethodProp || function.getParent() instanceof Swc4jAstClassMethod || function.getParent() instanceof Swc4jAstPrivateMethod)) ||
+				owner instanceof Swc4jAstGetterProp || owner instanceof Swc4jAstSetterProp || owner instanceof Swc4jAstConstructor || owner instanceof Swc4jAstStaticBlock) {
+			anonymousClassOperationBodies.add(node);
+		}
+		return super.visitBlockStmt(node);
+	}
+
+	private boolean insideAnonymousClassOperationBody(ISwc4jAst node) {
+		if(!anonymousClassOperationBodies.isEmpty()) {
+			for(ISwc4jAst parent = node.getParent(); parent != null; parent = parent.getParent()) {
+				if(parent instanceof Swc4jAstBlockStmt block && anonymousClassOperationBodies.contains(block)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	public Swc4jAstVisitorResponse visitMemberExpr(Swc4jAstMemberExpr node) {

@@ -1800,7 +1800,9 @@ public class TypeScriptOperationBody extends OperationBody {
 						pat = restPat;
 					}
 					else if(param instanceof Swc4jAstBindingIdent identifier) {
-						Swc4jAstTsTypeAnn typeAnnotation = identifier.getTypeAnn().isPresent() ? identifier.getTypeAnn().get() : null;
+						//the type of an index signature is the type of its values, i.e., unknown of [key: string]: unknown, not string of its key,
+						//so the index signatures of different value types are not the same member (pf2e 4a785a63 CombatantFlags and TokenFlagsPF2e)
+						Swc4jAstTsTypeAnn typeAnnotation = indexSignature.getTypeAnn().get();
 						//the key of an index signature has no AST node of its own, the attribute is the index signature
 						VariableDeclaration vd = new VariableDeclaration(sourceFolder, filePath, typeAnnotation, identifier, member, CodeElementType.FIELD_DECLARATION, container, activeVariableDeclarations, fileContent);
 						vd.setAttribute(true);

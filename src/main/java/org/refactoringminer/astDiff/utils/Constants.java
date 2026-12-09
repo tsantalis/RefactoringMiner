@@ -669,6 +669,7 @@ public class Constants {
     public final String CONSTRUCT_SIGNATURE = "construct_signature";
     public final String FUNCTION_SIGNATURE = "function_signature";
     public final String OPTIONAL_KEYWORD = "?";
+    public final String READONLY_KEYWORD = "readonly";
     public final String UNION = "|";
     public final String GET_KEYWORD = "get";
     public final String SET_KEYWORD = "set";

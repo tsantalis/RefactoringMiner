@@ -294,6 +294,11 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             if(optionals != null) {
                 mappingStore.addMapping(optionals.first,optionals.second);
             }
+            //the readonly modifiers of the modified properties, i.e., readonly items: EmbeddedCollection<ItemPF2e> -> readonly items: EmbeddedCollection<ItemPF2e<this>> (pf2e 4a785a63)
+            com.github.gumtreediff.utils.Pair<Tree, Tree> readonlyKeywords = Helpers.findPairOfType(srcAttr,dstAttr, LANG1.READONLY_KEYWORD, LANG2.READONLY_KEYWORD);
+            if(readonlyKeywords != null) {
+                mappingStore.addMapping(readonlyKeywords.first,readonlyKeywords.second);
+            }
             com.github.gumtreediff.utils.Pair<Tree, Tree> type_annotations = Helpers.findPairOfType(srcAttr,dstAttr, LANG1.TYPE_ANNOTATION, LANG2.TYPE_ANNOTATION);
             if(type_annotations != null) {
                 mappingStore.addMapping(type_annotations.first,type_annotations.second);

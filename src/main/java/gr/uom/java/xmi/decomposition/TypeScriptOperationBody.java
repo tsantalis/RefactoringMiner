@@ -739,7 +739,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			String typeName = interfaceDecl.getId().getSym();
 			LocationInfo location = new LocationInfo(sourceFolder, filePath, interfaceDecl, CodeElementType.TYPE_DECLARATION, fileContent);
 			List<UMLImport> imports = new ArrayList<>();
-			UMLClass umlClass = new UMLClass(container.getClassName(), typeName, location, true, imports);
+			UMLClass umlClass = new UMLClass(namespacePackage(container, interfaceDecl), typeName, location, true, imports);
 			processComments(comments, umlClass);
 			if(interfaceDecl.getParent() instanceof Swc4jAstExportDecl) {
 				umlClass.setVisibility(Visibility.PUBLIC);
@@ -797,8 +797,18 @@ public class TypeScriptOperationBody extends OperationBody {
 						processStatement(sourceFolder, filePath, child, moduleItem, fileContent);
 					}
 				}
+				//the declarations of a dotted namespace, i.e., namespace a.b {...}, are in the block of its innermost namespace
 				else if(namespaceBody instanceof Swc4jAstTsNamespaceDecl namespaceDecl) {
-					ISwc4jAstTsNamespaceBody namespaceBody2 = namespaceDecl.getBody();
+					ISwc4jAstTsNamespaceBody innerBody = namespaceDecl.getBody();
+					while(innerBody instanceof Swc4jAstTsNamespaceDecl innerNamespaceDecl) {
+						innerBody = innerNamespaceDecl.getBody();
+					}
+					if(innerBody instanceof Swc4jAstTsModuleBlock moduleBlock) {
+						CompositeStatementObject child = new CompositeStatementObject(sourceFolder, filePath, moduleBlock, 0, CodeElementType.BLOCK, fileContent);
+						for(ISwc4jAstModuleItem moduleItem : moduleBlock.getBody()) {
+							processStatement(sourceFolder, filePath, child, moduleItem, fileContent);
+						}
+					}
 				}
 			}
 		}
@@ -806,7 +816,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			String typeName = classDecl.getIdent().getSym();
 			LocationInfo location = new LocationInfo(sourceFolder, filePath, classDecl, CodeElementType.TYPE_DECLARATION, fileContent);
 			List<UMLImport> imports = new ArrayList<>();
-			UMLClass umlClass = new UMLClass(container.getClassName(), typeName, location, true, imports);
+			UMLClass umlClass = new UMLClass(namespacePackage(container, classDecl), typeName, location, true, imports);
 			if(classDecl.getParent() instanceof Swc4jAstExportDecl) {
 				umlClass.setVisibility(Visibility.PUBLIC);
 			}
@@ -833,7 +843,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			String typeName = enumDecl.getId().getSym();
 			LocationInfo location = new LocationInfo(sourceFolder, filePath, enumDecl, CodeElementType.ENUM_DECLARATION, fileContent);
 			List<UMLImport> imports = new ArrayList<>();
-			UMLClass umlClass = new UMLClass(container.getClassName(), typeName, location, true, imports);
+			UMLClass umlClass = new UMLClass(namespacePackage(container, enumDecl), typeName, location, true, imports);
 			if(enumDecl.getParent() instanceof Swc4jAstExportDecl) {
 				umlClass.setVisibility(Visibility.PUBLIC);
 			}
@@ -958,7 +968,7 @@ public class TypeScriptOperationBody extends OperationBody {
 				String typeName = classExpr.getIdent().isPresent() ? classExpr.getIdent().get().getSym() : "";
 				LocationInfo location = new LocationInfo(sourceFolder, filePath, classExpr, CodeElementType.TYPE_DECLARATION, fileContent);
 				List<UMLImport> imports = new ArrayList<>();
-				UMLClass umlClass = new UMLClass(container.getClassName(), typeName, location, true, imports);
+				UMLClass umlClass = new UMLClass(namespacePackage(container, classExpr), typeName, location, true, imports);
 				umlClass.setVisibility(Visibility.PUBLIC);
 				Swc4jAstClass clazz = classExpr.getClazz();
 				Optional<Swc4jAstTsTypeParamDecl> typeParams = clazz.getTypeParams();
@@ -1003,6 +1013,8 @@ public class TypeScriptOperationBody extends OperationBody {
 				}
 			}
 			if(container instanceof ModuleContainer module) {
+				//the namespaces of the type alias, which the module class prefixes with its package, like the type declarations
+				typeAlias.setPackageName(namespaces(typeAliasDecl));
 				module.addTypeAlias(typeAlias);
 			}
 			else {
@@ -1014,7 +1026,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			String typeName = typeAliasDecl.getId().getSym();
 			LocationInfo location = new LocationInfo(sourceFolder, filePath, typeAliasDecl, CodeElementType.TYPE_DECLARATION, fileContent);
 			List<UMLImport> imports = new ArrayList<>();
-			UMLClass umlClass = new UMLClass(container.getClassName(), typeName, location, true, imports);
+			UMLClass umlClass = new UMLClass(namespacePackage(container, typeAliasDecl), typeName, location, true, imports);
 			processComments(comments, umlClass);
 			if(typeAliasDecl.getParent() instanceof Swc4jAstExportDecl) {
 				umlClass.setVisibility(Visibility.PUBLIC);
@@ -1401,6 +1413,33 @@ public class TypeScriptOperationBody extends OperationBody {
 			return unionType.getTypes().stream().anyMatch(type -> memberTypeLiteral(type) != null);
 		}
 		return false;
+	}
+
+	//like the C++ namespaces, the namespaces and modules enclosing a type declaration form its package, i.e., helpers.d.foundry.utils
+	//for interface MergeObjectOptions in declare global { module foundry { module utils {...} } } of helpers.d.ts, without the global
+	//declarations and the modules named by strings, i.e., declare module "@actor" {...}
+	private static String namespacePackage(VariableDeclarationContainer container, ISwc4jAst declaration) {
+		String namespaces = namespaces(declaration);
+		return namespaces.isEmpty() ? container.getClassName() : container.getClassName() + "." + namespaces;
+	}
+
+	//the dotted names of the namespaces and modules enclosing a declaration, i.e., foundry.utils
+	private static String namespaces(ISwc4jAst declaration) {
+		List<String> names = new ArrayList<>();
+		for(ISwc4jAst parent = declaration.getParent(); parent != null; parent = parent.getParent()) {
+			if(parent instanceof Swc4jAstTsModuleDecl moduleDecl) {
+				if(!moduleDecl.isGlobal() && moduleDecl.getId() instanceof Swc4jAstIdent ident) {
+					names.add(0, ident.getSym());
+				}
+			}
+			else if(parent instanceof Swc4jAstTsNamespaceDecl namespaceDecl) {
+				names.add(0, namespaceDecl.getId().getSym());
+			}
+			else if(!(parent instanceof Swc4jAstTsModuleBlock) && !(parent instanceof Swc4jAstExportDecl)) {
+				break;
+			}
+		}
+		return String.join(".", names);
 	}
 
 	private static void addToContainer(VariableDeclarationContainer container, UMLClass umlClass) {

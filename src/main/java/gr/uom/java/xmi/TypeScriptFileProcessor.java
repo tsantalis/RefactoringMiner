@@ -203,7 +203,11 @@ public class TypeScriptFileProcessor {
 				moduleClass.attributes.addAll(moduleContainer.getNestedAttributes());
 				moduleClass.getImportedTypes().addAll(moduleContainer.getNestedImports());
 				for(UMLTypeAlias typeAlias : moduleContainer.getTypeAliases()) {
+					String namespaces = typeAlias.getPackageName();
 					moduleClass.addTypeAlias(typeAlias);
+					if(!namespaces.isEmpty()) {
+						typeAlias.setPackageName(typeAlias.getPackageName() + "." + namespaces);
+					}
 				}
 				umlModel.getClassList().addAll(moduleContainer.getNestedClasses());
 				umlModel.addClass(moduleClass);

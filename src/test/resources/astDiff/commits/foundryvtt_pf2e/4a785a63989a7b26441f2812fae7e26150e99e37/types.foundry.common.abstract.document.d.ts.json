@@ -131,6 +131,61 @@
   "firstEndPos" : 28,
   "secondEndPos" : 28
 }, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 33,
+  "secondPos" : 33,
+  "firstEndPos" : 33231,
+  "secondEndPos" : 33357
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 33,
+  "secondPos" : 33,
+  "firstEndPos" : 39,
+  "secondEndPos" : 39
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "foundry",
+  "secondLabel" : "foundry",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 40,
+  "secondPos" : 40,
+  "firstEndPos" : 47,
+  "secondEndPos" : 47
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 48,
+  "secondPos" : 48,
+  "firstEndPos" : 33231,
+  "secondEndPos" : 33357
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 48,
+  "secondPos" : 48,
+  "firstEndPos" : 49,
+  "secondEndPos" : 49
+}, {
   "firstType" : "ambient_declaration",
   "secondType" : "ambient_declaration",
   "firstLabel" : "",
@@ -153,6 +208,17 @@
   "firstEndPos" : 57,
   "secondEndPos" : 19
 }, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 58,
+  "secondPos" : 58,
+  "firstEndPos" : 33225,
+  "secondEndPos" : 33351
+}, {
   "firstType" : "global",
   "secondType" : "global",
   "firstLabel" : "global",
@@ -163,6 +229,17 @@
   "secondPos" : 20,
   "firstEndPos" : 64,
   "secondEndPos" : 26
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 58,
+  "secondPos" : 58,
+  "firstEndPos" : 64,
+  "secondEndPos" : 64
 }, {
   "firstType" : "statement_block",
   "secondType" : "statement_block",
@@ -175,6 +252,17 @@
   "firstEndPos" : 9115,
   "secondEndPos" : 36876
 }, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "abstract",
+  "secondLabel" : "abstract",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 65,
+  "secondPos" : 65,
+  "firstEndPos" : 73,
+  "secondEndPos" : 73
+}, {
   "firstType" : "{",
   "secondType" : "{",
   "firstLabel" : "{",
@@ -185,6 +273,28 @@
   "secondPos" : 27,
   "firstEndPos" : 66,
   "secondEndPos" : 28
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 74,
+  "secondPos" : 74,
+  "firstEndPos" : 33225,
+  "secondEndPos" : 33351
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 74,
+  "secondPos" : 74,
+  "firstEndPos" : 75,
+  "secondEndPos" : 75
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
@@ -16608,6 +16718,28 @@
   "secondPos" : 33340,
   "firstEndPos" : 33215,
   "secondEndPos" : 33341
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 33224,
+  "secondPos" : 33350,
+  "firstEndPos" : 33225,
+  "secondEndPos" : 33351
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 33230,
+  "secondPos" : 33356,
+  "firstEndPos" : 33231,
+  "secondEndPos" : 33357
 }, {
   "firstType" : "interface_declaration",
   "secondType" : "interface_declaration",

@@ -10,6 +10,116 @@
   "firstEndPos" : 2895,
   "secondEndPos" : 3195
 }, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "statement_block",
+  "firstPos" : 8,
+  "secondPos" : 251,
+  "firstEndPos" : 2894,
+  "secondEndPos" : 2314
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 8,
+  "secondPos" : 251,
+  "firstEndPos" : 14,
+  "secondEndPos" : 257
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "foundry",
+  "secondLabel" : "foundry",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 15,
+  "secondPos" : 258,
+  "firstEndPos" : 22,
+  "secondEndPos" : 265
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 23,
+  "secondPos" : 266,
+  "firstEndPos" : 2894,
+  "secondEndPos" : 2314
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 23,
+  "secondPos" : 266,
+  "firstEndPos" : 24,
+  "secondEndPos" : 267
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 29,
+  "secondPos" : 276,
+  "firstEndPos" : 2892,
+  "secondEndPos" : 2308
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 29,
+  "secondPos" : 276,
+  "firstEndPos" : 35,
+  "secondEndPos" : 282
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "data",
+  "secondLabel" : "data",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 36,
+  "secondPos" : 283,
+  "firstEndPos" : 40,
+  "secondEndPos" : 287
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 41,
+  "secondPos" : 288,
+  "firstEndPos" : 2892,
+  "secondEndPos" : 2308
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 41,
+  "secondPos" : 288,
+  "firstEndPos" : 42,
+  "secondEndPos" : 289
+}, {
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/**\n         * A reusable document structure for the internal data used to render the appearance of a light source.\n         * This is re-used by both the AmbientLightData and TokenData classes.\n         *\n         * @property alpha       An opacity for the emitted light, if any\n         * @property animation   An animation configuration for the source\n         * @property angle       The angle of emission for this point source\n         * @property bright      The allowed radius of bright vision or illumination\n         * @property color       A tint color for the emitted light, if any\n         * @property coloration  The coloration technique applied in the shader\n         * @property contrast    The amount of contrast this light applies to the background texture\n         * @property darkness    A darkness range (min and max) for which the source should be active\n         * @property dim         The allowed radius of dim vision or illumination\n         * @property invertColor Does this source invert the color of the background texture?\n         * @property gradual     Fade the difference between bright, dim, and dark gradually?\n         * @property luminosity  The luminosity applied in the shader\n         * @property saturation  The amount of color saturation this light applies to the background texture\n         * @property shadows     The depth of shadows this light applies to the background texture\n         */",
@@ -361,4 +471,26 @@
   "secondPos" : 2230,
   "firstEndPos" : 2886,
   "secondEndPos" : 2231
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 2891,
+  "secondPos" : 2307,
+  "firstEndPos" : 2892,
+  "secondEndPos" : 2308
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 2893,
+  "secondPos" : 2313,
+  "firstEndPos" : 2894,
+  "secondEndPos" : 2314
 } ]

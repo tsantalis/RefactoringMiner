@@ -10,6 +10,138 @@
   "firstEndPos" : 2769,
   "secondEndPos" : 194
 }, {
+  "firstType" : "ambient_declaration",
+  "secondType" : "ambient_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 2768,
+  "secondEndPos" : 3065
+}, {
+  "firstType" : "declare",
+  "secondType" : "declare",
+  "firstLabel" : "declare",
+  "secondLabel" : "declare",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 7,
+  "secondEndPos" : 7
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 8,
+  "secondPos" : 8,
+  "firstEndPos" : 2768,
+  "secondEndPos" : 3065
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 8,
+  "secondPos" : 8,
+  "firstEndPos" : 14,
+  "secondEndPos" : 14
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "foundry",
+  "secondLabel" : "foundry",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 15,
+  "secondPos" : 15,
+  "firstEndPos" : 22,
+  "secondEndPos" : 22
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 23,
+  "secondPos" : 23,
+  "firstEndPos" : 2768,
+  "secondEndPos" : 3065
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 23,
+  "secondPos" : 23,
+  "firstEndPos" : 24,
+  "secondEndPos" : 24
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 29,
+  "secondPos" : 29,
+  "firstEndPos" : 2766,
+  "secondEndPos" : 3063
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 29,
+  "secondPos" : 29,
+  "firstEndPos" : 35,
+  "secondEndPos" : 35
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "data",
+  "secondLabel" : "documents",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 36,
+  "secondPos" : 36,
+  "firstEndPos" : 40,
+  "secondEndPos" : 45
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 41,
+  "secondPos" : 46,
+  "firstEndPos" : 2766,
+  "secondEndPos" : 3063
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 41,
+  "secondPos" : 46,
+  "firstEndPos" : 42,
+  "secondEndPos" : 47
+}, {
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/**\n         * The data schema for a RollTable document.\n         * @see BaseRollTable\n         *\n         * @param data Initial data used to construct the data object\n         * @param [document] The document to which this data object belongs\n         *\n         * @property _id                The _id which uniquely identifies this RollTable document\n         * @property name               The name of this RollTable\n         * @property [img]              An image file path which provides the thumbnail artwork for this RollTable\n         * @property [description]      The HTML text description for this RollTable document\n         * @property [results=[]]       A Collection of TableResult embedded documents which belong to this RollTable\n         * @property formula            The Roll formula which determines the results chosen from the table\n         * @property [replacement=true] Are results from this table drawn with replacement?\n         * @property [displayRoll=true] Is the Roll result used to draw from this RollTable displayed in chat?\n         * @property folder             The _id of a Folder which contains this RollTable\n         * @property [sort]             The numeric sort value which orders this RollTable relative to its siblings\n         * @property [permission]       An object which configures user permissions to this RollTable\n         * @property [flags={}]         An object of optional key/value flags\n         */",
@@ -1615,4 +1747,26 @@
   "secondPos" : 2736,
   "firstEndPos" : 1993,
   "secondEndPos" : 2737
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 2765,
+  "secondPos" : 3062,
+  "firstEndPos" : 2766,
+  "secondEndPos" : 3063
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 2767,
+  "secondPos" : 3064,
+  "firstEndPos" : 2768,
+  "secondEndPos" : 3065
 } ]

@@ -76,6 +76,171 @@
   "firstEndPos" : 10,
   "secondEndPos" : 10
 }, {
+  "firstType" : "ambient_declaration",
+  "secondType" : "ambient_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 11,
+  "secondPos" : 11,
+  "firstEndPos" : 1383,
+  "secondEndPos" : 1367
+}, {
+  "firstType" : "declare",
+  "secondType" : "declare",
+  "firstLabel" : "declare",
+  "secondLabel" : "declare",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 11,
+  "secondPos" : 11,
+  "firstEndPos" : 18,
+  "secondEndPos" : 18
+}, {
+  "firstType" : "global",
+  "secondType" : "global",
+  "firstLabel" : "global",
+  "secondLabel" : "global",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 19,
+  "secondPos" : 19,
+  "firstEndPos" : 25,
+  "secondEndPos" : 25
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 26,
+  "secondPos" : 26,
+  "firstEndPos" : 1383,
+  "secondEndPos" : 1367
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 26,
+  "secondPos" : 26,
+  "firstEndPos" : 27,
+  "secondEndPos" : 27
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 32,
+  "secondPos" : 32,
+  "firstEndPos" : 1381,
+  "secondEndPos" : 1365
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 32,
+  "secondPos" : 32,
+  "firstEndPos" : 38,
+  "secondEndPos" : 38
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "foundry",
+  "secondLabel" : "foundry",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 39,
+  "secondPos" : 39,
+  "firstEndPos" : 46,
+  "secondEndPos" : 46
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 47,
+  "secondPos" : 47,
+  "firstEndPos" : 1381,
+  "secondEndPos" : 1365
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 47,
+  "secondPos" : 47,
+  "firstEndPos" : 48,
+  "secondEndPos" : 48
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 57,
+  "secondPos" : 57,
+  "firstEndPos" : 1375,
+  "secondEndPos" : 1359
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 57,
+  "secondPos" : 57,
+  "firstEndPos" : 63,
+  "secondEndPos" : 63
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "abstract",
+  "secondLabel" : "abstract",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 64,
+  "secondPos" : 64,
+  "firstEndPos" : 72,
+  "secondEndPos" : 72
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 73,
+  "secondPos" : 73,
+  "firstEndPos" : 1375,
+  "secondEndPos" : 1359
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 73,
+  "secondPos" : 73,
+  "firstEndPos" : 74,
+  "secondEndPos" : 74
+}, {
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/**\n             * An extension of the Collection.\n             * Used for the specific task of containing embedded Document instances within a parent Document.\n             * @param sourceArray The source data array for the collection in the parent Document data\n             */",
@@ -3254,4 +3419,37 @@
   "secondPos" : 1348,
   "firstEndPos" : 1365,
   "secondEndPos" : 1349
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 1374,
+  "secondPos" : 1358,
+  "firstEndPos" : 1375,
+  "secondEndPos" : 1359
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 1380,
+  "secondPos" : 1364,
+  "firstEndPos" : 1381,
+  "secondEndPos" : 1365
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 1382,
+  "secondPos" : 1366,
+  "firstEndPos" : 1383,
+  "secondEndPos" : 1367
 } ]

@@ -10,6 +10,138 @@
   "firstEndPos" : 3418,
   "secondEndPos" : 3327
 }, {
+  "firstType" : "ambient_declaration",
+  "secondType" : "ambient_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 3417,
+  "secondEndPos" : 3326
+}, {
+  "firstType" : "declare",
+  "secondType" : "declare",
+  "firstLabel" : "declare",
+  "secondLabel" : "declare",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 7,
+  "secondEndPos" : 7
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 8,
+  "secondPos" : 8,
+  "firstEndPos" : 3417,
+  "secondEndPos" : 3326
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 8,
+  "secondPos" : 8,
+  "firstEndPos" : 14,
+  "secondEndPos" : 14
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "foundry",
+  "secondLabel" : "foundry",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 15,
+  "secondPos" : 15,
+  "firstEndPos" : 22,
+  "secondEndPos" : 22
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 23,
+  "secondPos" : 23,
+  "firstEndPos" : 3417,
+  "secondEndPos" : 3326
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 23,
+  "secondPos" : 23,
+  "firstEndPos" : 24,
+  "secondEndPos" : 24
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 29,
+  "secondPos" : 29,
+  "firstEndPos" : 3415,
+  "secondEndPos" : 3324
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 29,
+  "secondPos" : 29,
+  "firstEndPos" : 35,
+  "secondEndPos" : 35
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "documents",
+  "secondLabel" : "documents",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 36,
+  "secondPos" : 36,
+  "firstEndPos" : 45,
+  "secondEndPos" : 45
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 46,
+  "secondPos" : 46,
+  "firstEndPos" : 3415,
+  "secondEndPos" : 3324
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 46,
+  "secondPos" : 46,
+  "firstEndPos" : 47,
+  "secondEndPos" : 47
+}, {
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/**\n         * The base User document, which is extended by both the server and client.\n         * This base User provides shared functionality which is consistent for both sides of the application.\n         * Each client who connects to a Foundry Virtual Tabletop session assumes the identity of one (and only one) User.\n         *\n         * @param data                 Initial data from which to construct the document.\n         * @property data The constructed data object for the document.\n         */",
@@ -3760,4 +3892,26 @@
   "secondPos" : 3317,
   "firstEndPos" : 3409,
   "secondEndPos" : 3318
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 3414,
+  "secondPos" : 3323,
+  "firstEndPos" : 3415,
+  "secondEndPos" : 3324
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 3416,
+  "secondPos" : 3325,
+  "firstEndPos" : 3417,
+  "secondEndPos" : 3326
 } ]

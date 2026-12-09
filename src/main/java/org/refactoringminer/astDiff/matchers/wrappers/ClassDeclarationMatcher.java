@@ -597,68 +597,95 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         processClassBlock(srcTypeDeclaration, dstTypeDeclaration, classDiff, mappingStore);
     }
 
+    //the namespaces and modules enclosing a matched declaration, up to the file, like the C++ namespaces (handleParentNamespace),
+    //i.e., declare global { module foundry { module utils { function mergeObject(...) } } } (pf2e 4a785a63 helpers.d.ts)
     public static void processParentInternalModule(Tree t1, Tree t2, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
         if(t1 == null || t2 == null) return;
         Tree block1 = t1.getParent();
         Tree block2 = t2.getParent();
+        if(block1 == null || block2 == null) return;
         if(block1.getType().name.equals(LANG1.STATEMENT_BLOCK) && block2.getType().name.equals(LANG2.STATEMENT_BLOCK) &&
-                block1.getParent().getType().name.equals(LANG1.INTERNAL_MODULE) && block2.getParent().getType().name.equals(LANG2.INTERNAL_MODULE)) {
-            mappingStore.addMapping(block1, block2);
-            Pair<Tree, Tree> matched = Helpers.findPairOfType(block1, block2, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
-            if (matched != null) {
-                mappingStore.addMapping(matched.first,matched.second);
-            }
-            matched = Helpers.findPairOfType(block1, block2, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
-            if (matched != null) {
-                mappingStore.addMapping(matched.first,matched.second);
-            }
-            Tree module1 = block1.getParent();
-            Tree module2 = block2.getParent();
-            mappingStore.addMapping(module1, module2);
-            matched = Helpers.findPairOfType(module1, module2, LANG1.NAMESPACE, LANG2.NAMESPACE);
-            if (matched != null) {
-                mappingStore.addMapping(matched.first,matched.second);
-            }
-            matched = Helpers.findPairOfType(module1, module2, LANG1.SIMPLE_NAME, LANG2.SIMPLE_NAME);
-            if (matched != null) {
-                mappingStore.addMapping(matched.first,matched.second);
-            }
-            Tree ambient1 = module1.getParent();
-            Tree ambient2 = module2.getParent();
-            if(ambient1 != null && ambient2 != null && ambient1.getType().name.equals(LANG1.AMBIENT_DECLARATION) && ambient2.getType().name.equals(LANG2.AMBIENT_DECLARATION)) {
-                processAmbientDeclaration(ambient1, ambient2, mappingStore, LANG1, LANG2);
-            }
-            //export namespace X {...}
-            else if(ambient1 != null && ambient2 != null && ambient1.getType().name.equals(LANG1.EXPORT_STATEMENT) && ambient2.getType().name.equals(LANG2.EXPORT_STATEMENT)) {
-                mappingStore.addMapping(ambient1, ambient2);
-                Pair<Tree, Tree> exports = Helpers.findPairOfType(ambient1, ambient2, LANG1.EXPORT_KEYWORD, LANG2.EXPORT_KEYWORD);
-                if(exports != null) {
-                    mappingStore.addMapping(exports.first, exports.second);
-                }
-            }
+                block1.getParent() != null && block2.getParent() != null &&
+                isNamespace(block1.getParent(), LANG1) && isNamespace(block2.getParent(), LANG2)) {
+            processBlock(block1, block2, mappingStore, LANG1, LANG2);
+            processNamespace(block1.getParent(), block2.getParent(), mappingStore, LANG1, LANG2);
         }
         //declare global {...}, whose block is a child of the ambient declaration, without module
         else if(block1.getType().name.equals(LANG1.STATEMENT_BLOCK) && block2.getType().name.equals(LANG2.STATEMENT_BLOCK) &&
                 block1.getParent() != null && block2.getParent() != null &&
                 block1.getParent().getType().name.equals(LANG1.AMBIENT_DECLARATION) && block2.getParent().getType().name.equals(LANG2.AMBIENT_DECLARATION)) {
-            mappingStore.addMapping(block1, block2);
-            Pair<Tree, Tree> matched = Helpers.findPairOfType(block1, block2, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
-            if (matched != null) {
-                mappingStore.addMapping(matched.first,matched.second);
-            }
-            matched = Helpers.findPairOfType(block1, block2, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
-            if (matched != null) {
-                mappingStore.addMapping(matched.first,matched.second);
-            }
-            matched = Helpers.findPairOfType(block1.getParent(), block2.getParent(), LANG1.GLOBAL_KEYWORD, LANG2.GLOBAL_KEYWORD);
+            processBlock(block1, block2, mappingStore, LANG1, LANG2);
+            Pair<Tree, Tree> matched = Helpers.findPairOfType(block1.getParent(), block2.getParent(), LANG1.GLOBAL_KEYWORD, LANG2.GLOBAL_KEYWORD);
             if (matched != null) {
                 mappingStore.addMapping(matched.first,matched.second);
             }
             processAmbientDeclaration(block1.getParent(), block2.getParent(), mappingStore, LANG1, LANG2);
+            processParentInternalModule(outermostWrapper(block1.getParent(), LANG1), outermostWrapper(block2.getParent(), LANG2), mappingStore, LANG1, LANG2);
         }
         else if(block1.getType().name.equals(LANG1.AMBIENT_DECLARATION) && block2.getType().name.equals(LANG2.AMBIENT_DECLARATION)) {
             processAmbientDeclaration(block1, block2, mappingStore, LANG1, LANG2);
         }
+    }
+
+    //namespace X {...} or module X {...}
+    private static boolean isNamespace(Tree t, Constants LANG) {
+        return t.getType().name.equals(LANG.INTERNAL_MODULE) || (t.getType().name.equals(LANG.MODULE) && t.getParent() != null);
+    }
+
+    private static void processBlock(Tree block1, Tree block2, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
+        mappingStore.addMapping(block1, block2);
+        Pair<Tree, Tree> matched = Helpers.findPairOfType(block1, block2, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+        }
+        matched = Helpers.findPairOfType(block1, block2, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+        }
+    }
+
+    //the namespace with its keyword and name, the namespaces of a dotted name enclosing it, i.e., a in namespace a.b {...},
+    //its declare and export wrappers, and the namespaces enclosing them
+    private static void processNamespace(Tree module1, Tree module2, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
+        mappingStore.addMapping(module1, module2);
+        Pair<Tree, Tree> matched = Helpers.findPairOfType(module1, module2, LANG1.NAMESPACE, LANG2.NAMESPACE);
+        if (matched == null) {
+            matched = Helpers.findPairOfType(module1, module2, LANG1.MODULE, LANG2.MODULE);
+        }
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+        }
+        matched = Helpers.findPairOfType(module1, module2, LANG1.SIMPLE_NAME, LANG2.SIMPLE_NAME);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+        }
+        Tree parent1 = module1.getParent();
+        Tree parent2 = module2.getParent();
+        if(parent1 == null || parent2 == null) return;
+        if(parent1.getType().name.equals(LANG1.INTERNAL_MODULE) && parent2.getType().name.equals(LANG2.INTERNAL_MODULE)) {
+            processNamespace(parent1, parent2, mappingStore, LANG1, LANG2);
+            return;
+        }
+        if(parent1.getType().name.equals(LANG1.AMBIENT_DECLARATION) && parent2.getType().name.equals(LANG2.AMBIENT_DECLARATION)) {
+            processAmbientDeclaration(parent1, parent2, mappingStore, LANG1, LANG2);
+        }
+        //export namespace X {...}
+        else if(parent1.getType().name.equals(LANG1.EXPORT_STATEMENT) && parent2.getType().name.equals(LANG2.EXPORT_STATEMENT)) {
+            mappingStore.addMapping(parent1, parent2);
+            Pair<Tree, Tree> exports = Helpers.findPairOfType(parent1, parent2, LANG1.EXPORT_KEYWORD, LANG2.EXPORT_KEYWORD);
+            if(exports != null) {
+                mappingStore.addMapping(exports.first, exports.second);
+            }
+        }
+        processParentInternalModule(outermostWrapper(module1, LANG1), outermostWrapper(module2, LANG2), mappingStore, LANG1, LANG2);
+    }
+
+    //the declaration with its declare and export wrappers, i.e., export declare namespace X {...} for namespace X {...}
+    private static Tree outermostWrapper(Tree t, Constants LANG) {
+        while(t.getParent() != null && (t.getParent().getType().name.equals(LANG.AMBIENT_DECLARATION) || t.getParent().getType().name.equals(LANG.EXPORT_STATEMENT))) {
+            t = t.getParent();
+        }
+        return t;
     }
 
     //declare namespace X {...}, or export declare namespace X {...}

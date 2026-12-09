@@ -10,6 +10,138 @@
   "firstEndPos" : 977,
   "secondEndPos" : 865
 }, {
+  "firstType" : "ambient_declaration",
+  "secondType" : "ambient_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 976,
+  "secondEndPos" : 864
+}, {
+  "firstType" : "declare",
+  "secondType" : "declare",
+  "firstLabel" : "declare",
+  "secondLabel" : "declare",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 7,
+  "secondEndPos" : 7
+}, {
+  "firstType" : "internal_module",
+  "secondType" : "internal_module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ambient_declaration",
+  "secondParentType" : "ambient_declaration",
+  "firstPos" : 8,
+  "secondPos" : 8,
+  "firstEndPos" : 976,
+  "secondEndPos" : 864
+}, {
+  "firstType" : "namespace",
+  "secondType" : "namespace",
+  "firstLabel" : "namespace",
+  "secondLabel" : "namespace",
+  "firstParentType" : "internal_module",
+  "secondParentType" : "internal_module",
+  "firstPos" : 8,
+  "secondPos" : 8,
+  "firstEndPos" : 17,
+  "secondEndPos" : 17
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "foundry",
+  "secondLabel" : "foundry",
+  "firstParentType" : "internal_module",
+  "secondParentType" : "internal_module",
+  "firstPos" : 18,
+  "secondPos" : 18,
+  "firstEndPos" : 25,
+  "secondEndPos" : 25
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "internal_module",
+  "secondParentType" : "internal_module",
+  "firstPos" : 26,
+  "secondPos" : 26,
+  "firstEndPos" : 976,
+  "secondEndPos" : 864
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 26,
+  "secondPos" : 26,
+  "firstEndPos" : 27,
+  "secondEndPos" : 27
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 32,
+  "secondPos" : 32,
+  "firstEndPos" : 974,
+  "secondEndPos" : 862
+}, {
+  "firstType" : "module",
+  "secondType" : "module",
+  "firstLabel" : "module",
+  "secondLabel" : "module",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 32,
+  "secondPos" : 32,
+  "firstEndPos" : 38,
+  "secondEndPos" : 38
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "data",
+  "secondLabel" : "data",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 39,
+  "secondPos" : 39,
+  "firstEndPos" : 43,
+  "secondEndPos" : 43
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "module",
+  "secondParentType" : "module",
+  "firstPos" : 44,
+  "secondPos" : 44,
+  "firstEndPos" : 974,
+  "secondEndPos" : 862
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 44,
+  "secondPos" : 44,
+  "firstEndPos" : 45,
+  "secondEndPos" : 45
+}, {
   "firstType" : "interface_declaration",
   "secondType" : "interface_declaration",
   "firstLabel" : "",
@@ -1989,4 +2121,26 @@
   "secondPos" : 855,
   "firstEndPos" : 968,
   "secondEndPos" : 856
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 973,
+  "secondPos" : 861,
+  "firstEndPos" : 974,
+  "secondEndPos" : 862
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 975,
+  "secondPos" : 863,
+  "firstEndPos" : 976,
+  "secondEndPos" : 864
 } ]

@@ -2160,6 +2160,11 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         if(arrows != null) {
             mappingStore.addMapping(arrows.first, arrows.second);
         }
+        //the identical return types, i.e., async (params: DamageRollParams = {}): Promise<Rolled<DamageRoll> | string | null> => {...} (pf2e 4a785a63)
+        Pair<Tree, Tree> returnTypes = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.TYPE_ANNOTATION, LANG2.TYPE_ANNOTATION);
+        if(returnTypes != null && returnTypes.first.isIsomorphicTo(returnTypes.second)) {
+            mappingStore.addMappingRecursively(returnTypes.first, returnTypes.second);
+        }
         Pair<Tree, Tree> functions = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.FUNCTION, LANG2.FUNCTION);
         if(functions != null) {
             mappingStore.addMapping(functions.first, functions.second);

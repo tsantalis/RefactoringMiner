@@ -62,6 +62,13 @@ public class CompositeMatcher extends BasicTreeMatcher implements TreeMatcher {
 //			if (mapping.first == srcFakeTree) continue;
 			mappingStore.addMapping(cpyToSrc.get(mapping.first), cpyToDst.get(mapping.second));
 		}
+		//the names of the members of matched member expressions in the conditions, one of which is private, i.e., filterTimeout in if (this.filterTimeout) -> if (this.#filterTimeout)
+		for(Mapping mapping : tempMapping) {
+			Tree realSrc = cpyToSrc.get(mapping.first);
+			Tree realDst = cpyToDst.get(mapping.second);
+			if (realSrc != null && realDst != null)
+				matchPrivateMemberName(realSrc, realDst, mappingStore);
+		}
 	}
 
 	private void postOptimizationForComposites(Tree srcFakeTree, Tree dstFakeTree, ExtendedMultiMappingStore mappingStore) {

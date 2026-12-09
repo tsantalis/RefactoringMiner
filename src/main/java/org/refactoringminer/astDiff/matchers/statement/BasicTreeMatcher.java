@@ -181,4 +181,21 @@ public class BasicTreeMatcher implements TreeMatcher {
 		}
 
 	}
+
+	//the names of the members of matched member expressions, one of which is private, i.e., prepareFeats in this.prepareFeats() -> this.#prepareFeats() (pf2e 4a785a63)
+	protected void matchPrivateMemberName(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+		if (!src.getType().name.equals(LANG1.MEMBER_EXPRESSION) || !dst.getType().name.equals(LANG2.MEMBER_EXPRESSION) || src.getChildren().isEmpty() || dst.getChildren().isEmpty())
+			return;
+		Tree name1 = src.getChild(src.getChildren().size()-1);
+		Tree name2 = dst.getChild(dst.getChildren().size()-1);
+		boolean privateName1 = name1.getType().name.equals(LANG1.PRIVATE_PROPERTY_IDENTIFIER);
+		boolean privateName2 = name2.getType().name.equals(LANG2.PRIVATE_PROPERTY_IDENTIFIER);
+		if (privateName1 != privateName2 && (privateName1 || name1.getType().name.equals(LANG1.PROPERTY_IDENTIFIER)) && (privateName2 || name2.getType().name.equals(LANG2.PROPERTY_IDENTIFIER)) &&
+				withoutHash(name1.getLabel()).equals(withoutHash(name2.getLabel())) && !mappingStore.isSrcMapped(name1) && !mappingStore.isDstMapped(name2))
+			mappingStore.addMapping(name1, name2);
+	}
+
+	private static String withoutHash(String name) {
+		return name.startsWith("#") ? name.substring(1) : name;
+	}
 }

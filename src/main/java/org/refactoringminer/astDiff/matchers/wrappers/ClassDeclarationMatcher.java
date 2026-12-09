@@ -2268,9 +2268,13 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             return;
         }
         for(int i = 0; i < composite1.getChildren().size(); i++) {
-            Tree member1 = composite1.getChild(i);
-            Tree member2 = composite2.getChild(i);
+            Tree member1 = withoutLeadingSeparator(composite1.getChild(i), LANG1);
+            Tree member2 = withoutLeadingSeparator(composite2.getChild(i), LANG2);
             if(!member1.getType().name.equals(member2.getType().name)) {
+                Pair<Tree, Tree> names = typeAndItsGenericType(member1, member2);
+                if(names != null) {
+                    mappingStore.addMapping(names.first, names.second);
+                }
                 continue;
             }
             if(member1.isIsoStructuralTo(member2)) {
@@ -2304,9 +2308,38 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                     else if(argument1.getType().name.equals(LANG1.OBJECT_TYPE) && argument2.getType().name.equals(LANG2.OBJECT_TYPE)) {
                         processObjectTypePair(argument1, argument2, mappingStore);
                     }
+                    //a union or intersection argument, i.e., Actor | Item of Exclude<EnfolderableDocument, Actor | Item> and Actor<null> | Item<null>
+                    else if(compositeType(argument1, LANG1) && argument1.getType().name.equals(argument2.getType().name) && pairableMembers(argument1, argument2)) {
+                        processTypeAliasMembers(argument1, argument2, mappingStore);
+                    }
                 }
             }
         }
+    }
+
+    private static boolean compositeType(Tree t, Constants lang) {
+        return t.getType().name.equals(lang.UNION_TYPE) || t.getType().name.equals(lang.INTERSECTION_TYPE);
+    }
+
+    //the member after the leading separator of a union or an intersection, i.e., A of the | A in type T = | A | B, a composite with the separator and the member
+    private static Tree withoutLeadingSeparator(Tree member, Constants lang) {
+        if(compositeType(member, lang) && member.getChildren().size() == 2 && member.getChild(0).isLeaf() &&
+                (member.getChild(0).getLabel().equals("|") || member.getChild(0).getLabel().equals("&"))) {
+            return member.getChild(1);
+        }
+        return member;
+    }
+
+    //the names of a type and of a generic type of it, i.e., ActorPF2e and ActorPF2e of ActorPF2e<null>, in either order
+    private Pair<Tree, Tree> typeAndItsGenericType(Tree member1, Tree member2) {
+        Tree name1 = member1.getType().name.equals(LANG1.TYPE_IDENTIFIER) ? member1 :
+                member1.getType().name.equals(LANG1.GENERIC_TYPE) ? TreeUtilFunctions.findChildByType(member1, LANG1.TYPE_IDENTIFIER) : null;
+        Tree name2 = member2.getType().name.equals(LANG2.TYPE_IDENTIFIER) ? member2 :
+                member2.getType().name.equals(LANG2.GENERIC_TYPE) ? TreeUtilFunctions.findChildByType(member2, LANG2.TYPE_IDENTIFIER) : null;
+        if(name1 == null || name2 == null || name1 == member1 && name2 == member2 || !name1.getLabel().equals(name2.getLabel())) {
+            return null;
+        }
+        return new Pair<>(name1, name2);
     }
 
     //a type literal that became, or stopped being, a member of an intersection or union, i.e., { id: string; ... } and { id: string; ... } & Omit<...>
@@ -2449,13 +2482,13 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             return false;
         }
         for(int i = 0; i < composite1.getChildren().size(); i++) {
-            Tree member1 = composite1.getChild(i);
-            Tree member2 = composite2.getChild(i);
+            Tree member1 = withoutLeadingSeparator(composite1.getChild(i), LANG1);
+            Tree member2 = withoutLeadingSeparator(composite2.getChild(i), LANG2);
             boolean objectTypes = member1.getType().name.equals(LANG1.OBJECT_TYPE) && member2.getType().name.equals(LANG2.OBJECT_TYPE);
             boolean genericTypes = member1.getType().name.equals(LANG1.GENERIC_TYPE) && member2.getType().name.equals(LANG2.GENERIC_TYPE);
             //the nested intersection or union of the binary tree, whose members are pairable the same way, i.e., ({ ... } & { ... }) & { ... } of (A & B) & C
             boolean nestedComposites = nestedComposite(composite1, member1) && nestedComposite(composite2, member2) && pairableMembers(member1, member2);
-            if(!member1.isIsoStructuralTo(member2) && !objectTypes && !genericTypes && !nestedComposites) {
+            if(!member1.isIsoStructuralTo(member2) && !objectTypes && !genericTypes && !nestedComposites && typeAndItsGenericType(member1, member2) == null) {
                 return false;
             }
         }

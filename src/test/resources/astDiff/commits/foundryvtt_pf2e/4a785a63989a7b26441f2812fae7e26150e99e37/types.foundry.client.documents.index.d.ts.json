@@ -2262,6 +2262,17 @@
   "secondParentType" : "union_type",
   "firstPos" : 736,
   "secondPos" : 779,
+  "firstEndPos" : 830,
+  "secondEndPos" : 885
+}, {
+  "firstType" : "union_type",
+  "secondType" : "union_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "union_type",
+  "secondParentType" : "union_type",
+  "firstPos" : 736,
+  "secondPos" : 779,
   "firstEndPos" : 815,
   "secondEndPos" : 864
 }, {
@@ -2297,6 +2308,17 @@
   "secondPos" : 779,
   "firstEndPos" : 759,
   "secondEndPos" : 808
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "Actor",
+  "secondLabel" : "Actor",
+  "firstParentType" : "union_type",
+  "secondParentType" : "generic_type",
+  "firstPos" : 738,
+  "secondPos" : 781,
+  "firstEndPos" : 743,
+  "secondEndPos" : 786
 }, {
   "firstType" : "|",
   "secondType" : "|",
@@ -2385,6 +2407,28 @@
   "secondPos" : 858,
   "firstEndPos" : 815,
   "secondEndPos" : 864
+}, {
+  "firstType" : "|",
+  "secondType" : "|",
+  "firstLabel" : "|",
+  "secondLabel" : "|",
+  "firstParentType" : "union_type",
+  "secondParentType" : "union_type",
+  "firstPos" : 824,
+  "secondPos" : 873,
+  "firstEndPos" : 825,
+  "secondEndPos" : 874
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "Item",
+  "secondLabel" : "Item",
+  "firstParentType" : "union_type",
+  "secondParentType" : "generic_type",
+  "firstPos" : 826,
+  "secondPos" : 875,
+  "firstEndPos" : 830,
+  "secondEndPos" : 879
 }, {
   "firstType" : "|",
   "secondType" : "|",

@@ -1,5 +1,50 @@
 const maxAllowedHeight = 10000;
 
+//the single page view creates the editors of a diff when it comes near the view, since creating the editors of hundreds of diffs
+//at once makes the page unresponsive; the config is in the page (static export) or fetched from the server
+const lazyPlaceholderHeight = 400;
+let lazyObserver = null;
+const lazyDiffs = new Map();
+
+function lazyMonaco(id, leftContainerId, rightContainerId, config) {
+    const leftContainer = document.getElementById(leftContainerId);
+    const rightContainer = document.getElementById(rightContainerId);
+    //the placeholder height keeps the diffs below out of view until they are created, and the layout sets the actual height
+    leftContainer.style.height = lazyPlaceholderHeight + 'px';
+    rightContainer.style.height = lazyPlaceholderHeight + 'px';
+    lazyDiffs.set(leftContainer, {id: id, config: config});
+    if (lazyObserver === null) {
+        const accordion = document.getElementById('accordion');
+        lazyObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    createLazyDiff(entry.target);
+                }
+            });
+        }, {root: accordion, rootMargin: '1000px 0px'});
+    }
+    lazyObserver.observe(leftContainer);
+}
+
+function createLazyDiff(container) {
+    const diff = lazyDiffs.get(container);
+    if (!diff) {
+        return;
+    }
+    lazyDiffs.delete(container);
+    lazyObserver.unobserve(container);
+    if (diff.config !== null) {
+        mymonaco(diff.config);
+        return;
+    }
+    fetch('monaco-config/' + diff.id)
+        .then(response => response.text())
+        //the config is a JavaScript object literal, as written in the page otherwise
+        .then(text => mymonaco(new Function('return ' + text)()))
+        .catch(error => console.error('Cannot load the diff ' + diff.id, error));
+}
+
+
 function mymonaco(config) {
     loadMonaco(function () {
         openMoveLinksInPlace();

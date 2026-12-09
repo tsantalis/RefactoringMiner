@@ -11,6 +11,7 @@ import gui.webdiff.dir.filters.DiffFilterer;
 import gui.webdiff.dir.filters.DiffFilterKind;
 import gui.webdiff.viewers.monaco.MonacoView;
 import gui.webdiff.viewers.monaco.SingleMonacoContent;
+import gui.webdiff.viewers.monaco.MonacoCore;
 import gui.webdiff.viewers.spv.SinglePageView;
 import gui.webdiff.viewers.vanilla.VanillaDiffView;
 import org.refactoringminer.astDiff.models.ASTDiff;
@@ -385,7 +386,18 @@ public class WebDiff  {
         });
         get("/singleView", (request, response) -> {
             DiffViewState state = currentState;
-            return render(new SinglePageView(state.comparator(), state.projectASTDiff().getMetaInfo(), !staticExport, !staticExport));
+            return render(new SinglePageView(state.comparator(), state.projectASTDiff().getMetaInfo(), !staticExport, !staticExport, !staticExport));
+        });
+        //the config of a diff of the single page view, fetched when the diff comes into view
+        get("/monaco-config/:id", (request, response) -> {
+            DiffViewState state = currentState;
+            int id = Integer.parseInt(request.params(":id"));
+            Pair<String, String> pair = state.comparator().getFileContentsPair(id);
+            MonacoCore core = new MonacoCore(state.comparator(), state.comparator().getASTDiff(id), id, state.comparator().isMoveDiff(id),
+                    pair.first, pair.second, state.comparator().getRefactorings(), state.projectASTDiff().getMetaInfo().getComments());
+            core.setShowFilenames(false);
+            response.type("application/javascript");
+            return core.makeDiffConfig();
         });
         get("/quit", (request, response) -> {
             if (!quitEnabled) {

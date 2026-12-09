@@ -20,8 +20,16 @@ public class SinglePageView extends AbstractSinglePageView {
     }
 
     public SinglePageView(DirComparator comparator, DiffMetaInfo metaInfo, boolean showMergeParentBar, boolean enableViewedFiles) {
-        super(comparator, metaInfo, showMergeParentBar, enableViewedFiles);
+        this(comparator, metaInfo, showMergeParentBar, enableViewedFiles, true);
     }
+
+    //fetchConfigs: the configs of the diffs (contents, ranges, mappings) are fetched from /monaco-config/{id}, instead of in the page
+    public SinglePageView(DirComparator comparator, DiffMetaInfo metaInfo, boolean showMergeParentBar, boolean enableViewedFiles, boolean fetchConfigs) {
+        super(comparator, metaInfo, showMergeParentBar, enableViewedFiles);
+        this.fetchConfigs = fetchConfigs;
+    }
+
+    private final boolean fetchConfigs;
 
     protected void makeHead(HtmlCanvas html) throws IOException {
         html.head().meta(charset("utf8"))
@@ -41,7 +49,8 @@ public class SinglePageView extends AbstractSinglePageView {
 
     }
     protected void makeEachDiff(HtmlCanvas html, int i, MonacoCore core) throws IOException {
-        core.addDiffContainers(html);
+        //the editors are created when their diff comes into view, and the configs are fetched from the server unless the page is exported
+        core.addLazyDiffContainers(html, !fetchConfigs);
     }
     protected HtmlCanvas addJSMacros(HtmlCanvas html) throws IOException {
         html.macros().javascript("/dist/single.js");

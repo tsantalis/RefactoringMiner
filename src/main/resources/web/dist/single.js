@@ -24,8 +24,10 @@ $(document).ready(function() {
                 $('#accordion').animate({
                     scrollTop: scrollTo
                 }, 500, function() {
-                    // Optionally shake after scrolling
-                    // $target.effect('shake', { direction: 'up', distance: 10, times: 3 }, 500);
+                    // the editors of the diffs around the target are created when they come into view (lazyMonaco),
+                    // which changes the heights of the diffs above it, so the view is aligned again once they are laid out
+                    alignWithHeading(targetId, 300);
+                    alignWithHeading(targetId, 1000);
                 }); // Adjust the scroll duration as needed
             }
         });
@@ -38,4 +40,11 @@ function shakeElement(element) {
     setTimeout(function() {
         $(element).removeClass('shake');
     }, 500); // Duration of the animation in milliseconds
+}
+function alignWithHeading(targetId, delay) {
+    setTimeout(function() {
+        var targetOffset = $('#' + targetId).offset().top;
+        var accordionOffset = $('#accordion').offset().top;
+        $('#accordion').scrollTop(targetOffset - accordionOffset + $('#accordion').scrollTop());
+    }, delay);
 }

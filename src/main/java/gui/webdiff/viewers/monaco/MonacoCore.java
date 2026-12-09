@@ -128,6 +128,20 @@ public class MonacoCore {
         html.macros().script(code); // Pass the config to the main function
     }
 
+    //the containers of a diff whose editors are created when they come into view, as a single page shows hundreds of diffs,
+    //with its config in the page (inlineConfig, i.e., for the static export) or fetched from /monaco-config/{id} then
+    public void addLazyDiffContainers(HtmlCanvas html, boolean inlineConfig) throws IOException {
+        html.div(class_("row h-100"));
+        html.div(class_("col-6 h-100"));
+        html.div(class_("edc").id(getLeftContainerId()).style("height : 100%;border: 1px solid grey; overflow: auto;"))._div()
+                ._div();
+        html.div(class_("col-6"));
+        html.div(class_("edc").id(getRightContainerId()).style("height : 100%;border: 1px solid grey; overflow: auto;"))._div()
+                ._div();
+        String config = inlineConfig ? makeDiffConfig() : "null";
+        html.macros().script("lazyMonaco(" + id + ", \"" + getLeftContainerId() + "\", \"" + getRightContainerId() + "\", " + config + ");");
+    }
+
     /**
      * Monaco supports only LF and CRLF line endings: it rewrites each lone CR
      * (classic Mac line ending) as CRLF, which shifts every character offset after it.

@@ -41,6 +41,7 @@ import gr.uom.java.xmi.UMLEnumConstant;
 import gr.uom.java.xmi.UMLInitializer;
 import gr.uom.java.xmi.UMLJavadoc;
 import gr.uom.java.xmi.UMLOperation;
+import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.Visibility;
@@ -1708,6 +1709,46 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	}
 
 	//the operation shares its name with another operation of the class, i.e., the overload signatures of a TypeScript method and its implementation
+	//the parameter types that changed are unions with a member of the other type, i.e., the declaration
+	//getSpeakerActor(speaker: foundry.data.ChatSpeakerSource | foundry.data.ChatSpeakerData) -> getSpeakerActor(speaker: foundry.documents.ChatSpeakerData) (pf2e 4a785a63)
+	private static boolean sharedUnionMembers(UMLOperation operation1, UMLOperation operation2) {
+		List<UMLParameter> parameters1 = operation1.getParametersWithoutReturnType();
+		List<UMLParameter> parameters2 = operation2.getParametersWithoutReturnType();
+		if(parameters1.size() != parameters2.size())
+			return false;
+		boolean union = false;
+		for(int i=0; i<parameters1.size(); i++) {
+			UMLType type1 = parameters1.get(i).getType();
+			UMLType type2 = parameters2.get(i).getType();
+			if(type1 == null || type2 == null || type1.equals(type2))
+				continue;
+			if(!(type1 instanceof ListCompositeType || type2 instanceof ListCompositeType))
+				return false;
+			if(!unionMembers(type1).stream().anyMatch(member -> unionMembers(type2).contains(member)))
+				return false;
+			union = true;
+		}
+		return union;
+	}
+
+	//the members of a union type without their qualifiers, i.e., ChatSpeakerSource and ChatSpeakerData of foundry.data.ChatSpeakerSource | foundry.data.ChatSpeakerData
+	private static List<String> unionMembers(UMLType type) {
+		List<String> members = new ArrayList<>();
+		if(type instanceof ListCompositeType composite && composite.getKind().equals(ListCompositeType.Kind.UNION)) {
+			for(UMLType member : composite.getTypes())
+				members.add(simpleName(member));
+		}
+		else {
+			members.add(simpleName(type));
+		}
+		return members;
+	}
+
+	private static String simpleName(UMLType type) {
+		String classType = type.getClassType();
+		return classType.substring(classType.lastIndexOf('.') + 1) + type.typeArgumentsToString();
+	}
+
 	private static boolean overloaded(UMLAbstractClass umlClass, UMLOperation operation) {
 		for(UMLOperation other : umlClass.getOperations()) {
 			if(other != operation && other.getName().equals(operation.getName()))
@@ -2851,7 +2892,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				//i.e., the overload createEmbeddedDocuments(embeddedName: "Item", data: PreCreate<ItemSourcePF2e>[], context?: DocumentModificationContext): Promise<ItemPF2e[]>;
 				//-> createEmbeddedDocuments(embeddedName: "Item", data: PreCreate<ItemSourcePF2e>[], context?: DocumentModificationContext<this>): Promise<ItemPF2e<this>[]>; (pf2e 4a785a63)
 				else if(removedOperation.getBody() == null && addedOperation.getBody() == null && removedOperation.getDefaultExpression() == null && addedOperation.getDefaultExpression() == null && removedOperation.getName().equals(addedOperation.getName()) &&
-						overloaded(originalClass, removedOperation) && overloaded(nextClass, addedOperation) &&
+						(overloaded(originalClass, removedOperation) && overloaded(nextClass, addedOperation) || sharedUnionMembers(removedOperation, addedOperation)) &&
 						!removedOperationsToBeRemoved.contains(removedOperation) && !addedOperationsToBeRemoved.contains(addedOperation) &&
 						!differentParameterNames(removedOperation, addedOperation) &&
 						nextClass.operationWithTheSameSignatureIgnoringChangedTypes(removedOperation) == addedOperation &&

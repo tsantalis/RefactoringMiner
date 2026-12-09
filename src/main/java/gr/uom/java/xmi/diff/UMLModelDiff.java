@@ -2335,6 +2335,75 @@ public class UMLModelDiff {
 		addedClasses.removeAll(addedClassesToBeRemoved);
 	}
 
+	//a removed class renamed like other classes of the commit between the same folders to the only added class with that name, sharing members with it,
+	//i.e., FakeMacro of tests/fakes/fake-macro.ts renamed to MockMacro of tests/fakes/macro.ts, like FakeActor to MockActor and FakeItem to MockItem,
+	//sharing only its constructor, as _data and get data() changed to _source (pf2e 4a785a63)
+	public void inferClassRenameBasedOnRenamePatterns(UMLClassMatcher matcher) throws RefactoringMinerTimedOutException {
+		Set<List<Object>> patterns = new HashSet<List<Object>>();
+		for(UMLClassRenameDiff classRenameDiff : classRenameDiffList) {
+			List<Object> pattern = renamePatternBetweenFolders(classRenameDiff.getOriginalClass(), classRenameDiff.getRenamedClass());
+			if(pattern != null) {
+				patterns.add(pattern);
+			}
+		}
+		if(patterns.isEmpty()) {
+			return;
+		}
+		Set<UMLClassRenameDiff> diffsToBeAdded = new LinkedHashSet<UMLClassRenameDiff>();
+		Set<UMLClass> addedClassesToBeRemoved = new LinkedHashSet<UMLClass>();
+		for(UMLClass removedClass : removedClasses) {
+			if(removedClass.isModule()) {
+				continue;
+			}
+			UMLClassRenameDiff candidate = null;
+			int candidates = 0;
+			for(UMLClass addedClass : addedClasses) {
+				if(addedClass.isModule() || addedClassesToBeRemoved.contains(addedClass) || !removedClass.hasSameKind(addedClass) ||
+						!patterns.contains(renamePatternBetweenFolders(removedClass, addedClass))) {
+					continue;
+				}
+				candidates++;
+				MatchResult matchResult = matcher.match(removedClass, addedClass);
+				if(matchResult.getMatchedOperations() > 0 || matchResult.getMatchedAttributes() > 0) {
+					candidate = new UMLClassRenameDiff(removedClass, addedClass, this, matchResult);
+				}
+			}
+			if(candidates == 1 && candidate != null) {
+				candidate.process();
+				diffsToBeAdded.add(candidate);
+				addedClassesToBeRemoved.add(candidate.getRenamedClass());
+			}
+		}
+		classRenameDiffList.addAll(diffsToBeAdded);
+		for(UMLClassRenameDiff diff : diffsToBeAdded) {
+			removedClasses.remove(diff.getOriginalClass());
+		}
+		addedClasses.removeAll(addedClassesToBeRemoved);
+	}
+
+	//the name pattern of two classes with the folders of their files, i.e., Fake -> Mock between tests/fakes and tests/fakes
+	private static List<Object> renamePatternBetweenFolders(UMLClass originalClass, UMLClass renamedClass) {
+		RenamePattern pattern = nameRenamePattern(originalClass, renamedClass);
+		return pattern == null ? null : List.of(pattern, folder(originalClass.getSourceFile()), folder(renamedClass.getSourceFile()));
+	}
+
+	//the parts of the non-qualified names of two classes differing between their common prefix and suffix, i.e., Fake -> Mock for FakeMacro -> MockMacro
+	private static RenamePattern nameRenamePattern(UMLClass originalClass, UMLClass renamedClass) {
+		String name1 = originalClass.getNonQualifiedName();
+		String name2 = renamedClass.getNonQualifiedName();
+		String commonPrefix = PrefixSuffixUtils.longestCommonPrefix(name1, name2);
+		String commonSuffix = PrefixSuffixUtils.longestCommonSuffix(name1.substring(commonPrefix.length()), name2.substring(commonPrefix.length()));
+		if(commonPrefix.isEmpty() && commonSuffix.isEmpty()) {
+			return null;
+		}
+		String diff1 = name1.substring(commonPrefix.length(), name1.length() - commonSuffix.length());
+		String diff2 = name2.substring(commonPrefix.length(), name2.length() - commonSuffix.length());
+		if(diff1.isEmpty() || diff2.isEmpty()) {
+			return null;
+		}
+		return new RenamePattern(diff1, diff2);
+	}
+
 	public void inferClassRenameBasedOnReferencesInStringLiterals() throws RefactoringMinerTimedOutException {
 		if(partialModel()) {
 			return;

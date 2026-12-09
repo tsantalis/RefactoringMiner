@@ -1299,10 +1299,16 @@ public class UMLModelDiff {
 				if(diff.getOriginalClassName().startsWith(removedClass.getName() + ".") && diff.getNextClassName().startsWith(addedClass.getName() + ".")) {
 					return true;
 				}
+				//a class moved between the files of the modules, and not to another file whose module name starts with the same name,
+				//i.e., token-data.d.TokenLightData moved to token.d.foundry.documents.TokenLightData of token.d.ts, and not to token.ts (pf2e 4a785a63),
+				//or another module moved between the folders of the modules with the same file names, i.e., exec.js and input.js of regression/15142
+				//moved to misc/yield-sparse-array with output.js (babel 859daa3c)
 				if(removedClass.isModule() && removedClass.getName().endsWith(".__module__") && addedClass.isModule() && addedClass.getName().endsWith(".__module__")) {
-					String removedClassNameWithoutModule = removedClass.getName().substring(0, removedClass.getName().indexOf(".__module__"));
-					String addedClassNameWithoutModule = addedClass.getName().substring(0, addedClass.getName().indexOf(".__module__"));
-					if(diff.getOriginalClassName().startsWith(removedClassNameWithoutModule + ".") && diff.getNextClassName().startsWith(addedClassNameWithoutModule + ".")) {
+					if(diff.getOriginalClass().getSourceFile().equals(removedClass.getSourceFile()) && diff.getNextClass().getSourceFile().equals(addedClass.getSourceFile())) {
+						return true;
+					}
+					if(diff.getOriginalClass().isModule() && diff.getNextClass().isModule() && fileName(removedClass.getSourceFile()).equals(fileName(addedClass.getSourceFile())) &&
+							folder(diff.getOriginalClass().getSourceFile()).equals(folder(removedClass.getSourceFile())) && folder(diff.getNextClass().getSourceFile()).equals(folder(addedClass.getSourceFile()))) {
 						return true;
 					}
 				}
@@ -1312,6 +1318,14 @@ public class UMLModelDiff {
 			}
 		}
 		return false;
+	}
+
+	private static String folder(String filePath) {
+		return filePath.contains("/") ? filePath.substring(0, filePath.lastIndexOf("/")) : "";
+	}
+
+	private static String fileName(String filePath) {
+		return filePath.substring(filePath.lastIndexOf("/") + 1);
 	}
 
 	//a type alias of the removed module declared only by the added module, like the classes moved between the modules,

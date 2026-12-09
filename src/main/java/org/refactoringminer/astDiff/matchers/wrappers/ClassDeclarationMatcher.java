@@ -1646,6 +1646,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             if (parent1.isIsoStructuralTo(parent2))
                 mappingStore.addMappingRecursively(parent1,parent2);
         }
+        //the comma after a common type extended by an interface, i.e., interface NPCArmorClass extends StatisticModifier, ArmorClassData (pf2e 4a785a63)
+        if (parent1.getType().name.equals(LANG1.EXTENDS_TYPE_CLAUSE) && parent2.getType().name.equals(LANG2.EXTENDS_TYPE_CLAUSE)) {
+            matchFollowingCommas(parent1, parent2, srcSubTree, dstSubTree, mappingStore);
+        }
         if (parent1.getType().name.equals(LANG1.IMPLEMENTS_CLAUSE) && parent2.getType().name.equals(LANG2.IMPLEMENTS_CLAUSE)) {
             mappingStore.addMapping(parent1, parent2);
             Pair<Tree, Tree> implement = Helpers.findPairOfType(parent1, parent2, LANG1.IMPLEMENTS_KEYWORD, LANG2.IMPLEMENTS_KEYWORD);

@@ -9866,6 +9866,94 @@
   "firstEndPos" : 7367,
   "secondEndPos" : 7507
 }, {
+  "firstType" : "type_parameters",
+  "secondType" : "type_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_signature",
+  "secondParentType" : "function_signature",
+  "firstPos" : 7367,
+  "secondPos" : 7507,
+  "firstEndPos" : 7410,
+  "secondEndPos" : 7541
+}, {
+  "firstType" : "<",
+  "secondType" : "<",
+  "firstLabel" : "<",
+  "secondLabel" : "<",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 7367,
+  "secondPos" : 7507,
+  "firstEndPos" : 7368,
+  "secondEndPos" : 7508
+}, {
+  "firstType" : "type_parameter",
+  "secondType" : "type_parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 7368,
+  "secondPos" : 7508,
+  "firstEndPos" : 7409,
+  "secondEndPos" : 7540
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "T",
+  "secondLabel" : "TDocument",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 7368,
+  "secondPos" : 7508,
+  "firstEndPos" : 7369,
+  "secondEndPos" : 7517
+}, {
+  "firstType" : "constraint",
+  "secondType" : "constraint",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 7370,
+  "secondPos" : 7518,
+  "firstEndPos" : 7392,
+  "secondEndPos" : 7540
+}, {
+  "firstType" : "extends",
+  "secondType" : "extends",
+  "firstLabel" : "extends",
+  "secondLabel" : "extends",
+  "firstParentType" : "constraint",
+  "secondParentType" : "constraint",
+  "firstPos" : 7370,
+  "secondPos" : 7518,
+  "firstEndPos" : 7377,
+  "secondEndPos" : 7525
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "ClientDocument",
+  "secondLabel" : "ClientDocument",
+  "firstParentType" : "constraint",
+  "secondParentType" : "constraint",
+  "firstPos" : 7378,
+  "secondPos" : 7526,
+  "firstEndPos" : 7392,
+  "secondEndPos" : 7540
+}, {
+  "firstType" : ">",
+  "secondType" : ">",
+  "firstLabel" : ">",
+  "secondLabel" : ">",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 7409,
+  "secondPos" : 7540,
+  "firstEndPos" : 7410,
+  "secondEndPos" : 7541
+}, {
   "firstType" : "formal_parameters",
   "secondType" : "formal_parameters",
   "firstLabel" : "",

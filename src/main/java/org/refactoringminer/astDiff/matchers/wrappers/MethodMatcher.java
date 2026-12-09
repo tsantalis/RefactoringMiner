@@ -6,6 +6,7 @@ import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.diff.UMLOperationDiff;
 import gr.uom.java.xmi.diff.UMLParameterDiff;
+import gr.uom.java.xmi.diff.UMLTypeParameterDiff;
 import gr.uom.java.xmi.diff.UMLTypeParameterListDiff;
 import org.apache.commons.lang3.tuple.Pair;
 import org.refactoringminer.astDiff.matchers.statement.IgnoringCommentsLeafMatcher;
@@ -1690,12 +1691,22 @@ public class MethodMatcher extends BodyMapperMatcher{
         UMLOperationDiff umlOperationDiff = umlOperationBodyMapper.getOperationSignatureDiff().isPresent() ? umlOperationBodyMapper.getOperationSignatureDiff().get() : null;
         if (umlOperationDiff == null) return;
         UMLTypeParameterListDiff umlTypeParameterListDiff = umlOperationDiff.getTypeParameterListDiff();
-        for (org.apache.commons.lang3.tuple.Pair<UMLTypeParameter, UMLTypeParameter> commonTypeParamSet : umlTypeParameterListDiff.getCommonTypeParameters()) {
+        List<org.apache.commons.lang3.tuple.Pair<UMLTypeParameter, UMLTypeParameter>> typeParameterPairs = new ArrayList<>(umlTypeParameterListDiff.getCommonTypeParameters());
+        //the renamed type parameters and those with changed bounds, i.e., T extends ActorPF2e | ItemPF2e -> TDocument extends ActorPF2e | ItemPF2e (pf2e 4a785a63 doc-helpers.ts)
+        int commonTypeParameters = typeParameterPairs.size();
+        for (UMLTypeParameterDiff typeParameterDiff : umlTypeParameterListDiff.getTypeParameterDiffs()) {
+            typeParameterPairs.add(org.apache.commons.lang3.tuple.Pair.of(typeParameterDiff.getRemovedTypeParameter(), typeParameterDiff.getAddedTypeParameter()));
+        }
+        for (int i = 0; i < typeParameterPairs.size(); i++) {
+            org.apache.commons.lang3.tuple.Pair<UMLTypeParameter, UMLTypeParameter> commonTypeParamSet = typeParameterPairs.get(i);
             Tree srcTypeParam = TreeUtilFunctions.findByLocationInfo(srcTree, commonTypeParamSet.getLeft().getLocationInfo(), LANG1);
             Tree dstTypeParam = TreeUtilFunctions.findByLocationInfo(dstTree, commonTypeParamSet.getRight().getLocationInfo(), LANG2);
             if(srcTypeParam == null || dstTypeParam == null)
                 continue;
-            Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
+            if (i < commonTypeParameters)
+                Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
+            else
+                Helpers.matchChangedTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
             //the bracketed type parameter list of a Python function, i.e., [T] in async def _in_database[T](...)
             if (srcTypeParam.getParent().getParent() == srcTree && dstTypeParam.getParent().getParent() == dstTree &&
                     srcTypeParam.getParent().getType().name.equals(LANG1.TYPE_PARAMETER) && dstTypeParam.getParent().getType().name.equals(LANG2.TYPE_PARAMETER)) {

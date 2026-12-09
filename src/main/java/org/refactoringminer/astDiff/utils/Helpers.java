@@ -40,6 +40,31 @@ public class Helpers {
         }
     }
 
+    //the type parameters paired by the model with a changed name or bounds, whose children of the same type are matched,
+    //recursively when they have the same structure, i.e., T and TDocument of T extends A | B -> TDocument extends A | B
+    public static void matchChangedTypeParameters(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+        if (!src.getType().equals(dst.getType()))
+            return;
+        if (src.isIsoStructuralTo(dst)) {
+            mappingStore.addMappingRecursively(src, dst);
+            return;
+        }
+        mappingStore.addMapping(src, dst);
+        List<Tree> dstChildren = new ArrayList<>(dst.getChildren());
+        for (Tree child1 : src.getChildren()) {
+            for (Tree child2 : dstChildren) {
+                if (child1.getType().equals(child2.getType())) {
+                    if (child1.isIsoStructuralTo(child2))
+                        mappingStore.addMappingRecursively(child1, child2);
+                    else
+                        mappingStore.addMapping(child1, child2);
+                    dstChildren.remove(child2);
+                    break;
+                }
+            }
+        }
+    }
+
     //the qualifiers of a C++ type are siblings of the type in the AST and part of the type in the model, i.e., const in static const int x and const struct S * s
     public static void matchTypeQualifiers(Tree srcType, Tree dstType, String srcTypeText, String dstTypeText, Constants LANG1, Constants LANG2, ExtendedMultiMappingStore mappingStore) {
         if (srcType.getParent() == null || dstType.getParent() == null)

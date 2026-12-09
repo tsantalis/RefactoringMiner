@@ -608,7 +608,8 @@ public class TypeScriptOperationBody extends OperationBody {
 						UMLClass umlClass = new UMLClass(container.getClassName(), codePath, location, true, imports);
 						umlClass.setObject(true);
 						umlClass.setVisibility(Visibility.PUBLIC);
-						processObjectLiteral(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations, comments, objectLiteral, umlClass);
+						processObjectLiteral(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations, comments, objectLiteral, umlClass,
+								new LocationInfo(sourceFolder, filePath, variableDecl, CodeElementType.VARIABLE_DECLARATION_STATEMENT, fileContent));
 						//the object literals declared in the callbacks of the module statements are not classes (see addToContainer), so they remain statements,
 						//and the declarations with more declarators remain statements, i.e., var _Symbol$iterator = {...}, _Symbol$iterator2 = slicedToArray(_Symbol$iterator, 0);
 						if(PathFileUtils.isJavaScriptFile(umlClass.getSourceFile()) && umlClass.getOperations().size() > 0 && !declaredInModuleCallback(container) &&
@@ -633,7 +634,8 @@ public class TypeScriptOperationBody extends OperationBody {
 						UMLClass umlClass = new UMLClass(container.getClassName(), codePath, location, true, imports);
 						umlClass.setObject(true);
 						umlClass.setVisibility(Visibility.PUBLIC);
-						processObjectLiteral(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations, comments, objectLiteral, umlClass);
+						processObjectLiteral(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations, comments, objectLiteral, umlClass,
+								new LocationInfo(sourceFolder, filePath, variableDecl, CodeElementType.VARIABLE_DECLARATION_STATEMENT, fileContent));
 						addToContainer(container, umlClass);
 						StatementObject child = new StatementObject(sourceFolder, filePath, variableDecl, parent.getDepth()+1, CodeElementType.VARIABLE_DECLARATION_STATEMENT, container, activeVariableDeclarations, fileContent, typeDeclarations);
 						parent.addStatement(child);
@@ -1199,8 +1201,10 @@ public class TypeScriptOperationBody extends OperationBody {
 	}
 
 	public static void processObjectLiteral(String sourceFolder, String filePath, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent,
-			List<UMLClass> typeDeclarations, List<UMLComment> comments, Swc4jAstObjectLit objectLiteral, UMLAbstractClass umlClass) {
-		processComments(comments, umlClass);
+			List<UMLClass> typeDeclarations, List<UMLComment> comments, Swc4jAstObjectLit objectLiteral, UMLAbstractClass umlClass, LocationInfo declaration) {
+		//the comment in the line before the declaration of the object literal, wherever its braces start,
+		//i.e., // Actions before const actions: ... = { ... } and const actions: ... =\n { ... } (pf2e 4a785a63 vehicle/sheet.ts)
+		processComments(comments, umlClass, declaration);
 		//the members take their comments from the object literal
 		comments = umlClass.getComments();
 		List<ISwc4jAstPropOrSpread> props = objectLiteral.getProps();
@@ -1327,14 +1331,19 @@ public class TypeScriptOperationBody extends OperationBody {
 
 	//leadingComment: whether the code element takes the comment in the line before it
 	public static void processComments(List<UMLComment> comments, CommentProvider operation, boolean leadingComment) {
+		processComments(comments, operation, leadingComment ? operation.getLocationInfo() : null);
+	}
+
+	//leadingLocation: the code element whose line before holds the comment the code element takes, or null when it takes none
+	private static void processComments(List<UMLComment> comments, CommentProvider operation, LocationInfo leadingLocation) {
 		List<UMLComment> movedComments = new ArrayList<UMLComment>();
 		//like in Java, anonymous classes (object literals) do not take the comment in the line before them
 		boolean anonymousClass = operation.getLocationInfo().getCodeElementType().equals(CodeElementType.ANONYMOUS_CLASS_DECLARATION);
 		for(UMLComment comment : comments) {
-			if(operation.getLocationInfo().subsumes(comment.getLocationInfo()) || (leadingComment && !anonymousClass && operation.getLocationInfo().nextLine(comment.getLocationInfo()))) {
+			if(operation.getLocationInfo().subsumes(comment.getLocationInfo()) || (leadingLocation != null && !anonymousClass && leadingLocation.nextLine(comment.getLocationInfo()))) {
 				operation.getComments().add(comment);
 				movedComments.add(comment);
-				if(comment.getText().contains("@private") && operation.getLocationInfo().nextLine(comment.getLocationInfo())) {
+				if(comment.getText().contains("@private") && leadingLocation != null && leadingLocation.nextLine(comment.getLocationInfo())) {
 					if(operation instanceof UMLOperation op) {
 						op.setVisibility(Visibility.PRIVATE);
 					}
@@ -1482,7 +1491,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			List<UMLImport> imports = new ArrayList<>();
 			String codePath = getAnonymousCodePath(node, fileContent);
 			anonymousClass = new UMLAnonymousClass(container.getClassName(), codePath, codePath, location, imports);
-			processObjectLiteral(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations, commentList(container), node, anonymousClass);
+			processObjectLiteral(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations, commentList(container), node, anonymousClass, anonymousClass.getLocationInfo());
 		}
 		if(container instanceof LambdaExpressionObject lambda) {
 			VariableDeclarationContainer owner = lambda.getOwner();

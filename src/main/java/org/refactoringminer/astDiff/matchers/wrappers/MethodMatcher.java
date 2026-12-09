@@ -2019,10 +2019,15 @@ public class MethodMatcher extends BodyMapperMatcher{
                     //the whole pattern parameter of the paired entries, i.e., { onClick, ...other } = {} -> { onClick, ...other }: IGetItemPropsOptions<Item> = {} as any
                     if(requiredParameter1 != null && requiredParameter2 != null && isParameterWrapper(requiredParameter1, LANG1) && isParameterWrapper(requiredParameter2, LANG2)) {
                         mappingStore.addMapping(requiredParameter1,requiredParameter2);
-                        if(requiredParameter1.getChildren().size() > 1 && requiredParameter2.getChildren().size() > 1 &&
-                                requiredParameter1.getChild(1).getType().name.equals(LANG1.TYPE_ANNOTATION) && requiredParameter2.getChild(1).getType().name.equals(LANG2.TYPE_ANNOTATION)) {
-                            Tree typeAnnotation1 = requiredParameter1.getChild(1);
-                            Tree typeAnnotation2 = requiredParameter2.getChild(1);
+                        //the optional pattern parameters, i.e., { minimize, maximize }?: Omit<EvaluateRollParams, "async"> (pf2e 4a785a63 roll.d.ts)
+                        com.github.gumtreediff.utils.Pair<Tree,Tree> optionals = Helpers.findPairOfType(requiredParameter1, requiredParameter2, LANG1.OPTIONAL_KEYWORD, LANG2.OPTIONAL_KEYWORD);
+                        if(optionals != null) {
+                            mappingStore.addMapping(optionals.first, optionals.second);
+                        }
+                        com.github.gumtreediff.utils.Pair<Tree,Tree> typeAnnotations = Helpers.findPairOfType(requiredParameter1, requiredParameter2, LANG1.TYPE_ANNOTATION, LANG2.TYPE_ANNOTATION);
+                        if(typeAnnotations != null) {
+                            Tree typeAnnotation1 = typeAnnotations.first;
+                            Tree typeAnnotation2 = typeAnnotations.second;
                             if(TreeUtilFunctions.isIsomorphicTo(typeAnnotation1, typeAnnotation2)) {
                                 mappingStore.addMappingRecursively(typeAnnotation1, typeAnnotation2);
                             }

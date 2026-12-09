@@ -1539,6 +1539,12 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 		if(!this.container.get().getDescribeMap().isEmpty() || !umlClass.container.get().getDescribeMap().isEmpty()) {
 			return false;
 		}
+		//the modules of files with the same name in the same folder, i.e., index.js -> index.ts (react-containers ae86a2d4), themes.js -> themes.ts (playroom 1d59ba34),
+		//and role_states.js -> RoleStates.ts (yuudachi e00f37b6), but not mixins/index.d.ts -> document-sheet/index.d.ts (pf2e 4a785a63)
+		if(folder(this.getSourceFile()).equals(folder(umlClass.getSourceFile())) &&
+				normalizedFileName(this.getSourceFile()).equals(normalizedFileName(umlClass.getSourceFile()))) {
+			return false;
+		}
 		Set<String> nestedClassNames = new HashSet<>();
 		for(UMLClass nestedClass : this.container.get().getNestedClasses()) {
 			nestedClassNames.add(nestedClass.getNonQualifiedName());
@@ -1567,6 +1573,20 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 			}
 		}
 		return true;
+	}
+
+	private static String folder(String filePath) {
+		return filePath.contains("/") ? filePath.substring(0, filePath.lastIndexOf("/")) : "";
+	}
+
+	//the file name without folders, extension and declaration suffix, in lower case without separators, i.e., rolestates for src/bot/models/role_states.js and RoleStates.ts
+	private static String normalizedFileName(String filePath) {
+		String path = PathFileUtils.filePathWithoutExtension(filePath);
+		String name = path.contains("/") ? path.substring(path.lastIndexOf("/") + 1) : path;
+		if(name.endsWith(".d")) {
+			name = name.substring(0, name.length() - 2);
+		}
+		return name.replaceAll("[^A-Za-z0-9]", "").toLowerCase();
 	}
 
 	private boolean identicalComments(UMLAbstractClass umlClass) {

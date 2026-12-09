@@ -98,6 +98,11 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
         		}
         	}
         }
+        //the classes of the languages without declared packages, whose package names are not folders, i.e., ns.Foo of module foo in src/a/foo.hpp,
+        //are in the folder of their locations, like their members (#1251)
+        if(this.sourceFolder.isEmpty() && !LANG.equals(Constants.JAVA) && !LANG.equals(Constants.KOTLIN)) {
+        	this.sourceFolder = locationInfo.getSourceFolder();
+        }
 	}
 
 	public Constants getLANG() {

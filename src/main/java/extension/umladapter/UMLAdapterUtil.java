@@ -91,12 +91,20 @@ public class UMLAdapterUtil {
         for (int i = 0; i < path.getNameCount() - 1; i++) {
             String segment = path.getName(i).toString();
             if (commonSourceFolders.contains(segment)) {
-                return path.subpath(0, i + 1).toString();
+                return path.subpath(0, i + 1).toString() + "/";
             }
         }
 
         // Fallback to project root if no source folder found
-        return path.getNameCount() > 1 ? path.subpath(0, 1).toString() : "";
+        //the source folders end with a separator, like the source folders of the classes, i.e., pkg/ for pkg/sub/mod.py (#1251)
+        return path.getNameCount() > 1 ? path.subpath(0, 1).toString() + "/" : "";
+    }
+
+    //the folder of the file, which is the source folder of the module classes of the languages whose class names do not include the folders of their files,
+    //i.e., kernel/rcu/ for kernel/rcu/srcutree.c, like the source folder of its module class srcutree (#1251)
+    public static String extractFileFolder(String filename) {
+        int index = filename.lastIndexOf('/');
+        return index != -1 ? filename.substring(0, index + 1) : "";
     }
 
     // Add this to UMLAdapterUtil.java

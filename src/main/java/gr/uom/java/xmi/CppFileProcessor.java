@@ -4169,7 +4169,6 @@ public class CppFileProcessor {
 	}
 
 	private String extractCppSourceFolder() {
-		return UMLAdapterUtil.extractSourceFolder(filePath,
-				Set.of("src", "source", "lib", "include", "inc", "test", "tests", "unittest", "unittests"));
+		return UMLAdapterUtil.extractFileFolder(filePath);
 	}
 }

@@ -318,7 +318,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             Tree dstTypeParam = TreeUtilFunctions.findByLocationInfo(dstTypeDeclaration, commonTypeParamSet.getRight().getLocationInfo(), LANG2);
             if(srcTypeParam == null || dstTypeParam == null)
                 continue;
-            mappingStore.addMappingRecursively(srcTypeParam,dstTypeParam);
+            Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
             if (srcTypeParam.getParent().getType().name.equals(LANG1.TYPE_PARAMETERS) && dstTypeParam.getParent().getType().name.equals(LANG2.TYPE_PARAMETERS)) {
                 mappingStore.addMapping(srcTypeParam.getParent(), dstTypeParam.getParent());
                 matched = Helpers.findPairOfType(srcTypeParam.getParent(),dstTypeParam.getParent(),LANG1.OPENING_TAG,LANG2.OPENING_TAG);

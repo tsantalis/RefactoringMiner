@@ -20,6 +20,26 @@ import java.util.Map;
 
 /* Created by pourya on 2024-05-22*/
 public class Helpers {
+    //the type parameters paired by the model, whose children are matched by type when one of them has more,
+    //i.e., TActor extends CreaturePF2e = CreaturePF2e -> TActor extends CreaturePF2e, without the default type (pf2e 4a785a63)
+    public static void matchTypeParameters(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+        if (src.getChildren().size() == dst.getChildren().size() || !src.getType().equals(dst.getType())) {
+            mappingStore.addMappingRecursively(src, dst);
+            return;
+        }
+        mappingStore.addMapping(src, dst);
+        List<Tree> dstChildren = new ArrayList<>(dst.getChildren());
+        for (Tree child1 : src.getChildren()) {
+            for (Tree child2 : dstChildren) {
+                if (child1.getType().equals(child2.getType())) {
+                    mappingStore.addMappingRecursively(child1, child2);
+                    dstChildren.remove(child2);
+                    break;
+                }
+            }
+        }
+    }
+
     //the qualifiers of a C++ type are siblings of the type in the AST and part of the type in the model, i.e., const in static const int x and const struct S * s
     public static void matchTypeQualifiers(Tree srcType, Tree dstType, String srcTypeText, String dstTypeText, Constants LANG1, Constants LANG2, ExtendedMultiMappingStore mappingStore) {
         if (srcType.getParent() == null || dstType.getParent() == null)

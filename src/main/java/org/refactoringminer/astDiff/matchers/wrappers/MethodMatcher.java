@@ -1695,7 +1695,7 @@ public class MethodMatcher extends BodyMapperMatcher{
             Tree dstTypeParam = TreeUtilFunctions.findByLocationInfo(dstTree, commonTypeParamSet.getRight().getLocationInfo(), LANG2);
             if(srcTypeParam == null || dstTypeParam == null)
                 continue;
-            mappingStore.addMappingRecursively(srcTypeParam,dstTypeParam);
+            Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
             //the bracketed type parameter list of a Python function, i.e., [T] in async def _in_database[T](...)
             if (srcTypeParam.getParent().getParent() == srcTree && dstTypeParam.getParent().getParent() == dstTree &&
                     srcTypeParam.getParent().getType().name.equals(LANG1.TYPE_PARAMETER) && dstTypeParam.getParent().getType().name.equals(LANG2.TYPE_PARAMETER)) {

@@ -520,7 +520,10 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
     //the same class, possibly defined in other preprocessor branches, i.e., struct Q {...} of #ifdef X[0] and of #ifdef X[1]
     public boolean equalsIgnoringPreprocessorBranch(UMLClass umlClass) {
     	boolean fileMatch = this.sourceFile.equals(umlClass.sourceFile);
-    	if(!this.LANG.equals(umlClass.LANG)) {
+    	//the TypeScript modules whose files change extension are the same module, i.e., src/index.ts -> src/index.tsx (compass 00209272),
+    	//and so are the JavaScript modules, unlike a JavaScript module migrated to TypeScript, whose operations gain types
+    	if(!this.LANG.equals(umlClass.LANG) || (this.LANG.equals(Constants.TYPESCRIPT) &&
+    			PathFileUtils.isJavaScriptFile(this.sourceFile) == PathFileUtils.isJavaScriptFile(umlClass.sourceFile))) {
     		String path1 = PathFileUtils.filePathWithoutExtension(this.getSourceFile());
     		String path2 = PathFileUtils.filePathWithoutExtension(umlClass.getSourceFile());
     		fileMatch = path1.equals(path2);
@@ -544,7 +547,7 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
 		int result = 1;
 		result = prime * result + ((packageName == null) ? 0 : packageName.hashCode());
 		result = prime * result + ((name == null) ? 0 : name.hashCode());
-		result = prime * result + ((sourceFile == null) ? 0 : sourceFile.hashCode());
+		result = prime * result + ((sourceFile == null) ? 0 : (LANG.equals(Constants.TYPESCRIPT) ? PathFileUtils.filePathWithoutExtension(sourceFile) : sourceFile).hashCode());
 		result = prime * result + conditionallyCreated.hashCode();
 		result = prime * result + ((preprocessorBranch == null) ? 0 : preprocessorBranch.hashCode());
 		return result;

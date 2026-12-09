@@ -1,5 +1,6 @@
 package gr.uom.java.xmi.diff;
 
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -32,6 +33,28 @@ public class UMLTypeListDiff {
 		this.removedTypes = oldInterfaceSet;
 		newInterfaceSet.removeAll(intersection);
 		this.addedTypes = newInterfaceSet;
+		//the types of the same class with changed type arguments, the only ones of their class,
+		//i.e., interface ActorPF2e extends Actor<TokenDocumentPF2e, ItemTypeMap> -> extends Actor<TParent> (pf2e 4a785a63)
+		for(UMLType removedType : new ArrayList<>(removedTypes)) {
+			UMLType addedType = onlyTypeOfClass(addedTypes, removedType);
+			if(addedType != null && onlyTypeOfClass(removedTypes, addedType) == removedType) {
+				changedTypes.add(Pair.of(removedType, addedType));
+				removedTypes.remove(removedType);
+				addedTypes.remove(addedType);
+			}
+		}
+	}
+
+	private static UMLType onlyTypeOfClass(Set<UMLType> types, UMLType type) {
+		UMLType found = null;
+		for(UMLType t : types) {
+			if(t.getClassType().equals(type.getClassType())) {
+				if(found != null)
+					return null;
+				found = t;
+			}
+		}
+		return found;
 	}
 
 	public Set<UMLType> getRemovedTypes() {

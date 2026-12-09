@@ -1605,6 +1605,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (srcSubTree == null || dstSubTree == null) return;
         if (srcSubTree.isIsoStructuralTo(dstSubTree))
             mappingStore.addMappingRecursively(srcSubTree,dstSubTree);
+        //the extended generic types with other type arguments, i.e., extends Actor<TokenDocumentPF2e, ItemTypeMap> -> extends Actor<TParent> (pf2e 4a785a63)
+        else if (left instanceof UMLType type1 && right instanceof UMLType type2 && type1.getClassType().equals(type2.getClassType()) &&
+                !processTypeArguments(srcSubTree, dstSubTree, type1, type2, mappingStore))
+            mappingStore.addMappingRecursively(srcSubTree, dstSubTree);
         Tree parent1 = srcSubTree.getParent();
         Tree parent2 = dstSubTree.getParent();
         if(parent1.getType().name.equals(LANG1.BASE_CLASS_CLAUSE) && parent2.getType().name.equals(LANG2.BASE_CLASS_CLAUSE)) {

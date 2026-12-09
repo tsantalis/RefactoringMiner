@@ -383,6 +383,12 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             }
             else
                 new LeafMatcher(LANG1, LANG2).match(srcVarDeclaration,dstVarDeclaration,mappingStore);
+            //the name of a class field becoming private with a # name, or the reverse, i.e., private translations -> #translations (pf2e 4a785a63)
+            com.github.gumtreediff.utils.Pair<Tree, Tree> privateNames = Helpers.findPairOfType(srcVarDeclaration,dstVarDeclaration, LANG1.PROPERTY_IDENTIFIER, LANG2.PRIVATE_PROPERTY_IDENTIFIER);
+            if (privateNames == null)
+                privateNames = Helpers.findPairOfType(srcVarDeclaration,dstVarDeclaration, LANG1.PRIVATE_PROPERTY_IDENTIFIER, LANG2.PROPERTY_IDENTIFIER);
+            if (privateNames != null && !mappingStore.isSrcMapped(privateNames.first) && !mappingStore.isDstMapped(privateNames.second))
+                mappingStore.addMapping(privateNames.first,privateNames.second);
             new JavaDocMatcher(optimizationData, srcUMLAttribute.getJavadoc(), dstUMLAttribute.getJavadoc(), umlJavadocDiff, LANG1, LANG2)
                     .match(srcTree, dstTree, mappingStore);
             if (srcVarDeclaration != null && dstVarDeclaration != null) {

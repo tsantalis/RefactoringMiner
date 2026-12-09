@@ -384,39 +384,6 @@
   "firstEndPos" : 521,
   "secondEndPos" : 515
 }, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "/** An inner-object which defines the schema for how Tile occlusion settings are defined */",
-  "secondLabel" : "/**\n         * An embedded data object which defines the properties of a light source animation\n         * @property mode     The occlusion mode from CONST.TILE_OCCLUSION_MODES\n         * @property alpha    The occlusion alpha between 0 and 1\n         * @property [radius] An optional radius of occlusion used for RADIAL mode\n         */",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "statement_block",
-  "firstPos" : 541,
-  "secondPos" : 51,
-  "firstEndPos" : 632,
-  "secondEndPos" : 388
-}, {
-  "firstType" : "class_declaration",
-  "secondType" : "interface_declaration",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "statement_block",
-  "firstPos" : 641,
-  "secondPos" : 397,
-  "firstEndPos" : 863,
-  "secondEndPos" : 525
-}, {
-  "firstType" : "type_identifier",
-  "secondType" : "type_identifier",
-  "firstLabel" : "TileOcclusion",
-  "secondLabel" : "TileOcclusion",
-  "firstParentType" : "class_declaration",
-  "secondParentType" : "interface_declaration",
-  "firstPos" : 647,
-  "secondPos" : 407,
-  "firstEndPos" : 660,
-  "secondEndPos" : 420
-}, {
   "firstType" : "interface_declaration",
   "secondType" : "interface_declaration",
   "firstLabel" : "",

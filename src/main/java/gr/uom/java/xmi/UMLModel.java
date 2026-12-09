@@ -83,8 +83,10 @@ public class UMLModel {
             if(umlClass.equals(umlClassFromOtherModel))
                 matches.add(umlClass);
         }
-        if(matches.size() <= 1)
-            return matches.isEmpty() ? null : matches.get(0);
+        if(matches.isEmpty())
+            return null;
+        if(matches.size() == 1)
+            return mergedDeclarationPartner(matches.get(0), umlClassFromOtherModel, otherClassList) ? matches.get(0) : null;
         //the declarations merged under the same name, i.e., class Printer {...} and interface Printer extends GeneratorFunctions {} of TypeScript,
         //are matched with the declaration of the same kind
         List<UMLClass> sameKind = new ArrayList<>();
@@ -104,6 +106,26 @@ public class UMLModel {
                 ordinal++;
         }
         return ordinal < sameKind.size() ? sameKind.get(ordinal) : sameKind.get(0);
+    }
+
+    //the declaration of the other model merged under the same name with other declarations, i.e., abstract class BaseTagSelector {...} and
+    //interface BaseTagSelector { options: FormApplicationOptions; } of TypeScript, is matched with the only declaration of this model with that name
+    //if it is the declaration of the same kind, or the first of them in order; the other merged declarations are removed (pf2e 4a785a63 tag-selector/base.ts)
+    private static boolean mergedDeclarationPartner(UMLClass match, UMLClass umlClassFromOtherModel, List<UMLClass> otherClassList) {
+        if(!umlClassFromOtherModel.getLANG().equals(Constants.TYPESCRIPT) || umlClassFromOtherModel.isModule()) {
+            return true;
+        }
+        UMLClass partner = null;
+        int declarations = 0;
+        for(UMLClass umlClass : otherClassList) {
+            if(umlClass.equals(umlClassFromOtherModel)) {
+                declarations++;
+                if(partner == null || (partner.isInterface() != match.isInterface() && umlClass.isInterface() == match.isInterface())) {
+                    partner = umlClass;
+                }
+            }
+        }
+        return declarations <= 1 || partner == umlClassFromOtherModel;
     }
 
     public UMLPackageInfo getPackageInfo(UMLPackageInfo packageInfoFromOtherModel) {
@@ -265,7 +287,7 @@ public class UMLModel {
     	Map<String, UMLTypeAlias> parentTypeAliases = this.typeAliasesBySourceFileAndName();
     	Map<String, UMLTypeAlias> childTypeAliases = umlModel.typeAliasesBySourceFileAndName();
     	for(UMLClass umlClass : classList) {
-    		if(!umlModel.classList.contains(umlClass) && !preprocessorVariants.containsKey(umlClass)) {
+    		if((!umlModel.classList.contains(umlClass) || umlModel.getClass(umlClass, classList) == null) && !preprocessorVariants.containsKey(umlClass)) {
     			UMLTypeAlias typeAlias = umlClass.isModule() ? null : childTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
     			if(typeAlias != null)
     				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(umlClass, typeAlias));
@@ -274,7 +296,7 @@ public class UMLModel {
     		}
     	}
     	for(UMLClass umlClass : umlModel.classList) {
-    		if(!this.classList.contains(umlClass) && !preprocessorVariants.containsValue(umlClass)) {
+    		if((!this.classList.contains(umlClass) || this.getClass(umlClass, umlModel.classList) == null) && !preprocessorVariants.containsValue(umlClass)) {
     			UMLTypeAlias typeAlias = umlClass.isModule() ? null : parentTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
     			if(typeAlias != null)
     				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(typeAlias, umlClass));

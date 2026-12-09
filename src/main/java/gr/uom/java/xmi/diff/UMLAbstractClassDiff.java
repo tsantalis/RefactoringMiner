@@ -3012,7 +3012,7 @@ public abstract class UMLAbstractClassDiff {
 			for(UMLOperation removedOperation : removedOperations) {
 				List<UMLOperation> matchingOperations = new ArrayList<UMLOperation>();
 				for(UMLOperation addedOperation : addedOperations) {
-					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations)) {
+					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations) || implementationAndOverloadSignature(removedOperation, addedOperation)) {
 						continue;
 					}
 					if(matchCondition(removedOperation, addedOperation)) {
@@ -3041,7 +3041,7 @@ public abstract class UMLAbstractClassDiff {
 			for(UMLOperation addedOperation : addedOperations) {
 				List<UMLOperation> matchingOperations = new ArrayList<UMLOperation>();
 				for(UMLOperation removedOperation : removedOperations) {
-					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations)) {
+					if(commentedOutOperation(removedOperation, addedOperation, commentedOutOperations) || implementationAndOverloadSignature(removedOperation, addedOperation)) {
 						continue;
 					}
 					if(matchCondition(removedOperation, addedOperation)) {
@@ -3069,6 +3069,26 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		return pairs;
+	}
+
+	//a method with a body and an overload signature of the other version of its class, which has an implementation with the same name,
+	//i.e., deleteDocuments<T extends ConstructorOf<ItemPF2e>>(this: T, ids, context) {...} and the overload signature
+	//deleteDocuments<TDocument extends Document>(this: ConstructorOf<TDocument>, ids?, context?): Promise<TDocument[]>; of deleteDocuments(ids, context) {...} (pf2e 4a785a63)
+	private boolean implementationAndOverloadSignature(UMLOperation removedOperation, UMLOperation addedOperation) {
+		return (removedOperation.getBody() != null && overloadSignature(nextClass, addedOperation)) ||
+				(addedOperation.getBody() != null && overloadSignature(originalClass, removedOperation));
+	}
+
+	private static boolean overloadSignature(UMLAbstractClass umlClass, UMLOperation operation) {
+		if(operation.getBody() != null || operation.isAbstract()) {
+			return false;
+		}
+		for(UMLOperation other : umlClass.getOperations()) {
+			if(other != operation && other.getName().equals(operation.getName()) && other.getBody() != null) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private boolean matchCondition(UMLOperation removedOperation, UMLOperation addedOperation) {

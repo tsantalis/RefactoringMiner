@@ -34,7 +34,8 @@ public class UMLTypeListDiff {
 		newInterfaceSet.removeAll(intersection);
 		this.addedTypes = newInterfaceSet;
 		//the types of the same class with changed type arguments, the only ones of their class,
-		//i.e., interface ActorPF2e extends Actor<TokenDocumentPF2e, ItemTypeMap> -> extends Actor<TParent> (pf2e 4a785a63)
+		//i.e., interface ActorPF2e extends Actor<TokenDocumentPF2e, ItemTypeMap> -> extends Actor<TParent> (pf2e 4a785a63),
+		//or with a changed qualifier, i.e., extends foundry.data.ActorSource<...> -> extends foundry.documents.ActorSource<...>
 		for(UMLType removedType : new ArrayList<>(removedTypes)) {
 			UMLType addedType = onlyTypeOfClass(addedTypes, removedType);
 			if(addedType != null && onlyTypeOfClass(removedTypes, addedType) == removedType) {
@@ -47,14 +48,20 @@ public class UMLTypeListDiff {
 
 	private static UMLType onlyTypeOfClass(Set<UMLType> types, UMLType type) {
 		UMLType found = null;
+		String simpleName = simpleName(type);
 		for(UMLType t : types) {
-			if(t.getClassType().equals(type.getClassType())) {
+			if(simpleName(t).equals(simpleName)) {
 				if(found != null)
 					return null;
 				found = t;
 			}
 		}
 		return found;
+	}
+
+	private static String simpleName(UMLType type) {
+		String classType = type.getClassType();
+		return classType.substring(classType.lastIndexOf('.') + 1);
 	}
 
 	public Set<UMLType> getRemovedTypes() {

@@ -66,6 +66,7 @@ import org.refactoringminer.util.PathFileUtils;
 
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstIdent;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstIdentName;
+import com.caoccao.javet.swc4j.ast.expr.Swc4jAstMemberExpr;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstStr;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstExpr;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstTsEntityName;
@@ -698,10 +699,18 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 
 	//the type in an implements or interface extends clause, i.e., Subscribable<T> in class X implements Subscribable<T>, located on the whole type with its type arguments
 	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, Swc4jAstTsExprWithTypeArgs type) {
-		if(!(type.getExpr() instanceof Swc4jAstIdent ident)) {
+		String name;
+		if(type.getExpr() instanceof Swc4jAstIdent ident) {
+			name = ident.getSym();
+		}
+		//the qualified types, i.e., interface ActorFlagsPF2e extends foundry.documents.ActorFlags (pf2e 4a785a63)
+		else if(type.getExpr() instanceof Swc4jAstMemberExpr memberExpr) {
+			name = fileContent.substring(memberExpr.getSpan().getStart(), memberExpr.getSpan().getEnd()).replaceAll("\\s", "");
+		}
+		else {
 			return null;
 		}
-		UMLType umlType = UMLType.extractTypeObject(ident.getSym(), PathFileUtils.getLang(filePath));
+		UMLType umlType = UMLType.extractTypeObject(name, PathFileUtils.getLang(filePath));
 		if(type.getTypeArgs().isPresent()) {
 			for(ISwc4jAstTsType typeArg : type.getTypeArgs().get().getParams()) {
 				umlType.addTypeArgument(extractTypeObject(sourceFolder, filePath, fileContent, typeArg, 0));

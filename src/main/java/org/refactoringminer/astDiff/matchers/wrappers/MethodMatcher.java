@@ -229,6 +229,15 @@ public class MethodMatcher extends BodyMapperMatcher{
                 if (private_identifiers != null) {
                     mappingStore.addMapping(private_identifiers.first, private_identifiers.second);
                 }
+                //the name of a method becoming private, or the reverse, i.e., private prepareFeats() -> #prepareFeats() (pf2e 4a785a63)
+                if (identifiers == null && private_identifiers == null) {
+                    com.github.gumtreediff.utils.Pair<Tree,Tree> names = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.PROPERTY_IDENTIFIER,LANG2.PRIVATE_PROPERTY_IDENTIFIER);
+                    if (names == null)
+                        names = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.PRIVATE_PROPERTY_IDENTIFIER,LANG2.PROPERTY_IDENTIFIER);
+                    if (names != null) {
+                        mappingStore.addMapping(names.first, names.second);
+                    }
+                }
                 com.github.gumtreediff.utils.Pair<Tree,Tree> modifiers = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.ACCESSIBILITY_MODIFIER,LANG2.ACCESSIBILITY_MODIFIER);
                 if (modifiers != null) {
                     mappingStore.addMappingRecursively(modifiers.first, modifiers.second);

@@ -2801,9 +2801,11 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				}
 			}
 		}
+		//the mappers of the operations themselves, as an overload signature equals its implementation when their return types change together,
+		//i.e., getCondition(slug: string, ...): ConditionPF2e | null; and getCondition(slug: string, ...): ConditionPF2e | null {...} -> ConditionPF2e<null> | null (pf2e 4a785a63)
 		for(UMLOperation operation : originalClass.getOperations()) {
 			int index = nextClass.getOperations().indexOf(operation);
-			if(!containsMapperForOperation1(operation) && index != -1 && !removedOperations.contains(operation) && !originalOperationsToSkip.contains(operation) &&
+			if(!containsMapperForSameOperation1(operation) && index != -1 && !removedOperations.contains(operation) && !originalOperationsToSkip.contains(operation) &&
 					!nextOperationsToSkip.contains(nextClass.getOperations().get(index)) && !differentParameterNames(operation, nextClass.getOperations().get(index))) {
 				int lastIndex = nextClass.getOperations().lastIndexOf(operation);
 				int finalIndex = index;
@@ -2812,7 +2814,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 					List<Integer> candidates = new ArrayList<>();
 					for(int i=index; i<=lastIndex; i++) {
 						UMLOperation candidate = nextClass.getOperations().get(i);
-						if(candidate.equals(operation) && !containsMapperForOperation2(candidate)) {
+						if(candidate.equals(operation) && !containsMapperForSameOperation2(candidate)) {
 							candidates.add(i);
 						}
 					}

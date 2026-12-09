@@ -773,6 +773,24 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
+	protected boolean containsMapperForSameOperation1(UMLOperation operation) {
+		for(UMLOperationBodyMapper mapper : getOperationBodyMapperList()) {
+			if(mapper.getContainer1() == operation) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	protected boolean containsMapperForSameOperation2(UMLOperation operation) {
+		for(UMLOperationBodyMapper mapper : getOperationBodyMapperList()) {
+			if(mapper.getContainer2() == operation) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	protected boolean containsMapperForOperation2(UMLOperation operation) {
 		for(UMLOperationBodyMapper mapper : getOperationBodyMapperList()) {
 			if(mapper.getContainer2().equals(operation)) {

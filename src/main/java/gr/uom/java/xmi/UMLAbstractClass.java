@@ -1,6 +1,7 @@
 package gr.uom.java.xmi;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -15,6 +16,7 @@ import org.refactoringminer.util.PrefixSuffixUtils;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLClassMatcher.MatchResult;
 import gr.uom.java.xmi.decomposition.AbstractCall;
+import gr.uom.java.xmi.decomposition.AbstractStatement;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
@@ -1502,7 +1504,8 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 		boolean emptyModules = this instanceof UMLClass class1 && class1.isModule() && umlClass instanceof UMLClass class2 && class2.isModule() && (withoutStatements(this.container) || withoutStatements(umlClass.container)) && totalAttributes + totalOperations == 0;
 		boolean modulesWithNestedClasses = this instanceof UMLClass class1 && class1.isModule() && umlClass instanceof UMLClass class2 && class2.isModule() && this.container.isPresent() && umlClass.container.isPresent() && this.container.get().getNestedClasses().size() > 0 && umlClass.container.get().getNestedClasses().size() > 0;
 		boolean testVsNonTest = this instanceof UMLClass class1 && class1.isModule() && umlClass instanceof UMLClass class2 && class2.isModule() && this.container.isPresent() && umlClass.container.isPresent() && this.container.get().getDescribeMap().isEmpty() != umlClass.container.get().getDescribeMap().isEmpty();
-		if(commonOperations.size() == totalOperations && commonAttributes.size() == totalAttributes && !emptyModules && !modulesWithNestedClasses && !testVsNonTest) {
+		boolean unrelatedMemberlessModules = totalAttributes + totalOperations == 0 && unrelatedMemberlessModules(umlClass);
+		if(commonOperations.size() == totalOperations && commonAttributes.size() == totalAttributes && !emptyModules && !modulesWithNestedClasses && !testVsNonTest && !unrelatedMemberlessModules) {
 			if(allAttributes == totalAttributes && identicalAllAttributes != allAttributes && totalOperations == 0) {
 				return new MatchResult(commonOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, false);
 			}
@@ -1523,6 +1526,47 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 		else {
 			return new MatchResult(commonOperations.size(), commonAttributes.size(), identicalOperations.size(), identicalInitializerAttributes, totalOperations, totalAttributes, matchedCompanions, totalCompanions, false);
 		}
+	}
+
+	//TypeScript and JavaScript modules without functions and variables have no members in common, unless they share a type declaration, an import or a statement,
+	//i.e., the module of mixins/index.d.ts with import "./canvas-document-mixin"; ... and the module of item/types.ts with interface ItemInstances {...} (pf2e 4a785a63)
+	private boolean unrelatedMemberlessModules(UMLAbstractClass umlClass) {
+		if(!(this instanceof UMLClass class1 && class1.isModule() && umlClass instanceof UMLClass class2 && class2.isModule()) ||
+				!this.LANG.equals(Constants.TYPESCRIPT) || !umlClass.LANG.equals(Constants.TYPESCRIPT) || this.container.isEmpty() || umlClass.container.isEmpty()) {
+			return false;
+		}
+		//the test modules are matched by their test keys, i.e., describe('...', () => {...}) of core.layoutService.tests.js -> core.layouts.tests.js (Chart.js 6bea15e7)
+		if(!this.container.get().getDescribeMap().isEmpty() || !umlClass.container.get().getDescribeMap().isEmpty()) {
+			return false;
+		}
+		Set<String> nestedClassNames = new HashSet<>();
+		for(UMLClass nestedClass : this.container.get().getNestedClasses()) {
+			nestedClassNames.add(nestedClass.getNonQualifiedName());
+		}
+		for(UMLClass nestedClass : umlClass.container.get().getNestedClasses()) {
+			if(nestedClassNames.contains(nestedClass.getNonQualifiedName())) {
+				return false;
+			}
+		}
+		Set<String> imports = new HashSet<>();
+		for(UMLImport umlImport : this.getImportedTypes()) {
+			imports.add(umlImport.getName());
+		}
+		for(UMLImport umlImport : umlClass.getImportedTypes()) {
+			if(imports.contains(umlImport.getName())) {
+				return false;
+			}
+		}
+		Set<String> statements = new HashSet<>();
+		for(AbstractStatement statement : this.container.get().getStatementList()) {
+			statements.add(statement.getString());
+		}
+		for(AbstractStatement statement : umlClass.container.get().getStatementList()) {
+			if(statements.contains(statement.getString())) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private boolean identicalComments(UMLAbstractClass umlClass) {

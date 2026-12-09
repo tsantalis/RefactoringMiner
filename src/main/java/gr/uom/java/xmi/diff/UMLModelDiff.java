@@ -1475,6 +1475,39 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	//a class split into classes takes its members apart, so a split class sharing only constructors with the original class is no part of it,
+	//i.e., constructor(data: foundry.data.RollTableSource) {...} of FakeRollTable in fake-roll-table.ts and the constructors of the new
+	//MockRollTable in roll-table.ts and MockMacro in macro.ts, renamed from FakeMacro in fake-macro.ts (pf2e 4a785a63)
+	private static boolean splitClassSharingOnlyConstructors(Set<UMLClassRenameDiff> union) {
+		for(UMLClassRenameDiff renameDiff : union) {
+			UMLClass originalClass = renameDiff.getOriginalClass();
+			UMLClass renamedClass = renameDiff.getRenamedClass();
+			if(renameDiff.getMatchResult().getMatchedAttributes() > 0 || !hasConstructor(originalClass) || !hasConstructor(renamedClass)) {
+				continue;
+			}
+			boolean commonMember = false;
+			for(UMLOperation operation : originalClass.getOperations()) {
+				if(!operation.isConstructor() && renamedClass.getOperations().stream().anyMatch(o -> o.getName().equals(operation.getName()))) {
+					commonMember = true;
+					break;
+				}
+			}
+			for(UMLAttribute attribute : originalClass.getAttributes()) {
+				if(!commonMember && renamedClass.getAttributes().stream().anyMatch(a -> a.getName().equals(attribute.getName()))) {
+					commonMember = true;
+				}
+			}
+			if(!commonMember) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean hasConstructor(UMLClass umlClass) {
+		return umlClass.getOperations().stream().anyMatch(UMLOperation::isConstructor);
+	}
+
 	private boolean inheritanceRelationshipBetweenSplitClasses(Set<UMLClassRenameDiff> union) {
 		if(union.size() > 1) {
 			UMLClass renamedClass = null;
@@ -1722,7 +1755,7 @@ public class UMLModelDiff {
 						removedClassIterator.remove();
 						mergeFound = true;
 					}
-					else if(sameOriginalClass(consistentUnion) && !inheritanceRelationshipBetweenSplitClasses(consistentUnion) && !partialModel()) {
+					else if(sameOriginalClass(consistentUnion) && !inheritanceRelationshipBetweenSplitClasses(consistentUnion) && !splitClassSharingOnlyConstructors(consistentUnion) && !partialModel()) {
 						UMLClassSplitDiff splitDiff = new UMLClassSplitDiff(consistentUnion);
 						classSplitDiffList.add(splitDiff);
 						for(UMLClassRenameDiff renameDiff : consistentUnion) {
@@ -1775,8 +1808,12 @@ public class UMLModelDiff {
 	}
 
 	private void addedClassesInOuterLoop(UMLClassMatcher matcher) throws RefactoringMinerTimedOutException {
+		Set<UMLClass> renamedAddedClasses = new HashSet<UMLClass>();
 		for(Iterator<UMLClass> addedClassIterator = addedClasses.iterator(); addedClassIterator.hasNext();) {
 			UMLClass addedClass = addedClassIterator.next();
+			if(renamedAddedClasses.contains(addedClass)) {
+				continue;
+			}
 			TreeSet<UMLClassRenameDiff> diffSet = findRenameMatchesForAddedClass(addedClass, matcher);
 			if(!diffSet.isEmpty()) {
 				UMLClassRenameDiff minClassRenameDiff = diffSet.first();
@@ -1800,7 +1837,7 @@ public class UMLModelDiff {
 						addedClassIterator.remove();
 						mergeFound = true;
 					}
-					else if(sameOriginalClass(consistentUnion) && !inheritanceRelationshipBetweenSplitClasses(consistentUnion) && !partialModel()) {
+					else if(sameOriginalClass(consistentUnion) && !inheritanceRelationshipBetweenSplitClasses(consistentUnion) && !splitClassSharingOnlyConstructors(consistentUnion) && !partialModel()) {
 						UMLClassSplitDiff splitDiff = new UMLClassSplitDiff(consistentUnion);
 						classSplitDiffList.add(splitDiff);
 						for(UMLClassRenameDiff renameDiff : consistentUnion) {
@@ -1831,6 +1868,14 @@ public class UMLModelDiff {
 							removedClasses.remove(minClassRenameDiff2.getOriginalClass());
 							addedClassIterator.remove();
 						}
+						else if(matchedMembers2 == matchedMembers1 && new ClassRenameComparator().compare(minClassRenameDiff2, minClassRenameDiff) < 0) {
+							//the removed class is renamed to its best counterpart, an added class with as many matched members and a closer name, and the added class stays,
+							//i.e., FakeRollTable to MockRollTable and not to MockMacro, both sharing only their constructors with it (pf2e 4a785a63)
+							minClassRenameDiff2.process();
+							classRenameDiffList.add(minClassRenameDiff2);
+							removedClasses.remove(minClassRenameDiff2.getOriginalClass());
+							renamedAddedClasses.add(minClassRenameDiff2.getRenamedClass());
+						}
 						else {
 							minClassRenameDiff.process();
 							classRenameDiffList.add(minClassRenameDiff);
@@ -1847,6 +1892,7 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		addedClasses.removeAll(renamedAddedClasses);
 	}
 
 	private TreeSet<UMLClassRenameDiff> findRenameMatchesForRemovedClass(UMLClass removedClass, UMLClassMatcher matcher) {

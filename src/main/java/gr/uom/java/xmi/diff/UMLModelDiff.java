@@ -1926,10 +1926,19 @@ public class UMLModelDiff {
 	//the members of a type alias are its structure, so two type aliases whose members with the same name all have different types share only member names,
 	//i.e., type: 'update-namespace' and namespace: Namespace of type Action in home.tsx, and type: WorkspacesActions.FetchCollectionTabInfo and namespace: string
 	//of the new type FetchCollectionInfoAction in workspaces.ts, or type: 'enable-editing-connection-string' of the removed type Action in connection-string-input.tsx
-	//and type: 'update-connection-string' of the new interface UpdateConnectionStringAction in use-connect-form.ts (compass 199d4255)
+	//and type: 'update-connection-string' of the new interface UpdateConnectionStringAction in use-connect-form.ts (compass 199d4255);
+	//so do two interfaces sharing no method, i.e., interface TableResult { readonly parent: RollTable | null; } and the new
+	//interface CanvasDocument extends ClientDocument { readonly parent: ClientBaseScene | null; hidden?: boolean; } (pf2e 4a785a63)
 	private static boolean onlyRetypedTypeAliasMembers(UMLClass typeAlias1, UMLClass typeAlias2) {
-		if(!(typeAlias1.isTypeAlias() || typeAlias2.isTypeAlias()) || !(typeAlias1.isTypeAlias() || typeAlias1.isInterface()) || !(typeAlias2.isTypeAlias() || typeAlias2.isInterface())) {
+		if(!(typeAlias1.isTypeAlias() || typeAlias1.isInterface()) || !(typeAlias2.isTypeAlias() || typeAlias2.isInterface())) {
 			return false;
+		}
+		for(UMLOperation operation1 : typeAlias1.getOperations()) {
+			for(UMLOperation operation2 : typeAlias2.getOperations()) {
+				if(operation1.getName().equals(operation2.getName())) {
+					return false;
+				}
+			}
 		}
 		boolean sameName = false;
 		for(UMLAttribute attribute1 : typeAlias1.getAttributes()) {

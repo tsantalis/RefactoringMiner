@@ -6978,6 +6978,9 @@ public class UMLModelDiff {
 	}
 
 	private void checkForMovedAndInlinedOperations(List<UMLOperationBodyMapper> mappers, List<UMLOperation> removedOperations) throws RefactoringMinerTimedOutException {
+		//the inference is repeated for a class diff only when the refactorings or the mappers of the class diff changed since it was last made,
+		//as it compares all the removed and added operations of the class diff, i.e., once instead of once per removed operation of document.d.ts Document (pf2e 4a785a63)
+		Map<UMLClassBaseDiff, Pair<Integer, Integer>> inferredClassDiffs = new IdentityHashMap<UMLClassBaseDiff, Pair<Integer, Integer>>();
 		for(Iterator<UMLOperation> removedOperationIterator = removedOperations.iterator(); removedOperationIterator.hasNext();) {
 			UMLOperation removedOperation = removedOperationIterator.next();
 			UMLClassBaseDiff removedOperationClassDiff = getUMLClassDiff(removedOperation.getClassName());
@@ -6985,7 +6988,11 @@ public class UMLModelDiff {
 				if(alreadyMatchedRemovedOperation(removedOperation, removedOperationClassDiff)) {
 					continue;
 				}
-				inferMethodSignatureRelatedRefactorings(removedOperationClassDiff, refactorings, new LinkedHashMap<Pair<UMLOperation, UMLOperation>, Set<MethodInvocationReplacement>>());
+				Pair<Integer, Integer> state = Pair.of(refactorings.size(), removedOperationClassDiff.getOperationBodyMapperList().size());
+				if(!state.equals(inferredClassDiffs.get(removedOperationClassDiff))) {
+					inferMethodSignatureRelatedRefactorings(removedOperationClassDiff, refactorings, new LinkedHashMap<Pair<UMLOperation, UMLOperation>, Set<MethodInvocationReplacement>>());
+					inferredClassDiffs.put(removedOperationClassDiff, Pair.of(refactorings.size(), removedOperationClassDiff.getOperationBodyMapperList().size()));
+				}
 				if(alreadyMatchedRemovedOperation(removedOperation, removedOperationClassDiff)) {
 					continue;
 				}

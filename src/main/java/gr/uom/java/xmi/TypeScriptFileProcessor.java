@@ -40,6 +40,8 @@ import com.caoccao.javet.swc4j.ast.program.Swc4jAstScript;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstBlockStmt;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstFnDecl;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsMethodSignature;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsGetterSignature;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsSetterSignature;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsCallSignatureDecl;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsConstructSignatureDecl;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsParamProp;
@@ -380,6 +382,20 @@ public class TypeScriptFileProcessor {
 			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, String className) {
 		return processFunctionSignature(sourceFolder, filePath, methodSignature, memberName(methodSignature.getKey(), methodSignature.isComputed(), fileContent),
 				methodSignature.getParams(), methodSignature.getTypeAnn(), methodSignature.getTypeParams(), activeVariableDeclarations, fileContent, className);
+	}
+
+	//the getter and setter signatures of interfaces and type literals, which are operations named after their properties, like the accessors of classes,
+	//i.e., get sheet(): ActorSheetPF2e<this>; in interface ActorPF2e (pf2e 4a785a63)
+	public static UMLOperation processGetterSignature(String sourceFolder, String filePath, Swc4jAstTsGetterSignature getterSignature,
+			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, String className) {
+		return processFunctionSignature(sourceFolder, filePath, getterSignature, memberName(getterSignature.getKey(), getterSignature.isComputed(), fileContent),
+				List.of(), getterSignature.getTypeAnn(), Optional.empty(), activeVariableDeclarations, fileContent, className);
+	}
+
+	public static UMLOperation processSetterSignature(String sourceFolder, String filePath, Swc4jAstTsSetterSignature setterSignature,
+			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, String className) {
+		return processFunctionSignature(sourceFolder, filePath, setterSignature, memberName(setterSignature.getKey(), setterSignature.isComputed(), fileContent),
+				List.of(setterSignature.getParam()), Optional.empty(), Optional.empty(), activeVariableDeclarations, fileContent, className);
 	}
 
 	//the call signatures (i.e., (error: ErrorResponse): void) and construct signatures (i.e., new (x: X): T) of interfaces and type literals,

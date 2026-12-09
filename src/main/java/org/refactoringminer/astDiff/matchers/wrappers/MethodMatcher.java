@@ -1243,6 +1243,13 @@ public class MethodMatcher extends BodyMapperMatcher{
             if (overrideModifiers != null) {
                 mappingStore.addMappingRecursively(overrideModifiers.first, overrideModifiers.second);
             }
+            //the get and set keywords of the TypeScript accessor signatures, i.e., get sheet(): ActorSheetPF2e<this>; in an interface (pf2e 4a785a63)
+            for (String keyword : new String[] {LANG1.GET_KEYWORD, LANG1.SET_KEYWORD}) {
+                com.github.gumtreediff.utils.Pair<Tree,Tree> keywords = Helpers.findPairOfType(srcOperationNode,dstOperationNode,keyword,keyword);
+                if (keywords != null) {
+                    mappingStore.addMapping(keywords.first, keywords.second);
+                }
+            }
             new SameModifierMatcher(LANG1, LANG2, LANG1.SUSPEND).match(srcOperationNode,dstOperationNode,mappingStore);
             new SameModifierMatcher(LANG1, LANG2, LANG1.OPEN).match(srcOperationNode,dstOperationNode,mappingStore);
             new SameModifierMatcher(LANG1, LANG2, LANG1.OPERATOR).match(srcOperationNode,dstOperationNode,mappingStore);

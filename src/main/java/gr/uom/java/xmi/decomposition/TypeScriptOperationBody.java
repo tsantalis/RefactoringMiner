@@ -1730,10 +1730,12 @@ public class TypeScriptOperationBody extends OperationBody {
 				umlClass.addOperation(operation);
 			}
 			else if(member instanceof Swc4jAstTsSetterSignature setterSignature) {
-
+				UMLOperation operation = TypeScriptFileProcessor.processSetterSignature(sourceFolder, filePath, setterSignature, activeVariableDeclarations, fileContent, umlClass.getName());
+				umlClass.addOperation(operation);
 			}
 			else if(member instanceof Swc4jAstTsGetterSignature getterSignature) {
-
+				UMLOperation operation = TypeScriptFileProcessor.processGetterSignature(sourceFolder, filePath, getterSignature, activeVariableDeclarations, fileContent, umlClass.getName());
+				umlClass.addOperation(operation);
 			}
 			else if(member instanceof Swc4jAstTsIndexSignature indexSignature) {
 				List<ISwc4jAstTsFnParam> parameters = indexSignature.getParams();

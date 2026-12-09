@@ -2762,7 +2762,9 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			}
 			boolean pairInOrder = originalClass.operationsWithTheSameQualifiedSignature(originalOperation).size() > 1 && nextClass.operationsWithTheSameQualifiedSignature(originalOperation).size() > 1;
 			for(UMLOperation nextOperation : nextClass.getOperations()) {
-				if(pairInOrder && nextOperationsWithMapper.contains(nextOperation) || nextOperationsToSkip.contains(nextOperation)) {
+				//a next operation is paired with one original operation, i.e., the overload signature fromUUIDs(uuids: string[]): Promise<ClientDocument[]>;
+				//and not its implementation with the same signature, whose return type changes (pf2e 4a785a63 uuid-utils.ts)
+				if(nextOperationsWithMapper.contains(nextOperation) || nextOperationsToSkip.contains(nextOperation)) {
 					continue;
 				}
 				if(originalOperation.equalsQualified(nextOperation) && !differentParameterNames(originalOperation, nextOperation)) {
@@ -2793,8 +2795,8 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 							}
 						}
 						this.addOperationBodyMapper(operationBodyMapper);
+						nextOperationsWithMapper.add(nextOperation);
 						if(pairInOrder) {
-							nextOperationsWithMapper.add(nextOperation);
 							break;
 						}
 					}

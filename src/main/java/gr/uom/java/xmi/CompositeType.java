@@ -58,7 +58,7 @@ public class CompositeType extends UMLType {
 				return false;
 		} else if (!rightType.equals(other.rightType))
 			return false;
-		return true;
+		return getArrayDimension() == other.getArrayDimension();
 	}
 
 	@Override
@@ -70,12 +70,17 @@ public class CompositeType extends UMLType {
 
 	@Override
 	public String toString() {
-		return leftType.toString() + "." + rightType.toString();
+		return leftType.toString() + "." + rightType.toString() + arrayDimensionToString();
 	}
 
 	@Override
 	public String toQualifiedString() {
-		return leftType.toQualifiedString() + "." + rightType.toQualifiedString();
+		return leftType.toQualifiedString() + "." + rightType.toQualifiedString() + arrayDimensionToString();
+	}
+
+	//the array dimension of the qualified type as a whole, i.e., foundry.abstract.Document[] in TypeScript or java.util.Map.Entry[] in Java
+	private String arrayDimensionToString() {
+		return "[]".repeat(getArrayDimension());
 	}
 
 	@Override

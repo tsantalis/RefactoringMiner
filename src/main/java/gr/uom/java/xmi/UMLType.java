@@ -819,14 +819,14 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 					String q = qualifiedName(qualifiedName);
 					left = extractTypeObject(q, PathFileUtils.getLang(filePath));
 				}
+				//the type arguments belong to the right type, as in Kotlin, i.e., foundry.abstract.EmbeddedCollection<T>
 				UMLType rightType = extractTypeObject(qualified.getRight().getSym(), PathFileUtils.getLang(filePath));
-				UMLType compositeType = new CompositeType(left, (LeafType) rightType);
 				if(typeArguments.size() > 0)
-					compositeType.parameterized = true;
+					rightType.parameterized = true;
 				for(UMLType typeArg : typeArguments) {
-					compositeType.addTypeArgument(typeArg);
+					rightType.addTypeArgument(typeArg);
 				}
-				return compositeType;
+				return new CompositeType(left, (LeafType) rightType);
 			}
 		}
 		else if(type instanceof Swc4jAstTsTypeLit typeLiteral) {

@@ -1748,9 +1748,20 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		if(pythonOperations(operation))
 			return true;
 		if(!this.typeParameters.equals(operation.typeParameters) && this.typeParameters.size() == operation.typeParameters.size()) {
-			return this.equalReturnParameter(operation) && this.equalParameterTypes(operation);
+			return this.equalReturnParameter(operation) && this.equalParameterTypes(operation) || renamedTypeParameters(operation);
 		}
 		return this.typeParameters.equals(operation.typeParameters);
+	}
+
+	//the type parameters renamed with the same bounds, i.e., <T extends foundry.abstract.Document> -> <TDocument extends foundry.abstract.Document> (pf2e 4a785a63)
+	private boolean renamedTypeParameters(UMLOperation operation) {
+		for(int i=0; i<this.typeParameters.size(); i++) {
+			UMLTypeParameter typeParameter1 = this.typeParameters.get(i);
+			UMLTypeParameter typeParameter2 = operation.typeParameters.get(i);
+			if(typeParameter1.getName().equals(typeParameter2.getName()) || !typeParameter1.getTypeBounds().equals(typeParameter2.getTypeBounds()))
+				return false;
+		}
+		return true;
 	}
 
 	private boolean equalParameterNames(UMLOperation operation) {

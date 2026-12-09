@@ -1707,6 +1707,15 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		}
 	}
 
+	//the operation shares its name with another operation of the class, i.e., the overload signatures of a TypeScript method and its implementation
+	private static boolean overloaded(UMLAbstractClass umlClass, UMLOperation operation) {
+		for(UMLOperation other : umlClass.getOperations()) {
+			if(other != operation && other.getName().equals(operation.getName()))
+				return true;
+		}
+		return false;
+	}
+
 	protected void processOperations() throws RefactoringMinerTimedOutException {
 		for(UMLOperation operation : originalClass.getOperations()) {
 			UMLOperation operationWithTheSameSignature = nextClass.operationWithTheSameSignatureIgnoringChangedTypes(operation);
@@ -2833,6 +2842,21 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				}
 				else if(removedOperation.equalSignatureWithIdenticalNameIgnoringChangedTypesToFromObject(addedOperation) && !differentParameterNames(removedOperation, addedOperation) &&
 						removedOperations.size() == addedOperations.size() && !mapperListContainsOperation(removedOperation, addedOperation)) {
+					UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
+					this.addOperationBodyMapper(operationBodyMapper);
+					removedOperationsToBeRemoved.add(removedOperation);
+					addedOperationsToBeRemoved.add(addedOperation);
+				}
+				//the overload declarations without bodies with changed types, which are the closest declarations of each other with the same name and parameter names,
+				//i.e., the overload createEmbeddedDocuments(embeddedName: "Item", data: PreCreate<ItemSourcePF2e>[], context?: DocumentModificationContext): Promise<ItemPF2e[]>;
+				//-> createEmbeddedDocuments(embeddedName: "Item", data: PreCreate<ItemSourcePF2e>[], context?: DocumentModificationContext<this>): Promise<ItemPF2e<this>[]>; (pf2e 4a785a63)
+				else if(removedOperation.getBody() == null && addedOperation.getBody() == null && removedOperation.getDefaultExpression() == null && addedOperation.getDefaultExpression() == null && removedOperation.getName().equals(addedOperation.getName()) &&
+						overloaded(originalClass, removedOperation) && overloaded(nextClass, addedOperation) &&
+						!removedOperationsToBeRemoved.contains(removedOperation) && !addedOperationsToBeRemoved.contains(addedOperation) &&
+						!differentParameterNames(removedOperation, addedOperation) &&
+						nextClass.operationWithTheSameSignatureIgnoringChangedTypes(removedOperation) == addedOperation &&
+						originalClass.operationWithTheSameSignatureIgnoringChangedTypes(addedOperation) == removedOperation &&
+						!mapperListContainsOperation(removedOperation, addedOperation)) {
 					UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
 					this.addOperationBodyMapper(operationBodyMapper);
 					removedOperationsToBeRemoved.add(removedOperation);

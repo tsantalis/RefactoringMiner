@@ -5798,7 +5798,9 @@ public class ReplacementAlgorithm {
 			if(classDiff != null && statement1.assignmentInvocationCoveringEntireStatement() != null && statement2.assignmentInvocationCoveringEntireStatement() != null) {
 				String assignedVariable1 = statement1.getString().substring(0, statement1.getString().indexOf(statement1.getLANG().ASSIGNMENT));
 				String assignedVariable2 = statement2.getString().substring(0, statement2.getString().indexOf(statement2.getLANG().ASSIGNMENT));
-				if(assignedVariable1.equals(assignedVariable2)) {
+				//a call to an added method is not the replacement of the removed method, but the call of code extracted from its caller,
+				//i.e., node = this.maybeReplace(result, obj, key, node) inside if (opts.enter) extracted to enterNode, and node = this.enterNode(obj, key, node, opts.enter, ...) (babel ddb1c718)
+				if(assignedVariable1.equals(assignedVariable2) && classDiff.matchesOperation(assignmentInvocationCoveringTheEntireStatement2, classDiff.getAddedOperations(), container2) == null) {
 					for(UMLOperation removedOperation : classDiff.getRemovedOperations()) {
 						if(assignmentInvocationCoveringTheEntireStatement1.matchesOperation(removedOperation, container1, classDiff, modelDiff)) {
 							return replacementInfo.getReplacements();

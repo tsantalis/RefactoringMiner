@@ -20,6 +20,7 @@ import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLAttribute;
+import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
@@ -523,7 +524,16 @@ public class ExtractOperationDetection {
 		List<AbstractCall> operationInvocations = mapper.getContainer2().getAllOperationInvocations();
 		if(mapper.getClassDiff() != null) {
 			List<String> variableReferences = mapper.getContainer2().getAllVariables();
-			for(UMLAttribute attribute : mapper.getClassDiff().getNextClass().getAttributes()) {
+			List<UMLAttribute> attributes = new ArrayList<UMLAttribute>(mapper.getClassDiff().getNextClass().getAttributes());
+			//a method of a class can also use the module-level variables of its file, i.e., traverse(file.ast, traverseOpts) in a method of class Transformer (babel ddb1c718)
+			UMLModelDiff modelDiff = mapper.getClassDiff().getModelDiff();
+			if(modelDiff != null && modelDiff.getChildModel() != null && mapper.getClassDiff().getNextClass() instanceof UMLClass nextClass && !nextClass.isModule()) {
+				UMLClass moduleClass = modelDiff.getChildModuleClass(mapper.getClassDiff().getNextClass().getSourceFile());
+				if(moduleClass != null) {
+					attributes.addAll(moduleClass.getAttributes());
+				}
+			}
+			for(UMLAttribute attribute : attributes) {
 				//the module-level attributes are code of the module, i.e., app = create_app() in a Python module
 				if((variableReferences.contains(attribute.getName()) || mapper.getContainer2() instanceof ModuleContainer) &&
 						attribute.getVariableDeclaration() != null && attribute.getVariableDeclaration().getInitializer() != null) {

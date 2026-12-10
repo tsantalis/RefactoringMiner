@@ -1991,15 +1991,15 @@
   "secondEndPos" : 4350
 }, {
   "firstType" : "simple_identifier",
-  "secondType" : "navigation_expression",
+  "secondType" : "simple_identifier",
   "firstLabel" : "DefaultOnRetainInstanceListener",
-  "secondLabel" : "",
+  "secondLabel" : "DefaultOnRetainInstanceListener",
   "firstParentType" : "call_expression",
-  "secondParentType" : "call_expression",
+  "secondParentType" : "navigation_expression",
   "firstPos" : 4310,
   "secondPos" : 4310,
   "firstEndPos" : 4341,
-  "secondEndPos" : 4348
+  "secondEndPos" : 4341
 }, {
   "firstType" : "call_suffix",
   "secondType" : "call_suffix",

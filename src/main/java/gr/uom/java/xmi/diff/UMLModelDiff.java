@@ -73,6 +73,7 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -219,6 +220,21 @@ public class UMLModelDiff {
 
 	public UMLModel getChildModel() {
 		return childModel;
+	}
+
+	private Map<String, UMLClass> childModuleClasses;
+
+	//the module class of a file in the child model, holding the module-level functions and variables of the file
+	public UMLClass getChildModuleClass(String sourceFile) {
+		if(childModuleClasses == null) {
+			childModuleClasses = new HashMap<String, UMLClass>();
+			for(UMLClass umlClass : childModel.getClassList()) {
+				if(umlClass.isModule()) {
+					childModuleClasses.putIfAbsent(umlClass.getSourceFile(), umlClass);
+				}
+			}
+		}
+		return childModuleClasses.get(sourceFile);
 	}
 
 	public Set<Refactoring> getDetectedRefactorings() {
@@ -8003,7 +8019,7 @@ public class UMLModelDiff {
 									!conflictingExpression(addedOperationInvocation, addedOperation, variableDeclarationMap, childFieldDeclarationMap)) {
 								UMLOperationBodyMapper operationBodyMapper = createMapperForExtractAndMove(addedOperation,
 										mapper, className, addedOperationInvocation, Optional.empty(), addedOperations, false);
-								if(extractAndMoveMatchCondition(operationBodyMapper, mapper, addedOperationInvocation) && !skipRefactoring(operationBodyMapper.getMappings())) {
+								if(extractAndMoveMatchCondition(operationBodyMapper, mapper, addedOperationInvocation) && !skipRefactoring(operationBodyMapper, mapper)) {
 									createExtractAndMoveMethodRefactoringBasedOnClassName(addedOperation, mapper,
 											className, addedOperationInvocations, operationBodyMapper, false);
 									if(addedOperation.getNestedOperations().size() > 0 && extractedFrom(addedOperation, mapper.getContainer1())) {
@@ -8129,12 +8145,20 @@ public class UMLModelDiff {
 		return false;
 	}
 
-	private boolean skipRefactoring(Set<AbstractCodeMapping> mappings) {
+	private boolean skipRefactoring(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) {
+		Set<AbstractCodeMapping> mappings = operationBodyMapper.getMappings();
 		boolean skip = false;
 		Set<Refactoring> refactoringsToBeRemoved = new LinkedHashSet<Refactoring>();
 		for(Refactoring r : this.refactorings) {
 			if(r instanceof ExtractOperationRefactoring) {
 				ExtractOperationRefactoring extract = (ExtractOperationRefactoring)r;
+				//the same code extracted from the same method into two methods of the same class, both called by the method, as within a class,
+				//i.e., the inner function of build(), returned by build() and build(true), extracted from transform(file) into enter and exit (babel ddb1c718)
+				if(extract.getSourceOperationAfterExtraction().equals(parentMapper.getContainer2()) &&
+						extract.getExtractedOperation().getClassName().equals(operationBodyMapper.getContainer2().getClassName()) &&
+						!extract.getExtractedOperation().equals(operationBodyMapper.getContainer2())) {
+					continue;
+				}
 				for(AbstractCodeMapping newMapping : mappings) {
 					boolean newMappingSamePackage = samePackage(newMapping);
 					for(AbstractCodeMapping oldMapping : extract.getBodyMapper().getMappings()) {

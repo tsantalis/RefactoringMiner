@@ -164,6 +164,8 @@ public class TypeScriptOperationBody extends OperationBody {
 	private static final List<String> jsExtension = List.of("extend", "inherits", "register");
 	//the classes and type aliases of the module, which the statements of its functions refer to, i.e., Foo in Foo.foo or the type of action: IsColumnstoreAction
 	private List<UMLClass> moduleClasses;
+	//the ES5 classes of the module by name, the function declarations whose prototype is assigned methods
+	private final Map<String, UMLClass> es5Classes = new HashMap<>();
 
 	public TypeScriptOperationBody(Swc4jAstModule module, String sourceFolder, String filePath, List<? extends ISwc4jAstModuleItem> statements, VariableDeclarationContainer container, String fileContent) {
 		this.compositeStatement = new CompositeStatementObject(sourceFolder, filePath, module, 0, CodeElementType.BLOCK, fileContent);
@@ -243,7 +245,19 @@ public class TypeScriptOperationBody extends OperationBody {
 			addStatementInVariableScopes(child);
 		}
 		else if(statement instanceof Swc4jAstExprStmt expressionStatement) {
-			if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr) {
+			UMLClass es5Class = null;
+			if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr &&
+					(es5Class = es5Classes.get(es5ClassName(assignment.getLeft(), false))) != null) {
+				//the function assigned to the prototype of an ES5 class (or to the class itself, like a static method) is a method of the class named after the property,
+				//i.e., encryptMessage for OlmEncryption.prototype.encryptMessage = async function(...) {...} and fromStorage for DeviceInfo.fromStorage = function(...) {...}
+				LocationInfo location = new LocationInfo(sourceFolder, filePath, functionExpr, CodeElementType.METHOD_DECLARATION, fileContent);
+				String name = ((Swc4jAstIdentName)((Swc4jAstMemberExpr)assignment.getLeft()).getProp()).getSym();
+				UMLOperation operation = new UMLOperation(name, location, es5Class.getName());
+				operation.setVisibility(Visibility.PUBLIC);
+				TypeScriptFileProcessor.processFunction(sourceFolder, filePath, functionExpr.getFunction(), activeVariableDeclarations, fileContent, operation, comments, typeDeclarations);
+				es5Class.addOperation(operation);
+			}
+			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr) {
 				LocationInfo location = new LocationInfo(sourceFolder, filePath, functionExpr, CodeElementType.METHOD_DECLARATION, fileContent);
 				ISwc4jAstAssignTarget assignTarget = assignment.getLeft();
 				String assignTargetString = fileContent.substring(assignTarget.getSpan().getStart(), assignTarget.getSpan().getEnd());
@@ -717,6 +731,25 @@ public class TypeScriptOperationBody extends OperationBody {
 			addStatementInVariableScopes(child);
 			addAllInActiveVariableDeclarations(child.getVariableDeclarations());
 			addModuleAttribute(container, child);
+		}
+		else if(statement instanceof Swc4jAstFnDecl functionDecl && container instanceof ModuleContainer module && es5ClassConstructor(functionDecl)) {
+			//the function declaration of an ES5 class is its constructor, like the constructor of a class declaration,
+			//i.e., function OlmEncryption(params) {...} with OlmEncryption.prototype.encryptMessage = async function(...) {...} (matrix-js-sdk 17dc1bda olm.js)
+			String typeName = functionDecl.getIdent().getSym();
+			LocationInfo location = new LocationInfo(sourceFolder, filePath, functionDecl, CodeElementType.TYPE_DECLARATION, fileContent);
+			UMLClass umlClass = new UMLClass(namespacePackage(container, functionDecl), typeName, location, true, new ArrayList<>());
+			umlClass.setVisibility(functionDecl.getParent() instanceof Swc4jAstExportDecl ? Visibility.PUBLIC : Visibility.PRIVATE);
+			processComments(comments, umlClass);
+			LocationInfo constructorLocation = new LocationInfo(sourceFolder, filePath, functionDecl, CodeElementType.METHOD_DECLARATION, fileContent);
+			UMLOperation constructor = new UMLOperation("constructor", constructorLocation, umlClass.getName());
+			constructor.setConstructor(true);
+			constructor.setVisibility(Visibility.PUBLIC);
+			TypeScriptFileProcessor.processFunction(sourceFolder, filePath, functionDecl.getFunction(), activeVariableDeclarations, fileContent, constructor, umlClass.getComments(), typeDeclarations);
+			addAttributesAssignedInConstructor(constructor, umlClass);
+			umlClass.addOperation(constructor);
+			umlClass.getImportedTypes().addAll(module.getNestedImports());
+			addToContainer(container, umlClass);
+			es5Classes.put(typeName, umlClass);
 		}
 		else if(statement instanceof Swc4jAstFnDecl functionDecl) {
 			String className = container.getClassName();
@@ -1595,7 +1628,10 @@ public class TypeScriptOperationBody extends OperationBody {
 		String name = "";
 		ISwc4jAst parent = node.getParent();
 		while(parent != null) {
-			if(parent instanceof Swc4jAstFnDecl function) {
+			//the constructor function of an ES5 class adds no name, like a constructor
+			if(parent instanceof Swc4jAstFnDecl function && es5ClassConstructor(function)) {
+			}
+			else if(parent instanceof Swc4jAstFnDecl function) {
 				String methodName = function.getIdent().getSym();
 				if(name.isEmpty()) {
 					name = methodName;
@@ -1659,7 +1695,8 @@ public class TypeScriptOperationBody extends OperationBody {
 				}
 			}
 			else if(parent instanceof Swc4jAstAssignExpr assignExpr && assignExpr.getLeft() instanceof Swc4jAstMemberExpr memberExpr) {
-				String leftName = fileContent.substring(memberExpr.getSpan().getStart(), memberExpr.getSpan().getEnd());
+				//a method of an ES5 class adds its name, like a class method, i.e., buildRunnerSetters for SystemFormatter.prototype.buildRunnerSetters = function (...) {...}
+				String leftName = es5ClassMethod(assignExpr) ? ((Swc4jAstIdentName)memberExpr.getProp()).getSym() : fileContent.substring(memberExpr.getSpan().getStart(), memberExpr.getSpan().getEnd());
 				if(name.isEmpty()) {
 					name = leftName;
 				}
@@ -1932,6 +1969,73 @@ public class TypeScriptOperationBody extends OperationBody {
 		processClassMembers(sourceFolder, filePath, fileContent, umlClass, members, typeDeclarations, comments, container, activeVariableDeclarations);
 	}
 
+	//a function declaration of the module whose prototype is assigned a function is the constructor of an ES5 class,
+	//i.e., function OlmEncryption(params) {...} with OlmEncryption.prototype.encryptMessage = async function(...) {...}
+	public static boolean es5ClassConstructor(Swc4jAstFnDecl functionDecl) {
+		ISwc4jAst parent = functionDecl.getParent() instanceof Swc4jAstExportDecl exportDecl ? exportDecl.getParent() : functionDecl.getParent();
+		if(parent instanceof Swc4jAstModule module) {
+			String name = functionDecl.getIdent().getSym();
+			for(ISwc4jAstModuleItem item : module.getBody()) {
+				if(item instanceof Swc4jAstExprStmt statement && statement.getExpr() instanceof Swc4jAstAssignExpr assignment &&
+						assignment.getRight() instanceof Swc4jAstFnExpr && name.equals(es5ClassName(assignment.getLeft(), true))) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//a function assigned to the prototype of an ES5 class of the module, or to the class itself
+	private static boolean es5ClassMethod(Swc4jAstAssignExpr assignment) {
+		String className = es5ClassName(assignment.getLeft(), false);
+		if(className != null && assignment.getRight() instanceof Swc4jAstFnExpr && assignment.getParent() instanceof Swc4jAstExprStmt statement && statement.getParent() instanceof Swc4jAstModule module) {
+			for(ISwc4jAstModuleItem item : module.getBody()) {
+				Swc4jAstFnDecl functionDecl = item instanceof Swc4jAstFnDecl f ? f : item instanceof Swc4jAstExportDecl exportDecl && exportDecl.getDecl() instanceof Swc4jAstFnDecl f ? f : null;
+				if(functionDecl != null && functionDecl.getIdent().getSym().equals(className) && es5ClassConstructor(functionDecl)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//the class of the property a function is assigned to, i.e., OlmEncryption for OlmEncryption.prototype.encryptMessage,
+	//or, unless only prototypes are accepted, DeviceInfo for DeviceInfo.fromStorage
+	private static String es5ClassName(ISwc4jAstAssignTarget target, boolean prototypeOnly) {
+		if(target instanceof Swc4jAstMemberExpr member && member.getProp() instanceof Swc4jAstIdentName) {
+			if(member.getObj() instanceof Swc4jAstMemberExpr prototype && prototype.getProp() instanceof Swc4jAstIdentName prototypeName &&
+					prototypeName.getSym().equals("prototype") && prototype.getObj() instanceof Swc4jAstIdent className) {
+				return className.getSym();
+			}
+			if(!prototypeOnly && member.getObj() instanceof Swc4jAstIdent className) {
+				return className.getSym();
+			}
+		}
+		return null;
+	}
+
+	//JavaScript is a dynamically typed language, assigning a value to a property using this.propertyName inside the constructor automatically creates and initializes that property on the object instance.
+	private static void addAttributesAssignedInConstructor(UMLOperation constructor, UMLAbstractClass umlClass) {
+		if(constructor.getBody() != null) {
+			for(VariableDeclaration vd : constructor.getBody().getAllVariableDeclarations()) {
+				if(vd.isAttribute()) {
+					UMLAttribute attribute = new UMLAttribute(vd.getVariableName(), vd.getType(), vd.getLocationInfo(), umlClass.getName());
+					attribute.setVariableDeclaration(vd);
+					attribute.setVisibility(Visibility.PUBLIC);
+					if(!umlClass.containsAttributeWithTheSameName(attribute)) {
+						umlClass.addAttribute(attribute);
+					}
+					for(UMLAnonymousClass anonymousClass : constructor.getAnonymousClassList()) {
+						if(vd.getLocationInfo().subsumes(anonymousClass.getLocationInfo())) {
+							attribute.addAnonymousClass(anonymousClass);
+							anonymousClass.addParentContainer(attribute);
+						}
+					}
+				}
+			}
+		}
+	}
+
 	private static Visibility visibility(Optional<Swc4jAstAccessibility> accessibility) {
 		if(accessibility.isPresent()) {
 			if(accessibility.get().equals(Swc4jAstAccessibility.Private)) {
@@ -1951,10 +2055,13 @@ public class TypeScriptOperationBody extends OperationBody {
 		for(ISwc4jAstClassMember member : members) {
 			if(member instanceof Swc4jAstClassMethod classMethod) {
 				UMLOperation nested = TypeScriptFileProcessor.processFunctionDeclaration(sourceFolder, filePath, classMethod, activeVariableDeclarations, fileContent, umlClass.getName(), comments, typeDeclarations);
+				//a method without an access modifier is public, i.e., isBlocked() in class DeviceInfo (matrix-js-sdk 17dc1bda)
+				nested.setVisibility(visibility(classMethod.getAccessibility()));
 				umlClass.addOperation(nested);
 			}
 			else if(member instanceof Swc4jAstConstructor constructor) {
 				UMLOperation nested = TypeScriptFileProcessor.processConstructor(sourceFolder, filePath, constructor, activeVariableDeclarations, fileContent, umlClass.getName(), comments, typeDeclarations);
+				nested.setVisibility(visibility(constructor.getAccessibility()));
 				//the parameter properties are both parameters of the constructor and attributes of the class, like the val/var parameters of Kotlin primary constructors,
 				//i.e., constructor(private readonly cryptoStore: CryptoStore) in DeviceList (matrix-js-sdk 17dc1bda)
 				for(ISwc4jAstParamOrTsParamProp param : constructor.getParams()) {
@@ -1975,25 +2082,7 @@ public class TypeScriptOperationBody extends OperationBody {
 						}
 					}
 				}
-				//JavaScript is a dynamically typed language, assigning a value to a property using this.propertyName inside the constructor automatically creates and initializes that property on the object instance.
-				if(nested.getBody() != null) {
-					for(VariableDeclaration vd : nested.getBody().getAllVariableDeclarations()) {
-						if(vd.isAttribute()) {
-							UMLAttribute attribute = new UMLAttribute(vd.getVariableName(), vd.getType(), vd.getLocationInfo(), umlClass.getName());
-							attribute.setVariableDeclaration(vd);
-							attribute.setVisibility(Visibility.PUBLIC);
-							if(!umlClass.containsAttributeWithTheSameName(attribute)) {
-								umlClass.addAttribute(attribute);
-							}
-							for(UMLAnonymousClass anonymousClass : nested.getAnonymousClassList()) {
-								if(vd.getLocationInfo().subsumes(anonymousClass.getLocationInfo())) {
-									attribute.addAnonymousClass(anonymousClass);
-									anonymousClass.addParentContainer(attribute);
-								}
-							}
-						}
-					}
-				}
+				addAttributesAssignedInConstructor(nested, umlClass);
 				umlClass.addOperation(nested);
 			}
 			else if(member instanceof Swc4jAstClassProp classProperty) {

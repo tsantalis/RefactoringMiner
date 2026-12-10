@@ -13908,7 +13908,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							invocation = leaf1.assignmentInvocationCoveringEntireStatement();
 						}
 						UMLOperation matchingOperation = null;
-						if(invocation != null && classDiff != null && (matchingOperation = classDiff.matchesOperation(invocation, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation)) {
+						if(invocation != null && classDiff != null && (matchingOperation = classDiff.matchesOperation(invocation, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation) && !callWithSameArguments(invocation, leaves2)) {
 							int matchingLeaves = matchingLeaves(matchingOperation, leaves2);
 							mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
 							leaveSize1 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
@@ -13916,7 +13916,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						if(invocation != null && classDiff != null && invocation.actualString().contains(LANG1.LAMBDA_ARROW)) {
 							for(LambdaExpressionObject lambda : leaf1.getLambdas()) {
 								for(AbstractCall inv : lambda.getAllOperationInvocations()) {
-									if((matchingOperation = classDiff.matchesOperation(inv, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation)) {
+									if((matchingOperation = classDiff.matchesOperation(inv, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation) && !callWithSameArguments(inv, leaves2)) {
 										int matchingLeaves = matchingLeaves(matchingOperation, leaves2);
 										mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
 										leaveSize1 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
@@ -13926,7 +13926,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						}
 						if(matchingOperation == null && classDiff != null) {
 							for(AbstractCall call : leaf1.getMethodInvocations()) {
-								if((matchingOperation = classDiff.matchesOperation(call, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation) && matchingOperation.stringRepresentation().size() > 3) {
+								if((matchingOperation = classDiff.matchesOperation(call, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation) && matchingOperation.stringRepresentation().size() > 3 && !callWithSameArguments(call, leaves2)) {
 									int matchingLeaves = matchingLeaves(matchingOperation, leaves2);
 									mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
 									leaveSize1 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
@@ -14188,6 +14188,28 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 		}
 		return matchingLeaves;
+	}
+
+	//the call of a removed method is not inlined in a composite calling a method with the same arguments, but redirected to that method,
+	//i.e., node = this.maybeReplace(result, obj, key, node) -> flatten = replaceNode(obj, key, node, result) (babel ddb1c718)
+	private static boolean callWithSameArguments(AbstractCall call, List<AbstractCodeFragment> leaves) {
+		if(call.arguments().isEmpty()) {
+			return false;
+		}
+		List<String> arguments = new ArrayList<String>(call.arguments());
+		Collections.sort(arguments);
+		for(AbstractCodeFragment leaf : leaves) {
+			for(AbstractCall leafCall : leaf.getMethodInvocations()) {
+				if(leafCall.arguments().size() == arguments.size()) {
+					List<String> leafArguments = new ArrayList<String>(leafCall.arguments());
+					Collections.sort(leafArguments);
+					if(leafArguments.equals(arguments)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 
 	private int callsToInlinedMethod(List<? extends AbstractCodeFragment> leaves1) {

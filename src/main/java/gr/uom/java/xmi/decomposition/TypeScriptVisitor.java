@@ -10,6 +10,7 @@ import java.util.Set;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstClassMethod;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstConstructor;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstFunction;
+import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstFnDecl;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstGetterProp;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstMethodProp;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstPrivateMethod;
@@ -184,7 +185,9 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 			}
 		}
 		else if(node.getParent() instanceof Swc4jAstAssignExpr assignExpr && assignExpr.getLeft() == node && node.getObj() instanceof Swc4jAstThisExpr && assignExpr.getParent() instanceof Swc4jAstExprStmt exprStatement &&
-				exprStatement.getParent() instanceof Swc4jAstBlockStmt block && block.getParent() instanceof Swc4jAstConstructor) {
+				exprStatement.getParent() instanceof Swc4jAstBlockStmt block && (block.getParent() instanceof Swc4jAstConstructor ||
+				//the constructor function of an ES5 class, i.e., this._sessionPrepared = false; in function OlmEncryption(params) {...}
+				(block.getParent() instanceof Swc4jAstFunction function && function.getParent() instanceof Swc4jAstFnDecl functionDecl && TypeScriptOperationBody.es5ClassConstructor(functionDecl)))) {
 			VariableDeclaration vd = new VariableDeclaration(sourceFolder, filePath, assignExpr, container, activeVariableDeclarations, fileContent, typeDeclarations);
 			variableDeclarations.add(vd);
 		}

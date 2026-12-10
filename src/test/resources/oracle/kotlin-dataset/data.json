@@ -12624,6 +12624,13 @@
         "validators": null
     }, {
         "type": "Extract And Move Method",
+        "description": "Extract And Move Method public skipPrimitiveArrayDumpRecord() extracted from private SeekableHprofReader.scan(callbacks RecordCallbacks) in class leakcanary.HprofParser & moved to class leakcanary.HprofReader",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract And Move Method",
         "description": "Extract And Move Method public readHeapDumpInfoRecord() : HeapDumpInfoRecord extracted from private SeekableHprofReader.scan(callbacks RecordCallbacks) in class leakcanary.HprofParser & moved to class leakcanary.HprofReader",
         "comment": null,
         "validation": "TP",

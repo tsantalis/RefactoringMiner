@@ -1881,15 +1881,15 @@
   "secondEndPos" : 2123
 }, {
   "firstType" : "simple_identifier",
-  "secondType" : "call_expression",
+  "secondType" : "simple_identifier",
   "firstLabel" : "FakeRepository",
-  "secondLabel" : "",
+  "secondLabel" : "FakeRepository",
   "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
+  "secondParentType" : "call_expression",
   "firstPos" : 1887,
   "secondPos" : 2124,
   "firstEndPos" : 1901,
-  "secondEndPos" : 2140
+  "secondEndPos" : 2138
 }, {
   "firstType" : "property_declaration",
   "secondType" : "property_declaration",

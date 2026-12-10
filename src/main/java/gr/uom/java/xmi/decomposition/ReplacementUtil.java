@@ -8,6 +8,7 @@ import java.util.BitSet;
 import java.util.Collection;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -23,9 +24,14 @@ public class ReplacementUtil {
 	private static final Pattern DOUBLE_QUOTES = Pattern.compile("\"([^\"]*)\"|(\\S+)");
 	//the same replacements are performed repeatedly, e.g., when the same pair of statements is compared by different mappers
 	private static final int MAX_CACHE_SIZE = 100000;
+	private static final long MAX_CACHE_CHARS = 32_000_000L;
+	private static final class Cache {
+		final Map<ReplacementKey, String> map = new ConcurrentHashMap<>();
+		final AtomicLong chars = new AtomicLong();
+	}
 	//a full cache is replaced, not cleared, since clearing visits every bin of the table, i.e., a quarter of the time of OpenTripPlanner 2206c054 (Issue #622),
 	//where the replacements of builder call chains are almost all distinct and fill the cache again and again
-	private static volatile Map<ReplacementKey, String> REPLACEMENT_CACHE = new ConcurrentHashMap<>();
+	private static volatile Cache REPLACEMENT_CACHE = new Cache();
 	//the language ordinals are used, because Enum.hashCode() is an identity hash code and computing it shifts the identity hash codes of other objects
 	private record ReplacementKey(String completeString1, String completeString2, String subString1, String subString2, int language1, int language2) {}
 
@@ -287,17 +293,22 @@ public class ReplacementUtil {
 
 	public static String performReplacement(String completeString1, String completeString2, String subString1, String subString2, Constants LANG1, Constants LANG2) {
 		ReplacementKey key = new ReplacementKey(completeString1, completeString2, subString1, subString2, LANG1.ordinal(), LANG2.ordinal());
-		Map<ReplacementKey, String> cache = REPLACEMENT_CACHE;
-		String cached = cache.get(key);
+		Cache cache = REPLACEMENT_CACHE;
+		String cached = cache.map.get(key);
 		if(cached != null) {
 			return cached;
 		}
 		String result = computeReplacement(completeString1, completeString2, subString1, subString2, LANG1, LANG2);
-		if(cache.size() >= MAX_CACHE_SIZE) {
-			cache = new ConcurrentHashMap<>();
-			REPLACEMENT_CACHE = cache;
+		long entryChars = (long) completeString1.length() + completeString2.length() + subString1.length() + subString2.length() + result.length();
+		if(entryChars < MAX_CACHE_CHARS / 4) {
+			if(cache.map.size() >= MAX_CACHE_SIZE || cache.chars.get() >= MAX_CACHE_CHARS) {
+				cache = new Cache();
+				REPLACEMENT_CACHE = cache;
+			}
+			if(cache.map.putIfAbsent(key, result) == null) {
+				cache.chars.addAndGet(entryChars);
+			}
 		}
-		cache.put(key, result);
 		return result;
 	}
 

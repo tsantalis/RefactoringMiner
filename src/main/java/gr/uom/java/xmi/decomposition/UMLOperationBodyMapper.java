@@ -2795,6 +2795,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
 					collectMatchedComments(mapper, matchedComments);
 				}
+				if(classDiff instanceof UMLClassBaseDiff classBaseDiff && classBaseDiff.getTypeAliasListDiff().isPresent()) {
+					collectMatchedComments(classBaseDiff.getTypeAliasListDiff().get(), matchedComments);
+				}
 			}
 			collectMatchedComments(this, matchedComments);
 			if(modelDiff != null) {
@@ -2839,13 +2842,30 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		for(Pair<UMLAttribute, UMLAttribute> pair : classDiff.getCommonAtrributes()) {
 			addCommonComments(new UMLCommentListDiff(pair.getLeft().getComments(), pair.getRight().getComments()), matchedComments);
 		}
+		if(classDiff instanceof UMLClassBaseDiff classBaseDiff && classBaseDiff.getTypeAliasListDiff().isPresent()) {
+			collectMatchedComments(classBaseDiff.getTypeAliasListDiff().get(), matchedComments);
+		}
 		for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
 			collectMatchedComments(mapper, matchedComments);
 		}
 	}
 
+	//the comments of the matched type aliases are matched within the type aliases, i.e., // eslint-disable-next-line ... in type MetadataPermission = | ... | ((...args: any[]) => boolean);
+	//(pf2e 4a785a63 common/abstract/document.d.ts), as the identical type alias declarations are matched with their comments
+	private static void collectMatchedComments(gr.uom.java.xmi.diff.UMLTypeAliasListDiff typeAliasListDiff, Set<UMLComment> matchedComments) {
+		for(Pair<UMLTypeAlias, UMLTypeAlias> pair : typeAliasListDiff.getCommonTypeAliases()) {
+			addCommonComments(new UMLCommentListDiff(pair.getLeft().getComments(), pair.getRight().getComments()), matchedComments);
+		}
+		for(gr.uom.java.xmi.diff.UMLTypeAliasDiff typeAliasDiff : typeAliasListDiff.getTypeAliasDiffs()) {
+			addCommonComments(new UMLCommentListDiff(typeAliasDiff.getRemovedTypeAlias().getComments(), typeAliasDiff.getAddedTypeAlias().getComments()), matchedComments);
+		}
+	}
+
 	private static void collectMatchedComments(UMLOperationBodyMapper mapper, Set<UMLComment> matchedComments) {
 		addCommonComments(mapper.commentListDiff, matchedComments);
+		if(mapper.typeAliasListDiff != null) {
+			collectMatchedComments(mapper.typeAliasListDiff, matchedComments);
+		}
 		for(UMLAnonymousClassDiff anonymousClassDiff : mapper.getAnonymousClassDiffs()) {
 			collectMatchedComments(anonymousClassDiff, matchedComments);
 		}

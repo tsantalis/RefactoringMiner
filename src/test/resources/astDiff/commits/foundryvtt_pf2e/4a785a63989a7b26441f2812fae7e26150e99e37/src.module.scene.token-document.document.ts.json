@@ -1528,6 +1528,83 @@
   "firstEndPos" : 508,
   "secondEndPos" : 579
 }, {
+  "firstType" : "type_parameters",
+  "secondType" : "type_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "class_declaration",
+  "secondParentType" : "class_declaration",
+  "firstPos" : 508,
+  "secondPos" : 579,
+  "firstEndPos" : 546,
+  "secondEndPos" : 632
+}, {
+  "firstType" : "<",
+  "secondType" : "<",
+  "firstLabel" : "<",
+  "secondLabel" : "<",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 508,
+  "secondPos" : 579,
+  "firstEndPos" : 509,
+  "secondEndPos" : 580
+}, {
+  "firstType" : "type_parameter",
+  "secondType" : "type_parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 509,
+  "secondPos" : 580,
+  "firstEndPos" : 545,
+  "secondEndPos" : 631
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "TActor",
+  "secondLabel" : "TParent",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 509,
+  "secondPos" : 580,
+  "firstEndPos" : 515,
+  "secondEndPos" : 587
+}, {
+  "firstType" : "constraint",
+  "secondType" : "constraint",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 516,
+  "secondPos" : 588,
+  "firstEndPos" : 533,
+  "secondEndPos" : 612
+}, {
+  "firstType" : "default_type",
+  "secondType" : "default_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 534,
+  "secondPos" : 613,
+  "firstEndPos" : 545,
+  "secondEndPos" : 631
+}, {
+  "firstType" : ">",
+  "secondType" : ">",
+  "firstLabel" : ">",
+  "secondLabel" : ">",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 545,
+  "secondPos" : 631,
+  "firstEndPos" : 546,
+  "secondEndPos" : 632
+}, {
   "firstType" : "class_heritage",
   "secondType" : "class_heritage",
   "firstLabel" : "",
@@ -55790,6 +55867,83 @@
   "secondPos" : 19752,
   "firstEndPos" : 19696,
   "secondEndPos" : 19769
+}, {
+  "firstType" : "type_parameters",
+  "secondType" : "type_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "interface_declaration",
+  "secondParentType" : "interface_declaration",
+  "firstPos" : 19696,
+  "secondPos" : 19769,
+  "firstEndPos" : 19734,
+  "secondEndPos" : 19822
+}, {
+  "firstType" : "<",
+  "secondType" : "<",
+  "firstLabel" : "<",
+  "secondLabel" : "<",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 19696,
+  "secondPos" : 19769,
+  "firstEndPos" : 19697,
+  "secondEndPos" : 19770
+}, {
+  "firstType" : "type_parameter",
+  "secondType" : "type_parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 19697,
+  "secondPos" : 19770,
+  "firstEndPos" : 19733,
+  "secondEndPos" : 19821
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "TActor",
+  "secondLabel" : "TParent",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 19697,
+  "secondPos" : 19770,
+  "firstEndPos" : 19703,
+  "secondEndPos" : 19777
+}, {
+  "firstType" : "constraint",
+  "secondType" : "constraint",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 19704,
+  "secondPos" : 19778,
+  "firstEndPos" : 19721,
+  "secondEndPos" : 19802
+}, {
+  "firstType" : "default_type",
+  "secondType" : "default_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 19722,
+  "secondPos" : 19803,
+  "firstEndPos" : 19733,
+  "secondEndPos" : 19821
+}, {
+  "firstType" : ">",
+  "secondType" : ">",
+  "firstLabel" : ">",
+  "secondLabel" : ">",
+  "firstParentType" : "type_parameters",
+  "secondParentType" : "type_parameters",
+  "firstPos" : 19733,
+  "secondPos" : 19821,
+  "firstEndPos" : 19734,
+  "secondEndPos" : 19822
 }, {
   "firstType" : "extends_type_clause",
   "secondType" : "extends_type_clause",

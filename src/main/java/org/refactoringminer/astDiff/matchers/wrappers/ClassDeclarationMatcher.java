@@ -20,6 +20,7 @@ import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.UMLTypeDeclaration;
 import gr.uom.java.xmi.UMLTypeParameter;
+import gr.uom.java.xmi.diff.UMLTypeParameterDiff;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
@@ -312,13 +313,27 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 mappingStore.addMappingRecursively(templateParameterLists.first,templateParameterLists.second);
             }
         }
-        if (classDiff.getTypeParameterDiffList() != null)
-        for (org.apache.commons.lang3.tuple.Pair<UMLTypeParameter, UMLTypeParameter> commonTypeParamSet : classDiff.getTypeParameterDiffList().getCommonTypeParameters()) {
+        List<org.apache.commons.lang3.tuple.Pair<UMLTypeParameter, UMLTypeParameter>> typeParameterPairs = new ArrayList<>();
+        int commonTypeParameters = 0;
+        if (classDiff.getTypeParameterDiffList() != null) {
+            typeParameterPairs.addAll(classDiff.getTypeParameterDiffList().getCommonTypeParameters());
+            commonTypeParameters = typeParameterPairs.size();
+            //the renamed type parameters and those with changed bounds, i.e., interface DocumentSheetData<T extends foundry.abstract.Document = foundry.abstract.Document>
+            //-> interface DocumentSheetData<TDocument extends foundry.abstract.Document = foundry.abstract.Document> (pf2e 4a785a63 document-sheet/base.d.ts)
+            for (UMLTypeParameterDiff typeParameterDiff : classDiff.getTypeParameterDiffList().getTypeParameterDiffs()) {
+                typeParameterPairs.add(org.apache.commons.lang3.tuple.Pair.of(typeParameterDiff.getRemovedTypeParameter(), typeParameterDiff.getAddedTypeParameter()));
+            }
+        }
+        for (int i = 0; i < typeParameterPairs.size(); i++) {
+            org.apache.commons.lang3.tuple.Pair<UMLTypeParameter, UMLTypeParameter> commonTypeParamSet = typeParameterPairs.get(i);
             Tree srcTypeParam = TreeUtilFunctions.findByLocationInfo(srcTypeDeclaration, commonTypeParamSet.getLeft().getLocationInfo(), LANG1);
             Tree dstTypeParam = TreeUtilFunctions.findByLocationInfo(dstTypeDeclaration, commonTypeParamSet.getRight().getLocationInfo(), LANG2);
             if(srcTypeParam == null || dstTypeParam == null)
                 continue;
-            Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
+            if (i < commonTypeParameters)
+                Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
+            else
+                Helpers.matchChangedTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
             if (srcTypeParam.getParent().getType().name.equals(LANG1.TYPE_PARAMETERS) && dstTypeParam.getParent().getType().name.equals(LANG2.TYPE_PARAMETERS)) {
                 mappingStore.addMapping(srcTypeParam.getParent(), dstTypeParam.getParent());
                 matched = Helpers.findPairOfType(srcTypeParam.getParent(),dstTypeParam.getParent(),LANG1.OPENING_TAG,LANG2.OPENING_TAG);

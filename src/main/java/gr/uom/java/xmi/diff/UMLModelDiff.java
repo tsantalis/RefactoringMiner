@@ -6726,6 +6726,23 @@ public class UMLModelDiff {
 		refactorings.addAll(refactoringsToBeAdded);
 	}
 
+	private List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls() {
+		List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls = new ArrayList<>();
+		for(UMLClassDiff classDiff : commonClassDiffList) {
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+		}
+		for(UMLClassMoveDiff classDiff : classMoveDiffList) {
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+		}
+		for(UMLClassMoveDiff classDiff : innerClassMoveDiffList) {
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+		}
+		for(UMLClassRenameDiff classDiff : classRenameDiffList) {
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+		}
+		return mappingsWithDifferingCalls;
+	}
+
 	private Set<MethodInvocationReplacement> findMethodInvocationReplacementWithMatchingSignatures(UMLOperation operation1, UMLOperation operation2,
 			Map<AbstractCodeMapping, UMLClassBaseDiff.DifferingCalls> differingCallsPerMapping) {
 		Set<MethodInvocationReplacement> replacements = new LinkedHashSet<>();
@@ -9255,12 +9272,21 @@ public class UMLModelDiff {
 			List<OperationPair> candidatePairs,
 			TreeMap<Integer, List<UMLOperationBodyMapper>> operationBodyMapperMap)
 			throws RefactoringMinerTimedOutException {
+		//the mappings with differing calls do not depend on the pair of operations, so they are collected once for all the pairs of declarations without bodies,
+		//instead of checking all the mappings of the model for each pair, i.e., the many changed declarations of .d.ts files (pf2e 4a785a63)
+		List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls = new ArrayList<>();
+		for(OperationPair candidatePair : candidatePairs) {
+			if(candidatePair.removedOperation().getBody() == null && candidatePair.addedOperation().getBody() == null) {
+				mappingsWithDifferingCalls = mappingsWithDifferingCalls();
+				break;
+			}
+		}
 		if(candidatePairs.size() < 2 || MOVE_CANDIDATE_THREADS < 2) {
 			for(OperationPair candidatePair : candidatePairs) {
 				UMLOperation removedOperation = candidatePair.removedOperation();
 				UMLOperation addedOperation = candidatePair.addedOperation();
 				UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, moveCandidateClassDiff(removedOperation, addedOperation));
-				processMethodPair(removedOperations, addedOperations, removedOperation, addedOperation, operationBodyMapperMap, operationBodyMapper);
+				processMethodPair(removedOperations, addedOperations, removedOperation, addedOperation, operationBodyMapperMap, operationBodyMapper, mappingsWithDifferingCalls);
 			}
 			return;
 		}
@@ -9272,7 +9298,7 @@ public class UMLModelDiff {
 			for(Runnable change : candidateMapper.anonymousClassChanges()) {
 				change.run();
 			}
-			processMethodPair(removedOperations, addedOperations, candidatePair.removedOperation(), candidatePair.addedOperation(), operationBodyMapperMap, candidateMapper.mapper());
+			processMethodPair(removedOperations, addedOperations, candidatePair.removedOperation(), candidatePair.addedOperation(), operationBodyMapperMap, candidateMapper.mapper(), mappingsWithDifferingCalls);
 		}
 	}
 
@@ -9329,7 +9355,7 @@ public class UMLModelDiff {
 	private void processMethodPair(List<UMLOperation> removedOperations, List<UMLOperation> addedOperations,
 			UMLOperation removedOperation, UMLOperation addedOperation,
 			TreeMap<Integer, List<UMLOperationBodyMapper>> operationBodyMapperMap,
-			UMLOperationBodyMapper operationBodyMapper)
+			UMLOperationBodyMapper operationBodyMapper, List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls)
 			throws RefactoringMinerTimedOutException {
 		UMLClassBaseDiff umlClassDiff = moveCandidateClassDiff(removedOperation, addedOperation);
 		Pair<VariableDeclarationContainer, VariableDeclarationContainer> pair = Pair.of(removedOperation, addedOperation);
@@ -9361,7 +9387,10 @@ public class UMLModelDiff {
 			}
 		}
 		else if(mappings == 0 && removedOperation.getBody() == null && addedOperation.getBody() == null) {
-			Set<MethodInvocationReplacement> replacements = findMethodInvocationReplacementWithMatchingSignatures(removedOperation, addedOperation, new IdentityHashMap<>());
+			Set<MethodInvocationReplacement> replacements = new LinkedHashSet<MethodInvocationReplacement>();
+			for(UMLClassBaseDiff.MappingWithDifferingCalls mappingWithDifferingCalls : mappingsWithDifferingCalls) {
+				mappingWithDifferingCalls.addMethodInvocationReplacement(removedOperation, addedOperation, replacements);
+			}
 			if(exactMatchingMethodInvocationReplacements(replacements, removedOperation, addedOperation)) {
 				boolean skip = false;
 				if(umlClassDiff != null && (umlClassDiff.getNextClass().containsOperationWithTheSameSignature(addedOperation)

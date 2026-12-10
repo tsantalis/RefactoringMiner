@@ -15390,6 +15390,13 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type duplexResponseBody : DuplexResponseBody to duplexResponseBody : StreamHandler in method public abstract setBody(mockResponseBuilder MockResponse.Builder, duplexResponseBody StreamHandler) from class okhttp3.internal.duplex.MwsDuplexAccess",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
         "type": "Change Variable Type",
         "description": "Change Variable Type url : URL to url : Inferred in method public simpleDispatch() from class mockwebserver3.CustomDispatcherTest",
         "comment": null,

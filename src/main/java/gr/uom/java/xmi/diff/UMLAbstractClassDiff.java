@@ -3350,8 +3350,13 @@ public abstract class UMLAbstractClassDiff {
 						this.refactorings.add(extract);
 					}
 				}
-				else if(removedOperation.equalSignature(addedOperation) && originalClass.isInterface() == nextClass.isInterface() &&
-						removedOperation.hasEmptyBody() == addedOperation.hasEmptyBody()) {
+				//the aligned declarations without bodies with the same name and parameter names, whose types changed,
+				//i.e., static registerSheet<TDocument extends ClientDocument | ClientDocument2>(documentClass: ConstructorOf<TDocument>, ...): void;
+				//-> static registerSheet<T extends foundry.abstract.Document & { get sheet(): FormApplication<T> }>(documentClass: ConstructorOf<T>, ...): void; (pf2e 4a785a63)
+				else if((removedOperation.equalSignature(addedOperation) && originalClass.isInterface() == nextClass.isInterface() &&
+						removedOperation.hasEmptyBody() == addedOperation.hasEmptyBody()) ||
+						(removedOperation.getBody() == null && addedOperation.getBody() == null && removedOperation.getName().equals(addedOperation.getName()) &&
+						removedOperation.getParameterNameList().equals(addedOperation.getParameterNameList()))) {
 					UMLOperationBodyMapper bestMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
 					removedOperationsToBeRemoved.add(removedOperation);
 					addedOperationsToBeRemoved.add(addedOperation);

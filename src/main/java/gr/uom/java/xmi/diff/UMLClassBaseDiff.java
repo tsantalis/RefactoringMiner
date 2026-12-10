@@ -1240,41 +1240,65 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			for(AbstractCodeMapping mapping : mapper.getMappings()) {
 				DifferingCalls differingCalls = differingCallsPerMapping.computeIfAbsent(mapping, UMLClassBaseDiff::differingCalls);
 				if(differingCalls != DifferingCalls.NONE) {
-					List<AbstractCall> methodInvocations1 = differingCalls.calls1();
-					List<AbstractCall> methodInvocations2 = differingCalls.calls2();
-					AbstractCall matchedCallToOperation1 = null;
-					for(AbstractCall call : methodInvocations1) {
-						if(call.matchesOperation(operation1, mapper.getContainer1(), this, modelDiff)) {
-							matchedCallToOperation1 = call;
-							break;
-						}
-					}
-					AbstractCall matchedCallToOperation2 = null;
-					if(matchedCallToOperation1 != null) {
-						for(AbstractCall call : methodInvocations2) {
-							if(call.matchesOperation(operation2, mapper.getContainer2(), this, modelDiff)) {
-								matchedCallToOperation2 = call;
-								break;
-							}
-						}
-					}
-					if(matchedCallToOperation1 != null && matchedCallToOperation2 != null) {
-						replacements.add(new MethodInvocationReplacement(matchedCallToOperation1.actualString(), matchedCallToOperation2.actualString(), matchedCallToOperation1, matchedCallToOperation2, ReplacementType.METHOD_INVOCATION));
-					}
-					else if(matchedCallToOperation1 != null || matchedCallToOperation2 != null) {
-						int index = 0;
-						if(matchedCallToOperation1 != null) {
-							index = methodInvocations1.indexOf(matchedCallToOperation1);
-						}
-						else if(matchedCallToOperation2 != null) {
-							index = methodInvocations2.indexOf(matchedCallToOperation2);
-						}
-						replacements.add(new MethodInvocationReplacement(methodInvocations1.get(index).actualString(), methodInvocations2.get(index).actualString(), methodInvocations1.get(index), methodInvocations2.get(index), ReplacementType.METHOD_INVOCATION));
-					}
+					addMethodInvocationReplacement(operation1, operation2, mapper, differingCalls, replacements);
 				}
 			}
 		}
 		return replacements;
+	}
+
+	//the mappings of the mappers of this class diff with differing calls, which are the only ones that can give method invocation replacements,
+	//so a caller checking many pairs of operations collects them once
+	public void collectMappingsWithDifferingCalls(List<MappingWithDifferingCalls> mappingsWithDifferingCalls) {
+		for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				DifferingCalls differingCalls = differingCalls(mapping);
+				if(differingCalls != DifferingCalls.NONE) {
+					mappingsWithDifferingCalls.add(new MappingWithDifferingCalls(this, mapper, differingCalls));
+				}
+			}
+		}
+	}
+
+	public record MappingWithDifferingCalls(UMLClassBaseDiff classDiff, UMLOperationBodyMapper mapper, DifferingCalls differingCalls) {
+		public void addMethodInvocationReplacement(UMLOperation operation1, UMLOperation operation2, Set<MethodInvocationReplacement> replacements) {
+			classDiff.addMethodInvocationReplacement(operation1, operation2, mapper, differingCalls, replacements);
+		}
+	}
+
+	private void addMethodInvocationReplacement(UMLOperation operation1, UMLOperation operation2, UMLOperationBodyMapper mapper, DifferingCalls differingCalls,
+			Set<MethodInvocationReplacement> replacements) {
+		List<AbstractCall> methodInvocations1 = differingCalls.calls1();
+		List<AbstractCall> methodInvocations2 = differingCalls.calls2();
+		AbstractCall matchedCallToOperation1 = null;
+		for(AbstractCall call : methodInvocations1) {
+			if(call.matchesOperation(operation1, mapper.getContainer1(), this, modelDiff)) {
+				matchedCallToOperation1 = call;
+				break;
+			}
+		}
+		AbstractCall matchedCallToOperation2 = null;
+		if(matchedCallToOperation1 != null) {
+			for(AbstractCall call : methodInvocations2) {
+				if(call.matchesOperation(operation2, mapper.getContainer2(), this, modelDiff)) {
+					matchedCallToOperation2 = call;
+					break;
+				}
+			}
+		}
+		if(matchedCallToOperation1 != null && matchedCallToOperation2 != null) {
+			replacements.add(new MethodInvocationReplacement(matchedCallToOperation1.actualString(), matchedCallToOperation2.actualString(), matchedCallToOperation1, matchedCallToOperation2, ReplacementType.METHOD_INVOCATION));
+		}
+		else if(matchedCallToOperation1 != null || matchedCallToOperation2 != null) {
+			int index = 0;
+			if(matchedCallToOperation1 != null) {
+				index = methodInvocations1.indexOf(matchedCallToOperation1);
+			}
+			else if(matchedCallToOperation2 != null) {
+				index = methodInvocations2.indexOf(matchedCallToOperation2);
+			}
+			replacements.add(new MethodInvocationReplacement(methodInvocations1.get(index).actualString(), methodInvocations2.get(index).actualString(), methodInvocations1.get(index), methodInvocations2.get(index), ReplacementType.METHOD_INVOCATION));
+		}
 	}
 
 	public UMLOperationBodyMapper findMapperWithMatchingSignature2(UMLOperation operation2) {
@@ -2893,10 +2917,12 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 					addedOperationsToBeRemoved.add(addedOperation);
 				}
 				//the overload declarations without bodies with changed types, which are the closest declarations of each other with the same name and parameter names,
+				//and the declarations with a name unique in both classes, i.e., static registerSheet<TDocument ...>(documentClass: ConstructorOf<TDocument>, ...): void;
+				//-> static registerSheet<T ...>(documentClass: ConstructorOf<T>, ...): void; next to unregisterSheet (pf2e 4a785a63 document-sheet-config.d.ts),
 				//i.e., the overload createEmbeddedDocuments(embeddedName: "Item", data: PreCreate<ItemSourcePF2e>[], context?: DocumentModificationContext): Promise<ItemPF2e[]>;
 				//-> createEmbeddedDocuments(embeddedName: "Item", data: PreCreate<ItemSourcePF2e>[], context?: DocumentModificationContext<this>): Promise<ItemPF2e<this>[]>; (pf2e 4a785a63)
 				else if(removedOperation.getBody() == null && addedOperation.getBody() == null && removedOperation.getDefaultExpression() == null && addedOperation.getDefaultExpression() == null && removedOperation.getName().equals(addedOperation.getName()) &&
-						(overloaded(originalClass, removedOperation) && overloaded(nextClass, addedOperation) || sharedUnionMembers(removedOperation, addedOperation)) &&
+						(overloaded(originalClass, removedOperation) == overloaded(nextClass, addedOperation) || sharedUnionMembers(removedOperation, addedOperation)) &&
 						!removedOperationsToBeRemoved.contains(removedOperation) && !addedOperationsToBeRemoved.contains(addedOperation) &&
 						!differentParameterNames(removedOperation, addedOperation) &&
 						nextClass.operationWithTheSameSignatureIgnoringChangedTypes(removedOperation) == addedOperation &&

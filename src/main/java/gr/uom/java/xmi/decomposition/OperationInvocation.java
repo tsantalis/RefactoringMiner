@@ -6,7 +6,6 @@ import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLClass;
-import gr.uom.java.xmi.UMLModel;
 import gr.uom.java.xmi.UMLImport;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLTypeParameter;
@@ -24,6 +23,7 @@ import gr.uom.java.xmi.diff.UMLAbstractClassDiff;
 import gr.uom.java.xmi.diff.UMLClassBaseDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 
 import org.eclipse.cdt.core.dom.ast.IASTExpression;
@@ -736,16 +737,73 @@ public class OperationInvocation extends AbstractCall {
 				(parentClass instanceof UMLClass class1 && class1.isModule() && class1.getOperations().contains(operation));
 	}
 
+	private static boolean returnsType(UMLAbstractClass umlClass, String methodName, UMLType returnType) {
+		if(umlClass != null) {
+			for(UMLOperation op : umlClass.getOperations()) {
+				if(op.getName().equals(methodName) && op.getReturnParameter() != null && op.getReturnParameter().getType().equals(returnType)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//the function f of ReturnType<typeof f> is declared in the file of the type, or imported by it, not necessarily in the class of the class diff,
+	//i.e., pairs: ReturnType<typeof textPairs> with textPairs imported from ./plans.js (uwazi 5a33259d)
+	private static boolean typeofFunctionReturnsType(String functionName, UMLType type, UMLType returnType, UMLModelDiff modelDiff) {
+		if(type.getLocationInfo() == null) {
+			return false;
+		}
+		String filePath = type.getLocationInfo().getFilePath();
+		return typeofFunctionReturnsType(functionName, filePath, returnType, modelDiff::getChildModuleClass) ||
+				typeofFunctionReturnsType(functionName, filePath, returnType, modelDiff::getParentModuleClass);
+	}
+
+	private static boolean typeofFunctionReturnsType(String functionName, String filePath, UMLType returnType, Function<String, UMLClass> moduleClassOfFile) {
+		UMLClass moduleClass = moduleClassOfFile.apply(filePath);
+		if(moduleClass == null) {
+			return false;
+		}
+		if(returnsType(moduleClass, functionName, returnType)) {
+			return true;
+		}
+		for(UMLImport imp : moduleClass.getImportedTypes()) {
+			String importName = imp.getName();
+			if(importName.endsWith("." + functionName)) {
+				String source = importName.substring(0, importName.length() - functionName.length() - 1);
+				for(String importedFile : importedFilePaths(filePath, source)) {
+					if(returnsType(moduleClassOfFile.apply(importedFile), functionName, returnType)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	//the files a relative import source may refer to, i.e., ./plans.js imported by app/x/apply.ts -> app/x/plans.ts
+	private static List<String> importedFilePaths(String importingFilePath, String source) {
+		List<String> paths = new ArrayList<String>();
+		if(!source.startsWith(".")) {
+			return paths;
+		}
+		String folder = importingFilePath.contains("/") ? importingFilePath.substring(0, importingFilePath.lastIndexOf("/") + 1) : "";
+		String path = Paths.get(folder + source).normalize().toString().replace('\\', '/');
+		String base = path.replaceFirst("\\.(m?js|jsx|ts|tsx)$", "");
+		for(String extension : List.of(".ts", ".tsx", ".js", ".jsx", "/index.ts", "/index.tsx", "/index.js", "/index.jsx")) {
+			paths.add(base + extension);
+		}
+		return paths;
+	}
+
 	private static boolean importedByCallerFile(VariableDeclarationContainer operation, VariableDeclarationContainer callerOperation, UMLModelDiff modelDiff) {
 		String filePath = callerOperation.getLocationInfo().getFilePath();
 		String importedName = operation.getClassName() + "." + operation.getName();
-		for(UMLModel model : List.of(modelDiff.getParentModel(), modelDiff.getChildModel())) {
-			for(UMLClass umlClass : model.getClassList()) {
-				if(umlClass.isModule() && umlClass.getSourceFile().equals(filePath)) {
-					for(UMLImport imp : umlClass.getImportedTypes()) {
-						if(imp.getName().equals(importedName) || imp.getName().endsWith("/" + importedName)) {
-							return true;
-						}
+		for(UMLClass moduleClass : Arrays.asList(modelDiff.getParentModuleClass(filePath), modelDiff.getChildModuleClass(filePath))) {
+			if(moduleClass != null) {
+				for(UMLImport imp : moduleClass.getImportedTypes()) {
+					if(imp.getName().equals(importedName) || imp.getName().endsWith("/" + importedName)) {
+						return true;
 					}
 				}
 			}
@@ -892,13 +950,11 @@ public class OperationInvocation extends AbstractCall {
 			UMLType typeArgument = type.getTypeArguments().get(0);
 			if(typeArgument.getClassType().startsWith("typeof ")) {
 				String methodName = typeArgument.getClassType().substring("typeof ".length(), typeArgument.getClassType().length());
-				for(UMLOperation op : classDiff.getNextClass().getOperations()) {
-					if(op.getName().equals(methodName) && op.getReturnParameter() != null) {
-						UMLType returnType = op.getReturnParameter().getType();
-						if(returnType.equals(parameterType)) {
-							return true;
-						}
-					}
+				if(classDiff != null && returnsType(classDiff.getNextClass(), methodName, parameterType)) {
+					return true;
+				}
+				if(modelDiff != null && typeofFunctionReturnsType(methodName, type, parameterType, modelDiff)) {
+					return true;
 				}
 			}
 		}

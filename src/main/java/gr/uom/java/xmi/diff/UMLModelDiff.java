@@ -166,6 +166,8 @@ public class UMLModelDiff {
 	public void addUnchangedFiles(Map<String, String> fileContents, boolean astDiff) {
 		parentClassByName.clear();
 		childClassByName.clear();
+		parentModuleClasses = null;
+		childModuleClasses = null;
 		Set<String> repositoryDirectories = GitHistoryRefactoringMinerImpl.populateDirectories(fileContents);
 		addUnchangedModel(new UMLModelASTReader(fileContents, repositoryDirectories, astDiff).getUmlModel(), astDiff);
 	}
@@ -222,19 +224,38 @@ public class UMLModelDiff {
 		return childModel;
 	}
 
-	private Map<String, UMLClass> childModuleClasses;
+	//computed once, since the class lists change only in addUnchangedFiles (read by the parallel candidate mappers)
+	private volatile Map<String, UMLClass> parentModuleClasses;
+	private volatile Map<String, UMLClass> childModuleClasses;
+
+	private static Map<String, UMLClass> moduleClassesBySourceFile(UMLModel model) {
+		Map<String, UMLClass> moduleClasses = new HashMap<String, UMLClass>();
+		for(UMLClass umlClass : model.getClassList()) {
+			if(umlClass.isModule()) {
+				moduleClasses.putIfAbsent(umlClass.getSourceFile(), umlClass);
+			}
+		}
+		return moduleClasses;
+	}
+
+	//the module class of a file in the parent model, holding the module-level functions and variables of the file
+	public UMLClass getParentModuleClass(String sourceFile) {
+		Map<String, UMLClass> moduleClasses = parentModuleClasses;
+		if(moduleClasses == null) {
+			moduleClasses = moduleClassesBySourceFile(parentModel);
+			parentModuleClasses = moduleClasses;
+		}
+		return moduleClasses.get(sourceFile);
+	}
 
 	//the module class of a file in the child model, holding the module-level functions and variables of the file
 	public UMLClass getChildModuleClass(String sourceFile) {
-		if(childModuleClasses == null) {
-			childModuleClasses = new HashMap<String, UMLClass>();
-			for(UMLClass umlClass : childModel.getClassList()) {
-				if(umlClass.isModule()) {
-					childModuleClasses.putIfAbsent(umlClass.getSourceFile(), umlClass);
-				}
-			}
+		Map<String, UMLClass> moduleClasses = childModuleClasses;
+		if(moduleClasses == null) {
+			moduleClasses = moduleClassesBySourceFile(childModel);
+			childModuleClasses = moduleClasses;
 		}
-		return childModuleClasses.get(sourceFile);
+		return moduleClasses.get(sourceFile);
 	}
 
 	public Set<Refactoring> getDetectedRefactorings() {

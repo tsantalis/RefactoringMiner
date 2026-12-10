@@ -10196,6 +10196,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						if(allowAdd || nested || matchWithLessReplacements || variableDeclarationNameMismatch || sameTemplateArguments || bothReplaceJsxElements || mapping.isIdenticalWithExtractedVariable() || mapping.isIdenticalWithInlinedVariable()) {
 							mappingSet.add(mapping);
 						}
+						else {
+							removeRejectedLambdaMappers(replacementInfo, mappingsBefore, refactoringsBefore);
+						}
 					}
 					else {
 						//removed any nested mappings
@@ -12386,6 +12389,41 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 				this.refactorings.removeAll(refactoringsToBeRemoved);
 			}
+		}
+	}
+
+	//the lambdas of a rejected alternative mapping were matched to compute its replacements, and their mappings, non-mapped elements and refactorings were added to this mapper,
+	//i.e., inviteRooms.forEach(function(inviteObj) {...}) matched against leaveRooms.forEach((leaveObj) => {...}), while it is mapped to inviteRooms.forEach((inviteObj) => {...}) (matrix-js-sdk 17dc1bda)
+	private void removeRejectedLambdaMappers(ReplacementInfo replacementInfo, int mappingsBefore, int refactoringsBefore) {
+		if(replacementInfo.getLambdaMappers().isEmpty())
+			return;
+		List<AbstractCodeMapping> orderedMappings = new ArrayList<AbstractCodeMapping>(mappings);
+		Set<AbstractCodeMapping> mappingsToBeRemoved = new LinkedHashSet<AbstractCodeMapping>();
+		for(int i=mappingsBefore; i<orderedMappings.size(); i++) {
+			AbstractCodeMapping m = orderedMappings.get(i);
+			if(replacementInfo.lambdaMapperContainsMapping(m)) {
+				mappingsToBeRemoved.add(m);
+			}
+		}
+		removeAllMappings(mappingsToBeRemoved);
+		restoreHashcodesOfRemainingMappings(mappingsToBeRemoved);
+		for(UMLOperationBodyMapper lambdaMapper : replacementInfo.getLambdaMappers()) {
+			for(AbstractCodeFragment leaf1 : lambdaMapper.getNonMappedLeavesT1()) {
+				nonMappedLeavesT1.remove(leaf1);
+			}
+			for(AbstractCodeFragment leaf2 : lambdaMapper.getNonMappedLeavesT2()) {
+				nonMappedLeavesT2.remove(leaf2);
+			}
+			for(CompositeStatementObject innerNode1 : lambdaMapper.getNonMappedInnerNodesT1()) {
+				nonMappedInnerNodesT1.remove(innerNode1);
+			}
+			for(CompositeStatementObject innerNode2 : lambdaMapper.getNonMappedInnerNodesT2()) {
+				nonMappedInnerNodesT2.remove(innerNode2);
+			}
+		}
+		List<Refactoring> orderedRefactorings = new ArrayList<>(refactorings);
+		for(int i=refactoringsBefore; i<orderedRefactorings.size(); i++) {
+			refactorings.remove(orderedRefactorings.get(i));
 		}
 	}
 

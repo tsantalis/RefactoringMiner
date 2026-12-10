@@ -1704,9 +1704,12 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 	}
 
 	private boolean identical(UMLAbstractClassDiff classDiff) {
-		//a single JSX element replacement hides any number of differences, i.e., <View><ActivityIndicator/></View> -> <View style={cardStyle}>...</View>
-		boolean jsxElementReplacement = getReplacements().stream().anyMatch(r -> r.getType().equals(ReplacementType.JSX_ELEMENT));
-		if((getReplacements().size() == 1 || getNonOverlappingReplacements().size() == 1) && fragment1.getVariableDeclarations().size() == fragment2.getVariableDeclarations().size() && !jsxElementReplacement) {
+		//a JSX element replacement hides any number of differences, i.e., <View><ActivityIndicator/></View> -> <View style={cardStyle}>...</View>,
+		//even when the then or else expression of the extracted cardStyle = [styles.card, isDark ? styles.cardDark : styles.cardLight] is found in the statement
+		if(getReplacements().stream().anyMatch(r -> r.getType().equals(ReplacementType.JSX_ELEMENT))) {
+			return false;
+		}
+		if((getReplacements().size() == 1 || getNonOverlappingReplacements().size() == 1) && fragment1.getVariableDeclarations().size() == fragment2.getVariableDeclarations().size()) {
 			return true;
 		}
 		if(fragment1.getVariableDeclarations().size() == fragment2.getVariableDeclarations().size() && fragment2.getTernaryOperatorExpressions().size() > 0) {

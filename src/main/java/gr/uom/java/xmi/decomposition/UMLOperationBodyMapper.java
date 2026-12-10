@@ -9766,6 +9766,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
+	private static boolean extractedVariable(AbstractCodeMapping mapping, String variableName) {
+		for(Refactoring refactoring : mapping.getRefactorings()) {
+			if(refactoring instanceof ExtractVariableRefactoring extract && extract.getVariableDeclaration().getVariableName().equals(variableName)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private void extractInlineVariableAnalysis(List<? extends AbstractCodeFragment> leaves1,
 			List<? extends AbstractCodeFragment> leaves2, AbstractCodeFragment leaf1, AbstractCodeFragment leaf2,
 			AbstractCodeMapping mapping, ReplacementInfo replacementInfo) throws RefactoringMinerTimedOutException {
@@ -9790,6 +9799,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		if(parentMapper != null) {
 			for(Replacement r : new LinkedHashSet<>(mapping.getReplacements())) {
+				//the variable extracted in the container of the mapping hides a variable with the same name in the parent mapper,
+				//i.e., textStyle declared both in renderStatusCard and in NextClassModal, from which renderStatusCard is extracted
+				if(extractedVariable(mapping, r.getAfter())) {
+					continue;
+				}
 				for(AbstractCodeFragment leaf : parentMapper.getNonMappedLeavesT2()) {
 					if(leaf.getVariableDeclaration(r.getAfter()) != null && !mapping.getFragment2().equals(leaf)) {
 						int refactoringCount = mapping.getRefactorings().size();

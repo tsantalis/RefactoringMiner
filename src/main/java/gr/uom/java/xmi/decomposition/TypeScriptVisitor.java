@@ -245,6 +245,15 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 		return false;
 	}
 
+	//the member expression of a receiver is a variable, like for a declared receiver, unless it is the callee of a call,
+	//i.e., DeviceVerification.BLOCKED replaced by DeviceVerification.Blocked (matrix-js-sdk 17dc1bda deviceinfo.ts)
+	private void addMemberExpressionOfReceiver(Swc4jAstIdent node) {
+		if(node.getParent() instanceof Swc4jAstMemberExpr receiver && receiver.getObj() == node && !(receiver.getParent() instanceof Swc4jAstCallExpr)) {
+			LeafExpression memberExpr = new LeafExpression(sourceFolder, filePath, receiver, CodeElementType.SIMPLE_NAME, container, fileContent);
+			addVariable(memberExpr);
+		}
+	}
+
 	public Swc4jAstVisitorResponse visitIdent(Swc4jAstIdent node) {
 		String identifier = node.getSym();
 		//the key of a type literal member is not a variable, i.e., member in { member: GuildMember, error: Error }[]
@@ -268,11 +277,13 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 			//or C in [C, C] and _class = C, where babel extracts C to _class (babel 3caeeb18)
 			LeafExpression name = new LeafExpression(sourceFolder, filePath, node, CodeElementType.SIMPLE_NAME, container, fileContent);
 			variables.add(name);
+			addMemberExpressionOfReceiver(node);
 		}
 		else if(node.getParent() instanceof Swc4jAstMemberExpr receiver && receiver.getObj() == node) {
 			//a receiver not declared in the file is a variable, like a simple name in Java, i.e., client in client.query() for import { client } or the global console in console.log()
 			LeafExpression name = new LeafExpression(sourceFolder, filePath, node, CodeElementType.SIMPLE_NAME, container, fileContent);
 			variables.add(name);
+			addMemberExpressionOfReceiver(node);
 		}
 		else if(node.getParent() instanceof Swc4jAstExprOrSpread expr && expr.getParent() instanceof Swc4jAstCallExpr call && call.getArgs().contains(expr)) {
 			//identifier is argument of call

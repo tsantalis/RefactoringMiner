@@ -573,6 +573,14 @@ public class MethodMatcher extends BodyMapperMatcher{
                     mappingStore.addMappingRecursively(modifiers.first, modifiers.second);
                 }
             }
+            //the name of a function assigned to a property is the property, i.e., isBlocked in DeviceInfo.prototype.isBlocked = function() {...} -> isBlocked() {...} (matrix-js-sdk 17dc1bda)
+            if(LANG1.isFunctionExpression(srcOperationNode.getType().name) && dstOperationNode.getType().name.equals(LANG2.METHOD_DEFINITION)) {
+                Tree name1 = assignedPropertyName(srcOperationNode, LANG1);
+                Tree name2 = TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.PROPERTY_IDENTIFIER);
+                if (name1 != null && name2 != null) {
+                    mappingStore.addMapping(name1, name2);
+                }
+            }
             if(srcOperationNode.getType().name.equals(LANG1.METHOD_DEFINITION) && dstOperationNode.getType().name.equals(LANG2.LEXICAL_DECLARATION)) {
                 Tree t1 = TreeUtilFunctions.findChildByType(srcOperationNode, LANG1.PROPERTY_IDENTIFIER);
                 Tree t2 = TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.VARIABLE_DECLARATOR);
@@ -1007,6 +1015,18 @@ public class MethodMatcher extends BodyMapperMatcher{
         if (positionalSeparators != null) {
             mappingStore.addMappingRecursively(positionalSeparators.first, positionalSeparators.second);
         }
+    }
+
+    //the property a function expression is assigned to, i.e., isBlocked in DeviceInfo.prototype.isBlocked = function() {...}
+    private static Tree assignedPropertyName(Tree functionExpression, Constants LANG) {
+        Tree assignment = functionExpression.getParent();
+        if (assignment == null || !assignment.getType().name.equals(LANG.ASSIGNMENT_EXPRESSION))
+            return null;
+        Tree target = assignment.getChild(0);
+        if (!target.getType().name.equals(LANG.MEMBER_EXPRESSION))
+            return null;
+        Tree property = target.getChild(target.getChildren().size()-1);
+        return property.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? property : null;
     }
 
     //the identical computed keys of the object literal members, i.e., [Symbol.iterator]: function* () {...}

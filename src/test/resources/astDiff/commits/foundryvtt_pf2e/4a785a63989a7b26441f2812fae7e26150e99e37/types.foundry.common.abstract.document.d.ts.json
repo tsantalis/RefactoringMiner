@@ -186,28 +186,6 @@
   "firstEndPos" : 49,
   "secondEndPos" : 49
 }, {
-  "firstType" : "ambient_declaration",
-  "secondType" : "ambient_declaration",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "program",
-  "secondParentType" : "program",
-  "firstPos" : 50,
-  "secondPos" : 12,
-  "firstEndPos" : 9115,
-  "secondEndPos" : 36876
-}, {
-  "firstType" : "declare",
-  "secondType" : "declare",
-  "firstLabel" : "declare",
-  "secondLabel" : "declare",
-  "firstParentType" : "ambient_declaration",
-  "secondParentType" : "ambient_declaration",
-  "firstPos" : 50,
-  "secondPos" : 12,
-  "firstEndPos" : 57,
-  "secondEndPos" : 19
-}, {
   "firstType" : "module",
   "secondType" : "module",
   "firstLabel" : "",
@@ -218,17 +196,6 @@
   "secondPos" : 58,
   "firstEndPos" : 33225,
   "secondEndPos" : 33351
-}, {
-  "firstType" : "global",
-  "secondType" : "global",
-  "firstLabel" : "global",
-  "secondLabel" : "global",
-  "firstParentType" : "ambient_declaration",
-  "secondParentType" : "ambient_declaration",
-  "firstPos" : 58,
-  "secondPos" : 20,
-  "firstEndPos" : 64,
-  "secondEndPos" : 26
 }, {
   "firstType" : "module",
   "secondType" : "module",
@@ -241,17 +208,6 @@
   "firstEndPos" : 64,
   "secondEndPos" : 64
 }, {
-  "firstType" : "statement_block",
-  "secondType" : "statement_block",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "ambient_declaration",
-  "secondParentType" : "ambient_declaration",
-  "firstPos" : 65,
-  "secondPos" : 27,
-  "firstEndPos" : 9115,
-  "secondEndPos" : 36876
-}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "abstract",
@@ -262,17 +218,6 @@
   "secondPos" : 65,
   "firstEndPos" : 73,
   "secondEndPos" : 73
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "statement_block",
-  "firstPos" : 65,
-  "secondPos" : 27,
-  "firstEndPos" : 66,
-  "secondEndPos" : 28
 }, {
   "firstType" : "statement_block",
   "secondType" : "statement_block",
@@ -8039,17 +7984,6 @@
   "secondPos" : 36873,
   "firstEndPos" : 9113,
   "secondEndPos" : 36874
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "statement_block",
-  "firstPos" : 9114,
-  "secondPos" : 36875,
-  "firstEndPos" : 9115,
-  "secondEndPos" : 36876
 }, {
   "firstType" : "method_signature",
   "secondType" : "method_signature",

@@ -619,6 +619,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         Tree block1 = t1.getParent();
         Tree block2 = t2.getParent();
         if(block1 == null || block2 == null) return;
+        //a block already paired with another one, i.e., declare global {...} of data.d.ts kept in data.d.ts, when its type alias RawObject moved to the declare global {...} of document.d.ts
+        if(pairedWithOther(block1, block2, mappingStore)) return;
         if(block1.getType().name.equals(LANG1.STATEMENT_BLOCK) && block2.getType().name.equals(LANG2.STATEMENT_BLOCK) &&
                 block1.getParent() != null && block2.getParent() != null &&
                 isNamespace(block1.getParent(), LANG1) && isNamespace(block2.getParent(), LANG2)) {
@@ -640,6 +642,15 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         else if(block1.getType().name.equals(LANG1.AMBIENT_DECLARATION) && block2.getType().name.equals(LANG2.AMBIENT_DECLARATION)) {
             processAmbientDeclaration(block1, block2, mappingStore, LANG1, LANG2);
         }
+    }
+
+    private static boolean pairedWithOther(Tree block1, Tree block2, ExtendedMultiMappingStore mappingStore) {
+        Set<Tree> dsts = mappingStore.getDsts(block1);
+        if(dsts != null && !dsts.isEmpty() && !dsts.contains(block2)) {
+            return true;
+        }
+        Set<Tree> srcs = mappingStore.getSrcs(block2);
+        return srcs != null && !srcs.isEmpty() && !srcs.contains(block1);
     }
 
     //namespace X {...} or module X {...}

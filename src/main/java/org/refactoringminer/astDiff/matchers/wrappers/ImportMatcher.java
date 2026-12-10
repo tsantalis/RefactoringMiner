@@ -55,6 +55,8 @@ public class ImportMatcher implements TreeMatcher {
                         JavaToKotlinMigration.handleImportMapping(mappingStore, srcImportStatement, dstImportStatement, LANG1, LANG2, deferredFlattenings);
                     }
                     handleParent(mappingStore, srcImportStatement, dstImportStatement);
+                    //an import inside a namespace, i.e., export import DataModel = AbstractDataModel.DataModel; in declare global { module foundry { module abstract {...} } }
+                    ClassDeclarationMatcher.processParentInternalModule(srcImportStatement, dstImportStatement, mappingStore, LANG1, LANG2);
                 }
                 counter++;
             }

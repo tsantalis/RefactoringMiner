@@ -1773,6 +1773,16 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		return classType.substring(classType.lastIndexOf('.') + 1) + type.typeArgumentsToString();
 	}
 
+	private static int equalOperations(UMLAbstractClass umlClass, UMLOperation operation) {
+		int count = 0;
+		for(UMLOperation o : umlClass.getOperations()) {
+			if(o.equals(operation)) {
+				count++;
+			}
+		}
+		return count;
+	}
+
 	//the overloads with the same number of parameters and an identical parameter whose type no other overload with the same name has at that position in each class
 	private boolean distinguishingParameter(UMLOperation removedOperation, UMLOperation addedOperation) {
 		List<UMLParameter> parameters1 = removedOperation.getParametersWithoutReturnType();
@@ -2893,6 +2903,12 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 					}
 				}
 				UMLOperation nextOperation = nextClass.getOperations().get(finalIndex);
+				//the equal operations of the next class are all paired with fewer equal operations, i.e., the overloads
+				//function duplicate<T extends foundry.abstract.Document>(original: T): T["data"]; and function duplicate<T extends foundry.abstract.DocumentData>(original: T): RawObject<T>;
+				//removed, as function duplicate<T>(original: T): T; is kept (pf2e 4a785a63 helpers.d.ts)
+				if(containsMapperForSameOperation2(nextOperation) && equalOperations(originalClass, operation) > equalOperations(nextClass, operation)) {
+					continue;
+				}
 				boolean matchFound = removedOrAddedOperationWithIdenticalBody(operation, nextOperation, removedOperationsToBeRemoved, addedOperationsToBeRemoved);
 				if(!matchFound) {
 					UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(operation, nextOperation, this);

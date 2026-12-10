@@ -29,6 +29,7 @@ import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstPrivateMethod;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstPrivateProp;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstSetterProp;
 import com.caoccao.javet.swc4j.ast.enums.Swc4jAstAccessibility;
+import com.caoccao.javet.swc4j.ast.enums.Swc4jAstAssignOp;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstArrowExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstAssignExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstCallExpr;
@@ -249,7 +250,13 @@ public class TypeScriptOperationBody extends OperationBody {
 		}
 		else if(statement instanceof Swc4jAstExprStmt expressionStatement) {
 			UMLClass es5Class = null;
-			if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr &&
+			if((es5Class = es5Classes.get(prototypeClassName(expressionStatement.getExpr()))) != null) {
+				//the object literals given to the prototype of an ES5 class, i.e., MemoryStore.prototype = {...} or utils.extend(MatrixEvent.prototype, {...})
+				for(Swc4jAstObjectLit objectLiteral : prototypeObjectLiterals(expressionStatement.getExpr())) {
+					addPrototypeMethods(sourceFolder, filePath, objectLiteral, es5Class, fileContent, typeDeclarations);
+				}
+			}
+			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr &&
 					(es5Class = es5Classes.get(es5ClassName(assignment.getLeft(), false))) != null) {
 				//the function assigned to the prototype of an ES5 class (or to the class itself, like a static method) is a method of the class named after the property,
 				//i.e., encryptMessage for OlmEncryption.prototype.encryptMessage = async function(...) {...} and fromStorage for DeviceInfo.fromStorage = function(...) {...}
@@ -529,6 +536,12 @@ public class TypeScriptOperationBody extends OperationBody {
 			addStatementInVariableScopes(child);
 			processStatement(sourceFolder, filePath, child, withStatement.getBody(), fileContent);
 		}
+		else if(statement instanceof Swc4jAstVarDecl variableDecl && container instanceof ModuleContainer module && es5ClassConstructor(variableDecl)) {
+			//the function expression of the declaration of an ES5 class is its constructor, and the declaration is the class,
+			//i.e., export const MatrixEvent = function(...) {...} with utils.extend(MatrixEvent.prototype, {...}) (matrix-js-sdk 17dc1bda event.js)
+			Swc4jAstFnExpr functionExpr = (Swc4jAstFnExpr)variableDecl.getDecls().get(0).getInit().get();
+			processEs5Class(sourceFolder, filePath, es5ConstructorName(variableDecl), variableDecl, functionExpr, functionExpr.getFunction(), module, fileContent, typeDeclarations);
+		}
 		else if(statement instanceof Swc4jAstVarDecl variableDecl) {
 			for(Swc4jAstVarDeclarator declarator : variableDecl.getDecls()) {
 				if(declarator.getInit().isPresent()) {
@@ -738,21 +751,7 @@ public class TypeScriptOperationBody extends OperationBody {
 		else if(statement instanceof Swc4jAstFnDecl functionDecl && container instanceof ModuleContainer module && es5ClassConstructor(functionDecl)) {
 			//the function declaration of an ES5 class is its constructor, like the constructor of a class declaration,
 			//i.e., function OlmEncryption(params) {...} with OlmEncryption.prototype.encryptMessage = async function(...) {...} (matrix-js-sdk 17dc1bda olm.js)
-			String typeName = functionDecl.getIdent().getSym();
-			LocationInfo location = new LocationInfo(sourceFolder, filePath, functionDecl, CodeElementType.TYPE_DECLARATION, fileContent);
-			UMLClass umlClass = new UMLClass(namespacePackage(container, functionDecl), typeName, location, true, new ArrayList<>());
-			umlClass.setVisibility(functionDecl.getParent() instanceof Swc4jAstExportDecl ? Visibility.PUBLIC : Visibility.PRIVATE);
-			processComments(comments, umlClass);
-			LocationInfo constructorLocation = new LocationInfo(sourceFolder, filePath, functionDecl, CodeElementType.METHOD_DECLARATION, fileContent);
-			UMLOperation constructor = new UMLOperation("constructor", constructorLocation, umlClass.getName());
-			constructor.setConstructor(true);
-			constructor.setVisibility(Visibility.PUBLIC);
-			TypeScriptFileProcessor.processFunction(sourceFolder, filePath, functionDecl.getFunction(), activeVariableDeclarations, fileContent, constructor, umlClass.getComments(), typeDeclarations);
-			addAttributesAssignedInConstructor(constructor, umlClass);
-			umlClass.addOperation(constructor);
-			umlClass.getImportedTypes().addAll(module.getNestedImports());
-			addToContainer(container, umlClass);
-			es5Classes.put(typeName, umlClass);
+			processEs5Class(sourceFolder, filePath, functionDecl.getIdent().getSym(), functionDecl, functionDecl, functionDecl.getFunction(), module, fileContent, typeDeclarations);
 		}
 		else if(statement instanceof Swc4jAstFnDecl functionDecl) {
 			String className = container.getClassName();
@@ -1655,6 +1654,12 @@ public class TypeScriptOperationBody extends OperationBody {
 			//the constructor function of an ES5 class adds no name, like a constructor
 			if(parent instanceof Swc4jAstFnDecl function && es5ClassConstructor(function)) {
 			}
+			else if(parent instanceof Swc4jAstVarDeclarator declarator && declarator.getParent() instanceof Swc4jAstVarDecl variableDecl && es5ClassConstructor(variableDecl)) {
+			}
+			//the statement giving the object literals to the prototype of an ES5 class adds no name, like a class body, only their methods do,
+			//i.e., getId for utils.extend(MatrixEvent.prototype, { getId: function() {...} })
+			else if(parent instanceof ISwc4jAstExpr expr && es5PrototypeStatement(expr)) {
+			}
 			else if(parent instanceof Swc4jAstFnDecl function) {
 				String methodName = function.getIdent().getSym();
 				if(name.isEmpty()) {
@@ -1988,6 +1993,50 @@ public class TypeScriptOperationBody extends OperationBody {
 		return key.toString();
 	}
 
+	//the class of an ES5 constructor function, located at its declaration, with the constructor located at the function
+	private void processEs5Class(String sourceFolder, String filePath, String typeName, ISwc4jAst declaration, ISwc4jAst constructorNode, Swc4jAstFunction function,
+			ModuleContainer module, String fileContent, List<UMLClass> typeDeclarations) {
+		LocationInfo location = new LocationInfo(sourceFolder, filePath, declaration, CodeElementType.TYPE_DECLARATION, fileContent);
+		UMLClass umlClass = new UMLClass(namespacePackage(container, declaration), typeName, location, true, new ArrayList<>());
+		umlClass.setVisibility(declaration.getParent() instanceof Swc4jAstExportDecl ? Visibility.PUBLIC : Visibility.PRIVATE);
+		processComments(comments, umlClass);
+		LocationInfo constructorLocation = new LocationInfo(sourceFolder, filePath, constructorNode, CodeElementType.METHOD_DECLARATION, fileContent);
+		UMLOperation constructor = new UMLOperation("constructor", constructorLocation, umlClass.getName());
+		constructor.setConstructor(true);
+		constructor.setVisibility(Visibility.PUBLIC);
+		TypeScriptFileProcessor.processFunction(sourceFolder, filePath, function, activeVariableDeclarations, fileContent, constructor, umlClass.getComments(), typeDeclarations);
+		addAttributesAssignedInConstructor(constructor, umlClass);
+		umlClass.addOperation(constructor);
+		umlClass.getImportedTypes().addAll(module.getNestedImports());
+		addToContainer(container, umlClass);
+		es5Classes.put(typeName, umlClass);
+	}
+
+	//the methods of the object literals given to the prototype of an ES5 class are methods of the class, like the functions assigned to the prototype,
+	//i.e., getId for utils.extend(MatrixEvent.prototype, { getId: function() {...} }) and getSyncToken for MemoryStore.prototype = { getSyncToken: function() {...} }
+	private void addPrototypeMethods(String sourceFolder, String filePath, Swc4jAstObjectLit objectLiteral, UMLClass es5Class, String fileContent, List<UMLClass> typeDeclarations) {
+		for(ISwc4jAstPropOrSpread prop : objectLiteral.getProps()) {
+			if(prop instanceof Swc4jAstGetterProp getterProp) {
+				es5Class.addOperation(processAccessorProp(sourceFolder, filePath, getterProp, getterProp.getKey(), getterProp.getTypeAnn(), null, getterProp.getBody(),
+						es5Class, activeVariableDeclarations, fileContent, comments, typeDeclarations));
+			}
+			else if(prop instanceof Swc4jAstSetterProp setterProp) {
+				es5Class.addOperation(processAccessorProp(sourceFolder, filePath, setterProp, setterProp.getKey(), Optional.empty(), setterProp.getParam(), setterProp.getBody(),
+						es5Class, activeVariableDeclarations, fileContent, comments, typeDeclarations));
+			}
+			else {
+				ISwc4jAstPropName key = prop instanceof Swc4jAstMethodProp methodProp ? methodProp.getKey() : ((Swc4jAstKeyValueProp)prop).getKey();
+				ISwc4jAst node = prop instanceof Swc4jAstMethodProp methodProp ? methodProp : ((Swc4jAstKeyValueProp)prop).getValue();
+				Swc4jAstFunction function = prop instanceof Swc4jAstMethodProp methodProp ? methodProp.getFunction() : ((Swc4jAstFnExpr)((Swc4jAstKeyValueProp)prop).getValue()).getFunction();
+				LocationInfo location = new LocationInfo(sourceFolder, filePath, node, CodeElementType.METHOD_DECLARATION, fileContent);
+				UMLOperation operation = new UMLOperation(extractString(key, fileContent), location, es5Class.getName());
+				operation.setVisibility(Visibility.PUBLIC);
+				TypeScriptFileProcessor.processFunction(sourceFolder, filePath, function, activeVariableDeclarations, fileContent, operation, comments, typeDeclarations);
+				es5Class.addOperation(operation);
+			}
+		}
+	}
+
 	private void processClassMembers(String sourceFolder, String filePath, String fileContent, UMLClass umlClass,
 			List<ISwc4jAstClassMember> members, List<UMLClass> typeDeclarations, List<UMLComment> comments) {
 		processClassMembers(sourceFolder, filePath, fileContent, umlClass, members, typeDeclarations, comments, container, activeVariableDeclarations);
@@ -1997,11 +2046,109 @@ public class TypeScriptOperationBody extends OperationBody {
 	//i.e., function OlmEncryption(params) {...} with OlmEncryption.prototype.encryptMessage = async function(...) {...}
 	public static boolean es5ClassConstructor(Swc4jAstFnDecl functionDecl) {
 		ISwc4jAst parent = functionDecl.getParent() instanceof Swc4jAstExportDecl exportDecl ? exportDecl.getParent() : functionDecl.getParent();
-		if(parent instanceof Swc4jAstModule module) {
-			String name = functionDecl.getIdent().getSym();
+		return parent instanceof Swc4jAstModule module && hasPrototypeMethods(module, functionDecl.getIdent().getSym());
+	}
+
+	//a function expression declared as the only variable of a module declaration is the constructor of an ES5 class too,
+	//i.e., export const MatrixEvent = function(...) {...} with utils.extend(MatrixEvent.prototype, {...}) (matrix-js-sdk 17dc1bda event.js)
+	public static boolean es5ClassConstructor(Swc4jAstVarDecl variableDecl) {
+		ISwc4jAst parent = variableDecl.getParent() instanceof Swc4jAstExportDecl exportDecl ? exportDecl.getParent() : variableDecl.getParent();
+		String name = es5ConstructorName(variableDecl);
+		return name != null && parent instanceof Swc4jAstModule module && hasPrototypeMethods(module, name);
+	}
+
+	//the function of the constructor of an ES5 class, declared as a function or as a variable
+	public static boolean es5ClassConstructor(Swc4jAstFunction function) {
+		if(function.getParent() instanceof Swc4jAstFnDecl functionDecl) {
+			return es5ClassConstructor(functionDecl);
+		}
+		return function.getParent() instanceof Swc4jAstFnExpr functionExpr && functionExpr.getParent() instanceof Swc4jAstVarDeclarator declarator &&
+				declarator.getParent() instanceof Swc4jAstVarDecl variableDecl && es5ClassConstructor(variableDecl);
+	}
+
+	//the name of the only variable of a declaration initialized with a function expression, i.e., MatrixEvent for const MatrixEvent = function(...) {...}
+	private static String es5ConstructorName(Swc4jAstVarDecl variableDecl) {
+		if(variableDecl.getDecls().size() == 1) {
+			Swc4jAstVarDeclarator declarator = variableDecl.getDecls().get(0);
+			if(declarator.getName() instanceof Swc4jAstBindingIdent identifier && declarator.getInit().isPresent() && declarator.getInit().get() instanceof Swc4jAstFnExpr) {
+				return identifier.getId().getSym();
+			}
+		}
+		return null;
+	}
+
+	//a statement of the module adds methods to the prototype of the class with the name
+	private static boolean hasPrototypeMethods(Swc4jAstModule module, String name) {
+		for(ISwc4jAstModuleItem item : module.getBody()) {
+			if(item instanceof Swc4jAstExprStmt statement) {
+				if(statement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr && name.equals(es5ClassName(assignment.getLeft(), true))) {
+					return true;
+				}
+				if(name.equals(prototypeClassName(statement.getExpr()))) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//the class whose prototype is given methods with object literals, i.e., MemoryStore for MemoryStore.prototype = {...},
+	//or MatrixEvent for utils.extend(MatrixEvent.prototype, {...}), whatever function mixes the object literals in, like Object.assign
+	private static String prototypeClassName(ISwc4jAstExpr expr) {
+		return prototypeObjectLiterals(expr).isEmpty() ? null : prototypeOf(expr instanceof Swc4jAstAssignExpr assignment ? assignment.getLeft() : ((Swc4jAstCallExpr)expr).getArgs().get(0).getExpr());
+	}
+
+	private static List<Swc4jAstObjectLit> prototypeObjectLiterals(ISwc4jAstExpr expr) {
+		List<Swc4jAstObjectLit> objectLiterals = new ArrayList<>();
+		if(expr instanceof Swc4jAstAssignExpr assignment && assignment.getOp() == Swc4jAstAssignOp.Assign && prototypeOf(assignment.getLeft()) != null &&
+				assignment.getRight() instanceof Swc4jAstObjectLit objectLiteral && onlyMethods(objectLiteral)) {
+			objectLiterals.add(objectLiteral);
+		}
+		else if(expr instanceof Swc4jAstCallExpr call && call.getArgs().size() > 1 && call.getArgs().get(0).getSpread().isEmpty() && prototypeOf(call.getArgs().get(0).getExpr()) != null) {
+			for(int i=1; i<call.getArgs().size(); i++) {
+				Swc4jAstExprOrSpread argument = call.getArgs().get(i);
+				if(argument.getSpread().isPresent() || !(argument.getExpr() instanceof Swc4jAstObjectLit objectLiteral) || !onlyMethods(objectLiteral)) {
+					return Collections.emptyList();
+				}
+				objectLiterals.add(objectLiteral);
+			}
+		}
+		return objectLiterals;
+	}
+
+	//the class of a prototype, i.e., MatrixEvent for MatrixEvent.prototype
+	private static String prototypeOf(ISwc4jAst expr) {
+		if(expr instanceof Swc4jAstMemberExpr member && member.getProp() instanceof Swc4jAstIdentName prototypeName && prototypeName.getSym().equals("prototype") &&
+				member.getObj() instanceof Swc4jAstIdent className) {
+			return className.getSym();
+		}
+		return null;
+	}
+
+	//the properties of an object literal given to a prototype are all methods, i.e., getId: function() {...}, getId() {...} or get length() {...}
+	private static boolean onlyMethods(Swc4jAstObjectLit objectLiteral) {
+		if(objectLiteral.getProps().isEmpty()) {
+			return false;
+		}
+		for(ISwc4jAstPropOrSpread prop : objectLiteral.getProps()) {
+			if(!(prop instanceof Swc4jAstMethodProp || prop instanceof Swc4jAstGetterProp || prop instanceof Swc4jAstSetterProp ||
+					(prop instanceof Swc4jAstKeyValueProp keyValueProp && keyValueProp.getValue() instanceof Swc4jAstFnExpr))) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	//the statement giving methods to the prototype of an ES5 class of the module with object literals
+	private static boolean es5PrototypeStatement(ISwc4jAstExpr expr) {
+		String className = prototypeClassName(expr);
+		if(className != null && expr.getParent() instanceof Swc4jAstExprStmt statement && statement.getParent() instanceof Swc4jAstModule module) {
 			for(ISwc4jAstModuleItem item : module.getBody()) {
-				if(item instanceof Swc4jAstExprStmt statement && statement.getExpr() instanceof Swc4jAstAssignExpr assignment &&
-						assignment.getRight() instanceof Swc4jAstFnExpr && name.equals(es5ClassName(assignment.getLeft(), true))) {
+				ISwc4jAst decl = item instanceof Swc4jAstExportDecl exportDecl ? exportDecl.getDecl() : item;
+				if(decl instanceof Swc4jAstFnDecl functionDecl && functionDecl.getIdent().getSym().equals(className) && es5ClassConstructor(functionDecl)) {
+					return true;
+				}
+				if(decl instanceof Swc4jAstVarDecl variableDecl && className.equals(es5ConstructorName(variableDecl)) && es5ClassConstructor(variableDecl)) {
 					return true;
 				}
 			}
@@ -2014,8 +2161,11 @@ public class TypeScriptOperationBody extends OperationBody {
 		String className = es5ClassName(assignment.getLeft(), false);
 		if(className != null && assignment.getRight() instanceof Swc4jAstFnExpr && assignment.getParent() instanceof Swc4jAstExprStmt statement && statement.getParent() instanceof Swc4jAstModule module) {
 			for(ISwc4jAstModuleItem item : module.getBody()) {
-				Swc4jAstFnDecl functionDecl = item instanceof Swc4jAstFnDecl f ? f : item instanceof Swc4jAstExportDecl exportDecl && exportDecl.getDecl() instanceof Swc4jAstFnDecl f ? f : null;
-				if(functionDecl != null && functionDecl.getIdent().getSym().equals(className) && es5ClassConstructor(functionDecl)) {
+				ISwc4jAst decl = item instanceof Swc4jAstExportDecl exportDecl ? exportDecl.getDecl() : item;
+				if(decl instanceof Swc4jAstFnDecl functionDecl && functionDecl.getIdent().getSym().equals(className) && es5ClassConstructor(functionDecl)) {
+					return true;
+				}
+				if(decl instanceof Swc4jAstVarDecl variableDecl && className.equals(es5ConstructorName(variableDecl)) && es5ClassConstructor(variableDecl)) {
 					return true;
 				}
 			}

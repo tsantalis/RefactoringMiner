@@ -188,7 +188,7 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 		else if(node.getParent() instanceof Swc4jAstAssignExpr assignExpr && assignExpr.getLeft() == node && node.getObj() instanceof Swc4jAstThisExpr && assignExpr.getParent() instanceof Swc4jAstExprStmt exprStatement &&
 				exprStatement.getParent() instanceof Swc4jAstBlockStmt block && (block.getParent() instanceof Swc4jAstConstructor ||
 				//the constructor function of an ES5 class, i.e., this._sessionPrepared = false; in function OlmEncryption(params) {...}
-				(block.getParent() instanceof Swc4jAstFunction function && function.getParent() instanceof Swc4jAstFnDecl functionDecl && TypeScriptOperationBody.es5ClassConstructor(functionDecl)))) {
+				(block.getParent() instanceof Swc4jAstFunction function && TypeScriptOperationBody.es5ClassConstructor(function)))) {
 			VariableDeclaration vd = new VariableDeclaration(sourceFolder, filePath, assignExpr, container, activeVariableDeclarations, fileContent, typeDeclarations);
 			variableDeclarations.add(vd);
 		}

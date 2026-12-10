@@ -98,6 +98,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         }
         if (srcTypeDeclaration == null || dstTypeDeclaration == null) return;
         if (processObjectDeclarationAndEnum(srcTypeDeclaration, dstTypeDeclaration, mappingStore)) return;
+        if (processEs5ClassDeclaration(srcTypeDeclaration, dstTypeDeclaration, mappingStore)) return;
         if (srcTypeDeclaration.getParent() != null && dstTypeDeclaration.getParent() != null) {
             if (srcTypeDeclaration.getParent().getType().name.equals(LANG1.TYPE_DECLARATION_STATEMENT)
                     && dstTypeDeclaration.getParent().getType().name.equals(LANG2.TYPE_DECLARATION_STATEMENT)) {
@@ -1056,8 +1057,40 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             return new String[] {LANG.TYPE_DECLARATION, LANG.TYPE_ALIAS_DECLARATION};
         if (umlClass.isInterface())
             return new String[] {LANG.TYPE_DECLARATION, LANG.INTERFACE_DECLARATION};
-        //the TypeScript abstract classes have their own node type
-        return new String[] {LANG.TYPE_DECLARATION, LANG.ABSTRACT_CLASS_DECLARATION};
+        //the TypeScript abstract classes have their own node type, and the ES5 classes are located at the declaration of their constructor function,
+        //i.e., function OlmEncryption(params) {...} or export const MatrixEvent = function(...) {...}
+        return new String[] {LANG.TYPE_DECLARATION, LANG.ABSTRACT_CLASS_DECLARATION, LANG.METHOD_DECLARATION, LANG.LEXICAL_DECLARATION};
+    }
+
+    //the declaration of an ES5 class and a class declaration, i.e., export const MatrixEvent = function(...) {...} -> export class MatrixEvent extends EventEmitter {...} (matrix-js-sdk 17dc1bda),
+    //whose exports and names are matched, and the variable declaration with the class declaration, since the function expression is the constructor;
+    //a function declaration is the constructor itself, i.e., function OlmEncryption(params) {...}, so only its name is matched
+    private boolean processEs5ClassDeclaration(Tree declaration1, Tree class2, ExtendedMultiMappingStore mappingStore) {
+        boolean variable1 = declaration1.getType().name.equals(LANG1.LEXICAL_DECLARATION);
+        if (!(variable1 || declaration1.getType().name.equals(LANG1.METHOD_DECLARATION)) || !class2.getType().name.equals(LANG2.TYPE_DECLARATION))
+            return false;
+        Tree name1 = null;
+        if (variable1) {
+            Tree declarator1 = TreeUtilFunctions.findChildByType(declaration1, LANG1.VARIABLE_DECLARATOR);
+            if (declarator1 != null)
+                name1 = TreeUtilFunctions.findChildByType(declarator1, LANG1.SIMPLE_NAME);
+            mappingStore.addMapping(declaration1, class2);
+        }
+        else {
+            name1 = TreeUtilFunctions.findChildByType(declaration1, LANG1.SIMPLE_NAME);
+        }
+        Tree name2 = TreeUtilFunctions.findChildByType(class2, LANG2.TYPE_IDENTIFIER);
+        if (name1 != null && name2 != null)
+            mappingStore.addMapping(name1, name2);
+        Tree export1 = declaration1.getParent();
+        Tree export2 = class2.getParent();
+        if (export1 != null && export2 != null && export1.getType().name.equals(LANG1.EXPORT_STATEMENT) && export2.getType().name.equals(LANG2.EXPORT_STATEMENT)) {
+            mappingStore.addMapping(export1, export2);
+            com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(export1, export2, LANG1.EXPORT_KEYWORD, LANG2.EXPORT_KEYWORD);
+            if (matched != null)
+                mappingStore.addMapping(matched.first, matched.second);
+        }
+        return true;
     }
 
     //an object literal declared as a variable and an enum, i.e., export const EventStatus = { NOT_SENT: "not_sent", } -> export enum EventStatus { NOT_SENT = "not_sent", } (matrix-js-sdk 17dc1bda),

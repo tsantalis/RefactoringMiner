@@ -1058,6 +1058,11 @@ public class MethodMatcher extends BodyMapperMatcher{
     //the property a function expression is assigned to, i.e., isBlocked in DeviceInfo.prototype.isBlocked = function() {...}
     private static Tree assignedPropertyName(Tree functionExpression, Constants LANG) {
         Tree assignment = functionExpression.getParent();
+        //the method of an object literal given to the prototype of an ES5 class, i.e., getId in utils.extend(MatrixEvent.prototype, { getId: function() {...} }) (matrix-js-sdk 17dc1bda)
+        if (assignment != null && assignment.getType().name.equals(LANG.PAIR)) {
+            Tree key = assignment.getChild(0);
+            return key.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? key : null;
+        }
         if (assignment == null || !assignment.getType().name.equals(LANG.ASSIGNMENT_EXPRESSION))
             return null;
         Tree target = assignment.getChild(0);

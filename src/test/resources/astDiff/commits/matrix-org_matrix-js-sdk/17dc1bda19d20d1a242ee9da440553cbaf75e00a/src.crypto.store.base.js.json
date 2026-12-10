@@ -1,0 +1,45 @@
+[ {
+  "firstType" : "program",
+  "secondType" : "program",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "",
+  "secondParentType" : "",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 1022,
+  "secondEndPos" : 1409
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n * Internal module. Defintions for storage for the crypto module\n *\n * @module\n */",
+  "secondLabel" : "/**\n * Internal module. Defintions for storage for the crypto module\n *\n * @module\n */",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 0,
+  "secondPos" : 0,
+  "firstEndPos" : 86,
+  "secondEndPos" : 86
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n * Abstraction of things that can store data required for end-to-end encryption\n *\n * @interface CryptoStore\n */",
+  "secondLabel" : "/**\n * Abstraction of things that can store data required for end-to-end encryption\n *\n * @interface CryptoStore\n */",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 88,
+  "secondPos" : 88,
+  "firstEndPos" : 204,
+  "secondEndPos" : 204
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n * Represents an outgoing room key request\n *\n * @typedef {Object} OutgoingRoomKeyRequest\n *\n * @property {string} requestId    unique id for this request. Used for both\n *    an id within the request for later pairing with a cancellation, and for\n *    the transaction id when sending the to_device messages to our local\n *    server.\n *\n * @property {string?} cancellationTxnId\n *    transaction id for the cancellation, if any\n *\n * @property {Array<{userId: string, deviceId: string}>} recipients\n *    list of recipients for the request\n *\n * @property {module:crypto~RoomKeyRequestBody} requestBody\n *    parameters for the request.\n *\n * @property {Number} state   current state of this request (states are defined\n *    in {@link module:crypto/OutgoingRoomKeyRequestManager~ROOM_KEY_REQUEST_STATES})\n */",
+  "secondLabel" : "/**\n * Represents an outgoing room key request\n *\n * @typedef {Object} OutgoingRoomKeyRequest\n *\n * @property {string} requestId    unique id for this request. Used for both\n *    an id within the request for later pairing with a cancellation, and for\n *    the transaction id when sending the to_device messages to our local\n *    server.\n *\n * @property {string?} cancellationTxnId\n *    transaction id for the cancellation, if any\n *\n * @property {Array<{userId: string, deviceId: string}>} recipients\n *    list of recipients for the request\n *\n * @property {module:crypto~RoomKeyRequestBody} requestBody\n *    parameters for the request.\n *\n * @property {Number} state   current state of this request (states are defined\n *    in {@link module:crypto/OutgoingRoomKeyRequestManager~ROOM_KEY_REQUEST_STATES})\n */",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 206,
+  "secondPos" : 353,
+  "firstEndPos" : 1021,
+  "secondEndPos" : 1168
+} ]

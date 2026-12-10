@@ -253,6 +253,8 @@ public class TypeScriptFileProcessor {
 				int end = locationInfo.getEndOffset();
 				String text = fileContent.substring(start, end);
 				UMLComment umlComment = new UMLComment(text, locationInfo);
+				int lineStart = fileContent.lastIndexOf('\n', start - 1) + 1;
+				umlComment.setEndOfLine(!fileContent.substring(lineStart, start).isBlank());
 				commentList.add(umlComment);
 			}
 		}

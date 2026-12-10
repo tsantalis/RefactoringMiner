@@ -1393,7 +1393,9 @@ public class TypeScriptOperationBody extends OperationBody {
 		//like in Java, anonymous classes (object literals) do not take the comment in the line before them
 		boolean anonymousClass = operation.getLocationInfo().getCodeElementType().equals(CodeElementType.ANONYMOUS_CLASS_DECLARATION);
 		for(UMLComment comment : comments) {
-			if(operation.getLocationInfo().subsumes(comment.getLocationInfo()) || (leadingLocation != null && !anonymousClass && leadingLocation.nextLine(comment.getLocationInfo()))) {
+			//the comment in the line before is alone on its line, and not the end-of-line comment of the code before, i.e., of the signature f(): Promise<any> { // TODO: Types
+			//for the object literal const params = {...} in the next line (matrix-js-sdk 17dc1bda)
+			if(operation.getLocationInfo().subsumes(comment.getLocationInfo()) || (leadingLocation != null && !anonymousClass && !comment.isEndOfLine() && leadingLocation.nextLine(comment.getLocationInfo()))) {
 				operation.getComments().add(comment);
 				movedComments.add(comment);
 				if(comment.getText().contains("@private") && leadingLocation != null && leadingLocation.nextLine(comment.getLocationInfo())) {

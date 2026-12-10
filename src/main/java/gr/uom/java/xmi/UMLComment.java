@@ -30,12 +30,22 @@ public class UMLComment extends UMLAbstractDocumentation {
 	private Optional<String> codeStatement;
 	//the text without the comment markers, computed once, since the comment pairing compares the texts of the comments many times
 	private String plainText;
+	//the comment follows code on its line, i.e., // TODO: Types in f(): Promise<any> { // TODO: Types, so it is not the comment of the code element in the next line
+	private boolean endOfLine;
 
 	public UMLComment(String text, LocationInfo locationInfo) {
 		super(text, locationInfo);
 		this.javaDoc = Optional.empty();
 		if(text.startsWith("///"))
 			markdown = true;
+	}
+
+	public boolean isEndOfLine() {
+		return endOfLine;
+	}
+
+	public void setEndOfLine(boolean endOfLine) {
+		this.endOfLine = endOfLine;
 	}
 
 	public void setJavaDoc(UMLJavadoc doc) {

@@ -355,6 +355,15 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             }
         }
 
+        //an identical type parameter list without type parameters in the model, i.e., interface CardsSource<> {...} (pf2e 4a785a63 cards-data.d.ts -> cards.d.ts)
+        if (typeParameterPairs.isEmpty()) {
+            Pair<Tree, Tree> typeParameterLists = Helpers.findPairOfType(srcTypeDeclaration, dstTypeDeclaration, LANG1.TYPE_PARAMETERS, LANG2.TYPE_PARAMETERS);
+            if (typeParameterLists != null && !mappingStore.isSrcMapped(typeParameterLists.first) && !mappingStore.isDstMapped(typeParameterLists.second) &&
+                    typeParameterLists.first.isIsomorphicTo(typeParameterLists.second)) {
+                mappingStore.addMappingRecursively(typeParameterLists.first, typeParameterLists.second);
+            }
+        }
+
         if (classDiff.getPrimaryConstructorParameterListDiff().isPresent()) {
             Set<org.apache.commons.lang3.tuple.Pair<VariableDeclaration, VariableDeclaration>> pairs = classDiff.getPrimaryConstructorParameterListDiff().get().getCommonParameters();
             for (org.apache.commons.lang3.tuple.Pair<VariableDeclaration, VariableDeclaration> pair : pairs) {

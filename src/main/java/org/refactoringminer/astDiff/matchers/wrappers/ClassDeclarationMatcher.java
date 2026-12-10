@@ -97,6 +97,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             processNamedExportList(srcTree, dstTree, classDiff.getNamedExportListDiff().get(), mappingStore);
         }
         if (srcTypeDeclaration == null || dstTypeDeclaration == null) return;
+        if (processObjectDeclarationAndEnum(srcTypeDeclaration, dstTypeDeclaration, mappingStore)) return;
         if (srcTypeDeclaration.getParent() != null && dstTypeDeclaration.getParent() != null) {
             if (srcTypeDeclaration.getParent().getType().name.equals(LANG1.TYPE_DECLARATION_STATEMENT)
                     && dstTypeDeclaration.getParent().getType().name.equals(LANG2.TYPE_DECLARATION_STATEMENT)) {
@@ -1057,6 +1058,71 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             return new String[] {LANG.TYPE_DECLARATION, LANG.INTERFACE_DECLARATION};
         //the TypeScript abstract classes have their own node type
         return new String[] {LANG.TYPE_DECLARATION, LANG.ABSTRACT_CLASS_DECLARATION};
+    }
+
+    //an object literal declared as a variable and an enum, i.e., export const EventStatus = { NOT_SENT: "not_sent", } -> export enum EventStatus { NOT_SENT = "not_sent", } (matrix-js-sdk 17dc1bda),
+    //whose declarations, names, bodies and members are matched, like the declarations of two enums
+    private boolean processObjectDeclarationAndEnum(Tree object1, Tree enum2, ExtendedMultiMappingStore mappingStore) {
+        if (!object1.getType().name.equals(LANG1.OBJECT) || !enum2.getType().name.equals(LANG2.ENUM_DECLARATION))
+            return false;
+        Tree declarator1 = object1.getParent();
+        if (declarator1 == null || !declarator1.getType().name.equals(LANG1.VARIABLE_DECLARATOR))
+            return false;
+        Tree declaration1 = declarator1.getParent();
+        if (declaration1 == null || !declaration1.getType().name.equals(LANG1.LEXICAL_DECLARATION))
+            return false;
+        Tree body2 = TreeUtilFunctions.findChildByType(enum2, LANG2.ENUM_BODY);
+        if (body2 == null)
+            return false;
+        mappingStore.addMapping(declaration1, enum2);
+        Tree export1 = declaration1.getParent();
+        Tree export2 = enum2.getParent();
+        if (export1 != null && export2 != null && export1.getType().name.equals(LANG1.EXPORT_STATEMENT) && export2.getType().name.equals(LANG2.EXPORT_STATEMENT)) {
+            mappingStore.addMapping(export1, export2);
+            Pair<Tree,Tree> exportKeywords = Helpers.findPairOfType(export1, export2, LANG1.EXPORT_KEYWORD, LANG2.EXPORT_KEYWORD);
+            if (exportKeywords != null) {
+                mappingStore.addMapping(exportKeywords.first, exportKeywords.second);
+            }
+        }
+        Tree name1 = TreeUtilFunctions.findChildByType(declarator1, LANG1.SIMPLE_NAME);
+        Tree name2 = TreeUtilFunctions.findChildByType(enum2, LANG2.SIMPLE_NAME);
+        if (name1 != null && name2 != null) {
+            mappingStore.addMapping(name1, name2);
+        }
+        mappingStore.addMapping(object1, body2);
+        Pair<Tree,Tree> opening = Helpers.findPairOfType(object1, body2, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
+        if (opening != null) {
+            mappingStore.addMapping(opening.first, opening.second);
+        }
+        Pair<Tree,Tree> closing = Helpers.findPairOfType(object1, body2, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
+        if (closing != null) {
+            mappingStore.addMapping(closing.first, closing.second);
+        }
+        //the properties and the members with the same names, with their values and following commas
+        for (Tree pair1 : object1.getChildren()) {
+            if (!pair1.getType().name.equals(LANG1.PAIR))
+                continue;
+            Tree key1 = TreeUtilFunctions.findChildByType(pair1, LANG1.PROPERTY_IDENTIFIER);
+            if (key1 == null)
+                continue;
+            for (Tree member2 : body2.getChildren()) {
+                if (!member2.getType().name.equals(LANG2.ENUM_ASSIGNMENT))
+                    continue;
+                Tree key2 = TreeUtilFunctions.findChildByType(member2, LANG2.PROPERTY_IDENTIFIER);
+                if (key2 == null || !key1.getLabel().equals(key2.getLabel()) || mappingStore.isDstMapped(member2))
+                    continue;
+                mappingStore.addMapping(pair1, member2);
+                mappingStore.addMapping(key1, key2);
+                Tree value1 = pair1.getChild(pair1.getChildren().size()-1);
+                Tree value2 = member2.getChild(member2.getChildren().size()-1);
+                if (value1 != key1 && value2 != key2 && TreeUtilFunctions.isIsomorphicTo(value1, value2)) {
+                    mappingStore.addMappingRecursively(value1, value2);
+                }
+                matchFollowingCommas(object1, body2, pair1, member2, mappingStore);
+                break;
+            }
+        }
+        return true;
     }
 
     private void processClassBlock(Tree srcTypeDeclaration, Tree dstTypeDeclaration, UMLClassBaseDiff classDiff, ExtendedMultiMappingStore mappingStore) {

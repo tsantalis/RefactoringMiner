@@ -68,7 +68,7 @@ public class ExtractAttributeRefactoring extends AbstractRefactoring implements 
 				attributeAnonymousClassList.size() == fragmentAnonymousClassDeclarations.size()) {
 			for(int i=0; i<attributeAnonymousClassList.size(); i++) {
 				UMLAnonymousClass after = attributeAnonymousClassList.get(i);
-				UMLAnonymousClass before = mapping.getOperation1().findAnonymousClass(fragmentAnonymousClassDeclarations.get(i));
+				UMLAnonymousClass before = fragmentAnonymousClassDeclarations.get(i).getAnonymousClass();
 				if(before != null && after != null) {
 					UMLAnonymousClassDiff anonymousClassDiff = new UMLAnonymousClassDiff(before, after, classDiff, modelDiff);
 					anonymousClassDiff.process();

@@ -13078,7 +13078,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		if(leaf1.getAnonymousClassDeclarations().size() > 0 && leaf2.getAnonymousClassDeclarations().size() == 0) {
 			for(AnonymousClassDeclarationObject object : leaf1.getAnonymousClassDeclarations()) {
-				UMLAnonymousClass anonymousClass = container1.findAnonymousClass(object);
+				UMLAnonymousClass anonymousClass = object.getAnonymousClass();
 				if(anonymousClass != null && classDiff != null) {
 					classDiff.anonymousClassUnmatched1(anonymousClass);
 				}
@@ -13086,7 +13086,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		else if(leaf1.getAnonymousClassDeclarations().size() == 0 && leaf2.getAnonymousClassDeclarations().size() > 0) {
 			for(AnonymousClassDeclarationObject object : leaf2.getAnonymousClassDeclarations()) {
-				UMLAnonymousClass anonymousClass = container2.findAnonymousClass(object);
+				UMLAnonymousClass anonymousClass = object.getAnonymousClass();
 				if(anonymousClass != null && classDiff != null) {
 					classDiff.anonymousClassUnmatched2(anonymousClass);
 				}

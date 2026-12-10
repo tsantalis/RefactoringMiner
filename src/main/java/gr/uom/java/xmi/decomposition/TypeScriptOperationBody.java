@@ -882,6 +882,8 @@ public class TypeScriptOperationBody extends OperationBody {
 			LocationInfo location = new LocationInfo(sourceFolder, filePath, enumDecl, CodeElementType.ENUM_DECLARATION, fileContent);
 			List<UMLImport> imports = new ArrayList<>();
 			UMLClass umlClass = new UMLClass(namespacePackage(container, enumDecl), typeName, location, true, imports);
+			//the comments of the enum and of its members, like the comments of an object literal and of its properties
+			processComments(comments, umlClass);
 			if(enumDecl.getParent() instanceof Swc4jAstExportDecl) {
 				umlClass.setVisibility(Visibility.PUBLIC);
 			}

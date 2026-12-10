@@ -67,6 +67,16 @@ public class MethodMatcher extends BodyMapperMatcher{
             }
             if (srcOperationNode == null || !LANG1.isMethod(srcOperationNode.getType().name)) return;
             if (dstOperationNode == null || !LANG2.isMethod(dstOperationNode.getType().name)) return;
+            //a function assigned to a property and a class field initialized with an arrow function, i.e., C.prototype.f = async function(x) {...} -> private f = async (x) => {...} (matrix-js-sdk 17dc1bda),
+            //whose functions are matched like the functions of two methods, and whose assignment like the declaration of the field
+            if (LANG1.isFunctionExpression(srcOperationNode.getType().name) && LANG2.isFieldDefinition(dstOperationNode.getType().name)) {
+                Tree arrowFunction2 = TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.ARROW_FUNCTION);
+                Tree name1 = assignedPropertyName(srcOperationNode, LANG1);
+                if (arrowFunction2 != null && name1 != null) {
+                    matchAssignmentAndField(srcOperationNode.getParent(), name1, dstOperationNode, mappingStore);
+                    dstOperationNode = arrowFunction2;
+                }
+            }
             new JavaDocMatcher(optimizationData, umlOperationBodyMapper.getOperation1().getJavadoc(), umlOperationBodyMapper.getOperation2().getJavadoc(), umlOperationBodyMapper.getJavadocDiff(), LANG1, LANG2)
                     .match(srcOperationNode, dstOperationNode, mappingStore);
             mappingStore.addMapping(srcOperationNode, dstOperationNode);
@@ -1014,6 +1024,29 @@ public class MethodMatcher extends BodyMapperMatcher{
         com.github.gumtreediff.utils.Pair<Tree,Tree> positionalSeparators = Helpers.findPairOfType(srcParameters, dstParameters, LANG1.POSITIONAL_SEPARATOR, LANG2.POSITIONAL_SEPARATOR);
         if (positionalSeparators != null) {
             mappingStore.addMappingRecursively(positionalSeparators.first, positionalSeparators.second);
+        }
+    }
+
+    //the assignment of a function to a property and the field initialized with the function, i.e., C.prototype.f = function() {...}; -> private f = () => {...};
+    private void matchAssignmentAndField(Tree assignment1, Tree name1, Tree field2, ExtendedMultiMappingStore mappingStore) {
+        mappingStore.addMapping(assignment1, field2);
+        Tree name2 = TreeUtilFunctions.findChildByType(field2, LANG2.PROPERTY_IDENTIFIER);
+        if (name2 != null) {
+            mappingStore.addMapping(name1, name2);
+        }
+        com.github.gumtreediff.utils.Pair<Tree,Tree> equals = Helpers.findPairOfType(assignment1, field2, LANG1.EQUAL_OPERATOR, LANG2.EQUAL_OPERATOR);
+        if (equals != null) {
+            mappingStore.addMapping(equals.first, equals.second);
+        }
+        //the semicolon ending the assignment statement, and the semicolon following the field
+        Tree statement1 = assignment1.getParent();
+        int index2 = field2.getParent().getChildPosition(field2);
+        if (statement1 != null && statement1.getType().name.equals(LANG1.EXPRESSION_STATEMENT) && field2.getParent().getChildren().size() > index2+1) {
+            Tree semicolon1 = TreeUtilFunctions.findChildByType(statement1, LANG1.SEMICOLON);
+            Tree next2 = field2.getParent().getChild(index2+1);
+            if (semicolon1 != null && next2.getType().name.equals(LANG2.SEMICOLON)) {
+                mappingStore.addMapping(semicolon1, next2);
+            }
         }
     }
 

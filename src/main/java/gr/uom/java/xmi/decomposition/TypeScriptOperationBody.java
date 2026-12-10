@@ -40,6 +40,9 @@ import com.caoccao.javet.swc4j.ast.expr.Swc4jAstIdentName;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstMemberExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstParenExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstSpreadElement;
+import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTsAsExpr;
+import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTsConstAssertion;
+import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTsSatisfiesExpr;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstBigInt;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstNumber;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstObjectLit;
@@ -615,7 +618,7 @@ public class TypeScriptOperationBody extends OperationBody {
 						}
 					}
 					//an object literal assigned to a pattern without names, i.e., var [] = { [Symbol.iterator]: () => {} }, is not a named class, but an anonymous class of the statement
-					else if(declarator.getInit().get() instanceof Swc4jAstObjectLit objectLiteral && objectLiteral.getProps().size() > 0 &&
+					else if(withoutTypeAssertions(declarator.getInit().get()) instanceof Swc4jAstObjectLit objectLiteral && objectLiteral.getProps().size() > 0 &&
 							!VariableDeclaration.extractVariables(declarator.getName()).isEmpty()) {
 						//the class is the object literal, as in the AST; the declaration is a statement of the container
 						LocationInfo location = new LocationInfo(sourceFolder, filePath, objectLiteral, CodeElementType.TYPE_DECLARATION, fileContent);
@@ -642,7 +645,7 @@ public class TypeScriptOperationBody extends OperationBody {
 						}
 						return;
 					}
-					else if(declarator.getInit().get() instanceof Swc4jAstAssignExpr assignExpr && assignExpr.getRight() instanceof Swc4jAstObjectLit objectLiteral && objectLiteral.getProps().size() > 0 &&
+					else if(declarator.getInit().get() instanceof Swc4jAstAssignExpr assignExpr && withoutTypeAssertions(assignExpr.getRight()) instanceof Swc4jAstObjectLit objectLiteral && objectLiteral.getProps().size() > 0 &&
 							!VariableDeclaration.extractVariables(declarator.getName()).isEmpty()) {
 						LocationInfo location = new LocationInfo(sourceFolder, filePath, objectLiteral, CodeElementType.TYPE_DECLARATION, fileContent);
 						List<UMLImport> imports = new ArrayList<>();
@@ -1236,6 +1239,25 @@ public class TypeScriptOperationBody extends OperationBody {
 			}
 			AbstractExpression bodyExpr = new AbstractExpression(sourceFolder, filePath, expr, CodeElementType.FUNCTION_INITIALIZER_EXPRESSION, operation, activeVariableDeclarations, fileContent, typeDeclarations);
 			operation.setDefaultExpression(bodyExpr);
+		}
+	}
+
+	//the expression of an expression that only adds type information, so that an object literal is the class of its declaration also with a type,
+	//i.e., export const fixtures = { ... } satisfies Fixture (uwazi 5a33259d), { ... } as const and { ... } as Type
+	private static ISwc4jAstExpr withoutTypeAssertions(ISwc4jAstExpr expression) {
+		while(true) {
+			if(expression instanceof Swc4jAstTsSatisfiesExpr satisfiesExpr) {
+				expression = satisfiesExpr.getExpr();
+			}
+			else if(expression instanceof Swc4jAstTsConstAssertion constAssertion) {
+				expression = constAssertion.getExpr();
+			}
+			else if(expression instanceof Swc4jAstTsAsExpr asExpr) {
+				expression = asExpr.getExpr();
+			}
+			else {
+				return expression;
+			}
 		}
 	}
 

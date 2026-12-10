@@ -153,6 +153,61 @@
   "firstEndPos" : 388,
   "secondEndPos" : 388
 }, {
+  "firstType" : "interface_declaration",
+  "secondType" : "interface_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 397,
+  "secondPos" : 397,
+  "firstEndPos" : 531,
+  "secondEndPos" : 525
+}, {
+  "firstType" : "interface",
+  "secondType" : "interface",
+  "firstLabel" : "interface",
+  "secondLabel" : "interface",
+  "firstParentType" : "interface_declaration",
+  "secondParentType" : "interface_declaration",
+  "firstPos" : 397,
+  "secondPos" : 397,
+  "firstEndPos" : 406,
+  "secondEndPos" : 406
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "TileOcclusionSource",
+  "secondLabel" : "TileOcclusion",
+  "firstParentType" : "interface_declaration",
+  "secondParentType" : "interface_declaration",
+  "firstPos" : 407,
+  "secondPos" : 407,
+  "firstEndPos" : 426,
+  "secondEndPos" : 420
+}, {
+  "firstType" : "interface_body",
+  "secondType" : "interface_body",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "interface_declaration",
+  "secondParentType" : "interface_declaration",
+  "firstPos" : 427,
+  "secondPos" : 421,
+  "firstEndPos" : 531,
+  "secondEndPos" : 525
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "interface_body",
+  "secondParentType" : "interface_body",
+  "firstPos" : 427,
+  "secondPos" : 421,
+  "firstEndPos" : 428,
+  "secondEndPos" : 422
+}, {
   "firstType" : "property_signature",
   "secondType" : "property_signature",
   "firstLabel" : "",
@@ -384,70 +439,15 @@
   "firstEndPos" : 521,
   "secondEndPos" : 515
 }, {
-  "firstType" : "interface_declaration",
-  "secondType" : "interface_declaration",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "statement_block",
-  "firstPos" : 873,
-  "secondPos" : 397,
-  "firstEndPos" : 987,
-  "secondEndPos" : 525
-}, {
-  "firstType" : "interface",
-  "secondType" : "interface",
-  "firstLabel" : "interface",
-  "secondLabel" : "interface",
-  "firstParentType" : "interface_declaration",
-  "secondParentType" : "interface_declaration",
-  "firstPos" : 873,
-  "secondPos" : 397,
-  "firstEndPos" : 882,
-  "secondEndPos" : 406
-}, {
-  "firstType" : "type_identifier",
-  "secondType" : "type_identifier",
-  "firstLabel" : "TileOcclusion",
-  "secondLabel" : "TileOcclusion",
-  "firstParentType" : "interface_declaration",
-  "secondParentType" : "interface_declaration",
-  "firstPos" : 883,
-  "secondPos" : 407,
-  "firstEndPos" : 896,
-  "secondEndPos" : 420
-}, {
-  "firstType" : "interface_body",
-  "secondType" : "interface_body",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "interface_declaration",
-  "secondParentType" : "interface_declaration",
-  "firstPos" : 925,
-  "secondPos" : 421,
-  "firstEndPos" : 987,
-  "secondEndPos" : 525
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "interface_body",
-  "secondParentType" : "interface_body",
-  "firstPos" : 925,
-  "secondPos" : 421,
-  "firstEndPos" : 926,
-  "secondEndPos" : 422
-}, {
   "firstType" : "}",
   "secondType" : "}",
   "firstLabel" : "}",
   "secondLabel" : "}",
   "firstParentType" : "interface_body",
   "secondParentType" : "interface_body",
-  "firstPos" : 986,
+  "firstPos" : 530,
   "secondPos" : 524,
-  "firstEndPos" : 987,
+  "firstEndPos" : 531,
   "secondEndPos" : 525
 }, {
   "firstType" : "}",

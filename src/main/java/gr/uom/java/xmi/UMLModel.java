@@ -95,7 +95,7 @@ public class UMLModel {
                 sameKind.add(umlClass);
         }
         if(sameKind.isEmpty())
-            return matches.get(0);
+            return singleDeclarationPartner(matches.get(0), umlClassFromOtherModel, otherClassList) ? matches.get(0) : null;
         //the declarations merged under the same name and of the same kind, i.e., interface X {...} declared twice in a file of TypeScript,
         //are matched in the order they are declared
         int ordinal = 0;
@@ -105,7 +105,22 @@ public class UMLModel {
             if(umlClass.equals(umlClassFromOtherModel) && umlClass.isInterface() == umlClassFromOtherModel.isInterface())
                 ordinal++;
         }
-        return ordinal < sameKind.size() ? sameKind.get(ordinal) : sameKind.get(0);
+        UMLClass match = ordinal < sameKind.size() ? sameKind.get(ordinal) : sameKind.get(0);
+        return singleDeclarationPartner(match, umlClassFromOtherModel, otherClassList) ? match : null;
+    }
+
+    //the merged declaration of this model is not matched with the only declaration of the other model with that name when they share no member,
+    //as the latter is another declaration renamed to the merged name (see mergedDeclarationPartner)
+    private static boolean singleDeclarationPartner(UMLClass match, UMLClass umlClassFromOtherModel, List<UMLClass> otherClassList) {
+        if(!umlClassFromOtherModel.getLANG().equals(Constants.TYPESCRIPT) || umlClassFromOtherModel.isModule()) {
+            return true;
+        }
+        for(UMLClass umlClass : otherClassList) {
+            if(umlClass != umlClassFromOtherModel && umlClass.equals(umlClassFromOtherModel)) {
+                return true;
+            }
+        }
+        return !disjointMembers(match, umlClassFromOtherModel);
     }
 
     //the declaration of the other model merged under the same name with other declarations, i.e., abstract class BaseTagSelector {...} and
@@ -125,7 +140,33 @@ public class UMLModel {
                 }
             }
         }
-        return declarations <= 1 || partner == umlClassFromOtherModel;
+        if(declarations <= 1) {
+            return true;
+        }
+        //the merged declaration shares no member with the only declaration, which is another declaration renamed to the merged name,
+        //i.e., interface AnimationSource { type: string; speed: number; intensity: number; } -> interface AnimationData { type: string; ... },
+        //while class AnimationData {...} and interface AnimationData extends AnimationSource { readonly _source: AnimationSource; } are removed (pf2e 4a785a63)
+        return partner == umlClassFromOtherModel && !disjointMembers(partner, match);
+    }
+
+    private static boolean disjointMembers(UMLClass class1, UMLClass class2) {
+        if(class1.getAttributes().isEmpty() && class1.getOperations().isEmpty()) {
+            return false;
+        }
+        if(class2.getAttributes().isEmpty() && class2.getOperations().isEmpty()) {
+            return false;
+        }
+        for(UMLAttribute attribute : class1.getAttributes()) {
+            if(class2.containsAttributeWithTheSameNameIgnoringChangedType(attribute)) {
+                return false;
+            }
+        }
+        for(UMLOperation operation : class1.getOperations()) {
+            if(class2.containsOperationWithTheSameName(operation)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public UMLPackageInfo getPackageInfo(UMLPackageInfo packageInfoFromOtherModel) {

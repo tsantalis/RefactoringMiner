@@ -153,6 +153,61 @@
   "firstEndPos" : 399,
   "secondEndPos" : 399
 }, {
+  "firstType" : "interface_declaration",
+  "secondType" : "interface_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 408,
+  "secondPos" : 408,
+  "firstEndPos" : 529,
+  "secondEndPos" : 527
+}, {
+  "firstType" : "interface",
+  "secondType" : "interface",
+  "firstLabel" : "interface",
+  "secondLabel" : "interface",
+  "firstParentType" : "interface_declaration",
+  "secondParentType" : "interface_declaration",
+  "firstPos" : 408,
+  "secondPos" : 408,
+  "firstEndPos" : 417,
+  "secondEndPos" : 417
+}, {
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
+  "firstLabel" : "AnimationSource",
+  "secondLabel" : "AnimationData",
+  "firstParentType" : "interface_declaration",
+  "secondParentType" : "interface_declaration",
+  "firstPos" : 418,
+  "secondPos" : 418,
+  "firstEndPos" : 433,
+  "secondEndPos" : 431
+}, {
+  "firstType" : "interface_body",
+  "secondType" : "interface_body",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "interface_declaration",
+  "secondParentType" : "interface_declaration",
+  "firstPos" : 434,
+  "secondPos" : 432,
+  "firstEndPos" : 529,
+  "secondEndPos" : 527
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "interface_body",
+  "secondParentType" : "interface_body",
+  "firstPos" : 434,
+  "secondPos" : 432,
+  "firstEndPos" : 435,
+  "secondEndPos" : 433
+}, {
   "firstType" : "property_signature",
   "secondType" : "property_signature",
   "firstLabel" : "",
@@ -384,70 +439,15 @@
   "firstEndPos" : 519,
   "secondEndPos" : 517
 }, {
-  "firstType" : "interface_declaration",
-  "secondType" : "interface_declaration",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "statement_block",
-  "firstPos" : 769,
-  "secondPos" : 408,
-  "firstEndPos" : 875,
-  "secondEndPos" : 527
-}, {
-  "firstType" : "interface",
-  "secondType" : "interface",
-  "firstLabel" : "interface",
-  "secondLabel" : "interface",
-  "firstParentType" : "interface_declaration",
-  "secondParentType" : "interface_declaration",
-  "firstPos" : 769,
-  "secondPos" : 408,
-  "firstEndPos" : 778,
-  "secondEndPos" : 417
-}, {
-  "firstType" : "type_identifier",
-  "secondType" : "type_identifier",
-  "firstLabel" : "AnimationData",
-  "secondLabel" : "AnimationData",
-  "firstParentType" : "interface_declaration",
-  "secondParentType" : "interface_declaration",
-  "firstPos" : 779,
-  "secondPos" : 418,
-  "firstEndPos" : 792,
-  "secondEndPos" : 431
-}, {
-  "firstType" : "interface_body",
-  "secondType" : "interface_body",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "interface_declaration",
-  "secondParentType" : "interface_declaration",
-  "firstPos" : 817,
-  "secondPos" : 432,
-  "firstEndPos" : 875,
-  "secondEndPos" : 527
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "interface_body",
-  "secondParentType" : "interface_body",
-  "firstPos" : 817,
-  "secondPos" : 432,
-  "firstEndPos" : 818,
-  "secondEndPos" : 433
-}, {
   "firstType" : "}",
   "secondType" : "}",
   "firstLabel" : "}",
   "secondLabel" : "}",
   "firstParentType" : "interface_body",
   "secondParentType" : "interface_body",
-  "firstPos" : 874,
+  "firstPos" : 528,
   "secondPos" : 526,
-  "firstEndPos" : 875,
+  "firstEndPos" : 529,
   "secondEndPos" : 527
 }, {
   "firstType" : "}",

@@ -618,8 +618,8 @@ public class OperationInvocation extends AbstractCall {
     	List<UMLParameter> parameters = operation.getParametersWithoutReturnType();
     	List<UMLParameter> positionalParameters = positionalParameters(parameters);
     	for(UMLParameter parameter : positionalParameters) {
-    		// handle parameters with a default value
-    		if(parameter.getVariableDeclaration().getInitializer() != null) {
+    		// handle parameters with a default value, and the optional TypeScript parameters, i.e., this.peekPoll(this._peekRoom) calls peekPoll(peekRoom: Room, token?: string) (matrix-js-sdk 17dc1bda)
+    		if(parameter.getVariableDeclaration().getInitializer() != null || parameter.getVariableDeclaration().isOptionalParameter()) {
     			parametersWithDefaultValue++;
     			continue;
     		}

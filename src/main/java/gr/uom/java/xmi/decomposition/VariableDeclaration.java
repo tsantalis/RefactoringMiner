@@ -155,6 +155,8 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 	private AbstractExpression initializer;
 	private UMLType type;
 	private boolean varargsParameter;
+	//a TypeScript parameter that a call may omit, i.e., token?: string
+	private boolean optionalParameter;
 	private LocationInfo locationInfo;
 	private boolean isParameter;
 	private boolean isAttribute;
@@ -877,6 +879,10 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.isEnumConstant = isEnumConstant;
 	}
 
+	public boolean isOptionalParameter() {
+		return optionalParameter;
+	}
+
 	public boolean isVarargsParameter() {
 		return varargsParameter;
 	}
@@ -1430,6 +1436,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this(sourceFolder, filePath, typeAnnotation, fragment, parameterEntry ? parameterEntry(fragment) : fragment, CodeElementType.VARIABLE_DECLARATION_EXPRESSION, container, activeVariableDeclarations, fileContent);
 		if(parameterEntry) {
 			this.initializer = parameterInitializer(sourceFolder, filePath, fragment, container, activeVariableDeclarations, fileContent);
+			this.optionalParameter = fragment.getId().isOptional();
 		}
 		if(parameterEntry) {
 			setObjectPatternProperty(fragment);
@@ -1471,6 +1478,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.locationInfo = new LocationInfo(sourceFolder, filePath, parameterEntry ? parameterEntry(fragment) : fragment, CodeElementType.VARIABLE_DECLARATION_EXPRESSION, fileContent);
 		if(parameterEntry) {
 			this.initializer = parameterInitializer(sourceFolder, filePath, fragment, container, activeVariableDeclarations, fileContent);
+			this.optionalParameter = fragment.getId().isOptional();
 		}
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		this.variableName = fragment.getId().getSym();

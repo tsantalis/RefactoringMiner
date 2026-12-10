@@ -2451,9 +2451,14 @@ public class UMLModelDiff {
 					UMLOperationDiff signatureDiff = mapper.getOperationSignatureDiff().get();
 					for(UMLParameterDiff parameterDiff : signatureDiff.getParameterDiffList()) {
 						if(parameterDiff.isTypeChanged()) {
-							String matchingClassNameBefore = matches(parameterDiff.getRemovedParameter().getType().getClassType(), removedClassNames);
-							String matchingClassNameAfter = matches(parameterDiff.getAddedParameter().getType().getClassType(), addedClassNames);
-							if(matchingClassNameBefore != null && matchingClassNameAfter != null) {
+							UMLType typeBefore = parameterDiff.getRemovedParameter().getType();
+							UMLType typeAfter = parameterDiff.getAddedParameter().getType();
+							String matchingClassNameBefore = matches(typeBefore.getClassType(), removedClassNames);
+							String matchingClassNameAfter = matches(typeAfter.getClassType(), addedClassNames);
+							//a member removed from a union type that already had the other class is not a rename,
+							//i.e., foundryDoc: ClientDocument | ClientDocument2 -> foundryDoc: ClientDocument (pf2e 4a785a63 inline-roll-links.ts)
+							if(matchingClassNameBefore != null && matchingClassNameAfter != null &&
+									!unionWithMember(typeBefore, matchingClassNameAfter) && !unionWithMember(typeAfter, matchingClassNameBefore)) {
 								Pair<String, String> pair = Pair.of(matchingClassNameBefore, matchingClassNameAfter);
 								if(countMap.containsKey(pair)) {
 									countMap.put(pair, countMap.get(pair) + 1);
@@ -2530,6 +2535,17 @@ public class UMLModelDiff {
 		classMoveDiffList.addAll(moveDiffsToBeAdded);
 		removedClasses.removeAll(removedClassesToBeRemoved);
 		addedClasses.removeAll(addedClassesToBeRemoved);
+	}
+
+	private static boolean unionWithMember(UMLType type, String className) {
+		if(type instanceof ListCompositeType union) {
+			for(UMLType member : union.getTypes()) {
+				if(member.getClassType().equals(className)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private static boolean condition(String matchingClassNameBefore, String matchingClassNameAfter, Replacement r) {

@@ -117,7 +117,8 @@ public interface UMLClassMatcher {
 		public MatchResult match(UMLClass removedClass, UMLClass addedClass) {
 			MatchResult matchResult = removedClass.hasCommonAttributesAndOperations(addedClass);
 			boolean pythonModules = (removedClass.isModule() && removedClass.getLANG().equals(Constants.PYTHON)) || (addedClass.isModule() && addedClass.getLANG().equals(Constants.PYTHON)); 
-			if(removedClass.hasSameNameAndKind(addedClass) && matchResult.isMatch() && !pythonModules) {
+			if(((removedClass.hasSameNameAndKind(addedClass) && matchResult.isMatch()) ||
+					(typeScriptClassBecomingInterface(removedClass, addedClass) && (matchResult.isMatch() || interfaceMembersInClass(removedClass, addedClass)))) && !pythonModules) {
 				matchResult.setMatch(true);
 				return matchResult;
 			}
@@ -126,6 +127,36 @@ public interface UMLClassMatcher {
 				return matchResult;
 			}
 		}
+	}
+
+	//a TypeScript class declared as an interface with the same name, or the opposite, whose type parameters can change with the kind,
+	//i.e., declare class ClientDocument<TDocument extends foundry.abstract.Document = foundry.abstract.Document> extends foundry.abstract.Document {...}
+	//-> interface ClientDocument extends foundry.abstract.Document { get isOwner(): boolean; ... } (pf2e 4a785a63 client-document-mixin.d.ts -> client-document.ts)
+	private static boolean typeScriptClassBecomingInterface(UMLClass removedClass, UMLClass addedClass) {
+		return removedClass.getLANG().equals(Constants.TYPESCRIPT) && addedClass.getLANG().equals(Constants.TYPESCRIPT) &&
+				removedClass.getNonQualifiedName().equals(addedClass.getNonQualifiedName()) && removedClass.isInterface() != addedClass.isInterface() &&
+				!removedClass.isModule() && !addedClass.isModule() && !removedClass.isTypeAlias() && !addedClass.isTypeAlias();
+	}
+
+	//all the members of the interface are members of the class, i.e., the four getters of interface ClientDocument declared in class ClientDocument,
+	//as the interface declares only the part of the class used by others, and the class keeps many more members (pf2e 4a785a63)
+	private static boolean interfaceMembersInClass(UMLClass removedClass, UMLClass addedClass) {
+		UMLClass umlInterface = removedClass.isInterface() ? removedClass : addedClass;
+		UMLClass umlClass = removedClass.isInterface() ? addedClass : removedClass;
+		if(umlInterface.getOperations().isEmpty()) {
+			return false;
+		}
+		for(UMLOperation operation : umlInterface.getOperations()) {
+			if(!umlClass.containsOperationWithTheSameSignatureIgnoringChangedTypes(operation)) {
+				return false;
+			}
+		}
+		for(UMLAttribute attribute : umlInterface.getAttributes()) {
+			if(!umlClass.containsAttributeWithTheSameNameIgnoringChangedType(attribute)) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	public static class ExtremelyRelaxedMove implements UMLClassMatcher {

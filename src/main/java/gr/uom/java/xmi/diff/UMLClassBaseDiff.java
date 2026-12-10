@@ -1773,6 +1773,37 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		return classType.substring(classType.lastIndexOf('.') + 1) + type.typeArgumentsToString();
 	}
 
+	//the overloads with the same number of parameters and an identical parameter whose type no other overload with the same name has at that position in each class
+	private boolean distinguishingParameter(UMLOperation removedOperation, UMLOperation addedOperation) {
+		List<UMLParameter> parameters1 = removedOperation.getParametersWithoutReturnType();
+		List<UMLParameter> parameters2 = addedOperation.getParametersWithoutReturnType();
+		if(parameters1.size() != parameters2.size()) {
+			return false;
+		}
+		for(int i=0; i<parameters1.size(); i++) {
+			UMLParameter parameter1 = parameters1.get(i);
+			UMLParameter parameter2 = parameters2.get(i);
+			if(parameter1.getName().equals(parameter2.getName()) && parameter1.getType().equals(parameter2.getType()) &&
+					uniqueParameterType(originalClass, removedOperation, i) && uniqueParameterType(nextClass, addedOperation, i)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean uniqueParameterType(UMLAbstractClass umlClass, UMLOperation operation, int index) {
+		UMLType type = operation.getParametersWithoutReturnType().get(index).getType();
+		for(UMLOperation other : umlClass.getOperations()) {
+			if(other != operation && other.getName().equals(operation.getName())) {
+				List<UMLParameter> parameters = other.getParametersWithoutReturnType();
+				if(parameters.size() > index && parameters.get(index).getType().equals(type)) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
 	private static boolean overloaded(UMLAbstractClass umlClass, UMLOperation operation) {
 		for(UMLOperation other : umlClass.getOperations()) {
 			if(other != operation && other.getName().equals(operation.getName()))
@@ -2928,6 +2959,18 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 						nextClass.operationWithTheSameSignatureIgnoringChangedTypes(removedOperation) == addedOperation &&
 						originalClass.operationWithTheSameSignatureIgnoringChangedTypes(addedOperation) == removedOperation &&
 						!mapperListContainsOperation(removedOperation, addedOperation)) {
+					UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
+					this.addOperationBodyMapper(operationBodyMapper);
+					removedOperationsToBeRemoved.add(removedOperation);
+					addedOperationsToBeRemoved.add(addedOperation);
+				}
+				//the overload declarations without bodies with renamed parameters and changed types, which are told apart by an identical parameter,
+				//i.e., deleteEmbeddedDocuments(embeddedName: "Item", dataId: string[], context?: DocumentModificationContext): Promise<Item[]>;
+				//-> deleteEmbeddedDocuments(embeddedName: "Item", ids: string[], context?: DocumentModificationContext<this>): Promise<CollectionValue<this["items"]>[]>; (pf2e 4a785a63 actor.d.ts)
+				else if(removedOperation.getBody() == null && addedOperation.getBody() == null && removedOperation.getName().equals(addedOperation.getName()) &&
+						overloaded(originalClass, removedOperation) && overloaded(nextClass, addedOperation) &&
+						!removedOperationsToBeRemoved.contains(removedOperation) && !addedOperationsToBeRemoved.contains(addedOperation) &&
+						distinguishingParameter(removedOperation, addedOperation) && !mapperListContainsOperation(removedOperation, addedOperation)) {
 					UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
 					this.addOperationBodyMapper(operationBodyMapper);
 					removedOperationsToBeRemoved.add(removedOperation);

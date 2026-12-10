@@ -1212,6 +1212,43 @@ public class TypeScriptOperationBody extends OperationBody {
 		return false;
 	}
 
+	//the getters and setters of object literals, which are operations named after their properties, like the accessors of classes,
+	//i.e., get length() { return Object.keys(this.data).length; } in MockStorageApi.prototype = { ... } (matrix-js-sdk 17dc1bda)
+	private static UMLOperation processAccessorProp(String sourceFolder, String filePath, ISwc4jAst accessor, ISwc4jAstPropName key, Optional<Swc4jAstTsTypeAnn> returnType,
+			ISwc4jAstPat param, Optional<Swc4jAstBlockStmt> body, UMLAbstractClass umlClass, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent,
+			List<UMLComment> comments, List<UMLClass> typeDeclarations) {
+		LocationInfo location = new LocationInfo(sourceFolder, filePath, accessor, CodeElementType.METHOD_DECLARATION, fileContent);
+		UMLOperation operation = new UMLOperation(extractString(key, fileContent), location, umlClass.getName());
+		if(umlClass instanceof UMLAnonymousClass anonymous) {
+			operation.setAnonymousClassContainer(anonymous);
+		}
+		operation.setVisibility(Visibility.PUBLIC);
+		processComments(comments, operation, true);
+		if(returnType.isPresent()) {
+			UMLType type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, returnType.get().getTypeAnn(), 0);
+			operation.addParameter(new UMLParameter("return", type, "return", false));
+		}
+		if(param != null) {
+			Swc4jAstTsTypeAnn typeAnnotation = VariableDeclaration.extractTypeAnnotation(param);
+			for(Swc4jAstBindingIdent identifier : VariableDeclaration.extractVariables(param)) {
+				VariableDeclaration parameter = new VariableDeclaration(sourceFolder, filePath, typeAnnotation, identifier, true, operation, activeVariableDeclarations, fileContent);
+				parameter.setParameter(true);
+				if(parameter.getType() != null) {
+					UMLParameter umlParameter = new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", false);
+					umlParameter.setVariableDeclaration(parameter);
+					operation.addParameter(umlParameter);
+				}
+			}
+		}
+		if(body.isPresent()) {
+			operation.setBody(new TypeScriptOperationBody(sourceFolder, filePath, body.get(), operation, activeVariableDeclarations, fileContent, typeDeclarations));
+		}
+		int startSignatureOffset = accessor.getSpan().getStart();
+		int endSignatureOffset = body.isPresent() ? body.get().getSpan().getStart() + 1 : accessor.getSpan().getEnd();
+		operation.setActualSignature(fileContent.substring(startSignatureOffset, endSignatureOffset));
+		return operation;
+	}
+
 	public static void processObjectLiteral(String sourceFolder, String filePath, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent,
 			List<UMLClass> typeDeclarations, List<UMLComment> comments, Swc4jAstObjectLit objectLiteral, UMLAbstractClass umlClass, LocationInfo declaration) {
 		//the comment in the line before the declaration of the object literal, wherever its braces start,
@@ -1238,10 +1275,12 @@ public class TypeScriptOperationBody extends OperationBody {
 					umlClass.addAttribute(attribute);
 				}
 				else if(astProp instanceof Swc4jAstGetterProp getterProp) {
-
+					umlClass.addOperation(processAccessorProp(sourceFolder, filePath, getterProp, getterProp.getKey(), getterProp.getTypeAnn(), null, getterProp.getBody(),
+							umlClass, activeVariableDeclarations, fileContent, comments, typeDeclarations));
 				}
 				else if(astProp instanceof Swc4jAstSetterProp setterProp) {
-
+					umlClass.addOperation(processAccessorProp(sourceFolder, filePath, setterProp, setterProp.getKey(), Optional.empty(), setterProp.getParam(), setterProp.getBody(),
+							umlClass, activeVariableDeclarations, fileContent, comments, typeDeclarations));
 				}
 				else if(astProp instanceof Swc4jAstMethodProp methodProp) {
 					ISwc4jAstPropName key = methodProp.getKey();

@@ -529,8 +529,10 @@ public class LangVisitor implements LangASTVisitor {
     public void visit(LangDictionaryLiteral langDictionaryLiteral) {
         //a dictionary is an anonymous class with an attribute per key, like a TypeScript object literal, so that its entries are matched individually
         if (!langDictionaryLiteral.getEntries().isEmpty()) {
-            createAnonymousClass(langDictionaryLiteral);
-            anonymousClassDeclarations.add(new AnonymousClassDeclarationObject(cu, sourceFolder, filePath, langDictionaryLiteral, fileContent));
+            UMLAnonymousClass anonymousClass = createAnonymousClass(langDictionaryLiteral);
+            AnonymousClassDeclarationObject anonymousObject = new AnonymousClassDeclarationObject(cu, sourceFolder, filePath, langDictionaryLiteral, fileContent);
+            anonymousObject.setAnonymousClass(anonymousClass);
+            anonymousClassDeclarations.add(anonymousObject);
         }
         // Process dictionary key-value pairs: {"key": value}
         for (LangDictionaryLiteral.Entry entry : langDictionaryLiteral.getEntries()) {

@@ -57,6 +57,7 @@ import com.caoccao.javet.swc4j.ast.visitors.Swc4jAstVisitorResponse;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.ModuleContainer;
+import gr.uom.java.xmi.UMLAnonymousClass;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLImport;
 import gr.uom.java.xmi.UMLOperation;
@@ -469,8 +470,9 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 
 	//a class expression is an anonymous class of the statement, like an object literal
 	public Swc4jAstVisitorResponse visitClassExpr(Swc4jAstClassExpr node) {
-		TypeScriptOperationBody.createAnonymousClass(node, sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations);
+		UMLAnonymousClass umlAnonymousClass = TypeScriptOperationBody.createAnonymousClass(node, sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations);
 		AnonymousClassDeclarationObject anonymousClass = new AnonymousClassDeclarationObject(sourceFolder, filePath, node, fileContent);
+		anonymousClass.setAnonymousClass(umlAnonymousClass);
 		anonymousClassDeclarations.add(anonymousClass);
 		return super.visitClassExpr(node);
 	}
@@ -479,8 +481,9 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 		if(node.getProps().isEmpty()) {
 			return super.visitObjectLit(node);
 		}
-		TypeScriptOperationBody.createAnonymousClass(node, sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations);
+		UMLAnonymousClass anonymousClass = TypeScriptOperationBody.createAnonymousClass(node, sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations);
 		AnonymousClassDeclarationObject anonymousObject = new AnonymousClassDeclarationObject(sourceFolder, filePath, node, fileContent);
+		anonymousObject.setAnonymousClass(anonymousClass);
 		anonymousClassDeclarations.add(anonymousObject);
 		return super.visitObjectLit(node);
 	}

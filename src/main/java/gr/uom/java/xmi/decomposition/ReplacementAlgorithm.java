@@ -6390,7 +6390,7 @@ public class ReplacementAlgorithm {
 			VariableDeclaration declaration1 = statement1.getVariableDeclarations().get(0);
 			AbstractExpression initializer1 = declaration1.getInitializer();
 			for(AnonymousClassDeclarationObject anonymousClassDeclaration2 : statement2.getAnonymousClassDeclarations()) {
-				UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+				UMLAnonymousClass anonymousClass2 = anonymousClassDeclaration2.getAnonymousClass();
 				if(anonymousClass2 != null) {
 					for(UMLAttribute attribute2 : anonymousClass2.getAttributes()) {
 						AbstractExpression initializer2 = attribute2.getVariableDeclaration().getInitializer();
@@ -8019,8 +8019,8 @@ public class ReplacementAlgorithm {
 				for(int i=0; i<anonymousClassDeclarations1.size(); i++) {
 					AnonymousClassDeclarationObject anonymousClassDeclaration1 = anonymousClassDeclarations1.get(i);
 					AnonymousClassDeclarationObject anonymousClassDeclaration2 = anonymousClassDeclarations2.get(i);
-					UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
-					UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+					UMLAnonymousClass anonymousClass1 = anonymousClassDeclaration1.getAnonymousClass();
+					UMLAnonymousClass anonymousClass2 = anonymousClassDeclaration2.getAnonymousClass();
 					boolean anonymousClassDiffFound = false;
 					for(UMLAnonymousClassDiff anonymousClassDiff : operationBodyMapper.getAnonymousClassDiffs()) {
 						//by location, since the anonymous classes of TypeScript object literals with the same code path are equal by name,
@@ -8052,7 +8052,7 @@ public class ReplacementAlgorithm {
 		}
 		else if(anonymousClassDeclarations1.size() == 0 && anonymousClassDeclarations2.size() == 1 && container2 != null && parentMapper == null) {
 			AnonymousClassDeclarationObject anonymousClassDeclaration2 = anonymousClassDeclarations2.get(0);
-			UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+			UMLAnonymousClass anonymousClass2 = anonymousClassDeclaration2.getAnonymousClass();
 			if(anonymousClass2 != null && anonymousClass2.getOperations().size() == 1) {
 				UMLOperation anonymousClass2Operation = anonymousClass2.getOperations().get(0);
 				if(anonymousClass2Operation.getBody() != null) {
@@ -8078,7 +8078,7 @@ public class ReplacementAlgorithm {
 		}
 		else if(anonymousClassDeclarations1.size() == 1 && anonymousClassDeclarations2.size() == 0 && container1 != null && parentMapper == null) {
 			AnonymousClassDeclarationObject anonymousClassDeclaration1 = anonymousClassDeclarations1.get(0);
-			UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
+			UMLAnonymousClass anonymousClass1 = anonymousClassDeclaration1.getAnonymousClass();
 			if(anonymousClass1 != null && anonymousClass1.getOperations().size() == 1) {
 				UMLOperation anonymousClass1Operation = anonymousClass1.getOperations().get(0);
 				if(anonymousClass1Operation.getBody() != null) {
@@ -8189,7 +8189,7 @@ public class ReplacementAlgorithm {
 				!lambdas1.stream().map(l -> l.toString()).collect(Collectors.toList()).containsAll(lambdas2.stream().map(l -> l.toString()).collect(Collectors.toList()))) {
 			for(int i=0; i<anonymousClassDeclarations1.size(); i++) {
 				AnonymousClassDeclarationObject anonymousClassDeclaration1 = anonymousClassDeclarations1.get(i);
-				UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
+				UMLAnonymousClass anonymousClass1 = anonymousClassDeclaration1.getAnonymousClass();
 				if(matchedAnonymousClass(anonymousClass1, operationBodyMapper, true)) {
 					continue;
 				}
@@ -8233,7 +8233,7 @@ public class ReplacementAlgorithm {
 				!lambdas2.stream().map(l -> l.toString()).collect(Collectors.toList()).containsAll(lambdas1.stream().map(l -> l.toString()).collect(Collectors.toList()))) {
 			for(int i=0; i<anonymousClassDeclarations2.size(); i++) {
 				AnonymousClassDeclarationObject anonymousClassDeclaration2 = anonymousClassDeclarations2.get(i);
-				UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+				UMLAnonymousClass anonymousClass2 = anonymousClassDeclaration2.getAnonymousClass();
 				if(matchedAnonymousClass(anonymousClass2, operationBodyMapper, false)) {
 					continue;
 				}
@@ -8657,8 +8657,8 @@ public class ReplacementAlgorithm {
 			return replacementAdded;
 		}
 		if(operationBodyMapper.skipsDataObjectDiffs()) {
-			UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
-			UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+			UMLAnonymousClass anonymousClass1 = anonymousClassDeclaration1.getAnonymousClass();
+			UMLAnonymousClass anonymousClass2 = anonymousClassDeclaration2.getAnonymousClass();
 			if(dataObjects(anonymousClass1, anonymousClass2)) {
 				//the data objects of tests are not diffed but matched within their statements, so the objects matched through their names
 				//are replaced without comparing the statements around them, i.e., each of the expected calls { name: 'lineTo', args: [...] }
@@ -8682,8 +8682,8 @@ public class ReplacementAlgorithm {
 				invocationCoveringTheEntireStatement1.identicalWithDifferentNumberOfArguments(invocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, varArgsParameter) ||
 				invocationCoveringTheEntireStatement1.makeReplacementForReturnedArgument(replacementInfo.getArgumentizedString2()) != null ||
 				(invocationCoveringTheEntireStatement1 instanceof ObjectCreation && invocationCoveringTheEntireStatement2 instanceof ObjectCreation && invocationCoveringTheEntireStatement1.identicalName(invocationCoveringTheEntireStatement2))))) {
-			UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
-			UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+			UMLAnonymousClass anonymousClass1 = anonymousClassDeclaration1.getAnonymousClass();
+			UMLAnonymousClass anonymousClass2 = anonymousClassDeclaration2.getAnonymousClass();
 			UMLAnonymousClassDiff anonymousClassDiff = new UMLAnonymousClassDiff(anonymousClass1, anonymousClass2, classDiff, modelDiff);
 			anonymousClassDiff.process();
 			List<UMLOperationBodyMapper> matchedOperationMappers = anonymousClassDiff.getOperationBodyMapperList();
@@ -8730,8 +8730,8 @@ public class ReplacementAlgorithm {
 		else if(pairedByPosition) {
 			//the statement differs in other anonymous classes, i.e., the objects of args: [{...}, {...}], so the anonymous classes without operations
 			//with the same names at the same position are diffs, if the statement pair is mapped without them
-			UMLAnonymousClass anonymousClass1 = operationBodyMapper.findAnonymousClass1(anonymousClassDeclaration1);
-			UMLAnonymousClass anonymousClass2 = operationBodyMapper.findAnonymousClass2(anonymousClassDeclaration2);
+			UMLAnonymousClass anonymousClass1 = anonymousClassDeclaration1.getAnonymousClass();
+			UMLAnonymousClass anonymousClass2 = anonymousClassDeclaration2.getAnonymousClass();
 			if(!operationBodyMapper.skipsDataObjectDiffs() &&
 					matchedThroughNames(statement1, statement2, anonymousClassDeclaration1, anonymousClassDeclaration2, anonymousClass1, anonymousClass2, container1, container2)) {
 				UMLAnonymousClassDiff anonymousClassDiff = new UMLAnonymousClassDiff(anonymousClass1, anonymousClass2, classDiff, modelDiff);

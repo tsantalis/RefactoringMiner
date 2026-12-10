@@ -18,6 +18,7 @@ import extension.ast.node.unit.LangCompilationUnit;
 import extension.ast.visitor.LangVisitor;
 
 import gr.uom.java.xmi.LocationInfo;
+import gr.uom.java.xmi.UMLAnonymousClass;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.diff.CodeRange;
 import gr.uom.java.xmi.LocationInfoProvider;
@@ -56,6 +57,8 @@ public class AnonymousClassDeclarationObject implements LocationInfoProvider {
 	private List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<TernaryOperatorExpression>();
 	private List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
 	private List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
+	//the anonymous class of the declaration, set where the model creates it, since the statements of the declaration may be mapped by the mapper of another container
+	private UMLAnonymousClass anonymousClass;
 	
 	public AnonymousClassDeclarationObject(CompilationUnit cu, String sourceFolder, String filePath, AnonymousClassDeclaration anonymous) {
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, anonymous, CodeElementType.ANONYMOUS_CLASS_DECLARATION);
@@ -89,6 +92,14 @@ public class AnonymousClassDeclarationObject implements LocationInfoProvider {
 
 	public LocationInfo getLocationInfo() {
 		return locationInfo;
+	}
+
+	public UMLAnonymousClass getAnonymousClass() {
+		return anonymousClass;
+	}
+
+	public void setAnonymousClass(UMLAnonymousClass anonymousClass) {
+		this.anonymousClass = anonymousClass;
 	}
 
 	public AnonymousClassDeclaration getAstNode() {

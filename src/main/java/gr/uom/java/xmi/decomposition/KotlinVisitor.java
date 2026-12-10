@@ -215,6 +215,7 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 		}
 		anonymousClass.addParentContainer(container);
 		AnonymousClassDeclarationObject anonymousObject = new AnonymousClassDeclarationObject(cu, sourceFolder, filePath, objectDeclaration);
+		anonymousObject.setAnonymousClass(anonymousClass);
 		anonymousClassDeclarations.add(anonymousObject);
 	}
 

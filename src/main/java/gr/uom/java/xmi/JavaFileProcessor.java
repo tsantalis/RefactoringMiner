@@ -80,8 +80,13 @@ import org.refactoringminer.util.PathFileUtils;
 import com.github.gumtreediff.tree.TreeContext;
 
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
+import gr.uom.java.xmi.decomposition.AbstractStatement;
+import gr.uom.java.xmi.decomposition.AnonymousClassDeclarationObject;
+import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.JavaOperationBody;
+import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.OperationBody;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 
@@ -1137,6 +1142,41 @@ public class JavaFileProcessor {
 						}
 					}
 				}
+			}
+		}
+		linkAnonymousClassDeclarations(createdAnonymousClasses);
+	}
+
+	//the initializers of the attributes are created before the anonymous classes, so their declarations are linked to the anonymous classes afterwards
+	private static void linkAnonymousClassDeclarations(List<UMLAnonymousClass> anonymousClasses) {
+		for(UMLAnonymousClass anonymousClass : anonymousClasses) {
+			for(VariableDeclarationContainer container : anonymousClass.getParentContainers()) {
+				if(container instanceof UMLAttribute attribute && attribute.getVariableDeclaration() != null && attribute.getVariableDeclaration().getInitializer() != null) {
+					List<AnonymousClassDeclarationObject> declarations = new ArrayList<AnonymousClassDeclarationObject>();
+					collectAnonymousClassDeclarations(attribute.getVariableDeclaration().getInitializer(), declarations);
+					for(AnonymousClassDeclarationObject declaration : declarations) {
+						if(declaration.getLocationInfo().equals(anonymousClass.getLocationInfo())) {
+							declaration.setAnonymousClass(anonymousClass);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	private static void collectAnonymousClassDeclarations(AbstractCodeFragment fragment, List<AnonymousClassDeclarationObject> declarations) {
+		declarations.addAll(fragment.getAnonymousClassDeclarations());
+		for(LambdaExpressionObject lambda : fragment.getLambdas()) {
+			if(lambda.getBody() != null) {
+				collectAnonymousClassDeclarations(lambda.getBody().getCompositeStatement(), declarations);
+			}
+			if(lambda.getExpression() != null) {
+				collectAnonymousClassDeclarations(lambda.getExpression(), declarations);
+			}
+		}
+		if(fragment instanceof CompositeStatementObject composite) {
+			for(AbstractStatement statement : composite.getStatements()) {
+				collectAnonymousClassDeclarations(statement, declarations);
 			}
 		}
 	}

@@ -330,6 +330,10 @@ public class Visitor extends ASTVisitor {
 	private DefaultMutableTreeNode insertNode(AnonymousClassDeclaration childAnonymous) {
 		Enumeration enumeration = root.postorderEnumeration();
 		AnonymousClassDeclarationObject anonymousObject = new AnonymousClassDeclarationObject(cu, sourceFolder, filePath, childAnonymous);
+		//the anonymous classes are created before the bodies of the operations, but after the initializers of the attributes, which are linked when they are created
+		if(container != null) {
+			anonymousObject.setAnonymousClass(container.findAnonymousClass(anonymousObject));
+		}
 		DefaultMutableTreeNode childNode = new DefaultMutableTreeNode(anonymousObject);
 		
 		DefaultMutableTreeNode parentNode = root;

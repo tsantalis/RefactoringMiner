@@ -826,9 +826,9 @@ public class StringBasedHeuristics {
 	}
 
 	//the conditionals within the operations of anonymous classes, i.e., object literals with functions, are matched by the anonymous class diffs
-	private static boolean containsAnonymousClassWithOperations(AbstractCodeFragment statement, UMLOperationBodyMapper mapper, boolean first) {
+	private static boolean containsAnonymousClassWithOperations(AbstractCodeFragment statement) {
 		for(AnonymousClassDeclarationObject anonymousClassDeclaration : statement.getAnonymousClassDeclarations()) {
-			UMLAnonymousClass anonymousClass = first ? mapper.findAnonymousClass1(anonymousClassDeclaration) : mapper.findAnonymousClass2(anonymousClassDeclaration);
+			UMLAnonymousClass anonymousClass = anonymousClassDeclaration.getAnonymousClass();
 			if(anonymousClass != null && !anonymousClass.getOperations().isEmpty()) {
 				return true;
 			}
@@ -4723,7 +4723,7 @@ public class StringBasedHeuristics {
 		boolean arrayCreation1 = creationCoveringTheEntireStatement1 != null && creationCoveringTheEntireStatement1.isArray();
 		boolean arrayCreation2 = creationCoveringTheEntireStatement2 != null && creationCoveringTheEntireStatement2.isArray();
 		if(!arrayCreation1 && !arrayCreation2 && !containsMethodSignatureOfAnonymousClass(s1, LANG1) && !containsMethodSignatureOfAnonymousClass(s2, LANG2) &&
-				!containsAnonymousClassWithOperations(statement1, mapper, true) && !containsAnonymousClassWithOperations(statement2, mapper, false)) {
+				!containsAnonymousClassWithOperations(statement1) && !containsAnonymousClassWithOperations(statement2)) {
 			List<String> ternaryConditionals1 = new ArrayList<>();
 			for(TernaryOperatorExpression ternary : statement1.getTernaryOperatorExpressions()) {
 				String condition = ternary.getCondition().getString();

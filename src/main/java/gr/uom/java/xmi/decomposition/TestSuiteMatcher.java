@@ -355,7 +355,7 @@ class TestSuiteMatcher {
 		List<UMLAnonymousClass> classes1 = new ArrayList<>();
 		List<UMLAnonymousClass> classes2 = new ArrayList<>();
 		for(AnonymousClassDeclarationObject declaration : statement1.getAnonymousClassDeclarations()) {
-			UMLAnonymousClass anonymousClass = mapper.findAnonymousClass1(declaration);
+			UMLAnonymousClass anonymousClass = declaration.getAnonymousClass();
 			if(anonymousClass != null && anonymousClass.getOperations().isEmpty() && !insideLambda(statement1, declaration)) {
 				objects1.add(declaration);
 				classes1.add(anonymousClass);
@@ -365,7 +365,7 @@ class TestSuiteMatcher {
 			return;
 		}
 		for(AnonymousClassDeclarationObject declaration : statement2.getAnonymousClassDeclarations()) {
-			UMLAnonymousClass anonymousClass = mapper.findAnonymousClass2(declaration);
+			UMLAnonymousClass anonymousClass = declaration.getAnonymousClass();
 			if(anonymousClass != null && anonymousClass.getOperations().isEmpty() && !insideLambda(statement2, declaration)) {
 				objects2.add(declaration);
 				classes2.add(anonymousClass);

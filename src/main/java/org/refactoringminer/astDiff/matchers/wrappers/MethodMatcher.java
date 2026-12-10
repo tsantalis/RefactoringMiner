@@ -580,7 +580,9 @@ public class MethodMatcher extends BodyMapperMatcher{
             }
             if(srcOperationNode.getType().name.equals(LANG1.METHOD_DECLARATION) && dstOperationNode.getType().name.equals(LANG2.METHOD_DEFINITION)) {
                 com.github.gumtreediff.utils.Pair<Tree,Tree> identifiers = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.SIMPLE_NAME,LANG2.PROPERTY_IDENTIFIER);
-                if (identifiers != null) {
+                //the name of the constructor function of an ES5 class is the class name, i.e., function OlmEncryption(params) {...} -> class OlmEncryption { constructor(params) {...} },
+                //so it is matched with the class name, and not with the constructor keyword
+                if (identifiers != null && !umlOperationBodyMapper.getContainer1().isConstructor()) {
                     mappingStore.addMapping(identifiers.first, identifiers.second);
                 }
                 com.github.gumtreediff.utils.Pair<Tree,Tree> modifiers = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.ACCESSIBILITY_MODIFIER,LANG2.ACCESSIBILITY_MODIFIER);

@@ -6552,7 +6552,8 @@ public abstract class UMLAbstractClassDiff {
 	}
 
 	private boolean gettersWithDifferentReturnType(UMLOperation removedOperation, UMLOperation addedOperation) {
-		if(removedOperation.isGetter() && addedOperation.isGetter()) {
+		//a getter without a declared return type has no type to compare, i.e., getRoomTimelineFilterComponent() in JavaScript (matrix-js-sdk 17dc1bda)
+		if(removedOperation.isGetter() && addedOperation.isGetter() && removedOperation.getReturnParameter() != null && addedOperation.getReturnParameter() != null) {
 			UMLType type1 = removedOperation.getReturnParameter().getType();
 			UMLType type2 = addedOperation.getReturnParameter().getType();
 			if(!removedOperation.equalReturnParameter(addedOperation) && !type1.compatibleTypes(type2) && !sameAttributeIndex(removedOperation, addedOperation)) {

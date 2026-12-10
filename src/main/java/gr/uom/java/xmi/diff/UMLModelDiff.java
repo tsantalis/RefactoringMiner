@@ -8596,7 +8596,8 @@ public class UMLModelDiff {
 					}
 				}
 				UMLOperation extractedOperation = operationBodyMapper.getOperation2();
-				if(extractedOperation != null) {
+				//an operation without a declared return type has no type to compare, i.e., getPushActions() in JavaScript (matrix-js-sdk 71f23ffc)
+				if(extractedOperation != null && extractedOperation.getReturnParameter() != null) {
 					UMLType returnType = extractedOperation.getReturnParameter().getType();
 					String fragment1VariableName = fragment1.substring(LANG1.RETURN_SPACE.length(), fragment1.indexOf(LANG1.STATEMENT_TERMINATION));
 					VariableDeclaration fragment1VariableDeclaration = operationBodyMapper.getContainer1().getVariableDeclaration(fragment1VariableName);

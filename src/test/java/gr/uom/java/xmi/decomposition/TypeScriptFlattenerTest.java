@@ -104,4 +104,23 @@ public class TypeScriptFlattenerTest {
 		assertIdempotent("a.ts", "export default class extends Base {}\nexport { a as b, type C } from './m';\nimport x, * as ns from 'y';");
 		assertIdempotent("a.tsx", "export const App = () => <><A x={() => { return 1; }} />text {value}</>;");
 	}
+
+	//pins precedence/parens printing and iterative flattening of left-nested binary chains;
+	//webpack bda8d528 overflowed at 664 literals deep in the pipeline, 3000 overflows the old recursive flattener from a shallow test stack
+	@Test
+	public void testDeepBinaryExpressionChain() throws Exception {
+		assertEquals("a - (b + c) * d;\n", print("a.ts", "a - (b + c) * d"));
+
+		int terms = 3000;
+		String literal = "\"text\"";
+		StringBuilder input = new StringBuilder("module.exports =\n      ").append(literal);
+		StringBuilder expected = new StringBuilder("module.exports = ").append(literal);
+		for(int i = 1; i < terms; i++) {
+			input.append("\n    + ").append(literal);
+			expected.append(" + ").append(literal);
+		}
+		input.append(';');
+		expected.append(";\n");
+		assertEquals(expected.toString(), print("a.js", input.toString()));
+	}
 }

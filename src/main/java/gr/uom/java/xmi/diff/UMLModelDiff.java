@@ -1405,6 +1405,32 @@ public class UMLModelDiff {
 		return counter == union.size() && counter > 0;
 	}
 
+	//the classes merged into a class match no other added class better, i.e., FakeItem matching MockActor by its constructor, getters and options parameter property,
+	//but MockItem by all its members, is renamed to MockItem and not merged with FakeActor into MockActor (pf2e 4a785a63)
+	private TreeSet<UMLClassRenameDiff> withoutBetterMatchedOriginalClasses(TreeSet<UMLClassRenameDiff> union, UMLClassMatcher matcher) {
+		if(!sameRenamedClass(union)) {
+			return union;
+		}
+		TreeSet<UMLClassRenameDiff> result = new TreeSet<>();
+		for(UMLClassRenameDiff renameDiff : union) {
+			int matchedMembers = renameDiff.getMatchResult().getMatchedOperations() + renameDiff.getMatchResult().getMatchedAttributes();
+			boolean betterMatch = false;
+			for(UMLClass addedClass : addedClasses) {
+				if(!addedClass.equals(renameDiff.getRenamedClass())) {
+					MatchResult matchResult = matcher.match(renameDiff.getOriginalClass(), addedClass);
+					if(matchResult.isMatch() && matchResult.getMatchedOperations() + matchResult.getMatchedAttributes() > matchedMembers) {
+						betterMatch = true;
+						break;
+					}
+				}
+			}
+			if(!betterMatch) {
+				result.add(renameDiff);
+			}
+		}
+		return result;
+	}
+
 	private boolean sameRenamedClass(Set<UMLClassRenameDiff> union) {
 		if(union.size() > 1) {
 			UMLClass renamedClass = null;
@@ -1730,7 +1756,7 @@ public class UMLModelDiff {
 					}
 				}
 				if(matcher instanceof UMLClassMatcher.RelaxedRename || renameMatcherWithFalseMatchResult) {
-					TreeSet<UMLClassRenameDiff> consistentUnion = withConsistentSuperclass(union);
+					TreeSet<UMLClassRenameDiff> consistentUnion = withoutBetterMatchedOriginalClasses(withConsistentSuperclass(union), matcher);
 					if(!containsOriginalClass(consistentUnion, removedClass)) {
 						consistentUnion = new TreeSet<>();
 					}
@@ -1827,7 +1853,7 @@ public class UMLModelDiff {
 					union.addAll(renameDiffSet);
 				}
 				if(matcher instanceof UMLClassMatcher.RelaxedRename) {
-					TreeSet<UMLClassRenameDiff> consistentUnion = withConsistentSuperclass(union);
+					TreeSet<UMLClassRenameDiff> consistentUnion = withoutBetterMatchedOriginalClasses(withConsistentSuperclass(union), matcher);
 					if(sameRenamedClass(consistentUnion) && !inheritanceRelationshipBetweenMergedClasses(consistentUnion) && !partialModel()) {
 						UMLClassMergeDiff mergeDiff = new UMLClassMergeDiff(consistentUnion);
 						classMergeDiffList.add(mergeDiff);

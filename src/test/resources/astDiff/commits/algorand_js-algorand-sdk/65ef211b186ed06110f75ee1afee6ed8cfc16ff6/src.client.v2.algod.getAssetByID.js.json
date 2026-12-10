@@ -352,6 +352,17 @@
   "secondEndPos" : 302
 }, {
   "firstType" : "expression_statement",
+  "secondType" : "required_parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 163,
+  "secondPos" : 251,
+  "firstEndPos" : 182,
+  "secondEndPos" : 272
+}, {
+  "firstType" : "expression_statement",
   "secondType" : "expression_statement",
   "firstLabel" : "",
   "secondLabel" : "",
@@ -427,6 +438,17 @@
   "secondPos" : 318,
   "firstEndPos" : 175,
   "secondEndPos" : 319
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "index",
+  "secondLabel" : "index",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "required_parameter",
+  "firstPos" : 176,
+  "secondPos" : 259,
+  "firstEndPos" : 181,
+  "secondEndPos" : 264
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",

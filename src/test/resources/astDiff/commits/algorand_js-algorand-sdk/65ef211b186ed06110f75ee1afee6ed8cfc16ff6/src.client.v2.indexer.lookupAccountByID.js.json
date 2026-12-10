@@ -352,6 +352,17 @@
   "secondEndPos" : 325
 }, {
   "firstType" : "expression_statement",
+  "secondType" : "required_parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 170,
+  "secondPos" : 269,
+  "firstEndPos" : 193,
+  "secondEndPos" : 292
+}, {
+  "firstType" : "expression_statement",
   "secondType" : "expression_statement",
   "firstLabel" : "",
   "secondLabel" : "",
@@ -427,6 +438,17 @@
   "secondPos" : 343,
   "firstEndPos" : 184,
   "secondEndPos" : 344
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "account",
+  "secondLabel" : "account",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "required_parameter",
+  "firstPos" : 185,
+  "secondPos" : 277,
+  "firstEndPos" : 192,
+  "secondEndPos" : 284
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",

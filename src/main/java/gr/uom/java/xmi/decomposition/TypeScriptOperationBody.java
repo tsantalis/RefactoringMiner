@@ -57,6 +57,7 @@ import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstImportSpecifier;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstModuleExportName;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstModuleItem;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstPat;
+import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstParamOrTsParamProp;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstProp;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstPropName;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstPropOrSpread;
@@ -129,6 +130,7 @@ import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsMethodSignature;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsPropertySignature;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsSetterSignature;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeAnn;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsParamProp;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeLit;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeRef;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeParam;
@@ -1928,6 +1930,18 @@ public class TypeScriptOperationBody extends OperationBody {
 		processClassMembers(sourceFolder, filePath, fileContent, umlClass, members, typeDeclarations, comments, container, activeVariableDeclarations);
 	}
 
+	private static Visibility visibility(Optional<Swc4jAstAccessibility> accessibility) {
+		if(accessibility.isPresent()) {
+			if(accessibility.get().equals(Swc4jAstAccessibility.Private)) {
+				return Visibility.PRIVATE;
+			}
+			else if(accessibility.get().equals(Swc4jAstAccessibility.Protected)) {
+				return Visibility.PROTECTED;
+			}
+		}
+		return Visibility.PUBLIC;
+	}
+
 	//the members of a class declaration or of a class expression (an anonymous class of the statement, i.e., return class { static {...} })
 	private static void processClassMembers(String sourceFolder, String filePath, String fileContent, UMLAbstractClass umlClass,
 			List<ISwc4jAstClassMember> members, List<UMLClass> typeDeclarations, List<UMLComment> comments,
@@ -1939,6 +1953,26 @@ public class TypeScriptOperationBody extends OperationBody {
 			}
 			else if(member instanceof Swc4jAstConstructor constructor) {
 				UMLOperation nested = TypeScriptFileProcessor.processConstructor(sourceFolder, filePath, constructor, activeVariableDeclarations, fileContent, umlClass.getName(), comments, typeDeclarations);
+				//the parameter properties are both parameters of the constructor and attributes of the class, like the val/var parameters of Kotlin primary constructors,
+				//i.e., constructor(private readonly cryptoStore: CryptoStore) in DeviceList (matrix-js-sdk 17dc1bda)
+				for(ISwc4jAstParamOrTsParamProp param : constructor.getParams()) {
+					if(param instanceof Swc4jAstTsParamProp paramProp && paramProp.getParam() instanceof ISwc4jAstPat pat) {
+						for(Swc4jAstBindingIdent identifier : VariableDeclaration.extractVariables(pat)) {
+							for(VariableDeclaration vd : nested.getParameterDeclarationList()) {
+								if(vd.getVariableName().equals(identifier.getId().getSym())) {
+									vd.setAttribute(true);
+									UMLAttribute attribute = new UMLAttribute(vd.getVariableName(), vd.getType(), vd.getLocationInfo(), umlClass.getName());
+									attribute.setVariableDeclaration(vd);
+									attribute.setVisibility(visibility(paramProp.getAccessibility()));
+									if(!umlClass.containsAttributeWithTheSameName(attribute)) {
+										umlClass.addAttribute(attribute);
+									}
+									break;
+								}
+							}
+						}
+					}
+				}
 				//JavaScript is a dynamically typed language, assigning a value to a property using this.propertyName inside the constructor automatically creates and initializes that property on the object instance.
 				if(nested.getBody() != null) {
 					for(VariableDeclaration vd : nested.getBody().getAllVariableDeclarations()) {
@@ -1990,21 +2024,7 @@ public class TypeScriptOperationBody extends OperationBody {
 					LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, member, CodeElementType.FIELD_DECLARATION, fileContent);
 					UMLAttribute attribute = new UMLAttribute(vd.getVariableName(), vd.getType(), locationInfo, umlClass.getName());
 					attribute.setVariableDeclaration(vd);
-					if(classProperty.getAccessibility().isPresent()) {
-						Swc4jAstAccessibility accessibility = classProperty.getAccessibility().get();
-						if(accessibility.equals(Swc4jAstAccessibility.Public)) {
-							attribute.setVisibility(Visibility.PUBLIC);
-						}
-						else if(accessibility.equals(Swc4jAstAccessibility.Private)) {
-							attribute.setVisibility(Visibility.PRIVATE);
-						}
-						else if(accessibility.equals(Swc4jAstAccessibility.Protected)) {
-							attribute.setVisibility(Visibility.PROTECTED);
-						}
-					}
-					else {
-						attribute.setVisibility(Visibility.PUBLIC);
-					}
+					attribute.setVisibility(visibility(classProperty.getAccessibility()));
 					for(UMLAnonymousClass anonymousClass : container.getAnonymousClassList()) {
 						if(locationInfo.subsumes(anonymousClass.getLocationInfo())) {
 							attribute.addAnonymousClass(anonymousClass);

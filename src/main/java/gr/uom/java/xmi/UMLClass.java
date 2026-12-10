@@ -469,7 +469,40 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
 
 	private boolean equalTypeParameters(UMLClass umlClass) {
 		return this.typeParameters.equals(umlClass.typeParameters) || this.getTypeParameterNames().equals(umlClass.getTypeParameterNames()) ||
-				this.renamedParameterizedType(umlClass);
+				this.renamedParameterizedType(umlClass) || this.renamedTypeParametersInSupertypes(umlClass);
+	}
+
+	//the type parameters renamed in the type arguments of the extended types, like in the signatures of the operations,
+	//i.e., interface TokenConfigData<T extends TokenDocument> extends DocumentSheetData<T>
+	//-> interface TokenConfigData<TDocument extends TokenDocument<Scene | null>> extends DocumentSheetData<TDocument> (pf2e 4a785a63 token-config.d.ts)
+	private boolean renamedTypeParametersInSupertypes(UMLClass umlClass) {
+		if(this.typeParameters.isEmpty()) {
+			return false;
+		}
+		List<UMLType> supertypes1 = new ArrayList<UMLType>(this.getImplementedInterfaces());
+		List<UMLType> supertypes2 = new ArrayList<UMLType>(umlClass.getImplementedInterfaces());
+		if(this.getSuperclass() != null && umlClass.getSuperclass() != null) {
+			supertypes1.add(this.getSuperclass());
+			supertypes2.add(umlClass.getSuperclass());
+		}
+		for(UMLType supertype1 : supertypes1) {
+			if(typeArgumentNames(supertype1).equals(this.getTypeParameterNames())) {
+				for(UMLType supertype2 : supertypes2) {
+					if(supertype1.getClassType().equals(supertype2.getClassType()) && typeArgumentNames(supertype2).equals(umlClass.getTypeParameterNames())) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	private static List<String> typeArgumentNames(UMLType type) {
+		List<String> names = new ArrayList<String>();
+		for(UMLType typeArgument : type.getTypeArguments()) {
+			names.add(typeArgument.toString());
+		}
+		return names;
 	}
 
 	private boolean renamedParameterizedType(UMLClass umlClass) {

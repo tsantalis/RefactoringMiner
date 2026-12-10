@@ -952,20 +952,23 @@ public class UMLCommentListDiff {
 				this.addedComments.addAll(groupAfter.getGroup());
 			}
 		}
-		for(UMLCommentGroup group : groupsBefore) {
-			this.deletedComments.addAll(group.getGroup());
-		}
-		for(UMLCommentGroup group : groupsAfter) {
-			this.addedComments.addAll(group.getGroup());
-		}
-		for(UMLComment deletedComment : deletedComments) {
-			if(deletedComment.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK_COMMENT)) {
-				this.deletedComments.add(deletedComment);
+		else {
+			//the block comments are not in the groups of line comments, so they are reported here, unless they were matched with the comments above
+			for(UMLCommentGroup group : groupsBefore) {
+				this.deletedComments.addAll(group.getGroup());
 			}
-		}
-		for(UMLComment addedComment : addedComments) {
-			if(addedComment.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK_COMMENT)) {
-				this.addedComments.add(addedComment);
+			for(UMLCommentGroup group : groupsAfter) {
+				this.addedComments.addAll(group.getGroup());
+			}
+			for(UMLComment deletedComment : deletedComments) {
+				if(deletedComment.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK_COMMENT)) {
+					this.deletedComments.add(deletedComment);
+				}
+			}
+			for(UMLComment addedComment : addedComments) {
+				if(addedComment.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK_COMMENT)) {
+					this.addedComments.add(addedComment);
+				}
 			}
 		}
 	}

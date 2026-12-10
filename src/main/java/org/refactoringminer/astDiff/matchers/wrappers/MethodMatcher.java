@@ -164,6 +164,11 @@ public class MethodMatcher extends BodyMapperMatcher{
                 if(matched != null) {
                     mappingStore.addMapping(matched.first, matched.second);
                 }
+                //let cryptoStoreFactory = () => new MemoryCryptoStore; (matrix-js-sdk 17dc1bda)
+                matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.LET_KEYWORD,LANG2.LET_KEYWORD);
+                if(matched != null) {
+                    mappingStore.addMapping(matched.first, matched.second);
+                }
                 matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.SEMICOLON,LANG2.SEMICOLON);
                 if(matched != null) {
                     mappingStore.addMapping(matched.first, matched.second);

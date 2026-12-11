@@ -1341,7 +1341,8 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.locationInfo = new LocationInfo(sourceFolder, filePath, assignment.getParent(), CodeElementType.FIELD_DECLARATION, fileContent);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		ISwc4jAstAssignTarget assignTarget = assignment.getLeft();
-		if(assignTarget instanceof Swc4jAstMemberExpr memberExpr && memberExpr.getObj() instanceof Swc4jAstThisExpr) {
+		//this.x = value; in a constructor, or C.X = value; for the static attribute X of the ES5 class C
+		if(assignTarget instanceof Swc4jAstMemberExpr memberExpr && (memberExpr.getObj() instanceof Swc4jAstThisExpr || memberExpr.getObj() instanceof Swc4jAstIdent)) {
 			ISwc4jAstMemberProp prop = memberExpr.getProp();
 			this.variableName = fileContent.substring(prop.getSpan().getStart(), prop.getSpan().getEnd());
 			this.isAttribute = true;
@@ -1351,6 +1352,13 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		ISwc4jAst scopeNode = getScopeNode(assignment.getParent());
 		if(scopeNode instanceof Swc4jAstConstructor) {
 			scopeNode = scopeNode.getParent();
+		}
+		//the static attribute of an ES5 class assigned at module level is in the scope of the module
+		if(scopeNode == null) {
+			scopeNode = assignment;
+			while(scopeNode.getParent() != null) {
+				scopeNode = scopeNode.getParent();
+			}
 		}
 		int startOffset = scopeNode.getSpan().getStart();
 		int endOffset = scopeNode.getSpan().getEnd();

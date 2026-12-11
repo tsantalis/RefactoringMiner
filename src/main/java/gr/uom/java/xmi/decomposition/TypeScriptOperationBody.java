@@ -267,6 +267,19 @@ public class TypeScriptOperationBody extends OperationBody {
 				TypeScriptFileProcessor.processFunction(sourceFolder, filePath, functionExpr.getFunction(), activeVariableDeclarations, fileContent, operation, comments, typeDeclarations);
 				es5Class.addOperation(operation);
 			}
+			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getOp() == Swc4jAstAssignOp.Assign &&
+					!(assignment.getRight() instanceof Swc4jAstArrowExpr) && es5ClassName(assignment.getLeft(), true) == null &&
+					(es5Class = es5Classes.get(es5ClassName(assignment.getLeft(), false))) != null) {
+				//the value assigned to an ES5 class itself is a static attribute of the class, like a static class property (not marked static, like the TypeScript class members),
+				//i.e., DeviceVerification for DeviceInfo.DeviceVerification = { VERIFIED: 1, UNVERIFIED: 0, BLOCKED: -1 }; (matrix-js-sdk 17dc1bda deviceinfo.js)
+				VariableDeclaration vd = new VariableDeclaration(sourceFolder, filePath, assignment, container, activeVariableDeclarations, fileContent, typeDeclarations);
+				UMLAttribute attribute = new UMLAttribute(vd.getVariableName(), vd.getType(), vd.getLocationInfo(), es5Class.getName());
+				attribute.setVariableDeclaration(vd);
+				attribute.setVisibility(Visibility.PUBLIC);
+				if(!es5Class.containsAttributeWithTheSameName(attribute)) {
+					es5Class.addAttribute(attribute);
+				}
+			}
 			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr) {
 				LocationInfo location = new LocationInfo(sourceFolder, filePath, functionExpr, CodeElementType.METHOD_DECLARATION, fileContent);
 				ISwc4jAstAssignTarget assignTarget = assignment.getLeft();

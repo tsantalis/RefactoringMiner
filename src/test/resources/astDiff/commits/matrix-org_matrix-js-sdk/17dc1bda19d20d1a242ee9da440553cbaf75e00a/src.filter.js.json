@@ -2012,6 +2012,39 @@
   "firstEndPos" : 1534,
   "secondEndPos" : 2865
 }, {
+  "firstType" : "expression_statement",
+  "secondType" : "public_field_definition",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "class_body",
+  "firstPos" : 1536,
+  "secondPos" : 2164,
+  "firstEndPos" : 1607,
+  "secondEndPos" : 2242
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "LAZY_LOADING_MESSAGES_FILTER",
+  "secondLabel" : "LAZY_LOADING_MESSAGES_FILTER",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 1543,
+  "secondPos" : 2171,
+  "firstEndPos" : 1571,
+  "secondEndPos" : 2199
+}, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 1572,
+  "secondPos" : 2200,
+  "firstEndPos" : 1573,
+  "secondEndPos" : 2201
+}, {
   "firstType" : "object",
   "secondType" : "object",
   "firstLabel" : "",

@@ -2177,6 +2177,50 @@
   "firstEndPos" : 2313,
   "secondEndPos" : 1052
 }, {
+  "firstType" : "expression_statement",
+  "secondType" : "public_field_definition",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "class_body",
+  "firstPos" : 2314,
+  "secondPos" : 1057,
+  "firstEndPos" : 2344,
+  "secondEndPos" : 1094
+}, {
+  "firstType" : ".",
+  "secondType" : ".",
+  "firstLabel" : ".",
+  "secondLabel" : ".",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 2327,
+  "secondPos" : 1085,
+  "firstEndPos" : 2328,
+  "secondEndPos" : 1086
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "BACKWARDS",
+  "secondLabel" : "BACKWARDS",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 2328,
+  "secondPos" : 1064,
+  "firstEndPos" : 2337,
+  "secondEndPos" : 1073
+}, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 2338,
+  "secondPos" : 1074,
+  "firstEndPos" : 2339,
+  "secondEndPos" : 1075
+}, {
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/**\n * Symbolic constant for methods which take a 'direction' argument:\n * refers to the end of the timeline, or forwards in time.\n */",
@@ -2187,6 +2231,50 @@
   "secondPos" : 1101,
   "firstEndPos" : 2480,
   "secondEndPos" : 1247
+}, {
+  "firstType" : "expression_statement",
+  "secondType" : "public_field_definition",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "program",
+  "secondParentType" : "class_body",
+  "firstPos" : 2481,
+  "secondPos" : 1252,
+  "firstEndPos" : 2510,
+  "secondEndPos" : 1287
+}, {
+  "firstType" : ".",
+  "secondType" : ".",
+  "firstLabel" : ".",
+  "secondLabel" : ".",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 2494,
+  "secondPos" : 1279,
+  "firstEndPos" : 2495,
+  "secondEndPos" : 1280
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "FORWARDS",
+  "secondLabel" : "FORWARDS",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 2495,
+  "secondPos" : 1259,
+  "firstEndPos" : 2503,
+  "secondEndPos" : 1267
+}, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 2504,
+  "secondPos" : 1268,
+  "firstEndPos" : 2505,
+  "secondEndPos" : 1269
 }, {
   "firstType" : "comment",
   "secondType" : "comment",

@@ -858,7 +858,9 @@ public abstract class AbstractCall extends LeafExpression {
 				identicalExpression(call, replacementInfo, parameterToArgumentMap) &&
 				!identicalName(call) &&
 				(equalArguments(call) || reorderedArguments(call) || (allArgumentsReplaced && compatibleName(call, distance)) || (identicalOrReplacedArguments && !allArgumentsReplaced) || argumentsWithVariableDeclarationMapping ||
-				(nameMatch && argumentIntersection(call).size() > 0));
+				(nameMatch && argumentIntersection(call).size() > 0) ||
+				//an argument needs several replacements, i.e., this._updateSyncState(this._failedSyncCount >= T ? "ERROR" : "RECONNECTING", {...}) -> this.updateSyncState(this.failedSyncCount >= T ? SyncState.Error : SyncState.Reconnecting, {...}) (matrix-js-sdk 17dc1bda)
+				(!allArgumentsReplaced && equalArgumentsAfterReplacements(call, replacements)));
 	}
 
 	public boolean variableDeclarationInitializersRenamedWithIdenticalArguments(AbstractCall call) {

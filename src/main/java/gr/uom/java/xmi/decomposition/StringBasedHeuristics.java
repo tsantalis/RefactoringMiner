@@ -1955,6 +1955,15 @@ public class StringBasedHeuristics {
 		return depth == 0;
 	}
 
+	//the arguments added to the call of a variable holding a function are not split from the variable,
+	//i.e., callback(); -> resolve(snapshot); with callback and resolve parameters of lambdas (webpack 07d61d99)
+	private static boolean invokedVariable(Replacement replacement, String s1, String s2) {
+		int characterIndex1 = s1.indexOf(replacement.getAfter()) + replacement.getAfter().length();
+		int characterIndex2 = s2.indexOf(replacement.getAfter()) + replacement.getAfter().length();
+		return characterIndex1 < s1.length() && s1.charAt(characterIndex1) == '(' &&
+				characterIndex2 < s2.length() && s2.charAt(characterIndex2) == '(';
+	}
+
 	protected static boolean equalAfterNewArgumentAdditions(String s1, String s2, ReplacementInfo replacementInfo,
 			UMLOperationBodyMapper operationBodyMapper) {
 		VariableDeclarationContainer container1 = operationBodyMapper.getContainer1();
@@ -2023,7 +2032,7 @@ public class StringBasedHeuristics {
 				if(matchingAddedParameters.size() > 0) {
 					Replacement matchingReplacement = null;
 					for(Replacement replacement : replacementInfo.getReplacements()) {
-						if(replacement.getType().equals(ReplacementType.VARIABLE_NAME)) {
+						if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) && !invokedVariable(replacement, s1, s2)) {
 							List<UMLParameterDiff> parameterDiffList = operationSignatureDiff.isPresent() ? operationSignatureDiff.get().getParameterDiffList() : Collections.emptyList();
 							for(UMLParameterDiff parameterDiff : parameterDiffList) {
 								if(parameterDiff.isNameChanged() &&
@@ -2106,7 +2115,7 @@ public class StringBasedHeuristics {
 					if(matchingAttributes.size() > 0) {
 						Replacement matchingReplacement = null;
 						for(Replacement replacement : replacementInfo.getReplacements()) {
-							if(replacement.getType().equals(ReplacementType.VARIABLE_NAME)) {
+							if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) && !invokedVariable(replacement, s1, s2)) {
 								if(classDiff.getOriginalClass().containsAttributeWithName(replacement.getBefore()) &&
 										classDiff.getNextClass().containsAttributeWithName(replacement.getAfter())) {
 									matchingReplacement = replacement;
@@ -2193,12 +2202,7 @@ public class StringBasedHeuristics {
 							boolean isCastExpression =
 									indexOf1 > 0 && s1.charAt(indexOf1-1) == ')' &&
 									indexOf2 > 0 && s2.charAt(indexOf2-1) == ')';
-							//the arguments added to the call of a variable holding a function are not split from the variable,
-							//i.e., callback(); -> resolve(snapshot); with callback and resolve parameters of lambdas (webpack 07d61d99)
-							boolean isInvokedVariable =
-									characterIndex1 < s1.length() && s1.charAt(characterIndex1) == '(' &&
-									characterIndex2 < s2.length() && s2.charAt(characterIndex2) == '(';
-							if(!isVariableDeclarationReplacement && !isCastExpression && !isInvokedVariable &&
+							if(!isVariableDeclarationReplacement && !isCastExpression && !invokedVariable(replacement, s1, s2) &&
 									container1.getVariableDeclaration(replacement.getBefore()) != null &&
 									container2.getVariableDeclaration(replacement.getAfter()) != null) {
 								matchingReplacement = replacement;

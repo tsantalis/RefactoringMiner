@@ -1796,9 +1796,16 @@ public class VariableReplacementAnalysis {
 					boolean variableRenamedWithSameInitializer = false;
 					for(AbstractCodeMapping m : mappings) {
 						VariableDeclaration v1 = m.getFragment1().getVariableDeclaration(replacement.getBefore());
-						if(v1 != null && m.getFragment2().getVariableDeclarations().size() > 0) {
-							VariableDeclaration v2 = m.getFragment2().getVariableDeclarations().get(0);
-							if(v1.getInitializer() != null && v2.getInitializer() != null && splitVariables.contains(v2.getVariableName())) {
+						//the declaration of a split variable, which may not be the first one of a statement declaring several variables
+						VariableDeclaration v2 = null;
+						for(VariableDeclaration declaration : m.getFragment2().getVariableDeclarations()) {
+							if(splitVariables.contains(declaration.getVariableName())) {
+								v2 = declaration;
+								break;
+							}
+						}
+						if(v1 != null && v2 != null) {
+							if(v1.getInitializer() != null && v2.getInitializer() != null) {
 								if(v1.getInitializer().getString().equals(v2.getInitializer().getString()) && !ReplacementUtil.isDefaultValue(v1.getInitializer().getString(), LANG1)) {
 									variableRenamedWithSameInitializer = true;
 									break;

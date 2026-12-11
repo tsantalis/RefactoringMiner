@@ -1183,7 +1183,7 @@ public class UMLModelDiff {
 							renameDiffSet.first().getRenamedClass().equals(minClassMoveDiff.getMovedClass()))) {
 						UMLClassRenameDiff minClassRenameDiff = renameDiffSet.first();
 						int matchedMembers1 = minClassMoveDiff.getMatchResult().getMatchedOperations() + minClassMoveDiff.getMatchResult().getMatchedAttributes();
-						int matchedMembers2 = minClassRenameDiff.getMatchResult().getMatchedOperations() + minClassRenameDiff.getMatchResult().getMatchedAttributes();
+						int matchedMembers2 = matchedMembers(minClassRenameDiff, new UMLClassMatcher.RelaxedRename());
 						if(matchedMembers2 > matchedMembers1 && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
 							minClassRenameDiff.process();
 							classRenameDiffList.add(minClassRenameDiff);
@@ -1251,7 +1251,7 @@ public class UMLModelDiff {
 							renameDiffSet.first().getRenamedClass().equals(minClassMoveDiff.getMovedClass()))) {
 						UMLClassRenameDiff minClassRenameDiff = renameDiffSet.first();
 						int matchedMembers1 = minClassMoveDiff.getMatchResult().getMatchedOperations() + minClassMoveDiff.getMatchResult().getMatchedAttributes();
-						int matchedMembers2 = minClassRenameDiff.getMatchResult().getMatchedOperations() + minClassRenameDiff.getMatchResult().getMatchedAttributes();
+						int matchedMembers2 = matchedMembers(minClassRenameDiff, new UMLClassMatcher.RelaxedRename());
 						if(matchedMembers2 > matchedMembers1 && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
 							minClassRenameDiff.process();
 							classRenameDiffList.add(minClassRenameDiff);
@@ -1843,8 +1843,8 @@ public class UMLModelDiff {
 					if(!renameDiffSet.isEmpty() && !(renameDiffSet.first().getOriginalClass().equals(minClassRenameDiff.getOriginalClass()) &&
 							renameDiffSet.first().getRenamedClass().equals(minClassRenameDiff.getRenamedClass()))) {
 						UMLClassRenameDiff minClassRenameDiff2 = renameDiffSet.first();
-						int matchedMembers1 = minClassRenameDiff.getMatchResult().getMatchedOperations() + minClassRenameDiff.getMatchResult().getMatchedAttributes();
-						int matchedMembers2 = minClassRenameDiff2.getMatchResult().getMatchedOperations() + minClassRenameDiff2.getMatchResult().getMatchedAttributes();
+						int matchedMembers1 = matchedMembers(minClassRenameDiff, matcher);
+						int matchedMembers2 = matchedMembers(minClassRenameDiff2, matcher);
 						if(matchedMembers2 > matchedMembers1) {
 							minClassRenameDiff2.process();
 							classRenameDiffList.add(minClassRenameDiff2);
@@ -1923,8 +1923,8 @@ public class UMLModelDiff {
 					if(!renameDiffSet.isEmpty() && !(renameDiffSet.first().getOriginalClass().equals(minClassRenameDiff.getOriginalClass()) &&
 							renameDiffSet.first().getRenamedClass().equals(minClassRenameDiff.getRenamedClass()))) {
 						UMLClassRenameDiff minClassRenameDiff2 = renameDiffSet.first();
-						int matchedMembers1 = minClassRenameDiff.getMatchResult().getMatchedOperations() + minClassRenameDiff.getMatchResult().getMatchedAttributes();
-						int matchedMembers2 = minClassRenameDiff2.getMatchResult().getMatchedOperations() + minClassRenameDiff2.getMatchResult().getMatchedAttributes();
+						int matchedMembers1 = matchedMembers(minClassRenameDiff, matcher);
+						int matchedMembers2 = matchedMembers(minClassRenameDiff2, matcher);
 						if(matchedMembers2 > matchedMembers1) {
 							minClassRenameDiff2.process();
 							classRenameDiffList.add(minClassRenameDiff2);
@@ -2036,6 +2036,27 @@ public class UMLModelDiff {
 			return optimized;
 		}
 		return diffSet;
+	}
+
+	//the members a class existing in both versions shares with its rename counterpart are evidence of the rename only if the class lost them (or gained them),
+	//i.e., the Shadow Priest AlwaysBeCasting keeps suggestionThresholds, suggestions and statisticOrder, which it shares with the added MoonfireUptime,
+	//so the removed Moonfire, which shares statistic with MoonfireUptime, is the one renamed to it (WoWAnalyzer e8229fdf, issue #1257)
+	private int matchedMembers(UMLClassRenameDiff renameDiff, UMLClassMatcher matcher) {
+		MatchResult matchResult = renameDiff.getMatchResult();
+		int matchedMembers = matchResult.getMatchedOperations() + matchResult.getMatchedAttributes();
+		for(UMLClassDiff classDiff : commonClassDiffList) {
+			MatchResult keptMatchResult = null;
+			if(classDiff.getOriginalClass() == renameDiff.getOriginalClass()) {
+				keptMatchResult = matcher.match(classDiff.getNextClass(), renameDiff.getRenamedClass());
+			}
+			else if(classDiff.getNextClass() == renameDiff.getRenamedClass()) {
+				keptMatchResult = matcher.match(renameDiff.getOriginalClass(), classDiff.getOriginalClass());
+			}
+			if(keptMatchResult != null) {
+				return Math.max(0, matchedMembers - (keptMatchResult.getMatchedOperations() + keptMatchResult.getMatchedAttributes()));
+			}
+		}
+		return matchedMembers;
 	}
 
 	//a class matches a version of a class with the same name better than the other version of that class does, i.e., the removed npjdist.JointDistribution

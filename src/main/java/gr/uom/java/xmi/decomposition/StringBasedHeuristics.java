@@ -2193,7 +2193,12 @@ public class StringBasedHeuristics {
 							boolean isCastExpression =
 									indexOf1 > 0 && s1.charAt(indexOf1-1) == ')' &&
 									indexOf2 > 0 && s2.charAt(indexOf2-1) == ')';
-							if(!isVariableDeclarationReplacement && !isCastExpression &&
+							//the arguments added to the call of a variable holding a function are not split from the variable,
+							//i.e., callback(); -> resolve(snapshot); with callback and resolve parameters of lambdas (webpack 07d61d99)
+							boolean isInvokedVariable =
+									characterIndex1 < s1.length() && s1.charAt(characterIndex1) == '(' &&
+									characterIndex2 < s2.length() && s2.charAt(characterIndex2) == '(';
+							if(!isVariableDeclarationReplacement && !isCastExpression && !isInvokedVariable &&
 									container1.getVariableDeclaration(replacement.getBefore()) != null &&
 									container2.getVariableDeclaration(replacement.getAfter()) != null) {
 								matchingReplacement = replacement;

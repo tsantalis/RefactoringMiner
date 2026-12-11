@@ -2545,6 +2545,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
+	//the inner nodes of a recursive processInnerNodes call may already be mapped to other statements (openneuro 066066e0, PR #1259)
+	private boolean mappedToAnotherStatement(AbstractCodeFragment fragment2, AbstractCodeFragment fragment1) {
+		for(AbstractCodeMapping mapping : this.mappings) {
+			if(mapping.getFragment2().equals(fragment2) && !mapping.getFragment1().equals(fragment1)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private boolean isInvolvedInSplitConditional(AbstractCodeMapping mapping) {
 		for(Refactoring r : this.refactorings) {
 			if(r instanceof SplitConditionalRefactoring) {
@@ -7374,7 +7384,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(mapping.getFragment1() instanceof CompositeStatementObject && mapping.containsReplacement(ReplacementType.CONDITIONAL) && !isInvolvedInSplitConditional(mapping)) {
 				String s1 = mapping.getFragment1().getString();
 				for(CompositeStatementObject innerNode2 : innerNodes2) {
-					if(innerNode2.getExpressions().size() > 0 && s1.contains(innerNode2.getExpressions().get(0).getString()) &&
+					if(!mappedToAnotherStatement(innerNode2, mapping.getFragment1()) && innerNode2.getExpressions().size() > 0 && s1.contains(innerNode2.getExpressions().get(0).getString()) &&
 							!mapping.getFragment2().getString().contains(innerNode2.getExpressions().get(0).getString())) {
 						String s2 = innerNode2.getString();
 						List<AbstractCodeFragment> allUnmatchedNodes1 = new ArrayList<>();

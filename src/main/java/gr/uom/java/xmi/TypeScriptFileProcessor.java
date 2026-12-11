@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import org.refactoringminer.astDiff.utils.TypeScriptTreeGenerator;
+import org.refactoringminer.util.PathFileUtils;
 
 import com.caoccao.javet.swc4j.Swc4j;
 import com.caoccao.javet.swc4j.ast.clazz.Swc4jAstClassMethod;
@@ -209,6 +210,9 @@ public class TypeScriptFileProcessor {
 						typeAlias.setPackageName(typeAlias.getPackageName() + "." + namespaces);
 					}
 				}
+				if(PathFileUtils.isJavaScriptFile(filePath)) {
+					conventionallyPrivateMembers(moduleContainer.getNestedClasses());
+				}
 				umlModel.getClassList().addAll(moduleContainer.getNestedClasses());
 				umlModel.addClass(moduleClass);
 			}
@@ -218,6 +222,23 @@ public class TypeScriptFileProcessor {
 		}
 		catch(IOException | Swc4jCoreException e) {
 			
+		}
+	}
+
+	//JavaScript has no access modifiers, and a leading underscore marks a member as private by convention, like the @private JSDoc tag,
+	//i.e., SyncApi.prototype._sync = function(syncOptions) {...} -> private async sync(syncOptions: ISyncOptions): Promise<void> {...} (matrix-js-sdk 17dc1bda)
+	private static void conventionallyPrivateMembers(List<UMLClass> classes) {
+		for(UMLClass umlClass : classes) {
+			for(UMLOperation operation : umlClass.getOperations()) {
+				if(operation.getName().startsWith("_") && operation.getVisibility().equals(Visibility.PUBLIC)) {
+					operation.setVisibility(Visibility.PRIVATE);
+				}
+			}
+			for(UMLAttribute attribute : umlClass.getAttributes()) {
+				if(attribute.getName().startsWith("_") && attribute.getVisibility().equals(Visibility.PUBLIC)) {
+					attribute.setVisibility(Visibility.PRIVATE);
+				}
+			}
 		}
 	}
 

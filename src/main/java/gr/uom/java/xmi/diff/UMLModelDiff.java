@@ -3294,7 +3294,8 @@ public class UMLModelDiff {
 			}
 			else if(r instanceof AddParameterRefactoring) {
 				AddParameterRefactoring add = (AddParameterRefactoring)r;
-				if(add.getParameter().getType().equals(addedAttribute.getType()) && add.getParameter().getVariableName().equals(addedAttribute.getName()) &&
+				//implicitly typed lambda parameters have no type
+				if(add.getParameter().getType() != null && add.getParameter().getType().equals(addedAttribute.getType()) && add.getParameter().getVariableName().equals(addedAttribute.getName()) &&
 						add.getOperationAfter().getClassName().equals(addedAttribute.getClassName())) {
 					return true;
 				}

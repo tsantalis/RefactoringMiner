@@ -370,7 +370,10 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             Tree srcVarDeclaration = TreeUtilFunctions.findByLocationInfo(srcTree,srcUMLAttribute.getVariableDeclaration().getLocationInfo(),LANG1);
             Tree dstVarDeclaration = TreeUtilFunctions.findByLocationInfo(dstTree,dstUMLAttribute.getVariableDeclaration().getLocationInfo(),LANG2);
             mappingStore.addMapping(srcVarDeclaration,dstVarDeclaration);
-            if (initializerMapped && srcVarDeclaration != null && dstVarDeclaration != null && !srcVarDeclaration.getChildren().isEmpty() && !dstVarDeclaration.getChildren().isEmpty()) {
+            if (matchAssignmentWithField(srcVarDeclaration, dstVarDeclaration, mappingStore)) {
+                //the receiver of the assigned attribute is left unmapped
+            }
+            else if (initializerMapped && srcVarDeclaration != null && dstVarDeclaration != null && !srcVarDeclaration.getChildren().isEmpty() && !dstVarDeclaration.getChildren().isEmpty()) {
                 //the leaves of the initializers are matched through the initializer mapper, i.e., the object literals of StyleSheet.create({...}) through their attributes
                 new LeafMatcher(LANG1, LANG2).match(firstChildAfterComments(srcVarDeclaration, LANG1),firstChildAfterComments(dstVarDeclaration, LANG2),mappingStore);
                 com.github.gumtreediff.utils.Pair<Tree, Tree> equalOperators = Helpers.findPairOfType(srcVarDeclaration,dstVarDeclaration, LANG1.EQUAL_OPERATOR, LANG2.EQUAL_OPERATOR);
@@ -407,6 +410,59 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 srcUMLAttribute.getLocationInfo().getFilePath().equals(dstUMLAttribute.getLocationInfo().getFilePath()) && !isMovedAttribute) {
             ClassDeclarationMatcher.handleParentNamespace(srcAttr, dstAttr, mappingStore, LANG1, LANG2);
         }
+    }
+
+    //the assignment of a static attribute to its class, i.e., C.X = value; for the static attribute X of the ES5 class C
+    private static Tree staticAttributeAssignment(Tree declaration, Constants LANG) {
+        if (declaration == null || !declaration.getType().name.equals(LANG.EXPRESSION_STATEMENT)) return null;
+        Tree assignment = firstChildAfterComments(declaration, LANG);
+        if (assignment != null && assignment.getType().name.equals(LANG.ASSIGNMENT_EXPRESSION) && assignment.getChildren().size() == 3 &&
+                assignment.getChild(0).getType().name.equals(LANG.MEMBER_EXPRESSION) && assignment.getChild(0).getChildren().size() == 3 &&
+                assignment.getChild(0).getChild(0).getType().name.equals(LANG.SIMPLE_NAME))
+            return assignment;
+        return null;
+    }
+
+    //the name, the = and the value of the field, without the object the attribute is assigned to, which a field does not have,
+    //i.e., DeviceInfo.DeviceVerification = {...}; -> public static DeviceVerification = {...}; (matrix-js-sdk 17dc1bda deviceinfo.js)
+    private boolean matchAssignmentWithField(Tree srcDeclaration, Tree dstDeclaration, ExtendedMultiMappingStore mappingStore) {
+        Tree srcAssignment = staticAttributeAssignment(srcDeclaration, LANG1);
+        Tree dstAssignment = staticAttributeAssignment(dstDeclaration, LANG2);
+        if (srcDeclaration == null || dstDeclaration == null || (srcAssignment == null) == (dstAssignment == null)) return false;
+        Tree[] src = srcAssignment != null ? assignmentParts(srcAssignment) : fieldParts(srcDeclaration, LANG1);
+        Tree[] dst = dstAssignment != null ? assignmentParts(dstAssignment) : fieldParts(dstDeclaration, LANG2);
+        if (src == null || dst == null || src[0] == null || dst[0] == null || src[2] == null || dst[2] == null) return false;
+        for (int i = 0; i < 2; i++) {
+            if (src[i] != null && dst[i] != null && !mappingStore.isSrcMapped(src[i]) && !mappingStore.isDstMapped(dst[i]))
+                mappingStore.addMapping(src[i], dst[i]);
+        }
+        new LeafMatcher(LANG1, LANG2).match(src[2], dst[2], mappingStore);
+        return true;
+    }
+
+    //the name, the = and the value of the assignment
+    private static Tree[] assignmentParts(Tree assignment) {
+        Tree target = assignment.getChild(0);
+        return new Tree[] {target.getChild(target.getChildren().size()-1), assignment.getChild(1), assignment.getChild(2)};
+    }
+
+    //the name, the = and the value of the field, i.e., DeviceVerification, = and {...} in public static DeviceVerification = {...};
+    private static Tree[] fieldParts(Tree field, Constants LANG) {
+        List<Tree> children = field.getChildren();
+        for (int i = 0; i < children.size(); i++) {
+            if (children.get(i).getType().name.equals(LANG.EQUAL_OPERATOR)) {
+                //the name precedes the type annotation, i.e., x in x: number = 1
+                Tree name = null;
+                for (int j = i-1; j >= 0 && name == null; j--) {
+                    String type = children.get(j).getType().name;
+                    if (type.equals(LANG.PROPERTY_IDENTIFIER) || type.equals(LANG.PRIVATE_PROPERTY_IDENTIFIER))
+                        name = children.get(j);
+                }
+                Tree value = i+1 < children.size() ? children.get(i+1) : null;
+                return new Tree[] {name, children.get(i), value};
+            }
+        }
+        return null;
     }
 
     private void matchFieldAllModifiers(Tree srcFieldDeclaration, Tree dstFieldDeclaration, UMLAttribute srcUMLAttribute, UMLAttribute dstUMLAttribute, ExtendedMultiMappingStore mappingStore) {

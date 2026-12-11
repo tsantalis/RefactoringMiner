@@ -8273,27 +8273,18 @@ public class UMLModelDiff {
 		List<UMLAttribute> attributes = new ArrayList<UMLAttribute>();
 		if(className.contains(".") && isAnonymousClassName(className) && addedOperationInvocation.getLANG().equals(Constants.JAVA)) {
 			//add enclosing class fields + anonymous class fields
-			String[] tokens = className.split("\\.");
-			String anonymousID = "";
-			for(int i=tokens.length-1; i>=0; i--) {
-				String token = tokens[i];
-				if(StringDistance.isNumeric(token) || Character.isLowerCase(token.charAt(0))) {
-					anonymousID = "." + token + anonymousID;
-				}
-				else {
-					break;
-				}
-			}
 			umlClassDiff = getUMLClassDiff(className);
-			if(umlClassDiff == null) {
-				String enclosingClassName = className.substring(0, className.indexOf(anonymousID));
-				umlClassDiff = getUMLClassDiff(enclosingClassName);
+			if(umlClassDiff == null && mapper.getClassDiff() instanceof UMLClassBaseDiff enclosingClassDiff) {
+				//the code path of the anonymous class may start with a constructor name, so the enclosing class is taken from the mapper
+				umlClassDiff = enclosingClassDiff;
 			}
-			attributes.addAll(umlClassDiff.originalClassAttributesOfType(addedOperation.getClassName()));
-			for(UMLAnonymousClass anonymousClass : umlClassDiff.getOriginalClass().getAnonymousClassList()) {
-				if(className.equals(anonymousClass.getCodePath())) {
-					attributes.addAll(anonymousClass.attributesOfType(addedOperation.getClassName()));
-					break;
+			if(umlClassDiff != null) {
+				attributes.addAll(umlClassDiff.originalClassAttributesOfType(addedOperation.getClassName()));
+				for(UMLAnonymousClass anonymousClass : umlClassDiff.getOriginalClass().getAnonymousClassList()) {
+					if(className.equals(anonymousClass.getCodePath())) {
+						attributes.addAll(anonymousClass.attributesOfType(addedOperation.getClassName()));
+						break;
+					}
 				}
 			}
 		}

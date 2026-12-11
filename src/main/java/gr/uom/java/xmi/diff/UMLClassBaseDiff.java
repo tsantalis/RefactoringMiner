@@ -2949,8 +2949,11 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 					removedOperationsToBeRemoved.add(removedOperation);
 					addedOperationsToBeRemoved.add(addedOperation);
 				}
+				//the overloads differing only in the bounds of their type parameters are paired once,
+				//i.e., diffCollection<T extends foundry.data.ActiveEffectSource>(...) -> diffCollection<T extends foundry.documents.ActiveEffectSource>(...) (pf2e 4a785a63)
 				else if(removedOperation.equalsIgnoringTypeParameters(addedOperation) && !differentParameterNames(removedOperation, addedOperation) &&
-						Math.abs(removedOperations.size() - addedOperations.size()) <= 1 && !testAnnotationMismatch(removedOperation, addedOperation)) {
+						Math.abs(removedOperations.size() - addedOperations.size()) <= 1 && !testAnnotationMismatch(removedOperation, addedOperation) &&
+						!removedOperationsToBeRemoved.contains(removedOperation) && !addedOperationsToBeRemoved.contains(addedOperation)) {
 					UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
 					this.addOperationBodyMapper(operationBodyMapper);
 					removedOperationsToBeRemoved.add(removedOperation);

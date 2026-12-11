@@ -305,8 +305,7 @@ public class TypeScriptFileProcessor {
 		if(typeParams.isPresent()) {
 			List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 			for(Swc4jAstTsTypeParam param : list) {
-				LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 				operation.addTypeParameter(umlTypeParameter);
 			}
 		}
@@ -432,8 +431,7 @@ public class TypeScriptFileProcessor {
 		if(typeParams.isPresent()) {
 			List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 			for(Swc4jAstTsTypeParam param : list) {
-				LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 				operation.addTypeParameter(umlTypeParameter);
 			}
 		}

@@ -799,8 +799,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			if(typeParams.isPresent()) {
 				List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 				for(Swc4jAstTsTypeParam param : list) {
-					LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-					UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+					UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 					umlClass.addTypeParameter(umlTypeParameter);
 				}
 			}
@@ -865,8 +864,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			if(typeParams.isPresent()) {
 				List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 				for(Swc4jAstTsTypeParam param : list) {
-					LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-					UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+					UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 					umlClass.addTypeParameter(umlTypeParameter);
 				}
 			}
@@ -1014,8 +1012,7 @@ public class TypeScriptOperationBody extends OperationBody {
 				if(typeParams.isPresent()) {
 					List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 					for(Swc4jAstTsTypeParam param : list) {
-						LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-						UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+						UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 						umlClass.addTypeParameter(umlTypeParameter);
 					}
 				}
@@ -1047,8 +1044,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			Optional<Swc4jAstTsTypeParamDecl> typeParams = typeAliasDecl.getTypeParams();
 			if(typeParams.isPresent()) {
 				for(Swc4jAstTsTypeParam param : typeParams.get().getParams()) {
-					LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-					typeAlias.addTypeParameter(new UMLTypeParameter(param.getName().getSym(), locationInfo));
+					typeAlias.addTypeParameter(new UMLTypeParameter(sourceFolder, filePath, fileContent, param));
 				}
 			}
 			if(container instanceof ModuleContainer module) {
@@ -1113,8 +1109,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			if(typeParams.isPresent()) {
 				List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 				for(Swc4jAstTsTypeParam param : list) {
-					LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-					UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+					UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 					umlClass.addTypeParameter(umlTypeParameter);
 				}
 			}
@@ -1179,8 +1174,7 @@ public class TypeScriptOperationBody extends OperationBody {
 		if(typeParams.isPresent()) {
 			List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 			for(Swc4jAstTsTypeParam param : list) {
-				LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 				operation.addTypeParameter(umlTypeParameter);
 			}
 		}
@@ -1812,8 +1806,7 @@ public class TypeScriptOperationBody extends OperationBody {
 		if(typeParams.isPresent()) {
 			List<Swc4jAstTsTypeParam> list = typeParams.get().getParams();
 			for(Swc4jAstTsTypeParam param : list) {
-				LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent);
-				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(param.getName().getSym(), locationInfo);
+				UMLTypeParameter umlTypeParameter = new UMLTypeParameter(sourceFolder, filePath, fileContent, param);
 				umlClass.addTypeParameter(umlTypeParameter);
 			}
 		}

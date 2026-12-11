@@ -3,6 +3,9 @@ package gr.uom.java.xmi;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeParam;
+
+import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.diff.CodeRange;
 
 public class UMLTypeParameter implements AnnotationProvider {
@@ -16,6 +19,14 @@ public class UMLTypeParameter implements AnnotationProvider {
 		this.locationInfo = locationInfo;
 		this.typeBounds = new ArrayList<UMLType>();
 		this.annotations = new ArrayList<UMLAnnotation>();
+	}
+
+	//the constraint of a TypeScript type parameter is its bound, i.e., T extends ActorType
+	public UMLTypeParameter(String sourceFolder, String filePath, String fileContent, Swc4jAstTsTypeParam param) {
+		this(param.getName().getSym(), new LocationInfo(sourceFolder, filePath, param, CodeElementType.TYPE_PARAMETER, fileContent));
+		if(param.getConstraint().isPresent()) {
+			addTypeBound(UMLType.extractTypeObject(sourceFolder, filePath, fileContent, param.getConstraint().get(), 0));
+		}
 	}
 
 	public String getName() {

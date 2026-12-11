@@ -332,7 +332,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             Tree dstTypeParam = TreeUtilFunctions.findByLocationInfo(dstTypeDeclaration, commonTypeParamSet.getRight().getLocationInfo(), LANG2);
             if(srcTypeParam == null || dstTypeParam == null)
                 continue;
-            if (i < commonTypeParameters)
+            //the type parameters with the same name and a changed bound are matched like the common ones, i.e., TDocument extends NoteDocument -> TDocument extends NoteDocument<null> (pf2e 4a785a63 note.d.ts)
+            if (i < commonTypeParameters || commonTypeParamSet.getLeft().getName().equals(commonTypeParamSet.getRight().getName()))
                 Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
             else
                 Helpers.matchChangedTypeParameters(srcTypeParam,dstTypeParam,mappingStore);

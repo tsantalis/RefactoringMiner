@@ -1012,7 +1012,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 			if(this.parameters.size() != operation.parameters.size())
 				return false;
 		}
-		if(!equalTypeParameters(operation))
+		if(!equalTypeParametersIgnoringChangedBounds(operation))
 			return false;
 		int i=0;
 		for(UMLParameter thisParameter : this.parameters) {
@@ -1065,7 +1065,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 			if(this.parameters.size() != operation.parameters.size())
 				return false;
 		}
-		if(!equalTypeParameters(operation))
+		if(!equalTypeParametersIgnoringChangedBounds(operation))
 			return false;
 		int i=0;
 		for(UMLParameter thisParameter : this.parameters) {
@@ -1751,6 +1751,25 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 			return this.equalReturnParameter(operation) && this.equalParameterTypes(operation) || renamedTypeParameters(operation);
 		}
 		return this.typeParameters.equals(operation.typeParameters);
+	}
+
+	//the bounds of type parameters are types, so the signatures ignoring changed types accept the same type parameters with changed bounds and renamed ones,
+	//i.e., static registerSheet<TDocument extends ClientDocument | ClientDocument2>(documentClass: ConstructorOf<TDocument>, ...): void;
+	//-> static registerSheet<T extends foundry.abstract.Document & { get sheet(): FormApplication<T> }>(documentClass: ConstructorOf<T>, ...): void; (pf2e 4a785a63)
+	private boolean equalTypeParametersIgnoringChangedBounds(UMLOperation operation) {
+		if(equalTypeParameters(operation))
+			return true;
+		if(this.typeParameters.size() != operation.typeParameters.size())
+			return false;
+		boolean sameNames = true;
+		boolean renamed = true;
+		for(int i=0; i<this.typeParameters.size(); i++) {
+			if(this.typeParameters.get(i).getName().equals(operation.typeParameters.get(i).getName()))
+				renamed = false;
+			else
+				sameNames = false;
+		}
+		return sameNames || renamed;
 	}
 
 	//the type parameters renamed with the same bounds, i.e., <T extends foundry.abstract.Document> -> <TDocument extends foundry.abstract.Document> (pf2e 4a785a63)

@@ -1591,7 +1591,7 @@ public class StringBasedHeuristics {
 	}
 
 	protected static boolean differOnlyInDefaultInitializer(String s1, String s2, List<VariableDeclaration> variableDeclarations1, List<VariableDeclaration> variableDeclarations2,
-			AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+			AbstractCodeFragment statement1, AbstractCodeFragment statement2, UMLAbstractClassDiff classDiff) {
 		if(variableDeclarations1.size() > 0 && variableDeclarations1.toString().equals(variableDeclarations2.toString())) {
 			Constants LANG1 = PathFileUtils.getLang(variableDeclarations1.get(0).getLocationInfo().getFilePath());
 			Constants LANG2 = PathFileUtils.getLang(variableDeclarations2.get(0).getLocationInfo().getFilePath());
@@ -1638,8 +1638,30 @@ public class StringBasedHeuristics {
 			if(variableName1.equals(variableName2) && variableName1.contains(".")) {
 				return true;
 			}
+			//the same attribute renamed by the class, i.e., this._filter = opts.filter || null; and this.filter = opts.filter; for _filter renamed to filter (matrix-js-sdk 17dc1bda event-timeline-set.js)
+			if(variableName1.startsWith(LANG1.THIS_DOT) && variableName2.startsWith(LANG2.THIS_DOT) &&
+					renamedAttribute(variableName1.substring(LANG1.THIS_DOT.length()), variableName2.substring(LANG2.THIS_DOT.length()), classDiff)) {
+				return true;
+			}
 		}
 		return false;
+	}
+
+	private static String withoutLeadingUnderscore(String name) {
+		return name.startsWith("_") ? name.substring(1) : name;
+	}
+
+	//the attribute whose leading underscore, the JavaScript private marker, became a modifier, i.e., _filter and private filter,
+	//as only the original class has the first name and only the next class has the second one (the removed and added attributes are not known yet when the operation bodies are mapped)
+	private static boolean renamedAttribute(String attributeName1, String attributeName2, UMLAbstractClassDiff classDiff) {
+		if(classDiff == null || attributeName1.equals(attributeName2))
+			return false;
+		if(!withoutLeadingUnderscore(attributeName1).equals(withoutLeadingUnderscore(attributeName2)))
+			return false;
+		List<UMLAttribute> attributes1 = classDiff.getOriginalClass().getAttributes();
+		List<UMLAttribute> attributes2 = classDiff.getNextClass().getAttributes();
+		return attributes1.stream().anyMatch(a -> a.getName().equals(attributeName1)) && attributes2.stream().noneMatch(a -> a.getName().equals(attributeName1)) &&
+				attributes2.stream().anyMatch(a -> a.getName().equals(attributeName2)) && attributes1.stream().noneMatch(a -> a.getName().equals(attributeName2));
 	}
 
 	private static boolean numberLiteralInitializer(VariableDeclaration variableDeclaration) {
@@ -3739,6 +3761,16 @@ public class StringBasedHeuristics {
 			}
 			if(variableRename && fieldInitializationWithParemeter1 != fieldInitializationWithParemeter2 && inv2 == null) {
 				return true;
+			}
+			//the attribute assigned by the first constructor is declared by a parameter property of the second constructor, which is its counterpart,
+			//i.e., this.room = room; and this.filter = opts.filter; for constructor(public readonly room: Room, ...) (matrix-js-sdk 17dc1bda event-timeline-set.js)
+			if(variableRename && variableName1.startsWith(LANG1.THIS_DOT) && variableName2.startsWith(LANG2.THIS_DOT) && mapper.getContainer2().isConstructor()) {
+				String attributeName1 = variableName1.substring(LANG1.THIS_DOT.length());
+				String attributeName2 = variableName2.substring(LANG2.THIS_DOT.length());
+				if(!attributeName1.equals(attributeName2) &&
+						mapper.getContainer2().getParameterDeclarationList().stream().anyMatch(p -> p.isAttribute() && p.getVariableName().equals(attributeName1))) {
+					return true;
+				}
 			}
 		}
 		else if(string1.contains(LANG1.ASSIGNMENT) && statement1.getString().endsWith(LANG1.STATEMENT_TERMINATION) && string2.contains(LANG2.ASSIGNMENT) && statement2.getString().endsWith(LANG2.STATEMENT_TERMINATION) && containsMethodSignatureOfAnonymousClass1 != containsMethodSignatureOfAnonymousClass2) {

@@ -461,6 +461,17 @@
   "firstEndPos" : 2451,
   "secondEndPos" : 1350
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_unstable_statusMessage",
+  "secondLabel" : "unstable_statusMessage",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 2422,
+  "secondPos" : 1323,
+  "firstEndPos" : 2445,
+  "secondEndPos" : 1345
+}, {
   "firstType" : "=",
   "secondType" : "=",
   "firstLabel" : "=",
@@ -504,17 +515,6 @@
   "secondPos" : 1349,
   "firstEndPos" : 2450,
   "secondEndPos" : 1350
-}, {
-  "firstType" : "expression_statement",
-  "secondType" : "public_field_definition",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "class_body",
-  "firstPos" : 2456,
-  "secondPos" : 854,
-  "firstEndPos" : 2482,
-  "secondEndPos" : 880
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",
@@ -576,17 +576,6 @@
   "firstLabel" : "displayName",
   "secondLabel" : "displayName",
   "firstParentType" : "member_expression",
-  "secondParentType" : "public_field_definition",
-  "firstPos" : 2461,
-  "secondPos" : 861,
-  "firstEndPos" : 2472,
-  "secondEndPos" : 872
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "displayName",
-  "secondLabel" : "displayName",
-  "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
   "firstPos" : 2461,
   "secondPos" : 3099,
@@ -625,17 +614,6 @@
   "secondPos" : 3119,
   "firstEndPos" : 2482,
   "secondEndPos" : 3120
-}, {
-  "firstType" : "expression_statement",
-  "secondType" : "public_field_definition",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "class_body",
-  "firstPos" : 2487,
-  "secondPos" : 886,
-  "firstEndPos" : 2516,
-  "secondEndPos" : 915
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",
@@ -697,17 +675,6 @@
   "firstLabel" : "rawDisplayName",
   "secondLabel" : "rawDisplayName",
   "firstParentType" : "member_expression",
-  "secondParentType" : "public_field_definition",
-  "firstPos" : 2492,
-  "secondPos" : 893,
-  "firstEndPos" : 2506,
-  "secondEndPos" : 907
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "rawDisplayName",
-  "secondLabel" : "rawDisplayName",
-  "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
   "firstPos" : 2492,
   "secondPos" : 3134,
@@ -746,17 +713,6 @@
   "secondPos" : 3157,
   "firstEndPos" : 2516,
   "secondEndPos" : 3158
-}, {
-  "firstType" : "expression_statement",
-  "secondType" : "public_field_definition",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "class_body",
-  "firstPos" : 2521,
-  "secondPos" : 921,
-  "firstEndPos" : 2543,
-  "secondEndPos" : 945
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",
@@ -812,17 +768,6 @@
   "secondPos" : 3171,
   "firstEndPos" : 2526,
   "secondEndPos" : 3172
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "avatarUrl",
-  "secondLabel" : "avatarUrl",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "public_field_definition",
-  "firstPos" : 2526,
-  "secondPos" : 928,
-  "firstEndPos" : 2535,
-  "secondEndPos" : 937
 }, {
   "firstType" : "property_identifier",
   "secondType" : "property_identifier",
@@ -1175,17 +1120,6 @@
   "secondPos" : 1267,
   "firstEndPos" : 2707,
   "secondEndPos" : 1268
-}, {
-  "firstType" : ";",
-  "secondType" : ";",
-  "firstLabel" : ";",
-  "secondLabel" : ";",
-  "firstParentType" : "expression_statement",
-  "secondParentType" : "object_type",
-  "firstPos" : 2707,
-  "secondPos" : 1204,
-  "firstEndPos" : 2708,
-  "secondEndPos" : 1205
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",

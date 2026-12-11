@@ -1485,17 +1485,6 @@
   "secondEndPos" : 2249
 }, {
   "firstType" : "expression_statement",
-  "secondType" : "public_field_definition",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "class_body",
-  "firstPos" : 1806,
-  "secondPos" : 2273,
-  "firstEndPos" : 1844,
-  "secondEndPos" : 2311
-}, {
-  "firstType" : "expression_statement",
   "secondType" : "expression_statement",
   "firstLabel" : "",
   "secondLabel" : "",
@@ -1610,17 +1599,6 @@
   "firstLabel" : "localStorage",
   "secondLabel" : "localStorage",
   "firstParentType" : "member_expression",
-  "secondParentType" : "public_field_definition",
-  "firstPos" : 1831,
-  "secondPos" : 2290,
-  "firstEndPos" : 1843,
-  "secondEndPos" : 2302
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "localStorage",
-  "secondLabel" : "localStorage",
-  "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
   "firstPos" : 1831,
   "secondPos" : 2502,
@@ -1648,6 +1626,17 @@
   "secondPos" : 2317,
   "firstEndPos" : 1911,
   "secondEndPos" : 2371
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_oobMembers",
+  "secondLabel" : "oobMembers",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 1854,
+  "secondPos" : 2325,
+  "firstEndPos" : 1865,
+  "secondEndPos" : 2335
 }, {
   "firstType" : "=",
   "secondType" : "=",
@@ -1714,6 +1703,17 @@
   "secondPos" : 2404,
   "firstEndPos" : 1941,
   "secondEndPos" : 2430
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_clientOptions",
+  "secondLabel" : "clientOptions",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 1921,
+  "secondPos" : 2412,
+  "firstEndPos" : 1935,
+  "secondEndPos" : 2425
 }, {
   "firstType" : "=",
   "secondType" : "=",

@@ -17,6 +17,8 @@ import org.refactoringminer.astDiff.models.ExtendedMultiMappingStore;
 import org.refactoringminer.astDiff.models.OptimizationData;
 import org.refactoringminer.astDiff.utils.Constants;
 import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
+import org.refactoringminer.util.PathFileUtils;
+import gr.uom.java.xmi.decomposition.replacement.Replacement;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -257,6 +259,9 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
             } else if (refactoring instanceof MergeConditionalRefactoring) {
                 MergeConditionalRefactoring mergeConditionalRefactoring = (MergeConditionalRefactoring) refactoring;
                 optimizationData.getLastStepMappings().addAll(mergeConditionalRefactoring.getSubExpressionMappings());
+            } else if (refactoring instanceof ReplaceConditionalWithTernaryRefactoring) {
+                ReplaceConditionalWithTernaryRefactoring replaceConditionalWithTernaryRefactoring = (ReplaceConditionalWithTernaryRefactoring) refactoring;
+                optimizationData.getLastStepMappings().addAll(replaceConditionalWithTernaryRefactoring.getSubExpressionMappings());
             } else if (refactoring instanceof ReplaceGenericWithDiamondRefactoring) {
                 ReplaceGenericWithDiamondRefactoring replaceGenericWithDiamondRefactoring = (ReplaceGenericWithDiamondRefactoring) refactoring;
                 optimizationData.getLastStepMappings().addAll(replaceGenericWithDiamondRefactoring.getSubExpressionMappings());
@@ -405,6 +410,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                         if (srcSimpleName != null && dstSimpleName != null)
                             optimizationData.getSubtreeMappings().addMapping(srcSimpleName,dstSimpleName);
                     }
+                    matchRenamedAttributeAccesses(srcTree, dstTree, reference, originalName, renamedName, mappingStore);
                 }
             }
             else if (refactoring instanceof ExtractTypeAliasRefactoring extractTypeAliasRefactoring) {
@@ -425,6 +431,64 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
             }
         }
 
+    }
+
+    //the accesses of a renamed attribute the model replaced in a reference, i.e., this._roomId -> this.roomId in
+    //this._roomId = eventTimelineSet.room ? eventTimelineSet.room.roomId : null; -> this.roomId = eventTimelineSet.room?.roomId ?? null; (matrix-js-sdk 17dc1bda event-timeline.js),
+    //where the statements are not isostructural and the tree matcher pairs the name roomId of eventTimelineSet.room.roomId with the renamed attribute,
+    //so the names of the renamed attribute are mapped, and the member name they displaced is mapped with the same member of the mapped member access
+    private void matchRenamedAttributeAccesses(Tree srcTree, Tree dstTree, AbstractCodeMapping reference, String originalName, String renamedName, ExtendedMultiMappingStore mappingStore) {
+        if (!reference.getFragment1().getLocationInfo().getFilePath().equals(srcPath) || !reference.getFragment2().getLocationInfo().getFilePath().equals(dstPath))
+            return;
+        gr.uom.java.xmi.Constants MODEL_LANG1 = PathFileUtils.getLang(srcPath);
+        gr.uom.java.xmi.Constants MODEL_LANG2 = PathFileUtils.getLang(dstPath);
+        Constants LANG1 = new Constants(srcPath);
+        Constants LANG2 = new Constants(dstPath);
+        for (Replacement replacement : reference.getReplacements()) {
+            if (!replacement.getBefore().equals(MODEL_LANG1.THIS_DOT + originalName) || !replacement.getAfter().equals(MODEL_LANG2.THIS_DOT + renamedName))
+                continue;
+            List<LeafExpression> expressions1 = reference.getFragment1().findExpression(replacement.getBefore());
+            List<LeafExpression> expressions2 = reference.getFragment2().findExpression(replacement.getAfter());
+            if (expressions1.size() != 1 || expressions2.size() != 1)
+                continue;
+            Tree access1 = TreeUtilFunctions.findByLocationInfo(srcTree, expressions1.get(0).getLocationInfo(), LANG1);
+            Tree access2 = TreeUtilFunctions.findByLocationInfo(dstTree, expressions2.get(0).getLocationInfo(), LANG2);
+            if (access1 == null || access2 == null || access1.isLeaf() || access2.isLeaf())
+                continue;
+            Tree name1 = access1.getChild(access1.getChildren().size() - 1);
+            Tree name2 = access2.getChild(access2.getChildren().size() - 1);
+            if (!name1.isLeaf() || !name2.isLeaf() || !name1.getLabel().equals(originalName) || !name2.getLabel().equals(renamedName))
+                continue;
+            Set<Tree> dsts1 = mappingStore.getDsts(name1);
+            if (dsts1 != null && dsts1.contains(name2))
+                continue;
+            Set<Tree> srcs2 = mappingStore.getSrcs(name2);
+            List<Tree> displaced = srcs2 == null ? List.of() : new ArrayList<>(srcs2);
+            if (dsts1 != null)
+                for (Tree dst : new ArrayList<>(dsts1))
+                    mappingStore.removeMapping(name1, dst);
+            for (Tree src : displaced)
+                mappingStore.removeMapping(src, name2);
+            mappingStore.addMapping(name1, name2);
+            for (Tree src : displaced)
+                matchMemberNameWithinMappedParent(src, mappingStore);
+        }
+    }
+
+    //the member name with the same label and position in the member access its own member access is mapped with
+    private static void matchMemberNameWithinMappedParent(Tree name1, ExtendedMultiMappingStore mappingStore) {
+        Tree parent1 = name1.getParent();
+        if (parent1 == null || mappingStore.isSrcMapped(name1) || !mappingStore.isSrcMapped(parent1))
+            return;
+        for (Tree parent2 : mappingStore.getDsts(parent1)) {
+            if (!parent2.getType().name.equals(parent1.getType().name) || parent2.getChildren().size() != parent1.getChildren().size())
+                continue;
+            Tree name2 = parent2.getChild(parent1.getChildPosition(name1));
+            if (name2.isLeaf() && name2.getType().name.equals(name1.getType().name) && name2.getLabel().equals(name1.getLabel()) && !mappingStore.isDstMapped(name2)) {
+                mappingStore.addMapping(name1, name2);
+                return;
+            }
+        }
     }
 
     //the name of a declared variable, the first node labeled with it, i.e., the last child of a Java VariableDeclarationFragment,

@@ -50,6 +50,7 @@ import gr.uom.java.xmi.diff.AssumeRefactoring;
 import gr.uom.java.xmi.diff.ExtractVariableRefactoring;
 import gr.uom.java.xmi.diff.InlineOperationRefactoring;
 import gr.uom.java.xmi.diff.InlineVariableRefactoring;
+import gr.uom.java.xmi.diff.ReplaceConditionalWithTernaryRefactoring;
 import gr.uom.java.xmi.diff.InvertConditionRefactoring;
 import gr.uom.java.xmi.diff.LeafMappingProvider;
 import gr.uom.java.xmi.diff.MergeCatchRefactoring;
@@ -1401,6 +1402,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			
 			detectExtractVariableWithinUnmatchedStatements(operation1, operation2);
 			detectInlineVariableWithinUnmatchedStatements(operation1, operation2);
+			detectConditionalOverridingDefaultValue();
 			processRemainingAnonymousClasses(classDiff, operation1.getAnonymousClassList(), body1.getAllAnonymousClassDeclarations(), operation2.getAnonymousClassList(), body2.getAllAnonymousClassDeclarations());
 		}
 		AbstractExpression defaultExpression1 = operation1.getDefaultExpression();
@@ -1957,6 +1959,91 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 		}
 		nonMappedLeavesT2.removeAll(leavesToBeRemovedT2);
+	}
+
+	//the default value assigned before the conditional overriding it and the overriding value merged into one conditional expression,
+	//i.e., this._x = 7 * 24 * 3600 * 1000; if (params.config.x !== undefined) { this._x = params.config.x; } and this.x = params.config?.x ?? 7 * 24 * 3600 * 1000;
+	//where the overriding assignment is mapped and the default value becomes an operand of the conditional expression (matrix-js-sdk 17dc1bda megolm.js)
+	private void detectConditionalOverridingDefaultValue() {
+		for(AbstractCodeMapping mapping : new ArrayList<>(mappings)) {
+			if(!(mapping instanceof LeafMapping))
+				continue;
+			AbstractCodeFragment override1 = mapping.getFragment1();
+			AbstractCodeFragment statement2 = mapping.getFragment2();
+			CompositeStatementObject conditional1 = conditionalWithSoleStatement(override1);
+			if(conditional1 == null || !nonMappedInnerNodesT1.contains(conditional1))
+				continue;
+			String[] assignment1 = assignmentParts(override1, LANG1);
+			String[] assignment2 = assignmentParts(statement2, LANG2);
+			if(assignment1 == null || assignment2 == null)
+				continue;
+			Set<String> defaultValues2 = defaultOperands(statement2, assignment2[1], LANG2);
+			for(AbstractCodeFragment default1 : getNonMappedLeavesT1()) {
+				String[] defaultAssignment1 = assignmentParts(default1, LANG1);
+				if(defaultAssignment1 != null && default1.getParent() == conditional1.getParent() &&
+						default1.getLocationInfo().getStartOffset() < conditional1.getLocationInfo().getStartOffset() &&
+						defaultAssignment1[0].equals(assignment1[0]) && defaultValues2.contains(defaultAssignment1[1])) {
+					List<LeafExpression> expressions1 = default1.findExpression(defaultAssignment1[1]);
+					List<LeafExpression> expressions2 = statement2.findExpression(defaultAssignment1[1]);
+					if(expressions1.size() == 1 && expressions2.size() == 1) {
+						ReplaceConditionalWithTernaryRefactoring refactoring = new ReplaceConditionalWithTernaryRefactoring(conditional1, statement2, container1, container2);
+						refactoring.addSubExpressionMapping(new LeafMapping(expressions1.get(0), expressions2.get(0), container1, container2));
+						refactorings.add(refactoring);
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	//the if statement without else branch whose only statement is the given one
+	private static CompositeStatementObject conditionalWithSoleStatement(AbstractCodeFragment statement) {
+		CompositeStatementObject parent = statement.getParent();
+		if(parent != null && parent.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) && parent.getStatements().size() == 1) {
+			parent = parent.getParent();
+		}
+		if(parent != null && parent.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT) && parent.getStatements().size() == 1) {
+			return parent;
+		}
+		return null;
+	}
+
+	//the assigned variable and the assigned value of a statement that is a single assignment, including the attribute assignments declaring attributes, i.e., this.x = v;,
+	//or a single declaration with initializer
+	private static String[] assignmentParts(AbstractCodeFragment statement, Constants LANG) {
+		if(statement.getAssignments().size() == 1) {
+			String assignment = statement.getAssignments().get(0).getString();
+			int index = assignment.indexOf(LANG.ASSIGNMENT);
+			if(index > 0 && statement.getString().startsWith(assignment))
+				return new String[] {assignment.substring(0, index).strip(), assignment.substring(index + LANG.ASSIGNMENT.length()).strip()};
+			return null;
+		}
+		if(statement.getAssignments().isEmpty() && statement.getVariableDeclarations().size() == 1) {
+			VariableDeclaration declaration = statement.getVariableDeclarations().get(0);
+			if(declaration.getInitializer() != null)
+				return new String[] {declaration.getVariableName(), declaration.getInitializer().getString()};
+		}
+		return null;
+	}
+
+	//the operands a conditional expression covering the value yields when its condition does not hold, i.e., d in v ?? d, or a branch of c ? v : d
+	private static Set<String> defaultOperands(AbstractCodeFragment statement, String value, Constants LANG) {
+		Set<String> operands = new LinkedHashSet<>();
+		for(TernaryOperatorExpression ternary : statement.getTernaryOperatorExpressions()) {
+			if(ternary.getExpression().equals(value)) {
+				operands.add(ternary.getThenExpression().getString());
+				operands.add(ternary.getElseExpression().getString());
+			}
+		}
+		String nullishCoalescing = " ?? ";
+		if(LANG.equals(Constants.TYPESCRIPT) && value.contains(nullishCoalescing)) {
+			for(LeafExpression infix : statement.getInfixExpressions()) {
+				if(infix.getString().equals(value)) {
+					operands.add(value.substring(value.lastIndexOf(nullishCoalescing) + nullishCoalescing.length()));
+				}
+			}
+		}
+		return operands;
 	}
 
 	private void detectInlineVariableWithinUnmatchedStatements(UMLOperation operation1, UMLOperation operation2)

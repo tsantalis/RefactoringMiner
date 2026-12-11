@@ -13,18 +13,22 @@ import org.refactoringminer.astDiff.utils.Constants;
 /* Created by pourya on 2024-05-22*/
 public class FieldDeclarationByAttrDiffMatcher extends OptimizationAwareMatcher {
     private final UMLAttributeDiff umlAttrDiff;
+    //the declaration of one attribute is an assignment mapped to a statement of the other class
+    private final boolean declarationMappedAsStatement;
     private final Constants LANG1;
     private final Constants LANG2;
 
     public FieldDeclarationByAttrDiffMatcher(UMLAttributeDiff umlAttrDiff, Constants LANG1, Constants LANG2) {
         this.umlAttrDiff = umlAttrDiff;
+        this.declarationMappedAsStatement = false;
         this.LANG1 = LANG1;
         this.LANG2 = LANG2;
     }
 
-    public FieldDeclarationByAttrDiffMatcher(OptimizationData optimizationData, UMLAttributeDiff umlAttrDiff, Constants LANG1, Constants LANG2) {
+    public FieldDeclarationByAttrDiffMatcher(OptimizationData optimizationData, UMLAttributeDiff umlAttrDiff, boolean declarationMappedAsStatement, Constants LANG1, Constants LANG2) {
         super(optimizationData);
         this.umlAttrDiff = umlAttrDiff;
+        this.declarationMappedAsStatement = declarationMappedAsStatement;
         this.LANG1 = LANG1;
         this.LANG2 = LANG2;
     }
@@ -61,6 +65,7 @@ public class FieldDeclarationByAttrDiffMatcher extends OptimizationAwareMatcher 
     private void processFieldDeclarationByAttrDiff(Tree srcTree, Tree dstTree, UMLAttributeDiff umlAttributeDiff, ExtendedMultiMappingStore mappingStore) {
         FieldDeclarationMatcher fieldDeclarationMatcher = new FieldDeclarationMatcher(optimizationData, umlAttributeDiff.getRemovedAttribute(), umlAttributeDiff.getAddedAttribute(), umlAttributeDiff.getJavadocDiff(), umlAttributeDiff.getCommentListDiff(), LANG1, LANG2);
         fieldDeclarationMatcher.setInitializerMapped(initializerMapped(umlAttributeDiff));
+        fieldDeclarationMatcher.setDeclarationMappedAsStatement(declarationMappedAsStatement);
         fieldDeclarationMatcher.match(srcTree,dstTree,mappingStore);
         if (umlAttributeDiff.getInitializerMapper().isPresent()) {
             UMLOperationBodyMapper umlOperationBodyMapper = umlAttributeDiff.getInitializerMapper().get();

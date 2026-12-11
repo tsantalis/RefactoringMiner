@@ -2870,6 +2870,17 @@
   "firstEndPos" : 4162,
   "secondEndPos" : 2079
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_syncTs",
+  "secondLabel" : "syncTs",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 4150,
+  "secondPos" : 2069,
+  "firstEndPos" : 4157,
+  "secondEndPos" : 2075
+}, {
   "firstType" : "=",
   "secondType" : "=",
   "firstLabel" : "=",
@@ -2935,6 +2946,17 @@
   "secondPos" : 2277,
   "firstEndPos" : 4423,
   "secondEndPos" : 2329
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_userModifiedMap",
+  "secondLabel" : "userModifiedMap",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 4365,
+  "secondPos" : 2285,
+  "firstEndPos" : 4381,
+  "secondEndPos" : 2300
 }, {
   "firstType" : "=",
   "secondType" : "=",

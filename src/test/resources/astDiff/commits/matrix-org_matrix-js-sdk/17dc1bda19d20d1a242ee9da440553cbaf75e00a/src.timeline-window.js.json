@@ -1132,6 +1132,17 @@
   "firstEndPos" : 2579,
   "secondEndPos" : 1534
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_eventCount",
+  "secondLabel" : "eventCount",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 2563,
+  "secondPos" : 1520,
+  "firstEndPos" : 2574,
+  "secondEndPos" : 1530
+}, {
   "firstType" : "=",
   "secondType" : "=",
   "firstLabel" : "=",
@@ -1153,17 +1164,6 @@
   "secondPos" : 1533,
   "firstEndPos" : 2578,
   "secondEndPos" : 1534
-}, {
-  "firstType" : "expression_statement",
-  "secondType" : "public_field_definition",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "class_body",
-  "firstPos" : 2584,
-  "secondPos" : 1221,
-  "firstEndPos" : 2629,
-  "secondEndPos" : 1257
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",
@@ -1285,17 +1285,6 @@
   "secondPos" : 3039,
   "firstEndPos" : 2609,
   "secondEndPos" : 3040
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "windowLimit",
-  "secondLabel" : "windowLimit",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "public_field_definition",
-  "firstPos" : 2609,
-  "secondPos" : 1238,
-  "firstEndPos" : 2620,
-  "secondEndPos" : 1249
 }, {
   "firstType" : "property_identifier",
   "secondType" : "property_identifier",

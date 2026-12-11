@@ -143,17 +143,6 @@
   "secondEndPos" : 1443
 }, {
   "firstType" : "expression_statement",
-  "secondType" : "public_field_definition",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "class_body",
-  "firstPos" : 1096,
-  "secondPos" : 745,
-  "firstEndPos" : 1124,
-  "secondEndPos" : 776
-}, {
-  "firstType" : "expression_statement",
   "secondType" : "expression_statement",
   "firstLabel" : "",
   "secondLabel" : "",
@@ -246,17 +235,6 @@
   "firstLabel" : "[",
   "secondLabel" : "[",
   "firstParentType" : "array",
-  "secondParentType" : "array_type",
-  "firstPos" : 1113,
-  "secondPos" : 774,
-  "firstEndPos" : 1114,
-  "secondEndPos" : 775
-}, {
-  "firstType" : "[",
-  "secondType" : "[",
-  "firstLabel" : "[",
-  "secondLabel" : "[",
-  "firstParentType" : "array",
   "secondParentType" : "array",
   "firstPos" : 1113,
   "secondPos" : 1468,
@@ -273,17 +251,6 @@
   "secondPos" : 1469,
   "firstEndPos" : 1122,
   "secondEndPos" : 1477
-}, {
-  "firstType" : "]",
-  "secondType" : "]",
-  "firstLabel" : "]",
-  "secondLabel" : "]",
-  "firstParentType" : "array",
-  "secondParentType" : "array_type",
-  "firstPos" : 1122,
-  "secondPos" : 775,
-  "firstEndPos" : 1123,
-  "secondEndPos" : 776
 }, {
   "firstType" : "]",
   "secondType" : "]",
@@ -318,6 +285,17 @@
   "firstEndPos" : 1153,
   "secondEndPos" : 807
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_ourEventIndex",
+  "secondLabel" : "ourEventIndex",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 1134,
+  "secondPos" : 790,
+  "firstEndPos" : 1148,
+  "secondEndPos" : 803
+}, {
   "firstType" : "=",
   "secondType" : "=",
   "firstLabel" : "=",
@@ -351,16 +329,16 @@
   "firstEndPos" : 1202,
   "secondEndPos" : 950
 }, {
-  "firstType" : ".",
-  "secondType" : ".",
-  "firstLabel" : ".",
-  "secondLabel" : ".",
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_paginateTokens",
+  "secondLabel" : "paginateTokens",
   "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 1162,
-  "secondPos" : 892,
-  "firstEndPos" : 1163,
-  "secondEndPos" : 893
+  "secondParentType" : "public_field_definition",
+  "firstPos" : 1163,
+  "secondPos" : 821,
+  "firstEndPos" : 1178,
+  "secondEndPos" : 835
 }, {
   "firstType" : "=",
   "secondType" : "=",

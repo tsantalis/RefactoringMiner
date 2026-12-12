@@ -2102,7 +2102,7 @@ public class TypeScriptOperationBody extends OperationBody {
 
 	//the assignment of a function, also the last of chained assignments, whose target names the function,
 	//i.e., Model.prototype[hook] = function(...) {...} or Model[hook] = Model.prototype[hook] = function(...) {...} (sequelize d2545644 hooks.js)
-	private static Swc4jAstAssignExpr functionAssignment(Swc4jAstAssignExpr assignment) {
+	private static ISwc4jAstExpr functionAssignment(Swc4jAstAssignExpr assignment) {
 		Swc4jAstAssignExpr last = assignment;
 		while(last.getOp() == Swc4jAstAssignOp.Assign && last.getRight() instanceof Swc4jAstAssignExpr next) {
 			last = next;

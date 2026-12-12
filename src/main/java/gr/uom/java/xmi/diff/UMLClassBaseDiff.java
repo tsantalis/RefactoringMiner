@@ -2455,6 +2455,21 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		removedNestedOperations.removeAll(operationsToBeRemoved);
 	}
 
+	//an added method with the body of a removed function of the same file is moved, not extracted,
+	//i.e., module function findAutoIncrementField() -> static _findAutoIncrementField() of class Model (sequelize d2545644)
+	private boolean removedOperationWithIdenticalBodyInAnotherClassOfTheFile(UMLOperation addedOperation) {
+		if(modelDiff == null || addedOperation.getBody() == null) {
+			return false;
+		}
+		for(UMLOperation removedOperation : modelDiff.getRemovedOperationsInFile(addedOperation.getLocationInfo().getFilePath())) {
+			if(!removedOperation.getClassName().equals(addedOperation.getClassName()) && removedOperation.getBody() != null &&
+					removedOperation.stringRepresentation().equals(addedOperation.stringRepresentation())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private List<UMLOperationBodyMapper> checkForExtractedOperationsWithCallsInOtherMappers() throws RefactoringMinerTimedOutException {
 		List<UMLOperation> operationsToBeRemoved = new ArrayList<UMLOperation>();
 		List<UMLOperationBodyMapper> extractedOperationMappers = new ArrayList<UMLOperationBodyMapper>();
@@ -2466,6 +2481,9 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				ExtractOperationDetection detection = new ExtractOperationDetection(mapper, allAddedOperations, this, modelDiff, true);
 				List<UMLOperation> sortedAddedOperations = detection.getAddedOperationsSortedByCalls();
 				for(UMLOperation addedOperation : sortedAddedOperations) {
+					if(removedOperationWithIdenticalBodyInAnotherClassOfTheFile(addedOperation)) {
+						continue;
+					}
 					List<ExtractOperationRefactoring> refs = detection.check(addedOperation);
 					for(ExtractOperationRefactoring refactoring : refs) {
 						UMLOperationBodyMapper operationBodyMapper = refactoring.getBodyMapper();

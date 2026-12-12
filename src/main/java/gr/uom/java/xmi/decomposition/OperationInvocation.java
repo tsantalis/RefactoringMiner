@@ -92,7 +92,13 @@ import com.caoccao.javet.swc4j.ast.expr.Swc4jAstSeqExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTsAsExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTsTypeAssertion;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstUnaryExpr;
+import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstArrayLit;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstNull;
+import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstBigInt;
+import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstBool;
+import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstNumber;
+import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstStr;
+import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTpl;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstSuperPropExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTsNonNullExpr;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstCallee;
@@ -1558,12 +1564,30 @@ public class OperationInvocation extends AbstractCall {
 			callee = callExpr.getCallee();
 		}
 		//Function.prototype.call invokes the function with its first argument bound to this, so f.call(thisArg, args) is the call f(args),
-		//i.e., opts.exit.call(this, node, parent, ourScope) -> exit(node, parent, scope, this, state) (babel f9480b52)
+		//i.e., opts.exit.call(this, node, parent, ourScope) -> exit(node, parent, scope, this, state) (babel f9480b52),
+		//and Function.prototype.apply passes the elements of its second argument, so f.apply(thisArg, [a, b]) is f(a, b) and f.apply(thisArg, args) is f(...args),
+		//except a method named call or apply with a primitive literal as first argument, which is no thisArg, i.e., Hooks.call("hotbarDrop", ...) (pf2e d95fafc9)
 		List<Swc4jAstExprOrSpread> args = invocation.getArgs();
-		if(callee instanceof Swc4jAstMemberExpr memberExpr && memberExpr.getProp() instanceof Swc4jAstIdentName ident && ident.getSym().equals("call") &&
-				!args.isEmpty() && args.get(0).getSpread().isEmpty()) {
-			callee = memberExpr.getObj();
-			args = args.subList(1, args.size());
+		String spreadArgument = null;
+		if(callee instanceof Swc4jAstMemberExpr memberExpr && memberExpr.getProp() instanceof Swc4jAstIdentName ident &&
+				!args.isEmpty() && args.get(0).getSpread().isEmpty() && !primitiveLiteral(args.get(0).getExpr())) {
+			if(ident.getSym().equals("call")) {
+				callee = memberExpr.getObj();
+				args = args.subList(1, args.size());
+			}
+			else if(ident.getSym().equals("apply") && args.size() <= 2 && (args.size() == 1 || args.get(1).getSpread().isEmpty())) {
+				callee = memberExpr.getObj();
+				if(args.size() == 1) {
+					args = List.of();
+				}
+				else if(args.get(1).getExpr() instanceof Swc4jAstArrayLit arrayLit) {
+					args = arrayLit.getElems().stream().filter(Optional::isPresent).map(Optional::get).toList();
+				}
+				else {
+					spreadArgument = "..." + TypeScriptVisitor.text(fileContent, args.get(1).getExpr());
+					args = List.of();
+				}
+			}
 		}
 		//the function wrapped in parentheses, type assertions or the expressions of transpiled code is the function,
 		//i.e., fn in (fn as any)(args), fn!(args) and (0, fn)(args), and m in (Foo == null ? void 0 : Foo.m)() and (plugins?.m)(args)
@@ -1636,7 +1660,6 @@ public class OperationInvocation extends AbstractCall {
 			this.methodName = parenthesized ? "" : TypeScriptVisitor.text(fileContent, callee);
 		}
 		this.arguments = new ArrayList<String>();
-		this.numberOfArguments = args.size();
 		for(Swc4jAstExprOrSpread arg : args) {
 			ISwc4jAstExpr expression = arg.getExpr();
 			String s = TypeScriptVisitor.text(fileContent, expression);
@@ -1645,6 +1668,10 @@ public class OperationInvocation extends AbstractCall {
 			}
 			this.arguments.add(s);
 		}
+		if(spreadArgument != null) {
+			this.arguments.add(spreadArgument);
+		}
+		this.numberOfArguments = this.arguments.size();
 		Optional<Swc4jAstTsTypeParamInstantiation> typeArgs = invocation.getTypeArgs();
 		if(typeArgs.isPresent()) {
 			List<ISwc4jAstTsType> typeArguments = typeArgs.get().getParams();
@@ -1660,6 +1687,11 @@ public class OperationInvocation extends AbstractCall {
 		return expr instanceof Swc4jAstUnaryExpr unary && unary.getOp() == Swc4jAstUnaryOp.Void
 				|| expr instanceof Swc4jAstIdent ident && ident.getSym().equals("undefined")
 				|| expr instanceof Swc4jAstNull;
+	}
+
+	private static boolean primitiveLiteral(ISwc4jAstExpr expr) {
+		return expr instanceof Swc4jAstStr || expr instanceof Swc4jAstTpl || expr instanceof Swc4jAstNumber
+				|| expr instanceof Swc4jAstBool || expr instanceof Swc4jAstBigInt;
 	}
 
 	public OperationInvocation(String sourceFolder, String filePath, IASTFunctionCallExpression invocation, VariableDeclarationContainer container, String fileContent) {

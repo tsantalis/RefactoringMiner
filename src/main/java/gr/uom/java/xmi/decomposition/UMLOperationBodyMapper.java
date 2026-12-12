@@ -6384,9 +6384,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		Set<CompositeStatementObject> blocksOfUnmatchedNonBlocks1 = new LinkedHashSet<>();
 		for(CompositeStatementObject nonBlock1 : nonBlocks1) {
+			//the merged conditional left unmapped keeps its block unmapped, although the block holds the conditional it is merged into,
+			//i.e., the block of if(node.getNameDeclaration() != null && previousNameType == null) holding if(node.getNameDeclaration().getNode() instanceof TypeNode) L261 -> R296 (pmd 8cb053b7 ClassTypeResolver.java)
+			boolean unmatchedMergedConditional = innerNodes1.contains(nonBlock1) && isInMergeConditionalRefactoring(nonBlock1);
 			for(AbstractStatement statement : nonBlock1.getStatements()) {
 				if(innerNodes1.contains(statement)) {
 					CompositeStatementObject compStatement = (CompositeStatementObject) statement;
+					if(unmatchedMergedConditional) {
+						blocksOfUnmatchedNonBlocks1.add(compStatement);
+						continue;
+					}
 					boolean skip = false;
 					if(compStatement.getParent().isLoop() && forEach2) {
 						skip = true;

@@ -6850,7 +6850,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									}
 								}
 							}
-							if((replacements != null || identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2)) &&
+							if(replacementsOrBodyMatch(replacements, statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic) &&
 									(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0)) {
 								CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 								if(replacements == null && statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
@@ -7257,7 +7257,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									}
 								}
 							}
-							if((replacements != null || identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2)) &&
+							if(replacementsOrBodyMatch(replacements, statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic) &&
 									(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0)) {
 								CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 								mapping.addReplacements(replacements);
@@ -7883,6 +7883,34 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	private static String whenEntryExpressions(CompositeStatementObject entry, CodeElementType type) {
 		return entry.getExpressions().stream().filter(e -> e.getLocationInfo().getCodeElementType().equals(type)).map(AbstractExpression::getString).collect(Collectors.joining(", "));
+	}
+
+	//the composites match by their replacements, or by their bodies when the body of statement1 did not move into a composite added in the counterpart of statement1
+	private boolean replacementsOrBodyMatch(Set<Replacement> replacements, CompositeStatementObject statement1, CompositeStatementObject statement2, Map<String, String> parameterToArgumentMap,
+			List<AbstractCodeFragment> allUnmatchedNodes1, List<AbstractCodeFragment> allUnmatchedNodes2, boolean isomorphic) throws RefactoringMinerTimedOutException {
+		if(replacements != null) {
+			return true;
+		}
+		return (identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2)) &&
+				!enclosingStatement2MatchesCondition(statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic);
+	}
+
+	//statement2 has the body of statement1, but not its condition, which matches the condition of the unmatched composite enclosing statement2,
+	//i.e., if(!(d.isInfinite() || (d.doubleValue() == 0.0D && !allZeros))) { return d; } ->
+	//if(!d.isInfinite() && !(d.doubleValue() == 0.0D && !allZeros)) { ... if(b.compareTo(BigDecimal.valueOf(d)) == 0) { return d; } } (commons-lang 8d6bc0ca NumberUtils.java)
+	private boolean enclosingStatement2MatchesCondition(CompositeStatementObject statement1, CompositeStatementObject statement2, Map<String, String> parameterToArgumentMap,
+			List<AbstractCodeFragment> allUnmatchedNodes1, List<AbstractCodeFragment> allUnmatchedNodes2, boolean isomorphic) throws RefactoringMinerTimedOutException {
+		CompositeStatementObject parent2 = statement2.getParent();
+		if(parent2 != null && parent2.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+			parent2 = parent2.getParent();
+		}
+		if(parent2 == null || alreadyMatched2(parent2) || !parent2.getLocationInfo().getCodeElementType().equals(statement1.getLocationInfo().getCodeElementType())) {
+			return false;
+		}
+		ReplacementInfo replacementInfo = initializeReplacementInfo(statement1, parent2, allUnmatchedNodes1, allUnmatchedNodes2);
+		//the conditions share their sub-conditions, unlike a condition replaced as a whole, i.e., if(NodeUtil.mayHaveSideEffects(cArg, compiler)) -> if(hasArgs) (Closure 175 FunctionInjector.java)
+		return findReplacementsWithExactMatching(statement1, parent2, parameterToArgumentMap, replacementInfo, false, this, isomorphic) != null &&
+				(replacementInfo.getReplacements(ReplacementType.CONDITIONAL).size() > 0 || replacementInfo.getReplacements(ReplacementType.INVERT_CONDITIONAL).size() > 0);
 	}
 
 	private boolean identicalBody(CompositeStatementObject statement1, CompositeStatementObject statement2) {

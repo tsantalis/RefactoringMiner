@@ -20,6 +20,19 @@ public class TypeScriptFileProcessorTest {
 	}
 
 	@Test
+	public void testYarnPlugAndPlayFileIsMinified() {
+		// The files Yarn Plug'n'Play generates on install (mirrors Linguist generated.rb generated_yarn_plugnplay?)
+		assertTrue(TypeScriptFileProcessor.isMinified(".pnp.js", "var x = 1;"));
+		assertTrue(TypeScriptFileProcessor.isMinified("path/to/.pnp.js", "var x = 1;"));
+		assertTrue(TypeScriptFileProcessor.isMinified(".pnp.cjs", "var x = 1;"));
+		assertTrue(TypeScriptFileProcessor.isMinified(".pnp.loader.mjs", "var x = 1;"));
+
+		// Must not match a name merely containing pnp
+		assertFalse(TypeScriptFileProcessor.isMinified("pnp.js", "var x = 1;"));
+		assertFalse(TypeScriptFileProcessor.isMinified("src/my.pnp.js", "var x = 1;"));
+	}
+
+	@Test
 	public void testLongLineJavaScriptFileIsMinified() {
 		// Long-line JavaScript file (average line length > 110 characters)
 		String longLine = "var a = 1; " + "x".repeat(300) + "\n";

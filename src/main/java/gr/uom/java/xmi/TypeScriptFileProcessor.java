@@ -119,6 +119,9 @@ public class TypeScriptFileProcessor {
 
 	// Mirrors GitHub Linguist (lib/linguist/vendor.yml)
 	private static final Pattern MINIFIED_FILE_PATTERN = Pattern.compile("[-.]min\\.js$");
+	//the files Yarn Plug'n'Play generates on install, i.e., .pnp.js, .pnp.cjs and .pnp.loader.mjs, holding the dependency tree as one huge object literal
+	//Mirrors GitHub Linguist (lib/linguist/generated.rb generated_yarn_plugnplay?)
+	private static final Pattern YARN_PNP_FILE_PATTERN = Pattern.compile("(^|/)\\.pnp\\.[^/]*$");
 	// Mirrors GitHub Linguist (lib/linguist/generated.rb minified_files?)
 	public static final int MINIFIED_AVERAGE_LINE_LENGTH = 110;
 
@@ -128,6 +131,9 @@ public class TypeScriptFileProcessor {
 		}
 		// Linguist vendor.yml: (\.|-)min\.(js|css)$
 		if (MINIFIED_FILE_PATTERN.matcher(filePath).find()) {
+			return true;
+		}
+		if (YARN_PNP_FILE_PATTERN.matcher(filePath).find()) {
 			return true;
 		}
 		// Linguist generated.rb (minified_files?): average line length > 110 characters for JavaScript files

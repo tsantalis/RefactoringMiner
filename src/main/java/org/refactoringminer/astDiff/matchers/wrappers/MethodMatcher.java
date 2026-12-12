@@ -824,6 +824,19 @@ public class MethodMatcher extends BodyMapperMatcher{
                         arguments1.getChild(first+1).getType().name.equals(LANG1.COMMA) && arguments2.getChild(first+1).getType().name.equals(LANG2.COMMA))
                     mappingStore.addMapping(arguments1.getChild(first+1), arguments2.getChild(first+1));
             }
+            //match the commas and the identical arguments after the object, i.e., _.extend({...}, options) or _.extend({...}, options || {}) (sequelize d2545644)
+            if(arguments1.getChildren().size() == arguments2.getChildren().size() && arguments1.getChildren().indexOf(object1) == arguments2.getChildren().indexOf(object2)) {
+                for(int i = arguments1.getChildren().indexOf(object1) + 1; i < arguments1.getChildren().size(); i++) {
+                    Tree child1 = arguments1.getChild(i);
+                    Tree child2 = arguments2.getChild(i);
+                    if(child1.getType().name.equals(LANG1.COMMA) && child2.getType().name.equals(LANG2.COMMA)) {
+                        mappingStore.addMapping(child1, child2);
+                    }
+                    else if(TreeUtilFunctions.isIsomorphicTo(child1, child2) && !mappingStore.isSrcMapped(child1) && !mappingStore.isDstMapped(child2)) {
+                        mappingStore.addMappingRecursively(child1, child2);
+                    }
+                }
+            }
             Tree call1 = arguments1.getParent();
             Tree call2 = arguments2.getParent();
             if(call1.getType().name.equals(LANG1.METHOD_INVOCATION) && call2.getType().name.equals(LANG2.METHOD_INVOCATION)) {

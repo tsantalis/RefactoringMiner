@@ -8909,6 +8909,83 @@
   "firstEndPos" : 8753,
   "secondEndPos" : 8716
 }, {
+  "firstType" : ",",
+  "secondType" : ",",
+  "firstLabel" : ",",
+  "secondLabel" : ",",
+  "firstParentType" : "arguments",
+  "secondParentType" : "arguments",
+  "firstPos" : 8753,
+  "secondPos" : 8716,
+  "firstEndPos" : 8754,
+  "secondEndPos" : 8717
+}, {
+  "firstType" : "binary_expression",
+  "secondType" : "binary_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "arguments",
+  "secondParentType" : "arguments",
+  "firstPos" : 8755,
+  "secondPos" : 8718,
+  "firstEndPos" : 8768,
+  "secondEndPos" : 8731
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "options",
+  "secondLabel" : "options",
+  "firstParentType" : "binary_expression",
+  "secondParentType" : "binary_expression",
+  "firstPos" : 8755,
+  "secondPos" : 8718,
+  "firstEndPos" : 8762,
+  "secondEndPos" : 8725
+}, {
+  "firstType" : "||",
+  "secondType" : "||",
+  "firstLabel" : "||",
+  "secondLabel" : "||",
+  "firstParentType" : "binary_expression",
+  "secondParentType" : "binary_expression",
+  "firstPos" : 8763,
+  "secondPos" : 8726,
+  "firstEndPos" : 8765,
+  "secondEndPos" : 8728
+}, {
+  "firstType" : "object",
+  "secondType" : "object",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "binary_expression",
+  "secondParentType" : "binary_expression",
+  "firstPos" : 8766,
+  "secondPos" : 8729,
+  "firstEndPos" : 8768,
+  "secondEndPos" : 8731
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "object",
+  "secondParentType" : "object",
+  "firstPos" : 8766,
+  "secondPos" : 8729,
+  "firstEndPos" : 8767,
+  "secondEndPos" : 8730
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "object",
+  "secondParentType" : "object",
+  "firstPos" : 8767,
+  "secondPos" : 8730,
+  "firstEndPos" : 8768,
+  "secondEndPos" : 8731
+}, {
   "firstType" : ")",
   "secondType" : ")",
   "firstLabel" : ")",

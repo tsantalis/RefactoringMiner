@@ -9383,12 +9383,14 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									}
 									if(!duplicateMappingInParentMapper(mappingSet)) {
 										AbstractCodeMapping alreadyMatched = null;
-										if((alreadyMatched = parentOrSiblingMapperContainsMapping(mappingSet)) != null && mappingSet.size() > 1) {
+										boolean extractedInSibling = false;
+										if(((alreadyMatched = parentOrSiblingMapperContainsMapping(mappingSet)) != null ||
+												(extractedInSibling = (alreadyMatched = statementExtractedInSiblingMapper(mappingSet)) != null)) && mappingSet.size() > 1) {
 											Iterator<LeafMapping> iterator = mappingSet.iterator();
 											LeafMapping minStatementMapping = null;
 											while(iterator.hasNext()) {
 												LeafMapping next = iterator.next();
-												if(!next.equals(alreadyMatched)) {
+												if(!next.equals(alreadyMatched) && (!extractedInSibling || identicalCandidateNotExtracted(next, alreadyMatched))) {
 													minStatementMapping = next;
 													break;
 												}
@@ -14196,6 +14198,41 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				for(AbstractCall call : expression.getMethodInvocations()) {
 					if(call.isLogGuard()) {
 						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	//a statement already mapped by the mapper of another extracted operation loses to an identical candidate no other extracted operation maps,
+	//i.e., this.maybeReplace(result, obj, key, node) of the enter part, extracted to enterNode, and the same statement of the exit part, extracted to exitNode (babel f9480b52)
+	private LeafMapping statementExtractedInSiblingMapper(Set<LeafMapping> mappings) {
+		for(LeafMapping mapping : mappings) {
+			if(extractedInSiblingMapper(mapping.getFragment1())) {
+				for(LeafMapping other : mappings) {
+					if(identicalCandidateNotExtracted(other, mapping)) {
+						return mapping;
+					}
+				}
+			}
+		}
+		return null;
+	}
+
+	private boolean identicalCandidateNotExtracted(AbstractCodeMapping candidate, AbstractCodeMapping extracted) {
+		return candidate.getFragment2().equals(extracted.getFragment2()) && !candidate.getFragment1().equals(extracted.getFragment1()) &&
+				candidate.getFragment1().getString().equals(extracted.getFragment1().getString()) && !extractedInSiblingMapper(candidate.getFragment1());
+	}
+
+	private boolean extractedInSiblingMapper(AbstractCodeFragment fragment1) {
+		if(parentMapper != null) {
+			for(UMLOperationBodyMapper childMapper : parentMapper.getChildMappers()) {
+				if(!childMapper.getContainer2().equals(container2)) {
+					for(AbstractCodeMapping mapping : childMapper.getMappings()) {
+						if(mapping.getFragment1().equals(fragment1)) {
+							return true;
+						}
 					}
 				}
 			}

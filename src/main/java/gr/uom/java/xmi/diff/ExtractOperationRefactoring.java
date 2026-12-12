@@ -315,17 +315,23 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 			for(String argument : call.arguments()) {
 				if(!parameterToArgumentMap.containsKey(argument) && parameterToArgumentMap.containsValue(argument)) {
 					Replacement replacementFound = null;
+					//the argument itself replaced by an expression other than its parameter does not reach the extracted statement,
+					//i.e., opts.enter in if(opts.enter) -> if(result) is not the argument opts.enter of enterNode(obj, key, node, opts.enter, ...) (babel ddb1c718)
+					boolean replacedByOtherExpression = false;
 					for(Replacement replacement : mapping.getReplacements()) {
 						if(replacement.getBefore().equals(argument) && parameterToArgumentMap.containsKey(replacement.getAfter()) &&
 								parameterToArgumentMap.get(replacement.getAfter()).equals(argument)) {
 							replacementFound = replacement;
 							break;
 						}
+						else if(replacement.getBefore().equals(argument)) {
+							replacedByOtherExpression = true;
+						}
 					}
 					if(replacementFound != null) {
 						argumentMatchFound = processArgument(mapping, call, argument);
 					}
-					else if(!isDefaultValue(argument, LANG2)) {
+					else if(!isDefaultValue(argument, LANG2) && !replacedByOtherExpression) {
 						argumentMatchFound = processArgument(mapping, call, argument);
 					}
 				}

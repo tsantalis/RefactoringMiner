@@ -13,6 +13,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -3971,6 +3972,19 @@ public class ReplacementAlgorithm {
 					replacementInfo.addReplacement(replacement);
 					return replacementInfo.getReplacements();
 				}
+			}
+			//a call of an operation renamed or moved to another level, whose result is assigned on one side only,
+			//i.e., this.maybeReplace(result, obj, key, node); -> flatten = replaceNode(obj, key, node, result); (babel f9480b52)
+			if(assignmentInvocationCoveringTheEntireStatement1 != null && assignmentInvocationCoveringTheEntireStatement2 != null &&
+					((invocationCoveringTheEntireStatement1 != null && invocationCoveringTheEntireStatement1.getCoverage().equals(StatementCoverageType.ONLY_CALL) && invocationCoveringTheEntireStatement2 == null) ||
+					(invocationCoveringTheEntireStatement2 != null && invocationCoveringTheEntireStatement2.getCoverage().equals(StatementCoverageType.ONLY_CALL) && invocationCoveringTheEntireStatement1 == null)) &&
+					variableDeclarations1.isEmpty() && variableDeclarations2.isEmpty() &&
+					matchPairOfRemovedAddedOperationsWithIdenticalBody(assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, operationBodyMapper) &&
+					assignmentInvocationCoveringTheEntireStatement1.renamedWithIdenticalExpressionAndArguments(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, true, false)) {
+				Replacement replacement = new MethodInvocationReplacement(assignmentInvocationCoveringTheEntireStatement1.getName(),
+						assignmentInvocationCoveringTheEntireStatement2.getName(), assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION_NAME);
+				replacementInfo.addReplacement(replacement);
+				return replacementInfo.getReplacements();
 			}
 			if(invocationCoveringTheEntireStatement1 == null && invocationCoveringTheEntireStatement2 == null && statement1.getLocationInfo().getCodeElementType().equals(statement2.getLocationInfo().getCodeElementType()) && creationMap1.size() == 0 && creationMap2.size() == 0 &&
 					methodInvocationMap1.size() == methodInvocationMap2.size() && methodInvocationMap1.size() == 1 && methodInvocations1.size() == methodInvocations2.size() && methodInvocations1.size() == 1) {
@@ -7943,14 +7957,26 @@ public class ReplacementAlgorithm {
 				if(call1.matchesOperation(removedOperation, container1, classDiff, modelDiff)) {
 					for(UMLOperation addedOperation : classDiff.getAddedOperations()) {
 						if(call2.matchesOperation(addedOperation, container2, classDiff, modelDiff)) {
-							if(removedOperation.getBodyHashCode() == addedOperation.getBodyHashCode()) {
+							if(equivalentBodies(removedOperation, addedOperation)) {
 								return true;
 							}
-							List<String> removed = removedOperation.stringRepresentation();
-							List<String> added = addedOperation.stringRepresentation();
-							// 3 corresponds to the opening and closing bracket of a method + a single statement
-							if(added.size() > 3 && removed.size() > 3) {
-								if(added.containsAll(removed) || removed.containsAll(added)) {
+						}
+					}
+				}
+			}
+			//a class method replaced by a module function of the same file, or the reverse,
+			//i.e., this.maybeReplace(result, obj, key, node) -> replaceNode(obj, key, node, result) (babel f9480b52 TraversalContext.prototype.maybeReplace -> function replaceNode)
+			if(modelDiff != null) {
+				UMLClass moduleClass1 = modelDiff.getParentModuleClass(classDiff.getOriginalClass().getSourceFile());
+				UMLClass moduleClass2 = modelDiff.getChildModuleClass(classDiff.getNextClass().getSourceFile());
+				if(moduleClass1 != null && moduleClass2 != null) {
+					for(UMLOperation removedOperation : modelDiff.getRemovedOperationsInFile(classDiff.getOriginalClass().getSourceFile())) {
+						boolean removedModuleFunction = moduleClass1.getOperations().contains(removedOperation);
+						if(call1.matchesOperation(removedOperation, container1, classDiff, modelDiff)) {
+							for(UMLOperation addedOperation : modelDiff.getAddedOperationsInFile(classDiff.getNextClass().getSourceFile())) {
+								boolean addedModuleFunction = moduleClass2.getOperations().contains(addedOperation);
+								if(removedModuleFunction != addedModuleFunction && call2.matchesOperation(addedOperation, container2, classDiff, modelDiff) &&
+										equivalentBodies(removedOperation, addedOperation)) {
 									return true;
 								}
 							}
@@ -7964,6 +7990,62 @@ public class ReplacementAlgorithm {
 						call2.matchesOperation(mapper.getContainer2(), container2, classDiff, modelDiff)) {
 					return true;
 				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean equivalentBodies(UMLOperation removedOperation, UMLOperation addedOperation) {
+		if(removedOperation.getBodyHashCode() == addedOperation.getBodyHashCode()) {
+			return true;
+		}
+		List<String> removed = removedOperation.stringRepresentation();
+		List<String> added = addedOperation.stringRepresentation();
+		// 3 corresponds to the opening and closing bracket of a method + a single statement
+		if(added.size() > 3 && removed.size() > 3) {
+			if(added.containsAll(removed) || removed.containsAll(added)) {
+				return true;
+			}
+			return sameControlStructure(removedOperation.getBody(), addedOperation.getBody());
+		}
+		return false;
+	}
+
+	//bodies differing only in leaf statements, with the same conditionals and loops in the same order and a common leaf statement,
+	//i.e., node = obj[key] = result; ... this.flatten(); -> obj[key] = result; ... return true; under the same four if statements (babel f9480b52 maybeReplace -> replaceNode)
+	private static boolean sameControlStructure(OperationBody body1, OperationBody body2) {
+		if(body1 == null || body2 == null) {
+			return false;
+		}
+		List<String> innerNodes1 = new ArrayList<String>();
+		for(CompositeStatementObject innerNode : body1.getCompositeStatement().getInnerNodes()) {
+			if(innerNode != body1.getCompositeStatement()) {
+				innerNodes1.add(innerNode.getString());
+			}
+		}
+		List<String> innerNodes2 = new ArrayList<String>();
+		for(CompositeStatementObject innerNode : body2.getCompositeStatement().getInnerNodes()) {
+			if(innerNode != body2.getCompositeStatement()) {
+				innerNodes2.add(innerNode.getString());
+			}
+		}
+		boolean nonBlockInnerNode = false;
+		for(CompositeStatementObject innerNode : body1.getCompositeStatement().getInnerNodes()) {
+			if(innerNode != body1.getCompositeStatement() && !innerNode.isBlock()) {
+				nonBlockInnerNode = true;
+				break;
+			}
+		}
+		if(!nonBlockInnerNode || !innerNodes1.equals(innerNodes2)) {
+			return false;
+		}
+		Set<String> leaves2 = new HashSet<String>();
+		for(AbstractCodeFragment leaf : body2.getCompositeStatement().getLeaves()) {
+			leaves2.add(leaf.getString());
+		}
+		for(AbstractCodeFragment leaf : body1.getCompositeStatement().getLeaves()) {
+			if(leaves2.contains(leaf.getString())) {
+				return true;
 			}
 		}
 		return false;

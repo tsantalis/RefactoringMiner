@@ -216,6 +216,40 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	//the operations of the classes and module functions of a file without an operation with the same name in the same class of the other version,
+	//computed once per file, since the parallel candidate mappers read them
+	private final Map<String, List<UMLOperation>> removedOperationsInFile = new ConcurrentHashMap<String, List<UMLOperation>>();
+	private final Map<String, List<UMLOperation>> addedOperationsInFile = new ConcurrentHashMap<String, List<UMLOperation>>();
+
+	public List<UMLOperation> getRemovedOperationsInFile(String sourceFile) {
+		return removedOperationsInFile.computeIfAbsent(sourceFile, file -> operationsWithoutCounterpart(parentModel, childModel, file));
+	}
+
+	public List<UMLOperation> getAddedOperationsInFile(String sourceFile) {
+		return addedOperationsInFile.computeIfAbsent(sourceFile, file -> operationsWithoutCounterpart(childModel, parentModel, file));
+	}
+
+	private static List<UMLOperation> operationsWithoutCounterpart(UMLModel model, UMLModel otherModel, String sourceFile) {
+		Map<String, UMLClass> otherClasses = new HashMap<String, UMLClass>();
+		for(UMLClass umlClass : otherModel.getClassList()) {
+			if(umlClass.getSourceFile().equals(sourceFile)) {
+				otherClasses.put(umlClass.getName(), umlClass);
+			}
+		}
+		List<UMLOperation> operations = new ArrayList<UMLOperation>();
+		for(UMLClass umlClass : model.getClassList()) {
+			if(umlClass.getSourceFile().equals(sourceFile)) {
+				UMLClass otherClass = otherClasses.get(umlClass.getName());
+				for(UMLOperation operation : umlClass.getOperations()) {
+					if(otherClass == null || !otherClass.containsOperationWithTheSameName(operation)) {
+						operations.add(operation);
+					}
+				}
+			}
+		}
+		return operations;
+	}
+
 	public UMLModel getParentModel() {
 		return parentModel;
 	}

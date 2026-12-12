@@ -392,7 +392,15 @@ public abstract class AbstractCall extends LeafExpression {
 	public boolean identicalExpression(AbstractCall call, ReplacementInfo replacementInfo, Map<String, String> parameterToArgumentMap) {
 		return identicalExpression(call) ||
 		identicalExpressionAfterTypeReplacements(call, replacementInfo, parameterToArgumentMap) ||
-		identicalExpressionAfterArgumentAddition(call, replacementInfo);
+		identicalExpressionAfterArgumentAddition(call, replacementInfo) ||
+		calleeBoundToParameter(call, parameterToArgumentMap);
+	}
+
+	//a function called through a parameter is the function passed as its argument, i.e., exit(node, parent, scope, this, state) in
+	//exitNode(obj, key, node, exit, parent, scope, state) called with opts.exit is opts.exit(node, parent, ourScope) (babel f9480b52)
+	private boolean calleeBoundToParameter(AbstractCall call, Map<String, String> parameterToArgumentMap) {
+		return (getExpression() != null && call.getExpression() == null && (getExpression() + "." + getName()).equals(parameterToArgumentMap.get(call.getName()))) ||
+				(getExpression() == null && call.getExpression() != null && (call.getExpression() + "." + call.getName()).equals(parameterToArgumentMap.get(getName())));
 	}
 
 	public boolean identicalExpression(AbstractCall call) {
@@ -855,12 +863,18 @@ public abstract class AbstractCall extends LeafExpression {
 			}
 		}
 		return ((getExpression() != null && call.getExpression() != null) || matchPairOfRemovedAddedOperationsWithIdenticalBody) &&
-				identicalExpression(call, replacementInfo, parameterToArgumentMap) &&
+				(identicalExpression(call, replacementInfo, parameterToArgumentMap) || (matchPairOfRemovedAddedOperationsWithIdenticalBody && thisReceiverDropped(call))) &&
 				!identicalName(call) &&
 				(equalArguments(call) || reorderedArguments(call) || (allArgumentsReplaced && compatibleName(call, distance)) || (identicalOrReplacedArguments && !allArgumentsReplaced) || argumentsWithVariableDeclarationMapping ||
 				(nameMatch && argumentIntersection(call).size() > 0) ||
 				//an argument needs several replacements, i.e., this._updateSyncState(this._failedSyncCount >= T ? "ERROR" : "RECONNECTING", {...}) -> this.updateSyncState(this.failedSyncCount >= T ? SyncState.Error : SyncState.Reconnecting, {...}) (matrix-js-sdk 17dc1bda)
 				(!allArgumentsReplaced && equalArgumentsAfterReplacements(call, replacements)));
+	}
+
+	//a method called on this replaced by a function called without a receiver, or the reverse, i.e., this.maybeReplace(...) -> replaceNode(...) (babel f9480b52)
+	private boolean thisReceiverDropped(AbstractCall call) {
+		return (LANG.THIS.equals(getExpression()) && call.getExpression() == null) ||
+				(getExpression() == null && call.LANG.THIS.equals(call.getExpression()));
 	}
 
 	public boolean variableDeclarationInitializersRenamedWithIdenticalArguments(AbstractCall call) {

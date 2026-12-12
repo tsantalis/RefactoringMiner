@@ -1557,6 +1557,14 @@ public class OperationInvocation extends AbstractCall {
 		if(callee instanceof Swc4jAstCallExpr callExpr) {
 			callee = callExpr.getCallee();
 		}
+		//Function.prototype.call invokes the function with its first argument bound to this, so f.call(thisArg, args) is the call f(args),
+		//i.e., opts.exit.call(this, node, parent, ourScope) -> exit(node, parent, scope, this, state) (babel f9480b52)
+		List<Swc4jAstExprOrSpread> args = invocation.getArgs();
+		if(callee instanceof Swc4jAstMemberExpr memberExpr && memberExpr.getProp() instanceof Swc4jAstIdentName ident && ident.getSym().equals("call") &&
+				!args.isEmpty() && args.get(0).getSpread().isEmpty()) {
+			callee = memberExpr.getObj();
+			args = args.subList(1, args.size());
+		}
 		//the function wrapped in parentheses, type assertions or the expressions of transpiled code is the function,
 		//i.e., fn in (fn as any)(args), fn!(args) and (0, fn)(args), and m in (Foo == null ? void 0 : Foo.m)() and (plugins?.m)(args)
 		boolean parenthesized = false;
@@ -1628,8 +1636,8 @@ public class OperationInvocation extends AbstractCall {
 			this.methodName = parenthesized ? "" : TypeScriptVisitor.text(fileContent, callee);
 		}
 		this.arguments = new ArrayList<String>();
-		this.numberOfArguments = invocation.getArgs().size();
-		for(Swc4jAstExprOrSpread arg : invocation.getArgs()) {
+		this.numberOfArguments = args.size();
+		for(Swc4jAstExprOrSpread arg : args) {
 			ISwc4jAstExpr expression = arg.getExpr();
 			String s = TypeScriptVisitor.text(fileContent, expression);
 			if(arg.getSpread().isPresent()) {

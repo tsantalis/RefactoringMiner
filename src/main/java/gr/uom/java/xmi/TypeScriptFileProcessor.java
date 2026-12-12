@@ -124,6 +124,42 @@ public class TypeScriptFileProcessor {
 	private static final Pattern YARN_PNP_FILE_PATTERN = Pattern.compile("(^|/)\\.pnp\\.[^/]*$");
 	// Mirrors GitHub Linguist (lib/linguist/generated.rb minified_files?)
 	public static final int MINIFIED_AVERAGE_LINE_LENGTH = 110;
+	//the directories of vendored code, i.e., vendor/yarn-1.15.2.js in desktop; the subset of GitHub Linguist (lib/linguist/vendor.yml)
+	//not naming specific libraries, since a library's own repository holds its source, i.e., src/Chart.js in Chart.js
+	private static final Pattern VENDORED_DIRECTORY_PATTERN = Pattern.compile("(^|/)(vendors?|node_modules|bower_components)/");
+	//a source map reference in one of the last two lines, i.e., //# sourceMappingURL=bundle.js.map of a rollup bundle
+	//Mirrors GitHub Linguist (lib/linguist/generated.rb has_source_map?)
+	private static final Pattern SOURCE_MAP_PATTERN = Pattern.compile("^/[*/][#@] source(?:Mapping)?URL|sourceURL=");
+
+	//the minified, generated and vendored JavaScript files, which do not reflect developer activity and can be very large (issues #1263 and #1268)
+	public static boolean isGeneratedOrVendored(String filePath, String fileContent) {
+		if (isMinified(filePath, fileContent)) {
+			return true;
+		}
+		if (filePath == null || fileContent == null) {
+			return false;
+		}
+		if (VENDORED_DIRECTORY_PATTERN.matcher(filePath).find()) {
+			return true;
+		}
+		return (filePath.endsWith(".js") || filePath.endsWith(".mjs") || filePath.endsWith(".cjs")) && hasSourceMap(fileContent);
+	}
+
+	private static boolean hasSourceMap(String fileContent) {
+		int end = fileContent.length();
+		for (int i = 0; i < 2 && end > 0; i++) {
+			int start = fileContent.lastIndexOf('\n', end - 1) + 1;
+			String line = fileContent.substring(start, end);
+			if (line.endsWith("\r")) {
+				line = line.substring(0, line.length() - 1);
+			}
+			if (SOURCE_MAP_PATTERN.matcher(line).find()) {
+				return true;
+			}
+			end = start - 1;
+		}
+		return false;
+	}
 
 	public static boolean isMinified(String filePath, String fileContent) {
 		if (filePath == null || fileContent == null || fileContent.isEmpty()) {

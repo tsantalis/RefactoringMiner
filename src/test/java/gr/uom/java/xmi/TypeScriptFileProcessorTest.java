@@ -74,4 +74,30 @@ public class TypeScriptFileProcessorTest {
 		assertFalse(TypeScriptFileProcessor.isMinified("iconData.ts", longLineContent));
 		assertFalse(TypeScriptFileProcessor.isMinified("Icon.jsx", longLineContent));
 	}
+
+	@Test
+	public void testVendoredDirectories() {
+		// Linguist vendor.yml directories (issue #1268)
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("vendor/yarn-1.15.2.js", "var x = 1;"));
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("app/vendors/lib.js", "var x = 1;"));
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("node_modules/a/index.js", "var x = 1;"));
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("static/bower_components/a.js", "var x = 1;"));
+		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("src/vendor.js", "var x = 1;"));
+		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("src/myvendor/a.js", "var x = 1;"));
+		// library names of vendor.yml are not used, since a library's own repository holds its source
+		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("src/Chart.js", "var x = 1;"));
+	}
+
+	@Test
+	public void testSourceMap() {
+		// Linguist generated.rb has_source_map? (issue #1268), i.e., the rollup bundle static/bundle.js of vega-lite
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("static/bundle.js", "var x = 1;\n//# sourceMappingURL=bundle.js.map\n"));
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("lib/a.mjs", "var x = 1;\r\n//@ sourceMappingURL=a.mjs.map"));
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("lib/a.js", "var x = 1;\n/*# sourceMappingURL=a.js.map */"));
+		assertTrue(TypeScriptFileProcessor.isGeneratedOrVendored("lib/a.js", "eval('x');\n//# sourceURL=webpack:///a.js\n"));
+		// only in the last two lines, and not in TypeScript sources
+		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("lib/a.js", "//# sourceMappingURL=a.js.map\nvar x = 1;\nvar y = 2;\n"));
+		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("src/a.ts", "var x = 1;\n//# sourceMappingURL=a.js.map\n"));
+		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("lib/a.js", "var x = 1;\n"));
+	}
 }

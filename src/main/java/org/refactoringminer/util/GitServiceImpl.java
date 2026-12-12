@@ -311,6 +311,7 @@ public class GitServiceImpl implements GitService {
         		}
         	}
         	tw.close();
+        	new LinguistAttributes(repository, currentCommit).removeGeneratedOrVendored(javaFilesCurrent);
         }
 	}
 
@@ -348,6 +349,10 @@ public class GitServiceImpl implements GitService {
 			}
 		}
 		tw.close();
+		//skip the files the repository marks as generated or vendored (issue #1268)
+		new LinguistAttributes(repository, parentCommit).removeGeneratedOrVendored(javaFilesBefore);
+		new LinguistAttributes(repository, currentCommit).removeGeneratedOrVendored(javaFilesCurrent);
+		renamedFilesHint.entrySet().removeIf(e -> !javaFilesBefore.contains(e.getKey()) || !javaFilesCurrent.contains(e.getValue()));
 	}
 
 	private boolean isJavafile(String path) {

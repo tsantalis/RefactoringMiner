@@ -76,8 +76,8 @@ public class UMLModelASTReader {
 				processor.processKotlinFile(filePath, fileContent, astDiff, factory);
 			}
 			else if(PathFileUtils.isTypeScriptFile(filePath)) {
-				//skip minified JavaScript files
-				if(TypeScriptFileProcessor.isMinified(filePath, fileContent)) {
+				//skip minified, generated and vendored JavaScript files
+				if(TypeScriptFileProcessor.isGeneratedOrVendored(filePath, fileContent)) {
 					continue;
 				}
 				TypeScriptFileProcessor processor = new TypeScriptFileProcessor(umlModel);

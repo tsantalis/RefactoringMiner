@@ -962,6 +962,14 @@ public class VariableReplacementAnalysis {
 	private boolean declaredInDifferentNestedScopes(VariableDeclaration removedVariable, VariableDeclaration addedVariable) {
 		VariableDeclarationContainer scope1 = nestedScopesOfRemovedVariables.get(removedVariable);
 		VariableDeclarationContainer scope2 = nestedScopesOfAddedVariables.get(addedVariable);
+		//a parameter of a nested scope is not a parameter of the operation, when the operation has a nested parameter with its name too,
+		//i.e., scope of enter: function (child, parent, scope) is not the added scope of ForStatement(node, parent, scope, context, file) (babel f9480b52 es6-constants.js)
+		if(scope1 != null && scope2 == null && operation2.getParameterDeclarationList().contains(addedVariable)) {
+			return nestedScopesOfAddedVariables.keySet().stream().anyMatch(v -> v.getVariableName().equals(addedVariable.getVariableName()));
+		}
+		if(scope1 == null && scope2 != null && operation1.getParameterDeclarationList().contains(removedVariable)) {
+			return nestedScopesOfRemovedVariables.keySet().stream().anyMatch(v -> v.getVariableName().equals(removedVariable.getVariableName()));
+		}
 		if(scope1 == null || scope2 == null) {
 			return false;
 		}

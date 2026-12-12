@@ -347,8 +347,24 @@ public class MethodMatcher extends BodyMapperMatcher{
                     Tree parent1 = srcOperationNode.getParent();
                     Tree parent2 = dstOperationNode.getParent();
                     mappingStore.addMapping(parent1,parent2);
-                    if(parent1.getParent().getType().name.equals(LANG1.EXPRESSION_STATEMENT) && parent2.getParent().getType().name.equals(LANG2.EXPRESSION_STATEMENT)) {
-                        mappingStore.addMapping(parent1.getParent(),parent2.getParent());
+                    //the outer assignments of chained assignments on both sides, whose statement is the statement of the outermost one,
+                    //i.e., obj[this.accessors.hasSingle] = obj[this.accessors.hasAll] = function(instances, options) {...} (sequelize d2545644 has-many.js)
+                    Tree outer1 = parent1;
+                    Tree outer2 = parent2;
+                    while(outer1.getParent().getType().name.equals(LANG1.ASSIGNMENT_EXPRESSION) && outer2.getParent().getType().name.equals(LANG2.ASSIGNMENT_EXPRESSION)) {
+                        outer1 = outer1.getParent();
+                        outer2 = outer2.getParent();
+                        mappingStore.addMapping(outer1, outer2);
+                        if(outer1.getChild(0).isIsomorphicTo(outer2.getChild(0))) {
+                            mappingStore.addMappingRecursively(outer1.getChild(0), outer2.getChild(0));
+                        }
+                        com.github.gumtreediff.utils.Pair<Tree,Tree> outerEquals = Helpers.findPairOfType(outer1, outer2, LANG1.EQUAL_OPERATOR, LANG2.EQUAL_OPERATOR);
+                        if (outerEquals != null) {
+                            mappingStore.addMapping(outerEquals.first, outerEquals.second);
+                        }
+                    }
+                    if(outer1.getParent().getType().name.equals(LANG1.EXPRESSION_STATEMENT) && outer2.getParent().getType().name.equals(LANG2.EXPRESSION_STATEMENT)) {
+                        mappingStore.addMapping(outer1.getParent(),outer2.getParent());
                     }
                     com.github.gumtreediff.utils.Pair<Tree,Tree> identifiers = Helpers.findPairOfType(parent1, parent2,LANG1.SIMPLE_NAME,LANG2.SIMPLE_NAME);
                     if (identifiers != null) {
@@ -367,12 +383,12 @@ public class MethodMatcher extends BodyMapperMatcher{
                     if (equals != null) {
                         mappingStore.addMapping(equals.first, equals.second);
                     }
-                    int index1 = parent1.getParent().getChildPosition(parent1);
-                    int index2 = parent2.getParent().getChildPosition(parent2);
-                    if(parent1.getParent().getChildren().size() > index1+1 && parent1.getParent().getChild(index1+1).getType().name.equals(LANG1.SEMICOLON) &&
-                            parent2.getParent().getChildren().size() > index2+1 && parent2.getParent().getChild(index2+1).getType().name.equals(LANG2.SEMICOLON)) {
-                        Tree t1 = parent1.getParent().getChild(index1+1);
-                        Tree t2 = parent2.getParent().getChild(index2+1);
+                    int index1 = outer1.getParent().getChildPosition(outer1);
+                    int index2 = outer2.getParent().getChildPosition(outer2);
+                    if(outer1.getParent().getChildren().size() > index1+1 && outer1.getParent().getChild(index1+1).getType().name.equals(LANG1.SEMICOLON) &&
+                            outer2.getParent().getChildren().size() > index2+1 && outer2.getParent().getChild(index2+1).getType().name.equals(LANG2.SEMICOLON)) {
+                        Tree t1 = outer1.getParent().getChild(index1+1);
+                        Tree t2 = outer2.getParent().getChild(index2+1);
                         mappingStore.addMapping(t1,t2);
                     }
                 }
@@ -593,6 +609,15 @@ public class MethodMatcher extends BodyMapperMatcher{
             //the name of a function assigned to a property is the property, i.e., isBlocked in DeviceInfo.prototype.isBlocked = function() {...} -> isBlocked() {...} (matrix-js-sdk 17dc1bda)
             if(LANG1.isFunctionExpression(srcOperationNode.getType().name) && dstOperationNode.getType().name.equals(LANG2.METHOD_DEFINITION)) {
                 Tree name1 = assignedPropertyName(srcOperationNode, LANG1);
+                Tree name2 = TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.PROPERTY_IDENTIFIER);
+                if (name1 != null && name2 != null) {
+                    mappingStore.addMapping(name1, name2);
+                }
+            }
+            //the name of a function declared as a variable is the variable, i.e., paranoidClause in var paranoidClause = function(model, options) {...} -> static _paranoidClause(model, options) {...} (sequelize d2545644)
+            if(isVariableDeclaration(srcOperationNode, LANG1) && dstOperationNode.getType().name.equals(LANG2.METHOD_DEFINITION)) {
+                Tree declarator1 = TreeUtilFunctions.findChildByType(srcOperationNode, LANG1.VARIABLE_DECLARATOR);
+                Tree name1 = declarator1 != null ? TreeUtilFunctions.findChildByType(declarator1, LANG1.SIMPLE_NAME) : null;
                 Tree name2 = TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.PROPERTY_IDENTIFIER);
                 if (name1 != null && name2 != null) {
                     mappingStore.addMapping(name1, name2);
@@ -1057,7 +1082,8 @@ public class MethodMatcher extends BodyMapperMatcher{
         }
     }
 
-    //the property a function expression is assigned to, i.e., isBlocked in DeviceInfo.prototype.isBlocked = function() {...}
+    //the property a function expression is assigned to, i.e., isBlocked in DeviceInfo.prototype.isBlocked = function() {...},
+    //or the variable, i.e., validateIncludedElement in validateIncludedElement = function(include, tableNames, options) {...} (sequelize d2545644)
     private static Tree assignedPropertyName(Tree functionExpression, Constants LANG) {
         Tree assignment = functionExpression.getParent();
         //the method of an object literal given to the prototype of an ES5 class, i.e., getId in utils.extend(MatrixEvent.prototype, { getId: function() {...} }) (matrix-js-sdk 17dc1bda)
@@ -1068,6 +1094,8 @@ public class MethodMatcher extends BodyMapperMatcher{
         if (assignment == null || !assignment.getType().name.equals(LANG.ASSIGNMENT_EXPRESSION))
             return null;
         Tree target = assignment.getChild(0);
+        if (target.getType().name.equals(LANG.SIMPLE_NAME))
+            return target;
         if (!target.getType().name.equals(LANG.MEMBER_EXPRESSION))
             return null;
         Tree property = target.getChild(target.getChildren().size()-1);

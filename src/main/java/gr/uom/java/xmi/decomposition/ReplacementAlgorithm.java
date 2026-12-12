@@ -2005,7 +2005,10 @@ public class ReplacementAlgorithm {
 										}
 									}
 								}
-								if(!betweenSameComments && (inconsistentVariableMappingCount(statement1, statement2, v1, v2, mappings) > 1 || mappingsForStatementsInScope(statement1, statement2, v1, v2, mappings) == 0) &&
+								if(unrelatedDeclarators(statement1, statement2, v1, v2)) {
+									replacement = null;
+								}
+								else if(!betweenSameComments && (inconsistentVariableMappingCount(statement1, statement2, v1, v2, mappings) > 1 || mappingsForStatementsInScope(statement1, statement2, v1, v2, mappings) == 0) &&
 										!existsVariableDeclarationForV2InitializedWithV1(v1, v2, replacementInfo) && !existsVariableDeclarationForV1InitializedWithV2(v1, v2, replacementInfo) &&
 										!isExtractedVariable(v2, mappings) && !containsRightHandSideReplacementWithAppendChange(statement1, statement2, replacementInfo, replacement) &&
 										container2 != null && container2.loopWithVariables(v1.getVariableName(), v2.getVariableName()) == null) {
@@ -6695,6 +6698,30 @@ public class ReplacementAlgorithm {
 		return false;
 	}
 
+	//the initialized declarators of statements with several declarators are counterparts only if they share the name or the initializer,
+	//i.e., Instance = require('./instance') is not BelongsTo = require('./associations/belongs-to') in var Utils = require('./utils'), Instance = ..., ...; (sequelize d2545644 model.js)
+	private static boolean unrelatedDeclarators(AbstractCodeFragment statement1, AbstractCodeFragment statement2, VariableDeclaration v1, VariableDeclaration v2) {
+		if(v1 == null || v2 == null || statement1.getVariableDeclarations().size() < 2 || statement2.getVariableDeclarations().size() < 2 ||
+				!statement1.getVariableDeclarations().contains(v1) || !statement2.getVariableDeclarations().contains(v2)) {
+			return false;
+		}
+		AbstractExpression initializer1 = v1.getInitializer();
+		AbstractExpression initializer2 = v2.getInitializer();
+		//the variables unpacked from the same initializer are not declarators with their own initializers, i.e., de2idx, idx2de = load_de_vocab() (texar 3fab8378)
+		return initializer1 != null && initializer2 != null && !initializer1.getString().equals(initializer2.getString()) &&
+				ownInitializer(statement1, initializer1) && ownInitializer(statement2, initializer2);
+	}
+
+	private static boolean ownInitializer(AbstractCodeFragment statement, AbstractExpression initializer) {
+		int count = 0;
+		for(VariableDeclaration declaration : statement.getVariableDeclarations()) {
+			if(declaration.getInitializer() != null && declaration.getInitializer().getString().equals(initializer.getString())) {
+				count++;
+			}
+		}
+		return count == 1;
+	}
+
 	private static boolean existsVariableDeclarationForV2InitializedWithV1(VariableDeclaration v1, VariableDeclaration v2, ReplacementInfo info) {
 		for(AbstractCodeFragment fragment2 : info.getStatements2()) {
 			Constants LANG2 = PathFileUtils.getLang(fragment2.getLocationInfo().getFilePath());
@@ -7995,7 +8022,7 @@ public class ReplacementAlgorithm {
 		return false;
 	}
 
-	private static boolean equivalentBodies(UMLOperation removedOperation, UMLOperation addedOperation) {
+	public static boolean equivalentBodies(UMLOperation removedOperation, UMLOperation addedOperation) {
 		if(removedOperation.getBodyHashCode() == addedOperation.getBodyHashCode()) {
 			return true;
 		}

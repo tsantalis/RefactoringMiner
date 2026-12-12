@@ -1059,15 +1059,15 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (umlClass.isInterface())
             return new String[] {LANG.TYPE_DECLARATION, LANG.INTERFACE_DECLARATION};
         //the TypeScript abstract classes have their own node type, and the ES5 classes are located at the declaration of their constructor function,
-        //i.e., function OlmEncryption(params) {...} or export const MatrixEvent = function(...) {...}
-        return new String[] {LANG.TYPE_DECLARATION, LANG.ABSTRACT_CLASS_DECLARATION, LANG.METHOD_DECLARATION, LANG.LEXICAL_DECLARATION};
+        //i.e., function OlmEncryption(params) {...}, export const MatrixEvent = function(...) {...} or var BelongsToMany = function(...) {...} (sequelize d2545644)
+        return new String[] {LANG.TYPE_DECLARATION, LANG.ABSTRACT_CLASS_DECLARATION, LANG.METHOD_DECLARATION, LANG.LEXICAL_DECLARATION, LANG.VARIABLE_DECLARATION};
     }
 
     //the declaration of an ES5 class and a class declaration, i.e., export const MatrixEvent = function(...) {...} -> export class MatrixEvent extends EventEmitter {...} (matrix-js-sdk 17dc1bda),
     //whose exports and names are matched, and the variable declaration with the class declaration, since the function expression is the constructor;
     //a function declaration is the constructor itself, i.e., function OlmEncryption(params) {...}, so only its name is matched
     private boolean processEs5ClassDeclaration(Tree declaration1, Tree class2, ExtendedMultiMappingStore mappingStore) {
-        boolean variable1 = declaration1.getType().name.equals(LANG1.LEXICAL_DECLARATION);
+        boolean variable1 = declaration1.getType().name.equals(LANG1.LEXICAL_DECLARATION) || declaration1.getType().name.equals(LANG1.VARIABLE_DECLARATION);
         if (!(variable1 || declaration1.getType().name.equals(LANG1.METHOD_DECLARATION)) || !class2.getType().name.equals(LANG2.TYPE_DECLARATION))
             return false;
         Tree name1 = null;
@@ -1081,6 +1081,9 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             name1 = TreeUtilFunctions.findChildByType(declaration1, LANG1.SIMPLE_NAME);
         }
         Tree name2 = TreeUtilFunctions.findChildByType(class2, LANG2.TYPE_IDENTIFIER);
+        //the JavaScript class name is an identifier, i.e., var Model = function(...) {...} -> class Model {...} (sequelize d2545644)
+        if (name2 == null)
+            name2 = TreeUtilFunctions.findChildByType(class2, LANG2.SIMPLE_NAME);
         if (name1 != null && name2 != null)
             mappingStore.addMapping(name1, name2);
         Tree export1 = declaration1.getParent();
@@ -1345,7 +1348,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 }
             }
         }
-        if(srcTypeDeclaration.getType().name.equals(LANG1.LEXICAL_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG1.LEXICAL_DECLARATION)) {
+        if((srcTypeDeclaration.getType().name.equals(LANG1.LEXICAL_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.LEXICAL_DECLARATION)) ||
+                (srcTypeDeclaration.getType().name.equals(LANG1.VARIABLE_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.VARIABLE_DECLARATION))) {
             Pair<Tree,Tree> matched = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.VARIABLE_DECLARATOR,LANG2.VARIABLE_DECLARATOR);
             if(matched != null) {
                 processVariableDeclaratorPair(matched.first, matched.second, mappingStore);

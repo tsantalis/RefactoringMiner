@@ -69,6 +69,32 @@ public class BasicTreeMatcher implements TreeMatcher {
 		return tree;
 	}
 
+    //the name of the function f of f.call(thisArg, ...) or f.apply(thisArg, ...), the last leaf of f
+    private static Tree invokedFunctionName(Tree call, Constants LANG) {
+		Tree callee = call.getChild(0);
+		Tree arguments = TreeUtilFunctions.findChildByType(call, LANG.METHOD_INVOCATION_ARGUMENTS);
+		if (!callee.getType().name.equals(LANG.MEMBER_EXPRESSION) || callee.getChildren().size() != 3 || arguments == null || arguments.getChildren().size() < 3)
+			return null;
+		Tree method = callee.getChild(2);
+		if (!method.getType().name.equals(LANG.PROPERTY_IDENTIFIER) || !(method.getLabel().equals("call") || method.getLabel().equals("apply")))
+			return null;
+		Tree name = lastLeaf(callee.getChild(0));
+		return name.getType().name.equals(LANG.SIMPLE_NAME) || name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;
+	}
+
+    private static Tree calleeName(Tree call, Constants LANG) {
+		Tree name = lastLeaf(call.getChild(0));
+		return name.getType().name.equals(LANG.SIMPLE_NAME) || name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;
+	}
+
+    //the names are unmapped or only mapped to the call or apply of the other call, i.e., call -> _expandIncludeAll
+    private static boolean unmappedOrMappedToFunctionCall(MappingStore match, Tree name1, Tree name2) {
+		Tree dst1 = match.getDstForSrc(name1);
+		Tree src2 = match.getSrcForDst(name2);
+		return (dst1 == null || dst1.getLabel().equals("call") || dst1.getLabel().equals("apply")) &&
+				(src2 == null || src2.getLabel().equals("call") || src2.getLabel().equals("apply"));
+	}
+
     private void optimizeMappings(MappingStore match) {
 		List<Pair<Tree, Tree>> removeList = new ArrayList<>();
 		List<Pair<Tree, Tree>> incorrectMethodExpressionReferenceSimpleName = new ArrayList<>();
@@ -134,6 +160,33 @@ public class BasicTreeMatcher implements TreeMatcher {
 		}
 		for (Pair<Tree, Tree> treeTreePair : calleeNames) {
 			match.addMapping(treeTreePair.first, treeTreePair.second);
+		}
+
+		//the function called through Function.prototype.call or apply is the callee, like in the model, so its name is the name of the other call,
+		//i.e., expandIncludeAll.call(this, options) -> this._expandIncludeAll(options) or this._expandIncludeAll.call(this, options) maps expandIncludeAll, not call, to _expandIncludeAll (sequelize d2545644)
+		List<Pair<Tree, Tree>> invokedFunctionNames = new ArrayList<>();
+		for (Mapping mapping : match) {
+			if (mapping.first.getType().name.equals(LANG1.METHOD_INVOCATION) && mapping.second.getType().name.equals(LANG2.METHOD_INVOCATION) &&
+					!mapping.first.isLeaf() && !mapping.second.isLeaf()) {
+				Tree name1 = invokedFunctionName(mapping.first, LANG1);
+				Tree name2 = invokedFunctionName(mapping.second, LANG2);
+				if (name1 == null && name2 == null)
+					continue;
+				if (name2 == null)
+					name2 = calleeName(mapping.second, LANG2);
+				else if (name1 == null)
+					name1 = calleeName(mapping.first, LANG1);
+				if (name1 != null && name2 != null && !name1.getLabel().equals(name2.getLabel()) && unmappedOrMappedToFunctionCall(match, name1, name2))
+					invokedFunctionNames.add(new Pair<>(name1, name2));
+			}
+		}
+		for (Pair<Tree, Tree> treeTreePair : invokedFunctionNames) {
+			Tree src = treeTreePair.first, dst = treeTreePair.second;
+			if (match.isSrcMapped(src))
+				match.removeMapping(src, match.getDstForSrc(src));
+			if (match.isDstMapped(dst))
+				match.removeMapping(match.getSrcForDst(dst), dst);
+			match.addMapping(src, dst);
 		}
 
 		List<Pair<Tree, Tree>> addList = new ArrayList<>();

@@ -256,10 +256,11 @@ public class TypeScriptOperationBody extends OperationBody {
 					addPrototypeMethods(sourceFolder, filePath, objectLiteral, es5Class, fileContent, typeDeclarations);
 				}
 			}
-			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr &&
-					(es5Class = es5Classes.get(es5ClassName(assignment.getLeft(), false))) != null) {
+			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr chain && functionAssignment(chain) instanceof Swc4jAstAssignExpr assignment &&
+					assignment.getRight() instanceof Swc4jAstFnExpr functionExpr && (es5Class = es5Classes.get(es5ClassName(assignment.getLeft(), false))) != null) {
 				//the function assigned to the prototype of an ES5 class (or to the class itself, like a static method) is a method of the class named after the property,
-				//i.e., encryptMessage for OlmEncryption.prototype.encryptMessage = async function(...) {...} and fromStorage for DeviceInfo.fromStorage = function(...) {...}
+				//i.e., encryptMessage for OlmEncryption.prototype.encryptMessage = async function(...) {...} and fromStorage for DeviceInfo.fromStorage = function(...) {...},
+				//also the last of chained assignments, i.e., findOrBuild for Model.prototype.findOrInitialize = Model.prototype.findOrBuild = function(options) {...} (sequelize d2545644)
 				LocationInfo location = new LocationInfo(sourceFolder, filePath, functionExpr, CodeElementType.METHOD_DECLARATION, fileContent);
 				String name = ((Swc4jAstIdentName)((Swc4jAstMemberExpr)assignment.getLeft()).getProp()).getSym();
 				UMLOperation operation = new UMLOperation(name, location, es5Class.getName());
@@ -280,7 +281,8 @@ public class TypeScriptOperationBody extends OperationBody {
 					es5Class.addAttribute(attribute);
 				}
 			}
-			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr assignment && assignment.getRight() instanceof Swc4jAstFnExpr functionExpr) {
+			else if(expressionStatement.getExpr() instanceof Swc4jAstAssignExpr chain && functionAssignment(chain) instanceof Swc4jAstAssignExpr assignment &&
+					assignment.getRight() instanceof Swc4jAstFnExpr functionExpr) {
 				LocationInfo location = new LocationInfo(sourceFolder, filePath, functionExpr, CodeElementType.METHOD_DECLARATION, fileContent);
 				ISwc4jAstAssignTarget assignTarget = assignment.getLeft();
 				String assignTargetString = fileContent.substring(assignTarget.getSpan().getStart(), assignTarget.getSpan().getEnd());
@@ -603,7 +605,7 @@ public class TypeScriptOperationBody extends OperationBody {
 						}
 						return;
 					}
-					else if(declarator.getInit().get() instanceof Swc4jAstFnExpr functionExpr) {
+					else if(functionInitializer(declarator.getInit().get()) instanceof Swc4jAstFnExpr functionExpr) {
 						List<Swc4jAstBindingIdent> identifiers = VariableDeclaration.extractVariables(declarator.getName());
 						//function expression declaration style
 						LocationInfo location = new LocationInfo(sourceFolder, filePath, variableDecl, CodeElementType.METHOD_DECLARATION, fileContent);
@@ -2096,6 +2098,24 @@ public class TypeScriptOperationBody extends OperationBody {
 			}
 		}
 		return false;
+	}
+
+	//the assignment of a function, also the last of chained assignments, whose target names the function,
+	//i.e., Model.prototype[hook] = function(...) {...} or Model[hook] = Model.prototype[hook] = function(...) {...} (sequelize d2545644 hooks.js)
+	private static Swc4jAstAssignExpr functionAssignment(Swc4jAstAssignExpr assignment) {
+		Swc4jAstAssignExpr last = assignment;
+		while(last.getOp() == Swc4jAstAssignOp.Assign && last.getRight() instanceof Swc4jAstAssignExpr next) {
+			last = next;
+		}
+		return last.getRight() instanceof Swc4jAstFnExpr && (last == assignment || last.getOp() == Swc4jAstAssignOp.Assign) ? last : null;
+	}
+
+	//the function initializing a variable, also through chained assignments, i.e., var expandIncludeAll = Model.$expandIncludeAll = function(options) {...} (sequelize d2545644)
+	private static ISwc4jAstExpr functionInitializer(ISwc4jAstExpr initializer) {
+		if(initializer instanceof Swc4jAstAssignExpr chain && functionAssignment(chain) instanceof Swc4jAstAssignExpr assignment) {
+			return assignment.getRight();
+		}
+		return initializer;
 	}
 
 	//the class whose prototype is given methods with object literals, i.e., MemoryStore for MemoryStore.prototype = {...},

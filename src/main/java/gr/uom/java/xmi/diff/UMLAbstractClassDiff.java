@@ -56,6 +56,7 @@ import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.Visibility;
 import gr.uom.java.xmi.decomposition.AbstractCall;
+import gr.uom.java.xmi.decomposition.ReplacementAlgorithm;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
@@ -6772,6 +6773,27 @@ public abstract class UMLAbstractClassDiff {
 		return checkForExtractedOperations(getOperationBodyMapperListIncludingNestedMappersInAnonymousClassDiffs());
 	}
 
+	//an added method called by a mapped statement instead of a removed function of the same file with an equivalent body is the moved function, not an extracted method,
+	//i.e., expandIncludeAll.call(this, options) -> this._expandIncludeAll.call(this, options) for var expandIncludeAll = Model.$expandIncludeAll = function(options) {...} (sequelize d2545644)
+	private boolean calledInsteadOfEquivalentRemovedFunction(UMLOperationBodyMapper mapper, UMLOperation addedOperation) {
+		if(modelDiff == null) {
+			return false;
+		}
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			AbstractCall call1 = mapping.getFragment1().invocationCoveringEntireFragment();
+			AbstractCall call2 = mapping.getFragment2().invocationCoveringEntireFragment();
+			if(call1 != null && call2 != null && !call1.getName().equals(call2.getName()) && call2.matchesOperation(addedOperation, mapper.getContainer2(), this, modelDiff)) {
+				for(UMLOperation removedOperation : modelDiff.getRemovedOperationsInFile(addedOperation.getLocationInfo().getFilePath())) {
+					if(!removedOperation.getClassName().equals(addedOperation.getClassName()) && call1.matchesOperation(removedOperation, mapper.getContainer1(), this, modelDiff) &&
+							ReplacementAlgorithm.equivalentBodies(removedOperation, addedOperation)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	protected List<UMLOperationBodyMapper> checkForExtractedOperations(List<UMLOperationBodyMapper> allMappers) throws RefactoringMinerTimedOutException {
 		List<UMLOperation> operationsToBeRemoved = new ArrayList<UMLOperation>();
 		List<UMLOperationBodyMapper> extractedOperationMappers = new ArrayList<UMLOperationBodyMapper>();
@@ -6800,6 +6822,9 @@ public abstract class UMLAbstractClassDiff {
 			ExtractOperationDetection detection = new ExtractOperationDetection(mapper, allAddedOperations, this, modelDiff);
 			List<UMLOperation> sortedAddedOperations = detection.getAddedOperationsSortedByCalls();
 			for(UMLOperation addedOperation : sortedAddedOperations) {
+				if(calledInsteadOfEquivalentRemovedFunction(mapper, addedOperation)) {
+					continue;
+				}
 				List<ExtractOperationRefactoring> refs = detection.check(addedOperation);
 				List<ExtractOperationRefactoring> discarded = new ArrayList<>();
 				List<ExtractOperationRefactoring> duplicates = new ArrayList<>();

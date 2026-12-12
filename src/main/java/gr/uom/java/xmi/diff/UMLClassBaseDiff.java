@@ -2844,6 +2844,9 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				continue;
 			}
 			boolean pairInOrder = originalClass.operationsWithTheSameQualifiedSignature(originalOperation).size() > 1 && nextClass.operationsWithTheSameQualifiedSignature(originalOperation).size() > 1;
+			//an operation with several partners of its signature is paired with the most similar one, and the others are added,
+			//i.e., Model.prototype.update -> static update and not update of the Instance class merged into Model (sequelize d2545644)
+			List<UMLOperationBodyMapper> candidateMappers = new ArrayList<>();
 			for(UMLOperation nextOperation : nextClass.getOperations()) {
 				//a next operation is paired with one original operation, i.e., the overload signature fromUUIDs(uuids: string[]): Promise<ClientDocument[]>;
 				//and not its implementation with the same signature, whose return type changes (pf2e 4a785a63 uuid-utils.ts)
@@ -2877,11 +2880,22 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 								}
 							}
 						}
-						this.addOperationBodyMapper(operationBodyMapper);
-						nextOperationsWithMapper.add(nextOperation);
 						if(pairInOrder) {
+							this.addOperationBodyMapper(operationBodyMapper);
+							nextOperationsWithMapper.add(nextOperation);
 							break;
 						}
+						candidateMappers.add(operationBodyMapper);
+					}
+				}
+			}
+			if(!candidateMappers.isEmpty()) {
+				UMLOperationBodyMapper bestMapper = Collections.min(candidateMappers);
+				this.addOperationBodyMapper(bestMapper);
+				nextOperationsWithMapper.add(bestMapper.getOperation2());
+				for(UMLOperationBodyMapper mapper : candidateMappers) {
+					if(mapper != bestMapper && !addedOperations.contains(mapper.getOperation2())) {
+						addedOperations.add(mapper.getOperation2());
 					}
 				}
 			}

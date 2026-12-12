@@ -8017,6 +8017,7 @@ public class ReplacementAlgorithm {
 		List<UMLOperationBodyMapper> lambdaMappers = replacementInfo.getLambdaMappers();
 		boolean replacementAdded = false;
 		if(!anonymousClassDeclarations1.isEmpty() && !anonymousClassDeclarations2.isEmpty() && container1 != null && container2 != null) {
+			TextsBeforeAnonymousClasses textsBeforeAnonymousClasses = new TextsBeforeAnonymousClasses(statement1, statement2, anonymousClassDeclarations1, anonymousClassDeclarations2, container1, container2);
 			if(anonymousClassDeclarations1.size() == anonymousClassDeclarations2.size()) {
 				for(int i=0; i<anonymousClassDeclarations1.size(); i++) {
 					AnonymousClassDeclarationObject anonymousClassDeclaration1 = anonymousClassDeclarations1.get(i);
@@ -8036,7 +8037,7 @@ public class ReplacementAlgorithm {
 					if(!anonymousClassDiffFound) {
 						replacementAdded = processAnonymous(statement1, statement2, parameterToArgumentMap, replacementInfo,
 								invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2,
-								replacementAdded, anonymousClassDeclaration1, anonymousClassDeclaration2, lambdaMappers, operationBodyMapper, true);
+								replacementAdded, anonymousClassDeclaration1, anonymousClassDeclaration2, textsBeforeAnonymousClasses, i, i, lambdaMappers, operationBodyMapper, true);
 					}
 				}
 			}
@@ -8047,7 +8048,7 @@ public class ReplacementAlgorithm {
 						AnonymousClassDeclarationObject anonymousClassDeclaration2 = anonymousClassDeclarations2.get(j);
 						replacementAdded = processAnonymous(statement1, statement2, parameterToArgumentMap, replacementInfo,
 								invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2,
-								replacementAdded, anonymousClassDeclaration1, anonymousClassDeclaration2, lambdaMappers, operationBodyMapper, false);
+								replacementAdded, anonymousClassDeclaration1, anonymousClassDeclaration2, textsBeforeAnonymousClasses, i, j, lambdaMappers, operationBodyMapper, false);
 					}
 				}
 			}
@@ -8643,8 +8644,8 @@ public class ReplacementAlgorithm {
 			Map<String, String> parameterToArgumentMap, ReplacementInfo replacementInfo,
 			AbstractCall invocationCoveringTheEntireStatement1, AbstractCall invocationCoveringTheEntireStatement2,
 			boolean replacementAdded, AnonymousClassDeclarationObject anonymousClassDeclaration1,
-			AnonymousClassDeclarationObject anonymousClassDeclaration2, List<UMLOperationBodyMapper> lambdaMappers,
-			UMLOperationBodyMapper operationBodyMapper, boolean pairedByPosition) throws RefactoringMinerTimedOutException {
+			AnonymousClassDeclarationObject anonymousClassDeclaration2, TextsBeforeAnonymousClasses textsBeforeAnonymousClasses, int index1, int index2,
+			List<UMLOperationBodyMapper> lambdaMappers, UMLOperationBodyMapper operationBodyMapper, boolean pairedByPosition) throws RefactoringMinerTimedOutException {
 		Constants LANG1 = operationBodyMapper.LANG1;
 		Constants LANG2 = operationBodyMapper.LANG2;
 		VariableDeclarationContainer container1 = operationBodyMapper.getContainer1();
@@ -8653,8 +8654,6 @@ public class ReplacementAlgorithm {
 		UMLAbstractClassDiff classDiff = operationBodyMapper.getClassDiff();
 		UMLModelDiff modelDiff = operationBodyMapper.getModelDiff();
 		UMLOperationBodyMapper parentMapper = operationBodyMapper.getParentMapper();
-		String statementWithoutAnonymous1 = statementWithoutAnonymous(statement1, anonymousClassDeclaration1, container1);
-		String statementWithoutAnonymous2 = statementWithoutAnonymous(statement2, anonymousClassDeclaration2, container2);
 		if(operationBodyMapper.anonymousClassMatchedByParentMapper(anonymousClassDeclaration1, anonymousClassDeclaration2)) {
 			return replacementAdded;
 		}
@@ -8673,11 +8672,14 @@ public class ReplacementAlgorithm {
 				return replacementAdded;
 			}
 		}
-		if(replacementInfo.getRawDistance() == 0 || statementWithoutAnonymous1.equals(statementWithoutAnonymous2) || anonymousClassDeclaration1.toString().equals(anonymousClassDeclaration2.toString()) ||
-				identicalAfterVariableAndTypeReplacements(statementWithoutAnonymous1, statementWithoutAnonymous2, replacementInfo.getReplacements(), LANG1, LANG2) ||
-				extractedToVariable(statementWithoutAnonymous1, statementWithoutAnonymous2, statement1, statement2, replacementInfo) ||
+		//the texts before the declarations are created only when compared by content
+		if(replacementInfo.getRawDistance() == 0 || textsBeforeAnonymousClasses.equalTexts(index1, index2) || anonymousClassDeclaration1.toString().equals(anonymousClassDeclaration2.toString()) ||
+				(textsBeforeAnonymousClasses.replacedCodeInText1(index1, replacementInfo.getReplacements(), LANG1, LANG2) &&
+				identicalAfterVariableAndTypeReplacements(textsBeforeAnonymousClasses.text1(index1), textsBeforeAnonymousClasses.text2(index2), replacementInfo.getReplacements(), LANG1, LANG2)) ||
+				(variableDeclaredOnlyInStatement2(statement1, statement2) &&
+				extractedToVariable(textsBeforeAnonymousClasses.text1(index1), textsBeforeAnonymousClasses.text2(index2), statement1, statement2, replacementInfo)) ||
 				(invocationCoveringTheEntireStatement1 != null && invocationCoveringTheEntireStatement2 != null &&
-				(onlyDifferentInvoker(statementWithoutAnonymous1, statementWithoutAnonymous2, invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2) ||
+				(onlyDifferentInvoker(textsBeforeAnonymousClasses.text1(index1), textsBeforeAnonymousClasses.text2(index2), invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2) ||
 				invocationCoveringTheEntireStatement1.identical(invocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, lambdaMappers) ||
 				invocationCoveringTheEntireStatement1.identicalWithOnlyChangesInAnonymousClassArguments(invocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap) ||
 				invocationCoveringTheEntireStatement1.identicalWithMergedArguments(invocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, varArgsParameter) ||

@@ -4313,11 +4313,16 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	//the statement assigning an expression to a variable, while the other statement uses the expression, i.e., the anonymous class extracted to a variable
+	protected static boolean variableDeclaredOnlyInStatement2(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		return statement2.getVariableDeclarations().size() > 0 && statement1.getVariableDeclarations().size() == 0;
+	}
+
 	protected static boolean extractedToVariable(String s1, String s2, AbstractCodeFragment statement1, AbstractCodeFragment statement2, ReplacementInfo info) {
 		Constants LANG1 = PathFileUtils.getLang(statement1.getLocationInfo().getFilePath());
 		String commonSuffix = PrefixSuffixUtils.longestCommonSuffix(s1, s2);
 		if(!commonSuffix.isEmpty() && commonSuffix.startsWith("new ")) {
-			if(statement2.getVariableDeclarations().size() > 0 && statement1.getVariableDeclarations().size() == 0) {
+			if(variableDeclaredOnlyInStatement2(statement1, statement2)) {
 				String prefix1 = s1.substring(0, s1.indexOf(commonSuffix));
 				if(!prefix1.isEmpty()) {
 					if(prefix1.startsWith(LANG1.RETURN_SPACE)) {
@@ -4337,22 +4342,28 @@ public class StringBasedHeuristics {
 	protected static boolean identicalAfterVariableAndTypeReplacements(String s1, String s2, Set<Replacement> replacements, Constants LANG1, Constants LANG2) {
 		String s1AfterReplacements = new String(s1);
 		for(Replacement replacement : replacements) {
-			String before = replacement.getBefore();
-			String after = replacement.getAfter();
-			if(before.contains("\n") && after.contains("\n")) {
-				before = before.substring(0, before.indexOf("\n"));
-				after = after.substring(0, after.indexOf("\n"));
-				if(before.endsWith(LANG1.OPEN_BLOCK) && after.endsWith(LANG2.OPEN_BLOCK)) {
-					before = before.substring(0, before.length()-1);
-					after = after.substring(0, after.length()-1);
-				}
-			}
-			s1AfterReplacements = ReplacementUtil.performReplacement(s1AfterReplacements, s2, before, after, LANG1, LANG2);
+			String[] replacedCode = replacedCode(replacement, LANG1, LANG2);
+			s1AfterReplacements = ReplacementUtil.performReplacement(s1AfterReplacements, s2, replacedCode[0], replacedCode[1], LANG1, LANG2);
 		}
 		if(s1AfterReplacements.equals(s2)) {
 			return true;
 		}
 		return false;
+	}
+
+	//the code before and after a replacement, or their first lines, when the replacement spans several lines, i.e., the signatures of replaced anonymous class declarations
+	static String[] replacedCode(Replacement replacement, Constants LANG1, Constants LANG2) {
+		String before = replacement.getBefore();
+		String after = replacement.getAfter();
+		if(before.contains("\n") && after.contains("\n")) {
+			before = before.substring(0, before.indexOf("\n"));
+			after = after.substring(0, after.indexOf("\n"));
+			if(before.endsWith(LANG1.OPEN_BLOCK) && after.endsWith(LANG2.OPEN_BLOCK)) {
+				before = before.substring(0, before.length()-1);
+				after = after.substring(0, after.length()-1);
+			}
+		}
+		return new String[] {before, after};
 	}
 
 	//the declarations of the same position whose type annotations are added, removed or changed, i.e., const survivors = [] -> const survivors: { member: GuildMember, error: Error }[] = []

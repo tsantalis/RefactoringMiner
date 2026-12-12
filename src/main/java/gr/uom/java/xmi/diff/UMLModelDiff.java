@@ -387,6 +387,58 @@ public class UMLModelDiff {
 				return nestedClass;
 			}
 		}
+		//fallback: the classes declared in functions nested in other functions, i.e., the object literal rBid in the arrow function makeBids
+		//declared in the forEach callback of method buildRequests (issue #1265, prebid e4196275 modules/showheroes-bsBidAdapter.js)
+		for(UMLClass umlClass : model.getClassList()) {
+			UMLAbstractClass nestedClass = findClassInNestedOperations(umlClass, className);
+			if(nestedClass != null) {
+				return nestedClass;
+			}
+		}
+		return null;
+	}
+
+	private static UMLAbstractClass findClassInNestedOperations(UMLAbstractClass umlClass, String className) {
+		for(UMLOperation operation : umlClass.getOperations()) {
+			UMLAbstractClass found = findClassInNestedOperations(operation, className);
+			if(found != null) {
+				return found;
+			}
+		}
+		for(UMLAnonymousClass anonymousClass : umlClass.getAnonymousClassList()) {
+			UMLAbstractClass found = findClassInNestedOperations(anonymousClass, className);
+			if(found != null) {
+				return found;
+			}
+		}
+		return null;
+	}
+
+	private static UMLAbstractClass findClassInNestedOperations(UMLOperation operation, String className) {
+		for(UMLOperation nestedOperation : operation.getNestedOperations()) {
+			for(UMLClass nestedClass : nestedOperation.getNestedClasses()) {
+				UMLAbstractClass found = matchOrFindNestedClass(nestedClass, className);
+				if(found != null) {
+					return found;
+				}
+			}
+			for(UMLAnonymousClass anonymousClass : nestedOperation.getAnonymousClassList()) {
+				UMLAbstractClass found = matchOrFindNestedClass(anonymousClass, className);
+				if(found != null) {
+					return found;
+				}
+			}
+			UMLAbstractClass found = findClassInNestedOperations(nestedOperation, className);
+			if(found != null) {
+				return found;
+			}
+		}
+		for(UMLClass nestedClass : operation.getNestedClasses()) {
+			UMLAbstractClass found = findClassInNestedOperations(nestedClass, className);
+			if(found != null) {
+				return found;
+			}
+		}
 		return null;
 	}
 

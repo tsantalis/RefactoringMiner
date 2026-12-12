@@ -174,6 +174,44 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.lambdaOwner = null;
 	}
 
+	//an expression modeled from the elements a visitor collected for it, i.e., a part of a ternary operator (see ExpressionElements)
+	public AbstractExpression(LocationInfo locationInfo, String expression, ExpressionElements elements) {
+		super(locationInfo);
+		this.variables = compact(elements.getVariables());
+		this.types = compact(elements.getTypes());
+		this.variableDeclarations = compact(elements.getVariableDeclarations());
+		this.methodInvocations = compact(elements.getMethodInvocations());
+		this.anonymousClassDeclarations = compact(elements.getAnonymousClassDeclarations());
+		this.textBlocks = compact(elements.getTextBlocks());
+		this.stringLiterals = compact(elements.getStringLiterals());
+		this.charLiterals = compact(elements.getCharLiterals());
+		this.numberLiterals = compact(elements.getNumberLiterals());
+		this.nullLiterals = compact(elements.getNullLiterals());
+		this.booleanLiterals = compact(elements.getBooleanLiterals());
+		this.typeLiterals = compact(elements.getTypeLiterals());
+		this.creations = compact(elements.getCreations());
+		this.jsxElements = compact(elements.getJsxElements());
+		this.infixExpressions = compact(elements.getInfixExpressions());
+		this.assignments = compact(elements.getAssignments());
+		this.infixOperators = compact(elements.getInfixOperators());
+		this.arrayAccesses = compact(elements.getArrayAccesses());
+		this.prefixExpressions = compact(elements.getPrefixExpressions());
+		this.postfixExpressions = compact(elements.getPostfixExpressions());
+		this.thisExpressions = compact(elements.getThisExpressions());
+		this.arguments = compact(elements.getArguments());
+		this.parenthesizedExpressions = compact(elements.getParenthesizedExpressions());
+		this.castExpressions = compact(elements.getCastExpressions());
+		this.instanceofExpressions = compact(elements.getInstanceofExpressions());
+		this.patternInstanceofExpressions = compact(elements.getPatternInstanceofExpressions());
+		this.tupleLiterals = compact(elements.getTupleLiterals());
+		this.ternaryOperatorExpressions = compact(elements.getTernaryOperatorExpressions());
+		this.lambdas = compact(elements.getLambdas());
+		this.comprehensions = compact(elements.getComprehensions());
+		this.expression = expression;
+		this.owner = null;
+		this.lambdaOwner = null;
+	}
+
 	public AbstractExpression(String sourceFolder, String filePath, ISwc4jAst expression, CodeElementType codeElementType, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, List<UMLClass> typeDeclarations) {
 		super(new LocationInfo(sourceFolder, filePath, expression, codeElementType, fileContent));
 		TypeScriptVisitor visitor = new TypeScriptVisitor(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, typeDeclarations);

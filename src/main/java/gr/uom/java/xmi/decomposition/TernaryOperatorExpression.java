@@ -37,32 +37,32 @@ public class TernaryOperatorExpression extends LeafExpression {
         }
     }
 
-	public TernaryOperatorExpression(CompilationUnit cu, String sourceFolder, String filePath, ConditionalExpression expression, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String javaFileContent) {
+	//the parts are modeled from what the visitor of the statement collected for them (see Visitor.visit(ConditionalExpression)),
+	//and the else part is the nested ternary operator of a chain, i.e., a ? b : c ? d : e
+	public TernaryOperatorExpression(CompilationUnit cu, String sourceFolder, String filePath, ConditionalExpression expression, VariableDeclarationContainer container,
+			AbstractExpression condition, AbstractExpression thenExpression, AbstractCodeFragment elseExpression) {
 		super(cu, sourceFolder, filePath, expression, CodeElementType.TERNARY_OPERATOR, container);
-		this.condition = new AbstractExpression(cu, sourceFolder, filePath, expression.getExpression(), CodeElementType.TERNARY_OPERATOR_CONDITION, container, activeVariableDeclarations, javaFileContent);
-		this.thenExpression = new AbstractExpression(cu, sourceFolder, filePath, expression.getThenExpression(), CodeElementType.TERNARY_OPERATOR_THEN_EXPRESSION, container, activeVariableDeclarations, javaFileContent);
-		if(expression.getElseExpression() instanceof ConditionalExpression) {
-			this.elseExpression = new TernaryOperatorExpression(cu, sourceFolder, filePath, (ConditionalExpression)expression.getElseExpression(), container, activeVariableDeclarations, javaFileContent);
-		}
-		else {
-			this.elseExpression = new AbstractExpression(cu, sourceFolder, filePath, expression.getElseExpression(), CodeElementType.TERNARY_OPERATOR_ELSE_EXPRESSION, container, activeVariableDeclarations, javaFileContent);
-		}
+		this.condition = condition;
+		this.thenExpression = thenExpression;
+		this.elseExpression = elseExpression;
 	}
 
-	public TernaryOperatorExpression(String sourceFolder, String filePath, Swc4jAstCondExpr expression, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, List<UMLClass> typeDeclarations) {
+	//the parts are modeled from what the visitor of the statement collected for them (see TypeScriptVisitor.visitCondExpr)
+	public TernaryOperatorExpression(String sourceFolder, String filePath, Swc4jAstCondExpr expression, VariableDeclarationContainer container, String fileContent,
+			AbstractExpression condition, AbstractExpression thenExpression, AbstractExpression elseExpression) {
 		super(sourceFolder, filePath, expression, CodeElementType.TERNARY_OPERATOR, container, fileContent);
-		this.condition = new AbstractExpression(sourceFolder, filePath, expression.getTest(), CodeElementType.TERNARY_OPERATOR_CONDITION, container, activeVariableDeclarations, fileContent, typeDeclarations);
-		this.thenExpression = new AbstractExpression(sourceFolder, filePath, expression.getCons(), CodeElementType.TERNARY_OPERATOR_THEN_EXPRESSION, container, activeVariableDeclarations, fileContent, typeDeclarations);
-		this.elseExpression = new AbstractExpression(sourceFolder, filePath, expression.getAlt(), CodeElementType.TERNARY_OPERATOR_ELSE_EXPRESSION, container, activeVariableDeclarations, fileContent, typeDeclarations);
+		this.condition = condition;
+		this.thenExpression = thenExpression;
+		this.elseExpression = elseExpression;
 	}
 
-	public TernaryOperatorExpression(String sourceFolder, String filePath, IASTConditionalExpression expression, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
+	//the parts are modeled from what the visitor of the statement collected for them (see CppVisitor.visitConditionalExpression)
+	public TernaryOperatorExpression(String sourceFolder, String filePath, IASTConditionalExpression expression, VariableDeclarationContainer container, String fileContent,
+			AbstractExpression condition, AbstractExpression thenExpression, AbstractExpression elseExpression) {
 		super(sourceFolder, filePath, expression, CodeElementType.TERNARY_OPERATOR, container, fileContent);
-		this.condition = new AbstractExpression(sourceFolder, filePath, expression.getLogicalConditionExpression(), CodeElementType.TERNARY_OPERATOR_CONDITION, container, activeVariableDeclarations, fileContent);
-		//GNU a ?: b has no positive result expression and means a ? a : b
-		this.thenExpression = expression.getPositiveResultExpression() == null ? condition :
-			new AbstractExpression(sourceFolder, filePath, expression.getPositiveResultExpression(), CodeElementType.TERNARY_OPERATOR_THEN_EXPRESSION, container, activeVariableDeclarations, fileContent);
-		this.elseExpression = new AbstractExpression(sourceFolder, filePath, expression.getNegativeResultExpression(), CodeElementType.TERNARY_OPERATOR_ELSE_EXPRESSION, container, activeVariableDeclarations, fileContent);
+		this.condition = condition;
+		this.thenExpression = thenExpression;
+		this.elseExpression = elseExpression;
 	}
 
 	public LeafExpression asLeafExpression() {

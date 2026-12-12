@@ -66,9 +66,10 @@ import org.eclipse.jdt.core.dom.WildcardType;
 import org.eclipse.jdt.core.dom.YieldStatement;
 
 import gr.uom.java.xmi.VariableDeclarationContainer;
+import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 
-public class Visitor extends ASTVisitor {
+public class Visitor extends ASTVisitor implements ExpressionElements {
 	public static final Pattern METHOD_INVOCATION_PATTERN = Pattern.compile("!(\\w|\\.)*@\\w*");
 	public static final Pattern METHOD_SIGNATURE_PATTERN = Pattern.compile("(public|protected|private|static|\\s) +[\\w\\<\\>\\[\\]]+\\s+(\\w+) *\\([^\\)]*\\) *(\\{?|[^;])");
 	private CompilationUnit cu;
@@ -148,14 +149,34 @@ public class Visitor extends ASTVisitor {
 		return super.visit(node);
 	}
 
+	//the parts are visited once, by this visitor, and modeled from what it collected for each of them, since modeling them with their own visitors
+	//while this visitor also visits them doubles the work at each nesting level, i.e., a ? b : (Supplier) () -> a ? b : ... (issue #1267);
+	//the ternary operator precedes the elements of its parts
 	public boolean visit(ConditionalExpression node) {
-		TernaryOperatorExpression ternary = new TernaryOperatorExpression(cu, sourceFolder, filePath, node, container, activeVariableDeclarations, javaFileContent);
-		ternaryOperatorExpressions.add(ternary);
-		if(current.getUserObject() != null) {
-			AnonymousClassDeclarationObject anonymous = (AnonymousClassDeclarationObject)current.getUserObject();
-			anonymous.getTernaryOperatorExpressions().add(ternary);
+		AnonymousClassDeclarationObject anonymous = (AnonymousClassDeclarationObject)current.getUserObject();
+		int anonymousStart = anonymous != null ? anonymous.getTernaryOperatorExpressions().size() : 0;
+		int[] start = ExpressionElements.sizes(this);
+		node.getExpression().accept(this);
+		int[] afterCondition = ExpressionElements.sizes(this);
+		node.getThenExpression().accept(this);
+		int[] afterThen = ExpressionElements.sizes(this);
+		node.getElseExpression().accept(this);
+		int[] end = ExpressionElements.sizes(this);
+		AbstractCodeFragment elseExpression = node.getElseExpression() instanceof ConditionalExpression ?
+				ternaryOperatorExpressions.get(afterThen[ExpressionElements.TERNARY_OPERATOR_EXPRESSIONS]) :
+				part(node.getElseExpression(), CodeElementType.TERNARY_OPERATOR_ELSE_EXPRESSION, afterThen, end);
+		TernaryOperatorExpression ternary = new TernaryOperatorExpression(cu, sourceFolder, filePath, node, container,
+				part(node.getExpression(), CodeElementType.TERNARY_OPERATOR_CONDITION, start, afterCondition),
+				part(node.getThenExpression(), CodeElementType.TERNARY_OPERATOR_THEN_EXPRESSION, afterCondition, afterThen), elseExpression);
+		ternaryOperatorExpressions.add(start[ExpressionElements.TERNARY_OPERATOR_EXPRESSIONS], ternary);
+		if(anonymous != null) {
+			anonymous.getTernaryOperatorExpressions().add(anonymousStart, ternary);
 		}
-		return super.visit(node);
+		return false;
+	}
+
+	private AbstractExpression part(Expression part, CodeElementType codeElementType, int[] from, int[] to) {
+		return new AbstractExpression(new LocationInfo(cu, sourceFolder, filePath, part, codeElementType), stringify(part), ExpressionElements.slice(this, from, to));
 	}
 
 	public boolean visit(InfixExpression node) {

@@ -45,7 +45,7 @@ import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 
-public class CppVisitor extends ASTVisitor {
+public class CppVisitor extends ASTVisitor implements ExpressionElements {
 	private static final Pattern WITHOUT_INVOKER = Pattern.compile("(::)?\\b(?!if|while|for|switch|catch|return\\b)[a-zA-Z_][a-zA-Z0-9_]*\\s*\\(");
 	private static final Pattern WITH_INVOKER = Pattern.compile("(\\b[a-zA-Z_][a-zA-Z0-9_]*|::)(\\.|->|::)([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\(");
 	private String sourceFolder;
@@ -300,6 +300,32 @@ public class CppVisitor extends ASTVisitor {
 				LOOP_MACRO_HEADER.matcher(fileContent.substring(start, end)).matches();
 	}
 
+	//the parts are visited once, by this visitor, and modeled from what it collected for each of them, since modeling them with their own visitors
+	//while this visitor also visits them doubles the work at each nesting level, i.e., a0 ? b0 : a1 ? b1 : ... (issue #1267);
+	//the ternary operator precedes the elements of its parts, and GNU a ?: b has no positive result expression and means a ? a : b
+	private int visitConditionalExpression(IASTConditionalExpression expression) {
+		int[] start = ExpressionElements.sizes(this);
+		expression.getLogicalConditionExpression().accept(this);
+		int[] afterCondition = ExpressionElements.sizes(this);
+		if(expression.getPositiveResultExpression() != null) {
+			expression.getPositiveResultExpression().accept(this);
+		}
+		int[] afterThen = ExpressionElements.sizes(this);
+		expression.getNegativeResultExpression().accept(this);
+		int[] end = ExpressionElements.sizes(this);
+		AbstractExpression condition = part(expression.getLogicalConditionExpression(), CodeElementType.TERNARY_OPERATOR_CONDITION, start, afterCondition);
+		AbstractExpression thenExpression = expression.getPositiveResultExpression() == null ? condition :
+			part(expression.getPositiveResultExpression(), CodeElementType.TERNARY_OPERATOR_THEN_EXPRESSION, afterCondition, afterThen);
+		TernaryOperatorExpression ternary = new TernaryOperatorExpression(sourceFolder, filePath, expression, container, fileContent, condition, thenExpression,
+				part(expression.getNegativeResultExpression(), CodeElementType.TERNARY_OPERATOR_ELSE_EXPRESSION, afterThen, end));
+		ternaryOperatorExpressions.add(start[ExpressionElements.TERNARY_OPERATOR_EXPRESSIONS], ternary);
+		return PROCESS_SKIP;
+	}
+
+	private AbstractExpression part(IASTExpression part, CodeElementType codeElementType, int[] from, int[] to) {
+		return new AbstractExpression(new LocationInfo(sourceFolder, filePath, part, codeElementType, fileContent), singleLine(part.getRawSignature()), ExpressionElements.slice(this, from, to));
+	}
+
 	public static String singleLine(String code) {
 		if(code.indexOf('/') >= 0) {
 			code = withoutComments(code);
@@ -432,6 +458,9 @@ public class CppVisitor extends ASTVisitor {
 		else if(expression instanceof ICPPASTLambdaExpression lambdaExpression) {
 			LambdaExpressionObject lambda = new LambdaExpressionObject(sourceFolder, filePath, lambdaExpression, container, activeVariableDeclarations, fileContent);
 			lambdas.add(lambda);
+			//like Java and TypeScript, the body of a lambda is modeled by the lambda, not by the statement containing it, since visiting it again
+			//models every nested lambda twice and doubles the work at each nesting level, i.e., [&]() { return [&]() { return ...; }(); }() (issue #1267)
+			return PROCESS_SKIP;
 		}
 		else if(expression instanceof ICPPASTNewExpression newExpression) {
 			ObjectCreation invocation = new ObjectCreation(sourceFolder, filePath, newExpression, container, fileContent);
@@ -442,8 +471,7 @@ public class CppVisitor extends ASTVisitor {
 			castExpressions.add(leafExpression);
 		}
 		else if(expression instanceof IASTConditionalExpression conditionalExpression) {
-			TernaryOperatorExpression ternary = new TernaryOperatorExpression(sourceFolder, filePath, conditionalExpression, container, activeVariableDeclarations, fileContent);
-			ternaryOperatorExpressions.add(ternary);
+			return visitConditionalExpression(conditionalExpression);
 		}
 		else if(expression instanceof IASTLiteralExpression literal) {
 			if(literal.getKind() == IASTLiteralExpression.lk_string_literal) {

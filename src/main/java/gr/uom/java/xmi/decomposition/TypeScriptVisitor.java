@@ -44,6 +44,7 @@ import com.caoccao.javet.swc4j.ast.expr.Swc4jAstJsxFragment;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstRegex;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstStr;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAst;
+import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstExpr;
 import com.caoccao.javet.swc4j.ast.miscs.Swc4jAstTplElement;
 import com.caoccao.javet.swc4j.ast.pat.Swc4jAstBindingIdent;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstBlockStmt;
@@ -55,6 +56,7 @@ import com.caoccao.javet.swc4j.ast.visitors.Swc4jAstVisitor;
 import com.caoccao.javet.swc4j.ast.visitors.Swc4jAstVisitorResponse;
 
 import gr.uom.java.xmi.VariableDeclarationContainer;
+import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.ModuleContainer;
 import gr.uom.java.xmi.UMLAnonymousClass;
@@ -62,7 +64,7 @@ import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLImport;
 import gr.uom.java.xmi.UMLOperation;
 
-public class TypeScriptVisitor extends Swc4jAstVisitor {
+public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElements {
 	private String sourceFolder;
 	private String filePath;
 	private Map<String, Set<VariableDeclaration>> activeVariableDeclarations; 
@@ -355,10 +357,27 @@ public class TypeScriptVisitor extends Swc4jAstVisitor {
 		return super.visitIdent(node);
 	}
 
+	//the parts are visited once, by this visitor, and modeled from what it collected for each of them, since modeling them with their own visitors
+	//while this visitor also visits them doubles the work at each nesting level, i.e., a ? (b) : c => a ? (b) : c => ... (issue #1267, babel b7a56836);
+	//swc4j visits alt, cons and test in this order, and the ternary operator precedes the elements of its parts
 	public Swc4jAstVisitorResponse visitCondExpr(Swc4jAstCondExpr node) {
-		TernaryOperatorExpression ternary = new TernaryOperatorExpression(sourceFolder, filePath, node, container, activeVariableDeclarations, fileContent, typeDeclarations);
-		ternaryOperatorExpressions.add(ternary);
-		return super.visitCondExpr(node);
+		int[] start = ExpressionElements.sizes(this);
+		node.getAlt().visit(this);
+		int[] afterAlt = ExpressionElements.sizes(this);
+		node.getCons().visit(this);
+		int[] afterCons = ExpressionElements.sizes(this);
+		node.getTest().visit(this);
+		int[] end = ExpressionElements.sizes(this);
+		TernaryOperatorExpression ternary = new TernaryOperatorExpression(sourceFolder, filePath, node, container, fileContent,
+				part(node.getTest(), CodeElementType.TERNARY_OPERATOR_CONDITION, afterCons, end),
+				part(node.getCons(), CodeElementType.TERNARY_OPERATOR_THEN_EXPRESSION, afterAlt, afterCons),
+				part(node.getAlt(), CodeElementType.TERNARY_OPERATOR_ELSE_EXPRESSION, start, afterAlt));
+		ternaryOperatorExpressions.add(start[ExpressionElements.TERNARY_OPERATOR_EXPRESSIONS], ternary);
+		return Swc4jAstVisitorResponse.OkAndBreak;
+	}
+
+	private AbstractExpression part(ISwc4jAstExpr part, CodeElementType codeElementType, int[] from, int[] to) {
+		return new AbstractExpression(new LocationInfo(sourceFolder, filePath, part, codeElementType, fileContent), text(fileContent, part), ExpressionElements.slice(this, from, to));
 	}
 
 	public Swc4jAstVisitorResponse visitFnExpr(Swc4jAstFnExpr node) {

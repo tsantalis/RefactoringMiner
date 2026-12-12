@@ -259,6 +259,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
             } else if (refactoring instanceof MergeConditionalRefactoring) {
                 MergeConditionalRefactoring mergeConditionalRefactoring = (MergeConditionalRefactoring) refactoring;
                 optimizationData.getLastStepMappings().addAll(mergeConditionalRefactoring.getSubExpressionMappings());
+                matchOperatorsBetweenSubConditions(srcTree, dstTree, mergeConditionalRefactoring.getSubExpressionMappings(), mappingStore);
             } else if (refactoring instanceof ReplaceConditionalWithTernaryRefactoring) {
                 ReplaceConditionalWithTernaryRefactoring replaceConditionalWithTernaryRefactoring = (ReplaceConditionalWithTernaryRefactoring) refactoring;
                 optimizationData.getLastStepMappings().addAll(replaceConditionalWithTernaryRefactoring.getSubExpressionMappings());
@@ -431,6 +432,44 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
             }
         }
 
+    }
+
+    //the operator between two sub-conditions of a merged conditional, which are adjacent in the conditional they are merged into, and joined by the same operator,
+    //i.e., the && of if(node.getNameDeclaration() != null && previousNameType == null) merged into
+    //if(node.getNameDeclaration() != null && previousNameType == null && node.getNameDeclaration().getNode() instanceof TypeNode) (pmd 8cb053b7 ClassTypeResolver.java)
+    private void matchOperatorsBetweenSubConditions(Tree srcTree, Tree dstTree, List<LeafMapping> subExpressionMappings, ExtendedMultiMappingStore mappingStore) {
+        Constants LANG1 = new Constants(srcPath);
+        Constants LANG2 = new Constants(dstPath);
+        List<Tree[]> subConditions = new ArrayList<>();
+        for (LeafMapping subExpressionMapping : subExpressionMappings) {
+            if (!subExpressionMapping.getFragment1().getLocationInfo().getFilePath().equals(srcPath) || !subExpressionMapping.getFragment2().getLocationInfo().getFilePath().equals(dstPath))
+                continue;
+            Tree srcSubCondition = TreeUtilFunctions.findByLocationInfo(srcTree, subExpressionMapping.getFragment1().getLocationInfo(), LANG1);
+            Tree dstSubCondition = TreeUtilFunctions.findByLocationInfo(dstTree, subExpressionMapping.getFragment2().getLocationInfo(), LANG2);
+            if (srcSubCondition != null && dstSubCondition != null && srcSubCondition.getParent() != null && dstSubCondition.getParent() != null)
+                subConditions.add(new Tree[] {srcSubCondition, dstSubCondition});
+        }
+        for (Tree[] first : subConditions) {
+            for (Tree[] second : subConditions) {
+                Tree srcOperator = operatorBetween(first[0], second[0], LANG1);
+                Tree dstOperator = operatorBetween(first[1], second[1], LANG2);
+                if (srcOperator != null && dstOperator != null && srcOperator.getLabel().equals(dstOperator.getLabel()) &&
+                        !mappingStore.isSrcMapped(srcOperator) && !mappingStore.isDstMapped(dstOperator))
+                    mappingStore.addMapping(srcOperator, dstOperator);
+            }
+        }
+    }
+
+    //the operator between two operands of the same infix expression, the second following the first, i.e., a && b, or a && b && c with the extended operands
+    private static Tree operatorBetween(Tree operand, Tree nextOperand, Constants LANG) {
+        Tree infixExpression = operand.getParent();
+        if (nextOperand.getParent() != infixExpression)
+            return null;
+        int index = infixExpression.getChildPosition(operand);
+        if (index + 2 >= infixExpression.getChildren().size() || infixExpression.getChild(index + 2) != nextOperand)
+            return null;
+        Tree operator = infixExpression.getChild(index + 1);
+        return operator.getType().name.equals(LANG.INFIX_EXPRESSION_OPERATOR) ? operator : null;
     }
 
     //the accesses of a renamed attribute the model replaced in a reference, i.e., this._roomId -> this.roomId in

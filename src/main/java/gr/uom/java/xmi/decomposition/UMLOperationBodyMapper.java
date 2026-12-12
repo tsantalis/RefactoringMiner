@@ -6510,16 +6510,34 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return null;
 	}
 
+	//the merged conditional, whose sub-conditions are all identical sub-conditions of the conditional it is merged into,
+	//i.e., if(node.getNameDeclaration() != null && previousNameType == null) merged with its nested if(node.getNameDeclaration().getNode() instanceof TypeNode) (pmd 8cb053b7 ClassTypeResolver.java)
 	private boolean isInMergeConditionalRefactoring(CompositeStatementObject innerNode1) {
+		if(innerNode1.getExpressions().isEmpty()) {
+			return false;
+		}
+		AbstractExpression condition1 = innerNode1.getExpressions().get(0);
+		Pattern splitConditionalPattern = LANG1.equals(Constants.PYTHON) ? SPLIT_CONDITIONAL_PATTERN_PYTHON : SPLIT_CONDITIONAL_PATTERN_JAVA;
 		for(Refactoring r : refactorings) {
 			if(r instanceof MergeConditionalRefactoring) {
 				MergeConditionalRefactoring merge = (MergeConditionalRefactoring)r;
 				if(merge.getMergedConditionals().contains(innerNode1)) {
+					Set<String> identicalSubConditions1 = new HashSet<>();
 					for(LeafMapping leafMapping : merge.getSubExpressionMappings()) {
-						if(innerNode1.getExpressions().size() > 0 && innerNode1.getExpressions().get(0).getString().equals(leafMapping.getFragment1().getString()) &&
+						if(condition1.getLocationInfo().subsumes(leafMapping.getFragment1().getLocationInfo()) &&
 								leafMapping.getFragment1().getString().equals(leafMapping.getFragment2().getString())) {
-							return true;
+							identicalSubConditions1.add(leafMapping.getFragment1().getString());
 						}
+					}
+					boolean allSubConditionsIdentical = true;
+					for(String subCondition : splitConditionalPattern.split(condition1.getString())) {
+						if(!identicalSubConditions1.contains(subCondition.trim())) {
+							allSubConditionsIdentical = false;
+							break;
+						}
+					}
+					if(allSubConditionsIdentical) {
+						return true;
 					}
 				}
 			}

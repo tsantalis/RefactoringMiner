@@ -4415,13 +4415,13 @@ public abstract class UMLAbstractClassDiff {
 		if(modelDiff != null) {
 			List<UMLClass> nestedRemovedTypeDeclarations = new ArrayList<>();
 			for(UMLClass removedClass : modelDiff.getRemovedClasses()) {
-				if(removedOperation.getLocationInfo().subsumes(removedClass.getLocationInfo())) {
+				if(declaredIn(removedClass, removedOperation)) {
 					nestedRemovedTypeDeclarations.add(removedClass);
 				}
 			}
 			List<UMLClass> nestedAddedTypeDeclarations = new ArrayList<>();
 			for(UMLClass addedClass : modelDiff.getAddedClasses()) {
-				if(addedOperation.getLocationInfo().subsumes(addedClass.getLocationInfo())) {
+				if(declaredIn(addedClass, addedOperation)) {
 					nestedAddedTypeDeclarations.add(addedClass);
 				}
 			}
@@ -4429,13 +4429,11 @@ public abstract class UMLAbstractClassDiff {
 			for(UMLClassMoveDiff moveDiff : modelDiff.getClassMoveDiffList()) {
 				UMLClass removedClass = moveDiff.getOriginalClass();
 				UMLClass addedClass = moveDiff.getNextClass();
-				if(removedOperation.getLocationInfo().subsumes(removedClass.getLocationInfo()) &&
-						!addedOperation.getLocationInfo().subsumes(addedClass.getLocationInfo())) {
+				if(declaredIn(removedClass, removedOperation) && !declaredIn(addedClass, addedOperation)) {
 					nestedRemovedTypeDeclarations.add(removedClass);
 					possiblyIncorrect.add(moveDiff);
 				}
-				if(addedOperation.getLocationInfo().subsumes(addedClass.getLocationInfo()) &&
-						!removedOperation.getLocationInfo().subsumes(removedClass.getLocationInfo())) {
+				if(declaredIn(addedClass, addedOperation) && !declaredIn(removedClass, removedOperation)) {
 					nestedAddedTypeDeclarations.add(addedClass);
 					possiblyIncorrect.add(moveDiff);
 				}
@@ -4457,6 +4455,12 @@ public abstract class UMLAbstractClassDiff {
 				}
 			}
 		}
+	}
+
+	//a type declared in the operation, but not the class of the operation, i.e., the ES5 class TraversalContext whose location is its constructor
+	//function TraversalContext(...) {...} is not declared in the constructor (issue #1266, babel beb5ccab lib/6to5/traversal/index.js)
+	private static boolean declaredIn(UMLClass umlClass, UMLOperation operation) {
+		return operation.getLocationInfo().subsumes(umlClass.getLocationInfo()) && !umlClass.getName().equals(operation.getClassName());
 	}
 
 	private boolean conflictWithExtractMethodCandidate(UMLOperationBodyMapper mapper) {

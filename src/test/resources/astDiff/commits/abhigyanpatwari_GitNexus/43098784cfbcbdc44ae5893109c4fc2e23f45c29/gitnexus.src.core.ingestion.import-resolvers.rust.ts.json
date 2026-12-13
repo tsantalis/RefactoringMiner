@@ -7941,6 +7941,39 @@
   "firstEndPos" : 4913,
   "secondEndPos" : 2215
 }, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "resolveRustImport",
+  "secondLabel" : "rustModuleStrategy",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 3104,
+  "secondPos" : 491,
+  "firstEndPos" : 3121,
+  "secondEndPos" : 509
+}, {
+  "firstType" : "formal_parameters",
+  "secondType" : "formal_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 3121,
+  "secondPos" : 536,
+  "firstEndPos" : 3188,
+  "secondEndPos" : 566
+}, {
+  "firstType" : "(",
+  "secondType" : "(",
+  "firstLabel" : "(",
+  "secondLabel" : "(",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 3121,
+  "secondPos" : 536,
+  "firstEndPos" : 3122,
+  "secondEndPos" : 537
+}, {
   "firstType" : "required_parameter",
   "secondType" : "required_parameter",
   "firstLabel" : "",
@@ -8029,6 +8062,17 @@
   "firstEndPos" : 3173,
   "secondEndPos" : 565
 }, {
+  "firstType" : ")",
+  "secondType" : ")",
+  "firstLabel" : ")",
+  "secondLabel" : ")",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 3187,
+  "secondPos" : 565,
+  "firstEndPos" : 3188,
+  "secondEndPos" : 566
+}, {
   "firstType" : "type_annotation",
   "secondType" : "type_annotation",
   "firstLabel" : "",
@@ -8061,6 +8105,28 @@
   "secondPos" : 511,
   "firstEndPos" : 3202,
   "secondEndPos" : 533
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 3203,
+  "secondPos" : 570,
+  "firstEndPos" : 4913,
+  "secondEndPos" : 2214
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 3203,
+  "secondPos" : 570,
+  "firstEndPos" : 3204,
+  "secondEndPos" : 571
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
@@ -13880,4 +13946,15 @@
   "secondPos" : 2195,
   "firstEndPos" : 4829,
   "secondEndPos" : 2196
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 4912,
+  "secondPos" : 2213,
+  "firstEndPos" : 4913,
+  "secondEndPos" : 2214
 } ]

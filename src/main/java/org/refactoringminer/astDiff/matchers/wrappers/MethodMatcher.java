@@ -623,8 +623,12 @@ public class MethodMatcher extends BodyMapperMatcher{
                     mappingStore.addMapping(name1, name2);
                 }
             }
-            if(srcOperationNode.getType().name.equals(LANG1.METHOD_DEFINITION) && dstOperationNode.getType().name.equals(LANG2.LEXICAL_DECLARATION)) {
-                Tree t1 = TreeUtilFunctions.findChildByType(srcOperationNode, LANG1.PROPERTY_IDENTIFIER);
+            //a method or a function declaration becomes a variable initialized with an arrow function, i.e., handleStop(data, e, move) {...} -> const handleStop = useCallback((data, e, move) => {...}) (sqlectron 6d20036c),
+            //function ButtonGroupContainer({...}) {...} -> const ButtonGroupContainer: React.FunctionComponent<...> = ({...}) => {...} (react-containers ae86a2d4)
+            boolean methodDefinition1 = srcOperationNode.getType().name.equals(LANG1.METHOD_DEFINITION);
+            boolean functionDeclaration1 = srcOperationNode.getType().name.equals(LANG1.METHOD_DECLARATION);
+            if((methodDefinition1 || functionDeclaration1) && dstOperationNode.getType().name.equals(LANG2.LEXICAL_DECLARATION)) {
+                Tree t1 = TreeUtilFunctions.findChildByType(srcOperationNode, methodDefinition1 ? LANG1.PROPERTY_IDENTIFIER : LANG1.SIMPLE_NAME);
                 Tree t2 = TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.VARIABLE_DECLARATOR);
                 if (t1 != null && t2 != null) {
                     Tree identifier2 = TreeUtilFunctions.findChildByType(t2, LANG2.SIMPLE_NAME);

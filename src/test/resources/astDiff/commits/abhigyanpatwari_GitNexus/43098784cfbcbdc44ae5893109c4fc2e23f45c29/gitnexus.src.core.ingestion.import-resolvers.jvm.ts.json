@@ -12616,6 +12616,39 @@
   "firstEndPos" : 5415,
   "secondEndPos" : 1125
 }, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "resolveJavaImport",
+  "secondLabel" : "javaJvmStrategy",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 4698,
+  "secondPos" : 495,
+  "firstEndPos" : 4715,
+  "secondEndPos" : 510
+}, {
+  "firstType" : "formal_parameters",
+  "secondType" : "formal_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 4715,
+  "secondPos" : 537,
+  "firstEndPos" : 4782,
+  "secondEndPos" : 568
+}, {
+  "firstType" : "(",
+  "secondType" : "(",
+  "firstLabel" : "(",
+  "secondLabel" : "(",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 4715,
+  "secondPos" : 537,
+  "firstEndPos" : 4716,
+  "secondEndPos" : 538
+}, {
   "firstType" : "required_parameter",
   "secondType" : "required_parameter",
   "firstLabel" : "",
@@ -12671,6 +12704,17 @@
   "firstEndPos" : 4767,
   "secondEndPos" : 567
 }, {
+  "firstType" : ")",
+  "secondType" : ")",
+  "firstLabel" : ")",
+  "secondLabel" : ")",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 4781,
+  "secondPos" : 567,
+  "firstEndPos" : 4782,
+  "secondEndPos" : 568
+}, {
   "firstType" : "type_annotation",
   "secondType" : "type_annotation",
   "firstLabel" : "",
@@ -12703,6 +12747,28 @@
   "secondPos" : 512,
   "firstEndPos" : 4796,
   "secondEndPos" : 534
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 4797,
+  "secondPos" : 572,
+  "firstEndPos" : 5415,
+  "secondEndPos" : 1124
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 4797,
+  "secondPos" : 572,
+  "firstEndPos" : 4798,
+  "secondEndPos" : 573
 }, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",
@@ -14398,6 +14464,17 @@
   "firstEndPos" : 5332,
   "secondEndPos" : 1107
 }, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 5414,
+  "secondPos" : 1123,
+  "firstEndPos" : 5415,
+  "secondEndPos" : 1124
+}, {
   "firstType" : "comment",
   "secondType" : "comment",
   "firstLabel" : "/**\n * Kotlin: JVM wildcard/member with Java-interop fallback -> top-level function imports -> standard.\n * Kotlin can import from .kt/.kts files OR from .java files (Java interop).\n */",
@@ -14441,6 +14518,39 @@
   "secondPos" : 1242,
   "firstEndPos" : 7943,
   "secondEndPos" : 3483
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "resolveKotlinImport",
+  "secondLabel" : "kotlinJvmStrategy",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 5619,
+  "secondPos" : 1248,
+  "firstEndPos" : 5638,
+  "secondEndPos" : 1265
+}, {
+  "firstType" : "formal_parameters",
+  "secondType" : "formal_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 5638,
+  "secondPos" : 1292,
+  "firstEndPos" : 5705,
+  "secondEndPos" : 1323
+}, {
+  "firstType" : "(",
+  "secondType" : "(",
+  "firstLabel" : "(",
+  "secondLabel" : "(",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 5638,
+  "secondPos" : 1292,
+  "firstEndPos" : 5639,
+  "secondEndPos" : 1293
 }, {
   "firstType" : "required_parameter",
   "secondType" : "required_parameter",
@@ -14497,6 +14607,17 @@
   "firstEndPos" : 5690,
   "secondEndPos" : 1322
 }, {
+  "firstType" : ")",
+  "secondType" : ")",
+  "firstLabel" : ")",
+  "secondLabel" : ")",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 5704,
+  "secondPos" : 1322,
+  "firstEndPos" : 5705,
+  "secondEndPos" : 1323
+}, {
   "firstType" : "type_annotation",
   "secondType" : "type_annotation",
   "firstLabel" : "",
@@ -14529,6 +14650,28 @@
   "secondPos" : 1267,
   "firstEndPos" : 5719,
   "secondEndPos" : 1289
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 5720,
+  "secondPos" : 1327,
+  "firstEndPos" : 7943,
+  "secondEndPos" : 3482
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 5720,
+  "secondPos" : 1327,
+  "firstEndPos" : 5721,
+  "secondEndPos" : 1328
 }, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",
@@ -19996,4 +20139,15 @@
   "secondPos" : 3464,
   "firstEndPos" : 7858,
   "secondEndPos" : 3465
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 7942,
+  "secondPos" : 3481,
+  "firstEndPos" : 7943,
+  "secondEndPos" : 3482
 } ]

@@ -12077,6 +12077,39 @@
   "firstEndPos" : 5227,
   "secondEndPos" : 1148
 }, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "resolveCSharpImport",
+  "secondLabel" : "csharpNamespaceStrategy",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 4472,
+  "secondPos" : 476,
+  "firstEndPos" : 4491,
+  "secondEndPos" : 499
+}, {
+  "firstType" : "formal_parameters",
+  "secondType" : "formal_parameters",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 4491,
+  "secondPos" : 526,
+  "firstEndPos" : 4558,
+  "secondEndPos" : 557
+}, {
+  "firstType" : "(",
+  "secondType" : "(",
+  "firstLabel" : "(",
+  "secondLabel" : "(",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 4491,
+  "secondPos" : 526,
+  "firstEndPos" : 4492,
+  "secondEndPos" : 527
+}, {
   "firstType" : "required_parameter",
   "secondType" : "required_parameter",
   "firstLabel" : "",
@@ -12132,6 +12165,17 @@
   "firstEndPos" : 4543,
   "secondEndPos" : 556
 }, {
+  "firstType" : ")",
+  "secondType" : ")",
+  "firstLabel" : ")",
+  "secondLabel" : ")",
+  "firstParentType" : "formal_parameters",
+  "secondParentType" : "formal_parameters",
+  "firstPos" : 4557,
+  "secondPos" : 556,
+  "firstEndPos" : 4558,
+  "secondEndPos" : 557
+}, {
   "firstType" : "type_annotation",
   "secondType" : "type_annotation",
   "firstLabel" : "",
@@ -12164,6 +12208,28 @@
   "secondPos" : 501,
   "firstEndPos" : 4572,
   "secondEndPos" : 523
+}, {
+  "firstType" : "statement_block",
+  "secondType" : "statement_block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_declaration",
+  "secondParentType" : "arrow_function",
+  "firstPos" : 4573,
+  "secondPos" : 561,
+  "firstEndPos" : 5227,
+  "secondEndPos" : 1147
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 4573,
+  "secondPos" : 561,
+  "firstEndPos" : 4574,
+  "secondEndPos" : 562
 }, {
   "firstType" : "lexical_declaration",
   "secondType" : "lexical_declaration",
@@ -13770,4 +13836,15 @@
   "secondPos" : 1129,
   "firstEndPos" : 5142,
   "secondEndPos" : 1130
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 5226,
+  "secondPos" : 1146,
+  "firstEndPos" : 5227,
+  "secondEndPos" : 1147
 } ]

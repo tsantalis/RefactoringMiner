@@ -4109,7 +4109,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return (double)mapped / Math.max(1, Math.max(composite1.getStatements().size(), composite2.getStatements().size()));
 	}
 
-	private void processCommentsAndJavadoc(UMLOperation addedOperation) {
+	//whether at least two operations existing before call the added operation; counted only when the javadoc of the added operation needs it,
+	//and only up to two, since counting the calls of all operations of the class for each extracted method mapper is quadratic in the size of the class (apache/hive ba8a99e1, issue #606)
+	private boolean calledFromDifferentMethods(UMLOperation addedOperation) {
 		int totalCallCountFromDifferentMethods = 0;
 		if(classDiff != null) {
 			for(UMLOperation operation : classDiff.getNextClass().getOperations()) {
@@ -4122,12 +4124,19 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						if(classDiff.getOriginalClass().containsOperationWithTheSameSignature(operation) ||
 								classDiff.getOriginalClass().containsOperationWithTheSameSignatureIgnoringTypeParameters(operation)) {
 							totalCallCountFromDifferentMethods++;
+							if(totalCallCountFromDifferentMethods > 1) {
+								return true;
+							}
 							break;
 						}
 					}
 				}
 			}
 		}
+		return false;
+	}
+
+	private void processCommentsAndJavadoc(UMLOperation addedOperation) {
 		if(parentMapper != null && parentMapper.commentListDiff != null) {
 			AbstractCodeMapping parentMapping = findParentMappingContainingOperationInvocation();
 			Set<UMLComment> deletedComments = new LinkedHashSet<UMLComment>();
@@ -4171,11 +4180,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			checkUnmatchedStatementsBeingCommented(new ArrayList<>(deletedComments), container2.getComments());
 			this.commentListDiff = new UMLCommentListDiff(new ArrayList<>(deletedComments), container2.getComments(), this);
 		}
-		if(totalCallCountFromDifferentMethods > 1) {
-			return;
-		}
 		if(parentMapper != null && parentMapper.javadocDiff.isPresent() && addedOperation.getJavadoc() != null) {
-			if(parentMapper.javadocDiff.get().getDeletedTags().size() > 0 || parentMapper.javadocDiff.get().getDeletedDocElements().size() > 0) {
+			if((parentMapper.javadocDiff.get().getDeletedTags().size() > 0 || parentMapper.javadocDiff.get().getDeletedDocElements().size() > 0) && !calledFromDifferentMethods(addedOperation)) {
 				UMLJavadocDiff childJavadocDiff = new UMLJavadocDiff(parentMapper.container1.getJavadoc(), addedOperation.getJavadoc(), parentMapper.javadocDiff.get());
 				if(childJavadocDiff.getCommonTags().size() > 0 || childJavadocDiff.getCommonDocElements().size() > 0) {
 					this.javadocDiff = Optional.of(childJavadocDiff);

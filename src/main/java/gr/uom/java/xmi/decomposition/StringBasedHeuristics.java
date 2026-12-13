@@ -1,5 +1,6 @@
 package gr.uom.java.xmi.decomposition;
 
+import org.refactoringminer.util.BoundedCache;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -789,8 +790,7 @@ public class StringBasedHeuristics {
 	}
 
 	//the same statement strings are checked repeatedly, e.g., by ReplacementUtil.performReplacement for every pair of compared variables and method invocations
-	private static final int MAX_CACHE_SIZE = 100000;
-	private static final Map<StringAndLanguage, Boolean> ANONYMOUS_CLASS_SIGNATURE_CACHE = new ConcurrentHashMap<>();
+	private static final BoundedCache<StringAndLanguage, Boolean> ANONYMOUS_CLASS_SIGNATURE_CACHE = new BoundedCache<>();
 	//the language ordinal is used, because Enum.hashCode() is an identity hash code and computing it shifts the identity hash codes of other objects
 	private record StringAndLanguage(String s, int language) {}
 
@@ -801,10 +801,7 @@ public class StringBasedHeuristics {
 			return cached;
 		}
 		boolean result = computeContainsMethodSignatureOfAnonymousClass(s, LANG);
-		if(ANONYMOUS_CLASS_SIGNATURE_CACHE.size() >= MAX_CACHE_SIZE) {
-			ANONYMOUS_CLASS_SIGNATURE_CACHE.clear();
-		}
-		ANONYMOUS_CLASS_SIGNATURE_CACHE.put(key, result);
+		ANONYMOUS_CLASS_SIGNATURE_CACHE.put(key, result, s.length());
 		return result;
 	}
 
@@ -4742,20 +4739,31 @@ public class StringBasedHeuristics {
 		return conditional;
 	}
 
-	//the ! in a string literal or a JSX text is not a negation, i.e., <Text>See you tomorrow!</Text>
+	//the ! in a string literal or a JSX text is not a negation, i.e., <Text>See you tomorrow!</Text>;
+	//only the literals and texts containing a negation are removed, since removing the others cannot remove one, and removing every literal
+	//rewrites the whole statement once per literal, which is quadratic in its size, i.e., var dictionary = ["aa", "aah", ...] of 80,000 words (compass 51c82b9a)
 	private static boolean containsNotOperator(String s, AbstractCodeFragment statement, Constants LANG) {
+		if(!containsNegation(s, LANG)) {
+			return false;
+		}
 		String code = s;
 		for(LeafExpression literal : statement.getStringLiterals()) {
-			code = code.replace(literal.getString(), "");
+			if(containsNegation(literal.getString(), LANG)) {
+				code = code.replace(literal.getString(), "");
+			}
 		}
 		for(JsxElement element : statement.getJsxElements()) {
 			for(JsxElement.JsxChild child : element.getChildren()) {
-				if(!child.isElement() && !child.string().startsWith("{")) {
+				if(!child.isElement() && !child.string().startsWith("{") && containsNegation(child.string(), LANG)) {
 					code = code.replace(child.string(), "");
 				}
 			}
 		}
-		return code.contains(LANG.NOT) || code.contains("!");
+		return containsNegation(code, LANG);
+	}
+
+	private static boolean containsNegation(String s, Constants LANG) {
+		return s.contains(LANG.NOT) || s.contains("!");
 	}
 
 	protected static boolean commonConditional(String s1, String s2, Map<String, String> parameterToArgumentMap, ReplacementInfo info, AbstractCodeFragment statement1, AbstractCodeFragment statement2, UMLOperationBodyMapper mapper, boolean isomorphic) {

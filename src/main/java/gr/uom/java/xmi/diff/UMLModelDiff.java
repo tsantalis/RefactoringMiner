@@ -1133,10 +1133,10 @@ public class UMLModelDiff {
 	public void checkForGeneralizationChanges() {
 		for(Iterator<UMLGeneralization> removedGeneralizationIterator = removedGeneralizations.iterator(); removedGeneralizationIterator.hasNext();) {
 			UMLGeneralization removedGeneralization = removedGeneralizationIterator.next();
+			String renamedChild = isRenamedClass(removedGeneralization.getChild());
+			String movedChild = isMovedClass(removedGeneralization.getChild());
 			for(Iterator<UMLGeneralization> addedGeneralizationIterator = addedGeneralizations.iterator(); addedGeneralizationIterator.hasNext();) {
 				UMLGeneralization addedGeneralization = addedGeneralizationIterator.next();
-				String renamedChild = isRenamedClass(removedGeneralization.getChild());
-				String movedChild = isMovedClass(removedGeneralization.getChild());
 				if(removedGeneralization.getChild().equals(addedGeneralization.getChild())) {
 					UMLGeneralizationDiff generalizationDiff = new UMLGeneralizationDiff(removedGeneralization, addedGeneralization);
 					addedGeneralizationIterator.remove();
@@ -1159,10 +1159,10 @@ public class UMLModelDiff {
 	public void checkForRealizationChanges() {
 		for(Iterator<UMLRealization> removedRealizationIterator = removedRealizations.iterator(); removedRealizationIterator.hasNext();) {
 			UMLRealization removedRealization = removedRealizationIterator.next();
+			String renamedChild = isRenamedClass(removedRealization.getClient());
+			String movedChild = isMovedClass(removedRealization.getClient());
 			for(Iterator<UMLRealization> addedRealizationIterator = addedRealizations.iterator(); addedRealizationIterator.hasNext();) {
 				UMLRealization addedRealization = addedRealizationIterator.next();
-				String renamedChild = isRenamedClass(removedRealization.getClient());
-				String movedChild = isMovedClass(removedRealization.getClient());
 				//String renamedParent = isRenamedClass(removedRealization.getSupplier());
 				//String movedParent = isMovedClass(removedRealization.getSupplier());
 				if( (renamedChild != null && renamedChild.equals(addedRealization.getClient().getName())) ||
@@ -1482,14 +1482,26 @@ public class UMLModelDiff {
 
 	private boolean conflictingMoveOfTopLevelClass(UMLClass removedClass, UMLClass addedClass) {
 		if(!removedClass.isTopLevel() && !addedClass.isTopLevel()) {
+			//the names of the removed and added classes, collected once instead of searching the classes for the outer classes of each move,
+			//which is cubic in the number of classes when thousands of classes move (Azure/azure-sdk-for-java 248f8b76, issue #618)
+			Set<String> removedClassNames = null;
+			Set<String> addedClassNames = null;
 			//check if classMoveDiffList contains already a move for the outer class to a different target
 			for(UMLClassMoveDiff diff : classMoveDiffList) {
 				if(!diff.getOriginalClass().isTopLevel() && !diff.getMovedClass().isTopLevel()) {
 					String prefix1 = diff.getOriginalClassName().substring(0, diff.getOriginalClassName().lastIndexOf("."));
 					String prefix2 = diff.getNextClassName().substring(0, diff.getNextClassName().lastIndexOf("."));
-					UMLClass outerRemovedClass = getRemovedClass(prefix1);
-					UMLClass outerAddedClass = getAddedClass(prefix2);
-					if(outerRemovedClass == null || outerAddedClass == null)
+					if(removedClassNames == null) {
+						removedClassNames = new HashSet<String>();
+						for(UMLClass umlClass : removedClasses) {
+							removedClassNames.add(umlClass.getName());
+						}
+						addedClassNames = new HashSet<String>();
+						for(UMLClass umlClass : addedClasses) {
+							addedClassNames.add(umlClass.getName());
+						}
+					}
+					if(!removedClassNames.contains(prefix1) || !addedClassNames.contains(prefix2))
 						continue;
 				}
 				if((diff.getOriginalClass().getName().startsWith(removedClass.getPackageName() + ".") &&
@@ -7854,7 +7866,33 @@ public class UMLModelDiff {
 		}
 	}
 
+	//whether the source operation of a mapper calls the operation
+	private boolean indirectCall(UMLOperation operation, List<UMLOperationBodyMapper> mappers, Map<UMLOperation, Boolean> indirectCalls) {
+		Boolean indirectCall = indirectCalls.get(operation);
+		if(indirectCall == null) {
+			indirectCall = false;
+			for(UMLOperationBodyMapper mapper : mappers) {
+				for(AbstractCall inv : mapper.getInvocationsInSourceOperationAfterExtraction()) {
+					if(inv.matchesOperation(operation, mapper.getContainer2(), mapper.getClassDiff(), this)) {
+						indirectCall = true;
+						break;
+					}
+				}
+				if(indirectCall) {
+					break;
+				}
+			}
+			indirectCalls.put(operation, indirectCall);
+		}
+		return indirectCall;
+	}
+
 	private void checkForExtractedAndMovedLambdas(List<UMLOperationBodyMapper> mappers, List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
+		//the calls and creations of each added operation, and whether a mapper calls it, collected once instead of for each added operation,
+		//which is quadratic in the number of added operations (hapifhir/hapi-fhir be5c5ebe, issue #641)
+		Map<UMLOperation, List<AbstractCall>> operationInvocations = new IdentityHashMap<>();
+		Map<UMLOperation, List<AbstractCall>> operationCreations = new IdentityHashMap<>();
+		Map<UMLOperation, Boolean> indirectCalls = new IdentityHashMap<>();
 		for(Iterator<UMLOperation> addedOperationIterator = addedOperations.iterator(); addedOperationIterator.hasNext();) {
 			UMLOperation addedOperation = addedOperationIterator.next();
 			List<AbstractCall> addedOperationInvocations = new ArrayList<AbstractCall>();
@@ -7867,44 +7905,14 @@ public class UMLModelDiff {
 			}
 			if(addedOperationInvocations.isEmpty()) {
 				for(UMLOperation operation : addedOperations) {
-					for(AbstractCall invocation : operation.getAllOperationInvocations()) {
-						if(invocation.matchesOperation(addedOperation, operation, null, this)) {
-							//check for indirect call
-							boolean indirectCallFound = false;
-							for(UMLOperationBodyMapper mapper : mappers) {
-								for(AbstractCall inv : mapper.getInvocationsInSourceOperationAfterExtraction()) {
-									if(inv.matchesOperation(operation, mapper.getContainer2(), mapper.getClassDiff(), this)) {
-										indirectCallFound = true;
-										break;
-									}
-								}
-								if(indirectCallFound) {
-									break;
-								}
-							}
-							if(indirectCallFound) {
-								addedOperationInvocations.add(invocation);
-							}
+					for(AbstractCall invocation : operationInvocations.computeIfAbsent(operation, UMLOperation::getAllOperationInvocations)) {
+						if(invocation.matchesOperation(addedOperation, operation, null, this) && indirectCall(operation, mappers, indirectCalls)) {
+							addedOperationInvocations.add(invocation);
 						}
 					}
-					for(AbstractCall creation : operation.getAllCreations()) {
-						if(addedOperation.getClassName().endsWith("." + creation.getName())) {
-							//check for indirect call
-							boolean indirectCallFound = false;
-							for(UMLOperationBodyMapper mapper : mappers) {
-								for(AbstractCall inv : mapper.getInvocationsInSourceOperationAfterExtraction()) {
-									if(inv.matchesOperation(operation, mapper.getContainer2(), mapper.getClassDiff(), this)) {
-										indirectCallFound = true;
-										break;
-									}
-								}
-								if(indirectCallFound) {
-									break;
-								}
-							}
-							if(indirectCallFound) {
-								addedOperationInvocations.add(creation);
-							}
+					for(AbstractCall creation : operationCreations.computeIfAbsent(operation, UMLOperation::getAllCreations)) {
+						if(addedOperation.getClassName().endsWith("." + creation.getName()) && indirectCall(operation, mappers, indirectCalls)) {
+							addedOperationInvocations.add(creation);
 						}
 					}
 				}

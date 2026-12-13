@@ -1,5 +1,6 @@
 package gr.uom.java.xmi.diff;
 
+import org.refactoringminer.util.BoundedCache;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.Arrays;
@@ -20,10 +21,9 @@ public class StringDistance {
 	private static final int MAX_STRING_LENGTH = 2000;
 	private static final Pattern COMMENT_LINE = Pattern.compile("^\\s*(//|\\*|import\\s).*");
 	//most edit distance computations are repeated for the same pair of strings
-	private static final int MAX_CACHE_SIZE = 100000;
-	private static final Map<StringPair, Integer> EDIT_DISTANCE_CACHE = new ConcurrentHashMap<>();
+	private static final BoundedCache<StringPair, Integer> EDIT_DISTANCE_CACHE = new BoundedCache<>();
 	//the lower bounds of the edit distances that exceeded the threshold of a computation, i.e., threshold + 1
-	private static final Map<StringPair, Integer> EDIT_DISTANCE_LOWER_BOUNDS = new ConcurrentHashMap<>();
+	private static final BoundedCache<StringPair, Integer> EDIT_DISTANCE_LOWER_BOUNDS = new BoundedCache<>();
 	private record StringPair(String a, String b) {}
 	
 	//the strings longer than MAX_STRING_LENGTH are compared by the part they differ in, so that a statement with a long string literal,
@@ -50,10 +50,7 @@ public class StringDistance {
 			cache(key, distance);
 		}
 		else if(threshold >= 0) {
-			if(EDIT_DISTANCE_LOWER_BOUNDS.size() >= MAX_CACHE_SIZE) {
-				EDIT_DISTANCE_LOWER_BOUNDS.clear();
-			}
-			EDIT_DISTANCE_LOWER_BOUNDS.merge(key, threshold + 1, Math::max);
+			EDIT_DISTANCE_LOWER_BOUNDS.merge(key, threshold + 1, Math::max, (long)length1 + length2);
 		}
 		return distance;
 	}
@@ -155,10 +152,7 @@ public class StringDistance {
 	}
 
 	private static void cache(StringPair key, int distance) {
-		if(EDIT_DISTANCE_CACHE.size() >= MAX_CACHE_SIZE) {
-			EDIT_DISTANCE_CACHE.clear();
-		}
-		EDIT_DISTANCE_CACHE.put(key, distance);
+		EDIT_DISTANCE_CACHE.put(key, distance, (long)key.a().length() + key.b().length());
 	}
 
 	//the edit distance is not affected by removing the common prefix and suffix of the compared strings

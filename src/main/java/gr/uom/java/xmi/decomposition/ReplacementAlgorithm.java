@@ -2195,8 +2195,9 @@ public class ReplacementAlgorithm {
 			}
 			findReplacements(methodInvocations1, stringLiterals2, replacementInfo, ReplacementType.METHOD_INVOCATION_REPLACED_WITH_STRING_LITERAL, container1, container2, classDiff);
 			if(stringLiterals1.size() > 0 && methodInvocationMap2.size() > 0) {
+				//the expressions of the literals are searched only for the matching ones, since searching them for every literal is quadratic in the number of literals,
+				//i.e., var dictionary = ["aa", "aah", ...] of 80,000 words (compass 51c82b9a)
 				for(String stringLiteral1 : stringLiterals1) {
-					List<LeafExpression> leafExpressions1 = statement1.findExpression(stringLiteral1);
 					String value1 = stringLiteral1.startsWith("\"") && stringLiteral1.endsWith("\"") && stringLiteral1.length() > 1 ? stringLiteral1.substring(1, stringLiteral1.length()-1) : stringLiteral1;
 					if(!value1.isEmpty()) {
 						for(AbstractCall call2 : statement2.getMethodInvocations()) {
@@ -2204,11 +2205,12 @@ public class ReplacementAlgorithm {
 							if(expression != null && methodInvocations2.contains(call2.actualString())) {
 								if(expression.startsWith("\"") && expression.endsWith("\"")) {
 									String value2 = expression.substring(1, expression.length()-1);
-									List<LeafExpression> leafExpressions2 = statement2.findExpression(expression);
 									if(!value2.isEmpty() && (value1.contains(value2) || value2.contains(value1))) {
 										Set<String> set1 = Set.of(stringLiteral1);
 										Set<String> set2 = Set.of(call2.actualString());
 										findReplacements(set1, set2, replacementInfo, ReplacementType.METHOD_INVOCATION_REPLACED_WITH_STRING_LITERAL, container1, container2, classDiff);
+										List<LeafExpression> leafExpressions1 = statement1.findExpression(stringLiteral1);
+										List<LeafExpression> leafExpressions2 = statement2.findExpression(expression);
 										if(leafExpressions1.size() == leafExpressions2.size()) {
 											for(int i=0; i<leafExpressions1.size(); i++) {
 												LeafMapping leafMapping = new LeafMapping(leafExpressions1.get(i), leafExpressions2.get(i), container1, container2);
@@ -2221,6 +2223,8 @@ public class ReplacementAlgorithm {
 										Set<String> set1 = Set.of(stringLiteral1);
 										Set<String> set2 = Set.of(call2.actualString());
 										findReplacements(set1, set2, replacementInfo, ReplacementType.METHOD_INVOCATION_REPLACED_WITH_STRING_LITERAL, container1, container2, classDiff);
+										List<LeafExpression> leafExpressions1 = statement1.findExpression(stringLiteral1);
+										List<LeafExpression> leafExpressions2 = statement2.findExpression(expression);
 										if(leafExpressions1.size() == leafExpressions2.size()) {
 											for(int i=0; i<leafExpressions1.size(); i++) {
 												LeafMapping leafMapping = new LeafMapping(leafExpressions1.get(i), leafExpressions2.get(i), container1, container2);

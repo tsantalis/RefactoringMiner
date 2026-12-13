@@ -1,6 +1,8 @@
 package gr.uom.java.xmi.diff;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -792,15 +794,23 @@ public class ExtractOperationDetection {
 		return addedOperationInvocations;
 	}
 
+	//the calls are added in breadth-first order, the order in which the nodes are processed, so that a call reachable on several paths is kept on the shortest one
 	private void generateCallTree(UMLOperation operation, CallTreeNode parent, CallTree callTree) {
-		List<AbstractCall> invocations = operation.getAllOperationInvocations();
-		for(UMLOperation addedOperation : addedOperations) {
-			for(AbstractCall invocation : invocations) {
-				if(invocation.matchesOperation(addedOperation, operation, classDiff, modelDiff)) {
-					if(!callTree.containsInPathToRootOrSibling(parent, addedOperation)) {
-						CallTreeNode node = new CallTreeNode(parent, operation, addedOperation, invocation);
-						parent.addChild(node);
-						generateCallTree(addedOperation, node, callTree);
+		Deque<CallTreeNode> queue = new ArrayDeque<CallTreeNode>();
+		queue.add(parent);
+		while(!queue.isEmpty()) {
+			CallTreeNode current = queue.poll();
+			UMLOperation caller = current == parent ? operation : current.getInvokedOperation();
+			List<AbstractCall> invocations = caller.getAllOperationInvocations();
+			for(UMLOperation addedOperation : addedOperations) {
+				for(AbstractCall invocation : invocations) {
+					if(invocation.matchesOperation(addedOperation, caller, classDiff, modelDiff)) {
+						if(!callTree.containsInPathToRootOrSibling(current, addedOperation)) {
+							CallTreeNode node = new CallTreeNode(current, caller, addedOperation, invocation);
+							if(callTree.addChild(current, node)) {
+								queue.add(node);
+							}
+						}
 					}
 				}
 			}

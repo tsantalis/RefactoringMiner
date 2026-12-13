@@ -5,8 +5,8 @@ plugins {
     id 'maven-publish'
     id 'signing'
     id 'idea'
-    id 'com.github.johnrengelman.shadow' version '7.1.2'
-    id 'com.vanniktech.maven.publish' version '0.35.0'
+    id 'com.gradleup.shadow' version '9.6.1'
+    id 'com.vanniktech.maven.publish' version '0.37.0'
 }
 
 group = "com.github.tsantalis"
@@ -14,8 +14,10 @@ version = project.hasProperty('buildVersion') ?
         project.buildVersion
         : '3.2.0'
 
-applicationName = rootProject.name
-mainClassName = "org.refactoringminer.RefactoringMiner"
+application {
+    applicationName = rootProject.name
+    mainClass = "org.refactoringminer.RefactoringMiner"
+}
 
 idea {
     module {
@@ -30,11 +32,16 @@ repositories {
 
 test {
     useJUnitPlatform()
-    afterTest { descriptor, result ->
-        if (result.resultType == TestResult.ResultType.FAILURE) {
-            println "\n$descriptor.className [$descriptor.classDisplayName] > $descriptor.name [$descriptor.displayName]: $result.resultType"
+    addTestListener(new TestListener() {
+        void beforeSuite(TestDescriptor suite) {}
+        void afterSuite(TestDescriptor suite, TestResult result) {}
+        void beforeTest(TestDescriptor descriptor) {}
+        void afterTest(TestDescriptor descriptor, TestResult result) {
+            if (result.resultType == TestResult.ResultType.FAILURE) {
+                println "\n$descriptor.className [$descriptor.classDisplayName] > $descriptor.name [$descriptor.displayName]: $result.resultType"
+            }
         }
-    }
+    })
     maxParallelForks = Runtime.runtime.availableProcessors().intdiv(2) ?: 1
     jvmArgs '-Xmx4096M', '-Xms1024M' /* In case of heap-space error*/
     if (project.hasProperty('notoken')) {
@@ -71,7 +78,7 @@ tasks.processTestResources {
 dependencies {
     implementation 'io.joern:eclipse-cdt-core:9.3.200.202607131546+1'
 
-    implementation platform("io.modelcontextprotocol.sdk:mcp-bom:2.1.0")
+    implementation platform("io.modelcontextprotocol.sdk:mcp-bom:2.2.1")
     implementation "io.modelcontextprotocol.sdk:mcp-core"
     implementation "io.modelcontextprotocol.sdk:mcp-json-jackson2"
     implementation 'com.caoccao.javet:swc4j:2.3.0'
@@ -80,10 +87,10 @@ dependencies {
     implementation 'com.caoccao.javet:swc4j-linux-arm64:2.3.0'
     implementation 'com.caoccao.javet:swc4j-windows-x86_64:2.3.0'
     implementation 'org.antlr:antlr4-runtime:4.13.2'
-    implementation 'org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21'
+    implementation 'org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0'
     implementation 'org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r'
     implementation 'org.slf4j:slf4j-api:2.0.20'
-    runtimeOnly 'ch.qos.logback:logback-classic:1.6.6'
+    runtimeOnly 'ch.qos.logback:logback-classic:1.6.8'
     implementation 'org.eclipse.jdt:org.eclipse.jdt.core:3.47.0'
     implementation 'org.apache.commons:commons-text:1.15.0'
     implementation 'org.kohsuke:github-api:1.330'
@@ -95,11 +102,13 @@ dependencies {
     implementation 'com.google.code.gson:gson:2.15.0'
     implementation 'com.perforce:p4java:2026.1.2989454'
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
-    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.10.0'
-    testImplementation 'net.joshka:junit-json-params:5.9.2-r0'
-    testImplementation 'org.glassfish:javax.json:1.1.4'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+    testImplementation platform('org.junit:junit-bom:6.1.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter-api'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params'
+    testImplementation 'net.joshka:junit-json-params:5.10.2-r0'
+    testImplementation 'jakarta.json:jakarta.json-api:2.1.3'
+    testRuntimeOnly 'org.eclipse.parsson:parsson:1.1.9'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     implementation 'it.unimi.dsi:fastutil:8.5.19'
@@ -114,8 +123,8 @@ java {
     withSourcesJar()
 }
 
-artifacts {
-    archives sourcesJar
+tasks.named('assemble') {
+    dependsOn sourcesJar
 }
 
 ext.isReleaseVersion = !version.endsWith("SNAPSHOT")

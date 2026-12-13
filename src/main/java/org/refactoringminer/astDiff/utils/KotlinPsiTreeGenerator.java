@@ -139,7 +139,9 @@ public class KotlinPsiTreeGenerator {
 	private static String type(ASTNode n) {
 		String name = n.getElementType().toString();
 		int dot = name.lastIndexOf('.');
-		return dot >= 0 && dot < name.length() - 1 ? name.substring(dot + 1) : name;
+		name = dot >= 0 && dot < name.length() - 1 ? name.substring(dot + 1) : name;
+		//Kotlin 2.5 renamed the element type of functions from FUN to FUNCTION
+		return name.equals("FUNCTION") ? "FUN" : name;
 	}
 
 	//the children without whitespace and empty nodes

@@ -1,1 +1,4 @@
 rootProject.name = 'RefactoringMiner'
+
+//the build file, selected by a property because Gradle 9 removed -b, i.e., ./gradlew -PbuildFile=publishToMavenCentral.gradle publishToMavenCentral
+rootProject.buildFileName = providers.gradleProperty('buildFile').getOrElse('build.gradle')

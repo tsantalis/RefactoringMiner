@@ -5,8 +5,8 @@ import org.junit.jupiter.params.converter.ArgumentConversionException;
 import org.junit.jupiter.params.converter.ArgumentConverter;
 import org.refactoringminer.test.RefactoringPopulator;
 
-import javax.json.JsonObject;
-import javax.json.JsonValue;
+import jakarta.json.JsonObject;
+import jakarta.json.JsonValue;
 
 public class RefactoringJsonConverter implements ArgumentConverter {
     private static RefactoringPopulator.Root fromJsonObject(JsonObject json) {

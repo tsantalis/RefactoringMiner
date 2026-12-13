@@ -8,7 +8,6 @@ import java.util.Set;
 
 import javax.swing.tree.DefaultMutableTreeNode;
 
-import org.jetbrains.kotlin.com.intellij.psi.stubs.IStubElementType;
 import org.jetbrains.kotlin.com.intellij.psi.tree.IElementType;
 import org.jetbrains.kotlin.lexer.KtSingleValueToken;
 import org.jetbrains.kotlin.psi.KtArrayAccessExpression;
@@ -374,7 +373,7 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 	}
 
 	private void processConstantExpression(KtConstantExpression expression) {
-		IStubElementType elementType = expression.getElementType();
+		IElementType elementType = expression.getNode().getElementType();
 		if (elementType == BOOLEAN_CONSTANT) {
 			LeafExpression literal = new LeafExpression(cu, sourceFolder, filePath, expression, CodeElementType.BOOLEAN_LITERAL, container);
 			booleanLiterals.add(literal);

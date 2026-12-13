@@ -115,8 +115,9 @@ OkHttp migration from Java to Kotlin
 
 https://github.com/user-attachments/assets/c2697984-f649-466d-9db8-8bec6dbf04fd
 
-JavaScript file migrated to TypeScript
-<img width="1920" height="1080" alt="JavaScriptToTypeScript" src="https://github.com/user-attachments/assets/8671e26a-0f1b-49ed-86f6-0eab2cf98e01" />
+JavaScript migrations to TypeScript
+
+https://github.com/user-attachments/assets/0163f2ee-3ab5-475e-b42d-1b3c947abf20
 
 ### Refactoring-aware tooltips
 <img width="1920" height="1080" alt="RefactoringAwareTooltips" src="https://github.com/user-attachments/assets/e4e14c4c-a966-46e3-b4c7-6808a0506a9c" />

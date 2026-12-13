@@ -7587,32 +7587,68 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private boolean mappingExistsIdenticalInExtractedMethod(CompositeStatementObjectMapping mapping,
 			List<AbstractCodeFragment> leaves2, List<UMLOperation> addedOperations) {
 		if(addedOperations.size() > 0) {
-			for(AbstractCodeFragment leaf2 : leaves2) {
-				AbstractCall invocation = leaf2.invocationCoveringEntireFragment();
-				if(invocation == null) {
-					invocation = leaf2.assignmentInvocationCoveringEntireStatement();
-				}
-				UMLOperation matchingOperation = null;
-				if(invocation != null && (matchingOperation = classDiff.matchesOperation(invocation, addedOperations, container2)) != null && matchingOperation.getBody() != null) {
-					List<String> fragmentStringRepresentation1 = ((CompositeStatementObject)mapping.getFragment1()).stringRepresentation();
-					List<String> fragmentStringRepresentation2 = ((CompositeStatementObject)mapping.getFragment2()).stringRepresentation();
-					if(fragmentStringRepresentation1.equals(fragmentStringRepresentation2)) {
-						return false;
-					}
-					List<String> operationStringRepresentation = matchingOperation.stringRepresentation();
-					for(int index = 0; index<operationStringRepresentation.size(); index++) {
-						if(operationStringRepresentation.get(index).equals(fragmentStringRepresentation1.get(0)) &&
-								operationStringRepresentation.size() >= index + fragmentStringRepresentation1.size()) {
-							List<String> subList = operationStringRepresentation.subList(index, index + fragmentStringRepresentation1.size());
-							if(subList.equals(fragmentStringRepresentation1)) {
-								return true;
-							}
+			List<UMLOperation> calledOperations = leavesCallingAddedOperations(leaves2, addedOperations);
+			if(calledOperations.isEmpty()) {
+				return false;
+			}
+			List<String> fragmentStringRepresentation1 = ((CompositeStatementObject)mapping.getFragment1()).stringRepresentation();
+			List<String> fragmentStringRepresentation2 = ((CompositeStatementObject)mapping.getFragment2()).stringRepresentation();
+			if(fragmentStringRepresentation1.equals(fragmentStringRepresentation2)) {
+				return false;
+			}
+			for(UMLOperation matchingOperation : calledOperations) {
+				List<String> operationStringRepresentation = matchingOperation.stringRepresentation();
+				for(int index = 0; index<operationStringRepresentation.size(); index++) {
+					if(operationStringRepresentation.get(index).equals(fragmentStringRepresentation1.get(0)) &&
+							operationStringRepresentation.size() >= index + fragmentStringRepresentation1.size()) {
+						List<String> subList = operationStringRepresentation.subList(index, index + fragmentStringRepresentation1.size());
+						if(subList.equals(fragmentStringRepresentation1)) {
+							return true;
 						}
 					}
 				}
 			}
 		}
 		return false;
+	}
+
+	//the operations with a body called by the leaves, in the order of the leaves, computed once for the inner node pairs compared with the same leaves and added operations
+	private Object[] leavesOfCalledOperations;
+	private Object[] addedOperationsOfCalledOperations;
+	private List<UMLOperation> calledOperations;
+
+	private List<UMLOperation> leavesCallingAddedOperations(List<AbstractCodeFragment> leaves2, List<UMLOperation> addedOperations) {
+		if(calledOperations != null && sameElements(leaves2, leavesOfCalledOperations) && sameElements(addedOperations, addedOperationsOfCalledOperations)) {
+			return calledOperations;
+		}
+		List<UMLOperation> result = new ArrayList<>();
+		for(AbstractCodeFragment leaf2 : leaves2) {
+			AbstractCall invocation = leaf2.invocationCoveringEntireFragment();
+			if(invocation == null) {
+				invocation = leaf2.assignmentInvocationCoveringEntireStatement();
+			}
+			UMLOperation matchingOperation = null;
+			if(invocation != null && (matchingOperation = classDiff.matchesOperation(invocation, addedOperations, container2)) != null && matchingOperation.getBody() != null) {
+				result.add(matchingOperation);
+			}
+		}
+		leavesOfCalledOperations = leaves2.toArray();
+		addedOperationsOfCalledOperations = addedOperations.toArray();
+		calledOperations = result;
+		return result;
+	}
+
+	//the same objects in the same order
+	static boolean sameElements(List<?> list, Object[] elements) {
+		if(list.size() != elements.length) {
+			return false;
+		}
+		for(int i=0; i<elements.length; i++) {
+			if(list.get(i) != elements[i]) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private void checkForCatchBlockMerge(TreeSet<CompositeStatementObjectMapping> mappingSet, Map<String, String> parameterToArgumentMap) {
@@ -12879,7 +12915,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		List<? extends AbstractCodeFragment> l1 = new ArrayList<AbstractCodeFragment>(leaves1);
 		l1.remove(leaf1);
 		List<? extends AbstractCodeFragment> l2 = new ArrayList<AbstractCodeFragment>(leaves2);
-		l2.remove(leaf2);
+		int excludedIndex2 = -1;
+		for(int i=0; i<leaves2.size(); i++) {
+			if(leaves2.get(i) == leaf2) {
+				excludedIndex2 = i;
+				break;
+			}
+		}
+		if(excludedIndex2 != -1) {
+			l2.remove(excludedIndex2);
+		}
 		//the changed type annotations of the declarations are compared as TYPE replacements
 		ReplacementInfo replacementInfo = new ReplacementInfo(
 				StringBasedHeuristics.withoutChangedTypeAnnotations(preprocessInput1(leaf1, leaf2), leaf1, leaf2),
@@ -12887,7 +12932,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				l1, l2,
 				parameterNameList1,
 				parameterNameList2);
+		replacementInfo.setQueries2(queries2(leaves2), excludedIndex2 != -1 ? leaf2 : null);
 		return replacementInfo;
+	}
+
+	//the queries of the statements compared with each statement of the first list, shared by the pairs of a matching loop, which compare the same list
+	private StatementListQueries queries2;
+
+	private StatementListQueries queries2(List<? extends AbstractCodeFragment> statements2) {
+		if(queries2 == null || !sameElements(statements2, queries2.statements)) {
+			queries2 = new StatementListQueries(statements2, queries2);
+		}
+		return queries2;
 	}
 
 	private boolean mappingsWithSameReplacementTypes(Set<LeafMapping> mappingSet) {
@@ -13310,7 +13366,81 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return argumentizedString;
 	}
 
+	//the statements of a list with a value of a function depending only on the statement and a key, i.e., the variables of a sub-condition replaced by the initializers
+	//of the statements declaring them, computed once for the statement pairs of a matching loop, whose second statements are compared with the same list without one of them,
+	//since the loop compares each statement of a function with each of the thousands of statements of another (webpack ac0c7db2 lib/javascript/syntax-printer.js createNodePrinter)
+	static class StatementListQueries {
+		private static final int MAX_DERIVATION_DEPTH = 16;
+		private final AbstractCodeFragment[] statements;
+		private final Set<AbstractCodeFragment> statementSet = Collections.newSetFromMap(new IdentityHashMap<>());
+		private final Map<Object, List<Object[]>> queries = new HashMap<>();
+		//the queries of the previous list of the loop, when it holds all these statements, i.e., the list without the statements mapped since, whose results are filtered
+		private final StatementListQueries previous;
+		private final int depth;
+		StatementListQueries(List<? extends AbstractCodeFragment> statements, StatementListQueries previous) {
+			this.statements = statements.toArray(new AbstractCodeFragment[0]);
+			this.statementSet.addAll(statements);
+			boolean derived = previous != null && previous.depth < MAX_DERIVATION_DEPTH && distinctStatements() && previous.statementSet.containsAll(statementSet);
+			this.previous = derived ? previous : null;
+			this.depth = derived ? previous.depth + 1 : 0;
+		}
+		boolean distinctStatements() {
+			return statementSet.size() == statements.length;
+		}
+		//the statements with a non-null value of the function, and their values
+		List<Object[]> query(Object key, java.util.function.Function<AbstractCodeFragment, Object> value) {
+			List<Object[]> result = queries.get(key);
+			if(result == null) {
+				result = new ArrayList<>();
+				if(previous != null) {
+					for(Object[] entry : previous.query(key, value)) {
+						if(statementSet.contains(entry[0])) {
+							result.add(entry);
+						}
+					}
+				}
+				else {
+					for(AbstractCodeFragment statement : statements) {
+						Object v = value.apply(statement);
+						if(v != null) {
+							result.add(new Object[] {statement, v});
+						}
+					}
+				}
+				queries.put(key, result);
+			}
+			return result;
+		}
+	}
+
 	protected static class ReplacementInfo {
+		//statements2 are the statements of queries2 without excludedStatement2
+		private StatementListQueries queries2;
+		private AbstractCodeFragment excludedStatement2;
+		void setQueries2(StatementListQueries queries2, AbstractCodeFragment excludedStatement2) {
+			//with a statement twice in the list, excluding it by identity would exclude both
+			this.queries2 = queries2.distinctStatements() ? queries2 : null;
+			this.excludedStatement2 = excludedStatement2;
+		}
+		StatementListQueries getQueries2() {
+			return queries2;
+		}
+		AbstractCodeFragment getExcludedStatement2() {
+			return excludedStatement2;
+		}
+		//the values of a query for statements2, or null without queries
+		List<Object> query2(Object key, java.util.function.Function<AbstractCodeFragment, Object> value) {
+			if(queries2 == null) {
+				return null;
+			}
+			List<Object> result = new ArrayList<>();
+			for(Object[] entry : queries2.query(key, value)) {
+				if(entry[0] != excludedStatement2) {
+					result.add(entry[1]);
+				}
+			}
+			return result;
+		}
 		private String argumentizedString1;
 		private String argumentizedString2;
 		private int rawDistance;

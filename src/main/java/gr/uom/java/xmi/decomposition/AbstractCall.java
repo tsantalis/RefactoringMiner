@@ -833,7 +833,15 @@ public abstract class AbstractCall extends LeafExpression {
 	}
 
 	public boolean renamedWithIdenticalExpressionAndArguments(AbstractCall call, ReplacementInfo replacementInfo, Map<String, String> parameterToArgumentMap, double distance,
-			boolean matchPairOfRemovedAddedOperationsWithIdenticalBody, boolean argumentsWithVariableDeclarationMapping) {
+			java.util.function.BooleanSupplier matchPairOfRemovedAddedOperationsWithIdenticalBodySupplier, boolean argumentsWithVariableDeclarationMapping) {
+		//the operations with identical bodies are searched only when the receivers do not decide, evaluated once
+		Boolean[] matchPairOfRemovedAddedOperationsWithIdenticalBodyValue = new Boolean[1];
+		java.util.function.BooleanSupplier matchPairOfRemovedAddedOperationsWithIdenticalBody = () -> {
+			if(matchPairOfRemovedAddedOperationsWithIdenticalBodyValue[0] == null) {
+				matchPairOfRemovedAddedOperationsWithIdenticalBodyValue[0] = matchPairOfRemovedAddedOperationsWithIdenticalBodySupplier.getAsBoolean();
+			}
+			return matchPairOfRemovedAddedOperationsWithIdenticalBodyValue[0];
+		};
 		boolean identicalOrReplacedArguments = identicalOrReplacedArguments(call, replacementInfo, Collections.emptyMap());
 		Set<Replacement> replacements = replacementInfo.getReplacements();
 		boolean allArgumentsReplaced = allArgumentsReplaced(call, replacements);
@@ -862,8 +870,8 @@ public abstract class AbstractCall extends LeafExpression {
 				}
 			}
 		}
-		return ((getExpression() != null && call.getExpression() != null) || matchPairOfRemovedAddedOperationsWithIdenticalBody) &&
-				(identicalExpression(call, replacementInfo, parameterToArgumentMap) || (matchPairOfRemovedAddedOperationsWithIdenticalBody && thisReceiverDropped(call))) &&
+		return ((getExpression() != null && call.getExpression() != null) || matchPairOfRemovedAddedOperationsWithIdenticalBody.getAsBoolean()) &&
+				(identicalExpression(call, replacementInfo, parameterToArgumentMap) || (matchPairOfRemovedAddedOperationsWithIdenticalBody.getAsBoolean() && thisReceiverDropped(call))) &&
 				!identicalName(call) &&
 				(equalArguments(call) || reorderedArguments(call) || (allArgumentsReplaced && compatibleName(call, distance)) || (identicalOrReplacedArguments && !allArgumentsReplaced) || argumentsWithVariableDeclarationMapping ||
 				(nameMatch && argumentIntersection(call).size() > 0) ||

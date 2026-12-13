@@ -1870,7 +1870,24 @@ public class ReplacementAlgorithm {
 		//the creations within a call extracted to a variable of the second statement are replaced with the call as a whole, not with the variable,
 		//i.e., sql.Identifier(name) in admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name))) -> admin.execute(query),
 		//where query = sql.SQL("CREATE DATABASE {}").format(sql.Identifier(name))
+		//a statement declaring a variable whose initializer starts the first statement and whose name starts the second statement
+		private boolean overlappingExtractVariable() {
+			for(AbstractCodeFragment fragment2 : replacementInfo.getStatements2()) {
+				if(fragment2.getVariableDeclarations().size() > 0) {
+					VariableDeclaration variableDeclaration = fragment2.getVariableDeclarations().get(0);
+					AbstractExpression initializer = variableDeclaration.getInitializer();
+					if(initializer != null && statement1.getString().startsWith(initializer.getString()) && statement2.getString().startsWith(variableDeclaration.getVariableName())) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
 		private Set<String> creationsNotNestedInExtractedCall(Set<String> creations) {
+			if(creations.isEmpty()) {
+				return creations;
+			}
 			Set<String> extractedCalls = new LinkedHashSet<>();
 			for(AbstractCodeFragment fragment2 : replacementInfo.getStatements2()) {
 				for(VariableDeclaration declaration : fragment2.getVariableDeclarations()) {
@@ -3853,19 +3870,9 @@ public class ReplacementAlgorithm {
 				boolean additionalCaller = assignmentInvocationCoveringTheEntireStatement1.actualString().endsWith("." + assignmentInvocationCoveringTheEntireStatement2.actualString()) ||
 						assignmentInvocationCoveringTheEntireStatement2.actualString().endsWith("." + assignmentInvocationCoveringTheEntireStatement1.actualString()) ||
 						s2.endsWith("." + s1) || s1.endsWith("." + s2);
-				boolean overlappingExtractVariable = false;
-				for(AbstractCodeFragment fragment2 : replacementInfo.getStatements2()) {
-					if(fragment2.getVariableDeclarations().size() > 0) {
-						VariableDeclaration variableDeclaration = fragment2.getVariableDeclarations().get(0);
-						AbstractExpression initializer = variableDeclaration.getInitializer();
-						if(initializer != null && statement1.getString().startsWith(initializer.getString()) && statement2.getString().startsWith(variableDeclaration.getVariableName())) {
-							overlappingExtractVariable = true;
-							break;
-						}
-					}
-				}
+				//the statements are scanned for an overlapping extracted variable only when the other conditions do not decide
 				if((assignmentInvocationCoveringTheEntireStatement1.identicalName(assignmentInvocationCoveringTheEntireStatement2) || assignmentInvocationCoveringTheEntireStatement1.compatibleName(assignmentInvocationCoveringTheEntireStatement2, false)) &&
-						(staticVSNonStatic || additionalCaller || overlappingExtractVariable || addedParameter || removedParameter) && assignmentInvocationCoveringTheEntireStatement1.identicalOrReplacedArguments(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap)) {
+						(staticVSNonStatic || additionalCaller || addedParameter || removedParameter || overlappingExtractVariable()) && assignmentInvocationCoveringTheEntireStatement1.identicalOrReplacedArguments(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap)) {
 					Replacement replacement = new MethodInvocationReplacement(assignmentInvocationCoveringTheEntireStatement1.actualString(), assignmentInvocationCoveringTheEntireStatement2.actualString(), assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION);
 					replacementInfo.addReplacement(replacement);
 					return replacementInfo.getReplacements();
@@ -3959,7 +3966,7 @@ public class ReplacementAlgorithm {
 			//method invocation has been renamed but the expression and arguments are identical
 			if(invocationCoveringTheEntireStatement1 != null && invocationCoveringTheEntireStatement2 != null && statement1.getClass().equals(statement2.getClass()) &&
 					invocationCoveringTheEntireStatement1.renamedWithIdenticalExpressionAndArguments(invocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE,
-							matchPairOfRemovedAddedOperationsWithIdenticalBody(invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, operationBodyMapper), argumentsWithVariableDeclarationMapping(invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, mappings))) {
+							() -> matchPairOfRemovedAddedOperationsWithIdenticalBody(invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, operationBodyMapper), argumentsWithVariableDeclarationMapping(invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, mappings))) {
 				boolean variableDeclarationMatch = true;
 				if(variableDeclarations1.size() > 0  && variableDeclarations2.size() > 0 && !variableDeclarations1.toString().equals(variableDeclarations2.toString()) && !invocationCoveringTheEntireStatement1.arguments().equals(invocationCoveringTheEntireStatement2.arguments()) &&
 						!argumentsWithVariableDeclarationMapping(invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, mappings)) {
@@ -3987,7 +3994,7 @@ public class ReplacementAlgorithm {
 					(invocationCoveringTheEntireStatement2 != null && invocationCoveringTheEntireStatement2.getCoverage().equals(StatementCoverageType.ONLY_CALL) && invocationCoveringTheEntireStatement1 == null)) &&
 					variableDeclarations1.isEmpty() && variableDeclarations2.isEmpty() &&
 					matchPairOfRemovedAddedOperationsWithIdenticalBody(assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, operationBodyMapper) &&
-					assignmentInvocationCoveringTheEntireStatement1.renamedWithIdenticalExpressionAndArguments(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, true, false)) {
+					assignmentInvocationCoveringTheEntireStatement1.renamedWithIdenticalExpressionAndArguments(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, () -> true, false)) {
 				Replacement replacement = new MethodInvocationReplacement(assignmentInvocationCoveringTheEntireStatement1.getName(),
 						assignmentInvocationCoveringTheEntireStatement2.getName(), assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION_NAME);
 				replacementInfo.addReplacement(replacement);
@@ -3997,7 +4004,7 @@ public class ReplacementAlgorithm {
 					methodInvocationMap1.size() == methodInvocationMap2.size() && methodInvocationMap1.size() == 1 && methodInvocations1.size() == methodInvocations2.size() && methodInvocations1.size() == 1) {
 				AbstractCall invocation1 = methodInvocationMap1.get(methodInvocations1.iterator().next()).get(0);
 				AbstractCall invocation2 = methodInvocationMap2.get(methodInvocations2.iterator().next()).get(0);
-				if(invocation1.renamedWithIdenticalExpressionAndArguments(invocation2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, matchPairOfRemovedAddedOperationsWithIdenticalBody(invocation1, invocation2, operationBodyMapper), argumentsWithVariableDeclarationMapping(invocation1, invocation2, mappings))) {
+				if(invocation1.renamedWithIdenticalExpressionAndArguments(invocation2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, () -> matchPairOfRemovedAddedOperationsWithIdenticalBody(invocation1, invocation2, operationBodyMapper), argumentsWithVariableDeclarationMapping(invocation1, invocation2, mappings))) {
 					Replacement replacement = new MethodInvocationReplacement(invocation1.getName(),
 							invocation2.getName(), invocation1, invocation2, ReplacementType.METHOD_INVOCATION_NAME);
 					replacementInfo.addReplacement(replacement);
@@ -4009,7 +4016,7 @@ public class ReplacementAlgorithm {
 				for(String key : methodInvocationMap1.keySet()) {
 					for(AbstractCall invocation1 : methodInvocationMap1.get(key)) {
 						if(invocation1.arguments().size() > 0 && invocationCoveringTheEntireStatement2.arguments().size() > 0 &&
-								invocation1.renamedWithIdenticalExpressionAndArguments(invocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, matchPairOfRemovedAddedOperationsWithIdenticalBody(invocation1, invocationCoveringTheEntireStatement2, operationBodyMapper), argumentsWithVariableDeclarationMapping(invocation1, invocationCoveringTheEntireStatement2, mappings))) {
+								invocation1.renamedWithIdenticalExpressionAndArguments(invocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, () -> matchPairOfRemovedAddedOperationsWithIdenticalBody(invocation1, invocationCoveringTheEntireStatement2, operationBodyMapper), argumentsWithVariableDeclarationMapping(invocation1, invocationCoveringTheEntireStatement2, mappings))) {
 							Replacement replacement = new MethodInvocationReplacement(invocation1.getName(),
 									invocationCoveringTheEntireStatement2.getName(), invocation1, invocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION_NAME);
 							replacementInfo.addReplacement(replacement);
@@ -6727,6 +6734,10 @@ public class ReplacementAlgorithm {
 	}
 
 	private static boolean existsVariableDeclarationForV2InitializedWithV1(VariableDeclaration v1, VariableDeclaration v2, ReplacementInfo info) {
+		UMLOperationBodyMapper.StatementListQueries queries2 = info.getQueries2();
+		if(queries2 != null && v1.getVariableName() != null && v2.getVariableName() != null) {
+			return existsVariableDeclarationForV2InitializedWithV1(v1, v2, queries2, info.getExcludedStatement2());
+		}
 		for(AbstractCodeFragment fragment2 : info.getStatements2()) {
 			Constants LANG2 = PathFileUtils.getLang(fragment2.getLocationInfo().getFilePath());
 			if(fragment2.getVariableDeclarations().contains(v2)) {
@@ -6756,6 +6767,47 @@ public class ReplacementAlgorithm {
 			}
 			if(fragment2.getString().equals(v1.getVariableName() + LANG2.ASSIGNMENT + v2.getVariableName() + LANG2.STATEMENT_TERMINATION)) {
 				return true;
+			}
+		}
+		return false;
+	}
+
+	//the checks of each statement through the statements declaring v2, the statements with a declaration of v1, and the statements assigning one variable to the other,
+	//found once for the pairs of statements of a matching loop, which compare the same statements
+	private static boolean existsVariableDeclarationForV2InitializedWithV1(VariableDeclaration v1, VariableDeclaration v2, UMLOperationBodyMapper.StatementListQueries queries2, AbstractCodeFragment excluded2) {
+		for(Object[] entry : queries2.query(List.of("declares", v2), fragment2 -> fragment2.getVariableDeclarations().contains(v2) ? Boolean.TRUE : null)) {
+			if(entry[0] != excluded2) {
+				Constants LANG2 = PathFileUtils.getLang(((AbstractCodeFragment)entry[0]).getLocationInfo().getFilePath());
+				AbstractExpression initializer = v2.getInitializer();
+				if(initializer != null) {
+					for(LeafExpression variable : initializer.getVariables()) {
+						if(variable.getString().equals(v1.getVariableName()) || variable.getString().equals(LANG2.THIS_DOT + v1.getVariableName())) {
+							return true;
+						}
+					}
+				}
+			}
+		}
+		String v1Name = v1.getVariableName();
+		String v2Name = v2.getVariableName();
+		for(Object[] entry : queries2.query(List.of("assignment", v1Name, v2Name), fragment2 -> {
+				Constants LANG2 = PathFileUtils.getLang(fragment2.getLocationInfo().getFilePath());
+				return fragment2.getString().equals(v2Name + LANG2.ASSIGNMENT + v1Name + LANG2.STATEMENT_TERMINATION) ||
+						fragment2.getString().equals(v1Name + LANG2.ASSIGNMENT + v2Name + LANG2.STATEMENT_TERMINATION) ? Boolean.TRUE : null; })) {
+			if(entry[0] != excluded2) {
+				return true;
+			}
+		}
+		for(Object[] entry : queries2.query(List.of("declaration", v1Name), fragment2 -> fragment2.getVariableDeclaration(v1Name))) {
+			if(entry[0] != excluded2) {
+				AbstractExpression initializer = ((VariableDeclaration)entry[1]).getInitializer();
+				if(initializer != null) {
+					for(LeafExpression variable : initializer.getVariables()) {
+						if(variable.getString().equals(v2Name)) {
+							return true;
+						}
+					}
+				}
 			}
 		}
 		return false;

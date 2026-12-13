@@ -4587,12 +4587,30 @@ public class StringBasedHeuristics {
 
 	//c2 with a variable declared with an initializer in the statements of the second container replaced by the initializer
 	private static Set<String> inlinedInitializers(String c2, ReplacementInfo info) {
+		List<Object> shared = info.query2(List.of("inlinedInitializers", c2), fragment2 -> {
+			List<String> replaced = inlinedInitializers(c2, fragment2);
+			return replaced.isEmpty() ? null : replaced;
+		});
 		Set<String> result = new HashSet<String>();
-		for(AbstractCodeFragment fragment2 : info.getStatements2()) {
-			for(VariableDeclaration vd : fragment2.getVariableDeclarations()) {
-				if(vd.getInitializer() != null && ReplacementUtil.contains(c2, vd.getVariableName())) {
-					result.add(ReplacementUtil.performReplacement(c2, vd.getVariableName(), vd.getInitializer().getString()));
+		if(shared != null) {
+			for(Object replaced : shared) {
+				for(Object s : (List<?>)replaced) {
+					result.add((String)s);
 				}
+			}
+			return result;
+		}
+		for(AbstractCodeFragment fragment2 : info.getStatements2()) {
+			result.addAll(inlinedInitializers(c2, fragment2));
+		}
+		return result;
+	}
+
+	private static List<String> inlinedInitializers(String c2, AbstractCodeFragment fragment2) {
+		List<String> result = new ArrayList<String>();
+		for(VariableDeclaration vd : fragment2.getVariableDeclarations()) {
+			if(vd.getInitializer() != null && ReplacementUtil.contains(c2, vd.getVariableName())) {
+				result.add(ReplacementUtil.performReplacement(c2, vd.getVariableName(), vd.getInitializer().getString()));
 			}
 		}
 		return result;

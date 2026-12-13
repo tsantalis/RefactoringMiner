@@ -82,6 +82,14 @@ public class BasicTreeMatcher implements TreeMatcher {
 		return name.getType().name.equals(LANG.SIMPLE_NAME) || name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;
 	}
 
+    //the property x of the member expression this.x
+    private static Tree thisMemberName(Tree tree, Constants LANG) {
+		if (!tree.getType().name.equals(LANG.MEMBER_EXPRESSION) || tree.getChildren().size() != 3 || !tree.getChild(0).getLabel().equals("this") || !tree.getChild(0).isLeaf())
+			return null;
+		Tree name = tree.getChild(2);
+		return name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;
+	}
+
     private static Tree calleeName(Tree call, Constants LANG) {
 		Tree name = lastLeaf(call.getChild(0));
 		return name.getType().name.equals(LANG.SIMPLE_NAME) || name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;
@@ -159,6 +167,30 @@ public class BasicTreeMatcher implements TreeMatcher {
 			}
 		}
 		for (Pair<Tree, Tree> treeTreePair : calleeNames) {
+			match.addMapping(treeTreePair.first, treeTreePair.second);
+		}
+
+		//a this member becomes a variable, or the reverse, so the name is the property of this.x on one side and the identifier x on the other side
+		//at the same position under matched nodes, i.e., this.headerGrid.measureAllCells() -> headerGrid.measureAllCells() and
+		//if (this.headerGrid) -> if (headerGrid) map headerGrid, and this. is removed (sqlectron 6d20036c)
+		List<Pair<Tree, Tree>> thisMemberNames = new ArrayList<>();
+		for (Mapping mapping : match) {
+			if (mapping.first.getChildren().size() != mapping.second.getChildren().size())
+				continue;
+			for (int i = 0; i < mapping.first.getChildren().size(); i++) {
+				Tree child1 = mapping.first.getChild(i);
+				Tree child2 = mapping.second.getChild(i);
+				if (match.isSrcMapped(child1) || match.isDstMapped(child2))
+					continue;
+				Tree name1 = child1.isLeaf() ? child1 : thisMemberName(child1, LANG1);
+				Tree name2 = child2.isLeaf() ? child2 : thisMemberName(child2, LANG2);
+				if (name1 != null && name2 != null && child1.isLeaf() != child2.isLeaf() &&
+						(child1.isLeaf() ? name1.getType().name.equals(LANG1.SIMPLE_NAME) : name2.getType().name.equals(LANG2.SIMPLE_NAME)) &&
+						name1.getLabel().equals(name2.getLabel()) && !match.isSrcMapped(name1) && !match.isDstMapped(name2))
+					thisMemberNames.add(new Pair<>(name1, name2));
+			}
+		}
+		for (Pair<Tree, Tree> treeTreePair : thisMemberNames) {
 			match.addMapping(treeTreePair.first, treeTreePair.second);
 		}
 

@@ -101793,6 +101793,17 @@
   "firstEndPos" : 62574,
   "secondEndPos" : 70427
 }, {
+  "firstType" : "identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "deviceId",
+  "secondLabel" : "deviceId",
+  "firstParentType" : "pair",
+  "secondParentType" : "member_expression",
+  "firstPos" : 62575,
+  "secondPos" : 70433,
+  "firstEndPos" : 62583,
+  "secondEndPos" : 70441
+}, {
   "firstType" : ",",
   "secondType" : ",",
   "firstLabel" : ",",
@@ -101924,6 +101935,17 @@
   "secondPos" : 70497,
   "firstEndPos" : 62635,
   "secondEndPos" : 70498
+}, {
+  "firstType" : "identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "userId",
+  "secondLabel" : "userId",
+  "firstParentType" : "pair",
+  "secondParentType" : "member_expression",
+  "firstPos" : 62636,
+  "secondPos" : 70504,
+  "firstEndPos" : 62642,
+  "secondEndPos" : 70510
 }, {
   "firstType" : ",",
   "secondType" : ",",
@@ -150126,6 +150148,17 @@
   "secondPos" : 102649,
   "firstEndPos" : 91835,
   "secondEndPos" : 102650
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "inhibitDeviceQuery",
+  "secondLabel" : "inhibitDeviceQuery",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "unary_expression",
+  "firstPos" : 91840,
+  "secondPos" : 102650,
+  "firstEndPos" : 91858,
+  "secondEndPos" : 102668
 }, {
   "firstType" : ")",
   "secondType" : ")",

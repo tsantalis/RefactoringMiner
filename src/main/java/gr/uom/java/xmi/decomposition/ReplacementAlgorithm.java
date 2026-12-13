@@ -8155,10 +8155,18 @@ public class ReplacementAlgorithm {
 				}
 			}
 			else {
+				//the nested data objects are matched through the attributes of the objects containing them, and never by processAnonymous,
+				//which adds a diff for data objects only when neither is nested, so their pairs are skipped, i.e., the 5,056 and 5,156 nested
+				//object literals of var fbTestFixture = {...} compared pairwise through the texts before them (babel 0abd34f7 test/acorn/tests-flow.js)
+				boolean[] nestedDataObject1 = nestedDataObjects(statement1, anonymousClassDeclarations1);
+				boolean[] nestedDataObject2 = nestedDataObjects(statement2, anonymousClassDeclarations2);
 				for(int i=0; i<anonymousClassDeclarations1.size(); i++) {
 					for(int j=0; j<anonymousClassDeclarations2.size(); j++) {
 						AnonymousClassDeclarationObject anonymousClassDeclaration1 = anonymousClassDeclarations1.get(i);
 						AnonymousClassDeclarationObject anonymousClassDeclaration2 = anonymousClassDeclarations2.get(j);
+						if((nestedDataObject1[i] || nestedDataObject2[j]) && dataObject(anonymousClassDeclaration1) && dataObject(anonymousClassDeclaration2)) {
+							continue;
+						}
 						replacementAdded = processAnonymous(statement1, statement2, parameterToArgumentMap, replacementInfo,
 								invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2,
 								replacementAdded, anonymousClassDeclaration1, anonymousClassDeclaration2, textsBeforeAnonymousClasses, i, j, lambdaMappers, operationBodyMapper, false);
@@ -8857,6 +8865,22 @@ public class ReplacementAlgorithm {
 			}
 		}
 		return replacementAdded;
+	}
+
+	//the data objects without initializers nested in other anonymous classes of the statement
+	private static boolean[] nestedDataObjects(AbstractCodeFragment statement, List<AnonymousClassDeclarationObject> anonymousClassDeclarations) {
+		boolean[] nestedDataObjects = new boolean[anonymousClassDeclarations.size()];
+		for(int i=0; i<anonymousClassDeclarations.size(); i++) {
+			AnonymousClassDeclarationObject anonymousClassDeclaration = anonymousClassDeclarations.get(i);
+			nestedDataObjects[i] = dataObject(anonymousClassDeclaration) && nestedInAnotherAnonymousClass(statement, anonymousClassDeclaration);
+		}
+		return nestedDataObjects;
+	}
+
+	//without operations and initializers, the diff of the anonymous classes has no operation mappers
+	private static boolean dataObject(AnonymousClassDeclarationObject anonymousClassDeclaration) {
+		UMLAnonymousClass anonymousClass = anonymousClassDeclaration.getAnonymousClass();
+		return anonymousClass != null && anonymousClass.getOperations().isEmpty() && anonymousClass.getInitializers().isEmpty();
 	}
 
 	//objects without operations, i.e., TypeScript object literals and Python dictionaries holding data

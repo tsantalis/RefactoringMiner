@@ -88,6 +88,9 @@ dependencies {
     implementation 'com.caoccao.javet:swc4j-windows-x86_64:2.3.0'
     implementation 'org.antlr:antlr4-runtime:4.13.2'
     implementation 'org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0'
+    //the compiler depends on kotlin-stdlib at runtime only; javac needs its annotation types, i.e., kotlin.DeprecationLevel, to read the deprecations of the compiler API
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.5.0'
+    testCompileOnly 'org.jetbrains.kotlin:kotlin-stdlib:2.5.0'
     implementation 'org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r'
     implementation 'org.slf4j:slf4j-api:2.0.20'
     runtimeOnly 'ch.qos.logback:logback-classic:1.6.8'

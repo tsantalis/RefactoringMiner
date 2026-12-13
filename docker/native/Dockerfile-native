@@ -1,7 +1,8 @@
 # Stage 1: Build stage
 FROM amazoncorretto:17 AS build
 
-RUN yum install -y tar unzip
+# findutils provides xargs, which the Gradle 9 wrapper script requires
+RUN yum install -y tar unzip findutils
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=GMT

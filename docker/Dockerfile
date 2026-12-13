@@ -3,7 +3,8 @@
 # instead of once per target platform under emulation, i.e., the arm64 build took 17 minutes under QEMU
 FROM --platform=$BUILDPLATFORM amazoncorretto:17 AS build
 
-RUN yum install -y tar unzip
+# findutils provides xargs, which the Gradle 9 wrapper script requires
+RUN yum install -y tar unzip findutils
 
 ARG DEBIAN_FRONTEND=noninteractive
 ENV TZ=GMT

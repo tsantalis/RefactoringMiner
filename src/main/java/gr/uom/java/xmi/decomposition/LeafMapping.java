@@ -48,6 +48,8 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	private Set<AbstractCodeMapping> mappings = Collections.emptySet();
 	private Map<String, String> renamedParameters = Collections.emptyMap();
 	private Boolean mutuallyMostSimilarParents;
+	private Boolean identicalCompositeChildrenStructure;
+	private Double editDistance;
 	private boolean distinguishingSurroundingStatements;
 
 	public LeafMapping(AbstractCodeFragment statement1, AbstractCodeFragment statement2,
@@ -195,6 +197,9 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		boolean next = next1 != null && next2 != null;
 		if(!previous && !next) {
 			return false;
+		}
+		if(mappings instanceof MappingSet mappingSet) {
+			return (previous && mappingSet.containsMapping(previous1, previous2)) || (next && mappingSet.containsMapping(next1, next2));
 		}
 		for(AbstractCodeMapping mapping : mappings) {
 			if((previous && mapping.getFragment1() == previous1 && mapping.getFragment2() == previous2) ||
@@ -1368,7 +1373,15 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return (ratio1 + ratio2)/2.0;
 	}
 
+	//computed once, as compareTo calls it for both mappings in every comparison and it normalizes both statements
 	public double editDistance() {
+		if(editDistance == null) {
+			editDistance = computeEditDistance();
+		}
+		return editDistance;
+	}
+
+	private double computeEditDistance() {
 		double distance1;
 		if(this.getFragment1().getString().equals(this.getFragment2().getString())) {
 			distance1 = 0;
@@ -1870,24 +1883,21 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return normalized;
 	}
 
+	//computed once, as compareTo calls it for both mappings in every comparison and it scans the statements of both parents,
+	//i.e., the 8,876 statements of a module body in material-ui df07ba51 packages/material-ui-icons/lib/index.js (issue #1269)
 	private boolean identicalCompositeChildrenStructure() {
+		if(identicalCompositeChildrenStructure == null) {
+			identicalCompositeChildrenStructure = computeIdenticalCompositeChildrenStructure();
+		}
+		return identicalCompositeChildrenStructure;
+	}
+
+	private boolean computeIdenticalCompositeChildrenStructure() {
 		CompositeStatementObject parent1 = getFragment1().getParent();
 		CompositeStatementObject parent2 = getFragment2().getParent();
 		if(parent1 != null && parent2 != null) {
-			List<AbstractStatement> statements1 = parent1.getStatements();
-			List<AbstractStatement> statements2 = parent2.getStatements();
-			List<CompositeStatementObject> composites1 = new ArrayList<>();
-			for(AbstractStatement statement1 : statements1) {
-				if(statement1 instanceof CompositeStatementObject) {
-					composites1.add((CompositeStatementObject)statement1);
-				}
-			}
-			List<CompositeStatementObject> composites2 = new ArrayList<>();
-			for(AbstractStatement statement2 : statements2) {
-				if(statement2 instanceof CompositeStatementObject) {
-					composites2.add((CompositeStatementObject)statement2);
-				}
-			}
+			List<CompositeStatementObject> composites1 = parent1.getCompositeStatements();
+			List<CompositeStatementObject> composites2 = parent2.getCompositeStatements();
 			if(composites1.size() == composites2.size() && composites1.size() == 1) {
 				CompositeStatementObject comp1 = composites1.get(0);
 				CompositeStatementObject comp2 = composites2.get(0);

@@ -31,6 +31,8 @@ public class CompositeStatementObject extends AbstractStatement {
 	private String label;
 
 	private List<AbstractStatement> statementList;
+	private List<CompositeStatementObject> compositeStatements;
+	private int compositeStatementsOf = -1;
 	private List<AbstractExpression> expressionList;
 	private List<VariableDeclaration> variableDeclarations;
 	//lazily computed by getAllVariableDeclarations(), after the parser has built the tree
@@ -163,6 +165,22 @@ public class CompositeStatementObject extends AbstractStatement {
 
 	public List<AbstractStatement> getStatements() {
 		return statementList;
+	}
+
+	//the composite statements among the statements, computed again only when statements were added, as LeafMapping.compareTo asks for them
+	//in every comparison, i.e., for the module body of 8,876 statements of material-ui df07ba51 packages/material-ui-icons/lib/index.js (issue #1269)
+	public List<CompositeStatementObject> getCompositeStatements() {
+		if(compositeStatements == null || compositeStatementsOf != statementList.size()) {
+			List<CompositeStatementObject> composites = new ArrayList<CompositeStatementObject>();
+			for(AbstractStatement statement : statementList) {
+				if(statement instanceof CompositeStatementObject) {
+					composites.add((CompositeStatementObject)statement);
+				}
+			}
+			compositeStatements = Collections.unmodifiableList(composites);
+			compositeStatementsOf = statementList.size();
+		}
+		return compositeStatements;
 	}
 
 	public Optional<TryStatementObject> getTryContainer() {

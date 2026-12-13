@@ -250,7 +250,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = mapper2.getContainer2();
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -294,7 +294,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = mapper2.getContainer2();
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -343,7 +343,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = addedOperation;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -378,7 +378,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = addedOperation;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -478,7 +478,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = operation2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -2734,7 +2734,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = container2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -2758,7 +2758,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = container2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -2783,7 +2783,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
 		AbstractExpression expression1 = removedAttribute.getVariableDeclaration().getInitializer();
 		AbstractExpression expression2 = addedAttribute.getVariableDeclaration().getInitializer();
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -2806,7 +2806,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = initializer2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -2831,7 +2831,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = container2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -3051,7 +3051,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = parentMapper.container2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -3092,7 +3092,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = parentMapper.container2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -3348,7 +3348,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = parentMapper.container2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -3385,7 +3385,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.container2 = parentMapper.container2;
 		this.LANG1 = PathFileUtils.getLang(container1.getLocationInfo().getFilePath());
 		this.LANG2 = PathFileUtils.getLang(container2.getLocationInfo().getFilePath());
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -3623,7 +3623,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		else if(modelDiff.isPresent()) {
 			this.modelDiff = modelDiff.get();
 		}
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();
@@ -4443,7 +4443,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.callSiteOperation = operationBodyMapper.container1;
 		this.classDiff = classDiff;
 		this.modelDiff = classDiff != null ? classDiff.getModelDiff() : null;
-		this.mappings = new LinkedHashSet<AbstractCodeMapping>();
+		this.mappings = new MappingSet();
 		this.nonMappedLeavesT1 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedLeavesT2 = new ArrayList<AbstractCodeFragment>();
 		this.nonMappedInnerNodesT1 = new ArrayList<CompositeStatementObject>();

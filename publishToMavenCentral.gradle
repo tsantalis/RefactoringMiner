@@ -12,7 +12,7 @@ plugins {
 group = "com.github.tsantalis"
 version = project.hasProperty('buildVersion') ?
         project.buildVersion
-        : '3.2.0'
+        : '3.2.1'
 
 application {
     applicationName = rootProject.name
@@ -136,7 +136,7 @@ mavenPublishing {
 }
 
 mavenPublishing {
-  coordinates("com.github.tsantalis", "refactoring-miner", "3.2.0")
+  coordinates("com.github.tsantalis", "refactoring-miner", "3.2.1")
 
   pom {
     name = "Refactoring Miner"

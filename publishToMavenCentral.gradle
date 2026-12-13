@@ -174,6 +174,11 @@ shadowJar {
         attributes 'Main-Class': 'org.refactoringminer.RefactoringMiner'
     }
     archiveFileName = jarName
+    //the Kotlin module metadata files of the dependencies reach the transformer that merges them, other duplicates keep the first file
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    filesMatching('META-INF/*.kotlin_module') {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
 }
 
 //i.e., ./gradlew regenerateExpectedMappings -Pdataset=commits/kotlin.json -Pcommits=6daac6d61c,297fa59817

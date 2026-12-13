@@ -1216,6 +1216,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			
 			if(container1.getBodyHashCode() != container2.getBodyHashCode() && containsCallToExtractedMethod) {
+				Set<String> statementsOfCalledAddedOperations = null;
 				for(Iterator<AbstractCodeMapping> mappingIterator = this.mappings.iterator(); mappingIterator.hasNext();) {
 					AbstractCodeMapping mapping = mappingIterator.next();
 					boolean ifChangedToElseIf = false;
@@ -1291,8 +1292,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									boolean additionalVariableDeclarationStatements = false;
 									if(indexOfChildInParent1 > indexOfChildInParent2) {
 										int referencedVariableDeclarationStatements = 0;
+										int statementsWithoutCounterpartInParent2 = 0;
 										for(int i=0; i<indexOfChildInParent1; i++) {
 											AbstractStatement statement = parent1.getStatements().get(i);
+											if(!mappedUnderParent(statement, parent2, true)) {
+												statementsWithoutCounterpartInParent2++;
+											}
 											if(statement.getVariableDeclarations().size() > 0) {
 												for(LeafExpression variableReference : child1.getVariables()) {
 													if(statement.getVariableDeclarations().get(0).getVariableName().equals(variableReference.getString())) {
@@ -1302,14 +1307,21 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 												}
 											}
 										}
-										if(referencedVariableDeclarationStatements == Math.abs(indexOfChildInParent1 - indexOfChildInParent2)) {
+										if(referencedVariableDeclarationStatements == Math.abs(indexOfChildInParent1 - indexOfChildInParent2) ||
+												(statementsWithoutCounterpartInParent2 == Math.abs(indexOfChildInParent1 - indexOfChildInParent2) &&
+												container1.getName().equals(container2.getName()) &&
+												stayedInMethod(mapping, statementsOfCalledAddedOperations = statementsOfCalledAddedOperations(statementsOfCalledAddedOperations, leaves2)))) {
 											additionalVariableDeclarationStatements = true;
 										}
 									}
 									else if(indexOfChildInParent2 > indexOfChildInParent1) {
 										int referencedVariableDeclarationStatements = 0;
+										int statementsWithoutCounterpartInParent1 = 0;
 										for(int i=0; i<indexOfChildInParent2; i++) {
 											AbstractStatement statement = parent2.getStatements().get(i);
+											if(!mappedUnderParent(statement, parent1, false)) {
+												statementsWithoutCounterpartInParent1++;
+											}
 											if(statement.getVariableDeclarations().size() > 0) {
 												for(LeafExpression variableReference : child2.getVariables()) {
 													if(statement.getVariableDeclarations().get(0).getVariableName().equals(variableReference.getString())) {
@@ -1319,7 +1331,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 												}
 											}
 										}
-										if(referencedVariableDeclarationStatements == Math.abs(indexOfChildInParent1 - indexOfChildInParent2)) {
+										if(referencedVariableDeclarationStatements == Math.abs(indexOfChildInParent1 - indexOfChildInParent2) ||
+												(statementsWithoutCounterpartInParent1 == Math.abs(indexOfChildInParent1 - indexOfChildInParent2) &&
+												container1.getName().equals(container2.getName()) &&
+												stayedInMethod(mapping, statementsOfCalledAddedOperations = statementsOfCalledAddedOperations(statementsOfCalledAddedOperations, leaves2)))) {
 											additionalVariableDeclarationStatements = true;
 										}
 									}
@@ -14659,6 +14674,57 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						}
 					}
 				}
+			}
+		}
+		return false;
+	}
+
+	//the statement does not occur in the called extracted methods and keeps its variables, so it stayed in the method under another parent;
+	//used only for the two versions of a method, since in a candidate pair of different methods the kept mappings decide whether the pair is a rename or move,
+	//i.e., the declarations of mappingExistsIdenticalInExtractedMethod nested in for(matchingOperation : calledOperations) instead of the if extracted to leavesCallingAddedOperations
+	private static boolean stayedInMethod(AbstractCodeMapping mapping, Set<String> statementsOfCalledAddedOperations) {
+		if(statementsOfCalledAddedOperations.contains(mapping.getFragment1().getString())) {
+			return false;
+		}
+		for(Replacement replacement : mapping.getReplacements()) {
+			if(replacement.getType().equals(ReplacementType.VARIABLE_NAME)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	//the statements of the added operations with a body called by the leaves, collected once per cleanup
+	private Set<String> statementsOfCalledAddedOperations(Set<String> statements, List<? extends AbstractCodeFragment> leaves2) {
+		if(statements != null) {
+			return statements;
+		}
+		statements = new HashSet<>();
+		if(classDiff != null) {
+			List<UMLOperation> addedOperations = classDiff.getAddedOperations();
+			if(addedOperations.size() > 0) {
+				for(AbstractCodeFragment leaf2 : leaves2) {
+					AbstractCall invocation = leaf2.invocationCoveringEntireFragment();
+					if(invocation == null) {
+						invocation = leaf2.assignmentInvocationCoveringEntireStatement();
+					}
+					UMLOperation matchingOperation = null;
+					if(invocation != null && (matchingOperation = classDiff.matchesOperation(invocation, addedOperations, container2)) != null && matchingOperation.getBody() != null) {
+						for(AbstractStatement statement : matchingOperation.getBody().getCompositeStatement().getAllStatements()) {
+							statements.add(statement.getString());
+						}
+					}
+				}
+			}
+		}
+		return statements;
+	}
+
+	//the statement is mapped to a statement of the other parent, so it is not added, removed or moved to another parent
+	private boolean mappedUnderParent(AbstractStatement statement, CompositeStatementObject otherParent, boolean firstSide) {
+		for(AbstractCodeMapping mapping : mappings) {
+			if((firstSide ? mapping.getFragment1() : mapping.getFragment2()) == statement) {
+				return (firstSide ? mapping.getFragment2() : mapping.getFragment1()).getParent() == otherParent;
 			}
 		}
 		return false;

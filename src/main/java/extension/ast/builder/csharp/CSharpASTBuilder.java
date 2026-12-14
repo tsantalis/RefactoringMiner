@@ -51,9 +51,8 @@ public class CSharpASTBuilder extends CSharpParserBaseVisitor<LangASTNode> imple
     /** Expression-related methods **/
     @Override public LangASTNode visitSimpleNameExpression(CSharpParser.SimpleNameExpressionContext ctx) { return expressionBuilder.visitSimpleNameExpression(ctx); }
     @Override public LangASTNode visitLiteralExpression(CSharpParser.LiteralExpressionContext ctx) { return expressionBuilder.visitLiteralExpression(ctx); }
-    @Override public LangASTNode visitAssignment(CSharpParser.AssignmentContext ctx) { return expressionBuilder.visitAssignment(ctx); }
-    @Override public LangASTNode visitAdditive_expression(CSharpParser.Additive_expressionContext ctx) { return expressionBuilder.visitAdditive_expression(ctx); }
-    @Override public LangASTNode visitMultiplicative_expression(CSharpParser.Multiplicative_expressionContext ctx) { return expressionBuilder.visitMultiplicative_expression(ctx); }
+    @Override public LangASTNode visitExpression(CSharpParser.ExpressionContext ctx) { return expressionBuilder.visitExpression(ctx); }
+    @Override public LangASTNode visitShift_expression(CSharpParser.Shift_expressionContext ctx) { return expressionBuilder.visitShift_expression(ctx); }
     @Override public LangASTNode visitMember_access(CSharpParser.Member_accessContext ctx) { return expressionBuilder.visitMember_access(ctx); }
     @Override public LangASTNode visitMethod_invocation(CSharpParser.Method_invocationContext ctx) { return expressionBuilder.visitMethod_invocation(ctx); }
 }

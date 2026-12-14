@@ -57,8 +57,8 @@ public class LangASTUtil {
 
     public static LangASTNode getCustomCSharpAST(Reader r) throws IOException {
 
-        // Parse the C# code
-        CharStream input = CharStreams.fromReader(r);
+        // Parse the C# code with UTF-16 offsets
+        CharStream input = new Utf16CharStream(CharStreams.fromReader(r).toString());
         extension.base.lang.csharp.CSharpLexer lexer = new extension.base.lang.csharp.CSharpLexer(input);
         CommonTokenStream tokens = new CommonTokenStream(lexer);
         CSharpParser parser = new CSharpParser(tokens);

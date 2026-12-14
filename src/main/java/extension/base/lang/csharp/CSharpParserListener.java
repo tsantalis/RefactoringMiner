@@ -18,6 +18,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitCompilation_unit(CSharpParser.Compilation_unitContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link CSharpParser#global_statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterGlobal_statement(CSharpParser.Global_statementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#global_statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitGlobal_statement(CSharpParser.Global_statementContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link CSharpParser#namespace_or_type_name}.
 	 * @param ctx the parse tree
 	 */
@@ -47,6 +57,26 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitBase_type(CSharpParser.Base_typeContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#function_pointer_type}.
+	 * @param ctx the parse tree
+	 */
+	void enterFunction_pointer_type(CSharpParser.Function_pointer_typeContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#function_pointer_type}.
+	 * @param ctx the parse tree
+	 */
+	void exitFunction_pointer_type(CSharpParser.Function_pointer_typeContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#function_pointer_parameter}.
+	 * @param ctx the parse tree
+	 */
+	void enterFunction_pointer_parameter(CSharpParser.Function_pointer_parameterContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#function_pointer_parameter}.
+	 * @param ctx the parse tree
+	 */
+	void exitFunction_pointer_parameter(CSharpParser.Function_pointer_parameterContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#tuple_type}.
 	 * @param ctx the parse tree
@@ -148,6 +178,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitArgument(CSharpParser.ArgumentContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link CSharpParser#tuple_element_expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterTuple_element_expression(CSharpParser.Tuple_element_expressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#tuple_element_expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitTuple_element_expression(CSharpParser.Tuple_element_expressionContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link CSharpParser#expression}.
 	 * @param ctx the parse tree
 	 */
@@ -167,16 +207,6 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitNon_assignment_expression(CSharpParser.Non_assignment_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#assignment}.
-	 * @param ctx the parse tree
-	 */
-	void enterAssignment(CSharpParser.AssignmentContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#assignment}.
-	 * @param ctx the parse tree
-	 */
-	void exitAssignment(CSharpParser.AssignmentContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#assignment_operator}.
 	 * @param ctx the parse tree
@@ -208,75 +238,15 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitNull_coalescing_expression(CSharpParser.Null_coalescing_expressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CSharpParser#conditional_or_expression}.
+	 * Enter a parse tree produced by {@link CSharpParser#as_type}.
 	 * @param ctx the parse tree
 	 */
-	void enterConditional_or_expression(CSharpParser.Conditional_or_expressionContext ctx);
+	void enterAs_type(CSharpParser.As_typeContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link CSharpParser#conditional_or_expression}.
+	 * Exit a parse tree produced by {@link CSharpParser#as_type}.
 	 * @param ctx the parse tree
 	 */
-	void exitConditional_or_expression(CSharpParser.Conditional_or_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#conditional_and_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterConditional_and_expression(CSharpParser.Conditional_and_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#conditional_and_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitConditional_and_expression(CSharpParser.Conditional_and_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#inclusive_or_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterInclusive_or_expression(CSharpParser.Inclusive_or_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#inclusive_or_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitInclusive_or_expression(CSharpParser.Inclusive_or_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#exclusive_or_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterExclusive_or_expression(CSharpParser.Exclusive_or_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#exclusive_or_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitExclusive_or_expression(CSharpParser.Exclusive_or_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#and_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterAnd_expression(CSharpParser.And_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#and_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitAnd_expression(CSharpParser.And_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#equality_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterEquality_expression(CSharpParser.Equality_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#equality_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitEquality_expression(CSharpParser.Equality_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#relational_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterRelational_expression(CSharpParser.Relational_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#relational_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitRelational_expression(CSharpParser.Relational_expressionContext ctx);
+	void exitAs_type(CSharpParser.As_typeContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#shift_expression}.
 	 * @param ctx the parse tree
@@ -288,46 +258,6 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitShift_expression(CSharpParser.Shift_expressionContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CSharpParser#additive_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterAdditive_expression(CSharpParser.Additive_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#additive_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitAdditive_expression(CSharpParser.Additive_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#multiplicative_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterMultiplicative_expression(CSharpParser.Multiplicative_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#multiplicative_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitMultiplicative_expression(CSharpParser.Multiplicative_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#switch_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterSwitch_expression(CSharpParser.Switch_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#switch_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitSwitch_expression(CSharpParser.Switch_expressionContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#switch_expression_arms}.
-	 * @param ctx the parse tree
-	 */
-	void enterSwitch_expression_arms(CSharpParser.Switch_expression_armsContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#switch_expression_arms}.
-	 * @param ctx the parse tree
-	 */
-	void exitSwitch_expression_arms(CSharpParser.Switch_expression_armsContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link CSharpParser#switch_expression_arm}.
 	 * @param ctx the parse tree
 	 */
@@ -338,15 +268,15 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitSwitch_expression_arm(CSharpParser.Switch_expression_armContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CSharpParser#range_expression}.
+	 * Enter a parse tree produced by {@link CSharpParser#switch_expression_arm_guard}.
 	 * @param ctx the parse tree
 	 */
-	void enterRange_expression(CSharpParser.Range_expressionContext ctx);
+	void enterSwitch_expression_arm_guard(CSharpParser.Switch_expression_arm_guardContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link CSharpParser#range_expression}.
+	 * Exit a parse tree produced by {@link CSharpParser#switch_expression_arm_guard}.
 	 * @param ctx the parse tree
 	 */
-	void exitRange_expression(CSharpParser.Range_expressionContext ctx);
+	void exitSwitch_expression_arm_guard(CSharpParser.Switch_expression_arm_guardContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#unary_expression}.
 	 * @param ctx the parse tree
@@ -558,17 +488,39 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitSizeofExpression(CSharpParser.SizeofExpressionContext ctx);
 	/**
-	 * Enter a parse tree produced by the {@code nameofExpression}
+	 * Enter a parse tree produced by the {@code stackallocExpression}
 	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
 	 * @param ctx the parse tree
 	 */
-	void enterNameofExpression(CSharpParser.NameofExpressionContext ctx);
+	void enterStackallocExpression(CSharpParser.StackallocExpressionContext ctx);
 	/**
-	 * Exit a parse tree produced by the {@code nameofExpression}
+	 * Exit a parse tree produced by the {@code stackallocExpression}
 	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
 	 * @param ctx the parse tree
 	 */
-	void exitNameofExpression(CSharpParser.NameofExpressionContext ctx);
+	void exitStackallocExpression(CSharpParser.StackallocExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code collectionExpression}
+	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
+	 * @param ctx the parse tree
+	 */
+	void enterCollectionExpression(CSharpParser.CollectionExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code collectionExpression}
+	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
+	 * @param ctx the parse tree
+	 */
+	void exitCollectionExpression(CSharpParser.CollectionExpressionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#collection_element}.
+	 * @param ctx the parse tree
+	 */
+	void enterCollection_element(CSharpParser.Collection_elementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#collection_element}.
+	 * @param ctx the parse tree
+	 */
+	void exitCollection_element(CSharpParser.Collection_elementContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#throwable_expression}.
 	 * @param ctx the parse tree
@@ -760,36 +712,6 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitGeneric_dimension_specifier(CSharpParser.Generic_dimension_specifierContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CSharpParser#isType}.
-	 * @param ctx the parse tree
-	 */
-	void enterIsType(CSharpParser.IsTypeContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#isType}.
-	 * @param ctx the parse tree
-	 */
-	void exitIsType(CSharpParser.IsTypeContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#isTypePatternArms}.
-	 * @param ctx the parse tree
-	 */
-	void enterIsTypePatternArms(CSharpParser.IsTypePatternArmsContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#isTypePatternArms}.
-	 * @param ctx the parse tree
-	 */
-	void exitIsTypePatternArms(CSharpParser.IsTypePatternArmsContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#isTypePatternArm}.
-	 * @param ctx the parse tree
-	 */
-	void enterIsTypePatternArm(CSharpParser.IsTypePatternArmContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#isTypePatternArm}.
-	 * @param ctx the parse tree
-	 */
-	void exitIsTypePatternArm(CSharpParser.IsTypePatternArmContext ctx);
-	/**
 	 * Enter a parse tree produced by {@link CSharpParser#lambda_expression}.
 	 * @param ctx the parse tree
 	 */
@@ -809,6 +731,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitAnonymous_function_signature(CSharpParser.Anonymous_function_signatureContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#lambda_return_type}.
+	 * @param ctx the parse tree
+	 */
+	void enterLambda_return_type(CSharpParser.Lambda_return_typeContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#lambda_return_type}.
+	 * @param ctx the parse tree
+	 */
+	void exitLambda_return_type(CSharpParser.Lambda_return_typeContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#explicit_anonymous_function_parameter_list}.
 	 * @param ctx the parse tree
@@ -839,6 +771,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitImplicit_anonymous_function_parameter_list(CSharpParser.Implicit_anonymous_function_parameter_listContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#implicit_anonymous_function_parameter}.
+	 * @param ctx the parse tree
+	 */
+	void enterImplicit_anonymous_function_parameter(CSharpParser.Implicit_anonymous_function_parameterContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#implicit_anonymous_function_parameter}.
+	 * @param ctx the parse tree
+	 */
+	void exitImplicit_anonymous_function_parameter(CSharpParser.Implicit_anonymous_function_parameterContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#anonymous_function_body}.
 	 * @param ctx the parse tree
@@ -1136,6 +1078,18 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitForeachStatement(CSharpParser.ForeachStatementContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code foreachDeconstructStatement}
+	 * labeled alternative in {@link CSharpParser#simple_embedded_statement}.
+	 * @param ctx the parse tree
+	 */
+	void enterForeachDeconstructStatement(CSharpParser.ForeachDeconstructStatementContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code foreachDeconstructStatement}
+	 * labeled alternative in {@link CSharpParser#simple_embedded_statement}.
+	 * @param ctx the parse tree
+	 */
+	void exitForeachDeconstructStatement(CSharpParser.ForeachDeconstructStatementContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code breakStatement}
 	 * labeled alternative in {@link CSharpParser#simple_embedded_statement}.
 	 * @param ctx the parse tree
@@ -1292,6 +1246,36 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitFixedStatement(CSharpParser.FixedStatementContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link CSharpParser#switch_governing_expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitch_governing_expression(CSharpParser.Switch_governing_expressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#switch_governing_expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitch_governing_expression(CSharpParser.Switch_governing_expressionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#foreach_variable}.
+	 * @param ctx the parse tree
+	 */
+	void enterForeach_variable(CSharpParser.Foreach_variableContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#foreach_variable}.
+	 * @param ctx the parse tree
+	 */
+	void exitForeach_variable(CSharpParser.Foreach_variableContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#foreach_deconstruction}.
+	 * @param ctx the parse tree
+	 */
+	void enterForeach_deconstruction(CSharpParser.Foreach_deconstructionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#foreach_deconstruction}.
+	 * @param ctx the parse tree
+	 */
+	void exitForeach_deconstruction(CSharpParser.Foreach_deconstructionContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link CSharpParser#block}.
 	 * @param ctx the parse tree
 	 */
@@ -1392,6 +1376,166 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitCase_guard(CSharpParser.Case_guardContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link CSharpParser#pattern}.
+	 * @param ctx the parse tree
+	 */
+	void enterPattern(CSharpParser.PatternContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#pattern}.
+	 * @param ctx the parse tree
+	 */
+	void exitPattern(CSharpParser.PatternContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#pattern_and}.
+	 * @param ctx the parse tree
+	 */
+	void enterPattern_and(CSharpParser.Pattern_andContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#pattern_and}.
+	 * @param ctx the parse tree
+	 */
+	void exitPattern_and(CSharpParser.Pattern_andContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#pattern_not}.
+	 * @param ctx the parse tree
+	 */
+	void enterPattern_not(CSharpParser.Pattern_notContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#pattern_not}.
+	 * @param ctx the parse tree
+	 */
+	void exitPattern_not(CSharpParser.Pattern_notContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#switch_pattern}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitch_pattern(CSharpParser.Switch_patternContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#switch_pattern}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitch_pattern(CSharpParser.Switch_patternContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#switch_pattern_and}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitch_pattern_and(CSharpParser.Switch_pattern_andContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#switch_pattern_and}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitch_pattern_and(CSharpParser.Switch_pattern_andContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#switch_pattern_not}.
+	 * @param ctx the parse tree
+	 */
+	void enterSwitch_pattern_not(CSharpParser.Switch_pattern_notContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#switch_pattern_not}.
+	 * @param ctx the parse tree
+	 */
+	void exitSwitch_pattern_not(CSharpParser.Switch_pattern_notContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#primary_pattern}.
+	 * @param ctx the parse tree
+	 */
+	void enterPrimary_pattern(CSharpParser.Primary_patternContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#primary_pattern}.
+	 * @param ctx the parse tree
+	 */
+	void exitPrimary_pattern(CSharpParser.Primary_patternContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#recursive_pattern_clauses}.
+	 * @param ctx the parse tree
+	 */
+	void enterRecursive_pattern_clauses(CSharpParser.Recursive_pattern_clausesContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#recursive_pattern_clauses}.
+	 * @param ctx the parse tree
+	 */
+	void exitRecursive_pattern_clauses(CSharpParser.Recursive_pattern_clausesContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#positional_pattern_clause}.
+	 * @param ctx the parse tree
+	 */
+	void enterPositional_pattern_clause(CSharpParser.Positional_pattern_clauseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#positional_pattern_clause}.
+	 * @param ctx the parse tree
+	 */
+	void exitPositional_pattern_clause(CSharpParser.Positional_pattern_clauseContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#property_pattern_clause}.
+	 * @param ctx the parse tree
+	 */
+	void enterProperty_pattern_clause(CSharpParser.Property_pattern_clauseContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#property_pattern_clause}.
+	 * @param ctx the parse tree
+	 */
+	void exitProperty_pattern_clause(CSharpParser.Property_pattern_clauseContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#subpattern}.
+	 * @param ctx the parse tree
+	 */
+	void enterSubpattern(CSharpParser.SubpatternContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#subpattern}.
+	 * @param ctx the parse tree
+	 */
+	void exitSubpattern(CSharpParser.SubpatternContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#list_pattern_element}.
+	 * @param ctx the parse tree
+	 */
+	void enterList_pattern_element(CSharpParser.List_pattern_elementContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#list_pattern_element}.
+	 * @param ctx the parse tree
+	 */
+	void exitList_pattern_element(CSharpParser.List_pattern_elementContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#pattern_designation}.
+	 * @param ctx the parse tree
+	 */
+	void enterPattern_designation(CSharpParser.Pattern_designationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#pattern_designation}.
+	 * @param ctx the parse tree
+	 */
+	void exitPattern_designation(CSharpParser.Pattern_designationContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#variable_designation}.
+	 * @param ctx the parse tree
+	 */
+	void enterVariable_designation(CSharpParser.Variable_designationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#variable_designation}.
+	 * @param ctx the parse tree
+	 */
+	void exitVariable_designation(CSharpParser.Variable_designationContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#parenthesized_variable_designation}.
+	 * @param ctx the parse tree
+	 */
+	void enterParenthesized_variable_designation(CSharpParser.Parenthesized_variable_designationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#parenthesized_variable_designation}.
+	 * @param ctx the parse tree
+	 */
+	void exitParenthesized_variable_designation(CSharpParser.Parenthesized_variable_designationContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#simple_designation}.
+	 * @param ctx the parse tree
+	 */
+	void enterSimple_designation(CSharpParser.Simple_designationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#simple_designation}.
+	 * @param ctx the parse tree
+	 */
+	void exitSimple_designation(CSharpParser.Simple_designationContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link CSharpParser#statement_list}.
 	 * @param ctx the parse tree
 	 */
@@ -1491,6 +1635,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitNamespace_declaration(CSharpParser.Namespace_declarationContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#file_scoped_namespace_declaration}.
+	 * @param ctx the parse tree
+	 */
+	void enterFile_scoped_namespace_declaration(CSharpParser.File_scoped_namespace_declarationContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#file_scoped_namespace_declaration}.
+	 * @param ctx the parse tree
+	 */
+	void exitFile_scoped_namespace_declaration(CSharpParser.File_scoped_namespace_declarationContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#qualified_identifier}.
 	 * @param ctx the parse tree
@@ -1648,6 +1802,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitClass_base(CSharpParser.Class_baseContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link CSharpParser#argument_list_parens}.
+	 * @param ctx the parse tree
+	 */
+	void enterArgument_list_parens(CSharpParser.Argument_list_parensContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#argument_list_parens}.
+	 * @param ctx the parse tree
+	 */
+	void exitArgument_list_parens(CSharpParser.Argument_list_parensContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link CSharpParser#interface_type_list}.
 	 * @param ctx the parse tree
 	 */
@@ -1687,6 +1851,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitType_parameter_constraints(CSharpParser.Type_parameter_constraintsContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#type_parameter_constraint}.
+	 * @param ctx the parse tree
+	 */
+	void enterType_parameter_constraint(CSharpParser.Type_parameter_constraintContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#type_parameter_constraint}.
+	 * @param ctx the parse tree
+	 */
+	void exitType_parameter_constraint(CSharpParser.Type_parameter_constraintContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#primary_constraint}.
 	 * @param ctx the parse tree
@@ -1977,6 +2151,16 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitEvent_accessor_declarations(CSharpParser.Event_accessor_declarationsContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#event_accessor_body}.
+	 * @param ctx the parse tree
+	 */
+	void enterEvent_accessor_body(CSharpParser.Event_accessor_bodyContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#event_accessor_body}.
+	 * @param ctx the parse tree
+	 */
+	void exitEvent_accessor_body(CSharpParser.Event_accessor_bodyContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#add_accessor_declaration}.
 	 * @param ctx the parse tree
@@ -2368,6 +2552,26 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitRight_shift_assignment(CSharpParser.Right_shift_assignmentContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link CSharpParser#unsigned_right_shift}.
+	 * @param ctx the parse tree
+	 */
+	void enterUnsigned_right_shift(CSharpParser.Unsigned_right_shiftContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#unsigned_right_shift}.
+	 * @param ctx the parse tree
+	 */
+	void exitUnsigned_right_shift(CSharpParser.Unsigned_right_shiftContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#unsigned_right_shift_assignment}.
+	 * @param ctx the parse tree
+	 */
+	void enterUnsigned_right_shift_assignment(CSharpParser.Unsigned_right_shift_assignmentContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#unsigned_right_shift_assignment}.
+	 * @param ctx the parse tree
+	 */
+	void exitUnsigned_right_shift_assignment(CSharpParser.Unsigned_right_shift_assignmentContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link CSharpParser#literal}.
 	 * @param ctx the parse tree
 	 */
@@ -2398,55 +2602,25 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitString_literal(CSharpParser.String_literalContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CSharpParser#interpolated_regular_string}.
+	 * Enter a parse tree produced by {@link CSharpParser#interpolated_string}.
 	 * @param ctx the parse tree
 	 */
-	void enterInterpolated_regular_string(CSharpParser.Interpolated_regular_stringContext ctx);
+	void enterInterpolated_string(CSharpParser.Interpolated_stringContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link CSharpParser#interpolated_regular_string}.
+	 * Exit a parse tree produced by {@link CSharpParser#interpolated_string}.
 	 * @param ctx the parse tree
 	 */
-	void exitInterpolated_regular_string(CSharpParser.Interpolated_regular_stringContext ctx);
+	void exitInterpolated_string(CSharpParser.Interpolated_stringContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link CSharpParser#interpolated_verbatium_string}.
+	 * Enter a parse tree produced by {@link CSharpParser#interpolation}.
 	 * @param ctx the parse tree
 	 */
-	void enterInterpolated_verbatium_string(CSharpParser.Interpolated_verbatium_stringContext ctx);
+	void enterInterpolation(CSharpParser.InterpolationContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link CSharpParser#interpolated_verbatium_string}.
+	 * Exit a parse tree produced by {@link CSharpParser#interpolation}.
 	 * @param ctx the parse tree
 	 */
-	void exitInterpolated_verbatium_string(CSharpParser.Interpolated_verbatium_stringContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#interpolated_regular_string_part}.
-	 * @param ctx the parse tree
-	 */
-	void enterInterpolated_regular_string_part(CSharpParser.Interpolated_regular_string_partContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#interpolated_regular_string_part}.
-	 * @param ctx the parse tree
-	 */
-	void exitInterpolated_regular_string_part(CSharpParser.Interpolated_regular_string_partContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#interpolated_verbatium_string_part}.
-	 * @param ctx the parse tree
-	 */
-	void enterInterpolated_verbatium_string_part(CSharpParser.Interpolated_verbatium_string_partContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#interpolated_verbatium_string_part}.
-	 * @param ctx the parse tree
-	 */
-	void exitInterpolated_verbatium_string_part(CSharpParser.Interpolated_verbatium_string_partContext ctx);
-	/**
-	 * Enter a parse tree produced by {@link CSharpParser#interpolated_string_expression}.
-	 * @param ctx the parse tree
-	 */
-	void enterInterpolated_string_expression(CSharpParser.Interpolated_string_expressionContext ctx);
-	/**
-	 * Exit a parse tree produced by {@link CSharpParser#interpolated_string_expression}.
-	 * @param ctx the parse tree
-	 */
-	void exitInterpolated_string_expression(CSharpParser.Interpolated_string_expressionContext ctx);
+	void exitInterpolation(CSharpParser.InterpolationContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#keyword}.
 	 * @param ctx the parse tree
@@ -2467,6 +2641,46 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitClass_definition(CSharpParser.Class_definitionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#union_definition}.
+	 * @param ctx the parse tree
+	 */
+	void enterUnion_definition(CSharpParser.Union_definitionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#union_definition}.
+	 * @param ctx the parse tree
+	 */
+	void exitUnion_definition(CSharpParser.Union_definitionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#record_definition}.
+	 * @param ctx the parse tree
+	 */
+	void enterRecord_definition(CSharpParser.Record_definitionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#record_definition}.
+	 * @param ctx the parse tree
+	 */
+	void exitRecord_definition(CSharpParser.Record_definitionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#parameter_list}.
+	 * @param ctx the parse tree
+	 */
+	void enterParameter_list(CSharpParser.Parameter_listContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#parameter_list}.
+	 * @param ctx the parse tree
+	 */
+	void exitParameter_list(CSharpParser.Parameter_listContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link CSharpParser#extension_definition}.
+	 * @param ctx the parse tree
+	 */
+	void enterExtension_definition(CSharpParser.Extension_definitionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link CSharpParser#extension_definition}.
+	 * @param ctx the parse tree
+	 */
+	void exitExtension_definition(CSharpParser.Extension_definitionContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link CSharpParser#struct_definition}.
 	 * @param ctx the parse tree

@@ -17,6 +17,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitCompilation_unit(CSharpParser.Compilation_unitContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link CSharpParser#global_statement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitGlobal_statement(CSharpParser.Global_statementContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link CSharpParser#namespace_or_type_name}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -34,6 +40,18 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitBase_type(CSharpParser.Base_typeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#function_pointer_type}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFunction_pointer_type(CSharpParser.Function_pointer_typeContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#function_pointer_parameter}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFunction_pointer_parameter(CSharpParser.Function_pointer_parameterContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#tuple_type}.
 	 * @param ctx the parse tree
@@ -95,6 +113,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitArgument(CSharpParser.ArgumentContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link CSharpParser#tuple_element_expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitTuple_element_expression(CSharpParser.Tuple_element_expressionContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link CSharpParser#expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -106,12 +130,6 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitNon_assignment_expression(CSharpParser.Non_assignment_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#assignment}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAssignment(CSharpParser.AssignmentContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#assignment_operator}.
 	 * @param ctx the parse tree
@@ -131,47 +149,11 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitNull_coalescing_expression(CSharpParser.Null_coalescing_expressionContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CSharpParser#conditional_or_expression}.
+	 * Visit a parse tree produced by {@link CSharpParser#as_type}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitConditional_or_expression(CSharpParser.Conditional_or_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#conditional_and_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitConditional_and_expression(CSharpParser.Conditional_and_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#inclusive_or_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitInclusive_or_expression(CSharpParser.Inclusive_or_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#exclusive_or_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitExclusive_or_expression(CSharpParser.Exclusive_or_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#and_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAnd_expression(CSharpParser.And_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#equality_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitEquality_expression(CSharpParser.Equality_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#relational_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitRelational_expression(CSharpParser.Relational_expressionContext ctx);
+	T visitAs_type(CSharpParser.As_typeContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#shift_expression}.
 	 * @param ctx the parse tree
@@ -179,41 +161,17 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitShift_expression(CSharpParser.Shift_expressionContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CSharpParser#additive_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitAdditive_expression(CSharpParser.Additive_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#multiplicative_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitMultiplicative_expression(CSharpParser.Multiplicative_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#switch_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitSwitch_expression(CSharpParser.Switch_expressionContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#switch_expression_arms}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitSwitch_expression_arms(CSharpParser.Switch_expression_armsContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link CSharpParser#switch_expression_arm}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitSwitch_expression_arm(CSharpParser.Switch_expression_armContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CSharpParser#range_expression}.
+	 * Visit a parse tree produced by {@link CSharpParser#switch_expression_arm_guard}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitRange_expression(CSharpParser.Range_expressionContext ctx);
+	T visitSwitch_expression_arm_guard(CSharpParser.Switch_expression_arm_guardContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#unary_expression}.
 	 * @param ctx the parse tree
@@ -338,12 +296,25 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitSizeofExpression(CSharpParser.SizeofExpressionContext ctx);
 	/**
-	 * Visit a parse tree produced by the {@code nameofExpression}
+	 * Visit a parse tree produced by the {@code stackallocExpression}
 	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitNameofExpression(CSharpParser.NameofExpressionContext ctx);
+	T visitStackallocExpression(CSharpParser.StackallocExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code collectionExpression}
+	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCollectionExpression(CSharpParser.CollectionExpressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#collection_element}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitCollection_element(CSharpParser.Collection_elementContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#throwable_expression}.
 	 * @param ctx the parse tree
@@ -459,24 +430,6 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitGeneric_dimension_specifier(CSharpParser.Generic_dimension_specifierContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CSharpParser#isType}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitIsType(CSharpParser.IsTypeContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#isTypePatternArms}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitIsTypePatternArms(CSharpParser.IsTypePatternArmsContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#isTypePatternArm}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitIsTypePatternArm(CSharpParser.IsTypePatternArmContext ctx);
-	/**
 	 * Visit a parse tree produced by {@link CSharpParser#lambda_expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -488,6 +441,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitAnonymous_function_signature(CSharpParser.Anonymous_function_signatureContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#lambda_return_type}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLambda_return_type(CSharpParser.Lambda_return_typeContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#explicit_anonymous_function_parameter_list}.
 	 * @param ctx the parse tree
@@ -506,6 +465,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitImplicit_anonymous_function_parameter_list(CSharpParser.Implicit_anonymous_function_parameter_listContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#implicit_anonymous_function_parameter}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitImplicit_anonymous_function_parameter(CSharpParser.Implicit_anonymous_function_parameterContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#anonymous_function_body}.
 	 * @param ctx the parse tree
@@ -683,6 +648,13 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitForeachStatement(CSharpParser.ForeachStatementContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code foreachDeconstructStatement}
+	 * labeled alternative in {@link CSharpParser#simple_embedded_statement}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForeachDeconstructStatement(CSharpParser.ForeachDeconstructStatementContext ctx);
+	/**
 	 * Visit a parse tree produced by the {@code breakStatement}
 	 * labeled alternative in {@link CSharpParser#simple_embedded_statement}.
 	 * @param ctx the parse tree
@@ -774,6 +746,24 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitFixedStatement(CSharpParser.FixedStatementContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link CSharpParser#switch_governing_expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSwitch_governing_expression(CSharpParser.Switch_governing_expressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#foreach_variable}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForeach_variable(CSharpParser.Foreach_variableContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#foreach_deconstruction}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitForeach_deconstruction(CSharpParser.Foreach_deconstructionContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link CSharpParser#block}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -834,6 +824,102 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitCase_guard(CSharpParser.Case_guardContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link CSharpParser#pattern}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPattern(CSharpParser.PatternContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#pattern_and}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPattern_and(CSharpParser.Pattern_andContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#pattern_not}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPattern_not(CSharpParser.Pattern_notContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#switch_pattern}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSwitch_pattern(CSharpParser.Switch_patternContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#switch_pattern_and}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSwitch_pattern_and(CSharpParser.Switch_pattern_andContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#switch_pattern_not}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSwitch_pattern_not(CSharpParser.Switch_pattern_notContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#primary_pattern}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPrimary_pattern(CSharpParser.Primary_patternContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#recursive_pattern_clauses}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRecursive_pattern_clauses(CSharpParser.Recursive_pattern_clausesContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#positional_pattern_clause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPositional_pattern_clause(CSharpParser.Positional_pattern_clauseContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#property_pattern_clause}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitProperty_pattern_clause(CSharpParser.Property_pattern_clauseContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#subpattern}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSubpattern(CSharpParser.SubpatternContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#list_pattern_element}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitList_pattern_element(CSharpParser.List_pattern_elementContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#pattern_designation}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitPattern_designation(CSharpParser.Pattern_designationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#variable_designation}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitVariable_designation(CSharpParser.Variable_designationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#parenthesized_variable_designation}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParenthesized_variable_designation(CSharpParser.Parenthesized_variable_designationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#simple_designation}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitSimple_designation(CSharpParser.Simple_designationContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link CSharpParser#statement_list}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -893,6 +979,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitNamespace_declaration(CSharpParser.Namespace_declarationContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#file_scoped_namespace_declaration}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitFile_scoped_namespace_declaration(CSharpParser.File_scoped_namespace_declarationContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#qualified_identifier}.
 	 * @param ctx the parse tree
@@ -987,6 +1079,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitClass_base(CSharpParser.Class_baseContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link CSharpParser#argument_list_parens}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitArgument_list_parens(CSharpParser.Argument_list_parensContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link CSharpParser#interface_type_list}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -1010,6 +1108,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitType_parameter_constraints(CSharpParser.Type_parameter_constraintsContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#type_parameter_constraint}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitType_parameter_constraint(CSharpParser.Type_parameter_constraintContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#primary_constraint}.
 	 * @param ctx the parse tree
@@ -1184,6 +1288,12 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitEvent_accessor_declarations(CSharpParser.Event_accessor_declarationsContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#event_accessor_body}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitEvent_accessor_body(CSharpParser.Event_accessor_bodyContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#add_accessor_declaration}.
 	 * @param ctx the parse tree
@@ -1419,6 +1529,18 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitRight_shift_assignment(CSharpParser.Right_shift_assignmentContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link CSharpParser#unsigned_right_shift}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitUnsigned_right_shift(CSharpParser.Unsigned_right_shiftContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#unsigned_right_shift_assignment}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitUnsigned_right_shift_assignment(CSharpParser.Unsigned_right_shift_assignmentContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link CSharpParser#literal}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -1437,35 +1559,17 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitString_literal(CSharpParser.String_literalContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CSharpParser#interpolated_regular_string}.
+	 * Visit a parse tree produced by {@link CSharpParser#interpolated_string}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitInterpolated_regular_string(CSharpParser.Interpolated_regular_stringContext ctx);
+	T visitInterpolated_string(CSharpParser.Interpolated_stringContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link CSharpParser#interpolated_verbatium_string}.
+	 * Visit a parse tree produced by {@link CSharpParser#interpolation}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitInterpolated_verbatium_string(CSharpParser.Interpolated_verbatium_stringContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#interpolated_regular_string_part}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitInterpolated_regular_string_part(CSharpParser.Interpolated_regular_string_partContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#interpolated_verbatium_string_part}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitInterpolated_verbatium_string_part(CSharpParser.Interpolated_verbatium_string_partContext ctx);
-	/**
-	 * Visit a parse tree produced by {@link CSharpParser#interpolated_string_expression}.
-	 * @param ctx the parse tree
-	 * @return the visitor result
-	 */
-	T visitInterpolated_string_expression(CSharpParser.Interpolated_string_expressionContext ctx);
+	T visitInterpolation(CSharpParser.InterpolationContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#keyword}.
 	 * @param ctx the parse tree
@@ -1478,6 +1582,30 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitClass_definition(CSharpParser.Class_definitionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#union_definition}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitUnion_definition(CSharpParser.Union_definitionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#record_definition}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitRecord_definition(CSharpParser.Record_definitionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#parameter_list}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitParameter_list(CSharpParser.Parameter_listContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link CSharpParser#extension_definition}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExtension_definition(CSharpParser.Extension_definitionContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link CSharpParser#struct_definition}.
 	 * @param ctx the parse tree

@@ -38,46 +38,36 @@ public class CSharpExpressionASTBuilder extends CSharpParserBaseVisitor<LangASTN
         return LangASTNodeFactory.createNumberLiteral(ctx, text);
     }
 
+    //an assignment is a conditional expression followed by an assignment operator, i.e., x = y, x += y, x ??= y, x = ref y
     @Override
-    public LangASTNode visitAssignment(CSharpParser.AssignmentContext ctx) {
-        LangASTNode left = mainBuilder.visit(ctx.unary_expression());
-        String op;
-        if (ctx.assignment_operator() != null) {
-            op = ctx.assignment_operator().getText();
-        } else {
-            op = ctx.OP_COALESCING_ASSIGNMENT() != null ? ctx.OP_COALESCING_ASSIGNMENT().getText() : "=";
+    public LangASTNode visitExpression(CSharpParser.ExpressionContext ctx) {
+        if (ctx.assignment_operator() == null && ctx.OP_COALESCING_ASSIGNMENT() == null) {
+            return mainBuilder.visitChildren(ctx);
         }
-        LangASTNode right = ctx.expression() != null ? mainBuilder.visit(ctx.expression()) : (ctx.throwable_expression() != null ? mainBuilder.visit(ctx.throwable_expression()) : null);
+        LangASTNode left = mainBuilder.visit(ctx.conditional_expression());
+        String op = ctx.assignment_operator() != null ? ctx.assignment_operator().getText() : ctx.OP_COALESCING_ASSIGNMENT().getText();
+        LangASTNode right = null;
+        if (ctx.expression() != null) {
+            right = mainBuilder.visit(ctx.expression());
+        } else if (ctx.non_assignment_expression() != null) {
+            right = mainBuilder.visit(ctx.non_assignment_expression());
+        } else if (ctx.throwable_expression() != null) {
+            right = mainBuilder.visit(ctx.throwable_expression());
+        }
         return LangASTNodeFactory.createAssignment(op, left, right, ctx);
     }
 
+    //the arithmetic operators of the left-recursive shift_expression rule, i.e., a + b * c
     @Override
-    public LangASTNode visitAdditive_expression(CSharpParser.Additive_expressionContext ctx) {
-        // Left-associative folding of + and - operators
-        if (ctx.multiplicative_expression() == null || ctx.multiplicative_expression().size() == 0) {
-            return super.visitAdditive_expression(ctx);
+    public LangASTNode visitShift_expression(CSharpParser.Shift_expressionContext ctx) {
+        boolean arithmetic = ctx.PLUS() != null || ctx.MINUS() != null || ctx.STAR() != null || ctx.DIV() != null || ctx.PERCENT() != null;
+        if (!arithmetic || ctx.shift_expression().size() != 2) {
+            return mainBuilder.visitChildren(ctx);
         }
-        LangASTNode current = mainBuilder.visit(ctx.multiplicative_expression(0));
-        for (int i = 1; i < ctx.multiplicative_expression().size(); i++) {
-            LangASTNode right = mainBuilder.visit(ctx.multiplicative_expression(i));
-            String operatorSymbol = ctx.getChild(2 * i - 1).getText(); // PLUS or MINUS between operands
-            current = LangASTNodeFactory.createInfixExpression(current, right, operatorSymbol, ctx);
-        }
-        return current;
-    }
-
-    @Override
-    public LangASTNode visitMultiplicative_expression(CSharpParser.Multiplicative_expressionContext ctx) {
-        if (ctx.switch_expression() == null || ctx.switch_expression().isEmpty()) {
-            return super.visitMultiplicative_expression(ctx);
-        }
-        LangASTNode current = mainBuilder.visit(ctx.switch_expression(0));
-        for (int i = 1; i < ctx.switch_expression().size(); i++) {
-            LangASTNode right = mainBuilder.visit(ctx.switch_expression(i));
-            String operatorSymbol = ctx.getChild(2 * i - 1).getText(); // *, /, %
-            current = LangASTNodeFactory.createInfixExpression(current, right, operatorSymbol, ctx);
-        }
-        return current;
+        LangASTNode left = mainBuilder.visit(ctx.shift_expression(0));
+        LangASTNode right = mainBuilder.visit(ctx.shift_expression(1));
+        String operatorSymbol = ctx.getChild(1).getText();
+        return LangASTNodeFactory.createInfixExpression(left, right, operatorSymbol, ctx);
     }
 
     @Override

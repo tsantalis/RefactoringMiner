@@ -10,7 +10,14 @@ Decisions:
 - 2026-12-14: our `CSharpTreeGenerator` fixes every tree-sitter error, as was done for the other languages. Where tree-sitter-c-sharp fails or misparses, the generator produces the tree-sitter-shaped tree that a correct parse would give (§5).
 
 Steps:
-- [ ] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`)
+- [x] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`). Done 2026-12-14, not yet committed.
+  - Generated from grammars-v4 commit `772412161afeca660c7313eaaa373e82e7dfa31e` with ANTLR 4.13.2 (`-package extension.base.lang.csharp -visitor -listener`). The `.g4` files are not kept in the repo, as for Python.
+  - The old grammar's separate preprocessor parser (8 files) is removed.
+  - Base classes: added the package and a provenance header. `CSharpLexerBase.addSymbol(String)` and `CSharpParserBase.setNoSemantics(boolean)` replace the `sun.java.command` reads.
+  - `LangASTUtil.getCustomCSharpAST` uses `Utf16CharStream`.
+  - The stub's `visitAssignment`/`visitAdditive_expression`/`visitMultiplicative_expression` are ported to `visitExpression`/`visitShift_expression`.
+  - Test: `CSharpGrammarTest` (the grammar's 25 C# 1-15 examples in `src/test/resources/csharp-grammar`, `#if` symbols, UTF-16 offsets, no-semantics).
+  - Smoke check: the stub builds a LangAST for all 2,293 jellyfin files without exceptions.
 - [ ] 2. Corpus harness in the repo + pinned corpus list
 - [ ] 3. LangAST declarations and types + `CSharpFileProcessor` + `UMLModelAdapter` (milestone: class-level refactorings)
 - [ ] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings)

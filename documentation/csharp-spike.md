@@ -10,7 +10,7 @@ Decisions:
 - 2026-12-14: our `CSharpTreeGenerator` fixes every tree-sitter error, as was done for the other languages. Where tree-sitter-c-sharp fails or misparses, the generator produces the tree-sitter-shaped tree that a correct parse would give (§5).
 
 Steps:
-- [x] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`). Done 2026-12-14 in ca21a362e6.
+- [x] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`). Done 2026-12-14 in [ca21a362e6](https://github.com/tsantalis/RefactoringMiner/commit/ca21a362e6).
   - Generated from grammars-v4 commit `772412161afeca660c7313eaaa373e82e7dfa31e` with ANTLR 4.13.2 (`-package extension.base.lang.csharp -visitor -listener`). The `.g4` files are not kept in the repo, as for Python.
   - The old grammar's separate preprocessor parser (8 files) is removed.
   - Base classes: added the package and a provenance header. `CSharpLexerBase.addSymbol(String)` and `CSharpParserBase.setNoSemantics(boolean)` replace the `sun.java.command` reads.
@@ -18,7 +18,7 @@ Steps:
   - The stub's `visitAssignment`/`visitAdditive_expression`/`visitMultiplicative_expression` are ported to `visitExpression`/`visitShift_expression`.
   - Test: `CSharpGrammarTest` (the grammar's 25 C# 1-15 examples in `src/test/resources/csharp-grammar`, `#if` symbols, UTF-16 offsets, no-semantics).
   - Smoke check: the stub builds a LangAST for all 2,293 jellyfin files without exceptions.
-- [x] 2. Corpus harness in the repo + pinned corpus list. Done 2026-12-14, not yet committed.
+- [x] 2. Corpus harness in the repo + pinned corpus list. Done 2026-12-14 in [e518ed2895](https://github.com/tsantalis/RefactoringMiner/commit/e518ed2895).
   - `src/test/resources/csharp-corpus.txt` pins the 5 spike repositories (owner/repo, SHA, date).
   - `CSharpCorpusProbe` (test sources) makes shallow checkouts of the pinned commits into `tmp/csharp-corpus` (git-ignored), fetching only when a checkout is missing or at another commit. It parses with SLL first and falls back to LL only when SLL fails. Per repository it prints files, files with errors, LL fallbacks, tokens, speed, slowest file and inactive `#if` text; error details go to `<corpusDir>/report.txt`.
   - Run: `./gradlew csharpCorpusProbe [-PcorpusDir=...] [-Prepos=jellyfin,ShareX]`.
@@ -26,10 +26,35 @@ Steps:
   - The BOM needs no stripping: the grammar treats `﻿` as whitespace, so offsets stay aligned.
   - Test: `CSharpGrammarTest.corpusProbeReportsSyntaxErrors`.
   - To extend later: step 5 adds the tree-sitter differential comparison to this probe.
-- [ ] 3. LangAST declarations and types + `CSharpFileProcessor` + `UMLModelAdapter` (milestone: class-level refactorings)
+- [x] 3. LangAST declarations and types + `CSharpFileProcessor` + `CSharpModelAdapter` (milestone: class-level refactorings). Done 2026-12-14.
+  - `.cs` is a supported file with its own `Constants.CSHARP` (Java-like strings, lambda ` => `). `UMLModelASTReader` dispatches `.cs` files to `CSharpFileProcessor` only when `astDiff` is false, as the AST diff has no C# trees until step 5. `FilePathResolver` resolves no paths for C# (namespaces are not tied to folders).
+  - `CSharpFileProcessor`: parses with SLL, then LL on failure; comments come from `COMMENTS_CHANNEL`.
+  - `CSharpDeclarationASTBuilder` is rewritten top-down for the v15 rules: usings (namespace, static, alias), block and file-scoped namespaces, classes, structs, interfaces, enums, records (positional parameters become properties), C# 15 unions, delegates (an interface with an `Invoke` method), nested types, fields, constants, properties, methods, constructors (including primary constructors), destructors (`~X`), operators and conversion operators, parameters (`ref`/`out`/`in`/`params`, defaults), type parameters, attributes and modifiers.
+  - Shared LangAST additions: positioned modifiers on `LangDeclaration`, a written type on `LangSingleVariableDeclaration`, the C# members of `LangTypeDeclaration` (namespace, struct, delegate, type parameters, fields, properties, nested types), `LangPropertyDeclaration`, static imports. Python never sets them, so its model is unchanged.
+  - `CSharpModelAdapter` follows the Java model:
+    - the package is the namespace, and nested classes are `Outer.Inner`;
+    - fields and enum members are attributes, with the attribute as the container of the initializer;
+    - a property is an attribute whose accessors with bodies are its custom getter and setter, as for Kotlin;
+    - the first base type of a class or record is the superclass unless it is named like an interface (`I[A-Z]…`); the other base types, and all base types of structs and interfaces, are realizations;
+    - `ref`/`out` parameters are `inout`/`out` parameters.
+  - Until step 4, bodies are empty blocks, and initializers, default values and attribute arguments are left out (`CSharpDeclarationASTBuilder.BUILD_CODE = false`). The stub statement and expression builders leave null holes, which crashed 1,266 of the 15,086 corpus files. Where they did not crash, they gave wrong statements, e.g. a `Rename Variable` for an assignment to a field in a setter, because `LangVisitor` reads `x = e` as a declaration (Python semantics).
+  - Tests: `CSharpFileProcessorTest` covers the model of the classes, attributes, properties and operations, and the class-level refactorings (Move Class, Move And Rename Class, Change Attribute Type). Python regression: PythonDiffTest, TestPythonDatasetRefactorings, TestPythonAttributeLambda and TestPythonDecoratorDictionary pass.
+  - Corpus check: models for all 15,086 corpus files with no exceptions (~24 s in total).
+  - Real-commit check on jellyfin:
+    - `8740f3d1`: 5 Move Class.
+    - `4b64e3af`: Rename Class, 2 Rename Method, Rename Parameter. All are correct. Missed: Rename Attribute `_trickplayManager`, which needs bodies, and Modify Method Annotation on the `HttpGet` routes, which needs attribute arguments.
+    - `12f718e7`: Rename Class, with Change Attribute/Parameter Type for `IStartupLogger<…>`.
+    - `c3a7de54`: Rename Class.
 - [ ] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings)
+  - Carried over from step 3:
+    - turn on `BUILD_CODE`;
+    - give C# its own `LangVisitor` semantics (assignments are not declarations);
+    - remove the flattener's null tolerance (`CSharpASTFlattener.print`) once the builders leave no holes;
+    - add tests for initializers, Rename Attribute, Extract Method and Modify Method Annotation;
+    - place nodes outside a compilation unit under it, as `LangVisitor.stringify` falls back to `PyASTFlattener` for them;
+    - turn `///` documentation comments into `UMLJavadoc`.
 - [ ] 5. `CSharpTreeGenerator` + differential harness; shape rules decided before expected files
-- [ ] 6. Partial types, indexers, events, preprocessor variants
+- [ ] 6. Partial types, indexers, events, preprocessor variants (also C# 14 extension blocks, which step 3 skips)
 - [ ] 7. Dataset + `TestCSharpDatasetRefactorings` + `CSharpDiffTest`
 
 Open items found along the way: (none yet)
@@ -322,7 +347,7 @@ Plan: a `CSharpTreeGenerator` in `astDiff/utils`, built like `PythonTreeGenerato
 
 ## 6. Flattener (formatting-independent statement strings)
 
-`extension/ast/stringifier/CSharpASTFlattener.java` (611 lines) already prints LangAST nodes; `LangVisitor` selects it for `CSHARP`. Because it prints from nodes, whitespace, newlines and comments disappear by construction; this is what the Kotlin flattener (bb264049e7) had to retrofit. Work:
+`extension/ast/stringifier/CSharpASTFlattener.java` (611 lines) already prints LangAST nodes; `LangVisitor` selects it for `CSHARP`. Because it prints from nodes, whitespace, newlines and comments disappear by construction; this is what the Kotlin flattener ([bb264049e7](https://github.com/tsantalis/RefactoringMiner/commit/bb264049e7)) had to retrofit. Work:
 
 - cover every node in §4;
 - canonical Java-like spacing (`a + b`, `f(a, b)`, `x = y;\n`);

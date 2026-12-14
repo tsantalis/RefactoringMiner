@@ -19,6 +19,8 @@ public interface LangASTVisitor {
     void visit(LangTypeDeclaration langTypeDeclaration);
     void visit(LangMethodDeclaration methodDeclaration);
     void visit(LangSingleVariableDeclaration langSingleVariableDeclaration);
+    //C# only: the languages without properties need no implementation
+    default void visit(extension.ast.node.declaration.LangPropertyDeclaration langPropertyDeclaration) {}
     void visit(LangBlock langBlock);
     void visit(LangReturnStatement langReturnStatement);
     void visit(LangInfixExpression langInfixExpression);

@@ -36,6 +36,13 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("\n");
     }
 
+    //the stub expression builder leaves holes for the expressions it does not build yet (step 4 of documentation/csharp-spike.md)
+    private void print(LangASTNode node) {
+        if (node != null) {
+            node.accept(this);
+        }
+    }
+
     @Override
     public String getResult() {
         return builder.toString();
@@ -45,7 +52,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
     public void visit(LangCompilationUnit unit) {
         List<LangASTNode> children = unit.getChildren();
         for (LangASTNode child : children) {
-            if (child != null) child.accept(this);
+            if (child != null) print(child);
         }
     }
 
@@ -68,7 +75,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         indentLevel++;
         List<LangASTNode> children = type.getChildren();
         for (LangASTNode child : children) {
-            if (child != null) child.accept(this);
+            if (child != null) print(child);
         }
         indentLevel--;
         indent();
@@ -86,7 +93,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append(method.getName()).append("(");
         List<LangSingleVariableDeclaration> parameters = method.getParameters();
         for (int i = 0; i < parameters.size(); i++) {
-            parameters.get(i).accept(this);
+            print(parameters.get(i));
             if (i < parameters.size() - 1) builder.append(", ");
         }
         builder.append(") {");
@@ -94,7 +101,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         indentLevel++;
         if (method.getBody() != null) {
             for (LangASTNode stmt : method.getBody().getStatements()) {
-                if (stmt != null) stmt.accept(this);
+                if (stmt != null) print(stmt);
             }
         }
         indentLevel--;
@@ -106,7 +113,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
     @Override
     public void visit(LangSingleVariableDeclaration var) {
         if (var.getLangSimpleName() != null) {
-            var.getLangSimpleName().accept(this);
+            print(var.getLangSimpleName());
         }
     }
 
@@ -116,7 +123,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
             return;
         }
         for (LangASTNode stmt : block.getStatements()) {
-            if (stmt != null) stmt.accept(this);
+            if (stmt != null) print(stmt);
         }
     }
 
@@ -126,7 +133,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("return");
         if (stmt.getExpression() != null) {
             builder.append(" ");
-            stmt.getExpression().accept(this);
+            print(stmt.getExpression());
         }
         builder.append(";");
         newline();
@@ -134,19 +141,22 @@ public class CSharpASTFlattener implements LangASTFlattener {
 
     @Override
     public void visit(LangInfixExpression expr) {
-        expr.getLeft().accept(this);
+        print(expr.getLeft());
         builder.append(" ").append(expr.getOperator().getSymbol()).append(" ");
-        expr.getRight().accept(this);
+        print(expr.getRight());
     }
 
     @Override
     public void visit(LangMethodInvocation call) {
-        call.getExpression().accept(this);
+        //the stub expression builder leaves the callee out (step 4 of documentation/csharp-spike.md)
+        if (call.getExpression() != null) {
+            print(call.getExpression());
+        }
         List<LangASTNode> arguments = call.getArguments();
         builder.append("(");
         if (arguments != null) {
             for (int i = 0; i < arguments.size(); i++) {
-                arguments.get(i).accept(this);
+                print(arguments.get(i));
                 if (i != arguments.size() - 1) builder.append(", ");
             }
         }
@@ -162,22 +172,22 @@ public class CSharpASTFlattener implements LangASTFlattener {
     public void visit(LangIfStatement stmt) {
         indent();
         builder.append("if (");
-        stmt.getCondition().accept(this);
+        print(stmt.getCondition());
         builder.append(") {");
         newline();
         indentLevel++;
-        stmt.getBody().accept(this);
+        print(stmt.getBody());
         indentLevel--;
         indent();
         builder.append("}");
         LangASTNode elseBody = stmt.getElseBody();
         while (elseBody instanceof LangIfStatement elif) {
             builder.append(" else if (");
-            elif.getCondition().accept(this);
+            print(elif.getCondition());
             builder.append(") {");
             newline();
             indentLevel++;
-            elif.getBody().accept(this);
+            print(elif.getBody());
             indentLevel--;
             indent();
             builder.append("}");
@@ -187,7 +197,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
             builder.append(" else {");
             newline();
             indentLevel++;
-            elseBody.accept(this);
+            print(elseBody);
             indentLevel--;
             indent();
             builder.append("}");
@@ -199,11 +209,11 @@ public class CSharpASTFlattener implements LangASTFlattener {
     public void visit(LangWhileStatement stmt) {
         indent();
         builder.append("while (");
-        stmt.getCondition().accept(this);
+        print(stmt.getCondition());
         builder.append(") {");
         newline();
         indentLevel++;
-        stmt.getBody().accept(this);
+        print(stmt.getBody());
         indentLevel--;
         indent();
         builder.append("}");
@@ -216,18 +226,18 @@ public class CSharpASTFlattener implements LangASTFlattener {
         indent();
         builder.append("foreach (");
         if (stmt.getCondition() != null) {
-            stmt.getCondition().accept(this);
+            print(stmt.getCondition());
         }
         builder.append(" in ");
         List<? extends LangASTNode> inits = stmt.getInitializers();
         for (int i = 0; i < inits.size(); i++) {
-            inits.get(i).accept(this);
+            print(inits.get(i));
             if (i < inits.size() - 1) builder.append(", ");
         }
         builder.append(") {");
         newline();
         indentLevel++;
-        stmt.getBody().accept(this);
+        print(stmt.getBody());
         indentLevel--;
         indent();
         builder.append("}");
@@ -238,7 +248,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
     public void visit(LangExpressionStatement stmt) {
         indent();
         if (stmt.getExpression() != null) {
-            stmt.getExpression().accept(this);
+            print(stmt.getExpression());
         }
         builder.append(";");
         newline();
@@ -246,9 +256,9 @@ public class CSharpASTFlattener implements LangASTFlattener {
 
     @Override
     public void visit(LangAssignment assign) {
-        assign.getLeftSide().accept(this);
+        print(assign.getLeftSide());
         builder.append(" = ");
-        assign.getRightSide().accept(this);
+        print(assign.getRightSide());
     }
 
     @Override
@@ -271,7 +281,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("[");
         List<LangASTNode> elems = lit.getElements();
         for (int i = 0; i < elems.size(); i++) {
-            elems.get(i).accept(this);
+            print(elems.get(i));
             if (i < elems.size() - 1) builder.append(", ");
         }
         builder.append("]");
@@ -279,9 +289,9 @@ public class CSharpASTFlattener implements LangASTFlattener {
 
     @Override
     public void visit(LangFieldAccess access) {
-        access.getExpression().accept(this);
+        print(access.getExpression());
         builder.append(".");
-        access.getName().accept(this);
+        print(access.getName());
     }
 
     @Override
@@ -290,9 +300,9 @@ public class CSharpASTFlattener implements LangASTFlattener {
         List<LangDictionaryLiteral.Entry> entries = dict.getEntries();
         for (int i = 0; i < entries.size(); i++) {
             LangDictionaryLiteral.Entry e = entries.get(i);
-            e.getKey().accept(this);
+            print(e.getKey());
             builder.append(": ");
-            e.getValue().accept(this);
+            print(e.getValue());
             if (i < entries.size() - 1) builder.append(", ");
         }
         builder.append("}");
@@ -303,7 +313,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("(");
         List<LangASTNode> elems = tuple.getElements();
         for (int i = 0; i < elems.size(); i++) {
-            elems.get(i).accept(this);
+            print(elems.get(i));
             if (i < elems.size() - 1) builder.append(", ");
         }
         builder.append(")");
@@ -345,12 +355,12 @@ public class CSharpASTFlattener implements LangASTFlattener {
     @Override
     public void visit(LangPrefixExpression expr) {
         builder.append(expr.getOperator().getSymbol());
-        expr.getOperand().accept(this);
+        print(expr.getOperand());
     }
 
     @Override
     public void visit(LangPostfixExpression expr) {
-        expr.getOperand().accept(this);
+        print(expr.getOperand());
         builder.append(expr.getOperator().getSymbol());
     }
 
@@ -365,7 +375,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("try {");
         newline();
         indentLevel++;
-        stmt.getBody().accept(this);
+        print(stmt.getBody());
         indentLevel--;
         indent();
         builder.append("}");
@@ -379,14 +389,14 @@ public class CSharpASTFlattener implements LangASTFlattener {
             // Instead, newline then c.accept
             // workaround: end current block and newline, then c.accept
             newline();
-            c.accept(this);
+            print(c);
         }
         if (stmt.getFinallyBlock() != null) {
             indent();
             builder.append("finally {");
             newline();
             indentLevel++;
-            stmt.getFinallyBlock().accept(this);
+            print(stmt.getFinallyBlock());
             indentLevel--;
             indent();
             builder.append("}");
@@ -400,18 +410,18 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("catch (");
         if (!c.getExceptionTypes().isEmpty()) {
             for (int i = 0; i < c.getExceptionTypes().size(); i++) {
-                c.getExceptionTypes().get(i).accept(this);
+                print(c.getExceptionTypes().get(i));
                 if (i < c.getExceptionTypes().size() - 1) builder.append(" | ");
             }
         }
         if (c.getExceptionVariable() != null) {
             if (!c.getExceptionTypes().isEmpty()) builder.append(" ");
-            c.getExceptionVariable().accept(this);
+            print(c.getExceptionVariable());
         }
         builder.append(") {");
         newline();
         indentLevel++;
-        c.getBody().accept(this);
+        print(c.getBody());
         indentLevel--;
         indent();
         builder.append("}");
@@ -453,7 +463,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("yield return");
         if (stmt.getExpression() != null) {
             builder.append(" ");
-            stmt.getExpression().accept(this);
+            print(stmt.getExpression());
         }
         builder.append(";");
         newline();
@@ -466,7 +476,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
             builder.append("(");
             List<LangASTNode> args = a.getArguments();
             for (int i = 0; i < args.size(); i++) {
-                args.get(i).accept(this);
+                print(args.get(i));
                 if (i < args.size() - 1) builder.append(", ");
             }
             builder.append(")");
@@ -478,13 +488,13 @@ public class CSharpASTFlattener implements LangASTFlattener {
     public void visit(LangAssertStatement s) {
         builder.append("assert(");
         if (s.getExpression() != null) {
-            s.getExpression().accept(this);
+            print(s.getExpression());
         } else {
             builder.append("true");
         }
         if (s.getMessage() != null) {
             builder.append(", ");
-            s.getMessage().accept(this);
+            print(s.getMessage());
         }
         builder.append(");");
     }
@@ -494,7 +504,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         builder.append("throw ");
         List<LangASTNode> exprs = s.getExpressions();
         for (int i = 0; i < exprs.size(); i++) {
-            exprs.get(i).accept(this);
+            print(exprs.get(i));
             if (i < exprs.size() - 1) builder.append(", ");
         }
         builder.append(";");
@@ -523,26 +533,26 @@ public class CSharpASTFlattener implements LangASTFlattener {
     @Override
     public void visit(LangAwaitExpression e) {
         builder.append("await ");
-        e.getExpression().accept(this);
+        print(e.getExpression());
     }
 
     @Override
     public void visit(LangLambdaExpression e) {
         for (int i = 0; i < e.getParameters().size(); i++) {
-            e.getParameters().get(i).accept(this);
+            print(e.getParameters().get(i));
             if (i < e.getParameters().size() - 1) builder.append(", ");
         }
         builder.append(" => ");
-        e.getBody().accept(this);
+        print(e.getBody());
     }
 
     @Override
     public void visit(LangSwitchStatement s) {
         builder.append("switch(");
-        s.getExpression().accept(this);
+        print(s.getExpression());
         builder.append("){");
         for (LangCaseStatement cs : s.getCases()) {
-            cs.accept(this);
+            print(cs);
         }
         builder.append("}");
     }
@@ -550,9 +560,9 @@ public class CSharpASTFlattener implements LangASTFlattener {
     @Override
     public void visit(LangCaseStatement c) {
         builder.append("case ");
-        if (c.getPattern() != null) c.getPattern().accept(this);
+        if (c.getPattern() != null) print(c.getPattern());
         builder.append(":");
-        c.getBody().accept(this);
+        print(c.getBody());
     }
 
     @Override

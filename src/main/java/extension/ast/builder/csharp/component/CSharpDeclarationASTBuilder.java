@@ -1,276 +1,737 @@
 package extension.ast.builder.csharp.component;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.tree.ParseTree;
+import org.antlr.v4.runtime.tree.TerminalNode;
+
 import extension.ast.builder.csharp.CSharpASTBuilder;
 import extension.ast.node.LangASTNode;
 import extension.ast.node.LangASTNodeFactory;
-import extension.ast.node.TypeObjectEnum;
+import extension.ast.node.PositionInfo;
+import extension.ast.node.PositionUtils;
+import extension.ast.node.declaration.LangDeclaration;
 import extension.ast.node.declaration.LangMethodDeclaration;
+import extension.ast.node.declaration.LangPropertyDeclaration;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
 import extension.ast.node.declaration.LangTypeDeclaration;
 import extension.ast.node.expression.LangSimpleName;
 import extension.ast.node.metadata.LangAnnotation;
 import extension.ast.node.statement.LangBlock;
+import extension.ast.node.statement.LangImportStatement;
+import extension.ast.node.unit.LangCompilationUnit;
+import extension.base.LangSupportedEnum;
 import extension.base.lang.csharp.CSharpParser;
-import extension.base.lang.csharp.CSharpParserBaseVisitor;
 import gr.uom.java.xmi.Visibility;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
- * Basic C# declaration-related AST building (classes, methods).
+ * Builds the declarations of a C# compilation unit: namespaces, using directives, types and their members.
+ * The method bodies are built by the statement and expression builders through the main builder.
  */
-public class CSharpDeclarationASTBuilder extends CSharpParserBaseVisitor<LangASTNode> {
+public class CSharpDeclarationASTBuilder {
 
     protected final CSharpASTBuilder mainBuilder;
+
+    //the statements and expressions wait for their builders and C# visitor (step 4 of documentation/csharp-spike.md): until then the bodies are empty blocks
+    //and the initializers, default values and attribute arguments are left out, as the stub builders give wrong statements and holes
+    private static final boolean BUILD_CODE = false;
 
     public CSharpDeclarationASTBuilder(CSharpASTBuilder mainBuilder) {
         this.mainBuilder = mainBuilder;
     }
 
-    @Override
-    public LangASTNode visitClass_definition(CSharpParser.Class_definitionContext ctx) {
-        String name = ctx.identifier() != null ? ctx.identifier().getText() : "";
-        LangTypeDeclaration type = LangASTNodeFactory.createTypeDeclaration(name, ctx);
+    /** Compilation unit and namespaces **/
 
+    public LangCompilationUnit buildCompilationUnit(CSharpParser.Compilation_unitContext ctx) {
+        LangCompilationUnit unit = LangASTNodeFactory.createCompilationUnit(ctx);
+        unit.setLanguage(LangSupportedEnum.CSHARP);
+        addUsings(unit, ctx.using_directives());
+        if (ctx.namespace_member_declarations() != null) {
+            addNamespaceMembers(unit, ctx.namespace_member_declarations(), "");
+        }
+        if (ctx.file_scoped_namespace_declaration() != null) {
+            CSharpParser.File_scoped_namespace_declarationContext fileScoped = ctx.file_scoped_namespace_declaration();
+            addUsings(unit, fileScoped.using_directives());
+            if (fileScoped.namespace_member_declarations() != null) {
+                addNamespaceMembers(unit, fileScoped.namespace_member_declarations(), fileScoped.qualified_identifier().getText());
+            }
+        }
+        return unit;
+    }
 
-        type.setVisibility(Visibility.PUBLIC);
-        type.setAbstract(false);
-        type.setFinal(false);
-        type.setEnum(false);
-        type.setStatic(false);
-        CSharpParser.Class_bodyContext body = ctx.class_body();
-        if (body != null) {
-            CSharpParser.Class_member_declarationsContext members = body.class_member_declarations();
-            if (members != null) {
-                for (CSharpParser.Class_member_declarationContext m : members.class_member_declaration()) {
-                    LangASTNode memberNode = mainBuilder.visit(m);
-                    if (memberNode instanceof LangMethodDeclaration) {
-                        type.addMethod((LangMethodDeclaration) memberNode);
-                    } else if (memberNode != null) {
-                        type.addChild(memberNode);
+    private void addUsings(LangCompilationUnit unit, CSharpParser.Using_directivesContext usings) {
+        if (usings == null) {
+            return;
+        }
+        for (CSharpParser.Using_directiveContext using : usings.using_directive()) {
+            LangImportStatement importStatement = LangASTNodeFactory.createImportStatement(using);
+            if (using instanceof CSharpParser.UsingAliasDirectiveContext alias) {
+                //using Json = Newtonsoft.Json;
+                List<LangImportStatement.LangImportItem> items = new ArrayList<>();
+                items.add(new LangImportStatement.LangImportItem(alias.type_().getText(), alias.identifier().getText(), PositionUtils.getPositionInfo(using)));
+                importStatement = new LangImportStatement(PositionUtils.getPositionInfo(using), items);
+                importStatement.setModuleName(alias.type_().getText());
+            }
+            else if (using instanceof CSharpParser.UsingStaticDirectiveContext staticUsing) {
+                //using static System.Math;
+                importStatement.setModuleName(staticUsing.namespace_or_type_name().getText());
+                importStatement.setStatic(true);
+                importStatement.setWildcardImport(true);
+            }
+            else if (using instanceof CSharpParser.UsingNamespaceDirectiveContext namespaceUsing) {
+                //using System.Collections.Generic; imports the types of the namespace, like import java.util.*;
+                importStatement.setModuleName(namespaceUsing.namespace_or_type_name().getText());
+                importStatement.setWildcardImport(true);
+            }
+            unit.addImport(importStatement);
+        }
+    }
+
+    private void addNamespaceMembers(LangCompilationUnit unit, CSharpParser.Namespace_member_declarationsContext members, String namespaceName) {
+        for (CSharpParser.Namespace_member_declarationContext member : members.namespace_member_declaration()) {
+            if (member.namespace_declaration() != null) {
+                CSharpParser.Namespace_declarationContext namespace = member.namespace_declaration();
+                String name = qualify(namespaceName, namespace.qualified_identifier().getText());
+                CSharpParser.Namespace_bodyContext body = namespace.namespace_body();
+                addUsings(unit, body.using_directives());
+                if (body.namespace_member_declarations() != null) {
+                    addNamespaceMembers(unit, body.namespace_member_declarations(), name);
+                }
+            }
+            else if (member.type_declaration() != null) {
+                CSharpParser.Type_declarationContext type = member.type_declaration();
+                ParserRuleContext definition = (ParserRuleContext) type.getChild(type.getChildCount() - 1);
+                LangTypeDeclaration typeDeclaration = buildType(type, definition, type.attributes(), type.all_member_modifiers(), namespaceName, null);
+                if (typeDeclaration != null) {
+                    unit.addType(typeDeclaration);
+                }
+            }
+        }
+    }
+
+    private static String qualify(String outer, String name) {
+        return outer.isEmpty() ? name : outer + "." + name;
+    }
+
+    /** Types **/
+
+    //the type of a class, struct, interface, enum, record, union or delegate definition; outer is the containing type of a nested type
+    private LangTypeDeclaration buildType(ParserRuleContext declaration, ParserRuleContext definition, CSharpParser.AttributesContext attributes,
+                                          CSharpParser.All_member_modifiersContext modifiers, String namespaceName, LangTypeDeclaration outer) {
+        LangTypeDeclaration type;
+        if (definition instanceof CSharpParser.Class_definitionContext classDefinition) {
+            type = newType(classDefinition.identifier(), declaration);
+            addTypeParameters(type, classDefinition.type_parameter_list());
+            addPrimaryConstructor(type, classDefinition.parameter_list(), false);
+            addBaseTypes(type, classDefinition.class_base());
+            addClassMembers(type, classDefinition.class_body(), namespaceName);
+        }
+        else if (definition instanceof CSharpParser.Struct_definitionContext structDefinition) {
+            type = newType(structDefinition.identifier(), declaration);
+            type.setStruct(true);
+            addTypeParameters(type, structDefinition.type_parameter_list());
+            addPrimaryConstructor(type, structDefinition.parameter_list(), false);
+            if (structDefinition.struct_interfaces() != null) {
+                addBaseTypes(type, structDefinition.struct_interfaces().interface_type_list().namespace_or_type_name());
+            }
+            if (structDefinition.struct_body() != null) {
+                for (CSharpParser.Struct_member_declarationContext member : structDefinition.struct_body().struct_member_declaration()) {
+                    if (member.common_member_declaration() != null) {
+                        addMember(type, member.attributes(), member.all_member_modifiers(), member.common_member_declaration(), namespaceName);
                     }
                 }
             }
         }
+        else if (definition instanceof CSharpParser.Interface_definitionContext interfaceDefinition) {
+            type = newType(interfaceDefinition.identifier(), declaration);
+            type.setInterface(true);
+            addVariantTypeParameters(type, interfaceDefinition.variant_type_parameter_list());
+            if (interfaceDefinition.interface_base() != null) {
+                addBaseTypes(type, interfaceDefinition.interface_base().interface_type_list().namespace_or_type_name());
+            }
+            addClassMembers(type, interfaceDefinition.class_body(), namespaceName);
+        }
+        else if (definition instanceof CSharpParser.Enum_definitionContext enumDefinition) {
+            type = newType(enumDefinition.identifier(), declaration);
+            type.setEnum(true);
+            for (CSharpParser.Enum_member_declarationContext member : enumDefinition.enum_body().enum_member_declaration()) {
+                LangASTNode value = code(member.expression());
+                LangSingleVariableDeclaration constant = LangASTNodeFactory.createSingleVariableDeclaration(member.identifier().getText(), value, member.identifier(), PositionUtils.getPositionInfo(member));
+                constant.setEnumConstant(true);
+                constant.setAttribute(true);
+                constant.setFinal(true);
+                addAttributes(constant, member.attributes());
+                type.addField(constant);
+            }
+        }
+        else if (definition instanceof CSharpParser.Record_definitionContext recordDefinition) {
+            type = newType(recordDefinition.identifier(), declaration);
+            type.setRecord(true);
+            type.setStruct(recordDefinition.STRUCT() != null);
+            addTypeParameters(type, recordDefinition.type_parameter_list());
+            //the parameters of a positional record are also its public properties
+            addPrimaryConstructor(type, recordDefinition.parameter_list(), true);
+            addBaseTypes(type, recordDefinition.class_base());
+            addClassMembers(type, recordDefinition.class_body(), namespaceName);
+        }
+        else if (definition instanceof CSharpParser.Union_definitionContext unionDefinition) {
+            //C# 15: union Pet(Cat, Dog); is a closed set of case types
+            type = newType(unionDefinition.identifier(), declaration);
+            type.setSealed(true);
+            addTypeParameters(type, unionDefinition.type_parameter_list());
+            addBaseTypes(type, unionDefinition.class_base());
+            addClassMembers(type, unionDefinition.class_body(), namespaceName);
+        }
+        else if (definition instanceof CSharpParser.Delegate_definitionContext delegateDefinition) {
+            //a delegate type is an interface with one abstract method, like a Java functional interface
+            type = newType(delegateDefinition.identifier(), declaration);
+            type.setDelegate(true);
+            type.setInterface(true);
+            addVariantTypeParameters(type, delegateDefinition.variant_type_parameter_list());
+            LangMethodDeclaration invoke = LangASTNodeFactory.createMethodDeclaration("Invoke", delegateDefinition, parameters(delegateDefinition.formal_parameter_list()), null);
+            setReturnType(invoke, delegateDefinition.return_type());
+            invoke.setAbstract(true);
+            invoke.setVisibility(Visibility.PUBLIC);
+            type.addMethod(invoke);
+        }
+        else {
+            //C# 14 extension blocks are not modelled yet
+            return null;
+        }
+        type.setNamespaceName(namespaceName);
+        type.setTopLevel(outer == null);
+        addAttributes(type, attributes);
+        List<LangSimpleName> keywords = modifiers(modifiers);
+        keywords.forEach(type::addModifier);
+        type.setVisibility(visibility(keywords, outer == null ? Visibility.INTERNAL : (outer.isInterface() ? Visibility.PUBLIC : Visibility.PRIVATE)));
+        type.setAbstract(type.hasModifier("abstract") || (type.isInterface() && !type.isDelegate()));
+        type.setFinal(type.hasModifier("sealed") || type.isStruct() || type.isEnum());
+        type.setStatic(type.hasModifier("static"));
+        if (type.hasModifier("closed")) {
+            type.setSealed(true);
+        }
+        int signatureEnd = definition.getStart().getStartIndex();
+        for (int i = 0; i < definition.getChildCount(); i++) {
+            ParseTree child = definition.getChild(i);
+            if (child instanceof CSharpParser.Class_bodyContext || child instanceof CSharpParser.Struct_bodyContext || child instanceof CSharpParser.Enum_bodyContext) {
+                break;
+            }
+            signatureEnd = endIndex(child);
+        }
+        type.setActualSignature(text(declaration, declaration.getStart().getStartIndex(), signatureEnd).strip());
         return type;
     }
 
-    @Override
-    public LangASTNode visitClass_member_declaration(CSharpParser.Class_member_declarationContext ctx) {
-        // Extract attributes attached to this member
-        List<LangAnnotation> annotations = extractAttributes(ctx.attributes());
-
-        // Visit the actual member declaration
-        LangASTNode result = null;
-        if (ctx.common_member_declaration() != null) {
-            result = mainBuilder.visit(ctx.common_member_declaration());
-        } else if (ctx.destructor_definition() != null) {
-            result = mainBuilder.visit(ctx.destructor_definition());
-        }
-
-        // Attach annotations like LangAnnotation to supported nodes
-        if (result instanceof LangMethodDeclaration method) {
-            if (!annotations.isEmpty()) {
-                method.setLangAnnotations(annotations);
-            }
-            // Extract and set visibility from the full member declaration (includes modifiers)
-            Visibility vis = parseVisibilityFromText(ctx.getText());
-            method.setVisibility(vis);
-        } else if (result instanceof LangTypeDeclaration) {
-            LangTypeDeclaration type = (LangTypeDeclaration) result;
-            if (!annotations.isEmpty()) {
-                type.setLangAnnotations(annotations);
-            }
-        } else if (result != null) {
-            for (LangAnnotation ann : annotations) {
-                result.addChild(ann);
-            }
-        }
-        return result;
+    private static LangTypeDeclaration newType(CSharpParser.IdentifierContext name, ParserRuleContext declaration) {
+        return LangASTNodeFactory.createTypeDeclaration(name.getText(), declaration);
     }
 
-    @Override
-    public LangASTNode visitCommon_member_declaration(CSharpParser.Common_member_declarationContext ctx) {
-        // Handle methods so we can capture the return type which is outside method_declaration
-        if (ctx.typed_member_declaration() != null) {
-            CSharpParser.Typed_member_declarationContext t = ctx.typed_member_declaration();
-            // Type appears before method_declaration
-            String returnTypeText = t.type_() != null ? t.type_().getText() : null;
-            LangASTNode inner;
-            if (t.method_declaration() != null) {
-                inner = mainBuilder.visit(t.method_declaration());
-                if (inner instanceof LangMethodDeclaration && returnTypeText != null && !returnTypeText.isEmpty()) {
-                    ((LangMethodDeclaration) inner).setReturnTypeAnnotation(returnTypeText);
+    private void addTypeParameters(LangTypeDeclaration type, CSharpParser.Type_parameter_listContext list) {
+        if (list == null) {
+            return;
+        }
+        for (CSharpParser.Type_parameterContext parameter : list.type_parameter()) {
+            type.addTypeParameter(LangASTNodeFactory.createSingleVariableDeclaration(parameter.identifier().getText(), null, parameter.identifier(), PositionUtils.getPositionInfo(parameter)));
+        }
+    }
+
+    private void addVariantTypeParameters(LangTypeDeclaration type, CSharpParser.Variant_type_parameter_listContext list) {
+        if (list == null) {
+            return;
+        }
+        for (CSharpParser.Variant_type_parameterContext parameter : list.variant_type_parameter()) {
+            type.addTypeParameter(LangASTNodeFactory.createSingleVariableDeclaration(parameter.identifier().getText(), null, parameter.identifier(), PositionUtils.getPositionInfo(parameter)));
+        }
+    }
+
+    private void addBaseTypes(LangTypeDeclaration type, CSharpParser.Class_baseContext classBase) {
+        if (classBase == null) {
+            return;
+        }
+        type.getSuperClassNames().add(typeName(classBase.class_type()));
+        addBaseTypes(type, classBase.namespace_or_type_name());
+    }
+
+    private void addBaseTypes(LangTypeDeclaration type, List<CSharpParser.Namespace_or_type_nameContext> names) {
+        for (CSharpParser.Namespace_or_type_nameContext name : names) {
+            type.getSuperClassNames().add(typeName(name));
+        }
+    }
+
+    private static LangSimpleName typeName(ParserRuleContext type) {
+        return new LangSimpleName(type.getText(), PositionUtils.getPositionInfo(type));
+    }
+
+    //the primary constructor of a class, struct or record, i.e., class Point(int x, int y); the parameters of a record are also its properties
+    private void addPrimaryConstructor(LangTypeDeclaration type, CSharpParser.Parameter_listContext list, boolean record) {
+        if (list == null) {
+            return;
+        }
+        List<LangSingleVariableDeclaration> parameters = parameters(list.formal_parameter_list());
+        LangMethodDeclaration constructor = LangASTNodeFactory.createMethodDeclaration(type.getName(), list, parameters, null);
+        constructor.setConstructor(true);
+        constructor.setVisibility(Visibility.PUBLIC);
+        type.addMethod(constructor);
+        if (record) {
+            for (LangSingleVariableDeclaration parameter : parameters) {
+                LangSimpleName name = new LangSimpleName(parameter.getLangSimpleName().getIdentifier(), positionOf(parameter.getLangSimpleName()));
+                LangPropertyDeclaration property = new LangPropertyDeclaration(name, parameter.getTypeName(), parameter.getTypePositionInfo(), positionOf(parameter));
+                property.setVisibility(Visibility.PUBLIC);
+                property.getAccessorKeywords().add("get");
+                property.getAccessorKeywords().add(type.isStruct() ? "set" : "init");
+                type.addProperty(property);
+            }
+        }
+    }
+
+    private static PositionInfo positionOf(LangASTNode node) {
+        return new PositionInfo(node.getStartLine(), node.getEndLine(), node.getStartChar(), node.getEndChar() - 1, node.getStartColumn(), node.getEndColumn());
+    }
+
+    /** Members **/
+
+    private void addClassMembers(LangTypeDeclaration type, CSharpParser.Class_bodyContext body, String namespaceName) {
+        if (body == null || body.class_member_declarations() == null) {
+            return;
+        }
+        for (CSharpParser.Class_member_declarationContext member : body.class_member_declarations().class_member_declaration()) {
+            if (member.common_member_declaration() != null) {
+                addMember(type, member.attributes(), member.all_member_modifiers(), member.common_member_declaration(), namespaceName);
+            }
+            else if (member.destructor_definition() != null) {
+                CSharpParser.Destructor_definitionContext destructor = member.destructor_definition();
+                LangMethodDeclaration method = LangASTNodeFactory.createMethodDeclaration("~" + destructor.identifier().getText(), member, new ArrayList<>(), body(destructor.body(), false));
+                finishMember(method, member.attributes(), member.all_member_modifiers(), type, member);
+                type.addMethod(method);
+            }
+        }
+    }
+
+    private void addMember(LangTypeDeclaration type, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                           CSharpParser.Common_member_declarationContext member, String namespaceName) {
+        ParserRuleContext declaration = (ParserRuleContext) member.getParent();
+        ParseTree first = member.getChild(0);
+        if (first instanceof CSharpParser.Class_definitionContext || first instanceof CSharpParser.Struct_definitionContext ||
+                first instanceof CSharpParser.Interface_definitionContext || first instanceof CSharpParser.Enum_definitionContext ||
+                first instanceof CSharpParser.Record_definitionContext || first instanceof CSharpParser.Union_definitionContext ||
+                first instanceof CSharpParser.Delegate_definitionContext || first instanceof CSharpParser.Extension_definitionContext) {
+            LangTypeDeclaration nested = buildType(declaration, (ParserRuleContext) first, attributes, modifiers, namespaceName, type);
+            if (nested != null) {
+                type.addNestedType(nested);
+            }
+        }
+        else if (member.constant_declaration() != null) {
+            CSharpParser.Constant_declarationContext constant = member.constant_declaration();
+            for (CSharpParser.Constant_declaratorContext declarator : constant.constant_declarators().constant_declarator()) {
+                LangSingleVariableDeclaration field = field(declarator.identifier(), declarator.expression(), declarator, constant.type_());
+                field.addModifier(new LangSimpleName(constant.CONST().getText(), PositionUtils.getPositionInfo(constant.CONST().getSymbol())));
+                finishField(field, attributes, modifiers, type);
+                field.setFinal(true);
+                type.addField(field);
+            }
+        }
+        else if (member.typed_member_declaration() != null) {
+            addTypedMember(type, attributes, modifiers, member.typed_member_declaration(), declaration);
+        }
+        else if (member.constructor_declaration() != null) {
+            CSharpParser.Constructor_declarationContext constructor = member.constructor_declaration();
+            LangMethodDeclaration method = LangASTNodeFactory.createMethodDeclaration(constructor.identifier().getText(), declaration,
+                    parameters(constructor.formal_parameter_list()), body(constructor.body(), false));
+            method.setConstructor(true);
+            finishMember(method, attributes, modifiers, type, declaration);
+            type.addMethod(method);
+        }
+        else if (member.method_declaration() != null) {
+            //void M()
+            CSharpParser.Method_declarationContext methodDeclaration = member.method_declaration();
+            LangMethodDeclaration method = method(methodDeclaration, declaration, false);
+            method.setReturnTypeAnnotation("void");
+            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(member.VOID().getSymbol()));
+            finishMember(method, attributes, modifiers, type, declaration);
+            type.addMethod(method);
+        }
+        else if (member.operator_declaration() != null) {
+            //C# 14: void operator +=(T x)
+            LangMethodDeclaration method = operator(member.operator_declaration(), declaration);
+            method.setReturnTypeAnnotation("void");
+            finishMember(method, attributes, modifiers, type, declaration);
+            type.addMethod(method);
+        }
+        else if (member.conversion_operator_declarator() != null) {
+            //public static implicit operator string(Name n) => n.Value;
+            CSharpParser.Conversion_operator_declaratorContext conversion = member.conversion_operator_declarator();
+            String kind = conversion.IMPLICIT() != null ? "implicit" : "explicit";
+            List<LangSingleVariableDeclaration> parameters = new ArrayList<>();
+            parameters.add(parameter(conversion.fixed_parameter()));
+            LangMethodDeclaration method = LangASTNodeFactory.createMethodDeclaration(kind + " operator " + conversion.type_().getText(), declaration, parameters, body(member.body(), true));
+            method.setReturnTypeAnnotation(conversion.type_().getText());
+            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(conversion.type_()));
+            finishMember(method, attributes, modifiers, type, declaration);
+            type.addMethod(method);
+        }
+        //events are not modelled yet (step 6 of documentation/csharp-spike.md)
+    }
+
+    private void addTypedMember(LangTypeDeclaration type, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                                CSharpParser.Typed_member_declarationContext member, ParserRuleContext declaration) {
+        CSharpParser.Type_Context memberType = member.type_();
+        String typeText = (member.REF() != null ? "ref " + (member.READONLY() != null ? "readonly " : "") : "") + memberType.getText();
+        if (member.field_declaration() != null) {
+            for (CSharpParser.Variable_declaratorContext declarator : member.field_declaration().variable_declarators().variable_declarator()) {
+                LangSingleVariableDeclaration field = field(declarator.identifier(), declarator.variable_initializer(), declarator, memberType);
+                finishField(field, attributes, modifiers, type);
+                type.addField(field);
+            }
+        }
+        else if (member.method_declaration() != null) {
+            LangMethodDeclaration method = method(member.method_declaration(), declaration, true);
+            method.setReturnTypeAnnotation(typeText);
+            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(memberType));
+            finishMember(method, attributes, modifiers, type, declaration);
+            type.addMethod(method);
+        }
+        else if (member.property_declaration() != null) {
+            type.addProperty(property(member.property_declaration(), typeText, memberType, attributes, modifiers, type, declaration));
+        }
+        else if (member.operator_declaration() != null) {
+            LangMethodDeclaration method = operator(member.operator_declaration(), declaration);
+            method.setReturnTypeAnnotation(typeText);
+            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(memberType));
+            finishMember(method, attributes, modifiers, type, declaration);
+            type.addMethod(method);
+        }
+        //indexers are not modelled yet (step 6 of documentation/csharp-spike.md)
+    }
+
+    private LangMethodDeclaration method(CSharpParser.Method_declarationContext method, ParserRuleContext declaration, boolean returnsValue) {
+        LangBlock body;
+        if (method.method_body() != null) {
+            body = method.method_body().block() != null ? block(method.method_body().block()) : null;
+        }
+        else {
+            body = expressionBody(method.throwable_expression(), method, returnsValue);
+        }
+        //an explicit interface implementation keeps its interface, i.e., IDisposable.Dispose
+        LangMethodDeclaration declarationNode = LangASTNodeFactory.createMethodDeclaration(method.method_member_name().getText(), declaration, parameters(method.formal_parameter_list()), body);
+        if (method.type_parameter_list() != null) {
+            for (CSharpParser.Type_parameterContext parameter : method.type_parameter_list().type_parameter()) {
+                declarationNode.getTypeParameters().add(LangASTNodeFactory.createSingleVariableDeclaration(parameter.identifier().getText(), null, parameter.identifier(), PositionUtils.getPositionInfo(parameter)));
+            }
+        }
+        return declarationNode;
+    }
+
+    private LangMethodDeclaration operator(CSharpParser.Operator_declarationContext operator, ParserRuleContext declaration) {
+        List<LangSingleVariableDeclaration> parameters = new ArrayList<>();
+        for (CSharpParser.Fixed_parameterContext parameter : operator.fixed_parameter()) {
+            parameters.add(parameter(parameter));
+        }
+        String name = "operator " + (operator.CHECKED() != null ? "checked " : "") + operator.overloadable_operator().getText();
+        return LangASTNodeFactory.createMethodDeclaration(name, declaration, parameters, body(operator.body(), true));
+    }
+
+    private LangPropertyDeclaration property(CSharpParser.Property_declarationContext property, String typeText, CSharpParser.Type_Context memberType,
+                                             CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                                             LangTypeDeclaration type, ParserRuleContext declaration) {
+        CSharpParser.Member_nameContext name = property.member_name();
+        LangSimpleName nameNode = new LangSimpleName(name.getText(), PositionUtils.getPositionInfo(name));
+        LangPropertyDeclaration propertyNode = new LangPropertyDeclaration(nameNode, typeText, PositionUtils.getPositionInfo(memberType), PositionUtils.getPositionInfo(declaration));
+        addAttributes(propertyNode, attributes);
+        List<LangSimpleName> keywords = modifiers(modifiers);
+        keywords.forEach(propertyNode::addModifier);
+        propertyNode.setVisibility(visibility(keywords, type.isInterface() ? Visibility.PUBLIC : Visibility.PRIVATE));
+        if (property.throwable_expression() != null) {
+            //public int Count => items.Count; is a property with a getter
+            LangMethodDeclaration getter = LangASTNodeFactory.createMethodDeclaration("get_" + name.getText(), property, new ArrayList<>(), expressionBody(property.throwable_expression(), property, true));
+            getter.setReturnTypeAnnotation(typeText);
+            getter.setVisibility(propertyNode.getVisibility());
+            propertyNode.getAccessorKeywords().add("get");
+            propertyNode.setGetter(getter);
+        }
+        else {
+            CSharpParser.Accessor_declarationsContext accessors = property.accessor_declarations();
+            //the first accessor is written in accessor_declarations itself, the second one in its own rule
+            String firstKeyword = accessors.GET() != null ? "get" : (accessors.SET() != null ? "set" : "init");
+            accessor(propertyNode, firstKeyword, accessors.accessor_body(), accessors.accessor_modifier(), accessors, typeText);
+            if (accessors.set_accessor_declaration() != null) {
+                CSharpParser.Set_accessor_declarationContext set = accessors.set_accessor_declaration();
+                accessor(propertyNode, set.SET() != null ? "set" : "init", set.accessor_body(), set.accessor_modifier(), set, typeText);
+            }
+            if (accessors.get_accessor_declaration() != null) {
+                CSharpParser.Get_accessor_declarationContext get = accessors.get_accessor_declaration();
+                accessor(propertyNode, "get", get.accessor_body(), get.accessor_modifier(), get, typeText);
+            }
+            if (property.variable_initializer() != null) {
+                propertyNode.setInitializer(code(property.variable_initializer()));
+            }
+        }
+        return propertyNode;
+    }
+
+    //an accessor with a body or an expression body is a custom getter or setter, i.e., get => field; set { field = value; }
+    private void accessor(LangPropertyDeclaration property, String keyword, CSharpParser.Accessor_bodyContext body, CSharpParser.Accessor_modifierContext modifier,
+                          ParserRuleContext accessor, String typeText) {
+        property.getAccessorKeywords().add(keyword);
+        if (body.block() == null && body.throwable_expression() == null) {
+            return;
+        }
+        boolean getter = keyword.equals("get");
+        LangBlock block = body.block() != null ? block(body.block()) : expressionBody(body.throwable_expression(), body, getter);
+        List<LangSingleVariableDeclaration> parameters = new ArrayList<>();
+        if (!getter) {
+            //the implicit value parameter of a setter
+            LangSingleVariableDeclaration value = LangASTNodeFactory.createSingleVariableDeclaration("value", null, PositionUtils.getPositionInfo(accessor));
+            value.setParameter(true);
+            value.setTypeName(typeText, property.getTypePositionInfo());
+            parameters.add(value);
+        }
+        LangMethodDeclaration method = LangASTNodeFactory.createMethodDeclaration(keyword + "_" + property.getName(), accessor, parameters, block);
+        method.setReturnTypeAnnotation(getter ? typeText : "void");
+        Visibility visibility = property.getVisibility();
+        if (modifier != null) {
+            List<LangSimpleName> keywords = new ArrayList<>();
+            for (int i = 0; i < modifier.getChildCount(); i++) {
+                if (modifier.getChild(i) instanceof TerminalNode terminal) {
+                    keywords.add(new LangSimpleName(terminal.getText(), PositionUtils.getPositionInfo(terminal.getSymbol())));
                 }
-                return inner;
             }
-            return super.visitCommon_member_declaration(ctx);
+            keywords.forEach(method::addModifier);
+            visibility = visibility(keywords, visibility);
         }
-        if (ctx.VOID() != null && ctx.method_declaration() != null) {
-            LangASTNode methodNode = mainBuilder.visit(ctx.method_declaration());
-            if (methodNode instanceof LangMethodDeclaration) {
-                ((LangMethodDeclaration) methodNode).setReturnTypeAnnotation(TypeObjectEnum.VOID.name());
-            }
-            return methodNode;
+        method.setVisibility(visibility);
+        method.setStatic(property.hasModifier("static"));
+        if (getter) {
+            property.setGetter(method);
         }
-        return super.visitCommon_member_declaration(ctx);
+        else {
+            property.setSetter(method);
+        }
     }
 
-    @Override
-    public LangASTNode visitMethod_declaration(CSharpParser.Method_declarationContext ctx) {
-        String name = ctx.method_member_name() != null ? ctx.method_member_name().getText() : "";
-        LangBlock bodyNode = null;
-        if (ctx.method_body() != null && ctx.method_body().block() != null) {
-            LangASTNode b = mainBuilder.visit(ctx.method_body().block());
-            if (b instanceof LangBlock) {
-                bodyNode = (LangBlock) b;
-            }
+    private LangSingleVariableDeclaration field(CSharpParser.IdentifierContext name, ParserRuleContext initializer, ParserRuleContext declarator, CSharpParser.Type_Context type) {
+        LangASTNode value = code(initializer);
+        LangSingleVariableDeclaration field = LangASTNodeFactory.createSingleVariableDeclaration(name.getText(), value, name, PositionUtils.getPositionInfo(declarator));
+        field.setTypeName(type.getText(), PositionUtils.getPositionInfo(type));
+        field.setAttribute(true);
+        return field;
+    }
+
+    private void finishField(LangSingleVariableDeclaration field, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers, LangTypeDeclaration type) {
+        addAttributes(field, attributes);
+        for (LangSimpleName keyword : modifiers(modifiers)) {
+            field.addModifier(keyword);
         }
-        // Parameters (fixed only, ignore params/array)
-        List<LangSingleVariableDeclaration> params = new ArrayList<>();
-        CSharpParser.Formal_parameter_listContext fpl = ctx.formal_parameter_list();
-        if (fpl != null && fpl.fixed_parameters() != null) {
-            for (CSharpParser.Fixed_parameterContext fp : fpl.fixed_parameters().fixed_parameter()) {
-                CSharpParser.Arg_declarationContext arg = fp.arg_declaration();
-                if (arg != null && arg.identifier() != null) {
-                    String parameterName = arg.identifier().getText();
-                    // TODO Extract default parameter value in C#
-                    LangSingleVariableDeclaration param = LangASTNodeFactory.createSingleVariableDeclaration(parameterName, null, arg);
-                    param.setParameter(true);
-                    param.setTypeAnnotation(extractParameterType(fp));
-                    params.add(param);
+        field.setFinal(field.hasModifier("readonly") || field.hasModifier("const"));
+    }
+
+    //the attributes, modifiers and flags of a method, constructor, destructor or operator
+    private void finishMember(LangMethodDeclaration method, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                              LangTypeDeclaration type, ParserRuleContext declaration) {
+        List<LangAnnotation> annotations = annotations(attributes);
+        if (!annotations.isEmpty()) {
+            method.setLangAnnotations(annotations);
+            annotations.forEach(method::addChild);
+        }
+        List<LangSimpleName> keywords = modifiers(modifiers);
+        keywords.forEach(method::addModifier);
+        boolean interfaceMember = type.isInterface();
+        method.setVisibility(visibility(keywords, interfaceMember ? Visibility.PUBLIC : Visibility.PRIVATE));
+        method.setStatic(method.hasModifier("static"));
+        method.setFinal(method.hasModifier("sealed"));
+        method.setAsync(method.hasModifier("async"));
+        method.setNative(method.hasModifier("extern"));
+        method.setAbstract(method.hasModifier("abstract") || (interfaceMember && method.getBody() == null && !method.hasModifier("static")));
+    }
+
+    /** Parameters **/
+
+    private List<LangSingleVariableDeclaration> parameters(CSharpParser.Formal_parameter_listContext list) {
+        List<LangSingleVariableDeclaration> parameters = new ArrayList<>();
+        if (list == null) {
+            return parameters;
+        }
+        if (list.fixed_parameters() != null) {
+            for (CSharpParser.Fixed_parameterContext parameter : list.fixed_parameters().fixed_parameter()) {
+                LangSingleVariableDeclaration declaration = parameter(parameter);
+                if (declaration != null) {
+                    parameters.add(declaration);
                 }
             }
         }
-        LangMethodDeclaration method = LangASTNodeFactory.createMethodDeclaration(name, ctx, params, bodyNode);
-
-        method.setReturnTypeAnnotation(extractReturnType(ctx));
-
-        method.setAbstract(extractIsAbstract(ctx));
-        method.setConstructor(false);
-        method.setStatic(extractIsStatic(ctx));
-        method.setFinal(extractIsFinal(ctx));
-        method.setNative(false);
-        method.setSynchronized(false);
-
-
-        return method;
-    }
-
-    // Helper methods
-
-    private List<LangAnnotation> extractAttributes(CSharpParser.AttributesContext attrsCtx) {
-        List<LangAnnotation> result = new ArrayList<>();
-        if (attrsCtx == null) return result;
-        for (CSharpParser.Attribute_sectionContext section : attrsCtx.attribute_section()) {
-            if (section == null || section.attribute_list() == null) continue;
-            for (CSharpParser.AttributeContext attr : section.attribute_list().attribute()) {
-                LangAnnotation ann = buildAnnotationFromAttribute(attr);
-                if (ann != null) result.add(ann);
-            }
+        if (list.parameter_array() != null) {
+            //params int[] values
+            CSharpParser.Parameter_arrayContext array = list.parameter_array();
+            LangSingleVariableDeclaration declaration = LangASTNodeFactory.createSingleVariableDeclaration(array.identifier().getText(), null, array.identifier(), PositionUtils.getPositionInfo(array));
+            declaration.setParameter(true);
+            declaration.setVarArgs(true);
+            declaration.setTypeName(array.type_().getText(), PositionUtils.getPositionInfo(array.type_()));
+            addAttributes(declaration, array.attributes());
+            declaration.addModifier(new LangSimpleName(array.PARAMS().getText(), PositionUtils.getPositionInfo(array.PARAMS().getSymbol())));
+            parameters.add(declaration);
         }
-        return result;
+        return parameters;
     }
 
-    private LangAnnotation buildAnnotationFromAttribute(CSharpParser.AttributeContext attr) {
-        if (attr == null || attr.namespace_or_type_name() == null) return null;
-        String rawName = attr.namespace_or_type_name().getText();
-        LangSimpleName nameNode = LangASTNodeFactory.createSimpleName(rawName, attr);
-        LangAnnotation ann = LangASTNodeFactory.createAnnotation(attr, nameNode);
-        // Arguments
-        List<CSharpParser.Attribute_argumentContext> args = attr.attribute_argument();
-        if (args != null) {
-            for (CSharpParser.Attribute_argumentContext argCtx : args) {
-                LangASTNode valueNode = null;
-                if (argCtx.expression() != null) {
-                    valueNode = mainBuilder.visit(argCtx.expression());
-                }
-                if (argCtx.identifier() != null) {
-                    String key = argCtx.identifier().getText();
-                    if (valueNode != null) ann.addMemberValuePair(key, valueNode);
-                } else {
-                    if (valueNode != null) ann.addArgument(valueNode);
+    //a parameter with its modifiers ref, out, in, this, scoped and readonly, and its default value
+    private LangSingleVariableDeclaration parameter(CSharpParser.Fixed_parameterContext parameter) {
+        CSharpParser.Arg_declarationContext argument = parameter.arg_declaration();
+        if (argument == null) {
+            //__arglist
+            return null;
+        }
+        LangASTNode defaultValue = code(argument.expression());
+        LangSingleVariableDeclaration declaration = LangASTNodeFactory.createSingleVariableDeclaration(argument.identifier().getText(), defaultValue, argument.identifier(), PositionUtils.getPositionInfo(parameter));
+        declaration.setParameter(true);
+        declaration.setTypeName(argument.type_().getText(), PositionUtils.getPositionInfo(argument.type_()));
+        addAttributes(declaration, parameter.attributes());
+        if (parameter.parameter_modifier() != null) {
+            for (int i = 0; i < parameter.parameter_modifier().getChildCount(); i++) {
+                if (parameter.parameter_modifier().getChild(i) instanceof TerminalNode terminal) {
+                    declaration.addModifier(new LangSimpleName(terminal.getText(), PositionUtils.getPositionInfo(terminal.getSymbol())));
                 }
             }
         }
-        return ann;
+        return declaration;
     }
 
-    private TypeObjectEnum extractParameterType(CSharpParser.Fixed_parameterContext fp) {
-        if (fp.arg_declaration() != null && fp.arg_declaration().type_() != null) {
-            String typeText = fp.arg_declaration().type_().getText();
-            if (!typeText.isEmpty()) {
-                TypeObjectEnum typeEnum = TypeObjectEnum.fromType(typeText);
-                return typeEnum != null ? typeEnum : TypeObjectEnum.OBJECT;
-            }
-        }
-        return TypeObjectEnum.OBJECT;
+    private void setReturnType(LangMethodDeclaration method, CSharpParser.Return_typeContext returnType) {
+        method.setReturnTypeAnnotation(returnType.getText());
+        method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(returnType));
     }
 
-    private String extractReturnType(CSharpParser.Method_declarationContext ctx) {
+    /** Bodies **/
 
-        for (int i = 0; i < ctx.getChildCount(); i++) {
-            String childText = ctx.getChild(i).getText();
-            if (isValidReturnType(childText)) {
-                return childText;
-            }
+    private LangASTNode code(ParserRuleContext context) {
+        return BUILD_CODE && context != null ? mainBuilder.visit(context) : null;
+    }
+
+    private LangBlock block(CSharpParser.BlockContext block) {
+        if (!BUILD_CODE) {
+            return LangASTNodeFactory.createBlock(block, new ArrayList<>());
         }
+        LangASTNode node = mainBuilder.visit(block);
+        return node instanceof LangBlock langBlock ? langBlock : null;
+    }
 
+    private LangBlock body(CSharpParser.BodyContext body, boolean returnsValue) {
+        if (body == null) {
+            return null;
+        }
+        if (body.block() != null) {
+            return block(body.block());
+        }
+        if (body.throwable_expression() != null) {
+            return expressionBody(body.throwable_expression(), body, returnsValue);
+        }
         return null;
     }
 
-    private boolean isValidReturnType(String text) {
-        String lowerText = text.toLowerCase();
-        return lowerText.equals("void") ||
-                lowerText.equals("int") ||
-                lowerText.equals("string") ||
-                lowerText.equals("bool") ||
-                lowerText.equals("double") ||
-                lowerText.equals("float") ||
-                lowerText.equals("long") ||
-                Character.isUpperCase(text.charAt(0));
+    //an expression body => e is a block with the statement return e; or e;
+    private LangBlock expressionBody(CSharpParser.Throwable_expressionContext expression, ParserRuleContext context, boolean returnsValue) {
+        LangASTNode value = code(expression);
+        List<LangASTNode> statements = new ArrayList<>();
+        if (!BUILD_CODE) {
+            return LangASTNodeFactory.createBlock(expression, statements);
+        }
+        if (value != null) {
+            statements.add(returnsValue ? LangASTNodeFactory.createReturnStatement(value, expression) : LangASTNodeFactory.createExpressionStatement(value, expression));
+        }
+        return LangASTNodeFactory.createBlock(expression, statements);
     }
 
-    private Visibility parseVisibilityFromText(String memberText) {
-        if (memberText == null) return Visibility.PRIVATE;
-        String t = memberText.toLowerCase();
-        if (t.contains("private protected")) {
-            return Visibility.PROTECTED;
+    /** Attributes and modifiers **/
+
+    private void addAttributes(LangDeclaration declaration, CSharpParser.AttributesContext attributes) {
+        for (LangAnnotation annotation : annotations(attributes)) {
+            declaration.addChild(annotation);
         }
-        if (t.contains("protected internal")) {
-            return Visibility.PROTECTED;
+        if (declaration instanceof LangTypeDeclaration type && !annotations(attributes).isEmpty()) {
+            type.setLangAnnotations(type.getAnnotations());
         }
-        if (t.contains("public")) {
+    }
+
+    private List<LangAnnotation> annotations(CSharpParser.AttributesContext attributes) {
+        List<LangAnnotation> result = new ArrayList<>();
+        if (attributes == null) {
+            return result;
+        }
+        for (CSharpParser.Attribute_sectionContext section : attributes.attribute_section()) {
+            for (CSharpParser.AttributeContext attribute : section.attribute_list().attribute()) {
+                LangSimpleName name = LangASTNodeFactory.createSimpleName(attribute.namespace_or_type_name().getText(), attribute.namespace_or_type_name());
+                LangAnnotation annotation = LangASTNodeFactory.createAnnotation(attribute, name);
+                for (CSharpParser.Attribute_argumentContext argument : attribute.attribute_argument()) {
+                    LangASTNode value = code(argument.expression());
+                    if (value == null) {
+                        continue;
+                    }
+                    if (argument.identifier() != null) {
+                        annotation.addMemberValuePair(argument.identifier().getText(), value);
+                    }
+                    else {
+                        annotation.addArgument(value);
+                    }
+                }
+                result.add(annotation);
+            }
+        }
+        return result;
+    }
+
+    private static List<LangSimpleName> modifiers(CSharpParser.All_member_modifiersContext modifiers) {
+        List<LangSimpleName> keywords = new ArrayList<>();
+        if (modifiers == null) {
+            return keywords;
+        }
+        for (CSharpParser.All_member_modifierContext modifier : modifiers.all_member_modifier()) {
+            Token token = modifier.getStart();
+            keywords.add(new LangSimpleName(token.getText(), PositionUtils.getPositionInfo(token)));
+        }
+        return keywords;
+    }
+
+    //protected internal and private protected are both PROTECTED, as the model has no combined visibilities
+    private static Visibility visibility(List<LangSimpleName> keywords, Visibility defaultVisibility) {
+        boolean isPublic = false, isProtected = false, isPrivate = false, isInternal = false;
+        for (LangSimpleName keyword : keywords) {
+            switch (keyword.getIdentifier()) {
+                case "public" -> isPublic = true;
+                case "protected" -> isProtected = true;
+                case "private" -> isPrivate = true;
+                case "internal" -> isInternal = true;
+                default -> { }
+            }
+        }
+        if (isPublic) {
             return Visibility.PUBLIC;
         }
-        if (t.contains("private")) {
-            return Visibility.PRIVATE;
-        }
-        if (t.contains("protected")) {
+        if (isProtected) {
             return Visibility.PROTECTED;
         }
-        if (t.contains("internal")) {
-            return Visibility.PACKAGE; // maps to package/internal visibility
+        if (isPrivate) {
+            return Visibility.PRIVATE;
         }
-        // Default for class members in C# is private
-        return Visibility.PRIVATE;
+        if (isInternal) {
+            return Visibility.INTERNAL;
+        }
+        return defaultVisibility;
     }
 
+    /** Text **/
 
-    private boolean extractIsAbstract(CSharpParser.Method_declarationContext ctx) {
-        String contextText = ctx.getText().toLowerCase();
-        return contextText.contains("abstract");
+    private static int endIndex(ParseTree tree) {
+        if (tree instanceof TerminalNode terminal) {
+            return terminal.getSymbol().getStopIndex() + 1;
+        }
+        return ((ParserRuleContext) tree).getStop().getStopIndex() + 1;
     }
 
-    private boolean extractIsStatic(CSharpParser.Method_declarationContext ctx) {
-        String contextText = ctx.getText().toLowerCase();
-        return contextText.contains("static");
+    private static String text(ParserRuleContext context, int start, int end) {
+        if (end <= start) {
+            return "";
+        }
+        return context.getStart().getInputStream().getText(new org.antlr.v4.runtime.misc.Interval(start, end - 1));
     }
-
-    private boolean extractIsFinal(CSharpParser.Method_declarationContext ctx) {
-        String contextText = ctx.getText().toLowerCase();
-        return contextText.contains("sealed");
-    }
-
 }

@@ -31,6 +31,14 @@ public class LangTypeDeclaration extends LangDeclaration {
     private boolean isRecord;
     private boolean isTopLevel;
     private String actualSignature;
+    //C#: the namespace of the type, its kind beyond the flags above, and its members that Python models differently
+    private String namespaceName;
+    private boolean isStruct;
+    private boolean isDelegate;
+    private final List<LangSingleVariableDeclaration> typeParameters = new ArrayList<>();
+    private final List<LangSingleVariableDeclaration> fields = new ArrayList<>();
+    private final List<LangPropertyDeclaration> properties = new ArrayList<>();
+    private final List<LangTypeDeclaration> nestedTypes = new ArrayList<>();
     private List<LangComment> comments = new ArrayList<>();
     private List<LangAnnotation> langAnnotations = new ArrayList<>();
 
@@ -234,4 +242,65 @@ public class LangTypeDeclaration extends LangDeclaration {
                 '}';
     }
 
+
+    public String getNamespaceName() {
+        return namespaceName;
+    }
+
+    public void setNamespaceName(String namespaceName) {
+        this.namespaceName = namespaceName;
+    }
+
+    public boolean isStruct() {
+        return isStruct;
+    }
+
+    public void setStruct(boolean struct) {
+        isStruct = struct;
+    }
+
+    public boolean isDelegate() {
+        return isDelegate;
+    }
+
+    public void setDelegate(boolean delegate) {
+        isDelegate = delegate;
+    }
+
+    public List<LangSingleVariableDeclaration> getTypeParameters() {
+        return typeParameters;
+    }
+
+    public void addTypeParameter(LangSingleVariableDeclaration typeParameter) {
+        typeParameters.add(typeParameter);
+        addChild(typeParameter);
+    }
+
+    //the fields and the enum members, one declaration per declarator, i.e., two for int a, b;
+    public List<LangSingleVariableDeclaration> getFields() {
+        return fields;
+    }
+
+    public void addField(LangSingleVariableDeclaration field) {
+        fields.add(field);
+        addChild(field);
+    }
+
+    public List<LangPropertyDeclaration> getProperties() {
+        return properties;
+    }
+
+    public void addProperty(LangPropertyDeclaration property) {
+        properties.add(property);
+        addChild(property);
+    }
+
+    public List<LangTypeDeclaration> getNestedTypes() {
+        return nestedTypes;
+    }
+
+    public void addNestedType(LangTypeDeclaration nestedType) {
+        nestedTypes.add(nestedType);
+        addChild(nestedType);
+    }
 }

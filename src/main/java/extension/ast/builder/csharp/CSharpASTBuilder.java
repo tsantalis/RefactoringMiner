@@ -1,7 +1,6 @@
 package extension.ast.builder.csharp;
 
 import extension.ast.builder.LangASTBuilder;
-import extension.ast.builder.csharp.component.CSharpCompilationUnitASTBuilder;
 import extension.ast.builder.csharp.component.CSharpDeclarationASTBuilder;
 import extension.ast.builder.csharp.component.CSharpExpressionASTBuilder;
 import extension.ast.builder.csharp.component.CSharpStatementASTBuilder;
@@ -14,31 +13,19 @@ import extension.base.lang.csharp.CSharpParserBaseVisitor;
  */
 public class CSharpASTBuilder extends CSharpParserBaseVisitor<LangASTNode> implements LangASTBuilder<CSharpParser.Compilation_unitContext> {
 
-    private final CSharpCompilationUnitASTBuilder compilationUnitBuilder;
     private final CSharpDeclarationASTBuilder declarationBuilder;
     private final CSharpExpressionASTBuilder expressionBuilder;
     private final CSharpStatementASTBuilder statementBuilder;
 
     public CSharpASTBuilder() {
-        this.compilationUnitBuilder = new CSharpCompilationUnitASTBuilder(this);
         this.declarationBuilder = new CSharpDeclarationASTBuilder(this);
         this.expressionBuilder = new CSharpExpressionASTBuilder(this);
         this.statementBuilder = new CSharpStatementASTBuilder(this);
     }
 
-    public LangASTNode build(CSharpParser.Compilation_unitContext ctx) { return visitCompilation_unit(ctx); }
+    public LangASTNode build(CSharpParser.Compilation_unitContext ctx) { return declarationBuilder.buildCompilationUnit(ctx); }
 
-    /** CompilationUnit related methods **/
-    @Override
-    public LangASTNode visitCompilation_unit(CSharpParser.Compilation_unitContext ctx) {
-        return compilationUnitBuilder.visitCompilation_unit(ctx);
-    }
-
-    /** Declaration related methods **/
-    @Override public LangASTNode visitClass_definition(CSharpParser.Class_definitionContext ctx) { return declarationBuilder.visitClass_definition(ctx); }
-    @Override public LangASTNode visitMethod_declaration(CSharpParser.Method_declarationContext ctx) { return declarationBuilder.visitMethod_declaration(ctx); }
-    @Override public LangASTNode visitClass_member_declaration(CSharpParser.Class_member_declarationContext ctx) { return declarationBuilder.visitClass_member_declaration(ctx); }
-    @Override public LangASTNode visitCommon_member_declaration(CSharpParser.Common_member_declarationContext ctx) { return declarationBuilder.visitCommon_member_declaration(ctx); }
+    //the declarations are built top-down by the declaration builder, which visits the bodies and initializers through this builder
 
     /** Statement-related methods **/
     @Override public LangASTNode visitBlock(CSharpParser.BlockContext ctx) { return statementBuilder.visitBlock(ctx); }

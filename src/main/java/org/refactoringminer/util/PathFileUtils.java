@@ -6,7 +6,7 @@ import java.util.List;
 
 public class PathFileUtils {
     public static boolean isSupportedFile(String path){
-        return isJavaFile(path) || isPythonFile(path) || isKotlinFile(path) || isTypeScriptFile(path) || isCFile(path) || isCppFile(path);
+        return isJavaFile(path) || isPythonFile(path) || isKotlinFile(path) || isTypeScriptFile(path) || isCFile(path) || isCppFile(path) || isCSharpFile(path);
     }
 
     public static boolean isJavaFile(String path){
@@ -15,6 +15,10 @@ public class PathFileUtils {
 
     public static boolean isPythonFile(String path){
         return path.endsWith(".py");
+    }
+
+    public static boolean isCSharpFile(String path){
+        return path.endsWith(".cs");
     }
 
     public static boolean isKotlinFile(String path){
@@ -83,6 +87,8 @@ public class PathFileUtils {
             return Constants.TYPESCRIPT;
         else if (isCppFile(path) || isCFile(path))
             return Constants.CPP;
+        else if (isCSharpFile(path))
+            return Constants.CSHARP;
         return Constants.JAVA;
     }
 }

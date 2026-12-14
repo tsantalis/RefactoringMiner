@@ -45,6 +45,12 @@ public class PositionUtils {
         return new PositionInfo(start.getStartLine(), end.getEndLine(), start.getStartChar(), end.getEndChar(), start.getStartColumn(), end.getEndColumn());
     }
 
+    //the range of a single token, i.e., a modifier keyword
+    public static PositionInfo getPositionInfo(Token token) {
+        int endLine = token.getLine() + (int) token.getText().chars().filter(c -> c == '\n').count();
+        return new PositionInfo(token.getLine(), endLine, token.getStartIndex(), token.getStopIndex(), getColumn(token), getColumn(token) + token.getText().length());
+    }
+
     //the range from a token to the end of a rule, i.e., a star parameter with its * or **
     public static PositionInfo getPositionInfo(Token first, ParserRuleContext last) {
         PositionInfo end = getPositionInfo(last);

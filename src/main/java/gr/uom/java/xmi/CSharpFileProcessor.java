@@ -1,0 +1,93 @@
+package gr.uom.java.xmi;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.antlr.v4.runtime.BailErrorStrategy;
+import org.antlr.v4.runtime.BaseErrorListener;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.DefaultErrorStrategy;
+import org.antlr.v4.runtime.RecognitionException;
+import org.antlr.v4.runtime.Recognizer;
+import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.atn.PredictionMode;
+import org.antlr.v4.runtime.misc.ParseCancellationException;
+
+import extension.ast.builder.csharp.CSharpASTBuilder;
+import extension.ast.node.LangASTNode;
+import extension.base.Utf16CharStream;
+import extension.base.lang.csharp.CSharpLexer;
+import extension.base.lang.csharp.CSharpParser;
+import extension.umladapter.CSharpModelAdapter;
+import extension.umladapter.UMLAdapterUtil;
+import gr.uom.java.xmi.LocationInfo.CodeElementType;
+
+public class CSharpFileProcessor {
+	private final UMLModel umlModel;
+
+	public CSharpFileProcessor(UMLModel umlModel) {
+		this.umlModel = umlModel;
+	}
+
+	public void processCSharpFile(String filePath, String fileContent) {
+		ParseResult result = parse(fileContent);
+		for(String error : result.errors()) {
+			System.err.println(error + " in " + filePath);
+		}
+		this.umlModel.getCommentMap().put(filePath, comments(filePath, fileContent, result.tokens()));
+		LangASTNode ast = new CSharpASTBuilder().build(result.parseTree());
+		CSharpModelAdapter.extractUMLEntities(ast, umlModel, filePath, fileContent);
+	}
+
+	record ParseResult(CommonTokenStream tokens, CSharpParser.Compilation_unitContext parseTree, List<String> errors) {}
+
+	//SLL prediction first, and LL only when SLL fails, which gives the same tree several times faster
+	static ParseResult parse(String content) {
+		List<String> errors = new ArrayList<String>();
+		BaseErrorListener listener = new BaseErrorListener() {
+			@Override
+			public void syntaxError(Recognizer<?, ?> recognizer, Object offendingSymbol, int line, int charPositionInLine, String msg, RecognitionException e) {
+				errors.add("line " + line + ":" + charPositionInLine + " " + msg);
+			}
+		};
+		CSharpLexer lexer = new CSharpLexer(new Utf16CharStream(content));
+		lexer.removeErrorListeners();
+		lexer.addErrorListener(listener);
+		CommonTokenStream tokens = new CommonTokenStream(lexer);
+		CSharpParser parser = new CSharpParser(tokens);
+		parser.removeErrorListeners();
+		parser.getInterpreter().setPredictionMode(PredictionMode.SLL);
+		parser.setErrorHandler(new BailErrorStrategy());
+		CSharpParser.Compilation_unitContext parseTree;
+		try {
+			parseTree = parser.compilation_unit();
+		}
+		catch(ParseCancellationException e) {
+			tokens.seek(0);
+			parser.reset();
+			parser.addErrorListener(listener);
+			parser.setErrorHandler(new DefaultErrorStrategy());
+			parser.getInterpreter().setPredictionMode(PredictionMode.LL);
+			parseTree = parser.compilation_unit();
+		}
+		return new ParseResult(tokens, parseTree, errors);
+	}
+
+	//the comments of the token stream: // and /* */ comments, and the /// and /** */ documentation comments
+	private static List<UMLComment> comments(String filePath, String fileContent, CommonTokenStream tokens) {
+		List<UMLComment> comments = new ArrayList<UMLComment>();
+		String sourceFolder = UMLAdapterUtil.extractSourceFolder(filePath);
+		tokens.fill();
+		for(Token token : tokens.getTokens()) {
+			if(token.getChannel() == CSharpLexer.COMMENTS_CHANNEL) {
+				int start = token.getStartIndex();
+				int end = token.getStopIndex() + 1;
+				boolean line = token.getType() == CSharpLexer.SINGLE_LINE_COMMENT || token.getType() == CSharpLexer.SINGLE_LINE_DOC_COMMENT;
+				CodeElementType type = line ? CodeElementType.LINE_COMMENT : CodeElementType.BLOCK_COMMENT;
+				LocationInfo location = new LocationInfo(sourceFolder, filePath, start, end - start, end, type, fileContent);
+				comments.add(new UMLComment(fileContent.substring(start, end), location));
+			}
+		}
+		return comments;
+	}
+}

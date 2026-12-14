@@ -21,6 +21,9 @@ public class LangSingleVariableDeclaration extends LangDeclaration {
     private boolean isParameter;
     private boolean isEnumConstant;
     private boolean isFinal;
+    //the written type of a typed language, i.e., Dictionary<string, List<int>> in C#, with its position; null for Python, which uses typeAnnotation
+    private String typeName;
+    private PositionInfo typePositionInfo;
 
     public LangSingleVariableDeclaration() {super(NodeTypeEnum.SINGLE_VARIABLE_DECLARATION);}
 
@@ -141,5 +144,18 @@ public class LangSingleVariableDeclaration extends LangDeclaration {
                 ", isAttribute=" + isAttribute +
                 ", isParameter=" + isParameter +
                 '}';
+    }
+
+    public String getTypeName() {
+        return typeName;
+    }
+
+    public PositionInfo getTypePositionInfo() {
+        return typePositionInfo;
+    }
+
+    public void setTypeName(String typeName, PositionInfo typePositionInfo) {
+        this.typeName = typeName;
+        this.typePositionInfo = typePositionInfo;
     }
 }

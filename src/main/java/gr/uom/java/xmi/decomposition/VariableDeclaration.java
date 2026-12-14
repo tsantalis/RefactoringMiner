@@ -393,11 +393,19 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 	public VariableDeclaration(LangCompilationUnit cu, String sourceFolder, String filePath,
 							   LangSingleVariableDeclaration param, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
 		this.variableName = param.getLangSimpleName().getIdentifier();
-		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, param,
-				LocationInfo.CodeElementType.SINGLE_VARIABLE_DECLARATION);
+		//the fields and enum members of a typed language are declarations of their own, i.e., private int count; in C#
+		LocationInfo.CodeElementType codeElementType = param.isEnumConstant() ? LocationInfo.CodeElementType.ENUM_CONSTANT_DECLARATION :
+				(param.isAttribute() ? LocationInfo.CodeElementType.FIELD_DECLARATION : LocationInfo.CodeElementType.SINGLE_VARIABLE_DECLARATION);
+		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, param, codeElementType);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		// Extract type from parameter
-		if (param.hasTypeAnnotation() && param.getTypeAnnotation() != null) {
+		if (param.getTypeName() != null) {
+			//the written type of a typed language, i.e., List<int> in C#
+			LocationInfo typeLocationInfo = new LocationInfo(sourceFolder, filePath, param.getTypePositionInfo().getStartChar(),
+					param.getTypePositionInfo().getEndChar() + 1 - param.getTypePositionInfo().getStartChar(), param.getTypePositionInfo().getEndChar() + 1,
+					LocationInfo.CodeElementType.TYPE, fileContent);
+			this.type = UMLType.extractTypeObject(param.getTypeName(), "<", ">", typeLocationInfo, LANG);
+		} else if (param.hasTypeAnnotation() && param.getTypeAnnotation() != null) {
 			this.type = UMLType.extractTypeObject(param.getTypeAnnotation().getName(), LANG);
 		} else {
 			this.type = UMLType.extractTypeObject("Object", LANG); // Default for untyped Python parameters
@@ -434,7 +442,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		}
 
 		// Handle parameters with type annotations
-		if (param.hasTypeAnnotation()) {
+		if (param.hasTypeAnnotation() && param.getTypeName() == null) {
 			UMLModifier typedModifier = new UMLModifier(
 					param.getRootCompilationUnit(),
 					sourceFolder,
@@ -443,6 +451,11 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 					param
 			);
 			modifiers.add(typedModifier);
+		}
+
+		//the written modifiers of a typed language, i.e., static readonly in C#
+		for (extension.ast.node.expression.LangSimpleName modifier : param.getModifiers()) {
+			modifiers.add(new UMLModifier(param.getRootCompilationUnit(), sourceFolder, filePath, modifier.getIdentifier(), modifier));
 		}
 
 		if(param.getDefaultValue() != null) {

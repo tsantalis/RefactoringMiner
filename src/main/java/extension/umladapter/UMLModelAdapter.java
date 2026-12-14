@@ -35,7 +35,7 @@ import static extension.umladapter.processor.UMLAdapterVariableProcessor.process
 
 public class UMLModelAdapter {
 
-    private static void distributeComments(List<UMLComment> compilationUnitComments, LocationInfo codeElementLocationInfo, List<UMLAnnotation> annotations, List<UMLComment> codeElementComments, String fileContent) {
+    static void distributeComments(List<UMLComment> compilationUnitComments, LocationInfo codeElementLocationInfo, List<UMLAnnotation> annotations, List<UMLComment> codeElementComments, String fileContent) {
         ListIterator<UMLComment> listIterator = compilationUnitComments.listIterator(compilationUnitComments.size());
         while(listIterator.hasPrevious()) {
             UMLComment comment = listIterator.previous();
@@ -55,7 +55,7 @@ public class UMLModelAdapter {
     }
 
     //the comments of an attribute, i.e., # GitHub rejects comments longer than 65,536 characters. right before MAX_COMMENT_CHARS: Final = 60_000
-    private static void distributeAttributeComments(List<UMLComment> compilationUnitComments, UMLClass umlClass, String fileContent) {
+    static void distributeAttributeComments(List<UMLComment> compilationUnitComments, UMLClass umlClass, String fileContent) {
         for (UMLAttribute attribute : umlClass.getAttributes()) {
             LocationInfo attributeLocationInfo = attribute.getVariableDeclaration() != null ? attribute.getVariableDeclaration().getLocationInfo() : attribute.getLocationInfo();
             distributeComments(compilationUnitComments, attributeLocationInfo, List.of(), attribute.getComments(), fileContent);
@@ -431,7 +431,7 @@ public class UMLModelAdapter {
         return umlOperation;
     }
 
-    private static Map<String, Set<VariableDeclaration>> convertToVariableDeclarationMap(Collection<VariableDeclaration> allVariableDeclarations) {
+    static Map<String, Set<VariableDeclaration>> convertToVariableDeclarationMap(Collection<VariableDeclaration> allVariableDeclarations) {
         Map<String, Set<VariableDeclaration>> variableDeclarationMap = new LinkedHashMap<String, Set<VariableDeclaration>>();
         for(VariableDeclaration declaration : allVariableDeclarations) {
             if(variableDeclarationMap.containsKey(declaration.getVariableName())) {
@@ -661,7 +661,7 @@ public class UMLModelAdapter {
         }
     }
 
-    private static void processComments(LangMethodDeclaration methodDecl, String sourceFolder, String filePath, UMLOperation umlOperation){
+    static void processComments(LangMethodDeclaration methodDecl, String sourceFolder, String filePath, UMLOperation umlOperation){
         List<UMLComment> comments = new ArrayList<>();
         for (LangComment langComment: methodDecl.getComments()) {
             if(langComment.isDocComment()) {

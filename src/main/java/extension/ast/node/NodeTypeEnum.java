@@ -8,6 +8,7 @@ public enum NodeTypeEnum {
     TYPE_DECLARATION("LangTypeDeclaration"),
     METHOD_DECLARATION("LangMethodDeclaration"),
     SINGLE_VARIABLE_DECLARATION("LangSingleVariableDeclaration"),
+    PROPERTY_DECLARATION("LangPropertyDeclaration"),
 
     /** EXPRESSIONS */
     SIMPLE_NAME("LangSimpleName"),

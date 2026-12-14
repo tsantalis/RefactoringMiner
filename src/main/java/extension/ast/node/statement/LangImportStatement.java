@@ -15,6 +15,7 @@ public class LangImportStatement extends LangStatement {
     private boolean isFromImport = false;             // Whether this is a 'from' import
     private boolean isWildcardImport = false;         // Whether this is a 'from module import *'
     private int relativeLevel = 0;
+    private boolean isStatic = false;                 // Whether the members of a type are imported, i.e., C# using static System.Math;
 
     public LangImportStatement() {
         super(NodeTypeEnum.IMPORT_STATEMENT);
@@ -71,6 +72,14 @@ public class LangImportStatement extends LangStatement {
 
     public void setWildcardImport(boolean wildcardImport) {
         isWildcardImport = wildcardImport;
+    }
+
+    public boolean isStatic() {
+        return isStatic;
+    }
+
+    public void setStatic(boolean aStatic) {
+        isStatic = aStatic;
     }
 
     public int getRelativeLevel() {

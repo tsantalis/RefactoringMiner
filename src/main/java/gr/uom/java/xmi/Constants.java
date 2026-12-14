@@ -16,7 +16,10 @@ public enum Constants {
 			" => ", "::", " + ", "throw ", "case ", "try", "{", "}", "{", "}", "this", "this.", "this;\n", " ? ", " : ", "assertThrows", "assertThatThrownBy", " && ", " || ", "!", "null", "true", "false"),
 
 	CPP(";\n", "return ", "return;\n", "return true;\n", "return false;\n", "return nullptr;\n", "return this;\n", " = ", "break;\n", "continue;\n",
-			" -> ", "::", " + ", "throw ", "case ", "try", "{", "}", "{", "}", "this", "this.", "this;\n", " ? ", " : ", "assertThrows", "assertThatThrownBy", " && ", " || ", "!", "nullptr", "true", "false");
+			" -> ", "::", " + ", "throw ", "case ", "try", "{", "}", "{", "}", "this", "this.", "this;\n", " ? ", " : ", "assertThrows", "assertThatThrownBy", " && ", " || ", "!", "nullptr", "true", "false"),
+
+	CSHARP(";\n", "return ", "return;\n", "return true;\n", "return false;\n", "return null;\n", "return this;\n", " = ", "break;\n", "continue;\n",
+			" => ", "::", " + ", "throw ", "case ", "try", "{", "}", "{", "}", "this", "this.", "this;\n", " ? ", " : ", "Assert.Throws", "Assert.ThrowsAsync", " && ", " || ", "!", "null", "true", "false");
 
 	public final String STATEMENT_TERMINATION;
 	public final String RETURN_SPACE;

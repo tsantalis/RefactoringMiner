@@ -225,6 +225,8 @@ public class FilePathResolver {
 			case PYTHON -> resolvePython(currentFilePath, importSpec, new HashSet<>());
 			case TYPESCRIPT -> resolveTypeScript(currentFilePath, importSpec, null, new HashSet<>());
 			case CPP -> resolveCppInclude(currentFilePath, importSpec);
+			// C# namespaces are not tied to files and folders
+			case CSHARP -> new LinkedHashSet<>();
 		};
 	}
 
@@ -779,6 +781,8 @@ public class FilePathResolver {
 			case TYPESCRIPT -> resolveTypeScriptName(name, context);
 			// names reach their files through the includes of the file
 			case CPP -> new LinkedHashSet<>();
+			// C# namespaces are not tied to files and folders
+			case CSHARP -> new LinkedHashSet<>();
 		};
 	}
 

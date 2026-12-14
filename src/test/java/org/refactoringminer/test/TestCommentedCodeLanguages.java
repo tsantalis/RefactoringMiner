@@ -57,11 +57,11 @@ public class TestCommentedCodeLanguages {
 		assertEquals(Optional.of("x=y;\n"), comment("A.java", "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement());
 		assertEquals(Optional.of("x=y\n"), comment("a.py", "# x = y", CodeElementType.LINE_COMMENT).getCodeStatement());
 		assertEquals(Optional.of("x = y\n"), comment("a.kt", "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement());
-		for(String filePath : List.of("a.ts", "a.tsx", "a.js", "a.c", "a.cpp", "a.h")) {
+		for(String filePath : List.of("a.ts", "a.tsx", "a.js", "a.c", "a.cpp", "a.h", "a.cs")) {
 			assertEquals(Optional.of("x = y;\n"), comment(filePath, "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement(), filePath);
 		}
 		//not code
-		for(String filePath : List.of("a.ts", "a.js", "a.kt", "a.c", "a.cpp", "a.h")) {
+		for(String filePath : List.of("a.ts", "a.js", "a.kt", "a.c", "a.cpp", "a.h", "a.cs")) {
 			assertEquals(Optional.empty(), comment(filePath, "// this may be a short option (single char),", CodeElementType.LINE_COMMENT).getCodeStatement(), filePath);
 		}
 	}
@@ -76,6 +76,7 @@ public class TestCommentedCodeLanguages {
 		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.js", "function close() {\n  socket.close();\n}\n")));
 		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.kt", "override fun close() {\n  socket.close()\n}\n")));
 		assertEquals(List.of("Close"), names(UMLComment.commentedOperations("a.cpp", "void Close() {\n  socket_.Close();\n}\n")));
+		assertEquals(List.of("Close"), names(UMLComment.commentedOperations("a.cs", "public void Close() {\n  socket.Close();\n}\n")));
 		//not code
 		assertEquals(List.of(), names(UMLComment.commentedOperations("A.java", "this is not code at all")));
 	}
@@ -104,6 +105,96 @@ public class TestCommentedCodeLanguages {
 		assertEquals(Optional.empty(), UMLComment.typeScriptCodeStatement("a.js", "if (x) {"));
 	}
 
+	@Test
+	public void testCSharpCodeStatement() {
+		assertEquals(Optional.of("socket.Close();\n"), comment("a.cs", "// socket.Close();", CodeElementType.LINE_COMMENT).getCodeStatement());
+		assertEquals(Optional.of("await Task.Delay(1);\n"), UMLComment.cSharpCodeStatement("a.cs", "await Task.Delay(1);"));
+		assertEquals(Optional.of("var list = new List<int>();\n"), UMLComment.cSharpCodeStatement("a.cs", "var list = new List<int>();"));
+		//not code, several statements, unbalanced braces
+		assertEquals(Optional.empty(), UMLComment.cSharpCodeStatement("a.cs", "TODO remove this when the server is fixed"));
+		assertEquals(Optional.empty(), UMLComment.cSharpCodeStatement("a.cs", "a = 1; b = 2;"));
+		assertEquals(Optional.empty(), UMLComment.cSharpCodeStatement("a.cs", "if (x) {"));
+		//a documentation comment is never code
+		assertEquals(Optional.empty(), comment("a.cs", "/// socket.Close();", CodeElementType.LINE_COMMENT).getCodeStatement());
+		assertEquals(Optional.of("socket.Close();\n"), comment("a.cs", "//// socket.Close();", CodeElementType.LINE_COMMENT).getCodeStatement());
+	}
+
+	private static final String CS_STATEMENT = """
+			public class Server
+			{
+			    public int Configure(Options opts)
+			    {
+			        var mode = opts.Mode;
+			        this.status = 400;
+			        return mode;
+			    }
+			}
+			""";
+
+	private static final String CS_COMMENTED = """
+			public class Server
+			{
+			    public int Configure(Options opts)
+			    {
+			        var mode = opts.Mode;
+			        // this.status = 400;
+			        return mode;
+			    }
+			}
+			""";
+
+	@Test
+	public void testCSharpStatementCommentedAndUncommented() throws Exception {
+		UMLModel withStatement = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/Server.cs", CS_STATEMENT), Set.of("src"));
+		UMLModel withComment = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/Server.cs", CS_COMMENTED), Set.of("src"));
+		UMLOperationBodyMapper commented = mapper(withStatement, withComment, "Configure");
+		assertEquals(1, commented.getCommentedCode().size());
+		assertEquals("this.status = 400;\n", commented.getCommentedCode().iterator().next().getLeft().getString());
+		UMLOperationBodyMapper uncommented = mapper(withComment, withStatement, "Configure");
+		assertEquals(1, uncommented.getUnCommentedCode().size());
+		assertEquals("this.status = 400;\n", uncommented.getUnCommentedCode().iterator().next().getRight().getString());
+	}
+
+	private static final String CS_METHOD = """
+			public class Server
+			{
+			    private Socket socket;
+
+			    public void Close()
+			    {
+			        socket.Flush();
+			        socket.Close();
+			    }
+			}
+			""";
+
+	private static final String CS_METHOD_COMMENTED = """
+			public class Server
+			{
+			    private Socket socket;
+
+			    //public void Close()
+			    //{
+			    //    socket.Flush();
+			    //    socket.Close();
+			    //}
+
+			    public void Shutdown()
+			    {
+			        socket.Flush();
+			        socket.Close();
+			    }
+			}
+			""";
+
+	//a removed method commented out in the next version is not renamed to an added method with the same body
+	@Test
+	public void testCSharpCommentedOutMethodIsNotRenamed() throws Exception {
+		UMLModel withMethod = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/Server.cs", CS_METHOD), Set.of("src"));
+		UMLModel withComment = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/Server.cs", CS_METHOD_COMMENTED), Set.of("src"));
+		assertEquals(List.of(), withMethod.diff(withComment).getRefactorings().stream().map(Object::toString).toList());
+	}
+
 	private static final String JS_STATEMENT = """
 			function configure(opts) {
 			  const mode = opts.mode;
@@ -124,19 +215,19 @@ public class TestCommentedCodeLanguages {
 	public void testJavaScriptStatementCommentedAndUncommented() throws Exception {
 		UMLModel withStatement = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/app.js", JS_STATEMENT), Set.of("src"));
 		UMLModel withComment = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/app.js", JS_COMMENTED), Set.of("src"));
-		UMLOperationBodyMapper commented = mapper(withStatement, withComment);
+		UMLOperationBodyMapper commented = mapper(withStatement, withComment, "configure");
 		assertEquals(1, commented.getCommentedCode().size());
 		assertEquals("this.status = 400;\n", commented.getCommentedCode().iterator().next().getLeft().getString());
-		UMLOperationBodyMapper uncommented = mapper(withComment, withStatement);
+		UMLOperationBodyMapper uncommented = mapper(withComment, withStatement, "configure");
 		assertEquals(1, uncommented.getUnCommentedCode().size());
 		assertEquals("this.status = 400;\n", uncommented.getUnCommentedCode().iterator().next().getRight().getString());
 	}
 
-	private static UMLOperationBodyMapper mapper(UMLModel parent, UMLModel child) throws Exception {
+	private static UMLOperationBodyMapper mapper(UMLModel parent, UMLModel child, String name) throws Exception {
 		List<UMLOperationBodyMapper> mappers = parent.diff(child).getCommonClassDiffList().stream()
 				.map(UMLClassBaseDiff::getOperationBodyMapperList)
 				.flatMap(List::stream)
-				.filter(m -> m.getContainer1().getName().equals("configure"))
+				.filter(m -> m.getContainer1().getName().equals(name))
 				.toList();
 		assertEquals(1, mappers.size());
 		return mappers.get(0);

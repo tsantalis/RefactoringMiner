@@ -2,6 +2,7 @@ package gr.uom.java.xmi;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import org.antlr.v4.runtime.BailErrorStrategy;
 import org.antlr.v4.runtime.BaseErrorListener;
@@ -45,6 +46,23 @@ public class CSharpFileProcessor {
 		}
 		LangASTNode ast = new CSharpASTBuilder().build(result.parseTree());
 		CSharpModelAdapter.extractUMLEntities(ast, umlModel, filePath, fileContent);
+	}
+
+	//the operations of the classes declared in code, i.e., commented-out code, or null when the code is not C#
+	public static List<UMLOperation> parseOperations(String filePath, String code) {
+		ParseResult result = parse(code);
+		if(!result.errors().isEmpty()) {
+			return null;
+		}
+		UMLModel model = new UMLModel(Set.of());
+		model.getCommentMap().put(filePath, comments(filePath, code, result.tokens()));
+		LangASTNode ast = new CSharpASTBuilder().build(result.parseTree());
+		CSharpModelAdapter.extractUMLEntities(ast, model, filePath, code);
+		List<UMLOperation> operations = new ArrayList<UMLOperation>();
+		for(UMLClass umlClass : model.getClassList()) {
+			operations.addAll(umlClass.getOperations());
+		}
+		return operations;
 	}
 
 	record ParseResult(CommonTokenStream tokens, CSharpParser.Compilation_unitContext parseTree, List<String> errors) {}

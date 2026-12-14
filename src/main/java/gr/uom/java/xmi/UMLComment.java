@@ -97,6 +97,13 @@ public class UMLComment extends UMLAbstractDocumentation {
 			else if(PathFileUtils.isCppFile(filePath) || PathFileUtils.isCFile(filePath)) {
 				codeStatement = cppCodeStatement(filePath, text);
 			}
+			else if(PathFileUtils.isCSharpFile(filePath)) {
+				//the /// and /** */ documentation comments are never code, while //// is the StyleCop way to comment out code (SA1005), i.e., //// socket.Close();
+				if(this.text.startsWith("////") && text.startsWith("/")) {
+					text = text.substring(1);
+				}
+				codeStatement = isDocumentation() ? Optional.empty() : cSharpCodeStatement(filePath, text);
+			}
 			else if(PathFileUtils.isJavaFile(filePath)) {
 				if(text.startsWith("//")) {
 					text = text.substring(2);
@@ -149,9 +156,24 @@ public class UMLComment extends UMLAbstractDocumentation {
 		return singleStatement(CppFileProcessor.parseOperations(filePath, "void __commented_code__() {\n" + code + "\n}\n"));
 	}
 
+	//the C# statement commented out, as the model represents it, i.e., // socket.Close(); or empty if the comment is not a single statement;
+	//the method is in a class, as the model has no methods outside classes, and async accepts commented await expressions
+	public static Optional<String> cSharpCodeStatement(String filePath, String text) {
+		String code = text.trim();
+		if(code.isEmpty()) {
+			return Optional.empty();
+		}
+		return singleStatement(CSharpFileProcessor.parseOperations(filePath, "class __CommentedCode__ {\nasync void __commented_code__() {\n" + code + "\n}\n}\n"));
+	}
+
+	//a C# /// or /** */ documentation comment
+	private boolean isDocumentation() {
+		return text.startsWith("///") && !text.startsWith("////") || text.startsWith("/**") && !text.startsWith("/**/");
+	}
+
 	//the operations declared in commented code, as the model represents them, or none when the commented code of the language is not parsed,
 	//i.e., /*public void close() { ... }*/ in Java, #def build(self): ... in Python, // getLoss(): number { ... } in TypeScript or // fun close() { ... } in Kotlin, where a commented method is parsed in a class,
-	//or // void Close() { ... } in C/C++;
+	//or // void Close() { ... } in C/C++, or // public void Close() { ... } in C#, where a commented method is parsed in a class;
 	//a language is supported by adding its parser here
 	public static List<UMLOperation> commentedOperations(String filePath, String code) {
 		List<UMLOperation> operations = null;
@@ -175,6 +197,12 @@ public class UMLComment extends UMLAbstractDocumentation {
 		}
 		else if(PathFileUtils.isCppFile(filePath) || PathFileUtils.isCFile(filePath)) {
 			operations = CppFileProcessor.parseOperations(filePath, code);
+		}
+		else if(PathFileUtils.isCSharpFile(filePath)) {
+			operations = CSharpFileProcessor.parseOperations(filePath, code);
+			if(operations == null || operations.isEmpty()) {
+				operations = CSharpFileProcessor.parseOperations(filePath, "class __CommentedCode__ {\n" + code + "\n}\n");
+			}
 		}
 		return operations != null ? operations : Collections.emptyList();
 	}

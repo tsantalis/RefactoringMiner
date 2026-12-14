@@ -180,6 +180,13 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
         if (srcFieldDeclaration != null && dstFieldDeclaration != null && srcFieldDeclaration.getMetrics().hash == dstFieldDeclaration.getMetrics().hash) {
             //IsoStructural can't be a good idea here, i.e. anonymous class
             mappingStore.addMappingRecursively(srcFieldDeclaration, dstFieldDeclaration);
+            //the documentation before the declaration, which is not one of its children, i.e., the /// lines of a C# field
+            if (srcUMLAttribute.getJavadoc() != null && dstUMLAttribute.getJavadoc() != null &&
+                    srcUMLAttribute.getJavadoc().getLocationInfo().getStartOffset() < srcFieldDeclaration.getPos() &&
+                    dstUMLAttribute.getJavadoc().getLocationInfo().getStartOffset() < dstFieldDeclaration.getPos()) {
+                new JavaDocMatcher(optimizationData, srcUMLAttribute.getJavadoc(), dstUMLAttribute.getJavadoc(), umlJavadocDiff, LANG1, LANG2)
+                        .match(srcTree, dstTree, mappingStore);
+            }
             if(srcFieldDeclaration != null && dstFieldDeclaration != null && srcFieldDeclaration.getParent().getType().name.equals(LANG1.EXPORT_STATEMENT) && dstFieldDeclaration.getParent().getType().name.equals(LANG1.EXPORT_STATEMENT)) {
                 mappingStore.addMapping(srcFieldDeclaration.getParent(), dstFieldDeclaration.getParent());
                 com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(srcFieldDeclaration.getParent(),dstFieldDeclaration.getParent(),LANG1.EXPORT_KEYWORD,LANG2.EXPORT_KEYWORD);

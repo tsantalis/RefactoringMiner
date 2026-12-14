@@ -79,6 +79,12 @@ public class JavaDocMatcher extends OptimizationAwareMatcher {
             Tree dstJavaDocNode = TreeUtilFunctions.findByLocationInfo(dstTree, dstLocationInfo, LANG2);
             if (srcJavaDocNode == null || dstJavaDocNode == null)
                 return;
+            //an unchanged documentation comment that is a single leaf, which has no doc elements of its own, i.e., the /// lines of an unchanged C# field
+            if (srcJavaDocNode.isLeaf() && dstJavaDocNode.isLeaf() && srcJavaDocNode.isIsomorphicTo(dstJavaDocNode) &&
+                    !mappingStore.isSrcMapped(srcJavaDocNode) && !mappingStore.isDstMapped(dstJavaDocNode)) {
+                mappingStore.addMapping(srcJavaDocNode, dstJavaDocNode);
+                return;
+            }
             if (srcJavaDocNode.isIsoStructuralTo(dstJavaDocNode)) {
                 if (umlJavadocDiff.isPresent() && umlJavadocDiff.get().isManyToManyReformat()) {
                     mappingStore.addMappingRecursively(srcJavaDocNode, dstJavaDocNode);

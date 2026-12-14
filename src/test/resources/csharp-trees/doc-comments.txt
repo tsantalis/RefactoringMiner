@@ -1,0 +1,45 @@
+0 compilation_unit 0 339
+1 namespace_declaration 0 338
+2 namespace 0 9 namespace
+2 identifier 10 11 N
+2 declaration_list 12 338
+3 { 12 13 {
+3 comment 18 67 /// <summary>\n    /// A class.\n    /// </summary>
+3 class_declaration 72 336
+4 modifier 72 78
+5 public 72 78 public
+4 class 79 84 class
+4 identifier 85 86 C
+4 declaration_list 91 336
+5 { 91 92 {
+5 comment 101 123 //// not documentation
+5 comment 132 150 /// <inheritdoc />
+5 property_declaration 159 184
+6 modifier 159 165
+7 public 159 165 public
+6 predefined_type 166 172 string
+6 identifier 173 176 Key
+6 arrow_expression_clause 177 183
+7 => 177 179 =>
+7 string_literal 180 183
+8 " 180 181 "
+8 string_literal_content 181 182 k
+8 " 182 183 "
+6 ; 183 184 ;
+5 comment 194 295 /// <summary>\n        /// Runs.\n        /// </summary>\n        /// <param name="x">The value.</param>
+5 method_declaration 304 330
+6 modifier 304 310
+7 public 304 310 public
+6 predefined_type 311 315 void
+6 identifier 316 319 Run
+6 parameter_list 319 326
+7 ( 319 320 (
+7 parameter 320 325
+8 predefined_type 320 323 int
+8 identifier 324 325 x
+7 ) 325 326 )
+6 block 327 330
+7 { 327 328 {
+7 } 329 330 }
+5 } 335 336 }
+3 } 337 338 }

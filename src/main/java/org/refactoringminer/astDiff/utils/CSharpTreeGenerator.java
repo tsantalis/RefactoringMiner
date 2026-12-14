@@ -2524,6 +2524,11 @@ public class CSharpTreeGenerator {
 		parent.children.add(position, leaf);
 	}
 
+	//a /// documentation line, but not a //// comment
+	private boolean isDocLine(Node comment) {
+		return comment.type.equals("comment") && content.startsWith("///", comment.start) && !content.startsWith("////", comment.start);
+	}
+
 	private void addExtras(Node root, List<List<Directive>> groups, List<List<Directive>> unplaced) {
 		List<Node> extras = new ArrayList<>();
 		List<Node> directives = directives();
@@ -2536,6 +2541,12 @@ public class CSharpTreeGenerator {
 				}
 				if(directive < directives.size() && directives.get(directive).start <= start) {
 					//a comment in a directive is a child of the directive
+					continue;
+				}
+				Node previous = extras.isEmpty() ? null : extras.get(extras.size() - 1);
+				if(token.getType() == CSharpLexer.SINGLE_LINE_DOC_COMMENT && previous != null && isDocLine(previous) && content.substring(previous.end, start).isBlank()) {
+					//a deliberate deviation from tree-sitter: consecutive /// lines are one comment, as they are one Javadoc in the model
+					previous.end = token.getStopIndex() + 1;
 					continue;
 				}
 				extras.add(leaf("comment", start, token.getStopIndex() + 1));

@@ -195,6 +195,23 @@ public class CSharpModelAdapter {
         //a property with only a getter can be assigned only in a constructor, like a final field
         attribute.setFinal(!property.getAccessorKeywords().contains("set"));
         Map<String, Set<VariableDeclaration>> fields = convertToVariableDeclarationMap(umlClass.getFieldDeclarationMap().values());
+        //the accessors take only the comments in the property, as the comments before it belong to the property,
+        //i.e., the /// lines before string Key => "sample"; whose getter is on the line of the property
+        List<UMLComment> inner = new ArrayList<>();
+        for (UMLComment comment : comments) {
+            if (comment.getLocationInfo().getStartOffset() >= property.getStartChar()) {
+                inner.add(comment);
+            }
+        }
+        List<UMLComment> innerBefore = new ArrayList<>(inner);
+        accessors(property, umlClass, attribute, sourceFolder, filename, fileContent, inner, fields);
+        innerBefore.removeAll(inner);
+        comments.removeAll(innerBefore);
+        return attribute;
+    }
+
+    private static void accessors(LangPropertyDeclaration property, UMLClass umlClass, UMLAttribute attribute, String sourceFolder, String filename, String fileContent,
+                                  List<UMLComment> comments, Map<String, Set<VariableDeclaration>> fields) {
         if (property.getGetter() != null) {
             UMLOperation getter = createUMLOperation(property.getGetter(), umlClass.getName(), sourceFolder, filename, fileContent, comments, fields);
             getter.setProperyAccessor(attribute);
@@ -205,7 +222,6 @@ public class CSharpModelAdapter {
             setter.setProperyAccessor(attribute);
             attribute.setCustomSetter(setter);
         }
-        return attribute;
     }
 
     private static UMLOperation createUMLOperation(LangMethodDeclaration method, String className, String sourceFolder, String filename, String fileContent,

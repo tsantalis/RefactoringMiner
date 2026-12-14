@@ -35,6 +35,8 @@ function getLanguage(filePath) {
             return "javascript";
         case "jsx":
             return "javascript";
+        case "cs":
+            return "csharp";
         case "c":
             return "c";
         case "cpp":

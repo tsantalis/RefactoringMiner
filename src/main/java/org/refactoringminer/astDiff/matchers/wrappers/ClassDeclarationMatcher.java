@@ -1465,7 +1465,9 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         int childCount1 = 0;
         if(srcTypeDeclaration.getParent() != null) {
             for(Tree child : srcTypeDeclaration.getParent().getChildren()) {
-                if(child.getType().name.equals(LANG1.OPENING_CURLY_BRACE) || child.getType().name.equals(LANG1.CLOSING_CURLY_BRACE) || child.getType().name.equals(LANG1.SEMICOLON)) {
+                //the comments are not contents, i.e., the /// lines of the class, which are a sibling of the class in a tree-sitter tree
+                if(child.getType().name.equals(LANG1.OPENING_CURLY_BRACE) || child.getType().name.equals(LANG1.CLOSING_CURLY_BRACE) || child.getType().name.equals(LANG1.SEMICOLON) ||
+                        child.getType().name.equals(LANG1.LINE_COMMENT) || child.getType().name.equals(LANG1.BLOCK_COMMENT)) {
                     continue;
                 }
                 childCount1++;
@@ -1474,7 +1476,9 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         int childCount2 = 0;
         if(dstTypeDeclaration.getParent() != null) {
             for(Tree child : dstTypeDeclaration.getParent().getChildren()) {
-                if(child.getType().name.equals(LANG2.OPENING_CURLY_BRACE) || child.getType().name.equals(LANG2.CLOSING_CURLY_BRACE) || child.getType().name.equals(LANG2.SEMICOLON)) {
+                //the comments are not contents, i.e., the /// lines of the class, which are a sibling of the class in a tree-sitter tree
+                if(child.getType().name.equals(LANG2.OPENING_CURLY_BRACE) || child.getType().name.equals(LANG2.CLOSING_CURLY_BRACE) || child.getType().name.equals(LANG2.SEMICOLON) ||
+                        child.getType().name.equals(LANG2.LINE_COMMENT) || child.getType().name.equals(LANG2.BLOCK_COMMENT)) {
                     continue;
                 }
                 childCount2++;
@@ -1561,11 +1565,20 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             if (namespaces != null) {
                 mappingStore.addMapping(namespaces.first,namespaces.second);
             }
-            //the C# name after the keyword, i.e., A.B in namespace A.B { ... }, mapped whole when it is the same
+            //the C# name after the keyword, i.e., A.B in namespace A.B { ... }, mapped whole when it is the same, and part by part when it changed,
+            //i.e., namespace MediaBrowser.Providers.Plugins.ComicVine -> namespace MediaBrowser.Providers.Books.ComicVine of a moved class
             if (parent1.getChildren().size() > 1 && parent2.getChildren().size() > 1 && parent1.getChild(0).getType().name.equals(LANG1.NAMESPACE) &&
-                    parent2.getChild(0).getType().name.equals(LANG2.NAMESPACE) && parent1.getChild(1).isIsomorphicTo(parent2.getChild(1)) &&
-                    !parent1.getChild(1).getType().name.equals(LANG1.DECLARATION_LIST)) {
-                mappingStore.addMappingRecursively(parent1.getChild(1), parent2.getChild(1));
+                    parent2.getChild(0).getType().name.equals(LANG2.NAMESPACE) && !parent1.getChild(1).getType().name.equals(LANG1.DECLARATION_LIST) &&
+                    !parent2.getChild(1).getType().name.equals(LANG2.DECLARATION_LIST)) {
+                Tree name1 = parent1.getChild(1);
+                Tree name2 = parent2.getChild(1);
+                if (name1.isIsomorphicTo(name2)) {
+                    mappingStore.addMappingRecursively(name1, name2);
+                }
+                else if (!mappingStore.isSrcMapped(name1) && !mappingStore.isDstMapped(name2)) {
+                    new LeafMatcher(LANG1, LANG2).match(name1, name2, mappingStore);
+                    mappingStore.addMapping(name1, name2);
+                }
             }
             Pair<Tree,Tree> namespace_identifiers = Helpers.findPairOfType(parent1,parent2, LANG1.NAMESPACE_IDENTIFIER, LANG2.NAMESPACE_IDENTIFIER);
             if (namespace_identifiers != null) {

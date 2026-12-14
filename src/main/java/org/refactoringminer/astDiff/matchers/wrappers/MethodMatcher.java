@@ -1127,9 +1127,29 @@ public class MethodMatcher extends BodyMapperMatcher{
         }
     }
 
+    //the names of C# methods, which are the identifiers before the parameter lists, as the return type before them can be an identifier too, i.e., Task in public Task RunAsync()
+    private static com.github.gumtreediff.utils.Pair<Tree,Tree> csharpNames(Tree srcOperationNode, Tree dstOperationNode) {
+        Tree name1 = csharpName(srcOperationNode);
+        Tree name2 = csharpName(dstOperationNode);
+        return name1 != null && name2 != null ? new com.github.gumtreediff.utils.Pair<>(name1, name2) : null;
+    }
+
+    private static Tree csharpName(Tree operationNode) {
+        List<Tree> children = operationNode.getChildren();
+        for (int i = 1; i < children.size(); i++) {
+            String type = children.get(i).getType().name;
+            if ((type.equals("parameter_list") || type.equals("type_parameter_list")) && children.get(i - 1).getType().name.equals("identifier")) {
+                return children.get(i - 1);
+            }
+        }
+        return null;
+    }
+
     private void processMethodSignature(Tree srcOperationNode, Tree dstOperationNode, UMLOperationBodyMapper umlOperationBodyMapper, ExtendedMultiMappingStore mappingStore) {
         if (srcOperationNode == null || dstOperationNode == null) return;
-        com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.SIMPLE_NAME,LANG2.SIMPLE_NAME);
+        com.github.gumtreediff.utils.Pair<Tree,Tree> matched = LANG1.isCSharp() && LANG2.isCSharp() ?
+                csharpNames(srcOperationNode, dstOperationNode) :
+                Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.SIMPLE_NAME,LANG2.SIMPLE_NAME);
         if (matched != null) {
             if(matched.first.getChildren().size() > 0 && matched.second.getChildren().size() > 0) {
                 mappingStore.addMappingRecursively(matched.first,matched.second);

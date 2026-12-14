@@ -6,6 +6,10 @@ public class Constants {
     private final String path;
     //the C# node types below are recognized only in C# files, as some are node types of other languages, i.e., the Kotlin property_declaration
     private final boolean csharp;
+
+    public boolean isCSharp() {
+        return csharp;
+    }
     private static final java.util.Set<String> CSHARP_TYPES = java.util.Set.of("struct_declaration", "delegate_declaration");
     private static final java.util.Set<String> CSHARP_NAMED_METHODS = java.util.Set.of("constructor_declaration", "destructor_declaration",
             "operator_declaration", "conversion_operator_declaration", "local_function_statement", "accessor_declaration");

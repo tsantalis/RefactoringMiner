@@ -209,6 +209,17 @@ tasks.register('regenerateExpectedMappings', JavaExec) {
     workingDir = projectDir
 }
 
+//i.e., ./gradlew csharpCorpusProbe -PcorpusDir=tmp/csharp-corpus -Prepos=jellyfin,ShareX
+tasks.register('csharpCorpusProbe', JavaExec) {
+    group = 'verification'
+    description = 'Parse the pinned C# corpus (src/test/resources/csharp-corpus.txt) with the C# grammar and report syntax errors, LL fallbacks, speed and inactive #if text.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'extension.base.lang.csharp.CSharpCorpusProbe'
+    args = [project.findProperty('corpusDir') ?: '', project.findProperty('repos') ?: '']
+    jvmArgs '-Xmx4096M', '-Xss16m'
+    workingDir = projectDir
+}
+
 tasks.register('runMcp', JavaExec) {
     group = 'application'
     description = 'Run RefactoringMiner as a local stdio MCP server.'

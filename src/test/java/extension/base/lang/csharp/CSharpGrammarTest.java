@@ -102,6 +102,16 @@ class CSharpGrammarTest {
 	}
 
 	@Test
+	void corpusProbeReportsSyntaxErrors() {
+		//the probe parses with SLL first and reports the errors of the LL fallback
+		CSharpCorpusProbe.FileResult broken = CSharpCorpusProbe.parse(null, "class A { void M() { int x = ; } }");
+		assertTrue(broken.llFallback());
+		assertEquals(1, broken.errors().size());
+		CSharpCorpusProbe.FileResult valid = CSharpCorpusProbe.parse(null, "class A { void M() { int x = 1; } }");
+		assertEquals(List.of(), valid.errors());
+	}
+
+	@Test
 	void semanticChecksCanBeTurnedOff() {
 		//an implicitly typed local with more than one declarator is CS0819, which the grammar reports while parsing
 		String content = "class A { void M() { var a = 1, b = 2; } }";

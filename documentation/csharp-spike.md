@@ -10,7 +10,7 @@ Decisions:
 - 2026-12-14: our `CSharpTreeGenerator` fixes every tree-sitter error, as was done for the other languages. Where tree-sitter-c-sharp fails or misparses, the generator produces the tree-sitter-shaped tree that a correct parse would give (§5).
 
 Steps:
-- [x] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`). Done 2026-12-14, not yet committed.
+- [x] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`). Done 2026-12-14 in ca21a362e6.
   - Generated from grammars-v4 commit `772412161afeca660c7313eaaa373e82e7dfa31e` with ANTLR 4.13.2 (`-package extension.base.lang.csharp -visitor -listener`). The `.g4` files are not kept in the repo, as for Python.
   - The old grammar's separate preprocessor parser (8 files) is removed.
   - Base classes: added the package and a provenance header. `CSharpLexerBase.addSymbol(String)` and `CSharpParserBase.setNoSemantics(boolean)` replace the `sun.java.command` reads.
@@ -18,7 +18,14 @@ Steps:
   - The stub's `visitAssignment`/`visitAdditive_expression`/`visitMultiplicative_expression` are ported to `visitExpression`/`visitShift_expression`.
   - Test: `CSharpGrammarTest` (the grammar's 25 C# 1-15 examples in `src/test/resources/csharp-grammar`, `#if` symbols, UTF-16 offsets, no-semantics).
   - Smoke check: the stub builds a LangAST for all 2,293 jellyfin files without exceptions.
-- [ ] 2. Corpus harness in the repo + pinned corpus list
+- [x] 2. Corpus harness in the repo + pinned corpus list. Done 2026-12-14, not yet committed.
+  - `src/test/resources/csharp-corpus.txt` pins the 5 spike repositories (owner/repo, SHA, date).
+  - `CSharpCorpusProbe` (test sources) makes shallow checkouts of the pinned commits into `tmp/csharp-corpus` (git-ignored), fetching only when a checkout is missing or at another commit. It parses with SLL first and falls back to LL only when SLL fails. Per repository it prints files, files with errors, LL fallbacks, tokens, speed, slowest file and inactive `#if` text; error details go to `<corpusDir>/report.txt`.
+  - Run: `./gradlew csharpCorpusProbe [-PcorpusDir=...] [-Prepos=jellyfin,ShareX]`.
+  - First run (2026-12-14): 15,086 files, 0 syntax errors; LL fallback 0/8/12/14/6 (Newtonsoft.Json/jellyfin/ShareX/server/nopCommerce); Newtonsoft.Json has 13.30% of its text in inactive `#if` branches. This matches the spike.
+  - The BOM needs no stripping: the grammar treats `﻿` as whitespace, so offsets stay aligned.
+  - Test: `CSharpGrammarTest.corpusProbeReportsSyntaxErrors`.
+  - To extend later: step 5 adds the tree-sitter differential comparison to this probe.
 - [ ] 3. LangAST declarations and types + `CSharpFileProcessor` + `UMLModelAdapter` (milestone: class-level refactorings)
 - [ ] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings)
 - [ ] 5. `CSharpTreeGenerator` + differential harness; shape rules decided before expected files

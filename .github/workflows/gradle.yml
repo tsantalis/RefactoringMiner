@@ -66,9 +66,9 @@ jobs:
     - name: Build with Gradle Wrapper
       run: |
         if [ "${{ github.event_name }}" == 'pull_request' ]; then
-          ./gradlew build -x javadoc -Pnotoken
+          ./gradlew build -x javadoc -Pnotoken -Dorg.gradle.jvmargs=-Xmx2g
         else
-          ./gradlew build -x javadoc
+          ./gradlew build -x javadoc -Dorg.gradle.jvmargs=-Xmx2g
         fi
 
     - name: Archive Test Results

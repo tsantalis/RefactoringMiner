@@ -13,6 +13,8 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.refactoringminer.api.Refactoring;
 
+import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
+import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 
 public class CSharpFileProcessorTest {
@@ -98,6 +100,9 @@ public class CSharpFileProcessorTest {
 		assertEquals("T", cart.getTypeParameters().get(0).getName());
 		assertEquals("Serializable", cart.getAnnotations().get(0).getTypeName());
 		assertEquals(3, cart.getImportedTypes().size());
+		//the documentation comment is the Javadoc of the class, not one of its comments
+		assertEquals("/// <summary>A cart.</summary>", cart.getJavadoc().getFullText());
+		assertTrue(cart.getComments().isEmpty(), cart.getComments().toString());
 
 		assertTrue(classNamed(model, "Shop.Orders.IItem").isInterface());
 		assertTrue(classNamed(model, "Shop.Orders.Point").isStruct());
@@ -144,7 +149,6 @@ public class CSharpFileProcessorTest {
 		assertTrue(operations.get("operator +").isStatic());
 	}
 
-	//the refactorings that need no statement mapping; the method-level ones wait for the statements and expressions of step 4 of documentation/csharp-spike.md
 	@Test
 	public void classLevelRefactoringsAreDetected() throws Exception {
 		String changed = CART.replace("namespace Shop.Orders;", "namespace Shop.Checkout;")
@@ -155,5 +159,95 @@ public class CSharpFileProcessorTest {
 		assertTrue(refactorings.contains("Move Class\tShop.Orders.Cart moved to Shop.Checkout.Cart"), refactorings.toString());
 		assertTrue(refactorings.contains("Move And Rename Class\tShop.Orders.Point moved and renamed to Shop.Checkout.Vector"), refactorings.toString());
 		assertTrue(refactorings.contains("Change Attribute Type\tdiscount : decimal to discount : double in class Shop.Checkout.Cart"), refactorings.toString());
+	}
+
+	private static final String ORDERS = """
+			namespace Shop;
+
+			public class Orders
+			{
+			    private readonly Dictionary<string, Order> cache = new();
+
+			    [HttpGet("orders/{id}")]
+			    public decimal Total(string id, int count)
+			    {
+			        var order = cache[id];
+			        if (order is null || count <= 0)
+			        {
+			            throw new ArgumentException(nameof(id));
+			        }
+			        decimal sum = 0;
+			        foreach (var line in order.Lines)
+			        {
+			            sum += line.Price * line.Quantity;
+			        }
+			        return sum * count;
+			    }
+			}
+			""";
+
+	//the statements follow the Java model: a foreach is an enhanced for, a declaration declares its variables in the enclosing block, and a call is a call whatever the case of its name
+	@Test
+	public void bodiesFollowTheJavaModel() {
+		UMLClass orders = classNamed(model(ORDERS), "Shop.Orders");
+		UMLAttribute cache = orders.getAttributes().get(0);
+		assertEquals("new()", cache.getVariableDeclaration().getInitializer().getString());
+		assertEquals(1, cache.getVariableDeclaration().getInitializer().getCreations().size());
+		UMLOperation total = orders.getOperations().get(0);
+		List<String> leaves = total.getBody().getCompositeStatement().getLeaves().stream().map(AbstractCodeFragment::getString).toList();
+		assertEquals(List.of("var order = cache[id];\n", "throw new ArgumentException(nameof(id));\n", "decimal sum = 0;\n", "sum += line.Price * line.Quantity;\n", "return sum * count;\n"), leaves);
+		List<LocationInfo.CodeElementType> composites = total.getBody().getCompositeStatement().getInnerNodes().stream().map(c -> c.getLocationInfo().getCodeElementType()).toList();
+		assertEquals(List.of(LocationInfo.CodeElementType.BLOCK, LocationInfo.CodeElementType.IF_STATEMENT, LocationInfo.CodeElementType.BLOCK,
+				LocationInfo.CodeElementType.ENHANCED_FOR_STATEMENT, LocationInfo.CodeElementType.BLOCK), composites);
+		AbstractCodeFragment sum = total.getBody().getCompositeStatement().getLeaves().get(2);
+		VariableDeclaration declaration = sum.getVariableDeclarations().get(0);
+		assertEquals("sum : decimal", declaration.toString());
+		assertEquals(LocationInfo.CodeElementType.VARIABLE_DECLARATION_STATEMENT, declaration.getLocationInfo().getCodeElementType());
+		assertTrue(declaration.getScope().subsumes(total.getBody().getCompositeStatement().getLeaves().get(4).getLocationInfo()));
+		AbstractCodeFragment throwStatement = total.getBody().getCompositeStatement().getLeaves().get(1);
+		assertEquals("nameof(id)", throwStatement.getMethodInvocations().get(0).getString());
+		assertEquals("new ArgumentException(nameof(id))", throwStatement.getCreations().get(0).getString());
+	}
+
+	//the same refactorings as for the same change in Java, including the rename of the variable that receives the result of the extracted method
+	@Test
+	public void methodLevelRefactoringsAreDetected() throws Exception {
+		String changed = """
+				namespace Shop;
+
+				public class Orders
+				{
+				    private readonly Dictionary<string, Order> orders = new();
+
+				    [HttpGet("v2/orders/{id}")]
+				    public decimal Total(string id, int count)
+				    {
+				        var order = orders[id];
+				        if (order is null || count <= 0)
+				        {
+				            throw new ArgumentException(nameof(id));
+				        }
+				        decimal subtotal = Subtotal(order);
+				        return subtotal * count;
+				    }
+
+				    private static decimal Subtotal(Order order)
+				    {
+				        decimal sum = 0;
+				        foreach (var line in order.Lines)
+				        {
+				            sum += line.Price * line.Quantity;
+				        }
+				        return sum;
+				    }
+				}
+				""";
+		UMLModelDiff diff = model(ORDERS).diff(model(changed));
+		List<String> refactorings = diff.getRefactorings().stream().map(Refactoring::toString).toList();
+		assertTrue(refactorings.contains("Rename Attribute\tcache : Dictionary<string,Order> to orders : Dictionary<string,Order> in class Shop.Orders"), refactorings.toString());
+		assertTrue(refactorings.contains("Extract Method\tprivate Subtotal(order Order) : decimal extracted from public Total(id string, count int) : decimal in class Shop.Orders"), refactorings.toString());
+		assertTrue(refactorings.contains("Modify Method Annotation\t@HttpGet(\"orders/{id}\") to @HttpGet(\"v2/orders/{id}\") in method public Total(id string, count int) : decimal from class Shop.Orders"), refactorings.toString());
+		assertTrue(refactorings.contains("Rename Variable\tsum : decimal to subtotal : decimal in method public Total(id string, count int) : decimal from class Shop.Orders"), refactorings.toString());
+		assertEquals(4, refactorings.size(), refactorings.toString());
 	}
 }

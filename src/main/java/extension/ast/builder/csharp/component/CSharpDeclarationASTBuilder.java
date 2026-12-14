@@ -35,9 +35,6 @@ public class CSharpDeclarationASTBuilder {
 
     protected final CSharpASTBuilder mainBuilder;
 
-    //the statements and expressions wait for their builders and C# visitor (step 4 of documentation/csharp-spike.md): until then the bodies are empty blocks
-    //and the initializers, default values and attribute arguments are left out, as the stub builders give wrong statements and holes
-    private static final boolean BUILD_CODE = false;
 
     public CSharpDeclarationASTBuilder(CSharpASTBuilder mainBuilder) {
         this.mainBuilder = mainBuilder;
@@ -546,6 +543,43 @@ public class CSharpDeclarationASTBuilder {
         method.setAbstract(method.hasModifier("abstract") || (interfaceMember && method.getBody() == null && !method.hasModifier("static")));
     }
 
+    //a function declared in a body, i.e., static int Square(int x) => x * x;
+    public LangMethodDeclaration localFunction(CSharpParser.Local_function_declarationContext ctx) {
+        CSharpParser.Local_function_headerContext header = ctx.local_function_header();
+        CSharpParser.Local_function_bodyContext bodyContext = ctx.local_function_body();
+        boolean returnsValue = header.return_type().getText().equals("void") == false;
+        LangBlock body = null;
+        if (bodyContext.block() != null) {
+            body = block(bodyContext.block());
+        }
+        else if (bodyContext.throwable_expression() != null) {
+            body = expressionBody(bodyContext.throwable_expression(), bodyContext, returnsValue);
+        }
+        LangMethodDeclaration method = LangASTNodeFactory.createMethodDeclaration(header.identifier().getText(), ctx, parameters(header.formal_parameter_list()), body);
+        setReturnType(method, header.return_type());
+        if (header.type_parameter_list() != null) {
+            for (CSharpParser.Type_parameterContext parameter : header.type_parameter_list().type_parameter()) {
+                method.getTypeParameters().add(LangASTNodeFactory.createSingleVariableDeclaration(parameter.identifier().getText(), null, parameter.identifier(), PositionUtils.getPositionInfo(parameter)));
+            }
+        }
+        List<LangAnnotation> annotations = annotations(header.attributes());
+        if (!annotations.isEmpty()) {
+            method.setLangAnnotations(annotations);
+            annotations.forEach(method::addChild);
+        }
+        if (header.local_function_modifiers() != null) {
+            for (int i = 0; i < header.local_function_modifiers().getChildCount(); i++) {
+                if (header.local_function_modifiers().getChild(i) instanceof TerminalNode terminal) {
+                    method.addModifier(new LangSimpleName(terminal.getText(), PositionUtils.getPositionInfo(terminal.getSymbol())));
+                }
+            }
+        }
+        method.setVisibility(Visibility.PRIVATE);
+        method.setStatic(method.hasModifier("static"));
+        method.setAsync(method.hasModifier("async"));
+        return method;
+    }
+
     /** Parameters **/
 
     private List<LangSingleVariableDeclaration> parameters(CSharpParser.Formal_parameter_listContext list) {
@@ -605,15 +639,11 @@ public class CSharpDeclarationASTBuilder {
     /** Bodies **/
 
     private LangASTNode code(ParserRuleContext context) {
-        return BUILD_CODE && context != null ? mainBuilder.visit(context) : null;
+        return context != null ? mainBuilder.expression(context) : null;
     }
 
     private LangBlock block(CSharpParser.BlockContext block) {
-        if (!BUILD_CODE) {
-            return LangASTNodeFactory.createBlock(block, new ArrayList<>());
-        }
-        LangASTNode node = mainBuilder.visit(block);
-        return node instanceof LangBlock langBlock ? langBlock : null;
+        return mainBuilder.block(block);
     }
 
     private LangBlock body(CSharpParser.BodyContext body, boolean returnsValue) {
@@ -633,9 +663,6 @@ public class CSharpDeclarationASTBuilder {
     private LangBlock expressionBody(CSharpParser.Throwable_expressionContext expression, ParserRuleContext context, boolean returnsValue) {
         LangASTNode value = code(expression);
         List<LangASTNode> statements = new ArrayList<>();
-        if (!BUILD_CODE) {
-            return LangASTNodeFactory.createBlock(expression, statements);
-        }
         if (value != null) {
             statements.add(returnsValue ? LangASTNodeFactory.createReturnStatement(value, expression) : LangASTNodeFactory.createExpressionStatement(value, expression));
         }

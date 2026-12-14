@@ -75,4 +75,14 @@ public interface LangASTVisitor {
 	void visit(LangImportStatement.LangImportItem langImportItem);
     void visit(LangTemplateStringExpression langTemplateStringExpression);
     void visit(LangTemplateExpressionPart langTemplateExpressionPart);
+    //the C# nodes, which the Python visitors do not meet
+    default void visit(extension.ast.node.statement.LangVariableDeclarationStatement statement) {}
+    default void visit(extension.ast.node.statement.LangDoStatement statement) {}
+    default void visit(extension.ast.node.statement.LangLockStatement statement) {}
+    default void visit(extension.ast.node.statement.LangLabeledStatement statement) {}
+    default void visit(extension.ast.node.statement.LangGotoStatement statement) {}
+    default void visit(extension.ast.node.expression.LangObjectCreation creation) {}
+    default void visit(extension.ast.node.expression.LangCastExpression cast) {}
+    default void visit(extension.ast.node.expression.LangIsExpression isExpression) {}
+    default void visit(extension.ast.node.expression.LangTokenExpression tokenExpression) {}
 }

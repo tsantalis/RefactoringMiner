@@ -11,7 +11,8 @@ import java.util.List;
 public class LangWithStatement extends LangStatement {
 
     private List<LangASTNode> contextItems = new ArrayList<>();
-    private LangBlock body;
+    //a block, or a C# using statement without braces, i.e., using (a) using (b) { ... }
+    private LangASTNode body;
 
     public LangWithStatement() {
         super(NodeTypeEnum.WITH_STATEMENT);
@@ -21,7 +22,7 @@ public class LangWithStatement extends LangStatement {
         super(NodeTypeEnum.WITH_STATEMENT, positionInfo);
     }
 
-    public LangWithStatement(PositionInfo positionInfo, List<LangASTNode> contextItems, LangBlock body) {
+    public LangWithStatement(PositionInfo positionInfo, List<LangASTNode> contextItems, LangASTNode body) {
         super(NodeTypeEnum.WITH_STATEMENT, positionInfo);
         this.contextItems = contextItems;
         this.body = body;
@@ -47,11 +48,11 @@ public class LangWithStatement extends LangStatement {
         this.contextItems = contextItems;
     }
 
-    public LangBlock getBody() {
+    public LangASTNode getBody() {
         return body;
     }
 
-    public void setBody(LangBlock body) {
+    public void setBody(LangASTNode body) {
         this.body = body;
     }
 

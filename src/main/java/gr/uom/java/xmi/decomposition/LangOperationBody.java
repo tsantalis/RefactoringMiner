@@ -22,6 +22,11 @@ import extension.ast.node.statement.LangAssertStatement;
 import extension.ast.node.statement.LangAsyncStatement;
 import extension.ast.node.statement.LangBlock;
 import extension.ast.node.statement.LangBreakStatement;
+import extension.ast.node.statement.LangDoStatement;
+import extension.ast.node.statement.LangGotoStatement;
+import extension.ast.node.statement.LangLabeledStatement;
+import extension.ast.node.statement.LangLockStatement;
+import extension.ast.node.statement.LangVariableDeclarationStatement;
 import extension.ast.node.statement.LangCaseStatement;
 import extension.ast.node.statement.LangCatchClause;
 import extension.ast.node.statement.LangContinueStatement;
@@ -144,7 +149,9 @@ public class LangOperationBody extends OperationBody {
 		else if(statement instanceof LangForStatement) {
 			LangForStatement forStatement = (LangForStatement)statement;
 			CompositeStatementObject child = null;
-			if(forStatement.getUpdates().isEmpty() && forStatement.getInitializers().size() >= 1) {
+			//a Python for always iterates, while a C# for states whether it is a foreach
+			boolean enhanced = forStatement.getEnhanced() != null ? forStatement.getEnhanced() : forStatement.getUpdates().isEmpty() && forStatement.getInitializers().size() >= 1;
+			if(enhanced) {
 				child = new CompositeStatementObject(cu, sourceFolder, filePath, forStatement, parent.getDepth()+1, CodeElementType.ENHANCED_FOR_STATEMENT, fileContent);
 				parent.addStatement(child);
 				List<LangSingleVariableDeclaration> initializers = forStatement.getInitializers();
@@ -164,6 +171,11 @@ public class LangOperationBody extends OperationBody {
 				parent.addStatement(child);
 				List<LangSingleVariableDeclaration> initializers = forStatement.getInitializers();
 				for(LangSingleVariableDeclaration initializer : initializers) {
+					AbstractExpression abstractExpression = new AbstractExpression(cu, sourceFolder, filePath, initializer, CodeElementType.FOR_STATEMENT_INITIALIZER, container, activeVariableDeclarations, fileContent);
+					child.addExpression(abstractExpression);
+				}
+				//the initializers that are expressions, i.e., i = 0 in C# for (i = 0; i < n; i++)
+				for(LangASTNode initializer : forStatement.getInitializerExpressions()) {
 					AbstractExpression abstractExpression = new AbstractExpression(cu, sourceFolder, filePath, initializer, CodeElementType.FOR_STATEMENT_INITIALIZER, container, activeVariableDeclarations, fileContent);
 					child.addExpression(abstractExpression);
 				}
@@ -216,6 +228,9 @@ public class LangOperationBody extends OperationBody {
 			List<LangCaseStatement> switchStatements = switchStatement.getCases();
 			for(LangCaseStatement switchStatement2 : switchStatements)
 				processStatement(cu, sourceFolder, filePath, child, switchStatement2, fileContent);
+			//the labels and statements of a C# switch, which are the children of the switch, as in Java
+			for(LangASTNode sectionStatement : switchStatement.getSectionStatements())
+				processStatement(cu, sourceFolder, filePath, child, sectionStatement, fileContent);
 		}
 		else if(statement instanceof LangCaseStatement) {
 			LangCaseStatement switchCase = (LangCaseStatement)statement;
@@ -327,6 +342,41 @@ public class LangOperationBody extends OperationBody {
 				}
 			}
 		}
+		else if(statement instanceof LangVariableDeclarationStatement declarationStatement) {
+			StatementObject child = new StatementObject(cu, sourceFolder, filePath, declarationStatement, parent.getDepth()+1, CodeElementType.VARIABLE_DECLARATION_STATEMENT, container, activeVariableDeclarations, fileContent);
+			parent.addStatement(child);
+			addStatementInVariableScopes(child);
+			addAllInActiveVariableDeclarations(child.getVariableDeclarations());
+		}
+		else if(statement instanceof LangDoStatement doStatement) {
+			CompositeStatementObject child = new CompositeStatementObject(cu, sourceFolder, filePath, doStatement, parent.getDepth()+1, CodeElementType.DO_STATEMENT, fileContent);
+			parent.addStatement(child);
+			AbstractExpression abstractExpression = new AbstractExpression(cu, sourceFolder, filePath, doStatement.getCondition(), CodeElementType.DO_STATEMENT_CONDITION, container, activeVariableDeclarations, fileContent);
+			child.addExpression(abstractExpression);
+			addStatementInVariableScopes(child);
+			processStatement(cu, sourceFolder, filePath, child, doStatement.getBody(), fileContent);
+		}
+		else if(statement instanceof LangLockStatement lockStatement) {
+			//a C# lock is a Java synchronized statement
+			CompositeStatementObject child = new CompositeStatementObject(cu, sourceFolder, filePath, lockStatement, parent.getDepth()+1, CodeElementType.SYNCHRONIZED_STATEMENT, fileContent);
+			parent.addStatement(child);
+			AbstractExpression abstractExpression = new AbstractExpression(cu, sourceFolder, filePath, lockStatement.getExpression(), CodeElementType.SYNCHRONIZED_STATEMENT_EXPRESSION, container, activeVariableDeclarations, fileContent);
+			child.addExpression(abstractExpression);
+			addStatementInVariableScopes(child);
+			processStatement(cu, sourceFolder, filePath, child, lockStatement.getBody(), fileContent);
+		}
+		else if(statement instanceof LangLabeledStatement labeledStatement) {
+			CompositeStatementObject child = new CompositeStatementObject(cu, sourceFolder, filePath, labeledStatement, parent.getDepth()+1, CodeElementType.LABELED_STATEMENT, fileContent);
+			child.setLabel(labeledStatement.getLabel());
+			parent.addStatement(child);
+			addStatementInVariableScopes(child);
+			processStatement(cu, sourceFolder, filePath, child, labeledStatement.getStatement(), fileContent);
+		}
+		else if(statement instanceof LangGotoStatement gotoStatement) {
+			StatementObject child = new StatementObject(cu, sourceFolder, filePath, gotoStatement, parent.getDepth()+1, CodeElementType.GOTO_STATEMENT, container, activeVariableDeclarations, fileContent);
+			parent.addStatement(child);
+			addStatementInVariableScopes(child);
+		}
 		else if(statement instanceof LangBreakStatement) {
 			LangBreakStatement breakStatement = (LangBreakStatement)statement;
 			StatementObject child = new StatementObject(cu, sourceFolder, filePath, breakStatement, parent.getDepth()+1, CodeElementType.BREAK_STATEMENT, container, activeVariableDeclarations, fileContent);
@@ -362,7 +412,7 @@ public class LangOperationBody extends OperationBody {
 			addStatementInVariableScopes(child);
 			List<VariableDeclaration> variableDeclarations = child.getVariableDeclarations();
 			addAllInActiveVariableDeclarations(variableDeclarations);
-			LangBlock body = withStatement.getBody();
+			LangASTNode body = withStatement.getBody();
 			processStatement(cu, sourceFolder, filePath, child, body, fileContent);
 		}
 		else if(statement instanceof LangImportStatement) {	
@@ -400,7 +450,9 @@ public class LangOperationBody extends OperationBody {
 		else if(statement instanceof LangMethodDeclaration) {
 			LangMethodDeclaration methodDecl = (LangMethodDeclaration)statement;
 			String className = container.getClassName() + "." + container.getName();
-			UMLOperation nested = createUMLOperation(methodDecl, className, sourceFolder, filePath, fileContent, comments, activeVariableDeclarations);
+			UMLOperation nested = cu.getLanguage() == extension.base.LangSupportedEnum.CSHARP ?
+					extension.umladapter.CSharpModelAdapter.createLocalFunction(methodDecl, className, sourceFolder, filePath, fileContent, comments, activeVariableDeclarations) :
+					createUMLOperation(methodDecl, className, sourceFolder, filePath, fileContent, comments, activeVariableDeclarations);
 			nested.setConditionallyCreated(conditionallyCreated(parent));
 			//like the functions of a module, the functions nested in the module code or in a function of a module are not bound to an instance
 			if(container instanceof ModuleContainer || (container instanceof UMLOperation operation && operation.isStatic())) {

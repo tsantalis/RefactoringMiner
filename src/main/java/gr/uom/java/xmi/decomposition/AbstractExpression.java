@@ -62,7 +62,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 
 	public AbstractExpression(LangCompilationUnit cu, String sourceFolder, String filePath, LangASTNode langASTNode, CodeElementType codeElementType, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
 		super(new LocationInfo(cu, sourceFolder, filePath, langASTNode, codeElementType));
-		LangVisitor visitor = new LangVisitor(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+		LangVisitor visitor = LangVisitor.create(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
 		langASTNode.accept(visitor);
 		this.variables = compact(visitor.getVariables());
 		this.types = compact(visitor.getTypes());

@@ -34,6 +34,9 @@ public enum OperatorEnum {
     WALRUS(":=", OperatorCategory.ASSIGNMENT),
 
     // Comparison operators
+    NULL_COALESCING_ASSIGN("??=", OperatorCategory.ASSIGNMENT),
+    UNSIGNED_RIGHT_SHIFT_ASSIGN(">>>=", OperatorCategory.ASSIGNMENT),
+
     GREATER_THAN(">", OperatorCategory.COMPARISON),
     LESS_THAN("<", OperatorCategory.COMPARISON),
     GREATER_EQUAL(">=", OperatorCategory.COMPARISON),
@@ -44,6 +47,10 @@ public enum OperatorEnum {
 
     // Logical operators
     AND("and", OperatorCategory.LOGICAL),
+    CONDITIONAL_AND("&&", OperatorCategory.LOGICAL),
+    CONDITIONAL_OR("||", OperatorCategory.LOGICAL),
+    LOGICAL_NOT("!", OperatorCategory.LOGICAL),
+    NULL_COALESCING("??", OperatorCategory.LOGICAL),
     OR("or", OperatorCategory.LOGICAL),
     NOT("not", OperatorCategory.LOGICAL),
 
@@ -54,6 +61,9 @@ public enum OperatorEnum {
     BITWISE_NOT("~", OperatorCategory.BITWISE),
     LEFT_SHIFT("<<", OperatorCategory.BITWISE),
     RIGHT_SHIFT(">>", OperatorCategory.BITWISE),
+    UNSIGNED_RIGHT_SHIFT(">>>", OperatorCategory.BITWISE),
+    //the C# range operator, i.e., a..b, and its open forms ..b and a..
+    RANGE("..", OperatorCategory.ARITHMETIC),
 
     // Membership operators
     IN("in", OperatorCategory.MEMBERSHIP),

@@ -1,5 +1,7 @@
 package extension.ast.stringifier;
 
+import java.util.List;
+
 import extension.ast.node.LangASTNode;
 import extension.ast.node.declaration.LangMethodDeclaration;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
@@ -14,33 +16,17 @@ import extension.ast.node.pattern.LangVariablePattern;
 import extension.ast.node.statement.*;
 import extension.ast.node.unit.LangCompilationUnit;
 
-import java.util.List;
-
+/**
+ * Prints C# nodes the way RefactoringMiner prints Java nodes: a leaf statement ends with ";\n", a case label is "case X:\n",
+ * a composite statement is printed as its header and its body, and the expressions keep the C# syntax, i.e., a?.b, x => y, new T(a).
+ */
 public class CSharpASTFlattener implements LangASTFlattener {
 
     private final StringBuilder builder = new StringBuilder();
-    private int indentLevel = 0;
-    private static final String INDENT = "    ";
-
-    private final LangASTNode root; // generic root node
+    private final LangASTNode root;
 
     public CSharpASTFlattener(LangASTNode root) {
         this.root = root;
-    }
-
-    private void indent() {
-        builder.append(INDENT.repeat(Math.max(0, indentLevel)));
-    }
-
-    private void newline() {
-        builder.append("\n");
-    }
-
-    //the stub expression builder leaves holes for the expressions it does not build yet (step 4 of documentation/csharp-spike.md)
-    private void print(LangASTNode node) {
-        if (node != null) {
-            node.accept(this);
-        }
     }
 
     @Override
@@ -48,120 +34,353 @@ public class CSharpASTFlattener implements LangASTFlattener {
         return builder.toString();
     }
 
+    private void list(List<? extends LangASTNode> nodes) {
+        for (int i = 0; i < nodes.size(); i++) {
+            if (i > 0) builder.append(", ");
+            nodes.get(i).accept(this);
+        }
+    }
+
+    //the body of a composite statement, i.e., { f(); } of while (x) { f(); }, and a single statement without braces
+    private void body(LangASTNode body) {
+        if (body instanceof LangBlock) {
+            body.accept(this);
+        }
+        else if (body != null) {
+            builder.append("{\n");
+            body.accept(this);
+            builder.append("}\n");
+        }
+    }
+
+    /** Declarations **/
+
     @Override
     public void visit(LangCompilationUnit unit) {
-        List<LangASTNode> children = unit.getChildren();
-        for (LangASTNode child : children) {
-            if (child != null) print(child);
+        for (LangASTNode child : unit.getChildren()) {
+            child.accept(this);
         }
     }
 
     @Override
     public void visit(LangTypeDeclaration type) {
-        indent();
-        builder.append("class ").append(type.getName());
-        List<LangSimpleName> superClasses = type.getSuperClassNames();
-        if (superClasses != null && !superClasses.isEmpty()) {
-            builder.append(" : ");
-            for (int i = 0; i < superClasses.size(); i++) {
-                builder.append(superClasses.get(i).getIdentifier());
-                if (i < superClasses.size() - 1) builder.append(", ");
-            }
+        builder.append("class ").append(type.getName()).append(" {\n");
+        for (LangASTNode child : type.getChildren()) {
+            child.accept(this);
         }
-        newline();
-        indent();
-        builder.append("{");
-        newline();
-        indentLevel++;
-        List<LangASTNode> children = type.getChildren();
-        for (LangASTNode child : children) {
-            if (child != null) print(child);
-        }
-        indentLevel--;
-        indent();
-        builder.append("}");
-        newline();
+        builder.append("}\n");
     }
 
     @Override
     public void visit(LangMethodDeclaration method) {
-        indent();
-        if (method.isAsync()) {
-            builder.append("async ");
+        if (method.getReturnTypeAnnotation() != null) {
+            builder.append(method.getReturnTypeAnnotation()).append(" ");
         }
-        // We don't know return type here; output method name and parameters
         builder.append(method.getName()).append("(");
-        List<LangSingleVariableDeclaration> parameters = method.getParameters();
-        for (int i = 0; i < parameters.size(); i++) {
-            print(parameters.get(i));
-            if (i < parameters.size() - 1) builder.append(", ");
-        }
-        builder.append(") {");
-        newline();
-        indentLevel++;
+        list(method.getParameters());
+        builder.append(")");
         if (method.getBody() != null) {
-            for (LangASTNode stmt : method.getBody().getStatements()) {
-                if (stmt != null) print(stmt);
-            }
+            builder.append(" ");
+            method.getBody().accept(this);
         }
-        indentLevel--;
-        indent();
-        builder.append("}");
-        newline();
+        else {
+            builder.append(";\n");
+        }
+    }
+
+    //int x = 1 in a declaration, x in an implicitly typed lambda
+    @Override
+    public void visit(LangSingleVariableDeclaration declaration) {
+        if (declaration.getTypeName() != null) {
+            builder.append(declaration.getTypeName()).append(" ");
+        }
+        builder.append(declaration.getLangSimpleName().getIdentifier());
+        if (declaration.getDefaultValue() != null) {
+            builder.append(" = ");
+            declaration.getDefaultValue().accept(this);
+        }
     }
 
     @Override
-    public void visit(LangSingleVariableDeclaration var) {
-        if (var.getLangSimpleName() != null) {
-            print(var.getLangSimpleName());
+    public void visit(LangVariableDeclarationStatement statement) {
+        for (String keyword : statement.getKeywords()) {
+            builder.append(keyword).append(" ");
+        }
+        builder.append(statement.getTypeName()).append(" ");
+        List<LangSingleVariableDeclaration> declarators = statement.getDeclarators();
+        for (int i = 0; i < declarators.size(); i++) {
+            if (i > 0) builder.append(", ");
+            LangSingleVariableDeclaration declarator = declarators.get(i);
+            builder.append(declarator.getLangSimpleName().getIdentifier());
+            if (declarator.getDefaultValue() != null) {
+                builder.append(" = ");
+                declarator.getDefaultValue().accept(this);
+            }
+        }
+        //a resource of a using statement is a declaration expression, i.e., var s = Open() in using (var s = Open())
+        if (!(statement.getParent() instanceof LangWithStatement)) {
+            builder.append(";\n");
         }
     }
+
+    @Override
+    public void visit(LangAnnotation annotation) {
+        builder.append("[").append(annotation.getName());
+        if (annotation.getArguments() != null && !annotation.getArguments().isEmpty()) {
+            builder.append("(");
+            list(annotation.getArguments());
+            builder.append(")");
+        }
+        builder.append("]");
+    }
+
+    @Override
+    public void visit(LangImportStatement statement) {
+        for (LangImportStatement.LangImportItem item : statement.getImports()) {
+            builder.append("using ");
+            if (item.getAlias() != null && !item.getAlias().isEmpty()) {
+                builder.append(item.getAlias()).append(" = ");
+            }
+            builder.append(item.getName()).append(";\n");
+        }
+    }
+
+    @Override
+    public void visit(LangImportStatement.LangImportItem item) {
+        builder.append(item.getName());
+    }
+
+    @Override
+    public void visit(LangComment comment) {
+        builder.append(comment.getContent());
+    }
+
+    /** Statements **/
 
     @Override
     public void visit(LangBlock block) {
-        if (block.getStatements().isEmpty()) {
+        builder.append("{\n");
+        for (LangASTNode statement : block.getStatements()) {
+            statement.accept(this);
+        }
+        builder.append("}\n");
+    }
+
+    @Override
+    public void visit(LangExpressionStatement statement) {
+        statement.getExpression().accept(this);
+        builder.append(";\n");
+    }
+
+    @Override
+    public void visit(LangReturnStatement statement) {
+        builder.append("return");
+        if (statement.getExpression() != null) {
+            builder.append(" ");
+            statement.getExpression().accept(this);
+        }
+        builder.append(";\n");
+    }
+
+    @Override
+    public void visit(LangThrowStatement statement) {
+        builder.append("throw");
+        if (!statement.getExpressions().isEmpty()) {
+            builder.append(" ");
+            list(statement.getExpressions());
+        }
+        builder.append(";\n");
+    }
+
+    @Override
+    public void visit(LangYieldStatement statement) {
+        if (statement.getExpression() == null) {
+            builder.append("yield break;\n");
             return;
         }
-        for (LangASTNode stmt : block.getStatements()) {
-            if (stmt != null) print(stmt);
-        }
+        builder.append("yield return ");
+        statement.getExpression().accept(this);
+        builder.append(";\n");
     }
 
     @Override
-    public void visit(LangReturnStatement stmt) {
-        indent();
-        builder.append("return");
-        if (stmt.getExpression() != null) {
+    public void visit(LangBreakStatement statement) {
+        builder.append("break;\n");
+    }
+
+    @Override
+    public void visit(LangContinueStatement statement) {
+        builder.append("continue;\n");
+    }
+
+    @Override
+    public void visit(LangPassStatement statement) {
+        builder.append(";\n");
+    }
+
+    @Override
+    public void visit(LangGotoStatement statement) {
+        builder.append("goto ").append(statement.getTarget());
+        if (statement.getCaseExpression() != null) {
             builder.append(" ");
-            print(stmt.getExpression());
+            statement.getCaseExpression().accept(this);
         }
-        builder.append(";");
-        newline();
+        builder.append(";\n");
     }
 
     @Override
-    public void visit(LangInfixExpression expr) {
-        print(expr.getLeft());
-        builder.append(" ").append(expr.getOperator().getSymbol()).append(" ");
-        print(expr.getRight());
+    public void visit(LangLabeledStatement statement) {
+        builder.append(statement.getLabel()).append(": ");
+        statement.getStatement().accept(this);
     }
 
     @Override
-    public void visit(LangMethodInvocation call) {
-        //the stub expression builder leaves the callee out (step 4 of documentation/csharp-spike.md)
-        if (call.getExpression() != null) {
-            print(call.getExpression());
+    public void visit(LangIfStatement statement) {
+        builder.append("if (");
+        statement.getCondition().accept(this);
+        builder.append(") ");
+        body(statement.getBody());
+        if (statement.getElseBody() != null) {
+            builder.append("else ");
+            body(statement.getElseBody());
         }
-        List<LangASTNode> arguments = call.getArguments();
-        builder.append("(");
-        if (arguments != null) {
-            for (int i = 0; i < arguments.size(); i++) {
-                print(arguments.get(i));
-                if (i != arguments.size() - 1) builder.append(", ");
+    }
+
+    @Override
+    public void visit(LangWhileStatement statement) {
+        builder.append("while (");
+        statement.getCondition().accept(this);
+        builder.append(") ");
+        body(statement.getBody());
+    }
+
+    @Override
+    public void visit(LangDoStatement statement) {
+        builder.append("do ");
+        body(statement.getBody());
+        builder.append("while (");
+        statement.getCondition().accept(this);
+        builder.append(");\n");
+    }
+
+    @Override
+    public void visit(LangForStatement statement) {
+        if (Boolean.TRUE.equals(statement.getEnhanced())) {
+            builder.append("foreach (");
+            list(statement.getInitializers());
+            builder.append(" in ");
+            statement.getCondition().accept(this);
+        }
+        else {
+            builder.append("for (");
+            List<LangSingleVariableDeclaration> declarations = statement.getInitializers();
+            if (!declarations.isEmpty()) {
+                builder.append(declarations.get(0).getTypeName()).append(" ");
+                for (int i = 0; i < declarations.size(); i++) {
+                    if (i > 0) builder.append(", ");
+                    builder.append(declarations.get(i).getLangSimpleName().getIdentifier());
+                    if (declarations.get(i).getDefaultValue() != null) {
+                        builder.append(" = ");
+                        declarations.get(i).getDefaultValue().accept(this);
+                    }
+                }
             }
+            list(statement.getInitializerExpressions());
+            builder.append("; ");
+            if (statement.getCondition() != null) {
+                statement.getCondition().accept(this);
+            }
+            builder.append("; ");
+            list(statement.getUpdates());
         }
-        builder.append(")");
+        builder.append(") ");
+        body(statement.getBody());
     }
+
+    @Override
+    public void visit(LangSwitchStatement statement) {
+        builder.append("switch (");
+        statement.getExpression().accept(this);
+        builder.append(") {\n");
+        for (LangASTNode sectionStatement : statement.getSectionStatements()) {
+            sectionStatement.accept(this);
+        }
+        builder.append("}\n");
+    }
+
+    //case 1:, case int n when n > 0:, default:
+    @Override
+    public void visit(LangCaseStatement statement) {
+        if (statement.getPattern() == null) {
+            builder.append("default");
+        }
+        else {
+            builder.append("case ");
+            statement.getPattern().accept(this);
+        }
+        if (statement.getGuard() != null) {
+            builder.append(" when ");
+            statement.getGuard().accept(this);
+        }
+        builder.append(":\n");
+    }
+
+    @Override
+    public void visit(LangTryStatement statement) {
+        builder.append("try ");
+        statement.getBody().accept(this);
+        for (LangCatchClause catchClause : statement.getCatchClauses()) {
+            catchClause.accept(this);
+        }
+        if (statement.getFinallyBlock() != null) {
+            builder.append("finally ");
+            statement.getFinallyBlock().accept(this);
+        }
+    }
+
+    @Override
+    public void visit(LangCatchClause catchClause) {
+        builder.append("catch ");
+        if (!catchClause.getExceptionTypes().isEmpty()) {
+            builder.append("(");
+            catchClause.getExceptionTypes().get(0).accept(this);
+            if (catchClause.getExceptionVariable() != null) {
+                builder.append(" ");
+                catchClause.getExceptionVariable().accept(this);
+            }
+            builder.append(") ");
+        }
+        if (catchClause.getFilter() != null) {
+            builder.append("when (");
+            catchClause.getFilter().accept(this);
+            builder.append(") ");
+        }
+        catchClause.getBody().accept(this);
+    }
+
+    @Override
+    public void visit(LangLockStatement statement) {
+        builder.append("lock (");
+        statement.getExpression().accept(this);
+        builder.append(") ");
+        body(statement.getBody());
+    }
+
+    //using (var s = Open()) { ... }, whose resource is printed alone as var s = Open()
+    @Override
+    public void visit(LangWithStatement statement) {
+        builder.append("using (");
+        list(statement.getContextItems());
+        builder.append(") ");
+        body(statement.getBody());
+    }
+
+    @Override
+    public void visit(LangWithContextItem item) {
+        item.getContextExpression().accept(this);
+    }
+
+    /** Expressions **/
 
     @Override
     public void visit(LangSimpleName name) {
@@ -169,453 +388,267 @@ public class CSharpASTFlattener implements LangASTFlattener {
     }
 
     @Override
-    public void visit(LangIfStatement stmt) {
-        indent();
-        builder.append("if (");
-        print(stmt.getCondition());
-        builder.append(") {");
-        newline();
-        indentLevel++;
-        print(stmt.getBody());
-        indentLevel--;
-        indent();
-        builder.append("}");
-        LangASTNode elseBody = stmt.getElseBody();
-        while (elseBody instanceof LangIfStatement elif) {
-            builder.append(" else if (");
-            print(elif.getCondition());
-            builder.append(") {");
-            newline();
-            indentLevel++;
-            print(elif.getBody());
-            indentLevel--;
-            indent();
-            builder.append("}");
-            elseBody = elif.getElseBody();
+    public void visit(LangFieldAccess access) {
+        access.getExpression().accept(this);
+        builder.append(access.isNullConditional() ? "?." : ".");
+        access.getName().accept(this);
+    }
+
+    @Override
+    public void visit(LangIndexAccess access) {
+        access.getTarget().accept(this);
+        builder.append(access.isNullConditional() ? "?[" : "[");
+        LangASTNode index = access.getIndex();
+        if (index instanceof LangTupleLiteral tuple) {
+            list(tuple.getElements());
         }
-        if (elseBody != null) {
-            builder.append(" else {");
-            newline();
-            indentLevel++;
-            print(elseBody);
-            indentLevel--;
-            indent();
-            builder.append("}");
-        }
-        newline();
-    }
-
-    @Override
-    public void visit(LangWhileStatement stmt) {
-        indent();
-        builder.append("while (");
-        print(stmt.getCondition());
-        builder.append(") {");
-        newline();
-        indentLevel++;
-        print(stmt.getBody());
-        indentLevel--;
-        indent();
-        builder.append("}");
-        newline();
-    }
-
-    @Override
-    public void visit(LangForStatement stmt) {
-        // Approximate as C# foreach(variable in collection)
-        indent();
-        builder.append("foreach (");
-        if (stmt.getCondition() != null) {
-            print(stmt.getCondition());
-        }
-        builder.append(" in ");
-        List<? extends LangASTNode> inits = stmt.getInitializers();
-        for (int i = 0; i < inits.size(); i++) {
-            print(inits.get(i));
-            if (i < inits.size() - 1) builder.append(", ");
-        }
-        builder.append(") {");
-        newline();
-        indentLevel++;
-        print(stmt.getBody());
-        indentLevel--;
-        indent();
-        builder.append("}");
-        newline();
-    }
-
-    @Override
-    public void visit(LangExpressionStatement stmt) {
-        indent();
-        if (stmt.getExpression() != null) {
-            print(stmt.getExpression());
-        }
-        builder.append(";");
-        newline();
-    }
-
-    @Override
-    public void visit(LangAssignment assign) {
-        print(assign.getLeftSide());
-        builder.append(" = ");
-        print(assign.getRightSide());
-    }
-
-    @Override
-    public void visit(LangBooleanLiteral lit) {
-        builder.append(lit.getValue());
-    }
-
-    @Override
-    public void visit(LangNumberLiteral lit) {
-        builder.append(lit.getValue());
-    }
-
-    @Override
-    public void visit(LangStringLiteral lit) {
-        builder.append("\"").append(lit.getValue()).append("\"");
-    }
-
-    @Override
-    public void visit(LangListLiteral lit) {
-        builder.append("[");
-        List<LangASTNode> elems = lit.getElements();
-        for (int i = 0; i < elems.size(); i++) {
-            print(elems.get(i));
-            if (i < elems.size() - 1) builder.append(", ");
+        else {
+            index.accept(this);
         }
         builder.append("]");
     }
 
+    //f<T>(name: a, ref b, out var c)
     @Override
-    public void visit(LangFieldAccess access) {
-        print(access.getExpression());
-        builder.append(".");
-        print(access.getName());
-    }
-
-    @Override
-    public void visit(LangDictionaryLiteral dict) {
-        builder.append("{");
-        List<LangDictionaryLiteral.Entry> entries = dict.getEntries();
-        for (int i = 0; i < entries.size(); i++) {
-            LangDictionaryLiteral.Entry e = entries.get(i);
-            print(e.getKey());
-            builder.append(": ");
-            print(e.getValue());
-            if (i < entries.size() - 1) builder.append(", ");
+    public void visit(LangMethodInvocation call) {
+        call.getExpression().accept(this);
+        if (call.getTypeArguments() != null) {
+            builder.append(call.getTypeArguments());
         }
-        builder.append("}");
-    }
-
-    @Override
-    public void visit(LangTupleLiteral tuple) {
         builder.append("(");
-        List<LangASTNode> elems = tuple.getElements();
-        for (int i = 0; i < elems.size(); i++) {
-            print(elems.get(i));
-            if (i < elems.size() - 1) builder.append(", ");
+        arguments(call.getArguments(), call.getArgumentPrefixes());
+        builder.append(")");
+    }
+
+    private void arguments(List<LangASTNode> arguments, List<String> prefixes) {
+        for (int i = 0; i < arguments.size(); i++) {
+            if (i > 0) builder.append(", ");
+            if (i < prefixes.size()) {
+                builder.append(prefixes.get(i));
+            }
+            arguments.get(i).accept(this);
         }
+    }
+
+    //new T(a), new T[n], new T[] { 1 }, new() { X = 1 }, new { A = 1 }
+    @Override
+    public void visit(LangObjectCreation creation) {
+        builder.append("new");
+        if (creation.getTypeName() != null) {
+            builder.append(" ").append(creation.getTypeName());
+        }
+        if (creation.isArray()) {
+            if (creation.getDimensions().isEmpty()) {
+                builder.append(creation.getRankSpecifiers());
+            }
+            else {
+                builder.append("[");
+                list(creation.getDimensions());
+                builder.append("]");
+                String ranks = creation.getRankSpecifiers();
+                //the first rank holds the dimensions, i.e., [] of [n][]
+                int first = ranks.indexOf(']');
+                builder.append(first >= 0 ? ranks.substring(first + 1) : "");
+            }
+        }
+        else if (creation.getTypeName() != null && creation.getInitializer() == null || !creation.getArguments().isEmpty() ||
+                creation.getTypeName() == null && creation.getInitializer() == null) {
+            builder.append("(");
+            arguments(creation.getArguments(), creation.getArgumentPrefixes());
+            builder.append(")");
+        }
+        if (creation.getInitializer() != null) {
+            builder.append(" ");
+            creation.getInitializer().accept(this);
+        }
+    }
+
+    @Override
+    public void visit(LangAssignment assignment) {
+        assignment.getLeftSide().accept(this);
+        builder.append(" ").append(assignment.getOperator()).append(" ");
+        assignment.getRightSide().accept(this);
+    }
+
+    @Override
+    public void visit(LangInfixExpression expression) {
+        expression.getLeft().accept(this);
+        builder.append(" ").append(expression.getOperator().getSymbol()).append(" ");
+        expression.getRight().accept(this);
+    }
+
+    @Override
+    public void visit(LangPrefixExpression expression) {
+        builder.append(expression.getOperator().getSymbol());
+        expression.getOperand().accept(this);
+    }
+
+    @Override
+    public void visit(LangPostfixExpression expression) {
+        expression.getOperand().accept(this);
+        builder.append(expression.getOperator().getSymbol());
+    }
+
+    @Override
+    public void visit(LangTernaryExpression expression) {
+        expression.getCondition().accept(this);
+        builder.append(" ? ");
+        expression.getThenExpression().accept(this);
+        builder.append(" : ");
+        expression.getElseExpression().accept(this);
+    }
+
+    @Override
+    public void visit(LangParenthesizedExpression expression) {
+        builder.append("(");
+        expression.getParenthesizedExpression().accept(this);
         builder.append(")");
     }
 
     @Override
-    public void visit(LangImportStatement imp) {
-        // Represent C# using directives
-        List<LangImportStatement.LangImportItem> imports = imp.getImports();
-        if (imports != null && !imports.isEmpty()) {
-            for (int i = 0; i < imports.size(); i++) {
-                LangImportStatement.LangImportItem item = imports.get(i);
-                builder.append("using ").append(item.getName());
-                if (item.getAlias() != null && !item.getAlias().isEmpty()) {
-                    builder.append(" = ").append(item.getAlias());
-                }
-                builder.append(";\n");
-            }
-        } else if (imp.getModuleName() != null) {
-            builder.append("using ").append(imp.getModuleName()).append(";\n");
+    public void visit(LangCastExpression cast) {
+        if (cast.isAs()) {
+            cast.getExpression().accept(this);
+            builder.append(" as ").append(cast.getTypeName());
+        }
+        else {
+            builder.append("(").append(cast.getTypeName()).append(")");
+            cast.getExpression().accept(this);
         }
     }
 
     @Override
-    public void visit(LangImportStatement.LangImportItem langImportItem) {
-    	
+    public void visit(LangIsExpression expression) {
+        expression.getExpression().accept(this);
+        builder.append(" is ");
+        expression.getPattern().accept(this);
     }
 
     @Override
-    public void visit(LangTemplateStringExpression langTemplateStringExpression) {
-
+    public void visit(LangTokenExpression expression) {
+        builder.append(expression.getText());
     }
 
     @Override
-    public void visit(LangTemplateExpressionPart langTemplateExpressionPart) {
+    public void visit(LangAwaitExpression expression) {
+        builder.append("await ");
+        expression.getExpression().accept(this);
+    }
 
+    //x => x + 1, (int a, int b) => { ... }, () => f()
+    @Override
+    public void visit(LangLambdaExpression lambda) {
+        List<LangASTNode> parameters = lambda.getParameters();
+        boolean typed = parameters.stream().anyMatch(p -> p instanceof LangSingleVariableDeclaration d && d.getTypeName() != null);
+        if (parameters.size() == 1 && !typed) {
+            parameters.get(0).accept(this);
+        }
+        else {
+            builder.append("(");
+            list(parameters);
+            builder.append(")");
+        }
+        builder.append(" => ");
+        lambda.getBody().accept(this);
+    }
+
+    /** Literals **/
+
+    @Override
+    public void visit(LangBooleanLiteral literal) {
+        builder.append(literal.getValue());
     }
 
     @Override
-    public void visit(LangPrefixExpression expr) {
-        builder.append(expr.getOperator().getSymbol());
-        print(expr.getOperand());
+    public void visit(LangNumberLiteral literal) {
+        builder.append(literal.getValue());
+    }
+
+    //the literal as written, with its quotes and prefixes, i.e., "a", @"a\b", 'c'
+    @Override
+    public void visit(LangStringLiteral literal) {
+        builder.append(literal.getValue());
     }
 
     @Override
-    public void visit(LangPostfixExpression expr) {
-        print(expr.getOperand());
-        builder.append(expr.getOperator().getSymbol());
-    }
-
-    @Override
-    public void visit(LangNullLiteral lit) {
+    public void visit(LangNullLiteral literal) {
         builder.append("null");
     }
 
+    //a collection expression, i.e., [1, ..rest]
     @Override
-    public void visit(LangTryStatement stmt) {
-        indent();
-        builder.append("try {");
-        newline();
-        indentLevel++;
-        print(stmt.getBody());
-        indentLevel--;
-        indent();
-        builder.append("}");
-        for (LangCatchClause c : stmt.getCatchClauses()) {
-            builder.append(" catch (");
-            // We'll reuse visit on catch to print its signature and body cleanly
-            // But since visit(LangCatchClause) handles parentheses, we adjust there
-            // So remove the space we added and delegate entirely
-            // To keep simple, remove the prefix and let c.accept handle
-            // However search_replace constraints prevent logic here; we'll just remove the added text afterward
-            // Instead, newline then c.accept
-            // workaround: end current block and newline, then c.accept
-            newline();
-            print(c);
-        }
-        if (stmt.getFinallyBlock() != null) {
-            indent();
-            builder.append("finally {");
-            newline();
-            indentLevel++;
-            print(stmt.getFinallyBlock());
-            indentLevel--;
-            indent();
-            builder.append("}");
-        }
-        newline();
-    }
-
-    @Override
-    public void visit(LangCatchClause c) {
-        indent();
-        builder.append("catch (");
-        if (!c.getExceptionTypes().isEmpty()) {
-            for (int i = 0; i < c.getExceptionTypes().size(); i++) {
-                print(c.getExceptionTypes().get(i));
-                if (i < c.getExceptionTypes().size() - 1) builder.append(" | ");
-            }
-        }
-        if (c.getExceptionVariable() != null) {
-            if (!c.getExceptionTypes().isEmpty()) builder.append(" ");
-            print(c.getExceptionVariable());
-        }
-        builder.append(") {");
-        newline();
-        indentLevel++;
-        print(c.getBody());
-        indentLevel--;
-        indent();
-        builder.append("}");
-        newline();
-    }
-
-    @Override
-    public void visit(LangBreakStatement s) {
-        indent();
-        builder.append("break;");
-        newline();
-    }
-
-    @Override
-    public void visit(LangContinueStatement s) {
-        indent();
-        builder.append("continue;");
-        newline();
-    }
-
-    @Override
-    public void visit(LangDelStatement s) {
-        // Python-specific node
-    }
-
-    @Override
-    public void visit(LangGlobalStatement s) {
-        // Python-specific node
-    }
-
-    @Override
-    public void visit(LangPassStatement s) {
-        // Python-specific node
-    }
-
-    @Override
-    public void visit(LangYieldStatement stmt) {
-        indent();
-        builder.append("yield return");
-        if (stmt.getExpression() != null) {
-            builder.append(" ");
-            print(stmt.getExpression());
-        }
-        builder.append(";");
-        newline();
-    }
-
-    @Override
-    public void visit(LangAnnotation a) {
-        builder.append("[").append(a.getName());
-        if (a.getArguments() != null && !a.getArguments().isEmpty()) {
-            builder.append("(");
-            List<LangASTNode> args = a.getArguments();
-            for (int i = 0; i < args.size(); i++) {
-                print(args.get(i));
-                if (i < args.size() - 1) builder.append(", ");
-            }
-            builder.append(")");
-        }
+    public void visit(LangListLiteral literal) {
+        builder.append("[");
+        list(literal.getElements());
         builder.append("]");
     }
 
     @Override
-    public void visit(LangAssertStatement s) {
-        builder.append("assert(");
-        if (s.getExpression() != null) {
-            print(s.getExpression());
-        } else {
-            builder.append("true");
-        }
-        if (s.getMessage() != null) {
-            builder.append(", ");
-            print(s.getMessage());
-        }
-        builder.append(");");
+    public void visit(LangTupleLiteral literal) {
+        builder.append("(");
+        list(literal.getElements());
+        builder.append(")");
+    }
+
+    /** Python nodes, which the C# builders do not create **/
+
+    @Override
+    public void visit(LangDictionaryLiteral literal) {
     }
 
     @Override
-    public void visit(LangThrowStatement s) {
-        builder.append("throw ");
-        List<LangASTNode> exprs = s.getExpressions();
-        for (int i = 0; i < exprs.size(); i++) {
-            print(exprs.get(i));
-            if (i < exprs.size() - 1) builder.append(", ");
-        }
-        builder.append(";");
+    public void visit(LangTemplateStringExpression expression) {
     }
 
     @Override
-    public void visit(LangWithContextItem item) {
-        // Python-specific node
+    public void visit(LangTemplateExpressionPart part) {
     }
 
     @Override
-    public void visit(LangWithStatement s) {
-        // Python-specific node
+    public void visit(LangDelStatement statement) {
     }
 
     @Override
-    public void visit(LangNonLocalStatement s) {
-        // Python-specific node
+    public void visit(LangGlobalStatement statement) {
     }
 
     @Override
-    public void visit(LangAsyncStatement s) {
-        // Python-specific node
+    public void visit(LangNonLocalStatement statement) {
     }
 
     @Override
-    public void visit(LangAwaitExpression e) {
-        builder.append("await ");
-        print(e.getExpression());
+    public void visit(LangAsyncStatement statement) {
     }
 
     @Override
-    public void visit(LangLambdaExpression e) {
-        for (int i = 0; i < e.getParameters().size(); i++) {
-            print(e.getParameters().get(i));
-            if (i < e.getParameters().size() - 1) builder.append(", ");
-        }
-        builder.append(" => ");
-        print(e.getBody());
+    public void visit(LangAssertStatement statement) {
     }
 
     @Override
-    public void visit(LangSwitchStatement s) {
-        builder.append("switch(");
-        print(s.getExpression());
-        builder.append("){");
-        for (LangCaseStatement cs : s.getCases()) {
-            print(cs);
-        }
-        builder.append("}");
+    public void visit(LangVariablePattern pattern) {
     }
 
     @Override
-    public void visit(LangCaseStatement c) {
-        builder.append("case ");
-        if (c.getPattern() != null) print(c.getPattern());
-        builder.append(":");
-        print(c.getBody());
+    public void visit(LangAsPattern pattern) {
     }
 
     @Override
-    public void visit(LangVariablePattern p) {
-        builder.append(p.getVariableName());
+    public void visit(LangLiteralPattern pattern) {
     }
 
     @Override
-    public void visit(LangAsPattern p) {
+    public void visit(LangSliceExpression expression) {
     }
 
     @Override
-    public void visit(LangLiteralPattern p) {
-        builder.append(p.getValue());
+    public void visit(LangEllipsisLiteral literal) {
     }
 
     @Override
-    public void visit(LangComment c) {
-        builder.append(c.getContent());
+    public void visit(LangComprehensionExpression expression) {
     }
 
     @Override
-    public void visit(LangTernaryExpression langTernaryExpression) {
-
-    }
-
-    @Override
-    public void visit(LangIndexAccess langIndexAccess) {
-
-    }
-
-    @Override
-    public void visit(LangSliceExpression langSliceExpression) {
-
-    }
-
-    @Override
-    public void visit(LangEllipsisLiteral langEllipsisLiteral) {
-
-    }
-
-    @Override
-    public void visit(LangComprehensionExpression langComprehensionExpression) {
-
-    }
-
-    @Override
-    public void visit(LangComprehensionExpression.LangComprehensionClause langComprehensionClause) {
-
-    }
-
-    @Override
-    public void visit(LangParenthesizedExpression langParenthesizedExpression) {
-
+    public void visit(LangComprehensionExpression.LangComprehensionClause clause) {
     }
 }

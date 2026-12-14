@@ -26,7 +26,7 @@ Steps:
   - The BOM needs no stripping: the grammar treats `﻿` as whitespace, so offsets stay aligned.
   - Test: `CSharpGrammarTest.corpusProbeReportsSyntaxErrors`.
   - To extend later: step 5 adds the tree-sitter differential comparison to this probe.
-- [x] 3. LangAST declarations and types + `CSharpFileProcessor` + `CSharpModelAdapter` (milestone: class-level refactorings). Done 2026-12-14.
+- [x] 3. LangAST declarations and types + `CSharpFileProcessor` + `CSharpModelAdapter` (milestone: class-level refactorings). Done 2026-12-14 in [163a79c2e2](https://github.com/tsantalis/RefactoringMiner/commit/163a79c2e2).
   - `.cs` is a supported file with its own `Constants.CSHARP` (Java-like strings, lambda ` => `). `UMLModelASTReader` dispatches `.cs` files to `CSharpFileProcessor` only when `astDiff` is false, as the AST diff has no C# trees until step 5. `FilePathResolver` resolves no paths for C# (namespaces are not tied to folders).
   - `CSharpFileProcessor`: parses with SLL, then LL on failure; comments come from `COMMENTS_CHANNEL`.
   - `CSharpDeclarationASTBuilder` is rewritten top-down for the v15 rules: usings (namespace, static, alias), block and file-scoped namespaces, classes, structs, interfaces, enums, records (positional parameters become properties), C# 15 unions, delegates (an interface with an `Invoke` method), nested types, fields, constants, properties, methods, constructors (including primary constructors), destructors (`~X`), operators and conversion operators, parameters (`ref`/`out`/`in`/`params`, defaults), type parameters, attributes and modifiers.
@@ -45,19 +45,31 @@ Steps:
     - `4b64e3af`: Rename Class, 2 Rename Method, Rename Parameter. All are correct. Missed: Rename Attribute `_trickplayManager`, which needs bodies, and Modify Method Annotation on the `HttpGet` routes, which needs attribute arguments.
     - `12f718e7`: Rename Class, with Change Attribute/Parameter Type for `IStartupLogger<…>`.
     - `c3a7de54`: Rename Class.
-- [ ] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings)
-  - Carried over from step 3:
-    - turn on `BUILD_CODE`;
-    - give C# its own `LangVisitor` semantics (assignments are not declarations);
-    - remove the flattener's null tolerance (`CSharpASTFlattener.print`) once the builders leave no holes;
-    - add tests for initializers, Rename Attribute, Extract Method and Modify Method Annotation;
-    - place nodes outside a compilation unit under it, as `LangVisitor.stringify` falls back to `PyASTFlattener` for them;
-    - turn `///` documentation comments into `UMLJavadoc`.
+- [x] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings). Done 2026-12-14.
+  - `CSharpExpressionASTBuilder` and `CSharpStatementASTBuilder` are rewritten for the v15 rules, and `BUILD_CODE` is gone: bodies, initializers, default values and attribute arguments are built.
+    - The grammar's flat postfix chains (`a.b(c)[d]?.e`) become nested field accesses, calls and index accesses, as in the Java AST. Calls keep their type arguments and their argument names and modes (`name:`, `ref`, `out`). `?.` and `?[` are marked null-conditional. `out var x` declares `x`.
+    - New nodes: `LangVariableDeclarationStatement` (`int a = 1, b;`, `const`, `using var`), `LangDoStatement`, `LangLockStatement`, `LangLabeledStatement`, `LangGotoStatement`, `LangObjectCreation` (`new T(a)`, target-typed `new()`, arrays, object and collection initializers, anonymous objects), `LangCastExpression` (casts and `as`) and `LangIsExpression` (type and declaration patterns, `is null`, relational patterns).
+    - `LangTokenExpression` holds what has no node of its own (LINQ queries, `switch` and `with` expressions, interpolated strings, `typeof`, `default`, `checked`, throw expressions, open ranges): it prints its tokens with a canonical spacing, and its inner expressions and declared variables are its children.
+    - Shared nodes gain C# fields that Python never sets: the `enhanced` flag and initializer expressions of `for`, the section statements of `switch`, the filter of `catch`, the body of `with` as any node.
+  - The statements follow the Java model: `foreach` is an enhanced for, `lock` is a synchronized statement, `using` and `fixed` are with statements, a `switch` holds its labels and statements in order (`case 1:`, `case int n when n > 0:`, `default:`), local functions are nested operations, `checked`/`unchecked`/`unsafe` blocks are their blocks.
+  - `CSharpLangVisitor` (chosen by `LangVisitor.create` from the compilation unit's language) reads the nodes with Java semantics: an assignment declares nothing; a call is a call whatever the case of its name; `this` and `base` are this expressions; `a.b` is a field access; a lambda is a lambda object whose parameters and body are not the statement's; infix expressions have no synthetic parts; arguments are collected with Java's rules.
+  - Declarations have Java's element types and scopes: a local of a statement (`VARIABLE_DECLARATION_STATEMENT`) lives to the end of its block, a `for` or `using` variable (`VARIABLE_DECLARATION_EXPRESSION`) to the end of its statement; `foreach`, `catch`, pattern and `out` variables are single variable declarations; lambda parameters are `LAMBDA_EXPRESSION_PARAMETER`.
+  - `CSharpASTFlattener` is rewritten: leaf statements end with `;\n`, the expressions keep the C# syntax (`a?.b`, `x => y`, `new T(a)`, `(int)x`, `o is string s`), and the null tolerance is gone. Every C# node is now under its compilation unit, so none is printed by the `PyASTFlattener` fallback. Two fixes were needed: the expression of `yield return`, which `LangYieldStatement` does not hold as a child, and the synthetic `x + y` that `LangVisitor` makes for `x + y * 2`, which re-parents the real operands. C# no longer makes it.
+  - `///` and `/** */` documentation comments before a class, operation or attribute are its `UMLJavadoc`, one from the first line to the last, and are no longer among its comments.
+  - Tests: `CSharpFileProcessorTest` adds the body model (statements, element types, scopes, calls, creations, initializers), the class Javadoc and the method-level refactorings (Rename Attribute, Extract Method, Rename Variable, Modify Method Annotation). These are the same four that RefactoringMiner reports for the same change in Java. Python regression: PythonDiffTest (21), TestPythonDatasetRefactorings, TestPythonAttributeLambda, TestPythonDecoratorDictionary and CSharpGrammarTest pass, with no test resource changed.
+  - Corpus check: models for all 15,086 corpus files with no exceptions (~32 s).
+  - Real-commit check on jellyfin:
+    - the step 3 commits: `4b64e3af` now also has the Rename Attribute `_trickplayManager` and the two Modify Method Annotation on the `HttpGet` routes; `12f718e7` has an Extract Method (`PerformAsync` body into `RefreshCleanNamesAsync`); `c3a7de54` has a Rename Variable (`query` to `maps`). All are correct.
+    - the 329 non-merge commits of the last 400: no exceptions, 552 refactorings of 44 types in ~22 s. Spot checks were correct: `const` removed from locals (reported as `final`, as in Java), a statement wrapped in `await using` (Try With Resources), `var` to explicit types (Change Variable Type).
 - [ ] 5. `CSharpTreeGenerator` + differential harness; shape rules decided before expected files
 - [ ] 6. Partial types, indexers, events, preprocessor variants (also C# 14 extension blocks, which step 3 skips)
 - [ ] 7. Dataset + `TestCSharpDatasetRefactorings` + `CSharpDiffTest`
 
-Open items found along the way: (none yet)
+Open items found along the way:
+- jellyfin `12e93a002c` (seen in step 4): the paging methods `Get{Movie,Series}RecommendationsPageAsync` became the async enumerables `Get{Movie,Series}RecommendationsAsync` of the same class, and the callers' page loop became a `MoveNextAsync` loop. RefactoringMiner reports 2 Extract And Move Method, 2 Move And Inline Method and 2 Rename Variable, which are false positives:
+  - each Extract And Move maps only the caller's `foreach` header and its `yield return new SimilarItemReference { … }` to `yield return movie;`, i.e., the whole yielded expression is replaced;
+  - each Move And Inline maps only `await EnsureClientConfigAsync()`, to a statement of the new method rather than of the reported target `GetSimilarItemsAsync`.
+  They appeared when `yield return` expressions began to print correctly; before, they printed through the Python fallback and did not match. This is about matching rules, not the C# model.
 
 ## TL;DR
 

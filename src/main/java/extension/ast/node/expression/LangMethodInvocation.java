@@ -72,6 +72,23 @@ public class LangMethodInvocation extends LangExpression {
         }
     }
 
+    //the written type arguments of a C# call, i.e., <int> in Parse<int>(s)
+    private String typeArguments;
+    //the C# argument names and passing modes in argument order, i.e., "name: " or "ref " or "", printed before the arguments
+    private final List<String> argumentPrefixes = new java.util.ArrayList<>();
+
+    public String getTypeArguments() {
+        return typeArguments;
+    }
+
+    public void setTypeArguments(String typeArguments) {
+        this.typeArguments = typeArguments;
+    }
+
+    public List<String> getArgumentPrefixes() {
+        return argumentPrefixes;
+    }
+
     @Override
     public String toString() {
         return "LangMethodInvocation{" +

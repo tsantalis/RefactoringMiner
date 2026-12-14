@@ -51,6 +51,12 @@ public class PositionUtils {
         return new PositionInfo(token.getLine(), endLine, token.getStartIndex(), token.getStopIndex(), getColumn(token), getColumn(token) + token.getText().length());
     }
 
+    //the range from a token to another token, i.e., a.b(c) as the prefix of a C# postfix chain a.b(c).d
+    public static PositionInfo getPositionInfo(Token first, Token last) {
+        PositionInfo end = getPositionInfo(last);
+        return new PositionInfo(first.getLine(), end.getEndLine(), first.getStartIndex(), end.getEndChar(), getColumn(first), end.getEndColumn());
+    }
+
     //the range from a token to the end of a rule, i.e., a star parameter with its * or **
     public static PositionInfo getPositionInfo(Token first, ParserRuleContext last) {
         PositionInfo end = getPositionInfo(last);

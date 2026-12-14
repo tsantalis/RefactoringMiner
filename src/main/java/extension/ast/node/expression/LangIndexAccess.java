@@ -61,6 +61,17 @@ public class LangIndexAccess extends LangExpression {
         visitor.visit(this);
     }
 
+    //a C# null-conditional access, i.e., a?.b or a?[i]
+    private boolean nullConditional;
+
+    public boolean isNullConditional() {
+        return nullConditional;
+    }
+
+    public void setNullConditional(boolean nullConditional) {
+        this.nullConditional = nullConditional;
+    }
+
     @Override
     public String toString() {
         return "LangIndexAccess{" +

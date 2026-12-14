@@ -32,6 +32,28 @@ public class LangForStatement extends LangStatement {
     // In Python: executes only if the loop wasn't terminated by a break statement
     private LangASTNode elseBody;
 
+    //whether the loop iterates a collection, which a C# foreach states and a C# for without updaters does not; null for Python, where a for loop always iterates
+    private Boolean enhanced;
+    //the initializers that are expressions instead of declarations, i.e., i = 0 in C# for (i = 0; i < n; i++)
+    private final java.util.List<LangASTNode> initializerExpressions = new java.util.ArrayList<>();
+
+    public Boolean getEnhanced() {
+        return enhanced;
+    }
+
+    public void setEnhanced(Boolean enhanced) {
+        this.enhanced = enhanced;
+    }
+
+    public java.util.List<LangASTNode> getInitializerExpressions() {
+        return initializerExpressions;
+    }
+
+    public void addInitializerExpression(LangASTNode initializer) {
+        initializerExpressions.add(initializer);
+        addChild(initializer);
+    }
+
     public LangForStatement() {super(NodeTypeEnum.FOR_STATEMENT);}
 
     public LangForStatement(List<LangSingleVariableDeclaration> initializers, LangASTNode condition, List<LangASTNode> updates,

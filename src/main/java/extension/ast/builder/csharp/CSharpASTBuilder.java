@@ -1,17 +1,23 @@
 package extension.ast.builder.csharp;
 
+import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.tree.ParseTree;
+
 import extension.ast.builder.LangASTBuilder;
 import extension.ast.builder.csharp.component.CSharpDeclarationASTBuilder;
 import extension.ast.builder.csharp.component.CSharpExpressionASTBuilder;
 import extension.ast.builder.csharp.component.CSharpStatementASTBuilder;
 import extension.ast.node.LangASTNode;
+import extension.ast.node.declaration.LangMethodDeclaration;
+import extension.ast.node.expression.LangTokenExpression;
+import extension.ast.node.statement.LangBlock;
 import extension.base.lang.csharp.CSharpParser;
-import extension.base.lang.csharp.CSharpParserBaseVisitor;
 
 /**
- * Builder class to traverse the ANTLR parse tree for C# and build the custom AST.
+ * Builds the LangAST of a C# compilation unit from the ANTLR parse tree: the declarations top-down,
+ * and the bodies and initializers through the statement and expression builders.
  */
-public class CSharpASTBuilder extends CSharpParserBaseVisitor<LangASTNode> implements LangASTBuilder<CSharpParser.Compilation_unitContext> {
+public class CSharpASTBuilder implements LangASTBuilder<CSharpParser.Compilation_unitContext> {
 
     private final CSharpDeclarationASTBuilder declarationBuilder;
     private final CSharpExpressionASTBuilder expressionBuilder;
@@ -23,23 +29,23 @@ public class CSharpASTBuilder extends CSharpParserBaseVisitor<LangASTNode> imple
         this.statementBuilder = new CSharpStatementASTBuilder(this);
     }
 
-    public LangASTNode build(CSharpParser.Compilation_unitContext ctx) { return declarationBuilder.buildCompilationUnit(ctx); }
+    public LangASTNode build(CSharpParser.Compilation_unitContext ctx) {
+        return declarationBuilder.buildCompilationUnit(ctx);
+    }
 
-    //the declarations are built top-down by the declaration builder, which visits the bodies and initializers through this builder
+    public LangASTNode expression(ParseTree tree) {
+        return expressionBuilder.expression(tree);
+    }
 
-    /** Statement-related methods **/
-    @Override public LangASTNode visitBlock(CSharpParser.BlockContext ctx) { return statementBuilder.visitBlock(ctx); }
-    @Override public LangASTNode visitReturnStatement(CSharpParser.ReturnStatementContext ctx) { return statementBuilder.visitReturnStatement(ctx); }
-    @Override public LangASTNode visitExpressionStatement(CSharpParser.ExpressionStatementContext ctx) { return statementBuilder.visitExpressionStatement(ctx); }
-    @Override public LangASTNode visitIfStatement(CSharpParser.IfStatementContext ctx) { return statementBuilder.visitIfStatement(ctx); }
-    @Override public LangASTNode visitWhileStatement(CSharpParser.WhileStatementContext ctx) { return statementBuilder.visitWhileStatement(ctx); }
-    @Override public LangASTNode visitForStatement(CSharpParser.ForStatementContext ctx) { return statementBuilder.visitForStatement(ctx); }
+    public LangBlock block(CSharpParser.BlockContext ctx) {
+        return statementBuilder.block(ctx);
+    }
 
-    /** Expression-related methods **/
-    @Override public LangASTNode visitSimpleNameExpression(CSharpParser.SimpleNameExpressionContext ctx) { return expressionBuilder.visitSimpleNameExpression(ctx); }
-    @Override public LangASTNode visitLiteralExpression(CSharpParser.LiteralExpressionContext ctx) { return expressionBuilder.visitLiteralExpression(ctx); }
-    @Override public LangASTNode visitExpression(CSharpParser.ExpressionContext ctx) { return expressionBuilder.visitExpression(ctx); }
-    @Override public LangASTNode visitShift_expression(CSharpParser.Shift_expressionContext ctx) { return expressionBuilder.visitShift_expression(ctx); }
-    @Override public LangASTNode visitMember_access(CSharpParser.Member_accessContext ctx) { return expressionBuilder.visitMember_access(ctx); }
-    @Override public LangASTNode visitMethod_invocation(CSharpParser.Method_invocationContext ctx) { return expressionBuilder.visitMethod_invocation(ctx); }
+    public LangMethodDeclaration localFunction(CSharpParser.Local_function_declarationContext ctx) {
+        return declarationBuilder.localFunction(ctx);
+    }
+
+    public void addPattern(LangTokenExpression owner, ParserRuleContext pattern) {
+        expressionBuilder.addPattern(owner, pattern);
+    }
 }

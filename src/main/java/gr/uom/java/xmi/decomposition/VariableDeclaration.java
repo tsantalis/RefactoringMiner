@@ -396,6 +396,10 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		//the fields and enum members of a typed language are declarations of their own, i.e., private int count; in C#
 		LocationInfo.CodeElementType codeElementType = param.isEnumConstant() ? LocationInfo.CodeElementType.ENUM_CONSTANT_DECLARATION :
 				(param.isAttribute() ? LocationInfo.CodeElementType.FIELD_DECLARATION : LocationInfo.CodeElementType.SINGLE_VARIABLE_DECLARATION);
+		boolean csharp = cu != null && cu.getLanguage() == extension.base.LangSupportedEnum.CSHARP;
+		if (csharp && !param.isAttribute() && !param.isEnumConstant()) {
+			codeElementType = csharpDeclarationType(param);
+		}
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, param, codeElementType);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		// Extract type from parameter
@@ -478,7 +482,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.isFinal = param.isFinal();
 
 		int startOffset = param.getStartChar();
-		LangASTNode scopeNode = param.getParent();
+		LangASTNode scopeNode = csharp && !param.isAttribute() && !param.isEnumConstant() ? csharpScope(param) : param.getParent();
 		int endOffset = scopeNode.getStartChar() + scopeNode.getLength();
 		if(endOffset > fileContent.length()) {
 			endOffset = fileContent.length();
@@ -500,6 +504,38 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 			signature.append(": ").append(type.toString());
 		}
 		this.actualSignature = signature.toString();
+	}
+
+	//the C# declarations follow the Java ones: a local of a statement, a local of a for or using header, a foreach variable, a lambda parameter,
+	//and the variables declared by patterns and out arguments, i.e., s in o is string s, which are single variable declarations like the Java pattern variables
+	private static CodeElementType csharpDeclarationType(LangSingleVariableDeclaration declaration) {
+		LangASTNode parent = declaration.getParent();
+		if (parent instanceof extension.ast.node.statement.LangVariableDeclarationStatement statement) {
+			return statement.getParent() instanceof extension.ast.node.statement.LangWithStatement ? CodeElementType.VARIABLE_DECLARATION_EXPRESSION : CodeElementType.VARIABLE_DECLARATION_STATEMENT;
+		}
+		if (parent instanceof extension.ast.node.statement.LangForStatement forStatement && !Boolean.TRUE.equals(forStatement.getEnhanced())) {
+			return CodeElementType.VARIABLE_DECLARATION_EXPRESSION;
+		}
+		if (parent instanceof extension.ast.node.expression.LangLambdaExpression) {
+			return CodeElementType.LAMBDA_EXPRESSION_PARAMETER;
+		}
+		return CodeElementType.SINGLE_VARIABLE_DECLARATION;
+	}
+
+	//the node whose end ends the scope of a C# variable: the block of a local, the statement of a for, foreach, using or catch variable,
+	//the lambda or method of a parameter, and the block of a variable declared by a pattern or an out argument
+	private static LangASTNode csharpScope(LangSingleVariableDeclaration declaration) {
+		LangASTNode node = declaration.getParent();
+		if (node instanceof extension.ast.node.statement.LangVariableDeclarationStatement && node.getParent() != null) {
+			node = node.getParent();
+		}
+		while (node.getParent() != null && !(node instanceof extension.ast.node.statement.LangBlock || node instanceof extension.ast.node.statement.LangForStatement ||
+				node instanceof extension.ast.node.statement.LangWithStatement || node instanceof extension.ast.node.statement.LangCatchClause ||
+				node instanceof extension.ast.node.statement.LangSwitchStatement || node instanceof extension.ast.node.expression.LangLambdaExpression ||
+				node instanceof extension.ast.node.declaration.LangMethodDeclaration)) {
+			node = node.getParent();
+		}
+		return node;
 	}
 
 	//the exception variable of a Python except clause, typed with the caught exception types and scoped to the clause, i.e., e : ValueError in except ValueError as e

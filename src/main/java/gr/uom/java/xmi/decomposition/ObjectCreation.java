@@ -100,6 +100,26 @@ public class ObjectCreation extends AbstractCall {
 		}
 	}
 
+	//a C# creation, i.e., new List<int>(capacity), the target-typed new(), whose type is inferred, and the array creation new int[n]
+	public ObjectCreation(LangCompilationUnit cu, String sourceFolder, String filePath, extension.ast.node.expression.LangObjectCreation creation, VariableDeclarationContainer container, String fileContent) {
+		super(cu, sourceFolder, filePath, creation, creation.isArray() ? CodeElementType.ARRAY_CREATION : CodeElementType.CLASS_INSTANCE_CREATION, container);
+		if(creation.getTypeName() != null) {
+			LocationInfo typeLocationInfo = new LocationInfo(sourceFolder, filePath, creation.getTypePositionInfo().getStartChar(),
+					creation.getTypePositionInfo().getEndChar() + 1 - creation.getTypePositionInfo().getStartChar(), creation.getTypePositionInfo().getEndChar() + 1, CodeElementType.TYPE, fileContent);
+			this.type = UMLType.extractTypeObject(creation.getTypeName() + creation.getRankSpecifiers(), "<", ">", typeLocationInfo, LANG);
+		}
+		else {
+			this.type = new gr.uom.java.xmi.InferredType();
+		}
+		this.isArray = creation.isArray();
+		List<LangASTNode> args = creation.isArray() ? creation.getDimensions() : creation.getArguments();
+		this.numberOfArguments = args.size();
+		this.arguments = new ArrayList<String>();
+		for(LangASTNode argument : args) {
+			this.arguments.add(LangVisitor.stringify(argument));
+		}
+	}
+
 	public ObjectCreation(CompilationUnit cu, String sourceFolder, String filePath, ClassInstanceCreation creation, VariableDeclarationContainer container, String javaFileContent) {
 		super(cu, sourceFolder, filePath, creation, CodeElementType.CLASS_INSTANCE_CREATION, container);
 		this.type = UMLType.extractTypeObject(cu, sourceFolder, filePath, creation.getType(), 0, javaFileContent);

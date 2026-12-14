@@ -33,43 +33,52 @@ import java.util.Set;
 
 public class LangVisitor implements LangASTVisitor {
 
-    private LangCompilationUnit cu;
-    private String sourceFolder;
-    private String filePath;
-    private VariableDeclarationContainer container;
-    private List<LeafExpression> variables = new ArrayList<>();
-    private List<String> types = new ArrayList<>();
-    private List<AbstractCall> methodInvocations = new ArrayList<>();
-    private List<VariableDeclaration> variableDeclarations = new ArrayList<VariableDeclaration>();
-    private List<AnonymousClassDeclarationObject> anonymousClassDeclarations = new ArrayList<AnonymousClassDeclarationObject>();
-    private List<LeafExpression> textBlocks = new ArrayList<>();
-    private List<LeafExpression> stringLiterals = new ArrayList<>();
-    private List<LeafExpression> charLiterals = new ArrayList<>();
-    private List<LeafExpression> numberLiterals = new ArrayList<>();
-    private List<LeafExpression> nullLiterals = new ArrayList<>();
-    private List<LeafExpression> booleanLiterals = new ArrayList<>();
-    private List<LeafExpression> typeLiterals = new ArrayList<>();
-    private List<AbstractCall> creations = new ArrayList<>();
-    private List<LeafExpression> infixExpressions = new ArrayList<>();
-    private List<LeafExpression> assignments = new ArrayList<>();
-    private List<String> infixOperators = new ArrayList<>();
-    private List<LeafExpression> arrayAccesses = new ArrayList<>();
-    private List<LeafExpression> prefixExpressions = new ArrayList<>();
-    private List<LeafExpression> postfixExpressions = new ArrayList<>();
-    private List<LeafExpression> thisExpressions = new ArrayList<>();
-    private List<LeafExpression> arguments = new ArrayList<>();
-    private List<LeafExpression> parenthesizedExpressions = new ArrayList<>();
-    private List<LeafExpression> castExpressions = new ArrayList<>();
-    private List<LeafExpression> instanceofExpressions = new ArrayList<>();
-    private List<LeafExpression> patternInstanceofExpressions = new ArrayList<>();
-    private List<LeafExpression> tupleLiterals = new ArrayList<>();
-    private List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<TernaryOperatorExpression>();
-    private List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
-    private List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
-    private DefaultMutableTreeNode root = new DefaultMutableTreeNode();
-    private DefaultMutableTreeNode current = root;
-    private Map<String, Set<VariableDeclaration>> activeVariableDeclarations; 
-	private final String fileContent;
+    protected LangCompilationUnit cu;
+    protected String sourceFolder;
+    protected String filePath;
+    protected VariableDeclarationContainer container;
+    protected List<LeafExpression> variables = new ArrayList<>();
+    protected List<String> types = new ArrayList<>();
+    protected List<AbstractCall> methodInvocations = new ArrayList<>();
+    protected List<VariableDeclaration> variableDeclarations = new ArrayList<VariableDeclaration>();
+    protected List<AnonymousClassDeclarationObject> anonymousClassDeclarations = new ArrayList<AnonymousClassDeclarationObject>();
+    protected List<LeafExpression> textBlocks = new ArrayList<>();
+    protected List<LeafExpression> stringLiterals = new ArrayList<>();
+    protected List<LeafExpression> charLiterals = new ArrayList<>();
+    protected List<LeafExpression> numberLiterals = new ArrayList<>();
+    protected List<LeafExpression> nullLiterals = new ArrayList<>();
+    protected List<LeafExpression> booleanLiterals = new ArrayList<>();
+    protected List<LeafExpression> typeLiterals = new ArrayList<>();
+    protected List<AbstractCall> creations = new ArrayList<>();
+    protected List<LeafExpression> infixExpressions = new ArrayList<>();
+    protected List<LeafExpression> assignments = new ArrayList<>();
+    protected List<String> infixOperators = new ArrayList<>();
+    protected List<LeafExpression> arrayAccesses = new ArrayList<>();
+    protected List<LeafExpression> prefixExpressions = new ArrayList<>();
+    protected List<LeafExpression> postfixExpressions = new ArrayList<>();
+    protected List<LeafExpression> thisExpressions = new ArrayList<>();
+    protected List<LeafExpression> arguments = new ArrayList<>();
+    protected List<LeafExpression> parenthesizedExpressions = new ArrayList<>();
+    protected List<LeafExpression> castExpressions = new ArrayList<>();
+    protected List<LeafExpression> instanceofExpressions = new ArrayList<>();
+    protected List<LeafExpression> patternInstanceofExpressions = new ArrayList<>();
+    protected List<LeafExpression> tupleLiterals = new ArrayList<>();
+    protected List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<TernaryOperatorExpression>();
+    protected List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
+    protected List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
+    protected DefaultMutableTreeNode root = new DefaultMutableTreeNode();
+    protected DefaultMutableTreeNode current = root;
+    protected Map<String, Set<VariableDeclaration>> activeVariableDeclarations; 
+	protected final String fileContent;
+
+    //the visitor of the language of the compilation unit, i.e., the C# visitor, which reads the C# nodes with C# semantics
+    public static LangVisitor create(LangCompilationUnit cu, String sourceFolder, String filePath, VariableDeclarationContainer container,
+    		Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
+        if (cu != null && cu.getLanguage() == extension.base.LangSupportedEnum.CSHARP) {
+            return new CSharpLangVisitor(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+        }
+        return new LangVisitor(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+    }
 
     public LangVisitor(LangCompilationUnit cu, String sourceFolder, String filePath, VariableDeclarationContainer container,
     		Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {

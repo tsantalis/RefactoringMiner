@@ -21,6 +21,18 @@ public class LangSwitchStatement extends LangStatement {
      */
     private List<LangCaseStatement> cases;
 
+    //the labels and statements of a C# switch in their order, like the statements of a Java switch, i.e., case 1: case 2: f(); break;
+    private final List<LangASTNode> sectionStatements = new java.util.ArrayList<>();
+
+    public List<LangASTNode> getSectionStatements() {
+        return sectionStatements;
+    }
+
+    public void addSectionStatement(LangASTNode statement) {
+        sectionStatements.add(statement);
+        addChild(statement);
+    }
+
     public LangSwitchStatement(PositionInfo positionInfo, LangASTNode expression, List<LangCaseStatement> cases) {
         super(NodeTypeEnum.SWITCH_STATEMENT, positionInfo);
         this.expression = expression;

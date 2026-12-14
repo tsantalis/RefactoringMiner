@@ -24,6 +24,7 @@ import gr.uom.java.xmi.UMLAnnotation;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLComment;
+import gr.uom.java.xmi.UMLJavadoc;
 import gr.uom.java.xmi.UMLEnumConstant;
 import gr.uom.java.xmi.UMLGeneralization;
 import gr.uom.java.xmi.UMLImport;
@@ -122,7 +123,12 @@ public class CSharpModelAdapter {
             umlClass.addOperation(createUMLOperation(method, umlClass.getName(), sourceFolder, filename, fileContent, comments, fields));
         }
         distributeAttributeComments(comments, umlClass, fileContent);
+        for (UMLAttribute attribute : umlClass.getAttributes()) {
+            LocationInfo attributeLocation = attribute.getVariableDeclaration() != null ? attribute.getVariableDeclaration().getLocationInfo() : attribute.getLocationInfo();
+            attribute.setJavadoc(javadoc(attribute.getComments(), attributeLocation, sourceFolder, filename, fileContent));
+        }
         distributeComments(comments, locationInfo, umlClass.getAnnotations(), umlClass.getComments(), fileContent);
+        umlClass.setJavadoc(javadoc(umlClass.getComments(), locationInfo, sourceFolder, filename, fileContent));
         return umlClass;
     }
 
@@ -242,7 +248,38 @@ public class CSharpModelAdapter {
         }
         operation.setActualSignature(signature(method, fileContent));
         distributeComments(comments, locationInfo, operation.getAnnotations(), operation.getComments(), fileContent);
+        UMLJavadoc javadoc = javadoc(operation.getComments(), locationInfo, sourceFolder, filename, fileContent);
+        if (javadoc != null) {
+            operation.setJavadoc(javadoc);
+        }
         return operation;
+    }
+
+    //the documentation comments before a declaration are its Javadoc, i.e., the /// <summary> lines, which are one Javadoc from the first line to the last, as in Java
+    private static UMLJavadoc javadoc(List<UMLComment> comments, LocationInfo declaration, String sourceFolder, String filename, String fileContent) {
+        List<UMLComment> documentation = new ArrayList<>();
+        for (UMLComment comment : comments) {
+            LocationInfo location = comment.getLocationInfo();
+            String text = fileContent.substring(location.getStartOffset(), location.getEndOffset());
+            boolean doc = text.startsWith("///") && !text.startsWith("////") || text.startsWith("/**") && !text.equals("/**/");
+            if (doc && location.getEndOffset() <= declaration.getStartOffset()) {
+                documentation.add(comment);
+            }
+        }
+        if (documentation.isEmpty()) {
+            return null;
+        }
+        comments.removeAll(documentation);
+        int start = documentation.get(0).getLocationInfo().getStartOffset();
+        int end = documentation.get(documentation.size() - 1).getLocationInfo().getEndOffset();
+        LocationInfo location = new LocationInfo(sourceFolder, filename, start, end - start, end, CodeElementType.JAVADOC, fileContent);
+        return new UMLJavadoc(fileContent.substring(start, end), location);
+    }
+
+    //a function declared in a body, which is an operation nested in the operation of the body, like a Python nested function
+    public static UMLOperation createLocalFunction(LangMethodDeclaration method, String className, String sourceFolder, String filename, String fileContent,
+                                                   List<UMLComment> comments, Map<String, Set<VariableDeclaration>> activeVariableDeclarations) {
+        return createUMLOperation(method, className, sourceFolder, filename, fileContent, comments, activeVariableDeclarations);
     }
 
     //ref and out parameters pass their variables, which the model records as inout and out parameters

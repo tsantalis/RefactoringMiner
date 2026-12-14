@@ -9,6 +9,15 @@ public enum NodeTypeEnum {
     METHOD_DECLARATION("LangMethodDeclaration"),
     SINGLE_VARIABLE_DECLARATION("LangSingleVariableDeclaration"),
     PROPERTY_DECLARATION("LangPropertyDeclaration"),
+    VARIABLE_DECLARATION_STATEMENT("LangVariableDeclarationStatement"),
+    DO_STATEMENT("LangDoStatement"),
+    LOCK_STATEMENT("LangLockStatement"),
+    LABELED_STATEMENT("LangLabeledStatement"),
+    GOTO_STATEMENT("LangGotoStatement"),
+    OBJECT_CREATION("LangObjectCreation"),
+    CAST_EXPRESSION("LangCastExpression"),
+    IS_EXPRESSION("LangIsExpression"),
+    TOKEN_EXPRESSION("LangTokenExpression"),
 
     /** EXPRESSIONS */
     SIMPLE_NAME("LangSimpleName"),

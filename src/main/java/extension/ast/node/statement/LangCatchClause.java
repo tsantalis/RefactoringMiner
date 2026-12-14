@@ -67,6 +67,18 @@ public class LangCatchClause extends LangStatement {
         visitor.visit(this);
     }
 
+    //the C# exception filter, i.e., e.Code == 5 in catch (IOException e) when (e.Code == 5)
+    private LangASTNode filter;
+
+    public LangASTNode getFilter() {
+        return filter;
+    }
+
+    public void setFilter(LangASTNode filter) {
+        this.filter = filter;
+        if (filter != null) addChild(filter);
+    }
+
     @Override
     public String toString() {
         return "LangCatchClause{" +

@@ -28,7 +28,13 @@ public class CSharpTokenMatcher {
 			//the wrapper of an argument expression, i.e., F(x) in G(a, F(x)) -> H(F(x))
 			"argument",
 			//the directives without a model element, i.e., #pragma warning disable CA1062, #region Helpers, #nullable enable
-			"preproc_pragma", "preproc_region", "preproc_endregion", "preproc_nullable", "preproc_define", "preproc_undef", "preproc_line", "preproc_warning", "preproc_error");
+			"preproc_pragma", "preproc_region", "preproc_endregion", "preproc_nullable", "preproc_define", "preproc_undef", "preproc_line", "preproc_warning", "preproc_error",
+			//the #if groups around code, whose branches the model has as variants, i.e., #if NET20 void M() {...} #else void M() {...} #endif
+			"preproc_if", "preproc_elif", "preproc_else",
+			//the directives of a group at the edge of a statement or declaration, or of a group that does not hold whole nodes, i.e., #if HAVE_X before else if (...)
+			"preproc_call");
+	//the conditions of #if and #elif
+	private static final Set<String> CONDITIONS = Set.of("identifier", "boolean_literal", "integer_literal", "unary_expression", "binary_expression", "parenthesized_expression");
 
 	public void match(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
 		boolean changed = true;
@@ -59,6 +65,7 @@ public class CSharpTokenMatcher {
 				for (Tree mapped : new ArrayList<>(mappingStore.getDsts(node))) {
 					if (mapped.getType().equals(node.getType())) {
 						changed |= matchTokens(node, mapped, mappingStore);
+						changed |= matchCondition(node, mapped, mappingStore);
 						//an unchanged container mapped by another matcher, i.e., the directive of a mapped comment in #pragma warning disable RS0030 // banned APIs
 						if (CONTAINERS.contains(node.getType().name) && node.isIsomorphicTo(mapped)) {
 							changed |= matchUnchanged(node, mapped, mappingStore);
@@ -87,6 +94,37 @@ public class CSharpTokenMatcher {
 			}
 		}
 		return changed;
+	}
+
+	//the conditions of mapped #if or #elif branches: an unchanged one is mapped whole, and a changed name is updated, i.e., NET20 -> NET35
+	private static boolean matchCondition(Tree node1, Tree node2, ExtendedMultiMappingStore mappingStore) {
+		Tree condition1 = condition(node1);
+		Tree condition2 = condition(node2);
+		if (condition1 == null || condition2 == null || mappingStore.isSrcMapped(condition1) || mappingStore.isDstMapped(condition2)) {
+			return false;
+		}
+		if (condition1.isIsomorphicTo(condition2)) {
+			if (unmapped(condition1.getDescendants(), mappingStore, true) && unmapped(condition2.getDescendants(), mappingStore, false)) {
+				mappingStore.addMappingRecursively(condition1, condition2);
+				return true;
+			}
+			return false;
+		}
+		if (condition1.isLeaf() && condition2.isLeaf() && condition1.getType().equals(condition2.getType())) {
+			mappingStore.addMapping(condition1, condition2);
+			return true;
+		}
+		return false;
+	}
+
+	//the condition after the directive of an #if or #elif branch
+	private static Tree condition(Tree node) {
+		String type = node.getType().name;
+		if ((!type.equals("preproc_if") && !type.equals("preproc_elif")) || node.getChildren().size() < 2) {
+			return null;
+		}
+		Tree condition = node.getChild(1);
+		return CONDITIONS.contains(condition.getType().name) ? condition : null;
 	}
 
 	private static boolean unmapped(List<Tree> trees, ExtendedMultiMappingStore mappingStore, boolean src) {

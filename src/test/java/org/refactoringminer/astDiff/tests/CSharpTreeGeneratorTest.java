@@ -26,6 +26,11 @@ import com.github.gumtreediff.tree.TreeContext;
  * conditional-compilation-unplaced.cs has #if groups that split a base list, a statement and an if statement, where tree-sitter gives ERROR nodes:
  * as in the C++ trees, the directives of a group that does not hold whole nodes are preproc_call nodes,
  * and the inactive branches that are not code on their own are preproc_arg leaves.
+ * A group at the edge of a statement or declaration, the else clause of an if statement or the attribute lists of a declaration
+ * (conditional-compilation-in-code.cs and conditional-compilation.cs), is not a preproc_if node either, also as in the C++ trees:
+ * the code of its branches is in the statement or declaration, and its directives are preproc_call nodes,
+ * so that the statement or declaration has the range of its code in the model, which parses the code of every branch;
+ * an else after the else if of such a group is the else of that if statement, as when the branch is active.
  */
 public class CSharpTreeGeneratorTest {
 	private static final Path DIR = Path.of("src/test/resources/csharp-trees");

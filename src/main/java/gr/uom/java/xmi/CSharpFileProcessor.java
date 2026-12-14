@@ -39,13 +39,16 @@ public class CSharpFileProcessor {
 		for(String error : result.errors()) {
 			System.err.println(error + " in " + filePath);
 		}
-		this.umlModel.getCommentMap().put(filePath, comments(filePath, fileContent, result.tokens()));
 		if(astDiff) {
 			TreeContext treeContext = CSharpTreeGenerator.generate(fileContent, result.tokens(), result.parseTree());
 			this.umlModel.getTreeContextMap().put(filePath, treeContext);
 		}
-		LangASTNode ast = new CSharpASTBuilder().build(result.parseTree());
-		CSharpModelAdapter.extractUMLEntities(ast, umlModel, filePath, fileContent);
+		//the model has the code of every branch of the #if groups that the tree has as code, at the same offsets
+		CSharpConditionalCode.AllBranches allBranches = CSharpConditionalCode.allBranches(fileContent, result);
+		this.umlModel.getCommentMap().put(filePath, comments(filePath, allBranches.content(), allBranches.result().tokens()));
+		LangASTNode ast = new CSharpASTBuilder().build(allBranches.result().parseTree());
+		CSharpModelAdapter.extractUMLEntities(ast, umlModel, filePath, allBranches.content());
+		CSharpConditionalCode.identifyVariants(umlModel, filePath, fileContent, allBranches.groups());
 	}
 
 	//the operations of the classes declared in code, i.e., commented-out code, or null when the code is not C#

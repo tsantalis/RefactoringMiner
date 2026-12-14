@@ -529,8 +529,8 @@ public class CSharpDeclarationASTBuilder {
                               LangTypeDeclaration type, ParserRuleContext declaration) {
         List<LangAnnotation> annotations = annotations(attributes);
         if (!annotations.isEmpty()) {
+            //which also adds them as children of the method
             method.setLangAnnotations(annotations);
-            annotations.forEach(method::addChild);
         }
         List<LangSimpleName> keywords = modifiers(modifiers);
         keywords.forEach(method::addModifier);
@@ -564,8 +564,8 @@ public class CSharpDeclarationASTBuilder {
         }
         List<LangAnnotation> annotations = annotations(header.attributes());
         if (!annotations.isEmpty()) {
+            //which also adds them as children of the method
             method.setLangAnnotations(annotations);
-            annotations.forEach(method::addChild);
         }
         if (header.local_function_modifiers() != null) {
             for (int i = 0; i < header.local_function_modifiers().getChildCount(); i++) {
@@ -671,12 +671,19 @@ public class CSharpDeclarationASTBuilder {
 
     /** Attributes and modifiers **/
 
+    //each attribute is a child of the declaration once, i.e., [Theory] [TestCase(1)] gives two annotations
     private void addAttributes(LangDeclaration declaration, CSharpParser.AttributesContext attributes) {
-        for (LangAnnotation annotation : annotations(attributes)) {
-            declaration.addChild(annotation);
+        List<LangAnnotation> annotations = annotations(attributes);
+        if (declaration instanceof LangTypeDeclaration type) {
+            if (!annotations.isEmpty()) {
+                //which also adds them as children of the type
+                type.setLangAnnotations(annotations);
+            }
         }
-        if (declaration instanceof LangTypeDeclaration type && !annotations(attributes).isEmpty()) {
-            type.setLangAnnotations(type.getAnnotations());
+        else {
+            for (LangAnnotation annotation : annotations) {
+                declaration.addChild(annotation);
+            }
         }
     }
 

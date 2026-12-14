@@ -57,6 +57,18 @@ public class CSharpTreeGenerator {
 	}
 
 	/**
+	 * The #if groups whose branches are all code in their context, i.e., the groups placed in preproc_if nodes whose inactive branches parse,
+	 * with the [start, end) offsets of the line of each directive of the group, without its line break, i.e., #if NET20 ... #else ... #endif around members;
+	 * only the groups whose directives are tokens, so the groups in skipped sections are found once the directives around them are blanked.
+	 */
+	public static List<List<int[]>> codeGroups(String content, CommonTokenStream tokens, Compilation_unitContext unit) {
+		CSharpTreeGenerator generator = new CSharpTreeGenerator(content, tokens);
+		generator.codeGroups = new ArrayList<>();
+		generator.root(unit);
+		return generator.codeGroups;
+	}
+
+	/**
 	 * The tree in the format of the tree-sitter dumps used to compare the trees: a line per node with its depth, type, start and end, and the label of a leaf.
 	 */
 	public static String dump(String content) {
@@ -130,6 +142,12 @@ public class CSharpTreeGenerator {
 	private final CommonTokenStream tokens;
 	//the tokens that are part of a node already
 	private final BitSet consumed = new BitSet();
+	//the directive lines of the placed groups whose inactive branches parse, when they are asked for
+	private List<List<int[]>> codeGroups;
+	//whether an inactive branch of the group being placed is not code in its context
+	private boolean unparsedBranch;
+	//the groups at the edge of a statement or declaration, whose code is in the statement or declaration, and whose directives are placed like comments
+	private final List<List<Directive>> edgeGroups = new ArrayList<>();
 
 	private CSharpTreeGenerator(String content, CommonTokenStream tokens) {
 		this.content = content;
@@ -146,8 +164,16 @@ public class CSharpTreeGenerator {
 		List<List<Directive>> groups = conditionalGroups();
 		List<List<Directive>> unplaced = new ArrayList<>();
 		for(List<Directive> group : groups) {
+			unparsedBranch = false;
 			if(!addConditional(root, group)) {
 				unplaced.add(group);
+			}
+			else if(codeGroups != null && !unparsedBranch) {
+				List<int[]> lines = new ArrayList<>();
+				for(Directive directive : group) {
+					lines.add(new int[] {directive.hash, directive.textEnd});
+				}
+				codeGroups.add(lines);
 			}
 		}
 		addExtras(root, groups, unplaced);
@@ -2554,7 +2580,10 @@ public class CSharpTreeGenerator {
 		}
 		extras.addAll(directives);
 		for(List<Directive> group : unplaced) {
-			extras.addAll(unplacedConditional(group));
+			extras.addAll(unplacedConditional(group, true));
+		}
+		for(List<Directive> group : edgeGroups) {
+			extras.addAll(unplacedConditional(group, false));
 		}
 		for(List<Directive> group : groups) {
 			for(Directive conditional : group) {
@@ -2602,8 +2631,9 @@ public class CSharpTreeGenerator {
 	// ---------------------------------------------------------------------
 
 	//a group that does not hold whole nodes, e.g., one that splits a base list or an expression, as in the C++ trees:
-	//its directives are preproc_call nodes, and the text of its inactive branches, which is not code on its own, is a preproc_arg leaf
-	private List<Node> unplacedConditional(List<Directive> group) {
+	//its directives are preproc_call nodes, and the text of its inactive branches, which is not code on its own, is a preproc_arg leaf,
+	//unless the branches are code in the statement or declaration at whose edge the group is
+	private List<Node> unplacedConditional(List<Directive> group, boolean branchText) {
 		List<Node> nodes = new ArrayList<>();
 		for(int i = 0; i < group.size(); i++) {
 			Directive directive = group.get(i);
@@ -2616,7 +2646,7 @@ public class CSharpTreeGenerator {
 				call.end = argument.end;
 			}
 			nodes.add(call);
-			if(i + 1 < group.size()) {
+			if(branchText && i + 1 < group.size()) {
 				int branchStart = Math.min(directive.lineEnd, group.get(i + 1).hash);
 				if(isSkipped(branchStart)) {
 					Node text = trimmed("preproc_arg", branchStart, group.get(i + 1).hash);
@@ -2785,6 +2815,10 @@ public class CSharpTreeGenerator {
 			//e.g., a group that adds a base type or a modifier to a declaration
 			return false;
 		}
+		if(context.equals("else") || context.equals("attributes")) {
+			addEdgeConditional(container, group, context);
+			return true;
+		}
 		Node conditional = branch(group, 0, context, items);
 		if(context.equals("attributes")) {
 			conditional = renamed(conditional, "preproc_if_in_attribute_list");
@@ -2802,6 +2836,83 @@ public class CSharpTreeGenerator {
 			node.end = conditional.end;
 		}
 		return true;
+	}
+
+	//as in the C++ trees, a group at the edge of a statement or declaration is not a node: the code of its branches is in the statement or declaration,
+	//i.e., the else clause of an if statement or the attribute lists of a method, and its directives are preproc_call nodes placed like comments,
+	//so that the statement or declaration has the range of its code, as in the model, i.e., if (a) {...} #if HAVE_X else {...} #endif ends with the else block
+	private void addEdgeConditional(Node container, List<Directive> group, String context) {
+		int end = container.end;
+		for(int i = 0; i + 1 < group.size(); i++) {
+			int branchStart = Math.min(group.get(i).lineEnd, group.get(i + 1).hash);
+			int branchEnd = group.get(i + 1).hash;
+			if(!isSkipped(branchStart)) {
+				continue;
+			}
+			for(Node item : parseBranch(context, branchStart, branchEnd)) {
+				int position = 0;
+				while(position < container.children.size() && container.children.get(position).start < item.start) {
+					position++;
+				}
+				item.parent = container;
+				container.children.add(position, item);
+				container.start = Math.min(container.start, item.start);
+				end = Math.max(end, item.end);
+			}
+		}
+		if(context.equals("else")) {
+			nestFollowingElse(container, group);
+		}
+		//an if statement ends with its else clause, as do the if statements of its else if chain
+		for(Node node = container; node != null && node.type.equals(container.type) && node.end < end; node = node.parent) {
+			node.end = end;
+		}
+		edgeGroups.add(group);
+	}
+
+	//the else after an else if of the group belongs to the if statement of the group, as when the branch is active,
+	//i.e., if (a) {...} #if HAVE_X else if (b) {...} #endif else {...}, where the last else is the else of if (b)
+	private void nestFollowingElse(Node container, List<Directive> group) {
+		int groupEnd = group.get(group.size() - 1).keywordEnd;
+		int groupStart = group.get(0).hash;
+		Node inserted = null;
+		int elses = 0;
+		int following = -1;
+		for(int i = 0; i < container.children.size(); i++) {
+			Node child = container.children.get(i);
+			if(child.start > groupStart && child.end <= groupEnd) {
+				if(child.type.equals("else")) {
+					elses++;
+				}
+				inserted = child;
+			}
+			else if(child.start >= groupEnd && child.type.equals("else") && following < 0) {
+				following = i;
+			}
+		}
+		//an if statement with several else clauses of the branches cannot hold the following else
+		if(following < 0 || elses != 1 || inserted == null || !inserted.type.equals("if_statement")) {
+			return;
+		}
+		Node innermost = inserted;
+		while(!innermost.children.isEmpty() && innermost.children.get(innermost.children.size() - 1).type.equals("if_statement")) {
+			innermost = innermost.children.get(innermost.children.size() - 1);
+		}
+		for(Node child : innermost.children) {
+			if(child.type.equals("else")) {
+				return;
+			}
+		}
+		List<Node> moved = new ArrayList<>(container.children.subList(following, container.children.size()));
+		container.children.removeAll(moved);
+		for(Node child : moved) {
+			child.parent = innermost;
+			innermost.children.add(child);
+		}
+		int end = moved.get(moved.size() - 1).end;
+		for(Node node = innermost; node != container && node != null; node = node.parent) {
+			node.end = Math.max(node.end, end);
+		}
 	}
 
 	//the if statement of a group whose first branch starts with else, as tree-sitter puts the preproc_if in the if statement;
@@ -2822,7 +2933,9 @@ public class CSharpTreeGenerator {
 		if(previous == null || !previous.type.equals("if_statement")) {
 			return null;
 		}
-		while(!previous.children.isEmpty() && previous.children.get(previous.children.size() - 1).type.equals("if_statement")) {
+		//in an else if chain, the if statement just before the group, i.e., else if (value is Enum) before #if HAVE_BIG_INTEGER else if (value is BigInteger) #endif else if (...)
+		while(!previous.children.isEmpty() && previous.children.get(previous.children.size() - 1).type.equals("if_statement") &&
+				previous.children.get(previous.children.size() - 1).start < start) {
 			previous = previous.children.get(previous.children.size() - 1);
 		}
 		return previous;
@@ -2979,6 +3092,7 @@ public class CSharpTreeGenerator {
 		Compilation_unitContext unit = parser.compilation_unit();
 		if(parser.getNumberOfSyntaxErrors() > 0) {
 			//a branch that is not code on its own, e.g., if (x) { without its closing brace, is a preproc_arg leaf, as in an unplaced group
+			unparsedBranch = true;
 			Node leaf = trimmed("preproc_arg", start, end);
 			if(leaf != null) {
 				items.add(leaf);

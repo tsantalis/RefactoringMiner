@@ -250,4 +250,88 @@ public class CSharpFileProcessorTest {
 		assertTrue(refactorings.contains("Rename Variable\tsum : decimal to subtotal : decimal in method public Total(id string, count int) : decimal from class Shop.Orders"), refactorings.toString());
 		assertEquals(4, refactorings.size(), refactorings.toString());
 	}
+
+	private static final String CONDITIONAL = """
+			namespace Shop;
+
+			public class Formats
+			{
+			#if NET20
+			    public int Scale(int x)
+			    {
+			        var y = x * 2;
+			        return y;
+			    }
+			#else
+			    public int Scale(int x)
+			    {
+			        var y = x * 3;
+			        return y;
+			    }
+			#endif
+
+			    public string Kind(object value)
+			    {
+			        Trace("kind");
+			#if DEBUG
+			        Log("kind", value);
+			#endif
+			        if (value is int)
+			        {
+			            return "int";
+			        }
+			#if HAVE_BIG_INTEGER
+			        else if (value is long)
+			        {
+			            return "long";
+			        }
+			#endif
+			        else
+			        {
+			            return "other";
+			        }
+			    }
+
+			#if DNXCORE50
+			    [Theory]
+			#endif
+			    [TestCase(1)]
+			    public void Check(int x)
+			    {
+			        var names = new[]
+			        {
+			#if NET20
+			            "a",
+			            "b"
+			#else
+			            "c"
+			#endif
+			        };
+			    }
+			}
+			""";
+
+	//the model has the code of every branch of the #if groups, as for C/C++, and the operations declared in sibling branches are variants
+	@Test
+	public void conditionalCodeOfEveryBranchIsModelled() {
+		UMLClass formats = classNamed(model(CONDITIONAL), "Shop.Formats");
+		List<UMLOperation> scales = formats.getOperations().stream().filter(o -> o.getName().equals("Scale")).toList();
+		assertEquals(List.of("#if NET20[0]", "#if NET20[1]"), scales.stream().map(UMLOperation::getPreprocessorBranch).toList());
+		assertEquals(List.of("var y = x * 2;\n", "var y = x * 3;\n"), scales.stream().map(o -> o.getBody().getCompositeStatement().getLeaves().get(0).getString()).toList());
+		UMLOperation kind = formats.getOperations().stream().filter(o -> o.getName().equals("Kind")).findFirst().orElseThrow();
+		assertEquals(null, kind.getPreprocessorBranch());
+		List<String> statements = kind.getBody().getCompositeStatement().getLeaves().stream().map(AbstractCodeFragment::getString).toList();
+		assertEquals(List.of("Trace(\"kind\");\n", "Log(\"kind\", value);\n", "return \"int\";\n", "return \"long\";\n", "return \"other\";\n"), statements);
+		UMLOperation check = formats.getOperations().stream().filter(o -> o.getName().equals("Check")).findFirst().orElseThrow();
+		assertEquals(List.of("Theory", "TestCase"), check.getAnnotations().stream().map(UMLAnnotation::getTypeName).toList());
+		//the branches of the array initializer are items alone but not together ("b" "c"), so only the active branch is code
+		assertEquals("var names = new[] { \"c\" };\n", check.getBody().getCompositeStatement().getLeaves().get(0).getString());
+	}
+
+	@Test
+	public void refactoringsInInactiveBranchesAreDetected() throws Exception {
+		String changed = CONDITIONAL.replace("var y = x * 2;\n        return y;", "var z = x * 2;\n        return z;");
+		List<String> refactorings = model(CONDITIONAL).diff(model(changed)).getRefactorings().stream().map(Refactoring::toString).toList();
+		assertEquals(List.of("Rename Variable\ty : var to z : var in method public Scale(x int) : int from class Shop.Formats"), refactorings);
+	}
 }

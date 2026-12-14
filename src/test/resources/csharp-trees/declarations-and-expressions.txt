@@ -1,0 +1,965 @@
+0 compilation_unit 0 1910
+1 using_directive 0 19
+2 using 0 5 using
+2 identifier 6 7 A
+2 = 8 9 =
+2 qualified_name 10 18
+3 identifier 10 11 B
+3 . 11 12 .
+3 generic_name 12 18
+4 identifier 12 13 C
+4 type_argument_list 13 18
+5 < 13 14 <
+5 predefined_type 14 17 int
+5 > 17 18 >
+2 ; 18 19 ;
+1 using_directive 20 45
+2 using 20 25 using
+2 static 26 32 static
+2 qualified_name 33 44
+3 identifier 33 39 System
+3 . 39 40 .
+3 identifier 40 44 Math
+2 ; 44 45 ;
+1 using_directive 46 61
+2 global 46 52 global
+2 using 53 58 using
+2 identifier 59 60 X
+2 ; 60 61 ;
+1 file_scoped_namespace_declaration 62 76
+2 namespace 62 71 namespace
+2 qualified_name 72 75
+3 identifier 72 73 N
+3 . 73 74 .
+3 identifier 74 75 M
+2 ; 75 76 ;
+1 class_declaration 77 1751
+2 attribute_list 77 106
+3 [ 77 78 [
+3 attribute 78 90
+4 identifier 78 90 Serializable
+3 , 90 91 ,
+3 attribute 92 105
+4 identifier 92 100 Obsolete
+4 attribute_argument_list 100 105
+5 ( 100 101 (
+5 attribute_argument 101 104
+6 string_literal 101 104
+7 " 101 102 "
+7 string_literal_content 102 103 x
+7 " 103 104 "
+5 ) 104 105 )
+3 ] 105 106 ]
+2 modifier 107 113
+3 public 107 113 public
+2 modifier 114 120
+3 sealed 114 120 sealed
+2 modifier 121 128
+3 partial 121 128 partial
+2 class 129 134 class
+2 identifier 135 136 C
+2 type_parameter_list 136 142
+3 < 136 137 <
+3 type_parameter 137 141
+4 in 137 139 in
+4 identifier 140 141 T
+3 > 141 142 >
+2 base_list 143 174
+3 : 143 144 :
+3 qualified_name 145 163
+4 generic_name 145 152
+5 identifier 145 149 List
+5 type_argument_list 149 152
+6 < 149 150 <
+6 identifier 150 151 T
+6 > 151 152 >
+4 . 152 153 .
+4 identifier 153 163 Enumerator
+3 , 163 164 ,
+3 alias_qualified_name 165 174
+4 identifier 165 171
+5 global 165 171 global
+4 :: 171 173 ::
+4 identifier 173 174 I
+2 declaration_list 175 1751
+3 { 175 176 {
+3 constructor_declaration 181 210
+4 modifier 181 187
+5 public 181 187 public
+4 identifier 188 189 C
+4 parameter_list 189 196
+5 ( 189 190 (
+5 parameter 190 195
+6 predefined_type 190 193 int
+6 identifier 194 195 a
+5 ) 195 196 )
+4 constructor_initializer 197 206
+5 : 197 198 :
+5 base 199 203 base
+5 argument_list 203 206
+6 ( 203 204 (
+6 argument 204 205
+7 identifier 204 205 a
+6 ) 205 206 )
+4 block 207 210
+5 { 207 208 {
+5 } 209 210 }
+3 destructor_declaration 215 223
+4 ~ 215 216 ~
+4 identifier 216 217 C
+4 parameter_list 217 219
+5 ( 217 218 (
+5 ) 218 219 )
+4 block 220 223
+5 { 220 221 {
+5 } 222 223 }
+3 operator_declaration 228 270
+4 modifier 228 234
+5 public 228 234 public
+4 modifier 235 241
+5 static 235 241 static
+4 identifier 242 243 C
+4 operator 244 252 operator
+4 + 253 254 +
+4 parameter_list 254 264
+5 ( 254 255 (
+5 parameter 255 258
+6 identifier 255 256 C
+6 identifier 257 258 a
+5 , 258 259 ,
+5 parameter 260 263
+6 identifier 260 261 C
+6 identifier 262 263 b
+5 ) 263 264 )
+4 arrow_expression_clause 265 269
+5 => 265 267 =>
+5 identifier 268 269 a
+4 ; 269 270 ;
+3 conversion_operator_declaration 275 321
+4 modifier 275 281
+5 public 275 281 public
+4 modifier 282 288
+5 static 282 288 static
+4 implicit 289 297 implicit
+4 operator 298 306 operator
+4 predefined_type 307 310 int
+4 parameter_list 310 315
+5 ( 310 311 (
+5 parameter 311 314
+6 identifier 311 312 C
+6 identifier 313 314 c
+5 ) 314 315 )
+4 arrow_expression_clause 316 320
+5 => 316 318 =>
+5 integer_literal 319 320 0
+4 ; 320 321 ;
+3 indexer_declaration 326 378
+4 modifier 326 332
+5 public 326 332 public
+4 predefined_type 333 336 int
+4 this 337 341 this
+4 bracketed_parameter_list 341 348
+5 [ 341 342 [
+5 parameter 342 347
+6 predefined_type 342 345 int
+6 identifier 346 347 i
+5 ] 347 348 ]
+4 accessor_list 349 378
+5 { 349 350 {
+5 accessor_declaration 351 360
+6 get 351 354 get
+6 arrow_expression_clause 355 359
+7 => 355 357 =>
+7 identifier 358 359 i
+6 ; 359 360 ;
+5 accessor_declaration 361 376
+6 modifier 361 368
+7 private 361 368 private
+6 set 369 372 set
+6 block 373 376
+7 { 373 374 {
+7 } 375 376 }
+5 } 377 378 }
+3 event_field_declaration 383 411
+4 modifier 383 389
+5 public 383 389 public
+4 event 390 395 event
+4 variable_declaration 396 410
+5 identifier 396 408 EventHandler
+5 variable_declarator 409 410
+6 identifier 409 410 E
+4 ; 410 411 ;
+3 event_declaration 416 466
+4 modifier 416 422
+5 public 416 422 public
+4 event 423 428 event
+4 identifier 429 441 EventHandler
+4 identifier 442 443 F
+4 accessor_list 444 466
+5 { 444 445 {
+5 accessor_declaration 446 453
+6 add 446 449 add
+6 block 450 453
+7 { 450 451 {
+7 } 452 453 }
+5 accessor_declaration 454 464
+6 remove 454 460 remove
+6 block 461 464
+7 { 461 462 {
+7 } 463 464 }
+5 } 465 466 }
+3 delegate_declaration 471 523
+4 modifier 471 477
+5 public 471 477 public
+4 delegate 478 486 delegate
+4 predefined_type 487 491 void
+4 identifier 492 493 D
+4 parameter_list 493 522
+5 ( 493 494 (
+5 parameter 494 500
+6 nullable_type 494 498
+7 predefined_type 494 497 int
+7 ? 497 498 ?
+6 identifier 499 500 x
+5 , 500 501 ,
+5 parameter 502 521
+6 tuple_type 502 519
+7 ( 502 503 (
+7 tuple_element 503 508
+8 predefined_type 503 506 int
+8 identifier 507 508 a
+7 , 508 509 ,
+7 tuple_element 510 518
+8 predefined_type 510 516 string
+8 identifier 517 518 b
+7 ) 518 519 )
+6 identifier 520 521 t
+5 ) 521 522 )
+4 ; 522 523 ;
+3 field_declaration 528 559
+4 modifier 528 535
+5 private 528 535 private
+4 modifier 536 541
+5 const 536 541 const
+4 variable_declaration 542 558
+5 predefined_type 542 545 int
+5 variable_declarator 546 551
+6 identifier 546 547 K
+6 = 548 549 =
+6 integer_literal 550 551 1
+5 , 551 552 ,
+5 variable_declarator 553 558
+6 identifier 553 554 L
+6 = 555 556 =
+6 integer_literal 557 558 2
+4 ; 558 559 ;
+3 method_declaration 564 622
+4 modifier 564 573
+5 protected 564 573 protected
+4 modifier 574 582
+5 internal 574 582 internal
+4 modifier 583 591
+5 abstract 583 591 abstract
+4 nullable_type 592 594
+5 identifier 592 593 T
+5 ? 593 594 ?
+4 identifier 595 596 M
+4 type_parameter_list 596 599
+5 < 596 597 <
+5 type_parameter 597 598
+6 identifier 597 598 U
+5 > 598 599 >
+4 parameter_list 599 604
+5 ( 599 600 (
+5 parameter 600 603
+6 identifier 600 601 U
+6 identifier 602 603 u
+5 ) 603 604 )
+4 type_parameter_constraints_clause 605 621
+5 where 605 610 where
+5 identifier 611 612 U
+5 : 613 614 :
+5 type_parameter_constraint 615 621
+6 struct 615 621 struct
+4 ; 621 622 ;
+3 field_declaration 627 636
+4 variable_declaration 627 635
+5 array_type 627 633
+6 predefined_type 627 630 int
+6 array_rank_specifier 630 633
+7 [ 630 631 [
+7 , 631 632 ,
+7 ] 632 633 ]
+5 variable_declarator 634 635
+6 identifier 634 635 a
+4 ; 635 636 ;
+3 field_declaration 637 644
+4 variable_declaration 637 643
+5 pointer_type 637 641
+6 predefined_type 637 640 int
+6 * 640 641 *
+5 variable_declarator 642 643
+6 identifier 642 643 p
+4 ; 643 644 ;
+3 field_declaration 645 659
+4 variable_declaration 645 658
+5 array_type 645 656
+6 generic_name 645 654
+7 identifier 645 649 List
+7 type_argument_list 649 654
+8 < 649 650 <
+8 predefined_type 650 653 int
+8 > 653 654 >
+6 array_rank_specifier 654 656
+7 [ 654 655 [
+7 ] 655 656 ]
+5 variable_declarator 657 658
+6 identifier 657 658 l
+4 ; 658 659 ;
+3 field_declaration 660 702
+4 variable_declaration 660 701
+5 qualified_name 660 699
+6 qualified_name 660 686
+7 qualified_name 660 678
+8 identifier 660 666 System
+8 . 666 667 .
+8 identifier 667 678 Collections
+7 . 678 679 .
+7 identifier 679 686 Generic
+6 . 686 687 .
+6 generic_name 687 699
+7 identifier 687 691 List
+7 type_argument_list 691 699
+8 < 691 692 <
+8 predefined_type 692 698 string
+8 > 698 699 >
+5 variable_declarator 700 701
+6 identifier 700 701 q
+4 ; 701 702 ;
+3 method_declaration 707 1749
+4 predefined_type 707 711 void
+4 identifier 712 713 G
+4 parameter_list 713 715
+5 ( 713 714 (
+5 ) 714 715 )
+4 block 720 1749
+5 { 720 721 {
+5 if_statement 730 780
+6 if 730 732 if
+6 ( 733 734 (
+6 identifier 734 735 a
+6 ) 735 736 )
+6 return_statement 737 744
+7 return 737 743 return
+7 ; 743 744 ;
+6 else 745 749 else
+6 if_statement 750 780
+7 if 750 752 if
+7 ( 753 754 (
+7 identifier 754 755 b
+7 ) 755 756 )
+7 block 757 760
+8 { 757 758 {
+8 } 759 760 }
+7 else 761 765 else
+7 throw_statement 766 780
+8 throw 766 771 throw
+8 object_creation_expression 772 779
+9 new 772 775 new
+9 identifier 776 777 E
+9 argument_list 777 779
+10 ( 777 778 (
+10 ) 778 779 )
+8 ; 779 780 ;
+5 for_statement 789 839
+6 for 789 792 for
+6 ( 793 794 (
+6 variable_declaration 794 810
+7 predefined_type 794 797 int
+7 variable_declarator 798 803
+8 identifier 798 799 i
+8 = 800 801 =
+8 integer_literal 802 803 0
+7 , 803 804 ,
+7 variable_declarator 805 810
+8 identifier 805 806 j
+8 = 807 808 =
+8 integer_literal 809 810 1
+6 ; 810 811 ;
+6 binary_expression 812 818
+7 identifier 812 813 i
+7 < 814 815 <
+7 integer_literal 816 818 10
+6 ; 818 819 ;
+6 postfix_unary_expression 820 823
+7 identifier 820 821 i
+7 ++ 821 823 ++
+6 , 823 824 ,
+6 postfix_unary_expression 825 828
+7 identifier 825 826 j
+7 -- 826 828 --
+6 ) 828 829 )
+6 continue_statement 830 839
+7 continue 830 838 continue
+7 ; 838 839 ;
+5 foreach_statement 848 871
+6 foreach 848 855 foreach
+6 ( 856 857 (
+6 predefined_type 857 860 int
+6 identifier 861 862 x
+6 in 863 865 in
+6 identifier 866 868 xs
+6 ) 868 869 )
+6 empty_statement 870 871
+7 ; 870 871 ;
+5 while_statement 880 899
+6 while 880 885 while
+6 ( 886 887 (
+6 boolean_literal 887 891
+7 true 887 891 true
+6 ) 891 892 )
+6 break_statement 893 899
+7 break 893 898 break
+7 ; 898 899 ;
+5 do_statement 908 925
+6 do 908 910 do
+6 block 911 914
+7 { 911 912 {
+7 } 913 914 }
+6 while 915 920 while
+6 ( 921 922 (
+6 identifier 922 923 x
+6 ) 923 924 )
+6 ; 924 925 ;
+5 try_statement 934 1006
+6 try 934 937 try
+6 block 938 941
+7 { 938 939 {
+7 } 940 941 }
+6 catch_clause 942 984
+7 catch 942 947 catch
+7 catch_declaration 948 963
+8 ( 948 949 (
+8 identifier 949 960 IOException
+8 identifier 961 962 e
+8 ) 962 963 )
+7 catch_filter_clause 964 980
+8 when 964 968 when
+8 ( 969 970 (
+8 binary_expression 970 979
+9 identifier 970 971 e
+9 != 972 974 !=
+9 null_literal 975 979 null
+8 ) 979 980 )
+7 block 981 984
+8 { 981 982 {
+8 } 983 984 }
+6 catch_clause 985 994
+7 catch 985 990 catch
+7 block 991 994
+8 { 991 992 {
+8 } 993 994 }
+6 finally_clause 995 1006
+7 finally 995 1002 finally
+7 block 1003 1006
+8 { 1003 1004 {
+8 } 1005 1006 }
+5 using_statement 1015 1042
+6 using 1015 1020 using
+6 ( 1021 1022 (
+6 variable_declaration 1022 1037
+7 implicit_type 1022 1025
+8 var 1022 1025 var
+7 variable_declarator 1026 1037
+8 identifier 1026 1027 r
+8 = 1028 1029 =
+8 object_creation_expression 1030 1037
+9 new 1030 1033 new
+9 identifier 1034 1035 R
+9 argument_list 1035 1037
+10 ( 1035 1036 (
+10 ) 1036 1037 )
+6 ) 1037 1038 )
+6 block 1039 1042
+7 { 1039 1040 {
+7 } 1041 1042 }
+5 local_declaration_statement 1051 1067
+6 using 1051 1056 using
+6 variable_declaration 1057 1066
+7 implicit_type 1057 1060
+8 var 1057 1060 var
+7 variable_declarator 1061 1066
+8 identifier 1061 1062 s
+8 = 1063 1064 =
+8 identifier 1065 1066 t
+6 ; 1066 1067 ;
+5 lock_statement 1076 1088
+6 lock 1076 1080 lock
+6 ( 1081 1082 (
+6 identifier 1082 1083 o
+6 ) 1083 1084 )
+6 block 1085 1088
+7 { 1085 1086 {
+7 } 1087 1088 }
+5 checked_statement 1097 1108
+6 checked 1097 1104 checked
+6 block 1105 1108
+7 { 1105 1106 {
+7 } 1107 1108 }
+5 yield_statement 1117 1132
+6 yield 1117 1122 yield
+6 return 1123 1129 return
+6 integer_literal 1130 1131 1
+6 ; 1131 1132 ;
+5 yield_statement 1133 1145
+6 yield 1133 1138 yield
+6 break 1139 1144 break
+6 ; 1144 1145 ;
+5 goto_statement 1154 1162
+6 goto 1154 1158 goto
+6 identifier 1159 1161 L1
+6 ; 1161 1162 ;
+5 labeled_statement 1163 1168
+6 identifier 1163 1165 L1
+6 : 1165 1166 :
+6 empty_statement 1167 1168
+7 ; 1167 1168 ;
+5 local_function_statement 1177 1207
+6 predefined_type 1177 1180 int
+6 identifier 1181 1186 Local
+6 parameter_list 1186 1193
+7 ( 1186 1187 (
+7 parameter 1187 1192
+8 predefined_type 1187 1190 int
+8 identifier 1191 1192 z
+7 ) 1192 1193 )
+6 block 1194 1207
+7 { 1194 1195 {
+7 return_statement 1196 1205
+8 return 1196 1202 return
+8 identifier 1203 1204 z
+8 ; 1204 1205 ;
+7 } 1206 1207 }
+5 local_declaration_statement 1216 1275
+6 variable_declaration 1216 1274
+7 generic_name 1216 1230
+8 identifier 1216 1220 Func
+8 type_argument_list 1220 1230
+9 < 1220 1221 <
+9 predefined_type 1221 1224 int
+9 , 1224 1225 ,
+9 predefined_type 1226 1229 int
+9 > 1229 1230 >
+7 variable_declarator 1231 1274
+8 identifier 1231 1232 f
+8 = 1233 1234 =
+8 lambda_expression 1235 1274
+9 modifier 1235 1240 async
+9 parameter_list 1241 1248
+10 ( 1241 1242 (
+10 parameter 1242 1247
+11 predefined_type 1242 1245 int
+11 identifier 1246 1247 y
+10 ) 1247 1248 )
+9 => 1249 1251 =>
+9 block 1252 1274
+10 { 1252 1253 {
+10 expression_statement 1254 1262
+11 await_expression 1254 1261
+12 await 1254 1259 await
+12 identifier 1260 1261 t
+11 ; 1261 1262 ;
+10 return_statement 1263 1272
+11 return 1263 1269 return
+11 identifier 1270 1271 y
+11 ; 1271 1272 ;
+10 } 1273 1274 }
+6 ; 1274 1275 ;
+5 local_declaration_statement 1284 1305
+6 variable_declaration 1284 1304
+7 implicit_type 1284 1287
+8 var 1284 1287 var
+7 variable_declarator 1288 1304
+8 identifier 1288 1290 tt
+8 = 1291 1292 =
+8 typeof_expression 1293 1304
+9 typeof 1293 1299 typeof
+9 ( 1299 1300 (
+9 predefined_type 1300 1303 int
+9 ) 1303 1304 )
+6 ; 1304 1305 ;
+5 local_declaration_statement 1306 1328
+6 variable_declaration 1306 1327
+7 implicit_type 1306 1309
+8 var 1306 1309 var
+7 variable_declarator 1310 1327
+8 identifier 1310 1312 dd
+8 = 1313 1314 =
+8 default_expression 1315 1327
+9 default 1315 1322 default
+9 ( 1322 1323 (
+9 predefined_type 1323 1326 int
+9 ) 1326 1327 )
+6 ; 1327 1328 ;
+5 local_declaration_statement 1329 1346
+6 variable_declaration 1329 1345
+7 implicit_type 1329 1332
+8 var 1329 1332 var
+7 variable_declarator 1333 1345
+8 identifier 1333 1335 d2
+8 = 1336 1337 =
+8 default_expression 1338 1345
+9 default 1338 1345 default
+6 ; 1345 1346 ;
+5 local_declaration_statement 1347 1366
+6 variable_declaration 1347 1365
+7 implicit_type 1347 1350
+8 var 1347 1350 var
+7 variable_declarator 1351 1365
+8 identifier 1351 1353 nn
+8 = 1354 1355 =
+8 invocation_expression 1356 1365
+9 identifier 1356 1362 nameof
+9 argument_list 1362 1365
+10 ( 1362 1363 (
+10 argument 1363 1364
+11 identifier 1363 1364 x
+10 ) 1364 1365 )
+6 ; 1365 1366 ;
+5 local_declaration_statement 1375 1391
+6 variable_declaration 1375 1390
+7 implicit_type 1375 1378
+8 var 1375 1378 var
+7 variable_declarator 1379 1390
+8 identifier 1379 1381 c1
+8 = 1382 1383 =
+8 cast_expression 1384 1390
+9 ( 1384 1385 (
+9 predefined_type 1385 1388 int
+9 ) 1388 1389 )
+9 identifier 1389 1390 x
+6 ; 1390 1391 ;
+5 local_declaration_statement 1392 1413
+6 variable_declaration 1392 1412
+7 implicit_type 1392 1395
+8 var 1392 1395 var
+7 variable_declarator 1396 1412
+8 identifier 1396 1398 c2
+8 = 1399 1400 =
+8 as_expression 1401 1412
+9 identifier 1401 1402 x
+9 as 1403 1405 as
+9 predefined_type 1406 1412 string
+6 ; 1412 1413 ;
+5 local_declaration_statement 1414 1433
+6 variable_declaration 1414 1432
+7 implicit_type 1414 1417
+8 var 1414 1417 var
+7 variable_declarator 1418 1432
+8 identifier 1418 1420 c3
+8 = 1421 1422 =
+8 conditional_expression 1423 1432
+9 identifier 1423 1424 a
+9 ? 1425 1426 ?
+9 identifier 1427 1428 b
+9 : 1429 1430 :
+9 identifier 1431 1432 c
+6 ; 1432 1433 ;
+5 local_declaration_statement 1434 1450
+6 variable_declaration 1434 1449
+7 implicit_type 1434 1437
+8 var 1434 1437 var
+7 variable_declarator 1438 1449
+8 identifier 1438 1440 c4
+8 = 1441 1442 =
+8 binary_expression 1443 1449
+9 identifier 1443 1444 a
+9 ?? 1445 1447 ??
+9 identifier 1448 1449 b
+6 ; 1449 1450 ;
+5 expression_statement 1451 1459
+6 assignment_expression 1451 1458
+7 identifier 1451 1452 x
+7 ??= 1453 1456 ??=
+7 identifier 1457 1458 y
+6 ; 1458 1459 ;
+5 local_declaration_statement 1468 1489
+6 variable_declaration 1468 1488
+7 implicit_type 1468 1471
+8 var 1468 1471 var
+7 variable_declarator 1472 1488
+8 identifier 1472 1474 c5
+8 = 1475 1476 =
+8 implicit_array_creation_expression 1477 1488
+9 new 1477 1480 new
+9 [ 1480 1481 [
+9 ] 1481 1482 ]
+9 initializer_expression 1483 1488
+10 { 1483 1484 {
+10 integer_literal 1485 1486 1
+10 } 1487 1488 }
+6 ; 1488 1489 ;
+5 local_declaration_statement 1490 1516
+6 variable_declaration 1490 1515
+7 implicit_type 1490 1493
+8 var 1490 1493 var
+7 variable_declarator 1494 1515
+8 identifier 1494 1496 c6
+8 = 1497 1498 =
+8 anonymous_object_creation_expression 1499 1515
+9 new 1499 1502 new
+9 { 1503 1504 {
+9 identifier 1505 1506 A
+9 = 1507 1508 =
+9 integer_literal 1509 1510 1
+9 , 1510 1511 ,
+9 identifier 1512 1513 B
+9 } 1514 1515 }
+6 ; 1515 1516 ;
+5 local_declaration_statement 1517 1535
+6 variable_declaration 1517 1534
+7 implicit_type 1517 1520
+8 var 1517 1520 var
+7 variable_declarator 1521 1534
+8 identifier 1521 1523 c7
+8 = 1524 1525 =
+8 element_access_expression 1526 1534
+9 identifier 1526 1527 a
+9 bracketed_argument_list 1527 1534
+10 [ 1527 1528 [
+10 argument 1528 1533
+11 range_expression 1528 1533
+12 integer_literal 1528 1529 1
+12 .. 1529 1531 ..
+12 prefix_unary_expression 1531 1533
+13 ^ 1531 1532 ^
+13 integer_literal 1532 1533 2
+10 ] 1533 1534 ]
+6 ; 1534 1535 ;
+5 local_declaration_statement 1536 1548
+6 variable_declaration 1536 1547
+7 implicit_type 1536 1539
+8 var 1536 1539 var
+7 variable_declarator 1540 1547
+8 identifier 1540 1542 c8
+8 = 1543 1544 =
+8 postfix_unary_expression 1545 1547
+9 identifier 1545 1546 x
+9 ! 1546 1547 !
+6 ; 1547 1548 ;
+5 local_declaration_statement 1557 1575
+6 variable_declaration 1557 1574
+7 implicit_type 1557 1560
+8 var 1557 1560 var
+7 variable_declarator 1561 1574
+8 identifier 1561 1563 c9
+8 = 1564 1565 =
+8 interpolated_string_expression 1566 1574
+9 interpolation_start 1566 1568 $@
+9 " 1568 1569 "
+9 string_content 1569 1570 a
+9 interpolation 1570 1573
+10 interpolation_brace 1570 1571 {
+10 identifier 1571 1572 b
+10 interpolation_brace 1572 1573 }
+9 " 1573 1574 "
+6 ; 1574 1575 ;
+5 local_declaration_statement 1576 1595
+6 variable_declaration 1576 1594
+7 implicit_type 1576 1579
+8 var 1576 1579 var
+7 variable_declarator 1580 1594
+8 identifier 1580 1582 r2
+8 = 1583 1584 =
+8 raw_string_literal 1585 1594
+9 raw_string_start 1585 1588 """
+9 raw_string_content 1588 1591 raw
+9 raw_string_end 1591 1594 """
+6 ; 1594 1595 ;
+5 local_declaration_statement 1596 1620
+6 variable_declaration 1596 1619
+7 implicit_type 1596 1599
+8 var 1596 1599 var
+7 variable_declarator 1600 1619
+8 identifier 1600 1603 c10
+8 = 1604 1605 =
+8 invocation_expression 1606 1619
+9 member_access_expression 1606 1616
+10 identifier 1606 1609 obj
+10 . 1609 1610 .
+10 generic_name 1610 1616
+11 identifier 1610 1611 M
+11 type_argument_list 1611 1616
+12 < 1611 1612 <
+12 predefined_type 1612 1615 int
+12 > 1615 1616 >
+9 argument_list 1616 1619
+10 ( 1616 1617 (
+10 argument 1617 1618
+11 integer_literal 1617 1618 1
+10 ) 1618 1619 )
+6 ; 1619 1620 ;
+5 local_declaration_statement 1621 1643
+6 variable_declaration 1621 1642
+7 implicit_type 1621 1624
+8 var 1621 1624 var
+7 variable_declarator 1625 1642
+8 identifier 1625 1628 c11
+8 = 1629 1630 =
+8 sizeof_expression 1631 1642
+9 sizeof 1631 1637 sizeof
+9 ( 1637 1638 (
+9 predefined_type 1638 1641 int
+9 ) 1641 1642 )
+6 ; 1642 1643 ;
+5 local_declaration_statement 1652 1668
+6 variable_declaration 1652 1667
+7 implicit_type 1652 1655
+8 var 1652 1655 var
+7 variable_declarator 1656 1667
+8 identifier 1656 1659 c12
+8 = 1660 1661 =
+8 member_access_expression 1662 1667
+9 member_access_expression 1662 1665
+10 identifier 1662 1663 A
+10 . 1663 1664 .
+10 identifier 1664 1665 B
+9 . 1665 1666 .
+9 identifier 1666 1667 C
+6 ; 1667 1668 ;
+5 local_declaration_statement 1669 1695
+6 variable_declaration 1669 1694
+7 implicit_type 1669 1672
+8 var 1669 1672 var
+7 variable_declarator 1673 1694
+8 identifier 1673 1676 c13
+8 = 1677 1678 =
+8 object_creation_expression 1679 1694
+9 new 1679 1682 new
+9 generic_name 1683 1692
+10 identifier 1683 1687 List
+10 type_argument_list 1687 1692
+11 < 1687 1688 <
+11 predefined_type 1688 1691 int
+11 > 1691 1692 >
+9 argument_list 1692 1694
+10 ( 1692 1693 (
+10 ) 1693 1694 )
+6 ; 1694 1695 ;
+5 local_declaration_statement 1696 1715
+6 variable_declaration 1696 1714
+7 implicit_type 1696 1699
+8 var 1696 1699 var
+7 variable_declarator 1700 1714
+8 identifier 1700 1703 c14
+8 = 1704 1705 =
+8 collection_expression 1706 1714
+9 [ 1706 1707 [
+9 collection_element 1707 1708
+10 expression_element 1707 1708
+11 integer_literal 1707 1708 1
+9 , 1708 1709 ,
+9 collection_element 1710 1713
+10 spread_element 1710 1713
+11 .. 1710 1712 ..
+11 identifier 1712 1713 x
+9 ] 1713 1714 ]
+6 ; 1714 1715 ;
+5 local_declaration_statement 1716 1743
+6 variable_declaration 1716 1742
+7 implicit_type 1716 1719
+8 var 1716 1719 var
+7 variable_declarator 1720 1742
+8 identifier 1720 1723 c15
+8 = 1724 1725 =
+8 with_expression 1726 1742
+9 identifier 1726 1727 x
+9 with 1728 1732 with
+9 { 1733 1734 {
+9 with_initializer 1735 1740
+10 identifier 1735 1736 A
+10 = 1737 1738 =
+10 integer_literal 1739 1740 1
+9 } 1741 1742 }
+6 ; 1742 1743 ;
+5 } 1748 1749 }
+3 } 1750 1751 }
+1 record_declaration 1752 1782
+2 modifier 1752 1758
+3 public 1752 1758 public
+2 record 1759 1765 record
+2 identifier 1766 1767 R
+2 parameter_list 1767 1774
+3 ( 1767 1768 (
+3 parameter 1768 1773
+4 predefined_type 1768 1771 int
+4 identifier 1772 1773 A
+3 ) 1773 1774 )
+2 base_list 1775 1781
+3 : 1775 1776 :
+3 primary_constructor_base_type 1777 1781
+4 identifier 1777 1778 B
+4 argument_list 1778 1781
+5 ( 1778 1779 (
+5 argument 1779 1780
+6 identifier 1779 1780 A
+5 ) 1780 1781 )
+2 ; 1781 1782 ;
+1 record_declaration 1783 1806
+2 modifier 1783 1789
+3 public 1783 1789 public
+2 record 1790 1796 record
+2 struct 1797 1803 struct
+2 identifier 1804 1805 S
+2 ; 1805 1806 ;
+1 interface_declaration 1807 1854
+2 modifier 1807 1813
+3 public 1807 1813 public
+2 interface 1814 1823 interface
+2 identifier 1824 1825 I
+2 declaration_list 1826 1854
+3 { 1826 1827 {
+3 property_declaration 1828 1842
+4 predefined_type 1828 1831 int
+4 identifier 1832 1833 P
+4 accessor_list 1834 1842
+5 { 1834 1835 {
+5 accessor_declaration 1836 1840
+6 get 1836 1839 get
+6 ; 1839 1840 ;
+5 } 1841 1842 }
+3 method_declaration 1843 1852
+4 predefined_type 1843 1847 void
+4 identifier 1848 1849 M
+4 parameter_list 1849 1851
+5 ( 1849 1850 (
+5 ) 1850 1851 )
+4 ; 1851 1852 ;
+3 } 1853 1854 }
+1 enum_declaration 1855 1889
+2 modifier 1855 1861
+3 public 1855 1861 public
+2 enum 1862 1866 enum
+2 identifier 1867 1868 E
+2 base_list 1869 1875
+3 : 1869 1870 :
+3 predefined_type 1871 1875 byte
+2 enum_member_declaration_list 1876 1889
+3 { 1876 1877 {
+3 enum_member_declaration 1878 1883
+4 identifier 1878 1879 A
+4 = 1880 1881 =
+4 integer_literal 1882 1883 1
+3 , 1883 1884 ,
+3 enum_member_declaration 1885 1886
+4 identifier 1885 1886 B
+3 , 1886 1887 ,
+3 } 1888 1889 }
+1 struct_declaration 1890 1909
+2 modifier 1890 1896
+3 public 1890 1896 public
+2 struct 1897 1903 struct
+2 identifier 1904 1905 T
+2 declaration_list 1906 1909
+3 { 1906 1907 {
+3 } 1908 1909 }

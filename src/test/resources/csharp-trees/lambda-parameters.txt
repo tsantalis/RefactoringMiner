@@ -1,0 +1,209 @@
+0 compilation_unit 0 374
+1 class_declaration 0 373
+2 class 0 5 class
+2 identifier 6 7 C
+2 declaration_list 8 373
+3 { 8 9 {
+3 method_declaration 14 308
+4 predefined_type 14 18 void
+4 identifier 19 20 M
+4 parameter_list 20 22
+5 ( 20 21 (
+5 ) 21 22 )
+4 block 27 308
+5 { 27 28 {
+5 expression_statement 37 68
+6 invocation_expression 37 67
+7 identifier 37 38 F
+7 argument_list 38 67
+8 ( 38 39 (
+8 argument 39 66
+9 lambda_expression 39 66
+10 parameter_list 39 61
+11 ( 39 40 (
+11 parameter 40 49
+12 ref_type 40 47
+13 ref 40 43 ref
+13 predefined_type 44 47 int
+12 identifier 48 49 a
+11 , 49 50 ,
+11 parameter 51 60
+12 modifier 51 54 ref
+12 predefined_type 55 58 int
+12 identifier 59 60 b
+11 ) 60 61 )
+10 => 62 64 =>
+10 integer_literal 65 66 1
+8 ) 66 67 )
+6 ; 67 68 ;
+5 expression_statement 77 104
+6 invocation_expression 77 103
+7 identifier 77 78 F
+7 argument_list 78 103
+8 ( 78 79 (
+8 argument 79 102
+9 lambda_expression 79 102
+10 parameter_list 79 97
+11 ( 79 80 (
+11 parameter 80 85
+12 predefined_type 80 83 int
+12 identifier 84 85 a
+11 , 85 86 ,
+11 parameter 87 96
+12 modifier 87 90 ref
+12 predefined_type 91 94 int
+12 identifier 95 96 b
+11 ) 96 97 )
+10 => 98 100 =>
+10 integer_literal 101 102 1
+8 ) 102 103 )
+6 ; 103 104 ;
+5 expression_statement 113 133
+6 invocation_expression 113 132
+7 identifier 113 114 F
+7 argument_list 114 132
+8 ( 114 115 (
+8 argument 115 131
+9 lambda_expression 115 131
+10 parameter_list 115 126
+11 ( 115 116 (
+11 parameter 116 125
+12 modifier 116 119 out
+12 predefined_type 120 123 int
+12 identifier 124 125 b
+11 ) 125 126 )
+10 => 127 129 =>
+10 integer_literal 130 131 1
+8 ) 131 132 )
+6 ; 132 133 ;
+5 expression_statement 142 161
+6 invocation_expression 142 160
+7 identifier 142 143 F
+7 argument_list 143 160
+8 ( 143 144 (
+8 argument 144 159
+9 lambda_expression 144 159
+10 parameter_list 144 154
+11 ( 144 145 (
+11 parameter 145 153
+12 modifier 145 147 in
+12 predefined_type 148 151 int
+12 identifier 152 153 c
+11 ) 153 154 )
+10 => 155 157 =>
+10 integer_literal 158 159 1
+8 ) 159 160 )
+6 ; 160 161 ;
+5 expression_statement 170 199
+6 invocation_expression 170 198
+7 identifier 170 171 F
+7 argument_list 171 198
+8 ( 171 172 (
+8 argument 172 197
+9 lambda_expression 172 197
+10 parameter_list 172 192
+11 ( 172 173 (
+11 parameter 173 191
+12 modifier 173 176 ref
+12 modifier 177 185 readonly
+12 predefined_type 186 189 int
+12 identifier 190 191 d
+11 ) 191 192 )
+10 => 193 195 =>
+10 integer_literal 196 197 1
+8 ) 197 198 )
+6 ; 198 199 ;
+5 expression_statement 208 235
+6 invocation_expression 208 234
+7 identifier 208 209 F
+7 argument_list 209 234
+8 ( 209 210 (
+8 argument 210 233
+9 lambda_expression 210 233
+10 parameter_list 210 228
+11 ( 210 211 (
+11 parameter 211 227
+12 modifier 211 217 scoped
+12 modifier 218 221 ref
+12 predefined_type 222 225 int
+12 identifier 226 227 e
+11 ) 227 228 )
+10 => 229 231 =>
+10 integer_literal 232 233 1
+8 ) 233 234 )
+6 ; 234 235 ;
+5 expression_statement 244 269
+6 invocation_expression 244 268
+7 identifier 244 245 F
+7 argument_list 245 268
+8 ( 245 246 (
+8 argument 246 267
+9 lambda_expression 246 267
+10 parameter_list 246 262
+11 ( 246 247 (
+11 parameter 247 261
+12 params 247 253 params
+12 array_type 254 259
+13 predefined_type 254 257 int
+13 array_rank_specifier 257 259
+14 [ 257 258 [
+14 ] 258 259 ]
+12 identifier 260 261 f
+11 ) 261 262 )
+10 => 263 265 =>
+10 integer_literal 266 267 1
+8 ) 267 268 )
+6 ; 268 269 ;
+5 expression_statement 278 302
+6 invocation_expression 278 301
+7 identifier 278 279 F
+7 argument_list 279 301
+8 ( 279 280 (
+8 argument 280 300
+9 lambda_expression 280 300
+10 parameter_list 280 295
+11 ( 280 281 (
+11 parameter 281 294
+12 attribute_list 281 284
+13 [ 281 282 [
+13 attribute 282 283
+14 identifier 282 283 A
+13 ] 283 284 ]
+12 modifier 285 288 ref
+12 predefined_type 289 292 int
+12 identifier 293 294 g
+11 ) 294 295 )
+10 => 296 298 =>
+10 integer_literal 299 300 1
+8 ) 300 301 )
+6 ; 301 302 ;
+5 } 307 308 }
+3 method_declaration 314 371
+4 predefined_type 314 318 void
+4 identifier 319 320 N
+4 parameter_list 320 367
+5 ( 320 321 (
+5 parameter 321 330
+6 modifier 321 324 ref
+6 predefined_type 325 328 int
+6 identifier 329 330 h
+5 , 330 331 ,
+5 parameter 332 350
+6 modifier 332 335 ref
+6 modifier 336 344 readonly
+6 predefined_type 345 348 int
+6 identifier 349 350 i
+5 , 350 351 ,
+5 parameter 352 366
+6 params 352 358 params
+6 array_type 359 364
+7 predefined_type 359 362 int
+7 array_rank_specifier 362 364
+8 [ 362 363 [
+8 ] 363 364 ]
+6 identifier 365 366 j
+5 ) 366 367 )
+4 block 368 371
+5 { 368 369 {
+5 } 370 371 }
+3 } 372 373 }

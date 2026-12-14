@@ -1,0 +1,376 @@
+0 compilation_unit 3 619
+1 comment 3 10 // lead
+1 preproc_nullable 11 28
+2 #nullable 11 20 #nullable
+2 enable 21 27 enable
+1 preproc_pragma 28 65
+2 #pragma 28 35 #pragma
+2 warning 36 43 warning
+2 disable 44 51 disable
+2 identifier 52 58 CS1591
+2 , 58 59 ,
+2 integer_literal 60 64 1234
+1 global_attribute 65 91
+2 [ 65 66 [
+2 assembly 66 74 assembly
+2 : 74 75 :
+2 attribute 76 90
+3 identifier 76 77 A
+3 attribute_argument_list 77 90
+4 ( 77 78 (
+4 attribute_argument 78 83
+5 identifier 78 79 X
+5 = 80 81 =
+5 integer_literal 82 83 1
+4 , 83 84 ,
+4 attribute_argument 85 89
+5 identifier 85 86 Y
+5 : 86 87 :
+5 integer_literal 88 89 2
+4 ) 89 90 )
+2 ] 90 91 ]
+1 class_declaration 92 618
+2 class 92 97 class
+2 identifier 98 99 C
+2 type_parameter_constraints_clause 100 124
+3 where 100 105 where
+3 identifier 106 107 T
+3 : 108 109 :
+3 type_parameter_constraint 110 117
+4 notnull 110 117 notnull
+3 , 117 118 ,
+3 type_parameter_constraint 119 124
+4 constructor_constraint 119 124
+5 new 119 122 new
+5 ( 122 123 (
+5 ) 123 124 )
+2 declaration_list 125 618
+3 { 125 126 {
+3 method_declaration 129 616
+4 predefined_type 129 133 void
+4 identifier 134 135 F
+4 parameter_list 135 137
+5 ( 135 136 (
+5 ) 136 137 )
+4 block 138 616
+5 { 138 139 {
+5 switch_statement 144 219
+6 switch 144 150 switch
+6 ( 151 152 (
+6 identifier 152 153 x
+6 ) 153 154 )
+6 switch_body 155 219
+7 { 155 156 {
+7 switch_section 157 164
+8 case 157 161 case
+8 constant_pattern 162 163
+9 integer_literal 162 163 1
+8 : 163 164 :
+7 switch_section 165 187
+8 case 165 169 case
+8 declaration_pattern 170 175
+9 predefined_type 170 173 int
+9 identifier 174 175 n
+8 when_clause 176 186
+9 when 176 180 when
+9 binary_expression 181 186
+10 identifier 181 182 n
+10 > 183 184 >
+10 integer_literal 185 186 0
+8 : 186 187 :
+7 expression_statement 188 192
+8 invocation_expression 188 191
+9 identifier 188 189 f
+9 argument_list 189 191
+10 ( 189 190 (
+10 ) 190 191 )
+8 ; 191 192 ;
+7 break_statement 193 199
+8 break 193 198 break
+8 ; 198 199 ;
+7 switch_section 200 208
+8 default 200 207 default
+8 : 207 208 :
+7 empty_statement 209 210
+8 ; 209 210 ;
+7 break_statement 211 217
+8 break 211 216 break
+8 ; 216 217 ;
+7 } 218 219 }
+5 local_declaration_statement 224 244
+6 variable_declaration 224 243
+7 implicit_type 224 227
+8 var 224 227 var
+7 variable_declarator 228 243
+8 identifier 228 229 b
+8 = 230 231 =
+8 is_expression 232 243
+9 identifier 232 233 o
+9 is 234 236 is
+9 predefined_type 237 243 string
+6 ; 243 244 ;
+5 local_declaration_statement 245 267
+6 variable_declaration 245 266
+7 implicit_type 245 248
+8 var 245 248 var
+7 variable_declarator 249 266
+8 identifier 249 250 c
+8 = 251 252 =
+8 is_pattern_expression 253 266
+9 identifier 253 254 o
+9 is 255 257 is
+9 declaration_pattern 258 266
+10 predefined_type 258 264 string
+10 identifier 265 266 s
+6 ; 266 267 ;
+5 local_declaration_statement 268 283
+6 variable_declaration 268 282
+7 implicit_type 268 271
+8 var 268 271 var
+7 variable_declarator 272 282
+8 identifier 272 273 d
+8 = 274 275 =
+8 member_access_expression 276 282
+9 conditional_access_expression 276 280
+10 identifier 276 277 a
+10 ? 277 278 ?
+10 member_binding_expression 278 280
+11 . 278 279 .
+11 identifier 279 280 b
+9 . 280 281 .
+9 identifier 281 282 c
+6 ; 282 283 ;
+5 local_declaration_statement 284 304
+6 variable_declaration 284 303
+7 implicit_type 284 287
+8 var 284 287 var
+7 variable_declarator 288 303
+8 identifier 288 289 e
+8 = 290 291 =
+8 lambda_expression 292 303
+9 parameter_list 292 298
+10 ( 292 293 (
+10 parameter 293 294
+11 identifier 293 294 a
+10 , 294 295 ,
+10 parameter 296 297
+11 identifier 296 297 b
+10 ) 297 298 )
+9 => 299 301 =>
+9 identifier 302 303 a
+6 ; 303 304 ;
+5 local_declaration_statement 305 320
+6 variable_declaration 305 319
+7 implicit_type 305 308
+8 var 305 308 var
+7 variable_declarator 309 319
+8 identifier 309 310 g
+8 = 311 312 =
+8 lambda_expression 313 319
+9 implicit_parameter 313 314 x
+9 => 315 317 =>
+9 identifier 318 319 x
+6 ; 319 320 ;
+5 local_declaration_statement 325 369
+6 variable_declaration 325 368
+7 implicit_type 325 328
+8 var 325 328 var
+7 variable_declarator 329 368
+8 identifier 329 330 h
+8 = 331 332 =
+8 object_creation_expression 333 368
+9 new 333 336 new
+9 identifier 337 338 P
+9 initializer_expression 339 368
+10 { 339 340 {
+10 assignment_expression 341 346
+11 identifier 341 342 A
+11 = 343 344 =
+11 integer_literal 345 346 1
+10 , 346 347 ,
+10 assignment_expression 348 355
+11 element_binding_expression 348 351
+12 [ 348 349 [
+12 argument 349 350
+13 integer_literal 349 350 2
+12 ] 350 351 ]
+11 = 352 353 =
+11 integer_literal 354 355 3
+10 , 355 356 ,
+10 assignment_expression 357 366
+11 identifier 357 358 L
+11 = 359 360 =
+11 initializer_expression 361 366
+12 { 361 362 {
+12 integer_literal 363 364 4
+12 } 365 366 }
+10 } 367 368 }
+6 ; 368 369 ;
+5 local_declaration_statement 370 411
+6 variable_declaration 370 410
+7 implicit_type 370 373
+8 var 370 373 var
+7 variable_declarator 374 410
+8 identifier 374 375 i
+8 = 376 377 =
+8 query_expression 378 410
+9 from_clause 378 389
+10 from 378 382 from
+10 identifier 383 384 q
+10 in 385 387 in
+10 identifier 388 389 w
+9 where_clause 390 401
+10 where 390 395 where
+10 binary_expression 396 401
+11 identifier 396 397 q
+11 > 398 399 >
+11 integer_literal 400 401 1
+9 select_clause 402 410
+10 select 402 408 select
+10 identifier 409 410 q
+6 ; 410 411 ;
+5 local_declaration_statement 416 448
+6 variable_declaration 416 447
+7 implicit_type 416 419
+8 var 416 419 var
+7 variable_declarator 420 447
+8 identifier 420 421 j
+8 = 422 423 =
+8 is_pattern_expression 424 447
+9 identifier 424 425 o
+9 is 426 428 is
+9 recursive_pattern 429 447
+10 property_pattern_clause 429 445
+11 { 429 430 {
+11 subpattern 431 435
+12 identifier 431 432 X
+12 : 432 433 :
+12 constant_pattern 434 435
+13 integer_literal 434 435 0
+11 , 435 436 ,
+11 subpattern 437 443
+12 member_access_expression 437 440
+13 identifier 437 438 Y
+13 . 438 439 .
+13 identifier 439 440 Z
+12 : 440 441 :
+12 constant_pattern 442 443
+13 integer_literal 442 443 1
+11 } 444 445 }
+10 identifier 446 447 p
+6 ; 447 448 ;
+5 local_declaration_statement 449 485
+6 variable_declaration 449 484
+7 implicit_type 449 452
+8 var 449 452 var
+7 variable_declarator 453 484
+8 identifier 453 454 k
+8 = 455 456 =
+8 switch_expression 457 484
+9 identifier 457 458 x
+9 switch 459 465 switch
+9 { 466 467 {
+9 switch_expression_arm 468 474
+10 constant_pattern 468 469
+11 integer_literal 468 469 1
+10 => 470 472 =>
+10 integer_literal 473 474 2
+9 , 474 475 ,
+9 switch_expression_arm 476 482
+10 discard 476 477 _
+10 => 478 480 =>
+10 integer_literal 481 482 3
+9 } 483 484 }
+6 ; 484 485 ;
+5 expression_statement 486 506
+6 invocation_expression 486 505
+7 identifier 486 487 F
+7 argument_list 487 505
+8 ( 487 488 (
+8 argument 488 497
+9 out 488 491 out
+9 declaration_expression 492 497
+10 implicit_type 492 495
+11 var 492 495 var
+10 identifier 496 497 z
+8 , 497 498 ,
+8 argument 499 504
+9 out 499 502 out
+9 identifier 503 504 _
+8 ) 504 505 )
+6 ; 505 506 ;
+5 expression_statement 511 530
+6 assignment_expression 511 529
+7 tuple_expression 511 525
+8 ( 511 512 (
+8 argument 512 517
+9 declaration_expression 512 517
+10 implicit_type 512 515
+11 var 512 515 var
+10 identifier 516 517 u
+8 , 517 518 ,
+8 argument 519 524
+9 declaration_expression 519 524
+10 predefined_type 519 522 int
+10 identifier 523 524 v
+8 ) 524 525 )
+7 = 526 527 =
+7 identifier 528 529 t
+6 ; 529 530 ;
+5 local_declaration_statement 531 550
+6 variable_declaration 531 549
+7 implicit_type 531 534
+8 var 531 534 var
+7 variable_declarator 535 549
+8 identifier 535 537 w2
+8 = 538 539 =
+8 tuple_expression 540 549
+9 ( 540 541 (
+9 argument 541 542
+10 integer_literal 541 542 1
+9 , 542 543 ,
+9 argument 544 548
+10 identifier 544 545 n
+10 : 545 546 :
+10 integer_literal 547 548 2
+9 ) 548 549 )
+6 ; 549 550 ;
+5 foreach_statement 551 581
+6 foreach 551 558 foreach
+6 ( 559 560 (
+6 implicit_type 560 563
+7 var 560 563 var
+6 tuple_pattern 564 572
+7 ( 564 565 (
+7 identifier 565 567 a1
+7 , 567 568 ,
+7 identifier 569 571 b1
+7 ) 571 572 )
+6 in 573 575 in
+6 identifier 576 577 m
+6 ) 577 578 )
+6 block 579 581
+7 { 579 580 {
+7 } 580 581 }
+5 local_declaration_statement 582 612
+6 variable_declaration 582 611
+7 implicit_type 582 585
+8 var 582 585 var
+7 variable_declarator 586 611
+8 identifier 586 587 y
+8 = 588 589 =
+8 is_pattern_expression 590 611
+9 identifier 590 591 x
+9 is 592 594 is
+9 and_pattern 595 611
+10 negated_pattern 595 603
+11 not 595 598 not
+11 constant_pattern 599 603
+12 null_literal 599 603 null
+10 and 604 607 and
+10 relational_pattern 608 611
+11 > 608 609 >
+11 integer_literal 610 611 3
+6 ; 611 612 ;
+5 } 615 616 }
+3 } 617 618 }

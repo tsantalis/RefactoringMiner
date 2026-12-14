@@ -12,6 +12,9 @@ import org.antlr.v4.runtime.Recognizer;
 import org.antlr.v4.runtime.Token;
 import org.antlr.v4.runtime.atn.PredictionMode;
 import org.antlr.v4.runtime.misc.ParseCancellationException;
+import org.refactoringminer.astDiff.utils.CSharpTreeGenerator;
+
+import com.github.gumtreediff.tree.TreeContext;
 
 import extension.ast.builder.csharp.CSharpASTBuilder;
 import extension.ast.node.LangASTNode;
@@ -29,12 +32,17 @@ public class CSharpFileProcessor {
 		this.umlModel = umlModel;
 	}
 
-	public void processCSharpFile(String filePath, String fileContent) {
+	//a single parse for the model and the AST diff tree
+	public void processCSharpFile(String filePath, String fileContent, boolean astDiff) {
 		ParseResult result = parse(fileContent);
 		for(String error : result.errors()) {
 			System.err.println(error + " in " + filePath);
 		}
 		this.umlModel.getCommentMap().put(filePath, comments(filePath, fileContent, result.tokens()));
+		if(astDiff) {
+			TreeContext treeContext = CSharpTreeGenerator.generate(fileContent, result.tokens(), result.parseTree());
+			this.umlModel.getTreeContextMap().put(filePath, treeContext);
+		}
 		LangASTNode ast = new CSharpASTBuilder().build(result.parseTree());
 		CSharpModelAdapter.extractUMLEntities(ast, umlModel, filePath, fileContent);
 	}

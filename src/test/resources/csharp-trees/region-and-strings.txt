@@ -1,0 +1,226 @@
+0 compilation_unit 0 487
+1 preproc_region 0 10
+2 #region 0 7 #region
+2 preproc_arg 8 9 R
+1 using_directive 10 23
+2 using 10 15 using
+2 identifier 16 22 System
+2 ; 22 23 ;
+1 namespace_declaration 24 475
+2 namespace 24 33 namespace
+2 identifier 34 35 N
+2 declaration_list 36 475
+3 { 36 37 {
+3 comment 42 49 /// doc
+3 class_declaration 54 473
+4 modifier 54 60
+5 public 54 60 public
+4 class 61 66 class
+4 identifier 67 68 C
+4 type_parameter_list 68 71
+5 < 68 69 <
+5 type_parameter 69 70
+6 identifier 69 70 T
+5 > 70 71 >
+4 base_list 72 78
+5 : 72 73 :
+5 identifier 74 75 B
+5 , 75 76 ,
+5 identifier 77 78 I
+4 type_parameter_constraints_clause 79 94
+5 where 79 84 where
+5 identifier 85 86 T
+5 : 87 88 :
+5 type_parameter_constraint 89 94
+6 class 89 94 class
+4 declaration_list 99 473
+5 { 99 100 {
+5 preproc_if 109 185
+6 #if 109 112 #if
+6 identifier 113 118 DEBUG
+6 field_declaration 127 137
+7 variable_declaration 127 136
+8 predefined_type 127 130 int
+8 variable_declarator 131 136
+9 identifier 131 132 x
+9 = 133 134 =
+9 integer_literal 135 136 1
+7 ; 136 137 ;
+6 preproc_else 146 170
+7 #else 146 151 #else
+7 field_declaration 160 170
+8 variable_declaration 160 169
+9 predefined_type 160 163 int
+9 variable_declarator 164 169
+10 identifier 164 165 x
+10 = 166 167 =
+10 integer_literal 168 169 2
+8 ; 169 170 ;
+6 #endif 179 185 #endif
+5 property_declaration 194 225
+6 modifier 194 200
+7 public 194 200 public
+6 predefined_type 201 204 int
+6 identifier 205 206 P
+6 accessor_list 207 220
+7 { 207 208 {
+7 accessor_declaration 209 213
+8 get 209 212 get
+8 ; 212 213 ;
+7 accessor_declaration 214 218
+8 set 214 217 set
+8 ; 217 218 ;
+7 } 219 220 }
+6 = 221 222 =
+6 integer_literal 223 224 3
+6 ; 224 225 ;
+5 method_declaration 234 467
+6 predefined_type 234 238 void
+6 identifier 239 240 F
+6 parameter_list 240 267
+7 ( 240 241 (
+7 parameter 241 250
+8 modifier 241 244 ref
+8 predefined_type 245 248 int
+8 identifier 249 250 a
+7 , 250 251 ,
+7 parameter 252 266
+8 params 252 258 params
+8 array_type 259 264
+9 predefined_type 259 262 int
+9 array_rank_specifier 262 264
+10 [ 262 263 [
+10 ] 263 264 ]
+8 identifier 265 266 b
+7 ) 266 267 )
+6 block 276 467
+7 { 276 277 {
+7 local_declaration_statement 290 331
+8 variable_declaration 290 330
+9 implicit_type 290 293
+10 var 290 293 var
+9 variable_declarator 294 330
+10 identifier 294 295 s
+10 = 296 297 =
+10 binary_expression 298 330
+11 binary_expression 298 324
+12 binary_expression 298 310
+13 string_literal 298 303
+14 " 298 299 "
+14 string_literal_content 299 300 a
+14 escape_sequence 300 302 \\n
+14 " 302 303 "
+13 + 304 305 +
+13 verbatim_string_literal 306 310 @"b"
+12 + 311 312 +
+12 interpolated_string_expression 313 324
+13 interpolation_start 313 314 $
+13 " 314 315 "
+13 string_content 315 316 c
+13 interpolation 316 323
+14 interpolation_brace 316 317 {
+14 identifier 317 318 a
+14 interpolation_alignment_clause 318 320
+15 , 318 319 ,
+15 integer_literal 319 320 3
+14 interpolation_format_clause 320 322
+15 : 320 321 :
+15 string_content 321 322 N
+14 interpolation_brace 322 323 }
+13 " 323 324 "
+11 + 325 326 +
+11 character_literal 327 330
+12 ' 327 328 '
+12 character_literal_content 328 329 d
+12 ' 329 330 '
+8 ; 330 331 ;
+7 local_declaration_statement 344 360
+8 variable_declaration 344 359
+9 predefined_type 344 350 object
+9 variable_declarator 351 359
+10 identifier 351 352 o
+10 = 353 354 =
+10 null_literal 355 359 null
+8 ; 359 360 ;
+7 local_declaration_statement 361 375
+8 variable_declaration 361 374
+9 predefined_type 361 365 bool
+9 variable_declarator 366 374
+10 identifier 366 367 t
+10 = 368 369 =
+10 boolean_literal 370 374
+11 true 370 374 true
+8 ; 374 375 ;
+7 expression_statement 376 392
+8 assignment_expression 376 391
+9 member_access_expression 376 382
+10 this 376 380 this
+10 . 380 381 .
+10 identifier 381 382 x
+9 = 383 384 =
+9 member_access_expression 385 391
+10 base 385 389 base
+10 . 389 390 .
+10 identifier 390 391 Y
+8 ; 391 392 ;
+7 expression_statement 405 419
+8 invocation_expression 405 418
+9 conditional_access_expression 405 416
+10 conditional_access_expression 405 413
+11 conditional_access_expression 405 409
+12 identifier 405 406 a
+12 ? 406 407 ?
+12 member_binding_expression 407 409
+13 . 407 408 .
+13 identifier 408 409 B
+11 ? 409 410 ?
+11 element_binding_expression 410 413
+12 [ 410 411 [
+12 argument 411 412
+13 integer_literal 411 412 0
+12 ] 412 413 ]
+10 ? 413 414 ?
+10 member_binding_expression 414 416
+11 . 414 415 .
+11 identifier 415 416 C
+9 argument_list 416 418
+10 ( 416 417 (
+10 ) 417 418 )
+8 ; 418 419 ;
+7 expression_statement 420 424
+8 postfix_unary_expression 420 423
+9 identifier 420 421 x
+9 ++ 421 423 ++
+8 ; 423 424 ;
+7 expression_statement 425 428
+8 prefix_unary_expression 425 427
+9 ! 425 426 !
+9 identifier 426 427 t
+8 ; 427 428 ;
+7 local_declaration_statement 429 457
+8 variable_declaration 429 456
+9 array_type 429 434
+10 predefined_type 429 432 int
+10 array_rank_specifier 432 434
+11 [ 432 433 [
+11 ] 433 434 ]
+9 variable_declarator 435 456
+10 identifier 435 438 arr
+10 = 439 440 =
+10 array_creation_expression 441 456
+11 new 441 444 new
+11 array_type 445 450
+12 predefined_type 445 448 int
+12 array_rank_specifier 448 450
+13 [ 448 449 [
+13 ] 449 450 ]
+11 initializer_expression 451 456
+12 { 451 452 {
+12 integer_literal 453 454 1
+12 } 455 456 }
+8 ; 456 457 ;
+7 } 466 467 }
+5 } 472 473 }
+3 } 474 475 }
+1 preproc_endregion 476 487
+2 #endregion 476 486 #endregion

@@ -87,10 +87,9 @@ public class UMLModelASTReader {
 				CppFileProcessor processor = new CppFileProcessor(umlModel);
 				processor.processCppFile(filePath, fileContent, astDiff);
 			}
-			//the AST diff has no C# trees yet (step 5 of documentation/csharp-spike.md), so C# files are only in the models of the refactoring detection
-			else if(PathFileUtils.isCSharpFile(filePath) && !astDiff) {
+			else if(PathFileUtils.isCSharpFile(filePath)) {
 				CSharpFileProcessor processor = new CSharpFileProcessor(umlModel);
-				processor.processCSharpFile(filePath, fileContent);
+				processor.processCSharpFile(filePath, fileContent, astDiff);
 			}
 		}
 		resolveIncludedModules();

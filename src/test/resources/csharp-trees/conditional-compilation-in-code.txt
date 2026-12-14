@@ -1,0 +1,171 @@
+0 compilation_unit 0 420
+1 class_declaration 0 419
+2 class 0 5 class
+2 identifier 6 7 C
+2 declaration_list 8 419
+3 { 8 9 {
+3 method_declaration 14 365
+4 predefined_type 14 18 void
+4 identifier 19 20 M
+4 parameter_list 20 22
+5 ( 20 21 (
+5 ) 21 22 )
+4 block 27 365
+5 { 27 28 {
+5 if_statement 37 87
+6 if 37 39 if
+6 ( 40 41 (
+6 identifier 41 42 a
+6 ) 42 43 )
+6 block 44 52
+7 { 44 45 {
+7 expression_statement 46 50
+8 invocation_expression 46 49
+9 identifier 46 47 F
+9 argument_list 47 49
+10 ( 47 48 (
+10 ) 48 49 )
+8 ; 49 50 ;
+7 } 51 52 }
+6 preproc_if 53 87
+7 #if 53 56 #if
+7 identifier 57 58 X
+7 else 67 71 else
+7 block 72 80
+8 { 72 73 {
+8 expression_statement 74 78
+9 invocation_expression 74 77
+10 identifier 74 75 G
+10 argument_list 75 77
+11 ( 75 76 (
+11 ) 76 77 )
+9 ; 77 78 ;
+8 } 79 80 }
+7 #endif 81 87 #endif
+5 if_statement 96 231
+6 if 96 98 if
+6 ( 99 100 (
+6 identifier 100 101 b
+6 ) 101 102 )
+6 block 103 111
+7 { 103 104 {
+7 expression_statement 105 109
+8 invocation_expression 105 108
+9 identifier 105 106 F
+9 argument_list 106 108
+10 ( 106 107 (
+10 ) 107 108 )
+8 ; 108 109 ;
+7 } 110 111 }
+6 else 120 124 else
+6 if_statement 125 231
+7 if 125 127 if
+7 ( 128 129 (
+7 identifier 129 130 c
+7 ) 130 131 )
+7 block 132 140
+8 { 132 133 {
+8 expression_statement 134 138
+9 invocation_expression 134 137
+10 identifier 134 135 G
+10 argument_list 135 137
+11 ( 135 136 (
+11 ) 136 137 )
+9 ; 137 138 ;
+8 } 139 140 }
+7 preproc_if 141 231
+8 #if 141 144 #if
+8 identifier 145 146 Y
+8 else 155 159 else
+8 block 168 196
+9 { 168 169 {
+9 expression_statement 182 186
+10 invocation_expression 182 185
+11 identifier 182 183 H
+11 argument_list 183 185
+12 ( 183 184 (
+12 ) 184 185 )
+10 ; 185 186 ;
+9 } 195 196 }
+8 preproc_else 197 224
+9 #else 197 202 #else
+9 else 211 215 else
+9 block 216 224
+10 { 216 217 {
+10 expression_statement 218 222
+11 invocation_expression 218 221
+12 identifier 218 219 I
+12 argument_list 219 221
+13 ( 219 220 (
+13 ) 220 221 )
+11 ; 221 222 ;
+10 } 223 224 }
+8 #endif 225 231 #endif
+5 local_declaration_statement 240 359
+6 variable_declaration 240 358
+7 implicit_type 240 243
+8 var 240 243 var
+7 variable_declarator 244 358
+8 identifier 244 245 o
+8 = 246 247 =
+8 object_creation_expression 248 358
+9 new 248 251 new
+9 identifier 252 253 O
+9 initializer_expression 262 358
+10 { 262 263 {
+10 assignment_expression 276 281
+11 identifier 276 277 A
+11 = 278 279 =
+11 integer_literal 280 281 1
+10 , 281 282 ,
+10 preproc_if 283 330
+11 #if 283 286 #if
+11 binary_expression 287 301
+12 unary_expression 287 296
+13 ! 287 288 !
+13 parenthesized_expression 288 296
+14 ( 288 289 (
+14 binary_expression 289 295
+15 identifier 289 290 X
+15 || 291 293 ||
+15 identifier 294 295 Y
+14 ) 295 296 )
+12 || 297 299 ||
+12 identifier 300 301 Z
+11 assignment_expression 314 322
+12 identifier 314 315 B
+12 = 316 317 =
+12 boolean_literal 318 322
+13 true 318 322 true
+11 , 322 323 ,
+11 #endif 324 330 #endif
+10 assignment_expression 343 348
+11 identifier 343 344 C
+11 = 345 346 =
+11 integer_literal 347 348 2
+10 } 357 358 }
+6 ; 358 359 ;
+5 } 364 365 }
+3 preproc_if 367 381
+4 #if 367 370 #if
+4 unary_expression 371 373
+5 ! 371 372 !
+5 identifier 372 373 X
+4 #endif 375 381 #endif
+3 method_declaration 387 417
+4 attribute_list 387 393
+5 [ 387 388 [
+5 attribute 388 392
+6 identifier 388 392 Test
+5 ] 392 393 ]
+4 modifier 398 404
+5 public 398 404 public
+4 predefined_type 405 409 void
+4 identifier 410 411 T
+4 parameter_list 411 413
+5 ( 411 412 (
+5 ) 412 413 )
+4 block 414 417
+5 { 414 415 {
+5 } 416 417 }
+3 } 418 419 }

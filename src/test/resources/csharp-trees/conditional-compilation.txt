@@ -1,0 +1,206 @@
+0 compilation_unit 0 777
+1 preproc_nullable 0 18
+2 #nullable 0 9 #nullable
+2 enable 10 16 enable
+1 preproc_pragma 18 57
+2 #pragma 18 25 #pragma
+2 warning 26 33 warning
+2 disable 34 41 disable
+2 identifier 42 48 CS1591
+2 comment 49 56 // docs
+1 using_directive 57 70
+2 using 57 62 using
+2 identifier 63 69 System
+2 ; 69 70 ;
+1 preproc_if 71 107
+2 #if 71 74 #if
+2 identifier 75 78 NET
+2 using_directive 79 100
+3 using 79 84 using
+3 qualified_name 85 99
+4 identifier 85 91 System
+4 . 91 92 .
+4 identifier 92 99 Buffers
+3 ; 99 100 ;
+2 #endif 101 107 #endif
+1 namespace_declaration 109 776
+2 namespace 109 118 namespace
+2 identifier 119 120 N
+2 declaration_list 121 776
+3 { 121 122 {
+3 class_declaration 123 774
+4 preproc_if_in_attribute_list 123 154
+5 #if 123 126 #if
+5 identifier 127 132 DEBUG
+5 attribute_list 137 147
+6 [ 137 138 [
+6 attribute 138 146
+7 identifier 138 146 Obsolete
+6 ] 146 147 ]
+5 #endif 148 154 #endif
+4 modifier 159 165
+5 public 159 165 public
+4 class 166 171 class
+4 identifier 172 173 C
+4 declaration_list 178 774
+5 { 178 179 {
+5 preproc_region 188 203
+6 #region 188 195 #region
+6 preproc_arg 196 202 Fields
+5 field_declaration 211 226
+6 modifier 211 218
+7 private 211 218 private
+6 variable_declaration 219 225
+7 predefined_type 219 222 int
+7 variable_declarator 223 225
+8 identifier 223 225 _a
+6 ; 225 226 ;
+5 preproc_endregion 235 247
+6 #endregion 235 245 #endregion
+5 preproc_if 247 408
+6 #if 247 250 #if
+6 binary_expression 251 287
+7 identifier 251 268 NET6_0_OR_GREATER
+7 && 269 271 &&
+7 unary_expression 272 287
+8 ! 272 273 !
+8 identifier 273 287 NETSTANDARD2_0
+6 method_declaration 296 315
+7 modifier 296 302
+8 public 296 302 public
+7 predefined_type 303 307 void
+7 identifier 308 309 M
+7 parameter_list 309 311
+8 ( 309 310 (
+8 ) 310 311 )
+7 block 312 315
+8 { 312 313 {
+8 } 314 315 }
+6 preproc_elif 316 401
+7 #elif 316 321 #elif
+7 identifier 322 326 NET5
+7 method_declaration 335 359
+8 modifier 335 341
+9 public 335 341 public
+8 predefined_type 342 346 void
+8 identifier 347 348 M
+8 parameter_list 348 355
+9 ( 348 349 (
+9 parameter 349 354
+10 predefined_type 349 352 int
+10 identifier 353 354 x
+9 ) 354 355 )
+8 block 356 359
+9 { 356 357 {
+9 } 358 359 }
+7 preproc_else 360 401
+8 #else 360 365 #else
+8 method_declaration 374 401
+9 modifier 374 380
+10 public 374 380 public
+9 predefined_type 381 385 void
+9 identifier 386 387 M
+9 parameter_list 387 397
+10 ( 387 388 (
+10 parameter 388 396
+11 predefined_type 388 394 string
+11 identifier 395 396 s
+10 ) 396 397 )
+9 block 398 401
+10 { 398 399 {
+10 } 400 401 }
+6 #endif 402 408 #endif
+5 method_declaration 418 768
+6 predefined_type 418 422 void
+6 identifier 423 424 F
+6 parameter_list 424 438
+7 ( 424 425 (
+7 parameter 425 437
+8 predefined_type 425 431 object
+8 identifier 432 437 value
+7 ) 437 438 )
+6 block 447 768
+7 { 447 448 {
+7 if_statement 461 758
+8 if 461 463 if
+8 ( 464 465 (
+8 is_pattern_expression 465 479
+9 identifier 465 470 value
+9 is 471 473 is
+9 declaration_pattern 474 479
+10 predefined_type 474 477 int
+10 identifier 478 479 i
+8 ) 479 480 )
+8 block 493 530
+9 { 493 494 {
+9 expression_statement 511 516
+10 invocation_expression 511 515
+11 identifier 511 512 G
+11 argument_list 512 515
+12 ( 512 513 (
+12 argument 513 514
+13 identifier 513 514 i
+12 ) 514 515 )
+10 ; 515 516 ;
+9 } 529 530 }
+8 preproc_if 531 639
+9 #if 531 534 #if
+9 identifier 535 544 HAVE_LONG
+9 else 557 561 else
+9 if_statement 562 632
+10 if 562 564 if
+10 ( 565 566 (
+10 is_pattern_expression 566 581
+11 identifier 566 571 value
+11 is 572 574 is
+11 declaration_pattern 575 581
+12 predefined_type 575 579 long
+12 identifier 580 581 l
+10 ) 581 582 )
+10 block 595 632
+11 { 595 596 {
+11 expression_statement 613 618
+12 invocation_expression 613 617
+13 identifier 613 614 G
+13 argument_list 614 617
+14 ( 614 615 (
+14 argument 615 616
+15 identifier 615 616 l
+14 ) 616 617 )
+12 ; 617 618 ;
+11 } 631 632 }
+9 #endif 633 639 #endif
+8 else 652 656 else
+8 block 669 758
+9 { 669 670 {
+9 preproc_if 671 736
+10 #if 671 674 #if
+10 unary_expression 675 679
+11 ! 675 676 !
+11 identifier 676 679 NET
+10 expression_statement 696 701
+11 invocation_expression 696 700
+12 identifier 696 697 G
+12 argument_list 697 700
+13 ( 697 698 (
+13 argument 698 699
+14 integer_literal 698 699 0
+13 ) 699 700 )
+11 ; 700 701 ;
+10 preproc_else 702 729
+11 #else 702 707 #else
+11 expression_statement 724 729
+12 invocation_expression 724 728
+13 identifier 724 725 G
+13 argument_list 725 728
+14 ( 725 726 (
+14 argument 726 727
+15 integer_literal 726 727 1
+14 ) 727 728 )
+12 ; 728 729 ;
+10 #endif 730 736 #endif
+9 comment 737 744 // !NET
+9 } 757 758 }
+7 } 767 768 }
+5 } 773 774 }
+3 } 775 776 }

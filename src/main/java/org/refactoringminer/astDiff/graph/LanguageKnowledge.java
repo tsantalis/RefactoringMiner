@@ -490,6 +490,17 @@ public final class LanguageKnowledge {
                   .bitwiseAnd("&")
                   .stepOperators("++", "--")
                   .inferredTypeName("auto")
+                  .build(),
+          //C# casts are (T) x and x as T, ! after an expression is the null-forgiving operator, and base names the superclass
+          Constants.CSHARP, new Builder()
+                  .identifierPart(character -> Character.isLetterOrDigit(character) || character == '_')
+                  .memberSeparators("?.", "->", "::", ".")
+                  .cast(new Cast("(", ")", List.of("as")))
+                  .nonNullAssertions("!")
+                  .bitwiseAnd("&")
+                  .stepOperators("++", "--")
+                  .superKeyword("base")
+                  .inferredTypeName("var")
                   .build());
 
   static Language of(Constants language) {

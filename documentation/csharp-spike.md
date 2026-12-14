@@ -8,6 +8,9 @@ This section is the progress tracker for C# support. The steps are those of §8.
 
 Decisions:
 - 2026-12-14: our `CSharpTreeGenerator` fixes every tree-sitter error, as was done for the other languages. Where tree-sitter-c-sharp fails or misparses, the generator produces the tree-sitter-shaped tree that a correct parse would give (§5).
+- 2026-12-14: shape rules. The AST diff uses the raw tree-sitter shape, with keywords and punctuation as leaves and no flattening or aliasing, as for TypeScript and C++, which also have no GumTree `rules.yml` section. This replaces the Java-like flattening proposed in §5.
+- 2026-12-14: a `#if` group that does not hold whole nodes is kept as in the C++ trees: each directive is a `preproc_call` (`preproc_directive` + `preproc_arg`), and the text of each inactive branch is a `preproc_arg` leaf.
+- 2026-12-14: commented-out and uncommented code, which RefactoringMiner supports for all its other languages, is its own step (6), before the dataset, so that the dataset can contain such cases.
 
 Steps:
 - [x] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`). Done 2026-12-14 in [ca21a362e6](https://github.com/tsantalis/RefactoringMiner/commit/ca21a362e6).
@@ -25,7 +28,7 @@ Steps:
   - First run (2026-12-14): 15,086 files, 0 syntax errors; LL fallback 0/8/12/14/6 (Newtonsoft.Json/jellyfin/ShareX/server/nopCommerce); Newtonsoft.Json has 13.30% of its text in inactive `#if` branches. This matches the spike.
   - The BOM needs no stripping: the grammar treats `﻿` as whitespace, so offsets stay aligned.
   - Test: `CSharpGrammarTest.corpusProbeReportsSyntaxErrors`.
-  - To extend later: step 5 adds the tree-sitter differential comparison to this probe.
+  - The tree-sitter differential comparison of step 5 is a separate program, `CSharpTreeSitterComparison`, which reads the same checkouts.
 - [x] 3. LangAST declarations and types + `CSharpFileProcessor` + `CSharpModelAdapter` (milestone: class-level refactorings). Done 2026-12-14 in [163a79c2e2](https://github.com/tsantalis/RefactoringMiner/commit/163a79c2e2).
   - `.cs` is a supported file with its own `Constants.CSHARP` (Java-like strings, lambda ` => `). `UMLModelASTReader` dispatches `.cs` files to `CSharpFileProcessor` only when `astDiff` is false, as the AST diff has no C# trees until step 5. `FilePathResolver` resolves no paths for C# (namespaces are not tied to folders).
   - `CSharpFileProcessor`: parses with SLL, then LL on failure; comments come from `COMMENTS_CHANNEL`.
@@ -45,7 +48,7 @@ Steps:
     - `4b64e3af`: Rename Class, 2 Rename Method, Rename Parameter. All are correct. Missed: Rename Attribute `_trickplayManager`, which needs bodies, and Modify Method Annotation on the `HttpGet` routes, which needs attribute arguments.
     - `12f718e7`: Rename Class, with Change Attribute/Parameter Type for `IStartupLogger<…>`.
     - `c3a7de54`: Rename Class.
-- [x] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings). Done 2026-12-14.
+- [x] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings). Done 2026-12-14 in [e40d93db25](https://github.com/tsantalis/RefactoringMiner/commit/e40d93db25).
   - `CSharpExpressionASTBuilder` and `CSharpStatementASTBuilder` are rewritten for the v15 rules, and `BUILD_CODE` is gone: bodies, initializers, default values and attribute arguments are built.
     - The grammar's flat postfix chains (`a.b(c)[d]?.e`) become nested field accesses, calls and index accesses, as in the Java AST. Calls keep their type arguments and their argument names and modes (`name:`, `ref`, `out`). `?.` and `?[` are marked null-conditional. `out var x` declares `x`.
     - New nodes: `LangVariableDeclarationStatement` (`int a = 1, b;`, `const`, `using var`), `LangDoStatement`, `LangLockStatement`, `LangLabeledStatement`, `LangGotoStatement`, `LangObjectCreation` (`new T(a)`, target-typed `new()`, arrays, object and collection initializers, anonymous objects), `LangCastExpression` (casts and `as`) and `LangIsExpression` (type and declaration patterns, `is null`, relational patterns).
@@ -61,9 +64,38 @@ Steps:
   - Real-commit check on jellyfin:
     - the step 3 commits: `4b64e3af` now also has the Rename Attribute `_trickplayManager` and the two Modify Method Annotation on the `HttpGet` routes; `12f718e7` has an Extract Method (`PerformAsync` body into `RefreshCleanNamesAsync`); `c3a7de54` has a Rename Variable (`query` to `maps`). All are correct.
     - the 329 non-merge commits of the last 400: no exceptions, 552 refactorings of 44 types in ~22 s. Spot checks were correct: `const` removed from locals (reported as `final`, as in Java), a statement wrapped in `await using` (Try With Resources), `var` to explicit types (Change Variable Type).
-- [ ] 5. `CSharpTreeGenerator` + differential harness; shape rules decided before expected files
-- [ ] 6. Partial types, indexers, events, preprocessor variants (also C# 14 extension blocks, which step 3 skips)
-- [ ] 7. Dataset + `TestCSharpDatasetRefactorings` + `CSharpDiffTest`
+- [ ] 5. `CSharpTreeGenerator` + differential harness; shape rules decided before expected files. In progress: generator and harness done, shape rules decided (raw tree-sitter shape), generator wired into the AST diff, C# node names in `Constants`/`LanguageKnowledge`; the C# declaration and statement matching rules are not written yet.
+  - `CSharpTreeGenerator` (astDiff/utils) builds the tree-sitter-c-sharp 0.24 tree from the ANTLR parse tree, with UTF-16 offsets and labels from the source text:
+    - named nodes from the rules; keywords and punctuation are the unconsumed tokens, placed in the smallest node that covers them; comments and directives are placed like tree-sitter extras;
+    - the grammar's flat postfix chains are folded into nested `member_access_expression`/`invocation_expression`/`element_access_expression`/`conditional_access_expression`/`postfix_unary_expression`;
+    - `#if/#elif/#else/#endif` become `preproc_if`/`preproc_elif`/`preproc_else`. Inactive branches, which the grammar skips, are parsed again in a wrapper for their context: top level, members, statements, enum members, attribute lists (`preproc_if_in_attribute_list`), an `else` clause (the `preproc_if` goes into the `if_statement`) and object/collection initializers. `#region`, `#pragma`, `#nullable` and the others are kept.
+    - no source text is lost: the format text of an interpolation (`N0` in `{x:N0}`), which tree-sitter drops, is a `string_content` leaf of the `interpolation_format_clause`;
+    - tree-sitter quirks are copied where the parse is correct, e.g. one `switch_section` per case label, reserved contextual words as `identifier` with a keyword child, `ref_type` only for a first lambda parameter with a bare `ref`.
+    - two deliberate deviations, because the AST diff needs a node at each model element's range: a `switch_section` holds only its label, with the statements after it in the `switch_body` (as the model, and as the C++ `case_statement`); a `params` parameter is a `parameter` node. The comparison applies the same changes to the tree-sitter trees.
+  - Differential comparison: `CSharpTreeSitterComparison` (test sources) compares with a tree-sitter dump of the corpus, skipping the subtrees of known tree-sitter misparses. The dumper is `src/test/resources/tree-sitter/csharp-dump.c`; its header has the build command. Run: `./gradlew csharpTreeSitterComparison -PtreeSitterDump=tree-sitter.txt [-Preport=report.txt]`.
+  - Result (2026-12-14), 15,086 corpus files: 14,253 identical, 666 differing only in known tree-sitter misparses, 39 with tree-sitter `ERROR`/`MISSING` nodes, 128 other, no exceptions. The format text leaves are skipped in the comparison.
+  - The comparison also checks that the leaves cover all the text outside whitespace. 29 files fail it:
+    - Before the `preproc_call` decision, 27 files had a `#if` group that does not hold whole nodes, e.g. it splits a base list (`: A\n#if X\n, B\n#endif`), an expression or a statement (`var t =\n#endif`), and lost its directives and inactive branches; tree-sitter gives `ERROR` nodes for most of them. Now each directive is a `preproc_call` and each inactive branch a `preproc_arg` leaf, as is an inactive branch that does not parse on its own (`if (x) {` without its closing brace) in a placed group.
+    - 2 files remain: a `;` after a type body (`enum E { A };`), which tree-sitter hides, as we do.
+    - The known misparses: a constant pattern takes the rest of an `&&`/`||` chain (`x is A || y`); `a * b` is a pointer declaration; postfix `?.`, invocation and member access bind over prefix, binary, cast and `await` expressions (`!a?.b()`, `a ?? b?.c()`, `(T)a?.b`, `await a?.b()`); `not A and B` is `not (A and B)`; positional patterns are tuple constants; `..a.b` is a range.
+    - The 128 others are tree-sitter misparses too, where the first difference is not one of the pairs above: generic type arguments read as comparisons (`new List<(int, string)>(…)`, `F<(A, B)>(…)`, `(object)new X<T>(a)`, `List<X>` in `foreach`), the same `?.` and pattern bindings seen at another node, `qualified_name` for `a.b` before a generic call; and the three grammar misparses below (34 files).
+  - ANTLR grammar misparses found by the comparison (they affect the RefactoringMiner model too; to be fixed in the grammar):
+    - (a) `new(a.B, c.D) { … }` is parsed as the creation of a tuple type; Roslyn parses it as a target-typed `new` with arguments (`IsImplicitObjectCreation`). 17 files.
+    - (b) `nameof(X) =>` in a switch expression arm is parsed as a recursive pattern of type `nameof` with a positional clause; it is a constant pattern with an invocation. 6 files.
+    - (c) a tuple element `(F(a, b), …)` is parsed as a declaration expression of type `F` with a parenthesized designation; only `var` takes a parenthesized designation. 10 files.
+  - The 39 files with tree-sitter errors: most are `#if` groups that tree-sitter cannot parse (an `else` before `#endif`, base lists and expressions split by `#if`); our trees parse them, except the unplaced groups above.
+  - Wiring into the AST diff: `CSharpFileProcessor` builds the tree when `astDiff` is set (`UMLModelASTReader` no longer skips C# then). `Constants` has a C# branch plus C#-only sets for types (`struct`, `delegate`), named methods (constructors, operators, accessors, local functions), declarations (properties, indexers, events, enum members) and the root. `PACKAGE_DECLARATION` was split in two: `PACKAGE_DECLARATION` is a header like Java's `package` (C# `namespace X;`), and the new per-language `NAMESPACE_DEFINITION` is a namespace that contains the types (C++ `namespace_definition`, C# `namespace X { … }`); the C++ value is unchanged. `LanguageKnowledge` has a C# entry.
+  - Model/tree alignment, checked by looking up every model `LocationInfo` of the corpus in the tree (~3.9 M ranges): 91 without a node, down from ~18,800. Fixed in the model: `ARRAY_ACCESS` had no location (the position was set after construction, which does not update the offsets), and `var (a, b) = e` is now a deconstruction declaring `a` and `b` rather than a call of `var`. Left: 65 operations (delegate declarations, methods whose attributes are split by `#if`), 14 `if` statements (an `else` branch in `#if`), 8 classes and 4 attributes (attributes in `#if`).
+  - First AST diffs (jellyfin 8740f3d1, 4b64e3af, 12f718e7, c3a7de54, 12e93a00): no exceptions; statements and expressions are mapped, but the declaration-level leaves stay unmapped even in unchanged code: modifier keywords, attribute brackets, the parentheses of parameter lists and statements, block braces, the base-list `:`, `///` comments and the tokens of block namespaces. These need C# rules in `ClassDeclarationMatcher`, `MethodMatcher` and `BodyMapperMatcher`, as C++ and TypeScript have (`MissingIdenticalNeighbours` is C/C++ only and is not to be extended).
+  - Regression: CppDiffTest (58), TypeScriptDiffTest (82), KotlinDiffTest and PythonDiffTest (21) pass after the shared changes.
+  - Tests: `CSharpTreeGeneratorTest` compares the trees of 8 files in `src/test/resources/csharp-trees` with expected dumps, equal to tree-sitter's except for the deviations and the misparse noted in the test; it also checks the leaf labels and offsets.
+- [ ] 6. Commented-out and uncommented code, as for Java, Python, TypeScript, Kotlin and C/C++:
+  - statements: `UMLComment.getCodeStatement` parses a `//` or `/* */` comment as a single C# statement (a wrapper method, through a new `CSharpFileProcessor.parseOperations`), so that `UMLOperationBodyMapper.checkUnmatchedStatementsBeingCommented` pairs it with an unmatched statement (`// socket.Close();`), and `UMLCommentListDiff` pairs their end-of-line comments;
+  - methods: `UMLComment.commentedOperations` parses commented-out members (retried inside a class, as for TypeScript and Kotlin), so that `UMLAbstractClassDiff.isCommentedOut` recognizes a removed method commented out in the next version (`// public void Close() { ... }`);
+  - `///` documentation comments are never code;
+  - tests: C# cases in `TestCommentedCodeLanguages` (statement, method, a comment that is not code) and a commented/uncommented commit pair, as for JavaScript.
+- [ ] 7. Partial types, indexers, events, preprocessor variants (also C# 14 extension blocks, which step 3 skips)
+- [ ] 8. Dataset + `TestCSharpDatasetRefactorings` + `CSharpDiffTest`
 
 Open items found along the way:
 - jellyfin `12e93a002c` (seen in step 4): the paging methods `Get{Movie,Series}RecommendationsPageAsync` became the async enumerables `Get{Movie,Series}RecommendationsAsync` of the same class, and the callers' page loop became a `MoveNextAsync` loop. RefactoringMiner reports 2 Extract And Move Method, 2 Move And Inline Method and 2 Rename Variable, which are false positives:
@@ -348,7 +380,7 @@ Plan: a `CSharpTreeGenerator` in `astDiff/utils`, built like `PythonTreeGenerato
   - Group `#if/#elif/#else/#endif` into `preproc_if` nodes, as `CppTreeGenerator` does.
   - Re-lex `SKIPPED_SECTION`s with the condition flipped, so that inactive code appears as statements/members rather than one opaque leaf. This needs the symbol API from §1.
   - `#region`/`#endregion` must be kept: they are common in C# and users see them in diffs.
-- **Shape rules.** GumTree has no `rules.yml` section for C#, so we must decide flattening and aliasing ourselves before expected files lock it in. The proposal mirrors the Java section:
+- **Shape rules.** Decided 2026-12-14 (see Progress): the raw tree-sitter shape, as for TypeScript and C++; the proposal below was not taken. GumTree has no `rules.yml` section for C#, so we must decide flattening and aliasing ourselves before expected files lock it in. The proposal mirrors the Java section:
   - flatten `qualified_name`, `generic_name`, `array_type`, `nullable_type`, `predefined_type`, `pointer_type`, `tuple_type`;
   - alias operators to `affectation_operator`/`arithmetic_operator`/`comparison_operator`/`logical_operator`/`bitwise_operator`;
   - alias declarations to `type_declaration`;
@@ -402,8 +434,9 @@ Optional: Java→C# ports (e.g. Lucene.NET from Java Lucene) could seed a cross-
 3. Extend LangAST for declarations and types (§4.1), then `CSharpFileProcessor` + `UMLModelAdapter`. First milestone: classes, fields, properties and method signatures, so that the class-level refactorings (rename/move/extract class, pull up/push down, change signature) work.
 4. Statements, expressions and patterns (§4.2 to §4.4) + `LangVisitor` + `CSharpASTFlattener`. Second milestone: method-body refactorings (extract/inline method, rename/extract/inline variable).
 5. `CSharpTreeGenerator` with the tree-sitter differential harness; decide the `rules.yml`-style shape rules (§5) before writing expected files.
-6. Partial types, indexers, events, preprocessor variants (§3.1).
-7. Dataset (§7) and `TestCSharpDatasetRefactorings` + `CSharpDiffTest`.
+6. Commented-out and uncommented code (statements and methods), as for the other languages.
+7. Partial types, indexers, events, preprocessor variants (§3.1).
+8. Dataset (§7) and `TestCSharpDatasetRefactorings` + `CSharpDiffTest`.
 
 ## Reproduction
 

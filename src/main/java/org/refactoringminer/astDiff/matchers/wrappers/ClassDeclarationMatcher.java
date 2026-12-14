@@ -522,7 +522,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                             }
                         }
                         if(srcStatement.getParent().getType().name.equals(LANG1.DECLARATION_LIST) && dstStatement.getParent().getType().name.equals(LANG2.DECLARATION_LIST) &&
-                                srcStatement.getParent().getParent().getType().name.equals(LANG1.PACKAGE_DECLARATION) && dstStatement.getParent().getParent().getType().name.equals(LANG2.PACKAGE_DECLARATION)) {
+                                srcStatement.getParent().getParent().getType().name.equals(LANG1.NAMESPACE_DEFINITION) && dstStatement.getParent().getParent().getType().name.equals(LANG2.NAMESPACE_DEFINITION)) {
                             mappingStore.addMapping(srcStatement.getParent().getParent(), dstStatement.getParent().getParent());
                             handleParentNamespace(srcStatement, dstStatement, mappingStore, LANG1, LANG1);
                         }
@@ -763,8 +763,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             processParentLinkageSpecification(parent1, parent2, mappingStore);
             if(parent1.getType().name.equals(LANG1.PREPROC_IFDEF) && parent2.getType().name.equals(LANG2.PREPROC_IFDEF)) {
                 processIsomorphicChildren(parent1, parent2, mappingStore);
-                Tree namespace1 = TreeUtilFunctions.findChildByType(parent1, LANG1.PACKAGE_DECLARATION);
-                Tree namespace2 = TreeUtilFunctions.findChildByType(parent2, LANG2.PACKAGE_DECLARATION);
+                Tree namespace1 = TreeUtilFunctions.findChildByType(parent1, LANG1.NAMESPACE_DEFINITION);
+                Tree namespace2 = TreeUtilFunctions.findChildByType(parent2, LANG2.NAMESPACE_DEFINITION);
                 if(namespace1 != null && namespace2 != null) {
                     mappingStore.addMapping(namespace1, namespace2);
                     processNamespaceDefinitions(namespace1, namespace2, mappingStore, LANG1, LANG2);
@@ -1556,10 +1556,16 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
 
     public static void processNamespaceDefinitions(Tree parent1, Tree parent2, ExtendedMultiMappingStore mappingStore,
             Constants LANG1, Constants LANG2) {
-        if(parent1.getType().name.equals(LANG1.PACKAGE_DECLARATION) && parent2.getType().name.equals(LANG2.PACKAGE_DECLARATION)) {
+        if(parent1.getType().name.equals(LANG1.NAMESPACE_DEFINITION) && parent2.getType().name.equals(LANG2.NAMESPACE_DEFINITION)) {
             Pair<Tree,Tree> namespaces = Helpers.findPairOfType(parent1,parent2, LANG1.NAMESPACE, LANG2.NAMESPACE);
             if (namespaces != null) {
                 mappingStore.addMapping(namespaces.first,namespaces.second);
+            }
+            //the C# name after the keyword, i.e., A.B in namespace A.B { ... }, mapped whole when it is the same
+            if (parent1.getChildren().size() > 1 && parent2.getChildren().size() > 1 && parent1.getChild(0).getType().name.equals(LANG1.NAMESPACE) &&
+                    parent2.getChild(0).getType().name.equals(LANG2.NAMESPACE) && parent1.getChild(1).isIsomorphicTo(parent2.getChild(1)) &&
+                    !parent1.getChild(1).getType().name.equals(LANG1.DECLARATION_LIST)) {
+                mappingStore.addMappingRecursively(parent1.getChild(1), parent2.getChild(1));
             }
             Pair<Tree,Tree> namespace_identifiers = Helpers.findPairOfType(parent1,parent2, LANG1.NAMESPACE_IDENTIFIER, LANG2.NAMESPACE_IDENTIFIER);
             if (namespace_identifiers != null) {

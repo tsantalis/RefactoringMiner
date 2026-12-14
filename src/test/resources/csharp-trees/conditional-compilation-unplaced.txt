@@ -1,0 +1,95 @@
+0 compilation_unit 0 400
+1 class_declaration 0 399
+2 class 0 5 class
+2 identifier 6 7 C
+2 base_list 8 11
+3 : 8 9 :
+3 identifier 10 11 A
+2 preproc_call 12 17
+3 preproc_directive 12 15 #if
+3 preproc_arg 16 17 X
+2 preproc_arg 22 31 , IB // b
+2 preproc_call 32 38
+3 preproc_directive 32 38 #endif
+2 declaration_list 39 399
+3 { 39 40 {
+3 method_declaration 45 397
+4 predefined_type 45 48 int
+4 identifier 49 50 M
+4 parameter_list 50 57
+5 ( 50 51 (
+5 parameter 51 56
+6 predefined_type 51 54 int
+6 identifier 55 56 a
+5 ) 56 57 )
+4 block 62 397
+5 { 62 63 {
+5 local_declaration_statement 72 127
+6 variable_declaration 72 126
+7 implicit_type 72 75
+8 var 72 75 var
+7 variable_declarator 76 126
+8 identifier 76 77 t
+8 = 78 79 =
+8 preproc_call 80 85
+9 preproc_directive 80 83 #if
+9 preproc_arg 84 85 Y
+8 preproc_arg 98 103 F(a);
+8 preproc_call 104 109
+9 preproc_directive 104 109 #else
+8 invocation_expression 122 126
+9 identifier 122 123 G
+9 argument_list 123 126
+10 ( 123 124 (
+10 argument 124 125
+11 identifier 124 125 a
+10 ) 125 126 )
+6 ; 126 127 ;
+5 preproc_call 128 134
+6 preproc_directive 128 134 #endif
+5 switch_statement 143 373
+6 switch 143 149 switch
+6 ( 150 151 (
+6 identifier 151 152 a
+6 ) 152 153 )
+6 switch_body 162 373
+7 { 162 163 {
+7 switch_section 176 183
+8 case 176 180 case
+8 constant_pattern 181 182
+9 integer_literal 181 182 1
+8 : 182 183 :
+7 preproc_if 184 279
+8 #if 184 187 #if
+8 identifier 188 189 Z
+8 preproc_arg 206 239 if (a is int b)\n                {
+8 preproc_else 240 272
+9 #else 240 245 #else
+9 local_declaration_statement 262 272
+10 variable_declaration 262 271
+11 predefined_type 262 265 int
+11 variable_declarator 266 271
+12 identifier 266 267 b
+12 = 268 269 =
+12 identifier 270 271 a
+10 ; 271 272 ;
+8 #endif 273 279 #endif
+7 return_statement 300 309
+8 return 300 306 return
+8 identifier 307 308 b
+8 ; 308 309 ;
+7 preproc_if 310 340
+8 #if 310 313 #if
+8 identifier 314 315 Z
+8 preproc_arg 332 333 }
+8 #endif 334 340 #endif
+7 break_statement 357 363
+8 break 357 362 break
+8 ; 362 363 ;
+7 } 372 373 }
+5 return_statement 382 391
+6 return 382 388 return
+6 identifier 389 390 t
+6 ; 390 391 ;
+5 } 396 397 }
+3 } 398 399 }

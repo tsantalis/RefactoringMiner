@@ -220,6 +220,17 @@ tasks.register('csharpCorpusProbe', JavaExec) {
     workingDir = projectDir
 }
 
+//i.e., ./gradlew csharpTreeSitterComparison -PtreeSitterDump=tree-sitter.txt -Preport=report.txt
+tasks.register('csharpTreeSitterComparison', JavaExec) {
+    group = 'verification'
+    description = 'Compare the trees of CSharpTreeGenerator with a tree-sitter-c-sharp dump made by src/test/resources/tree-sitter/csharp-dump.c.'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'org.refactoringminer.astDiff.utils.CSharpTreeSitterComparison'
+    args = [project.findProperty('treeSitterDump') ?: '', project.findProperty('report') ?: '']
+    jvmArgs '-Xmx4096M', '-Xss16m'
+    workingDir = projectDir
+}
+
 tasks.register('runMcp', JavaExec) {
     group = 'application'
     description = 'Run RefactoringMiner as a local stdio MCP server.'

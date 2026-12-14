@@ -1,0 +1,125 @@
+0 compilation_unit 0 170
+1 class_declaration 0 169
+2 class 0 5 class
+2 identifier 6 7 C
+2 declaration_list 8 169
+3 { 8 9 {
+3 method_declaration 10 167
+4 predefined_type 10 14 void
+4 identifier 15 16 F
+4 parameter_list 16 18
+5 ( 16 17 (
+5 ) 17 18 )
+4 block 19 167
+5 { 19 20 {
+5 expression_statement 21 41
+6 assignment_expression 21 40
+7 identifier 21 22 a
+7 = 23 24 =
+7 interpolated_string_expression 25 40
+8 interpolation_start 25 26 $
+8 " 26 27 "
+8 string_content 27 28 x
+8 string_content 28 33 {{y}}
+8 escape_sequence 33 35 \\n
+8 interpolation 35 38
+9 interpolation_brace 35 36 {
+9 identifier 36 37 b
+9 interpolation_brace 37 38 }
+8 string_content 38 39 z
+8 " 39 40 "
+6 ; 40 41 ;
+5 expression_statement 42 58
+6 assignment_expression 42 57
+7 identifier 42 43 a
+7 = 44 45 =
+7 interpolated_string_expression 46 57
+8 interpolation_start 46 48 $@
+8 " 48 49 "
+8 string_content 49 53 p""q
+8 interpolation 53 56
+9 interpolation_brace 53 54 {
+9 identifier 54 55 c
+9 interpolation_brace 55 56 }
+8 " 56 57 "
+6 ; 57 58 ;
+5 expression_statement 59 79
+6 assignment_expression 59 78
+7 identifier 59 60 a
+7 = 61 62 =
+7 interpolated_string_expression 63 78
+8 interpolation_start 63 65 $$
+8 interpolation_quote 65 68 """
+8 string_content 68 69 r
+8 interpolation 69 74
+9 interpolation_brace 69 71 {{
+9 identifier 71 72 d
+9 interpolation_brace 72 74 }}
+8 string_content 74 75 s
+8 interpolation_quote 75 78 """
+6 ; 78 79 ;
+5 expression_statement 80 98
+6 assignment_expression 80 97
+7 identifier 80 81 a
+7 = 82 83 =
+7 raw_string_literal 84 97
+8 raw_string_start 84 87 """
+8 raw_string_content 87 94 \n  t\n  
+8 raw_string_end 94 97 """
+6 ; 97 98 ;
+5 expression_statement 99 108
+6 assignment_expression 99 107
+7 identifier 99 100 a
+7 = 101 102 =
+7 character_literal 103 107
+8 ' 103 104 '
+8 escape_sequence 104 106 \\n
+8 ' 106 107 '
+6 ; 107 108 ;
+5 expression_statement 109 119
+6 assignment_expression 109 118
+7 identifier 109 110 a
+7 = 111 112 =
+7 string_literal 113 118
+8 " 113 114 "
+8 string_literal_content 114 115 u
+8 " 115 116 "
+8 string_literal_encoding 116 118 u8
+6 ; 118 119 ;
+5 expression_statement 120 137
+6 assignment_expression 120 136
+7 identifier 120 121 a
+7 = 122 123 =
+7 invocation_expression 124 136
+8 member_access_expression 124 134
+9 integer_literal 124 125 1
+9 . 125 126 .
+9 identifier 126 134 ToString
+8 argument_list 134 136
+9 ( 134 135 (
+9 ) 135 136 )
+6 ; 136 137 ;
+5 expression_statement 138 150
+6 assignment_expression 138 149
+7 identifier 138 139 a
+7 = 140 141 =
+7 verbatim_string_literal 142 149 @"v""w"
+6 ; 149 150 ;
+5 expression_statement 151 165
+6 assignment_expression 151 164
+7 identifier 151 152 a
+7 = 153 154 =
+7 interpolated_string_expression 155 164
+8 interpolation_start 155 156 $
+8 " 156 157 "
+8 interpolation 157 163
+9 interpolation_brace 157 158 {
+9 identifier 158 159 e
+9 interpolation_format_clause 159 162
+10 : 159 160 :
+10 string_content 160 162 N2
+9 interpolation_brace 162 163 }
+8 " 163 164 "
+6 ; 164 165 ;
+5 } 166 167 }
+3 } 168 169 }

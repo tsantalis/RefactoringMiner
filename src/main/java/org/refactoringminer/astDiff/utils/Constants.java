@@ -4,13 +4,21 @@ import org.refactoringminer.util.PathFileUtils;
 
 public class Constants {
     private final String path;
+    //the C# node types below are recognized only in C# files, as some are node types of other languages, i.e., the Kotlin property_declaration
+    private final boolean csharp;
+    private static final java.util.Set<String> CSHARP_TYPES = java.util.Set.of("struct_declaration", "delegate_declaration");
+    private static final java.util.Set<String> CSHARP_NAMED_METHODS = java.util.Set.of("constructor_declaration", "destructor_declaration",
+            "operator_declaration", "conversion_operator_declaration", "local_function_statement", "accessor_declaration");
+    private static final java.util.Set<String> CSHARP_DECLARATIONS = java.util.Set.of("property_declaration", "indexer_declaration",
+            "event_declaration", "event_field_declaration", "enum_member_declaration");
 
 	public static boolean isCrossLanguage(Constants LANG1, Constants LANG2) {
 		return !LANG1.TYPE_DECLARATION.equals(LANG2.TYPE_DECLARATION);
 	}
 
 	public boolean isRoot(String treeType) {
-		return treeType.equals(COMPILATION_UNIT) || treeType.equals(PROGRAM) || treeType.equals(MODULE) || treeType.equals(SOURCE_FILE) || treeType.equals(TRANSLATION_UNIT);
+		return treeType.equals(COMPILATION_UNIT) || treeType.equals(PROGRAM) || treeType.equals(MODULE) || treeType.equals(SOURCE_FILE) || treeType.equals(TRANSLATION_UNIT) ||
+				csharp && treeType.equals(CSHARP_COMPILATION_UNIT);
 	}
 
 	public boolean isNamedBlock(String treeType) {
@@ -20,13 +28,15 @@ public class Constants {
 	public boolean isType(String treeType) {
 		return treeType.equals(TYPE_DECLARATION) || treeType.equals(ENUM_DECLARATION) || treeType.equals(RECORD_DECLARATION) ||
 				treeType.equals(ANNOTATION_TYPE_DECLARATION) || treeType.equals(INTERFACE_DECLARATION) || treeType.equals(CLASS_DECLARATION) ||
-				treeType.equals(OBJECT_DECLARATION) || treeType.equals(STRUCT_SPECIFIER) || treeType.equals(TYPE_ALIAS_DECLARATION) || treeType.equals(NAMESPACE);
+				treeType.equals(OBJECT_DECLARATION) || treeType.equals(STRUCT_SPECIFIER) || treeType.equals(TYPE_ALIAS_DECLARATION) || treeType.equals(NAMESPACE) ||
+				csharp && CSHARP_TYPES.contains(treeType);
 	}
 
     //the declarations, whose leading comments are matched by the JavaDocMatcher and CommentMatcher, i.e., /** doc */ val x = 1
     public boolean isDeclaration(String treeType) {
         return isType(treeType) || isMethod(treeType) || treeType.equals(FIELD_DECLARATION) || treeType.equals(INITIALIZER) || treeType.equals(ENUM_ENTRY) ||
-                treeType.equals(CLASS_PARAMETER) || treeType.equals(PARAMETER) || treeType.equals(COMPANION_OBJECT) || treeType.equals(TYPE_ALIAS);
+                treeType.equals(CLASS_PARAMETER) || treeType.equals(PARAMETER) || treeType.equals(COMPANION_OBJECT) || treeType.equals(TYPE_ALIAS) ||
+                csharp && CSHARP_DECLARATIONS.contains(treeType);
     }
 
     public boolean isMethod(String treeType) {
@@ -53,7 +63,8 @@ public class Constants {
     public boolean isNamedMethod(String treeType) {
         return treeType.equals(METHOD_DECLARATION) || treeType.equals(DECORATED_METHOD) || treeType.equals(ANNOTATION_TYPE_MEMBER_DECLARATION) ||
                 treeType.equals(GETTER) || treeType.equals(SETTER) || treeType.equals(METHOD_DEFINITION) || treeType.equals(GENERATOR_FUNCTION_DECLARATION) ||
-                treeType.equals(FUNCTION_DECLARATOR) || treeType.equals(REFERENCE_DECLARATOR);
+                treeType.equals(FUNCTION_DECLARATOR) || treeType.equals(REFERENCE_DECLARATOR) ||
+                csharp && CSHARP_NAMED_METHODS.contains(treeType);
     }
 
     private boolean isEmpty(String treeType) {
@@ -75,6 +86,7 @@ public class Constants {
 
 	public Constants(String filePath) {
         path = filePath;
+        csharp = PathFileUtils.isCSharpFile(filePath);
 
 		if(PathFileUtils.isPythonFile(filePath)) {
 			CLASS_BLOCK = "block";
@@ -95,6 +107,7 @@ public class Constants {
 			RETURN_STATEMENT = "return_statement";
 			ENHANCED_FOR_STATEMENT = "for_statement";
 			PACKAGE_DECLARATION = "";
+			NAMESPACE_DEFINITION = "";
 			FIELD_DECLARATION = "";
 			MODIFIER = "";
 			INITIALIZER = "";
@@ -140,6 +153,7 @@ public class Constants {
 			RETURN_STATEMENT = "return_expression";
 			ENHANCED_FOR_STATEMENT = "for_statement";
 			PACKAGE_DECLARATION = "package_header";
+			NAMESPACE_DEFINITION = "";
 			FIELD_DECLARATION = "property_declaration";
 			MODIFIER = "visibility_modifier";
 			INITIALIZER = "anonymous_initializer";
@@ -185,6 +199,7 @@ public class Constants {
 			RETURN_STATEMENT = "return_statement";
 			ENHANCED_FOR_STATEMENT = "for_statement";
 			PACKAGE_DECLARATION = "";
+			NAMESPACE_DEFINITION = "";
 			FIELD_DECLARATION = "";
 			MODIFIER = "";
 			INITIALIZER = "class_static_block";
@@ -230,6 +245,7 @@ public class Constants {
 			RETURN_STATEMENT = "return_statement";
 			ENHANCED_FOR_STATEMENT = "for_range_loop";
 			PACKAGE_DECLARATION = "namespace_definition";
+			NAMESPACE_DEFINITION = "namespace_definition";
 			FIELD_DECLARATION = "field_declaration";
 			MODIFIER = "Modifier";
 			INITIALIZER = "Initializer";
@@ -256,6 +272,54 @@ public class Constants {
 			THIS_EXPRESSION = "this_expression";
 			PARENTHESIZED_EXPRESSION = "parenthesized_expression";
 		}
+		else if(PathFileUtils.isCSharpFile(filePath)) {
+			//the node types of tree-sitter-c-sharp, built by CSharpTreeGenerator, without flattening or aliasing
+			CLASS_BLOCK = "declaration_list";
+			METHOD_DECLARATION = "method_declaration";
+			SIMPLE_NAME = "identifier";
+			IMPORT_DECLARATION = "using_directive";
+			TYPE_DECLARATION = "class_declaration";
+			TYPE_DECLARATION_KIND = "class";
+			BLOCK_COMMENT = "comment";
+			LINE_COMMENT = "comment";
+			EXPRESSION_STATEMENT = "expression_statement";
+			TRY_STATEMENT = "try_statement";
+			CATCH_CLAUSE = "catch_clause";
+			IF_STATEMENT = "if_statement";
+			WHILE_STATEMENT = "while_statement";
+			DO_STATEMENT = "do_statement";
+			FOR_STATEMENT = "for_statement";
+			RETURN_STATEMENT = "return_statement";
+			ENHANCED_FOR_STATEMENT = "foreach_statement";
+			//namespace X; like a Java package; a namespace X { ... } holding the types is a NAMESPACE_DEFINITION, as in C++
+			PACKAGE_DECLARATION = "file_scoped_namespace_declaration";
+			NAMESPACE_DEFINITION = "namespace_declaration";
+			FIELD_DECLARATION = "field_declaration";
+			MODIFIER = "modifier";
+			INITIALIZER = "";
+			CONSTRUCTOR_INVOCATION = "constructor_initializer";
+			ENUM_DECLARATION = "enum_declaration";
+			ANNOTATION_TYPE_DECLARATION = "";
+			RECORD_DECLARATION = "record_declaration";
+			PREFIX_EXPRESSION = "prefix_unary_expression";
+			METHOD_INVOCATION_ARGUMENTS = "argument_list";
+			STRING_LITERAL = "string_literal";
+			CHARACTER_LITERAL = "character_literal";
+			BOOLEAN_LITERAL = "boolean_literal";
+			NULL_LITERAL = "null_literal";
+			METHOD_INVOCATION = "invocation_expression";
+			SWITCH_STATEMENT = "switch_statement";
+			SWITCH_CASE = "switch_section";
+			ASSIGNMENT = "assignment_expression";
+			THROW_STATEMENT = "throw_statement";
+			EMPTY_STATEMENT = "empty_statement";
+			PRIMITIVE_TYPE = "predefined_type";
+			CONDITIONAL_EXPRESSION = "conditional_expression";
+			NUMBER_LITERAL = "integer_literal";
+			LAMBDA_EXPRESSION = "lambda_expression";
+			THIS_EXPRESSION = "this";
+			PARENTHESIZED_EXPRESSION = "parenthesized_expression";
+		}
 		else {
 			// Java values as default
 			CLASS_BLOCK = "";
@@ -276,6 +340,7 @@ public class Constants {
 			RETURN_STATEMENT = "ReturnStatement";
 			ENHANCED_FOR_STATEMENT = "EnhancedForStatement";
 			PACKAGE_DECLARATION = "PackageDeclaration";
+			NAMESPACE_DEFINITION = "";
 			FIELD_DECLARATION = "FieldDeclaration";
 			MODIFIER = "Modifier";
 			INITIALIZER = "Initializer";
@@ -317,6 +382,9 @@ public class Constants {
     public final String FIELD_DECLARATION;
     public final String ACCESS_MODIFIER = "AccessModifier";
     public final String PACKAGE_DECLARATION;
+    //a namespace holding its declarations, i.e., namespace a { ... } in C++ and C#
+    public final String NAMESPACE_DEFINITION;
+    public final String CSHARP_COMPILATION_UNIT = "compilation_unit";
     public final String MODULE_DECLARATION = "ModuleDeclaration";
     public final String ANONYMOUS_CLASS_DECLARATION = "AnonymousClassDeclaration";
     public final String LABELED_STATEMENT = "LabeledStatement";

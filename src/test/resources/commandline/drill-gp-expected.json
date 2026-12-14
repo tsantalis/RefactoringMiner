@@ -1048,6 +1048,85 @@
 }]
 },
 {
+	"type": "Move And Inline Method",
+	"description": "Move And Inline Method protected QueuedResourceAllocator(rm ThrottledResourceManager, queryContext QueryContext) moved from class org.apache.drill.exec.work.foreman.rm.ThrottledResourceManager.QueuedResourceAllocator to class org.apache.drill.exec.work.foreman.rm.ThrottledResourceManager.QueuedQueryResourceManager & inlined to public QueuedQueryResourceManager(rm ThrottledResourceManager, foreman Foreman)",
+	"markup": "**Move And Inline Method** [protected QueuedResourceAllocator(rm ThrottledResourceManager, queryContext QueryContext)](https://github.com/apache/drill/commit/7e71cd03b4fb1bb6ca5132e9cffcf56e418b4cb3?diff=split#diff-757799b242dc91e5e44026cc1fb85c16e098080d08736074950b5c53e5c942c5L76) moved from class `org.apache.drill.exec.work.foreman.rm.ThrottledResourceManager.QueuedResourceAllocator` to class `org.apache.drill.exec.work.foreman.rm.ThrottledResourceManager.QueuedQueryResourceManager` & inlined to [public QueuedQueryResourceManager(rm ThrottledResourceManager, foreman Foreman)](https://github.com/apache/drill/commit/7e71cd03b4fb1bb6ca5132e9cffcf56e418b4cb3?diff=split#diff-757799b242dc91e5e44026cc1fb85c16e098080d08736074950b5c53e5c942c5L284)",
+	"leftSideLocations": [{
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 76,
+		"endLine": 80,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "inlined method declaration",
+		"codeElement": "protected QueuedResourceAllocator(rm ThrottledResourceManager, queryContext QueryContext)"
+}, {
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 78,
+		"endLine": 78,
+		"startColumn": 7,
+		"endColumn": 20,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 79,
+		"endLine": 79,
+		"startColumn": 7,
+		"endColumn": 40,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code from inlined method declaration",
+		"codeElement": null
+}, {
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 284,
+		"endLine": 288,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "target method declaration before inline",
+		"codeElement": "public QueuedQueryResourceManager(rm ThrottledResourceManager, foreman Foreman)"
+}, {
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 286,
+		"endLine": 286,
+		"startColumn": 7,
+		"endColumn": 44,
+		"codeElementType": "SUPER_CONSTRUCTOR_INVOCATION",
+		"description": "inlined method invocation",
+		"codeElement": "super(rm,foreman.getQueryContext())"
+}],
+	"rightSideLocations": [{
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 66,
+		"endLine": 71,
+		"startColumn": 5,
+		"endColumn": 6,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "target method declaration after inline",
+		"codeElement": "public QueuedQueryResourceManager(rm ThrottledResourceManager, foreman Foreman)"
+}, {
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 70,
+		"endLine": 70,
+		"startColumn": 7,
+		"endColumn": 20,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}, {
+		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/work/foreman/rm/ThrottledResourceManager.java",
+		"startLine": 69,
+		"endLine": 69,
+		"startColumn": 7,
+		"endColumn": 53,
+		"codeElementType": "EXPRESSION_STATEMENT",
+		"description": "inlined code in target method declaration",
+		"codeElement": null
+}]
+},
+{
 	"type": "Move And Rename Class",
 	"description": "Move And Rename Class org.apache.drill.exec.util.MemoryAllocationUtilities moved and renamed to org.apache.drill.exec.util.memory.DefaultMemoryAllocationUtilities",
 	"markup": "**Move And Rename Class** [org.apache.drill.exec.util.MemoryAllocationUtilities](https://github.com/apache/drill/commit/7e71cd03b4fb1bb6ca5132e9cffcf56e418b4cb3?diff=split#diff-26170b326f654a40d1deee8f30c53cbe596ed7ac554b430dbb80510aa9062586L34) moved and renamed to [org.apache.drill.exec.util.memory.DefaultMemoryAllocationUtilities](https://github.com/apache/drill/commit/7e71cd03b4fb1bb6ca5132e9cffcf56e418b4cb3?diff=split#diff-692132c8a27e118bbd19f6015c47a26c597b588d6b14ec14c8cc85fe88c110f0R34)",
@@ -16233,6 +16312,31 @@
 },
 {
 	"type": "Rename Method",
+	"description": "Rename Method public PlanFragment::set_endpointuuid(value .std.string&&) : void renamed to public PlanFragment::set_assignedendpointuuid(value .std.string&&) : void in class BitControl.pb.exec.bit.control",
+	"markup": "**Rename Method** [public PlanFragment::set_endpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2L2789) renamed to [public PlanFragment::set_assignedendpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2R2789) in class `BitControl.pb.exec.bit.control`",
+	"leftSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 2789,
+		"endLine": 2794,
+		"startColumn": 1,
+		"endColumn": 1,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public PlanFragment::set_endpointuuid(value .std.string&&) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 2789,
+		"endLine": 2794,
+		"startColumn": 1,
+		"endColumn": 1,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "public PlanFragment::set_assignedendpointuuid(value .std.string&&) : void"
+}]
+},
+{
+	"type": "Rename Method",
 	"description": "Rename Method public PlanFragment::set_endpointuuid(value const .std.string&) : void renamed to public PlanFragment::set_assignedendpointuuid(value const .std.string&) : void in class BitControl.pb.exec.bit.control",
 	"markup": "**Rename Method** [public PlanFragment::set_endpointuuid(value const .std.string&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2L2783) renamed to [public PlanFragment::set_assignedendpointuuid(value const .std.string&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2R2783) in class `BitControl.pb.exec.bit.control`",
 	"leftSideLocations": [{
@@ -17154,6 +17258,31 @@
 		"codeElementType": "METHOD_DECLARATION",
 		"description": "renamed method declaration",
 		"codeElement": "public set_allocated_assignedendpointuuid(assignedendpointuuid .std.string*) : void"
+}]
+},
+{
+	"type": "Rename Method",
+	"description": "Rename Method public set_endpointuuid(value .std.string&&) : void renamed to public set_assignedendpointuuid(value .std.string&&) : void in class BitControl.pb.exec.bit.control.PlanFragment",
+	"markup": "**Rename Method** [public set_endpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2L948) renamed to [public set_assignedendpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2R948) in class `BitControl.pb.exec.bit.control.PlanFragment`",
+	"leftSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 948,
+		"endLine": 948,
+		"startColumn": 8,
+		"endColumn": 46,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public set_endpointuuid(value .std.string&&) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 948,
+		"endLine": 948,
+		"startColumn": 8,
+		"endColumn": 54,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "public set_assignedendpointuuid(value .std.string&&) : void"
 }]
 },
 {

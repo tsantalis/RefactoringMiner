@@ -1957,7 +1957,9 @@ public class ReplacementAlgorithm {
 							}
 						}
 						boolean typeContainsVariableName = false;
-						if(variableDeclarations1.size() > 0 && !s1.equals(s2)) {
+						//not when statement2 assigns the variable statement1 declares, i.e., Map<..,NodeResources> resources = e; -> resources = e'; (drill 2800c579)
+						if(variableDeclarations1.size() > 0 && !s1.equals(s2) &&
+								!(s2.equals(variableDeclarations1.get(0).getVariableName()) && statement2.getString().startsWith(s2 + LANG2.ASSIGNMENT))) {
 							VariableDeclaration variableDeclaration = variableDeclarations1.get(0);
 							UMLType variableType = variableDeclaration.getType();
 							if(variableType != null) {

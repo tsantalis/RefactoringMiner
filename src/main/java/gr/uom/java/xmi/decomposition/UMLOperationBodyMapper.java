@@ -6159,6 +6159,22 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				return true;
 			}
 		}
+		//an expression wrapped in a call, i.e., toMap(x -> x, ...) -> toMap(x -> DrillNode.create(x), ...) (drill 2800c579)
+		List<AbstractCall> calls2 = new ArrayList<>(mapping.getFragment2().getMethodInvocations());
+		for(LambdaExpressionObject lambda : mapping.getFragment2().getLambdas()) {
+			calls2.addAll(lambda.getAllOperationInvocations());
+		}
+		for(AbstractCall call : calls2) {
+			String callString = call.getString();
+			int index = after.indexOf(callString);
+			if(index != -1) {
+				for(String argument : call.arguments()) {
+					if(before.equals(after.substring(0, index) + argument + after.substring(index + callString.length()))) {
+						return true;
+					}
+				}
+			}
+		}
 		//the same call qualified by the class its method moved to, i.e., addToSysPath(...) -> MontySolrSetup.addToSysPath(...) (montysolr 39fec1a6)
 		if(replacement instanceof MethodInvocationReplacement invocationReplacement) {
 			AbstractCall call1 = invocationReplacement.getInvokedOperationBefore();

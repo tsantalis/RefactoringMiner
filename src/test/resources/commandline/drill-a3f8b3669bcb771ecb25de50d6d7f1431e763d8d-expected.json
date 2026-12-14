@@ -1429,6 +1429,31 @@
 },
 {
 	"type": "Rename Method",
+	"description": "Rename Method public PlanFragment::set_endpointuuid(value .std.string&&) : void renamed to public PlanFragment::set_assignedendpointuuid(value .std.string&&) : void in class BitControl.pb.exec.bit.control",
+	"markup": "**Rename Method** [public PlanFragment::set_endpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2L2789) renamed to [public PlanFragment::set_assignedendpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2R2789) in class `BitControl.pb.exec.bit.control`",
+	"leftSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 2789,
+		"endLine": 2794,
+		"startColumn": 1,
+		"endColumn": 1,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public PlanFragment::set_endpointuuid(value .std.string&&) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 2789,
+		"endLine": 2794,
+		"startColumn": 1,
+		"endColumn": 1,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "public PlanFragment::set_assignedendpointuuid(value .std.string&&) : void"
+}]
+},
+{
+	"type": "Rename Method",
 	"description": "Rename Method public PlanFragment::set_endpointuuid(value const .std.string&) : void renamed to public PlanFragment::set_assignedendpointuuid(value const .std.string&) : void in class BitControl.pb.exec.bit.control",
 	"markup": "**Rename Method** [public PlanFragment::set_endpointuuid(value const .std.string&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2L2783) renamed to [public PlanFragment::set_assignedendpointuuid(value const .std.string&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2R2783) in class `BitControl.pb.exec.bit.control`",
 	"leftSideLocations": [{
@@ -2350,6 +2375,31 @@
 		"codeElementType": "METHOD_DECLARATION",
 		"description": "renamed method declaration",
 		"codeElement": "public set_allocated_assignedendpointuuid(assignedendpointuuid .std.string*) : void"
+}]
+},
+{
+	"type": "Rename Method",
+	"description": "Rename Method public set_endpointuuid(value .std.string&&) : void renamed to public set_assignedendpointuuid(value .std.string&&) : void in class BitControl.pb.exec.bit.control.PlanFragment",
+	"markup": "**Rename Method** [public set_endpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2L948) renamed to [public set_assignedendpointuuid(value .std.string&&) : void](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e2ede1fe3f12bd55aaeeba62283867140cd3731ebacc9ec52760995baf730bf2R948) in class `BitControl.pb.exec.bit.control.PlanFragment`",
+	"leftSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 948,
+		"endLine": 948,
+		"startColumn": 8,
+		"endColumn": 46,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "original method declaration",
+		"codeElement": "public set_endpointuuid(value .std.string&&) : void"
+}],
+	"rightSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.h",
+		"startLine": 948,
+		"endLine": 948,
+		"startColumn": 8,
+		"endColumn": 54,
+		"codeElementType": "METHOD_DECLARATION",
+		"description": "renamed method declaration",
+		"codeElement": "public set_assignedendpointuuid(value .std.string&&) : void"
 }]
 },
 {

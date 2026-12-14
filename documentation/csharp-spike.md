@@ -1,0 +1,364 @@
+# Spike: C# support with the ANTLR C# 15 grammar
+
+Date: 2026-12-14. Status: investigation done; implementation not started.
+
+## Progress
+
+This section is the progress tracker for C# support. The steps are those of §8. Each step is ticked here with its commit and date when it lands.
+
+Decisions:
+- 2026-12-14: our `CSharpTreeGenerator` fixes every tree-sitter error, as was done for the other languages. Where tree-sitter-c-sharp fails or misparses, the generator produces the tree-sitter-shaped tree that a correct parse would give (§5).
+
+Steps:
+- [ ] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`)
+- [ ] 2. Corpus harness in the repo + pinned corpus list
+- [ ] 3. LangAST declarations and types + `CSharpFileProcessor` + `UMLModelAdapter` (milestone: class-level refactorings)
+- [ ] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings)
+- [ ] 5. `CSharpTreeGenerator` + differential harness; shape rules decided before expected files
+- [ ] 6. Partial types, indexers, events, preprocessor variants
+- [ ] 7. Dataset + `TestCSharpDatasetRefactorings` + `CSharpDiffTest`
+
+Open items found along the way: (none yet)
+
+## TL;DR
+
+1. **Grammar.** `antlr/grammars-v4` `csharp/v15` (PR #5283, merged 2026-12-13) covers C# 1 to 15 and is checked against Roslyn.
+   - On 15,086 files from 5 repositories it gave **0 syntax errors**. 14,135 of those files (4 repositories) are outside the grammar's own benchmark set.
+   - Speed with the Java target, using RefactoringMiner's ANTLR runtime 4.13.2, was 0.8 to 2.1 M tokens/s.
+   - It replaces the stub grammar in `extension/base/lang/csharp`, which is the old v6-era grammar.
+2. **tree-sitter-c-sharp is not good enough to be the parser.**
+   - 0.23.1 (the version GumTree pins) has errors in 7.3% of the files. Most come from collection expressions `[]`.
+   - 0.24.0 has errors in 0.43% of the files, all near `#if`. It is also worse on code with many `#if` blocks, has an open regression where one `#if` error makes the whole file an `ERROR` (#501), and has no C# 15 support. It even misparses `union` silently.
+   - It is still the right **shape reference** for the AST diff tree, as for Python, TypeScript and C++.
+3. **The model is mostly sufficient.** Almost every C# construct has a precedent in an already supported language: Kotlin properties, accessors and extension receivers; C++ structs, operators and preprocessor; Java records and enums; Python and Kotlin patterns and `when`. The real gaps:
+   - partial types split across files;
+   - indexers;
+   - events;
+   - `ref`/`out`/`in` parameter kinds;
+   - object and collection initializers, and `with` expressions;
+   - exception filters;
+   - conditional-compilation variants.
+4. **LangAST needs to grow a lot.** Today it is shaped by Python:
+   - types are an 11-value `TypeObjectEnum`;
+   - fields are inferred from `self.x = ...`;
+   - there are no generics, properties or declared fields.
+
+   About 30 node kinds and the declaration-level type and modifier information have to be added. Following JDT's concepts (as the RM model already does for Java) keeps the refactoring detection heuristics working unchanged.
+5. **Flattener.** `CSharpASTFlattener` (611 lines over LangAST) already exists. It prints statements from nodes, so formatting is normalized by construction. It must cover every new node and print Java-like canonical strings.
+6. **Benchmarks.** There is no established C# refactoring oracle. The only labeled C# data found is VRRefMiner's (arXiv 2611.18948, Unity VR, 303 manually labeled commits). We will most likely need our own dataset, built the way the Kotlin and Python datasets were.
+
+## 1. The C# 15 ANTLR grammar
+
+Source: https://github.com/antlr/grammars-v4/tree/master/csharp/v15, PR https://github.com/antlr/grammars-v4/pull/5283.
+
+- **Scope:** C# 8 to 15 on top of v7: nullable reference types, async streams, ranges, recursive/list/relational patterns, switch expressions, records, top-level statements, file-scoped namespaces, raw/UTF-8 strings, `required`/`file`/`scoped`, collection expressions, primary constructors, extension blocks, `field`, null-conditional assignment, partial events/constructors, `closed` classes, `union`, labeled `break`/`continue`, `#!`/`#:` lines.
+- **Shape:** 240 parser rules. Binary operators use two left-recursive rules (`null_coalescing_expression`, `shift_expression`), so the parse trees for binary operators are already nested and left-associative. Assignment is `conditional_expression assignment_operator expression`. `nameof(x)` is an invocation.
+- **Member-access and call chains are flat**: `primary_expression : primary_expression_start ('!' | bracket_expression | member_access | method_invocation | '++' | '--' | '->' id)*`. The builder and the tree generator must fold `a.b(c)?.d[e]!` into nested nodes, as `CSharpExpressionASTBuilder.visitAdditive_expression` already does for operators. This is the biggest shape task.
+- **Predicates:** 28 semantic predicates in `CSharpParserBase` and `CSharpLexerBase` (Java ports included) reproduce Roslyn's scans (`ScanCast`, `ScanTypeArgumentList`, `ParsePattern`, `IsInAsync`, ...). Contextual keywords are tokens that are also accepted by `identifier`.
+- **Preprocessor:** the lexer evaluates `#if/#elif/#else/#endif/#define/#undef` itself. A false branch becomes one `SKIPPED_SECTION` token on the hidden channel. Other directives (`#region`, `#pragma`, `#nullable`, ...) are on a `DIRECTIVE` channel; the `#` character itself is skipped. Comments are on `COMMENTS_CHANNEL`, so comment extraction can read the token stream, as `PythonFileProcessor.comments` does.
+- **Things to patch when vendoring:**
+  - Both Java base classes read options from `System.getProperty("sun.java.command")`, i.e. the JVM's command line, which inside RefactoringMiner is the Gradle worker's or the CLI's. Replace this with an explicit API (`addSymbol`, `noSemantics`).
+  - Add a `package` declaration (the classes are in the default package).
+  - Use `extension.base.Utf16CharStream` for UTF-16 offsets (as for Python).
+  - Handle the BOM.
+  - Generate with ANTLR 4.13.2 to match the runtime in `build.gradle`.
+
+### Measured on our machine
+
+Harness: `Corpus.java` (SLL with LL fallback, one warm-up pass), generated from the v15 `.g4` with `antlr4-4.13.2-complete.jar`. Corpus: shallow clones of 5 repositories.
+
+| Repository | Files | Syntax errors | LL fallback | M tokens/s | Slowest file |
+|---|---|---|---|---|---|
+| Newtonsoft.Json (in the grammar's benchmark) | 951 | 0 | 0 | 0.77 | 120 ms |
+| jellyfin | 2,293 | 0 | 8 | 1.01 | 53 ms |
+| ShareX | 1,483 | 0 | 12 | 0.89 | 67 ms |
+| bitwarden/server | 6,673 | 0 | 14 | 2.06 | 35 ms |
+| nopCommerce | 3,686 | 0 | 6 | 0.78 | 210 ms |
+
+The grammar's README says no file needs the LL fallback with the C# target. With the Java target, 40 files did; all of them parsed under LL.
+
+**Inactive `#if` branches** (no symbols defined):
+
+| Repository | Files with `#if` | Files with a skipped section | Characters skipped |
+|---|---|---|---|
+| Newtonsoft.Json | 534 | 448 | 13.30% |
+| ShareX | 18 | 12 | 0.02% |
+| jellyfin, server, nopCommerce | 13 | 8 | ~0% |
+
+Application code barely uses `#if`, but multi-target libraries do heavily (`#if HAVE_ASYNC`, `#if NET5_0_OR_GREATER`). A method in a false branch is invisible to the model. See §3.4.
+
+## 2. tree-sitter-c-sharp
+
+Repository: https://github.com/tree-sitter/tree-sitter-c-sharp. Latest release 0.24.0 (2026-11-18), 233 named node types. GumTree's `gen.treesitter-ng` pins `io.github.bonede:tree-sitter-c-sharp:0.23.1`. GumTree's `rules.yml` has **no C# section** (only go, java, ocaml, python, rust, kotlin), so GumTree's C# trees are raw tree-sitter: no flattening, no aliasing, and every token is a leaf.
+
+Same corpus. A file counts as an error if it has `ERROR` nodes, `MISSING` nodes, or zero-width phantom nodes:
+
+| Version | Files with errors | Error bytes | Main causes |
+|---|---|---|---|
+| 0.23.1 | 1,102 / 15,086 (7.3%) | 0.01 to 0.53% | empty collection expression `[]` (1,431 sites; a zero-width phantom `identifier`), `#if/#else` splitting an `else`, a `case` or an initializer list, `async`/`with`/`partial` as names, pointer casts `*(uint*)p`, `{{{` in interpolated strings, BOM |
+| 0.24.0 | 65 / 15,086 (0.43%) | Newtonsoft.Json **2.04%** (worse than 0.23.1's 0.53%), others ≤ 0.005% | all near `#if`; issue #501: one `#if` error now swallows the whole file |
+
+C# 13 to 15 feature examples (the grammar's 25 example files) on 0.24.0:
+- errors on `public closed class`, `continue outer;`/`break outer;`, and `allows ref struct` in an `extension<T>` header;
+- `public union Pet(Cat, Dog);` is **silently misparsed** as a `local_function_statement`.
+
+Practical notes:
+- The PyPI wheels of 0.23.5 and 0.24.0 are broken on macOS (`_tree_sitter_c_sharp_external_scanner_create` is missing).
+- 0.24.0 needs the ABI-15 runtime (tree-sitter ≥ 0.25). I built it from the tag with a C harness.
+
+**Conclusion:** use tree-sitter only as the shape reference and as a differential oracle, not as a parser. All of the errors above are fixed in our own generator (see Progress and §5). This fits the tree-sitter elimination direction (own tree-sitter-shaped generators per language). One property of tree-sitter is worth copying: it keeps every `#if` branch inline as `preproc_if`/`preproc_else` nodes.
+
+## 3. Is the RefactoringMiner model sufficient?
+
+Mostly yes. The table maps C# constructs to the existing model and names the precedent.
+
+| C# | Model element | Precedent |
+|---|---|---|
+| class / interface / struct / record / record struct / enum | `UMLClass` (`isInterface`, `isStruct`, `isRecord`, `isEnum`) | Java, C++ |
+| `sealed`, `abstract`, `static` class | `isSealed`/`isFinal`, `isAbstract`, `isStatic` | Java, Kotlin |
+| `closed` class, `union` (C# 15) | `isSealed`; `isUnion` | Java sealed, C++ union (semantics differ: C# union = closed set of case types) |
+| delegate type | `UMLClass` with `isFunctionalInterface` + one abstract operation | Java functional interfaces |
+| namespaces (block and file-scoped) | package name in the class's qualified name | Java packages, C++ namespaces |
+| `using`, `using static`, `using A = B`, `global using` | `UMLImport` (static, alias) | Java static imports, TS aliases |
+| fields, `const`, `readonly`, `volatile` | `UMLAttribute` (`isFinal`, `isStatic`, `isVolatile`) | Java |
+| auto-property `{ get; set; }` | `UMLAttribute` | Kotlin property |
+| property with bodies, `init`, expression-bodied `=> x` | `UMLAttribute` + custom getter/setter `UMLOperation` (`setProperyAccessor`) | Kotlin `KotlinFileProcessor.processPropertyAccessor` |
+| `field` keyword (C# 14) | backing field inside accessors | Kotlin `field` |
+| primary constructor (C# 12), positional record | constructor + parameters, record components | Kotlin primary constructor, Java records |
+| methods, constructors, finalizers `~X()` | `UMLOperation` (`isConstructor`; finalizer as in C++ destructors) | Java, C++ |
+| `virtual`/`override`/`new`/`abstract`/`extern`/`async`/`partial`/`required` | `UMLModifier` list + flags | Kotlin `override` as `UMLModifier` |
+| operators, conversion operators (`implicit`/`explicit`) | operations named `operator +`; `isExplicit` | C++ |
+| extension methods (`this T x`), extension blocks (C# 14) | `receiverTypeReference` on `UMLOperation` | Kotlin extension functions |
+| generics + `where` constraints, variance `in`/`out` | `UMLTypeParameter` bounds | Java, Kotlin |
+| attributes `[A]`, `[return: A]`, `[assembly: A]` | `UMLAnnotation` (target needs a field) | Java annotations |
+| nullable reference types `T?`, tuples `(int a, string b)`, arrays `T[,]`, pointers | `UMLType` (nullable, tuple, array dims) | Kotlin nullable, Python/TS tuples, C++ pointers |
+| `params` | varargs | Java |
+| top-level statements | module class + module-level statements | Python modules |
+| local functions | nested operations | Python, Kotlin, TS |
+| lambdas, anonymous methods `delegate (...) {}` | `LambdaExpressionObject` | Java |
+| anonymous types `new { A = 1 }` | object literal | TS |
+| LINQ query syntax | comprehension (`COMPREHENSION_*`) | Python |
+| `switch` expression, patterns (`is T x`, recursive, list, relational, `and/or/not`) | `WHEN_*` code elements; pattern variables as `VariableDeclaration` | Kotlin `when`, Python `match`, Java 16 `instanceof` patterns |
+| `using` statement / declaration, `await using` | `TRY_STATEMENT_RESOURCE` | Java try-with-resources |
+| `lock` | `SYNCHRONIZED_STATEMENT` | Java |
+| `foreach`, `await foreach`, deconstruction `foreach (var (a, b) in ...)` | `ENHANCED_FOR_STATEMENT` (+ destructuring declaration) | Java, Kotlin |
+| `yield return` / `yield break`, `await` | `YIELD_STATEMENT`, await expressions | Python, TS |
+| `goto`, `goto case`, labeled statements, labeled `break`/`continue` (C# 15) | `GOTO_STATEMENT`, `LABELED_STATEMENT` | C++, Java |
+| interpolated / verbatim / raw / UTF-8 strings | template strings | TS, Python f-strings |
+| `?.`, `?[]`, `!` (null-forgiving), `??`, `??=` | safe calls, `!!` | Kotlin |
+| ranges and indices `a[1..^1]` | slices | Python |
+| collection expressions `[a, ..b]` | list literal with spread | Python, TS |
+| `#if`, `#region`, `#pragma` | `PREPROCESSOR_DIRECTIVE`, `preprocessorBranch` variants | C++ (#1218) |
+| doc comments `///` | `UMLJavadoc`-like doc comments | Javadoc, KDoc |
+
+### 3.1 Gaps without a precedent
+
+1. **Partial types** (`partial class X` split across files, often `X.cs` + `X.Designer.cs` or `X.Feature.cs`). This is very common in C# (WinForms, source generators, large classes). Today a `UMLClass` belongs to one file, and two `UMLClass`es with the same qualified name in one model are ambiguous. Options:
+   - (a) one `UMLClass` per part, keyed by file, with a link between the parts, as C++ modules link `includedModules`. Moving a method between parts is then a real *Move Method*.
+   - (b) merge all parts into one `UMLClass`. This hides moves between files, which developers do perform on purpose.
+
+   I recommend (a). Partial methods and properties (declaration in one part, implementation in another) are then like a C++ declaration/definition split.
+2. **Indexers** `this[int i] { get; set; }`: an attribute-like member with parameters. Model it as a property named `this[]` whose accessors are operations with the index parameters.
+3. **Events**:
+   - field-like `event EventHandler E;` maps to an attribute with an `event` modifier;
+   - `add`/`remove` accessors map to accessor operations, like properties.
+4. **Parameter kinds** `ref`/`out`/`in`/`ref readonly`/`scoped`. `UMLParameter.kind` is "in"/"return" today. A change of kind is a signature change, but RM has no refactoring type for it.
+5. **Object and collection initializers** `new X { A = 1, B = { 2, 3 } }` and **`with` expressions** `r with { A = 1 }`. Model them as `CLASS_INSTANCE_CREATION` with initializer assignments as nested expressions; the TS object-literal handling is the closest precedent.
+6. **Exception filters** `catch (E e) when (cond)`: the catch clause needs a condition expression.
+7. **`checked`/`unchecked`/`unsafe`/`fixed` blocks**: composite statements like `synchronized` (new `CodeElementType`s, or reuse with a keyword string).
+8. **Visibility combos** `protected internal` and `private protected`: `Visibility` has `INTERNAL` (from Kotlin) but no combined values. Mapping both to `PROTECTED` makes a *Change Visibility* between them invisible.
+9. **Conditional compilation.** A false `#if` branch is a `SKIPPED_SECTION`. To see code in every branch, re-lex inactive sections the way `CppTreeGenerator` re-parses inactive branches. Model functions with alternative bodies as variants, reusing `preprocessorBranch` from #1218.
+
+### 3.2 Modelling principle
+
+Follow the Java model, which matches the user's intuition: C# is semantically closest to Java, and most of RM's string-based heuristics (`new X(`, `this.`, `;\n`, `null`) carry over unchanged. Concretely:
+- add a `CSHARP` entry to `gr.uom.java.xmi.Constants` with Java-like strings: `";\n"`, `"return null;\n"`, `"return this;\n"`, `" = "`;
+- give the flattener Java-like canonical strings;
+- reuse Java `CodeElementType`s wherever the construct is the same.
+
+Use Kotlin's choices for properties, accessors, primary constructors and extension receivers, because Kotlin already solved those shapes in this model.
+
+## 4. LangAST: required extensions
+
+Today LangAST (`extension/ast`) is built around Python: 84 node kinds; `LangOperationBody` (457 lines) handles Python statement kinds; `UMLModelAdapter` (702 lines) infers attributes from assignments. The existing C# stub (`CSharpASTBuilder` + 4 components, ~580 lines) handles only class/method declarations, `if`/`while`/`for`/`return`/expression statements, names, literals, `+ - * / %`, assignments and calls. It also derives modifiers from `getText().contains("static")`, which must go.
+
+### 4.1 Declarations and types (largest item)
+
+- **Real types**: replace `TypeObjectEnum` on parameters, returns and variables with a `LangType` node: name, qualified name, type arguments, array rank, nullable, tuple elements, pointer, plus its position. `UMLModelAdapter` would then build `UMLType` from the node instead of from `String`/`TypeObjectEnum`. Python can keep producing simple `LangType`s.
+- `LangTypeDeclaration`:
+  - a kind (class/interface/struct/record/record struct/enum/delegate/union);
+  - modifiers (a list, not only booleans);
+  - type parameters with constraints, base types (superclass vs interfaces is unknown syntactically in C#; use the Java heuristic: first base type is the superclass only if it is not `I[A-Z]`-named, or resolve within the model);
+  - attributes;
+  - the primary constructor parameters;
+  - a namespace;
+  - a partial flag;
+  - nested types.
+- New `LangFieldDeclaration` (several declarators), `LangPropertyDeclaration` (accessors, initializer, expression body, indexer parameters), `LangEventDeclaration`, `LangAccessorDeclaration`.
+- `LangMethodDeclaration`:
+  - type parameters with constraints;
+  - modifiers list;
+  - operator/conversion/finalizer kind;
+  - expression body;
+  - receiver type for extension methods and extension blocks;
+  - parameters with kind (`ref/out/in/params/this`), default values (the TODO in the stub), and attributes.
+- `LangEnumMember` with an initializer.
+- `LangNamespaceDeclaration` (block and file-scoped), richer `LangImportStatement` (static/alias/global).
+- `LangAnnotation`: an attribute target.
+
+### 4.2 Statements
+
+New:
+- `LangLocalVariableDeclaration` (typed, `var`, `const`, `using` declaration, several declarators). Today Python declarations come from assignments.
+- `LangDoStatement`.
+- `LangForeachStatement` (variable with type or deconstruction; `await`).
+- `LangUsingStatement`, `LangLockStatement`.
+- `LangGotoStatement`, `LangLabeledStatement`; `break`/`continue` labels.
+- `LangCheckedStatement`, `LangUncheckedStatement`, `LangUnsafeStatement`, `LangFixedStatement`.
+- `LangLocalFunction`, which can reuse `LangMethodDeclaration`.
+
+Extended:
+- `LangYieldStatement` (return vs break);
+- `LangTryStatement`/`LangCatchClause` (exception type, variable, filter);
+- `LangSwitchStatement`/`LangCaseStatement` (several labels per section, patterns with `when` guards, `goto case`);
+- `LangForStatement` (several initializers and updaters already exist as lists).
+
+### 4.3 Expressions
+
+New:
+- `LangObjectCreation` (type, arguments, initializer; target-typed `new()`);
+- `LangArrayCreation` (rank, sizes, initializer; implicit `new[]`);
+- `LangAnonymousObjectCreation`;
+- `LangCastExpression`;
+- `LangIsExpression` (pattern), `LangAsExpression`;
+- `LangSwitchExpression` + arms;
+- `LangWithExpression`;
+- `LangConditionalAccess` (`?.` / `?[]`, which could be flags on `FieldAccess`/`MethodInvocation`/`IndexAccess`), `LangNullForgiving`;
+- `LangTypeofExpression`, `LangDefaultExpression`, `LangSizeofExpression`, `LangCheckedExpression`;
+- `LangThisExpression`, `LangBaseExpression`;
+- `LangTupleExpression` (can reuse `LangTupleLiteral`), `LangDeclarationExpression` (`out var x`, `var (a, b)`);
+- `LangRangeExpression` (`a..b`), `LangIndexFromEnd` (`^1`);
+- `LangCollectionExpression` with spread and `with(...)` elements;
+- `LangQueryExpression` (LINQ: from/let/where/join/orderby/select/group/into, which can reuse the comprehension nodes);
+- `LangStackalloc`;
+- `LangRefExpression`;
+- `LangAnonymousMethod`;
+- typed lambda parameters, lambda return types and attributes;
+- `LangPointerMemberAccess` (`->`), address-of, dereference.
+
+Extended:
+- `LangMethodInvocation` (type arguments, named arguments `name: x`, `ref/out/in` arguments);
+- `LangFieldAccess` (generic member access);
+- template strings for interpolation alignment/format (`{x,10:N2}`) and raw strings;
+- literals: char, verbatim/raw/UTF-8 strings, `default`, number suffixes.
+
+### 4.4 Patterns
+
+Extend `extension/ast/node/pattern`:
+- declaration/type patterns (`int x`, `T`);
+- `var` pattern;
+- discard `_`;
+- constant pattern;
+- relational patterns (`> 5`);
+- `and`/`or`/`not`;
+- parenthesized patterns;
+- positional patterns (`(1, var y)`) and property patterns (`{ A.B: 1 }`);
+- list patterns `[1, .., var z]` with slices.
+
+Python's `match` patterns overlap partly.
+
+### 4.5 Infrastructure
+
+- `LangSupportedEnum.CSHARP` already exists.
+- `PathFileUtils.isCSharpFile`, `isSupportedFile`, `getLang` → `Constants.CSHARP`.
+- A `CSharpFileProcessor`: one parse for the model, the comments and the AST diff tree, as in `PythonFileProcessor`.
+- `UMLModelASTReader` dispatch.
+- `UMLModelAdapter` branches where Python behaviour differs:
+  - attributes come from declarations, not from `self.x =`;
+  - there is no module class unless top-level statements exist;
+  - Python-only logic (type aliases, `__init__`) is gated.
+- `LangVisitor` must collect the new expression kinds into the right `AbstractCodeFragment` lists: creations, casts, `this` and `super` calls, lambdas, and variable declarations from patterns/`out var`/deconstruction.
+
+### 4.6 Alternative architecture (for the record)
+
+Kotlin, TypeScript and C++ bypass LangAST: `XFileProcessor` + `XVisitor` + `XOperationBody` + `XFlattener` work directly on the native AST (each 0.6k to 2.4k lines). For C# the native AST would be the ANTLR parse tree, which is much noisier than PSI or swc4j: 240 rules with chained wrapper contexts and flat postfix chains. So an intermediate tree is valuable here, and extending LangAST is a reasonable choice. The cost: LangAST will roughly double in node kinds, and the Python builders must keep working (Python regression scope: PythonDiffTest + Python dataset test).
+
+## 5. AST diff: tree-sitter-shaped trees
+
+Plan: a `CSharpTreeGenerator` in `astDiff/utils`, built like `PythonTreeGenerator` (2,062 lines) from the ANTLR parse tree plus the token stream. It would emit tree-sitter-c-sharp 0.24 node types (233 named types, e.g. `class_declaration`, `property_declaration`, `accessor_declaration`, `invocation_expression`, `member_access_expression`, `conditional_access_expression`, `local_declaration_statement`, `switch_expression_arm`, `preproc_if`).
+
+- **Differential harness.** Compare against tree-sitter-c-sharp 0.24 on the whole corpus, as was done for Python (1,561/1,573 identical) and TS (1,147/1,176).
+  - **Every tree-sitter error is fixed (decision 2026-12-14).** In files where tree-sitter has `ERROR`/`MISSING` nodes or misparses, the generator emits the tree that tree-sitter would give for correct code. This covers the `#if` splits, issue #501, C# 15 `union`/`closed`/labeled `break`/`continue`, and `allows ref struct` in extension headers. Each difference from tree-sitter must be classified as a tree-sitter error or as our bug.
+  - Other deliberate deviations: correct offsets and labels.
+  - Building 0.24 needs the ABI-15 runtime; the C harness in this spike already does that.
+- **Folding.** Fold flat `primary_expression` chains into nested `member_access_expression`/`invocation_expression`/`element_access_expression`/`conditional_access_expression`/`postfix_unary_expression` (`!`).
+- **Preprocessor.**
+  - Emit directives as extras.
+  - Group `#if/#elif/#else/#endif` into `preproc_if` nodes, as `CppTreeGenerator` does.
+  - Re-lex `SKIPPED_SECTION`s with the condition flipped, so that inactive code appears as statements/members rather than one opaque leaf. This needs the symbol API from §1.
+  - `#region`/`#endregion` must be kept: they are common in C# and users see them in diffs.
+- **Shape rules.** GumTree has no `rules.yml` section for C#, so we must decide flattening and aliasing ourselves before expected files lock it in. The proposal mirrors the Java section:
+  - flatten `qualified_name`, `generic_name`, `array_type`, `nullable_type`, `predefined_type`, `pointer_type`, `tuple_type`;
+  - alias operators to `affectation_operator`/`arithmetic_operator`/`comparison_operator`/`logical_operator`/`bitwise_operator`;
+  - alias declarations to `type_declaration`;
+  - alias `foreach_statement` to the for-iterated shape.
+
+  Then add C# node names to `astDiff/utils/Constants` (`isType`, `isMethod`, `isDeclaration`, ...) and `LanguageKnowledge`.
+- **UTF-16 offsets and labels.** Copy the Python fixes: labels from `content.substring`, no multi-line label bug, BOM.
+
+## 6. Flattener (formatting-independent statement strings)
+
+`extension/ast/stringifier/CSharpASTFlattener.java` (611 lines) already prints LangAST nodes; `LangVisitor` selects it for `CSHARP`. Because it prints from nodes, whitespace, newlines and comments disappear by construction; this is what the Kotlin flattener (bb264049e7) had to retrofit. Work:
+
+- cover every node in §4;
+- canonical Java-like spacing (`a + b`, `f(a, b)`, `x = y;\n`);
+- keep explicit parentheses (`LangParenthesizedExpression`);
+- drop trailing commas in initializers and collection expressions;
+- print `new()` and `new T()` distinctly;
+- keep verbatim and raw string text as written;
+- interpolated strings as source text;
+- normalize `this.` exactly as Java does;
+- named arguments as `name: value`.
+
+## 7. C# refactoring benchmarks in the literature
+
+- **VRRefMiner** (arXiv 2611.18948, Nov 2026, "Mining Unity VR Repositories for Refactoring Patterns and Technical Debt"), https://arxiv.org/abs/2611.18948.
+  - **Method:** C# Roslyn trees are converted to JDT ASTs, printed as Java-like text, and run through RefactoringMiner unchanged. Properties become fields plus accessors; structs become classes. Reported locations refer to the generated Java text.
+  - **Corpus:** 1,755 candidate commits from 176 Unity VR repositories.
+  - **Labels:** 303 commits sampled and labeled manually by two co-authors (Cohen's kappa 0.923), containing 648 refactoring instances (606 general, 42 VR-specific).
+  - **Reported accuracy:** precision 83.71%, recall 75.20%. I saw these only in a summary of the second half of the paper, not verbatim.
+  - **Availability:** replication package on figshare, https://figshare.com/s/b2ea81651e9fc505b9a7. The link resolves, but I have not checked its contents. No tool repository was found.
+  - **Use for us:** the most direct external oracle. Caveats: it covers Unity game code only, comes from a single labeling team, and its labels follow RM's Java refactoring types.
+- **RefactoringMiner++** (arXiv 2502.17716): C++ evaluation on LLM-generated, seeded Java/C++ equivalents. The same technique could seed C# twins of Java oracle cases cheaply, as a smoke test only.
+- **No C#-specific LLM refactoring benchmark:** SWE-Refactor (arXiv 2602.03712) is Java; RefactorBench is Python; arXiv 2511.21788 has a single C# sample.
+- RefDiff and RefDetect do not support C#. SemanticDiff (commercial) has "limited C# refactoring detection".
+- Related: D. Kalaitzidis, MSc thesis, University of Macedonia 2025, "RefactoringMinerExtension". It is the origin of LangAST and the C# stub.
+
+**Recommendation for the oracle:** build our own dataset the way the Kotlin and Python datasets were built:
+1. mine commits from diverse C# repositories (Roslyn, dotnet/runtime libraries, Newtonsoft.Json, jellyfin, bitwarden, ShareX, nopCommerce, Avalonia);
+2. pick commits with refactoring keywords plus random ones;
+3. run the detector;
+4. validate TP/FP manually, and look for FNs with diff-driven review.
+
+Add the VRRefMiner package as a second, external set once its contents are verified.
+
+Optional: Java→C# ports (e.g. Lucene.NET from Java Lucene) could seed a cross-language diff test like JavaToKotlinDiffTest.
+
+## 8. Suggested plan
+
+1. Vendor the v15 grammar into `extension/base/lang/csharp`: regenerate with 4.13.2, patch the base classes (symbol API, no `sun.java.command`, package), use `Utf16CharStream`. Keep the stub compiling, since its rule names change. **~0.5 day.**
+2. Build the corpus harness into the repo as a test utility, and save a pinned corpus list.
+3. Extend LangAST for declarations and types (§4.1), then `CSharpFileProcessor` + `UMLModelAdapter`. First milestone: classes, fields, properties and method signatures, so that the class-level refactorings (rename/move/extract class, pull up/push down, change signature) work.
+4. Statements, expressions and patterns (§4.2 to §4.4) + `LangVisitor` + `CSharpASTFlattener`. Second milestone: method-body refactorings (extract/inline method, rename/extract/inline variable).
+5. `CSharpTreeGenerator` with the tree-sitter differential harness; decide the `rules.yml`-style shape rules (§5) before writing expected files.
+6. Partial types, indexers, events, preprocessor variants (§3.1).
+7. Dataset (§7) and `TestCSharpDatasetRefactorings` + `CSharpDiffTest`.
+
+## Reproduction
+
+The scratch artifacts are not committed. To reproduce:
+- `antlr4-4.13.2-complete.jar` (Maven Central);
+- generate the v15 `.g4` (`-Dlanguage=Java -visitor`) and compile it with the Java base classes;
+- a corpus harness parsing each `.cs` file with SLL and then LL (`BailErrorStrategy`);
+- tree-sitter: build `tree-sitter-c-sharp` v0.24.0 `src/parser.c` + `src/scanner.c` against the tree-sitter v0.25.10 `lib/src/lib.c` with a small C driver. Count `ERROR`, `MISSING` and zero-width nodes whose parent has `has_error` but no erroneous child.
+- Corpus: shallow clones (2026-12-14) of JamesNK/Newtonsoft.Json, jellyfin/jellyfin, ShareX/ShareX, bitwarden/server and nopSolutions/nopCommerce.

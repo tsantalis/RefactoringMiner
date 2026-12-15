@@ -41,8 +41,10 @@ test {
             }
         }
     })
-    maxParallelForks = Runtime.runtime.availableProcessors().intdiv(2) ?: 1
-    jvmArgs '-Xmx4096M', '-Xms1024M' /* In case of heap-space error*/
+    // One JVM: JUnit runs the test classes in parallel inside it (junit-platform.properties), as in an IDE.
+    // Several forks on top of that oversubscribe the cores and compile and load everything once per fork.
+    maxParallelForks = 1
+    jvmArgs '-Xmx12g', '-Xms1024M' /* In case of heap-space error*/
     if (project.hasProperty('notoken')) {
         exclude '**/GHRepositoryWrapperTest.*'
         exclude '**/TestCommandLine.*'

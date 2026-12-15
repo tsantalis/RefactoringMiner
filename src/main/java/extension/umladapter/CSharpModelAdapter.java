@@ -287,8 +287,14 @@ public class CSharpModelAdapter {
             operation.setBody(new LangOperationBody(method.getRootCompilationUnit(), sourceFolder, filename, method.getBody(), operation, fields, fileContent));
         }
         operation.setActualSignature(signature(method, fileContent));
-        distributeComments(comments, locationInfo, operation.getAnnotations(), operation.getComments(), fileContent);
-        UMLJavadoc javadoc = javadoc(operation.getComments(), locationInfo, sourceFolder, filename, fileContent);
+        //the first accessor of an indexer takes the comments before the indexer, from its start
+        LocationInfo commentLocation = locationInfo;
+        if (method.getMemberPositionInfo() != null) {
+            int start = method.getMemberPositionInfo().getStartChar();
+            commentLocation = new LocationInfo(sourceFolder, filename, start, locationInfo.getEndOffset() - start, locationInfo.getEndOffset(), CodeElementType.METHOD_DECLARATION, fileContent);
+        }
+        distributeComments(comments, commentLocation, operation.getAnnotations(), operation.getComments(), fileContent);
+        UMLJavadoc javadoc = javadoc(operation.getComments(), commentLocation, sourceFolder, filename, fileContent);
         if (javadoc != null) {
             operation.setJavadoc(javadoc);
         }

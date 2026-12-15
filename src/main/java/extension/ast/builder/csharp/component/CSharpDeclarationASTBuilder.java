@@ -394,6 +394,11 @@ public class CSharpDeclarationASTBuilder {
         else if (member.property_declaration() != null) {
             type.addProperty(property(member.property_declaration(), typeText, memberType, attributes, modifiers, type, declaration));
         }
+        else if (member.indexer_declaration() != null) {
+            //an explicit interface implementation keeps its interface, i.e., IList<T>.get_Item
+            String qualifier = member.namespace_or_type_name() != null ? member.namespace_or_type_name().getText() + "." : "";
+            indexer(member.indexer_declaration(), qualifier, typeText, memberType, attributes, modifiers, type, declaration);
+        }
         else if (member.operator_declaration() != null) {
             LangMethodDeclaration method = operator(member.operator_declaration(), declaration);
             method.setReturnTypeAnnotation(typeText);
@@ -401,7 +406,84 @@ public class CSharpDeclarationASTBuilder {
             finishMember(method, attributes, modifiers, type, declaration);
             type.addMethod(method);
         }
-        //indexers are not modelled yet (step 6 of documentation/csharp-spike.md)
+    }
+
+    //an indexer is its accessors, the methods the compiler generates, i.e., get_Item(int i) and set_Item(int i, T value) of public T this[int i] { get; set; },
+    //as indexing is an operator[] method in C++, operator fun get in Kotlin and __getitem__ in Python;
+    //each accessor is located at its accessor, and the getter of an expression-bodied indexer (this[int i] => a[i];) at the whole declaration
+    private void indexer(CSharpParser.Indexer_declarationContext indexer, String qualifier, String typeText, CSharpParser.Type_Context memberType,
+                         CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                         LangTypeDeclaration type, ParserRuleContext declaration) {
+        if (indexer.throwable_expression() != null) {
+            LangBlock body = expressionBody(indexer.throwable_expression(), indexer, true);
+            addIndexerAccessor(type, qualifier + "get_Item", PositionUtils.getPositionInfo(declaration), indexer, null, body, typeText, memberType, attributes, modifiers, declaration);
+            return;
+        }
+        CSharpParser.Accessor_declarationsContext accessors = indexer.accessor_declarations();
+        //the first accessor is written in accessor_declarations itself, the second one in its own rule
+        String firstKeyword = accessors.GET() != null ? "get" : (accessors.SET() != null ? "set" : "init");
+        LangMethodDeclaration first = indexerAccessor(type, qualifier, firstKeyword, PositionUtils.getPositionInfo(accessors.start, accessors.accessor_body()), accessors.accessor_body(), accessors.accessor_modifier(),
+                indexer, typeText, memberType, attributes, modifiers, declaration);
+        //the first accessor takes the comments before the indexer, i.e., its /// lines, as a property takes them
+        first.setMemberPositionInfo(PositionUtils.getPositionInfo(declaration));
+        if (accessors.set_accessor_declaration() != null) {
+            CSharpParser.Set_accessor_declarationContext set = accessors.set_accessor_declaration();
+            indexerAccessor(type, qualifier, set.SET() != null ? "set" : "init", PositionUtils.getPositionInfo(set), set.accessor_body(), set.accessor_modifier(),
+                    indexer, typeText, memberType, attributes, modifiers, declaration);
+        }
+        if (accessors.get_accessor_declaration() != null) {
+            CSharpParser.Get_accessor_declarationContext get = accessors.get_accessor_declaration();
+            indexerAccessor(type, qualifier, "get", PositionUtils.getPositionInfo(get), get.accessor_body(), get.accessor_modifier(),
+                    indexer, typeText, memberType, attributes, modifiers, declaration);
+        }
+    }
+
+    //an accessor without a body (get; of an interface or abstract indexer) is a method without a body
+    private LangMethodDeclaration indexerAccessor(LangTypeDeclaration type, String qualifier, String keyword, PositionInfo position, CSharpParser.Accessor_bodyContext body,
+                                 CSharpParser.Accessor_modifierContext modifier, CSharpParser.Indexer_declarationContext indexer, String typeText,
+                                 CSharpParser.Type_Context memberType, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                                 ParserRuleContext declaration) {
+        boolean getter = keyword.equals("get");
+        LangBlock block = body.block() != null ? block(body.block()) : (body.throwable_expression() != null ? expressionBody(body.throwable_expression(), body, getter) : null);
+        LangMethodDeclaration method = addIndexerAccessor(type, qualifier + (getter ? "get" : "set") + "_Item", position, indexer, getter ? null : typeText, block,
+                typeText, memberType, attributes, modifiers, declaration);
+        if (modifier != null) {
+            List<LangSimpleName> keywords = new ArrayList<>();
+            for (int i = 0; i < modifier.getChildCount(); i++) {
+                if (modifier.getChild(i) instanceof TerminalNode terminal) {
+                    keywords.add(new LangSimpleName(terminal.getText(), PositionUtils.getPositionInfo(terminal.getSymbol())));
+                }
+            }
+            keywords.forEach(method::addModifier);
+            method.setVisibility(visibility(keywords, method.getVisibility()));
+        }
+        return method;
+    }
+
+    //the index parameters, and the implicit value parameter of a setter
+    private LangMethodDeclaration addIndexerAccessor(LangTypeDeclaration type, String name, PositionInfo position, CSharpParser.Indexer_declarationContext indexer,
+                                                     String valueType, LangBlock body, String typeText, CSharpParser.Type_Context memberType,
+                                                     CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                                                     ParserRuleContext declaration) {
+        LangMethodDeclaration method = new LangMethodDeclaration(position);
+        method.setName(name);
+        parameters(indexer.formal_parameter_list()).forEach(method::addParameter);
+        if (valueType != null) {
+            LangSingleVariableDeclaration value = LangASTNodeFactory.createSingleVariableDeclaration("value", null, position);
+            value.setParameter(true);
+            value.setTypeName(valueType, PositionUtils.getPositionInfo(memberType));
+            method.addParameter(value);
+        }
+        if (body != null) {
+            method.setBody(body);
+        }
+        method.setReturnTypeAnnotation(valueType == null ? typeText : "void");
+        if (valueType == null) {
+            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(memberType));
+        }
+        finishMember(method, attributes, modifiers, type, declaration);
+        type.addMethod(method);
+        return method;
     }
 
     private LangMethodDeclaration method(CSharpParser.Method_declarationContext method, ParserRuleContext declaration, boolean returnsValue) {

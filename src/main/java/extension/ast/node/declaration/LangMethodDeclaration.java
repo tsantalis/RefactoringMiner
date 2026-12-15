@@ -29,6 +29,8 @@ public class LangMethodDeclaration extends LangDeclaration {
     private String returnTypeAnnotation;
     //the position of the written return type annotation, i.e., tuple[list[str], bool] in def f() -> tuple[list[str], bool]:
     private PositionInfo returnTypePositionInfo;
+    //the member whose header the method shares and whose leading comments it takes, i.e., the indexer public T this[int i] of its first accessor get => a[i];
+    private PositionInfo memberPositionInfo;
     //the PEP 695 type parameters, i.e., T in def first[T](items: list[T]) -> T:
     private List<LangASTNode> typeParameters = new ArrayList<>();
     private List<LangAnnotation> langAnnotations = new ArrayList<>();
@@ -155,6 +157,14 @@ public class LangMethodDeclaration extends LangDeclaration {
 
     public PositionInfo getReturnTypePositionInfo() {
         return returnTypePositionInfo;
+    }
+
+    public PositionInfo getMemberPositionInfo() {
+        return memberPositionInfo;
+    }
+
+    public void setMemberPositionInfo(PositionInfo memberPositionInfo) {
+        this.memberPositionInfo = memberPositionInfo;
     }
 
     public void setReturnTypePositionInfo(PositionInfo returnTypePositionInfo) {

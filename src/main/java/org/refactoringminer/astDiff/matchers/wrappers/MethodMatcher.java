@@ -46,6 +46,78 @@ public class MethodMatcher extends BodyMapperMatcher{
 
     }
 
+    //the C# indexer of two mapped accessors, whose header the accessors share, i.e., public, this, [ ], { } of public string this[string name] { get => Get(name); },
+    //as the model has an indexer as its accessors get_Item and set_Item; the first mapped accessors map it
+    //and the ; of two accessors, i.e., get => Get(name); and get;; the result says whether only one of the operations is an indexer, whose operations are not mapped
+    private boolean matchIndexers(Tree srcOperationNode, Tree dstOperationNode, ExtendedMultiMappingStore mappingStore) {
+        Tree srcIndexer = indexerOf(srcOperationNode, LANG1);
+        Tree dstIndexer = indexerOf(dstOperationNode, LANG2);
+        if (srcIndexer == null || dstIndexer == null)
+            return false;
+        boolean mixed = (srcIndexer == srcOperationNode) != (dstIndexer == dstOperationNode);
+        if (srcIndexer != srcOperationNode && dstIndexer != dstOperationNode) {
+            Tree srcLast = srcOperationNode.getChild(srcOperationNode.getChildren().size() - 1);
+            Tree dstLast = dstOperationNode.getChild(dstOperationNode.getChildren().size() - 1);
+            if (srcLast.isLeaf() && dstLast.isLeaf() && srcLast.getType().name.equals(LANG1.SEMICOLON) && dstLast.getType().name.equals(LANG2.SEMICOLON))
+                mappingStore.addMapping(srcLast, dstLast);
+            if (mappingStore.isSrcMapped(srcIndexer) || mappingStore.isDstMapped(dstIndexer))
+                return false;
+        }
+        mappingStore.addMapping(srcIndexer, dstIndexer);
+        for (Tree srcModifier : srcIndexer.getChildren()) {
+            if (!srcModifier.getType().name.equals(LANG1.MODIFIER))
+                continue;
+            for (Tree dstModifier : dstIndexer.getChildren()) {
+                if (dstModifier.getType().name.equals(LANG2.MODIFIER) && !mappingStore.isDstMapped(dstModifier) && srcModifier.isIsomorphicTo(dstModifier)) {
+                    mappingStore.addMappingRecursively(srcModifier, dstModifier);
+                    break;
+                }
+            }
+        }
+        com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(srcIndexer, dstIndexer, LANG1.THIS_KEYWORD, LANG2.THIS_KEYWORD);
+        if (matched != null)
+            mappingStore.addMapping(matched.first, matched.second);
+        matchDelimited(Helpers.findPairOfType(srcIndexer, dstIndexer, LANG1.BRACKETED_PARAMETER_LIST, LANG2.BRACKETED_PARAMETER_LIST), mappingStore);
+        matchDelimited(Helpers.findPairOfType(srcIndexer, dstIndexer, LANG1.ACCESSOR_LIST, LANG2.ACCESSOR_LIST), mappingStore);
+        matchExplicitInterfaces(srcIndexer, dstIndexer, mappingStore);
+        return mixed;
+    }
+
+    //the interfaces of two explicit interface implementations, i.e., IDisposable. of void IDisposable.Dispose()
+    private void matchExplicitInterfaces(Tree srcDeclaration, Tree dstDeclaration, ExtendedMultiMappingStore mappingStore) {
+        com.github.gumtreediff.utils.Pair<Tree,Tree> specifiers = Helpers.findPairOfType(srcDeclaration, dstDeclaration, LANG1.EXPLICIT_INTERFACE_SPECIFIER, LANG2.EXPLICIT_INTERFACE_SPECIFIER);
+        if (specifiers == null || mappingStore.isSrcMapped(specifiers.first) || mappingStore.isDstMapped(specifiers.second))
+            return;
+        if (specifiers.first.isIsomorphicTo(specifiers.second))
+            mappingStore.addMappingRecursively(specifiers.first, specifiers.second);
+        else
+            new LeafMatcher(LANG1, LANG2).match(specifiers.first, specifiers.second, mappingStore);
+    }
+
+    //the indexer of an accessor in its accessor list, or the indexer itself, whose getter is located at it, i.e., public string this[string name] => Get(name);
+    private static Tree indexerOf(Tree operationNode, Constants LANG) {
+        if (operationNode.getType().name.equals(LANG.INDEXER_DECLARATION))
+            return operationNode;
+        Tree list = operationNode.getParent();
+        if (operationNode.getType().name.equals(LANG.ACCESSOR_DECLARATION) && list != null && list.getType().name.equals(LANG.ACCESSOR_LIST) &&
+                list.getParent() != null && list.getParent().getType().name.equals(LANG.INDEXER_DECLARATION))
+            return list.getParent();
+        return null;
+    }
+
+    //a list and its first and last tokens, i.e., [ ] of [string name] and { } of { get => Get(name); }
+    private static void matchDelimited(com.github.gumtreediff.utils.Pair<Tree,Tree> lists, ExtendedMultiMappingStore mappingStore) {
+        if (lists == null)
+            return;
+        mappingStore.addMapping(lists.first, lists.second);
+        Tree srcOpen = lists.first.getChild(0), dstOpen = lists.second.getChild(0);
+        if (srcOpen.isLeaf() && dstOpen.isLeaf() && srcOpen.getLabel().equals(dstOpen.getLabel()))
+            mappingStore.addMapping(srcOpen, dstOpen);
+        Tree srcClose = lists.first.getChild(lists.first.getChildren().size() - 1), dstClose = lists.second.getChild(lists.second.getChildren().size() - 1);
+        if (srcClose.isLeaf() && dstClose.isLeaf() && srcClose.getLabel().equals(dstClose.getLabel()))
+            mappingStore.addMapping(srcClose, dstClose);
+    }
+
     private void processMethod(Tree srcTree, Tree dstTree, UMLOperationBodyMapper umlOperationBodyMapper, ExtendedMultiMappingStore mappingStore) {
         Tree srcOperationNode;
         Tree dstOperationNode;
@@ -79,7 +151,11 @@ public class MethodMatcher extends BodyMapperMatcher{
             }
             new JavaDocMatcher(optimizationData, umlOperationBodyMapper.getOperation1().getJavadoc(), umlOperationBodyMapper.getOperation2().getJavadoc(), umlOperationBodyMapper.getJavadocDiff(), LANG1, LANG2)
                     .match(srcOperationNode, dstOperationNode, mappingStore);
-            mappingStore.addMapping(srcOperationNode, dstOperationNode);
+            //the getter of an expression-bodied indexer and an accessor of an indexer, i.e., this[int i] => a[i]; and this[int i] { get { return a[i]; } },
+            //whose indexers are mapped, while the get { } around the accessor is added
+            if (!matchIndexers(srcOperationNode, dstOperationNode, mappingStore))
+                mappingStore.addMapping(srcOperationNode, dstOperationNode);
+            matchExplicitInterfaces(srcOperationNode, dstOperationNode, mappingStore);
             if(srcOperationNode.getParent().getType().name.equals(LANG1.EXPORT_STATEMENT) && dstOperationNode.getParent().getType().name.equals(LANG2.EXPORT_STATEMENT)) {
                 mappingStore.addMapping(srcOperationNode.getParent(), dstOperationNode.getParent());
                 com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(srcOperationNode.getParent(),dstOperationNode.getParent(),LANG1.EXPORT_KEYWORD,LANG2.EXPORT_KEYWORD);

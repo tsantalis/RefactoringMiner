@@ -12,7 +12,9 @@ public class Constants {
     }
     private static final java.util.Set<String> CSHARP_TYPES = java.util.Set.of("struct_declaration", "delegate_declaration", "union_declaration");
     private static final java.util.Set<String> CSHARP_NAMED_METHODS = java.util.Set.of("constructor_declaration", "destructor_declaration",
-            "operator_declaration", "conversion_operator_declaration", "local_function_statement", "accessor_declaration");
+            "operator_declaration", "conversion_operator_declaration", "local_function_statement", "accessor_declaration",
+            //the getter of an expression-bodied indexer is located at the indexer, i.e., public string this[int i] => a[i];
+            "indexer_declaration");
     private static final java.util.Set<String> CSHARP_DECLARATIONS = java.util.Set.of("property_declaration", "indexer_declaration",
             "event_declaration", "event_field_declaration", "enum_member_declaration");
 
@@ -880,4 +882,12 @@ public class Constants {
     public final String DELEGATE_DECLARATION = "delegate_declaration";
     //a union, which the model has as a class, i.e., public union Shape(Circle, Square);
     public final String UNION_DECLARATION = "union_declaration";
+    //an indexer, which the model has as its accessors get_Item and set_Item, i.e., public string this[string name] { get => Get(name); set => Set(name, value); }
+    public final String INDEXER_DECLARATION = "indexer_declaration";
+    public final String ACCESSOR_LIST = "accessor_list";
+    public final String ACCESSOR_DECLARATION = "accessor_declaration";
+    public final String BRACKETED_PARAMETER_LIST = "bracketed_parameter_list";
+    public final String THIS_KEYWORD = "this";
+    //the interface of an explicit interface implementation, i.e., IDisposable. of void IDisposable.Dispose() and IDictionary. of object IDictionary.this[object key]
+    public final String EXPLICIT_INTERFACE_SPECIFIER = "explicit_interface_specifier";
 }

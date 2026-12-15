@@ -15,4 +15,18 @@
 {
   "repo" : "https://github.com/jellyfin/jellyfin.git",
   "commit" : "9fff4b060e06569ca77636643901aa42767e318d"
+},
+{
+  "repo" : "https://github.com/jellyfin/jellyfin.git",
+  "commit" : "a36658f6f0ed342d8b55dbf7c9ff95fe3abfa818",
+  "src_files" : [
+    "MediaBrowser.Model/Services/QueryParamCollection.cs"
+  ]
+},
+{
+  "repo" : "https://github.com/jellyfin/jellyfin.git",
+  "commit" : "be9cb7af2c38c41e466b565f39109489fdfb61aa",
+  "src_files" : [
+    "MediaBrowser.Common/Net/IPHost.cs"
+  ]
 }]

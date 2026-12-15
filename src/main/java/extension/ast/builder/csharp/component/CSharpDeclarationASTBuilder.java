@@ -183,12 +183,13 @@ public class CSharpDeclarationASTBuilder {
             addClassMembers(type, unionDefinition.class_body(), namespaceName);
         }
         else if (definition instanceof CSharpParser.Delegate_definitionContext delegateDefinition) {
-            //a delegate type is an interface with one abstract method, like a Java functional interface
+            //a delegate type is an interface with one abstract method, like a Java functional interface;
+            //the method is the whole declaration too, as the tree has one delegate_declaration node for both
             type = newType(delegateDefinition.identifier(), declaration);
             type.setDelegate(true);
             type.setInterface(true);
             addVariantTypeParameters(type, delegateDefinition.variant_type_parameter_list());
-            LangMethodDeclaration invoke = LangASTNodeFactory.createMethodDeclaration("Invoke", delegateDefinition, parameters(delegateDefinition.formal_parameter_list()), null);
+            LangMethodDeclaration invoke = LangASTNodeFactory.createMethodDeclaration("Invoke", declaration, parameters(delegateDefinition.formal_parameter_list()), null);
             setReturnType(invoke, delegateDefinition.return_type());
             invoke.setAbstract(true);
             invoke.setVisibility(Visibility.PUBLIC);

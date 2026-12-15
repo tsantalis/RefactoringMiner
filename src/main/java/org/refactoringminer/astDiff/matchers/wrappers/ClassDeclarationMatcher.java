@@ -274,50 +274,15 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.UNION_KEYWORD,LANG2.UNION_KEYWORD);
         if (matched != null)
             mappingStore.addMapping(matched.first,matched.second);
-        //the C# delegate, i.e., delegate, (object intance, object request) and ; of public delegate object ActionInvokerFn(object intance, object request);
+        //the delegate and ; of a C# delegate, i.e., public delegate object ActionInvokerFn(object intance, object request);,
+        //whose return type and parameters are matched with its Invoke operation, which is located at the whole declaration
         if (srcTypeDeclaration.getType().name.equals(LANG1.DELEGATE_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.DELEGATE_DECLARATION)) {
             matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.DELEGATE,LANG2.DELEGATE);
             if (matched != null)
                 mappingStore.addMapping(matched.first,matched.second);
-            matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.PARAMETER_LIST,LANG2.PARAMETER_LIST);
-            if (matched != null) {
-                if (matched.first.isIsomorphicTo(matched.second)) {
-                    mappingStore.addMappingRecursively(matched.first,matched.second);
-                }
-                else {
-                    mappingStore.addMapping(matched.first,matched.second);
-                    Pair<Tree,Tree> parentheses = findPairOfType(matched.first,matched.second,LANG1.OPENING_PARENTHESIS,LANG2.OPENING_PARENTHESIS);
-                    if (parentheses != null)
-                        mappingStore.addMapping(parentheses.first,parentheses.second);
-                    parentheses = findPairOfType(matched.first,matched.second,LANG1.CLOSING_PARENTHESIS,LANG2.CLOSING_PARENTHESIS);
-                    if (parentheses != null)
-                        mappingStore.addMapping(parentheses.first,parentheses.second);
-                }
-            }
             matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.SEMICOLON,LANG2.SEMICOLON);
             if (matched != null)
                 mappingStore.addMapping(matched.first,matched.second);
-            //the return type, which is the return type of the Invoke operation of the delegate in the model, i.e., object of public delegate object ActionInvokerFn(...);
-            if (classDiff.getOriginalClass().getOperations().size() == 1 && classDiff.getNextClass().getOperations().size() == 1) {
-                UMLParameter returnParameter1 = classDiff.getOriginalClass().getOperations().get(0).getReturnParameter();
-                UMLParameter returnParameter2 = classDiff.getNextClass().getOperations().get(0).getReturnParameter();
-                //a void delegate, whose Invoke has no return parameter, as a void method, i.e., void of public delegate void VoidActionInvokerFn(...);
-                if (returnParameter1 == null && returnParameter2 == null) {
-                    matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.PRIMITIVE_TYPE,LANG2.PRIMITIVE_TYPE);
-                    if (matched != null && matched.first.getLabel().equals("void") && matched.second.getLabel().equals("void"))
-                        mappingStore.addMapping(matched.first,matched.second);
-                }
-                else if (returnParameter1 != null && returnParameter2 != null && returnParameter1.getType() != null && returnParameter2.getType() != null) {
-                    Tree srcReturnType = TreeUtilFunctions.findByLocationInfo(srcTypeDeclaration, returnParameter1.getType().getLocationInfo(), LANG1);
-                    Tree dstReturnType = TreeUtilFunctions.findByLocationInfo(dstTypeDeclaration, returnParameter2.getType().getLocationInfo(), LANG2);
-                    if (srcReturnType != null && dstReturnType != null && srcReturnType.getParent() == srcTypeDeclaration && dstReturnType.getParent() == dstTypeDeclaration) {
-                        if (srcReturnType.isIsoStructuralTo(dstReturnType))
-                            mappingStore.addMappingRecursively(srcReturnType, dstReturnType);
-                        else
-                            new LeafMatcher(LANG1, LANG2).match(srcReturnType, dstReturnType, mappingStore);
-                    }
-                }
-            }
         }
         matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.MODIFIERS,LANG2.MODIFIERS);
         if (matched != null)

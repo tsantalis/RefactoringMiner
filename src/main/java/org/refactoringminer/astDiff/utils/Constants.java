@@ -51,10 +51,11 @@ public class Constants {
     }
 
     //the methods without a body of the classes and interfaces, i.e., public abstract read(query: ReadOptions): T | null;,
-    //and the call and construct signatures of the interfaces, i.e., (error: ErrorResponse): void;
+    //and the call and construct signatures of the interfaces, i.e., (error: ErrorResponse): void;,
+    //and the C# delegate, which is also the Invoke method of its delegate type, i.e., public delegate void Handler(object sender);
     public boolean isMethodSignature(String treeType) {
         return treeType.equals(METHOD_SIGNATURE) || treeType.equals(ABSTRACT_METHOD_SIGNATURE) ||
-                treeType.equals(CALL_SIGNATURE) || treeType.equals(CONSTRUCT_SIGNATURE);
+                treeType.equals(CALL_SIGNATURE) || treeType.equals(CONSTRUCT_SIGNATURE) || treeType.equals(DELEGATE_DECLARATION);
     }
 
     //function () {...} and function* () {...}, i.e., the methods of the object literals

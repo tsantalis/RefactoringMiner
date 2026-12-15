@@ -77,12 +77,6 @@ public class CSharpExpressionASTBuilder {
         LangASTNode right;
         if (ctx.assignment_operator() != null) {
             operator = ctx.assignment_operator().getText();
-            if (operator.equals("=")) {
-                LangASTNode deconstruction = varDeconstruction(ctx.conditional_expression());
-                if (deconstruction != null) {
-                    left = deconstruction;
-                }
-            }
             right = ctx.expression() != null ? expression(ctx.expression()) : nonAssignment(ctx.non_assignment_expression());
         }
         else if (ctx.throwable_expression() != null) {
@@ -315,6 +309,12 @@ public class CSharpExpressionASTBuilder {
         if (ctx instanceof CSharpParser.SimpleNameExpressionContext simpleName) {
             //a generic name keeps its type arguments, i.e., List<int> in List<int>.Empty
             return new LangSimpleName(tokenText(simpleName), PositionUtils.getPositionInfo(simpleName));
+        }
+        if (ctx instanceof CSharpParser.DeclarationExpressionContext declaration) {
+            //var (a, b) in var (a, b) = e declares a and b; _ is a discard
+            LangTokenExpression deconstruction = new LangTokenExpression(PositionUtils.getPositionInfo(declaration), tokenText(declaration));
+            addPattern(deconstruction, declaration.parenthesized_variable_designation(), declaration.VAR() != null ? "var" : tokenText(declaration.predefined_type()));
+            return deconstruction;
         }
         if (ctx instanceof CSharpParser.ParenthesisExpressionsContext parenthesized) {
             return LangASTNodeFactory.createParenthesizedExpression(parenthesized, expression(parenthesized.expression()));
@@ -667,46 +667,6 @@ public class CSharpExpressionASTBuilder {
                 addPattern(owner, rule, rule instanceof CSharpParser.Primary_patternContext || rule instanceof CSharpParser.SubpatternContext ? "var" : type);
             }
         }
-    }
-
-    //var (a, b) = e, which the grammar parses as a call of var, declares a and b; _ is a discard
-    private LangASTNode varDeconstruction(CSharpParser.Conditional_expressionContext left) {
-        CSharpParser.Primary_expressionContext primary = onlyPrimary(left);
-        if (primary == null || primary.getChildCount() != 2 || !primary.getChild(0).getText().equals("var") ||
-                !(primary.getChild(1) instanceof CSharpParser.Method_invocationContext invocation)) {
-            return null;
-        }
-        LangTokenExpression deconstruction = new LangTokenExpression(PositionUtils.getPositionInfo(left), tokenText(left));
-        addDeconstructed(deconstruction, invocation);
-        return deconstruction;
-    }
-
-    //the names in the parentheses of var (a, (b, c)), at any depth
-    private static void addDeconstructed(LangTokenExpression owner, ParserRuleContext ctx) {
-        for (ParseTree child : ctx.children == null ? List.<ParseTree>of() : ctx.children) {
-            if (child instanceof CSharpParser.IdentifierContext identifier) {
-                if (!identifier.getText().equals("_")) {
-                    LangSingleVariableDeclaration variable = LangASTNodeFactory.createSingleVariableDeclaration(identifier.getText(), null, identifier, PositionUtils.getPositionInfo(identifier));
-                    variable.setTypeName("var", PositionUtils.getPositionInfo(identifier));
-                    owner.addDeclaration(variable);
-                }
-            }
-            else if (child instanceof ParserRuleContext rule) {
-                addDeconstructed(owner, rule);
-            }
-        }
-    }
-
-    //the primary expression that is the whole of the expression, without operators
-    private static CSharpParser.Primary_expressionContext onlyPrimary(ParserRuleContext ctx) {
-        ParserRuleContext current = ctx;
-        while (current != null && !(current instanceof CSharpParser.Primary_expressionContext)) {
-            if (current.getChildCount() != 1 || !(current.getChild(0) instanceof ParserRuleContext next)) {
-                return null;
-            }
-            current = next;
-        }
-        return (CSharpParser.Primary_expressionContext) current;
     }
 
     //the variables declared by out var x or var (a, b)

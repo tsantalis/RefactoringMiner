@@ -320,6 +320,18 @@ public interface CSharpParserListener extends ParseTreeListener {
 	 */
 	void exitLiteralExpression(CSharpParser.LiteralExpressionContext ctx);
 	/**
+	 * Enter a parse tree produced by the {@code declarationExpression}
+	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
+	 * @param ctx the parse tree
+	 */
+	void enterDeclarationExpression(CSharpParser.DeclarationExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code declarationExpression}
+	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
+	 * @param ctx the parse tree
+	 */
+	void exitDeclarationExpression(CSharpParser.DeclarationExpressionContext ctx);
+	/**
 	 * Enter a parse tree produced by the {@code simpleNameExpression}
 	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
 	 * @param ctx the parse tree

@@ -1633,23 +1633,23 @@ public class CSharpTreeGenerator {
 		return group;
 	}
 
-	//var (a, b) = e; is an invocation of var for the parser
+	//var (a, b) = e; declares a and b, like the deconstruction of foreach (var (a, b) in e)
 	private Node varDeconstruction(ExpressionContext expression) {
 		if(expression.assignment_operator() == null || !expression.assignment_operator().getText().equals("=")) {
 			return null;
 		}
 		Primary_expressionContext primary = primaryOf(expression.conditional_expression());
-		if(primary == null || primary.getChildCount() != 2 || !primary.getChild(0).getText().equals("var") || !(primary.getChild(1) instanceof Method_invocationContext)) {
+		if(primary == null || primary.getChildCount() != 1 || !(primary.getChild(0) instanceof DeclarationExpressionContext)) {
 			return null;
 		}
-		Method_invocationContext invocation = (Method_invocationContext)primary.getChild(1);
-		Node pattern = tuplePatternOf(invocation, invocation.argument_list() == null ? List.of() : invocation.argument_list().argument());
-		if(pattern == null) {
+		DeclarationExpressionContext deconstruction = (DeclarationExpressionContext)primary.getChild(0);
+		if(deconstruction.VAR() == null) {
 			return null;
 		}
-		Token var = primary.start;
+		Token var = deconstruction.VAR().getSymbol();
 		Node implicit = node("implicit_type", var, var);
 		implicit.add(anon(var));
+		Node pattern = tuplePattern(deconstruction.parenthesized_variable_designation());
 		Node value = build(expression.expression());
 		Node declarator = node("variable_declarator", pattern, value);
 		declarator.add(pattern);
@@ -1669,34 +1669,6 @@ public class CSharpTreeGenerator {
 			current = (ParserRuleContext)current.getChild(0);
 		}
 		return (Primary_expressionContext)current;
-	}
-
-	private Node tuplePatternOf(ParserRuleContext parentheses, List<? extends ParserRuleContext> elements) {
-		Node node = node("tuple_pattern", parentheses);
-		for(ParserRuleContext element : elements) {
-			if(element.getChildCount() != 1) {
-				return null;
-			}
-			Primary_expressionContext primary = primaryOf(element);
-			if(primary == null || primary.getChildCount() != 1) {
-				return null;
-			}
-			ParseTree start = primary.getChild(0);
-			if(start instanceof SimpleNameExpressionContext && start.getChildCount() == 1) {
-				node.add(designation(primary.start));
-			}
-			else if(start instanceof TupleExpressionContext) {
-				Node nested = tuplePatternOf((ParserRuleContext)start, ((TupleExpressionContext)start).tuple_element_expression());
-				if(nested == null) {
-					return null;
-				}
-				node.add(nested);
-			}
-			else {
-				return null;
-			}
-		}
-		return node;
 	}
 
 	private Node specificCatchClause(Specific_catch_clauseContext ctx) {

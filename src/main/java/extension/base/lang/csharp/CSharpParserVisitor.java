@@ -198,6 +198,13 @@ public interface CSharpParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitLiteralExpression(CSharpParser.LiteralExpressionContext ctx);
 	/**
+	 * Visit a parse tree produced by the {@code declarationExpression}
+	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDeclarationExpression(CSharpParser.DeclarationExpressionContext ctx);
+	/**
 	 * Visit a parse tree produced by the {@code simpleNameExpression}
 	 * labeled alternative in {@link CSharpParser#primary_expression_start}.
 	 * @param ctx the parse tree

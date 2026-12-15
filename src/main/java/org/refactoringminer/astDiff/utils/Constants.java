@@ -887,6 +887,8 @@ public class Constants {
     public final String DELEGATE_DECLARATION = "delegate_declaration";
     //a union, which the model has as a class, i.e., public union Shape(Circle, Square);
     public final String UNION_DECLARATION = "union_declaration";
+    //the keyword of a record, i.e., record of internal sealed record SeederSettings(string? Password = null);
+    public final String RECORD_KEYWORD = "record";
     //an indexer, which the model has as its accessors get_Item and set_Item, i.e., public string this[string name] { get => Get(name); set => Set(name, value); }
     public final String INDEXER_DECLARATION = "indexer_declaration";
     public final String ACCESSOR_LIST = "accessor_list";
@@ -896,6 +898,14 @@ public class Constants {
     //a field-like event, i.e., public event EventHandler Changed;
     public final String EVENT_FIELD_DECLARATION = "event_field_declaration";
     public final String EVENT_KEYWORD = "event";
+    //a C# 14 extension block, whose members are methods of the enclosing class, i.e., extension<T>(List<T> list) where T : class { public int Twice(int x) => x * list.Count; }
+    public final String EXTENSION_DECLARATION = "extension_declaration";
+    public final String EXTENSION_BODY = "extension_body";
+    public final String EXTENSION_KEYWORD = "extension";
+    public final String RECEIVER_PARAMETER = "receiver_parameter";
+    public final String TYPE_PARAMETER_CONSTRAINTS_CLAUSE = "type_parameter_constraints_clause";
+    public final String CSHARP_PROPERTY_DECLARATION = "property_declaration";
+    public final String CSHARP_PARAMETER_LIST = "parameter_list";
     //the interface of an explicit interface implementation, i.e., IDisposable. of void IDisposable.Dispose() and IDictionary. of object IDictionary.this[object key]
     public final String EXPLICIT_INTERFACE_SPECIFIER = "explicit_interface_specifier";
 }

@@ -147,7 +147,8 @@ public class CSharpModelAdapter {
         Map<String, Set<VariableDeclaration>> fields = convertToVariableDeclarationMap(umlClass.getFieldDeclarationMap().values());
         for (LangMethodDeclaration method : type.getMethods()) {
             if (method.getContainerPositionInfo() != null) {
-                //an accessor of an event takes only the comments in the event, as the comments before it belong to the event's attribute
+                //an accessor of an event takes only the comments in the event, as the comments before it belong to the event's attribute,
+                //and a primary constructor only the comments from its parameters on, as the comments before it belong to its type
                 int start = method.getContainerPositionInfo().getStartChar();
                 List<UMLComment> inner = new ArrayList<>(comments.stream().filter(comment -> comment.getLocationInfo().getStartOffset() >= start).toList());
                 List<UMLComment> innerBefore = new ArrayList<>(inner);

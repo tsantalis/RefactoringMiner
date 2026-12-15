@@ -1581,7 +1581,9 @@ public class ReplacementAlgorithm {
 					}
 				}
 			}
-			if(invocationCoveringTheEntireStatement1 != null && !returnMatch2) {
+			//the getter covering a declaration or assignment stays a candidate, when the other statement accesses its property instead,
+			//i.e., var progress = context.GetProgress(); -> var progress = context.Progress;
+			if(invocationCoveringTheEntireStatement1 != null && !returnMatch2 && !getterReplacedWithAttribute(invocationCoveringTheEntireStatement1, statement2)) {
 				for(String methodInvocation1 : methodInvocationMap1.keySet()) {
 					for(AbstractCall call : methodInvocationMap1.get(methodInvocation1)) {
 						if(invocationCoveringTheEntireStatement1.getLocationInfo().equals(call.getLocationInfo())) {
@@ -1614,7 +1616,7 @@ public class ReplacementAlgorithm {
 					}
 				}
 			}
-			if(invocationCoveringTheEntireStatement2 != null && !returnMatch1) {
+			if(invocationCoveringTheEntireStatement2 != null && !returnMatch1 && !getterReplacedWithAttribute(invocationCoveringTheEntireStatement2, statement1)) {
 				for(String methodInvocation2 : methodInvocationMap2.keySet()) {
 					for(AbstractCall call : methodInvocationMap2.get(methodInvocation2)) {
 						if(invocationCoveringTheEntireStatement2.getLocationInfo().equals(call.getLocationInfo())) {
@@ -5988,6 +5990,24 @@ public class ReplacementAlgorithm {
 		}
 
 		//the returned attribute is replaced with a getter on the same receiver, i.e., return self.ops.base -> return self.ops.get_base(numerical)
+		//a getter without arguments, whose receiver and name are those of an attribute the other statement accesses, i.e., context.GetProgress() and context.Progress
+		private static boolean getterReplacedWithAttribute(AbstractCall getter, AbstractCodeFragment other) {
+			if(getter.getExpression() == null || !getter.arguments().isEmpty()) {
+				return false;
+			}
+			for(LeafExpression variable : other.getVariables()) {
+				String attribute = variable.getString();
+				int index = attribute.lastIndexOf(".");
+				if(index > 0 && attribute.substring(0, index).equals(getter.getExpression())) {
+					String name = attribute.substring(index + 1);
+					if(getter.getName().equalsIgnoreCase(name) || getter.getName().equalsIgnoreCase("get" + name)) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
 		private boolean attributeReturnReplacedWithGetter() {
 			if(variableReturnQualified1 && invocationCoveringTheEntireStatement2 != null && invocationCoveringTheEntireStatement2.getExpression() != null) {
 				String attribute = statement1.getVariables().get(0).getString();

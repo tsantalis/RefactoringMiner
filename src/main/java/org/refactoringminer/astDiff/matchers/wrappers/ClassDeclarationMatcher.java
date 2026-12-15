@@ -274,6 +274,16 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.UNION_KEYWORD,LANG2.UNION_KEYWORD);
         if (matched != null)
             mappingStore.addMapping(matched.first,matched.second);
+        //the record keyword of a C# record, and the ; of a positional record without a body, i.e., internal sealed record SeederSettings(string? Password = null);
+        if (LANG1.isCSharp() && LANG2.isCSharp() && srcTypeDeclaration.getType().name.equals(LANG1.RECORD_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.RECORD_DECLARATION)) {
+            matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.RECORD_KEYWORD,LANG2.RECORD_KEYWORD);
+            if (matched != null)
+                mappingStore.addMapping(matched.first,matched.second);
+            Tree srcLast = srcTypeDeclaration.getChild(srcTypeDeclaration.getChildren().size() - 1);
+            Tree dstLast = dstTypeDeclaration.getChild(dstTypeDeclaration.getChildren().size() - 1);
+            if (srcLast.getType().name.equals(LANG1.SEMICOLON) && dstLast.getType().name.equals(LANG2.SEMICOLON))
+                mappingStore.addMapping(srcLast,dstLast);
+        }
         //the delegate and ; of a C# delegate, i.e., public delegate object ActionInvokerFn(object intance, object request);,
         //whose return type and parameters are matched with its Invoke operation, which is located at the whole declaration
         if (srcTypeDeclaration.getType().name.equals(LANG1.DELEGATE_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.DELEGATE_DECLARATION)) {

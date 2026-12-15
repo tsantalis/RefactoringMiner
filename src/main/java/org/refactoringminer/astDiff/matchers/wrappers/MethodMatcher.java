@@ -55,11 +55,14 @@ public class MethodMatcher extends BodyMapperMatcher{
         if (srcIndexer == null || dstIndexer == null)
             return false;
         boolean mixed = (srcIndexer == srcOperationNode) != (dstIndexer == dstOperationNode);
-        if (srcIndexer != srcOperationNode && dstIndexer != dstOperationNode) {
+        //the ; ending two accessors, or two expression bodies, i.e., ; of get => Get(name); and of this[int i] => a[i];
+        if (!mixed) {
             Tree srcLast = srcOperationNode.getChild(srcOperationNode.getChildren().size() - 1);
             Tree dstLast = dstOperationNode.getChild(dstOperationNode.getChildren().size() - 1);
             if (srcLast.isLeaf() && dstLast.isLeaf() && srcLast.getType().name.equals(LANG1.SEMICOLON) && dstLast.getType().name.equals(LANG2.SEMICOLON))
                 mappingStore.addMapping(srcLast, dstLast);
+        }
+        if (srcIndexer != srcOperationNode && dstIndexer != dstOperationNode) {
             if (mappingStore.isSrcMapped(srcIndexer) || mappingStore.isDstMapped(dstIndexer))
                 return false;
         }
@@ -80,7 +83,99 @@ public class MethodMatcher extends BodyMapperMatcher{
         matchDelimited(Helpers.findPairOfType(srcIndexer, dstIndexer, LANG1.BRACKETED_PARAMETER_LIST, LANG2.BRACKETED_PARAMETER_LIST), mappingStore);
         matchDelimited(Helpers.findPairOfType(srcIndexer, dstIndexer, LANG1.ACCESSOR_LIST, LANG2.ACCESSOR_LIST), mappingStore);
         matchExplicitInterfaces(srcIndexer, dstIndexer, mappingStore);
+        //the name of a property of an extension block, before its accessors or expression body, i.e., Size of public int Size { get {...} }
+        Tree srcName = nameOfProperty(srcIndexer, LANG1);
+        Tree dstName = nameOfProperty(dstIndexer, LANG2);
+        if (srcName != null && dstName != null && !mappingStore.isSrcMapped(srcName) && !mappingStore.isDstMapped(dstName))
+            mappingStore.addMapping(srcName, dstName);
         return mixed;
+    }
+
+    private static Tree nameOfProperty(Tree property, Constants LANG) {
+        if (!property.getType().name.equals(LANG.CSHARP_PROPERTY_DECLARATION))
+            return null;
+        for (int i = 1; i < property.getChildren().size(); i++) {
+            String type = property.getChild(i).getType().name;
+            if (type.equals(LANG.ACCESSOR_LIST) || type.equals(LANG.ARROW_EXPRESSION_CLAUSE)) {
+                Tree name = property.getChild(i - 1);
+                return name.getType().name.equals(LANG.SIMPLE_NAME) ? name : null;
+            }
+        }
+        return null;
+    }
+
+    //a node of an extension block header, which is mapped to a node of another block header, and not only to the this parameter or the type parameters
+    //of classic extension methods, i.e., List<T> list of extension<T>(List<T> list) mapped to List<T> list of another extension<T>(List<T> list)
+    private boolean mappedToBlockHeader(Tree srcNode, Tree dstNode, ExtendedMultiMappingStore mappingStore) {
+        Set<Tree> dsts = mappingStore.getDsts(srcNode);
+        if (dsts != null)
+            for (Tree dst : dsts)
+                if (inExtensionHeader(dst, LANG2))
+                    return true;
+        Set<Tree> srcs = mappingStore.getSrcs(dstNode);
+        if (srcs != null)
+            for (Tree src : srcs)
+                if (inExtensionHeader(src, LANG1))
+                    return true;
+        return false;
+    }
+
+    private static boolean inExtensionHeader(Tree node, Constants LANG) {
+        for (Tree parent = node.getParent(); parent != null; parent = parent.getParent()) {
+            if (parent.getType().name.equals(LANG.EXTENSION_BODY))
+                return false;
+            if (parent.getType().name.equals(LANG.EXTENSION_DECLARATION))
+                return true;
+        }
+        return false;
+    }
+
+    private static boolean isExtensionBlockTypeParameter(Tree typeParameter, Constants LANG) {
+        Tree list = typeParameter.getParent();
+        return list != null && list.getParent() != null && list.getParent().getType().name.equals(LANG.EXTENSION_DECLARATION);
+    }
+
+    //the primary constructor of a C# class, struct or record, located at the parameters after the type's name, i.e., class Step(int count, int seed)
+    private static boolean isPrimaryConstructor(Tree node, Constants LANG) {
+        return LANG.isCSharp() && node.getType().name.equals(LANG.CSHARP_PARAMETER_LIST) && node.getParent() != null && LANG.isType(node.getParent().getType().name);
+    }
+
+    //a property of a C# 14 extension block, whose accessors are methods of the enclosing class
+    private static boolean isExtensionProperty(Tree node, Constants LANG) {
+        return node.getType().name.equals(LANG.CSHARP_PROPERTY_DECLARATION) && node.getParent() != null && node.getParent().getType().name.equals(LANG.EXTENSION_BODY);
+    }
+
+    //the ; ending two expression-bodied members, i.e., ; of static int GetSize(this Foo foo) => foo.Count; and of int Size => foo.Count;
+    private void matchExpressionBodyEnds(Tree srcOperationNode, Tree dstOperationNode, ExtendedMultiMappingStore mappingStore) {
+        if (TreeUtilFunctions.findChildByType(srcOperationNode, LANG1.ARROW_EXPRESSION_CLAUSE) == null ||
+                TreeUtilFunctions.findChildByType(dstOperationNode, LANG2.ARROW_EXPRESSION_CLAUSE) == null)
+            return;
+        Tree srcLast = srcOperationNode.getChild(srcOperationNode.getChildren().size() - 1);
+        Tree dstLast = dstOperationNode.getChild(dstOperationNode.getChildren().size() - 1);
+        if (srcLast.getType().name.equals(LANG1.SEMICOLON) && dstLast.getType().name.equals(LANG2.SEMICOLON) &&
+                !mappingStore.isSrcMapped(srcLast) && !mappingStore.isDstMapped(dstLast))
+            mappingStore.addMapping(srcLast, dstLast);
+    }
+
+    //the extension blocks of two mapped members, i.e., extension<T>(List<T> list) where T : class { ... }, with their headers and braces;
+    //a block whose members go to two blocks is mapped to the first one only
+    private void matchExtensionBlocks(Tree srcOperationNode, Tree dstOperationNode, ExtendedMultiMappingStore mappingStore) {
+        Tree srcBlock = TreeUtilFunctions.getParentUntilType(srcOperationNode, LANG1.EXTENSION_DECLARATION);
+        Tree dstBlock = TreeUtilFunctions.getParentUntilType(dstOperationNode, LANG2.EXTENSION_DECLARATION);
+        if (srcBlock == null || dstBlock == null || mappingStore.isSrcMapped(srcBlock) || mappingStore.isDstMapped(dstBlock))
+            return;
+        mappingStore.addMapping(srcBlock, dstBlock);
+        for (String type : List.of(LANG1.EXTENSION_KEYWORD, LANG1.TYPE_PARAMETER_LIST, LANG1.OPENING_PARENTHESIS, LANG1.RECEIVER_PARAMETER, LANG1.SIMPLE_NAME,
+                LANG1.CLOSING_PARENTHESIS, LANG1.TYPE_PARAMETER_CONSTRAINTS_CLAUSE)) {
+            com.github.gumtreediff.utils.Pair<Tree,Tree> pair = Helpers.findPairOfType(srcBlock, dstBlock, type, type);
+            if (pair == null || mappedToBlockHeader(pair.first, pair.second, mappingStore))
+                continue;
+            if (pair.first.isIsomorphicTo(pair.second))
+                mappingStore.addMappingRecursively(pair.first, pair.second);
+            else if (!pair.first.isLeaf() && !pair.second.isLeaf())
+                new LeafMatcher(LANG1, LANG2).match(pair.first, pair.second, mappingStore);
+        }
+        matchDelimited(Helpers.findPairOfType(srcBlock, dstBlock, LANG1.EXTENSION_BODY, LANG2.EXTENSION_BODY), mappingStore);
     }
 
     //the interfaces of two explicit interface implementations, i.e., IDisposable. of void IDisposable.Dispose()
@@ -95,12 +190,13 @@ public class MethodMatcher extends BodyMapperMatcher{
     }
 
     //the indexer of an accessor in its accessor list, or the indexer itself, whose getter is located at it, i.e., public string this[string name] => Get(name);
+    //an indexer, or a property of an extension block, whose accessors are methods, i.e., public int Size { get {...} } in extension(List<T> list) {...}
     private static Tree indexerOf(Tree operationNode, Constants LANG) {
-        if (operationNode.getType().name.equals(LANG.INDEXER_DECLARATION))
+        if (operationNode.getType().name.equals(LANG.INDEXER_DECLARATION) || isExtensionProperty(operationNode, LANG))
             return operationNode;
         Tree list = operationNode.getParent();
         if (operationNode.getType().name.equals(LANG.ACCESSOR_DECLARATION) && list != null && list.getType().name.equals(LANG.ACCESSOR_LIST) &&
-                list.getParent() != null && list.getParent().getType().name.equals(LANG.INDEXER_DECLARATION))
+                list.getParent() != null && (list.getParent().getType().name.equals(LANG.INDEXER_DECLARATION) || isExtensionProperty(list.getParent(), LANG)))
             return list.getParent();
         return null;
     }
@@ -137,8 +233,12 @@ public class MethodMatcher extends BodyMapperMatcher{
                 if (declarator != null)
                     srcOperationNode = declarator;
             }
-            if (srcOperationNode == null || !LANG1.isMethod(srcOperationNode.getType().name)) return;
-            if (dstOperationNode == null || !LANG2.isMethod(dstOperationNode.getType().name)) return;
+            //the getter of an expression-bodied property of an extension block is located at the property, i.e., public bool IsEmpty => list.Count == 0;
+            //a primary constructor is located at its parameters, i.e., (int count, int seed) of class Step(int count, int seed) : IStep
+            if (srcOperationNode == null || !(LANG1.isMethod(srcOperationNode.getType().name) || isExtensionProperty(srcOperationNode, LANG1) || isPrimaryConstructor(srcOperationNode, LANG1))) return;
+            if (dstOperationNode == null || !(LANG2.isMethod(dstOperationNode.getType().name) || isExtensionProperty(dstOperationNode, LANG2) || isPrimaryConstructor(dstOperationNode, LANG2))) return;
+            if (isPrimaryConstructor(srcOperationNode, LANG1) && isPrimaryConstructor(dstOperationNode, LANG2))
+                matchDelimited(new com.github.gumtreediff.utils.Pair<>(srcOperationNode, dstOperationNode), mappingStore);
             //a function assigned to a property and a class field initialized with an arrow function, i.e., C.prototype.f = async function(x) {...} -> private f = async (x) => {...} (matrix-js-sdk 17dc1bda),
             //whose functions are matched like the functions of two methods, and whose assignment like the declaration of the field
             if (LANG1.isFunctionExpression(srcOperationNode.getType().name) && LANG2.isFieldDefinition(dstOperationNode.getType().name)) {
@@ -155,7 +255,9 @@ public class MethodMatcher extends BodyMapperMatcher{
             //whose indexers are mapped, while the get { } around the accessor is added
             if (!matchIndexers(srcOperationNode, dstOperationNode, mappingStore))
                 mappingStore.addMapping(srcOperationNode, dstOperationNode);
+            matchExpressionBodyEnds(srcOperationNode, dstOperationNode, mappingStore);
             matchExplicitInterfaces(srcOperationNode, dstOperationNode, mappingStore);
+            matchExtensionBlocks(srcOperationNode, dstOperationNode, mappingStore);
             if(srcOperationNode.getParent().getType().name.equals(LANG1.EXPORT_STATEMENT) && dstOperationNode.getParent().getType().name.equals(LANG2.EXPORT_STATEMENT)) {
                 mappingStore.addMapping(srcOperationNode.getParent(), dstOperationNode.getParent());
                 com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(srcOperationNode.getParent(),dstOperationNode.getParent(),LANG1.EXPORT_KEYWORD,LANG2.EXPORT_KEYWORD);
@@ -1204,13 +1306,17 @@ public class MethodMatcher extends BodyMapperMatcher{
     }
 
     //the names of C# methods, which are the identifiers before the parameter lists, as the return type before them can be an identifier too, i.e., Task in public Task RunAsync()
-    private static com.github.gumtreediff.utils.Pair<Tree,Tree> csharpNames(Tree srcOperationNode, Tree dstOperationNode) {
-        Tree name1 = csharpName(srcOperationNode);
-        Tree name2 = csharpName(dstOperationNode);
+    private com.github.gumtreediff.utils.Pair<Tree,Tree> csharpNames(Tree srcOperationNode, Tree dstOperationNode) {
+        Tree name1 = csharpName(srcOperationNode, LANG1);
+        Tree name2 = csharpName(dstOperationNode, LANG2);
         return name1 != null && name2 != null ? new com.github.gumtreediff.utils.Pair<>(name1, name2) : null;
     }
 
-    private static Tree csharpName(Tree operationNode) {
+    private static Tree csharpName(Tree operationNode, Constants LANG) {
+        //the name of a property whose getter is the operation, i.e., Settings of internal SeederSettings Settings => ...; from GetSettings(this SeederContext context) => ...;
+        Tree propertyName = nameOfProperty(operationNode, LANG);
+        if (propertyName != null)
+            return propertyName;
         List<Tree> children = operationNode.getChildren();
         for (int i = 1; i < children.size(); i++) {
             String type = children.get(i).getType().name;
@@ -1954,6 +2060,12 @@ public class MethodMatcher extends BodyMapperMatcher{
             Tree dstTypeParam = TreeUtilFunctions.findByLocationInfo(dstTree, commonTypeParamSet.getRight().getLocationInfo(), LANG2);
             if(srcTypeParam == null || dstTypeParam == null)
                 continue;
+            //the type parameters of an extension block, which all its members share, are mapped once to those of another block,
+            //i.e., T of extension<T>(List<T> list), and to those of every classic extension method that became a member, i.e., T of Twice<T>(this List<T> list, int x)
+            boolean srcBlockParameter = isExtensionBlockTypeParameter(srcTypeParam, LANG1);
+            boolean dstBlockParameter = isExtensionBlockTypeParameter(dstTypeParam, LANG2);
+            if(srcBlockParameter && dstBlockParameter && mappedToBlockHeader(srcTypeParam, dstTypeParam, mappingStore))
+                continue;
             //the type parameters with the same name and a changed bound are matched like the common ones, i.e., TDocument extends NoteDocument -> TDocument extends NoteDocument<null> (pf2e 4a785a63 note.d.ts)
             if (i < commonTypeParameters || commonTypeParamSet.getLeft().getName().equals(commonTypeParamSet.getRight().getName()))
                 Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
@@ -2218,6 +2330,13 @@ public class MethodMatcher extends BodyMapperMatcher{
         Tree leftTree =  TreeUtilFunctions.findByLocationInfo(srcTree,leftVarDecl.getLocationInfo(),LANG1);
         Tree rightTree = TreeUtilFunctions.findByLocationInfo(dstTree,rightVarDecl.getLocationInfo(),LANG2);
         if (leftTree == null || rightTree == null) return;
+        //the receiver of an extension block, which all its members share, is mapped once to the receiver of another block,
+        //i.e., List<T> list of extension<T>(List<T> list), and to the this parameter of every classic extension method that became a member,
+        //i.e., this List<T> list of static int Size<T>(this List<T> list) and of static bool Empty<T>(this List<T> list)
+        boolean leftReceiver = leftTree.getType().name.equals(LANG1.RECEIVER_PARAMETER);
+        boolean rightReceiver = rightTree.getType().name.equals(LANG2.RECEIVER_PARAMETER);
+        if (leftReceiver && rightReceiver && mappedToBlockHeader(leftTree, rightTree, mappingStore))
+            return;
         if (leftVarDecl.isParameter() && rightVarDecl.isParameter()) {
             //a JavaScript parameter name paired with a TypeScript parameter
             boolean aligned = PathFileUtils.isTypeScriptFile(leftVarDecl.getLocationInfo().getFilePath()) && PathFileUtils.isTypeScriptFile(rightVarDecl.getLocationInfo().getFilePath()) &&

@@ -13,6 +13,7 @@ import gr.uom.java.xmi.decomposition.*;
 import gr.uom.java.xmi.decomposition.replacement.CompositeReplacement;
 import gr.uom.java.xmi.decomposition.replacement.JsxElementReplacement;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
+import gr.uom.java.xmi.decomposition.replacement.VariableReplacementWithMethodInvocation;
 import gr.uom.java.xmi.decomposition.replacement.Replacement.ReplacementType;
 import gr.uom.java.xmi.diff.ExtractVariableRefactoring;
 import gr.uom.java.xmi.diff.UMLAnonymousClassDiff;
@@ -895,6 +896,11 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                     mappingStore.addMapping(matched.first,matched.second);
                     int index1 = srcStatementNode.getChildPosition(matched.first);
                     int index2 = dstStatementNode.getChildPosition(matched.second);
+                    //the deconstructed loop variables, whose names are matched as variables, i.e., (orgUserId, userIndex) in foreach (var (orgUserId, userIndex) in ids)
+                    if(index1 > 0 && srcStatementNode.getChild(index1-1).getType().name.equals(LANG1.TUPLE_PATTERN) &&
+                            index2 > 0 && dstStatementNode.getChild(index2-1).getType().name.equals(LANG2.TUPLE_PATTERN)) {
+                        matchTuplePatterns(srcStatementNode.getChild(index1-1), dstStatementNode.getChild(index2-1), mappingStore);
+                    }
                     if(index1 > 0 && srcStatementNode.getChild(index1-1).getType().name.equals(LANG1.SIMPLE_NAME) &&
                             index2 > 0 && dstStatementNode.getChild(index2-1).getType().name.equals(LANG2.SIMPLE_NAME)) {
                         Tree t1 = srcStatementNode.getChild(index1-1);
@@ -954,6 +960,27 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
     }
 
     //the parentheses that are children of the statement, i.e., the ( ) of if (x), while (x), switch (x) and foreach (var x in xs) in C#
+    //a tuple pattern with its parentheses and commas, and its nested tuple patterns at the same positions, i.e., ((a, b), c) of foreach (var ((a, b), c) in items)
+    private void matchTuplePatterns(Tree pattern1, Tree pattern2, ExtendedMultiMappingStore mappingStore) {
+        if(mappingStore.isSrcMapped(pattern1) || mappingStore.isDstMapped(pattern2))
+            return;
+        mappingStore.addMapping(pattern1, pattern2);
+        if(pattern1.getChildren().size() != pattern2.getChildren().size())
+            return;
+        for(int i = 0; i < pattern1.getChildren().size(); i++) {
+            Tree child1 = pattern1.getChild(i);
+            Tree child2 = pattern2.getChild(i);
+            String type1 = child1.getType().name;
+            if(!type1.equals(child2.getType().name))
+                continue;
+            if(type1.equals(LANG1.TUPLE_PATTERN))
+                matchTuplePatterns(child1, child2, mappingStore);
+            else if((type1.equals(LANG1.OPENING_PARENTHESIS) || type1.equals(LANG1.CLOSING_PARENTHESIS) || type1.equals(LANG1.COMMA)) &&
+                    !mappingStore.isSrcMapped(child1) && !mappingStore.isDstMapped(child2))
+                mappingStore.addMapping(child1, child2);
+        }
+    }
+
     private void matchStatementParentheses(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore) {
         Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.OPENING_PARENTHESIS, LANG2.OPENING_PARENTHESIS);
         if (matched != null) {
@@ -1744,6 +1771,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             matchReplacedDeclarationParts(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         }
         matchReplacedStringLiterals(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
+        matchGettersReplacedWithAttributes(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         optimizeVariableDeclarations(abstractCodeMapping);
         //like the return statement of an extracted method, the return statement of an inlined method is not the return statement of the call site,
         //i.e., return end == Character.MAX_VALUE; of isEndMax() and return end == Character.MAX_VALUE && start <= range.end + 1; (commons-lang 13e38e1f)
@@ -1779,6 +1807,53 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         Tree tree2 = TreeUtilFunctions.findByLocationInfo(dstStatementNode, location2, LANG2);
         if (tree1 != null && tree2 != null && tree1.isLeaf() && tree2.isLeaf() && !mappingStore.isSrcMapped(tree1) && !mappingStore.isDstMapped(tree2))
             mappingStore.addMapping(tree1, tree2);
+    }
+
+    //the getter calls the model replaced with accesses of their attribute, and the reverse, pairwise in order, as the tree matcher cannot pair
+    //the calls of a statement with several of them, i.e., context.GetMangler() -> context.Mangler in both branches of
+    //c ? context.GetMangler().Mangle(e) : context.GetMangler().Mangle(d) (bitwarden server 26057c62);
+    //only in C#, whose property access calls the getter of the property, as a Java field access and a getter call are different elements,
+    //i.e., this.commentStructure -> this.getCommentStructure() is a deletion and an addition (spring-roo 0bb4cca1)
+    private void matchGettersReplacedWithAttributes(Tree srcStatementNode, Tree dstStatementNode, AbstractCodeMapping mapping, ExtendedMultiMappingStore mappingStore) {
+        if (!LANG1.isCSharp() || !LANG2.isCSharp())
+            return;
+        for (Replacement replacement : mapping.getReplacements()) {
+            if (!(replacement instanceof VariableReplacementWithMethodInvocation getterReplacement))
+                continue;
+            boolean callBefore = getterReplacement.getDirection().equals(VariableReplacementWithMethodInvocation.Direction.INVOCATION_TO_VARIABLE);
+            AbstractCall getter = getterReplacement.getInvokedOperation();
+            String attribute = callBefore ? replacement.getAfter() : replacement.getBefore();
+            String attributeName = attribute.substring(attribute.lastIndexOf(".") + 1);
+            if (getter.getExpression() == null || !getter.arguments().isEmpty() || !attribute.equals(getter.getExpression() + "." + attributeName) ||
+                    !(getter.getName().equalsIgnoreCase(attributeName) || getter.getName().equalsIgnoreCase("get" + attributeName)))
+                continue;
+            List<LeafExpression> expressions1 = mapping.getFragment1().findExpression(replacement.getBefore());
+            List<LeafExpression> expressions2 = mapping.getFragment2().findExpression(replacement.getAfter());
+            if (expressions1.size() != expressions2.size())
+                continue;
+            for (int i = 0; i < expressions1.size(); i++) {
+                Tree tree1 = TreeUtilFunctions.findByLocationInfo(srcStatementNode, expressions1.get(i).getLocationInfo(), LANG1);
+                Tree tree2 = TreeUtilFunctions.findByLocationInfo(dstStatementNode, expressions2.get(i).getLocationInfo(), LANG2);
+                if (tree1 == null || tree2 == null)
+                    continue;
+                Tree name1 = nameLeaf(tree1, callBefore ? getter.getName() : attributeName);
+                Tree name2 = nameLeaf(tree2, callBefore ? attributeName : getter.getName());
+                if (name1 == null || name2 == null || mappingStore.isSrcMapped(name1) || mappingStore.isDstMapped(name2))
+                    continue;
+                mappingStore.addMapping(name1, name2);
+                if (!mappingStore.isSrcMapped(tree1) && !mappingStore.isDstMapped(tree2))
+                    mappingStore.addMapping(tree1, tree2);
+            }
+        }
+    }
+
+    //the last leaf of a call or attribute access with the name, i.e., GetMangler of context.GetMangler()
+    private static Tree nameLeaf(Tree tree, String name) {
+        Tree found = null;
+        for (Tree t : tree.preOrder())
+            if (t.isLeaf() && t.getLabel().equals(name))
+                found = t;
+        return found;
     }
 
     //the string literals the model replaced within mapped arrays are mapped with each other, instead of the literals the tree matcher pairs by position,

@@ -1375,15 +1375,26 @@
   "secondEndPos" : 975
 }, {
   "firstType" : "property_declaration",
-  "secondType" : "variable_declarator",
+  "secondType" : "field_declaration",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "declaration_list",
-  "secondParentType" : "variable_declaration",
+  "secondParentType" : "declaration_list",
   "firstPos" : 1015,
-  "secondPos" : 456,
+  "secondPos" : 417,
   "firstEndPos" : 1086,
-  "secondEndPos" : 477
+  "secondEndPos" : 478
+}, {
+  "firstType" : "modifier",
+  "secondType" : "modifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 1015,
+  "secondPos" : 417,
+  "firstEndPos" : 1021,
+  "secondEndPos" : 424
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
@@ -1408,15 +1419,26 @@
   "secondEndPos" : 477
 }, {
   "firstType" : "property_declaration",
-  "secondType" : "variable_declarator",
+  "secondType" : "field_declaration",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "declaration_list",
-  "secondParentType" : "variable_declaration",
+  "secondParentType" : "declaration_list",
   "firstPos" : 1095,
-  "secondPos" : 520,
+  "secondPos" : 487,
   "firstEndPos" : 1154,
-  "secondEndPos" : 535
+  "secondEndPos" : 536
+}, {
+  "firstType" : "modifier",
+  "secondType" : "modifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 1095,
+  "secondPos" : 487,
+  "firstEndPos" : 1101,
+  "secondEndPos" : 494
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
@@ -1441,15 +1463,26 @@
   "secondEndPos" : 535
 }, {
   "firstType" : "property_declaration",
-  "secondType" : "variable_declarator",
+  "secondType" : "field_declaration",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "declaration_list",
-  "secondParentType" : "variable_declaration",
+  "secondParentType" : "declaration_list",
   "firstPos" : 1163,
-  "secondPos" : 640,
+  "secondPos" : 607,
   "firstEndPos" : 1222,
-  "secondEndPos" : 655
+  "secondEndPos" : 656
+}, {
+  "firstType" : "modifier",
+  "secondType" : "modifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 1163,
+  "secondPos" : 607,
+  "firstEndPos" : 1169,
+  "secondEndPos" : 614
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",

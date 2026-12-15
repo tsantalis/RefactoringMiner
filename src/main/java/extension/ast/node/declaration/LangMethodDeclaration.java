@@ -31,6 +31,8 @@ public class LangMethodDeclaration extends LangDeclaration {
     private PositionInfo returnTypePositionInfo;
     //the member whose header the method shares and whose leading comments it takes, i.e., the indexer public T this[int i] of its first accessor get => a[i];
     private PositionInfo memberPositionInfo;
+    //the member that contains the method and keeps the comments before it, i.e., the event of its add and remove accessors
+    private PositionInfo containerPositionInfo;
     //the PEP 695 type parameters, i.e., T in def first[T](items: list[T]) -> T:
     private List<LangASTNode> typeParameters = new ArrayList<>();
     private List<LangAnnotation> langAnnotations = new ArrayList<>();
@@ -165,6 +167,14 @@ public class LangMethodDeclaration extends LangDeclaration {
 
     public void setMemberPositionInfo(PositionInfo memberPositionInfo) {
         this.memberPositionInfo = memberPositionInfo;
+    }
+
+    public PositionInfo getContainerPositionInfo() {
+        return containerPositionInfo;
+    }
+
+    public void setContainerPositionInfo(PositionInfo containerPositionInfo) {
+        this.containerPositionInfo = containerPositionInfo;
     }
 
     public void setReturnTypePositionInfo(PositionInfo returnTypePositionInfo) {

@@ -45,6 +45,11 @@ public class Constants {
                 csharp && CSHARP_DECLARATIONS.contains(treeType);
     }
 
+    //a C# property or event with accessors, which is the declaration of its attribute, i.e., public int Count { get; set; }
+    public boolean isPropertyOrEventDeclaration(String treeType) {
+        return csharp && (treeType.equals("property_declaration") || treeType.equals("event_declaration"));
+    }
+
     public boolean isMethod(String treeType) {
         return isNamedMethod(treeType) || treeType.equals(SECONDARY_CONSTRUCTOR) || treeType.equals(LEXICAL_DECLARATION) ||
                 isMethodSignature(treeType) || treeType.equals(FUNCTION_SIGNATURE) || treeType.equals(PAIR) ||
@@ -888,6 +893,9 @@ public class Constants {
     public final String ACCESSOR_DECLARATION = "accessor_declaration";
     public final String BRACKETED_PARAMETER_LIST = "bracketed_parameter_list";
     public final String THIS_KEYWORD = "this";
+    //a field-like event, i.e., public event EventHandler Changed;
+    public final String EVENT_FIELD_DECLARATION = "event_field_declaration";
+    public final String EVENT_KEYWORD = "event";
     //the interface of an explicit interface implementation, i.e., IDisposable. of void IDisposable.Dispose() and IDictionary. of object IDictionary.this[object key]
     public final String EXPLICIT_INTERFACE_SPECIFIER = "explicit_interface_specifier";
 }

@@ -370,7 +370,70 @@ public class CSharpDeclarationASTBuilder {
             finishMember(method, attributes, modifiers, type, declaration);
             type.addMethod(method);
         }
-        //events are not modelled yet (step 6 of documentation/csharp-spike.md)
+        else if (member.event_declaration() != null) {
+            event(type, attributes, modifiers, member.event_declaration(), declaration);
+        }
+    }
+
+    //a field-like event is a field with the event modifier, one per declarator, i.e., public event EventHandler A, B;
+    //an event with accessors is an attribute located at its declaration, as a property, and its accessors are the methods the compiler generates,
+    //i.e., add_Changed(EventHandler value) and remove_Changed(EventHandler value) of event EventHandler Changed { add {...} remove {...} },
+    //which are not linked to the attribute, as they are neither a getter nor a setter
+    private void event(LangTypeDeclaration type, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                       CSharpParser.Event_declarationContext event, ParserRuleContext declaration) {
+        LangSimpleName keyword = new LangSimpleName(event.EVENT().getText(), PositionUtils.getPositionInfo(event.EVENT().getSymbol()));
+        if (event.variable_declarators() != null) {
+            for (CSharpParser.Variable_declaratorContext declarator : event.variable_declarators().variable_declarator()) {
+                LangSingleVariableDeclaration field = field(declarator.identifier(), declarator.variable_initializer(), declarator, event.type_());
+                finishField(field, attributes, modifiers, type);
+                field.addModifier(keyword);
+                type.addField(field);
+            }
+            return;
+        }
+        String typeText = event.type_().getText();
+        CSharpParser.Member_nameContext name = event.member_name();
+        LangPropertyDeclaration attribute = new LangPropertyDeclaration(new LangSimpleName(name.getText(), PositionUtils.getPositionInfo(name)), typeText,
+                PositionUtils.getPositionInfo(event.type_()), PositionUtils.getPositionInfo(declaration));
+        addAttributes(attribute, attributes);
+        List<LangSimpleName> keywords = modifiers(modifiers);
+        keywords.forEach(attribute::addModifier);
+        attribute.addModifier(keyword);
+        attribute.setVisibility(visibility(keywords, type.isInterface() ? Visibility.PUBLIC : Visibility.PRIVATE));
+        type.addProperty(attribute);
+        //an explicit interface implementation keeps its interface, i.e., INotifyPropertyChanged.add_PropertyChanged
+        int dot = name.getText().lastIndexOf('.');
+        String qualifier = name.getText().substring(0, dot + 1);
+        String simpleName = name.getText().substring(dot + 1);
+        CSharpParser.Event_accessor_declarationsContext accessors = event.event_accessor_declarations();
+        //the first accessor is written in event_accessor_declarations itself, the second one in its own rule
+        String firstKeyword = accessors.ADD() != null ? "add" : "remove";
+        eventAccessor(type, qualifier + firstKeyword + "_" + simpleName, PositionUtils.getPositionInfo(accessors.start, accessors.event_accessor_body()),
+                accessors.event_accessor_body(), event.type_(), modifiers, declaration);
+        if (accessors.remove_accessor_declaration() != null) {
+            CSharpParser.Remove_accessor_declarationContext remove = accessors.remove_accessor_declaration();
+            eventAccessor(type, qualifier + "remove_" + simpleName, PositionUtils.getPositionInfo(remove), remove.event_accessor_body(), event.type_(), modifiers, declaration);
+        }
+        if (accessors.add_accessor_declaration() != null) {
+            CSharpParser.Add_accessor_declarationContext add = accessors.add_accessor_declaration();
+            eventAccessor(type, qualifier + "add_" + simpleName, PositionUtils.getPositionInfo(add), add.event_accessor_body(), event.type_(), modifiers, declaration);
+        }
+    }
+
+    //the accessor takes the implicit value parameter, i.e., the handler added or removed; the attributes of the event stay with its attribute
+    private void eventAccessor(LangTypeDeclaration type, String name, PositionInfo position, CSharpParser.Event_accessor_bodyContext body, CSharpParser.Type_Context eventType,
+                               CSharpParser.All_member_modifiersContext modifiers, ParserRuleContext declaration) {
+        LangMethodDeclaration method = new LangMethodDeclaration(position);
+        method.setName(name);
+        LangSingleVariableDeclaration value = LangASTNodeFactory.createSingleVariableDeclaration("value", null, position);
+        value.setParameter(true);
+        value.setTypeName(eventType.getText(), PositionUtils.getPositionInfo(eventType));
+        method.addParameter(value);
+        method.setBody(body.block() != null ? block(body.block()) : expressionBody(body.throwable_expression(), body, false));
+        method.setReturnTypeAnnotation("void");
+        method.setContainerPositionInfo(PositionUtils.getPositionInfo(declaration));
+        finishMember(method, null, modifiers, type, declaration);
+        type.addMethod(method);
     }
 
     private void addTypedMember(LangTypeDeclaration type, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,

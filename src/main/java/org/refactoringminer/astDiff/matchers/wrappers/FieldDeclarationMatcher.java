@@ -121,6 +121,20 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
         if (dstFieldDeclaration == null) {
             dstFieldDeclaration = TreeUtilFunctions.getParentUntilType(dstAttr, LANG2.FIELD_DECLARATION);
         }
+        //a C# field-like event, i.e., public event EventHandler Changed;
+        if (srcFieldDeclaration == null) {
+            srcFieldDeclaration = TreeUtilFunctions.getParentUntilType(srcAttr, LANG1.EVENT_FIELD_DECLARATION);
+        }
+        if (dstFieldDeclaration == null) {
+            dstFieldDeclaration = TreeUtilFunctions.getParentUntilType(dstAttr, LANG2.EVENT_FIELD_DECLARATION);
+        }
+        //a C# property or event with accessors is its own declaration, i.e., public int Count { get; set; } of public int Count;
+        if (srcFieldDeclaration == null && LANG1.isPropertyOrEventDeclaration(srcAttr.getType().name)) {
+            srcFieldDeclaration = srcAttr;
+        }
+        if (dstFieldDeclaration == null && LANG2.isPropertyOrEventDeclaration(dstAttr.getType().name)) {
+            dstFieldDeclaration = dstAttr;
+        }
         if (srcFieldDeclaration == null) {
             srcFieldDeclaration = TreeUtilFunctions.getParentUntilType(srcAttr, LANG1.DECLARATION);
         }
@@ -345,7 +359,15 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             }
         }
         //the declaration and semicolon of a C# field, i.e., CultureInfo UsCulture = new CultureInfo("en-US") and ; of private static readonly CultureInfo UsCulture = new CultureInfo("en-US");
-        if(srcFieldDeclaration != null && srcFieldDeclaration.getType().name.equals(LANG1.FIELD_DECLARATION) && dstFieldDeclaration != null && dstFieldDeclaration.getType().name.equals(LANG2.FIELD_DECLARATION)) {
+        //the event keyword of two C# events, field-like or with accessors, i.e., public event EventHandler Changed;
+        if(srcFieldDeclaration != null && dstFieldDeclaration != null) {
+            com.github.gumtreediff.utils.Pair<Tree, Tree> events = Helpers.findPairOfType(srcFieldDeclaration,dstFieldDeclaration, LANG1.EVENT_KEYWORD, LANG2.EVENT_KEYWORD);
+            if(events != null) {
+                mappingStore.addMapping(events.first, events.second);
+            }
+        }
+        if(srcFieldDeclaration != null && dstFieldDeclaration != null && (srcFieldDeclaration.getType().name.equals(LANG1.FIELD_DECLARATION) || srcFieldDeclaration.getType().name.equals(LANG1.EVENT_FIELD_DECLARATION)) &&
+                (dstFieldDeclaration.getType().name.equals(LANG2.FIELD_DECLARATION) || dstFieldDeclaration.getType().name.equals(LANG2.EVENT_FIELD_DECLARATION))) {
             com.github.gumtreediff.utils.Pair<Tree, Tree> declarations = Helpers.findPairOfType(srcFieldDeclaration,dstFieldDeclaration, LANG1.VARIABLE_DECLARATION, LANG2.VARIABLE_DECLARATION);
             if(declarations != null) {
                 mappingStore.addMapping(declarations.first, declarations.second);
@@ -397,7 +419,12 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 Helpers.matchTypeQualifiers(srcType, dstType, srcUMLAttribute.getType().getClassType(), dstUMLAttribute.getType().getClassType(), LANG1, LANG2, mappingStore);
             Tree srcVarDeclaration = TreeUtilFunctions.findByLocationInfo(srcTree,srcUMLAttribute.getVariableDeclaration().getLocationInfo(),LANG1);
             Tree dstVarDeclaration = TreeUtilFunctions.findByLocationInfo(dstTree,dstUMLAttribute.getVariableDeclaration().getLocationInfo(),LANG2);
-            mappingStore.addMapping(srcVarDeclaration,dstVarDeclaration);
+            //a C# property or event that is its own declaration is mapped to the declaration of a field, and not to its declarator,
+            //i.e., public ISessionManager SessionManager { get; private set; } -> private readonly ISessionManager _sessionManager; (jellyfin 9fff4b060e)
+            boolean srcOwnDeclaration = srcVarDeclaration != null && LANG1.isPropertyOrEventDeclaration(srcVarDeclaration.getType().name);
+            boolean dstOwnDeclaration = dstVarDeclaration != null && LANG2.isPropertyOrEventDeclaration(dstVarDeclaration.getType().name);
+            if (srcOwnDeclaration == dstOwnDeclaration)
+                mappingStore.addMapping(srcVarDeclaration,dstVarDeclaration);
             if (matchAssignmentWithField(srcVarDeclaration, dstVarDeclaration, mappingStore)) {
                 //the receiver of the assigned attribute is left unmapped
             }

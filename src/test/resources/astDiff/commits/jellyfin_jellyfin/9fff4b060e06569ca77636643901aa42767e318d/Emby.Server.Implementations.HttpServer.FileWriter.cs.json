@@ -1540,15 +1540,37 @@
   "secondEndPos" : 824
 }, {
   "firstType" : "property_declaration",
-  "secondType" : "variable_declarator",
+  "secondType" : "field_declaration",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "declaration_list",
-  "secondParentType" : "variable_declaration",
+  "secondParentType" : "declaration_list",
   "firstPos" : 501,
-  "secondPos" : 816,
+  "secondPos" : 791,
   "firstEndPos" : 537,
-  "secondEndPos" : 823
+  "secondEndPos" : 824
+}, {
+  "firstType" : "modifier",
+  "secondType" : "modifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 501,
+  "secondPos" : 791,
+  "firstEndPos" : 508,
+  "secondEndPos" : 798
+}, {
+  "firstType" : "private",
+  "secondType" : "private",
+  "firstLabel" : "private",
+  "secondLabel" : "private",
+  "firstParentType" : "modifier",
+  "secondParentType" : "modifier",
+  "firstPos" : 501,
+  "secondPos" : 791,
+  "firstEndPos" : 508,
+  "secondEndPos" : 798
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",

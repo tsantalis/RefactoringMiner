@@ -146,7 +146,18 @@ public class CSharpModelAdapter {
         }
         Map<String, Set<VariableDeclaration>> fields = convertToVariableDeclarationMap(umlClass.getFieldDeclarationMap().values());
         for (LangMethodDeclaration method : type.getMethods()) {
-            umlClass.addOperation(createUMLOperation(method, umlClass.getName(), sourceFolder, filename, fileContent, comments, fields));
+            if (method.getContainerPositionInfo() != null) {
+                //an accessor of an event takes only the comments in the event, as the comments before it belong to the event's attribute
+                int start = method.getContainerPositionInfo().getStartChar();
+                List<UMLComment> inner = new ArrayList<>(comments.stream().filter(comment -> comment.getLocationInfo().getStartOffset() >= start).toList());
+                List<UMLComment> innerBefore = new ArrayList<>(inner);
+                umlClass.addOperation(createUMLOperation(method, umlClass.getName(), sourceFolder, filename, fileContent, inner, fields));
+                innerBefore.removeAll(inner);
+                comments.removeAll(innerBefore);
+            }
+            else {
+                umlClass.addOperation(createUMLOperation(method, umlClass.getName(), sourceFolder, filename, fileContent, comments, fields));
+            }
         }
         distributeAttributeComments(comments, umlClass, fileContent);
         for (UMLAttribute attribute : umlClass.getAttributes()) {
@@ -217,7 +228,8 @@ public class CSharpModelAdapter {
         attribute.setVisibility(property.getVisibility());
         attribute.setStatic(property.hasModifier("static"));
         //a property with only a getter can be assigned only in a constructor, like a final field
-        attribute.setFinal(!property.getAccessorKeywords().contains("set"));
+        //an event with accessors is not
+        attribute.setFinal(!property.getAccessorKeywords().contains("set") && !property.hasModifier("event"));
         Map<String, Set<VariableDeclaration>> fields = convertToVariableDeclarationMap(umlClass.getFieldDeclarationMap().values());
         //the accessors take only the comments in the property, as the comments before it belong to the property,
         //i.e., the /// lines before string Key => "sample"; whose getter is on the line of the property

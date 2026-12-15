@@ -3211,6 +3211,215 @@
   "firstEndPos" : 1098,
   "secondEndPos" : 3082
 }, {
+  "firstType" : "event_field_declaration",
+  "secondType" : "event_field_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1108,
+  "secondPos" : 3218,
+  "firstEndPos" : 1193,
+  "secondEndPos" : 3303
+}, {
+  "firstType" : "modifier",
+  "secondType" : "modifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "event_field_declaration",
+  "secondParentType" : "event_field_declaration",
+  "firstPos" : 1108,
+  "secondPos" : 3218,
+  "firstEndPos" : 1114,
+  "secondEndPos" : 3224
+}, {
+  "firstType" : "public",
+  "secondType" : "public",
+  "firstLabel" : "public",
+  "secondLabel" : "public",
+  "firstParentType" : "modifier",
+  "secondParentType" : "modifier",
+  "firstPos" : 1108,
+  "secondPos" : 3218,
+  "firstEndPos" : 1114,
+  "secondEndPos" : 3224
+}, {
+  "firstType" : "event",
+  "secondType" : "event",
+  "firstLabel" : "event",
+  "secondLabel" : "event",
+  "firstParentType" : "event_field_declaration",
+  "secondParentType" : "event_field_declaration",
+  "firstPos" : 1115,
+  "secondPos" : 3225,
+  "firstEndPos" : 1120,
+  "secondEndPos" : 3230
+}, {
+  "firstType" : "variable_declaration",
+  "secondType" : "variable_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "event_field_declaration",
+  "secondParentType" : "event_field_declaration",
+  "firstPos" : 1121,
+  "secondPos" : 3231,
+  "firstEndPos" : 1192,
+  "secondEndPos" : 3302
+}, {
+  "firstType" : "generic_name",
+  "secondType" : "generic_name",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 1121,
+  "secondPos" : 3231,
+  "firstEndPos" : 1173,
+  "secondEndPos" : 3283
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "EventHandler",
+  "secondLabel" : "EventHandler",
+  "firstParentType" : "generic_name",
+  "secondParentType" : "generic_name",
+  "firstPos" : 1121,
+  "secondPos" : 3231,
+  "firstEndPos" : 1133,
+  "secondEndPos" : 3243
+}, {
+  "firstType" : "type_argument_list",
+  "secondType" : "type_argument_list",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "generic_name",
+  "secondParentType" : "generic_name",
+  "firstPos" : 1133,
+  "secondPos" : 3243,
+  "firstEndPos" : 1173,
+  "secondEndPos" : 3283
+}, {
+  "firstType" : "<",
+  "secondType" : "<",
+  "firstLabel" : "<",
+  "secondLabel" : "<",
+  "firstParentType" : "type_argument_list",
+  "secondParentType" : "type_argument_list",
+  "firstPos" : 1133,
+  "secondPos" : 3243,
+  "firstEndPos" : 1134,
+  "secondEndPos" : 3244
+}, {
+  "firstType" : "generic_name",
+  "secondType" : "generic_name",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_argument_list",
+  "secondParentType" : "type_argument_list",
+  "firstPos" : 1134,
+  "secondPos" : 3244,
+  "firstEndPos" : 1172,
+  "secondEndPos" : 3282
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "GenericEventArgs",
+  "secondLabel" : "GenericEventArgs",
+  "firstParentType" : "generic_name",
+  "secondParentType" : "generic_name",
+  "firstPos" : 1134,
+  "secondPos" : 3244,
+  "firstEndPos" : 1150,
+  "secondEndPos" : 3260
+}, {
+  "firstType" : "type_argument_list",
+  "secondType" : "type_argument_list",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "generic_name",
+  "secondParentType" : "generic_name",
+  "firstPos" : 1150,
+  "secondPos" : 3260,
+  "firstEndPos" : 1172,
+  "secondEndPos" : 3282
+}, {
+  "firstType" : "<",
+  "secondType" : "<",
+  "firstLabel" : "<",
+  "secondLabel" : "<",
+  "firstParentType" : "type_argument_list",
+  "secondParentType" : "type_argument_list",
+  "firstPos" : 1150,
+  "secondPos" : 3260,
+  "firstEndPos" : 1151,
+  "secondEndPos" : 3261
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "IWebSocketConnection",
+  "secondLabel" : "IWebSocketConnection",
+  "firstParentType" : "type_argument_list",
+  "secondParentType" : "type_argument_list",
+  "firstPos" : 1151,
+  "secondPos" : 3261,
+  "firstEndPos" : 1171,
+  "secondEndPos" : 3281
+}, {
+  "firstType" : ">",
+  "secondType" : ">",
+  "firstLabel" : ">",
+  "secondLabel" : ">",
+  "firstParentType" : "type_argument_list",
+  "secondParentType" : "type_argument_list",
+  "firstPos" : 1171,
+  "secondPos" : 3281,
+  "firstEndPos" : 1172,
+  "secondEndPos" : 3282
+}, {
+  "firstType" : ">",
+  "secondType" : ">",
+  "firstLabel" : ">",
+  "secondLabel" : ">",
+  "firstParentType" : "type_argument_list",
+  "secondParentType" : "type_argument_list",
+  "firstPos" : 1172,
+  "secondPos" : 3282,
+  "firstEndPos" : 1173,
+  "secondEndPos" : 3283
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "WebSocketConnected",
+  "secondLabel" : "WebSocketConnected",
+  "firstParentType" : "variable_declarator",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 1174,
+  "secondPos" : 3284,
+  "firstEndPos" : 1192,
+  "secondEndPos" : 3302
+}, {
+  "firstType" : "variable_declarator",
+  "secondType" : "variable_declarator",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 1174,
+  "secondPos" : 3284,
+  "firstEndPos" : 1192,
+  "secondEndPos" : 3302
+}, {
+  "firstType" : ";",
+  "secondType" : ";",
+  "firstLabel" : ";",
+  "secondLabel" : ";",
+  "firstParentType" : "event_field_declaration",
+  "secondParentType" : "event_field_declaration",
+  "firstPos" : 1192,
+  "secondPos" : 3302,
+  "firstEndPos" : 1193,
+  "secondEndPos" : 3303
+}, {
   "firstType" : "field_declaration",
   "secondType" : "field_declaration",
   "firstLabel" : "",
@@ -7062,15 +7271,26 @@
   "secondEndPos" : 3134
 }, {
   "firstType" : "property_declaration",
-  "secondType" : "variable_declarator",
+  "secondType" : "field_declaration",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "declaration_list",
-  "secondParentType" : "variable_declaration",
+  "secondParentType" : "declaration_list",
   "firstPos" : 3202,
-  "secondPos" : 998,
+  "secondPos" : 973,
   "firstEndPos" : 3235,
-  "secondEndPos" : 1005
+  "secondEndPos" : 1006
+}, {
+  "firstType" : "modifier",
+  "secondType" : "modifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 3202,
+  "secondPos" : 973,
+  "firstEndPos" : 3211,
+  "secondEndPos" : 980
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",

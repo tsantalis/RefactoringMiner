@@ -66,7 +66,8 @@ public class CSharpDiffTest {
 		MappingAssertions.Failures failures = new MappingAssertions.Failures();
 		List<String> expectedFilesList = new ArrayList<>(List.of(Objects.requireNonNull(new File(getFinalFolderPath(dir, info.getRepo(), info.getCommit())).list())));
 		expectedFilesList.removeIf(file -> info.getSrc_files().stream().noneMatch(s -> isExpectedFileOfSource(file, s)));
-		Set<ASTDiff> astDiffs = getProjectDiffLocally(info.makeURL());
+		//only the pairs of src_files are diffed, not the whole commit
+		Set<ASTDiff> astDiffs = getProjectDiffLocally(info);
 		boolean hit = false;
 		for (ASTDiff astDiff : astDiffs) {
 			if (!info.getSrc_files().contains(astDiff.getSrcPath()))

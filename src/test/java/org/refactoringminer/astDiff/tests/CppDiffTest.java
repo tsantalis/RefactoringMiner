@@ -71,7 +71,8 @@ public class CppDiffTest {
 		if (partial)
 			expectedFilesList.removeIf(file -> info.getSrc_files().stream().noneMatch(s -> isExpectedFileOfSource(file, s)));
 
-		Set<ASTDiff> astDiffs = getProjectDiffLocally(info.makeURL());
+		//a case listing its files diffs only their pairs, not the whole commit
+		Set<ASTDiff> astDiffs = partial ? getProjectDiffLocally(info) : getProjectDiffLocally(info.makeURL());
 		boolean hit = false;
 		for (ASTDiff astDiff : astDiffs) {
 			String finalFilePath = getFinalFilePath(astDiff, astDiffs, dir, info.getRepo(), info.getCommit());

@@ -10,7 +10,7 @@ public class Constants {
     public boolean isCSharp() {
         return csharp;
     }
-    private static final java.util.Set<String> CSHARP_TYPES = java.util.Set.of("struct_declaration", "delegate_declaration");
+    private static final java.util.Set<String> CSHARP_TYPES = java.util.Set.of("struct_declaration", "delegate_declaration", "union_declaration");
     private static final java.util.Set<String> CSHARP_NAMED_METHODS = java.util.Set.of("constructor_declaration", "destructor_declaration",
             "operator_declaration", "conversion_operator_declaration", "local_function_statement", "accessor_declaration");
     private static final java.util.Set<String> CSHARP_DECLARATIONS = java.util.Set.of("property_declaration", "indexer_declaration",
@@ -844,10 +844,21 @@ public class Constants {
     public final String LAMBDA_CAPTURE_SPECIFIER = "lambda_capture_specifier";
     public final String ABSTRACT_FUNCTION_DECLARATOR = "abstract_function_declarator";
     public final String PREPROC_IFDEF = "preproc_ifdef";
+    public final String PREPROC_ELIF = "preproc_elif";
+    public final String PREPROC_ELSE = "preproc_else";
+    public final String PREPROC_DEFINED = "preproc_defined";
     public final String PREPROC_CALL = "preproc_call";
     public final String ENDIF = "#endif";
     public final String ATTRIBUTE_DECLARATION = "attribute_declaration";
     public final String LINKAGE_SPECIFICATION = "linkage_specification";
     public final String EXTERN = "extern";
     public final String COMPOUND_LITERAL_EXPRESSION = "compound_literal_expression";
+
+    //C# specific
+    //a struct, i.e., internal struct ResolverContractKey : IEquatable<ResolverContractKey> {...} of Newtonsoft.Json
+    public final String STRUCT_DECLARATION = "struct_declaration";
+    //a delegate, which the model has as an interface, i.e., public delegate void SerializationCallback(object o, StreamingContext context); of Newtonsoft.Json
+    public final String DELEGATE_DECLARATION = "delegate_declaration";
+    //a union, which the model has as a class, i.e., public union Shape(Circle, Square);
+    public final String UNION_DECLARATION = "union_declaration";
 }

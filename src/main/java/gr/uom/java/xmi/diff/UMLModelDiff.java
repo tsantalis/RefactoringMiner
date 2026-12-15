@@ -5630,6 +5630,11 @@ public class UMLModelDiff {
 						if(diff != null) {
 							UMLAttribute a1 = diff.findAttributeInOriginalClass(before);
 							UMLAttribute a2 = diff.findAttributeInNextClass(after);
+							List<UMLAttribute[]> variantPairs = diff.renamedAttributeVariants(a1, a2);
+							if(!variantPairs.isEmpty()) {
+								a1 = variantPairs.get(0)[0];
+								a2 = variantPairs.get(0)[1];
+							}
 							if(!diff.getOriginalClass().containsAttributeWithName(after) &&
 									!diff.getNextClass().containsAttributeWithName(before) &&
 									!attributeMerged(a1, a2, refactorings) &&
@@ -5733,6 +5738,14 @@ public class UMLModelDiff {
 										Set<Refactoring> attributeDiffRefactorings = attributeDiff.getRefactorings(set);
 										if(!refactorings.containsAll(attributeDiffRefactorings)) {
 											refactorings.addAll(attributeDiffRefactorings);
+											//the other variants of the renamed attribute, renamed with the same references
+											for(UMLAttribute[] variantPair : variantPairs.subList(Math.min(1, variantPairs.size()), variantPairs.size())) {
+												UMLAttributeDiff variantDiff = new UMLAttributeDiff(variantPair[0], variantPair[1], diff, this);
+												if(!diff.getAttributeDiffList().contains(variantDiff)) {
+													diff.getAttributeDiffList().add(variantDiff);
+												}
+												refactorings.addAll(variantDiff.getRefactorings(set));
+											}
 											break;//it's not necessary to repeat the same process for all candidates in the set
 										}
 									}

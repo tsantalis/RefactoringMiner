@@ -459,8 +459,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             for (org.apache.commons.lang3.tuple.Pair<UMLPreprocessorStatement, UMLPreprocessorStatement> statementPair : classDiff.getPreprocessorStatementListDiff().get().getCommonStatements()) {
                 Tree srcStatement = TreeUtilFunctions.findByLocationInfo(srcTypeDeclaration, statementPair.getLeft().getLocationInfo(), LANG1);
                 Tree dstStatement = TreeUtilFunctions.findByLocationInfo(dstTypeDeclaration, statementPair.getRight().getLocationInfo(), LANG2);
-                //make sure the preprocessor statement is matched, because TreeSitter puts nested statements under the preprocessor statement, while Eclipse CDT parser does not do the same
-                if(srcStatement != null && dstStatement != null && srcStatement.getChildren().size() > 1 && dstStatement.getChildren().size() > 1) {
+                //make sure the preprocessor statement is matched, because TreeSitter puts nested statements under the preprocessor statement, while Eclipse CDT parser does not do the same;
+                //the second child of an #else is the first code of its branch, not a condition, which mapConditionalGroup maps
+                if(srcStatement != null && dstStatement != null && srcStatement.getChildren().size() > 1 && dstStatement.getChildren().size() > 1 &&
+                        !srcStatement.getType().name.equals(LANG1.PREPROC_ELSE)) {
                     mappingStore.addMappingRecursively(srcStatement.getChild(1), dstStatement.getChild(1));
                 }
                 if(srcStatement != null && dstStatement != null && srcStatement.getChildren().size() > 0 && dstStatement.getChildren().size() > 0) {
@@ -495,7 +497,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                         srcStatement.getChildren().size() > 1 && dstStatement.getChildren().size() > 1) {
                     mappingStore.addMapping(srcStatement, dstStatement);
                     mappingStore.addMapping(srcStatement.getChild(0), dstStatement.getChild(0));
-                    mappingStore.addMappingRecursively(srcStatement.getChild(1), dstStatement.getChild(1));
+                    if(srcStatement.getChild(1).getType().name.equals(dstStatement.getChild(1).getType().name))
+                        mappingStore.addMappingRecursively(srcStatement.getChild(1), dstStatement.getChild(1));
+                    else
+                        matchRenamedConditionOperand(srcStatement.getChild(1), dstStatement.getChild(1), mappingStore);
                 }
                 else if(!mappingStore.isSrcMapped(srcStatement) && !mappingStore.isDstMapped(dstStatement))
                     mappingStore.addMappingRecursively(srcStatement, dstStatement);
@@ -762,7 +767,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             Tree parent2 = dstStatement.getParent();
             processParentLinkageSpecification(parent1, parent2, mappingStore);
             if(parent1.getType().name.equals(LANG1.PREPROC_IFDEF) && parent2.getType().name.equals(LANG2.PREPROC_IFDEF)) {
-                processIsomorphicChildren(parent1, parent2, mappingStore);
+                processConditionalGroupChildren(parent1, parent2, mappingStore);
                 Tree namespace1 = TreeUtilFunctions.findChildByType(parent1, LANG1.NAMESPACE_DEFINITION);
                 Tree namespace2 = TreeUtilFunctions.findChildByType(parent2, LANG2.NAMESPACE_DEFINITION);
                 if(namespace1 != null && namespace2 != null) {
@@ -804,6 +809,13 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
     //the conditional group with its code, whose children are mapped by their positions, except the directives that changed, which are mapped by their own pairs,
     //i.e., #include "limits.h" moved before #include "data_types.h" in an include guard
     private void mapConditionalGroup(Tree srcStatement, Tree dstStatement, ExtendedMultiMappingStore mappingStore) {
+        //an #else or #elif branch with its code, whose changed declarations of the model elements are mapped by the pairs of the model,
+        //i.e., typedef unsigned long ctx_option_t; is removed and not mapped with typedef uint64_t ctx_option_t; of the paired #else (curl 6163566461)
+        if(conditionalBranch(srcStatement, LANG1) && conditionalBranch(dstStatement, LANG2) && !srcStatement.isIsomorphicTo(dstStatement)) {
+            mappingStore.addMapping(srcStatement, dstStatement);
+            processConditionalGroupChildren(srcStatement, dstStatement, mappingStore);
+            return;
+        }
         if(!srcStatement.getType().name.equals(LANG1.PREPROC_IFDEF) || !dstStatement.getType().name.equals(LANG2.PREPROC_IFDEF) || srcStatement.isIsomorphicTo(dstStatement)
                 || srcStatement.getChildren().size() != dstStatement.getChildren().size()) {
             mappingStore.addMappingRecursively(srcStatement, dstStatement);
@@ -878,6 +890,77 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 }
             }
         }
+    }
+
+    //the children of the conditional groups enclosing a pair of problem declarations, by their positions, except the changed declarations of the model elements,
+    //which are mapped by the pairs of the model, i.e., typedef uint32_t ctx_option_t paired with typedef uint32_t ctx_option_t of a reordered branch,
+    //not with typedef long ctx_option_t at the same position (curl 6163566461)
+    private void processConditionalGroupChildren(Tree srcGroup, Tree dstGroup, ExtendedMultiMappingStore mappingStore) {
+        if(srcGroup.getChildren().size() == dstGroup.getChildren().size()) {
+            for(int i=0; i<srcGroup.getChildren().size(); i++) {
+                Tree child1 = srcGroup.getChildren().get(i);
+                Tree child2 = dstGroup.getChildren().get(i);
+                if(!child1.getType().name.equals(child2.getType().name) || child1.isIsomorphicTo(child2)) {
+                    if(child1.getType().name.equals(child2.getType().name)) {
+                        mappingStore.addMappingRecursively(child1, child2);
+                    }
+                }
+                else if(child1.getType().name.startsWith("preproc_")) {
+                    //a nested conditional group or branch, whose children follow the same rule
+                    mappingStore.addMapping(child1, child2);
+                    processConditionalGroupChildren(child1, child2, mappingStore);
+                }
+                else if(!modelElementDeclaration(child1)) {
+                    mappingStore.addMappingRecursively(child1, child2);
+                }
+            }
+        }
+    }
+
+    private boolean conditionalBranch(Tree tree, Constants LANG) {
+        return tree.getType().name.equals(LANG.PREPROC_ELSE) || tree.getType().name.equals(LANG.PREPROC_ELIF);
+    }
+
+    private boolean modelElementDeclaration(Tree tree) {
+        String type = tree.getType().name;
+        return type.equals(LANG1.METHOD_DECLARATION) || type.equals(LANG1.FIELD_DECLARATION) || type.equals(LANG1.TYPE_DEFINITION) || type.equals(LANG1.DECLARATION);
+    }
+
+
+    //a condition reduced to one of its operands with a renamed macro, i.e., defined(USE_MBEDTLS) && defined(PSA_WANT_ALG_SHA_256) && PSA_WANT_ALG_SHA_256
+    //-> defined(USE_MBEDTLS_SHA256) (curl ff18b2469c), maps the operand whose macro name the new one extends, when only one does
+    private void matchRenamedConditionOperand(Tree srcCondition, Tree dstCondition, ExtendedMultiMappingStore mappingStore) {
+        if(!dstCondition.getType().name.equals(LANG2.PREPROC_DEFINED)) {
+            return;
+        }
+        String dstMacro = definedMacro(dstCondition);
+        if(dstMacro == null) {
+            return;
+        }
+        Tree operand = null;
+        for(Tree descendant : srcCondition.getDescendants()) {
+            if(descendant.getType().name.equals(LANG1.PREPROC_DEFINED)) {
+                String srcMacro = definedMacro(descendant);
+                if(srcMacro != null && dstMacro.startsWith(srcMacro)) {
+                    if(operand != null) {
+                        return;
+                    }
+                    operand = descendant;
+                }
+            }
+        }
+        if(operand != null) {
+            mappingStore.addMappingRecursively(operand, dstCondition);
+        }
+    }
+
+    private String definedMacro(Tree defined) {
+        for(Tree child : defined.getChildren()) {
+            if(child.getType().name.equals(LANG1.SIMPLE_NAME)) {
+                return child.getLabel();
+            }
+        }
+        return null;
     }
 
     private void processIsomorphicChildren(Tree srcBlock, Tree dstBlock, ExtendedMultiMappingStore mappingStore) {
@@ -1051,16 +1134,16 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (umlClass.isObject())
             return new String[] {LANG.COMPANION_OBJECT, LANG.OBJECT_DECLARATION, LANG.OBJECT};
         if (umlClass.isStruct())
-            return new String[] {LANG.STRUCT_SPECIFIER};
+            return new String[] {LANG.STRUCT_SPECIFIER, LANG.STRUCT_DECLARATION};
         if (umlClass.isUnion())
             return new String[] {LANG.UNION_SPECIFIER};
         if (umlClass.isTypeAlias())
             return new String[] {LANG.TYPE_DECLARATION, LANG.TYPE_ALIAS_DECLARATION};
         if (umlClass.isInterface())
-            return new String[] {LANG.TYPE_DECLARATION, LANG.INTERFACE_DECLARATION};
+            return new String[] {LANG.TYPE_DECLARATION, LANG.INTERFACE_DECLARATION, LANG.DELEGATE_DECLARATION};
         //the TypeScript abstract classes have their own node type, and the ES5 classes are located at the declaration of their constructor function,
         //i.e., function OlmEncryption(params) {...}, export const MatrixEvent = function(...) {...} or var BelongsToMany = function(...) {...} (sequelize d2545644)
-        return new String[] {LANG.TYPE_DECLARATION, LANG.ABSTRACT_CLASS_DECLARATION, LANG.METHOD_DECLARATION, LANG.LEXICAL_DECLARATION, LANG.VARIABLE_DECLARATION};
+        return new String[] {LANG.TYPE_DECLARATION, LANG.ABSTRACT_CLASS_DECLARATION, LANG.METHOD_DECLARATION, LANG.LEXICAL_DECLARATION, LANG.VARIABLE_DECLARATION, LANG.UNION_DECLARATION};
     }
 
     //the declaration of an ES5 class and a class declaration, i.e., export const MatrixEvent = function(...) {...} -> export class MatrixEvent extends EventEmitter {...} (matrix-js-sdk 17dc1bda),

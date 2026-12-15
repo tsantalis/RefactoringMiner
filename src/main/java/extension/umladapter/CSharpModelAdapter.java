@@ -57,8 +57,29 @@ public class CSharpModelAdapter {
         }
         List<UMLImport> imports = imports(compilationUnit, filename, fileContent);
         List<UMLComment> comments = model.getCommentMap().containsKey(filename) ? model.getCommentMap().get(filename) : new ArrayList<>();
+        List<UMLClass> topLevelClasses = new ArrayList<>();
         for (LangTypeDeclaration type : compilationUnit.getTypes()) {
-            addClass(model, type, type.getNamespaceName(), filename, imports, fileContent, comments);
+            topLevelClasses.add(addClass(model, type, type.getNamespaceName(), filename, imports, fileContent, comments));
+        }
+        addFileComments(topLevelClasses, comments);
+    }
+
+    //the comments of the file outside its types, i.e., the license in #region License ... #endregion of Newtonsoft.Json before the using directives,
+    //which belong to the next type, and after the last type to that type, like the comments before the package declaration of a Java file
+    private static void addFileComments(List<UMLClass> topLevelClasses, List<UMLComment> comments) {
+        for (int i = 0; i < topLevelClasses.size(); i++) {
+            UMLClass umlClass = topLevelClasses.get(i);
+            LocationInfo locationInfo = umlClass.getLocationInfo();
+            boolean isLastType = i == topLevelClasses.size() - 1;
+            for (UMLComment comment : comments) {
+                if (comment.getLocationInfo().before(locationInfo) && !locationInfo.nextLine(comment.getLocationInfo())) {
+                    umlClass.getPackageDeclarationComments().add(comment);
+                }
+                else if (isLastType && locationInfo.getEndLine() < comment.getLocationInfo().getStartLine()) {
+                    umlClass.getPackageDeclarationComments().add(comment);
+                }
+            }
+            comments.removeAll(umlClass.getPackageDeclarationComments());
         }
     }
 
@@ -77,12 +98,13 @@ public class CSharpModelAdapter {
     }
 
     //the class and its nested classes, whose package is the qualified name of their containing class, like Java nested classes
-    private static void addClass(UMLModel model, LangTypeDeclaration type, String packageName, String filename, List<UMLImport> imports, String fileContent, List<UMLComment> comments) {
+    private static UMLClass addClass(UMLModel model, LangTypeDeclaration type, String packageName, String filename, List<UMLImport> imports, String fileContent, List<UMLComment> comments) {
         UMLClass umlClass = createUMLClass(model, type, packageName, filename, imports, fileContent, comments);
         model.addClass(umlClass);
         for (LangTypeDeclaration nested : type.getNestedTypes()) {
             addClass(model, nested, packageName.isEmpty() ? type.getName() : packageName + "." + type.getName(), filename, imports, fileContent, comments);
         }
+        return umlClass;
     }
 
     private static UMLClass createUMLClass(UMLModel model, LangTypeDeclaration type, String packageName, String filename, List<UMLImport> imports, String fileContent, List<UMLComment> comments) {

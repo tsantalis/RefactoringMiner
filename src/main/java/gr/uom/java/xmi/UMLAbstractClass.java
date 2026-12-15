@@ -667,10 +667,13 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 		}
 		if(attributesWithTheSameName.size() > 0)
 			return attributeWithIdenticalInitializer(attributesWithTheSameName, attribute);
+		List<UMLAttribute> enumConstantsWithTheSameName = new ArrayList<UMLAttribute>();
 		for(UMLAttribute originalAttribute : enumConstants) {
 			if(originalAttribute.equalsIgnoringChangedType(attribute))
-				return originalAttribute;
+				enumConstantsWithTheSameName.add(originalAttribute);
 		}
+		if(enumConstantsWithTheSameName.size() > 0)
+			return PreprocessorBranch.closestVariants(enumConstantsWithTheSameName, attribute.getEnclosingPreprocessorBranch(), UMLAttribute::getEnclosingPreprocessorBranch).get(0);
 		return null;
 	}
 
@@ -1720,8 +1723,10 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
     	return containsAttribute(otherAttribute);
     }
 
-    //a module can assign the same name more than once, i.e., tool = known_args.tool and later tool = bench_data.tool, and each assignment is an attribute
+    //a module can assign the same name more than once, i.e., tool = known_args.tool and later tool = bench_data.tool, and each assignment is an attribute;
+    //among the C/C++ and C# variants of a field in sibling preprocessor branches, only the ones in the branches closest to the other attribute are candidates
     private static UMLAttribute attributeWithIdenticalInitializer(List<UMLAttribute> attributesWithTheSameName, UMLAttribute otherAttribute) {
+    	attributesWithTheSameName = PreprocessorBranch.closestVariants(attributesWithTheSameName, otherAttribute.getEnclosingPreprocessorBranch(), UMLAttribute::getEnclosingPreprocessorBranch);
     	if(attributesWithTheSameName.size() > 1 && otherAttribute.getVariableDeclaration() != null && otherAttribute.getVariableDeclaration().getInitializer() != null) {
     		String initializer = otherAttribute.getVariableDeclaration().getInitializer().getString();
     		for(UMLAttribute attribute : attributesWithTheSameName) {

@@ -23,7 +23,55 @@ public class SimplifiedExtendedChawatheScriptGenerator implements ExtendedEditSc
 	public EditScript computeActions(ExtendedMultiMappingStore ms, Map<String, TreeContext> parentContextMap, Map<String, TreeContext> childContextMap) {
 		EditScript actions = new ExtendedChawatheScriptGenerator().computeActions(ms,parentContextMap,childContextMap);
 		//return actions;
-		return simplify(actions);
+		return simplify(withoutConditionalWrapperMoves(actions, ms));
+	}
+
+	private static final Set<String> CONDITIONAL_GROUPS = Set.of("preproc_if", "preproc_ifdef", "preproc_elif", "preproc_elifdef", "preproc_else", "preproc_if_in_attribute_list");
+
+	//a move whose only change of parent is an added or removed conditional group around the tree is dropped, as the code is not moved,
+	//i.e., the backend #ifdef USE_OPENSSL group wrapped in the added #ifdef CURL_HAVE_SHA256 of curl ff18b2469c lib/sha256.c;
+	//the trees moved among the children of the same parent are still moved
+	private static EditScript withoutConditionalWrapperMoves(EditScript actions, ExtendedMultiMappingStore ms) {
+		EditScript result = null;
+		int index = 0;
+		for (Action a : actions) {
+			boolean wrapped = a.getClass() == Move.class && wrappedInConditionalGroup(a.getNode(), ms);
+			if (wrapped && result == null) {
+				result = new EditScript();
+				int i = 0;
+				for (Action previous : actions) {
+					if (i++ == index)
+						break;
+					result.add(previous);
+				}
+			}
+			else if (!wrapped && result != null)
+				result.add(a);
+			index++;
+		}
+		return result == null ? actions : result;
+	}
+
+	private static boolean wrappedInConditionalGroup(Tree src, ExtendedMultiMappingStore ms) {
+		Set<Tree> dsts = ms.getDsts(src);
+		if (dsts == null || dsts.size() != 1)
+			return false;
+		Tree dst = dsts.iterator().next();
+		boolean skipped = false;
+		Tree srcParent = src.getParent();
+		while (srcParent != null && CONDITIONAL_GROUPS.contains(srcParent.getType().name) && !ms.isSrcMapped(srcParent)) {
+			srcParent = srcParent.getParent();
+			skipped = true;
+		}
+		Tree dstParent = dst.getParent();
+		while (dstParent != null && CONDITIONAL_GROUPS.contains(dstParent.getType().name) && !ms.isDstMapped(dstParent)) {
+			dstParent = dstParent.getParent();
+			skipped = true;
+		}
+		if (!skipped || srcParent == null || dstParent == null)
+			return false;
+		Set<Tree> parentDsts = ms.getDsts(srcParent);
+		return parentDsts != null && parentDsts.contains(dstParent);
 	}
 
 	//an insert (delete) whose parent is inserted (deleted) with all its descendants is dropped, and an insert (delete) of a tree with all its descendants becomes a tree insert (delete);

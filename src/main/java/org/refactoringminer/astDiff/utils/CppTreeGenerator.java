@@ -1675,8 +1675,9 @@ public class CppTreeGenerator {
 			if(afterType || beforeType || afterIf || afterClassName) {
 				annotations.add(token);
 			}
-			//a macro after the parameters of a function, i.e., f() ABSL_LOCKS_EXCLUDED(mutex) {...}
-			else if((previous.equals(")") || previous.equals("const") || previous.equals("override") || previous.equals("noexcept") || previous.equals("final"))
+			//a macro after the parameters of a function, i.e., f() ABSL_LOCKS_EXCLUDED(mutex) {...}, but not a call after a cast,
+			//i.e., CURLMIN in (unsigned int)CURLMIN(len, UINT_MAX); of curl lib/sha256.c
+			else if((previous.equals(")") && closesParameters(tokens, i - 1) || previous.equals("const") || previous.equals("override") || previous.equals("noexcept") || previous.equals("final"))
 					&& (next.equals("(") || next.equals("{") || next.equals(";"))) {
 				int close = i;
 				if(next.equals("(")) {
@@ -1750,6 +1751,26 @@ public class CppTreeGenerator {
 		return token.equals("public") || token.equals("private") || token.equals("protected");
 	}
 
+	//whether the ) at the index closes parameters, whose ( follows the name of a function, the ) of a declarator, i.e., (*f)(int), or the > of template arguments,
+	//and not a cast, whose ( follows an operator, a keyword like return or another (, i.e., = (unsigned int)
+	private boolean closesParameters(List<int[]> tokens, int close) {
+		int depth = 0;
+		for(int k = close; k >= 0; k--) {
+			String text = tokenText(tokens.get(k));
+			if(text.equals(")")) {
+				depth++;
+			}
+			else if(text.equals("(") && --depth == 0) {
+				if(k == 0) {
+					return false;
+				}
+				String before = tokenText(tokens.get(k - 1));
+				return isPlainIdentifier(before) && !KEYWORDS.contains(before) || before.equals(")") || before.equals(">");
+			}
+		}
+		return true;
+	}
+
 	private static boolean isPlainIdentifier(String token) {
 		return !token.isEmpty() && isIdentifierStart(token.charAt(0)) && !KEYWORDS.contains(token) && !PRIMITIVE_TYPES.contains(token)
 				&& token.indexOf('"') < 0 && token.indexOf('\'') < 0;
@@ -1776,6 +1797,11 @@ public class CppTreeGenerator {
 				continue;
 			}
 			boolean member = previous.equals(".") || previous.equals("->") || previous.equals("template");
+			//a type defined by a typedef of the file, which the code parsed again does not have when its typedefs are all in branches not taken,
+			//i.e., my_sha256_ctx in sizeof(my_sha256_ctx) of curl lib/sha256.c, which CDT parses as a parenthesized expression otherwise
+			if(!member && typedefNames.contains(token)) {
+				types.add(token);
+			}
 			StringBuilder name = new StringBuilder(token);
 			if(previous.equals("::") && i > 1) {
 				name.insert(0, "::");

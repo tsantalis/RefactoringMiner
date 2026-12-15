@@ -334,4 +334,35 @@ public class CSharpFileProcessorTest {
 		List<String> refactorings = model(CONDITIONAL).diff(model(changed)).getRefactorings().stream().map(Refactoring::toString).toList();
 		assertEquals(List.of("Rename Variable\ty : var to z : var in method public Scale(x int) : int from class Shop.Formats"), refactorings);
 	}
+
+	private static final String FIELD_VARIANTS = """
+			namespace Shop;
+
+			public class Buffer
+			{
+			#if NET20
+			    private int size;
+			#else
+			    private long size;
+			#endif
+			    private int count;
+
+			    public long Total()
+			    {
+			        return size + count;
+			    }
+			}
+			""";
+
+	//the fields declared in sibling branches are variants, as for C/C++, and each one is paired with the variant of its branch
+	@Test
+	void fieldVariantsArePairedByTheirBranch() throws Exception {
+		List<UMLAttribute> sizes = classNamed(model(FIELD_VARIANTS), "Shop.Buffer").getAttributes().stream().filter(a -> a.getName().equals("size")).toList();
+		assertEquals(List.of("#if NET20[0]", "#if NET20[1]"), sizes.stream().map(UMLAttribute::getPreprocessorBranch).toList());
+		List<String> refactorings = model(FIELD_VARIANTS).diff(model(FIELD_VARIANTS.replace("private int size;", "private short size;"))).getRefactorings().stream().map(Refactoring::toString).toList();
+		assertEquals(List.of("Change Attribute Type\tsize : int to size : short in class Shop.Buffer"), refactorings);
+		String renamed = FIELD_VARIANTS.replace("private int size;", "private int length;").replace("private long size;", "private long length;").replace("return size", "return length");
+		refactorings = model(FIELD_VARIANTS).diff(model(renamed)).getRefactorings().stream().map(Refactoring::toString).sorted().toList();
+		assertEquals(List.of("Rename Attribute\tsize : int to length : int in class Shop.Buffer", "Rename Attribute\tsize : long to length : long in class Shop.Buffer"), refactorings);
+	}
 }

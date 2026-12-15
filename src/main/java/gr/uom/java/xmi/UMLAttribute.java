@@ -50,6 +50,13 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 	private Optional<UMLOperation> customSetter;
 	//the receiver type of a Kotlin extension property, i.e., Int in val Int.dp
 	private UMLType receiverType;
+	//the branches enclosing a C/C++ or C# field declared in sibling branches of a conditional group, from the outermost one, i.e., #ifdef X[1] > #if Y[0],
+	//as for the variants of the operations, so that int size of #ifdef X[0] and long size of #ifdef X[1] are two variants of the field;
+	//not part of the identity of the field, since a variant whose sibling is renamed or removed is no longer a variant, and the variants are paired by their closest branches
+	private String preprocessorBranch;
+	//the branches enclosing a C/C++ field in a conditional group, variant or not, used only to pair the variants by their closest branches,
+	//i.e., long size of #ifdef X[1] with long size of #ifdef X[1] when int size of #ifdef X[0] is renamed and long size is no longer a variant
+	private String enclosingPreprocessorBranch;
 	private final Constants LANG;
 
 	public UMLAttribute(String name, UMLType type, LocationInfo locationInfo, String className) {
@@ -112,6 +119,22 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 
 	public void setReceiverType(UMLType receiverType) {
 		this.receiverType = receiverType;
+	}
+
+	public String getPreprocessorBranch() {
+		return preprocessorBranch;
+	}
+
+	public void setPreprocessorBranch(String preprocessorBranch) {
+		this.preprocessorBranch = preprocessorBranch;
+	}
+
+	public String getEnclosingPreprocessorBranch() {
+		return enclosingPreprocessorBranch != null ? enclosingPreprocessorBranch : preprocessorBranch;
+	}
+
+	public void setEnclosingPreprocessorBranch(String enclosingPreprocessorBranch) {
+		this.enclosingPreprocessorBranch = enclosingPreprocessorBranch;
 	}
 
 	//extension properties with the same name on other receivers are other properties, i.e., val Int.dp and val Float.dp

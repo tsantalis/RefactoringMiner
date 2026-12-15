@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.function.BiPredicate;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -25,6 +26,7 @@ import org.refactoringminer.api.RefactoringMinerTimedOutException;
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.FunctionType;
 import gr.uom.java.xmi.ListCompositeType;
+import gr.uom.java.xmi.PreprocessorBranch;
 import gr.uom.java.xmi.ModuleContainer;
 import gr.uom.java.xmi.UMLAnnotation;
 import gr.uom.java.xmi.UMLAnonymousClass;
@@ -1323,7 +1325,9 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				UMLAttribute addedAttribute = addedAttributeIterator.next();
 				//the attributes of union members are paired only within the paired members, i.e., not type of { type: 'set-connection-string-error'; errorMessage }
 				//with type of { type: 'set-enable-editing-connection-string'; enableEditing } (compass 199d4255)
-				if(removedAttribute.getName().equals(addedAttribute.getName()) && !(inUnionMembers(removedAttribute) && inUnionMembers(addedAttribute))) {
+				if(removedAttribute.getName().equals(addedAttribute.getName()) && !(inUnionMembers(removedAttribute) && inUnionMembers(addedAttribute)) &&
+						!PreprocessorBranch.closerVariantExists(removedAttribute, addedAttribute, removedAttributes, addedAttributes,
+								UMLAttribute::getEnclosingPreprocessorBranch, (attribute1, attribute2) -> attribute1.getName().equals(attribute2.getName()))) {
 					UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, addedAttribute, this, modelDiff);
 					refactorings.addAll(attributeDiff.getRefactorings());
 					addedAttributeIterator.remove();
@@ -1444,7 +1448,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				continue;
 			}
     		UMLAttribute attributeWithTheSameName = attributeWithTheSameNameInPairedUnionMember(attribute, nextClass, true);
-			if(attributeWithTheSameName == null) {
+			if(attributeWithTheSameName == null || closerPreprocessorVariantExists(attribute, attributeWithTheSameName, UMLAttribute::equalsIgnoringChangedType)) {
     			this.removedAttributes.add(attribute);
     		}
 			else if(!attributeDiffListContainsAttribute(attribute, attributeWithTheSameName)) {
@@ -1468,7 +1472,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				continue;
 			}
     		UMLAttribute attributeWithTheSameName = attributeWithTheSameNameInPairedUnionMember(attribute, originalClass, false);
-			if(attributeWithTheSameName == null) {
+			if(attributeWithTheSameName == null || closerPreprocessorVariantExists(attributeWithTheSameName, attribute, UMLAttribute::equalsIgnoringChangedType)) {
     			this.addedAttributes.add(attribute);
     		}
 			else if(!attributeDiffListContainsAttribute(attributeWithTheSameName, attribute)) {
@@ -1487,6 +1491,19 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
     			}
 			}
     	}
+	}
+
+	//the variants of a C/C++ or C# field in sibling preprocessor branches have the same name, so a field is paired only with the variant in the closest branches,
+	//i.e., long size of #ifdef X[1] with long size of #ifdef X[1], and a variant without a counterpart is removed or added;
+	//the other candidates are the attributes matching with the same relation as the pair, i.e., an equal type when the pair is found by equality,
+	//so that typedef uint32_t ctx_option_t is paired with typedef uint32_t ctx_option_t of a reordered branch (curl 6163566461)
+	protected boolean closerPreprocessorVariantExists(UMLAttribute originalAttribute, UMLAttribute nextAttribute, BiPredicate<UMLAttribute, UMLAttribute> sameIdentity) {
+		if(originalAttribute instanceof UMLEnumConstant || nextAttribute instanceof UMLEnumConstant) {
+			return PreprocessorBranch.closerVariantExists(originalAttribute, nextAttribute, originalClass.getEnumConstants(), nextClass.getEnumConstants(),
+					UMLAttribute::getEnclosingPreprocessorBranch, sameIdentity);
+		}
+		return PreprocessorBranch.closerVariantExists(originalAttribute, nextAttribute, originalClass.getAttributes(), nextClass.getAttributes(),
+				UMLAttribute::getEnclosingPreprocessorBranch, sameIdentity);
 	}
 
 	//the members of the two unions paired in processAttributes, computed once
@@ -3161,56 +3178,12 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	//the variants of a C/C++ function in sibling preprocessor branches have the same signature, so a removed variant is paired only with the added variant
 	//in the closest branches, i.e., free_thread_stack() of #if A[0] with the one of #if A[0] > #ifdef B[0], not with the ones of #ifdef B[1] or #if A[1]
 	private static boolean closerPreprocessorVariantExists(UMLOperation removedOperation, UMLOperation addedOperation, List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
-		if(removedOperation.getPreprocessorBranch() == null && addedOperation.getPreprocessorBranch() == null) {
-			return false;
-		}
-		if(!sameSignatureIgnoringBranch(removedOperation, addedOperation)) {
-			return false;
-		}
-		int closeness = commonBranches(removedOperation, addedOperation);
-		for(UMLOperation otherAddedOperation : addedOperations) {
-			if(otherAddedOperation == addedOperation) {
-				//the variants in branches equally close are paired in their order
-				break;
-			}
-			if(sameSignatureIgnoringBranch(removedOperation, otherAddedOperation) && commonBranches(removedOperation, otherAddedOperation) >= closeness) {
-				return true;
-			}
-		}
-		for(UMLOperation otherAddedOperation : addedOperations.subList(addedOperations.indexOf(addedOperation) + 1, addedOperations.size())) {
-			if(sameSignatureIgnoringBranch(removedOperation, otherAddedOperation) && commonBranches(removedOperation, otherAddedOperation) > closeness) {
-				return true;
-			}
-		}
-		for(UMLOperation otherRemovedOperation : removedOperations) {
-			if(otherRemovedOperation == removedOperation) {
-				break;
-			}
-			if(sameSignatureIgnoringBranch(otherRemovedOperation, addedOperation) && commonBranches(otherRemovedOperation, addedOperation) >= closeness) {
-				return true;
-			}
-		}
-		for(UMLOperation otherRemovedOperation : removedOperations.subList(removedOperations.indexOf(removedOperation) + 1, removedOperations.size())) {
-			if(sameSignatureIgnoringBranch(otherRemovedOperation, addedOperation) && commonBranches(otherRemovedOperation, addedOperation) > closeness) {
-				return true;
-			}
-		}
-		return false;
+		return PreprocessorBranch.closerVariantExists(removedOperation, addedOperation, removedOperations, addedOperations,
+				UMLOperation::getEnclosingPreprocessorBranch, UMLClassBaseDiff::sameSignatureIgnoringBranch);
 	}
 
 	private static boolean sameSignatureIgnoringBranch(UMLOperation operation1, UMLOperation operation2) {
 		return operation1.getName().equals(operation2.getName()) && operation1.getParameterTypeList().equals(operation2.getParameterTypeList());
-	}
-
-	//the number of enclosing preprocessor branches the operations have in common, from the outermost one
-	private static int commonBranches(UMLOperation operation1, UMLOperation operation2) {
-		String[] branches1 = operation1.getPreprocessorBranch() == null ? new String[0] : operation1.getPreprocessorBranch().split(" > ");
-		String[] branches2 = operation2.getPreprocessorBranch() == null ? new String[0] : operation2.getPreprocessorBranch().split(" > ");
-		int common = 0;
-		while(common < branches1.length && common < branches2.length && branches1[common].equals(branches2[common])) {
-			common++;
-		}
-		return common;
 	}
 
 	//the methods renamed with an identical body while another method takes their old name or they take the name of another method, which pairing by signature misses,

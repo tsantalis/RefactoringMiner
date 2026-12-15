@@ -243,4 +243,32 @@
 {
   "repo" : "https://github.com/gwsw/less.git",
   "commit" : "8a6b8185552607993c65502f2b486cfa6b29fc4f"
+},
+{
+  "repo" : "https://github.com/sqlite/sqlite.git",
+  "commit" : "c549e28c674de6d02c17f411fecd74b86bde3c32",
+  "src_files" : [
+    "src/os_win.c"
+  ]
+},
+{
+  "repo" : "https://github.com/curl/curl.git",
+  "commit" : "ff18b2469c765ba357dd4184f8a652ac04b5a30b",
+  "src_files" : [
+    "lib/sha256.c"
+  ]
+},
+{
+  "repo" : "https://github.com/redis/redis.git",
+  "commit" : "cf838038802b6d5049e3368953a3a737dd3aaee5",
+  "src_files" : [
+    "src/crcspeed.c"
+  ]
+},
+{
+  "repo" : "https://github.com/curl/curl.git",
+  "commit" : "616356646159379ab091502cdc90113dc8cc11eb",
+  "src_files" : [
+    "lib/vtls/openssl.c"
+  ]
 }]

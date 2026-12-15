@@ -34,6 +34,7 @@ import org.refactoringminer.util.PrefixSuffixUtils;
 
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.InferredType;
+import gr.uom.java.xmi.PreprocessorBranch;
 import gr.uom.java.xmi.LeafType;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
@@ -1740,7 +1741,13 @@ public abstract class UMLAbstractClassDiff {
 			}
 			UMLAttribute a1 = findAttributeInOriginalClass(before);
 			UMLAttribute a2 = findAttributeInNextClass(after);
+			List<UMLAttribute[]> variantPairs = renamedAttributeVariants(a1, a2);
+			if(!variantPairs.isEmpty()) {
+				a1 = variantPairs.get(0)[0];
+				a2 = variantPairs.get(0)[1];
+			}
 			Set<CandidateAttributeRefactoring> set = renameMap.get(pattern);
+			int refactoringCount = refactorings.size();
 			for(CandidateAttributeRefactoring candidate : set) {
 				if(candidate.getOriginalVariableDeclaration() == null && candidate.getRenamedVariableDeclaration() == null) {
 					if(a1 != null && a2 != null) {
@@ -1927,6 +1934,16 @@ public abstract class UMLAbstractClassDiff {
 						//field is declared in a superclass or outer class
 						candidateAttributeRenames.add(candidate);
 					}
+				}
+			}
+			//the other variants of the renamed attribute, renamed with the same references
+			if(variantPairs.size() > 1 && refactorings.size() > refactoringCount && refactorings.stream().anyMatch(r -> r instanceof RenameAttributeRefactoring rename && rename.getOriginalAttribute() == variantPairs.get(0)[0])) {
+				for(UMLAttribute[] pair : variantPairs.subList(1, variantPairs.size())) {
+					UMLAttributeDiff attributeDiff = new UMLAttributeDiff(pair[0], pair[1], this, modelDiff);
+					if(!attributeDiffList.contains(attributeDiff)) {
+						attributeDiffList.add(attributeDiff);
+					}
+					refactorings.addAll(attributeDiff.getRefactorings(set));
 				}
 			}
 		}
@@ -2364,6 +2381,31 @@ public abstract class UMLAbstractClassDiff {
 		Set<CandidateSplitVariableRefactoring> set = new LinkedHashSet<CandidateSplitVariableRefactoring>();
 		set.add(candidate);
 		splitMap.put(newSplit, set);
+	}
+
+	//the C/C++ and C# variants of a renamed attribute in sibling preprocessor branches, each paired with the variant of the new name in its closest branches,
+	//i.e., int size of #ifdef X[0] with int length of #ifdef X[0] and long size of #ifdef X[1] with long length of #ifdef X[1]; empty without variants
+	public List<UMLAttribute[]> renamedAttributeVariants(UMLAttribute a1, UMLAttribute a2) {
+		List<UMLAttribute[]> pairs = new ArrayList<>();
+		if(a1 == null || a2 == null || a1 instanceof UMLEnumConstant || a2 instanceof UMLEnumConstant) {
+			return pairs;
+		}
+		List<UMLAttribute> variants1 = originalClass.getAttributes().stream().filter(attribute -> attribute.getName().equals(a1.getName())).toList();
+		List<UMLAttribute> variants2 = nextClass.getAttributes().stream().filter(attribute -> attribute.getName().equals(a2.getName())).toList();
+		//only the variants of a preprocessor branch, and not the attributes assigned more than once by a Python module, i.e., tool = known_args.tool and tool = bench_data.tool
+		if(variants1.size() < 2 && variants2.size() < 2 || !variants1.contains(a1) || !variants2.contains(a2) ||
+				variants1.stream().allMatch(attribute -> attribute.getPreprocessorBranch() == null) && variants2.stream().allMatch(attribute -> attribute.getPreprocessorBranch() == null)) {
+			return pairs;
+		}
+		for(UMLAttribute variant1 : variants1) {
+			for(UMLAttribute variant2 : variants2) {
+				if(!PreprocessorBranch.closerVariantExists(variant1, variant2, variants1, variants2, UMLAttribute::getEnclosingPreprocessorBranch, (attribute1, attribute2) -> true)) {
+					pairs.add(new UMLAttribute[] {variant1, variant2});
+					break;
+				}
+			}
+		}
+		return pairs;
 	}
 
 	public UMLAttribute findAttributeInOriginalClass(String attributeName) {

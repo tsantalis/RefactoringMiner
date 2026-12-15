@@ -70,14 +70,20 @@ public class MonacoCore {
 
     private final String srcFileContent;
     private final String dstFileContent;
+    //Monaco removes the byte order mark at the start of a file from its text, i.e., in the C# files of Newtonsoft.Json,
+    //so the content is given without it and the offsets of the AST nodes of that file, which count it, are given one less
+    private final int srcBomLength;
+    private final int dstBomLength;
     private final Map<String, List<PullRequestReviewComment>> comments;
     private final List<Refactoring> refactorings;
     private boolean minimal = false;
 
     public MonacoCore(DirComparator comparator, Diff diff, int id, boolean isMovedDiff, String srcFileContent, String dstFileContent, List<Refactoring> refactorings, Map<String, List<PullRequestReviewComment>> comments) {
         this.comparator = comparator;
-        this.srcFileContent = replaceLoneCarriageReturns(srcFileContent);
-        this.dstFileContent = replaceLoneCarriageReturns(dstFileContent);
+        this.srcBomLength = bomLength(srcFileContent);
+        this.dstBomLength = bomLength(dstFileContent);
+        this.srcFileContent = replaceLoneCarriageReturns(withoutBom(srcFileContent));
+        this.dstFileContent = replaceLoneCarriageReturns(withoutBom(dstFileContent));
         this.showFilenames = true;
         this.diff = diff;
         this.id = id;
@@ -147,6 +153,28 @@ public class MonacoCore {
      * (classic Mac line ending) as CRLF, which shifts every character offset after it.
      * Replacing a lone CR with LF keeps the line structure and the length of the content.
      */
+    private static int bomLength(String content) {
+        return content != null && content.startsWith("\uFEFF") ? 1 : 0;
+    }
+
+    private static String withoutBom(String content) {
+        return bomLength(content) > 0 ? content.substring(1) : content;
+    }
+
+    //the start and end offsets of the node in the text of the editor of its file
+    private int from(Tree t) {
+        return Math.max(0, t.getPos() - bomLength(t));
+    }
+
+    private int to(Tree t) {
+        return Math.max(0, t.getEndPos() - bomLength(t));
+    }
+
+    private int bomLength(Tree t) {
+        Tree root = root(t);
+        return root == diff.src.getRoot() ? srcBomLength : root == diff.dst.getRoot() ? dstBomLength : 0;
+    }
+
     public static String replaceLoneCarriageReturns(String content) {
         if (content == null || content.indexOf('\r') < 0)
             return content;
@@ -286,7 +314,7 @@ public class MonacoCore {
             for (Tree t : diff.src.getRoot().preOrder()) {
                 if (c.getMovedSrcs().contains(t) || c.getUpdatedSrcs().contains(t)) {
                     Tree d = ((ASTDiff)diff).getAllMappings().getDsts(t).iterator().next();
-                    b.append(String.format("[%s, %s, %s, %s], ", t.getPos(), t.getEndPos(), d.getPos(), d.getEndPos()));
+                    b.append(String.format("[%s, %s, %s, %s], ", from(t), to(t), from(d), to(d)));
                 }
                 else {
                     Set<Tree> dsts = astDiff.getAllMappings().getDsts(t);
@@ -295,10 +323,10 @@ public class MonacoCore {
                         if (dst == null) continue;
                         if (isInterfile(astDiff, t, dst)) continue;
                         b.append(String.format("[%s, %s, %s, %s], ",
-                                t.getPos(),
-                                t.getEndPos(),
-                                dst.getPos(),
-                                dst.getEndPos()));
+                                from(t),
+                                to(t),
+                                from(dst),
+                                to(dst)));
                     }
                 }
             }
@@ -313,7 +341,7 @@ public class MonacoCore {
                 if (c.getMovedSrcs().contains(t) || c.getUpdatedSrcs().contains(t)) {
 
                     Tree d = diff.mappings.getDstForSrc(t);
-                    b.append(String.format("[%s, %s, %s, %s], ", t.getPos(), t.getEndPos(), d.getPos(), d.getEndPos()));
+                    b.append(String.format("[%s, %s, %s, %s], ", from(t), to(t), from(d), to(d)));
                 }
             }
             b.append("]").append(",");
@@ -401,8 +429,8 @@ public class MonacoCore {
         			}
         		}
             	b.append("{")
-            	.append("from: ").append(t.getPos())
-            	.append(",").append("to: ").append(t.getEndPos()).append(",")
+            	.append("from: ").append(from(t))
+            	.append(",").append("to: ").append(to(t)).append(",")
             	.append("index: ").append(t.getMetrics().depth).append(",")
             	.append("kind: ").append("\"" + kind + "\"").append(",")
             	.append("tooltip: ").append("\"" + tooltip + "\"").append(",")
@@ -413,8 +441,8 @@ public class MonacoCore {
         else if(kind.equals("updated") && !tooltips.isEmpty()) {
         	for(String tooltip : tooltips) {
             	b.append("{")
-            	.append("from: ").append(t.getPos())
-            	.append(",").append("to: ").append(t.getEndPos()).append(",")
+            	.append("from: ").append(from(t))
+            	.append(",").append("to: ").append(to(t)).append(",")
             	.append("index: ").append(t.getMetrics().depth).append(",")
             	.append("kind: ").append("\"" + kind + "\"").append(",")
             	.append("tooltip: ").append("\"" + tooltip + "\"").append(",")
@@ -423,8 +451,8 @@ public class MonacoCore {
         }
         else {
         	b.append("{")
-        	.append("from: ").append(t.getPos())
-        	.append(",").append("to: ").append(t.getEndPos()).append(",")
+        	.append("from: ").append(from(t))
+        	.append(",").append("to: ").append(to(t)).append(",")
         	.append("index: ").append(t.getMetrics().depth).append(",")
         	.append("kind: ").append("\"" + kind + "\"").append(",")
         	.append("tooltip: ").append("\"" + "\"").append(",")

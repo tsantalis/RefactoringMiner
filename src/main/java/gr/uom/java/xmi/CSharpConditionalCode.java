@@ -157,6 +157,45 @@ final class CSharpConditionalCode {
 					}
 				}
 			}
+			//the fields and enum constants declared in sibling branches, i.e., #if X int size; #else long size; #endif
+			identifyAttributeVariants(umlClass.getAttributes(), sorted, content);
+			identifyAttributeVariants(umlClass.getEnumConstants(), sorted, content);
+			//the members in a branch, variants or not, whose enclosing branches pair the variants of the other version by their closest branches
+			for(UMLOperation operation : operations) {
+				List<int[]> branches = enclosingBranches(operation.getLocationInfo().getStartOffset(), sorted);
+				if(!branches.isEmpty()) {
+					operation.setEnclosingPreprocessorBranch(branchPath(branches, sorted, content));
+				}
+			}
+			for(UMLAttribute attribute : umlClass.getAttributes()) {
+				List<int[]> branches = enclosingBranches(attribute.getLocationInfo().getStartOffset(), sorted);
+				if(!branches.isEmpty()) {
+					attribute.setEnclosingPreprocessorBranch(branchPath(branches, sorted, content));
+				}
+			}
+			for(UMLAttribute attribute : umlClass.getEnumConstants()) {
+				List<int[]> branches = enclosingBranches(attribute.getLocationInfo().getStartOffset(), sorted);
+				if(!branches.isEmpty()) {
+					attribute.setEnclosingPreprocessorBranch(branchPath(branches, sorted, content));
+				}
+			}
+		}
+	}
+
+	private static void identifyAttributeVariants(List<? extends UMLAttribute> attributes, List<List<int[]>> sorted, String content) {
+		for(int i = 0; i < attributes.size(); i++) {
+			for(int j = i + 1; j < attributes.size(); j++) {
+				UMLAttribute first = attributes.get(i);
+				UMLAttribute second = attributes.get(j);
+				if(first.getName().equals(second.getName())) {
+					List<int[]> branches1 = enclosingBranches(first.getLocationInfo().getStartOffset(), sorted);
+					List<int[]> branches2 = enclosingBranches(second.getLocationInfo().getStartOffset(), sorted);
+					if(siblingBranches(branches1, branches2)) {
+						first.setPreprocessorBranch(branchPath(branches1, sorted, content));
+						second.setPreprocessorBranch(branchPath(branches2, sorted, content));
+					}
+				}
+			}
 		}
 	}
 

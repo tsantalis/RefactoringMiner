@@ -427,6 +427,7 @@ public class CppPreprocessor {
 			}
 		}
 		operationOrigins.put(operation, origin);
+		operation.setEnclosingPreprocessorBranch(enclosingPreprocessorBranch(origin));
 		parentContainer.addOperation(operation);
 	}
 
@@ -609,20 +610,36 @@ public class CppPreprocessor {
 		return canonicalType.toString();
 	}
 
+	//a field declared in sibling branches of a conditional group is kept in every branch, i.e., #ifdef X int size; #else long size; #endif,
+	//and each variant is identified by its enclosing branches, like the variants of the functions
 	void addAttribute(UMLAbstractClass parentContainer, UMLAttribute attribute, IASTNode origin) {
-		if(retainModelElement(attribute, origin, parentContainer.getAttributes(), attributeOrigins,
-				(first, second) -> first.getName().equals(second.getName()),
-				inactiveSibling -> removeByIdentity(parentContainer.getAttributes(), inactiveSibling))) {
-			parentContainer.addAttribute(attribute);
-		}
+		identifyAttributeVariants(parentContainer.getAttributes(), attribute, origin);
+		parentContainer.addAttribute(attribute);
 	}
 
 	void addEnumConstant(UMLAbstractClass parentContainer, UMLEnumConstant attribute, IASTNode origin) {
-		if(retainModelElement(attribute, origin, parentContainer.getAttributes(), attributeOrigins,
-				(first, second) -> first.getName().equals(second.getName()),
-				inactiveSibling -> removeByIdentity(parentContainer.getAttributes(), inactiveSibling))) {
-			parentContainer.addEnumConstant(attribute);
+		identifyAttributeVariants(parentContainer.getEnumConstants(), attribute, origin);
+		parentContainer.addEnumConstant(attribute);
+	}
+
+	private void identifyAttributeVariants(List<? extends UMLAttribute> existingAttributes, UMLAttribute attribute, IASTNode origin) {
+		for(UMLAttribute existing : existingAttributes) {
+			IASTNode existingOrigin = attributeOrigins.get(existing);
+			if(existingOrigin != null && existing.getName().equals(attribute.getName()) && areSiblingBranches(existingOrigin, origin)) {
+				if(existing.getPreprocessorBranch() == null) {
+					existing.setPreprocessorBranch(preprocessorBranch(existingOrigin));
+				}
+				attribute.setPreprocessorBranch(preprocessorBranch(origin));
+			}
 		}
+		attributeOrigins.put(attribute, origin);
+		attribute.setEnclosingPreprocessorBranch(enclosingPreprocessorBranch(origin));
+	}
+
+	//the branches enclosing the node, or null outside the conditional groups
+	private String enclosingPreprocessorBranch(IASTNode node) {
+		String branch = preprocessorBranch(node);
+		return branch.isEmpty() ? null : branch;
 	}
 
 	void addImport(UMLAbstractClass parentContainer, UMLImport umlImport, IASTNode origin) {

@@ -31,7 +31,9 @@ public class UMLClassDiff extends UMLClassBaseDiff {
 			if(matchingAttribute == null && originalClass.getTypeDeclarationKind().equals("class") && nextClass.getTypeDeclarationKind().equals("enum")) {
 				matchingAttribute = nextClass.containsEnumConstantWithSameName(attribute);
 			}
-    		if(matchingAttribute == null) {
+			//a variant of a preprocessor branch whose counterpart is paired with the variant of a closer branch is removed,
+			//i.e., CSharpAssemblyName of #else when the #if !SILVERLIGHT group is removed and its #if variant is kept (Newtonsoft.Json 44bc7ea246)
+    		if(matchingAttribute == null || closerPreprocessorVariantExists(attribute, matchingAttribute, UMLAttribute::equals)) {
     			this.reportRemovedAttribute(attribute);
     		}
     		else {
@@ -59,7 +61,7 @@ public class UMLClassDiff extends UMLClassBaseDiff {
     		if(matchingAttribute == null && originalClass.getTypeDeclarationKind().equals("enum") && nextClass.getTypeDeclarationKind().equals("class")) {
 				matchingAttribute = originalClass.containsEnumConstantWithSameName(attribute);
 			}
-    		if(matchingAttribute == null) {
+    		if(matchingAttribute == null || closerPreprocessorVariantExists(matchingAttribute, attribute, UMLAttribute::equals)) {
     			this.reportAddedAttribute(attribute);
     		}
     		else {

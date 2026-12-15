@@ -963,8 +963,9 @@ class CppFileProcessorTest {
 		assertNull(findOperation(inactiveOnlyContainer.getOperations(), "value").getPreprocessorBranch());
 	}
 
+	//a field declared in sibling branches is kept in every branch, and each variant is identified by its enclosing branches, like the variants of the functions
 	@Test
-	void filtersCppSiblingFieldsAtDeclaratorGranularity() {
+	void keepsCppSiblingFieldsAsVariantsAtDeclaratorGranularity() {
 		String filePath = "src/fields.cpp";
 		String fileContent = String.join("\n",
 				"struct Fields {",
@@ -980,10 +981,14 @@ class CppFileProcessorTest {
 				.map(UMLAttribute::getName)
 				.toList();
 
-		assertEquals(2, attributeNames.size());
-		assertEquals(1, attributeNames.stream().filter("shared"::equals).count());
+		assertEquals(3, attributeNames.size());
 		assertTrue(attributeNames.contains("inactiveOnly"));
-		assertEquals("long", findAttribute(fields.getAttributes(), "shared").getType().toString());
+		List<UMLAttribute> shared = fields.getAttributes().stream().filter(attribute -> attribute.getName().equals("shared")).toList();
+		assertEquals(List.of("int", "long"), shared.stream().map(attribute -> attribute.getType().toString()).toList());
+		assertEquals(List.of("#if 0[0]", "#if 0[1]"), shared.stream().map(UMLAttribute::getPreprocessorBranch).toList());
+		//not a variant, but its enclosing branch pairs it with the variants of the other version
+		assertNull(findAttribute(fields.getAttributes(), "inactiveOnly").getPreprocessorBranch());
+		assertEquals("#if 0[0]", findAttribute(fields.getAttributes(), "inactiveOnly").getEnclosingPreprocessorBranch());
 	}
 
 	@Test
@@ -2316,6 +2321,62 @@ class CppFileProcessorTest {
 				.orElseThrow(() -> new AssertionError("Expected statement: " + statementText));
 		assertTrue(operation.getVariableDeclarationsInScope(statement.getLocationInfo()).stream()
 				.anyMatch(variableDeclaration -> variableDeclaration.getVariableName().equals(variableName)));
+	}
+
+	private static final String FIELD_VARIANTS = String.join("\n",
+			"struct S {",
+			"#ifdef X",
+			"  int size;",
+			"#else",
+			"  long size;",
+			"#endif",
+			"  int count;",
+			"};",
+			"int total(struct S *s) { return s->size + s->count; }") + "\n";
+
+	private static List<String> refactorings(String before, String after) throws Exception {
+		String filePath = "src/variants.c";
+		return processCppModel(filePath, before).diff(processCppModel(filePath, after)).getRefactorings().stream().map(Object::toString).toList();
+	}
+
+	//each variant of a field is paired with the variant of its branch, i.e., int size of #ifdef X with int size, not with long size of #else
+	@Test
+	void pairsCppFieldVariantsByTheirBranch() throws Exception {
+		assertEquals(List.of("Change Attribute Type\tsize : int to size : short in class variants.S"),
+				refactorings(FIELD_VARIANTS, FIELD_VARIANTS.replace("  int size;", "  short size;")));
+		assertEquals(List.of("Change Attribute Type\tsize : long to size : long long in class variants.S"),
+				refactorings(FIELD_VARIANTS, FIELD_VARIANTS.replace("  long size;", "  long long size;")));
+	}
+
+	//the references renamed once rename every variant of the field
+	@Test
+	void renamesEveryCppFieldVariant() throws Exception {
+		String after = FIELD_VARIANTS.replace("  int size;", "  int length;").replace("  long size;", "  long length;").replace("s->size", "s->length");
+		assertEquals(List.of("Rename Attribute\tsize : int to length : int in class variants.S", "Rename Attribute\tsize : long to length : long in class variants.S"),
+				refactorings(FIELD_VARIANTS, after).stream().sorted().toList());
+	}
+
+	//a variant whose sibling is renamed is no longer a variant, but its enclosing branch still pairs it with the variant of the same branch,
+	//i.e., long size of #else with long size, and not int size of #ifdef X, renamed without references
+	@Test
+	void pairsCppVariantsWhoseSiblingIsRenamedByTheirBranch() throws Exception {
+		assertEquals(List.of(), refactorings(FIELD_VARIANTS, FIELD_VARIANTS.replace("  int size;", "  int length;")));
+		String functions = String.join("\n",
+				"#ifdef X",
+				"int f(int a)",
+				"{",
+				"  int r = a * 2;",
+				"  return r;",
+				"}",
+				"#else",
+				"int f(int a)",
+				"{",
+				"  long q = a + 7;",
+				"  return (int) q;",
+				"}",
+				"#endif") + "\n";
+		assertEquals(List.of("Rename Method\tpublic f(a int) : int renamed to public h(a int) : int in class variants"),
+				refactorings(functions, functions.replaceFirst("int f\\(int a\\)", "int h(int a)")));
 	}
 
 	private static UMLModel processCppModel(String filePath, String fileContent) {

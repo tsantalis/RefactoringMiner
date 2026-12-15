@@ -108,7 +108,7 @@ public class UMLPreprocessorStatementListDiff {
 		removeByIdentity(newStatementsCopy, newToBeRemoved);
 		oldToBeRemoved.clear();
 		newToBeRemoved.clear();
-		pairConditionalsWithChangedCondition(oldStatementsCopy, newStatementsCopy);
+		pairConditionalsWithChangedCondition(oldStatementsCopy, newStatementsCopy, oldStatements, newStatements);
 		//check if some of the remaining statements of the same type have equal values, i.e., #define A 0 -> #define B 0, but not #if 0 -> #define B 0
 		for(UMLPreprocessorStatement oldStatement : oldStatementsCopy) {
 			if(oldStatement.getValue().isPresent()) {
@@ -158,19 +158,26 @@ public class UMLPreprocessorStatementListDiff {
 	private static final double CONDITIONAL_BLOCK_SIMILARITY = 0.5;
 
 	//the remaining opening conditional directives of the same type and scope, whose blocks are similar, have a changed condition,
-	//and their #elif, #else and #endif correspond, i.e., #ifndef CONFIG_ARCH_THREAD_INFO_ALLOCATOR ... #endif -> #ifndef CONFIG_ARCH_THREAD_STACK_ALLOCATOR ... #endif
-	private void pairConditionalsWithChangedCondition(List<UMLPreprocessorStatement> oldStatements, List<UMLPreprocessorStatement> newStatements) {
+	//and their #elif, #else and #endif correspond, i.e., #ifndef CONFIG_ARCH_THREAD_INFO_ALLOCATOR ... #endif -> #ifndef CONFIG_ARCH_THREAD_STACK_ALLOCATOR ... #endif;
+	//the blocks are similar when either the whole groups or the branches the opening directives control, up to their first #elif or #else, are,
+	//so that the code removed from an #else branch does not hide the changed condition, i.e., #ifdef USE_OPENSSL -> #ifdef USE_OPENSSL_SHA256
+	//with the generic implementation of the #else removed (curl ff18b2469c), and the reordered branches do not hide it either,
+	//i.e., #ifdef HAVE_BORINGSSL_LIKE typedef uint32_t ... -> #ifdef LIBRESSL_VERSION_NUMBER typedef long ... (curl 6163566461)
+	private void pairConditionalsWithChangedCondition(List<UMLPreprocessorStatement> oldStatements, List<UMLPreprocessorStatement> newStatements,
+			List<UMLPreprocessorStatement> allOldStatements, List<UMLPreprocessorStatement> allNewStatements) {
 		Map<UMLPreprocessorStatement, UMLPreprocessorStatement> pairedOpenings = new IdentityHashMap<>();
 		for(UMLPreprocessorStatement oldStatement : oldStatements) {
 			if(!oldStatement.isOpeningConditional() || oldStatement.getBlockText().isEmpty()) {
 				continue;
 			}
+			String oldBranch = openingBranchText(oldStatement, allOldStatements);
 			UMLPreprocessorStatement best = null;
 			double bestSimilarity = CONDITIONAL_BLOCK_SIMILARITY;
 			for(UMLPreprocessorStatement newStatement : newStatements) {
 				if(newStatement.getType() == oldStatement.getType() && newStatement.getBlockText().isPresent() && !pairedOpenings.containsValue(newStatement) &&
 						newStatement.getEnclosingFunction().equals(oldStatement.getEnclosingFunction())) {
-					double similarity = tokenSimilarity(oldStatement.getBlockText().get(), newStatement.getBlockText().get());
+					double similarity = Math.max(tokenSimilarity(oldStatement.getBlockText().get(), newStatement.getBlockText().get()),
+							tokenSimilarity(oldBranch, openingBranchText(newStatement, allNewStatements)));
 					if(similarity >= bestSimilarity) {
 						bestSimilarity = similarity;
 						best = newStatement;
@@ -252,10 +259,12 @@ public class UMLPreprocessorStatementListDiff {
 			}
 			return -1;
 		}
-		if(equalIndices.size() <= 1) {
-			return equalIndices.isEmpty() ? -1 : equalIndices.get(0);
+		if(equalIndices.isEmpty()) {
+			return -1;
 		}
-		//the equal directives in the same function body, or at file scope, i.e., #ifdef X around declarations is not paired with #ifdef X in a function body
+		//the equal directives in the same function body, or at file scope, i.e., #ifdef X around declarations is not paired with #ifdef X in a function body,
+		//also when there is only one, i.e., the added #ifdef LIBRESSL_VERSION_NUMBER around typedef long ctx_option_t; of curl lib/vtls/openssl.c
+		//is not paired with the one in the body of Curl_ossl_version(), which the one in the new body gets
 		List<Integer> sameScopeIndices = new ArrayList<>();
 		for(int index : equalIndices) {
 			if(candidates.get(index).getEnclosingFunction().equals(statement.getEnclosingFunction())) {
@@ -310,6 +319,19 @@ public class UMLPreprocessorStatementListDiff {
 			}
 		}
 		return false;
+	}
+
+	//the text of the branch controlled by an opening conditional directive, from the directive to its first #elif, #else or #endif
+	private static String openingBranchText(UMLPreprocessorStatement opening, List<UMLPreprocessorStatement> statements) {
+		String blockText = opening.getBlockText().get();
+		int start = opening.getLocationInfo().getStartOffset();
+		int end = start + blockText.length();
+		for(UMLPreprocessorStatement statement : statements) {
+			if(statement.getPrevious().isPresent() && statement.getPrevious().get() == opening) {
+				end = Math.min(end, statement.getLocationInfo().getStartOffset());
+			}
+		}
+		return blockText.substring(0, Math.max(0, end - start));
 	}
 
 	//the Jaccard similarity of the identifier and literal tokens of two code blocks

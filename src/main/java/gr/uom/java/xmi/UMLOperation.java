@@ -42,6 +42,9 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	private UMLClass.ConditionallyCreated conditionallyCreated = UMLClass.ConditionallyCreated.NO;
 	//the preprocessor branches enclosing a C/C++ function defined in more than one branch of the same conditional group, i.e., #ifdef CONFIG_X[0] > #if A[1]
 	private String preprocessorBranch;
+	//the branches enclosing a C/C++ function in a conditional group, variant or not, used only to pair the variants by their closest branches,
+	//i.e., f() of #ifdef X[1] with f() of #ifdef X[1] when f() of #ifdef X[0] is renamed and f() is no longer a variant
+	private String enclosingPreprocessorBranch;
 	private List<UMLParameter> parameters;
 	private String className;
 	private boolean isConstructor;
@@ -331,6 +334,14 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 
 	public void setPreprocessorBranch(String preprocessorBranch) {
 		this.preprocessorBranch = preprocessorBranch;
+	}
+
+	public String getEnclosingPreprocessorBranch() {
+		return enclosingPreprocessorBranch != null ? enclosingPreprocessorBranch : preprocessorBranch;
+	}
+
+	public void setEnclosingPreprocessorBranch(String enclosingPreprocessorBranch) {
+		this.enclosingPreprocessorBranch = enclosingPreprocessorBranch;
 	}
 
 	public void setAbstract(boolean isAbstract) {

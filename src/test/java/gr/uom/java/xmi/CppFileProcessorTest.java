@@ -2294,6 +2294,29 @@ class CppFileProcessorTest {
 		assertEquals(List.of("a", "b", "d"), model.getClassList().get(0).getOperations().stream().map(UMLOperation::getName).toList());
 	}
 
+	//issue #1249 regression: CDT reads the constructor CV_WRAP Dictionary(); as a function of type CV_WRAP, which is still a macro,
+	//so in CV_WRAP Mat getMarkerBits(...) Mat was defined as empty and the class was lost (opencv aruco_dictionary.hpp)
+	@Test
+	void keepsClassWithConstructorAfterUnknownMacro() {
+		String fileContent = String.join("\n",
+				"namespace cv {",
+				"class CV_EXPORTS_W_SIMPLE Dictionary {",
+				"public:",
+				"    CV_PROP_RW Mat bytesList;",
+				"    CV_WRAP Dictionary();",
+				"    CV_WRAP Mat getMarkerBits(int markerId) const;",
+				"};",
+				"CV_EXPORTS Dictionary getPredefinedDictionary(int name);",
+				"}") + "\n";
+
+		UMLModel model = processCppModel("src/dictionary.hpp", fileContent);
+
+		UMLClass dictionary = model.getClassList().stream().filter(c -> c.getNonQualifiedName().equals("Dictionary")).findFirst().orElseThrow();
+		assertEquals(List.of("Dictionary", "getMarkerBits"), dictionary.getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("bytesList"), dictionary.getAttributes().stream().map(UMLAttribute::getName).toList());
+		assertEquals("Mat", dictionary.getAttributes().get(0).getType().toString());
+	}
+
 	private static UMLAttribute findAttribute(List<UMLAttribute> attributes, String name) {
 		return attributes.stream()
 				.filter(attribute -> attribute.getName().equals(name))

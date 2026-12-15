@@ -1922,7 +1922,9 @@ public class CppFileProcessor {
 	//the names of the types of the variables declared with an initializer in the file, which are not macros, i.e., HRESULT in HRESULT hr = S_OK;,
 	//but not of the declarators in parentheses, which is how CDT reads a macro call with an initializer, i.e., DUCKDB_GUARDED_BY(lock) = e
 	//in ExternalInputEventState state DUCKDB_GUARDED_BY(lock) = e;
-	//the names of the types of the functions and variables that CDT parsed in the file, i.e., u64 of static u64 f(int x) {...}
+	//the names of the types of the functions and variables that CDT parsed in the file, i.e., u64 of static u64 f(int x) {...},
+	//but not of the constructors, which CDT reads as functions of the macro before them, i.e., CV_WRAP in CV_WRAP Dictionary(); of class Dictionary
+	//in opencv aruco_dictionary.hpp
 	private static Set<String> declaredTypes(IASTTranslationUnit translationUnit) {
 		Set<String> types = new HashSet<>();
 		translationUnit.accept(new ASTVisitor() {
@@ -1934,13 +1936,29 @@ public class CppFileProcessor {
 			public int visit(IASTDeclaration declaration) {
 				IASTDeclSpecifier specifier = declaration instanceof IASTFunctionDefinition definition ? definition.getDeclSpecifier() :
 					declaration instanceof IASTSimpleDeclaration simple && simple.getDeclarators().length > 0 ? simple.getDeclSpecifier() : null;
-				if(specifier instanceof IASTNamedTypeSpecifier named && isPartOfFile(declaration)) {
+				IASTDeclarator declarator = declaration instanceof IASTFunctionDefinition definition ? definition.getDeclarator() :
+					declaration instanceof IASTSimpleDeclaration simple && simple.getDeclarators().length > 0 ? simple.getDeclarators()[0] : null;
+				if(specifier instanceof IASTNamedTypeSpecifier named && isPartOfFile(declaration) && !isConstructor(declarator, declaration)) {
 					types.add(named.getName().getLastName().toString());
 				}
 				return PROCESS_CONTINUE;
 			}
 		});
 		return types;
+	}
+
+	//a function declarator named as its class, inside the class (Dictionary() of class Dictionary) or qualified by it (Dictionary::Dictionary())
+	private static boolean isConstructor(IASTDeclarator declarator, IASTDeclaration declaration) {
+		if(!(declarator instanceof IASTFunctionDeclarator)) {
+			return false;
+		}
+		IASTName name = declarator.getName();
+		String functionName = name.getLastName().toString();
+		if(name instanceof ICPPASTQualifiedName qualified) {
+			ICPPASTNameSpecifier[] qualifier = qualified.getQualifier();
+			return qualifier.length > 0 && functionName.equals(qualifier[qualifier.length - 1].toString());
+		}
+		return declaration.getParent() instanceof IASTCompositeTypeSpecifier composite && functionName.equals(composite.getName().getLastName().toString());
 	}
 
 	private static Set<String> initializedVariableTypes(IASTTranslationUnit translationUnit) {

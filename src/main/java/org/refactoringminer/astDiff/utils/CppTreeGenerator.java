@@ -4347,6 +4347,17 @@ public class CppTreeGenerator {
 					j++;
 				}
 			}
+			//the call of a macro used as a statement without a semicolon after it, i.e., MUTEX_LOGIC( sqlite3_mutex *pMutex; ) of SQLite or UNITTEST_BEGIN(t1610_setup()) of curl,
+			//is a call statement like the same call in an inactive branch, instead of its code parsed again without the macro,
+			//i.e., a declaration of the type MUTEX_LOGIC( sqlite3_mutex *pMutex; ) or an ERROR for an argument holding statements
+			if(reparse(statement) && !blockInCode(statement) && content.substring(start(statement), end).stripTrailing().endsWith(")")) {
+				Node call = macroCallStatement(start(statement), end, true);
+				if(call != null) {
+					children.add(call);
+					i = j - 1;
+					continue;
+				}
+			}
 			if(j > i + 1) {
 				List<Node> nodes = reparse(start(statement), end, Context.BLOCK);
 				Node call = failed(nodes) ? macroCallStatement(start(statement), end) : null;

@@ -104,6 +104,10 @@ public class CSharpModelAdapter {
         for (LangTypeDeclaration nested : type.getNestedTypes()) {
             addClass(model, nested, packageName.isEmpty() ? type.getName() : packageName + "." + type.getName(), filename, imports, fileContent, comments);
         }
+        //the class takes the comments left in its range after its nested types took theirs, i.e., the /// docs of a nested class and its members
+        LocationInfo locationInfo = umlClass.getLocationInfo();
+        distributeComments(comments, locationInfo, umlClass.getAnnotations(), umlClass.getComments(), fileContent);
+        umlClass.setJavadoc(javadoc(umlClass.getComments(), locationInfo, UMLAdapterUtil.extractSourceFolder(filename), filename, fileContent));
         return umlClass;
     }
 
@@ -149,8 +153,6 @@ public class CSharpModelAdapter {
             LocationInfo attributeLocation = attribute.getVariableDeclaration() != null ? attribute.getVariableDeclaration().getLocationInfo() : attribute.getLocationInfo();
             attribute.setJavadoc(javadoc(attribute.getComments(), attributeLocation, sourceFolder, filename, fileContent));
         }
-        distributeComments(comments, locationInfo, umlClass.getAnnotations(), umlClass.getComments(), fileContent);
-        umlClass.setJavadoc(javadoc(umlClass.getComments(), locationInfo, sourceFolder, filename, fileContent));
         return umlClass;
     }
 

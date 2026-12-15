@@ -20,6 +20,7 @@ import java.util.Set;
  * <p>
  * The switch sections of the tree-sitter trees are changed to hold only their labels, as the trees of the generator (see labelOnlySwitchSections).
  * Each file is counted as identical, as differing only in known tree-sitter misparses (the subtrees are skipped on both sides),
+ * as differing first in the placement of a #if group (a deliberate deviation, see isDirectivePlacement),
  * as having tree-sitter ERROR/MISSING nodes, or as different. The different files are grouped by their first difference, with a sample each.
  * Not a unit test: run with {@code ./gradlew csharpTreeSitterComparison -PtreeSitterDump=tree-sitter.txt [-Preport=report.txt]}.
  */
@@ -47,7 +48,7 @@ public class CSharpTreeSitterComparison {
 		Map<String, String> samples = new HashMap<>();
 		List<String> exceptions = new ArrayList<>();
 		List<String> uncovered = new ArrayList<>();
-		int files = 0, same = 0, misparseOnly = 0, different = 0, treeSitterErrors = 0;
+		int files = 0, same = 0, misparseOnly = 0, directivePlacement = 0, different = 0, treeSitterErrors = 0;
 		try(BufferedReader reader = Files.newBufferedReader(dump, StandardCharsets.UTF_8)) {
 			String line = reader.readLine();
 			while(line != null) {
@@ -86,6 +87,9 @@ public class CSharpTreeSitterComparison {
 				else if(hasErrors(expected)) {
 					treeSitterErrors++;
 				}
+				else if(isDirectivePlacement(expected, actual, difference[0], difference[1])) {
+					directivePlacement++;
+				}
 				else {
 					different++;
 					int i = difference[0], j = difference[1];
@@ -96,8 +100,8 @@ public class CSharpTreeSitterComparison {
 			}
 		}
 		try(PrintWriter writer = new PrintWriter(report.toFile(), StandardCharsets.UTF_8)) {
-			String summary = String.format("files %d identical %d misparse-only %d different %d tree-sitter-errors %d exceptions %d text-not-in-leaves %d",
-					files, same, misparseOnly, different, treeSitterErrors, exceptions.size(), uncovered.size());
+			String summary = String.format("files %d identical %d misparse-only %d directive-placement %d different %d tree-sitter-errors %d exceptions %d text-not-in-leaves %d",
+					files, same, misparseOnly, directivePlacement, different, treeSitterErrors, exceptions.size(), uncovered.size());
 			System.out.println(summary);
 			writer.println(summary);
 			writer.println();
@@ -126,6 +130,13 @@ public class CSharpTreeSitterComparison {
 			}
 			if(expected.get(i).equals(actual[j])) {
 				i++;
+				j++;
+				continue;
+			}
+			int docEnd = documentationComment(expected, i, actual[j]);
+			if(docEnd > i) {
+				//a deliberate deviation: the consecutive /// lines of a documentation comment are one comment, tree-sitter has one per line
+				i = docEnd;
 				j++;
 				continue;
 			}
@@ -229,6 +240,42 @@ public class CSharpTreeSitterComparison {
 			}
 		}
 		return false;
+	}
+
+	//a deliberate deviation: a #if group at the edge of a declaration, of its attribute lists or of an else clause is not a node of ours;
+	//its code stays in the declaration or statement and its directives are preproc_call nodes, as in the C++ trees,
+	//so the trees differ from the first directive on, where ours has a preproc_call or tree-sitter a node holding the group
+	private static boolean isDirectivePlacement(List<String> expected, String[] actual, int i, int j) {
+		if(j < actual.length && actual[j].split(" ", 3)[1].equals("preproc_call")) {
+			return true;
+		}
+		if(i >= expected.size()) {
+			return false;
+		}
+		int depth = depth(expected.get(i));
+		for(int k = i; k < expected.size() && (k == i || depth(expected.get(k)) > depth); k++) {
+			if(expected.get(k).split(" ", 3)[1].startsWith("preproc_if")) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the index after the tree-sitter /// comments, starting at i, that our documentation comment covers exactly, or -1
+	private static int documentationComment(List<String> expected, int i, String actual) {
+		String[] a = actual.split(" ", 5);
+		if(!a[1].equals("comment") || a.length < 5 || !a[4].startsWith("///")) {
+			return -1;
+		}
+		int k = i;
+		for(; k < expected.size(); k++) {
+			String[] e = expected.get(k).split(" ", 5);
+			if(!e[0].equals(a[0]) || !e[1].equals("comment") || e.length < 5 || !e[4].startsWith("///") ||
+					(k == i && !e[2].equals(a[2])) || Integer.parseInt(e[3]) > Integer.parseInt(a[3])) {
+				break;
+			}
+		}
+		return k > i + 1 && expected.get(k - 1).split(" ", 5)[3].equals(a[3]) ? k : -1;
 	}
 
 	private static int depth(String line) {

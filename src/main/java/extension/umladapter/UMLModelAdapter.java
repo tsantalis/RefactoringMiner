@@ -58,7 +58,9 @@ public class UMLModelAdapter {
     static void distributeAttributeComments(List<UMLComment> compilationUnitComments, UMLClass umlClass, String fileContent) {
         for (UMLAttribute attribute : umlClass.getAttributes()) {
             LocationInfo attributeLocationInfo = attribute.getVariableDeclaration() != null ? attribute.getVariableDeclaration().getLocationInfo() : attribute.getLocationInfo();
-            distributeComments(compilationUnitComments, attributeLocationInfo, List.of(), attribute.getComments(), fileContent);
+            //the comments before its annotations belong to it too, i.e., the /// doc before [FieldOffset(0)] public byte Blue;
+            List<UMLAnnotation> annotations = attribute.getVariableDeclaration() != null ? attribute.getAnnotations() : List.of();
+            distributeComments(compilationUnitComments, attributeLocationInfo, annotations, attribute.getComments(), fileContent);
         }
     }
 
@@ -74,7 +76,8 @@ public class UMLModelAdapter {
         if(commentLocationInfo.getEndOffset() > declarationStartOffset) {
             return false;
         }
-        String gap = fileContent.substring(commentLocationInfo.getEndOffset(), declarationStartOffset);
+        //the [ of a C# attribute section, and its target, i.e., [ and field: of [field: NonSerialized], belong to the first attribute
+        String gap = fileContent.substring(commentLocationInfo.getEndOffset(), declarationStartOffset).replaceFirst("\\[\\s*(\\w+\\s*:\\s*)?$", "");
         return gap.isBlank() && gap.chars().filter(c -> c == '\n').count() <= 1;
     }
 

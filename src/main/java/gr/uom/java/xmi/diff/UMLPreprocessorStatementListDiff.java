@@ -12,6 +12,7 @@ import java.util.Set;
 
 import org.apache.commons.lang3.tuple.Pair;
 
+import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLPreprocessorStatement;
 
 public class UMLPreprocessorStatementListDiff {
@@ -20,7 +21,15 @@ public class UMLPreprocessorStatementListDiff {
 	private List<Pair<UMLPreprocessorStatement, UMLPreprocessorStatement>> commonStatements;
 	private List<Pair<UMLPreprocessorStatement, UMLPreprocessorStatement>> changedStatements;
 
+	//the functions the class diff paired, in both directions, so that the directives in their bodies are paired only with each other
+	private final Map<UMLOperation, UMLOperation> pairedOperations;
+
 	public UMLPreprocessorStatementListDiff(List<UMLPreprocessorStatement> oldStatements, List<UMLPreprocessorStatement> newStatements) {
+		this(oldStatements, newStatements, new IdentityHashMap<>());
+	}
+
+	public UMLPreprocessorStatementListDiff(List<UMLPreprocessorStatement> oldStatements, List<UMLPreprocessorStatement> newStatements, Map<UMLOperation, UMLOperation> pairedOperations) {
+		this.pairedOperations = pairedOperations;
 		this.changedStatements = new ArrayList<>();
 		this.commonStatements = new ArrayList<>();
 		Map<UMLPreprocessorStatement, UMLPreprocessorStatement> pairedOldToNew = new IdentityHashMap<>();
@@ -176,7 +185,7 @@ public class UMLPreprocessorStatementListDiff {
 			double bestSimilarity = CONDITIONAL_BLOCK_SIMILARITY;
 			for(UMLPreprocessorStatement newStatement : newStatements) {
 				if(newStatement.getType() == oldStatement.getType() && newStatement.getBlockText().isPresent() && !pairedOpenings.containsValue(newStatement) &&
-						newStatement.getEnclosingFunction().equals(oldStatement.getEnclosingFunction())) {
+						sameScope(newStatement, oldStatement)) {
 					double similarity = Math.max(tokenSimilarity(oldStatement.getBlockText().get(), newStatement.getBlockText().get()),
 							tokenSimilarity(oldBranch, openingBranchText(newStatement, allNewStatements)));
 					if(similarity >= bestSimilarity) {
@@ -307,7 +316,7 @@ public class UMLPreprocessorStatementListDiff {
 
 	//the equal statement corresponding to the given one, i.e., among several #if LANG_CXX11, the one controlling the same declarations,
 	//and for an #else, #elif or #endif, the one following the counterpart of its #if
-	private static int indexOfCorrespondingStatement(UMLPreprocessorStatement statement, List<UMLPreprocessorStatement> candidates,
+	private int indexOfCorrespondingStatement(UMLPreprocessorStatement statement, List<UMLPreprocessorStatement> candidates,
 			Map<UMLPreprocessorStatement, UMLPreprocessorStatement> paired, List<UMLPreprocessorStatement> siblings) {
 		List<Integer> equalIndices = new ArrayList<>();
 		for(int i=0; i<candidates.size(); i++) {
@@ -333,7 +342,7 @@ public class UMLPreprocessorStatementListDiff {
 		//is not paired with the one in the body of Curl_ossl_version(), which the one in the new body gets
 		List<Integer> sameScopeIndices = new ArrayList<>();
 		for(int index : equalIndices) {
-			if(candidates.get(index).getEnclosingFunction().equals(statement.getEnclosingFunction())) {
+			if(sameScope(candidates.get(index), statement)) {
 				sameScopeIndices.add(index);
 			}
 		}
@@ -373,18 +382,31 @@ public class UMLPreprocessorStatementListDiff {
 	//another equal directive of the same side in the same scope, not paired yet, has a block more similar to the candidate, so that it gets the candidate,
 	//i.e., #ifdef DYNAMIC_CRC_TABLE around the functions making the tables of zlib crc32.c gets the one of the parent version, which also had the tables,
 	//and the added #ifdef DYNAMIC_CRC_TABLE around the table of powers before it does not
-	private static boolean moreSimilarSibling(UMLPreprocessorStatement statement, UMLPreprocessorStatement candidate, List<UMLPreprocessorStatement> siblings) {
+	private boolean moreSimilarSibling(UMLPreprocessorStatement statement, UMLPreprocessorStatement candidate, List<UMLPreprocessorStatement> siblings) {
 		if(statement.getBlockText().isEmpty() || candidate.getBlockText().isEmpty()) {
 			return false;
 		}
 		double similarity = tokenSimilarity(statement.getBlockText().get(), candidate.getBlockText().get());
 		for(UMLPreprocessorStatement sibling : siblings) {
-			if(sibling != statement && sibling.equals(statement) && sibling.getEnclosingFunction().equals(candidate.getEnclosingFunction()) && sibling.getBlockText().isPresent() &&
+			if(sibling != statement && sibling.equals(statement) && sameScope(sibling, candidate) && sibling.getBlockText().isPresent() &&
 					tokenSimilarity(sibling.getBlockText().get(), candidate.getBlockText().get()) > similarity) {
 				return true;
 			}
 		}
 		return false;
+	}
+
+	//two directives of different versions are in the same scope: in the bodies of two functions the class diff paired, or else in functions with the same name or both at file scope,
+	//i.e., the #if in Remove(TKey key) is not paired with the one in its overload Remove(object key) (Newtonsoft.Json 44bc7ea2 DictionaryWrapper.cs)
+	private boolean sameScope(UMLPreprocessorStatement statement1, UMLPreprocessorStatement statement2) {
+		UMLOperation operation1 = statement1.getEnclosingOperation();
+		UMLOperation operation2 = statement2.getEnclosingOperation();
+		UMLOperation pair1 = operation1 != null ? pairedOperations.get(operation1) : null;
+		UMLOperation pair2 = operation2 != null ? pairedOperations.get(operation2) : null;
+		if(pair1 != null || pair2 != null) {
+			return pair1 == operation2;
+		}
+		return statement1.getEnclosingFunction().equals(statement2.getEnclosingFunction());
 	}
 
 	//the text of the branch controlled by an opening conditional directive, from the directive to its first #elif, #else or #endif

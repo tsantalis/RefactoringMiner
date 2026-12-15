@@ -91,9 +91,15 @@ public class CSharpFileProcessor {
 						owner = umlClass;
 					}
 				}
-				for(UMLOperation operation : owner.getOperations()) {
+				//the accessors of a property are functions too, i.e., get_Keys of public ICollection<TKey> Keys { get { ... } }
+				List<UMLOperation> functions = new ArrayList<>(owner.getOperations());
+				for(UMLAttribute attribute : owner.getAttributes()) {
+					attribute.getCustomGetter().ifPresent(functions::add);
+					attribute.getCustomSetter().ifPresent(functions::add);
+				}
+				for(UMLOperation operation : functions) {
 					if(operation.getLocationInfo().subsumes(statement.getLocationInfo())) {
-						statement.setEnclosingFunction(operation.getName());
+						statement.setEnclosingFunction(operation);
 						break;
 					}
 				}

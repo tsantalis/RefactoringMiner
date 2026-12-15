@@ -673,7 +673,7 @@ public class CppFileProcessor {
 		for(UMLClass umlClass : classes) {
 			for(UMLOperation operation : umlClass.getOperations()) {
 				if(operation.getLocationInfo().subsumes(statement.getLocationInfo())) {
-					statement.setEnclosingFunction(operation.getName());
+					statement.setEnclosingFunction(operation);
 					return;
 				}
 			}

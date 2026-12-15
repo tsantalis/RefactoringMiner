@@ -44,6 +44,8 @@ public class UMLPreprocessorStatement implements LocationInfoProvider {
 	private Optional<String> blockText = Optional.empty();
 	//the name of the function whose body contains the directive, which tells apart the equal directives at file scope from those in function bodies
 	private Optional<String> enclosingFunction = Optional.empty();
+	//the function itself, which tells apart the directives in overloads, i.e., Remove(TKey key) and Remove(object key), when the class diff pairs the functions
+	private UMLOperation enclosingOperation;
 
 	public UMLPreprocessorStatement(LocationInfo location, Directive type) {
 		this.location = location;
@@ -107,8 +109,13 @@ public class UMLPreprocessorStatement implements LocationInfoProvider {
 		return blockText;
 	}
 
-	public void setEnclosingFunction(String enclosingFunction) {
-		this.enclosingFunction = Optional.ofNullable(enclosingFunction);
+	public void setEnclosingFunction(UMLOperation enclosingOperation) {
+		this.enclosingOperation = enclosingOperation;
+		this.enclosingFunction = Optional.ofNullable(enclosingOperation != null ? enclosingOperation.getName() : null);
+	}
+
+	public UMLOperation getEnclosingOperation() {
+		return enclosingOperation;
 	}
 
 	public Optional<String> getEnclosingFunction() {

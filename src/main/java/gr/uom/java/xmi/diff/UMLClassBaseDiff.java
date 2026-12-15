@@ -237,6 +237,33 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		operationsProcessed = true;
 	}
 
+	//the operations paired by the body mappers, and the accessors of the paired properties, in both directions
+	private Map<UMLOperation, UMLOperation> pairedOperations() {
+		Map<UMLOperation, UMLOperation> pairs = new IdentityHashMap<>();
+		for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
+			if(mapper.getContainer1() instanceof UMLOperation operation1 && mapper.getContainer2() instanceof UMLOperation operation2) {
+				pairs.put(operation1, operation2);
+				pairs.put(operation2, operation1);
+			}
+		}
+		List<Pair<UMLAttribute, UMLAttribute>> attributePairs = new ArrayList<>(commonAtrributes);
+		for(UMLAttributeDiff attributeDiff : attributeDiffList) {
+			attributePairs.add(Pair.of(attributeDiff.getRemovedAttribute(), attributeDiff.getAddedAttribute()));
+		}
+		for(Pair<UMLAttribute, UMLAttribute> pair : attributePairs) {
+			pairAccessors(pair.getLeft().getCustomGetter(), pair.getRight().getCustomGetter(), pairs);
+			pairAccessors(pair.getLeft().getCustomSetter(), pair.getRight().getCustomSetter(), pairs);
+		}
+		return pairs;
+	}
+
+	private static void pairAccessors(Optional<UMLOperation> accessor1, Optional<UMLOperation> accessor2, Map<UMLOperation, UMLOperation> pairs) {
+		if(accessor1.isPresent() && accessor2.isPresent()) {
+			pairs.put(accessor1.get(), accessor2.get());
+			pairs.put(accessor2.get(), accessor1.get());
+		}
+	}
+
 	public void process() throws RefactoringMinerTimedOutException {
 		processPrimaryConstructors();
 		if(getOriginalClass().getFunctionType().isPresent() && getNextClass().getFunctionType().isPresent()) {
@@ -355,7 +382,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			}
 		}
 		if(getOriginalClass().getPreprocessorStatements().size() > 0 && getNextClass().getPreprocessorStatements().size() > 0) {
-			UMLPreprocessorStatementListDiff diff = new UMLPreprocessorStatementListDiff(getOriginalClass().getPreprocessorStatements(), getNextClass().getPreprocessorStatements());
+			UMLPreprocessorStatementListDiff diff = new UMLPreprocessorStatementListDiff(getOriginalClass().getPreprocessorStatements(), getNextClass().getPreprocessorStatements(), pairedOperations());
 			this.preprocessorStatementListDiff = Optional.of(diff);
 		}
 		if(getOriginalClass().getForwardDeclarations().size() > 0 && getNextClass().getForwardDeclarations().size() > 0) {

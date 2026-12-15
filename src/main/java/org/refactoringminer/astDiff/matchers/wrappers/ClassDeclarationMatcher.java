@@ -353,7 +353,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 Helpers.matchTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
             else
                 Helpers.matchChangedTypeParameters(srcTypeParam,dstTypeParam,mappingStore);
-            if (srcTypeParam.getParent().getType().name.equals(LANG1.TYPE_PARAMETERS) && dstTypeParam.getParent().getType().name.equals(LANG2.TYPE_PARAMETERS)) {
+            //the C# list is a type_parameter_list, i.e., <TKey, TValue> of class DictionaryWrapper<TKey, TValue> (Newtonsoft.Json 44bc7ea2)
+            String srcListType = srcTypeParam.getParent().getType().name;
+            String dstListType = dstTypeParam.getParent().getType().name;
+            if ((srcListType.equals(LANG1.TYPE_PARAMETERS) || srcListType.equals(LANG1.TYPE_PARAMETER_LIST)) && (dstListType.equals(LANG2.TYPE_PARAMETERS) || dstListType.equals(LANG2.TYPE_PARAMETER_LIST))) {
                 mappingStore.addMapping(srcTypeParam.getParent(), dstTypeParam.getParent());
                 matched = Helpers.findPairOfType(srcTypeParam.getParent(),dstTypeParam.getParent(),LANG1.OPENING_TAG,LANG2.OPENING_TAG);
                 if(matched != null) {

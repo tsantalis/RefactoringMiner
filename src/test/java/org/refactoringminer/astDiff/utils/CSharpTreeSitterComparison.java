@@ -128,6 +128,11 @@ public class CSharpTreeSitterComparison {
 				j++;
 				continue;
 			}
+			if(isSemicolonAfterBody(actual, j) && !expected.get(i).equals(actual[j])) {
+				//a deliberate deviation: the ; after a type body, i.e., enum E { A };, is a leaf of the declaration, tree-sitter hides it
+				j++;
+				continue;
+			}
 			if(expected.get(i).equals(actual[j])) {
 				i++;
 				j++;
@@ -151,7 +156,7 @@ public class CSharpTreeSitterComparison {
 			for(i++; i < expected.size() && depth(expected.get(i)) > skip; i++);
 			for(j++; j < actual.length && depth(actual[j]) > skip; j++);
 		}
-		while(j < actual.length && isFormatText(actual, j)) {
+		while(j < actual.length && (isFormatText(actual, j) || isSemicolonAfterBody(actual, j))) {
 			j++;
 		}
 		boolean done = i == expected.size() && j == actual.length;
@@ -226,6 +231,29 @@ public class CSharpTreeSitterComparison {
 			i = end;
 		}
 		return result;
+	}
+
+	//the ; after the body of a declaration, i.e., the ; of enum E { A };, whose previous sibling is the body and which is the last child
+	private static boolean isSemicolonAfterBody(String[] lines, int j) {
+		String[] line = lines[j].split(" ", 3);
+		if(!line[1].equals(";")) {
+			return false;
+		}
+		int depth = Integer.parseInt(line[0]);
+		if(j + 1 < lines.length && Integer.parseInt(lines[j + 1].split(" ", 2)[0]) >= depth) {
+			return false;
+		}
+		for(int k = j - 1; k >= 0; k--) {
+			String[] previous = lines[k].split(" ", 3);
+			int previousDepth = Integer.parseInt(previous[0]);
+			if(previousDepth < depth) {
+				return false;
+			}
+			if(previousDepth == depth) {
+				return previous[1].equals("declaration_list") || previous[1].equals("enum_member_declaration_list");
+			}
+		}
+		return false;
 	}
 
 	private static boolean isFormatText(String[] lines, int j) {

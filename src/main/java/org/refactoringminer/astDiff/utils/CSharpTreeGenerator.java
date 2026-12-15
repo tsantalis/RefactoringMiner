@@ -325,7 +325,7 @@ public class CSharpTreeGenerator {
 			case CSharpParser.RULE_using_directive:
 				return withChildren("using_directive", ctx);
 			case CSharpParser.RULE_namespace_declaration:
-				return withBody("namespace_declaration", ctx);
+				return withChildren("namespace_declaration", ctx);
 			case CSharpParser.RULE_file_scoped_namespace_declaration:
 				return fileScopedNamespace((File_scoped_namespace_declarationContext)ctx);
 			case CSharpParser.RULE_qualified_identifier:
@@ -414,19 +414,19 @@ public class CSharpTreeGenerator {
 			case CSharpParser.RULE_typed_member_declaration:
 				return typedMember((Typed_member_declarationContext)ctx);
 			case CSharpParser.RULE_class_definition:
-				return withBody("class_declaration", ctx);
+				return withChildren("class_declaration", ctx);
 			case CSharpParser.RULE_record_definition:
-				return withBody("record_declaration", ctx);
+				return withChildren("record_declaration", ctx);
 			case CSharpParser.RULE_struct_definition:
-				return withBody("struct_declaration", ctx);
+				return withChildren("struct_declaration", ctx);
 			case CSharpParser.RULE_interface_definition:
-				return withBody("interface_declaration", ctx);
+				return withChildren("interface_declaration", ctx);
 			case CSharpParser.RULE_union_definition:
 				return withChildren("union_declaration", ctx);
 			case CSharpParser.RULE_extension_definition:
 				return extension((Extension_definitionContext)ctx);
 			case CSharpParser.RULE_enum_definition:
-				return withBody("enum_declaration", ctx);
+				return withChildren("enum_declaration", ctx);
 			case CSharpParser.RULE_enum_body:
 				return withChildren("enum_member_declaration_list", ctx);
 			case CSharpParser.RULE_enum_member_declaration:
@@ -639,19 +639,6 @@ public class CSharpTreeGenerator {
 			return identifier;
 		}
 		return leaf(type, token);
-	}
-
-	//the semicolon after the body of a declaration is hidden in tree-sitter
-	private Node withBody(String type, ParserRuleContext ctx) {
-		List<ParseTree> children = kids(ctx);
-		int last = children.size() - 1;
-		if(last > 0 && isToken(children.get(last), CSharpLexer.SEMICOLON) && !(children.get(last - 1) instanceof TerminalNode)) {
-			ParseTree body = children.get(last - 1);
-			if(body instanceof Namespace_bodyContext || body instanceof Class_bodyContext || body instanceof Struct_bodyContext || body instanceof Enum_bodyContext) {
-				consumed.set(token(children.get(last)).getTokenIndex());
-			}
-		}
-		return withChildren(type, ctx);
 	}
 
 	//in tree-sitter, the first lambda parameter has a ref type when it starts with ref alone; out, in, ref readonly, scoped ref, attributes and later parameters give modifiers

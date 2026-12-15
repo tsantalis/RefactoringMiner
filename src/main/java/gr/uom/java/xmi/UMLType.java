@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier;
@@ -24,6 +25,7 @@ import org.eclipse.cdt.core.dom.ast.IASTMacroExpansionLocation;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorMacroDefinition;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorFunctionStyleMacroDefinition;
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator;
+import org.eclipse.cdt.core.dom.ast.IASTFileLocation;
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTParameterDeclaration;
 import org.eclipse.cdt.core.dom.ast.IASTStandardFunctionDeclarator;
@@ -1014,6 +1016,12 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(type.isEmpty() && declarator instanceof CASTDeclarator cDeclarator) {
 			type = new StringBuilder(cleanTypeText(cDeclarator.getName().toString()));
 		}
+		if(!expanded && !type.isEmpty()) {
+			String macros = qualifierMacros(fileContent, declSpecifier, declarator);
+			if(!macros.isEmpty()) {
+				type.append(" ").append(macros);
+			}
+		}
 		if(declarator != null) {
 			for(IASTPointerOperator pointerOperator : declarator.getPointerOperators()) {
 				type.append(expanded ? pointerOperatorText(pointerOperator) : pointerOperator.getRawSignature());
@@ -1048,6 +1056,32 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		UMLType umlType = UMLType.extractTypeObject(typeText, "<", ">", locationInfo, PathFileUtils.getLang(filePath));
 		umlType.arrayDimension += extraDimensions;
 		return umlType;
+	}
+
+	private static final Pattern QUALIFIER_MACROS = Pattern.compile("(?:\\s|/\\*.*?\\*/)*((?:[A-Za-z_][A-Za-z0-9_]*(?:\\s|/\\*.*?\\*/)*)+)", Pattern.DOTALL);
+
+	//the macros expanding to nothing between the type and the name of a variable, which stand where a qualifier stands, and are part of the type like it,
+	//i.e., SQLITE_WIN32_VOLATILE in LONG SQLITE_WIN32_VOLATILE sqlite3_os_type = 0; changed to LONG volatile sqlite3_os_type = 0; (sqlite c549e28c os_win.c),
+	//where the parser has neither the macro in the declaration specifier nor in the declarator, but not the calling conventions of functions, i.e., SQLITE_STDCALL in int SQLITE_STDCALL f()
+	private static String qualifierMacros(String fileContent, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator) {
+		if(fileContent == null || declarator == null || declarator instanceof IASTFunctionDeclarator) {
+			return "";
+		}
+		IASTFileLocation specifierLocation = declSpecifier.getFileLocation();
+		IASTFileLocation declaratorLocation = declarator.getFileLocation();
+		if(specifierLocation == null || declaratorLocation == null || !specifierLocation.getFileName().equals(declaratorLocation.getFileName())) {
+			return "";
+		}
+		int start = specifierLocation.getNodeOffset() + specifierLocation.getNodeLength();
+		int end = declaratorLocation.getNodeOffset();
+		if(start >= end || end > fileContent.length()) {
+			return "";
+		}
+		Matcher matcher = QUALIFIER_MACROS.matcher(fileContent.substring(start, end));
+		if(!matcher.matches()) {
+			return "";
+		}
+		return matcher.group(1).replaceAll("/\\*.*?\\*/", " ").trim().replaceAll("\\s+", " ");
 	}
 
 	//whether the node comes only from the expansion of a function-like macro called in the file, i.e., long in SYSCALL_DEFINE1(...) expanded to long sys_unshare(...)

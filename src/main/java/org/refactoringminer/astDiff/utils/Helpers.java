@@ -1,5 +1,6 @@
 package org.refactoringminer.astDiff.utils;
 
+import java.util.regex.Pattern;
 import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.tree.TreeContext;
 import com.github.gumtreediff.utils.Pair;
@@ -80,7 +81,59 @@ public class Helpers {
                 }
             }
         }
+        //the only qualifier replaced in the type, which the type of the model has, written as a qualifier or as a macro expanding to nothing,
+        //i.e., SQLITE_WIN32_VOLATILE -> volatile in LONG SQLITE_WIN32_VOLATILE sqlite3_os_type = 0; -> LONG volatile sqlite3_os_type = 0; (sqlite c549e28c os_win.c)
+        Tree replaced1 = onlyReplacedQualifier(srcType, srcTypeText, dstTypeText, LANG1, mappingStore, true);
+        Tree replaced2 = onlyReplacedQualifier(dstType, dstTypeText, srcTypeText, LANG2, mappingStore, false);
+        if (replaced1 != null && replaced2 != null)
+            mappingStore.addMapping(replaced1, replaced2);
     }
+
+    //the only unmapped qualifier sibling of the type, or macro expanding to nothing after the type, whose word is in its type text, but not in the other type text
+    private static Tree onlyReplacedQualifier(Tree type, String typeText, String otherTypeText, Constants LANG, ExtendedMultiMappingStore mappingStore, boolean src) {
+        Tree replaced = null;
+        boolean afterType = false;
+        for (Tree sibling : type.getParent().getChildren()) {
+            if (sibling == type) {
+                afterType = true;
+                continue;
+            }
+            String word = null;
+            if (sibling.getType().name.equals(LANG.TYPE_QUALIFIER) && sibling.getChildren().size() == 1)
+                word = sibling.getChild(0).getLabel();
+            else if (afterType && sibling.isLeaf() && sibling.getType().name.equals(LANG.SIMPLE_NAME))
+                word = sibling.getLabel();
+            if (word == null || word.isEmpty() || (src ? mappingStore.isSrcMapped(sibling) : mappingStore.isDstMapped(sibling)) ||
+                    !containsWord(typeText, word) || containsWord(otherTypeText, word))
+                continue;
+            if (replaced != null)
+                return null;
+            replaced = sibling;
+        }
+        return replaced;
+    }
+
+    private static boolean containsWord(String text, String word) {
+        return text != null && Pattern.compile("\\b" + Pattern.quote(word) + "\\b").matcher(text).find();
+    }
+    //the C# attribute list holding a mapped attribute, with its brackets, i.e., [ and ] of [Obsolete("old")], when both attributes are in attribute lists
+    public static void matchAttributeLists(Tree srcAttribute, Tree dstAttribute, Constants LANG1, Constants LANG2, ExtendedMultiMappingStore mappingStore) {
+        Tree srcList = srcAttribute.getParent();
+        Tree dstList = dstAttribute.getParent();
+        if (srcList == null || dstList == null || !srcList.getType().name.equals(LANG1.ATTRIBUTE_LIST) || !dstList.getType().name.equals(LANG2.ATTRIBUTE_LIST) ||
+                mappingStore.isSrcMapped(srcList) || mappingStore.isDstMapped(dstList))
+            return;
+        mappingStore.addMapping(srcList, dstList);
+        Tree srcOpen = srcList.getChild(0);
+        Tree dstOpen = dstList.getChild(0);
+        if (srcOpen.isLeaf() && dstOpen.isLeaf() && srcOpen.getType().name.equals(dstOpen.getType().name))
+            mappingStore.addMapping(srcOpen, dstOpen);
+        Tree srcClose = srcList.getChild(srcList.getChildren().size() - 1);
+        Tree dstClose = dstList.getChild(dstList.getChildren().size() - 1);
+        if (srcClose.isLeaf() && dstClose.isLeaf() && srcClose.getType().name.equals(dstClose.getType().name))
+            mappingStore.addMapping(srcClose, dstClose);
+    }
+
     public static String findNameByTree(Map<String, TreeContext> contextMap, Tree t) {
         if (contextMap == null) return null;
         for (Map.Entry<String, TreeContext> stringTreeContextEntry : contextMap.entrySet()) {

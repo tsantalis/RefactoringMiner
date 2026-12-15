@@ -5,9 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
@@ -82,6 +85,46 @@ public class CSharpFileProcessorTest {
 		return new UMLModelASTReader(Map.of(FILE, content), Set.of(), false).getUmlModel();
 	}
 
+	//the directives outside the types belong to the module class of the file, and the directives in a type to the innermost type,
+	//each located as its node in the AST diff tree: an #if group as its preproc_if node from #if to #endif
+	@Test
+	public void directivesBelongToTheModuleClassOrTheirInnermostType() {
+		String content = """
+				#region License
+				// MIT
+				#endregion
+				#if HAVE_DYNAMIC
+				namespace Shop
+				{
+				    public class Cart
+				    {
+				        #region Fields
+				        private int count;
+				        #endregion
+				        public void Add()
+				        {
+				#if DEBUG
+				            count++;
+				#else
+				            count += 1;
+				#endif
+				        }
+				    }
+				}
+				#endif
+				""";
+		UMLModel model = model(content);
+		UMLClass module = model.getClassList().stream().filter(UMLClass::isModule).findFirst().orElseThrow();
+		assertEquals(List.of("#region License", "#endregion", "#if HAVE_DYNAMIC", "#endif"), module.getPreprocessorStatements().stream().map(Object::toString).toList());
+		UMLClass cart = classNamed(model, "Shop.Cart");
+		assertEquals(List.of("#region Fields", "#endregion", "#if DEBUG", "#else", "#endif"), cart.getPreprocessorStatements().stream().map(Object::toString).toList());
+		UMLPreprocessorStatement ifGroup = module.getPreprocessorStatements().get(2);
+		assertEquals(content.indexOf("#if HAVE_DYNAMIC"), ifGroup.getLocationInfo().getStartOffset());
+		assertEquals(content.lastIndexOf("#endif") + "#endif".length(), ifGroup.getLocationInfo().getEndOffset());
+		assertEquals(Optional.of("Add"), cart.getPreprocessorStatements().get(2).getEnclosingFunction());
+		assertTrue(cart.getPreprocessorStatements().get(3).getPrevious().get() == cart.getPreprocessorStatements().get(2));
+	}
+
 	private static UMLClass classNamed(UMLModel model, String name) {
 		return model.getClassList().stream().filter(c -> c.getName().equals(name)).findFirst().orElseThrow(() -> new AssertionError(name + " in " + model.getClassList()));
 	}
@@ -90,7 +133,9 @@ public class CSharpFileProcessorTest {
 	public void classesFollowTheJavaModel() {
 		UMLModel model = model(CART);
 		assertEquals(Set.of("Shop.Orders.Cart", "Shop.Orders.Cart.State", "Shop.Orders.Cart.Line", "Shop.Orders.IItem", "Shop.Orders.Point"),
-				model.getClassList().stream().map(UMLClass::getName).collect(Collectors.toSet()));
+				model.getClassList().stream().filter(c -> !c.isModule()).map(UMLClass::getName).collect(Collectors.toSet()));
+		//the module class of the file, which holds the directives outside the types
+		assertEquals(List.of("Cart"), model.getClassList().stream().filter(UMLClass::isModule).map(UMLClass::getName).toList());
 		UMLClass cart = classNamed(model, "Shop.Orders.Cart");
 		assertEquals("Shop.Orders", cart.getPackageName());
 		assertEquals("EntityBase", cart.getSuperclass().toString());
@@ -364,5 +409,92 @@ public class CSharpFileProcessorTest {
 		String renamed = FIELD_VARIANTS.replace("private int size;", "private int length;").replace("private long size;", "private long length;").replace("return size", "return length");
 		refactorings = model(FIELD_VARIANTS).diff(model(renamed)).getRefactorings().stream().map(Refactoring::toString).sorted().toList();
 		assertEquals(List.of("Rename Attribute\tsize : int to length : int in class Shop.Buffer", "Rename Attribute\tsize : long to length : long in class Shop.Buffer"), refactorings);
+	}
+
+	//the parts of a partial class, one file each
+	private static String part(String members) {
+		return "namespace Shop.Core;\n\npublic partial class Cart\n{\n" + members + "}\n";
+	}
+
+	private static final String ITEMS = "    private readonly List<Item> items = new();\n\n";
+	private static final String RATE = "    private decimal rate = 0.1m;\n\n";
+	private static final String TOTAL = """
+			    public decimal Total()
+			    {
+			        var sum = 0m;
+			        foreach (var item in items)
+			            sum += item.Price * item.Quantity;
+			        return sum;
+			    }
+
+			""";
+	private static final String DISCOUNT = """
+			    public decimal Discount(decimal rate)
+			    {
+			        var total = Total();
+			        var discount = total * rate;
+			        return Math.Round(discount, 2);
+			    }
+
+			""";
+	private static final String SCALED = """
+			    private decimal Scaled(decimal rate)
+			    {
+			        var total = Total();
+			        return total * rate;
+			    }
+
+			""";
+	private static final String DISCOUNT_WITH_SCALED = DISCOUNT.replace("        var total = Total();\n        var discount = total * rate;\n", "        var discount = Scaled(rate);\n");
+
+	//the files of the parts in both orders give the same refactorings, as the parts of a partial class have the same name
+	private static List<String> partialRefactorings(Map<String, String> before, Map<String, String> after) throws Exception {
+		List<String> inOrder = partialRefactorings(new TreeMap<>(before), new TreeMap<>(after));
+		List<String> inReverseOrder = partialRefactorings(reversed(before), reversed(after));
+		assertEquals(inOrder, inReverseOrder);
+		return inOrder;
+	}
+
+	private static TreeMap<String, String> reversed(Map<String, String> files) {
+		TreeMap<String, String> reversed = new TreeMap<>(Comparator.reverseOrder());
+		reversed.putAll(files);
+		return reversed;
+	}
+
+	private static List<String> partialRefactorings(TreeMap<String, String> before, TreeMap<String, String> after) throws Exception {
+		UMLModel model1 = new UMLModelASTReader(before, Set.of(), false).getUmlModel();
+		UMLModel model2 = new UMLModelASTReader(after, Set.of(), false).getUmlModel();
+		return model1.diff(model2).getRefactorings().stream().map(Refactoring::toString).toList();
+	}
+
+	//a part split off with moved members is Extract Partial Class, a part merged back Inline Partial Class, each with the moves of its members;
+	//a member moved between existing parts is only a Move Method, and a new part with only new members is no refactoring
+	@Test
+	void partialClassPartsAreExtractedAndInlined() throws Exception {
+		String discount = "Move Method\tpublic Discount(rate decimal) : decimal from class Shop.Core.Cart to public Discount(rate decimal) : decimal from class Shop.Core.Cart";
+		assertEquals(List.of(),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT)), Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT))));
+		assertEquals(List.of(discount),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL + DISCOUNT), "src/Cart.Pricing.cs", part(SCALED)), Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT + SCALED))));
+		assertEquals(List.of(discount,
+				"Move Attribute\tprivate rate : decimal from class Shop.Core.Cart to private rate : decimal from class Shop.Core.Cart",
+				"Extract Partial Class\tsrc/Cart.Pricing.cs from class Shop.Core.Cart in src/Cart.cs"),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + RATE + TOTAL + DISCOUNT)), Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(RATE + DISCOUNT))));
+		assertEquals(List.of(discount, "Inline Partial Class\tsrc/Cart.Pricing.cs to class Shop.Core.Cart in src/Cart.cs"),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT)), Map.of("src/Cart.cs", part(ITEMS + TOTAL + DISCOUNT))));
+		assertEquals(List.of(),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL)), Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT))));
+	}
+
+	//calls resolve across parts: a method extracted to or inlined from another part is a move, as a Move Method between parts
+	@Test
+	void methodsAreExtractedToAndInlinedFromOtherParts() throws Exception {
+		assertEquals(List.of("Extract And Move Method\tprivate Scaled(rate decimal) : decimal extracted from public Discount(rate decimal) : decimal in class Shop.Core.Cart & moved to class Shop.Core.Cart"),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT)), Map.of("src/Cart.cs", part(ITEMS + TOTAL + SCALED), "src/Cart.Pricing.cs", part(DISCOUNT_WITH_SCALED))));
+		assertEquals(List.of("Move And Inline Method\tprivate Scaled(rate decimal) : decimal moved from class Shop.Core.Cart to class Shop.Core.Cart & inlined to public Discount(rate decimal) : decimal"),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL + SCALED), "src/Cart.Pricing.cs", part(DISCOUNT_WITH_SCALED)), Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT))));
+		assertEquals(List.of("Rename Method\tpublic Total() : decimal renamed to public ComputeTotal() : decimal in class Shop.Core.Cart"),
+				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT)),
+						Map.of("src/Cart.cs", part(ITEMS + TOTAL.replace("Total()", "ComputeTotal()")), "src/Cart.Pricing.cs", part(DISCOUNT.replace("Total()", "ComputeTotal()")))));
 	}
 }

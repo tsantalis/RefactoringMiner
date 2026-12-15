@@ -44,6 +44,8 @@ public class InlineOperationRefactoring extends ChangeTypeRefactoring {
 	private final Constants LANG1;
 	private final Constants LANG2;
 	
+	private boolean inlinedFromAnotherPart;
+
 	public InlineOperationRefactoring(UMLOperationBodyMapper bodyMapper, VariableDeclarationContainer targetOperationBeforeInline,
 			List<AbstractCall> operationInvocations) {
 		this.LANG1 = bodyMapper.LANG1;
@@ -385,10 +387,15 @@ public class InlineOperationRefactoring extends ChangeTypeRefactoring {
 		return getTargetOperationBeforeInline() instanceof UMLOperation operation && operation.getNestedOperations().contains(getInlinedOperation());
 	}
 
+	//the inlined operation was in another part of the C# partial class of the target operation, i.e., another file, which is a move as for Move Method between parts
+	public void setInlinedFromAnotherPart() {
+		this.inlinedFromAnotherPart = true;
+	}
+
 	public RefactoringType getRefactoringType() {
 		if (isInlinedToDeclaringOperation())
 			return RefactoringType.INLINE_OPERATION;
-		if (!getTargetOperationBeforeInline().getClassName().equals(getInlinedOperation().getClassName()))
+		if (inlinedFromAnotherPart || !getTargetOperationBeforeInline().getClassName().equals(getInlinedOperation().getClassName()))
 			return RefactoringType.MOVE_AND_INLINE_OPERATION;
 		if (bodyMapper.getClassDiff() != null) {
 			//the top-level code of a module has the name of the module without the __module__ suffix of its class, i.e., plugin.spec of plugin.spec.__module__ (compass 00209272)

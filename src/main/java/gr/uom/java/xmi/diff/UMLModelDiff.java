@@ -30,6 +30,7 @@ import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.UMLTypeDeclaration;
 import gr.uom.java.xmi.UMLTypeParameter;
 import gr.uom.java.xmi.VariableDeclarationContainer;
+import gr.uom.java.xmi.LocationInfoProvider;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
@@ -709,6 +710,70 @@ public class UMLModelDiff {
 				return classDiff;
 		}
 		return null;
+	}
+
+	//the definitions of the renamed attributes outside their class, i.e., const int PlanFragment::kEndpointUUIDFieldNumber; in BitControl.pb.cc,
+	//are renamed as their declarations, i.e., static const int kEndpointUUIDFieldNumber = 18; in class PlanFragment of BitControl.pb.h (drill a3f8b366)
+	private void renameAttributeDefinitions() throws RefactoringMinerTimedOutException {
+		List<RenameAttributeRefactoring> renames = new ArrayList<>();
+		for(Refactoring refactoring : refactorings) {
+			if(refactoring instanceof RenameAttributeRefactoring rename) {
+				renames.add(rename);
+			}
+		}
+		if(renames.isEmpty()) {
+			return;
+		}
+		List<UMLClassBaseDiff> classDiffs = new ArrayList<>(commonClassDiffList);
+		classDiffs.addAll(classMoveDiffList);
+		classDiffs.addAll(classRenameDiffList);
+		for(UMLClassBaseDiff classDiff : classDiffs) {
+			for(UMLAttribute removedAttribute : new ArrayList<>(classDiff.getRemovedAttributes())) {
+				int separator1 = removedAttribute.getName().lastIndexOf("::");
+				if(separator1 <= 0) {
+					continue;
+				}
+				String qualifier = removedAttribute.getName().substring(0, separator1);
+				String name1 = removedAttribute.getName().substring(separator1 + 2);
+				for(UMLAttribute addedAttribute : classDiff.getAddedAttributes()) {
+					int separator2 = addedAttribute.getName().lastIndexOf("::");
+					if(separator2 <= 0 || !addedAttribute.getName().substring(0, separator2).equals(qualifier)) {
+						continue;
+					}
+					String name2 = addedAttribute.getName().substring(separator2 + 2);
+					if(declarationRenamed(renames, qualifier, name1, name2)) {
+						refactorings.addAll(classDiff.renameAttributeDefinition(removedAttribute, addedAttribute));
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	//the attribute of the class named after the qualifier of its definition is renamed, i.e., kEndpointUUIDFieldNumber of exec.bit.control.PlanFragment for PlanFragment::
+	private static boolean declarationRenamed(List<RenameAttributeRefactoring> renames, String qualifier, String name1, String name2) {
+		String className = qualifier.replace("::", ".");
+		for(RenameAttributeRefactoring rename : renames) {
+			String declaringClass = rename.getClassNameBefore();
+			if(rename.getOriginalAttribute().getName().equals(name1) && rename.getRenamedAttribute().getName().equals(name2) &&
+					(declaringClass.equals(className) || declaringClass.endsWith("." + className))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the diff of the class declaring the removed operation, which for a partial class is the diff of the part in the file of the operation,
+	//i.e., the diff of Cart in Cart.cs for Scaled() of partial class Cart, and not the diff of Cart in Cart.Pricing.cs
+	private UMLClassBaseDiff getUMLClassDiffOfRemovedOperation(UMLOperation removedOperation) {
+		UMLClassBaseDiff classDiff = getUMLClassDiff(removedOperation.getClassName());
+		if(classDiff != null && !classDiff.getOriginalClass().getLocationInfo().getFilePath().equals(removedOperation.getLocationInfo().getFilePath())) {
+			for(UMLClassDiff commonClassDiff : commonClassDiffList) {
+				if(commonClassDiff.matches(removedOperation.getClassName()) && commonClassDiff.getOriginalClass().getLocationInfo().getFilePath().equals(removedOperation.getLocationInfo().getFilePath()))
+					return commonClassDiff;
+			}
+		}
+		return classDiff;
 	}
 
 	public UMLClassBaseDiff getUMLClassDiff(UMLType type) {
@@ -5492,6 +5557,7 @@ public class UMLModelDiff {
 			extractMergePatterns(classDiff, mergeMap);
 			extractRenamePatterns(classDiff, renameMap);
 		}
+		renameAttributeDefinitions();
 		Map<RenamePattern, Integer> typeRenamePatternMap = typeRenamePatternMap(refactorings);
 		for(RenamePattern pattern : typeRenamePatternMap.keySet()) {
 			if(typeRenamePatternMap.get(pattern) > 1) {
@@ -6421,6 +6487,7 @@ public class UMLModelDiff {
 			}
 		}
 		refactorings.addAll(inferredMoveOperationRefactorings);
+		refactorings.addAll(partialClassRefactorings());
 		removeFalseMappingsOfExtractedAndInlinedCode();
 		commentsMovedBetweenElements = CommentsMovedBetweenElements.match(this, refactorings);
 		return filterOutDuplicateRefactorings(refactorings);
@@ -7212,7 +7279,7 @@ public class UMLModelDiff {
 		Map<UMLClassBaseDiff, Pair<Integer, Integer>> inferredClassDiffs = new IdentityHashMap<UMLClassBaseDiff, Pair<Integer, Integer>>();
 		for(Iterator<UMLOperation> removedOperationIterator = removedOperations.iterator(); removedOperationIterator.hasNext();) {
 			UMLOperation removedOperation = removedOperationIterator.next();
-			UMLClassBaseDiff removedOperationClassDiff = getUMLClassDiff(removedOperation.getClassName());
+			UMLClassBaseDiff removedOperationClassDiff = getUMLClassDiffOfRemovedOperation(removedOperation);
 			if(removedOperationClassDiff != null) {
 				if(alreadyMatchedRemovedOperation(removedOperation, removedOperationClassDiff)) {
 					continue;
@@ -7313,9 +7380,13 @@ public class UMLModelDiff {
 									parameterToArgumentMap2.put(expression + ".", "");
 									parameterToArgumentMap1.put(LANG1.THIS_DOT, "");
 								}
-								UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap1, parameterToArgumentMap2, getUMLClassDiff(removedOperation.getClassName()), removedOperationInvocation, false);
+								UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap1, parameterToArgumentMap2, getUMLClassDiffOfRemovedOperation(removedOperation), removedOperationInvocation, false);
 								if(moveAndInlineMatchCondition(operationBodyMapper, mapper)) {
 									InlineOperationRefactoring inlineOperationRefactoring =	new InlineOperationRefactoring(operationBodyMapper, mapper.getContainer1(), removedOperationInvocations);
+									//the removed operation was in another part of the partial class of the caller, i.e., Scaled() of partial class Cart in Cart.cs inlined to Discount() in Cart.Pricing.cs
+									if(inAnotherPartOfPartialClass(mapper.getContainer1(), removedOperation, parentModel)) {
+										inlineOperationRefactoring.setInlinedFromAnotherPart();
+									}
 									//each call has its own refactoring, which covers that call
 									inlineOperationRefactoring.mapReturnedExpressionAtCallSites(List.of(removedOperationInvocation));
 									Set<Refactoring> refactoringsToBeRemoved = new LinkedHashSet<Refactoring>();
@@ -7397,9 +7468,13 @@ public class UMLModelDiff {
 									parameterToArgumentMap2.put(expression + ".", "");
 									parameterToArgumentMap1.put(LANG1.THIS_DOT, "");
 								}
-								UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap1, parameterToArgumentMap2, getUMLClassDiff(removedOperation.getClassName()), removedCreation, false);
+								UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap1, parameterToArgumentMap2, getUMLClassDiffOfRemovedOperation(removedOperation), removedCreation, false);
 								if(moveAndInlineMatchCondition(operationBodyMapper, mapper)) {
 									InlineOperationRefactoring inlineOperationRefactoring =	new InlineOperationRefactoring(operationBodyMapper, mapper.getContainer1(), removedOperationInvocations);
+									//the removed operation was in another part of the partial class of the caller, i.e., Scaled() of partial class Cart in Cart.cs inlined to Discount() in Cart.Pricing.cs
+									if(inAnotherPartOfPartialClass(mapper.getContainer1(), removedOperation, parentModel)) {
+										inlineOperationRefactoring.setInlinedFromAnotherPart();
+									}
 									Set<Refactoring> refactoringsToBeRemoved = new LinkedHashSet<Refactoring>();
 									boolean skip = false;
 									for(Refactoring r : refactorings) {
@@ -8079,6 +8154,89 @@ public class UMLModelDiff {
 		}
 	}
 
+	//a C# partial class part added with members moved from an existing part of the class (Extract Partial Class), or removed with its members moved to
+	//an existing part (Inline Partial Class), one for each existing part, i.e., Discount() moved from partial class Cart in Cart.cs to the added Cart.Pricing.cs;
+	//a part holding only added or removed members is not one
+	private List<Refactoring> partialClassRefactorings() {
+		List<Refactoring> partialClassRefactorings = new ArrayList<>();
+		for(UMLClass addedClass : addedClasses) {
+			if(addedClass.isPartial()) {
+				partialClassRefactorings.addAll(partialClassRefactorings(RefactoringType.EXTRACT_PARTIAL_CLASS, addedClass));
+			}
+		}
+		for(UMLClass removedClass : removedClasses) {
+			if(removedClass.isPartial()) {
+				partialClassRefactorings.addAll(partialClassRefactorings(RefactoringType.INLINE_PARTIAL_CLASS, removedClass));
+			}
+		}
+		return partialClassRefactorings;
+	}
+
+	private List<Refactoring> partialClassRefactorings(RefactoringType refactoringType, UMLClass part) {
+		boolean extract = refactoringType.equals(RefactoringType.EXTRACT_PARTIAL_CLASS);
+		String partFile = part.getLocationInfo().getFilePath();
+		//the moves from (Extract) or to (Inline) each other part of the class, by the file of the other part
+		Map<String, List<Refactoring>> movesByOtherPart = new LinkedHashMap<>();
+		for(Refactoring refactoring : refactorings) {
+			LocationInfoProvider before = null, after = null;
+			if(refactoring instanceof MoveOperationRefactoring move && (move.getRefactoringType().equals(RefactoringType.MOVE_OPERATION) || move.getRefactoringType().equals(RefactoringType.MOVE_AND_RENAME_OPERATION))) {
+				before = move.getOriginalOperation();
+				after = move.getMovedOperation();
+			}
+			else if(refactoring instanceof MoveAttributeRefactoring move && (move.getRefactoringType().equals(RefactoringType.MOVE_ATTRIBUTE) || move.getRefactoringType().equals(RefactoringType.MOVE_RENAME_ATTRIBUTE))) {
+				before = move.getOriginalAttribute();
+				after = move.getMovedAttribute();
+			}
+			if(before == null) {
+				continue;
+			}
+			LocationInfoProvider inPart = extract ? after : before;
+			LocationInfoProvider inOtherPart = extract ? before : after;
+			String otherFile = inOtherPart.getLocationInfo().getFilePath();
+			if(inPart.getLocationInfo().getFilePath().equals(partFile) && !otherFile.equals(partFile) &&
+					className(before).equals(part.getName()) && className(after).equals(part.getName())) {
+				movesByOtherPart.computeIfAbsent(otherFile, k -> new ArrayList<>()).add(refactoring);
+			}
+		}
+		List<Refactoring> partialClassRefactorings = new ArrayList<>();
+		for(Map.Entry<String, List<Refactoring>> entry : movesByOtherPart.entrySet()) {
+			for(UMLClassDiff classDiff : commonClassDiffList) {
+				UMLClass otherPart = extract ? classDiff.getOriginalClass() : classDiff.getNextClass();
+				if(otherPart.isPartial() && otherPart.getName().equals(part.getName()) && otherPart.getLocationInfo().getFilePath().equals(entry.getKey())) {
+					partialClassRefactorings.add(new PartialClassRefactoring(refactoringType, part, classDiff, entry.getValue()));
+					break;
+				}
+			}
+		}
+		return partialClassRefactorings;
+	}
+
+	private static String className(LocationInfoProvider member) {
+		return member instanceof UMLAttribute attribute ? attribute.getClassName() : ((VariableDeclarationContainer)member).getClassName();
+	}
+
+	//the added operation is in another part of the partial class of the caller, i.e., Scaled() added to partial class Cart in Cart.cs,
+	//called from Discount() of partial class Cart in Cart.Pricing.cs
+	private boolean inAnotherPartOfPartialClass(VariableDeclarationContainer caller, UMLOperation addedOperation) {
+		return inAnotherPartOfPartialClass(caller, addedOperation, childModel);
+	}
+
+	private static boolean inAnotherPartOfPartialClass(VariableDeclarationContainer caller, UMLOperation operation, UMLModel model) {
+		String callerFile = caller.getLocationInfo().getFilePath();
+		String operationFile = operation.getLocationInfo().getFilePath();
+		return caller.getClassName().equals(operation.getClassName()) && !callerFile.equals(operationFile) &&
+				isPartialClass(model, operation.getClassName(), callerFile) && isPartialClass(model, operation.getClassName(), operationFile);
+	}
+
+	private static boolean isPartialClass(UMLModel model, String className, String filePath) {
+		for(UMLClass umlClass : model.getClassList()) {
+			if(umlClass.getName().equals(className) && umlClass.getLocationInfo().getFilePath().equals(filePath)) {
+				return umlClass.isPartial();
+			}
+		}
+		return false;
+	}
+
 	private void checkForExtractedAndMovedOperations(List<UMLOperationBodyMapper> mappers, List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
 		//the replacements involving method invocations of each mapper, computed once per mapper until a candidate mapper is built (it may change the mappers)
 		Map<UMLOperationBodyMapper, Set<Replacement>> replacementsInvolvingMethodInvocation = new IdentityHashMap<>();
@@ -8109,7 +8267,7 @@ public class UMLModelDiff {
 							continue;
 						}
 					}
-					if(!className.equals(addedOperation.getClassName()) && (mapper.nonMappedElementsT1() > 0 || includesReplacementInvolvingAddedMethod(mapper, replacementsInvolvingMethodInvocation.computeIfAbsent(mapper, UMLOperationBodyMapper::getReplacementsInvolvingMethodInvocation), addedOperation, mapper.getContainer2(), mapper.getClassDiff())) && !mapper.containsExtractOperationRefactoring(addedOperation) && !processedOperationPairs.contains(pair)) {
+					if((!className.equals(addedOperation.getClassName()) || inAnotherPartOfPartialClass(mapper.getContainer2(), addedOperation)) && (mapper.nonMappedElementsT1() > 0 || includesReplacementInvolvingAddedMethod(mapper, replacementsInvolvingMethodInvocation.computeIfAbsent(mapper, UMLOperationBodyMapper::getReplacementsInvolvingMethodInvocation), addedOperation, mapper.getContainer2(), mapper.getClassDiff())) && !mapper.containsExtractOperationRefactoring(addedOperation) && !processedOperationPairs.contains(pair)) {
 						processedOperationPairs.add(pair);
 						List<AbstractCall> operationInvocations = mapper.getInvocationsInSourceOperationAfterExtraction();
 						List<AbstractCall> addedOperationInvocations = new ArrayList<AbstractCall>();
@@ -8355,6 +8513,9 @@ public class UMLModelDiff {
 			throws RefactoringMinerTimedOutException {
 		ExtractOperationRefactoring extractOperationRefactoring =
 				new ExtractOperationRefactoring(operationBodyMapper, mapper.getContainer2(), addedOperationInvocations);
+		if(inAnotherPartOfPartialClass(mapper.getContainer2(), addedOperation)) {
+			extractOperationRefactoring.setExtractedToAnotherPart();
+		}
 		//each call has its own refactoring, which covers that call
 		extractOperationRefactoring.mapReturnedExpressionAtCallSites(operationBodyMapper.getOperationInvocation() != null ? List.of(operationBodyMapper.getOperationInvocation()) : addedOperationInvocations);
 		refactorings.add(extractOperationRefactoring);

@@ -140,6 +140,11 @@ public abstract class AbstractRefactoring implements Refactoring {
 			}
 			sb.append(decorator.CODE_OPEN).append(providerDescription).append(decorator.CODE_CLOSE);
 		}
+		else if((getRefactoringType().equals(RefactoringType.EXTRACT_PARTIAL_CLASS) || getRefactoringType().equals(RefactoringType.INLINE_PARTIAL_CLASS)) && provider instanceof UMLAbstractClass otherPart) {
+			//the file of the other part, i.e., Extract Partial Class src/Cart.Pricing.cs from class Shop.Core.Cart in src/Cart.cs
+			sb.append(" in ");
+			sb.append(decorator.CODE_OPEN).append(otherPart.getLocationInfo().getFilePath()).append(decorator.CODE_CLOSE);
+		}
 		return sb.toString();
 	}
 
@@ -201,6 +206,10 @@ public abstract class AbstractRefactoring implements Refactoring {
 			else
 				sb.append(" from class ");
 		}
+		else if(getRefactoringType().equals(RefactoringType.EXTRACT_PARTIAL_CLASS))
+			sb.append(" from class ");
+		else if(getRefactoringType().equals(RefactoringType.INLINE_PARTIAL_CLASS))
+			sb.append(" to class ");
 		else if(getRefactoringType().equals(RefactoringType.EXTRACT_INTERFACE))
 			sb.append(" from classes ");
 		else

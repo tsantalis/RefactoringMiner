@@ -371,6 +371,8 @@ public class Constants {
 			THIS_EXPRESSION = "ThisExpression";
 			PARENTHESIZED_EXPRESSION = "ParenthesizedExpression";
 		}
+		//the block of statements, i.e., the { ... } of a method body or an if statement
+		STATEMENT_BLOCK = csharp ? "block" : "statement_block";
 	}
 
     // AST node type labels
@@ -651,7 +653,7 @@ public class Constants {
 
     //TypeScript specific
     public final String FOR_IN_STATEMENT = "for_in_statement";
-    public final String STATEMENT_BLOCK = "statement_block";
+    public final String STATEMENT_BLOCK;
     public final String OPENING_CURLY_BRACE = "{";
     public final String CLOSING_CURLY_BRACE = "}";
     public final String OPENING_SQUARE_BRACKET = "[";
@@ -855,6 +857,22 @@ public class Constants {
     public final String COMPOUND_LITERAL_EXPRESSION = "compound_literal_expression";
 
     //C# specific
+    //the statements and their parts, i.e., foreach (var item in items), using (...), lock (...), catch (IOException ex)
+    public final String FOREACH_STATEMENT = "foreach_statement";
+    public final String FOREACH_KEYWORD = "foreach";
+    public final String USING_STATEMENT = "using_statement";
+    public final String USING_KEYWORD = "using";
+    public final String LOCK_STATEMENT = "lock_statement";
+    public final String LOCK_KEYWORD = "lock";
+    public final String IMPLICIT_TYPE = "implicit_type";
+    public final String CATCH_DECLARATION = "catch_declaration";
+    public final String ARROW_EXPRESSION_CLAUSE = "arrow_expression_clause";
+    public final String ATTRIBUTE_LIST = "attribute_list";
+    public final String BASE_LIST = "base_list";
+    //the declarations and their parts, i.e., partial in public partial class Cart, <T> in void F<T>(T x)
+    public final String PARTIAL_KEYWORD = "partial";
+    public final String TYPE_PARAMETER_LIST = "type_parameter_list";
+    public final String DELEGATE = "delegate";
     //a struct, i.e., internal struct ResolverContractKey : IEquatable<ResolverContractKey> {...} of Newtonsoft.Json
     public final String STRUCT_DECLARATION = "struct_declaration";
     //a delegate, which the model has as an interface, i.e., public delegate void SerializationCallback(object o, StreamingContext context); of Newtonsoft.Json

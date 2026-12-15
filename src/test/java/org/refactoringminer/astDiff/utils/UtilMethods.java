@@ -10,6 +10,7 @@ import org.eclipse.jdt.core.compiler.IScanner;
 import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.ASTParser;
 import org.eclipse.jdt.core.dom.CompilationUnit;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.refactoringminer.astDiff.models.ASTDiff;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
@@ -18,6 +19,8 @@ import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl.ChangedFileInfo;
 import java.io.File;
 import java.nio.file.Path;
 import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -111,6 +114,30 @@ public class UtilMethods {
         else
             return getProjectDiffLocally(info.makeURL());
     }
+    //the diffs of the listed files of a case diffed together, so that the files see each other, i.e., the definitions of BitControl.pb.cc renamed with
+    //their declarations in BitControl.pb.h (drill a3f8b366), and not each file alone as in getProjectDiffLocally(CaseInfo)
+    public static Set<ASTDiff> getListedFilesDiffLocally(CaseInfo info) throws Exception {
+        String cloneURL = info.getRepo();
+        String repoName = cloneURL.substring(cloneURL.lastIndexOf('/') + 1, cloneURL.lastIndexOf('.'));
+        File jsonFile = new File(new File(REPOS), repoName + "-" + info.getCommit() + ".json");
+        if (!jsonFile.exists())
+            return Collections.emptySet();
+        ChangedFileInfo changedFileInfo = new ObjectMapper().readValue(jsonFile, ChangedFileInfo.class);
+        String folder1 = info.getCommit().contains("...") ? REPOS + "/" + repoName + "-" + info.getCommit() + "/before" : REPOS + "/" + repoName + "-" + changedFileInfo.getParentCommitId();
+        String folder2 = info.getCommit().contains("...") ? REPOS + "/" + repoName + "-" + info.getCommit() + "/after" : REPOS + "/" + repoName + "-" + changedFileInfo.getCurrentCommitId();
+        Map<String, String> fileContentsBefore = new LinkedHashMap<>();
+        Map<String, String> fileContentsAfter = new LinkedHashMap<>();
+        for (String s : info.getSrc_files()) {
+            File file1 = new File(folder1, s);
+            File file2 = new File(folder2, s);
+            if (file1.isFile())
+                fileContentsBefore.put(s, FileUtils.readFileToString(file1, "utf-8"));
+            if (file2.isFile())
+                fileContentsAfter.put(s, FileUtils.readFileToString(file2, "utf-8"));
+        }
+        return new GitHistoryRefactoringMinerImpl().diffAtFileContents(fileContentsBefore, fileContentsAfter).getDiffSet();
+    }
+
     //the diffs of a case cached as a before and an after directory (Defects4J, FEMP), from the after to the before directory when the case is reversed
     public static Set<ASTDiff> getDirectoryDiffs(CaseInfo info, String beforeDir, String afterDir) throws Exception {
         Path before = Path.of(info.isReversed() ? afterDir : beforeDir);

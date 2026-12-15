@@ -29,7 +29,6 @@ import org.refactoringminer.astDiff.models.ASTDiff;
 import org.refactoringminer.astDiff.models.ProjectASTDiff;
 import org.refactoringminer.astDiff.matchers.wrappers.*;
 import org.refactoringminer.astDiff.matchers.vanilla.MissingIdenticalNeighbours;
-import org.refactoringminer.astDiff.matchers.vanilla.CSharpTokenMatcher;
 import org.refactoringminer.util.PathFileUtils;
 import org.refactoringminer.astDiff.matchers.vanilla.MissingIdenticalNonAmbiguousSubtrees;
 import org.slf4j.Logger;
@@ -108,9 +107,6 @@ public class ProjectASTDiffer
 			new MissingIdenticalNonAmbiguousSubtrees(diff.LANG1, diff.LANG2, (src, dst) -> isReplacedElsewhere(diff.getSrcPath(), src, dst)).match(diff.src.getRoot(), diff.dst.getRoot(), diff.getAllMappings());
 			if ((PathFileUtils.isCppFile(diff.getSrcPath()) || PathFileUtils.isCFile(diff.getSrcPath())) && (PathFileUtils.isCppFile(diff.getDstPath()) || PathFileUtils.isCFile(diff.getDstPath()))) {
 				new MissingIdenticalNeighbours().match(diff.src.getRoot(), diff.dst.getRoot(), diff.getAllMappings());
-			}
-			if (PathFileUtils.isCSharpFile(diff.getSrcPath()) && PathFileUtils.isCSharpFile(diff.getDstPath())) {
-				new CSharpTokenMatcher().match(diff.src.getRoot(), diff.dst.getRoot(), diff.getAllMappings());
 			}
 			//the leaf mappings in the bodies of nested functions that the mappers of these functions mapped elsewhere afterwards
 			diff.getAllMappings().removeNestedFunctionBodyMappingsWithOtherPartners();

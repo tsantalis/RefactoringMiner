@@ -12,6 +12,8 @@ import org.eclipse.cdt.core.dom.ast.IASTFileLocation;
 import org.eclipse.cdt.core.dom.ast.IASTExpressionStatement;
 import org.eclipse.cdt.core.dom.ast.IASTForStatement;
 import org.eclipse.cdt.core.dom.ast.IASTStatement;
+import org.eclipse.cdt.core.dom.ast.IASTNodeLocation;
+import org.eclipse.cdt.core.dom.ast.IASTMacroExpansionLocation;
 import org.eclipse.jdt.core.dom.ClassInstanceCreation;
 import org.eclipse.jdt.core.dom.CompilationUnit;
 import org.eclipse.jdt.core.dom.Expression;
@@ -377,6 +379,26 @@ public class StatementObject extends AbstractStatement {
 		return locationInfo;
 	}
 
+	//the location of the macro call whose argument is the statement, as the text of the statement is the call,
+	//i.e., MUTEX_LOGIC( sqlite3_mutex *pMainMtx; ) with #define MUTEX_LOGIC(...) __VA_ARGS__, and not its argument sqlite3_mutex *pMainMtx; (sqlite c549e28c)
+	private static LocationInfo atMacroCall(IASTStatement statement, LocationInfo locationInfo, String fileContent) {
+		IASTNodeLocation[] locations = statement.getNodeLocations();
+		if(locations.length != 1 || !(locations[0] instanceof IASTMacroExpansionLocation macroLocation)) {
+			return locationInfo;
+		}
+		IASTFileLocation call = macroLocation.asFileLocation();
+		if(call == null) {
+			return locationInfo;
+		}
+		int start = call.getNodeOffset();
+		int end = start + call.getNodeLength();
+		if(end > fileContent.length() || (start == locationInfo.getStartOffset() && end == locationInfo.getEndOffset()) ||
+				start > locationInfo.getStartOffset() || end < locationInfo.getEndOffset() || !fileContent.substring(start, end).equals(statement.getRawSignature())) {
+			return locationInfo;
+		}
+		return new LocationInfo(locationInfo.getSourceFolder(), locationInfo.getFilePath(), start, end - start, end, locationInfo.getCodeElementType(), fileContent);
+	}
+
 	//the problem statement extended with the rest of the statement that CDT split, i.e., , c)); in ASSIGN_OR_RETURN(auto x, f({{a, b}}, c));
 	void extendTo(IASTStatement next, String fileContent) {
 		int start = locationInfo.getStartOffset();
@@ -392,7 +414,7 @@ public class StatementObject extends AbstractStatement {
 		//the expression initializing a for loop is located without the semicolon, which belongs to the for statement in the AST, i.e., c = 0 in for (c = 0; c < n; c++)
 		super(new LocationInfo(sourceFolder, filePath, statement instanceof IASTExpressionStatement expressionStatement && statement.getParent() instanceof IASTForStatement forStatement
 				&& forStatement.getInitializerStatement() == statement ? expressionStatement.getExpression() : statement, codeElementType, fileContent));
-		this.locationInfo = withAttributes(statement, locationInfo, fileContent);
+		this.locationInfo = atMacroCall(statement, withAttributes(statement, locationInfo, fileContent), fileContent);
 		CppVisitor visitor = new CppVisitor(sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
 		statement.accept(visitor);
 		this.variables = compact(visitor.getVariables());

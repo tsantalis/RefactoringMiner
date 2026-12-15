@@ -13,6 +13,7 @@ import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLForwardDeclaration;
 import gr.uom.java.xmi.UMLJavadoc;
 import gr.uom.java.xmi.UMLNamedExport;
+import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLPreprocessorStatement;
 import gr.uom.java.xmi.UMLProblemDeclaration;
 import gr.uom.java.xmi.UMLStaticAssertionDeclaration;
@@ -273,6 +274,51 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.UNION_KEYWORD,LANG2.UNION_KEYWORD);
         if (matched != null)
             mappingStore.addMapping(matched.first,matched.second);
+        //the C# delegate, i.e., delegate, (object intance, object request) and ; of public delegate object ActionInvokerFn(object intance, object request);
+        if (srcTypeDeclaration.getType().name.equals(LANG1.DELEGATE_DECLARATION) && dstTypeDeclaration.getType().name.equals(LANG2.DELEGATE_DECLARATION)) {
+            matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.DELEGATE,LANG2.DELEGATE);
+            if (matched != null)
+                mappingStore.addMapping(matched.first,matched.second);
+            matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.PARAMETER_LIST,LANG2.PARAMETER_LIST);
+            if (matched != null) {
+                if (matched.first.isIsomorphicTo(matched.second)) {
+                    mappingStore.addMappingRecursively(matched.first,matched.second);
+                }
+                else {
+                    mappingStore.addMapping(matched.first,matched.second);
+                    Pair<Tree,Tree> parentheses = findPairOfType(matched.first,matched.second,LANG1.OPENING_PARENTHESIS,LANG2.OPENING_PARENTHESIS);
+                    if (parentheses != null)
+                        mappingStore.addMapping(parentheses.first,parentheses.second);
+                    parentheses = findPairOfType(matched.first,matched.second,LANG1.CLOSING_PARENTHESIS,LANG2.CLOSING_PARENTHESIS);
+                    if (parentheses != null)
+                        mappingStore.addMapping(parentheses.first,parentheses.second);
+                }
+            }
+            matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.SEMICOLON,LANG2.SEMICOLON);
+            if (matched != null)
+                mappingStore.addMapping(matched.first,matched.second);
+            //the return type, which is the return type of the Invoke operation of the delegate in the model, i.e., object of public delegate object ActionInvokerFn(...);
+            if (classDiff.getOriginalClass().getOperations().size() == 1 && classDiff.getNextClass().getOperations().size() == 1) {
+                UMLParameter returnParameter1 = classDiff.getOriginalClass().getOperations().get(0).getReturnParameter();
+                UMLParameter returnParameter2 = classDiff.getNextClass().getOperations().get(0).getReturnParameter();
+                //a void delegate, whose Invoke has no return parameter, as a void method, i.e., void of public delegate void VoidActionInvokerFn(...);
+                if (returnParameter1 == null && returnParameter2 == null) {
+                    matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.PRIMITIVE_TYPE,LANG2.PRIMITIVE_TYPE);
+                    if (matched != null && matched.first.getLabel().equals("void") && matched.second.getLabel().equals("void"))
+                        mappingStore.addMapping(matched.first,matched.second);
+                }
+                else if (returnParameter1 != null && returnParameter2 != null && returnParameter1.getType() != null && returnParameter2.getType() != null) {
+                    Tree srcReturnType = TreeUtilFunctions.findByLocationInfo(srcTypeDeclaration, returnParameter1.getType().getLocationInfo(), LANG1);
+                    Tree dstReturnType = TreeUtilFunctions.findByLocationInfo(dstTypeDeclaration, returnParameter2.getType().getLocationInfo(), LANG2);
+                    if (srcReturnType != null && dstReturnType != null && srcReturnType.getParent() == srcTypeDeclaration && dstReturnType.getParent() == dstTypeDeclaration) {
+                        if (srcReturnType.isIsoStructuralTo(dstReturnType))
+                            mappingStore.addMappingRecursively(srcReturnType, dstReturnType);
+                        else
+                            new LeafMatcher(LANG1, LANG2).match(srcReturnType, dstReturnType, mappingStore);
+                    }
+                }
+            }
+        }
         matched = findPairOfType(srcTypeDeclaration,dstTypeDeclaration,LANG1.MODIFIERS,LANG2.MODIFIERS);
         if (matched != null)
             mappingStore.addMapping(matched.first,matched.second);
@@ -283,8 +329,11 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
 
         if (classDiff.getOriginalClass().isStatic() && classDiff.getNextClass().isStatic())
             new SameModifierMatcher(LANG1, LANG2, LANG1.STATIC).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
-        if (classDiff.getOriginalClass().isFinal() && classDiff.getNextClass().isFinal())
+        if (classDiff.getOriginalClass().isFinal() && classDiff.getNextClass().isFinal()) {
             new SameModifierMatcher(LANG1, LANG2, LANG1.FINAL).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
+            //a final C# class is sealed, i.e., public sealed class SampleProvider
+            new SameModifierMatcher(LANG1, LANG2, LANG1.SEALED).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
+        }
         if (classDiff.getOriginalClass().isAbstract() && classDiff.getNextClass().isAbstract())
             new SameModifierMatcher(LANG1, LANG2, LANG1.ABSTRACT).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
         if (classDiff.getOriginalClass().isSealed() && classDiff.getNextClass().isSealed())
@@ -294,6 +343,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         new SameModifierMatcher(LANG1, LANG2, LANG1.ANNOTATION).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
         new SameModifierMatcher(LANG1, LANG2, LANG1.ENUM).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
         new SameModifierMatcher(LANG1, LANG2, LANG1.OPEN).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
+        if (classDiff.getOriginalClass().isPartial() && classDiff.getNextClass().isPartial())
+            new SameModifierMatcher(LANG1, LANG2, LANG1.PARTIAL_KEYWORD).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
         new SameModifierMatcher(LANG1, LANG2, LANG1.DATA).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
         new SameModifierMatcher(LANG1, LANG2, LANG1.COMPANION).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
         new SameModifierMatcher(LANG1, LANG2, LANG1.INNER).match(srcTypeDeclaration,dstTypeDeclaration,mappingStore);
@@ -497,8 +548,11 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                         srcStatement.getChildren().size() > 1 && dstStatement.getChildren().size() > 1) {
                     mappingStore.addMapping(srcStatement, dstStatement);
                     mappingStore.addMapping(srcStatement.getChild(0), dstStatement.getChild(0));
-                    if(srcStatement.getChild(1).getType().name.equals(dstStatement.getChild(1).getType().name))
+                    if(srcStatement.getChild(1).isIsoStructuralTo(dstStatement.getChild(1)))
                         mappingStore.addMappingRecursively(srcStatement.getChild(1), dstStatement.getChild(1));
+                    else if(srcStatement.getChild(1).getType().name.equals(dstStatement.getChild(1).getType().name))
+                        //a condition with a changed shape, whose operands are matched as leaves, i.e., NETFX_CORE in #if !NETFX_CORE -> #if !(NETFX_CORE || PORTABLE) (Newtonsoft.Json 77bce8f5)
+                        new LeafMatcher(LANG1, LANG2).match(srcStatement.getChild(1), dstStatement.getChild(1), mappingStore);
                     else
                         matchRenamedConditionOperand(srcStatement.getChild(1), dstStatement.getChild(1), mappingStore);
                 }
@@ -816,9 +870,15 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             processConditionalGroupChildren(srcStatement, dstStatement, mappingStore);
             return;
         }
-        if(!srcStatement.getType().name.equals(LANG1.PREPROC_IFDEF) || !dstStatement.getType().name.equals(LANG2.PREPROC_IFDEF) || srcStatement.isIsomorphicTo(dstStatement)
-                || srcStatement.getChildren().size() != dstStatement.getChildren().size()) {
+        if(srcStatement.isIsomorphicTo(dstStatement)) {
             mappingStore.addMappingRecursively(srcStatement, dstStatement);
+            return;
+        }
+        if(!srcStatement.getType().name.equals(LANG1.PREPROC_IFDEF) || !dstStatement.getType().name.equals(LANG2.PREPROC_IFDEF)
+                || srcStatement.getChildren().size() != dstStatement.getChildren().size()) {
+            //a group with changed code maps its directives and condition, and its code is mapped by the mappings of the model, not by its positions,
+            //i.e., #if !(NET35 || NET20) and #endif around a namespace with changed classes
+            mapDirectivesOfGroup(srcStatement, dstStatement, mappingStore);
             return;
         }
         mappingStore.addMapping(srcStatement, dstStatement);
@@ -834,6 +894,26 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             }
             mappingStore.addMappingRecursively(child1, child2);
         }
+    }
+
+    //the directive, the condition and the #endif of a group, i.e., #if X, X and #endif of #if X ... #endif
+    private void mapDirectivesOfGroup(Tree srcStatement, Tree dstStatement, ExtendedMultiMappingStore mappingStore) {
+        mappingStore.addMapping(srcStatement, dstStatement);
+        if(srcStatement.getChildren().isEmpty() || dstStatement.getChildren().isEmpty())
+            return;
+        Tree directive1 = srcStatement.getChild(0);
+        Tree directive2 = dstStatement.getChild(0);
+        if(directive1.isLeaf() && directive2.isLeaf() && directive1.getType().equals(directive2.getType()))
+            mappingStore.addMapping(directive1, directive2);
+        //the condition after the directive of an #if or #elif, which an #else does not have
+        if(!conditionalBranch(srcStatement, LANG1) || srcStatement.getType().name.equals(LANG1.PREPROC_ELIF)) {
+            if(srcStatement.getChildren().size() > 1 && dstStatement.getChildren().size() > 1 && srcStatement.getChild(1).isIsomorphicTo(dstStatement.getChild(1)))
+                mappingStore.addMappingRecursively(srcStatement.getChild(1), dstStatement.getChild(1));
+        }
+        Tree last1 = srcStatement.getChild(srcStatement.getChildren().size() - 1);
+        Tree last2 = dstStatement.getChild(dstStatement.getChildren().size() - 1);
+        if(last1 != directive1 && last1.isLeaf() && last2.isLeaf() && last1.getType().name.equals("#endif") && last2.getType().name.equals("#endif"))
+            mappingStore.addMapping(last1, last2);
     }
 
     //the opening of extern "C" in its own conditional branch, i.e., extern "C" { in #ifdef __cplusplus extern "C" { #endif, which is not a declaration of the model,
@@ -1960,6 +2040,18 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
 
         }
         new KeywordMatcher(LANG1, LANG2, LANG1.TYPE_INHERITANCE_KEYWORD, LANG2.TYPE_INHERITANCE_KEYWORD, EXTENDS_KEYWORD_LABEL).match(srcTree, dstTree, mappingStore);
+        //the C# base list, with its colon and commas, i.e., : Base, IDisposable in class C : Base, IDisposable
+        Pair<Tree, Tree> baseLists = Helpers.findPairOfType(srcTree,dstTree, LANG1.BASE_LIST, LANG2.BASE_LIST);
+        if(baseLists != null) {
+            mappingStore.addMapping(baseLists.first,baseLists.second);
+            Pair<Tree, Tree> colons = Helpers.findPairOfType(baseLists.first,baseLists.second, LANG1.COLON, LANG2.COLON);
+            if(colons != null) {
+                mappingStore.addMapping(colons.first,colons.second);
+            }
+            for(Pair<Tree, Tree> commas : Helpers.findPairsOfType(baseLists.first,baseLists.second, LANG1.COMMA, LANG2.COMMA)) {
+                mappingStore.addMapping(commas.first,commas.second);
+            }
+        }
         Pair<Tree, Tree> classHeritage = Helpers.findPairOfType(srcTree,dstTree, LANG1.CLASS_HERITAGE, LANG2.CLASS_HERITAGE);
         if(classHeritage != null) {
             mappingStore.addMapping(classHeritage.first,classHeritage.second);
@@ -2482,6 +2574,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 new IgnoringCommentsLeafMatcher(LANG1, LANG2).match(srcClassAnnotationTree, dstClassAnnotationTree, mappingStore);
             }
             //processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, umlAnnotationUMLAnnotationPair.getLeft(), umlAnnotationUMLAnnotationPair.getRight());
+            Helpers.matchAttributeLists(srcClassAnnotationTree, dstClassAnnotationTree, LANG1, LANG2, mappingStore);
             if(annotationListDiff.getCommonAnnotations().size() > 1 &&
                     srcClassAnnotationTree.getParent() != null && srcClassAnnotationTree.getParent().getType().name.equals(LANG1.MODIFIERS) &&
                     dstClassAnnotationTree.getParent() != null && dstClassAnnotationTree.getParent().getType().name.equals(LANG2.MODIFIERS)) {

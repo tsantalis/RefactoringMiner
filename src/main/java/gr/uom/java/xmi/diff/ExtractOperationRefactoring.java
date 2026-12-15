@@ -52,6 +52,8 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 	private final Constants LANG1;
 	private final Constants LANG2;
 
+	private boolean extractedToAnotherPart;
+
 	public ExtractOperationRefactoring(UMLOperationBodyMapper bodyMapper, VariableDeclarationContainer sourceOperationAfterExtraction, List<AbstractCall> operationInvocations) {
 		this.LANG1 = bodyMapper.LANG1;
 		this.LANG2 = bodyMapper.LANG2;
@@ -575,8 +577,13 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 		return this.getRefactoringType().getDisplayName();
 	}
 
+	//the extracted operation is in another part of the C# partial class of the source operation, i.e., another file, which is a move as for Move Method between parts
+	public void setExtractedToAnotherPart() {
+		this.extractedToAnotherPart = true;
+	}
+
 	public RefactoringType getRefactoringType() {
-		if(!getSourceOperationAfterExtraction().getClassName().equals(getExtractedOperation().getClassName()))
+		if(extractedToAnotherPart || !getSourceOperationAfterExtraction().getClassName().equals(getExtractedOperation().getClassName()))
 			return RefactoringType.EXTRACT_AND_MOVE_OPERATION;
 		return RefactoringType.EXTRACT_OPERATION;
 	}

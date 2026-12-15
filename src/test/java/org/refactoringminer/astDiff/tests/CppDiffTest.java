@@ -7,6 +7,7 @@ import static org.refactoringminer.astDiff.utils.ExportUtils.getFinalFilePath;
 import static org.refactoringminer.astDiff.utils.ExportUtils.getFinalFolderPath;
 import static org.refactoringminer.astDiff.utils.ExportUtils.getSrcASTDiffFromFile;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getCommitsMappingsPath;
+import static org.refactoringminer.astDiff.utils.UtilMethods.getListedFilesDiffLocally;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getProjectDiffLocally;
 
 import java.io.File;
@@ -71,8 +72,8 @@ public class CppDiffTest {
 		if (partial)
 			expectedFilesList.removeIf(file -> info.getSrc_files().stream().noneMatch(s -> isExpectedFileOfSource(file, s)));
 
-		//a case listing its files diffs only their pairs, not the whole commit
-		Set<ASTDiff> astDiffs = partial ? getProjectDiffLocally(info) : getProjectDiffLocally(info.makeURL());
+		//a case listing its files diffs only these files, together, not the whole commit, so that a source file sees its header
+		Set<ASTDiff> astDiffs = partial ? getListedFilesDiffLocally(info) : getProjectDiffLocally(info.makeURL());
 		boolean hit = false;
 		for (ASTDiff astDiff : astDiffs) {
 			String finalFilePath = getFinalFilePath(astDiff, astDiffs, dir, info.getRepo(), info.getCommit());

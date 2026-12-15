@@ -3743,7 +3743,17 @@ public class CppFileProcessor {
 			UMLType type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, 0);
 			boolean allUpperCase = type != null ? type.toString().equals(type.toString().toUpperCase()) : false;
 			//avoid creating an attribute when type seems like a preprocessor function call, e.g., ABSL_EXCLUSIVE_LOCKS_REQUIRED
-			boolean skip = allUpperCase && parentContainer.containsAttributeWithName(fieldName);
+			//but not when the attribute with the name is in a sibling branch, as it is a variant,
+			//i.e., static LONG SQLITE_WIN32_VOLATILE sqlite3_os_type = 0; in the #else of #ifdef SQLITE_TEST (sqlite c549e28c)
+			boolean skip = false;
+			if(allUpperCase) {
+				for(UMLAttribute attribute : parentContainer.getAttributes()) {
+					if(attribute.getName().equals(fieldName) && !preprocessor.inSiblingBranch(attribute, declarator)) {
+						skip = true;
+						break;
+					}
+				}
+			}
 			if(!skip) {
 				UMLAttribute umlAttribute = new UMLAttribute(fieldName, type, locationInfo, packageName);
 				umlAttribute.setVisibility(currentVisibility != null ? currentVisibility : Visibility.PUBLIC);

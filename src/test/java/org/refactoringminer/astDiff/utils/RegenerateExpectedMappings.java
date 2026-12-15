@@ -9,6 +9,7 @@ import static org.refactoringminer.astDiff.utils.UtilMethods.getDirectoryDiffs;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getFempAfterDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getFempBeforeDir;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getFempMappingPath;
+import static org.refactoringminer.astDiff.utils.UtilMethods.getListedFilesDiffLocally;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getProjectDiffLocally;
 import static org.refactoringminer.astDiff.utils.UtilMethods.getSnapShotPath;
 
@@ -34,6 +35,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
  */
 public class RegenerateExpectedMappings {
 	//the tests of these datasets skip a file outside the source files only when more than one source file is listed
+	//the datasets whose listed files are diffed together, as in CppDiffTest
+	private static final Set<String> LISTED_FILES_TOGETHER = Set.of("commits/cpp.json");
 	private static final Set<String> SKIP_ONLY_WITH_MULTIPLE_SOURCE_FILES = Set.of("commits/kotlin.json", "commits/typescript.json", "commits/python.json");
 
 	public static void main(String[] args) throws Exception {
@@ -85,7 +88,9 @@ public class RegenerateExpectedMappings {
 		boolean skipOnlyWithMultipleSourceFiles = SKIP_ONLY_WITH_MULTIPLE_SOURCE_FILES.contains(dataset);
 		List<String> written = new ArrayList<>();
 		//as in RefactoringOracleProblematicCasesTest, the problematic cases are computed from the commit URL
-		Set<ASTDiff> astDiffs = problematic ? getProjectDiffLocally(info.makeURL()) : getProjectDiffLocally(info);
+		//as in CppDiffTest, the listed C/C++ files are diffed together
+		Set<ASTDiff> astDiffs = problematic ? getProjectDiffLocally(info.makeURL()) :
+			partial && LISTED_FILES_TOGETHER.contains(dataset) ? getListedFilesDiffLocally(info) : getProjectDiffLocally(info);
 		for (ASTDiff astDiff : astDiffs) {
 			if (partial && !srcFiles.contains(astDiff.getSrcPath()) && (!skipOnlyWithMultipleSourceFiles || srcFiles.size() > 1))
 				continue;

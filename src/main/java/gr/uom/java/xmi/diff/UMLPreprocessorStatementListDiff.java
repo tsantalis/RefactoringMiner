@@ -127,6 +127,7 @@ public class UMLPreprocessorStatementListDiff {
 		}
 		removeByIdentity(oldStatementsCopy, oldToBeRemoved);
 		removeByIdentity(newStatementsCopy, newToBeRemoved);
+		pairStatementsInPairedBranches(oldStatementsCopy, newStatementsCopy, oldStatements, newStatements);
 		//handles modified include statements, because the parent container is moved
 		for(UMLPreprocessorStatement oldStatement : oldStatementsCopy) {
 			if(oldStatement.getName().isPresent()) {
@@ -222,6 +223,71 @@ public class UMLPreprocessorStatementListDiff {
 		}
 		removeByIdentity(oldStatements, oldToBeRemoved);
 		removeByIdentity(newStatements, newToBeRemoved);
+	}
+
+	//the remaining nameless statements of the same type, each the only one of its type in the paired branches enclosing them,
+	//i.e., #error "disabled v1 fixture error" -> #error "disabled v2 fixture error" in #if 0
+	private void pairStatementsInPairedBranches(List<UMLPreprocessorStatement> oldStatementsCopy, List<UMLPreprocessorStatement> newStatementsCopy,
+			List<UMLPreprocessorStatement> oldStatements, List<UMLPreprocessorStatement> newStatements) {
+		Map<UMLPreprocessorStatement, UMLPreprocessorStatement> pairedBranches = new IdentityHashMap<>();
+		for(Pair<UMLPreprocessorStatement, UMLPreprocessorStatement> pair : commonStatements) {
+			pairedBranches.put(pair.getLeft(), pair.getRight());
+		}
+		for(Pair<UMLPreprocessorStatement, UMLPreprocessorStatement> pair : changedStatements) {
+			pairedBranches.put(pair.getLeft(), pair.getRight());
+		}
+		List<UMLPreprocessorStatement> oldToBeRemoved = new ArrayList<>();
+		List<UMLPreprocessorStatement> newToBeRemoved = new ArrayList<>();
+		for(UMLPreprocessorStatement oldStatement : oldStatementsCopy) {
+			if(oldStatement.getName().isPresent() || oldStatement.getValue().isEmpty() || oldStatement.isConditional()) {
+				continue;
+			}
+			UMLPreprocessorStatement oldBranch = enclosingBranch(oldStatement, oldStatements);
+			UMLPreprocessorStatement newBranch = oldBranch != null ? pairedBranches.get(oldBranch) : null;
+			if(newBranch == null) {
+				continue;
+			}
+			List<UMLPreprocessorStatement> oldCandidates = statementsOfTypeInBranch(oldStatement, oldBranch, oldStatementsCopy, oldStatements);
+			List<UMLPreprocessorStatement> newCandidates = statementsOfTypeInBranch(oldStatement, newBranch, newStatementsCopy, newStatements);
+			if(oldCandidates.size() == 1 && newCandidates.size() == 1) {
+				UMLPreprocessorStatement newStatement = newCandidates.get(0);
+				Pair<UMLPreprocessorStatement, UMLPreprocessorStatement> pair = Pair.of(oldStatement, newStatement);
+				if(oldStatement.getValue().equals(newStatement.getValue())) {
+					commonStatements.add(pair);
+				}
+				else {
+					changedStatements.add(pair);
+				}
+				oldToBeRemoved.add(oldStatement);
+				newToBeRemoved.add(newStatement);
+			}
+		}
+		removeByIdentity(oldStatementsCopy, oldToBeRemoved);
+		removeByIdentity(newStatementsCopy, newToBeRemoved);
+	}
+
+	//the nameless statements with a value of the type of the statement in the branch
+	private static List<UMLPreprocessorStatement> statementsOfTypeInBranch(UMLPreprocessorStatement statement, UMLPreprocessorStatement branch,
+			List<UMLPreprocessorStatement> candidates, List<UMLPreprocessorStatement> statements) {
+		List<UMLPreprocessorStatement> inBranch = new ArrayList<>();
+		for(UMLPreprocessorStatement candidate : candidates) {
+			if(candidate.getType() == statement.getType() && candidate.getName().isEmpty() && candidate.getValue().isPresent() && enclosingBranch(candidate, statements) == branch) {
+				inBranch.add(candidate);
+			}
+		}
+		return inBranch;
+	}
+
+	//the innermost #if, #ifdef, #ifndef, #elif or #else branch containing the statement
+	private static UMLPreprocessorStatement enclosingBranch(UMLPreprocessorStatement statement, List<UMLPreprocessorStatement> statements) {
+		UMLPreprocessorStatement innermost = null;
+		for(UMLPreprocessorStatement branch : statements) {
+			if(branch != statement && branch.isConditional() && branch.getLocationInfo().subsumes(statement.getLocationInfo()) &&
+					(innermost == null || branch.getLocationInfo().getLength() < innermost.getLocationInfo().getLength())) {
+				innermost = branch;
+			}
+		}
+		return innermost;
 	}
 
 	//the statements themselves, as the directives with the same condition are equal

@@ -264,6 +264,21 @@ public abstract class UMLAbstractClassDiff {
 		return removedAttributes;
 	}
 
+	//the removed and added definitions of a renamed member, outside the class declaring it, as one renamed attribute,
+	//i.e., const int PlanFragment::kEndpointUUIDFieldNumber; -> const int PlanFragment::kAssignedEndpointUUIDFieldNumber; of BitControl.pb.cc,
+	//like the definitions of the renamed member functions, i.e., OperatorProfile::has_optimal_mem_allocation() -> OperatorProfile::has_max_allocation() (drill a3f8b366)
+	public List<Refactoring> renameAttributeDefinition(UMLAttribute removedAttribute, UMLAttribute addedAttribute) throws RefactoringMinerTimedOutException {
+		UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, addedAttribute, this, modelDiff);
+		removedAttributes.remove(removedAttribute);
+		addedAttributes.remove(addedAttribute);
+		attributeDiffList.add(attributeDiff);
+		List<Refactoring> definitionRefactorings = new ArrayList<>();
+		definitionRefactorings.add(new RenameAttributeRefactoring(removedAttribute, addedAttribute, new LinkedHashSet<>(), new LinkedHashSet<>()));
+		definitionRefactorings.addAll(attributeDiff.getRefactorings());
+		refactorings.addAll(definitionRefactorings);
+		return definitionRefactorings;
+	}
+
 	public List<UMLAnonymousClass> getAddedAnonymousClasses() {
 		return addedAnonymousClasses;
 	}
@@ -5340,7 +5355,8 @@ public abstract class UMLAbstractClassDiff {
 			}
 			else if((mappedElementsMoreThanNonMappedT1AndT2(mappings, operationBodyMapper) || bodyGrewAroundEntireRemovedBody(removedOperation, addedOperation, operationBodyMapper)) &&
 					(relativePositionCheck(differenceInPosition, absoluteDifferenceInPosition) || zeroNonMapped || containsAnonymousClassDiff || operationsBeforeOrAfterMatch(removedOperation, addedOperation)) &&
-					(compatibleSignatures(removedOperation, addedOperation, absoluteDifferenceInPosition) || operationsBeforeAndAfterMatch(removedOperation, addedOperation)) &&
+					(compatibleSignatures(removedOperation, addedOperation, absoluteDifferenceInPosition) || operationsBeforeAndAfterMatch(removedOperation, addedOperation) ||
+							bodyChangedOnlyByRenames(removedOperation, addedOperation, operationBodyMapper, absoluteDifferenceInPosition)) &&
 					removedOperation.testMethodCheck(addedOperation)) {
 				isPartOfMethodMovedFromDeletedMethod(removedOperation, addedOperation, operationBodyMapper, mapperSet);
 				isPartOfMethodMovedToAddedMethod(removedOperation, addedOperation, operationBodyMapper);
@@ -6587,6 +6603,37 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		return false;
+	}
+
+	//the operation in the same position, whose statements are all mapped and differ only in the renamed parameters and attributes,
+	//i.e., static void free_thread_info(struct thread_info *ti) { kmem_cache_free(thread_info_cache, ti); }
+	//-> static void free_stack(unsigned long *stack) { kmem_cache_free(thread_stack_cache, stack); } (linux b235beea)
+	private boolean bodyChangedOnlyByRenames(UMLOperation removedOperation, UMLOperation addedOperation, UMLOperationBodyMapper mapper, int absoluteDifferenceInPosition) {
+		List<String> parameterNames1 = removedOperation.getParameterNameList();
+		List<String> parameterNames2 = addedOperation.getParameterNameList();
+		//the body of a getter or setter is its attribute, so a replaced attribute is another getter or setter,
+		//i.e., downstreamNodes() { return downstreamNodes; } pulled up and leftMergeNode() { return leftMergeNode; } moved in (crate 72b53483)
+		if(removedOperation.isGetter() || addedOperation.isGetter() || removedOperation.isSetter() || addedOperation.isSetter()) {
+			return false;
+		}
+		if(absoluteDifferenceInPosition != 0 || parameterNames1.size() != parameterNames2.size() || mapper.getMappings().isEmpty() ||
+				mapper.nonMappedElementsT1() > 0 || mapper.nonMappedElementsT2() > 0) {
+			return false;
+		}
+		Set<Replacement> replacements = mapper.getReplacements();
+		if(replacements.isEmpty()) {
+			return false;
+		}
+		for(Replacement replacement : replacements) {
+			int index = parameterNames1.indexOf(replacement.getBefore());
+			boolean renamedParameter = index != -1 && parameterNames2.indexOf(replacement.getAfter()) == index;
+			boolean renamedAttribute = originalClass.containsAttributeWithName(replacement.getBefore()) && !nextClass.containsAttributeWithName(replacement.getBefore()) &&
+					nextClass.containsAttributeWithName(replacement.getAfter()) && !originalClass.containsAttributeWithName(replacement.getAfter());
+			if(!renamedParameter && !renamedAttribute) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private static boolean uniqueName(UMLOperation operation, List<UMLOperation> operations) {

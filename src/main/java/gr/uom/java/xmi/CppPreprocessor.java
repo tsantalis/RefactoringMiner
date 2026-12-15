@@ -611,6 +611,12 @@ public class CppPreprocessor {
 	}
 
 	//a field declared in sibling branches of a conditional group is kept in every branch, i.e., #ifdef X int size; #else long size; #endif,
+	//whether the attribute is in a sibling branch of the node, i.e., in the #ifdef SQLITE_TEST branch of a declaration in its #else branch
+	boolean inSiblingBranch(UMLAttribute attribute, IASTNode origin) {
+		IASTNode attributeOrigin = attributeOrigins.get(attribute);
+		return attributeOrigin != null && areSiblingBranches(attributeOrigin, origin);
+	}
+
 	//and each variant is identified by its enclosing branches, like the variants of the functions
 	void addAttribute(UMLAbstractClass parentContainer, UMLAttribute attribute, IASTNode origin) {
 		identifyAttributeVariants(parentContainer.getAttributes(), attribute, origin);

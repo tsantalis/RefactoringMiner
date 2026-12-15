@@ -344,6 +344,17 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 mappingStore.addMapping(semicolons.first, semicolons.second);
             }
         }
+        //the declaration and semicolon of a C# field, i.e., CultureInfo UsCulture = new CultureInfo("en-US") and ; of private static readonly CultureInfo UsCulture = new CultureInfo("en-US");
+        if(srcFieldDeclaration != null && srcFieldDeclaration.getType().name.equals(LANG1.FIELD_DECLARATION) && dstFieldDeclaration != null && dstFieldDeclaration.getType().name.equals(LANG2.FIELD_DECLARATION)) {
+            com.github.gumtreediff.utils.Pair<Tree, Tree> declarations = Helpers.findPairOfType(srcFieldDeclaration,dstFieldDeclaration, LANG1.VARIABLE_DECLARATION, LANG2.VARIABLE_DECLARATION);
+            if(declarations != null) {
+                mappingStore.addMapping(declarations.first, declarations.second);
+                com.github.gumtreediff.utils.Pair<Tree, Tree> semicolons = Helpers.findPairOfType(srcFieldDeclaration,dstFieldDeclaration, LANG1.SEMICOLON, LANG2.SEMICOLON);
+                if(semicolons != null) {
+                    mappingStore.addMapping(semicolons.first, semicolons.second);
+                }
+            }
+        }
         //the modified var declarations, i.e., var game: Game<...>; with other type arguments in namespace globalThis {...} (pf2e)
         if(srcFieldDeclaration != null && srcFieldDeclaration.getType().name.equals(LANG1.VARIABLE_DECLARATION) && dstFieldDeclaration != null && dstFieldDeclaration.getType().name.equals(LANG2.VARIABLE_DECLARATION)) {
             com.github.gumtreediff.utils.Pair<Tree, Tree> varKeywords = Helpers.findPairOfType(srcFieldDeclaration,dstFieldDeclaration, LANG1.VAR_KEYWORD, LANG2.VAR_KEYWORD);
@@ -502,8 +513,11 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
     private void matchFieldAllModifiers(Tree srcFieldDeclaration, Tree dstFieldDeclaration, UMLAttribute srcUMLAttribute, UMLAttribute dstUMLAttribute, ExtendedMultiMappingStore mappingStore) {
         if (srcFieldDeclaration == null || dstFieldDeclaration == null) return;
         matchModifiersForField(srcFieldDeclaration,dstFieldDeclaration,srcUMLAttribute.getVisibility().toString(),dstUMLAttribute.getVisibility().toString(),mappingStore);
-        if (srcUMLAttribute.isFinal() && dstUMLAttribute.isFinal())
+        if (srcUMLAttribute.isFinal() && dstUMLAttribute.isFinal()) {
             matchModifierForField(srcFieldDeclaration,dstFieldDeclaration,LANG1.FINAL,mappingStore);
+            //the final fields of C#, i.e., readonly in private readonly ILogger _logger;
+            matchModifierForField(srcFieldDeclaration,dstFieldDeclaration,LANG1.READONLY_KEYWORD,mappingStore);
+        }
         if (srcUMLAttribute.isVolatile() && dstUMLAttribute.isVolatile())
             matchModifierForField(srcFieldDeclaration,dstFieldDeclaration,LANG1.VOLATILE,mappingStore);
         if (srcUMLAttribute.isVolatile() && Constants.isCrossLanguage(LANG1, LANG2))
@@ -544,6 +558,10 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             if(Constants.isCrossLanguage(LANG1, LANG2)) {
                 JavaToKotlinMigration.handleModifierMapping(mappingStore, srcModifierTree, dstModifierTree, LANG1, LANG2);
             }
+            else if (srcModifierTree.getType().name.equals(LANG1.MODIFIER) && dstModifierTree.getType().name.equals(LANG2.MODIFIER) && srcModifierTree.isIsomorphicTo(dstModifierTree)) {
+                //a C# modifier wraps its keyword, i.e., private in modifier
+                mappingStore.addMappingRecursively(srcModifierTree,dstModifierTree);
+            }
             else {
                 mappingStore.addMapping(srcModifierTree,dstModifierTree);
             }
@@ -564,6 +582,9 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                     return child;
                 //a C++ specifier or qualifier wraps its keyword, i.e., static in storage_class_specifier and constexpr in type_qualifier
                 if ((child.getType().name.endsWith("_specifier") || child.getType().name.equals(LANG.TYPE_QUALIFIER)) && child.getChildren().size() == 1 && child.getChild(0).getLabel().equals(label))
+                    return child;
+                //a C# modifier wraps its keyword, i.e., static in modifier
+                if (child.getType().name.equals(LANG.MODIFIER) && child.getChildren().size() == 1 && child.getChild(0).getLabel().equals(label))
                     return child;
                 if (child.getType().name.equals(LANG.VARIABLE_DECLARATION_FRAGMENT))
                     break;

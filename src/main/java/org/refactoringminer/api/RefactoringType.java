@@ -126,7 +126,9 @@ public enum RefactoringType {
 	MOVE_TYPE_ALIAS("Move Type Alias", "Move Type Alias (.+) moved to (.+)"),
 	RENAME_TYPE_ALIAS("Rename Type Alias", "Rename Type Alias (.+) renamed to (.+)"),
 	MOVE_RENAME_TYPE_ALIAS("Move And Rename Type Alias", "Move And Rename Type Alias (.+) moved and renamed to (.+)"),
-	CHANGE_TYPE_ALIAS_ACCESS_MODIFIER("Change Type Alias Access Modifier", "Change Type Alias Access Modifier (.+) to (.+) in type alias (.+)");
+	CHANGE_TYPE_ALIAS_ACCESS_MODIFIER("Change Type Alias Access Modifier", "Change Type Alias Access Modifier (.+) to (.+) in type alias (.+)"),
+	EXTRACT_PARTIAL_CLASS("Extract Partial Class", "Extract Partial Class (.+) from class (.+) in (.+)"),
+	INLINE_PARTIAL_CLASS("Inline Partial Class", "Inline Partial Class (.+) to class (.+) in (.+)");
 
 	private String displayName;
 	private Pattern regex;
@@ -247,7 +249,9 @@ public enum RefactoringType {
 		MOVE_TYPE_ALIAS,
 		RENAME_TYPE_ALIAS,
 		MOVE_RENAME_TYPE_ALIAS,
-		CHANGE_TYPE_ALIAS_ACCESS_MODIFIER
+		CHANGE_TYPE_ALIAS_ACCESS_MODIFIER,
+		EXTRACT_PARTIAL_CLASS,
+		INLINE_PARTIAL_CLASS
 	};
 
 	private RefactoringType(String displayName, String regex, int ... aggregateGroups) {

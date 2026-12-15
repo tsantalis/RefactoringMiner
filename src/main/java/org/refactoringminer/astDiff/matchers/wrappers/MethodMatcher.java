@@ -1310,6 +1310,48 @@ public class MethodMatcher extends BodyMapperMatcher{
             matchParameterSeparators(matched.first, matched.second, mappingStore);
             matchSelfParameters(matched.first, matched.second, mappingStore);
         }
+        //the C# parameter list is a child of the declaration, i.e., (int x) in void F(int x)
+        matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.PARAMETER_LIST,LANG2.PARAMETER_LIST);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+            com.github.gumtreediff.utils.Pair<Tree,Tree> opening = Helpers.findPairOfType(matched.first,matched.second, LANG1.OPENING_PARENTHESIS, LANG2.OPENING_PARENTHESIS);
+            if (opening != null) {
+                mappingStore.addMapping(opening.first,opening.second);
+            }
+            com.github.gumtreediff.utils.Pair<Tree,Tree> closing = Helpers.findPairOfType(matched.first,matched.second, LANG1.CLOSING_PARENTHESIS, LANG2.CLOSING_PARENTHESIS);
+            if (closing != null) {
+                mappingStore.addMapping(closing.first,closing.second);
+            }
+        }
+        //the C# type parameters, i.e., <T> in void F<T>(T x)
+        matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.TYPE_PARAMETER_LIST,LANG2.TYPE_PARAMETER_LIST);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+            com.github.gumtreediff.utils.Pair<Tree,Tree> opening = Helpers.findPairOfType(matched.first,matched.second, LANG1.OPENING_TAG, LANG2.OPENING_TAG);
+            if (opening != null) {
+                mappingStore.addMapping(opening.first,opening.second);
+            }
+            com.github.gumtreediff.utils.Pair<Tree,Tree> closing = Helpers.findPairOfType(matched.first,matched.second, LANG1.CLOSING_TAG, LANG2.CLOSING_TAG);
+            if (closing != null) {
+                mappingStore.addMapping(closing.first,closing.second);
+            }
+        }
+        //the C# expression body, i.e., => _name; in string GetName() => _name;
+        matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.ARROW_EXPRESSION_CLAUSE,LANG2.ARROW_EXPRESSION_CLAUSE);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+            com.github.gumtreediff.utils.Pair<Tree,Tree> arrowTokens = Helpers.findPairOfType(matched.first,matched.second, LANG1.ARROW_TOKEN, LANG2.ARROW_TOKEN);
+            if (arrowTokens != null) {
+                mappingStore.addMapping(arrowTokens.first,arrowTokens.second);
+            }
+        }
+        //the semicolon ending a C# declaration without a block, i.e., ; of protected abstract void Restart(); and string GetName() => _name;
+        if (srcOperationNode.getType().name.equals(LANG1.METHOD_DECLARATION) && dstOperationNode.getType().name.equals(LANG2.METHOD_DECLARATION)) {
+            matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode, LANG1.SEMICOLON, LANG2.SEMICOLON);
+            if (matched != null) {
+                mappingStore.addMapping(matched.first,matched.second);
+            }
+        }
         matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.FORMAL_PARAMETERS,LANG2.FORMAL_PARAMETERS);
         if (matched != null) {
             mappingStore.addMapping(matched.first,matched.second);
@@ -1395,6 +1437,9 @@ public class MethodMatcher extends BodyMapperMatcher{
             new SameModifierMatcher(LANG1, LANG2, LANG1.OPERATOR).match(srcOperationNode,dstOperationNode,mappingStore);
             new SameModifierMatcher(LANG1, LANG2, LANG1.INTERNAL).match(srcOperationNode,dstOperationNode,mappingStore);
             new SameModifierMatcher(LANG1, LANG2, LANG1.INFIX).match(srcOperationNode,dstOperationNode,mappingStore);
+            //the C# modifiers, i.e., async and virtual in public async virtual Task F()
+            new SameModifierMatcher(LANG1, LANG2, LANG1.ASYNC_KEYWORD).match(srcOperationNode,dstOperationNode,mappingStore);
+            new SameModifierMatcher(LANG1, LANG2, LANG1.VIRTUAL_KEYWORD).match(srcOperationNode,dstOperationNode,mappingStore);
             String v1 = umlOperationBodyMapper.getOperation1().getVisibility().toString();
             String v2 = umlOperationBodyMapper.getOperation2().getVisibility().toString();
             Tree tree1 = TreeUtilFunctions.findChildByTypeAndLabel(srcOperationNode, LANG1.MODIFIER, v1, LANG1);
@@ -1875,6 +1920,7 @@ public class MethodMatcher extends BodyMapperMatcher{
             else {
                 new IgnoringCommentsLeafMatcher(LANG1, LANG2).match(srcClassAnnotationTree, dstClassAnnotationTree, mappingStore);
             }
+            Helpers.matchAttributeLists(srcClassAnnotationTree, dstClassAnnotationTree, LANG1, LANG2, mappingStore);
             if(umlOperationDiff.getAnnotationListDiff().getCommonAnnotations().size() > 1 &&
                     srcClassAnnotationTree.getParent() != null && (srcClassAnnotationTree.getParent().getType().name.equals(LANG1.MODIFIERS) || srcClassAnnotationTree.getParent().getType().name.equals(LANG1.PREFIX_EXPRESSION)) &&
                     dstClassAnnotationTree.getParent() != null && (dstClassAnnotationTree.getParent().getType().name.equals(LANG2.MODIFIERS) || dstClassAnnotationTree.getParent().getType().name.equals(LANG2.PREFIX_EXPRESSION))) {

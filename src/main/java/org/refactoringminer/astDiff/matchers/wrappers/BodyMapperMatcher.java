@@ -4,6 +4,7 @@ import com.github.gumtreediff.matchers.Mapping;
 import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.utils.Pair;
 import gr.uom.java.xmi.LocationInfo;
+import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.VariableDeclarationContainer;
@@ -464,6 +465,12 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 if (matched != null) {
                     mappingStore.addMapping(matched.first,matched.second);
                 }
+                //the else keyword that is a child of the if statement, i.e., if (x) {...} else {...} in C#
+                matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.ELSE_KEYWORD, LANG2.ELSE_KEYWORD);
+                if (matched != null) {
+                    mappingStore.addMapping(matched.first,matched.second);
+                }
+                matchStatementParentheses(srcStatementNode, dstStatementNode, mappingStore);
                 matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.ELIF_KEYWORD, LANG2.ELIF_KEYWORD);
                 if (matched != null) {
                     mappingStore.addMapping(matched.first,matched.second);
@@ -762,6 +769,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                     mappingStore.addMapping(matched.first,matched.second);
                 }
                 matchConditionClauses(srcStatementNode, dstStatementNode, mappingStore);
+                matchStatementParentheses(srcStatementNode, dstStatementNode, mappingStore);
                 Pair<Tree, Tree> parenthesized = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.PARENTHESIZED_EXPRESSION, LANG2.PARENTHESIZED_EXPRESSION);
                 if (parenthesized != null) {
                     mappingStore.addMapping(parenthesized.first,parenthesized.second);
@@ -816,6 +824,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                     mappingStore.addMapping(matched.first,matched.second);
                 }
                 matchConditionClauses(srcStatementNode, dstStatementNode, mappingStore);
+                matchStatementParentheses(srcStatementNode, dstStatementNode, mappingStore);
                 Pair<Tree, Tree> parenthesized = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.PARENTHESIZED_EXPRESSION, LANG2.PARENTHESIZED_EXPRESSION);
                 if (parenthesized != null) {
                     mappingStore.addMapping(parenthesized.first,parenthesized.second);
@@ -839,6 +848,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 if (matched != null) {
                     mappingStore.addMapping(matched.first,matched.second);
                 }
+                matchStatementParentheses(srcStatementNode, dstStatementNode, mappingStore);
                 Pair<Tree, Tree> parenthesized = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.PARENTHESIZED_EXPRESSION, LANG2.PARENTHESIZED_EXPRESSION);
                 if (parenthesized != null) {
                     mappingStore.addMapping(parenthesized.first,parenthesized.second);
@@ -857,6 +867,56 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 }
                 new CompositeMatcher(abstractCodeMapping, LANG1, LANG2).match(srcStatementNode,dstStatementNode,mappingStore);
             }
+            else if ((srcStatementNode.getType().name.equals(LANG1.FOREACH_STATEMENT) && dstStatementNode.getType().name.equals(LANG2.FOREACH_STATEMENT)) ||
+                    (srcStatementNode.getType().name.equals(LANG1.USING_STATEMENT) && dstStatementNode.getType().name.equals(LANG2.USING_STATEMENT)) ||
+                    (srcStatementNode.getType().name.equals(LANG1.LOCK_STATEMENT) && dstStatementNode.getType().name.equals(LANG2.LOCK_STATEMENT))) {
+                //the C# foreach, using and lock statements, i.e., foreach (var item in items), using (var stream = Open()), lock (_syncRoot)
+                Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.FOREACH_KEYWORD, LANG2.FOREACH_KEYWORD);
+                if (matched != null) {
+                    mappingStore.addMapping(matched.first,matched.second);
+                }
+                matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.USING_KEYWORD, LANG2.USING_KEYWORD);
+                if (matched != null) {
+                    mappingStore.addMapping(matched.first,matched.second);
+                }
+                matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.LOCK_KEYWORD, LANG2.LOCK_KEYWORD);
+                if (matched != null) {
+                    mappingStore.addMapping(matched.first,matched.second);
+                }
+                matchStatementParentheses(srcStatementNode, dstStatementNode, mappingStore);
+                //the type of the loop variable, i.e., var in foreach (var item in items)
+                matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.IMPLICIT_TYPE, LANG2.IMPLICIT_TYPE);
+                if (matched != null) {
+                    mappingStore.addMappingRecursively(matched.first,matched.second);
+                }
+                //the loop variable before the in keyword, i.e., item in foreach (var item in items)
+                matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.IN_KEYWORD, LANG2.IN_KEYWORD);
+                if (matched != null) {
+                    mappingStore.addMapping(matched.first,matched.second);
+                    int index1 = srcStatementNode.getChildPosition(matched.first);
+                    int index2 = dstStatementNode.getChildPosition(matched.second);
+                    if(index1 > 0 && srcStatementNode.getChild(index1-1).getType().name.equals(LANG1.SIMPLE_NAME) &&
+                            index2 > 0 && dstStatementNode.getChild(index2-1).getType().name.equals(LANG2.SIMPLE_NAME)) {
+                        Tree t1 = srcStatementNode.getChild(index1-1);
+                        Tree t2 = dstStatementNode.getChild(index2-1);
+                        if(!mappingStore.isSrcMapped(t1) && !mappingStore.isDstMapped(t2)) {
+                            mappingStore.addMapping(t1,t2);
+                        }
+                        //the explicit type of the loop variable, i.e., MemberInfo in foreach (MemberInfo member in members)
+                        if(index1 > 1 && index2 > 1) {
+                            Tree type1 = srcStatementNode.getChild(index1-2);
+                            Tree type2 = dstStatementNode.getChild(index2-2);
+                            if(type1.getType().name.equals(type2.getType().name) && !mappingStore.isSrcMapped(type1) && !mappingStore.isDstMapped(type2)) {
+                                if(type1.isIsomorphicTo(type2))
+                                    mappingStore.addMappingRecursively(type1,type2);
+                                else
+                                    mappingStore.addMapping(type1,type2);
+                            }
+                        }
+                    }
+                }
+                new CompositeMatcher(abstractCodeMapping, LANG1, LANG2).match(srcStatementNode,dstStatementNode,mappingStore);
+            }
             else if ((srcStatementNode.getType().name.equals(LANG1.TRY_STATEMENT) && dstStatementNode.getType().name.equals(LANG2.TRY_STATEMENT)) ||
                     (srcStatementNode.getType().name.equals(LANG1.CATCH_CLAUSE) && dstStatementNode.getType().name.equals(LANG2.CATCH_CLAUSE))) {
                 if(srcStatementNode.getParent().getType().name.equals(LANG1.FIELD_DECLARATION) && dstStatementNode.getParent().getType().name.equals(LANG2.FIELD_DECLARATION)) {
@@ -868,6 +928,12 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                     new KeywordMatcher(LANG1, LANG2, LANG1.JUMP_KEYWORD, LANG2.JUMP_KEYWORD, "return").match(srcStatementNode.getParent(),dstStatementNode.getParent(),mappingStore);
                 }
                 matchBlocks(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2, firstCatchPairedElsewhere(abstractCodeMapping, bodyMapper));
+                //the declaration of the caught exception with its parentheses, i.e., (IOException ex) in catch (IOException ex) in C#
+                Pair<Tree, Tree> catchDeclarations = Helpers.findPairOfType(srcStatementNode, dstStatementNode, LANG1.CATCH_DECLARATION, LANG2.CATCH_DECLARATION);
+                if (catchDeclarations != null) {
+                    mappingStore.addMapping(catchDeclarations.first, catchDeclarations.second);
+                    matchStatementParentheses(catchDeclarations.first, catchDeclarations.second, mappingStore);
+                }
                 //the empty Kotlin try, catch and finally blocks, which have no mapped statements
                 matchEmptyStatements(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2);
                 Pair<Tree, Tree> finallyBlocks = Helpers.findPairOfType(srcStatementNode, dstStatementNode, LANG1.FINALLY_BLOCK, LANG2.FINALLY_BLOCK);
@@ -884,6 +950,18 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         }
         if (!abstractCodeMapping.getRefactorings().isEmpty()) {
             leafMappingRefactoringAwareness(dstTree, abstractCodeMapping, mappingStore);
+        }
+    }
+
+    //the parentheses that are children of the statement, i.e., the ( ) of if (x), while (x), switch (x) and foreach (var x in xs) in C#
+    private void matchStatementParentheses(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore) {
+        Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.OPENING_PARENTHESIS, LANG2.OPENING_PARENTHESIS);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+        }
+        matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.CLOSING_PARENTHESIS, LANG2.CLOSING_PARENTHESIS);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
         }
     }
 
@@ -1027,6 +1105,21 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         return false;
     }
 
+    private static void matchBlockWithBraces(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2, String blockType1, String blockType2) {
+        Pair<Tree, Tree> blocks = Helpers.findPairOfType(srcStatementNode,dstStatementNode, blockType1, blockType2);
+        if (blocks != null) {
+            mappingStore.addMapping(blocks.first,blocks.second);
+            Pair<Tree, Tree> matched = Helpers.findPairOfType(blocks.first,blocks.second, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
+            if (matched != null) {
+                mappingStore.addMapping(matched.first,matched.second);
+            }
+            matched = Helpers.findPairOfType(blocks.first,blocks.second, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
+            if (matched != null) {
+                mappingStore.addMapping(matched.first,matched.second);
+            }
+        }
+    }
+
     public static void matchBlocks(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
         matchBlocks(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2, false);
     }
@@ -1040,18 +1133,9 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             if (blocks != null) {
                 mappingStore.addMapping(blocks.first,blocks.second);
             }
-            blocks = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.COMPOUND_STATEMENT, LANG2.COMPOUND_STATEMENT);
-            if (blocks != null) {
-                mappingStore.addMapping(blocks.first,blocks.second);
-                matched = Helpers.findPairOfType(blocks.first,blocks.second, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
-                if (matched != null) {
-                    mappingStore.addMapping(matched.first,matched.second);
-                }
-                matched = Helpers.findPairOfType(blocks.first,blocks.second, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
-                if (matched != null) {
-                    mappingStore.addMapping(matched.first,matched.second);
-                }
-            }
+            matchBlockWithBraces(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2, LANG1.COMPOUND_STATEMENT, LANG2.COMPOUND_STATEMENT);
+            //the blocks of a C# try statement or catch clause are statement blocks, i.e., try { ... } catch { ... }
+            matchBlockWithBraces(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2, LANG1.STATEMENT_BLOCK, LANG2.STATEMENT_BLOCK);
             Pair<Tree, Tree> trys = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.TRY_KEYWORD, LANG2.TRY_KEYWORD);
             if (trys != null) {
                 mappingStore.addMapping(trys.first,trys.second);
@@ -1657,6 +1741,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 matchLeavesWithinCorrespondingMembers(srcTree, dstTree, srcStatementNode, dstStatementNode, mappingStore);
             additionallyMatchedStatements(srcTree, dstTree, srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
             removeArgumentToParameterMappings(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
+            matchReplacedDeclarationParts(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         }
         matchReplacedStringLiterals(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         optimizeVariableDeclarations(abstractCodeMapping);
@@ -1668,6 +1753,32 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         if (!abstractCodeMapping.getRefactorings().isEmpty()) {
             leafMappingRefactoringAwareness(dstTree, abstractCodeMapping, mappingStore);
         }
+    }
+
+    //the type and the initializer of the variable declared by the mapped statements, which the leaf matcher does not match when their kinds differ,
+    //i.e., bool and true in constexpr bool use_mmap = true; -> llama_load_mode and LLAMA_LOAD_MODE_MMAP in constexpr llama_load_mode load_mode = LLAMA_LOAD_MODE_MMAP; (llama.cpp e6dd0e29),
+    //where the initializer is the same value in the changed type, but not the initializer replaced in the same type, i.e., Node varNode = parent; -> Node varNode = null; (Closure 110)
+    private void matchReplacedDeclarationParts(Tree srcStatementNode, Tree dstStatementNode, AbstractCodeMapping mapping, ExtendedMultiMappingStore mappingStore) {
+        List<VariableDeclaration> declarations1 = mapping.getFragment1().getVariableDeclarations();
+        List<VariableDeclaration> declarations2 = mapping.getFragment2().getVariableDeclarations();
+        if (declarations1.size() != 1 || declarations2.size() != 1)
+            return;
+        VariableDeclaration declaration1 = declarations1.get(0);
+        VariableDeclaration declaration2 = declarations2.get(0);
+        if (declaration1.getType() != null && declaration2.getType() != null)
+            matchUnmappedLeaves(srcStatementNode, dstStatementNode, declaration1.getType().getLocationInfo(), declaration2.getType().getLocationInfo(), mappingStore);
+        boolean typeChanged = declaration1.getType() != null && declaration2.getType() != null && !declaration1.getType().equals(declaration2.getType());
+        if (typeChanged && declaration1.getInitializer() != null && declaration2.getInitializer() != null)
+            matchUnmappedLeaves(srcStatementNode, dstStatementNode, declaration1.getInitializer().getLocationInfo(), declaration2.getInitializer().getLocationInfo(), mappingStore);
+    }
+
+    private void matchUnmappedLeaves(Tree srcStatementNode, Tree dstStatementNode, LocationInfo location1, LocationInfo location2, ExtendedMultiMappingStore mappingStore) {
+        if (location1 == null || location2 == null)
+            return;
+        Tree tree1 = TreeUtilFunctions.findByLocationInfo(srcStatementNode, location1, LANG1);
+        Tree tree2 = TreeUtilFunctions.findByLocationInfo(dstStatementNode, location2, LANG2);
+        if (tree1 != null && tree2 != null && tree1.isLeaf() && tree2.isLeaf() && !mappingStore.isSrcMapped(tree1) && !mappingStore.isDstMapped(tree2))
+            mappingStore.addMapping(tree1, tree2);
     }
 
     //the string literals the model replaced within mapped arrays are mapped with each other, instead of the literals the tree matcher pairs by position,

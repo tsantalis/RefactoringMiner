@@ -20,7 +20,13 @@ public class UMLPreprocessorStatement implements LocationInfoProvider {
 		ELSE("#else"),
 		ENDIF("#endif"),
 		PRAGMA("#pragma"),
-		ERROR("#error");
+		ERROR("#error"),
+		//C# directives, i.e., #region License ... #endregion, #nullable enable
+		REGION("#region"),
+		ENDREGION("#endregion"),
+		WARNING("#warning"),
+		NULLABLE("#nullable"),
+		LINE("#line");
 
 		private String name;
 

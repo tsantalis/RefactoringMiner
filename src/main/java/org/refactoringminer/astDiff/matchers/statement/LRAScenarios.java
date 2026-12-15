@@ -50,6 +50,10 @@ public enum LRAScenarios {
             Tree dstAssignment = dst.getChild(0);
             if (srcAssignment.getChildren().size() == 3 && dstAssignment.getChildren().size() == 3) {
                 match.addMapping(srcAssignment, dstAssignment);
+                //the semicolon after the assignment, i.e., ; of X = G(1, 2); -> X = G(2); in C#
+                if (src.getChildren().size() == 2 && dst.getChildren().size() == 2 && src.getChild(1).isLeaf() && dst.getChild(1).isLeaf() &&
+                        src.getChild(1).getType().name.equals(LANG1.SEMICOLON) && dst.getChild(1).getType().name.equals(LANG2.SEMICOLON))
+                    match.addMapping(src.getChild(1), dst.getChild(1));
                 Tree sa2 = srcAssignment.getChild(2);
                 Tree da2 = dstAssignment.getChild(2);
 //                if (sa2.getType().name.equals(da2.getType().name))

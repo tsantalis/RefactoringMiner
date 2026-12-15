@@ -33,7 +33,7 @@ import java.util.Set;
 /**
  * The AST diff of C# files, whose trees have the raw tree-sitter shape (see CSharpTreeGenerator).
  * The declarations of csharp-diffs/declarations change only in a field type argument, a parameter type and an added + 1, so every other node is mapped:
- * the keywords and punctuation (CSharpTokenMatcher), the method names before the parameter lists, the attributes and modifiers, the directives and the /// documentation.
+ * the keywords and punctuation, the method names before the parameter lists, the attributes and modifiers, the directives (through the preprocessor statements of the model) and the /// documentation.
  * The code of csharp-diffs/conditional changes only in inactive #if branches, which the model and the tree have as code:
  * a variant of a method, a statement of a body, an else if in the middle of a chain, and an attribute before a method.
  * The commits of astDiff/commits/csharp.json are diffed whole, and only their listed files are checked against their expected mappings, as in CppDiffTest.
@@ -65,12 +65,14 @@ public class CSharpDiffTest {
 		String dir = getCommitsMappingsPath();
 		MappingAssertions.Failures failures = new MappingAssertions.Failures();
 		List<String> expectedFilesList = new ArrayList<>(List.of(Objects.requireNonNull(new File(getFinalFolderPath(dir, info.getRepo(), info.getCommit())).list())));
-		expectedFilesList.removeIf(file -> info.getSrc_files().stream().noneMatch(s -> isExpectedFileOfSource(file, s)));
-		//only the pairs of src_files are diffed, not the whole commit
-		Set<ASTDiff> astDiffs = getProjectDiffLocally(info);
+		boolean partial = info.getSrc_files() != null && !info.getSrc_files().isEmpty();
+		//a case listing its files checks only their expected files, and diffs only their pairs, not the whole commit
+		if (partial)
+			expectedFilesList.removeIf(file -> info.getSrc_files().stream().noneMatch(s -> isExpectedFileOfSource(file, s)));
+		Set<ASTDiff> astDiffs = partial ? getProjectDiffLocally(info) : getProjectDiffLocally(info.makeURL());
 		boolean hit = false;
 		for (ASTDiff astDiff : astDiffs) {
-			if (!info.getSrc_files().contains(astDiff.getSrcPath()))
+			if (partial && !info.getSrc_files().contains(astDiff.getSrcPath()))
 				continue;
 			hit = true;
 			String finalFilePath = getFinalFilePath(astDiff, astDiffs, dir, info.getRepo(), info.getCommit());

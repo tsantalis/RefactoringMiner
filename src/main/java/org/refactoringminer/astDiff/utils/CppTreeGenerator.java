@@ -1286,7 +1286,16 @@ public class CppTreeGenerator {
 			}
 			return nodes;
 		}
-		return reparse(start, end, context);
+		List<Node> nodes = reparse(start, end, context);
+		if(context == Context.TOP && failed(nodes)) {
+			//the call of a macro expanded to a definition, without a semicolon, i.e., CV_HAL_RVV_FLIP_C1(8UC1, uchar, RVV_U8M8) of OpenCV,
+			//is a call statement, instead of the definition of the expansion with the range of the call
+			Node call = macroCallStatement(start, end, true);
+			if(call != null) {
+				return List.of(call);
+			}
+		}
+		return nodes;
 	}
 
 	//using enum A::B; which CDT does not parse

@@ -334,10 +334,7 @@ public class JavaFileProcessor {
 		String sourceFolder = "";
 		if(packageDeclaration != null) {
 			packageName = packageDeclaration.getName().getFullyQualifiedName();
-			int index = sourceFilePath.indexOf(packageName.replace('.', '/'));
-			if(index != -1) {
-				sourceFolder = sourceFilePath.substring(0, index);
-			}
+			sourceFolder = UMLAbstractClass.javaSourceFolder(sourceFilePath, packageName);
 			packageDoc = generateJavadoc(compilationUnit, sourceFolder, sourceFilePath, packageDeclaration.getJavadoc(), javaFileContent);
 			LocationInfo packageLocationInfo = generateLocationInfo(compilationUnit, sourceFolder, sourceFilePath, packageDeclaration, CodeElementType.PACKAGE_DECLARATION);
 			umlPackage = new UMLPackage(packageName, packageLocationInfo);

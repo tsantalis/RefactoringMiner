@@ -81,23 +81,12 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
         }
         else {
         	if(topLevel) {
-        		int index = sourceFile.indexOf(packageName.replace('.', '/'));
-        		if(index != -1) {
-        			this.sourceFolder = sourceFile.substring(0, index);
-        		}
+        		this.sourceFolder = LANG.equals(Constants.JAVA) ? javaSourceFolder(sourceFile, packageName) : sourceFolder(sourceFile, packageName.replace('.', '/'));
         	}
         	else {
-        		int index = -1;
-        		if(packageName.contains(".")) {
-        			String realPackageName = packageName.substring(0, packageName.lastIndexOf('.'));
-        			index = sourceFile.indexOf(realPackageName.replace('.', '/'));
-        		}
-        		else {
-        			index = sourceFile.indexOf(packageName);
-        		}
-        		if(index != -1) {
-        			this.sourceFolder = sourceFile.substring(0, index);
-        		}
+        		String realPackageName = packageName.contains(".") ? packageName.substring(0, packageName.lastIndexOf('.')) : packageName;
+        		this.sourceFolder = LANG.equals(Constants.JAVA) && packageName.contains(".") ? javaSourceFolder(sourceFile, realPackageName) :
+        			sourceFolder(sourceFile, packageName.contains(".") ? realPackageName.replace('.', '/') : packageName);
         	}
         }
         //the classes of the languages without declared packages, whose package names are not folders, i.e., ns.Foo of module foo in src/a/foo.hpp,
@@ -105,6 +94,34 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
         if(this.sourceFolder.isEmpty() && !LANG.equals(Constants.JAVA) && !LANG.equals(Constants.KOTLIN)) {
         	this.sourceFolder = locationInfo.getSourceFolder();
         }
+	}
+
+	private static String sourceFolder(String filePath, String packagePath) {
+		int index = filePath.indexOf(packagePath);
+		return index != -1 ? filePath.substring(0, index) : "";
+	}
+
+	//the folder of the file path before the folders of the package, or else before the longest leading part of them, when the folders of the file
+	//do not match its package, i.e., src/java/ for src/java/org/apache/commons/lang3/time/DateUtils.java in package org.apache.commons.lang.time,
+	//moved to the folder of its new package before its package declaration is changed (commons-lang debc02c6, #1270)
+	public static String javaSourceFolder(String filePath, String packageName) {
+		String packagePath = packageName.replace('.', '/');
+		int index = filePath.indexOf(packagePath);
+		if(index != -1) {
+			return filePath.substring(0, index);
+		}
+		String[] packageFolders = packageName.split("\\.");
+		for(int length = packageFolders.length - 1; length > 0; length--) {
+			String leadingFolders = String.join("/", java.util.Arrays.copyOf(packageFolders, length)) + "/";
+			if(filePath.startsWith(leadingFolders)) {
+				return "";
+			}
+			int folderIndex = filePath.indexOf("/" + leadingFolders);
+			if(folderIndex != -1) {
+				return filePath.substring(0, folderIndex + 1);
+			}
+		}
+		return "";
 	}
 
 	public Constants getLANG() {

@@ -15982,28 +15982,6 @@
   "firstEndPos" : 14993,
   "secondEndPos" : 6499
 }, {
-  "firstType" : "(",
-  "secondType" : "(",
-  "firstLabel" : "(",
-  "secondLabel" : "(",
-  "firstParentType" : "arguments",
-  "secondParentType" : "arguments",
-  "firstPos" : 15025,
-  "secondPos" : 6557,
-  "firstEndPos" : 15026,
-  "secondEndPos" : 6558
-}, {
-  "firstType" : ")",
-  "secondType" : ")",
-  "firstLabel" : ")",
-  "secondLabel" : ")",
-  "firstParentType" : "arguments",
-  "secondParentType" : "arguments",
-  "firstPos" : 15050,
-  "secondPos" : 6735,
-  "firstEndPos" : 15051,
-  "secondEndPos" : 6736
-}, {
   "firstType" : "lexical_declaration",
   "secondType" : "lexical_declaration",
   "firstLabel" : "",
@@ -16344,50 +16322,6 @@
   "secondPos" : 6736,
   "firstEndPos" : 15274,
   "secondEndPos" : 6737
-}, {
-  "firstType" : "array_pattern",
-  "secondType" : "array_pattern",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "variable_declarator",
-  "secondParentType" : "variable_declarator",
-  "firstPos" : 15362,
-  "secondPos" : 6514,
-  "firstEndPos" : 15378,
-  "secondEndPos" : 6526
-}, {
-  "firstType" : "[",
-  "secondType" : "[",
-  "firstLabel" : "[",
-  "secondLabel" : "[",
-  "firstParentType" : "array_pattern",
-  "secondParentType" : "array_pattern",
-  "firstPos" : 15362,
-  "secondPos" : 6514,
-  "firstEndPos" : 15363,
-  "secondEndPos" : 6515
-}, {
-  "firstType" : "]",
-  "secondType" : "]",
-  "firstLabel" : "]",
-  "secondLabel" : "]",
-  "firstParentType" : "array_pattern",
-  "secondParentType" : "array_pattern",
-  "firstPos" : 15377,
-  "secondPos" : 6525,
-  "firstEndPos" : 15378,
-  "secondEndPos" : 6526
-}, {
-  "firstType" : "await",
-  "secondType" : "await",
-  "firstLabel" : "await",
-  "secondLabel" : "await",
-  "firstParentType" : "await_expression",
-  "secondParentType" : "await_expression",
-  "firstPos" : 15381,
-  "secondPos" : 6529,
-  "firstEndPos" : 15386,
-  "secondEndPos" : 6534
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",

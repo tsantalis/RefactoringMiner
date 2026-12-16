@@ -5367,28 +5367,6 @@
   "firstEndPos" : 2037,
   "secondEndPos" : 1991
 }, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "variable_declarator",
-  "secondParentType" : "variable_declarator",
-  "firstPos" : 2038,
-  "secondPos" : 2044,
-  "firstEndPos" : 2039,
-  "secondEndPos" : 2045
-}, {
-  "firstType" : ";",
-  "secondType" : ";",
-  "firstLabel" : ";",
-  "secondLabel" : ";",
-  "firstParentType" : "lexical_declaration",
-  "secondParentType" : "lexical_declaration",
-  "firstPos" : 2044,
-  "secondPos" : 2048,
-  "firstEndPos" : 2045,
-  "secondEndPos" : 2049
-}, {
   "firstType" : "lexical_declaration",
   "secondType" : "lexical_declaration",
   "firstLabel" : "",
@@ -5488,6 +5466,28 @@
   "firstEndPos" : 2070,
   "secondEndPos" : 2029
 }, {
+  "firstType" : "lexical_declaration",
+  "secondType" : "lexical_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statement_block",
+  "secondParentType" : "statement_block",
+  "firstPos" : 2075,
+  "secondPos" : 2034,
+  "firstEndPos" : 2102,
+  "secondEndPos" : 2049
+}, {
+  "firstType" : "variable_declarator",
+  "secondType" : "variable_declarator",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "lexical_declaration",
+  "secondParentType" : "lexical_declaration",
+  "firstPos" : 2079,
+  "secondPos" : 2040,
+  "firstEndPos" : 2101,
+  "secondEndPos" : 2048
+}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "obj",
@@ -5498,6 +5498,17 @@
   "secondPos" : 2068,
   "firstEndPos" : 2082,
   "secondEndPos" : 2071
+}, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "variable_declarator",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 2083,
+  "secondPos" : 2044,
+  "firstEndPos" : 2084,
+  "secondEndPos" : 2045
 }, {
   "firstType" : "assignment_expression",
   "secondType" : "assignment_expression",

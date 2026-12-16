@@ -8843,6 +8843,17 @@
   "firstEndPos" : 3327,
   "secondEndPos" : 3158
 }, {
+  "firstType" : "member_expression",
+  "secondType" : "member_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ternary_expression",
+  "secondParentType" : "pair",
+  "firstPos" : 3207,
+  "secondPos" : 2765,
+  "firstEndPos" : 3223,
+  "secondEndPos" : 2778
+}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "tab",
@@ -8861,9 +8872,20 @@
   "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
   "firstPos" : 3210,
-  "secondPos" : 3236,
+  "secondPos" : 2768,
   "firstEndPos" : 3211,
-  "secondEndPos" : 3237
+  "secondEndPos" : 2769
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "isTimeSeries",
+  "secondLabel" : "namespace",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 3211,
+  "secondPos" : 2769,
+  "firstEndPos" : 3223,
+  "secondEndPos" : 2778
 }, {
   "firstType" : "?",
   "secondType" : "?",
@@ -8941,17 +8963,6 @@
   "secondPos" : 3100,
   "firstEndPos" : 3327,
   "secondEndPos" : 3158
-}, {
-  "firstType" : ".",
-  "secondType" : ".",
-  "firstLabel" : ".",
-  "secondLabel" : ".",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 3268,
-  "secondPos" : 2768,
-  "firstEndPos" : 3269,
-  "secondEndPos" : 2769
 }, {
   "firstType" : "?",
   "secondType" : "?",

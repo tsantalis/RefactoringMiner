@@ -153,7 +153,86 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 		return this.mappings;
 	}
 
+	//the syntax tokens, i.e., . ; = ( ), have no identity of their own, so a syntax-only subtree within a statement nested in the matched trees,
+	//i.e., a statement of the function passed to beforeEach(function () {...}), is a candidate only for a syntax-only subtree of a nested statement
+	//sharing an identifier, a literal or a type with its statement, so that the statements of the nested functions are not linked only by their syntax tokens,
+	//i.e., connectionsManager = new ConnectionsManager({...}); is not linked to store = result.plugin.store; by their dots, equal signs and semicolons
+	//(compass 00209272 export-store.spec.tsx)
 	public void filterMappings(MultiMappingStore multiMappings) {
+		Map<Tree, Tree> srcStatements = new HashMap<>();
+		Map<Tree, Tree> dstStatements = new HashMap<>();
+		//the pairs of nested statements sharing an identifier, a literal or a type
+		Map<Tree, Set<Tree>> linkedStatements = new HashMap<>();
+		List<Mapping> syntaxOnlyCandidates = new ArrayList<>();
+		for (Mapping mapping : multiMappings) {
+			Tree srcStatement = nestedStatement(mapping.first, src, LANG1, srcStatements);
+			Tree dstStatement = nestedStatement(mapping.second, dst, LANG2, dstStatements);
+			if (srcStatement == null || dstStatement == null)
+				continue;
+			if (!onlySyntaxTokens(mapping.first)) {
+				//the statements enclosing the nested statements are linked level by level too, i.e., (class { static { [a, b] = f(this); } }); with its counterpart,
+				//whose identifiers are all in the statement of the inner static block (babel 0f68471e expressions-static-blocks/output.js),
+				//but not a statement with a statement nested at another level, i.e., expect(x.find((info) => { return (...); })) with the return of the other side
+				for (Tree srcEnclosing = srcStatement, dstEnclosing = dstStatement; srcEnclosing != null && dstEnclosing != null;
+						srcEnclosing = nestedStatement(srcEnclosing.getParent(), src, LANG1, srcStatements), dstEnclosing = nestedStatement(dstEnclosing.getParent(), dst, LANG2, dstStatements))
+					linkedStatements.computeIfAbsent(srcEnclosing, k -> new HashSet<>()).add(dstEnclosing);
+			}
+			else if (srcStatement != mapping.first && dstStatement != mapping.second)
+				syntaxOnlyCandidates.add(mapping);
+		}
+		//the candidates stay in their groups, so that the groups and the scores of the other candidates do not change, and are only not retained
+		unlinkedSyntaxOnlyCandidates.clear();
+		for (Mapping mapping : syntaxOnlyCandidates)
+			if (!linkedStatements.getOrDefault(srcStatements.get(mapping.first), Set.of()).contains(dstStatements.get(mapping.second)))
+				unlinkedSyntaxOnlyCandidates.computeIfAbsent(mapping.first, k -> new HashSet<>()).add(mapping.second);
+		selectMappings(multiMappings);
+	}
+
+	//the syntax-only candidates linking nested statements sharing no identifier, literal or type
+	private final Map<Tree, Set<Tree>> unlinkedSyntaxOnlyCandidates = new HashMap<>();
+
+	private boolean isUnlinkedSyntaxOnlyCandidate(Tree first, Tree second) {
+		Set<Tree> seconds = unlinkedSyntaxOnlyCandidates.get(first);
+		return seconds != null && seconds.contains(second);
+	}
+
+	//the innermost statement of a block nested in the root containing the node, or null when the node is not within a nested block
+	private static Tree nestedStatement(Tree node, Tree root, Constants LANG, Map<Tree, Tree> cache) {
+		if (cache.containsKey(node))
+			return cache.get(node);
+		Tree statement = null;
+		for (Tree current = node; current != null && current != root && current.getParent() != null; current = current.getParent()) {
+			Tree parent = current.getParent();
+			if (parent != root && (parent.getType().name.equals(LANG.STATEMENT_BLOCK) || parent.getType().name.equals(LANG.BLOCK))) {
+				statement = current;
+				break;
+			}
+			if (parent == root)
+				break;
+		}
+		cache.put(node, statement);
+		return statement;
+	}
+
+	//a punctuation or operator token, i.e., . ; = (, or a keyword, i.e., the return of return x;, whose label is its type
+	private static boolean isSyntaxToken(Tree leaf) {
+		String label = leaf.getLabel();
+		if (label == null || label.isEmpty())
+			return true;
+		for (int i = 0; i < label.length(); i++)
+			if (Character.isLetterOrDigit(label.charAt(i)) || label.charAt(i) == '_' || label.charAt(i) == '$')
+				return label.equals(leaf.getType().name);
+		return true;
+	}
+
+	private static boolean onlySyntaxTokens(Tree tree) {
+		for (Tree node : tree.preOrder())
+			if (node.isLeaf() && !isSyntaxToken(node))
+				return false;
+		return true;
+	}
+
+	private void selectMappings(MultiMappingStore multiMappings) {
 		// Select unique mappings first and extract ambiguous mappings.
 		List<AmbiguousGroup> ambiguousGroups = new ArrayList<>();
 		long ambiguousMappingCount = 0;
@@ -163,7 +242,8 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 			if (multiMappings.isSrcUnique(src)) {
 				var dst = multiMappings.getDsts(src).stream().findAny().get();
 				if (multiMappings.isDstUnique(dst)) {
-					mappings.addMappingRecursively(src, dst);
+					if (!isUnlinkedSyntaxOnlyCandidate(src, dst))
+						mappings.addMappingRecursively(src, dst);
 					isMappingUnique = true;
 				}
 			}
@@ -268,7 +348,7 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 	}
 
 	private void retain(Tree first, Tree second, Set<Tree> srcIgnored, Set<Tree> dstIgnored) {
-		if (isVerifiedMapping(first, second) && !(srcIgnored.contains(first) || dstIgnored.contains(second))) {
+		if (isVerifiedMapping(first, second) && !isUnlinkedSyntaxOnlyCandidate(first, second) && !(srcIgnored.contains(first) || dstIgnored.contains(second))) {
 			mappings.addMappingRecursively(first, second);
 			srcIgnored.add(first);
 			srcIgnored.addAll(first.getDescendants());

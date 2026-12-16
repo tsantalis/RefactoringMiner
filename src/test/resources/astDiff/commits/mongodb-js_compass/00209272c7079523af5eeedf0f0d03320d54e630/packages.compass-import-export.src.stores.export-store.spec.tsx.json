@@ -670,6 +670,17 @@
   "firstEndPos" : 1400,
   "secondEndPos" : 563
 }, {
+  "firstType" : "(",
+  "secondType" : "(",
+  "firstLabel" : "(",
+  "secondLabel" : "(",
+  "firstParentType" : "arguments",
+  "secondParentType" : "arguments",
+  "firstPos" : 786,
+  "secondPos" : 393,
+  "firstEndPos" : 787,
+  "secondEndPos" : 394
+}, {
   "firstType" : "function_expression",
   "secondType" : "function_expression",
   "firstLabel" : "",
@@ -747,17 +758,6 @@
   "firstEndPos" : 800,
   "secondEndPos" : 407
 }, {
-  "firstType" : "const",
-  "secondType" : "const",
-  "firstLabel" : "const",
-  "secondLabel" : "const",
-  "firstParentType" : "lexical_declaration",
-  "secondParentType" : "lexical_declaration",
-  "firstPos" : 844,
-  "secondPos" : 412,
-  "firstEndPos" : 849,
-  "secondEndPos" : 417
-}, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",
   "firstLabel" : "",
@@ -813,237 +813,6 @@
   "firstEndPos" : 919,
   "secondEndPos" : 558
 }, {
-  "firstType" : "expression_statement",
-  "secondType" : "expression_statement",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "statement_block",
-  "firstPos" : 924,
-  "secondPos" : 480,
-  "firstEndPos" : 1011,
-  "secondEndPos" : 508
-}, {
-  "firstType" : "assignment_expression",
-  "secondType" : "assignment_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "expression_statement",
-  "secondParentType" : "expression_statement",
-  "firstPos" : 924,
-  "secondPos" : 480,
-  "firstEndPos" : 1010,
-  "secondEndPos" : 507
-}, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
-  "firstLabel" : "connectionsManager",
-  "secondLabel" : "store",
-  "firstParentType" : "assignment_expression",
-  "secondParentType" : "assignment_expression",
-  "firstPos" : 924,
-  "secondPos" : 480,
-  "firstEndPos" : 942,
-  "secondEndPos" : 485
-}, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "assignment_expression",
-  "secondParentType" : "assignment_expression",
-  "firstPos" : 943,
-  "secondPos" : 486,
-  "firstEndPos" : 944,
-  "secondEndPos" : 487
-}, {
-  "firstType" : "member_expression",
-  "secondType" : "member_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "pair",
-  "secondParentType" : "assignment_expression",
-  "firstPos" : 984,
-  "secondPos" : 488,
-  "firstEndPos" : 1002,
-  "secondEndPos" : 507
-}, {
-  "firstType" : "member_expression",
-  "secondType" : "member_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 984,
-  "secondPos" : 488,
-  "firstEndPos" : 994,
-  "secondEndPos" : 501
-}, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
-  "firstLabel" : "logger",
-  "secondLabel" : "result",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 984,
-  "secondPos" : 488,
-  "firstEndPos" : 990,
-  "secondEndPos" : 494
-}, {
-  "firstType" : ".",
-  "secondType" : ".",
-  "firstLabel" : ".",
-  "secondLabel" : ".",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 990,
-  "secondPos" : 494,
-  "firstEndPos" : 991,
-  "secondEndPos" : 495
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "log",
-  "secondLabel" : "plugin",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 991,
-  "secondPos" : 495,
-  "firstEndPos" : 994,
-  "secondEndPos" : 501
-}, {
-  "firstType" : ".",
-  "secondType" : ".",
-  "firstLabel" : ".",
-  "secondLabel" : ".",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 994,
-  "secondPos" : 501,
-  "firstEndPos" : 995,
-  "secondEndPos" : 502
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "unbound",
-  "secondLabel" : "store",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 995,
-  "secondPos" : 502,
-  "firstEndPos" : 1002,
-  "secondEndPos" : 507
-}, {
-  "firstType" : ";",
-  "secondType" : ";",
-  "firstLabel" : ";",
-  "secondLabel" : ";",
-  "firstParentType" : "expression_statement",
-  "secondParentType" : "expression_statement",
-  "firstPos" : 1010,
-  "secondPos" : 507,
-  "firstEndPos" : 1011,
-  "secondEndPos" : 508
-}, {
-  "firstType" : "(",
-  "secondType" : "(",
-  "firstLabel" : "(",
-  "secondLabel" : "(",
-  "firstParentType" : "parenthesized_expression",
-  "secondParentType" : "arguments",
-  "firstPos" : 1153,
-  "secondPos" : 393,
-  "firstEndPos" : 1154,
-  "secondEndPos" : 394
-}, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "assignment_expression",
-  "secondParentType" : "variable_declarator",
-  "firstPos" : 1176,
-  "secondPos" : 425,
-  "firstEndPos" : 1177,
-  "secondEndPos" : 426
-}, {
-  "firstType" : "(",
-  "secondType" : "(",
-  "firstLabel" : "(",
-  "secondLabel" : "(",
-  "firstParentType" : "arguments",
-  "secondParentType" : "arguments",
-  "firstPos" : 1192,
-  "secondPos" : 456,
-  "firstEndPos" : 1193,
-  "secondEndPos" : 457
-}, {
-  "firstType" : "object",
-  "secondType" : "object",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "arguments",
-  "secondParentType" : "arguments",
-  "firstPos" : 1200,
-  "secondPos" : 471,
-  "firstEndPos" : 1202,
-  "secondEndPos" : 473
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "object",
-  "secondParentType" : "object",
-  "firstPos" : 1200,
-  "secondPos" : 471,
-  "firstEndPos" : 1201,
-  "secondEndPos" : 472
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "object",
-  "secondParentType" : "object",
-  "firstPos" : 1201,
-  "secondPos" : 472,
-  "firstEndPos" : 1202,
-  "secondEndPos" : 473
-}, {
-  "firstType" : ")",
-  "secondType" : ")",
-  "firstLabel" : ")",
-  "secondLabel" : ")",
-  "firstParentType" : "arguments",
-  "secondParentType" : "arguments",
-  "firstPos" : 1392,
-  "secondPos" : 473,
-  "firstEndPos" : 1393,
-  "secondEndPos" : 474
-}, {
-  "firstType" : ")",
-  "secondType" : ")",
-  "firstLabel" : ")",
-  "secondLabel" : ")",
-  "firstParentType" : "parenthesized_expression",
-  "secondParentType" : "arguments",
-  "firstPos" : 1393,
-  "secondPos" : 562,
-  "firstEndPos" : 1394,
-  "secondEndPos" : 563
-}, {
-  "firstType" : ";",
-  "secondType" : ";",
-  "firstLabel" : ";",
-  "secondLabel" : ";",
-  "firstParentType" : "expression_statement",
-  "secondParentType" : "lexical_declaration",
-  "firstPos" : 1394,
-  "secondPos" : 474,
-  "firstEndPos" : 1395,
-  "secondEndPos" : 475
-}, {
   "firstType" : "}",
   "secondType" : "}",
   "firstLabel" : "}",
@@ -1054,6 +823,17 @@
   "secondPos" : 561,
   "firstEndPos" : 1399,
   "secondEndPos" : 562
+}, {
+  "firstType" : ")",
+  "secondType" : ")",
+  "firstLabel" : ")",
+  "secondLabel" : ")",
+  "firstParentType" : "arguments",
+  "secondParentType" : "arguments",
+  "firstPos" : 1399,
+  "secondPos" : 562,
+  "firstEndPos" : 1400,
+  "secondEndPos" : 563
 }, {
   "firstType" : ";",
   "secondType" : ";",

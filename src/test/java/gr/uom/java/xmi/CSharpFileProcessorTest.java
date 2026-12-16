@@ -497,4 +497,18 @@ public class CSharpFileProcessorTest {
 				partialRefactorings(Map.of("src/Cart.cs", part(ITEMS + TOTAL), "src/Cart.Pricing.cs", part(DISCOUNT)),
 						Map.of("src/Cart.cs", part(ITEMS + TOTAL.replace("Total()", "ComputeTotal()")), "src/Cart.Pricing.cs", part(DISCOUNT.replace("Total()", "ComputeTotal()")))));
 	}
+
+	//the byte order mark before an #if on the first line does not hide the code of the file (EditorXR f72cd0bb TransformTool.cs)
+	@Test
+	public void byteOrderMarkBeforeDirectiveKeepsTheTypes() {
+		UMLModel model = model("\uFEFF#if UNITY_EDITOR\nusing System;\nnamespace Shop.Tools\n{\n\tpublic class Tool\n\t{\n\t\tvoid Use() { }\n\t}\n}\n#endif\n");
+		UMLClass tool = classNamed(model, "Shop.Tools.Tool");
+		assertEquals(List.of("Use"), tool.getOperations().stream().map(UMLOperation::getName).toList());
+	}
+
+	//code starting with ?? is not C# and has no operations, instead of failing on the missing token before it
+	@Test
+	public void codeStartingWithCoalescingIsNotParsedAsOperations() {
+		assertEquals(null, CSharpFileProcessor.parseOperations(FILE, "?? x"));
+	}
 }

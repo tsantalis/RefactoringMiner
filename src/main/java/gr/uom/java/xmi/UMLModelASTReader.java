@@ -36,6 +36,13 @@ public class UMLModelASTReader {
 		return this.umlModel;
 	}
 
+	//the byte order mark at the start of a file is replaced with a space, which keeps the offsets, as the parsers of these languages do not skip it
+	//before a directive or declaration that must start its line: #if of C# (EditorXR f72cd0bb TransformTool.cs) and #include or #ifdef of C/C++,
+	//whose code is dropped, and package of Kotlin, whose classes lose their package; the parsers of Java, Python and TypeScript skip it themselves
+	private static String byteOrderMarkAsSpace(String fileContent) {
+		return fileContent != null && fileContent.startsWith("\uFEFF") ? " " + fileContent.substring(1) : fileContent;
+	}
+
 	private void processFileContents(Map<String, String> fileContents, boolean astDiff) {
 		// create a single ASTParser instance for all Java files (performance)
 		boolean hasJavaFiles = fileContents.keySet().stream()
@@ -73,7 +80,7 @@ public class UMLModelASTReader {
 			}
 			else if(PathFileUtils.isKotlinFile(filePath)) {
 				KotlinFileProcessor processor = new KotlinFileProcessor(umlModel);
-				processor.processKotlinFile(filePath, fileContent, astDiff, factory);
+				processor.processKotlinFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff, factory);
 			}
 			else if(PathFileUtils.isTypeScriptFile(filePath)) {
 				//skip minified, generated and vendored JavaScript files
@@ -85,11 +92,11 @@ public class UMLModelASTReader {
 			}
 			else if(PathFileUtils.isCppFile(filePath) || PathFileUtils.isCFile(filePath)) {
 				CppFileProcessor processor = new CppFileProcessor(umlModel);
-				processor.processCppFile(filePath, fileContent, astDiff);
+				processor.processCppFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
 			}
 			else if(PathFileUtils.isCSharpFile(filePath)) {
 				CSharpFileProcessor processor = new CSharpFileProcessor(umlModel);
-				processor.processCSharpFile(filePath, fileContent, astDiff);
+				processor.processCSharpFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
 			}
 		}
 		resolveIncludedModules();

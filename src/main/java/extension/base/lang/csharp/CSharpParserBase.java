@@ -610,7 +610,12 @@ public abstract class CSharpParserBase extends Parser
         return !IsIdentifier(next) && next != CSharpLexer.OPEN_PARENS;
     }
 
-    protected boolean IsAfterCoalescing() { return _input.LA(-1) == CSharpLexer.OP_COALESCING; }
+    //no token before the first one of the input, i.e., ?? x of a commented-out continuation line (EditorXR f78ee6af)
+    protected boolean IsAfterCoalescing()
+    {
+        Token previous = _input.LT(-1);
+        return previous != null && previous.getType() == CSharpLexer.OP_COALESCING;
+    }
 
     protected boolean IsNotGlobalAttribute()
     {

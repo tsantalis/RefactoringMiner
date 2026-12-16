@@ -2661,6 +2661,17 @@
   "firstEndPos" : 1621,
   "secondEndPos" : 1621
 }, {
+  "firstType" : "invocation_expression",
+  "secondType" : "invocation_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "assignment_expression",
+  "firstPos" : 1622,
+  "secondPos" : 1622,
+  "firstEndPos" : 1661,
+  "secondEndPos" : 1656
+}, {
   "firstType" : "member_access_expression",
   "secondType" : "member_access_expression",
   "firstLabel" : "",
@@ -2671,17 +2682,6 @@
   "secondPos" : 1622,
   "firstEndPos" : 1649,
   "secondEndPos" : 1644
-}, {
-  "firstType" : "invocation_expression",
-  "secondType" : "invocation_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "member_access_expression",
-  "secondParentType" : "assignment_expression",
-  "firstPos" : 1622,
-  "secondPos" : 1622,
-  "firstEndPos" : 1642,
-  "secondEndPos" : 1656
 }, {
   "firstType" : "member_access_expression",
   "secondType" : "member_access_expression",

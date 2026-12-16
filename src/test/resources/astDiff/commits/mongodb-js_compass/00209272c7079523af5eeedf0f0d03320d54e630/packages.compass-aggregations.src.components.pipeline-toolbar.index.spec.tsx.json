@@ -1407,6 +1407,17 @@
   "firstEndPos" : 635,
   "secondEndPos" : 508
 }, {
+  "firstType" : "arguments",
+  "secondType" : "arguments",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "call_expression",
+  "secondParentType" : "call_expression",
+  "firstPos" : 635,
+  "secondPos" : 508,
+  "firstEndPos" : 1133,
+  "secondEndPos" : 894
+}, {
   "firstType" : "(",
   "secondType" : "(",
   "firstLabel" : "(",
@@ -1505,17 +1516,6 @@
   "secondPos" : 535,
   "firstEndPos" : 1070,
   "secondEndPos" : 831
-}, {
-  "firstType" : "arguments",
-  "secondType" : "arguments",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "call_expression",
-  "secondParentType" : "call_expression",
-  "firstPos" : 662,
-  "secondPos" : 508,
-  "firstEndPos" : 1069,
-  "secondEndPos" : 894
 }, {
   "firstType" : "(",
   "secondType" : "(",

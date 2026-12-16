@@ -2452,6 +2452,17 @@
   "firstEndPos" : 1979,
   "secondEndPos" : 1904
 }, {
+  "firstType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondType" : "METHOD_INVOCATION_ARGUMENTS",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 1980,
+  "secondPos" : 1905,
+  "firstEndPos" : 2033,
+  "secondEndPos" : 1942
+}, {
   "firstType" : "StringLiteral",
   "secondType" : "StringLiteral",
   "firstLabel" : "\"0x%08x\"",
@@ -2506,17 +2517,6 @@
   "secondPos" : 3021,
   "firstEndPos" : 2002,
   "secondEndPos" : 3033
-}, {
-  "firstType" : "METHOD_INVOCATION_ARGUMENTS",
-  "secondType" : "METHOD_INVOCATION_ARGUMENTS",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "MethodInvocation",
-  "secondParentType" : "MethodInvocation",
-  "firstPos" : 2003,
-  "secondPos" : 1905,
-  "firstEndPos" : 2025,
-  "secondEndPos" : 1942
 }, {
   "firstType" : "METHOD_INVOCATION_ARGUMENTS",
   "secondType" : "METHOD_INVOCATION_ARGUMENTS",

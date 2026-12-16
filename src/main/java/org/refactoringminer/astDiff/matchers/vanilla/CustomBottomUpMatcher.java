@@ -43,7 +43,8 @@ public class CustomBottomUpMatcher implements Matcher {
 
 				for (var candidate : candidates) {
 					//t is from src, candidate is from dst
-					if (operatorMappedElsewhere(mappings, t, candidate) || leftOperandOfNestedChain(mappings, t, candidate) || leftOperandOfNestedCandidate(mappings, t, candidate))
+					if (operatorMappedElsewhere(mappings, t, candidate) || leftOperandOfNestedChain(mappings, t, candidate) || leftOperandOfNestedCandidate(mappings, t, candidate) ||
+							childrenMappedFromOutside(mappings, t, candidate))
 						continue;
 					List<Tree> candidateDescendants = descendants(candidate, LANG2);
 					var threshold = 1D / (1D + Math.log(candidateDescendants.size() + tDescendants.size()));
@@ -71,6 +72,25 @@ public class CustomBottomUpMatcher implements Matcher {
 		}
 		separatorMatching(mappings, src);
 		return mappings;
+	}
+
+	//the mapped children of the candidate are all mapped with nodes outside the node, so the candidate corresponds to an enclosing node,
+	//i.e., the call context.Mangler.Mangle(e), whose arguments (e) are mapped with the arguments of the enclosing call context.GetMangler().Mangle(e),
+	//is not the call context.GetMangler() (bitwarden server 26057c62)
+	private static boolean childrenMappedFromOutside(MappingStore mappings, Tree t, Tree candidate) {
+		boolean outside = false;
+		for (Tree child : candidate.getChildren()) {
+			Tree counterpart = mappings.getSrcForDst(child);
+			if (counterpart == null)
+				continue;
+			boolean inside = false;
+			for (Tree ancestor = counterpart; ancestor != null && !inside; ancestor = ancestor.getParent())
+				inside = ancestor == t;
+			if (inside)
+				return false;
+			outside = true;
+		}
+		return outside;
 	}
 
 	//a qualified name counts as one node, as its names are the parts of a single name, i.e., v1.y in v1.y * v2.z - v1.z * v2.y -> y3 * z2 - z3 * y2

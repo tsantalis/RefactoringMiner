@@ -3365,61 +3365,6 @@
   "firstEndPos" : 1977,
   "secondEndPos" : 1602
 }, {
-  "firstType" : "jsx_attribute",
-  "secondType" : "jsx_attribute",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "jsx_self_closing_element",
-  "secondParentType" : "jsx_self_closing_element",
-  "firstPos" : 2062,
-  "secondPos" : 1688,
-  "firstEndPos" : 2076,
-  "secondEndPos" : 1709
-}, {
-  "firstType" : "jsx_expression",
-  "secondType" : "jsx_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 2068,
-  "secondPos" : 1698,
-  "firstEndPos" : 2076,
-  "secondEndPos" : 1709
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2068,
-  "secondPos" : 1698,
-  "firstEndPos" : 2069,
-  "secondEndPos" : 1699
-}, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
-  "firstLabel" : "choice",
-  "secondLabel" : "milestone",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2069,
-  "secondPos" : 1699,
-  "firstEndPos" : 2075,
-  "secondEndPos" : 1708
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2075,
-  "secondPos" : 1708,
-  "firstEndPos" : 2076,
-  "secondEndPos" : 1709
-}, {
   "firstType" : ")",
   "secondType" : ")",
   "firstLabel" : ")",
@@ -3585,6 +3530,17 @@
   "firstEndPos" : 2255,
   "secondEndPos" : 1675
 }, {
+  "firstType" : "jsx_attribute",
+  "secondType" : "jsx_attribute",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "jsx_self_closing_element",
+  "secondParentType" : "jsx_self_closing_element",
+  "firstPos" : 2296,
+  "secondPos" : 1688,
+  "firstEndPos" : 2322,
+  "secondEndPos" : 1709
+}, {
   "firstType" : "property_identifier",
   "secondType" : "property_identifier",
   "firstLabel" : "milestone",
@@ -3606,6 +3562,39 @@
   "secondPos" : 1697,
   "firstEndPos" : 2306,
   "secondEndPos" : 1698
+}, {
+  "firstType" : "jsx_expression",
+  "secondType" : "jsx_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "jsx_attribute",
+  "secondParentType" : "jsx_attribute",
+  "firstPos" : 2306,
+  "secondPos" : 1698,
+  "firstEndPos" : 2322,
+  "secondEndPos" : 1709
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "jsx_expression",
+  "secondParentType" : "jsx_expression",
+  "firstPos" : 2306,
+  "secondPos" : 1698,
+  "firstEndPos" : 2307,
+  "secondEndPos" : 1699
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "jsx_expression",
+  "secondParentType" : "jsx_expression",
+  "firstPos" : 2321,
+  "secondPos" : 1708,
+  "firstEndPos" : 2322,
+  "secondEndPos" : 1709
 }, {
   "firstType" : "jsx_attribute",
   "secondType" : "jsx_attribute",

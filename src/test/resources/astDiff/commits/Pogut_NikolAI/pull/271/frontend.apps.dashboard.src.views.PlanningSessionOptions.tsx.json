@@ -2397,6 +2397,17 @@
   "firstEndPos" : 1095,
   "secondEndPos" : 2464
 }, {
+  "firstType" : "parenthesized_expression",
+  "secondType" : "parenthesized_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "return_statement",
+  "secondParentType" : "return_statement",
+  "firstPos" : 1096,
+  "secondPos" : 2465,
+  "firstEndPos" : 1583,
+  "secondEndPos" : 2989
+}, {
   "firstType" : "(",
   "secondType" : "(",
   "firstLabel" : "(",
@@ -2517,17 +2528,6 @@
   "secondPos" : 2534,
   "firstEndPos" : 1133,
   "secondEndPos" : 2535
-}, {
-  "firstType" : "parenthesized_expression",
-  "secondType" : "parenthesized_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "arrow_function",
-  "secondParentType" : "return_statement",
-  "firstPos" : 1153,
-  "secondPos" : 2465,
-  "firstEndPos" : 1569,
-  "secondEndPos" : 2989
 }, {
   "firstType" : "jsx_self_closing_element",
   "secondType" : "jsx_self_closing_element",
@@ -2690,9 +2690,9 @@
   "firstParentType" : "jsx_attribute",
   "secondParentType" : "jsx_attribute",
   "firstPos" : 1239,
-  "secondPos" : 2749,
+  "secondPos" : 2596,
   "firstEndPos" : 1240,
-  "secondEndPos" : 2750
+  "secondEndPos" : 2597
 }, {
   "firstType" : "jsx_expression",
   "secondType" : "jsx_expression",
@@ -3031,9 +3031,9 @@
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
   "firstPos" : 1417,
-  "secondPos" : 2651,
+  "secondPos" : 2908,
   "firstEndPos" : 1418,
-  "secondEndPos" : 2652
+  "secondEndPos" : 2909
 }, {
   "firstType" : "{",
   "secondType" : "{",
@@ -3042,9 +3042,9 @@
   "firstParentType" : "statement_block",
   "secondParentType" : "jsx_expression",
   "firstPos" : 1430,
-  "secondPos" : 2908,
+  "secondPos" : 2651,
   "firstEndPos" : 1431,
-  "secondEndPos" : 2909
+  "secondEndPos" : 2652
 }, {
   "firstType" : "expression_statement",
   "secondType" : "expression_statement",
@@ -3196,9 +3196,9 @@
   "firstParentType" : "statement_block",
   "secondParentType" : "jsx_expression",
   "firstPos" : 1494,
-  "secondPos" : 2917,
+  "secondPos" : 2662,
   "firstEndPos" : 1495,
-  "secondEndPos" : 2918
+  "secondEndPos" : 2663
 }, {
   "firstType" : "}",
   "secondType" : "}",
@@ -3207,9 +3207,9 @@
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
   "firstPos" : 1495,
-  "secondPos" : 2662,
+  "secondPos" : 2917,
   "firstEndPos" : 1496,
-  "secondEndPos" : 2663
+  "secondEndPos" : 2918
 }, {
   "firstType" : "jsx_attribute",
   "secondType" : "jsx_attribute",

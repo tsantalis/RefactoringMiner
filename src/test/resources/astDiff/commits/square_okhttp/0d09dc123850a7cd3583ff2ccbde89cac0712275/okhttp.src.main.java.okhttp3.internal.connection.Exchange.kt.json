@@ -7963,6 +7963,17 @@
   "firstEndPos" : 4053,
   "secondEndPos" : 4066
 }, {
+  "firstType" : "call_expression",
+  "secondType" : "call_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "jump_expression",
+  "secondParentType" : "jump_expression",
+  "firstPos" : 4054,
+  "secondPos" : 4067,
+  "firstEndPos" : 4100,
+  "secondEndPos" : 4109
+}, {
   "firstType" : "navigation_expression",
   "secondType" : "navigation_expression",
   "firstLabel" : "",
@@ -7973,17 +7984,6 @@
   "secondPos" : 4067,
   "firstEndPos" : 4094,
   "secondEndPos" : 4103
-}, {
-  "firstType" : "call_expression",
-  "secondType" : "call_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "postfix_expression",
-  "secondParentType" : "jump_expression",
-  "firstPos" : 4054,
-  "secondPos" : 4067,
-  "firstEndPos" : 4072,
-  "secondEndPos" : 4109
 }, {
   "firstType" : "navigation_expression",
   "secondType" : "navigation_expression",

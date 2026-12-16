@@ -448,6 +448,11 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 			boolean otherTrustedExact = !other.hasFollowingIdenticalSibling && other.absolutePositionDistance == 0;
 			if (thisTrustedExact != otherTrustedExact)
 				return thisTrustedExact ? -1 : 1;
+			//when the parents of the candidates contain no mapped node, the siblings similarity is compared at the nearest ancestors containing one,
+			//i.e., the dots of context.GetMangler() in both branches of c ? context.GetMangler().Mangle(e) : context.GetMangler().Mangle(d),
+			//whose branches are told apart by the arguments (e) and (d) mapped with their counterparts (bitwarden server 26057c62)
+			result = Double.compare(other.mappedAncestorsSimilarity(), mappedAncestorsSimilarity());
+			if (result != 0) return result;
 			result = Double.compare(parentPositionDistance, other.parentPositionDistance);
 			if (result != 0) return result;
 			result = Integer.compare(absolutePositionDistance, other.absolutePositionDistance);
@@ -461,6 +466,17 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 
 		//computed only when all the stronger signals tie, since it collects the descendants of the parent of a wrapper;
 		//the ambiguous mappings are sorted before any of them is added, so the mappings it reads are the same as at scoring time
+		private boolean mappedAncestorsSimilarityComputed;
+		private double mappedAncestorsSimilarity;
+
+		private double mappedAncestorsSimilarity() {
+			if (!mappedAncestorsSimilarityComputed) {
+				mappedAncestorsSimilarity = factory.mappedAncestorsSimilarity(first, second);
+				mappedAncestorsSimilarityComputed = true;
+			}
+			return mappedAncestorsSimilarity;
+		}
+
 		private double wrappedSiblingsSimilarity() {
 			if (!wrappedSiblingsSimilarityComputed) {
 				wrappedSiblingsSimilarity = factory.wrappedSiblingsSimilarity(first.getParent(), second.getParent());
@@ -672,6 +688,53 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 				}
 				return SimilarityMetrics.diceCoefficient(commonDescendants, srcDescendants.size(), dstDescendants.size());
 			});
+		}
+
+		private final Map<Tree, Boolean> srcMappedDescendants = new HashMap<>();
+		private final Map<Tree, Boolean> dstMappedDescendants = new HashMap<>();
+
+		//the similarity of the nearest ancestors of the candidates containing a mapped node, or 0 when both parents contain one,
+		//as the siblings similarity of the parents already compared them: the mappings between the ancestors over the mapped nodes of the ancestor
+		//with more of them, so that a small ancestor, i.e., the assignment of a statement, does not match the whole body of the other side,
+		//whose mapped nodes come mostly from elsewhere (architecture-samples a3d0c076 DefaultTasksRepositoryTest.kt)
+		private double mappedAncestorsSimilarity(Tree src, Tree dst) {
+			Tree srcAncestor = src.getParent();
+			while (srcAncestor != null && !hasMappedDescendant(srcAncestor, srcMappedDescendants, true))
+				srcAncestor = srcAncestor.getParent();
+			Tree dstAncestor = dst.getParent();
+			while (dstAncestor != null && !hasMappedDescendant(dstAncestor, dstMappedDescendants, false))
+				dstAncestor = dstAncestor.getParent();
+			if (srcAncestor == null || dstAncestor == null || (srcAncestor == src.getParent() && dstAncestor == dst.getParent()))
+				return 0;
+			int srcMapped = 0, common = 0;
+			Set<Tree> dstAncestorDescendants = dstDescendants(dstAncestor);
+			for (Tree descendant : srcDescendants(srcAncestor)) {
+				Tree counterpart = mappings.getDstForSrc(descendant);
+				if (counterpart != null) {
+					srcMapped++;
+					if (dstAncestorDescendants.contains(counterpart))
+						common++;
+				}
+			}
+			int dstMapped = 0;
+			for (Tree descendant : dstAncestorDescendants)
+				if (mappings.isDstMapped(descendant))
+					dstMapped++;
+			return (double) common / Math.max(srcMapped, dstMapped);
+		}
+
+		private boolean hasMappedDescendant(Tree tree, Map<Tree, Boolean> cache, boolean src) {
+			Boolean cached = cache.get(tree);
+			if (cached == null) {
+				cached = false;
+				for (Tree descendant : tree.getDescendants())
+					if (src ? mappings.isSrcMapped(descendant) : mappings.isDstMapped(descendant)) {
+						cached = true;
+						break;
+					}
+				cache.put(tree, cached);
+			}
+			return cached;
 		}
 
 		private double wrappedSiblingsSimilarity(Tree srcParent, Tree dstParent) {

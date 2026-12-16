@@ -13,7 +13,6 @@ import gr.uom.java.xmi.decomposition.*;
 import gr.uom.java.xmi.decomposition.replacement.CompositeReplacement;
 import gr.uom.java.xmi.decomposition.replacement.JsxElementReplacement;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
-import gr.uom.java.xmi.decomposition.replacement.VariableReplacementWithMethodInvocation;
 import gr.uom.java.xmi.decomposition.replacement.Replacement.ReplacementType;
 import gr.uom.java.xmi.diff.ExtractVariableRefactoring;
 import gr.uom.java.xmi.diff.UMLAnonymousClassDiff;
@@ -1771,7 +1770,6 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             matchReplacedDeclarationParts(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         }
         matchReplacedStringLiterals(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
-        matchGettersReplacedWithAttributes(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         optimizeVariableDeclarations(abstractCodeMapping);
         //like the return statement of an extracted method, the return statement of an inlined method is not the return statement of the call site,
         //i.e., return end == Character.MAX_VALUE; of isEndMax() and return end == Character.MAX_VALUE && start <= range.end + 1; (commons-lang 13e38e1f)
@@ -1807,53 +1805,6 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         Tree tree2 = TreeUtilFunctions.findByLocationInfo(dstStatementNode, location2, LANG2);
         if (tree1 != null && tree2 != null && tree1.isLeaf() && tree2.isLeaf() && !mappingStore.isSrcMapped(tree1) && !mappingStore.isDstMapped(tree2))
             mappingStore.addMapping(tree1, tree2);
-    }
-
-    //the getter calls the model replaced with accesses of their attribute, and the reverse, pairwise in order, as the tree matcher cannot pair
-    //the calls of a statement with several of them, i.e., context.GetMangler() -> context.Mangler in both branches of
-    //c ? context.GetMangler().Mangle(e) : context.GetMangler().Mangle(d) (bitwarden server 26057c62);
-    //only in C#, whose property access calls the getter of the property, as a Java field access and a getter call are different elements,
-    //i.e., this.commentStructure -> this.getCommentStructure() is a deletion and an addition (spring-roo 0bb4cca1)
-    private void matchGettersReplacedWithAttributes(Tree srcStatementNode, Tree dstStatementNode, AbstractCodeMapping mapping, ExtendedMultiMappingStore mappingStore) {
-        if (!LANG1.isCSharp() || !LANG2.isCSharp())
-            return;
-        for (Replacement replacement : mapping.getReplacements()) {
-            if (!(replacement instanceof VariableReplacementWithMethodInvocation getterReplacement))
-                continue;
-            boolean callBefore = getterReplacement.getDirection().equals(VariableReplacementWithMethodInvocation.Direction.INVOCATION_TO_VARIABLE);
-            AbstractCall getter = getterReplacement.getInvokedOperation();
-            String attribute = callBefore ? replacement.getAfter() : replacement.getBefore();
-            String attributeName = attribute.substring(attribute.lastIndexOf(".") + 1);
-            if (getter.getExpression() == null || !getter.arguments().isEmpty() || !attribute.equals(getter.getExpression() + "." + attributeName) ||
-                    !(getter.getName().equalsIgnoreCase(attributeName) || getter.getName().equalsIgnoreCase("get" + attributeName)))
-                continue;
-            List<LeafExpression> expressions1 = mapping.getFragment1().findExpression(replacement.getBefore());
-            List<LeafExpression> expressions2 = mapping.getFragment2().findExpression(replacement.getAfter());
-            if (expressions1.size() != expressions2.size())
-                continue;
-            for (int i = 0; i < expressions1.size(); i++) {
-                Tree tree1 = TreeUtilFunctions.findByLocationInfo(srcStatementNode, expressions1.get(i).getLocationInfo(), LANG1);
-                Tree tree2 = TreeUtilFunctions.findByLocationInfo(dstStatementNode, expressions2.get(i).getLocationInfo(), LANG2);
-                if (tree1 == null || tree2 == null)
-                    continue;
-                Tree name1 = nameLeaf(tree1, callBefore ? getter.getName() : attributeName);
-                Tree name2 = nameLeaf(tree2, callBefore ? attributeName : getter.getName());
-                if (name1 == null || name2 == null || mappingStore.isSrcMapped(name1) || mappingStore.isDstMapped(name2))
-                    continue;
-                mappingStore.addMapping(name1, name2);
-                if (!mappingStore.isSrcMapped(tree1) && !mappingStore.isDstMapped(tree2))
-                    mappingStore.addMapping(tree1, tree2);
-            }
-        }
-    }
-
-    //the last leaf of a call or attribute access with the name, i.e., GetMangler of context.GetMangler()
-    private static Tree nameLeaf(Tree tree, String name) {
-        Tree found = null;
-        for (Tree t : tree.preOrder())
-            if (t.isLeaf() && t.getLabel().equals(name))
-                found = t;
-        return found;
     }
 
     //the string literals the model replaced within mapped arrays are mapped with each other, instead of the literals the tree matcher pairs by position,

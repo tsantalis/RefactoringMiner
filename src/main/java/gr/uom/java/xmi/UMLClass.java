@@ -561,7 +561,10 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
     		String path2 = PathFileUtils.filePathWithoutExtension(umlClass.getSourceFile());
     		fileMatch = path1.equals(path2);
     	}
-    	return this.packageName.equals(umlClass.packageName) && this.name.equals(umlClass.name) && fileMatch && this.conditionallyCreated.equals(umlClass.conditionallyCreated);
+    	//a module class is only the module class of the other version, and not a class named after its file, i.e., the module class Axis of Axis.cs
+    	//and the class Axis in the global namespace of Axis.cs, moved into namespace DxR (DxR 23ce3772)
+    	return this.packageName.equals(umlClass.packageName) && this.name.equals(umlClass.name) && fileMatch && this.conditionallyCreated.equals(umlClass.conditionallyCreated) &&
+    			this.isModule == umlClass.isModule;
     }
 
     //the number of enclosing preprocessor branches the classes have in common, from the outermost one

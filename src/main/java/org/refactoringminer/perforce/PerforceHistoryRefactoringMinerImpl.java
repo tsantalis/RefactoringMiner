@@ -230,7 +230,7 @@ public class PerforceHistoryRefactoringMinerImpl implements PerforceHistoryRefac
                     astDiffInput.getDirectoriesAfter());
             UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
             List<Refactoring> refactoringsAtRevision = modelDiff.getRefactorings();
-            refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+            GitHistoryRefactoringMinerImpl.addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
             refactoringsAtRevision = filter(refactoringsAtRevision);
             handler.handle(String.valueOf(changeListNumber), refactoringsAtRevision);
             handler.handleModelDiff(String.valueOf(changeListNumber), refactoringsAtRevision, modelDiff);

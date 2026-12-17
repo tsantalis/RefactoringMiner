@@ -1589,6 +1589,9 @@ public class VariableReplacementAnalysis {
 										}
 										refactorings.add(refactoring);
 									}
+									//the reference is to one attribute, the one of the class first, and not also to a same-named attribute removed from another class,
+									//i.e., Eye of EyeState replaced by eyeType in the EyeState constructor, and not the Eye of EyeExpressionState
+									break;
 								}
 							}
 							else {

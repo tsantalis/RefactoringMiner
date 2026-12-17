@@ -25,6 +25,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Enumeration;
@@ -182,7 +183,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 
 		UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 		List<Refactoring> refactoringsAtRevision = modelDiff.getRefactorings();
-		refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+		addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 		refactoringsAtRevision.addAll(renamedModuleRefactorings);
 		refactoringsAtRevision = filter(refactoringsAtRevision);
 		return refactoringsAtRevision;
@@ -225,7 +226,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 
 			modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactoringsAtRevision = modelDiff.getRefactorings();
-			refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+			addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 			refactoringsAtRevision.addAll(renamedModuleRefactorings);
 			refactoringsAtRevision = filter(refactoringsAtRevision);
 		} else {
@@ -385,6 +386,28 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			}
 		}
 		return moveSourceFolderRefactorings;
+	}
+
+	//the folder moves of the identical files join the folder move between the same folders the model diff reported for the changed files,
+	//i.e., one Move Source Folder Kerbal-VR/Kerbal-VR to KerbalVR when only some of the moved files are changed, compared without the trailing
+	//separator the pattern of the identical Kerbal-VR/Kerbal-VR/Properties/AssemblyInfo.cs keeps after removing the common suffix Properties
+	public static void addMoveSourceFolderRefactorings(Collection<Refactoring> refactorings, List<MoveSourceFolderRefactoring> identicalFileMoves) {
+		for(MoveSourceFolderRefactoring identicalFileMove : identicalFileMoves) {
+			MoveSourceFolderRefactoring matching = null;
+			for(Refactoring refactoring : refactorings) {
+				if(refactoring instanceof MoveSourceFolderRefactoring move && move.getTemplateParameterBefore().equals(identicalFileMove.getTemplateParameterBefore()) &&
+						move.getTemplateParameterAfter().equals(identicalFileMove.getTemplateParameterAfter())) {
+					matching = move;
+					break;
+				}
+			}
+			if(matching != null) {
+				identicalFileMove.getIdenticalFilePaths().forEach(matching::putIdenticalFilePaths);
+			}
+			else {
+				refactorings.add(identicalFileMove);
+			}
+		}
 	}
 
 	//a renamed file of a language with a module class named after the file, i.e., all supported languages except Java, is a Rename Class even with identical contents
@@ -575,7 +598,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 				UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 				modelDiff = parentUMLModel.diff(currentUMLModel);
 				refactoringsAtRevision = modelDiff.getRefactorings();
-				refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+				addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 				refactoringsAtRevision.addAll(renamedModuleRefactorings);
 				refactoringsAtRevision = filter(refactoringsAtRevision);
 			}
@@ -1071,7 +1094,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			UMLModel currentUMLModel = createModel(fileContentsAfter, repositoryDirectoriesCurrent);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactorings = modelDiff.getRefactorings();
-			refactorings.addAll(moveSourceFolderRefactorings);
+			addMoveSourceFolderRefactorings(refactorings, moveSourceFolderRefactorings);
 			refactorings.addAll(renamedModuleRefactorings);
 			refactorings = filter(refactorings);
 			handler.handleModelDiff(id, refactorings, modelDiff);
@@ -1104,7 +1127,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			UMLModel currentUMLModel = createModel(fileContentsAfter, repositoryDirectoriesCurrent);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactorings = modelDiff.getRefactorings();
-			refactorings.addAll(moveSourceFolderRefactorings);
+			addMoveSourceFolderRefactorings(refactorings, moveSourceFolderRefactorings);
 			refactorings.addAll(renamedModuleRefactorings);
 			refactorings = filter(refactorings);
 			handler.handleModelDiff(baseRef, refactorings, modelDiff);
@@ -1141,7 +1164,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 					UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 					UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 					refactorings = modelDiff.getRefactorings();
-					refactorings.addAll(moveSourceFolderRefactorings);
+					addMoveSourceFolderRefactorings(refactorings, moveSourceFolderRefactorings);
 					refactorings.addAll(renamedModuleRefactorings);
 					refactorings = filter(refactorings);
 					handler.handleModelDiff(id, refactorings, modelDiff);
@@ -1162,7 +1185,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 						UMLModel currentUMLModel = createModel(fileContentsCurrent, repositoryDirectoriesCurrent);
 						UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 						refactorings = modelDiff.getRefactorings();
-						refactorings.addAll(moveSourceFolderRefactorings);
+						addMoveSourceFolderRefactorings(refactorings, moveSourceFolderRefactorings);
 						refactorings.addAll(renamedModuleRefactorings);
 						refactorings = filter(refactorings);
 						handler.handleModelDiff(id, refactorings, modelDiff);
@@ -1377,7 +1400,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 				UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 				modelDiff = parentUMLModel.diff(currentUMLModel);
 				refactoringsAtRevision = modelDiff.getRefactorings();
-				refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+				addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 				refactoringsAtRevision.addAll(renamedModuleRefactorings);
 				refactoringsAtRevision = filter(refactoringsAtRevision);
 			}
@@ -1604,7 +1627,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactoringsAtRevision = modelDiff.getRefactorings();
-			refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+			addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 			refactoringsAtRevision.addAll(renamedModuleRefactorings);
 			m.handle(commitId, refactoringsAtRevision);
 			m.handleModelDiff(commitId, refactoringsAtRevision, modelDiff);
@@ -1643,7 +1666,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			UMLModel parentUMLModel = createModel(fileContentsBefore, repositoryDirectoriesBefore);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			refactoringsAtRevision = modelDiff.getRefactorings();
-			refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+			addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 			refactoringsAtRevision.addAll(renamedModuleRefactorings);
 			return modelDiff;
 		} catch (Exception e) {
@@ -2025,7 +2048,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			UMLModel parentUMLModel = createModelForASTDiff(filesContentsBefore, repositoryDirectoriesBefore);
 			UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 			List<Refactoring> refactoringsAtRevision = modelDiff.getRefactorings();
-			refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+			addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 			refactoringsAtRevision = filter(refactoringsAtRevision);
 			handler.handle(String.valueOf(pullRequestId), refactoringsAtRevision);
 			handler.handleModelDiff(String.valueOf(pullRequestId), refactoringsAtRevision, modelDiff);
@@ -2771,7 +2794,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 
 		UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
 		List<Refactoring> refactoringsAtRevision = modelDiff.getRefactorings();
-		refactoringsAtRevision.addAll(moveSourceFolderRefactorings);
+		addMoveSourceFolderRefactorings(refactoringsAtRevision, moveSourceFolderRefactorings);
 		refactoringsAtRevision.addAll(renamedModuleRefactorings);
 		refactoringsAtRevision = filter(refactoringsAtRevision);
 		return refactoringsAtRevision;

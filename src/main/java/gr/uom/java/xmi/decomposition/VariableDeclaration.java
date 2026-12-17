@@ -411,6 +411,9 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 			this.type = UMLType.extractTypeObject(param.getTypeName(), "<", ">", typeLocationInfo, LANG);
 		} else if (param.hasTypeAnnotation() && param.getTypeAnnotation() != null) {
 			this.type = UMLType.extractTypeObject(param.getTypeAnnotation().getName(), LANG);
+		} else if (csharp && codeElementType == LocationInfo.CodeElementType.LAMBDA_EXPRESSION_PARAMETER) {
+			//an implicitly typed C# lambda parameter has no type, like an untyped Java lambda parameter
+			this.type = null;
 		} else {
 			this.type = UMLType.extractTypeObject("Object", LANG); // Default for untyped Python parameters
 		}

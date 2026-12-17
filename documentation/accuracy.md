@@ -234,11 +234,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Invert Condition`
 * `Split Parameter`
 
-As of **December 8, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 16, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1180  |  0  |  1  | 1.000  | 0.999|
+|**Total**|1181  |  0  |  0  | 1.000  | 1.000|
 |Extract Method|40  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|13  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
@@ -258,8 +258,8 @@ As of **December 8, 2026** the precision and recall of RefactoringMiner on this 
 |Extract And Move Method|15  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|69  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|20  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|121  |  0  |  1  | 1.000  | 0.992|
-|Rename Parameter|136  |  0  |  0  | 1.000  | 1.000|
+|Rename Variable|123  |  0  |  0  | 1.000  | 1.000|
+|Rename Parameter|135  |  0  |  0  | 1.000  | 1.000|
 |Rename Attribute|28  |  0  |  0  | 1.000  | 1.000|
 |Split Parameter| 3  |  0  |  0  | 1.000  | 1.000|
 |Replace Variable With Attribute| 3  |  0  |  0  | 1.000  | 1.000|
@@ -290,12 +290,16 @@ RefactoringMiner repairs such missing commas between two items in brackets, as l
 The same commit has also parsing errors that cannot be repaired in file `txtgen/models/tsf/tsf.py` (a missing colon after the signature of `eval_step`, and a missing closing bracket), which affect only refactoring types that are not part of the benchmark.
 
 Commit [asyml/texar@151bd0b](https://github.com/asyml/texar/commit/151bd0b30ac2a967607d9f9aa7d16a6ec7114929) has a parsing error in file `examples/tsf/tsf_trainer.py`,
-i.e., a dictionary entry passed as an argument without its braces and the `feed_dict` keyword, which causes the false negative `Rename Variable fetches_ to batch in method public train() from class tsf.tsf_trainer.TSFTrainer`.
-The other refactorings of the commit are in files without parsing errors, and are detected.
+i.e., a dictionary entry passed as an argument without its braces and the `feed_dict` keyword.
 ```python
 batch = sess.run([input_tensors],
                  tx.global_mode(): tf.estimator.ModeKeys.EVAL)
 ```
+When no missing comma explains a parsing error inside brackets, RefactoringMiner blanks the argument that holds the error, as long as the repair reduces the parsing errors, and prints a message in the `System.error` logs.
+The statement is then parsed as `batch = sess.run([input_tensors])`, and `Rename Variable fetches_ to batch in method public train() from class tsf.tsf_trainer.TSFTrainer` is detected.
+
+Lambda parameters are not method parameters: renaming a lambda parameter is reported as `Rename Variable`, as in Java,
+i.e., `Rename Variable e to o in method public prepare_string(...)` for `map(lambda e: ''.join(e), events)` -> `map(lambda o: ''.join(o), outcomes)` in commit [dit/dit@4b99425](https://github.com/dit/dit/commit/4b99425db6f200c677e5117a8b9dc162d81e6a60).
 Python commits may not always be syntactically valid, leading to parsing errors. Make sure to consult the `System.error` logs printed by the tool for parsing errors, as commits with parsing errors may include incorrect refactoring information.
 
 ## Kotlin Benchmark

@@ -371,9 +371,9 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
-        "type": "Rename Parameter",
-        "description": "Rename Parameter e to o in method public prepare_string(dist, digits, exact, tol, show_mask, str_outcomes) from class distribution.__module__",
-        "comment": "<p>This is a lambda parameter rename<br />events = map(lambda e: ''.join(e), events)<br />outcomes = map(lambda o: ''.join(o), outcomes)</p>",
+        "type": "Rename Variable",
+        "description": "Rename Variable e to o in method public prepare_string(dist, digits, exact, tol, show_mask, str_outcomes) from class distribution.__module__",
+        "comment": "<p>This is a lambda parameter rename, reported as Rename Variable like Java lambda parameters<br />events = map(lambda e: ''.join(e), events)<br />outcomes = map(lambda o: ''.join(o), outcomes)</p>",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
@@ -4729,6 +4729,13 @@
         "description": "Rename Variable fetches_ to batch in method public train() from class tsf.tsf_trainer.TSFTrainer",
         "comment": null,
         "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable fetches in method public train() from class tsf.tsf_trainer.TSFTrainer",
+        "comment": "<p>fetches = dict(input_tensors.items() + data_batch.items()) is not inlined: sess.run(fetches, ...) becomes sess.run([input_tensors], ...)</p>",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }],

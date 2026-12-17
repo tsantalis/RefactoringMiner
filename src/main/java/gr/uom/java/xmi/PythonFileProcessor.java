@@ -87,19 +87,33 @@ public class PythonFileProcessor {
 	//a missing comma between two items in brackets, i.e., w_ppl=1. w_d=1 in a parameter list, or "name": "tsf" followed by "rho": ... in a dictionary,
 	//is inserted in place of the whitespace before the second item, so that the offsets, lines and columns of the file do not change,
 	//as long as each insertion reduces the syntax errors
+	//otherwise, the argument or element in brackets that holds the first syntax error is blanked with spaces, i.e., the
+	//dictionary entry missing its braces in sess.run([input_tensors], tx.global_mode(): EVAL), so that the call stays the value
+	//of its statement instead of the parser breaking the statement into fragments
 	private static ParseResult repairMissingCommas(String filePath, String fileContent, ParseResult result) {
 		for(int i=0; i<20 && !result.errors.isEmpty(); i++) {
 			int position = missingCommaPosition(result);
-			if(position == -1) {
-				break;
+			String content;
+			String repair;
+			if(position != -1) {
+				content = result.content.substring(0, position) + "," + result.content.substring(position + 1);
+				repair = "a missing comma";
 			}
-			String content = result.content.substring(0, position) + "," + result.content.substring(position + 1);
+			else {
+				int[] argument = enclosingArgument(result);
+				if(argument == null) {
+					break;
+				}
+				position = argument[0];
+				content = blank(result.content, argument[0], argument[1]);
+				repair = "an argument with a syntax error";
+			}
 			ParseResult repaired = parse(content);
 			if(repaired.errors.size() >= result.errors.size()) {
 				break;
 			}
 			int line = (int)result.content.substring(0, position).chars().filter(c -> c == '\n').count() + 1;
-			System.err.println("Repaired a missing comma at line " + line + " of " + filePath);
+			System.err.println("Repaired " + repair + " at line " + line + " of " + filePath);
 			result = repaired;
 		}
 		for(Token error : result.errors) {
@@ -147,6 +161,83 @@ public class PythonFileProcessor {
 			}
 		}
 		return -1;
+	}
+
+	//the start and end offsets of the argument or element in brackets that holds the first syntax error, between the
+	//opening bracket or the preceding comma and the following comma or the closing bracket, or null outside brackets
+	private static int[] enclosingArgument(ParseResult result) {
+		List<Token> tokens = new ArrayList<Token>();
+		for(Token token : result.tokens.getTokens()) {
+			if(token.getChannel() == Token.DEFAULT_CHANNEL && token.getType() != Token.EOF) {
+				tokens.add(token);
+			}
+		}
+		Token error = result.errors.get(0);
+		int errorIndex = -1;
+		for(int i=0; i<tokens.size(); i++) {
+			if(tokens.get(i).getTokenIndex() <= error.getTokenIndex()) {
+				errorIndex = i;
+			}
+		}
+		if(errorIndex == -1) {
+			return null;
+		}
+		Token start = null;
+		int depth = 0;
+		for(int i=errorIndex-1; i>=0 && start == null; i--) {
+			int type = tokens.get(i).getType();
+			if(type == PythonLexer.RPAR || type == PythonLexer.RSQB || type == PythonLexer.RBRACE) {
+				depth++;
+			}
+			else if(type == PythonLexer.LPAR || type == PythonLexer.LSQB || type == PythonLexer.LBRACE) {
+				if(depth == 0) {
+					start = tokens.get(i);
+				}
+				else {
+					depth--;
+				}
+			}
+			else if(type == PythonLexer.COMMA && depth == 0) {
+				start = tokens.get(i);
+			}
+		}
+		if(start == null) {
+			return null;
+		}
+		Token end = null;
+		depth = 0;
+		for(int i=errorIndex; i<tokens.size() && end == null; i++) {
+			int type = tokens.get(i).getType();
+			if(type == PythonLexer.LPAR || type == PythonLexer.LSQB || type == PythonLexer.LBRACE) {
+				depth++;
+			}
+			else if(type == PythonLexer.RPAR || type == PythonLexer.RSQB || type == PythonLexer.RBRACE) {
+				if(depth == 0) {
+					end = tokens.get(i);
+				}
+				else {
+					depth--;
+				}
+			}
+			else if(type == PythonLexer.COMMA && depth == 0) {
+				end = tokens.get(i);
+			}
+		}
+		if(end == null || start.getStopIndex() + 1 >= end.getStartIndex()) {
+			return null;
+		}
+		return new int[] {start.getStopIndex() + 1, end.getStartIndex()};
+	}
+
+	//the text between two offsets replaced by spaces, except line breaks, so that the offsets, lines and columns do not change
+	private static String blank(String content, int start, int end) {
+		StringBuilder blanked = new StringBuilder(content);
+		for(int i=start; i<end; i++) {
+			if(blanked.charAt(i) != '\n' && blanked.charAt(i) != '\r') {
+				blanked.setCharAt(i, ' ');
+			}
+		}
+		return blanked.toString();
 	}
 
 	private static boolean itemEnd(Token token) {

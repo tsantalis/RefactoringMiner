@@ -1,8 +1,8 @@
 package gr.uom.java.xmi.decomposition;
 
-import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.isForEach;
+import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.isStreamOperation;
 import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.streamAPICalls;
-import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.streamAPIName;
+import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.isStreamAPICall;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -17,6 +17,7 @@ import org.apache.commons.lang3.tuple.Pair;
 import org.refactoringminer.api.RefactoringMinerTimedOutException;
 
 import gr.uom.java.xmi.Constants;
+import gr.uom.java.xmi.StreamOperation;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.VariableDeclarationContainer;
@@ -41,9 +42,10 @@ class StreamAPIMatcher {
 			}
 			if(invocation != null && (invocation.actualString().contains(LANG.LAMBDA_ARROW) ||
 					invocation.actualString().contains(" ->\n") ||
-					invocation.actualString().contains(LANG.METHOD_REFERENCE))) {
+					invocation.actualString().contains(LANG.METHOD_REFERENCE) ||
+					(LANG.lambdaWithoutArrow() && statement.getLambdas().size() > 0))) {
 				for(AbstractCall inv : statement.getMethodInvocations()) {
-					if(streamAPIName(inv.getName())) {
+					if(isStreamAPICall(inv)) {
 						streamAPICalls.add(statement);
 						break;
 					}
@@ -173,7 +175,7 @@ class StreamAPIMatcher {
 							additionallyMatchedStatements1.add(streamAPICallStatement);
 							additionallyMatchedStatements2.add(fragment2);
 							for(AbstractCall streamAPICall : streamAPICalls) {
-								if(isForEach(streamAPICall.getName())) {
+								if(isStreamOperation(streamAPICall, StreamOperation.FOR_EACH)) {
 									if(!additionallyMatchedStatements2.contains(composite)) {
 										for(AbstractExpression expression : composite.getExpressions()) {
 											if(expression.getString().equals(streamAPICall.getExpression())) {
@@ -188,7 +190,7 @@ class StreamAPIMatcher {
 										}
 									}
 								}
-								else if(streamAPICall.getName().equals("stream")) {
+								else if(isStreamOperation(streamAPICall, StreamOperation.STREAM)) {
 									if(!additionallyMatchedStatements2.contains(composite)) {
 										for(AbstractExpression expression : composite.getExpressions()) {
 											if(expression.getString().equals(streamAPICall.getExpression())) {
@@ -286,7 +288,7 @@ class StreamAPIMatcher {
 						Set<AbstractCodeFragment> additionallyMatchedStatements2 = new LinkedHashSet<>();
 						additionallyMatchedStatements2.add(composite);
 						for(AbstractCall streamAPICall : streamAPICalls) {
-							if(streamAPICall.getName().equals("filter")) {
+							if(isStreamOperation(streamAPICall, StreamOperation.FILTER)) {
 								for(AbstractCodeFragment leaf2 : leaves2) {
 									AbstractCall invocation = leaf2.invocationCoveringEntireFragment();
 									if(invocation != null && invocation.getName().equals("add")) {
@@ -299,7 +301,7 @@ class StreamAPIMatcher {
 									}
 								}
 							}
-							else if(streamAPICall.getName().equals("removeIf")) {
+							else if(isStreamOperation(streamAPICall, StreamOperation.REMOVE_IF)) {
 								for(AbstractCodeFragment leaf2 : leaves2) {
 									AbstractCall invocation = leaf2.invocationCoveringEntireFragment();
 									if(invocation != null && invocation.getExpression() != null) {
@@ -325,7 +327,7 @@ class StreamAPIMatcher {
 									}
 								}
 							}
-							else if(streamAPICall.getName().equals("map")) {
+							else if(isStreamOperation(streamAPICall, StreamOperation.MAP)) {
 								for(AbstractCodeFragment leaf2 : leaves2) {
 									for(AbstractCall invocation2 : leaf2.getMethodInvocations()) {
 										for(LambdaExpressionObject lambda : streamAPICallStatement.getLambdas()) {
@@ -340,7 +342,7 @@ class StreamAPIMatcher {
 									}
 								}
 							}
-							else if(streamAPICall.getName().equals("stream")) {
+							else if(isStreamOperation(streamAPICall, StreamOperation.STREAM)) {
 								for(CompositeStatementObject comp2 : innerNodes2) {
 									if(!additionallyMatchedStatements2.contains(comp2)) {
 										for(AbstractExpression expression : comp2.getExpressions()) {
@@ -358,7 +360,7 @@ class StreamAPIMatcher {
 									}
 								}
 							}
-							else if(isForEach(streamAPICall.getName())) {
+							else if(isStreamOperation(streamAPICall, StreamOperation.FOR_EACH)) {
 								for(CompositeStatementObject comp2 : innerNodes2) {
 									if(!additionallyMatchedStatements2.contains(comp2)) {
 										for(AbstractExpression expression : comp2.getExpressions()) {
@@ -585,7 +587,7 @@ class StreamAPIMatcher {
 							additionallyMatchedStatements1.add(fragment1);
 							additionallyMatchedStatements2.add(streamAPICallStatement);
 							for(AbstractCall streamAPICall : streamAPICalls) {
-								if(isForEach(streamAPICall.getName())) {
+								if(isStreamOperation(streamAPICall, StreamOperation.FOR_EACH)) {
 									if(!additionallyMatchedStatements1.contains(composite)) {
 										for(AbstractExpression expression : composite.getExpressions()) {
 											if(expression.getString().equals(streamAPICall.getExpression())) {
@@ -609,7 +611,7 @@ class StreamAPIMatcher {
 										}
 									}
 								}
-								else if(streamAPICall.getName().equals("map")) {
+								else if(isStreamOperation(streamAPICall, StreamOperation.MAP)) {
 									for(AbstractCodeFragment leaf1 : leaves1) {
 										for(AbstractCall invocation1 : leaf1.getMethodInvocations()) {
 											for(LambdaExpressionObject lambda : streamAPICallStatement.getLambdas()) {
@@ -624,7 +626,7 @@ class StreamAPIMatcher {
 										}
 									}
 								}
-								else if(streamAPICall.getName().equals("stream")) {
+								else if(isStreamOperation(streamAPICall, StreamOperation.STREAM)) {
 									if(!additionallyMatchedStatements1.contains(composite)) {
 										for(AbstractExpression expression : composite.getExpressions()) {
 											if(expression.getString().equals(streamAPICall.getExpression())) {
@@ -729,7 +731,7 @@ class StreamAPIMatcher {
 						Set<AbstractCodeFragment> additionallyMatchedStatements2 = new LinkedHashSet<>();
 						additionallyMatchedStatements2.add(streamAPICallStatement);
 						for(AbstractCall streamAPICall : streamAPICalls) {
-							if(isForEach(streamAPICall.getName())) {
+							if(isStreamOperation(streamAPICall, StreamOperation.FOR_EACH)) {
 								CompositeReplacement replacement = new CompositeReplacement(composite.getString(), streamAPICallStatement.getString(), additionallyMatchedStatements1, additionallyMatchedStatements2);
 								Set<Replacement> replacements = new LinkedHashSet<>();
 								replacements.add(replacement);
@@ -793,7 +795,7 @@ class StreamAPIMatcher {
 						Set<AbstractCodeFragment> additionallyMatchedStatements2 = new LinkedHashSet<>();
 						additionallyMatchedStatements2.add(streamAPICallStatement);
 						for(AbstractCall streamAPICall : streamAPICalls) {
-							if(streamAPICall.getName().equals("filter")) {
+							if(isStreamOperation(streamAPICall, StreamOperation.FILTER)) {
 								for(AbstractCodeFragment leaf1 : leaves1) {
 									AbstractCall invocation = leaf1.invocationCoveringEntireFragment();
 									if(invocation != null && invocation.getName().equals("add")) {
@@ -806,7 +808,7 @@ class StreamAPIMatcher {
 									}
 								}
 							}
-							else if(streamAPICall.getName().equals("removeIf")) {
+							else if(isStreamOperation(streamAPICall, StreamOperation.REMOVE_IF)) {
 								for(AbstractCodeFragment leaf1 : leaves1) {
 									AbstractCall invocation = leaf1.invocationCoveringEntireFragment();
 									if(invocation != null && invocation.getExpression() != null) {
@@ -832,7 +834,7 @@ class StreamAPIMatcher {
 									}
 								}
 							}
-							else if(streamAPICall.getName().equals("stream")) {
+							else if(isStreamOperation(streamAPICall, StreamOperation.STREAM)) {
 								for(CompositeStatementObject comp1 : innerNodes1) {
 									if(!additionallyMatchedStatements1.contains(comp1)) {
 										for(AbstractExpression expression : comp1.getExpressions()) {
@@ -850,7 +852,7 @@ class StreamAPIMatcher {
 									}
 								}
 							}
-							else if(isForEach(streamAPICall.getName())) {
+							else if(isStreamOperation(streamAPICall, StreamOperation.FOR_EACH)) {
 								for(CompositeStatementObject comp1 : innerNodes1) {
 									if(!additionallyMatchedStatements1.contains(comp1)) {
 										for(AbstractExpression expression : comp1.getExpressions()) {

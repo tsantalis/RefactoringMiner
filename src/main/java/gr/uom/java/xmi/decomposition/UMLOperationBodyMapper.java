@@ -10,6 +10,7 @@ import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.Constants;
+import gr.uom.java.xmi.StreamOperation;
 import gr.uom.java.xmi.LeafType;
 import gr.uom.java.xmi.ListCompositeType;
 import gr.uom.java.xmi.LocationInfo;
@@ -20,7 +21,7 @@ import gr.uom.java.xmi.UMLAnnotation;
 
 import static gr.uom.java.xmi.ModuleContainer.*;
 import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.findReplacementsWithExactMatching;
-import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.isForEach;
+import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.isStreamOperation;
 import static gr.uom.java.xmi.decomposition.ReplacementAlgorithm.processLambdas;
 import static gr.uom.java.xmi.decomposition.ReplacementUtil.isDefaultValue;
 import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.*;
@@ -6404,7 +6405,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		boolean forEach1 = false;
 		for(AbstractCodeFragment leaf1 : leaves1) {
 			for(AbstractCall call : leaf1.getMethodInvocations()) {
-				if(isForEach(call.getName())) {
+				if(isStreamOperation(call, StreamOperation.FOR_EACH)) {
 					forEach1 = true;
 					break;
 				}
@@ -6413,7 +6414,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		boolean forEach2 = false;
 		for(AbstractCodeFragment leaf2 : leaves2) {
 			for(AbstractCall call : leaf2.getMethodInvocations()) {
-				if(isForEach(call.getName())) {
+				if(isStreamOperation(call, StreamOperation.FOR_EACH)) {
 					forEach2 = true;
 					break;
 				}
@@ -10731,7 +10732,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						}
 						boolean equalName = declaration1.getVariableName().equals(declaration2.getVariableName()) &&
 								(mapping.getFragment1().getString().startsWith(declaration1.getVariableName() + LANG1.ASSIGNMENT) ||
-								(call != null && call.getName().equals("collect")) ||
+								(call != null && isStreamOperation(call, StreamOperation.COLLECT)) ||
 								mapping.getFragment1().getString().startsWith(declaration1.getVariableName() + ".addAll("));
 						if((equalName || variableRenamed) && compatibleDeclarationTypes(declaration1, declaration2)) {
 							matchingVariableDeclarations1.add(leaf1);
@@ -10872,7 +10873,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		else if(leaf1.getVariableDeclarations().size() == 0 && mapping.getFragment1().getVariableDeclarations().size() == 0 && mapping.getFragment2().getVariableDeclarations().size() > 0) {
 			VariableDeclaration declaration2 = mapping.getFragment2().getVariableDeclarations().get(0);
 			AbstractCall call = mapping.getFragment2().invocationCoveringEntireFragment();
-			boolean streamCollector = call != null && call.getName().equals("collect");
+			boolean streamCollector = call != null && isStreamOperation(call, StreamOperation.COLLECT);
 			List<LeafExpression> patternInstanceExpressions = mapping.getFragment2().getPatternInstanceofExpressions();
 			Set<AbstractCodeFragment> matchingVariableDeclarations1 = new LinkedHashSet<>();
 			for(AbstractCodeFragment l1 : leaves1) {

@@ -620,14 +620,12 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
         extension.ast.node.declaration.LangSingleVariableDeclaration decl = defaultAssignment != null ?
                 LangASTNodeFactory.createSingleVariableDeclaration(p.name().getText(), defaultValueExpression, p, PositionUtils.getPositionInfo(p, defaultAssignment)) :
                 LangASTNodeFactory.createSingleVariableDeclaration(p.name().getText(), null, p);
-        decl.setParameter(true);
         return decl;
     }
 
     //a star parameter is located at its * or **, like the list_splat_pattern and dictionary_splat_pattern of the tree, i.e., lambda *args: args
     private LangASTNode createLambdaStarParam(Token star, PythonParser.Lambda_paramContext p, boolean isStar, boolean isDoubleStar) {
         extension.ast.node.declaration.LangSingleVariableDeclaration decl = LangASTNodeFactory.createSingleVariableDeclaration(p.name().getText(), null, p, PositionUtils.getPositionInfo(star, p));
-        decl.setParameter(true);
         decl.setVarArgs(isStar);
         decl.setKwArgs(isDoubleStar);
         return decl;

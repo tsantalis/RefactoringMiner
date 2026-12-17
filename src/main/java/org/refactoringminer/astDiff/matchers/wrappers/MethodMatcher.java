@@ -20,6 +20,8 @@ import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
 import org.refactoringminer.util.PathFileUtils;
 
 import java.util.*;
+import gr.uom.java.xmi.VariableDeclarationContainer;
+import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 
 /* Created by pourya on 2024-05-22*/
 public class MethodMatcher extends BodyMapperMatcher{
@@ -2196,10 +2198,12 @@ public class MethodMatcher extends BodyMapperMatcher{
 
     private void processMethodParameters(Tree srcTree, Tree dstTree, UMLOperationBodyMapper umlOperationBodyMapper, ExtendedMultiMappingStore mappingStore) {
         Set<Pair<VariableDeclaration, VariableDeclaration>> matchedVariables = umlOperationBodyMapper.getMatchedVariables();
+        Set<VariableDeclaration> lambdaParameters = lambdaParameters(umlOperationBodyMapper.getContainer1());
+        lambdaParameters.addAll(lambdaParameters(umlOperationBodyMapper.getContainer2()));
         for (org.apache.commons.lang3.tuple.Pair<VariableDeclaration, VariableDeclaration> matchedPair: matchedVariables) {
             VariableDeclaration leftVarDecl = matchedPair.getLeft();
             VariableDeclaration rightVarDecl = matchedPair.getRight();
-            processParameterPair(srcTree, dstTree, mappingStore, leftVarDecl, rightVarDecl);
+            processParameterPair(srcTree, dstTree, mappingStore, leftVarDecl, rightVarDecl, lambdaParameters);
         }
         if(umlOperationBodyMapper.getOperationSignatureDiff().isPresent()) {
             UMLOperationDiff operationDiff = umlOperationBodyMapper.getOperationSignatureDiff().get();
@@ -2208,13 +2212,13 @@ public class MethodMatcher extends BodyMapperMatcher{
                 VariableDeclaration leftVarDecl = parameterDiff.getRemovedParameter();
                 VariableDeclaration rightVarDecl = parameterDiff.getAddedParameter();
                 if(!matchedVariables.contains(Pair.of(leftVarDecl, rightVarDecl)))
-                    processParameterPair(srcTree, dstTree, mappingStore, leftVarDecl, rightVarDecl);
+                    processParameterPair(srcTree, dstTree, mappingStore, leftVarDecl, rightVarDecl, lambdaParameters);
             }
             if(!umlOperationBodyMapper.sameFileExtension()) {
                 //the parameters without changes, which are not matched through their references in the mapped statements
                 for(Pair<VariableDeclaration, VariableDeclaration> commonParameter : operationDiff.getCommonParameters()) {
                     if(!matchedVariables.contains(commonParameter))
-                        processParameterPair(srcTree, dstTree, mappingStore, commonParameter.getLeft(), commonParameter.getRight());
+                        processParameterPair(srcTree, dstTree, mappingStore, commonParameter.getLeft(), commonParameter.getRight(), lambdaParameters);
                 }
             }
         }
@@ -2325,8 +2329,20 @@ public class MethodMatcher extends BodyMapperMatcher{
         }
     }
 
+    //the parameters of the lambdas of a container at any depth, which are declarations of their own (not parameters), like in Java
+    private static Set<VariableDeclaration> lambdaParameters(VariableDeclarationContainer container) {
+        Set<VariableDeclaration> parameters = new HashSet<>();
+        if(container instanceof LambdaExpressionObject lambda) {
+            parameters.addAll(lambda.getParameters());
+        }
+        for(LambdaExpressionObject lambda : container.getAllLambdas()) {
+            parameters.addAll(lambda.getParameters());
+        }
+        return parameters;
+    }
+
     private void processParameterPair(Tree srcTree, Tree dstTree, ExtendedMultiMappingStore mappingStore,
-            VariableDeclaration leftVarDecl, VariableDeclaration rightVarDecl) {
+            VariableDeclaration leftVarDecl, VariableDeclaration rightVarDecl, Set<VariableDeclaration> lambdaParameters) {
         Tree leftTree =  TreeUtilFunctions.findByLocationInfo(srcTree,leftVarDecl.getLocationInfo(),LANG1);
         Tree rightTree = TreeUtilFunctions.findByLocationInfo(dstTree,rightVarDecl.getLocationInfo(),LANG2);
         if (leftTree == null || rightTree == null) return;
@@ -2337,7 +2353,7 @@ public class MethodMatcher extends BodyMapperMatcher{
         boolean rightReceiver = rightTree.getType().name.equals(LANG2.RECEIVER_PARAMETER);
         if (leftReceiver && rightReceiver && mappedToBlockHeader(leftTree, rightTree, mappingStore))
             return;
-        if (leftVarDecl.isParameter() && rightVarDecl.isParameter()) {
+        if ((leftVarDecl.isParameter() || lambdaParameters.contains(leftVarDecl)) && (rightVarDecl.isParameter() || lambdaParameters.contains(rightVarDecl))) {
             //a JavaScript parameter name paired with a TypeScript parameter
             boolean aligned = PathFileUtils.isTypeScriptFile(leftVarDecl.getLocationInfo().getFilePath()) && PathFileUtils.isTypeScriptFile(rightVarDecl.getLocationInfo().getFilePath()) &&
                     BodyMapperMatcher.alignParameter(leftTree, rightTree, mappingStore, optimizationData.getDeferredFlattenings(), LANG1, LANG2);

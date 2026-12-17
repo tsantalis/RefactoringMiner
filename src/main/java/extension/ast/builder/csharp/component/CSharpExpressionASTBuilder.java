@@ -585,7 +585,6 @@ public class CSharpExpressionASTBuilder {
 
     private LangSingleVariableDeclaration lambdaParameter(CSharpParser.IdentifierContext name, CSharpParser.Type_Context type, ParserRuleContext parameter) {
         LangSingleVariableDeclaration declaration = LangASTNodeFactory.createSingleVariableDeclaration(name.getText(), null, name, PositionUtils.getPositionInfo(parameter));
-        declaration.setParameter(true);
         if (type != null) {
             declaration.setTypeName(typeText(type), PositionUtils.getPositionInfo(type));
         }

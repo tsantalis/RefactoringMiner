@@ -396,6 +396,10 @@ public class ExtractOperationDetection {
 				//add any mappings back to parent mapper as non-mapped statements
 				for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
 					AbstractCodeFragment fragment1 = mapping.getFragment1();
+					//the parent mapper still maps the statement, i.e., a statement the rejected candidate matched in addition to the parent
+					if(mappedByParent(mapper, fragment1)) {
+						continue;
+					}
 					if(fragment1 instanceof CompositeStatementObject) {
 						if(!mapper.getNonMappedInnerNodesT1().contains(fragment1)) {
 							mapper.getNonMappedInnerNodesT1().add((CompositeStatementObject)fragment1);
@@ -409,6 +413,15 @@ public class ExtractOperationDetection {
 				}
 			}
 		}
+	}
+
+	private static boolean mappedByParent(UMLOperationBodyMapper mapper, AbstractCodeFragment fragment1) {
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(mapping.getFragment1().equals(fragment1)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//a statement matched only by replacing its whole call with an unrelated call of the same name, while another added operation holds an identical copy of it,
@@ -466,6 +479,10 @@ public class ExtractOperationDetection {
 				//add any mappings back to parent mapper as non-mapped statements
 				for(AbstractCodeMapping mapping : nestedMapper.getMappings()) {
 					AbstractCodeFragment fragment1 = mapping.getFragment1();
+					//the parent mapper still maps the statement, i.e., a statement the rejected candidate matched in addition to the parent
+					if(mappedByParent(mapper, fragment1)) {
+						continue;
+					}
 					if(fragment1 instanceof CompositeStatementObject) {
 						if(!mapper.getNonMappedInnerNodesT1().contains(fragment1)) {
 							mapper.getNonMappedInnerNodesT1().add((CompositeStatementObject)fragment1);

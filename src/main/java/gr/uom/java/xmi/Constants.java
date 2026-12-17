@@ -125,4 +125,102 @@ public enum Constants {
 		this.TRUE = TRUE;
 		this.FALSE = FALSE;
 	}
+
+	/**
+	 * Whether a call name plays the given collection pipeline role in this language:
+	 * Java streams, Kotlin collections and sequences, TypeScript arrays, Python builtins, C++ algorithms, C# LINQ and List methods.
+	 */
+	public boolean isStreamOperation(String name, StreamOperation operation) {
+		if(this == CPP && name.contains("::")) {
+			//std::for_each, std::ranges::transform
+			name = name.substring(name.lastIndexOf("::") + 2);
+		}
+		switch(this) {
+			case KOTLIN:
+				switch(operation) {
+					case STREAM: return name.equals("stream") || name.equals("asSequence") || name.equals("asStream");
+					case FOR_EACH: return name.startsWith("forEach") || name.equals("onEach");
+					case FILTER: return name.equals("filter") || name.equals("filterNot");
+					case MAP: return name.equals("map") || name.equals("mapNotNull");
+					case FLAT_MAP: return name.equals("flatMap");
+					case COLLECT: return name.equals("collect") || name.equals("toList") || name.equals("toSet") || name.equals("toMutableList") || name.equals("toMutableSet");
+					case REMOVE_IF: return name.equals("removeIf") || name.equals("removeAll");
+					case IF_PRESENT: return name.equals("ifPresent");
+					case IF_PRESENT_OR_ELSE: return name.equals("ifPresentOrElse");
+					case ITERATOR: return name.equals("iterator");
+					case NEXT: return name.equals("next");
+					default: return false;
+				}
+			case TYPESCRIPT:
+				switch(operation) {
+					case FOR_EACH: return name.equals("forEach");
+					case FILTER: return name.equals("filter");
+					case MAP: return name.equals("map");
+					case FLAT_MAP: return name.equals("flatMap");
+					case ITERATOR: return name.equals("values") || name.equals("entries");
+					case NEXT: return name.equals("next");
+					default: return false;
+				}
+			case PYTHON:
+				switch(operation) {
+					case FILTER: return name.equals("filter");
+					case MAP: return name.equals("map");
+					case COLLECT: return name.equals("list") || name.equals("set") || name.equals("tuple");
+					case ITERATOR: return name.equals("iter");
+					case NEXT: return name.equals("next");
+					default: return false;
+				}
+			case CPP:
+				switch(operation) {
+					case FOR_EACH: return name.equals("for_each") || name.equals("for_each_n");
+					case FILTER: return name.equals("copy_if") || name.equals("filter");
+					case MAP: return name.equals("transform");
+					case REMOVE_IF: return name.equals("remove_if") || name.equals("erase_if");
+					case ITERATOR: return name.equals("begin");
+					case NEXT: return name.equals("next");
+					default: return false;
+				}
+			case CSHARP:
+				switch(operation) {
+					case FOR_EACH: return name.startsWith("ForEach");
+					case FILTER: return name.equals("Where");
+					case MAP: return name.equals("Select");
+					case FLAT_MAP: return name.equals("SelectMany");
+					case COLLECT: return name.equals("ToList") || name.equals("ToArray");
+					case REMOVE_IF: return name.equals("RemoveAll");
+					case ITERATOR: return name.equals("GetEnumerator");
+					case NEXT: return name.equals("MoveNext");
+					default: return false;
+				}
+			default:
+				switch(operation) {
+					case STREAM: return name.equals("stream");
+					case FOR_EACH: return name.startsWith("forEach");
+					case FILTER: return name.equals("filter");
+					case MAP: return name.equals("map");
+					case FLAT_MAP: return name.equals("flatMap");
+					case COLLECT: return name.equals("collect");
+					case REMOVE_IF: return name.equals("removeIf");
+					case IF_PRESENT: return name.equals("ifPresent");
+					case IF_PRESENT_OR_ELSE: return name.equals("ifPresentOrElse");
+					case ITERATOR: return name.equals("iterator");
+					case NEXT: return name.equals("next");
+					default: return false;
+				}
+		}
+	}
+
+	/** Whether the lambdas of this language have no arrow to find in the code: Python lambda x: ..., C++ [](auto x) {...} */
+	public boolean lambdaWithoutArrow() {
+		return this == PYTHON || this == CPP;
+	}
+
+	/** Whether a call name starts or continues a collection pipeline (Java stream, C# LINQ). */
+	public boolean isStreamAPIName(String name) {
+		return isStreamOperation(name, StreamOperation.STREAM) || isStreamOperation(name, StreamOperation.FILTER) ||
+				isStreamOperation(name, StreamOperation.FOR_EACH) || isStreamOperation(name, StreamOperation.COLLECT) ||
+				isStreamOperation(name, StreamOperation.MAP) || isStreamOperation(name, StreamOperation.FLAT_MAP) ||
+				isStreamOperation(name, StreamOperation.REMOVE_IF) || isStreamOperation(name, StreamOperation.IF_PRESENT) ||
+				isStreamOperation(name, StreamOperation.IF_PRESENT_OR_ELSE);
+	}
 }

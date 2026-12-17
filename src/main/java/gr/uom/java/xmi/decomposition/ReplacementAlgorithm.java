@@ -31,6 +31,7 @@ import org.refactoringminer.api.RefactoringMinerTimedOutException;
 import org.refactoringminer.util.PathFileUtils;
 
 import gr.uom.java.xmi.Constants;
+import gr.uom.java.xmi.StreamOperation;
 import gr.uom.java.xmi.LeafType;
 import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLAnonymousClass;
@@ -8720,12 +8721,12 @@ public class ReplacementAlgorithm {
 		return false;
 	}
 
-	protected static boolean isForEach(String name) {
-		return name.startsWith("forEach");
+	protected static boolean isStreamOperation(AbstractCall call, StreamOperation operation) {
+		return call.getLANG().isStreamOperation(call.getName(), operation);
 	}
 
-	protected static boolean streamAPIName(String name) {
-		return name.equals("stream") || name.equals("filter") || isForEach(name) || name.equals("collect") || name.equals("map") || name.equals("flatMap") || name.equals("removeIf") || name.equals("ifPresent") || name.equals("ifPresentOrElse");
+	protected static boolean isStreamAPICall(AbstractCall call) {
+		return call.getLANG().isStreamAPIName(call.getName());
 	}
 
 	protected static List<AbstractCall> streamAPICalls(AbstractCodeFragment leaf) {
@@ -8744,16 +8745,17 @@ public class ReplacementAlgorithm {
 			}
 			if(invocation != null && (invocation.actualString().contains(LANG.LAMBDA_ARROW) ||
 					invocation.actualString().contains(" ->\n") ||
-					invocation.actualString().contains(LANG.METHOD_REFERENCE))) {
+					invocation.actualString().contains(LANG.METHOD_REFERENCE) ||
+					(LANG.lambdaWithoutArrow() && statement.getLambdas().size() > 0))) {
 				for(AbstractCall inv : statement.getMethodInvocations()) {
-					if(streamAPIName(inv.getName())) {
+					if(isStreamAPICall(inv)) {
 						streamAPICalls.add(inv);
 					}
 				}
 				/*for(LambdaExpressionObject lambda : statement.getLambdas()) {
 					if(lambda.getExpression() != null) {
 						for(AbstractCall inv : lambda.getExpression().getAllOperationInvocations()) {
-							if(streamAPIName(inv.getName())) {
+							if(isStreamAPICall(inv)) {
 								streamAPICalls.add(inv);
 							}
 						}
@@ -8767,7 +8769,7 @@ public class ReplacementAlgorithm {
 	private static int ignoredNonMappedElements(List<AbstractCall> invocations, List<AbstractCodeFragment> nonMappedLeaves, List<CompositeStatementObject> nonMappedInnerNodes) {
 		int counter = 0;
 		for(AbstractCall inv : invocations) {
-			if(isForEach(inv.getName())) {
+			if(isStreamOperation(inv, StreamOperation.FOR_EACH)) {
 				for(CompositeStatementObject comp : nonMappedInnerNodes) {
 					if(comp.getLocationInfo().getCodeElementType().equals(CodeElementType.WHILE_STATEMENT) ||
 							comp.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT) ||
@@ -8778,7 +8780,7 @@ public class ReplacementAlgorithm {
 				}
 				for(AbstractCodeFragment statement : nonMappedLeaves) {
 					for(AbstractCall statementInvocation : statement.getMethodInvocations()) {
-						if(statementInvocation.getName().equals("iterator") || statementInvocation.getName().equals("next")) {
+						if(isStreamOperation(statementInvocation, StreamOperation.ITERATOR) || isStreamOperation(statementInvocation, StreamOperation.NEXT)) {
 							counter++;
 						}
 					}
@@ -8794,7 +8796,7 @@ public class ReplacementAlgorithm {
 					}
 				}
 			}
-			else if(inv.getName().equals("filter")) {
+			else if(isStreamOperation(inv, StreamOperation.FILTER)) {
 				for(CompositeStatementObject comp : nonMappedInnerNodes) {
 					if(comp.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT)) {
 						counter++;

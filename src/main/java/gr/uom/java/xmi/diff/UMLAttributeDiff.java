@@ -1,5 +1,6 @@
 package gr.uom.java.xmi.diff;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -54,27 +55,53 @@ public class UMLAttributeDiff implements UMLDocumentationDiffProvider {
 		this.classDiff = classDiff;
 		this.modelDiff = modelDiff;
 		init(removedAttribute, addedAttribute, classDiff.getOperationBodyMapperList());
-		this.addedGetter = findMethod(classDiff.getAddedOperations(), addedAttribute, getterCondition(addedAttribute));
+		this.addedGetter = findMethod(addedOperationsAndAccessors(classDiff), addedAttribute, getterCondition(addedAttribute));
 		if(this.addedGetter != null && !removedAttribute.getName().equals(addedAttribute.getName())) {
-			UMLOperation removedGetter = findMethod(classDiff.getRemovedOperations(), removedAttribute, getterCondition(removedAttribute));
+			UMLOperation removedGetter = findMethod(removedOperationsAndAccessors(classDiff), removedAttribute, getterCondition(removedAttribute));
 			if(removedGetter != null) {
 				this.addedGetter = null;
 			}
 		}
-		this.addedSetter = findMethod(classDiff.getAddedOperations(), addedAttribute, setterCondition(addedAttribute));
+		this.addedSetter = findMethod(addedOperationsAndAccessors(classDiff), addedAttribute, setterCondition(addedAttribute));
 		if(this.addedSetter != null && !removedAttribute.getName().equals(addedAttribute.getName())) {
-			UMLOperation removedSetter = findMethod(classDiff.getRemovedOperations(), removedAttribute, setterCondition(removedAttribute));
+			UMLOperation removedSetter = findMethod(removedOperationsAndAccessors(classDiff), removedAttribute, setterCondition(removedAttribute));
 			if(removedSetter != null) {
 				this.addedSetter = null;
 			}
 		}
 	}
 
+	//the added operations and the accessors of the new properties, i.e., get { return m_x; } of a property added for the field m_x,
+	//which encapsulate a field like an added getter or setter, while a property of the original class with a changed type is not new, i.e., int Id -> ulong Id
+	private static List<UMLOperation> addedOperationsAndAccessors(UMLAbstractClassDiff classDiff) {
+		List<UMLOperation> operations = new ArrayList<>(classDiff.getAddedOperations());
+		for(UMLAttribute attribute : classDiff.getAddedAttributes()) {
+			UMLAttribute original = classDiff.getOriginalClass().attributeWithName(attribute.getName());
+			if(original == null || !original.isProperty()) {
+				attribute.getCustomGetter().ifPresent(operations::add);
+				attribute.getCustomSetter().ifPresent(operations::add);
+			}
+		}
+		return operations;
+	}
+
+	//the removed operations and the accessors of the removed properties, i.e., ControllerModel => model renamed with its field to OverrideControllerModel => overrideModel
+	private static List<UMLOperation> removedOperationsAndAccessors(UMLAbstractClassDiff classDiff) {
+		List<UMLOperation> operations = new ArrayList<>(classDiff.getRemovedOperations());
+		for(UMLAttribute attribute : classDiff.getRemovedAttributes()) {
+			attribute.getCustomGetter().ifPresent(operations::add);
+			attribute.getCustomSetter().ifPresent(operations::add);
+		}
+		return operations;
+	}
+
 	private Function<UMLOperation, Boolean> getterCondition(UMLAttribute attribute) {
 		return (UMLOperation operation) -> {
 			UMLParameter returnParameter = operation.getReturnParameter();
 			if(returnParameter != null) {
-				return operation.isGetter() && (returnParameter.getType().equals(attribute.getType()) ||
+				//the getter of a property returns the attribute last, also after creating the cached value, i.e., get { if (cache == null) cache = Find(); return cache; }
+				boolean getter = operation.isGetter() || operation.getPropertyAccessor().isPresent() && attribute.getName().equals(UMLClassBaseDiff.returnedAttributeName(operation));
+				return getter && (returnParameter.getType().equals(attribute.getType()) ||
 						returnParameter.getType().getClassType().equalsIgnoreCase(attribute.getType().getClassType()));
 			}
 			return false;

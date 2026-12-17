@@ -48,6 +48,9 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 	private volatile Map<String, Set<VariableDeclaration>> variableDeclarationMap;
 	private Optional<UMLOperation> customGetter;
 	private Optional<UMLOperation> customSetter;
+	//whether the attribute is declared as a property, with or without accessor bodies, i.e., public int Count { get; private set; } in C# or val count: Int in Kotlin,
+	//and not as a field, which can become the backing field of a same-named property
+	private boolean property;
 	//the receiver type of a Kotlin extension property, i.e., Int in val Int.dp
 	private UMLType receiverType;
 	//the branches enclosing a C/C++ or C# field declared in sibling branches of a conditional group, from the outermost one, i.e., #ifdef X[1] > #if Y[0],
@@ -75,6 +78,14 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 
 	public Constants getLANG() {
 		return LANG;
+	}
+
+	public boolean isProperty() {
+		return property;
+	}
+
+	public void setProperty(boolean property) {
+		this.property = property;
 	}
 
 	public void setCustomGetter(UMLOperation getter) {

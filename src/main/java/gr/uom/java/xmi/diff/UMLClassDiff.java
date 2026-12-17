@@ -28,6 +28,9 @@ public class UMLClassDiff extends UMLClassBaseDiff {
 		Set<UMLAttribute> matchedNextAttributes = Collections.newSetFromMap(new IdentityHashMap<>());
 		for(UMLAttribute attribute : originalClass.getAttributes()) {
 			UMLAttribute matchingAttribute = inUnionMembers(attribute) ? attributeInPairedUnionMember(attribute, true) : nextClass.containsUnmatchedAttribute(attribute, matchedNextAttributes);
+			if(matchingAttribute != null && replacedByBackedProperty(attribute, matchingAttribute)) {
+				matchingAttribute = null;
+			}
 			if(matchingAttribute == null && originalClass.getTypeDeclarationKind().equals("class") && nextClass.getTypeDeclarationKind().equals("enum")) {
 				matchingAttribute = nextClass.containsEnumConstantWithSameName(attribute);
 			}
@@ -58,6 +61,9 @@ public class UMLClassDiff extends UMLClassBaseDiff {
     		if(matchedNextAttributes.contains(attribute))
     			continue;
     		UMLAttribute matchingAttribute = inUnionMembers(attribute) ? attributeInPairedUnionMember(attribute, false) : originalClass.containsUnmatchedAttribute(attribute, matchedAttributes.keySet());
+			if(matchingAttribute != null && replacedByBackedProperty(matchingAttribute, attribute)) {
+				matchingAttribute = null;
+			}
     		if(matchingAttribute == null && originalClass.getTypeDeclarationKind().equals("enum") && nextClass.getTypeDeclarationKind().equals("class")) {
 				matchingAttribute = originalClass.containsEnumConstantWithSameName(attribute);
 			}

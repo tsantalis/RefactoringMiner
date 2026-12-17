@@ -30,6 +30,9 @@ public class UMLClassMoveDiff extends UMLClassBaseDiff {
 		Map<UMLAttribute, UMLAttribute> matchedAttributes = new IdentityHashMap<>();
 		for(UMLAttribute attribute : originalClass.getAttributes()) {
 			UMLAttribute matchingAttribute = nextClass.containsAttribute(attribute);
+			if(matchingAttribute != null && replacedByBackedProperty(attribute, matchingAttribute)) {
+				matchingAttribute = null;
+			}
     		if(matchingAttribute == null) {
     			this.reportRemovedAttribute(attribute);
     		}
@@ -52,6 +55,9 @@ public class UMLClassMoveDiff extends UMLClassBaseDiff {
     	}
     	for(UMLAttribute attribute : nextClass.getAttributes()) {
     		UMLAttribute matchingAttribute = originalClass.containsAttribute(attribute);
+			if(matchingAttribute != null && replacedByBackedProperty(matchingAttribute, attribute)) {
+				matchingAttribute = null;
+			}
     		if(matchingAttribute == null) {
     			this.reportAddedAttribute(attribute);
     		}

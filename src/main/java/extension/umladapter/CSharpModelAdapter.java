@@ -226,6 +226,7 @@ public class CSharpModelAdapter {
         VariableDeclaration variableDeclaration = new VariableDeclaration(property.getRootCompilationUnit(), sourceFolder, filename, declaration, attribute, new LinkedHashMap<>(), fileContent);
         variableDeclaration.setAttribute(true);
         attribute.setVariableDeclaration(variableDeclaration);
+        attribute.setProperty(true);
         attribute.setVisibility(property.getVisibility());
         attribute.setStatic(property.hasModifier("static"));
         //a property with only a getter can be assigned only in a constructor, like a final field

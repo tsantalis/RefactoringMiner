@@ -2115,7 +2115,7 @@ public abstract class UMLAbstractClassDiff {
 						}
 					}
 					if(removedAttribute != null) {
-						for(UMLAttribute attribute : classDiff.getAddedAttributes()) {
+						for(UMLAttribute attribute : classDiff.getAddedAttributesExceptFieldReplacements()) {
 							if(attribute.getName().equals(removedAttribute.getName()) && attribute.getType().equals(removedAttribute.getType())) {
 								movedAttributes++;
 								break;

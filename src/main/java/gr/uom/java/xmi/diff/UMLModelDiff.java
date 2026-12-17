@@ -3696,15 +3696,15 @@ public class UMLModelDiff {
 	public List<UMLAttribute> getAddedAttributesInCommonClasses() {
 		List<UMLAttribute> addedAttributes = new ArrayList<UMLAttribute>();
 		for(UMLClassDiff classDiff : commonClassDiffList) {
-			addedAttributes.addAll(classDiff.getAddedAttributes());
+			addedAttributes.addAll(classDiff.getAddedAttributesExceptFieldReplacements());
 			addedAttributes.addAll(classDiff.getAddedEnumConstants());
 		}
 		for(UMLClassMoveDiff classDiff : classMoveDiffList) {
-			addedAttributes.addAll(classDiff.getAddedAttributes());
+			addedAttributes.addAll(classDiff.getAddedAttributesExceptFieldReplacements());
 			addedAttributes.addAll(classDiff.getAddedEnumConstants());
 		}
 		for(UMLClassRenameDiff classDiff : classRenameDiffList) {
-			addedAttributes.addAll(classDiff.getAddedAttributes());
+			addedAttributes.addAll(classDiff.getAddedAttributesExceptFieldReplacements());
 			addedAttributes.addAll(classDiff.getAddedEnumConstants());
 		}
 		for(UMLClassTypeAliasDiff classTypeAliasDiff : classTypeAliasDiffList) {
@@ -4511,7 +4511,9 @@ public class UMLModelDiff {
 			UMLAttributeDiff renameDiff = null;
 			if(removedAttribute == null) {
 				for(UMLAttributeDiff diff : classDiff.getAttributeDiffList()) {
-					if((diff.isRenamed() || diff.isTypeChanged()) && diff.getRemovedAttribute().equalsIgnoringChangedVisibility(addedAttribute)) {
+					//a field that became the backing field of its property is not moved to the added class, which declares a property of the same name,
+					//i.e., the virtual followingDuration of an extracted GrabbableBase that the property of the original class overrides
+					if((diff.isRenamed() || diff.isTypeChanged()) && diff.getRemovedAttribute().equalsIgnoringChangedVisibility(addedAttribute) && !classDiff.pairsFieldWithBackingField(diff)) {
 						renameDiff = diff;
 						break;
 					}

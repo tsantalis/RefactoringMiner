@@ -464,6 +464,7 @@ public class KotlinFileProcessor {
 				if(parameter.hasValOrVar()) {
 					variableDeclaration.setAttribute(true);
 					UMLAttribute umlAttribute = new UMLAttribute(parameterName, type, variableDeclaration.getLocationInfo(), umlClass.getName());
+					umlAttribute.setProperty(true);
 					umlAttribute.setVisibility(Visibility.PUBLIC);
 					KtModifierList parameterModifierList = parameter.getModifierList();
 					if(parameterModifierList != null) {
@@ -592,6 +593,7 @@ public class KotlinFileProcessor {
 					if(parameter.hasValOrVar()) {
 						variableDeclaration.setAttribute(true);
 						UMLAttribute umlAttribute = new UMLAttribute(parameterName, type, variableDeclaration.getLocationInfo(), umlClass.getName());
+						umlAttribute.setProperty(true);
 						umlAttribute.setVisibility(Visibility.PUBLIC);
 						KtModifierList parameterModifierList = parameter.getModifierList();
 						if(parameterModifierList != null) {
@@ -1012,6 +1014,7 @@ public class KotlinFileProcessor {
 		UMLType typeObject = UMLType.extractTypeObject(ktFile, sourceFolder, filePath, fileContent, type, 0);
 		LocationInfo locationInfo = generateLocationInfo(ktFile, sourceFolder, filePath, property, CodeElementType.FIELD_DECLARATION);
 		UMLAttribute umlAttribute = new UMLAttribute(property.getName(), typeObject, locationInfo, className);
+		umlAttribute.setProperty(true);
 		if(property.getReceiverTypeReference() != null) {
 			umlAttribute.setReceiverType(UMLType.extractTypeObject(ktFile, sourceFolder, filePath, fileContent, property.getReceiverTypeReference(), 0));
 		}

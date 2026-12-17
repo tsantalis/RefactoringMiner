@@ -32,6 +32,9 @@ public class UMLClassRenameDiff extends UMLClassBaseDiff {
 		Set<UMLAttribute> pairableAttributes2 = pairableUnionAttributes(nextClass, originalClass);
 		for(UMLAttribute attribute : originalClass.getAttributes()) {
 			UMLAttribute matchingAttribute = pairableAttributes1 != null && !pairableAttributes1.contains(attribute) ? null : matchingAttribute(nextClass, attribute, pairableAttributes2);
+			if(matchingAttribute != null && replacedByBackedProperty(attribute, matchingAttribute)) {
+				matchingAttribute = null;
+			}
     		if(matchingAttribute == null) {
     			this.reportRemovedAttribute(attribute);
     		}
@@ -53,6 +56,9 @@ public class UMLClassRenameDiff extends UMLClassBaseDiff {
     	}
     	for(UMLAttribute attribute : nextClass.getAttributes()) {
     		UMLAttribute matchingAttribute = pairableAttributes2 != null && !pairableAttributes2.contains(attribute) ? null : matchingAttribute(originalClass, attribute, pairableAttributes1);
+			if(matchingAttribute != null && replacedByBackedProperty(matchingAttribute, attribute)) {
+				matchingAttribute = null;
+			}
     		if(matchingAttribute == null) {
     			this.reportAddedAttribute(attribute);
     		}

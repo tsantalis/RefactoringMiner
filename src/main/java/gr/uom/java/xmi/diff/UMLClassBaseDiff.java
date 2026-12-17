@@ -101,6 +101,70 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	private Optional<UMLStaticAssertionDeclarationListDiff> staticAssertionDeclarationListDiff;
 	private UMLCommentListDiff packageDeclarationCommentListDiff;
 
+	//a field replaced by a same-named property whose getter returns a new field is not paired with the property: the attribute renames
+	//pair it with the backing field it became, i.e., public float followingDuration; -> private float m_followingDuration;
+	//public float followingDuration { get { return m_followingDuration; } set { m_followingDuration = value; } }
+	protected boolean replacedByBackedProperty(UMLAttribute originalAttribute, UMLAttribute nextAttribute) {
+		return backingField(originalAttribute, nextAttribute) != null;
+	}
+
+	//the added attributes, except the properties that replaced a same-named field of the class, which are not new members another class can move to,
+	//i.e., the beatLength property of TargetData whose field beatLength became _beatLength, when the beatLength of Target is merged into a TargetData attribute
+	public List<UMLAttribute> getAddedAttributesExceptFieldReplacements() {
+		List<UMLAttribute> attributes = new ArrayList<>();
+		for(UMLAttribute addedAttribute : addedAttributes) {
+			UMLAttribute field = originalClass.attributeWithName(addedAttribute.getName());
+			if(field == null || backingField(field, addedAttribute) == null) {
+				attributes.add(addedAttribute);
+			}
+		}
+		return attributes;
+	}
+
+	//whether an attribute diff pairs a field with the backing field of the same-named property that replaced it
+	public boolean pairsFieldWithBackingField(UMLAttributeDiff attributeDiff) {
+		UMLAttribute property = nextClass.attributeWithName(attributeDiff.getRemovedAttribute().getName());
+		return property != null && backingField(attributeDiff.getRemovedAttribute(), property) == attributeDiff.getAddedAttribute();
+	}
+
+	//the new field returned by the getter of the property that replaced a same-named field, which the field became
+	private UMLAttribute backingField(UMLAttribute originalAttribute, UMLAttribute nextAttribute) {
+		if(!originalAttribute.getName().equals(nextAttribute.getName()) || originalAttribute.isProperty() || nextAttribute.getCustomGetter().isEmpty()) {
+			return null;
+		}
+		String backingName = returnedAttributeName(nextAttribute.getCustomGetter().get());
+		if(backingName == null || backingName.equals(nextAttribute.getName()) || originalClass.containsAttributeWithName(backingName)) {
+			return null;
+		}
+		UMLAttribute backingField = nextClass.attributeWithName(backingName);
+		return backingField != null && !backingField.isProperty() ? backingField : null;
+	}
+
+	//the attribute returned by the last return statement of a getter, i.e., return m_x; of get { return m_x; } and of => m_x,
+	//or return cache; of a getter that creates the cached value first
+	static String returnedAttributeName(UMLOperation getter) {
+		if(getter.getBody() == null) {
+			return null;
+		}
+		String returned = null;
+		for(AbstractCodeFragment leaf : getter.getBody().getCompositeStatement().getLeaves()) {
+			if(leaf.getLocationInfo().getCodeElementType().equals(CodeElementType.RETURN_STATEMENT)) {
+				returned = leaf.getString();
+			}
+		}
+		if(returned == null || !returned.startsWith(getter.getLANG().RETURN_SPACE)) {
+			return null;
+		}
+		String expression = returned.substring(getter.getLANG().RETURN_SPACE.length()).trim();
+		if(expression.endsWith(";")) {
+			expression = expression.substring(0, expression.length() - 1).trim();
+		}
+		if(expression.startsWith(getter.getLANG().THIS_DOT)) {
+			expression = expression.substring(getter.getLANG().THIS_DOT.length());
+		}
+		return expression.matches("[A-Za-z_][A-Za-z0-9_]*") ? expression : null;
+	}
+
 	public UMLClassBaseDiff(UMLClass originalClass, UMLClass nextClass, UMLModelDiff modelDiff) {
 		super(originalClass, nextClass, modelDiff);
 		this.visibilityChanged = false;
@@ -1346,6 +1410,23 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	}
 
 	protected void checkForAttributeChanges() throws RefactoringMinerTimedOutException {
+		//a field replaced by a same-named property is paired with the backing field it became, and the property is added
+		for(Iterator<UMLAttribute> removedAttributeIterator = removedAttributes.iterator(); removedAttributeIterator.hasNext();) {
+			UMLAttribute removedAttribute = removedAttributeIterator.next();
+			for(UMLAttribute addedAttribute : addedAttributes) {
+				UMLAttribute backingField = backingField(removedAttribute, addedAttribute);
+				if(backingField != null && addedAttributes.contains(backingField)) {
+					UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, backingField, this, modelDiff);
+					refactorings.addAll(attributeDiff.getRefactorings(Collections.emptySet()));
+					addedAttributes.remove(backingField);
+					removedAttributeIterator.remove();
+					if(!attributeDiffList.contains(attributeDiff)) {
+						attributeDiffList.add(attributeDiff);
+					}
+					break;
+				}
+			}
+		}
 		for(Iterator<UMLAttribute> removedAttributeIterator = removedAttributes.iterator(); removedAttributeIterator.hasNext();) {
 			UMLAttribute removedAttribute = removedAttributeIterator.next();
 			for(Iterator<UMLAttribute> addedAttributeIterator = addedAttributes.iterator(); addedAttributeIterator.hasNext();) {
@@ -1353,6 +1434,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				//the attributes of union members are paired only within the paired members, i.e., not type of { type: 'set-connection-string-error'; errorMessage }
 				//with type of { type: 'set-enable-editing-connection-string'; enableEditing } (compass 199d4255)
 				if(removedAttribute.getName().equals(addedAttribute.getName()) && !(inUnionMembers(removedAttribute) && inUnionMembers(addedAttribute)) &&
+						!replacedByBackedProperty(removedAttribute, addedAttribute) &&
 						!PreprocessorBranch.closerVariantExists(removedAttribute, addedAttribute, removedAttributes, addedAttributes,
 								UMLAttribute::getEnclosingPreprocessorBranch, (attribute1, attribute2) -> attribute1.getName().equals(attribute2.getName()))) {
 					UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, addedAttribute, this, modelDiff);

@@ -18,6 +18,10 @@ public class MoveAndRenameAttributeRefactoring extends MoveAttributeRefactoring 
 		this.attributeRenames = attributeRenames;
 	}
 
+	public Set<CandidateAttributeRefactoring> getAttributeRenames() {
+		return attributeRenames;
+	}
+
 	public Set<AbstractCodeMapping> getReferences() {
 		Set<AbstractCodeMapping> references = new LinkedHashSet<AbstractCodeMapping>();
 		for(CandidateAttributeRefactoring candidate : attributeRenames) {

@@ -1105,9 +1105,11 @@ public class UMLModelDiff {
 			return isSubclassOf(superclass.getClassType(), finalSuperclass, visitedClasses);
 	}
 
+	//a class without a package or namespace has the type name as its name, i.e., the C# class AudioScanner of the global namespace,
+	//unlike the module of its file, which has the file name as its name, i.e., the module TerrainModelService of TerrainModelService.cs
 	private UMLClass looksLikeAddedClass(UMLType type) {
 		for(UMLClass umlClass : addedClasses) {
-			if(umlClass.getName().endsWith("." + type.getClassType())) {
+			if((umlClass.getName().equals(type.getClassType()) && !umlClass.isModule()) || umlClass.getName().endsWith("." + type.getClassType())) {
 				return umlClass;
 			}
 		}
@@ -1116,7 +1118,7 @@ public class UMLModelDiff {
 
 	private UMLClass looksLikeRemovedClass(UMLType type) {
 		for(UMLClass umlClass : removedClasses) {
-			if(umlClass.getName().endsWith("." + type.getClassType())) {
+			if((umlClass.getName().equals(type.getClassType()) && !umlClass.isModule()) || umlClass.getName().endsWith("." + type.getClassType())) {
 				return umlClass;
 			}
 		}
@@ -3109,8 +3111,15 @@ public class UMLModelDiff {
 			}
 			int maxCompatibility = map.lastKey();
 			if(maxCompatibility > 0) {
-				refactorings.addAll(map.get(maxCompatibility));
-				for(MoveAttributeRefactoring moveAttributeRefactoring : map.get(maxCompatibility)) {
+				List<MoveAttributeRefactoring> accepted = new ArrayList<>(map.get(maxCompatibility));
+				for(MoveAttributeRefactoring candidate : candidates) {
+					int compatibility = computeCompatibility(candidate);
+					if(compatibility > 0 && compatibility < maxCompatibility && movedUpFromAnotherSubclass(candidate, candidates, refactorings)) {
+						accepted.add(candidate);
+					}
+				}
+				refactorings.addAll(accepted);
+				for(MoveAttributeRefactoring moveAttributeRefactoring : accepted) {
 					UMLAttributeDiff attributeDiff = moveAttributeRefactoring.getAttributeDiff().get(); 
 					if(!movedAttributeDiffList.contains(attributeDiff)) {
 						movedAttributeDiffList.add(attributeDiff);
@@ -3161,6 +3170,37 @@ public class UMLModelDiff {
 			}
 		}
 		return true;
+	}
+
+	//the candidates moved from different subclasses into their common superclass are not alternatives, as each subclass moves its own attribute up,
+	//i.e., beatScanIndex of BeatScanner and noteScanIndex of NoteScanner both renamed to scanIndex of the extracted superclass AudioScanner (VRRefMiner Edda 18321071),
+	//when the rename is referenced in the code moved from the same subclass to the superclass, and the subclass has no other candidate
+	private boolean movedUpFromAnotherSubclass(MoveAttributeRefactoring candidate, List<MoveAttributeRefactoring> candidates, List<MoveAttributeRefactoring> refactorings) {
+		if(!(candidate instanceof MoveAndRenameAttributeRefactoring moveAndRename)) {
+			return false;
+		}
+		String sourceClassName = candidate.getSourceClassName();
+		String targetClassName = candidate.getTargetClassName();
+		if(!isSubclassOf(sourceClassName, targetClassName)) {
+			return false;
+		}
+		for(MoveAttributeRefactoring other : candidates) {
+			if(other != candidate && (other.getSourceClassName().equals(sourceClassName) || !other.getTargetClassName().equals(targetClassName))) {
+				return false;
+			}
+		}
+		for(MoveAttributeRefactoring old : refactorings) {
+			if(old.getOriginalAttribute().getVariableDeclaration().equals(candidate.getOriginalAttribute().getVariableDeclaration())) {
+				return false;
+			}
+		}
+		for(CandidateAttributeRefactoring rename : moveAndRename.getAttributeRenames()) {
+			if(rename.getOperationBefore() != null && rename.getOperationAfter() != null &&
+					rename.getOperationBefore().getClassName().equals(sourceClassName) && rename.getOperationAfter().getClassName().equals(targetClassName)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//a variable with a value is not moved to a member of a type alias or interface without a value, as the member declares only the type of a value,

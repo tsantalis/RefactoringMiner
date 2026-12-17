@@ -142,3 +142,5 @@ Currently, it supports the detection of the following refactorings:
 113. Rename Type Alias
 114. Move and Rename Type Alias
 115. Change Type Alias Access Modifier
+116. Extract Partial Class (C#: a new part of a partial class receiving members moved from an existing part)
+117. Inline Partial Class (C#: a part of a partial class removed with its members moved to an existing part)

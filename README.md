@@ -217,7 +217,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 </details>
 
 <details>
-<summary>API changes (58)</summary>
+<summary>API changes (60)</summary>
 
 	1. Rename Variable
 	2. Rename Parameter
@@ -277,6 +277,8 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 	56. Rename Type Alias
 	57. Move and Rename Type Alias
 	58. Change Type Alias Access Modifier
+	59. Extract Partial Class (C#: a new part of a partial class receiving members moved from an existing part)
+	60. Inline Partial Class (C#: a part of a partial class removed with its members moved to an existing part)
 </details>
 
 <details>

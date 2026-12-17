@@ -192,13 +192,15 @@ Steps:
     | 2026-12-16 | [d7a57dbc5c](https://github.com/tsantalis/RefactoringMiner/commit/d7a57dbc5c) | 2,305 | 329 | 409 | 0.875 | 0.849 |
     | 2026-12-16 | [8a603f4293](https://github.com/tsantalis/RefactoringMiner/commit/8a603f4293) | 2,336 | 331 | 393 | 0.876 | 0.856 |
     | 2026-12-17 | [1d59af76dd](https://github.com/tsantalis/RefactoringMiner/commit/1d59af76dd) | 2,453 | 319 | 276 | 0.885 | 0.899 |
+    | 2026-12-17 | [0d707c1de2](https://github.com/tsantalis/RefactoringMiner/commit/0d707c1de2) | 2,468 | 301 | 276 | 0.891 | 0.899 |
   - fixes from the benchmark:
     - [f9a7f0630d](https://github.com/tsantalis/RefactoringMiner/commit/f9a7f0630d): a file starting with a byte order mark loses its first `#if`/`using` line (C#, C/C++, Kotlin), and code starting with `??` threw an exception.
     - [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68): the module class of a file was paired with a class named after the file (ISSUE-1).
     - [d7a57dbc5c](https://github.com/tsantalis/RefactoringMiner/commit/d7a57dbc5c): stream call names per language (C# `ForEach*` and LINQ), so a foreach replaced by a `ForEach*`/LINQ call is a Replace Loop With Pipeline instead of a Parameterize Variable of the foreach variable (ISSUE-26, 55 FPs); lambda parameters are not parameters, and an implicitly typed lambda parameter has no type.
     - [8a603f4293](https://github.com/tsantalis/RefactoringMiner/commit/8a603f4293): void methods have a void return parameter, so Change Return Type to or from void is reported, and descriptions print `: void` as in Java (ISSUE-3).
     - [1d59af76dd](https://github.com/tsantalis/RefactoringMiner/commit/1d59af76dd): a field replaced by a same-named property whose getter returns a new field is paired with that backing field (Rename Attribute, access change, annotations, Encapsulate Attribute through the property accessors); C# auto-properties and Kotlin properties are marked as properties (`UMLAttribute.isProperty`) and keep their pairing; the replacing property is no target of a move, pull up or merge (117 FNs recovered, 12 FPs removed, no TP lost).
-  - next: ISSUE-43 (identical duplicate descriptions, 18 FPs).
+    - [0d707c1de2](https://github.com/tsantalis/RefactoringMiner/commit/0d707c1de2): of the 18 rows with a repeated description, 15 are distinct instances where several elements merge into one (a pull up from two subclasses, merged duplicated code) and are relabelled TP; the 3 true duplicates are fixed: the Move Source Folder of the identical files joins the one of the changed files between the same folders, and a reference to a removed attribute is inlined from one attribute only, not also from a same-named attribute of another class.
+  - next: ISSUE-48 (members of classes merged into another reported as moves, 20 rows), then ISSUE-49 (renamed attributes pulled up into an extracted superclass, 17 rows).
 
 Open items found along the way:
 - the license header comments before a `#if` that wraps a whole file (Newtonsoft.Json, i.e., `ExpressionValueProvider.cs`) are unmapped in the AST diff, also at HEAD (step 7). The comments outside the types now belong to the top-level types, which maps the license headers of `DynamicUtils.cs` and `DefaultContractResolver.cs`; `ExpressionValueProvider.cs` is not rechecked.

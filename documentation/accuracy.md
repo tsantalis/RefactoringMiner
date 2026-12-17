@@ -238,7 +238,7 @@ As of **December 16, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1181  |  0  |  0  | 1.000  | 1.000|
+|**Total**|1182  |  0  |  0  | 1.000  | 1.000|
 |Extract Method|40  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|13  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
@@ -257,7 +257,7 @@ As of **December 16, 2026** the precision and recall of RefactoringMiner on this
 |Extract Class| 3  |  0  |  0  | 1.000  | 1.000|
 |Extract And Move Method|15  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|69  |  0  |  0  | 1.000  | 1.000|
-|Inline Variable|20  |  0  |  0  | 1.000  | 1.000|
+|Inline Variable|21  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|123  |  0  |  0  | 1.000  | 1.000|
 |Rename Parameter|135  |  0  |  0  | 1.000  | 1.000|
 |Rename Attribute|28  |  0  |  0  | 1.000  | 1.000|
@@ -296,7 +296,7 @@ batch = sess.run([input_tensors],
                  tx.global_mode(): tf.estimator.ModeKeys.EVAL)
 ```
 When no missing comma explains a parsing error inside brackets, RefactoringMiner blanks the argument that holds the error, as long as the repair reduces the parsing errors, and prints a message in the `System.error` logs.
-The statement is then parsed as `batch = sess.run([input_tensors])`, and `Rename Variable fetches_ to batch in method public train() from class tsf.tsf_trainer.TSFTrainer` is detected.
+The statement is then parsed as `batch = sess.run([input_tensors])`, and `Rename Variable fetches_ to batch` and `Inline Variable fetches` (inlined with an overlapping edit) in method `train()` of `tsf.tsf_trainer.TSFTrainer` are detected.
 
 Lambda parameters are not method parameters: renaming a lambda parameter is reported as `Rename Variable`, as in Java,
 i.e., `Rename Variable e to o in method public prepare_string(...)` for `map(lambda e: ''.join(e), events)` -> `map(lambda o: ''.join(o), outcomes)` in commit [dit/dit@4b99425](https://github.com/dit/dit/commit/4b99425db6f200c677e5117a8b9dc162d81e6a60).

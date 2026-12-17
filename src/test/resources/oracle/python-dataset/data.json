@@ -4734,8 +4734,8 @@
     }, {
         "type": "Inline Variable",
         "description": "Inline Variable fetches in method public train() from class tsf.tsf_trainer.TSFTrainer",
-        "comment": "<p>fetches = dict(input_tensors.items() + data_batch.items()) is not inlined: sess.run(fetches, ...) becomes sess.run([input_tensors], ...)</p>",
-        "validation": "FP",
+        "comment": "<p>fetches = dict(input_tensors.items() + data_batch.items()) is inlined at its use in sess.run(fetches, ...) with an overlapping edit (floss refactoring): sess.run([input_tensors], ...)</p>",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }],

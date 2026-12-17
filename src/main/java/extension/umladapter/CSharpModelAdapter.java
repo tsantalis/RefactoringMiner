@@ -284,7 +284,8 @@ public class CSharpModelAdapter {
             operation.addParameter(umlParameter);
         }
         String returnType = method.getReturnTypeAnnotation();
-        if (returnType != null && !returnType.equals("void") && !method.isConstructor()) {
+        //a void method has a void return parameter and a constructor none, like in Java
+        if (returnType != null && !method.isConstructor()) {
             PositionInfo position = method.getReturnTypePositionInfo();
             LocationInfo returnTypeLocation = position != null ? location(sourceFolder, filename, position, fileContent) : null;
             operation.addParameter(new UMLParameter("", UMLType.extractTypeObject(returnType, "<", ">", returnTypeLocation, Constants.CSHARP), "return", false));

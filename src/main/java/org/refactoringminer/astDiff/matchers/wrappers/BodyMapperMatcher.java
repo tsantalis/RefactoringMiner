@@ -875,6 +875,10 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 if (matched != null) {
                     mappingStore.addMapping(matched.first,matched.second);
                 }
+                matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.AWAIT_KEYWORD, LANG2.AWAIT_KEYWORD);
+                if (matched != null) {
+                    mappingStore.addMapping(matched.first,matched.second);
+                }
                 matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.USING_KEYWORD, LANG2.USING_KEYWORD);
                 if (matched != null) {
                     mappingStore.addMapping(matched.first,matched.second);

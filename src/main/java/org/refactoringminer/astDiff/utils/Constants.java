@@ -868,6 +868,8 @@ public class Constants {
     //the statements and their parts, i.e., foreach (var item in items), using (...), lock (...), catch (IOException ex)
     public final String FOREACH_STATEMENT = "foreach_statement";
     public final String FOREACH_KEYWORD = "foreach";
+    //the await of await foreach (var item in items) and await using (var stream = Open())
+    public final String AWAIT_KEYWORD = "await";
     public final String USING_STATEMENT = "using_statement";
     public final String USING_KEYWORD = "using";
     public final String LOCK_STATEMENT = "lock_statement";

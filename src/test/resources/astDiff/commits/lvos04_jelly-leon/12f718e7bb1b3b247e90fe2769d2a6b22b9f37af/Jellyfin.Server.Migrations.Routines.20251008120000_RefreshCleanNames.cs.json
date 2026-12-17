@@ -3761,6 +3761,17 @@
   "firstEndPos" : 3462,
   "secondEndPos" : 3813
 }, {
+  "firstType" : "await",
+  "secondType" : "await",
+  "firstLabel" : "await",
+  "secondLabel" : "await",
+  "firstParentType" : "foreach_statement",
+  "secondParentType" : "foreach_statement",
+  "firstPos" : 1723,
+  "secondPos" : 2074,
+  "firstEndPos" : 1728,
+  "secondEndPos" : 2079
+}, {
   "firstType" : "foreach",
   "secondType" : "foreach",
   "firstLabel" : "foreach",

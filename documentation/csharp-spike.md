@@ -16,6 +16,11 @@ Decisions:
   - indexers get their own model element `UMLIndexer` (element type, index parameters, visibility, modifiers, attributes, doc comment, and `get`/`set`/`init` accessor operations owned by it, as property accessors are owned by their attribute), with a `UMLIndexerDiff` in the model diff and an indexer matcher in the AST diff. Their changes reuse the parameter, access modifier, modifier and annotation refactorings with "indexer" as the element type, plus one new type, Change Indexer Type, for the element type.
   - `#if` code is modelled as variants, as for C++ (#1218), instead of only the branches taken with no symbol defined.
   - order: `#if` variants, partial types, indexers, events, extension blocks. The design of events and extension blocks is asked for when they are reached.
+- 2026-12-15, VRRefMiner benchmark (each decided by the user):
+  - instance oracle: every reported refactoring is validated as TP or FP and every missed one is recorded as an FN with its RefactoringMiner description, instead of the per-commit refactoring types that VRRefMiner labels;
+  - a public field that becomes a private backing field plus a property is paired with the backing field: Rename Attribute `foo` -> `_foo`, the access modifier change and Encapsulate Attribute; pairing the field with the property is an FP (ISSUE-6).
+- 2026-12-16: lambda parameters are not method parameters in any language, as in Java: a renamed lambda parameter is a Rename Variable, and a foreach variable that becomes a lambda parameter is part of a Replace Loop With Pipeline.
+- 2026-12-16: inexact Inline/Extract matches with overlapping edits (floss refactoring) are TPs, as for the other languages.
 
 Steps:
 - [x] 1. Vendor the v15 grammar (symbol API, package, `Utf16CharStream`). Done 2026-12-14 in [ca21a362e6](https://github.com/tsantalis/RefactoringMiner/commit/ca21a362e6).
@@ -178,6 +183,20 @@ Steps:
       - a getter covering a declaration or assignment is a replacement candidate when the other statement accesses its property, for all languages (`var progress = context.GetProgress();` -> `var progress = context.Progress;`, `ReplacementAlgorithm.getterReplacedWithAttribute`), and in C# the AST diff maps the getter to the property access in order, also when a statement has several (`BodyMapperMatcher.matchGettersReplacedWithAttributes`; not in Java, whose curated data keeps a field access and a getter call apart, spring-roo 0bb4cca1).
     - left: a block split into two blocks maps its receiver only to the receiver of the first block.
 - [ ] 8. Dataset + `TestCSharpDatasetRefactorings` + `CSharpDiffTest`
+  - VRRefMiner benchmark (in progress, not yet a test): the 246 commits of its replication package, of which 2 are excluded because their repository is empty on GitHub. All 244 are validated as an instance oracle (decisions above). The detector issues found are numbered ISSUE-1 to ISSUE-78 in the benchmark notes.
+  - accuracy on the 244 commits:
+
+    | Date | Commit | TP | FP | FN | Precision | Recall |
+    |:--|:--|--:|--:|--:|--:|--:|
+    | 2026-12-16 | [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68) | 2,241 | 397 | 411 | 0.850 | 0.845 |
+    | 2026-12-16 | [d7a57dbc5c](https://github.com/tsantalis/RefactoringMiner/commit/d7a57dbc5c) | 2,305 | 329 | 409 | 0.875 | 0.849 |
+    | 2026-12-16 | [8a603f4293](https://github.com/tsantalis/RefactoringMiner/commit/8a603f4293) | 2,336 | 331 | 393 | 0.876 | 0.856 |
+  - fixes from the benchmark:
+    - [f9a7f0630d](https://github.com/tsantalis/RefactoringMiner/commit/f9a7f0630d): a file starting with a byte order mark loses its first `#if`/`using` line (C#, C/C++, Kotlin), and code starting with `??` threw an exception.
+    - [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68): the module class of a file was paired with a class named after the file (ISSUE-1).
+    - [d7a57dbc5c](https://github.com/tsantalis/RefactoringMiner/commit/d7a57dbc5c): stream call names per language (C# `ForEach*` and LINQ), so a foreach replaced by a `ForEach*`/LINQ call is a Replace Loop With Pipeline instead of a Parameterize Variable of the foreach variable (ISSUE-26, 55 FPs); lambda parameters are not parameters, and an implicitly typed lambda parameter has no type.
+    - [8a603f4293](https://github.com/tsantalis/RefactoringMiner/commit/8a603f4293): void methods have a void return parameter, so Change Return Type to or from void is reported, and descriptions print `: void` as in Java (ISSUE-3).
+  - next: ISSUE-6 (field -> backing field + property, 52 FP+FN rows), then ISSUE-43 (identical duplicate descriptions, 18 FPs).
 
 Open items found along the way:
 - the license header comments before a `#if` that wraps a whole file (Newtonsoft.Json, i.e., `ExpressionValueProvider.cs`) are unmapped in the AST diff, also at HEAD (step 7). The comments outside the types now belong to the top-level types, which maps the license headers of `DynamicUtils.cs` and `DefaultContractResolver.cs`; `ExpressionValueProvider.cs` is not rechecked.
@@ -495,7 +514,7 @@ Plan: a `CSharpTreeGenerator` in `astDiff/utils`, built like `PythonTreeGenerato
   - **Corpus:** 1,755 candidate commits from 176 Unity VR repositories.
   - **Labels:** 303 commits sampled and labeled manually by two co-authors (Cohen's kappa 0.923), containing 648 refactoring instances (606 general, 42 VR-specific).
   - **Reported accuracy:** precision 83.71%, recall 75.20%. I saw these only in a summary of the second half of the paper, not verbatim.
-  - **Availability:** replication package on figshare, https://figshare.com/s/b2ea81651e9fc505b9a7. The link resolves, but I have not checked its contents. No tool repository was found.
+  - **Availability:** replication package on figshare, https://figshare.com/s/b2ea81651e9fc505b9a7. No tool repository was found. Checked 2026-12-15: it lists 246 commits with refactoring-type labels per commit (no instances), which step 8 turns into an instance oracle.
   - **Use for us:** the most direct external oracle. Caveats: it covers Unity game code only, comes from a single labeling team, and its labels follow RM's Java refactoring types.
 - **RefactoringMiner++** (arXiv 2502.17716): C++ evaluation on LLM-generated, seeded Java/C++ equivalents. The same technique could seed C# twins of Java oracle cases cheaply, as a smoke test only.
 - **No C#-specific LLM refactoring benchmark:** SWE-Refactor (arXiv 2602.03712) is Java; RefactorBench is Python; arXiv 2511.21788 has a single C# sample.

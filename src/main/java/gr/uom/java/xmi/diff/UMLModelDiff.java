@@ -4431,6 +4431,10 @@ public class UMLModelDiff {
 		int refactoringsBefore = refactorings.size();
 		Constants LANG1 = classDiff.LANG1;
 		Constants LANG2 = classDiff.LANG2;
+		//the operations of the original class already moved to the added class, which the merged class looks up again in the original class,
+		//i.e., the constructor DrumPlayer(basePath, streams, desiredLatency) moved to ParallelAudioPlayer(basePath, streams, desiredLatency, isEnabled),
+		//and not also to the constructor ParallelAudioPlayer(basePath, streams, desiredLatency) : this(basePath, streams, desiredLatency, true)
+		Set<UMLOperation> movedOperations = new HashSet<>();
 		for(UMLOperation addedOperation : addedClass.getOperations()) {
 			UMLOperation removedOperation = classDiff.containsRemovedOperationWithTheSameSignature(addedOperation);
 			if(parentType.equals(RefactoringType.MERGE_CLASS) && removedOperation == null) {
@@ -4438,6 +4442,9 @@ public class UMLModelDiff {
 				if(addedOperation.isConstructor() && removedOperation == null) {
 					RenamePattern renamePattern = new RenamePattern(classDiff.getOriginalClass().getNonQualifiedName(), classDiff.getNextClass().getNonQualifiedName());
 					removedOperation = classDiff.getOriginalClass().operationWithTheSameRenamePattern(addedOperation, renamePattern);
+				}
+				if(movedOperations.contains(removedOperation)) {
+					removedOperation = null;
 				}
 			}
 			List<UMLOperation> removedOperationsWithSameName = classDiff.removedOperationWithTheSameName(addedOperation);
@@ -4458,6 +4465,7 @@ public class UMLModelDiff {
 						classDiff.getRemovedOperations().remove(removedOperation);
 					}
 					MoveOperationRefactoring ref = moveOperationRefactoring(mapper, parentType);
+					movedOperations.add(removedOperation);
 					this.refactorings.add(ref);
 					refactorings.addAll(mapper.getRefactorings());
 					for(CandidateAttributeRefactoring candidate : mapper.getCandidateAttributeRenames()) {

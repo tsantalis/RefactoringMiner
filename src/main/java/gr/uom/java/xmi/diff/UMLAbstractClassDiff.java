@@ -4529,14 +4529,22 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
+	//another removed operation whose name and body contain those of the added operation, or are contained in them, competes for it,
+	//i.e., SetGlobal() -> SetGlobalTargetValue() with the same body and a null guard added, against IncrementGlobal() (Zinnia.Unity cea6537b)
 	private void betterMatchForAddedOperation(TreeSet<UMLOperationBodyMapper> mapperSet, UMLOperationBodyMapper mapper) throws RefactoringMinerTimedOutException {
-		if(mapper != null && !mapper.getContainer1().getName().toLowerCase().contains(mapper.getContainer2().getName().toLowerCase())) {
+		if(mapper != null) {
+			String name1 = mapper.getContainer1().getName().toLowerCase();
+			String name2 = mapper.getContainer2().getName().toLowerCase();
+			if(name1.contains(name2) || name2.contains(name1)) {
+				return;
+			}
 			List<String> representation2 = mapper.getContainer2().stringRepresentation();
 			for(UMLOperation removedOperation : removedOperations) {
-				if(!removedOperation.equals(mapper.getContainer1()) &&
-						removedOperation.getName().toLowerCase().contains(mapper.getContainer2().getName().toLowerCase())) {
+				if(!removedOperation.equals(mapper.getContainer1())) {
+					String removedName = removedOperation.getName().toLowerCase();
 					List<String> representation1 = removedOperation.stringRepresentation();
-					if(representation1.containsAll(representation2)) {
+					if((removedName.contains(name2) && representation1.containsAll(representation2)) ||
+							(name2.contains(removedName) && representation2.containsAll(representation1))) {
 						UMLOperationBodyMapper newMapper = new UMLOperationBodyMapper(removedOperation, mapper.getOperation2(), this);
 						mapperSet.add(newMapper);
 					}

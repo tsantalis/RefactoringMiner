@@ -9543,6 +9543,9 @@ public class UMLModelDiff {
 					}
 					List<UMLOperationBodyMapper> filteredFirstMappers = promoteSameSourceFolderMoves(firstMappers);
 					for(UMLOperationBodyMapper firstMapper : filteredFirstMappers) {
+						if(betterMatchWithRelatedName(firstMapper.getOperation1(), firstMapper.getOperation2(), addedOperations, firstMapper.exactMatches(), true)) {
+							continue;
+						}
 						UMLOperation removedOperation = firstMapper.getOperation1();
 						//if(sameSourceAndTargetClass) {
 						//	removedOperations.remove(removedOperation);
@@ -9675,6 +9678,9 @@ public class UMLModelDiff {
 					}
 					List<UMLOperationBodyMapper> filteredFirstMappers = promoteSameSourceFolderMoves(firstMappers);
 					for(UMLOperationBodyMapper firstMapper : filteredFirstMappers) {
+						if(betterMatchWithRelatedName(firstMapper.getOperation2(), firstMapper.getOperation1(), removedOperations, firstMapper.exactMatches(), false)) {
+							continue;
+						}
 						UMLOperation addedOperation = firstMapper.getOperation2();
 						if(sameSourceAndTargetClass) {
 							addedOperations.remove(addedOperation);
@@ -10608,6 +10614,37 @@ public class UMLModelDiff {
 			}
 		}
 		return typeParameterToTypeArgumentMap;
+	}
+
+	//the best partner of an operation is left to another operation of its side whose name contains the partner's name or is contained in it, and that matches
+	//more of the partner's statements exactly, i.e., LocalVectorToWorldVector() is the moved LocalVectorToWorldVectorWithoutRotation() with the same body,
+	//not CalculateLeftPaddingOfChildTextLabel(), removed before it in the same class (createthis_vr_ui d6743a9d)
+	private boolean betterMatchWithRelatedName(UMLOperation partner, UMLOperation chosen, List<UMLOperation> sameSideOperations, int exactMatches, boolean partnerIsRemoved) throws RefactoringMinerTimedOutException {
+		String partnerName = partner.getName().toLowerCase();
+		String chosenName = chosen.getName().toLowerCase();
+		if(partnerName.contains(chosenName) || chosenName.contains(partnerName)) {
+			return false;
+		}
+		for(UMLOperation other : sameSideOperations) {
+			if(other.equals(chosen) || other.getClassName().equals(partner.getClassName())) {
+				continue;
+			}
+			String otherName = other.getName().toLowerCase();
+			if(!otherName.contains(partnerName) && !partnerName.contains(otherName)) {
+				continue;
+			}
+			UMLOperation removed = partnerIsRemoved ? partner : other;
+			UMLOperation added = partnerIsRemoved ? other : partner;
+			UMLClassBaseDiff classDiff = getUMLClassDiff(removed.getClassName());
+			if(classDiff == null) {
+				classDiff = getUMLClassDiff(added.getClassName());
+			}
+			UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(removed, added, classDiff);
+			if(mapper.exactMatches() > exactMatches) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private List<UMLOperationBodyMapper> firstMappers(TreeMap<Integer, List<UMLOperationBodyMapper>> operationBodyMapperMap) {

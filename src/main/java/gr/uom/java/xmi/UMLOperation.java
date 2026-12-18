@@ -1185,6 +1185,16 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		return parameterTypeList;
 	}
 
+	//the kinds of the parameters, i.e., C# Foo(int x) and Foo(ref int x) are different overloads
+	public List<String> getParameterKindList() {
+		List<String> parameterKindList = new ArrayList<String>();
+		for(UMLParameter parameter : parameters) {
+			if(!parameter.getKind().equals("return"))
+				parameterKindList.add(parameter.getKind());
+		}
+		return parameterKindList;
+	}
+
 	public List<String> getParameterNameList() {
 		List<String> parameterNameList = new ArrayList<String>();
 		for(UMLParameter parameter : parameters) {
@@ -1513,6 +1523,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 				this.conditionallyCreated.equals(operation.conditionallyCreated) &&
 				Objects.equals(this.preprocessorBranch, operation.preprocessorBranch) &&
 				this.getParameterTypeList().equals(operation.getParameterTypeList()) &&
+				this.getParameterKindList().equals(operation.getParameterKindList()) &&
 				equalTypeParameters(operation);
 		}
 		return false;
@@ -1587,6 +1598,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		result = prime * result + ((preprocessorBranch == null) ? 0 : preprocessorBranch.hashCode());
 		result = prime * result + ((name == null) ? 0 : name.hashCode());
 		result = prime * result + ((getParameterTypeList() == null) ? 0 : getParameterTypeList().hashCode());
+		result = prime * result + getParameterKindList().hashCode();
 		result = prime * result + ((visibility == null) ? 0 : visibility.hashCode());
 		result = prime * result + ((typeParameters == null) ? 0 : typeParameters.hashCode());
 		return result;
@@ -1602,19 +1614,16 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		}
 		sb.append(name);
 		UMLParameter returnParameter = getReturnParameter();
-		List<UMLParameter> parameters = new ArrayList<UMLParameter>(this.parameters);
-		parameters.remove(returnParameter);
+		List<UMLParameter> parameters = getParametersWithoutReturnType();
 		sb.append("(");
 		for(int i=0; i<parameters.size(); i++) {
 			UMLParameter parameter = parameters.get(i);
-			if(parameter.getKind().equals("in")) {
-				if(LANG.equals(Constants.PYTHON) || PathFileUtils.isJavaScriptFile(locationInfo.getFilePath()))
-					sb.append(parameter.getName());
-				else
-					sb.append(parameter);
-				if(i < parameters.size()-1)
-					sb.append(", ");
-			}
+			if(LANG.equals(Constants.PYTHON) || PathFileUtils.isJavaScriptFile(locationInfo.getFilePath()))
+				sb.append(parameter.getName());
+			else
+				sb.append(parameter);
+			if(i < parameters.size()-1)
+				sb.append(", ");
 		}
 		sb.append(")");
 		if(returnParameter != null && !LANG.equals(Constants.PYTHON)) {
@@ -1634,19 +1643,16 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		}
 		sb.append(name);
 		UMLParameter returnParameter = getReturnParameter();
-		List<UMLParameter> parameters = new ArrayList<UMLParameter>(this.parameters);
-		parameters.remove(returnParameter);
+		List<UMLParameter> parameters = getParametersWithoutReturnType();
 		sb.append("(");
 		for(int i=0; i<parameters.size(); i++) {
 			UMLParameter parameter = parameters.get(i);
-			if(parameter.getKind().equals("in")) {
-				if(LANG.equals(Constants.PYTHON) || PathFileUtils.isJavaScriptFile(locationInfo.getFilePath()))
-					sb.append(parameter.getName());
-				else
-					sb.append(parameter.toQualifiedString());
-				if(i < parameters.size()-1)
-					sb.append(", ");
-			}
+			if(LANG.equals(Constants.PYTHON) || PathFileUtils.isJavaScriptFile(locationInfo.getFilePath()))
+				sb.append(parameter.getName());
+			else
+				sb.append(parameter.toQualifiedString());
+			if(i < parameters.size()-1)
+				sb.append(", ");
 		}
 		sb.append(")");
 		if(returnParameter != null && !LANG.equals(Constants.PYTHON)) {
@@ -1661,17 +1667,13 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		sb.append(className);
 		sb.append('#');
 		sb.append(name);
-		UMLParameter returnParameter = getReturnParameter();
-		List<UMLParameter> parameters = new ArrayList<UMLParameter>(this.parameters);
-		parameters.remove(returnParameter);
+		List<UMLParameter> parameters = getParametersWithoutReturnType();
 		sb.append("(");
 		for (int i = 0; i < parameters.size(); i++) {
 			UMLParameter parameter = parameters.get(i);
-			if(parameter.getKind().equals("in")) {
-				sb.append(AstUtils.stripTypeParamsFromTypeName(parameter.getType().toString()));
-				if(i < parameters.size() - 1)
-					sb.append(", ");
-			}
+			sb.append(AstUtils.stripTypeParamsFromTypeName(parameter.getType().toString()));
+			if(i < parameters.size() - 1)
+				sb.append(", ");
 		}
 		sb.append(")");
 		return sb.toString();

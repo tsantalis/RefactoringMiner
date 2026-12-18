@@ -1868,7 +1868,9 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 			return false;
 		}
 		int matches = 0;
-		for(UMLAttribute attribute : attributes) {
+		//an enum constant is compared with the other enum constants, i.e., the values of C# enum members
+		List<? extends UMLAttribute> members = attributeToCheck instanceof UMLEnumConstant ? enumConstants : attributes;
+		for(UMLAttribute attribute : members) {
 			if(!attribute.equals(attributeToCheck)) {
 				if(attribute.getVariableDeclaration().getInitializer() != null &&
 						attribute.getVariableDeclaration().getInitializer().getString().equals(initializer.getString())) {

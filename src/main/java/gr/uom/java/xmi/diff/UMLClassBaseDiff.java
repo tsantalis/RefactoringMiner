@@ -1697,6 +1697,26 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				}
 			}
 		}
+		//a renamed enum constant keeping its value, which no other enum constant has, i.e., REQUEST_NOT_ALLOW = 2 -> REQUEST_NOT_ALLOWED = 2
+		for(Iterator<UMLEnumConstant> removedEnumConstantIterator = removedEnumConstants.iterator(); removedEnumConstantIterator.hasNext();) {
+			UMLEnumConstant removedEnumConstant = removedEnumConstantIterator.next();
+			if(this.getOriginalClass().uniqueInitializer(removedEnumConstant)) {
+				for(Iterator<UMLEnumConstant> addedEnumConstantIterator = addedEnumConstants.iterator(); addedEnumConstantIterator.hasNext();) {
+					UMLEnumConstant addedEnumConstant = addedEnumConstantIterator.next();
+					if(this.getNextClass().uniqueInitializer(addedEnumConstant) &&
+							removedEnumConstant.getVariableDeclaration().getInitializer().getString().equals(addedEnumConstant.getVariableDeclaration().getInitializer().getString())) {
+						UMLEnumConstantDiff enumConstantDiff = new UMLEnumConstantDiff(removedEnumConstant, addedEnumConstant, this, modelDiff);
+						refactorings.addAll(enumConstantDiff.getRefactorings(Collections.emptySet()));
+						addedEnumConstantIterator.remove();
+						removedEnumConstantIterator.remove();
+						if(!enumConstantDiffList.contains(enumConstantDiff)) {
+							enumConstantDiffList.add(enumConstantDiff);
+						}
+						break;
+					}
+				}
+			}
+		}
 		for(Iterator<UMLAttribute> removedAttributeIterator = removedAttributes.iterator(); removedAttributeIterator.hasNext();) {
 			UMLAttribute removedAttribute = removedAttributeIterator.next();
 			if(removedAttribute.getJavadoc() != null && this.getOriginalClass().uniqueJavadoc(removedAttribute)) {

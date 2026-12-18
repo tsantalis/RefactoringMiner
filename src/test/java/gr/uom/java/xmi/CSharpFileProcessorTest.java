@@ -153,7 +153,7 @@ public class CSharpFileProcessorTest {
 		assertTrue(classNamed(model, "Shop.Orders.Point").isStruct());
 		assertTrue(classNamed(model, "Shop.Orders.Point").getSuperclass() == null);
 		assertTrue(classNamed(model, "Shop.Orders.Cart.State").isEnum());
-		assertEquals(List.of("Open", "Closed"), classNamed(model, "Shop.Orders.Cart.State").getAttributes().stream().map(UMLAttribute::getName).toList());
+		assertEquals(List.of("Open", "Closed"), classNamed(model, "Shop.Orders.Cart.State").getEnumConstants().stream().map(UMLAttribute::getName).toList());
 		assertTrue(classNamed(model, "Shop.Orders.Cart.Line").isRecord());
 	}
 

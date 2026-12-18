@@ -138,8 +138,15 @@ public class CSharpModelAdapter {
         addBaseTypes(model, umlClass, type, sourceFolder, filename, fileContent);
 
         //the fields first, so that the bodies of the operations see them
+        //enum members are enum constants, as in Java, so they are not paired with fields
         for (LangSingleVariableDeclaration field : type.getFields()) {
-            umlClass.addAttribute(createAttribute(field, umlClass, sourceFolder, filename, fileContent));
+            UMLAttribute attribute = createAttribute(field, umlClass, sourceFolder, filename, fileContent);
+            if (attribute instanceof UMLEnumConstant enumConstant) {
+                umlClass.addEnumConstant(enumConstant);
+            }
+            else {
+                umlClass.addAttribute(attribute);
+            }
         }
         for (LangPropertyDeclaration property : type.getProperties()) {
             umlClass.addAttribute(createProperty(property, umlClass, sourceFolder, filename, fileContent, comments));

@@ -4449,6 +4449,17 @@ public class UMLModelDiff {
 		refactorings.removeIf(r -> r instanceof ExtractSuperclassRefactoring extract && extract.getExtractedClass().equals(extractedClass));
 	}
 
+	//the added class is the superclass extracted from the class, which the Extract Superclass of all its subclasses reports,
+	//i.e., VirtualControlButtons extracted from VirtualJoystickButtons and VirtualThrottleButtons, not once more per subclass
+	private static boolean extractedSuperclassOf(UMLAbstractClass addedClass, UMLAbstractClass originalClass, Collection<Refactoring> refactorings) {
+		for(Refactoring r : refactorings) {
+			if(r instanceof ExtractSuperclassRefactoring extract && extract.getExtractedClass().equals(addedClass) && extract.getUMLSubclassSetBefore().contains(originalClass)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private void processAddedGeneralization(UMLClass addedClass, Set<UMLClass> subclassSetBefore, Set<UMLClass> subclassSetAfter, UMLGeneralization addedGeneralization) throws RefactoringMinerTimedOutException {
 		String parent = addedGeneralization.getParent();
 		UMLClass subclass = addedGeneralization.getChild();
@@ -6313,7 +6324,7 @@ public class UMLModelDiff {
 				UMLAbstractClass parentClass = pair.getLeft();
 				UMLAbstractClass childClass = pair.getRight();
 				UMLClassBaseDiff classDiff = getUMLClassDiff(parentClass.getName());
-				if(classDiff != null && extractedClassPairsBasedOnMovedAttributes.containsKey(pair)) {
+				if(classDiff != null && extractedClassPairsBasedOnMovedAttributes.containsKey(pair) && !extractedSuperclassOf(childClass, parentClass, refactorings)) {
 					ExtractClassRefactoring extractClassRefactoring = new ExtractClassRefactoring((UMLClass)childClass, classDiff, Collections.emptyMap(), Collections.emptyMap(), null);
 					if(!refactorings.contains(extractClassRefactoring)) {
 						refactorings.add(extractClassRefactoring);

@@ -1561,6 +1561,44 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return false;
 	}
 
+	public int identicalAssignedValue() {
+		return identicalAssignedValue(getFragment1(), getFragment2());
+	}
+
+	//-1 when one of the statements is not an assignment, 1 when both assign the same value to different targets, 0 otherwise
+	public static int identicalAssignedValue(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		String[] assignment1 = assignment(fragment1);
+		String[] assignment2 = assignment(fragment2);
+		if(assignment1 == null || assignment2 == null) {
+			return -1;
+		}
+		return assignment1[1].equals(assignment2[1]) && !assignment1[0].equals(assignment2[0]) ? 1 : 0;
+	}
+
+	//the target and the value of an assignment statement, not of a declaration
+	private static String[] assignment(AbstractCodeFragment fragment) {
+		if(!(fragment instanceof StatementObject) || !fragment.getVariableDeclarations().isEmpty()) {
+			return null;
+		}
+		String s = fragment.getString();
+		String op = fragment.getLANG().ASSIGNMENT;
+		String end = fragment.getLANG().STATEMENT_TERMINATION;
+		int index = s.indexOf(op);
+		if(index <= 0 || !s.endsWith(end)) {
+			return null;
+		}
+		String target = s.substring(0, index);
+		String value = s.substring(index + op.length(), s.length() - end.length());
+		//not a comparison or a compound assignment, i.e., foo(a == b); or x += y;
+		if(value.startsWith("=") || "=!<>+-*/%&|^".indexOf(target.charAt(target.length() - 1)) >= 0) {
+			return null;
+		}
+		if(target.chars().filter(c -> c == '(').count() != target.chars().filter(c -> c == ')').count()) {
+			return null;
+		}
+		return new String[] {target.strip(), value.strip()};
+	}
+
 	//-1 when there are no variable renames or a renamed variable has no declaration with initializer, 1 when all renamed variables are declared with identical initializers, 0 otherwise
 	//the renamed variables declared by the mapped statements themselves are not considered, as their initializers are part of the mapped statements
 	private int renamedVariablesWithIdenticalInitializers() {

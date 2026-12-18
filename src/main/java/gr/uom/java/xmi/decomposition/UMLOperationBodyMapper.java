@@ -9489,6 +9489,13 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 													}
 													else {
 														leaves2ToBeRemoved.add(minStatementMapping.getFragment2());
+														//leaf2 takes its best remaining candidate, as the alternative of its best candidate won
+														LeafMapping remaining = remainingMappingOfFragment2(mappingSet, minStatementMapping, leaf2);
+														if(remaining != null && canBeAdded(remaining, parameterToArgumentMap)) {
+															addToMappings(remaining, mappingSet);
+															leaves1.remove(remaining.getFragment1());
+															leafIterator2.remove();
+														}
 													}
 												}
 												checkForMergedVariableDeclaration(minStatementMapping.getFragment2(), leaves1, minStatementMapping, parameterToArgumentMap, equalNumberOfAssertions, isomorphic, leaves1ToBeRemoved);
@@ -10416,10 +10423,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							matchWithLessReplacements = matchingReplacements(replacements, first.getReplacements()) == replacements.size() && replacements.size() < first.getReplacements().size();
 						}
 						boolean variableDeclarationNameMismatch = mapping.sameVariableDeclarationName() && !mappingSet.first().sameVariableDeclarationName();
+						//the alternative assigns the same value to a renamed target, and the best mapping assigns another value, like variableDeclarationNameMismatch for declarations
+						boolean identicalAssignedValue = mapping.identicalAssignedValue() == 1 && mappingSet.first().identicalAssignedValue() == 0;
 						//the alternative creates the same type with a C++ function template, like in checkForOtherPossibleMatchesForFragment2
 						boolean sameTemplateArguments = LeafMapping.templateArgumentAgreement(replacements) > 0 && LeafMapping.templateArgumentAgreement(first.getReplacements()) < 0;
 						boolean bothReplaceJsxElements = bothReplaceJsxElements(replacements, first.getReplacements());
-						if(allowAdd || nested || matchWithLessReplacements || variableDeclarationNameMismatch || sameTemplateArguments || bothReplaceJsxElements || mapping.isIdenticalWithExtractedVariable() || mapping.isIdenticalWithInlinedVariable()) {
+						if(allowAdd || nested || matchWithLessReplacements || variableDeclarationNameMismatch || identicalAssignedValue || sameTemplateArguments || bothReplaceJsxElements || mapping.isIdenticalWithExtractedVariable() || mapping.isIdenticalWithInlinedVariable()) {
 							mappingSet.add(mapping);
 						}
 						else {
@@ -12616,6 +12625,36 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				this.refactorings.removeAll(refactoringsToBeRemoved);
 			}
 		}
+	}
+
+	//the best remaining candidate of leaf2 after the alternative of its best candidate won,
+	//only when the winner assigns the same value to a renamed target, and the remaining candidate is an assignment too,
+	//i.e., locking.setLocked = m_LockModule.SetLocked; takes locking.toggleLocked = m_LockModule.ToggleLocked;
+	//when locking.getLocked = m_LockModule.IsLocked; goes to locking.isLocked = m_LockModule.IsLocked; (EditorXR b5376c87)
+	private LeafMapping remainingMappingOfFragment2(TreeSet<LeafMapping> mappingSet, LeafMapping winner, AbstractCodeFragment leaf2) {
+		if(winner.identicalAssignedValue() != 1) {
+			return null;
+		}
+		//the winner was admitted for its identical assigned value, as the statement of the winner was mapped to leaf2 assigning another value
+		boolean winnerAdmittedForIdenticalAssignedValue = false;
+		for(LeafMapping m : mappingSet) {
+			if(m.getFragment1().equals(winner.getFragment1()) && m.getFragment2().equals(leaf2) && m.identicalAssignedValue() == 0) {
+				winnerAdmittedForIdenticalAssignedValue = true;
+				break;
+			}
+		}
+		if(!winnerAdmittedForIdenticalAssignedValue) {
+			return null;
+		}
+		for(LeafMapping m : mappingSet) {
+			if(m.identicalAssignedValue() < 0) {
+				continue;
+			}
+			if(m.getFragment2().equals(leaf2) && !m.getFragment1().equals(winner.getFragment1()) && !alreadyMatched1(m.getFragment1())) {
+				return m;
+			}
+		}
+		return null;
 	}
 
 	//the lambdas of a rejected alternative mapping were matched to compute its replacements, and their mappings, non-mapped elements and refactorings were added to this mapper,

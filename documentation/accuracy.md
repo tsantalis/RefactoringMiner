@@ -451,6 +451,100 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 |Move And Inline Method| 1  |  1  |  0  | 0.500  | 1.000|
 |Move Code| 1  |  0  |  1  | 1.000  | 0.500|
 
+## C# Benchmark
+**Source**: Faraz Gurramkonda, Neeraj RandhirSingh Saini, Michael Gharbieh, Bruce Maxim, M. Rasel Mahmud, and Foyzul Hassan, "[Mining Unity VR Repositories for Refactoring Patterns and Technical Debt](https://doi.org/10.48550/arXiv.2611.18948)," arXiv:2611.18948, November 2026
+
+**Properties**: 244 commits from 90 open-source Unity VR projects, the 246 commits labelled with general refactorings in the VRRefMiner replication package, of which 2 (demonixis/C3DE) are excluded because their GitHub repository is empty; 231 commits have refactorings
+
+**Commit dates**: between August 15th, 2014 and December 24th, 2024
+
+**File**: [csharp-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/csharp-dataset/data.json)
+
+**Oracle**: VRRefMiner labels only the refactoring types of each commit, so the oracle is built at the instance level:
+every refactoring reported by RefactoringMiner is validated against the source code as TP or FP,
+and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
+The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
+
+As of **December 18, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|2570  | 182  | 202  | 0.934  | 0.927|
+|Extract Method|92  |  6  |  9  | 0.939  | 0.911|
+|Rename Class|30  |  6  |  3  | 0.833  | 0.909|
+|Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
+|Move And Rename Attribute|17  |  3  |  8  | 0.850  | 0.680|
+|Replace Attribute| 0  |  1  |  1  | 0.000  | 0.000|
+|Rename Method|143  | 16  | 19  | 0.899  | 0.883|
+|Inline Method|17  |  7  |  5  | 0.708  | 0.773|
+|Move Method|66  | 12  |  3  | 0.846  | 0.957|
+|Move And Rename Method|24  |  1  |  7  | 0.960  | 0.774|
+|Pull Up Method|48  |  0  |  7  | 1.000  | 0.873|
+|Move Class|81  |  0  |  2  | 1.000  | 0.976|
+|Move And Rename Class|13  |  3  |  1  | 0.812  | 0.929|
+|Move Source Folder| 6  |  0  |  0  | 1.000  | 1.000|
+|Pull Up Attribute|46  |  0  |  1  | 1.000  | 0.979|
+|Push Down Attribute|16  |  0  |  3  | 1.000  | 0.842|
+|Push Down Method|31  |  0  |  0  | 1.000  | 1.000|
+|Extract Interface| 1  |  0  |  1  | 1.000  | 0.500|
+|Extract Superclass|20  |  2  |  1  | 0.909  | 0.952|
+|Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
+|Extract Class|17  |  1  |  4  | 0.944  | 0.810|
+|Extract And Move Method|75  |  5  | 12  | 0.938  | 0.862|
+|Move And Inline Method| 3  |  0  |  3  | 1.000  | 0.500|
+|Extract Variable|40  |  8  |  3  | 0.833  | 0.930|
+|Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
+|Inline Variable|17  |  9  |  0  | 0.654  | 1.000|
+|Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
+|Rename Variable|102  |  9  |  1  | 0.919  | 0.990|
+|Rename Parameter|51  |  4  | 10  | 0.927  | 0.836|
+|Rename Attribute|144  | 10  | 31  | 0.935  | 0.823|
+|Merge Variable| 0  |  2  |  0  | 0.000  | NaN|
+|Merge Parameter| 2  |  1  |  3  | 0.667  | 0.400|
+|Merge Attribute| 4  |  0  |  1  | 1.000  | 0.800|
+|Replace Variable With Attribute|11  |  2  |  3  | 0.846  | 0.786|
+|Replace Attribute With Variable|13  |  2  |  1  | 0.867  | 0.929|
+|Parameterize Variable|18  |  0  |  1  | 1.000  | 0.947|
+|Localize Parameter|16  |  0  |  0  | 1.000  | 1.000|
+|Parameterize Attribute| 4  |  0  |  0  | 1.000  | 1.000|
+|Change Return Type|71  |  3  |  4  | 0.959  | 0.947|
+|Change Variable Type|180  |  4  |  2  | 0.978  | 0.989|
+|Change Parameter Type|59  |  6  |  9  | 0.908  | 0.868|
+|Change Attribute Type|127  |  6  | 10  | 0.955  | 0.927|
+|Add Method Annotation|21  |  0  |  0  | 1.000  | 1.000|
+|Remove Method Annotation| 7  |  0  |  0  | 1.000  | 1.000|
+|Modify Method Annotation| 5  |  0  |  0  | 1.000  | 1.000|
+|Add Attribute Annotation|96  |  0  |  3  | 1.000  | 0.970|
+|Remove Attribute Annotation|10  |  2  |  1  | 0.833  | 0.909|
+|Modify Attribute Annotation| 5  |  0  |  0  | 1.000  | 1.000|
+|Add Class Annotation| 5  |  0  |  0  | 1.000  | 1.000|
+|Remove Class Annotation| 6  |  0  |  0  | 1.000  | 1.000|
+|Modify Class Annotation| 6  |  0  |  0  | 1.000  | 1.000|
+|Add Parameter|90  |  3  |  3  | 0.968  | 0.968|
+|Remove Parameter|52  |  8  |  3  | 0.867  | 0.945|
+|Reorder Parameter| 1  |  0  |  0  | 1.000  | 1.000|
+|Change Method Access Modifier|170  |  5  |  2  | 0.971  | 0.988|
+|Change Attribute Access Modifier|123  |  1  |  5  | 0.992  | 0.961|
+|Encapsulate Attribute|36  |  0  |  6  | 1.000  | 0.857|
+|Add Method Modifier|16  |  3  |  0  | 0.842  | 1.000|
+|Remove Method Modifier|12  |  2  |  0  | 0.857  | 1.000|
+|Add Attribute Modifier|23  |  1  |  0  | 0.958  | 1.000|
+|Remove Attribute Modifier|16  |  0  |  0  | 1.000  | 1.000|
+|Change Class Access Modifier|22  |  2  |  0  | 0.917  | 1.000|
+|Add Class Modifier|16  |  4  |  1  | 0.800  | 0.941|
+|Remove Class Modifier| 1  |  1  |  0  | 0.500  | 1.000|
+|Change Type Declaration Kind| 3  |  0  |  0  | 1.000  | 1.000|
+|Replace Loop With Pipeline|50  |  0  |  0  | 1.000  | 1.000|
+|Merge Class| 1  |  0  |  2  | 1.000  | 0.333|
+|Split Class| 1  |  0  |  1  | 1.000  | 0.500|
+|Split Conditional| 6  |  2  |  0  | 0.750  | 1.000|
+|Invert Condition|16  |  3  |  0  | 0.842  | 1.000|
+|Merge Conditional| 1  |  4  |  0  | 0.200  | 1.000|
+|Move Code|10  |  7  |  1  | 0.588  | 0.909|
+|Replace Conditional With Ternary| 3  |  3  |  0  | 0.500  | 1.000|
+|Extract Partial Class| 2  |  0  |  0  | 1.000  | 1.000|
+|Replace Method With Property| 6  |  0  |  0  | 1.000  | 1.000|
+
 ## SMART Diff Benchmark
 **Source**: SMART Diff, an IntelliJ plugin for structure-aware diffs, [real-commit relationship labels](https://github.com/agadek/smart-diff/tree/main/src/test/testData) (`src/test/testData/<language>/relationships/commits`)
 

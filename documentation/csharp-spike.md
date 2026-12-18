@@ -183,7 +183,7 @@ Steps:
       - a getter covering a declaration or assignment is a replacement candidate when the other statement accesses its property, for all languages (`var progress = context.GetProgress();` -> `var progress = context.Progress;`, `ReplacementAlgorithm.getterReplacedWithAttribute`), and in C# the AST diff maps the getter to the property access in order, also when a statement has several (`BodyMapperMatcher.matchGettersReplacedWithAttributes`; not in Java, whose curated data keeps a field access and a getter call apart, spring-roo 0bb4cca1).
     - left: a block split into two blocks maps its receiver only to the receiver of the first block.
 - [ ] 8. Dataset + `TestCSharpDatasetRefactorings` + `CSharpDiffTest`
-  - VRRefMiner benchmark (in progress, not yet a test): the 246 commits of its replication package, of which 2 are excluded because their repository is empty on GitHub. All 244 are validated as an instance oracle (decisions above). The detector issues found are numbered ISSUE-1 to ISSUE-78 in the benchmark notes.
+  - VRRefMiner benchmark (`TestCSharpDatasetRefactorings`, oracle in `src/test/resources/oracle/csharp-dataset/data.json`): the 246 commits of its replication package, of which 2 are excluded because their repository is empty on GitHub. All 244 are validated as an instance oracle (decisions above). The detector issues found are numbered ISSUE-1 to ISSUE-78 in the benchmark notes.
   - accuracy on the 244 commits:
 
     | Date | Commit | TP | FP | FN | Precision | Recall |

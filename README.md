@@ -16,7 +16,7 @@
 |<img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="24" height="24" align="middle">&nbsp;TypeScript | ✅ | ✅ | <ul><li>- [x] swc4j Parser</li><li>- [ ] Create benchmark</li></ul> |
 |<img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="24" height="24" align="middle">&nbsp;JavaScript | ✅ | ✅ | <ul><li>- [x] swc4j Parser</li><li>- [ ] Validate precision/recall</li></ul> |
 |<img src="https://skillicons.dev/icons?i=c" alt="C" width="24" height="24" align="middle">&nbsp;C / <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="24" height="24" align="middle">&nbsp;C++ | ✅ | ✅ | <ul><li>- [x] Eclipse CDT Parser</li></ul> |
-|<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="24" height="24" align="middle">&nbsp;C# | ✅ | ✅ | <ul><li>- [x] ANTLR Parser C# 15</li><li>- [ ] Create benchmark</li></ul> |
+|<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="24" height="24" align="middle">&nbsp;C# | ✅ | ✅ | <ul><li>- [x] ANTLR Parser C# 15</li><li>- [x] Create benchmark</li></ul> |
 
 ### Cross-language diff scenarios supported by RefactoringMiner:
 <table>
@@ -68,6 +68,7 @@ Table of Contents
 	  * [Kotlin Benchmark](documentation/accuracy.md#kotlin-benchmark)
       * [JavaScript Benchmark](documentation/accuracy.md#javascript-benchmark)
       * [C/C++ Benchmark](documentation/accuracy.md#cc-benchmark)
+      * [C# Benchmark](documentation/accuracy.md#c-benchmark)
       * [SMART Diff Benchmark](documentation/accuracy.md#smart-diff-benchmark)
    * [How to build RefactoringMiner](documentation/how-to.md#how-to-build-refactoringminer)
    * [How to test RefactoringMiner](documentation/how-to.md#how-to-test-refactoringminer)

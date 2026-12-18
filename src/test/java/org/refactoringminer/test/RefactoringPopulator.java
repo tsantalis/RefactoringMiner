@@ -150,7 +150,9 @@ public class RefactoringPopulator {
 		ChangeTypeAliasAccessModifier(new BigInteger("41538374868278621028243970633760768")),
 		ReplaceMethodWithProperty(new BigInteger("83076749736557242056487941267521536")),
 		ReplacePropertyWithMethod(new BigInteger("166153499473114484112975882535043072")),
-		All(new BigInteger("332306998946228968225951765070086143"));
+		ExtractPartialClass(new BigInteger("332306998946228968225951765070086144")),
+		InlinePartialClass(new BigInteger("664613997892457936451903530140172288")),
+		All(new BigInteger("1329227995784915872903807060280344575"));
 
 		private BigInteger value;
 
@@ -194,6 +196,16 @@ public class RefactoringPopulator {
 	public static void prepareCppRefactorings(TestBuilder test, BigInteger flag)
 			throws IOException {
 		List<Root> roots = getCppRefactorings(flag);
+		
+		for (Root root : roots) {
+			test.project(root.repository, "master").atCommit(root.sha1)
+					.containsOnly(extractRefactorings(root.refactorings));
+		}
+	}
+
+	public static void prepareCSharpRefactorings(TestBuilder test, BigInteger flag)
+			throws IOException {
+		List<Root> roots = getCSharpRefactorings(flag);
 		
 		for (Root root : roots) {
 			test.project(root.repository, "master").atCommit(root.sha1)
@@ -313,6 +325,10 @@ public class RefactoringPopulator {
 
 	public static List<Root> getCppRefactorings(BigInteger flag) throws IOException {
 		return getRefactorings(flag, "cpp-dataset/data.json");
+	}
+
+	public static List<Root> getCSharpRefactorings(BigInteger flag) throws IOException {
+		return getRefactorings(flag, "csharp-dataset/data.json");
 	}
 
 	public static List<Root> getKotlinRefactorings(BigInteger flag) throws IOException {

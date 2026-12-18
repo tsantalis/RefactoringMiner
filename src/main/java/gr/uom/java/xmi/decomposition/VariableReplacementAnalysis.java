@@ -2450,6 +2450,31 @@ public class VariableReplacementAnalysis {
 		}
 	}
 
+	//the calls without receiver have the same arguments, and their names are attributes, not operations, of the classes of the mapped operations
+	private boolean calledAttributeRenamed(MethodInvocationReplacement replacement) {
+		AbstractCall call1 = replacement.getInvokedOperationBefore();
+		AbstractCall call2 = replacement.getInvokedOperationAfter();
+		if(classDiff == null || call1.getExpression() != null || call2.getExpression() != null || call1.getName().equals(call2.getName()) || !call1.arguments().equals(call2.arguments())) {
+			return false;
+		}
+		UMLAbstractClass class1 = classDiff.getOriginalClass();
+		UMLAbstractClass class2 = classDiff.getNextClass();
+		if(!class1.containsAttributeWithName(call1.getName()) || !class2.containsAttributeWithName(call2.getName())) {
+			return false;
+		}
+		for(UMLOperation operation : class1.getOperations()) {
+			if(operation.getName().equals(call1.getName())) {
+				return false;
+			}
+		}
+		for(UMLOperation operation : class2.getOperations()) {
+			if(operation.getName().equals(call2.getName())) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	//attributes replaced by the same attribute in different statements, which are inconsistent renames, i.e., params.use_mmap = value; params.use_direct_io = value; params.use_mlock = true;
 	//-> params.load_mode = ...; in common_params_parser_init of llama.cpp e6dd0e29, where the three bools of common_params are merged into load_mode
 	private void findAttributeMergesAcrossStatements(Map<Replacement, Set<AbstractCodeMapping>> replacementOccurrenceMap, Set<Replacement> allConsistentRenames) {
@@ -2836,6 +2861,22 @@ public class VariableReplacementAnalysis {
 							list.add(mapping);
 							map.put(variableReplacement, list);
 						}
+					}
+				}
+				//a call of a function-typed attribute, whose name changed, is a reference to the renamed attribute,
+				//i.e., getLocked(newHoverGameObject) -> isLocked(newHoverGameObject) for the C# property Func<GameObject, bool> getLocked renamed to isLocked (EditorXR b5376c87)
+				else if(type.equals(ReplacementType.VARIABLE_NAME) && replacement instanceof MethodInvocationReplacement methodInvocationReplacement &&
+						calledAttributeRenamed(methodInvocationReplacement) &&
+						!returnVariableMapping(mapping, replacement) && replacementNotInsideMethodSignatureOfAnonymousClass(mapping, replacement)) {
+					Replacement variableReplacement = new Replacement(methodInvocationReplacement.getInvokedOperationBefore().getName(),
+							methodInvocationReplacement.getInvokedOperationAfter().getName(), ReplacementType.VARIABLE_NAME, true);
+					if(map.containsKey(variableReplacement)) {
+						map.get(variableReplacement).add(mapping);
+					}
+					else {
+						Set<AbstractCodeMapping> list = new LinkedHashSet<AbstractCodeMapping>();
+						list.add(mapping);
+						map.put(variableReplacement, list);
 					}
 				}
 				else if(replacement instanceof MethodInvocationReplacement) {

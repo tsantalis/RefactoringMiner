@@ -754,6 +754,56 @@
 },
 {
 	"type": "Rename Attribute",
+	"description": "Rename Attribute OperatorProfile::kOptimalMemAllocationFieldNumber : const int to OperatorProfile::kMaxAllocationFieldNumber : const int in class UserBitShared.pb.exec.shared",
+	"markup": "**Rename Attribute** [OperatorProfile::kOptimalMemAllocationFieldNumber : const int](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e824bb1012524d3c2f78744326fc577400d97b602490878e9b13058aa2bb5bf4L8690) to [OperatorProfile::kMaxAllocationFieldNumber : const int](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-e824bb1012524d3c2f78744326fc577400d97b602490878e9b13058aa2bb5bf4R8690) in class `UserBitShared.pb.exec.shared`",
+	"leftSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/UserBitShared.pb.cc",
+		"startLine": 8690,
+		"endLine": 8690,
+		"startColumn": 11,
+		"endColumn": 59,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "original attribute declaration",
+		"codeElement": "OperatorProfile::kOptimalMemAllocationFieldNumber : const int"
+}],
+	"rightSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/UserBitShared.pb.cc",
+		"startLine": 8690,
+		"endLine": 8690,
+		"startColumn": 11,
+		"endColumn": 52,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "renamed attribute declaration",
+		"codeElement": "OperatorProfile::kMaxAllocationFieldNumber : const int"
+}]
+},
+{
+	"type": "Rename Attribute",
+	"description": "Rename Attribute PlanFragment::kEndpointUUIDFieldNumber : const int to PlanFragment::kAssignedEndpointUUIDFieldNumber : const int in class BitControl.pb.exec.bit.control",
+	"markup": "**Rename Attribute** [PlanFragment::kEndpointUUIDFieldNumber : const int](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-215d713a3cdc303efd0635f2a10d6d79cbf96af1fe8ebc79a28edb97e11c1954L2034) to [PlanFragment::kAssignedEndpointUUIDFieldNumber : const int](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-215d713a3cdc303efd0635f2a10d6d79cbf96af1fe8ebc79a28edb97e11c1954R2034) in class `BitControl.pb.exec.bit.control`",
+	"leftSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.cc",
+		"startLine": 2034,
+		"endLine": 2034,
+		"startColumn": 11,
+		"endColumn": 48,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "original attribute declaration",
+		"codeElement": "PlanFragment::kEndpointUUIDFieldNumber : const int"
+}],
+	"rightSideLocations": [{
+		"filePath": "contrib/native/client/src/protobuf/BitControl.pb.cc",
+		"startLine": 2034,
+		"endLine": 2034,
+		"startColumn": 11,
+		"endColumn": 56,
+		"codeElementType": "VARIABLE_DECLARATION_STATEMENT",
+		"description": "renamed attribute declaration",
+		"codeElement": "PlanFragment::kAssignedEndpointUUIDFieldNumber : const int"
+}]
+},
+{
+	"type": "Rename Attribute",
 	"description": "Rename Attribute endpointUUID : String to assignedEndpointUUID : String in class org.apache.drill.exec.proto.beans.PlanFragment",
 	"markup": "**Rename Attribute** [endpointUUID : String](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-16e3ffcc8ed2d66297fc036348d32d6d1d77f509a00fd896b34144ddfe52def7L69) to [assignedEndpointUUID : String](https://github.com/apache/drill/commit/a3f8b3669bcb771ecb25de50d6d7f1431e763d8d?diff=split#diff-16e3ffcc8ed2d66297fc036348d32d6d1d77f509a00fd896b34144ddfe52def7R69) in class `org.apache.drill.exec.proto.beans.PlanFragment`",
 	"leftSideLocations": [{

@@ -10031,7 +10031,10 @@ public class UMLModelDiff {
 		Pair<VariableDeclarationContainer, VariableDeclarationContainer> pair = Pair.of(removedOperation, addedOperation);
 		processedOperationPairs.add(pair);
 		int mappings = operationBodyMapper.mappingsWithoutBlocks();
+		//a method moved keeping a name no other removed or added method has may grow in its new class, so only the statements of the removed method count,
+		//i.e., MakeLauncherScript of KinematicSubject keeping its File.Delete and StreamWriter statements in Logger, where it reads its lines from a template (janelia-unity-toolkit ba97c0be)
 		if((mappings > 0 && mappedElementsMoreThanNonMappedT1AndT2(mappings, operationBodyMapper)) || removedOperation.equalSignatureForAbstractMethods(addedOperation) ||
+				(mappings > operationBodyMapper.nonMappedElementsT1() && keepsUniqueName(removedOperation, addedOperation, removedOperations, addedOperations)) ||
 				(mappings > 0 && isPartOfMethodExtracted(removedOperation, addedOperation, addedOperations, umlClassDiff)) ||
 				(mappings > 0 && isPartOfMethodInlined(removedOperation, addedOperation, removedOperations, umlClassDiff) && removedOperation.getName().equals(addedOperation.getName()))) {
 			int exactMatches = operationBodyMapper.exactMatchesWithoutLeafExpressions();
@@ -11156,6 +11159,25 @@ public class UMLModelDiff {
 		int numberOfInvocationsMissingFromRemovedOperationWithoutThoseFoundInOtherAddedOperations = numberOfInvocationsMissingFromRemovedOperation - numberOfInvocationsOriginallyCalledByRemovedOperationFoundInOtherAddedOperations;
 		return numberOfInvocationsOriginallyCalledByRemovedOperationFoundInOtherAddedOperations > numberOfInvocationsMissingFromRemovedOperationWithoutThoseFoundInOtherAddedOperations ||
 				numberOfInvocationsOriginallyCalledByRemovedOperationFoundInOtherAddedOperations > removedOperationInvocationsWithIntersectionsAndGetterInvocationsSubtracted.size();
+	}
+
+	//the removed and the added operation have the same name, which no other removed or added operation has
+	private static boolean keepsUniqueName(UMLOperation removedOperation, UMLOperation addedOperation, List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
+		String name = removedOperation.getName();
+		if(!name.equals(addedOperation.getName())) {
+			return false;
+		}
+		for(UMLOperation operation : removedOperations) {
+			if(operation != removedOperation && operation.getName().equals(name)) {
+				return false;
+			}
+		}
+		for(UMLOperation operation : addedOperations) {
+			if(operation != addedOperation && operation.getName().equals(name)) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private boolean movedAndRenamedMethodSignature(UMLOperation removedOperation, UMLOperation addedOperation, UMLOperationBodyMapper mapper, boolean multipleMappers) {

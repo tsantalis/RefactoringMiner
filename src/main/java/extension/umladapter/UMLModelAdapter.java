@@ -77,8 +77,49 @@ public class UMLModelAdapter {
             return false;
         }
         //the [ of a C# attribute section, and its target, i.e., [ and field: of [field: NonSerialized], belong to the first attribute
-        String gap = fileContent.substring(commentLocationInfo.getEndOffset(), declarationStartOffset).replaceFirst("\\[\\s*(\\w+\\s*:\\s*)?$", "");
-        return gap.isBlank() && gap.chars().filter(c -> c == '\n').count() <= 1;
+        int gapStart = commentLocationInfo.getEndOffset();
+        int gapEnd = attributeSectionStart(fileContent, gapStart, declarationStartOffset);
+        //scanned backwards, so that a distant comment stops at the first code before the declaration
+        int lineBreaks = 0;
+        for(int i = gapEnd - 1; i >= gapStart; i--) {
+            char c = fileContent.charAt(i);
+            if(!Character.isWhitespace(c)) {
+                return false;
+            }
+            if(c == '\n' && ++lineBreaks > 1) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //the offset of the [ ending the text before an attribute, optionally followed by a target, i.e., [ or [field: , otherwise the end of the text
+    private static int attributeSectionStart(String fileContent, int start, int end) {
+        int i = skipRegexWhitespace(fileContent, start, end);
+        if(i > start && fileContent.charAt(i - 1) == ':') {
+            i = skipRegexWhitespace(fileContent, start, i - 1);
+            int wordEnd = i;
+            while(i > start && isRegexWordCharacter(fileContent.charAt(i - 1))) {
+                i--;
+            }
+            if(i == wordEnd) {
+                return end;
+            }
+            i = skipRegexWhitespace(fileContent, start, i);
+        }
+        return i > start && fileContent.charAt(i - 1) == '[' ? i - 1 : end;
+    }
+
+    private static int skipRegexWhitespace(String fileContent, int start, int end) {
+        int i = end;
+        while(i > start && " \t\n\u000B\f\r".indexOf(fileContent.charAt(i - 1)) >= 0) {
+            i--;
+        }
+        return i;
+    }
+
+    private static boolean isRegexWordCharacter(char c) {
+        return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_';
     }
 
     public static void extractUMLEntities(LangASTNode ast, UMLModel model, String filename, String fileContent) {

@@ -1043,6 +1043,13 @@ public class UMLModelDiff {
 					return true;
 				}
 			}
+			//the same superclass with other type arguments, i.e., AutoConfigureWindow -> AutoConfigureWindow<TSetting> made generic
+			else if(subclassDiff.getOldSuperclass() != null && subclassDiff.getNewSuperclass() != null &&
+					subclassDiff.getOldSuperclass().getClassType().equals(subclassDiff.getNewSuperclass().getClassType())) {
+				if(checkInheritanceRelationship(subclassDiff.getNewSuperclass(), finalSuperclass, visitedClasses)) {
+					return true;
+				}
+			}
 			else if(subclassDiff.getOldSuperclass() != null && subclassDiff.getNewSuperclass() != null &&
 					!subclassDiff.getOldSuperclass().equals(subclassDiff.getNewSuperclass()) && looksLikeAddedClass(subclassDiff.getNewSuperclass()) != null) {
 				UMLClass addedClass = looksLikeAddedClass(subclassDiff.getNewSuperclass());

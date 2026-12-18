@@ -142,6 +142,20 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		return backingField != null && !backingField.isProperty() ? backingField : null;
 	}
 
+	//the added field returned by the getter of an added property, which a field moved to this class becomes, i.e., private Dictionary<TSetting, bool> values;
+	//of public Dictionary<TSetting, bool> Values { get { return values; } }, when the settings of a subclass are pulled up as values
+	public UMLAttribute addedBackingField(UMLAttribute property) {
+		if(!addedAttributes.contains(property) || property.getCustomGetter().isEmpty()) {
+			return null;
+		}
+		String backingName = returnedAttributeName(property.getCustomGetter().get());
+		if(backingName == null || backingName.equals(property.getName())) {
+			return null;
+		}
+		UMLAttribute backingField = nextClass.attributeWithName(backingName);
+		return backingField != null && !backingField.isProperty() && addedAttributes.contains(backingField) ? backingField : null;
+	}
+
 	//the attribute returned by the last return statement of a getter, i.e., return m_x; of get { return m_x; } and of => m_x,
 	//or return cache; of a getter that creates the cached value first
 	static String returnedAttributeName(UMLOperation getter) {

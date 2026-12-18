@@ -3307,7 +3307,10 @@ public class UMLModelDiff {
 				(addedAttribute.getType().equals(removedAttribute.getType()) || addedAttribute.getType().equalClassType(removedAttribute.getType()))) {
 			Replacement rename = new Replacement(removedAttribute.getName(), addedAttribute.getName(), ReplacementType.VARIABLE_NAME);
 			if(renameMap.containsKey(rename)) {
-				UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, addedAttribute, operationBodyMapperList);
+				//a field accessed through the property of the class it moved to becomes the backing field of the property
+				UMLClassBaseDiff targetClassDiff = getUMLClassDiff(addedAttribute.getClassName());
+				UMLAttribute backingField = targetClassDiff != null && !removedAttribute.isProperty() ? targetClassDiff.addedBackingField(addedAttribute) : null;
+				UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, backingField != null ? backingField : addedAttribute, operationBodyMapperList);
 				UMLClassBaseDiff classDiff1 = getUMLClassDiff(removedAttribute.getClassName());
 				UMLClassBaseDiff classDiff2 = getUMLClassDiff(addedAttribute.getClassName());
 				boolean sameClass = classDiff1 != null && classDiff2 != null && classDiff1.equals(classDiff2);
@@ -5937,6 +5940,11 @@ public class UMLModelDiff {
 							if(a2 != null) {
 								if(candidate.getOriginalVariableDeclaration().isAttribute()) {
 									if(originalClassDiff != null && originalClassDiff.removedAttributes.contains(candidate.getOriginalAttribute())) {
+										//a field accessed through the property of the class it moved to becomes the backing field of the property
+										UMLAttribute backingField = !candidate.getOriginalAttribute().isProperty() ? diff2.addedBackingField(a2) : null;
+										if(backingField != null) {
+											a2 = backingField;
+										}
 										UMLAttributeDiff attributeDiff = new UMLAttributeDiff(candidate.getOriginalAttribute(), a2, diff2, this);
 										if(!movedAttributeDiffList.contains(attributeDiff)) {
 											movedAttributeDiffList.add(attributeDiff);

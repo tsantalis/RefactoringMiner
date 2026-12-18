@@ -6931,6 +6931,108 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		inferAttributeRenames(classDiff, refactorings);
+	}
+
+	//a removed and an added attribute of the class are renamed as a superclass, an implemented interface or a subclass of the class renamed an attribute
+	//with the same name and type to the same name and type, like the operations with matching signatures, i.e., the property toggleLocked : Func<bool>
+	//of SelectionTool, not used in its class, renamed to setLocked : Action<GameObject,bool> as in the interface ILocking it implements (EditorXR b5376c87)
+	private void inferAttributeRenames(UMLClassBaseDiff classDiff, Set<Refactoring> refactorings) throws RefactoringMinerTimedOutException {
+		List<RenameAttributeRefactoring> renames = new ArrayList<>();
+		for(Refactoring refactoring : refactorings) {
+			if(refactoring instanceof RenameAttributeRefactoring rename && !rename.getClassNameBefore().equals(classDiff.getOriginalClassName()) &&
+					relatedByInheritance(classDiff, rename.getClassNameBefore())) {
+				renames.add(rename);
+			}
+		}
+		if(renames.isEmpty()) {
+			return;
+		}
+		for(UMLAttribute removedAttribute : new ArrayList<>(classDiff.getRemovedAttributes())) {
+			//a property declared by a constructor parameter, whose change the constructor reports, i.e., override val referenceFromParent of the primary constructor
+			//of NormalNode, split into refFromParentType and refFromParentName, with Remove Parameter and Add Parameter (leakcanary 50b3d175)
+			if(declaredByConstructorParameter(classDiff.getOriginalClass(), removedAttribute.getName())) {
+				continue;
+			}
+			UMLAttribute match = null;
+			boolean ambiguous = false;
+			for(UMLAttribute addedAttribute : classDiff.getAddedAttributes()) {
+				for(RenameAttributeRefactoring rename : renames) {
+					if(sameNameAndType(rename.getOriginalAttribute(), removedAttribute) && sameNameAndType(rename.getRenamedAttribute(), addedAttribute)) {
+						if(match != null && !match.equals(addedAttribute)) {
+							ambiguous = true;
+						}
+						match = addedAttribute;
+					}
+				}
+			}
+			if(match != null && !ambiguous && !otherwiseReplacedInClass(classDiff, removedAttribute.getName(), match.getName())) {
+				refactorings.addAll(classDiff.renameAttributeDefinition(removedAttribute, match));
+			}
+		}
+	}
+
+	//the class replaces an access to the removed attribute in its own code with something else than the added attribute, i.e., Details.Point -> focusDetails.EndPoint
+	//in focusDetails.Point = Details.Point; -> focusDetails.EndPoint = focusDetails.EndPoint; of PointerData, whose new property EndPoint is not the removed Details (com.realitytoolkit.core 095be323)
+	private static boolean otherwiseReplacedInClass(UMLClassBaseDiff classDiff, String removedName, String addedName) {
+		Pattern removed = Pattern.compile("\\b" + Pattern.quote(removedName) + "\\b");
+		for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				for(Replacement replacement : mapping.getReplacements()) {
+					if(removed.matcher(replacement.getBefore()).find() &&
+							!removed.matcher(replacement.getBefore()).replaceAll(Matcher.quoteReplacement(addedName)).equals(replacement.getAfter())) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	//the class of the rename is a superclass or an implemented interface of the class, or the class is one of its own
+	private boolean relatedByInheritance(UMLClassBaseDiff classDiff, String otherClassName) {
+		String other = otherClassName.contains(".") ? otherClassName.substring(otherClassName.lastIndexOf('.') + 1) : otherClassName;
+		if(supertypeNames(classDiff.getNextClass()).contains(other)) {
+			return true;
+		}
+		UMLClassBaseDiff otherDiff = getUMLClassDiff(otherClassName);
+		if(otherDiff != null) {
+			String name = classDiff.getNextClass().getNonQualifiedName();
+			return supertypeNames(otherDiff.getNextClass()).contains(name);
+		}
+		return false;
+	}
+
+	private static Set<String> supertypeNames(UMLAbstractClass umlClass) {
+		Set<String> names = new LinkedHashSet<>();
+		if(umlClass.getSuperclass() != null) {
+			names.add(nonQualifiedTypeName(umlClass.getSuperclass()));
+		}
+		for(UMLType implementedInterface : umlClass.getImplementedInterfaces()) {
+			names.add(nonQualifiedTypeName(implementedInterface));
+		}
+		return names;
+	}
+
+	private static String nonQualifiedTypeName(UMLType type) {
+		String name = type.getClassType();
+		return name.contains(".") ? name.substring(name.lastIndexOf('.') + 1) : name;
+	}
+
+	private static boolean declaredByConstructorParameter(UMLAbstractClass umlClass, String name) {
+		if(umlClass instanceof UMLClass c && c.getPrimaryConstructor().isPresent() && c.getPrimaryConstructor().get().getParameterNameList().contains(name)) {
+			return true;
+		}
+		for(UMLOperation operation : umlClass.getOperations()) {
+			if(operation.isConstructor() && operation.getParameterNameList().contains(name)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean sameNameAndType(UMLAttribute attribute1, UMLAttribute attribute2) {
+		return attribute1.getName().equals(attribute2.getName()) && attribute1.getType().equals(attribute2.getType());
 	}
 
 	//call sites alone are not enough evidence when the bodies share nothing and the added operation is already explained as extracted

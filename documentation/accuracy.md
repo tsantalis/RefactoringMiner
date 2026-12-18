@@ -10,11 +10,11 @@
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **December 4, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 18, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|12724  | 13  | 211  | 0.999  | 0.984|
+|**Total**|12729  | 13  | 209  | 0.999  | 0.984|
 |Extract Method|1021  |  1  | 20  | 0.999  | 0.981|
 |Rename Class|56  |  0  |  2  | 1.000  | 0.966|
 |Move Attribute|260  |  0  |  8  | 1.000  | 0.970|
@@ -22,7 +22,7 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 |Replace Attribute| 1  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|407  |  2  | 19  | 0.995  | 0.955|
 |Inline Method|120  |  0  |  1  | 1.000  | 0.992|
-|Move Method|391  |  3  |  5  | 0.992  | 0.987|
+|Move Method|392  |  3  |  4  | 0.992  | 0.990|
 |Move And Rename Method|131  |  0  |  4  | 1.000  | 0.970|
 |Pull Up Method|287  |  0  |  5  | 1.000  | 0.983|
 |Move Class|1095  |  0  |  4  | 1.000  | 0.996|
@@ -46,7 +46,7 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 |Inline Attribute| 9  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|349  |  2  | 11  | 0.994  | 0.969|
 |Rename Parameter|513  |  2  | 24  | 0.996  | 0.955|
-|Rename Attribute|148  |  0  |  8  | 1.000  | 0.949|
+|Rename Attribute|149  |  0  |  7  | 1.000  | 0.955|
 |Merge Variable| 6  |  0  |  0  | 1.000  | 1.000|
 |Merge Parameter|28  |  0  |  0  | 1.000  | 1.000|
 |Merge Attribute| 6  |  0  |  0  | 1.000  | 1.000|
@@ -59,7 +59,7 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 |Parameterize Attribute|25  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|445  |  0  | 12  | 1.000  | 0.974|
 |Change Variable Type|820  |  1  |  7  | 0.999  | 0.992|
-|Change Parameter Type|665  |  1  | 10  | 0.998  | 0.985|
+|Change Parameter Type|666  |  1  | 10  | 0.999  | 0.985|
 |Change Attribute Type|246  |  0  |  3  | 1.000  | 0.988|
 |Add Method Annotation|329  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Annotation|81  |  0  |  0  | 1.000  | 1.000|
@@ -73,9 +73,9 @@ As of **December 4, 2026** the precision and recall of RefactoringMiner on this 
 |Add Parameter Annotation|34  |  0  |  0  | 1.000  | 1.000|
 |Remove Parameter Annotation| 4  |  0  |  0  | 1.000  | 1.000|
 |Modify Parameter Annotation| 2  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|859  |  1  |  1  | 0.999  | 0.999|
+|Add Parameter|860  |  1  |  1  | 0.999  | 0.999|
 |Remove Parameter|329  |  0  |  0  | 1.000  | 1.000|
-|Reorder Parameter| 9  |  0  |  0  | 1.000  | 1.000|
+|Reorder Parameter|10  |  0  |  0  | 1.000  | 1.000|
 |Add Variable Annotation| 2  |  0  |  0  | 1.000  | 1.000|
 |Remove Variable Annotation| 4  |  0  |  0  | 1.000  | 1.000|
 |Add Thrown Exception Type|40  |  0  |  0  | 1.000  | 1.000|
@@ -437,14 +437,14 @@ As of **December 8, 2026** the precision and recall of RefactoringMiner on this 
 **Scope**: the commits are labelled for function-level moves only, i.e., `Move Method`, `Move And Rename Method`, `Pull Up Method`, `Extract Method`, `Extract And Move Method`, `Inline Method`, `Move And Inline Method` and `Move Code`.
 The other 14 commits only reorder statements or struct fields, move or replace whole files, or have no move.
 
-As of **December 8, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 18, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|346  |  8  | 10  | 0.977  | 0.972|
+|**Total**|347  |  8  | 10  | 0.977  | 0.972|
 |Extract Method|17  |  1  |  3  | 0.944  | 0.850|
 |Inline Method| 2  |  0  |  0  | 1.000  | 1.000|
-|Move Method|296  |  5  |  2  | 0.983  | 0.993|
+|Move Method|297  |  5  |  2  | 0.983  | 0.993|
 |Move And Rename Method| 3  |  0  |  1  | 1.000  | 0.750|
 |Pull Up Method| 4  |  0  |  0  | 1.000  | 1.000|
 |Extract And Move Method|22  |  1  |  3  | 0.957  | 0.880|

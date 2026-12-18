@@ -3,6 +3,7 @@ package gr.uom.java.xmi.diff;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -129,6 +130,12 @@ public class InlineOperationDetection {
 					}
 					processRemovedOperation(removedOperation, refactorings, removedOperationInvocations, removedOperationInvocation, true);
 				}
+			}
+		}
+		//a removed operation moved to another class keeping its unique name is not inlined, like it is not renamed (UMLAbstractClassDiff.movedKeepingUniqueName)
+		for(Iterator<InlineOperationRefactoring> refIterator = refactorings.iterator(); classDiff != null && refIterator.hasNext();) {
+			if(classDiff.movedKeepingUniqueName(refIterator.next().getBodyMapper())) {
+				refIterator.remove();
 			}
 		}
 		return refactorings;

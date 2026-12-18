@@ -2139,6 +2139,14 @@
       },
       {
         "type": "Move Method",
+        "description": "Move Method public SurfaceGDI::BrushColour(back ColourRGBA) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::BrushColour(back ColourRGBA) : void from class SurfaceGDI.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
         "description": "Move Method public SurfaceGDI::SetFont(font_ const Font*) : void from class PlatWin.Scintilla.Internal to public SurfaceGDI::SetFont(font_ const Font*) : void from class SurfaceGDI.",
         "comment": null,
         "validation": "TP",

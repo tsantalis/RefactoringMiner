@@ -128,6 +128,42 @@ public class MappingOptimizer {
 		return false;
 	}
 
+	//a parent mapping whose statement calls the extracted method, but made the same call with the same receiver before the extraction, which the extracted method does not make,
+	//is not the call site of the extracted code, i.e., return thisType...getReferencedType().isSubtype(thatType); -> return thisType...getReferencedType().isSubtype(thatType, implicitImplCache);
+	//and not return isSubtypeHelper(this, that, implicitImplCache); in the extracted method (closure-compiler 545a7d02),
+	//but not callback.renamed(ent); -> callback.renamed(ent, commit); with renamed(entry); in the extracted method (jgit ec3d919a),
+	//and not this._model.ProcessSongList(); -> ProcessSongList(); calling the extracted delegator (BeatSaberSongBrowser 66fbe371)
+	private boolean callExistedBeforeExtraction(AbstractCodeMapping mapping, UMLOperationBodyMapper mapper, List<UMLOperationBodyMapper> mappers) {
+		if(mapper.getParentMapper() != null) {
+			return false;
+		}
+		for(UMLOperationBodyMapper childMapper : mappers) {
+			AbstractCall call = childMapper.getOperationInvocation();
+			if(childMapper.getParentMapper() == mapper && !inlineMapper(childMapper) && call != null && mapping.getFragment2().getMethodInvocations().contains(call)) {
+				for(AbstractCall call1 : mapping.getFragment1().getMethodInvocations()) {
+					if(call1.getName().equals(call.getName()) && call1.getExpression() != null && call1.getExpression().equals(call.getExpression()) &&
+							!childMappingMakesCall(mapping.getFragment1(), childMapper, call1.getName())) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean childMappingMakesCall(AbstractCodeFragment fragment1, UMLOperationBodyMapper childMapper, String name) {
+		for(AbstractCodeMapping childMapping : childMapper.getMappings()) {
+			if(childMapping.getFragment1() == fragment1) {
+				for(AbstractCall call2 : childMapping.getFragment2().getMethodInvocations()) {
+					if(call2.getName().equals(name)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	private boolean introducesCall(AbstractCodeMapping mapping) {
 		Set<String> names1 = new LinkedHashSet<String>();
 		for(AbstractCall call : mapping.getFragment1().getMethodInvocations()) {
@@ -497,7 +533,7 @@ public class MappingOptimizer {
 					compositeChildMatchingScores.add(0.0);
 				}
 				returnObjectLiteral.add(mapping.isReturnWithObjectLiteralCoveringEntireBody());
-				callsExtractedInlinedMethod.add(mapper.containsExtractedOrInlinedOperationInvocation(mapping));
+				callsExtractedInlinedMethod.add(mapper.containsExtractedOrInlinedOperationInvocation(mapping) && !callExistedBeforeExtraction(mapping, mapper, mappers));
 				parentMappingFound.add(mapper.containsParentMapping(mapping));
 				parentIsContainerBody.add(mapper.parentIsContainerBody(mapping));
 				nestedMapper.add(mapper.isNested());
@@ -826,11 +862,15 @@ public class MappingOptimizer {
 		}
 		int matches = 0;
 		boolean identicalMapping = false;
-		for(AbstractCodeMapping mapping : mappings) {
+		for(int i=0; i<mappings.size(); i++) {
+			AbstractCodeMapping mapping = mappings.get(i);
 			String s1 = mapping.getFragment1().getString();
 			String s2 = mapping.getFragment2().getString();
 			if(s1.equals(s2) || StringBasedHeuristics.differOnlyInThis(s1, s2, LANG1, LANG2)) {
 				identicalMapping = true;
+			}
+			if(callExistedBeforeExtraction(mapping, mappers.get(i), mappers)) {
+				continue;
 			}
 			for(AbstractCall operationInvocation : operationInvocations) {
 				if(callsExtractedOrInlinedMethodWithVariableDeclarationOrThrow(mapping, operationInvocation)) {

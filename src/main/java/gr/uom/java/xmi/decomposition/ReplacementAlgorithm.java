@@ -2030,7 +2030,8 @@ public class ReplacementAlgorithm {
 								if(unrelatedDeclarators(statement1, statement2, v1, v2)) {
 									replacement = null;
 								}
-								else if(!betweenSameComments && (inconsistentVariableMappingCount(statement1, statement2, v1, v2, mappings) > 1 || mappingsForStatementsInScope(statement1, statement2, v1, v2, mappings) == 0) &&
+								else if(!betweenSameComments && (inconsistentVariableMappingCount(statement1, statement2, v1, v2, mappings) > 1 || mappingsForStatementsInScope(statement1, statement2, v1, v2, mappings) == 0 ||
+										(v2 != null && passedToAnotherParameter(s1, s2, v1, parameterToArgumentMap, operationBodyMapper))) &&
 										!existsVariableDeclarationForV2InitializedWithV1(v1, v2, replacementInfo) && !existsVariableDeclarationForV1InitializedWithV2(v1, v2, replacementInfo) &&
 										!isExtractedVariable(v2, mappings) && !containsRightHandSideReplacementWithAppendChange(statement1, statement2, replacementInfo, replacement) &&
 										container2 != null && container2.loopWithVariables(v1.getVariableName(), v2.getVariableName()) == null) {
@@ -6889,6 +6890,55 @@ public class ReplacementAlgorithm {
 			return count;
 		}
 		return -1;
+	}
+
+	//in an extracted method, variable s1 of the source method is passed as argument to a parameter other than s2,
+	//i.e., return (eyeError, lipError); -> return (eyeEnabled, lipEnabled); in HandleSrErrors(eyeError, lipError) called with HandleSrErrors(eyeError, lipError) (VRCFaceTracking 1cc6dae2)
+	private static boolean passedToAnotherParameter(String s1, String s2, VariableDeclaration v1, Map<String, String> parameterToArgumentMap, UMLOperationBodyMapper operationBodyMapper) {
+		if(v1 == null || operationBodyMapper == null) {
+			return false;
+		}
+		UMLOperationBodyMapper parentMapper = operationBodyMapper.getParentMapper();
+		if(parentMapper == null || parentMapper.getContainer1() != operationBodyMapper.getContainer1()) {
+			return false;
+		}
+		boolean passed = false;
+		for(Map.Entry<String, String> entry : parameterToArgumentMap.entrySet()) {
+			if(sameVariableInParentMapper(s1, v1, entry.getValue(), parentMapper)) {
+				if(entry.getKey().equals(s2)) {
+					return false;
+				}
+				passed = true;
+			}
+		}
+		return passed;
+	}
+
+	//argument2 of the source method after the extraction is variable v1 of the source method before the extraction, kept with the same name
+	private static boolean sameVariableInParentMapper(String s1, VariableDeclaration v1, String argument2, UMLOperationBodyMapper parentMapper) {
+		if(!s1.equals(argument2)) {
+			return false;
+		}
+		if(v1.isParameter()) {
+			if(parentMapper.getContainer2() != null) {
+				for(VariableDeclaration parameter : parentMapper.getContainer2().getParameterDeclarationList()) {
+					if(parameter.getVariableName().equals(argument2)) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+		for(AbstractCodeMapping mapping : parentMapper.getMappings()) {
+			if(mapping.getFragment1().getVariableDeclarations().contains(v1)) {
+				for(VariableDeclaration declaration : mapping.getFragment2().getVariableDeclarations()) {
+					if(declaration.getVariableName().equals(argument2)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 
 	private static int inconsistentVariableMappingCount(AbstractCodeFragment statement1, AbstractCodeFragment statement2, VariableDeclaration v1, VariableDeclaration v2, Set<AbstractCodeMapping> mappings) {

@@ -3668,7 +3668,8 @@ public abstract class UMLAbstractClassDiff {
 							if(mapperSet.size() > size) {
 								bestMapper = findBestMapper(mapperSet);
 							}
-							if(bestMapper != null && !modelDiffContainsConflictingMoveOperationRefactoring(bestMapper) && !potentialExtractFixture(bestMapper) && !conflictWithExtractMethodCandidate(bestMapper)) {
+							if(bestMapper != null && !modelDiffContainsConflictingMoveOperationRefactoring(bestMapper) && !potentialExtractFixture(bestMapper) && !conflictWithExtractMethodCandidate(bestMapper) &&
+									!movedKeepingUniqueName(bestMapper)) {
 								removedOperation = bestMapper.getOperation1();
 								UMLOperation addedOperation = bestMapper.getOperation2();
 								addedOperations.remove(addedOperation);
@@ -3894,7 +3895,8 @@ public abstract class UMLAbstractClassDiff {
 							if(mapperSet.size() > mapperSetSize) {
 								bestMapper = findBestMapper(mapperSet);
 							}
-							if(bestMapper != null && !modelDiffContainsConflictingMoveOperationRefactoring(bestMapper) && !potentialExtractFixture(bestMapper) && !conflictWithExtractMethodCandidate(bestMapper)) {
+							if(bestMapper != null && !modelDiffContainsConflictingMoveOperationRefactoring(bestMapper) && !potentialExtractFixture(bestMapper) && !conflictWithExtractMethodCandidate(bestMapper) &&
+									!movedKeepingUniqueName(bestMapper)) {
 								UMLOperation removedOperation = bestMapper.getOperation1();
 								addedOperation = bestMapper.getOperation2();
 								if(mapperSet.size() > mapperSetSize) {
@@ -4584,6 +4586,46 @@ public abstract class UMLAbstractClassDiff {
 			return true;
 		}
 		return false;
+	}
+
+	//a removed operation renamed in its class is left to the move detection, when another class gains an operation with its name, which no other class of the
+	//next model gains, and that operation keeps more of its statements, i.e., HandleSrErrors moved from UnifiedLibManager to SRanipalTrackingInterface keeping its
+	//FOXIP_SO loop, not renamed to the new FindAndInitRuntimes of UnifiedLibManager, which only shares its logging (VRCFaceTracking 1cc6dae2)
+	protected boolean movedKeepingUniqueName(UMLOperationBodyMapper mapper) throws RefactoringMinerTimedOutException {
+		if(modelDiff == null || mapper.getOperation1() == null || mapper.getOperation2() == null) {
+			return false;
+		}
+		UMLOperation removedOperation = mapper.getOperation1();
+		if(removedOperation.getName().equals(mapper.getOperation2().getName()) || removedOperation.isConstructor()) {
+			return false;
+		}
+		if(operationWithUniqueNameInAnotherClass(removedOperation.getName(), modelDiff.getParentModel(), null, modelDiff.getChildModel()) != removedOperation) {
+			return false;
+		}
+		UMLOperation target = operationWithUniqueNameInAnotherClass(removedOperation.getName(), modelDiff.getChildModel(), getNextClassName(), modelDiff.getParentModel());
+		return target != null && new UMLOperationBodyMapper(removedOperation, target, this).exactMatches() > mapper.exactMatches();
+	}
+
+	//the single operation with the given name in a class of the model other than the excluded class (if any), whose class in the other model has no operation with this name
+	private static UMLOperation operationWithUniqueNameInAnotherClass(String name, UMLModel model, String excludedClassName, UMLModel otherModel) {
+		UMLOperation found = null;
+		for(UMLClass umlClass : model.getClassList()) {
+			if(umlClass.getName().equals(excludedClassName)) {
+				continue;
+			}
+			for(UMLOperation operation : umlClass.getOperations()) {
+				if(operation.getName().equals(name)) {
+					if(otherModel.getClassList().stream().anyMatch(c -> c.getName().equals(umlClass.getName()) && c.getOperations().stream().anyMatch(o -> o.getName().equals(name)))) {
+						continue;
+					}
+					if(found != null) {
+						return null;
+					}
+					found = operation;
+				}
+			}
+		}
+		return found;
 	}
 
 	private boolean isPerfectMapper(UMLOperationBodyMapper mapper) {

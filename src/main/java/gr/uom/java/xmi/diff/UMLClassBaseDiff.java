@@ -1296,6 +1296,33 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				}
 			}
 		}
+		//the statements of a removed C++ destructor moved to an added operation releasing the same resources, like a removed Java constructor moved to an added Kotlin initializer,
+		//i.e., if (hMemDC) { ::DeleteDC(hMemDC); hMemDC = {}; } of DIBSection::~DIBSection() moved to GDIBitMap::Release() (notepad-plus-plus 5c181318)
+		if(LANG1.equals(Constants.CPP) && LANG2.equals(Constants.CPP)) {
+			for(UMLOperation removedOperation : removedOperations) {
+				if(!isDestructor(removedOperation) || removedOperation.getBody() == null) {
+					continue;
+				}
+				UMLOperationBodyMapper bestMapper = null;
+				for(UMLOperation addedOperation : addedOperations) {
+					if(addedOperation.getBody() == null || isDestructor(addedOperation) || extractedOperation(addedOperation)) {
+						continue;
+					}
+					UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
+					if((moveCodeMapper.mappingsWithoutBlocks() > 1 || moveCodeMapper.exactMatches() > 0) &&
+							(bestMapper == null || moveCodeMapper.mappingsWithoutBlocks() > bestMapper.mappingsWithoutBlocks())) {
+						bestMapper = moveCodeMapper;
+					}
+				}
+				if(bestMapper != null) {
+					bestMapper.processMovedComments();
+					MoveCodeRefactoring ref = new MoveCodeRefactoring(bestMapper.getContainer1(), bestMapper.getContainer2(), bestMapper, Type.MOVE_FROM_REMOVED_TO_ADDED);
+					if(!moveCodeMappers.contains(bestMapper))
+						moveCodeMappers.add(bestMapper);
+					refactorings.add(ref);
+				}
+			}
+		}
 		if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN)) {
 			for(UMLOperation removedOperation : removedOperations) {
 				if(removedOperation.isConstructor()) {
@@ -3481,6 +3508,13 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			}
 		}
 		return false;
+	}
+
+	//the destructor of a class, i.e., ~DIBSection() declared in the class or DIBSection::~DIBSection() defined outside it
+	private static boolean isDestructor(UMLOperation operation) {
+		String name = operation.getName();
+		int index = name.lastIndexOf("::");
+		return (index != -1 ? name.substring(index + 2) : name).startsWith("~");
 	}
 
 	//the added operation is the extracted operation of an Extract Method refactoring, which explains its statements

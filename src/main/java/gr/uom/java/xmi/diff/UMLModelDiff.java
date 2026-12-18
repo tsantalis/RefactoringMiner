@@ -10886,6 +10886,19 @@ public class UMLModelDiff {
 		return true;
 	}
 
+	//the expression is the whole value assigned by the statement, i.e., x = new Foo(); moved to the initializer of field x of an extracted class,
+	//not a sub-expression of the assigned value, like DateTime.MinValue in a lambda of songList = songList.OrderBy(...).ThenByDescending(x => ... ? DateTime.MinValue : ...)
+	//(BeatSaberSongBrowser 828c7987)
+	private static boolean assignedValueOfStatement(AbstractCodeFragment statement, LeafExpression expression, String value, String assignmentOperator) {
+		for(LeafExpression assignment : statement.getAssignments()) {
+			if(statement.getString().startsWith(assignment.getString()) && assignment.getString().endsWith(assignmentOperator + value) &&
+					assignment.getLocationInfo().getEndOffset() == expression.getLocationInfo().getEndOffset()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private boolean mappedElementsMoreThanNonMappedT1AndT2(int mappings, UMLOperationBodyMapper operationBodyMapper) {
 		Constants LANG1 = operationBodyMapper.LANG1;
 		int nonMappedElementsT1 = operationBodyMapper.nonMappedElementsT1();
@@ -10983,7 +10996,12 @@ public class UMLModelDiff {
 					VariableDeclaration attributeDeclaration = attribute.getVariableDeclaration();
 					if(attributeDeclaration.getInitializer() != null) {
 						String attributeInitializer = attributeDeclaration.getInitializer().getString();
-						List<LeafExpression> matchingExpressions = s1.findExpression(attributeInitializer);
+						List<LeafExpression> matchingExpressions = new ArrayList<>();
+						for(LeafExpression expression : s1.findExpression(attributeInitializer)) {
+							if(assignedValueOfStatement(s1, expression, attributeInitializer, LANG1.ASSIGNMENT)) {
+								matchingExpressions.add(expression);
+							}
+						}
 						for(LeafExpression expression : matchingExpressions) {
 							LeafMapping newMapping = new LeafMapping(expression, attributeDeclaration.getInitializer(),
 									operationBodyMapper.getContainer1(),

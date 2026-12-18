@@ -3,11 +3,11 @@ package gui.webdiff.viewers.spv;
 import gui.webdiff.dir.DirComparator;
 import gui.webdiff.viewers.monaco.MonacoCore;
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
-import org.rendersnake.HtmlCanvas;
+import gui.webdiff.html.HtmlCanvas;
 
 import java.io.IOException;
 
-import static org.rendersnake.HtmlAttributesFactory.*;
+import static gui.webdiff.html.HtmlAttributesFactory.*;
 
 /* Created by pourya on 2024-07-22*/
 public class SinglePageView extends AbstractSinglePageView {

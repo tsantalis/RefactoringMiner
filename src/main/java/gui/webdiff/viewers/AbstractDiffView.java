@@ -5,7 +5,7 @@ import com.github.gumtreediff.actions.Diff;
 import java.util.List;
 
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
-import org.rendersnake.Renderable;
+import gui.webdiff.html.Renderable;
 
 /* Created by pourya on 2024-06-03*/
 public abstract class AbstractDiffView implements Renderable {

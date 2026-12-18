@@ -69,7 +69,7 @@ class WebExporterTest {
 		exporter.setContentFiles(List.of("A.java", "src/main/B.java"), List.of("C.java"));
 
 		String html = exporter.doProperReplacement(
-				// rendersnake escapes the "&" in attribute values to "&amp;",
+				// HtmlAttributes escapes the "&" in attribute values to "&amp;",
 				// and paths with slashes are URL-encoded (B.java below).
 				"<a href=\"/content?side=deleted&amp;path=A.java\">a</a>"
 						+ "<a href=\"/content?side=deleted&amp;path=src%2Fmain%2FB.java\">b</a>"

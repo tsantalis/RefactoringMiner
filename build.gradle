@@ -117,9 +117,6 @@ dependencies {
 
     implementation 'it.unimi.dsi:fastutil:8.5.19'
     implementation 'com.sparkjava:spark-core:2.9.4'
-    implementation('org.rendersnake:rendersnake:1.9.0') {
-        exclude group: 'javax.servlet', module: 'servlet-api'
-    }
 }
 
 java {

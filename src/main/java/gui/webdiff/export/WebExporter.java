@@ -252,7 +252,7 @@ public class WebExporter {
         int queryStart = filePath.indexOf('?');
         if (queryStart < 0 || !filePath.substring(0, queryStart).endsWith(contentFolder)) return null;
 
-        // rendersnake escapes attribute values, so the raw HTML has "&amp;".
+        // HtmlAttributes escapes attribute values, so the raw HTML has "&amp;".
         String query = filePath.substring(queryStart + 1).replace("&amp;", "&");
         String side = queryParam(query, "side");
         String rawPath = queryParam(query, "path");

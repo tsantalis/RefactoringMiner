@@ -5,9 +5,9 @@ import gui.webdiff.WebDiff;
 import gui.webdiff.rest.AbstractMenuBar;
 import gui.webdiff.viewers.AbstractDiffView;
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
-import org.rendersnake.DocType;
-import org.rendersnake.HtmlCanvas;
-import org.rendersnake.Renderable;
+import gui.webdiff.html.DocType;
+import gui.webdiff.html.HtmlCanvas;
+import gui.webdiff.html.Renderable;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -16,7 +16,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.Charset;
 import java.util.Collections;
 
-import static org.rendersnake.HtmlAttributesFactory.*;
+import static gui.webdiff.html.HtmlAttributesFactory.*;
 
 public class VanillaDiffView extends AbstractDiffView {
     private final VanillaDiffHtmlBuilder rawHtmlDiff;

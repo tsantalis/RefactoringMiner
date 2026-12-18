@@ -12,15 +12,15 @@ import org.refactoringminer.astDiff.models.ASTDiff;
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
 import org.refactoringminer.astDiff.utils.URLHelper;
 import org.refactoringminer.util.GitHubOAuthTokenProvider;
-import org.rendersnake.DocType;
-import org.rendersnake.HtmlCanvas;
-import org.rendersnake.Renderable;
+import gui.webdiff.html.DocType;
+import gui.webdiff.html.HtmlCanvas;
+import gui.webdiff.html.Renderable;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import static org.rendersnake.HtmlAttributesFactory.*;
+import static gui.webdiff.html.HtmlAttributesFactory.*;
 
 /* Created by pourya on 2024-07-22*/
 public abstract class AbstractSinglePageView extends DirectoryDiffView {

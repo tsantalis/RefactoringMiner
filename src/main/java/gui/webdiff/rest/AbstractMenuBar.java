@@ -1,16 +1,16 @@
 package gui.webdiff.rest;
 
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
-import org.rendersnake.HtmlCanvas;
-import org.rendersnake.Renderable;
+import gui.webdiff.html.HtmlCanvas;
+import gui.webdiff.html.Renderable;
 
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 
-import static org.rendersnake.HtmlAttributesFactory.class_;
-import static org.rendersnake.HtmlAttributesFactory.href;
+import static gui.webdiff.html.HtmlAttributesFactory.class_;
+import static gui.webdiff.html.HtmlAttributesFactory.href;
 
 /* Created by pourya on 2024-06-03*/
 public abstract class AbstractMenuBar implements Renderable {

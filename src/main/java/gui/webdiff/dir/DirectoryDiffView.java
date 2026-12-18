@@ -11,9 +11,9 @@ import org.refactoringminer.api.RefactoringType;
 import org.refactoringminer.astDiff.models.ASTDiff;
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
 import org.refactoringminer.astDiff.utils.URLHelper;
-import org.rendersnake.DocType;
-import org.rendersnake.HtmlCanvas;
-import org.rendersnake.Renderable;
+import gui.webdiff.html.DocType;
+import gui.webdiff.html.HtmlCanvas;
+import gui.webdiff.html.Renderable;
 
 import java.io.IOException;
 import java.net.URLEncoder;
@@ -27,7 +27,7 @@ import java.util.Set;
 
 import javax.swing.tree.DefaultMutableTreeNode;
 
-import static org.rendersnake.HtmlAttributesFactory.*;
+import static gui.webdiff.html.HtmlAttributesFactory.*;
 
 public class DirectoryDiffView implements Renderable {
     protected final DirComparator comparator;

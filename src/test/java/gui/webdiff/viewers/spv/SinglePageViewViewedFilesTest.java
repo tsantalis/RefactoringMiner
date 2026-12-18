@@ -6,7 +6,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
 import org.refactoringminer.astDiff.models.ProjectASTDiff;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
-import org.rendersnake.HtmlCanvas;
+import gui.webdiff.html.HtmlCanvas;
 
 import java.io.IOException;
 import java.nio.file.Files;

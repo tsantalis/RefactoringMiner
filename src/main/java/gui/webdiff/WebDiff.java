@@ -20,8 +20,8 @@ import org.refactoringminer.astDiff.models.ExtendedMultiMappingStore;
 import org.refactoringminer.astDiff.models.ProjectASTDiff;
 import org.refactoringminer.astDiff.utils.Constants;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
-import org.rendersnake.HtmlCanvas;
-import org.rendersnake.Renderable;
+import gui.webdiff.html.HtmlCanvas;
+import gui.webdiff.html.Renderable;
 import spark.Request;
 
 import java.awt.Desktop;

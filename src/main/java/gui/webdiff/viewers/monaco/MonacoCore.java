@@ -50,13 +50,13 @@ import org.refactoringminer.astDiff.actions.classifier.ExtendedTreeClassifier;
 import org.refactoringminer.astDiff.actions.model.MultiMove;
 import org.refactoringminer.astDiff.models.ASTDiff;
 import org.refactoringminer.util.PathFileUtils;
-import org.rendersnake.HtmlCanvas;
+import gui.webdiff.html.HtmlCanvas;
 
 import java.io.IOException;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static org.rendersnake.HtmlAttributesFactory.*;
+import static gui.webdiff.html.HtmlAttributesFactory.*;
 
 /* Created by pourya on 2024-07-05*/
 public class MonacoCore {

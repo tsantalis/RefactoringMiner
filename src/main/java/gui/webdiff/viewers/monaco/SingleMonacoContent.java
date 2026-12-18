@@ -8,16 +8,16 @@ import gui.webdiff.dir.PullRequestReviewComment;
 import gui.webdiff.rest.AbstractMenuBar;
 
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
-import org.rendersnake.DocType;
-import org.rendersnake.HtmlCanvas;
-import org.rendersnake.Renderable;
+import gui.webdiff.html.DocType;
+import gui.webdiff.html.HtmlCanvas;
+import gui.webdiff.html.Renderable;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
 import static gui.webdiff.viewers.monaco.MonacoCore.filterComments;
-import static org.rendersnake.HtmlAttributesFactory.*;
+import static gui.webdiff.html.HtmlAttributesFactory.*;
 
 public class SingleMonacoContent implements Renderable {
     private final String toolName;

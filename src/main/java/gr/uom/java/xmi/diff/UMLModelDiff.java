@@ -2997,7 +2997,39 @@ public class UMLModelDiff {
 				processCandidates(List.of(candidate), refactorings, pastRefactorings);
 			}
 		}
+		//an attribute of a class whose superclass is outside the commit moves to the class into which the same attribute was pulled up from another class,
+		//i.e., m_Setup of InspectorBoolItem, whose unchanged superclass InspectorPropertyItem extends InspectorListItem, like m_Setup of InspectorHeaderItem
+		for(UMLAttribute removedAttribute : removedAttributes) {
+			if(movedAttribute(removedAttribute, refactorings) || !superclassOutsideModel(removedAttribute.getClassName())) {
+				continue;
+			}
+			for(MoveAttributeRefactoring moved : new ArrayList<>(refactorings)) {
+				if(moved instanceof PullUpAttributeRefactoring && addedAttributes.contains(moved.getMovedAttribute()) &&
+						moved.getOriginalAttribute().getName().equals(removedAttribute.getName()) && moved.getOriginalAttribute().getType().equals(removedAttribute.getType()) &&
+						moved.getMovedAttribute().getName().equals(removedAttribute.getName()) && moved.getMovedAttribute().getType().equals(removedAttribute.getType())) {
+					UMLAttributeDiff attributeDiff = new UMLAttributeDiff(removedAttribute, moved.getMovedAttribute(), new ArrayList<>());
+					processCandidates(List.of(new MoveAttributeRefactoring(attributeDiff)), refactorings, pastRefactorings);
+					break;
+				}
+			}
+		}
 		return refactorings;
+	}
+
+	private static boolean movedAttribute(UMLAttribute attribute, List<MoveAttributeRefactoring> refactorings) {
+		for(MoveAttributeRefactoring moved : refactorings) {
+			if(moved.getOriginalAttribute().getVariableDeclaration().equals(attribute.getVariableDeclaration())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the class extends a class that neither revision of the commit holds, so it may be a subclass of any class
+	private boolean superclassOutsideModel(String className) {
+		UMLClassBaseDiff classDiff = getUMLClassDiff(className);
+		UMLType superclass = classDiff != null ? classDiff.getOriginalClass().getSuperclass() : null;
+		return superclass != null && getUMLClassDiff(superclass) == null && looksLikeAddedClass(superclass) == null && looksLikeRemovedClass(superclass) == null;
 	}
 
 	//among candidates without other evidence, the one moved from the class from which the most other attributes moved to the same class, i.e., context_

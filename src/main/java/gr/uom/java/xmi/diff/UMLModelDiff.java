@@ -8369,6 +8369,11 @@ public class UMLModelDiff {
 								}
 							}
 						}
+						boolean reachedThroughReplacingCall = false;
+						if(addedOperationInvocations.isEmpty()) {
+							addedOperationInvocations.addAll(invocationsReachedThroughReplacingCall(mapper, addedOperation, addedOperations, childCallerClass));
+							reachedThroughReplacingCall = !addedOperationInvocations.isEmpty();
+						}
 						if(!addedOperationInvocations.isEmpty()) {
 							replacementsInvolvingMethodInvocation.clear();
 						}
@@ -8377,6 +8382,10 @@ public class UMLModelDiff {
 									!conflictingExpression(addedOperationInvocation, addedOperation, variableDeclarationMap, childFieldDeclarationMap)) {
 								UMLOperationBodyMapper operationBodyMapper = createMapperForExtractAndMove(addedOperation,
 										mapper, className, addedOperationInvocation, Optional.empty(), addedOperations, false);
+								//code reached through another method's call moved only from the statements the method no longer has
+								if(reachedThroughReplacingCall && !mapsOnlyNonMappedStatements(operationBodyMapper, mapper)) {
+									continue;
+								}
 								if(extractAndMoveMatchCondition(operationBodyMapper, mapper, addedOperationInvocation) && !skipRefactoring(operationBodyMapper, mapper)) {
 									createExtractAndMoveMethodRefactoringBasedOnClassName(addedOperation, mapper,
 											className, addedOperationInvocations, operationBodyMapper, false);
@@ -8421,6 +8430,82 @@ public class UMLModelDiff {
 				}
 			}
 		}
+	}
+
+	//the calls of the added operation reached through an existing method, whose call replaced unmapped statements in their place,
+	//i.e., the try body of OnSongLoaderLoadedSongs() replaced with UpdateSongList(), which calls _model.UpdateSongLists(true), which calls UpdateSongInfos(),
+	//the method the try body moved to: the existing method's calls, and the calls of the added operations it calls
+	private List<AbstractCall> invocationsReachedThroughReplacingCall(UMLOperationBodyMapper mapper, UMLOperation addedOperation, List<UMLOperation> addedOperations, UMLAbstractClass childCallerClass) {
+		List<AbstractCall> reached = new ArrayList<AbstractCall>();
+		if(childCallerClass == null || mapper.getNonMappedLeavesT1().isEmpty()) {
+			return reached;
+		}
+		//the replacing call may be mapped to a call of the method it calls, i.e., sortedSongList = ProcessSongList(); -> UpdateSongList(); for ProcessSongList renamed to UpdateSongList
+		List<AbstractCodeFragment> leaves2 = new ArrayList<AbstractCodeFragment>(mapper.getNonMappedLeavesT2());
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(mapping instanceof LeafMapping && mapping.getFragment2() instanceof StatementObject) {
+				leaves2.add(mapping.getFragment2());
+			}
+		}
+		for(AbstractCodeFragment leaf2 : leaves2) {
+			if(!replacesNonMappedStatementInPlace(mapper, leaf2)) {
+				continue;
+			}
+			for(AbstractCall call : leaf2.getMethodInvocations()) {
+				for(UMLOperation called : childCallerClass.getOperations()) {
+					if(called.equals(mapper.getContainer2()) || addedOperations.contains(called) || !call.matchesOperation(called, mapper.getContainer2(), mapper.getClassDiff(), this)) {
+						continue;
+					}
+					for(AbstractCall invocation : called.getAllOperationInvocations()) {
+						if(invocation.matchesOperation(addedOperation, called, null, this)) {
+							reached.add(invocation);
+							continue;
+						}
+						for(UMLOperation intermediate : addedOperations) {
+							if(!intermediate.equals(addedOperation) && invocation.matchesOperation(intermediate, called, null, this)) {
+								for(AbstractCall nested : intermediate.getAllOperationInvocations()) {
+									if(nested.matchesOperation(addedOperation, intermediate, null, this)) {
+										reached.add(nested);
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		return reached;
+	}
+
+	private static boolean mapsOnlyNonMappedStatements(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) {
+		if(operationBodyMapper.getMappings().isEmpty()) {
+			return false;
+		}
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			AbstractCodeFragment fragment1 = mapping.getFragment1();
+			if(!parentMapper.getNonMappedLeavesT1().contains(fragment1) && !parentMapper.getNonMappedInnerNodesT1().contains(fragment1)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	//a statement of the second method in a mapped block whose counterpart has non-mapped statements of the first method
+	private static boolean replacesNonMappedStatementInPlace(UMLOperationBodyMapper mapper, AbstractCodeFragment leaf2) {
+		CompositeStatementObject parent2 = leaf2.getParent();
+		if(parent2 == null) {
+			return false;
+		}
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(mapping.getFragment2().equals(parent2) && mapping.getFragment1() instanceof CompositeStatementObject parent1) {
+				for(AbstractCodeFragment leaf1 : mapper.getNonMappedLeavesT1()) {
+					if(parent1.equals(leaf1.getParent())) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
 	}
 
 	private boolean extractedFrom(UMLOperation extractedOperation, VariableDeclarationContainer sourceOperation) {

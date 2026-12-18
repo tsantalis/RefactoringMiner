@@ -144,3 +144,5 @@ Currently, it supports the detection of the following refactorings:
 115. Change Type Alias Access Modifier
 116. Extract Partial Class (C#: a new part of a partial class receiving members moved from an existing part)
 117. Inline Partial Class (C#: a part of a partial class removed with its members moved to an existing part)
+118. Replace Method with Property (C#, Kotlin, and Java-to-Kotlin migrations: a method replaced by the getter or setter of a property)
+119. Replace Property with Method (C# and Kotlin: the getter or setter of a property replaced by a method)

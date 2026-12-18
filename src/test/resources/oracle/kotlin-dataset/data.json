@@ -8391,6 +8391,41 @@
     "author": "pyricau",
     "time": "7/19/19 02:57 AM",
     "refactorings": [{
+        "type": "Replace Method With Property",
+        "description": "Replace Method With Property public classSequence() : Sequence<GraphClassRecord> with getter of property public classes : Sequence<GraphClassRecord> in class leakcanary.HprofGraph",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Replace Method With Property",
+        "description": "Replace Method With Property public defaultInspectors() : List<ObjectInspector> with getter of property public appDefaults : List<ObjectInspector> in class leakcanary.AndroidObjectInspectors.Companion",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Replace Method With Property",
+        "description": "Replace Method With Property public gcRoots() : List<GcRoot> with getter of property public gcRoots : List<GcRoot> in class leakcanary.HprofGraph",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Replace Method With Property",
+        "description": "Replace Method With Property public instanceSequence() : Sequence<GraphInstanceRecord> with getter of property public instances : Sequence<GraphInstanceRecord> in class leakcanary.HprofGraph",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Replace Method With Property",
+        "description": "Replace Method With Property public objectSequence() : Sequence<GraphObjectRecord> with getter of property public objects : Sequence<GraphObjectRecord> in class leakcanary.HprofGraph",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
         "type": "Extract Attribute",
         "description": "Extract Attribute public NULL_REFERENCE : Inferred in class leakcanary.HeapValue.Companion",
         "comment": null,
@@ -12091,6 +12126,20 @@
     "author": "pyricau",
     "time": "7/10/19 08:32 PM",
     "refactorings": [{
+        "type": "Replace Method With Property",
+        "description": "Replace Method With Property public readObjectRecord() : GraphObjectRecord with getter of property public asObject : GraphObjectRecord in class leakcanary.GraphHeapValue",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Replace Property With Method",
+        "description": "Replace Property With Method getter of property public staticFields : Inferred with public readStaticFields() : List<GraphField> in class leakcanary.GraphObjectRecord.GraphClassRecord",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
         "type": "Rename Variable",
         "description": "Rename Variable record : Inferred to instance : Inferred in method private scan(hprofFile File, computeRetainedSize Boolean) : ScanResult from class leakcanary.HeapAnalyzer",
         "comment": null,

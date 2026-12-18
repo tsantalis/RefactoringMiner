@@ -425,6 +425,21 @@
           "validation": true
         },
         {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tlist2 : List<CombinedFileRange> to ranges : List<ELEMENT> in method private assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> from class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tlist3 : List<CombinedFileRange> to ranges : List<ELEMENT> in method private assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> from class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tlist4 : List<CombinedFileRange> to ranges : List<ELEMENT> in method private assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> from class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
+        {
           "type": "EXTRACT_AND_MOVE_OPERATION",
           "description": "Extract And Move Method\tprotected openVectorFile() : FSDataInputStream extracted from public testStopVectoredIoOperationsCloseStream() : void in class org.apache.hadoop.fs.contract.s3a.ITestS3AContractVectoredRead & moved to class org.apache.hadoop.fs.contract.AbstractContractVectoredReadTest",
           "validation": true
@@ -1269,6 +1284,21 @@
         {
           "type": "CHANGE_VARIABLE_TYPE",
           "description": "Change Variable Type\tcombinedFileRanges : List<CombinedFileRange> to ranges : List<ELEMENT> in method private assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> from class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tlist2 : List<CombinedFileRange> to ranges : List<ELEMENT> in method private assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> from class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tlist3 : List<CombinedFileRange> to ranges : List<ELEMENT> in method private assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> from class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tlist4 : List<CombinedFileRange> to ranges : List<ELEMENT> in method private assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> from class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
           "validation": true
         },
         {

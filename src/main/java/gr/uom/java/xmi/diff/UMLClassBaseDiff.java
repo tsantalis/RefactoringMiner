@@ -45,12 +45,14 @@ import gr.uom.java.xmi.UMLJavadoc;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.Visibility;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
+import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.VariableDeclarationContainer;
@@ -321,6 +323,213 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		return pairs;
 	}
 
+	//the methods replaced with the accessors of a property, i.e., GetLastVersion() and SetLastVersion(string version) -> LastVersion { get; set; } of C#,
+	//fun getName(): String -> val name: String get() = ... of Kotlin, and String getName() of Java -> val name: String get() = ... of Kotlin,
+	//and the reverse, the accessors of a property replaced with methods. A method fits the accessor by its signature (a getter takes no parameter and returns
+	//the type of the property, a setter takes one parameter of that type), and its body is in the accessor: every statement of the method and of the accessor
+	//is mapped, or is in a method extracted from the accessor, i.e., GetBooleanConfigValue(Keys.DONT_SHOW_ON_LOAD, false) for IsDontShowOnLoadEnabled().
+	//Each method and each accessor is paired once, and a method that fits two accessors equally well, or the reverse, is not paired
+	private List<UMLOperationBodyMapper> checkForMethodsReplacedWithProperties() throws RefactoringMinerTimedOutException {
+		List<UMLOperationBodyMapper> mappers = new ArrayList<>();
+		if(!propertyLanguage(LANG1) && !propertyLanguage(LANG2)) {
+			return mappers;
+		}
+		List<PropertyCandidate> candidates = new ArrayList<>();
+		if(propertyLanguage(LANG2) && !removedOperations.isEmpty()) {
+			for(UMLAttribute property : nextClass.getAttributes()) {
+				UMLAttribute originalProperty = findAttributeInOriginalClass(property.getName());
+				addPropertyCandidates(property, originalProperty, property.getCustomGetter(), originalProperty != null ? originalProperty.getCustomGetter() : Optional.empty(), true, removedOperations, true, candidates);
+				addPropertyCandidates(property, originalProperty, property.getCustomSetter(), originalProperty != null ? originalProperty.getCustomSetter() : Optional.empty(), false, removedOperations, true, candidates);
+			}
+		}
+		if(propertyLanguage(LANG1) && !addedOperations.isEmpty()) {
+			for(UMLAttribute property : originalClass.getAttributes()) {
+				UMLAttribute nextProperty = findAttributeInNextClass(property.getName());
+				addPropertyCandidates(property, nextProperty, property.getCustomGetter(), nextProperty != null ? nextProperty.getCustomGetter() : Optional.empty(), true, addedOperations, false, candidates);
+				addPropertyCandidates(property, nextProperty, property.getCustomSetter(), nextProperty != null ? nextProperty.getCustomSetter() : Optional.empty(), false, addedOperations, false, candidates);
+			}
+		}
+		candidates.sort((c1, c2) -> Integer.compare(c2.score, c1.score));
+		Set<UMLOperation> paired = new HashSet<>();
+		for(PropertyCandidate candidate : candidates) {
+			if(paired.contains(candidate.method) || paired.contains(candidate.accessor)) {
+				continue;
+			}
+			boolean tie = false;
+			for(PropertyCandidate other : candidates) {
+				if(other != candidate && other.score == candidate.score && (other.method.equals(candidate.method) || other.accessor.equals(candidate.accessor)) &&
+						!paired.contains(other.method) && !paired.contains(other.accessor)) {
+					tie = true;
+					break;
+				}
+			}
+			if(tie) {
+				continue;
+			}
+			paired.add(candidate.method);
+			paired.add(candidate.accessor);
+			UMLOperationBodyMapper mapper = candidate.methodToProperty ?
+					new UMLOperationBodyMapper(candidate.method, candidate.accessor, this) :
+					new UMLOperationBodyMapper(candidate.accessor, candidate.method, this);
+			mapper.processMovedComments();
+			if(candidate.methodToProperty) {
+				removedOperations.remove(candidate.method);
+			}
+			else {
+				addedOperations.remove(candidate.method);
+			}
+			refactorings.add(new ReplaceMethodWithPropertyRefactoring(candidate.method, candidate.accessor, candidate.property, mapper, candidate.methodToProperty));
+			mappers.add(mapper);
+		}
+		return mappers;
+	}
+
+	private static boolean propertyLanguage(Constants LANG) {
+		return LANG.equals(Constants.CSHARP) || LANG.equals(Constants.KOTLIN);
+	}
+
+	private record PropertyCandidate(UMLOperation method, UMLOperation accessor, UMLAttribute property, boolean methodToProperty, int score) {}
+
+	//the accessor of the property that the other version of the property does not have, paired with the methods that fit it
+	private void addPropertyCandidates(UMLAttribute property, UMLAttribute otherProperty, Optional<UMLOperation> accessor, Optional<UMLOperation> otherAccessor, boolean getter,
+			List<UMLOperation> methods, boolean methodToProperty, List<PropertyCandidate> candidates) throws RefactoringMinerTimedOutException {
+		if(accessor.isEmpty() || otherAccessor.isPresent() || (otherProperty != null && otherProperty.isProperty() && (getter ? otherProperty.getCustomGetter() : otherProperty.getCustomSetter()).isPresent())) {
+			return;
+		}
+		for(UMLOperation method : methods) {
+			if(method.isConstructor() || method.getBody() == null || !fitsAccessor(method, property, getter)) {
+				continue;
+			}
+			UMLOperationBodyMapper mapper = methodToProperty ? new UMLOperationBodyMapper(method, accessor.get(), this) : new UMLOperationBodyMapper(accessor.get(), method, this);
+			int score = statementsInOtherContainer(mapper);
+			if(score > 0) {
+				candidates.add(new PropertyCandidate(method, accessor.get(), property, methodToProperty, score));
+			}
+		}
+	}
+
+	//the expressions of the extracted code replaced with parameters are the arguments of the call, i.e., Keys.DONT_SHOW_ON_LOAD replaced with name in
+	//GetBooleanConfigValue(string name, bool defaultValue) is the argument of GetBooleanConfigValue(Keys.DONT_SHOW_ON_LOAD, false), and not an expression replaced with
+	//the argument of the call, i.e., Keys.AUTO_REMOVE_VERTEX_COLORS -> Keys.DONT_SHOW_ON_LOAD for GetBooleanConfigValue(Keys.DONT_SHOW_ON_LOAD, false)
+	private static boolean argumentsOfReplacedExpressions(ExtractOperationRefactoring extract) {
+		Map<String, String> parameterToArgument = extract.getParameterToArgumentMap();
+		for(Replacement replacement : extract.getReplacements()) {
+			String argument = parameterToArgument.get(replacement.getAfter());
+			if(argument != null && !argument.equals(replacement.getBefore())) {
+				return false;
+			}
+			for(Map.Entry<String, String> entry : parameterToArgument.entrySet()) {
+				if(!entry.getKey().equals(entry.getValue()) && entry.getValue().equals(replacement.getAfter())) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private static boolean declaresVariableOfMappedStatement(AbstractCodeFragment fragment, Set<AbstractCodeFragment> mappedFragments) {
+		if(fragment.getVariableDeclarations().size() != 1) {
+			return false;
+		}
+		String name = fragment.getVariableDeclarations().get(0).getVariableName();
+		for(AbstractCodeFragment mapped : mappedFragments) {
+			for(LeafExpression variable : mapped.getVariables()) {
+				if(variable.getString().equals(name)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//a getter takes no parameter and returns the type of the property, a setter takes one parameter of that type and returns nothing
+	private static boolean fitsAccessor(UMLOperation method, UMLAttribute property, boolean getter) {
+		List<UMLType> parameterTypes = method.getParameterTypeList();
+		if(getter) {
+			return parameterTypes.isEmpty() && !method.isVoid() && method.getReturnParameter() != null && sameType(method.getReturnParameter().getType(), property.getType());
+		}
+		return parameterTypes.size() == 1 && (method.isVoid() || method.getReturnParameter() == null) && sameType(parameterTypes.get(0), property.getType());
+	}
+
+	//the same type, also in Java and Kotlin, i.e., int and Int, or an inferred type of the property
+	private static boolean sameType(UMLType type1, UMLType type2) {
+		if(type1 == null || type2 == null || type1 instanceof InferredType || type2 instanceof InferredType) {
+			return true;
+		}
+		return type1.equals(type2) || type1.equalClassType(type2) || type1.toString().equalsIgnoreCase(type2.toString());
+	}
+
+	//the statements of the first container in the second, mapped or in the methods extracted from the second, or 0 when a statement of either is in neither
+	private int statementsInOtherContainer(UMLOperationBodyMapper mapper) throws RefactoringMinerTimedOutException {
+		List<AbstractCodeFragment> unmapped1 = new ArrayList<>(mapper.getNonMappedLeavesT1());
+		for(CompositeStatementObject composite : mapper.getNonMappedInnerNodesT1()) {
+			if(!composite.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+				unmapped1.add(composite);
+			}
+		}
+		List<AbstractCodeFragment> unmapped2 = new ArrayList<>(mapper.getNonMappedLeavesT2());
+		for(CompositeStatementObject composite : mapper.getNonMappedInnerNodesT2()) {
+			if(!composite.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+				unmapped2.add(composite);
+			}
+		}
+		int mapped = mapper.mappingsWithoutBlocks();
+		if(unmapped1.isEmpty() && unmapped2.isEmpty()) {
+			return mapped;
+		}
+		if(unmapped1.isEmpty() || addedOperations.isEmpty()) {
+			return 0;
+		}
+		Set<AbstractCodeFragment> extracted = new HashSet<>();
+		Set<String> extractedNames = new HashSet<>();
+		ExtractOperationDetection detection = new ExtractOperationDetection(mapper, new ArrayList<>(addedOperations), this, modelDiff);
+		for(UMLOperation addedOperation : detection.getAddedOperationsSortedByCalls()) {
+			for(ExtractOperationRefactoring extract : detection.check(addedOperation)) {
+				if(!argumentsOfReplacedExpressions(extract)) {
+					continue;
+				}
+				for(AbstractCodeMapping mapping : extract.getBodyMapper().getMappings()) {
+					extracted.add(mapping.getFragment1());
+				}
+				extractedNames.add(addedOperation.getName());
+			}
+		}
+		//a statement of the first container left out declares a variable of a mapped statement, i.e., var value = GetStringValue(enabled); of
+		//EditorUserSettings.SetConfigValue(Keys.DONT_SHOW_ON_LOAD, value); whose value the extracted SetBooleanConfigValue(string name, bool value) computes
+		Set<AbstractCodeFragment> mappedFragments = new HashSet<>(extracted);
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			mappedFragments.add(mapping.getFragment1());
+		}
+		if(mappedFragments.isEmpty()) {
+			return 0;
+		}
+		int declarations = 0;
+		for(AbstractCodeFragment fragment : unmapped1) {
+			if(!extracted.contains(fragment)) {
+				if(!declaresVariableOfMappedStatement(fragment, mappedFragments)) {
+					return 0;
+				}
+				declarations++;
+			}
+		}
+		if(declarations == unmapped1.size()) {
+			return 0;
+		}
+		for(AbstractCodeFragment fragment : unmapped2) {
+			boolean callsExtracted = false;
+			for(AbstractCall call : fragment.getMethodInvocations()) {
+				if(extractedNames.contains(call.getName())) {
+					callsExtracted = true;
+					break;
+				}
+			}
+			if(!callsExtracted) {
+				return 0;
+			}
+		}
+		return mapped + unmapped1.size() - declarations;
+	}
+
 	private static void pairAccessors(Optional<UMLOperation> accessor1, Optional<UMLOperation> accessor2, Map<UMLOperation, UMLOperation> pairs) {
 		if(accessor1.isPresent() && accessor2.isPresent()) {
 			pairs.put(accessor1.get(), accessor2.get());
@@ -362,6 +571,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		createBodyMappers();
 		processAnonymousClasses();
 		processAnonymousClassesReplacedWithLambdas();
+		List<UMLOperationBodyMapper> propertyMappers = checkForMethodsReplacedWithProperties();
 		checkForOperationSignatureChanges(this.removedOperations, this.addedOperations);
 		checkForNestedOperationsMovedToContainer();
 		checkForNestedOperationSignatureChanges();
@@ -370,6 +580,10 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		checkForInlinedOperations();
 		checkForOperationsSplitByConfiguration();
 		List<UMLOperationBodyMapper> extractedbodyMappers = checkForExtractedOperations();
+		//the helpers extracted from the accessors that replaced methods, i.e., GetBooleanConfigValue(name, defaultValue) called by the getter of IsAutoRemoveVertexColorsEnabled
+		if(!propertyMappers.isEmpty()) {
+			extractedbodyMappers.addAll(checkForExtractedOperations(propertyMappers));
+		}
 		checkForOperationsMovedToNestedOperations(extractedbodyMappers);
 		checkForExtractedOperationsWithCallsInOtherMappers();
 		checkForInlinedOperationsToExtractedOperations(extractedbodyMappers);
@@ -1115,7 +1329,8 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 							UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(removedOperation, addedAttribute.getCustomGetter().get(), this);
 							if(moveCodeMapper.mappingsWithoutBlocks() > 1 || moveCodeMapper.exactMatches() > 0) {
 								moveCodeMapper.processMovedComments();
-								MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_FROM_REMOVED_TO_ADDED);
+								//the Java getter replaced with the getter of a Kotlin property
+								MoveCodeRefactoring ref = new ReplaceMethodWithPropertyRefactoring(removedOperation, addedAttribute.getCustomGetter().get(), addedAttribute, moveCodeMapper, true);
 								if(!moveCodeMappers.contains(moveCodeMapper))
 									moveCodeMappers.add(moveCodeMapper);
 								refactorings.add(ref);

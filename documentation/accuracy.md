@@ -148,7 +148,7 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3597  | 26  | 50  | 0.993  | 0.986|
+|**Total**|3603  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|375  |  1  |  4  | 0.997  | 0.989|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -180,7 +180,7 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Replace Variable With Attribute|11  |  0  |  0  | 1.000  | 1.000|
 |Replace Attribute With Variable|59  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|171  |  0  |  2  | 1.000  | 0.988|
-|Change Variable Type|382  |  4  |  2  | 0.990  | 0.995|
+|Change Variable Type|388  |  4  |  2  | 0.990  | 0.995|
 |Change Attribute Type|165  |  2  |  3  | 0.988  | 0.982|
 |Change Type Declaration Kind| 5  |  0  |  0  | 1.000  | 1.000|
 |Replace Loop With Pipeline| 4  |  0  |  0  | 1.000  | 1.000|
@@ -315,7 +315,7 @@ As of **December 10, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2135  |  3  |  0  | 0.999  | 1.000|
+|**Total**|2142  |  3  |  0  | 0.999  | 1.000|
 |Extract Method|10  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|53  |  0  |  0  | 1.000  | 1.000|
@@ -385,6 +385,8 @@ As of **December 10, 2026** the precision and recall of RefactoringMiner on this
 |Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 3  |  0  |  0  | 1.000  | 1.000|
 |Extract Type Alias| 8  |  0  |  0  | 1.000  | 1.000|
+|Replace Method With Property| 6  |  0  |  0  | 1.000  | 1.000|
+|Replace Property With Method| 1  |  0  |  0  | 1.000  | 1.000|
 
 ## JavaScript Benchmark
 **Source**: Mosabbir Khan Shiblu, "[JsDiffer: Refactoring Detection in JavaScript](https://spectrum.library.concordia.ca/id/eprint/991306/)," Master's thesis, Department of Computer Science and Software Engineering, Concordia University, November 2022. 

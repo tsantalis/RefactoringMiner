@@ -4927,6 +4927,50 @@
   "firstEndPos" : 5178,
   "secondEndPos" : 4788
 }, {
+  "firstType" : "ReturnStatement",
+  "secondType" : "equality_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "function_body",
+  "firstPos" : 5212,
+  "secondPos" : 1848,
+  "firstEndPos" : 5246,
+  "secondEndPos" : 1874
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "duplexResponseBody",
+  "secondLabel" : "duplexResponseBody",
+  "firstParentType" : "ReturnStatement",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 5219,
+  "secondPos" : 1848,
+  "firstEndPos" : 5237,
+  "secondEndPos" : 1866
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "comparison_operator",
+  "firstLabel" : "!=",
+  "secondLabel" : "!=",
+  "firstParentType" : "ReturnStatement",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 5238,
+  "secondPos" : 1867,
+  "firstEndPos" : 5240,
+  "secondEndPos" : 1869
+}, {
+  "firstType" : "NullLiteral",
+  "secondType" : "null",
+  "firstLabel" : "null",
+  "secondLabel" : "null",
+  "firstParentType" : "ReturnStatement",
+  "secondParentType" : "equality_expression",
+  "firstPos" : 5241,
+  "secondPos" : 1870,
+  "firstEndPos" : 5245,
+  "secondEndPos" : 1874
+}, {
   "firstType" : "MethodDeclaration",
   "secondType" : "function_declaration",
   "firstLabel" : "",
@@ -9744,6 +9788,17 @@
   "secondPos" : 8257,
   "firstEndPos" : 9084,
   "secondEndPos" : 8261
+}, {
+  "firstType" : "ReturnStatement",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "promises",
+  "secondLabel" : "promises",
+  "firstParentType" : "Block",
+  "secondParentType" : "function_body",
+  "firstPos" : 9212,
+  "secondPos" : 1997,
+  "firstEndPos" : 9228,
+  "secondEndPos" : 2005
 }, {
   "firstType" : "MethodDeclaration",
   "secondType" : "function_declaration",

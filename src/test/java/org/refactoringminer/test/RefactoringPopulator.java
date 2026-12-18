@@ -148,7 +148,9 @@ public class RefactoringPopulator {
 		RenameTypeAlias(new BigInteger("10384593717069655257060992658440192")),
 		MoveAndRenameTypeAlias(new BigInteger("20769187434139310514121985316880384")),
 		ChangeTypeAliasAccessModifier(new BigInteger("41538374868278621028243970633760768")),
-		All(new BigInteger("83076749736557242056487941267521535"));
+		ReplaceMethodWithProperty(new BigInteger("83076749736557242056487941267521536")),
+		ReplacePropertyWithMethod(new BigInteger("166153499473114484112975882535043072")),
+		All(new BigInteger("332306998946228968225951765070086143"));
 
 		private BigInteger value;
 

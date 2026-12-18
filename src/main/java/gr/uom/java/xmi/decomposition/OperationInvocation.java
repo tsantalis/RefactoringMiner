@@ -501,7 +501,8 @@ public class OperationInvocation extends AbstractCall {
     			}
     		}
     		else if(arg.startsWith("\"") && arg.endsWith("\"")) {
-    			if(LANG.equals(Constants.TYPESCRIPT)) {
+    			//the string and bool keywords of C# name the types of its literals, i.e., GetBooleanConfigValue(Keys.DONT_SHOW_ON_LOAD, false) calls GetBooleanConfigValue(string name, bool defaultValue)
+    			if(LANG.equals(Constants.TYPESCRIPT) || LANG.equals(Constants.CSHARP)) {
     				inferredArgumentTypes.add(UMLType.extractTypeObject("string", LANG));
     			}
     			else {
@@ -522,11 +523,8 @@ public class OperationInvocation extends AbstractCall {
     		else if(arg.endsWith(".class")) {
     			inferredArgumentTypes.add(UMLType.extractTypeObject("Class", LANG));
     		}
-    		else if(arg.equals(LANG.TRUE)) {
-    			inferredArgumentTypes.add(UMLType.extractTypeObject("boolean", LANG));
-    		}
-    		else if(arg.equals(LANG.FALSE)) {
-    			inferredArgumentTypes.add(UMLType.extractTypeObject("boolean", LANG));
+    		else if(arg.equals(LANG.TRUE) || arg.equals(LANG.FALSE)) {
+    			inferredArgumentTypes.add(UMLType.extractTypeObject(LANG.equals(Constants.CSHARP) ? "bool" : "boolean", LANG));
     		}
     		else if(arg.startsWith("new ") && arg.contains("(") && openingParenthesisBeforeSquareBracket) {
     			String type = arg.substring(4, arg.indexOf("("));

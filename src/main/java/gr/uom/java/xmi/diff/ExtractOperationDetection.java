@@ -188,7 +188,15 @@ public class ExtractOperationDetection {
 				//check if the source method contains more statements than (addedOperationInvocations.size() * addedOperation statements)
 				//the calls in the tests of a test suite describe('...', () => {...}) are in separate tests, like calls in separate methods
 				boolean moduleWithTestSuites = mapper.getContainer1() instanceof ModuleContainer module && !module.getDescribeMap().isEmpty();
-				if((otherAddedMethodsCalledWithSameOrMoreCallSites == 0 || moduleWithTestSuites) && (otherAddedMethodsCalled == 0 || mapper.getContainer1().stringRepresentation().size() > addedOperationInvocations.size() * addedOperation.stringRepresentation().size())) {
+				//one call site stands for all only if all pass the same arguments, i.e., a single parameter-to-argument map fits each call site
+				boolean callSitesWithDifferentArguments = false;
+				for(AbstractCall invocation : addedOperationInvocations) {
+					if(!invocation.arguments().equals(addedOperationInvocations.get(0).arguments())) {
+						callSitesWithDifferentArguments = true;
+						break;
+					}
+				}
+				if((otherAddedMethodsCalledWithSameOrMoreCallSites == 0 || moduleWithTestSuites || callSitesWithDifferentArguments) &&(otherAddedMethodsCalled == 0 || mapper.getContainer1().stringRepresentation().size() > addedOperationInvocations.size() * addedOperation.stringRepresentation().size())) {
 					List<AbstractCall> sortedInvocations = sortInvocationsBasedOnArgumentOccurrences(addedOperationInvocations);
 					for(AbstractCall addedOperationInvocation : sortedInvocations) {
 						processAddedOperation(addedOperation, refactorings, sortedInvocations, addedOperationInvocation, sortedInvocations.size() == 1);

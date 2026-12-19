@@ -144,11 +144,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Merge Parameter`
 * `Invert Condition`
 
-As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 19, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3603  | 26  | 50  | 0.993  | 0.986|
+|**Total**|3606  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|375  |  1  |  4  | 0.997  | 0.989|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -167,10 +167,10 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Extract Superclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|47  |  1  |  1  | 0.979  | 0.979|
-|Extract And Move Method|142  |  0  |  3  | 1.000  | 0.979|
+|Extract And Move Method|144  |  0  |  3  | 1.000  | 0.980|
 |Move And Inline Method|28  |  1  |  6  | 0.966  | 0.824|
 |Replace Anonymous With Class| 5  |  0  |  0  | 1.000  | 1.000|
-|Extract Variable|295  |  0  |  3  | 1.000  | 0.990|
+|Extract Variable|296  |  0  |  3  | 1.000  | 0.990|
 |Extract Attribute| 7  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|126  |  0  |  8  | 1.000  | 0.940|
 |Rename Variable|310  |  4  |  5  | 0.987  | 0.984|
@@ -441,13 +441,13 @@ As of **December 19, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|350  |  7  |  7  | 0.980  | 0.980|
-|Extract Method|18  |  1  |  2  | 0.947  | 0.900|
+|**Total**|355  |  7  |  4  | 0.981  | 0.989|
+|Extract Method|18  |  1  |  0  | 0.947  | 1.000|
 |Inline Method| 2  |  0  |  0  | 1.000  | 1.000|
 |Move Method|297  |  4  |  2  | 0.987  | 0.993|
 |Move And Rename Method| 3  |  0  |  1  | 1.000  | 0.750|
 |Pull Up Method| 4  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|24  |  1  |  1  | 0.960  | 0.960|
+|Extract And Move Method|29  |  1  |  0  | 0.967  | 1.000|
 |Move And Inline Method| 1  |  1  |  0  | 0.500  | 1.000|
 |Move Code| 1  |  0  |  1  | 1.000  | 0.500|
 
@@ -469,7 +469,7 @@ As of **December 19, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2572  | 179  | 202  | 0.935  | 0.927|
+|**Total**|2573  | 179  | 202  | 0.935  | 0.927|
 |Extract Method|92  |  6  |  9  | 0.939  | 0.911|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -520,7 +520,7 @@ As of **December 19, 2026** the precision and recall of RefactoringMiner on this
 |Add Class Annotation| 5  |  0  |  0  | 1.000  | 1.000|
 |Remove Class Annotation| 6  |  0  |  0  | 1.000  | 1.000|
 |Modify Class Annotation| 6  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|90  |  3  |  3  | 0.968  | 0.968|
+|Add Parameter|91  |  3  |  3  | 0.968  | 0.968|
 |Remove Parameter|52  |  8  |  3  | 0.867  | 0.945|
 |Reorder Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Change Method Access Modifier|170  |  5  |  2  | 0.971  | 0.988|

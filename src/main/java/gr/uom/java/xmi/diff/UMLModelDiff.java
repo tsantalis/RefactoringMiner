@@ -8536,6 +8536,9 @@ public class UMLModelDiff {
 								}
 							}
 						}
+						if(addedOperation.isConstructor()) {
+							addedOperationInvocations.addAll(creationsOfAddedConstructor(mapper, addedOperation, nonQualifiedAddedOperationClassName));
+						}
 						boolean reachedThroughReplacingCall = false;
 						if(addedOperationInvocations.isEmpty()) {
 							addedOperationInvocations.addAll(invocationsReachedThroughReplacingCall(mapper, addedOperation, addedOperations, childCallerClass));
@@ -8597,6 +8600,28 @@ public class UMLModelDiff {
 				}
 			}
 		}
+	}
+
+	//the object creations calling a constructor the code is extracted to, outside the exactly mapped statements of the caller, the counterpart of the removedCreations of Move And Inline,
+	//i.e., CellBitMasks cellBitMasks(onlyCellPixelRatio, markerSize, validBitIdThreshold); calling the constructor of the new struct CellBitMasks, where the bit mask code of identify() moved (opencv 37f3c753)
+	private static List<AbstractCall> creationsOfAddedConstructor(UMLOperationBodyMapper mapper, UMLOperation addedConstructor, String nonQualifiedClassName) {
+		List<AbstractCall> creations = new ArrayList<AbstractCall>();
+		int parameters = addedConstructor.getParametersWithoutReturnType().size();
+		for(AbstractCall creation : mapper.getContainer2().getAllCreations()) {
+			if(creation.getName().equals(nonQualifiedClassName) && creation.arguments().size() == parameters) {
+				creations.add(creation);
+			}
+		}
+		if(creations.size() > 0) {
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				if(mapping.isExact() && mapping.getReplacementsInvolvingMethodInvocation().isEmpty()) {
+					for(AbstractCall creation : mapping.getFragment2().getCreations()) {
+						creations.removeIf(c -> c == creation || c.actualString().equals(creation.actualString()));
+					}
+				}
+			}
+		}
+		return creations;
 	}
 
 	//the calls of the added operation reached through an existing method, whose call replaced unmapped statements in their place,
@@ -9200,11 +9225,26 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	private static boolean storesParameterInField(AbstractCodeFragment fragment, VariableDeclarationContainer container, Constants LANG) {
+		for(String parameterName : container.getParameterNameList()) {
+			if(fragment.getString().equals(LANG.THIS_DOT + parameterName + LANG.ASSIGNMENT + parameterName + LANG.STATEMENT_TERMINATION)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private boolean extractAndMoveMatchCondition(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper, AbstractCall addedOperationInvocation) {
 		Constants LANG1 = operationBodyMapper.LANG1;
 		Constants LANG2 = operationBodyMapper.LANG2;
 		List<AbstractCodeMapping> mappingList = new ArrayList<AbstractCodeMapping>(operationBodyMapper.getMappings());
 		if(operationBodyMapper.containsOnlySystemCalls() || ExtractOperationDetection.systemCallReplacedWithDelegation(operationBodyMapper)) {
+			return false;
+		}
+		//a constructor, which only stores its parameters in fields, initializes the instance of an extracted class, and extracts no code,
+		//i.e., this.street = street; in Address(street, city, postalCode) called by new Address(street, city, postalCode) in the constructor of CustomerProfile,
+		//or reached through the delegation this(false, false, null) of the constructor new TargetDeviceOptions() calls (buck 1c7c03dd)
+		if(operationBodyMapper.getContainer2().isConstructor() && !mappingList.isEmpty() && mappingList.stream().allMatch(m -> storesParameterInField(m.getFragment2(), operationBodyMapper.getContainer2(), LANG2))) {
 			return false;
 		}
 		if(addedOperationInvocation.getContainer() != null && parentMapper.getMappings().isEmpty()) {

@@ -523,8 +523,9 @@ public class OperationInvocation extends AbstractCall {
     		else if(arg.endsWith(".class")) {
     			inferredArgumentTypes.add(UMLType.extractTypeObject("Class", LANG));
     		}
+    		//the boolean type of C# and C/C++ is bool, i.e., cellBitMasks.hammingDistanceToId(bytesList, m, true, currentRotation) calls hammingDistanceToId(const Mat& bytesList, int id, bool allRotations, int& rotation) (opencv 37f3c753)
     		else if(arg.equals(LANG.TRUE) || arg.equals(LANG.FALSE)) {
-    			inferredArgumentTypes.add(UMLType.extractTypeObject(LANG.equals(Constants.CSHARP) ? "bool" : "boolean", LANG));
+    			inferredArgumentTypes.add(UMLType.extractTypeObject(LANG.equals(Constants.CSHARP) || LANG.equals(Constants.CPP) ? "bool" : "boolean", LANG));
     		}
     		else if(arg.startsWith("new ") && arg.contains("(") && openingParenthesisBeforeSquareBracket) {
     			String type = arg.substring(4, arg.indexOf("("));

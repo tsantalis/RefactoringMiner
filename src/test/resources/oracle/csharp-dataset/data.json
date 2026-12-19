@@ -26200,6 +26200,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Add Parameter",
+        "description": "Add Parameter filename : string in method public Load(filename string) : void from class WinterMute.GestureRecognizer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

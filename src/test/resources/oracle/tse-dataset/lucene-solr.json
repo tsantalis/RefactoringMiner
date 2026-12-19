@@ -1359,6 +1359,21 @@
       ],
       "baseline": [
         {
+          "type": "EXTRACT_VARIABLE",
+          "description": "Extract Variable\tkey : String in method package ConvTable(mappings TreeMap<String,String>) from class org.apache.lucene.analysis.hunspell.ConvTable",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpackage ConvTable(mappings TreeMap<String,String>) extracted from private parseConversions(reader LineNumberReader, num int) : FST<CharsRef> in class org.apache.lucene.analysis.hunspell.Dictionary & moved to class org.apache.lucene.analysis.hunspell.ConvTable",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_AND_MOVE_OPERATION",
+          "description": "Extract And Move Method\tpackage ConvTable(mappings TreeMap<String,String>) extracted from public testReplacements() : void in class org.apache.lucene.analysis.hunspell.TestDictionary & moved to class org.apache.lucene.analysis.hunspell.ConvTable",
+          "validation": true
+        },
+        {
           "type": "RENAME_METHOD",
           "description": "Rename Method\tprivate cleanInput(input CharSequence, prefixLength int, reuse StringBuilder) : CharSequence renamed to package needsInputCleaning(input CharSequence) : boolean in class org.apache.lucene.analysis.hunspell.Dictionary",
           "validation": false

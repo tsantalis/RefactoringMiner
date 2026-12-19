@@ -5488,6 +5488,15 @@ public abstract class UMLAbstractClassDiff {
 					!removedOperation.hasTestAnnotation() && !addedOperation.hasTestAnnotation()) {
 				mapperSet.add(operationBodyMapper);
 			}
+			//the only operation with this name before and after, with the same declared return type, whose empty body was filled in, while its parameters changed,
+			//i.e., the empty Load() of GestureRecognizer -> Load(string filename) loading the neural network that LineCapture.Start() created (VR-Infinite-Gesture bb0bfdbf)
+			else if(!removedOperation.isConstructor() && !addedOperation.isConstructor() &&
+					removedOperation.getName().equals(addedOperation.getName()) && uniqueOperationName(removedOperation, addedOperation) &&
+					removedOperation.getBody().getCompositeStatement().getStatements().isEmpty() &&
+					sameDeclaredReturnType(removedOperation, addedOperation) &&
+					!removedOperation.hasTestAnnotation() && !addedOperation.hasTestAnnotation()) {
+				mapperSet.add(operationBodyMapper);
+			}
 			else if(mappings > 0 && removedOperation.hasTestAnnotation() && addedOperation.hasParameterizedTestAnnotation() &&
 					mappedElementsMoreThanNonMappedT1(mappings, operationBodyMapper) &&
 					(relativePositionCheck(differenceInPosition, absoluteDifferenceInPosition) || operationsBeforeOrAfterMatch(removedOperation, addedOperation))) {

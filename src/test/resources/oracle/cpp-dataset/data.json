@@ -884,6 +884,22 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public Notify(complete bool) : void extracted from public ScintillaWin::MouseMessage(iMessage unsigned int, wParam uptr_t, lParam sptr_t) : sptr_t in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public Notify(complete bool) : void extracted from public ScintillaWin::FocusMessage(iMessage unsigned int, wParam uptr_t, arg2 sptr_t) : sptr_t in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -2560,6 +2576,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public Painter(hWnd_ HWND) extracted from public ScintillaWin::WndPaint() : sptr_t in class ScintillaWin & moved to class PlatWin.Scintilla.Internal.Painter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -2908,7 +2932,15 @@
         "description": "Extract And Move Method public CellBitMasks(onlyCellPixelRatio const Mat&, markerSize int, validBitIdThreshold float) extracted from public Dictionary::identify(onlyCellPixelRatio const Mat&, idx int&, rotation int&, maxCorrectionRate double, validBitIdThreshold float) : bool in class aruco_dictionary.cv.aruco & moved to class aruco_dictionary.cv.aruco.CellBitMasks",
         "comment": null,
         "validation": "TP",
-        "detectionTools": "Manual",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public hammingDistanceToId(bytesList const Mat&, id int, allRotations bool, rotation int&) : int extracted from public Dictionary::identify(onlyCellPixelRatio const Mat&, idx int&, rotation int&, maxCorrectionRate double, validBitIdThreshold float) : bool in class aruco_dictionary.cv.aruco & moved to class aruco_dictionary.cv.aruco.CellBitMasks",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -3035,7 +3067,7 @@
         "type": "Extract Method",
         "description": "Extract Method public getSampleExifData() : std.vector<uchar> extracted from public Imgcodecs_Jpeg_ReadWriteWithExif_Test::TestBody() : void in class test_exif.opencv_test.",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "Manual",
         "validators": "Nikos"
       },
@@ -3043,7 +3075,7 @@
         "type": "Extract Method",
         "description": "Extract Method public getSampleExifData() : std.vector<uchar> extracted from public Imgcodecs_Png_ReadWriteWithExif_Test::TestBody() : void in class test_exif.opencv_test.",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "Manual",
         "validators": "Nikos"
       }

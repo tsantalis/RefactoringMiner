@@ -306,6 +306,9 @@ public class CppTreeGenerator {
 		private List<int[]> insertions = List.of();
 		//the start and end offsets in the file of the template arguments of the member templates, which are int in the code parsed again
 		private Map<Integer, Integer> maskedArguments = Map.of();
+		//the start and end offsets in the file of the calls of macros used as types, which are names in the code parsed again,
+		//i.e., STACK_OF(X509_EXTENSION) in const STACK_OF(X509_EXTENSION) *exts
+		private Map<Integer, Integer> macroTypes = Map.of();
 		//the start and end offsets of the macro expansions, and of the calls of the prototype macros blanked for the parser
 		private int[][] expansions;
 		//the offsets in the file of the code parsed again, which a statement covering all of it does not parse again
@@ -969,17 +972,15 @@ public class CppTreeGenerator {
 		}
 		Map<Integer, Integer> masked = new HashMap<>();
 		List<int[]> passThroughCalls = new ArrayList<>();
-		StringBuilder builder = new StringBuilder(rewrite(start, end, inserted, masked, passThroughCalls));
-		for(int offset : inserted.descendingKeySet()) {
-			builder.insert(offset - start, inserted.get(offset));
-		}
+		String rewritten = rewrite(start, end, inserted, masked, passThroughCalls);
+		Map<Integer, Integer> macroTypes = new HashMap<>();
 		List<int[]> insertions = new ArrayList<>();
 		int shift = 0;
 		for(var entry : inserted.entrySet()) {
 			insertions.add(new int[] {prefix.length() + entry.getKey() - start + shift, entry.getValue().length()});
 			shift += entry.getValue().length();
 		}
-		String code = prefix + builder + suffix;
+		String code = prefix + withInsertions(rewritten, inserted, start) + suffix;
 		IASTTranslationUnit translationUnit;
 		try {
 			translationUnit = parseFragment(code);
@@ -995,6 +996,34 @@ public class CppTreeGenerator {
 					}
 				}
 			}
+			//the calls of macros used as types, i.e., STACK_OF(X509_EXTENSION) in const STACK_OF(X509_EXTENSION) *exts of a branch that is not taken,
+			//are names declared as types when the code has problems without them, and fewer with them, since a call like LOWORD(wParam) & MK_RBUTTON is not a type
+			List<int[]> macroTypeCalls = CppFileProcessor.problems(translationUnit) > 0 ? macroTypeCalls(start, end) : List.of();
+			if(!macroTypeCalls.isEmpty()) {
+				StringBuilder maskedCode = new StringBuilder(rewritten);
+				Set<Integer> lengths = new LinkedHashSet<>();
+				for(int[] call : macroTypeCalls) {
+					for(int k = call[0]; k < call[1]; k++) {
+						maskedCode.setCharAt(k - start, '_');
+					}
+					lengths.add(call[1] - call[0]);
+				}
+				StringBuilder declarations = new StringBuilder();
+				for(int length : lengths) {
+					declarations.append("struct ").append("_".repeat(length)).append(";\n");
+				}
+				IASTTranslationUnit reparsed = parseFragment(declarations + prefix + withInsertions(maskedCode.toString(), inserted, start) + suffix);
+				if(CppFileProcessor.problems(reparsed) < CppFileProcessor.problems(translationUnit)) {
+					translationUnit = reparsed;
+					prefix = declarations + prefix;
+					for(int[] insertion : insertions) {
+						insertion[0] += declarations.length();
+					}
+					for(int[] call : macroTypeCalls) {
+						macroTypes.put(call[0], call[1]);
+					}
+				}
+			}
 		}
 		catch(Exception e) {
 			nodes.add(error(start, end));
@@ -1005,6 +1034,7 @@ public class CppTreeGenerator {
 		source.functions = functions;
 		source.insertions = insertions;
 		source.maskedArguments = masked;
+		source.macroTypes = macroTypes;
 		source.start = start;
 		source.end = end;
 		try {
@@ -1178,7 +1208,8 @@ public class CppTreeGenerator {
 		return starts;
 	}
 
-	//the opening braces of the designated initializers after return and =
+	//the opening braces of the designated initializers after return and =, and of the compound literals with designators after the type in parentheses,
+	//i.e., (struct kernel_clone_args){ .flags = args.flags } of C, which CDT parses only with a type before the braces
 	private List<Integer> designatedInitializerLists(int start, int end) {
 		List<Integer> braces = new ArrayList<>();
 		List<int[]> tokens = new ArrayList<>();
@@ -1190,7 +1221,8 @@ public class CppTreeGenerator {
 		}
 		for(int i = 1; i + 2 < tokens.size(); i++) {
 			String previous = tokenText(tokens.get(i - 1));
-			if(tokenText(tokens.get(i)).equals("{") && (previous.equals("return") || previous.equals("=")) && tokenText(tokens.get(i + 1)).equals(".")
+			boolean compoundLiteral = previous.equals(")") && i + 3 < tokens.size() && tokenText(tokens.get(i + 3)).equals("=");
+			if(tokenText(tokens.get(i)).equals("{") && (previous.equals("return") || previous.equals("=") || compoundLiteral) && tokenText(tokens.get(i + 1)).equals(".")
 					&& isIdentifierStart(tokenText(tokens.get(i + 2)).charAt(0))) {
 				braces.add(tokens.get(i)[0]);
 			}
@@ -1290,6 +1322,12 @@ public class CppTreeGenerator {
 		Node usingEnum = usingEnum(start, end);
 		if(usingEnum != null) {
 			return List.of(usingEnum);
+		}
+		//the body of a function whose header is split over branches, i.e., { ... } after #ifdef CONFIG_CLONE_BACKWARDS SYSCALL_DEFINE5(clone, ...) #elif ... #endif
+		//of linux fork.c, is a block
+		int open = skip(start, end);
+		if(context == Context.TOP && open < end && content.charAt(open) == '{' && skip(matching(open, end) + 1, end) >= end) {
+			return reparse(start, end, Context.BLOCK);
 		}
 		int close = macroCallWithBody(start, end);
 		if(context == Context.TOP && close > 0) {
@@ -1467,6 +1505,22 @@ public class CppTreeGenerator {
 
 	//the argument of a macro call as an expression or as a parameter declaration
 	//the declaration whose type is the call of a macro, like the macro_type_specifier of tree-sitter, i.e., typedef GTEST_REMOVE_REFERENCE_AND_CONST_(Container) RawContainer;
+	//the call of a macro used as a type, like the macro_type_specifier of tree-sitter, i.e., STACK_OF(X509_EXTENSION), or null without arguments
+	private Node macroTypeSpecifier(int start, int end) {
+		int nameEnd = start + tokenAt(start).length();
+		int open = skip(nameEnd, end);
+		int close = end - 1;
+		List<Node> type = new ArrayList<>();
+		for(Node token : tokens(open + 1, close)) {
+			type.add(token.type.equals("identifier") ? leaf("type_identifier", token.start, token.end) : token);
+		}
+		if(type.isEmpty()) {
+			return null;
+		}
+		Node descriptor = node("type_descriptor", type.get(0).start, type.get(type.size() - 1).end, type);
+		return node("macro_type_specifier", start, end, leaf("identifier", start, nameEnd), leaf("(", open, open + 1), descriptor, leaf(")", close, close + 1));
+	}
+
 	private Node macroTypeDeclaration(int start, int end, Context context) {
 		List<Node> children = new ArrayList<>();
 		int offset = skip(start, end);
@@ -1497,15 +1551,11 @@ public class CppTreeGenerator {
 		if(semicolon >= end || !tokenAt(semicolon).equals(";") || skip(semicolon + 1, end) < end) {
 			return null;
 		}
-		List<Node> type = new ArrayList<>();
-		for(Node token : tokens(open + 1, close)) {
-			type.add(token.type.equals("identifier") ? leaf("type_identifier", token.start, token.end) : token);
-		}
-		if(type.isEmpty()) {
+		Node specifier = macroTypeSpecifier(offset, close + 1);
+		if(specifier == null) {
 			return null;
 		}
-		Node descriptor = node("type_descriptor", type.get(0).start, type.get(type.size() - 1).end, type);
-		children.add(node("macro_type_specifier", offset, close + 1, leaf("identifier", offset, nameEnd), leaf("(", open, open + 1), descriptor, leaf(")", close, close + 1)));
+		children.add(specifier);
 		String name = typedef ? "type_identifier" : context == Context.CLASS ? "field_identifier" : "identifier";
 		children.add(leaf(name, declarator, declaratorEnd));
 		children.add(leaf(";", semicolon, semicolon + 1));
@@ -1674,6 +1724,24 @@ public class CppTreeGenerator {
 		return isPlainIdentifier(token) && !TYPE_KEYWORDS.contains(token) && (after.equals(";") || after.equals(",") || after.equals("=") || after.equals("[") || after.equals(")"));
 	}
 
+	//whether the braces opened at the token hold a semicolon, i.e., the body of a class, unlike an initializer list
+	private boolean bracesHoldSemicolon(List<int[]> tokens, int open) {
+		int depth = 0;
+		for(int k = open; k < tokens.size(); k++) {
+			String text = tokenText(tokens.get(k));
+			if(text.equals("{")) {
+				depth++;
+			}
+			else if(text.equals("}") && --depth == 0) {
+				return false;
+			}
+			else if(text.equals(";")) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	//the macros that tree-sitter parses as identifiers in declarations, i.e., absl_nonnull in T absl_nonnull x and LLAMA_API in LLAMA_API int f(),
 	//which are not valid without the macro definitions
 	private Set<String> annotations(int start, int end) {
@@ -1729,15 +1797,22 @@ public class CppTreeGenerator {
 					|| afterNext.equals("(") || afterNext.equals("[") || afterNext.equals("{"));
 			//the macro at the start of a declaration, i.e., LLAMA_API int f(), unlike a type followed by a qualifier and the declarator,
 			//i.e., code in code const FAR *lcode; or z_word_t in z_word_t const *words;
-			boolean beforeType = (previous.equals(";") || previous.equals("}") || previous.equals("{") || previous.equals("(") || previous.equals(":") && i > 1 && isAccessSpecifier(tokenText(tokens.get(i - 2))))
+			//or after its storage class, i.e., __always_inline in static __always_inline void scheduler_ipi(void) of linux
+			boolean beforeType = (previous.equals(";") || previous.equals("}") || previous.equals("{") || previous.equals("(") || previous.equals(":") && i > 1 && isAccessSpecifier(tokenText(tokens.get(i - 2)))
+					|| STORAGE_CLASSES.contains(previous) && !previous.equals("register"))
 					&& (TYPE_KEYWORDS.contains(next) && !qualifiedDeclarator(tokens, nextIndex) || isPlainIdentifier(next) && (isPlainIdentifier(afterNext) || afterNext.equals("*") || afterNext.equals("&")));
 			//a macro between if and its condition, i.e., if UNLIKELY (x)
 			boolean afterIf = (previous.equals("if") || previous.equals("while")) && next.equals("(");
 			//a macro after the name of a class, i.e., class X FINAL {
 			String beforePrevious = i > 1 ? tokenText(tokens.get(i - 2)) : "";
+			//but not a variable of the class with an initializer list, i.e., row_info in struct spng_row_info row_info{};, whose braces hold no declarations
 			boolean afterClassName = isPlainIdentifier(previous) && (beforePrevious.equals("class") || beforePrevious.equals("struct") || beforePrevious.equals("union"))
-					&& (next.equals("{") || next.equals(":"));
-			if(afterType || beforeType || afterIf || afterClassName) {
+					&& (next.equals(":") || next.equals("{") && bracesHoldSemicolon(tokens, nextIndex));
+			//a calling convention in the declarator of a pointer to a function, i.e., CV_STDCALL in typedef IppStatus (CV_STDCALL* f)(const void *, int);
+			boolean callingConvention = previous.equals("(") && i > 1 && isPlainIdentifier(beforePrevious) && !KEYWORDS.contains(beforePrevious)
+					&& next.equals("*") && isPlainIdentifier(afterNext) && nextIndex + 3 < tokens.size() && tokenText(tokens.get(nextIndex + 2)).equals(")")
+					&& tokenText(tokens.get(nextIndex + 3)).equals("(") && token.chars().anyMatch(Character::isUpperCase) && token.equals(token.toUpperCase());
+			if(afterType || beforeType || afterIf || afterClassName || callingConvention) {
 				annotations.add(token);
 			}
 			//a macro after the parameters of a function, i.e., f() ABSL_LOCKS_EXCLUDED(mutex) {...}, but not a call after a cast,
@@ -2116,6 +2191,35 @@ public class CppTreeGenerator {
 	}
 
 	//the code between the offsets without the macro definitions, and with string literals instead of the macros between string literals
+	//the code between the offsets with the text inserted at its offsets
+	private static String withInsertions(String code, TreeMap<Integer, String> inserted, int start) {
+		StringBuilder builder = new StringBuilder(code);
+		for(int offset : inserted.descendingKeySet()) {
+			builder.insert(offset - start, inserted.get(offset));
+		}
+		return builder.toString();
+	}
+
+	//the start and end offsets of the calls of macros used as types between the offsets
+	private List<int[]> macroTypeCalls(int start, int end) {
+		List<int[]> tokens = new ArrayList<>();
+		int offset = skip(start, end);
+		while(offset < end) {
+			int tokenEnd = Math.min(tokenEnd(offset, end), end);
+			tokens.add(new int[] {offset, tokenEnd});
+			offset = skip(tokenEnd, end);
+		}
+		List<int[]> calls = new ArrayList<>();
+		for(int i = 0; i < tokens.size(); i++) {
+			int close = macroTypeCallEnd(tokens, i);
+			if(close > 0) {
+				calls.add(new int[] {tokens.get(i)[0], tokens.get(close)[1]});
+				i = close;
+			}
+		}
+		return calls;
+	}
+
 	private String rewrite(int start, int end, TreeMap<Integer, String> inserted, Map<Integer, Integer> masked, List<int[]> passThroughCalls) {
 		StringBuilder code = new StringBuilder(withoutMacroDefinitions(start, end));
 		//the declarations of the parameters of the K&R function definitions, i.e., int a; in int f(a) int a; { ... } of a branch that is not taken,
@@ -2207,6 +2311,29 @@ public class CppTreeGenerator {
 			}
 		}
 		return code.toString();
+	}
+
+	//the index of the closing parenthesis of the call of a macro used as a type at the token, or -1, i.e., STACK_OF(X509_EXTENSION) in const STACK_OF(X509_EXTENSION) *exts;
+	//the name is in upper case, the argument is a name, the call starts a declaration or a parameter, or follows a qualifier or a storage class,
+	//and is followed by a pointer, a reference or the declarator on the same line
+	private int macroTypeCallEnd(List<int[]> tokens, int i) {
+		String name = tokenText(tokens.get(i));
+		if(i + 4 >= tokens.size() || !name.chars().anyMatch(Character::isUpperCase) || !name.equals(name.toUpperCase()) || !tokenText(tokens.get(i + 1)).equals("(")
+				|| !isPlainIdentifier(tokenText(tokens.get(i + 2))) || KEYWORDS.contains(tokenText(tokens.get(i + 2))) || !tokenText(tokens.get(i + 3)).equals(")")) {
+			return -1;
+		}
+		String previous = i > 0 ? tokenText(tokens.get(i - 1)) : ";";
+		if(!(previous.equals("(") || previous.equals(",") || previous.equals(";") || previous.equals("{") || previous.equals("}") || previous.equals("const")
+				|| STORAGE_CLASSES.contains(previous))) {
+			return -1;
+		}
+		//the name of the declarator is separated from the call, unlike FormatEnumerator in STDMETHODIMP_(ULONG)FormatEnumerator::AddRef()
+		String next = tokenText(tokens.get(i + 4));
+		String space = content.substring(tokens.get(i + 3)[1], tokens.get(i + 4)[0]);
+		if(!(next.equals("*") || next.equals("&") || isPlainIdentifier(next) && !KEYWORDS.contains(next) && !space.isEmpty()) || space.contains("\n")) {
+			return -1;
+		}
+		return i + 3;
 	}
 
 	//the index of the last token of an elaborated type that is an argument of a call, i.e., struct task_struct * in f(p, struct task_struct *, m), or -1;
@@ -3942,6 +4069,14 @@ public class CppTreeGenerator {
 	//names
 
 	private Node typeName(IASTName name) {
+		//the call of a macro used as a type, which was masked as a name
+		Integer macroTypeEnd = hasLocation(name) ? source.macroTypes.get(start(name)) : null;
+		if(macroTypeEnd != null && macroTypeEnd == end(name)) {
+			Node specifier = macroTypeSpecifier(start(name), macroTypeEnd);
+			if(specifier != null) {
+				return specifier;
+			}
+		}
 		return name(name, NameKind.TYPE);
 	}
 
@@ -4894,6 +5029,10 @@ public class CppTreeGenerator {
 		Node type = typeDescriptor(cast.getTypeId());
 		Node operand = expression(cast.getOperand());
 		if(cast.getOperator() == IASTCastExpression.op_cast) {
+			//a compound literal with designators, which is parsed as a cast of the list with a type inserted before it
+			if(operand != null && operand.type.equals("initializer_list")) {
+				return node("compound_literal_expression", cast, type, operand);
+			}
 			return node("cast_expression", cast, type, operand);
 		}
 		//static_cast<T>(x) is a call of a template function

@@ -222,6 +222,7 @@ enum ConstInitType { kConstInit };
 #define ABSL_ASSERT_EXCLUSIVE_LOCK(...)
 #define ABSL_NO_THREAD_SAFETY_ANALYSIS
 #define ABSL_DEPRECATED(message)
+#define ABSL_DEPRECATE_AND_INLINE()
 #define ABSL_MUST_USE_RESULT
 #define ABSL_CONST_INIT
 #define ABSL_ATTRIBUTE_WEAK

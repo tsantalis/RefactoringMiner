@@ -87,6 +87,10 @@
 #define sizeof_field(type, member) sizeof(type)
 #define offsetof(TYPE, MEMBER) __builtin_offsetof(TYPE, MEMBER)
 #define offsetofend(TYPE, MEMBER) (offsetof(TYPE, MEMBER) + sizeof_field(TYPE, MEMBER))
+// The minimum and maximum with a type argument, i.e., max_t(int, L1_CACHE_BYTES, ARCH_MIN_TASKALIGN), are conditional expressions of the casts of the values.
+#define min_t(type, x, y) ((type)(x) < (type)(y) ? (type)(x) : (type)(y))
+#define max_t(type, x, y) ((type)(x) > (type)(y) ? (type)(x) : (type)(y))
+#define clamp_t(type, val, lo, hi) min_t(type, max_t(type, val, lo), hi)
 // The log levels concatenated with the format of printk, i.e., printk(KERN_ALERT "BUG: ..."), are defined like the kernel does.
 #define KERN_SOH "\001"
 #define KERN_EMERG KERN_SOH "0"

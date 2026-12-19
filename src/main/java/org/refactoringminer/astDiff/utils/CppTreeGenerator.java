@@ -310,6 +310,8 @@ public class CppTreeGenerator {
 		//the start and end offsets in the file of the calls of macros used as types, which are names in the code parsed again,
 		//i.e., STACK_OF(X509_EXTENSION) in const STACK_OF(X509_EXTENSION) *exts
 		private Map<Integer, Integer> macroTypes = Map.of();
+		//the calls of the macros expanded to their arguments, whose names and parentheses are blanked in the code parsed again, i.e., TESTONLY(i =) in TESTONLY(i =) f(x);
+		private List<int[]> passThroughCalls = List.of();
 		//the start and end offsets of the macro expansions, and of the calls of the prototype macros blanked for the parser
 		private int[][] expansions;
 		//the offsets in the file of the code parsed again, which a statement covering all of it does not parse again
@@ -991,6 +993,7 @@ public class CppTreeGenerator {
 				IASTTranslationUnit reparsed = parseFragment(keywords + "\n" + code);
 				if(CppFileProcessor.problems(reparsed) < CppFileProcessor.problems(translationUnit)) {
 					translationUnit = reparsed;
+					code = keywords + "\n" + code;
 					prefix = keywords + "\n" + prefix;
 					for(int[] insertion : insertions) {
 						insertion[0] += keywords.length() + 1;
@@ -1013,9 +1016,11 @@ public class CppTreeGenerator {
 				for(int length : lengths) {
 					declarations.append("struct ").append("_".repeat(length)).append(";\n");
 				}
-				IASTTranslationUnit reparsed = parseFragment(declarations + prefix + withInsertions(maskedCode.toString(), inserted, start) + suffix);
+				String typesCode = declarations + prefix + withInsertions(maskedCode.toString(), inserted, start) + suffix;
+				IASTTranslationUnit reparsed = parseFragment(typesCode);
 				if(CppFileProcessor.problems(reparsed) < CppFileProcessor.problems(translationUnit)) {
 					translationUnit = reparsed;
+					code = typesCode;
 					prefix = declarations + prefix;
 					for(int[] insertion : insertions) {
 						insertion[0] += declarations.length();
@@ -1031,26 +1036,34 @@ public class CppTreeGenerator {
 			return nodes;
 		}
 		//the return statements in the arguments of macros, i.e., return index.GetUndoPos() in WITH_LOCK(::cs_main, return index.GetUndoPos()) of Bitcoin Core,
-		//are parsed with their return blanked, when the code has problems with it and fewer without it
+		//are parsed with their return blanked, and the type arguments of macros made of keywords, i.e., int in max_t(int, a, b) of linux or float
+		//in CV_MAT_ELEM(*m, float, y, x) = v of opencv, are parsed as names, when the code has problems without that and fewer with it
 		List<int[]> returnArguments = List.of();
 		try {
 			List<int[]> candidates = CppFileProcessor.problems(translationUnit) > 0 ? returnArguments(start, end) : List.of();
-			if(!candidates.isEmpty()) {
+			List<int[]> typeCandidates = CppFileProcessor.problems(translationUnit) > 0 ? keywordTypeArguments(start, end) : List.of();
+			if(!candidates.isEmpty() || !typeCandidates.isEmpty()) {
 				StringBuilder blankedCode = new StringBuilder(code);
 				int codeStart = code.length() - suffix.length() - (end - start) - inserted.values().stream().mapToInt(String::length).sum();
 				for(int[] argument : candidates) {
-					int offset = codeStart + argument[0] - start;
-					for(var entry : inserted.headMap(argument[0], true).entrySet()) {
-						offset += entry.getValue().length();
-					}
+					int offset = codeOffset(codeStart, argument[0], start, inserted);
 					if(blankedCode.substring(offset, offset + "return".length()).equals("return")) {
 						blankedCode.replace(offset, offset + "return".length(), " ".repeat("return".length()));
+					}
+				}
+				for(int[] argument : typeCandidates) {
+					int offset = codeOffset(codeStart, argument[0], start, inserted);
+					for(int k = 0; k < argument[1] - argument[0]; k++) {
+						blankedCode.setCharAt(offset + k, '_');
 					}
 				}
 				IASTTranslationUnit reparsed = parseFragment(blankedCode.toString());
 				if(CppFileProcessor.problems(reparsed) < CppFileProcessor.problems(translationUnit)) {
 					translationUnit = reparsed;
 					returnArguments = candidates;
+					for(int[] argument : typeCandidates) {
+						masked.put(argument[0], argument[1]);
+					}
 				}
 			}
 		}
@@ -1063,6 +1076,7 @@ public class CppTreeGenerator {
 		source.insertions = insertions;
 		source.maskedArguments = masked;
 		source.macroTypes = macroTypes;
+		source.passThroughCalls = passThroughCalls;
 		source.start = start;
 		source.end = end;
 		try {
@@ -1136,6 +1150,65 @@ public class CppTreeGenerator {
 		return nodes;
 	}
 
+	//the offset in the code parsed again of the offset in the file
+	private static int codeOffset(int codeStart, int offset, int start, TreeMap<Integer, String> inserted) {
+		int result = codeStart + offset - start;
+		for(var entry : inserted.headMap(offset, true).entrySet()) {
+			result += entry.getValue().length();
+		}
+		return result;
+	}
+
+	//the start and end of each argument of a call that is a type made of keywords on one line, i.e., int in max_t(int, a, b) or unsigned long in f(unsigned long, x),
+	//but not of a cast, i.e., (int) in f((int)x), nor of sizeof(int)
+	private List<int[]> keywordTypeArguments(int start, int end) {
+		List<int[]> arguments = new ArrayList<>();
+		List<int[]> tokens = new ArrayList<>();
+		for(int offset = skip(start, end); offset < end; offset = skip(offset + Math.max(1, tokenAt(offset).length()), end)) {
+			tokens.add(new int[] {offset, Math.min(offset + Math.max(1, tokenAt(offset).length()), end)});
+		}
+		for(int i = 2; i < tokens.size(); i++) {
+			String previous = tokenText(tokens.get(i - 1));
+			if(!TYPE_KEYWORDS.contains(tokenText(tokens.get(i))) || tokenText(tokens.get(i)).equals("auto") || !(previous.equals("(") || previous.equals(","))) {
+				continue;
+			}
+			int last = i;
+			while(last + 1 < tokens.size() && (TYPE_KEYWORDS.contains(tokenText(tokens.get(last + 1))) && !tokenText(tokens.get(last + 1)).equals("auto")
+					|| tokenText(tokens.get(last + 1)).equals("*"))) {
+				last++;
+			}
+			if(last + 1 >= tokens.size() || !(tokenText(tokens.get(last + 1)).equals(",") || tokenText(tokens.get(last + 1)).equals(")"))
+					|| content.substring(tokens.get(i)[0], tokens.get(last)[1]).contains("\n")) {
+				continue;
+			}
+			//the call of the arguments, whose name is not a keyword
+			int depth = 0;
+			int open = i - 1;
+			for(; open >= 0; open--) {
+				String token = tokenText(tokens.get(open));
+				if(token.equals(")")) {
+					depth++;
+				}
+				else if(token.equals("(")) {
+					if(depth == 0) {
+						break;
+					}
+					depth--;
+				}
+			}
+			if(open < 1) {
+				continue;
+			}
+			String callee = tokenText(tokens.get(open - 1));
+			if(!isIdentifierStart(callee.charAt(0)) || KEYWORDS.contains(callee)) {
+				continue;
+			}
+			arguments.add(new int[] {tokens.get(i)[0], tokens.get(last)[1]});
+			i = last;
+		}
+		return arguments;
+	}
+
 	//the start of the return and the end of each argument of a call starting with return, i.e., return m_chain.Height() in WITH_LOCK(::cs_main, return m_chain.Height())
 	private List<int[]> returnArguments(int start, int end) {
 		List<int[]> arguments = new ArrayList<>();
@@ -1177,6 +1250,10 @@ public class CppTreeGenerator {
 			if(enclosing == null) {
 				continue;
 			}
+			//the return statement of the code parsed again inside the code parsed again
+			if(enclosing.type.equals("return_statement") && enclosing.start == argument[0]) {
+				return;
+			}
 			for(int i = 0; i < enclosing.children.size(); i++) {
 				Node child = enclosing.children.get(i);
 				if(child.start == expressionStart && child.end == argument[1]) {
@@ -1208,6 +1285,11 @@ public class CppTreeGenerator {
 			}
 		}
 		if(enclosing == null) {
+			addPassThroughCallAroundStatement(nodes, call);
+			return;
+		}
+		//a call around statements in a block, i.e., VVA_ONLY( a = b; ) between the statements of a block
+		if(enclosing.type.equals("compound_statement") && addPassThroughCallAroundStatement(enclosing.children, call)) {
 			return;
 		}
 		//the tokens that the conversion did not already add, i.e., the ) of the call at the end of a type definition
@@ -1227,6 +1309,37 @@ public class CppTreeGenerator {
 			enclosing.children.add(leaf);
 		}
 		enclosing.children.sort(Comparator.comparingInt(child -> child.start));
+	}
+
+	//a call around a part of a statement, i.e., TESTONLY(i =) in TESTONLY(i =) f(x);, or around statements, i.e., VVA_ONLY( a = b; ), is in the statement,
+	//whose name and opening parenthesis start it, and whose closing parenthesis is a leaf of the smallest node around it
+	private boolean addPassThroughCallAroundStatement(List<Node> nodes, int[] call) {
+		//without the tokens of the call that the conversion added between the statements
+		Set<Integer> callTokens = Set.of(call[0], call[2], call[3]);
+		List<Node> overlapping = nodes.stream().filter(node -> node.start < call[3] && node.end > call[2] && !(node.leaf && callTokens.contains(node.start))).toList();
+		if(overlapping.size() != 1 || overlapping.get(0).leaf || !(overlapping.get(0).type.endsWith("statement") || overlapping.get(0).type.equals("declaration"))) {
+			return false;
+		}
+		Node statement = overlapping.get(0);
+		nodes.removeIf(node -> node.leaf && callTokens.contains(node.start));
+		statement.start = Math.min(statement.start, call[0]);
+		statement.end = Math.max(statement.end, call[3] + 1);
+		Set<Integer> starts = new HashSet<>();
+		for(Node descendant : descendants(statement)) {
+			if(descendant.leaf) {
+				starts.add(descendant.start);
+			}
+		}
+		for(Node leaf : List.of(leaf("identifier", call[0], call[1]), leaf("(", call[2], call[2] + 1), leaf(")", call[3], call[3] + 1))) {
+			if(starts.contains(leaf.start)) {
+				continue;
+			}
+			Node enclosing = smallestEnclosing(statement, leaf.start, leaf.end);
+			leaf.parent = enclosing;
+			enclosing.children.add(leaf);
+			enclosing.children.sort(Comparator.comparingInt(child -> child.start));
+		}
+		return true;
 	}
 
 	//the smallest node that is not a leaf and contains the offsets
@@ -1464,6 +1577,27 @@ public class CppTreeGenerator {
 
 	//the end of the calls of macros at the start of the code between the offsets, each at the end of its line and followed by code that is not a body,
 	//a semicolon or a comma, or the start when there is none
+	//the calls of macros expanded to members, on their own lines without a semicolon, followed by a member, which CDT parsed as one problem,
+	//i.e., FORMAT_PARSE(FORMAT_FLAG('x', formatAddressOnly) ..., PHLWINDOW) before template <typename FormatContext> auto format(...) {...} of Hyprland,
+	//are call statements, and the member is parsed again without them, or null
+	private Node leadingMacroCallMembers(int start, int end) {
+		int callsEnd = leadingMacroCallsEnd(start, end);
+		if(callsEnd <= start) {
+			return null;
+		}
+		List<Node> calls = macroCallsInGap(start, callsEnd);
+		if(calls.isEmpty()) {
+			return null;
+		}
+		List<Node> members = reparse(skip(callsEnd, end), end, Context.CLASS);
+		if(members.isEmpty() || failed(members)) {
+			return null;
+		}
+		List<Node> nodes = new ArrayList<>(calls);
+		nodes.addAll(members);
+		return inline(nodes);
+	}
+
 	private int leadingMacroCallsEnd(int start, int end) {
 		int callsEnd = start;
 		int offset = skip(start, end);
@@ -1701,6 +1835,40 @@ public class CppTreeGenerator {
 			if(parsed.size() == 1 && parsed.get(0).type.equals("compound_statement") && !failed(parsed)) {
 				parsed.get(0).parent = null;
 				return parsed.get(0);
+			}
+		}
+		//calls of macros one after the other, i.e., FORMAT_FLAG('x', formatAddressOnly) FORMAT_FLAG('m', formatMonitor) in FORMAT_PARSE(...) of Hyprland,
+		//whose expansions are joined, which are the calls
+		List<int[]> calls = new ArrayList<>();
+		int callStart = skip(start, end);
+		while(callStart < end && isIdentifierStart(content.charAt(callStart)) && !KEYWORDS.contains(tokenAt(callStart))) {
+			int callOpen = skip(callStart + tokenAt(callStart).length(), end);
+			int callClose = callOpen < end && tokenAt(callOpen).equals("(") ? matching(callOpen, end) : end;
+			if(callClose >= end) {
+				break;
+			}
+			calls.add(new int[] {callStart, callClose + 1});
+			callStart = skip(callClose + 1, end);
+		}
+		if(calls.size() > 1 && callStart >= end) {
+			List<Node> expressions = new ArrayList<>();
+			for(int[] call : calls) {
+				Node expression = macroArgument(call[0], call[1]);
+				if(expression.type.equals("ERROR")) {
+					return expression.start == start && expression.end == end ? expression : error(start, end);
+				}
+				expressions.add(expression);
+			}
+			return inline(expressions);
+		}
+		//statements, i.e., return SQLITE_IOERR_ACCESS; in SimulateIOError( return SQLITE_IOERR_ACCESS; ) of sqlite
+		if(content.substring(start, end).stripTrailing().endsWith(";")) {
+			List<Node> argumentStatements = reparse(start, end, Context.BLOCK);
+			if(!argumentStatements.isEmpty() && !failed(argumentStatements)) {
+				for(Node statement : argumentStatements) {
+					statement.parent = null;
+				}
+				return argumentStatements.size() == 1 ? argumentStatements.get(0) : inline(argumentStatements);
 			}
 		}
 		//the parameters of a function in parentheses, i.e., (const HloInstruction& instr) in MOCK_METHOD(absl::StatusOr<X>, GetDefaultConfig, (const HloInstruction& instr), (override));
@@ -2808,8 +2976,10 @@ public class CppTreeGenerator {
 			if(definition.isActive() && definition instanceof IASTPreprocessorFunctionStyleMacroDefinition && definition.getExpansion().isBlank()) {
 				emptyFunctionMacros.add(definition.getName().toString());
 			}
+			//or to all its arguments, i.e., TESTONLY in TESTONLY(i =) f(x); with #define TESTONLY(...) __VA_ARGS__ of the model
 			if(definition.isActive() && definition instanceof IASTPreprocessorFunctionStyleMacroDefinition function && function.getParameters().length == 1
-					&& definition.getExpansion().strip().equals(function.getParameters()[0].getParameter())) {
+					&& (definition.getExpansion().strip().equals(function.getParameters()[0].getParameter())
+							|| function.getParameters()[0].getParameter().equals("...") && definition.getExpansion().strip().equals("__VA_ARGS__"))) {
 				passThroughMacros.add(definition.getName().toString());
 			}
 		}
@@ -3010,6 +3180,9 @@ public class CppTreeGenerator {
 				Node call = context == Context.CLASS ? macroCallStatement(start(declaration), end(declaration), true) : null;
 				if(call == null) {
 					call = macroTypeDeclaration(start(declaration), end(declaration), context);
+				}
+				if(call == null && context == Context.CLASS) {
+					call = leadingMacroCallMembers(start(declaration), end(declaration));
 				}
 				return call != null ? call : error(start(declaration), end(declaration));
 			}
@@ -4707,7 +4880,9 @@ public class CppTreeGenerator {
 			//the call of a macro used as a statement without a semicolon after it, i.e., MUTEX_LOGIC( sqlite3_mutex *pMutex; ) of SQLite or UNITTEST_BEGIN(t1610_setup()) of curl,
 			//is a call statement like the same call in an inactive branch, instead of its code parsed again without the macro,
 			//i.e., a declaration of the type MUTEX_LOGIC( sqlite3_mutex *pMutex; ) or an ERROR for an argument holding statements
-			if(reparse(statement) && !blockInCode(statement) && content.substring(start(statement), end).stripTrailing().endsWith(")")) {
+			//unless the macro is expanded to its arguments, i.e., MUTEX_LOGIC with #define MUTEX_LOGIC(...) __VA_ARGS__ of the model, whose argument is the statement
+			if(reparse(statement) && !blockInCode(statement) && content.substring(start(statement), end).stripTrailing().endsWith(")")
+					&& !passThroughMacros.contains(tokenAt(skip(start(statement), end)))) {
 				Node call = macroCallStatement(start(statement), end, true);
 				if(call != null) {
 					children.add(call);
@@ -4764,6 +4939,12 @@ public class CppTreeGenerator {
 	private List<Node> macroCallsInGap(int start, int end) {
 		List<Node> calls = new ArrayList<>();
 		int offset = skip(start, end);
+		//not the call of a macro expanded to its arguments, which are the statement after it, i.e., VVA_ONLY( in VVA_ONLY( a = b; )
+		for(int[] call : source.passThroughCalls) {
+			if(offset == call[0]) {
+				return List.of();
+			}
+		}
 		while(offset < end) {
 			if(!isIdentifierStart(content.charAt(offset)) || KEYWORDS.contains(tokenAt(offset))) {
 				return List.of();
@@ -5259,7 +5440,15 @@ public class CppTreeGenerator {
 		}
 		children.add(node("lambda_capture_specifier", open, close + 1, captures));
 		ICPPASTFunctionDeclarator declarator = lambda.getDeclarator();
-		if(declarator != null && hasLocation(declarator) && end(declarator) > start(declarator)) {
+		IASTTypeId trailing = declarator != null ? declarator.getTrailingReturnType() : null;
+		if(declarator != null && hasLocation(declarator) && content.charAt(skip(start(declarator), end(declarator))) != '(' && trailing != null && hasLocation(trailing)) {
+			//the return type of a lambda without parameters of C++23, i.e., -> PHLWINDOW in [this] -> PHLWINDOW {...}, which the model parses with empty parentheses
+			int arrow = findLast("->", close + 1, start(trailing));
+			Node returnType = typeDescriptor(trailing);
+			Node trailingReturnType = node("trailing_return_type", arrow, returnType.end, List.of(returnType));
+			children.add(node("abstract_function_declarator", arrow, returnType.end, List.of(trailingReturnType)));
+		}
+		else if(declarator != null && hasLocation(declarator) && end(declarator) > start(declarator)) {
 			Node function = functionDeclarator(declarator, null, true);
 			children.add(function);
 		}

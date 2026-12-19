@@ -1885,6 +1885,11 @@ public class CppFileProcessor {
 							definitions.add("#define " + declarationCall.group(1) + "(...)");
 							declarationCall.region(declarationCall.end(), end);
 						}
+						//also with calls in the arguments, on several lines, i.e., FORMAT_PARSE(FORMAT_FLAG('x', formatAddressOnly) ..., PHLWINDOW) of Hyprland before a member function
+						String nestedCall = nestedDeclarationMacroCall(fileContent, location.getNodeOffset(), end);
+						if(nestedCall != null && !expanded.contains(nestedCall)) {
+							definitions.add("#define " + nestedCall + "(...)");
+						}
 						//the macros between a type and a pointer in the head of the declaration, i.e., FAR in void f(struct inflate_state FAR *state) {
 						int headEnd = end;
 						for(int i = location.getNodeOffset(); i < end; i++) {
@@ -2302,6 +2307,28 @@ public class CppFileProcessor {
 		return -1;
 	}
 
+	//the name of the macro called at the start of the declaration, with calls in its arguments, whose call ends its line without a semicolon or a body after it
+	private static String nestedDeclarationMacroCall(String fileContent, int offset, int end) {
+		Matcher call = MACRO_CALL_START.matcher(fileContent).region(offset, end);
+		if(!call.lookingAt() || !isMacroName(call.group(1))) {
+			return null;
+		}
+		int depth = 0;
+		for(int i = call.end() - 1; i < end; i++) {
+			char c = fileContent.charAt(i);
+			if(c == ';' || c == '{' || c == '}') {
+				return null;
+			}
+			if(c == '(') {
+				depth++;
+			}
+			else if(c == ')' && --depth == 0) {
+				return ownLine(fileContent, offset, i + 1) && nextNonWhitespace(fileContent, i + 1) != '{' ? call.group(1) : null;
+			}
+		}
+		return null;
+	}
+
 	//the name of the macro called at the offset whose argument is not an expression but a part of a statement, i.e., TESTONLY in TESTONLY( rc = ) f(x);,
 	//where code follows the call, in VVA_ONLY( a = b; ), whose argument has statements, or in TESTONLY( int rc2 );, whose argument is a declaration,
 	//but not a block, i.e., ASSERT_NO_THROW({ f(); }), nor several arguments without statements, i.e., ASSIGN_OR_RETURN(auto x, f(y)), or nothing
@@ -2408,8 +2435,13 @@ public class CppFileProcessor {
 		return last == ';' || last == '}';
 	}
 
+	//a lambda without parameters and with a return type of C++23, i.e., [this] -> PHLWINDOW { ... } of Hyprland, which CDT does not parse
+	private static final Pattern LAMBDA_WITHOUT_PARAMETERS = Pattern.compile("([=(,{]\\s*\\[[^\\[\\]\\n;]*\\]) -> (?=[A-Za-z_:][A-Za-z0-9_:<>, *&]*\\s*\\{)");
+
 	static IASTTranslationUnit parse(String filePath, String fileContent, boolean astDiff, String templates) throws CoreException {
-		FileContent content = FileContent.create(filePath, fileContent.toCharArray());
+		//is parsed with empty parentheses in place of the spaces around its arrow, [this]()->PHLWINDOW, so that the offsets of the code do not change
+		String parsedContent = fileContent.contains("] -> ") ? LAMBDA_WITHOUT_PARAMETERS.matcher(fileContent).replaceAll("$1()->") : fileContent;
+		FileContent content = FileContent.create(filePath, parsedContent.toCharArray());
 		Map<String, String> predefinedMacros = new HashMap<>();
 		String[] includeFiles = templates.isEmpty() ? new String[] {STUBS_FILE} : new String[] {STUBS_FILE, TEMPLATES_FILE};
 		//the headers of the analyzed files are not available, so the include paths are empty and only the stubs and the declarations found in the file are included

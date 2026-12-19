@@ -1348,6 +1348,7 @@ public class CppFileProcessor {
 	private static final String QT_STUB = stub("/cpp-stubs/qt.h");
 	private static final String CATCH2_STUB = stub("/cpp-stubs/catch2.h");
 	private static final String WINDOWS_STUB = stub("/cpp-stubs/windows.h");
+	private static final String OPENCV_STUB = stub("/cpp-stubs/opencv.h");
 	//the include of windows.h, in any case, i.e., #include <windows.h> or #include <Windows.h>
 	private static final Pattern WINDOWS_INCLUDE = Pattern.compile("#include\\s*[<\"](?i:windows\\.h)[>\"]");
 	//the test cases of Catch2 at the start of a line, with their names, i.e., TEST_CASE("Insert", "[document]") or SCENARIO("Insert")
@@ -1410,6 +1411,10 @@ public class CppFileProcessor {
 		if(fileContent.contains("STDMETHOD") || fileContent.contains("WINAPI") || fileContent.contains("__cdecl") || fileContent.contains("__stdcall") || fileContent.contains("LPARAM")
 				|| (fileContent.contains("indows.h") && WINDOWS_INCLUDE.matcher(fileContent).find())) {
 			stubs.append("\n").append(WINDOWS_STUB);
+		}
+		//the dispatch of OpenCV to the optimizations of the running CPU, i.e., CV_CPU_DISPATCH(fn, (args), CV_CPU_DISPATCH_MODES_ALL);
+		if(fileContent.contains("CV_CPU_DISPATCH(")) {
+			stubs.append("\n").append(OPENCV_STUB);
 		}
 		//only for the files using Qt, since signals, slots and emit are ordinary names elsewhere
 		if(usesQt(fileContent)) {

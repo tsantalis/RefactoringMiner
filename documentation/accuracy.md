@@ -441,13 +441,13 @@ As of **December 19, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|348  |  8  |  9  | 0.978  | 0.975|
+|**Total**|350  |  7  |  7  | 0.980  | 0.980|
 |Extract Method|18  |  1  |  2  | 0.947  | 0.900|
 |Inline Method| 2  |  0  |  0  | 1.000  | 1.000|
-|Move Method|297  |  5  |  2  | 0.983  | 0.993|
+|Move Method|297  |  4  |  2  | 0.987  | 0.993|
 |Move And Rename Method| 3  |  0  |  1  | 1.000  | 0.750|
 |Pull Up Method| 4  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|22  |  1  |  3  | 0.957  | 0.880|
+|Extract And Move Method|24  |  1  |  1  | 0.960  | 0.960|
 |Move And Inline Method| 1  |  1  |  0  | 0.500  | 1.000|
 |Move Code| 1  |  0  |  1  | 1.000  | 0.500|
 
@@ -465,11 +465,11 @@ every refactoring reported by RefactoringMiner is validated against the source c
 and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
 The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
 
-As of **December 18, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 19, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2573  | 179  | 202  | 0.935  | 0.927|
+|**Total**|2572  | 179  | 202  | 0.935  | 0.927|
 |Extract Method|92  |  6  |  9  | 0.939  | 0.911|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -477,7 +477,7 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 |Replace Attribute| 0  |  1  |  1  | 0.000  | 0.000|
 |Rename Method|143  | 16  | 19  | 0.899  | 0.883|
 |Inline Method|17  |  7  |  5  | 0.708  | 0.773|
-|Move Method|66  | 12  |  3  | 0.846  | 0.957|
+|Move Method|65  | 12  |  3  | 0.844  | 0.956|
 |Move And Rename Method|24  |  1  |  7  | 0.960  | 0.774|
 |Pull Up Method|48  |  0  |  7  | 1.000  | 0.873|
 |Move Class|81  |  0  |  2  | 1.000  | 0.976|
@@ -490,7 +490,7 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 |Extract Superclass|20  |  2  |  1  | 0.909  | 0.952|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|17  |  1  |  4  | 0.944  | 0.810|
-|Extract And Move Method|75  |  5  | 12  | 0.938  | 0.862|
+|Extract And Move Method|76  |  5  | 12  | 0.938  | 0.864|
 |Move And Inline Method| 3  |  0  |  3  | 1.000  | 0.500|
 |Extract Variable|40  |  8  |  3  | 0.833  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
@@ -527,7 +527,7 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 |Change Attribute Access Modifier|123  |  1  |  5  | 0.992  | 0.961|
 |Encapsulate Attribute|36  |  0  |  6  | 1.000  | 0.857|
 |Add Method Modifier|16  |  3  |  0  | 0.842  | 1.000|
-|Remove Method Modifier|12  |  2  |  0  | 0.857  | 1.000|
+|Remove Method Modifier|11  |  2  |  0  | 0.846  | 1.000|
 |Add Attribute Modifier|23  |  1  |  0  | 0.958  | 1.000|
 |Remove Attribute Modifier|16  |  0  |  0  | 1.000  | 1.000|
 |Change Class Access Modifier|22  |  2  |  0  | 0.917  | 1.000|

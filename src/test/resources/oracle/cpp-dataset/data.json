@@ -882,7 +882,7 @@
         "description": "Extract And Move Method public SetCandidateWindowPos(pos Point, rcClient PRectangle, lineHeight int) : void extracted from public ScintillaWin::SetCandidateWindowPos() : void in class ScintillaWin & moved to class ScintillaWin..IMContext",
         "comment": null,
         "validation": "TP",
-        "detectionTools": "Manual",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -2952,7 +2952,7 @@
         "description": "Extract And Move Method public ScharrDerivInvoker_SIMD(src const Mat&, dst Mat&, range const Range&) : void extracted from public cv::detail::ScharrDerivInvoker::operator ()(range const Range&) : void in class lkpyramid & moved to class lkpyramid.simd.cv.detail",
         "comment": null,
         "validation": "TP",
-        "detectionTools": "Manual",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]

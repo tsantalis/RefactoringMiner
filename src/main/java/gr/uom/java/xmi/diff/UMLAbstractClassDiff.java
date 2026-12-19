@@ -5325,6 +5325,28 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
+	//the counterpart of delegatesToAnotherRemovedOperation: the operation delegates to an operation of another class with the same name, which the previous model does not have, i.e., imc.SetCandidateWindowPos(...) in ScintillaWin::SetCandidateWindowPos(const IMContext &imc)
+	private boolean delegatesToAnotherAddedOperation(UMLOperation addedOperation) {
+		if(modelDiff == null || addedOperation.getBody() == null) {
+			return false;
+		}
+		String name = addedOperation.getName().contains("::") ? addedOperation.getName().substring(addedOperation.getName().lastIndexOf("::") + 2) : addedOperation.getName();
+		for(UMLClass nextModelClass : modelDiff.getChildModel().getClassList()) {
+			if(nextModelClass.getName().equals(addedOperation.getClassName())) {
+				continue;
+			}
+			for(UMLOperation operation : nextModelClass.getOperations()) {
+				if(operation.getName().equals(name) && addedOperation.delegatesTo(operation, this, modelDiff) != null) {
+					UMLAbstractClass previousModelClass = modelDiff.findClassInParentModel(nextModelClass.getName());
+					if(previousModelClass == null || !previousModelClass.containsOperationWithTheSameSignature(operation)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	private boolean literalIntersectionOrFormatting(List<LeafExpression> literals1, List<LeafExpression> literals2) {
 		Set<String> strippedLiterals1 = StringBasedHeuristics.convertToStringSet(literals1);
 		Set<String> intersection = new LinkedHashSet<>(strippedLiterals1);
@@ -5452,6 +5474,16 @@ public abstract class UMLAbstractClassDiff {
 			else if(mappings == 0 && !removedOperation.isConstructor() && !addedOperation.isConstructor() &&
 					removedOperation.getName().equals(addedOperation.getName()) && uniqueOperationName(removedOperation, addedOperation) &&
 					delegatesToAnotherRemovedOperation(removedOperation) &&
+					sameDeclaredReturnType(removedOperation, addedOperation) &&
+					!removedOperation.hasTestAnnotation() && !addedOperation.hasTestAnnotation()) {
+				mapperSet.add(operationBodyMapper);
+			}
+			//the only operation with this name before and after, with the same declared return type, whose parameters changed and which delegates to an operation with the same name
+			//added in another class, where its logic moved, whatever the single call statement mapped to, i.e., SetCandidateWindowPos() {...} -> SetCandidateWindowPos(const IMContext &imc) { imc.SetCandidateWindowPos(PointMainCaret(), GetTextRectangle(), vs.lineHeight); }
+			//of ScintillaWin calling the method added in IMContext (notepad-plus-plus e85c3541)
+			else if(!removedOperation.isConstructor() && !addedOperation.isConstructor() &&
+					removedOperation.getName().equals(addedOperation.getName()) && uniqueOperationName(removedOperation, addedOperation) &&
+					delegatesToAnotherAddedOperation(addedOperation) &&
 					sameDeclaredReturnType(removedOperation, addedOperation) &&
 					!removedOperation.hasTestAnnotation() && !addedOperation.hasTestAnnotation()) {
 				mapperSet.add(operationBodyMapper);

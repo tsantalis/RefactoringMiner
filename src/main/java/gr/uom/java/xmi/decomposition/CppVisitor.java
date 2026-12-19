@@ -8,6 +8,10 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.eclipse.cdt.core.dom.ast.IASTPreprocessorMacroExpansion;
+import org.eclipse.cdt.core.dom.ast.IASTNode;
+import org.eclipse.cdt.core.dom.ast.IASTNodeLocation;
+import org.eclipse.cdt.core.dom.ast.IASTMacroExpansionLocation;
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression;
 import org.eclipse.cdt.core.dom.ast.IASTInitializerClause;
 import org.eclipse.cdt.core.dom.ast.IFunction;
@@ -324,6 +328,40 @@ public class CppVisitor extends ASTVisitor implements ExpressionElements {
 
 	private AbstractExpression part(IASTExpression part, CodeElementType codeElementType, int[] from, int[] to) {
 		return new AbstractExpression(new LocationInfo(sourceFolder, filePath, part, codeElementType, fileContent), singleLine(part.getRawSignature()), ExpressionElements.slice(this, from, to));
+	}
+
+	//the name of an identifier that CDT took from an argument of a macro expanded in the file, whose raw signature is the whole macro call,
+	//i.e., ScharrDerivInvoker_SIMD and src in CV_CPU_DISPATCH(ScharrDerivInvoker_SIMD, (src, dst, range), CV_CPU_DISPATCH_MODES_ALL) of opencv 00833f98,
+	//found in the arguments of the macro call, since the image locations of the names are not computed without the AST diff
+	public static String rawSignature(IASTNode node) {
+		IASTNodeLocation[] locations = node.getNodeLocations();
+		if(node instanceof IASTIdExpression id && locations.length == 1 && locations[0] instanceof IASTMacroExpansionLocation expansionLocation) {
+			IASTPreprocessorMacroExpansion expansion = expansionLocation.getExpansion();
+			String name = id.getName().toString();
+			String call = expansion.getRawSignature();
+			int arguments = call.indexOf('(');
+			if(!name.isEmpty() && arguments > 0 && containsIdentifier(call, name, arguments)) {
+				return name;
+			}
+		}
+		return node.getRawSignature();
+	}
+
+	//the identifier occurs in the code after the index as a whole identifier, not qualified by a scope, i.e., src in (src, dst, range) but not in src_ or cv::src
+	private static boolean containsIdentifier(String code, String identifier, int from) {
+		for(int index = code.indexOf(identifier, from); index >= 0; index = code.indexOf(identifier, index + 1)) {
+			int end = index + identifier.length();
+			boolean startsIdentifier = index == 0 || !(isIdentifierPart(code.charAt(index - 1)) || code.charAt(index - 1) == ':');
+			boolean endsIdentifier = end == code.length() || !isIdentifierPart(code.charAt(end));
+			if(startsIdentifier && endsIdentifier) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean isIdentifierPart(char c) {
+		return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
 	}
 
 	public static String singleLine(String code) {

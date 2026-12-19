@@ -3440,6 +3440,13 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	private static boolean sameDirectoryCFunctions(UMLOperation operation1, UMLOperation operation2) {
+		String filePath1 = operation1.getLocationInfo().getFilePath();
+		String filePath2 = operation2.getLocationInfo().getFilePath();
+		return (PathFileUtils.isCFile(filePath1) || PathFileUtils.isCppFile(filePath1)) && (PathFileUtils.isCFile(filePath2) || PathFileUtils.isCppFile(filePath2)) &&
+				directory(filePath1).equals(directory(filePath2));
+	}
+
 	private static String directory(String filePath) {
 		return filePath.contains("/") ? filePath.substring(0, filePath.lastIndexOf("/")) : "";
 	}
@@ -8908,9 +8915,10 @@ public class UMLModelDiff {
 		if(!nested) {
 			CallTreeNode root = new CallTreeNode(mapper.getContainer1(), addedOperation, addedOperationInvocation);
 			CallTree callTree = new CallTree(root);
-			//filter added operations in the same class as addedOperation.getClassName()
+			//filter added operations in the same class as addedOperation.getClassName(), or the C/C++ functions added in the files of the same directory,
+			//i.e., ScharrDerivInvoker_impl of lkpyramid.dispatch.cpp calling ScharrDerivInvoker_SIMD of lkpyramid.simd.hpp (opencv 00833f98)
 			List<UMLOperation> filteredAddedOperations = addedOperations.stream()
-					.filter(op -> op.getClassName().equals(addedOperation.getClassName()) && !op.equals(addedOperation))
+					.filter(op -> (op.getClassName().equals(addedOperation.getClassName()) || sameDirectoryCFunctions(op, addedOperation)) && !op.equals(addedOperation))
 					.collect(Collectors.toList());
 			generateCallTree(addedOperation, root, callTree, umlClassDiff, filteredAddedOperations);
 			List<CallTreeNode> nodesInBreadthFirstOrder = callTree.getNodesInBreadthFirstOrder();
@@ -9041,6 +9049,15 @@ public class UMLModelDiff {
 		return elementTypes.size() == 1 ? elementTypes.get(0) : null;
 	}
 
+	//the class of the type, without the qualifiers, references and pointers of a C/C++ type, i.e., IMContext for const IMContext& imc in imc.SetCandidateWindowPos(...) (notepad-plus-plus e85c3541)
+	private static String classType(UMLType type, AbstractCall invocation) {
+		String filePath = invocation.getLocationInfo().getFilePath();
+		if(PathFileUtils.isCFile(filePath) || PathFileUtils.isCppFile(filePath)) {
+			return type.getClassType().replaceAll("\\b(const|volatile|struct|class|enum|union)\\b", "").replaceAll("[&*\\s]", "");
+		}
+		return type.getClassType();
+	}
+
 	private boolean conflictingExpression(AbstractCall invocation, UMLOperation addedOperation, Map<String, Set<VariableDeclaration>> variableDeclarationMap, Map<String, VariableDeclaration> childFieldDeclarationMap) {
 		String expression = invocation.getExpression();
 		if(expression != null && expression.startsWith(invocation.getLANG().THIS_DOT)) {
@@ -9065,7 +9082,7 @@ public class UMLModelDiff {
 						classDiff.getNewSuperclass().equals(type) && callThroughSupertype(addedOperation, type)) {
 					superclassRelationship = true;
 				}
-				if(type != null && !(type instanceof InferredType) && !addedOperation.getNonQualifiedClassName().equals(type.getClassType()) && !superclassRelationship) {
+				if(type != null && !(type instanceof InferredType) && !addedOperation.getNonQualifiedClassName().equals(classType(type, invocation)) && !superclassRelationship) {
 					return true;
 				}
 			}

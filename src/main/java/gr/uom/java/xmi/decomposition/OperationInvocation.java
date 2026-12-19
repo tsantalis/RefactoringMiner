@@ -1703,10 +1703,10 @@ public class OperationInvocation extends AbstractCall {
 		this.arguments = new ArrayList<String>();
 		this.numberOfArguments = arguments.length;
 		for(IASTInitializerClause arg : arguments) {
-			this.arguments.add(CppVisitor.singleLine(arg.getRawSignature()));
+			this.arguments.add(CppVisitor.singleLine(CppVisitor.rawSignature(arg)));
 		}
 		if (nameExpr instanceof IASTIdExpression) {
-			this.methodName = CppVisitor.singleLine(nameExpr.getRawSignature());
+			this.methodName = CppVisitor.singleLine(CppVisitor.rawSignature(nameExpr));
 		}
 		else if(nameExpr instanceof IASTFieldReference fieldReference) {
 			IASTExpression expr = fieldReference.getFieldOwner();

@@ -24587,8 +24587,8 @@
         "validators": "Nikos"
       },
       {
-        "type": "Move Method",
-        "description": "Move Method public SetRumble(controller XRControllerActionSide, strength float, duration float) : bool from class VRstudios.XRInput to public SetRumble(controller XRControllerRumbleSide, strength float, duration float) : bool from class VRstudios.API.InputManager_Old",
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SetRumble(controller XRControllerRumbleSide, strength float, duration float) : bool extracted from public SetRumble(controller XRControllerActionSide, strength float, duration float) : bool in class VRstudios.XRInput & moved to class VRstudios.API.InputManager_Old",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -24596,15 +24596,7 @@
       },
       {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type controller : XRControllerActionSide to controller : XRControllerRumbleSide in method public SetRumble(controller XRControllerRumbleSide, strength float, duration float) : bool from class VRstudios.API.InputManager_Old",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Remove Method Modifier",
-        "description": "Remove Method Modifier static in method public SetRumble(controller XRControllerActionSide, strength float, duration float) : bool from class VRstudios.XRInput",
+        "description": "Change Parameter Type controller : XRControllerActionSide to controller : XRControllerRumbleSide in method public SetRumble(controller XRControllerRumbleSide, strength float, duration float) : bool from class VRstudios.XRInput",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

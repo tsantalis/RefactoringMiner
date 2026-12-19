@@ -64,6 +64,8 @@ public class StringBasedHeuristics {
 	protected static final Pattern SPLIT_CONCAT_STRING_PATTERN = Pattern.compile("(\\s)*( \\+ )(\\s)*");
 	private static final Pattern TEMPLATE_VARIABLE = Pattern.compile("\\$\\{(\\w+)\\}");
 	protected static final Pattern SPLIT_COMMA_PATTERN = Pattern.compile("(\\s)*(\\,)(\\s)*");
+	//a variable accessed through other variables, i.e., vs.lineHeight or pdoc->lines
+	private static final Pattern QUALIFIED_VARIABLE_PATTERN = Pattern.compile("[A-Za-z_][A-Za-z0-9_]*((\\.|->)[A-Za-z_][A-Za-z0-9_]*)+");
 	protected static final Pattern SPLIT_TAB_PATTERN = Pattern.compile("(\\s)*(\\\\t)(\\s)*");
 
 	//the receiver of the Kotlin apply scope function, whose lambda contains the statement, i.e., RealCall(x) in RealCall(x).apply { y = z }
@@ -2698,12 +2700,23 @@ public class StringBasedHeuristics {
 					boolean singleVariableIntersection = false;
 					if(filteredIntersection.size() == 1 && !(statement1.isLogCall() && statement2.isLogCall())) {
 						String next = filteredIntersection.iterator().next();
+						//the last token of both statements ends with the parentheses closing the calls and the statement termination,
+						//i.e., vs.lineHeight);\n of CandForm.rcArea.bottom = static_cast<int>(pos.y + vs.lineHeight); and imc.SetCandidateWindowPos(PointMainCaret(), GetTextRectangle(), vs.lineHeight); (notepad-plus-plus e85c3541)
+						String nextWithoutClosing = next.replaceFirst("[);\\s]+$", "");
 						List<LeafExpression> variables1 = statement1.getVariables();
 						for(LeafExpression variable : variables1) {
-							if(variable.getString().equals(next)) {
+							if(variable.getString().equals(next) || variable.getString().equals(nextWithoutClosing)) {
 								singleVariableIntersection = true;
 								break;
 							}
+						}
+						//a field access of C/C++, whose names are separate variables, i.e., vs and lineHeight of vs.lineHeight
+						if(!singleVariableIntersection && QUALIFIED_VARIABLE_PATTERN.matcher(nextWithoutClosing).matches()) {
+							Set<String> variableNames1 = new HashSet<>();
+							for(LeafExpression variable : variables1) {
+								variableNames1.add(variable.getString());
+							}
+							singleVariableIntersection = variableNames1.containsAll(Arrays.asList(nextWithoutClosing.split("\\.|->")));
 						}
 					}
 					if(!singleVariableIntersection) {

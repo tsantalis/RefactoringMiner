@@ -273,7 +273,7 @@ final class Parser {
 	}
 
 	Edition currentEdition() {
-		return input.edition();
+		return input.edition(pos);
 	}
 
 	/** A node in progress: completed with a kind, or abandoned. */

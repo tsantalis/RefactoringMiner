@@ -18,7 +18,6 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 
-import extension.base.lang.rust.Grammar.TopEntryPoint;
 
 /**
  * Compares the parser with the tree dumps of rust-analyzer's parser tests (crates/parser/src/tests.rs), from the rust-analyzer

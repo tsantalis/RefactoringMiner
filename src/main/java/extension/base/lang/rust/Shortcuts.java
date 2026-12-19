@@ -22,7 +22,7 @@ public final class Shortcuts {
 	}
 
 	public static Input toInput(LexedStr lexed, Edition edition) {
-		Input result = new Input(lexed.length(), edition);
+		Input result = new Input(lexed.length());
 		boolean wasJoint = false;
 		for(int i = 0; i < lexed.length(); i++) {
 			SyntaxKind kind = lexed.kind(i);
@@ -31,13 +31,13 @@ public final class Shortcuts {
 			}
 			else if(kind == IDENT) {
 				SyntaxKind contextual = SyntaxKind.fromContextualKeyword(lexed.text(i), edition);
-				result.pushIdent(contextual != null ? contextual : IDENT);
+				result.pushIdent(contextual != null ? contextual : IDENT, edition);
 			}
 			else {
 				if(wasJoint) {
 					result.wasJoint();
 				}
-				result.push(kind);
+				result.push(kind, edition);
 				//a float with a fractional part is joint, which tells the parser how to split it in a field access
 				if(kind == FLOAT_NUMBER) {
 					if(!lexed.text(i).endsWith(".")) {

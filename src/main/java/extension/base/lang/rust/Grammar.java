@@ -96,11 +96,6 @@ final class Grammar {
 
 	// entry points: grammar::entry::top
 
-	/** The entry points of a whole text. */
-	enum TopEntryPoint {
-		SOURCE_FILE, MACRO_STMTS, MACRO_ITEMS, PATTERN, TYPE, EXPR, META_ITEM
-	}
-
 	static void parse(Parser p, TopEntryPoint entryPoint) {
 		switch(entryPoint) {
 		case SOURCE_FILE:

@@ -1,6 +1,6 @@
 # Spike: a Rust parser in Java, ported from rust-analyzer
 
-Date: 2026-12-19. Status: in progress (steps 1 to 5 done; steps 5 to 8 port the macro expansion of `macro_rules!`, step 6 next).
+Date: 2026-12-19. Status: in progress (steps 1 to 6 done; steps 5 to 8 port the macro expansion of `macro_rules!`, step 7 next).
 
 ## Progress
 
@@ -79,7 +79,7 @@ Steps:
   - Test: `RustTreeGeneratorTest` compares the trees of 4 files of `src/test/resources/rust-trees` (items, expressions, comments, macros; 1,046 nodes), which are identical to tree-sitter's, and checks the labels and the UTF-16 positions of the leaves. It needs no test data from outside.
   - Time: the tree takes about 800 ms on top of the 490 ms of parsing for the corpus (warm JVM, best of 6 runs), 1.3 s in all, against 1.7 s for tree-sitter's parsing alone. No profile hotspot stands out: the GumTree trees, the comment placement and the range computation each take a small share.
 - [x] 5. Token trees: the `tt` crate (`lib.rs`, `leaf_types.rs`, `iter.rs`, `buffer.rs`, and the API of `storage.rs` without its compressed encoding) and the parts of `span` it uses (`Span`, `SpanAnchor`, the root `SyntaxContext`s). Check: unit tests of the builder, the iterators, the cursor, the glued punctuation, the literals and the display and debug forms; the full check comes with the dumps of steps 6 to 8.
-  - 2026-12-19, done. Files in `src/main/java/extension/base/lang/rust/tt/` (about 1,500 lines of Java for the 2,700 lines of the crate, of which 1,400 are the compressed storage):
+  - 2026-12-19, done in 7fabb40ae7. Files in `src/main/java/extension/base/lang/rust/tt/` (about 1,500 lines of Java for the 2,700 lines of the crate, of which 1,400 are the compressed storage):
     - the token trees: `TokenTree` (sealed: `Leaf` or `Subtree`), `Leaf` (sealed: `Literal`, `Punct`, `Ident`), `Delimiter`, `DelimSpan`, `DelimiterKind`, `Spacing`, `IdentKind`, `LitKind`;
     - the storage: `TopSubtree` and `TopSubtreeBuilder` (`storage.rs`), `TokenTreesView` and `SubtreeView` (`lib.rs`), `TtIter` and `TtElement` (`iter.rs`), `Cursor` (`buffer.rs`), and `Tt` (`pretty`, `transform_tt`, `literal_from_lexer`, `literal_from_str`);
     - the spans: `Span`, `SpanAnchor`, `ErasedFileAstId`, `SyntaxContext`, with the debug form of rust-analyzer's dumps (`1:Root[0000, 0]@0..3#ROOT2024`).
@@ -90,7 +90,20 @@ Steps:
     - A span's range is in UTF-16 units, as our trees; rust-analyzer's are UTF-8 bytes, converted where the dumps are compared (as in step 2).
     - The non-root `SyntaxContext`s are interned in rust-analyzer's database; the port gives a context an id, its edition and its parent, and the expansion makes them (step 7).
     - `tt` has no tests of its own in rust-analyzer. Test: `TtTest` (12 cases, no outside data) checks the builder, the views, the iterator, the cursor, the glued punctuation, `transform_tt`, the literals and the display, pretty and debug forms, with expected values derived from the Rust code.
-- [ ] 6. `syntax-bridge`: syntax tree to token trees with the span map (`syntax_node_to_token_tree`, `parse_to_token_tree`), token trees to parser input (`to_parser_input`) and back to a syntax tree (`token_tree_to_syntax_node`), and `prettify_macro_expansion`. Check: the tests of the crate (`tests.rs` and `prettify_macro_expansion.rs`), and a corpus round trip: the token tree of every macro call of the corpus (§4.2) gives back its tokens and spans.
+- [x] 6. `syntax-bridge`: syntax tree to token trees with the span map (`syntax_node_to_token_tree`, `parse_to_token_tree`), token trees to parser input (`to_parser_input`) and back to a syntax tree (`token_tree_to_syntax_node`), and `prettify_macro_expansion`. Check: the tests of the crate (`tests.rs` and `prettify_macro_expansion.rs`), and a corpus round trip: the token tree of every macro call of the corpus (§4.2) gives back its tokens and spans.
+  - 2026-12-19. Files in `src/main/java/extension/base/lang/rust/syntaxbridge/` (about 1,400 lines of Java, with the parser changes below, for the 1,800 lines of the crate):
+    - `SyntaxBridge` (`lib.rs`): `syntaxNodeToTokenTree` (and `…Modified` with the removed and appended tokens), `parseToTokenTree`, `parseToTokenTreeStaticSpan`, `tokenTreeToSyntaxNode`, the doc comment desugaring (`#[doc = r"…"]`), the converters (`RawConverter` for a text, `Converter` for a syntax node, which splits a punctuation token in characters) and `TtTreeSink`, which builds the tree of an expansion with its `SpanMap`;
+    - `ToParserInput` (`to_parser_input.rs`): the parser input of token trees, with the edition of each token's hygiene context;
+    - `PrettifyMacroExpansion` (`prettify_macro_expansion.rs`): the text of an expansion with spaces, newlines and indentation;
+    - `tt/SpanMap` (from `span/src/map.rs`): the spans of the ranges of an expansion's text.
+  - Parser changes: `TopEntryPoint` became a public enum of its own, `Input` carries an edition per token (rust-analyzer's `Input::push_with_edition`; the edition of a keyword depends on its token in an expansion), `RustParser.parse(Input, TopEntryPoint)` parses token trees, `SyntaxTreeBuilder` builds a tree from events, `RustParser.Parse` has `debugDump()` (rust-analyzer's `debug_dump` form), and `RustSyntaxNode` has the sibling and token navigation of rowan, with `Preorder` (rowan's `preorder_with_tokens`).
+  - Port findings:
+    - rust-analyzer's prettifier inserts whitespace tokens with its `SyntaxEditor` into a mutable copy of the tree; the port records the insertions and renders the text. Several insertions at one place come out in the reverse order of their making, and an insertion before an element is one after its previous sibling, as in the editor. rowan's `last_child` is the last child node, so a token after it (the `}` of a match) does not make it non-last.
+    - A string literal with a suffix (`""huh`) becomes an error literal, as in rust-analyzer's `literal_from_lexer`.
+  - Check (all pass):
+    - `SyntaxBridgeTest` (`RUST_ANALYZER` set): `punct_spacing` (24 annotated punctuations), `scientific_notation_field_access_recovers` (the `debug_dump` of `tests.rs`), the 9 `check_pretty` cases of `prettify_macro_expansion.rs`, and a round trip with no outside data (doc comments, lifetimes, floats of field accesses, spans).
+    - The Rust tests after the parser changes: `RustLexerTest` 84, `RustParserTest` 442, `TtTest` 12.
+    - Corpus (§4.2, 2,436 files), in 2.4 s: the 43,612 outermost `TOKEN_TREE`s of macro calls and attributes give token trees whose leaves and delimiters have the text and the range of their tokens (punctuations split in characters, lifetimes in `'` and a name, doc comments as attributes); and every file, lexed to a token tree and parsed back, gives the same token kinds and no new errors, except the ill-suffixed string above (1 file, as rust-analyzer).
 - [ ] 7. `mbe`: the parser of the rules (`parser.rs`, `lib.rs`), the matcher and the transcriber (`expander/`), with the prefix entry points of the parser (`PrefixEntryPoint`: `vis`, `block`, `stmt`, `pat`, `pat_top`, `ty`, `expr`, `path`, `item`, `meta_item`) that the matcher uses for fragments. Check: the cases of `mbe/src/tests.rs`.
 - [ ] 8. Validation against `hir-def/src/macro_expansion_tests` (about 260 cases of `macro_rules!` in `mbe.rs` and `mbe/`: matching, meta syntax, metavariable expressions, regressions, token tree conversion; the cases that need name resolution or built-in macros are listed apart), and a corpus run: every call of a `macro_rules!` defined in the same file is expanded, and the failures are counted and judged.
 - [ ] 9. Decide the next steps with the user: the Rust model (`UMLModel` from the syntax tree) and the AST diff wiring are outside this spike.

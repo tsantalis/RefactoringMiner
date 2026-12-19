@@ -561,7 +561,7 @@ The fixes of that day are in the AST diff tree, which parses the code containing
 | 5f84ea96d0: macros after template parameters, `WITH_LOCK` and `return` in macro arguments | 10,841 (**0.015%**) | 142 | 3,109 (63) | 6,382 (45) | 1,350 (34) |
 | 9be99dab85: statement parts in macro arguments, C++23 lambdas, member macro calls, keyword type arguments | 5,085 (**0.007%**) | 96 | 2,811 (55) | 1,674 (23) | 600 (18) |
 | d0387c4570: branches not taken: unknown macros and statements split over branches | 2,522 (**0.004%**) | 41 | 548 (6) | 1,374 (17) | 600 (18) |
-| Loop macros, macro arguments, comma macros, empty macro calls after a name | 960 (**0.001%**) | 13 | 548 (6) | 412 (7) | 0 (0) |
+| c4e0e19588: loop macros, macro arguments, comma macros, empty macro calls after a name | 960 (**0.001%**) | 13 | 548 (6) | 412 (7) | 0 (0) |
 
 The first step is the code of the branches that are not taken, which the tree parses again on its own and turned into `ERROR` nodes where the same code in active branches is converted. ✅ **Fixed in a4b356806a (2026-12-18)**:
 - the statements of a branch are converted like the statements of a block of the file, so that a macro call used as a statement header, i.e., `CV_IPP_CHECK() { ... }` of opencv, is a call statement followed by its block, instead of an `ERROR` for its `)` (60 nodes);
@@ -617,7 +617,7 @@ The sixth step is the code of the branches that are not taken that is C or C++: 
 
 Over the 2,016 files, 45 trees changed, all for the better, with no token lost and no token twice except the leaves labelled with the text of a whole `foreach` call. In `CppDiffTest`, 7 expected files of 5 cases changed (linux b235beea, ef694e2d, bba90e09 and de0d3dc0, openpbs f2c5f686); the mappings removed without a new mapping of the same nodes are 2 `ERROR` nodes, one of them a `}` of a branch. What is left in the branches that are not taken (548 characters) is not C or C++: MSVC `__asm { ... }` of libwebp `cpu.c` and assembler `.macro` of linux `thread_info.h`.
 
-The seventh step is the rest of the C and C++ code with `ERROR` nodes. ✅ **Fixed (2026-12-19)**:
+The seventh step is the rest of the C and C++ code with `ERROR` nodes. ✅ **Fixed in c4e0e19588 (2026-12-19)**:
 - a macro ending a do statement, `do { ... } while_each_thread(p, t);` of linux, is parsed as `while`, and is the call of the macro in place of `while` and the condition;
 - `static DEFINE_RATELIMIT_STATE(ratelimit_state, 5 * HZ, 10);` in a block of linux is a call statement with the storage class, like at file scope;
 - a call of a function-like macro expanded to nothing after a name, `void __user *addr ___ARCH_SI_IA64(int imm, unsigned int flags, unsigned long isr)` of linux and `AsmModuleHook user_asm_hook_ ABSL_GUARDED_BY(user_asm_hook_m_);` of tensorflow, is defined as empty for the code parsed again, and the name before it is the declarator, not a macro before a type. The linux stub defines `___ARCH_SI_IA64` as empty, like on the architectures other than ia64. The 31 fields with `ABSL_GUARDED_BY` or `DUCKDB_GUARDED_BY` over the files are now the type, the `field_identifier` and the call leaves; before, some were function declarators named after the macro, or had the type as a stray identifier. The ia64 parameters in the call are leaves, like the arguments of other macros expanded to nothing;

@@ -27,7 +27,7 @@ Steps:
   - 2026-12-18: the six iterative operator rules fold their operands to the left into nested `binary_operator` nodes, like `disjunction`; `collection` flattens `star_named_expressions_sequence` like `star_named_expressions`; the `**` arguments (`double_starred_argument`, directly in `kwargs` or in `kwarg_or_double_starred`) become `dictionary_splat` nodes; signed numbers in patterns keep a `+` sign; `NAME_OR_LAZY` is a name token in `error` and `startsPrintedExpression`. The `if` expression needed no change: its labeled alternative keeps `RULE_expression`.
   - Check: the AST diff trees (type, label, position and length of every node) of the 2,119 cached `.py` files, HEAD against the working tree: identical for 2,118 files; the difference is the syntax-error file of step 3.
   - Tests: `PythonDiffTest` (21) passes with no expected-file changes; full suite 3,849 tests, 0 failures, 188 skipped. The changed sources compile with `javac --release 17`.
-  - Steps 2-4 are committed together, since no step compiles or passes the tests alone.
+  - Steps 2-4 are committed together in [98f35b8f8f](https://github.com/tsantalis/RefactoringMiner/commit/98f35b8f8f), since no step compiles or passes the tests alone.
 - [ ] 5. `lazy import` in the model and the AST diff, with tests.
 - [ ] 6. Validation: no expected-file changes in the Python tests, timing before/after (§5).
 

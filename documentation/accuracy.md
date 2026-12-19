@@ -441,13 +441,13 @@ As of **December 19, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|355  |  7  |  4  | 0.981  | 0.989|
+|**Total**|361  |  2  |  4  | 0.994  | 0.989|
 |Extract Method|18  |  1  |  0  | 0.947  | 1.000|
 |Inline Method| 2  |  0  |  0  | 1.000  | 1.000|
-|Move Method|297  |  4  |  2  | 0.987  | 0.993|
+|Move Method|298  |  0  |  2  | 1.000  | 0.993|
 |Move And Rename Method| 3  |  0  |  1  | 1.000  | 0.750|
-|Pull Up Method| 4  |  0  |  0  | 1.000  | 1.000|
-|Extract And Move Method|29  |  1  |  0  | 0.967  | 1.000|
+|Pull Up Method| 8  |  0  |  0  | 1.000  | 1.000|
+|Extract And Move Method|30  |  0  |  0  | 1.000  | 1.000|
 |Move And Inline Method| 1  |  1  |  0  | 0.500  | 1.000|
 |Move Code| 1  |  0  |  1  | 1.000  | 0.500|
 

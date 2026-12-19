@@ -10336,14 +10336,37 @@ public class UMLModelDiff {
 		return 0;
 	}
 
+	//the class of a C/C++ definition outside its class body is the class named by its qualifier, preferably declared in the same file,
+	//i.e., ScintillaWin.Scintilla.Internal.ScintillaWin for ScintillaWin::MoveImeCarets of the module ScintillaWin of ScintillaWin.cxx, whose superclass is ScintillaBase,
+	//so its move to ScintillaBase::MoveImeCarets of ScintillaBase.cxx is a Pull Up Method, as the move of its declaration (notepad-plus-plus e85c3541)
+	private static String declaringClassName(UMLOperation operation, UMLModel model) {
+		int separator = operation.getName().lastIndexOf("::");
+		if(model == null || !operation.getLANG().equals(Constants.CPP) || separator <= 0) {
+			return operation.getClassName();
+		}
+		String qualifier = operation.getName().substring(0, separator).replace("::", ".");
+		List<UMLClass> matches = new ArrayList<UMLClass>();
+		for(UMLClass umlClass : model.getClassList()) {
+			if(!umlClass.isModule() && (umlClass.getName().equals(qualifier) || umlClass.getName().endsWith("." + qualifier))) {
+				if(umlClass.getSourceFile().equals(operation.getLocationInfo().getFilePath())) {
+					return umlClass.getName();
+				}
+				matches.add(umlClass);
+			}
+		}
+		return matches.size() == 1 ? matches.get(0).getName() : operation.getClassName();
+	}
+
 	private void createRefactoring(UMLOperation removedOperation, UMLOperation addedOperation,
 			UMLOperationBodyMapper firstMapper, boolean multipleMappers)
 			throws RefactoringMinerTimedOutException {
 		Constants LANG1 = firstMapper.LANG1;
 		Constants LANG2 = firstMapper.LANG2;
 		Refactoring refactoring = null;
+		String removedClassName = declaringClassName(removedOperation, parentModel);
+		String addedClassName = declaringClassName(addedOperation, childModel);
 		if(removedOperation.isConstructor() == addedOperation.isConstructor() &&
-				isSubclassOf(removedOperation.getClassName(), addedOperation.getClassName()) && addedOperation.compatibleSignature(removedOperation, typeParameterToTypeArgumentMap(removedOperation.getClassName(), addedOperation.getClassName())) &&
+				isSubclassOf(removedClassName, addedClassName) && addedOperation.compatibleSignature(removedOperation, typeParameterToTypeArgumentMap(removedClassName, addedClassName)) &&
 				!refactoringListContainsAnotherMoveRefactoringWithTheSameOperations(removedOperation, addedOperation)) {
 			boolean singleSuperConstructorInvocationMatch = false;
 			if(removedOperation.isConstructor() && addedOperation.isConstructor() && firstMapper.getMappings().size() == 1) {
@@ -10357,7 +10380,7 @@ public class UMLModelDiff {
 			}
 		}
 		else if(removedOperation.isConstructor() == addedOperation.isConstructor() &&
-				isSubclassOf(addedOperation.getClassName(), removedOperation.getClassName()) && addedOperation.compatibleSignature(removedOperation, typeParameterToTypeArgumentMap(addedOperation.getClassName(), removedOperation.getClassName()))) {
+				isSubclassOf(addedClassName, removedClassName) && addedOperation.compatibleSignature(removedOperation, typeParameterToTypeArgumentMap(addedClassName, removedClassName))) {
 			boolean singleSuperConstructorInvocationMatch = false;
 			if(removedOperation.isConstructor() && addedOperation.isConstructor() && firstMapper.getMappings().size() == 1) {
 				AbstractCodeMapping mapping = firstMapper.getMappings().iterator().next();
@@ -11503,8 +11526,10 @@ public class UMLModelDiff {
 	}
 
 	private boolean refactoringListContainsAnotherMoveRefactoringWithTheSameOperations(UMLOperation removedOperation, UMLOperation addedOperation) {
-		boolean pullUp = isSubclassOf(removedOperation.getClassName(), addedOperation.getClassName());
-		boolean pushDown = isSubclassOf(addedOperation.getClassName(), removedOperation.getClassName());
+		String removedClassName = declaringClassName(removedOperation, parentModel);
+		String addedClassName = declaringClassName(addedOperation, childModel);
+		boolean pullUp = isSubclassOf(removedClassName, addedClassName);
+		boolean pushDown = isSubclassOf(addedClassName, removedClassName);
 		List<Refactoring> toBeRemoved = new ArrayList<>();
 		boolean competingPullUp = false;
 		for(Refactoring refactoring : refactorings) {
@@ -11546,7 +11571,9 @@ public class UMLModelDiff {
 					}
 					else if(refactoring.getRefactoringType().equals(RefactoringType.PULL_UP_OPERATION) ||
 							refactoring.getRefactoringType().equals(RefactoringType.PUSH_DOWN_OPERATION)) {
-						if(!pullUp && !pushDown) {
+						//a method keeping its name is moved to the superclass of other classes, from which the method is pulled up,
+						//i.e., ScintillaEditBase::MoveImeCarets is moved to ScintillaBase, while ScintillaWin::MoveImeCarets is pulled up to ScintillaBase (notepad-plus-plus e85c3541)
+						if(!pullUp && !pushDown && !nonQualifiedName(removedOperation).equals(nonQualifiedName(addedOperation))) {
 							return true;
 						}
 					}
@@ -11567,6 +11594,12 @@ public class UMLModelDiff {
 			return true;
 		}
 		return false;
+	}
+
+	//the name without the class qualifier of a C/C++ definition outside its class body, i.e., MoveImeCarets for ScintillaBase::MoveImeCarets
+	private static String nonQualifiedName(UMLOperation operation) {
+		String name = operation.getName();
+		return name.contains("::") ? name.substring(name.lastIndexOf("::") + 2) : name;
 	}
 
 	public MoveOperationRefactoring anotherMoveRefactoringWithTheSameRemovedOperation(UMLOperationBodyMapper mapper) {

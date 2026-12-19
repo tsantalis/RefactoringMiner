@@ -30,6 +30,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public Set(beginFoldBlock_ Sci.Line, endFoldBlock_ Sci.Line, firstChangeableLineBefore_ Sci.Line, firstChangeableLineAfter_ Sci.Line) : void extracted from public Document::GetHighlightDelimiters(highlightDelimiter HighlightDelimiter&, line Sci.Line, lastLine Sci.Line) : void in class Document & moved to class Document.Scintilla.Internal.HighlightDelimiter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -896,6 +904,46 @@
       {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public Notify(complete bool) : void extracted from public ScintillaWin::FocusMessage(iMessage unsigned int, wParam uptr_t, arg2 sptr_t) : sptr_t in class ScintillaWin & moved to class ScintillaWin..IMContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method private MoveImeCarets(offset Scintilla.Position) : void from class ScintillaEditBase.ScintillaEditBase to protected MoveImeCarets(offset Sci.Position) : void from class ScintillaBase.Scintilla.Internal.ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method public ScintillaGTK::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaGTK to public ScintillaBase::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method public ScintillaGTK::MoveImeCarets(pos Sci.Position) : void from class ScintillaGTK to public ScintillaBase::MoveImeCarets(offset Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method public ScintillaWin::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaWin to public ScintillaBase::DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Pull Up Method",
+        "description": "Pull Up Method public ScintillaWin::MoveImeCarets(offset Sci.Position) : void from class ScintillaWin to public ScintillaBase::MoveImeCarets(offset Sci.Position) : void from class ScintillaBase",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

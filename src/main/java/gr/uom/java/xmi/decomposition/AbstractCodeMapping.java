@@ -1300,11 +1300,11 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 		inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, insideExtractedOrInlinedMethod, Set.of());
 	}
 
-	//the enclosing renames are the variable renames of the mappings enclosing this mapping, which the inlined initializer may contain,
+	//the current mappings give the variable renames of the mappings enclosing this mapping, which the inlined initializer may contain,
 	//i.e., final byte b=subarray[j]; if(a != b) -> if(buffer[i + l] != searchbuffer[l]) within for(int j...) -> for(int l...) with j -> l, subarray -> searchbuffer
 	public void inlinedVariableAssignment(AbstractCodeFragment statement,
 			List<? extends AbstractCodeFragment> nonMappedLeavesT2, UMLAbstractClassDiff classDiff, boolean insideExtractedOrInlinedMethod,
-			Set<Replacement> enclosingRenames) throws RefactoringMinerTimedOutException {
+			Set<AbstractCodeMapping> currentMappings) throws RefactoringMinerTimedOutException {
 		for(VariableDeclaration declaration : statement.getVariableDeclarations()) {
 			AbstractExpression initializer = declaration.getInitializer();
 			String variableName = declaration.getVariableName();
@@ -1469,7 +1469,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 							overlappingExtractVariable(initializer, after, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + after) ||
 							ternaryMatch(initializer, after) ||
-							matchWithEnclosingRenames(initializer.getString(), after, enclosingRenames) ||
+							matchWithEnclosingRenames(initializer.getString(), after, enclosingRenames(this, currentMappings)) ||
 							callChainMatch(initializer, after) ||
 							fieldAccessReplacedWithGetter(initializer, after) ||
 							infixOperandMatch(initializer, after) ||

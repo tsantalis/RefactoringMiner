@@ -5448,7 +5448,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		UMLAbstractClassDiff classDiff = this.classDiff != null ? this.classDiff : parentMapper != null ? parentMapper.classDiff : null;
 		for(AbstractCodeMapping mapping : getMappings()) {
 			int refactoringCount = mapping.getRefactorings().size();
-			mapping.inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, parentMapper != null, AbstractCodeMapping.enclosingRenames(mapping, getMappings()));
+			mapping.inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, parentMapper != null, getMappings());
 			if(refactoringCount < mapping.getRefactorings().size()) {
 				this.anonymousClassDiffs.addAll(mapping.getAnonymousClassDiffs());
 				for(Refactoring newRefactoring : mapping.getRefactorings()) {

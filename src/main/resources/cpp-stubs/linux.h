@@ -91,6 +91,8 @@
 #define min_t(type, x, y) ((type)(x) < (type)(y) ? (type)(x) : (type)(y))
 #define max_t(type, x, y) ((type)(x) > (type)(y) ? (type)(x) : (type)(y))
 #define clamp_t(type, val, lo, hi) min_t(type, max_t(type, val, lo), hi)
+// The parameters and arguments of ia64 in the signal functions, i.e., ___ARCH_SI_IA64(int imm, unsigned int flags, unsigned long isr), are empty like on the other architectures.
+#define ___ARCH_SI_IA64(a, b, c)
 // The log levels concatenated with the format of printk, i.e., printk(KERN_ALERT "BUG: ..."), are defined like the kernel does.
 #define KERN_SOH "\001"
 #define KERN_EMERG KERN_SOH "0"

@@ -2793,8 +2793,8 @@
   "firstEndPos" : 2854,
   "secondEndPos" : 4182
 }, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
+  "firstType" : "type_identifier",
+  "secondType" : "type_identifier",
   "firstLabel" : "CacheStats",
   "secondLabel" : "CacheStats",
   "firstParentType" : "field_declaration",
@@ -2804,8 +2804,8 @@
   "firstEndPos" : 2816,
   "secondEndPos" : 4144
 }, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
+  "firstType" : "field_identifier",
+  "secondType" : "field_identifier",
   "firstLabel" : "stats_",
   "secondLabel" : "stats_",
   "firstParentType" : "field_declaration",
@@ -2815,8 +2815,8 @@
   "firstEndPos" : 2823,
   "secondEndPos" : 4151
 }, {
-  "firstType" : "type_identifier",
-  "secondType" : "type_identifier",
+  "firstType" : "identifier",
+  "secondType" : "identifier",
   "firstLabel" : "ABSL_GUARDED_BY",
   "secondLabel" : "ABSL_GUARDED_BY",
   "firstParentType" : "field_declaration",
@@ -2826,34 +2826,23 @@
   "firstEndPos" : 2839,
   "secondEndPos" : 4167
 }, {
-  "firstType" : "parenthesized_declarator",
-  "secondType" : "parenthesized_declarator",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "field_declaration",
-  "secondParentType" : "field_declaration",
-  "firstPos" : 2839,
-  "secondPos" : 4167,
-  "firstEndPos" : 2853,
-  "secondEndPos" : 4181
-}, {
   "firstType" : "(",
   "secondType" : "(",
   "firstLabel" : "(",
   "secondLabel" : "(",
-  "firstParentType" : "parenthesized_declarator",
-  "secondParentType" : "parenthesized_declarator",
+  "firstParentType" : "field_declaration",
+  "secondParentType" : "field_declaration",
   "firstPos" : 2839,
   "secondPos" : 4167,
   "firstEndPos" : 2840,
   "secondEndPos" : 4168
 }, {
-  "firstType" : "field_identifier",
-  "secondType" : "field_identifier",
+  "firstType" : "identifier",
+  "secondType" : "identifier",
   "firstLabel" : "stats_mutex_",
   "secondLabel" : "stats_mutex_",
-  "firstParentType" : "parenthesized_declarator",
-  "secondParentType" : "parenthesized_declarator",
+  "firstParentType" : "field_declaration",
+  "secondParentType" : "field_declaration",
   "firstPos" : 2840,
   "secondPos" : 4168,
   "firstEndPos" : 2852,
@@ -2863,8 +2852,8 @@
   "secondType" : ")",
   "firstLabel" : ")",
   "secondLabel" : ")",
-  "firstParentType" : "parenthesized_declarator",
-  "secondParentType" : "parenthesized_declarator",
+  "firstParentType" : "field_declaration",
+  "secondParentType" : "field_declaration",
   "firstPos" : 2852,
   "secondPos" : 4180,
   "firstEndPos" : 2853,

@@ -1000,7 +1000,8 @@ public class CppTreeGenerator {
 		}
 		Map<Integer, Integer> masked = new HashMap<>();
 		List<int[]> passThroughCalls = new ArrayList<>();
-		String rewritten = rewrite(start, end, inserted, masked, passThroughCalls);
+		List<int[]> commaMacroNames = new ArrayList<>();
+		String rewritten = rewrite(start, end, inserted, masked, passThroughCalls, commaMacroNames);
 		Map<Integer, Integer> macroTypes = new HashMap<>();
 		List<int[]> insertions = new ArrayList<>();
 		int shift = 0;
@@ -1067,10 +1068,12 @@ public class CppTreeGenerator {
 		//are parsed with their return blanked, and the type arguments of macros made of keywords, i.e., int in max_t(int, a, b) of linux or float
 		//in CV_MAT_ELEM(*m, float, y, x) = v of opencv, are parsed as names, when the code has problems without that and fewer with it
 		List<int[]> returnArguments = List.of();
+		List<int[]> loopCalls = List.of();
 		try {
 			List<int[]> candidates = CppFileProcessor.problems(translationUnit) > 0 ? returnArguments(start, end) : List.of();
 			List<int[]> typeCandidates = CppFileProcessor.problems(translationUnit) > 0 ? keywordTypeArguments(start, end) : List.of();
-			if(!candidates.isEmpty() || !typeCandidates.isEmpty()) {
+			List<int[]> loopCandidates = CppFileProcessor.problems(translationUnit) > 0 ? doWhileMacroCalls(start, end) : List.of();
+			if(!candidates.isEmpty() || !typeCandidates.isEmpty() || !loopCandidates.isEmpty()) {
 				StringBuilder blankedCode = new StringBuilder(code);
 				int codeStart = code.length() - suffix.length() - (end - start) - inserted.values().stream().mapToInt(String::length).sum();
 				for(int[] argument : candidates) {
@@ -1085,10 +1088,15 @@ public class CppTreeGenerator {
 						blankedCode.setCharAt(offset + k, '_');
 					}
 				}
+				for(int[] call : loopCandidates) {
+					int offset = codeOffset(codeStart, call[0], start, inserted);
+					blankedCode.replace(offset, offset + call[1] - call[0], "while" + " ".repeat(call[1] - call[0] - "while".length()));
+				}
 				IASTTranslationUnit reparsed = parseFragment(blankedCode.toString());
 				if(CppFileProcessor.problems(reparsed) < CppFileProcessor.problems(translationUnit)) {
 					translationUnit = reparsed;
 					returnArguments = candidates;
+					loopCalls = loopCandidates;
 					for(int[] argument : typeCandidates) {
 						masked.put(argument[0], argument[1]);
 					}
@@ -1194,7 +1202,90 @@ public class CppTreeGenerator {
 		for(int[] argument : returnArguments) {
 			addReturn(nodes, argument);
 		}
+		for(int[] call : loopCalls) {
+			addLoopCall(nodes, call);
+		}
+		for(int[] name : commaMacroNames) {
+			for(Node node : nodes) {
+				for(Node descendant : descendants(node)) {
+					for(int i = 0; i < descendant.children.size(); i++) {
+						Node child = descendant.children.get(i);
+						if(child.leaf && child.start == name[0] && child.type.equals(",")) {
+							Node identifier = leaf("identifier", name[0], name[1]);
+							identifier.parent = descendant;
+							descendant.children.set(i, identifier);
+						}
+					}
+				}
+			}
+		}
 		return nodes;
+	}
+
+	//the start and end of the names of the macros ending a do statement, i.e., while_each_thread in do { ... } while_each_thread(p, t); of linux,
+	//which are parsed as while, and longer than while
+	private List<int[]> doWhileMacroCalls(int start, int end) {
+		List<int[]> calls = new ArrayList<>();
+		for(int offset = skip(start, end); offset < end; offset = skip(offset + Math.max(1, tokenAt(offset).length()), end)) {
+			if(!tokenAt(offset).equals("do")) {
+				continue;
+			}
+			int brace = skip(offset + 2, end);
+			if(brace >= end || content.charAt(brace) != '{') {
+				continue;
+			}
+			int close = matching(brace, end);
+			int name = close < end ? skip(close + 1, end) : end;
+			String text = tokenAt(name);
+			if(name >= end || !isIdentifierStart(text.charAt(0)) || KEYWORDS.contains(text) || text.length() <= "while".length()) {
+				continue;
+			}
+			int open = skip(name + text.length(), end);
+			int closeCall = tokenAt(open).equals("(") ? matching(open, end) : end;
+			if(closeCall < end && tokenAt(skip(closeCall + 1, end)).equals(";")) {
+				calls.add(new int[] {name, name + text.length()});
+			}
+		}
+		return calls;
+	}
+
+	//the call ending a do statement, whose name was parsed as while, is the call of the macro, i.e., while_each_thread(p, t), in place of while and the condition
+	private void addLoopCall(List<Node> nodes, int[] call) {
+		for(Node node : nodes) {
+			Node enclosing = smallestEnclosing(node, call[0], call[1]);
+			if(enclosing == null || !enclosing.type.equals("do_statement")) {
+				continue;
+			}
+			for(int i = 0; i + 1 < enclosing.children.size(); i++) {
+				Node keyword = enclosing.children.get(i);
+				Node condition = enclosing.children.get(i + 1);
+				if(keyword.leaf && keyword.start == call[0] && condition.type.equals("parenthesized_expression")) {
+					List<Node> arguments = new ArrayList<>();
+					for(Node child : condition.children) {
+						arguments.addAll(commaOperands(child));
+					}
+					Node argumentList = node("argument_list", condition.start, condition.end, arguments);
+					Node callNode = node("call_expression", call[0], condition.end, List.of(leaf("identifier", call[0], call[1]), argumentList));
+					callNode.parent = enclosing;
+					enclosing.children.remove(i + 1);
+					enclosing.children.set(i, callNode);
+					return;
+				}
+			}
+			return;
+		}
+	}
+
+	//the operands and the commas of a comma expression, i.e., p, t of the condition (p, t)
+	private static List<Node> commaOperands(Node node) {
+		if(!node.type.equals("comma_expression")) {
+			return List.of(node);
+		}
+		List<Node> operands = new ArrayList<>();
+		for(Node child : node.children) {
+			operands.addAll(commaOperands(child));
+		}
+		return operands;
 	}
 
 	//the offset in the code parsed again of the offset in the file
@@ -2034,6 +2125,35 @@ public class CppTreeGenerator {
 		if(token < end && ALTERNATIVE_TOKENS.contains(tokenAt(token)) && skip(token + tokenAt(token).length(), end) >= end) {
 			return leaf("identifier", token, token + tokenAt(token).length());
 		}
+		//a keyword, i.e., static in COLOR_INDEX_INVERSE(ColorIndexInverseTransform_C, MapARGB_C, static, ...) of libwebp, which the macro puts before a declaration
+		if(token < end && KEYWORDS.contains(tokenAt(token)) && skip(token + tokenAt(token).length(), end) >= end) {
+			return leaf(tokenAt(token), token, token + tokenAt(token).length());
+		}
+		//names and keywords in parentheses, i.e., (const, override) in MOCK_METHOD(std::string, version, (), (const, override)); of gmock,
+		//like (override), which is a parenthesized name
+		if(token < end && content.charAt(token) == '(' && matching(token, end) + 1 == end) {
+			List<Node> children = new ArrayList<>();
+			children.add(leaf("(", token, token + 1));
+			boolean name = true;
+			for(int offset = skip(token + 1, end - 1); offset < end - 1 && children != null; offset = skip(offset + tokenAt(offset).length(), end - 1)) {
+				String text = tokenAt(offset);
+				if(name && isIdentifierStart(text.charAt(0))) {
+					//override and final are names out of a declaration
+					children.add(leaf(KEYWORDS.contains(text) && !text.equals("override") && !text.equals("final") ? text : "identifier", offset, offset + text.length()));
+				}
+				else if(!name && text.equals(",")) {
+					children.add(leaf(",", offset, offset + 1));
+				}
+				else {
+					children = null;
+				}
+				name = !name;
+			}
+			if(children != null && !name && children.size() > 2) {
+				children.add(leaf(")", end - 1, end));
+				return node("parenthesized_expression", token, end, children);
+			}
+		}
 		//a block, i.e., { ivx::IVX_CHECK_STATUS(vxuAdd(ctx, ia, ib, VX_CONVERT_POLICY_SATURATE, ic)); } in OVX_BINARY_OP(add, { ... }, VX_KERNEL_ADD) of opencv
 		int brace = skip(start, end);
 		//with statements, unlike an initializer list, i.e., {std::string("general:border_size") COMMA sc<Config::INTEGER>(0) COMMA std::nullopt} of Hyprland
@@ -2239,6 +2359,12 @@ public class CppTreeGenerator {
 		return false;
 	}
 
+	//whether the token is the call of a function-like macro expanded to nothing, i.e., ABSL_GUARDED_BY(mu_) in AsmModuleHook hook_ ABSL_GUARDED_BY(mu_);,
+	//after which the name before it is the declarator and the token before the name is the type
+	private boolean emptyFunctionMacroCall(List<int[]> tokens, int index) {
+		return index + 1 < tokens.size() && emptyFunctionMacros.contains(tokenText(tokens.get(index))) && tokenText(tokens.get(index + 1)).equals("(");
+	}
+
 	//the macros that tree-sitter parses as identifiers in declarations, i.e., absl_nonnull in T absl_nonnull x and LLAMA_API in LLAMA_API int f(),
 	//which are not valid without the macro definitions
 	private Set<String> annotations(int start, int end) {
@@ -2293,6 +2419,12 @@ public class CppTreeGenerator {
 			if(passThroughMacros.contains(next) && nextIndex + 1 < tokens.size() && tokenText(tokens.get(nextIndex + 1)).equals("(")) {
 				continue;
 			}
+			//and a call of a macro expanded to nothing after the name, i.e., ___ARCH_SI_IA64(int imm, ...) after addr in void __user *addr ___ARCH_SI_IA64(...), struct task_struct *t)
+			//of linux, which is the macro, defined as empty, while the name before it is the declarator
+			if(emptyFunctionMacros.contains(next) && nextIndex + 1 < tokens.size() && tokenText(tokens.get(nextIndex + 1)).equals("(")) {
+				annotations.add(next + "(...)");
+				continue;
+			}
 			if(passThroughMacros.contains(afterNext) && nextIndex + 2 < tokens.size() && tokenText(tokens.get(nextIndex + 2)).equals("(")) {
 				afterNext = "(";
 			}
@@ -2310,7 +2442,7 @@ public class CppTreeGenerator {
 					|| STORAGE_CLASSES.contains(previous) && !previous.equals("register") || previous.equals(">") && closesTemplateParameters(tokens, i - 1)
 					//or after another macro before the type, i.e., SQLITE_EXTERN in SQLITE_API SQLITE_EXTERN void (SQLITE_CDECL *sqlite3IoTrace)(const char*,...);
 					|| annotations.contains(previous) && isMacroName(previous))
-					&& (TYPE_KEYWORDS.contains(next) && !qualifiedDeclarator(tokens, nextIndex) || isPlainIdentifier(next) && (isPlainIdentifier(afterNext) || afterNext.equals("*") || afterNext.equals("&"))
+					&& (TYPE_KEYWORDS.contains(next) && !qualifiedDeclarator(tokens, nextIndex) || isPlainIdentifier(next) && (isPlainIdentifier(afterNext) && !emptyFunctionMacroCall(tokens, nextIndex + 1) || afterNext.equals("*") || afterNext.equals("&"))
 							|| isMacroName(token) && isMacroName(next) && TYPE_KEYWORDS.contains(afterNext));
 			//a macro between if and its condition, i.e., if UNLIKELY (x)
 			boolean afterIf = (previous.equals("if") || previous.equals("while")) && next.equals("(");
@@ -2738,7 +2870,7 @@ public class CppTreeGenerator {
 		return calls;
 	}
 
-	private String rewrite(int start, int end, TreeMap<Integer, String> inserted, Map<Integer, Integer> masked, List<int[]> passThroughCalls) {
+	private String rewrite(int start, int end, TreeMap<Integer, String> inserted, Map<Integer, Integer> masked, List<int[]> passThroughCalls, List<int[]> commaMacroNames) {
 		StringBuilder code = new StringBuilder(withoutMacroDefinitions(start, end));
 		//the declarations of the parameters of the K&R function definitions, i.e., int a; in int f(a) int a; { ... } of a branch that is not taken,
 		//which are blanked like for the parser of the file, so that the definitions are parsed and get these declarations
@@ -2776,6 +2908,16 @@ public class CppTreeGenerator {
 				continue;
 			}
 			if(!isIdentifierStart(text.charAt(0)) || KEYWORDS.contains(text)) {
+				continue;
+			}
+			//a macro expanded to a comma, i.e., COMMA in {std::string("general:border_size") COMMA sc<Config::INTEGER>(0) COMMA std::nullopt} with #define COMMA , of Hyprland,
+			//which is parsed as the comma, and is the name of the macro in the tree
+			if(commaMacros.contains(text)) {
+				code.setCharAt(token[0] - start, ',');
+				for(int k = token[0] + 1; k < token[1]; k++) {
+					code.setCharAt(k - start, ' ');
+				}
+				commaMacroNames.add(token);
 				continue;
 			}
 			//a call of a macro expanded to its argument, i.e., OF((codetype type, unsigned short FAR *lens)) with #define OF(args) args,
@@ -2820,7 +2962,9 @@ public class CppTreeGenerator {
 			//a macro between string literals
 			boolean stringBefore = i > 0 && isString(tokens.get(i - 1)) && tokens.get(i - 1)[1] < token[0] && !(i > 1 && tokenText(tokens.get(i - 2)).equals("operator"));
 			boolean stringAfter = i + 1 < tokens.size() && isString(tokens.get(i + 1));
-			if((stringBefore || stringAfter) && text.length() >= 2 && literalPrefix(token[0], token[1]) < 0) {
+			//unless it is the alternative token of an operator in C++ code, i.e., and in assert(false and "invalid buffer format message"); of notepad-plus-plus
+			boolean operator = ALTERNATIVE_TOKENS.contains(text) && !keywordNames;
+			if((stringBefore || stringAfter) && text.length() >= 2 && literalPrefix(token[0], token[1]) < 0 && !operator) {
 				code.setCharAt(token[0] - start, '"');
 				for(int k = token[0] + 1; k < token[1] - 1; k++) {
 					code.setCharAt(k - start, 'x');
@@ -3124,6 +3268,8 @@ public class CppTreeGenerator {
 	//the names of the function-like macros of the file that expand to their only parameter, i.e., OF of #define OF(args) args,
 	//and of the prototype macros whose calls are blanked for the parser
 	private Set<String> passThroughMacros = Set.of();
+	//the names of the macros expanded to a comma, i.e., COMMA with #define COMMA ,
+	private Set<String> commaMacros = Set.of();
 	private Set<String> prototypeMacros = Set.of();
 	//the offsets of the directives whose branches the parser took, but whose text is not code
 	private Set<Integer> untakenDirectives = Set.of();
@@ -3214,7 +3360,11 @@ public class CppTreeGenerator {
 		emptyMacros = new HashSet<>();
 		emptyFunctionMacros = new HashSet<>();
 		passThroughMacros = new HashSet<>();
+		commaMacros = new HashSet<>();
 		for(IASTPreprocessorMacroDefinition definition : translationUnit.getMacroDefinitions()) {
+			if(definition.isActive() && !(definition instanceof IASTPreprocessorFunctionStyleMacroDefinition) && definition.getExpansion().strip().equals(",")) {
+				commaMacros.add(definition.getName().toString());
+			}
 			if(definition.isActive() && !(definition instanceof IASTPreprocessorFunctionStyleMacroDefinition) && definition.getExpansion().isBlank()) {
 				emptyMacros.add(definition.getName().toString());
 			}
@@ -4953,6 +5103,10 @@ public class CppTreeGenerator {
 			}
 			if(failed(nodes)) {
 				Node call = macroCallStatement(start(statement), end(statement));
+				//the call of a macro defining a variable in a block, i.e., static DEFINE_RATELIMIT_STATE(ratelimit_state, 5 * HZ, 10); of linux
+				if(call == null) {
+					call = macroCallDefinition(start(statement), end(statement));
+				}
 				if(call != null) {
 					return call;
 				}

@@ -186,6 +186,7 @@ public class CppTreeGenerator {
 	private static final Set<String> PRIMITIVE_TYPES = Set.of("bool", "char", "int", "float", "double", "void", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t",
 			"charptr_t", "nullptr_t", "max_align_t", "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t", "uint64_t",
 			"char8_t", "char16_t", "char32_t", "char64_t");
+	private static final Set<String> ALTERNATIVE_TOKENS = Set.of("and", "or", "xor", "not", "bitand", "bitor", "compl", "and_eq", "or_eq", "xor_eq", "not_eq");
 	private static final Set<String> SIZED_MODIFIERS = Set.of("signed", "unsigned", "long", "short");
 	private static final Set<String> STORAGE_CLASSES = Set.of("static", "extern", "inline", "thread_local", "register", "__inline", "__inline__", "__forceinline");
 	private static final Set<String> TYPE_QUALIFIERS = Set.of("const", "volatile", "constexpr", "constinit", "consteval", "mutable", "restrict", "__restrict", "__restrict__",
@@ -1597,6 +1598,37 @@ public class CppTreeGenerator {
 				}
 			}
 		}
+		//an alternative token of an operator, i.e., and in OVX_BINARY_OP(and, { ... }, VX_KERNEL_AND) of opencv, which the macro uses as a name
+		int token = skip(start, end);
+		if(token < end && ALTERNATIVE_TOKENS.contains(tokenAt(token)) && skip(token + tokenAt(token).length(), end) >= end) {
+			return leaf("identifier", token, token + tokenAt(token).length());
+		}
+		//a block, i.e., { ivx::IVX_CHECK_STATUS(vxuAdd(ctx, ia, ib, VX_CONVERT_POLICY_SATURATE, ic)); } in OVX_BINARY_OP(add, { ... }, VX_KERNEL_ADD) of opencv
+		int brace = skip(start, end);
+		//with statements, unlike an initializer list, i.e., {std::string("general:border_size") COMMA sc<Config::INTEGER>(0) COMMA std::nullopt} of Hyprland
+		if(brace < end && content.charAt(brace) == '{' && matching(brace, end) + 1 == end && content.substring(brace, end).contains(";")) {
+			List<Node> parsed = reparse(start, end, Context.BLOCK);
+			if(parsed.size() == 1 && parsed.get(0).type.equals("compound_statement") && !failed(parsed)) {
+				parsed.get(0).parent = null;
+				return parsed.get(0);
+			}
+		}
+		//the parameters of a function in parentheses, i.e., (const HloInstruction& instr) in MOCK_METHOD(absl::StatusOr<X>, GetDefaultConfig, (const HloInstruction& instr), (override));
+		int open = skip(start, end);
+		if(open < end && content.charAt(open) == '(' && matching(open, end) + 1 == end) {
+			Map<Integer, String> declaration = new HashMap<>();
+			declaration.put(open, "void __rm_parameter__");
+			declaration.put(end, ";");
+			List<Node> parsed = reparse(start, end, Context.TOP, Set.of(), declaration);
+			if(parsed.size() == 1 && parsed.get(0).type.equals("declaration")) {
+				for(Node descendant : descendants(parsed.get(0))) {
+					if(descendant.type.equals("parameter_list") && descendant.start == open && descendant.end == end) {
+						descendant.parent = null;
+						return descendant;
+					}
+				}
+			}
+		}
 		return error(start, end);
 	}
 
@@ -1758,6 +1790,16 @@ public class CppTreeGenerator {
 			if(!isPlainIdentifier(token)) {
 				continue;
 			}
+			//the access specifiers of Qt, i.e., signals: and public slots:, which are defined like in Qt and the Qt stub
+			String following = tokenText(tokens.get(i + 1));
+			if((token.equals("signals") || token.equals("Q_SIGNALS")) && following.equals(":")) {
+				annotations.add(token + " public");
+				continue;
+			}
+			if((token.equals("slots") || token.equals("Q_SLOTS")) && following.equals(":") && i > 0 && isAccessSpecifier(tokenText(tokens.get(i - 1)))) {
+				annotations.add(token);
+				continue;
+			}
 			//a macro of the file expanded to nothing, i.e., LLAMA_API in DEPRECATED(LLAMA_API llama_token f(), "...")
 			if(emptyMacros.contains(token)) {
 				annotations.add(token);
@@ -1806,7 +1848,8 @@ public class CppTreeGenerator {
 			//a macro after the name of a class, i.e., class X FINAL {
 			String beforePrevious = i > 1 ? tokenText(tokens.get(i - 2)) : "";
 			//but not a variable of the class with an initializer list, i.e., row_info in struct spng_row_info row_info{};, whose braces hold no declarations
-			boolean afterClassName = isPlainIdentifier(previous) && (beforePrevious.equals("class") || beforePrevious.equals("struct") || beforePrevious.equals("union"))
+			//and not the name of a class after an empty macro of the file, i.e., StrPair in class TINYXML2_LIB StrPair {
+			boolean afterClassName = isPlainIdentifier(previous) && !emptyMacros.contains(previous) && (beforePrevious.equals("class") || beforePrevious.equals("struct") || beforePrevious.equals("union"))
 					&& (next.equals(":") || next.equals("{") && bracesHoldSemicolon(tokens, nextIndex));
 			//a calling convention in the declarator of a pointer to a function, i.e., CV_STDCALL in typedef IppStatus (CV_STDCALL* f)(const void *, int);
 			boolean callingConvention = previous.equals("(") && i > 1 && isPlainIdentifier(beforePrevious) && !KEYWORDS.contains(beforePrevious)

@@ -1572,6 +1572,22 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Change Return Type",
+        "description": "Change Return Type int to ulong in method public get_Id() : ulong from class Charge",
+        "comment": "accessor type change of a property with block accessors, next to its Change Attribute Type (ISSUE-7 convention); was hidden by a toJSON NPE in the dump driver",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type value : int to value : ulong in method public set_Id(value ulong) : void from class Charge",
+        "comment": "accessor type change of a property with block accessors, next to its Change Attribute Type (ISSUE-7 convention); was hidden by a toJSON NPE in the dump driver",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -11816,6 +11832,14 @@
         "type": "Change Attribute Type",
         "description": "Change Attribute Type Instance : IEditorConfiguration to Instance : DefaultEditorConfiguration in class Innoactive.CreatorEditor.Configuration.EditorConfigurator",
         "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Return Type",
+        "description": "Change Return Type IEditorConfiguration to DefaultEditorConfiguration in method public get_Instance() : DefaultEditorConfiguration from class Innoactive.CreatorEditor.Configuration.EditorConfigurator",
+        "comment": "accessor type change of a property with block accessors, next to its Change Attribute Type (ISSUE-7 convention); was hidden by a toJSON NPE in the dump driver",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"

@@ -3,13 +3,10 @@ package org.refactoringminer.test;
 import java.math.BigInteger;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
 import org.refactoringminer.test.RefactoringPopulator.Refactorings;
 
 //the C# commits of the VRRefMiner benchmark (Unity VR projects), validated at the refactoring instance level
-//not run in the GitHub CI, which sets CI=true
-@DisabledIfEnvironmentVariable(named = "CI", matches = "true")
 public class TestCSharpDatasetRefactorings {
 	private static final String REPOS = System.getProperty("user.dir") + "/src/test/resources/oracle/commits";
 
@@ -95,6 +92,6 @@ public class TestCSharpDatasetRefactorings {
 					.or(Refactorings.SplitConditional.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareCSharpRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(2570, 182, 202);
+		test.assertExpectationsWithGitHubAPI(2573, 179, 202);
 	}
 }

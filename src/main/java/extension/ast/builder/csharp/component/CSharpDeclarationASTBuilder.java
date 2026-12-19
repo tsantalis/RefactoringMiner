@@ -391,8 +391,6 @@ public class CSharpDeclarationASTBuilder {
         for (LangPropertyDeclaration property : block.getProperties()) {
             List<LangMethodDeclaration> accessors = new ArrayList<>();
             if (property.getGetter() != null) {
-                //the type of the property is the return type of its getter, i.e., bool of public bool IsEmpty => list.Count == 0;
-                property.getGetter().setReturnTypePositionInfo(property.getTypePositionInfo());
                 accessors.add(property.getGetter());
             }
             if (property.getSetter() != null) {
@@ -653,6 +651,7 @@ public class CSharpDeclarationASTBuilder {
             //located at the whole declaration, as the getter of an expression-bodied indexer
             LangMethodDeclaration getter = LangASTNodeFactory.createMethodDeclaration("get_" + name.getText(), declaration, new ArrayList<>(), expressionBody(property.throwable_expression(), property, true));
             getter.setReturnTypeAnnotation(typeText);
+            getter.setReturnTypePositionInfo(propertyNode.getTypePositionInfo());
             getter.setVisibility(propertyNode.getVisibility());
             propertyNode.getAccessorKeywords().add("get");
             propertyNode.setGetter(getter);
@@ -700,6 +699,10 @@ public class CSharpDeclarationASTBuilder {
         parameters.forEach(method::addParameter);
         method.setBody(block);
         method.setReturnTypeAnnotation(getter ? typeText : "void");
+        if (getter) {
+            //the type of the property is the return type of its getter, as for an indexer
+            method.setReturnTypePositionInfo(property.getTypePositionInfo());
+        }
         Visibility visibility = property.getVisibility();
         if (modifier != null) {
             List<LangSimpleName> keywords = new ArrayList<>();

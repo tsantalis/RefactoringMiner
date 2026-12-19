@@ -212,6 +212,7 @@ Steps:
     | 2026-12-18 | [b635b581e9](https://github.com/tsantalis/RefactoringMiner/commit/b635b581e9) (CTP counted as TP) | 2,594 | 205 | 205 | 0.927 | 0.927 |
     | 2026-12-18 | [3b0beff27e](https://github.com/tsantalis/RefactoringMiner/commit/3b0beff27e) (CTP counted as TP) | 2,597 | 197 | 202 | 0.929 | 0.928 |
     | 2026-12-18 | [f1bb518e22](https://github.com/tsantalis/RefactoringMiner/commit/f1bb518e22) (CTP counted as TP) | 2,603 | 188 | 202 | 0.933 | 0.928 |
+    | 2026-12-18 | accessor type changes (`get_Id`, `set_Id`, `get_Instance`) found and labelled TP, `toJSON` NPE fixed (CTP counted as TP) | 2,606 | 188 | 202 | 0.933 | 0.928 |
   - fixes from the benchmark:
     - [f9a7f0630d](https://github.com/tsantalis/RefactoringMiner/commit/f9a7f0630d): a file starting with a byte order mark loses its first `#if`/`using` line (C#, C/C++, Kotlin), and code starting with `??` threw an exception.
     - [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68): the module class of a file was paired with a class named after the file (ISSUE-1).

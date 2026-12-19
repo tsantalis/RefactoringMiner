@@ -469,7 +469,7 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2570  | 182  | 202  | 0.934  | 0.927|
+|**Total**|2573  | 179  | 202  | 0.935  | 0.927|
 |Extract Method|92  |  6  |  9  | 0.939  | 0.911|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -507,9 +507,9 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 |Parameterize Variable|18  |  0  |  1  | 1.000  | 0.947|
 |Localize Parameter|16  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 4  |  0  |  0  | 1.000  | 1.000|
-|Change Return Type|71  |  3  |  4  | 0.959  | 0.947|
+|Change Return Type|73  |  1  |  4  | 0.986  | 0.948|
 |Change Variable Type|180  |  4  |  2  | 0.978  | 0.989|
-|Change Parameter Type|59  |  6  |  9  | 0.908  | 0.868|
+|Change Parameter Type|60  |  5  |  9  | 0.923  | 0.870|
 |Change Attribute Type|127  |  6  | 10  | 0.955  | 0.927|
 |Add Method Annotation|21  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Annotation| 7  |  0  |  0  | 1.000  | 1.000|

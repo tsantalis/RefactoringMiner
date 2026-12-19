@@ -414,7 +414,7 @@
         "description": "Extract Method public set_uniq(gen set_rand_t*, ptr const void*) : void extracted from public set_start(set set_t*) : void in class skipset",
         "comment": null,
         "validation": "TP",
-        "detectionTools": "Manual",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]

@@ -916,6 +916,10 @@ public class OperationInvocation extends AbstractCall {
     	if(type2.matches("(const )?auto[*&]*")) {
     		return true;
     	}
+    	//a C/C++ object pointer converts implicitly to a void pointer, i.e., set_uniq(&set->gen, set) calls set_uniq(set_rand_t *gen, const void *ptr) with set_t *set (zlib 40d05192)
+    	if(type1.replaceAll("\\b(const|volatile)\\b|\\s", "").equals("void*") && type2.endsWith("*")) {
+    		return true;
+    	}
     	if(type2.equals("var")) {
     		return true;
     	}

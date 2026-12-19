@@ -27,6 +27,6 @@ public class TestCppDatasetRefactorings {
 					.or(Refactorings.MoveCode.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareCppRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(347, 8, 10);
+		test.assertExpectationsWithGitHubAPI(348, 8, 9);
 	}
 }

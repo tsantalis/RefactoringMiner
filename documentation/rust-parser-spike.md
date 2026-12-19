@@ -1,6 +1,6 @@
 # Spike: a Rust parser in Java, ported from rust-analyzer
 
-Date: 2026-12-19. Status: in progress (steps 1 to 6 done; steps 5 to 8 port the macro expansion of `macro_rules!`, step 7 next).
+Date: 2026-12-19. Status: in progress (steps 1 to 7 done; steps 5 to 8 port the macro expansion of `macro_rules!`, step 8 next).
 
 ## Progress
 
@@ -104,7 +104,21 @@ Steps:
     - `SyntaxBridgeTest` (`RUST_ANALYZER` set): `punct_spacing` (24 annotated punctuations), `scientific_notation_field_access_recovers` (the `debug_dump` of `tests.rs`), the 9 `check_pretty` cases of `prettify_macro_expansion.rs`, and a round trip with no outside data (doc comments, lifetimes, floats of field accesses, spans).
     - The Rust tests after the parser changes: `RustLexerTest` 84, `RustParserTest` 442, `TtTest` 12.
     - Corpus (§4.2, 2,436 files), in 2.4 s: the 43,612 outermost `TOKEN_TREE`s of macro calls and attributes give token trees whose leaves and delimiters have the text and the range of their tokens (punctuations split in characters, lifetimes in `'` and a name, doc comments as attributes); and every file, lexed to a token tree and parsed back, gives the same token kinds and no new errors, except the ill-suffixed string above (1 file, as rust-analyzer).
-- [ ] 7. `mbe`: the parser of the rules (`parser.rs`, `lib.rs`), the matcher and the transcriber (`expander/`), with the prefix entry points of the parser (`PrefixEntryPoint`: `vis`, `block`, `stmt`, `pat`, `pat_top`, `ty`, `expr`, `path`, `item`, `meta_item`) that the matcher uses for fragments. Check: the cases of `mbe/src/tests.rs`.
+- [x] 7. `mbe`: the parser of the rules (`parser.rs`, `lib.rs`), the matcher and the transcriber (`expander/`), with the prefix entry points of the parser (`PrefixEntryPoint`: `vis`, `block`, `stmt`, `pat`, `pat_top`, `ty`, `expr`, `path`, `item`, `meta_item`) that the matcher uses for fragments. Check: the cases of `mbe/src/tests.rs`.
+  - 2026-12-19. Files in `src/main/java/extension/base/lang/rust/mbe/` (about 2,200 lines of Java for the 2,700 lines of the crate without its tests and benchmark):
+    - `DeclarativeMacro` (`lib.rs`): `parseMacroRules`, `parseMacro2`, the validation of the patterns (no repetition that matches nothing), `expand`, and `expectFragment`, which parses a fragment with a prefix entry point and gives the token trees it covers;
+    - `MetaTemplate` (`parser.rs`): the patterns and templates as ops (`$var:kind`, `$(...)sep*`, `${count(..)}`, `${index()}`, `${len()}`, `${ignore(..)}`, `${concat(..)}`, subtrees, literals, identifiers, glued punctuations), and the rule styles (`attr()`, `derive()`);
+    - `Matcher` (`expander/matcher.rs`): rustc's NFA matcher with the shared bindings builder, the error recovery, and the fragment kinds (`expr` and `expr_2021` by edition, `pat` and `pat_param`);
+    - `Transcriber` (`expander/transcriber.rs`): the templates with the bindings, the parentheses around expression fragments, the `::` before generic arguments of a type path, and the defaults of missing bindings;
+    - `Expander`, `Bindings`, `ExpandError`, `ExpandResult`, `ParseError`, `MacroCallStyle`;
+    - the parser gained `PrefixEntryPoint` (`vis`, `block`, `stmt`, `pat`, `pat_top`, `ty`, `expr`, `path`, `item`, `meta_item`).
+  - Port findings:
+    - Rust's `?` on `Result<_, ParseError>` is a checked `ParseError` exception; the `Result<_, ()>` of the metavariable expressions and of `TtIter` are nulls.
+    - A thread of the matcher (`MatchState`) is cloned in Rust; the port copies its dot, its stack and its iterator, and shares its parent thread, which is always copied before a change.
+  - Check (all pass):
+    - `MbeTest` (`RUST_ANALYZER` set): the 19 `check` cases of `mbe/src/tests.rs` (unbalanced braces, token mapping with spans, floats, `expr` and `expr_2021` by edition, negative literals), compared on the error, the debug form of the output token tree with its spans, and the prettified expansion; and 3 cases with no outside data (repetitions, nested repetitions with `${count}` and `${index}`, fragments, rule errors, the matched rule).
+    - Corpus (§4.2): the 479 `macro_rules!` of the corpus give 1,078 rules and no error, in 1.1 s with the parsing of the files.
+    - The other Rust tests are unchanged: `RustLexerTest` 84, `RustParserTest` 442, `TtTest` 12, `SyntaxBridgeTest` 12.
 - [ ] 8. Validation against `hir-def/src/macro_expansion_tests` (about 260 cases of `macro_rules!` in `mbe.rs` and `mbe/`: matching, meta syntax, metavariable expressions, regressions, token tree conversion; the cases that need name resolution or built-in macros are listed apart), and a corpus run: every call of a `macro_rules!` defined in the same file is expanded, and the failures are counted and judged.
 - [ ] 9. Decide the next steps with the user: the Rust model (`UMLModel` from the syntax tree) and the AST diff wiring are outside this spike.
 

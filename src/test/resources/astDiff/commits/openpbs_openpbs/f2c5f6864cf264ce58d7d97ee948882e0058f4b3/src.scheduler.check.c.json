@@ -55417,23 +55417,12 @@
   "firstEndPos" : 33291,
   "secondEndPos" : 33411
 }, {
-  "firstType" : "ERROR",
-  "secondType" : "ERROR",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "preproc_ifdef",
-  "secondParentType" : "preproc_ifdef",
-  "firstPos" : 33292,
-  "secondPos" : 33412,
-  "firstEndPos" : 33297,
-  "secondEndPos" : 33417
-}, {
   "firstType" : "}",
   "secondType" : "}",
   "firstLabel" : "}",
   "secondLabel" : "}",
-  "firstParentType" : "ERROR",
-  "secondParentType" : "ERROR",
+  "firstParentType" : "preproc_ifdef",
+  "secondParentType" : "preproc_ifdef",
   "firstPos" : 33295,
   "secondPos" : 33415,
   "firstEndPos" : 33296,

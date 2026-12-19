@@ -215,9 +215,7 @@ public class CppTreeGenerator {
 		generator.prototypeMacros = prototypeMacros;
 		generator.untakenDirectives = untakenDirectives;
 		generator.filePath = translationUnit.getFilePath();
-		if(CppFileProcessor.keywordNames(translationUnit.getFilePath())) {
-			generator.keywords = CppFileProcessor.keywords(translationUnit, content);
-		}
+		generator.keywordNames = CppFileProcessor.keywordNames(translationUnit.getFilePath());
 		Node root = generator.translationUnit(translationUnit);
 		generator.addDirectives(root);
 		generator.groupConditionals(root);
@@ -359,6 +357,7 @@ public class CppTreeGenerator {
 
 	private static final String INSERTED_TYPE = "int ";
 	private static final String INSERTED_IF = "if(0);";
+	private static final String INSERTED_IF_BLOCK = "if(0){";
 	private static final String INSERTED_IF_CONDITION = "if(0)";
 	//the function whose arguments are parsed again, which is declared so that CDT does not parse its call as a declaration
 	private static final String CALL = "__rm_call__";
@@ -932,6 +931,8 @@ public class CppTreeGenerator {
 	//the keywords of C++ that the parsed code of a file of C code or of a header uses as keywords, while the others can be names in the code parsed again,
 	//and null for a file of C++ code
 	private Set<String> keywords;
+	//whether the file can be C code, whose names can be keywords of C++
+	private boolean keywordNames;
 	//the name of the class whose members are parsed again, so that its constructors are parsed
 	private String className = "__rm_class__";
 	//whether the next statement is converted without parsing it again
@@ -973,6 +974,30 @@ public class CppTreeGenerator {
 		if(elseStart >= 0) {
 			inserted.put(elseStart, INSERTED_IF);
 		}
+		//the branch closing the block of an if statement before it and continuing the if statement, i.e., } else if (static_lenb >= 0) { in #ifdef FORCE_STATIC of zlib,
+		//is parsed after an if statement with an empty block that is not in the code, whose closing brace is the brace of the branch
+		int closingBrace = context == Context.BLOCK && elseStart < 0 ? closedElseContinuation(start, end) : -1;
+		if(closingBrace >= 0) {
+			inserted.put(closingBrace, INSERTED_IF_BLOCK);
+			//and its blocks closed after the branch are closed at its end
+			int unclosed = unclosedBraces(closingBrace + 1, end);
+			if(unclosed > 0) {
+				inserted.merge(end, "}".repeat(unclosed), String::concat);
+			}
+		}
+		//the statement of a branch that the code after the branch completes, i.e., sprintf(buf, "%s@%s:%u", rjob->job->queue->name, in #ifdef NAS of openpbs,
+		//whose arguments continue after #endif, is completed with an argument, its closing parentheses and a semicolon, which the tree does not have
+		int unclosedParentheses = context == Context.BLOCK && inUntakenBranch(start) && content.charAt(previousTokenEnd(start, end) - 1) == ',' ? unclosedParentheses(start, end) : 0;
+		if(unclosedParentheses > 0) {
+			inserted.merge(end, "0" + ")".repeat(unclosedParentheses) + ";", String::concat);
+		}
+		//the closing braces of blocks opened in another branch, i.e., } of #ifdef HAVE_GDAL } #endif after if (x) { ... } else { #endif in opencv loadsave.cpp
+		if(context == Context.BLOCK && onlyClosingBraces(start, end)) {
+			for(int offset = skip(start, end); offset < end; offset = skip(offset + 1, end)) {
+				nodes.add(leaf("}", offset, offset + 1));
+			}
+			return nodes;
+		}
 		Map<Integer, Integer> masked = new HashMap<>();
 		List<int[]> passThroughCalls = new ArrayList<>();
 		String rewritten = rewrite(start, end, inserted, masked, passThroughCalls);
@@ -988,7 +1013,10 @@ public class CppTreeGenerator {
 		try {
 			translationUnit = parseFragment(code);
 			//C code using keywords of C++ as names, i.e., typedef enum { false, true } bool; in #ifndef __cplusplus, is parsed again with these keywords defined as names
-			String keywords = this.keywords != null ? CppFileProcessor.keywordNames(translationUnit, code, this.keywords) : "";
+			//and the code of a branch that is not taken uses the keywords that it uses only as names, i.e., false and true in typedef enum { false, true } bool;
+			//of #ifndef __cplusplus in openpbs, while the code of the file uses them as keywords
+			Set<String> usedKeywords = this.keywords != null && inUntakenBranch(start) ? CppFileProcessor.keywords(translationUnit, code) : this.keywords;
+			String keywords = this.keywords != null ? CppFileProcessor.keywordNames(translationUnit, code, usedKeywords) : "";
 			if(!keywords.isEmpty()) {
 				IASTTranslationUnit reparsed = parseFragment(keywords + "\n" + code);
 				if(CppFileProcessor.problems(reparsed) < CppFileProcessor.problems(translationUnit)) {
@@ -1119,6 +1147,18 @@ public class CppTreeGenerator {
 					nodes.addAll(inactive(translationUnit, start, end, Context.BLOCK, statements));
 				}
 				Node first = nodes.isEmpty() ? null : nodes.get(0);
+				if(closingBrace >= 0 && first != null && first.type.equals("if_statement") && first.start == closingBrace
+						&& first.last() != null && first.last().type.equals("else_clause")) {
+					//the closing brace, the else and the if statement of the else clause are in the branch
+					List<Node> branch = new ArrayList<>();
+					branch.add(leaf("}", closingBrace, closingBrace + 1));
+					branch.addAll(first.last().children);
+					//without the closing braces inserted at the end
+					for(Node node : branch) {
+						removeEmptyLeaves(node);
+					}
+					nodes.set(0, inline(branch));
+				}
 				if(elseStart >= 0 && first != null && first.type.equals("if_statement") && first.start == elseStart
 						&& first.last() != null && first.last().type.equals("else_clause")) {
 					//the else and the if statement of the else clause are in the branch, since the if statement they continue is not
@@ -1139,6 +1179,13 @@ public class CppTreeGenerator {
 		}
 		//the code outside the parsed nodes, i.e., the closing brace of the prefix that closed early
 		//the empty problem that CDT gives at the end of the code without a closing brace
+		if(unclosedParentheses > 0) {
+			for(Node node : nodes) {
+				if(node != null) {
+					removeEmptyLeaves(node);
+				}
+			}
+		}
 		nodes.removeIf(n -> n == null || n.start < start || n.end > end || n.type.equals("ERROR") && n.start == n.end);
 		absorbMacros(nodes, start);
 		for(int[] call : passThroughCalls) {
@@ -1356,6 +1403,67 @@ public class CppTreeGenerator {
 		return node;
 	}
 
+	//the number of braces opened and not closed between the offsets
+	private int unclosedBraces(int start, int end) {
+		int depth = 0;
+		for(int offset = skip(start, end); offset < end; offset = skip(offset + Math.max(1, tokenAt(offset).length()), end)) {
+			String token = tokenAt(offset);
+			if(token.equals("{")) {
+				depth++;
+			}
+			else if(token.equals("}") && depth > 0) {
+				depth--;
+			}
+		}
+		return depth;
+	}
+
+	//whether the code between the offsets is only closing braces
+	private boolean onlyClosingBraces(int start, int end) {
+		int offset = skip(start, end);
+		if(offset >= end) {
+			return false;
+		}
+		for(; offset < end; offset = skip(offset + 1, end)) {
+			if(content.charAt(offset) != '}') {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	//the number of parentheses opened and not closed between the offsets
+	private int unclosedParentheses(int start, int end) {
+		int depth = 0;
+		for(int offset = skip(start, end); offset < end; offset = skip(offset + Math.max(1, tokenAt(offset).length()), end)) {
+			String token = tokenAt(offset);
+			if(token.equals("(")) {
+				depth++;
+			}
+			else if(token.equals(")") && depth > 0) {
+				depth--;
+			}
+		}
+		return depth;
+	}
+
+	//the leaves without text, which are the text inserted in the code parsed again
+	private static void removeEmptyLeaves(Node node) {
+		node.children.removeIf(child -> child.leaf && child.start == child.end);
+		for(Node child : node.children) {
+			removeEmptyLeaves(child);
+		}
+	}
+
+	//the offset of the closing brace followed by else starting the code between the offsets, i.e., } else if (x) {, or -1
+	private int closedElseContinuation(int start, int end) {
+		int brace = skip(start, end);
+		if(brace < end && content.charAt(brace) == '}' && elseContinuation(brace + 1, end) >= 0) {
+			return brace;
+		}
+		return -1;
+	}
+
 	//the offset of the else starting the code between the offsets, or -1
 	private int elseContinuation(int start, int end) {
 		int offset = skip(start, end);
@@ -1542,6 +1650,9 @@ public class CppTreeGenerator {
 			List<Node> nodes = reparse(start, end, Context.BLOCK);
 			if(failed(nodes)) {
 				Node call = macroCallStatement(start, end);
+				if(call == null) {
+					call = macroCallDefinition(start, end);
+				}
 				if(call != null) {
 					return List.of(call);
 				}
@@ -1555,6 +1666,14 @@ public class CppTreeGenerator {
 			Node call = macroCallStatement(start, end, true);
 			if(call != null) {
 				return List.of(call);
+			}
+			Node definition = macroCallDefinition(start, end);
+			if(definition != null) {
+				return List.of(definition);
+			}
+			Node header = templateHeader(start, end);
+			if(header != null) {
+				return List.of(header);
 			}
 			List<Node> calls = macroCallsInGap(start, end);
 			if(!calls.isEmpty()) {
@@ -1577,6 +1696,88 @@ public class CppTreeGenerator {
 
 	//the end of the calls of macros at the start of the code between the offsets, each at the end of its line and followed by code that is not a body,
 	//a semicolon or a comma, or the start when there is none
+	//the parameters of a template without the declaration, which follows the branch, i.e., template <class charT, class traits = regex_traits<charT> >
+	//in #ifdef BOOST_REGEX_NO_FWD of boost basic_regex.hpp before #else template <class charT, class traits > #endif class basic_regex ..., or null
+	private Node templateHeader(int start, int end) {
+		int keyword = skip(start, end);
+		if(!tokenAt(keyword).equals("template") || previousTokenEnd(start, end) == 0 || content.charAt(previousTokenEnd(start, end) - 1) != '>') {
+			return null;
+		}
+		List<Node> nodes = reparse(start, end, Context.TOP, Set.of(), Map.of(end, " int __rm_template__;"));
+		if(nodes.size() != 1 || failed(nodes) || !nodes.get(0).type.equals("template_declaration")) {
+			return null;
+		}
+		Node template = nodes.get(0);
+		template.children.removeIf(child -> child.start >= previousTokenEnd(start, end));
+		if(template.children.isEmpty() || !template.last().type.equals("template_parameter_list")) {
+			return null;
+		}
+		template.end = template.last().end;
+		return template;
+	}
+
+	//a call of a macro followed by a block, which the macro makes the body of a loop, i.e., foreach (QByteArray i, data) { all += i; } of Qt,
+	//is a call statement followed by the block, like TEST_CASE("x", "[y]") {...}, or null
+	private Node macroCallWithBlock(int start, int end) {
+		int name = skip(start, end);
+		if(name >= end || !isIdentifierStart(content.charAt(name)) || KEYWORDS.contains(tokenAt(name))) {
+			return null;
+		}
+		int open = skip(name + tokenAt(name).length(), end);
+		int close = tokenAt(open).equals("(") ? matching(open, end) : end;
+		if(close >= end) {
+			return null;
+		}
+		int brace = skip(close + 1, end);
+		if(brace >= end || content.charAt(brace) != '{' || matching(brace, end) + 1 != previousTokenEnd(brace, end)) {
+			return null;
+		}
+		Node call = macroCallStatement(name, close + 1, true);
+		List<Node> block = reparse(brace, previousTokenEnd(brace, end), Context.BLOCK);
+		if(call == null || block.size() != 1 || failed(block) || !block.get(0).type.equals("compound_statement")) {
+			return null;
+		}
+		return inline(call, block.get(0));
+	}
+
+	//the call of a macro defining a variable, with a storage class or an initializer, i.e., static DEFINE_PER_CPU(struct vm_struct *, cached_stacks[N]);
+	//or DEFINE_PER_CPU(unsigned long, process_counts) = 0; of linux, which is a call statement like DECLARE_PER_CPU(unsigned long, process_counts);, or null
+	private Node macroCallDefinition(int start, int end) {
+		int callStart = skip(start, end);
+		List<Node> storageClasses = new ArrayList<>();
+		while(callStart < end && STORAGE_CLASSES.contains(tokenAt(callStart))) {
+			storageClasses.add(wrap("storage_class_specifier", leaf(tokenAt(callStart), callStart, callStart + tokenAt(callStart).length())));
+			callStart = skip(callStart + tokenAt(callStart).length(), end);
+		}
+		if(callStart >= end || !isIdentifierStart(content.charAt(callStart)) || KEYWORDS.contains(tokenAt(callStart))) {
+			return null;
+		}
+		int open = skip(callStart + tokenAt(callStart).length(), end);
+		int close = tokenAt(open).equals("(") ? matching(open, end) : end;
+		if(close >= end) {
+			return null;
+		}
+		int next = skip(close + 1, end);
+		if(storageClasses.isEmpty() && tokenAt(next).equals("=")) {
+			//the call with the initializer is an assignment, with the type arguments as types
+			List<Node> statements = reparse(start, end, Context.BLOCK);
+			return statements.size() == 1 && !failed(statements) && statements.get(0).type.equals("expression_statement") ? statements.get(0) : null;
+		}
+		if(storageClasses.isEmpty()) {
+			return null;
+		}
+		Node call = macroCallStatement(callStart, end, false);
+		if(call == null) {
+			return null;
+		}
+		call.children.addAll(0, storageClasses);
+		for(Node storageClass : storageClasses) {
+			storageClass.parent = call;
+		}
+		call.start = start;
+		return call;
+	}
+
 	//the calls of macros expanded to members, on their own lines without a semicolon, followed by a member, which CDT parsed as one problem,
 	//i.e., FORMAT_PARSE(FORMAT_FLAG('x', formatAddressOnly) ..., PHLWINDOW) before template <typename FormatContext> auto format(...) {...} of Hyprland,
 	//are call statements, and the member is parsed again without them, or null
@@ -1821,6 +2022,12 @@ public class CppTreeGenerator {
 					return descendant;
 				}
 			}
+		}
+		//an operator, i.e., - in FILTER_LINE_BY_LINE(in, -); of libwebp, which the macro puts between operands
+		int operator = skip(start, end);
+		if(operator < end && !isIdentifierStart(content.charAt(operator)) && !Character.isDigit(content.charAt(operator)) && "+-*/%&|^<>=!~".indexOf(content.charAt(operator)) >= 0
+				&& skip(operator + tokenAt(operator).length(), end) >= end) {
+			return leaf(tokenAt(operator), operator, operator + tokenAt(operator).length());
 		}
 		//an alternative token of an operator, i.e., and in OVX_BINARY_OP(and, { ... }, VX_KERNEL_AND) of opencv, which the macro uses as a name
 		int token = skip(start, end);
@@ -2100,8 +2307,11 @@ public class CppTreeGenerator {
 			//or after its storage class, i.e., __always_inline in static __always_inline void scheduler_ipi(void) of linux,
 			//or after its template parameters, i.e., TFLITE_NOINLINE in template <typename T> TFLITE_NOINLINE void TypedMemset(void* ptr, T value, size_t num)
 			boolean beforeType = (previous.equals(";") || previous.equals("}") || previous.equals("{") || previous.equals("(") || previous.equals(":") && i > 1 && isAccessSpecifier(tokenText(tokens.get(i - 2)))
-					|| STORAGE_CLASSES.contains(previous) && !previous.equals("register") || previous.equals(">") && closesTemplateParameters(tokens, i - 1))
-					&& (TYPE_KEYWORDS.contains(next) && !qualifiedDeclarator(tokens, nextIndex) || isPlainIdentifier(next) && (isPlainIdentifier(afterNext) || afterNext.equals("*") || afterNext.equals("&")));
+					|| STORAGE_CLASSES.contains(previous) && !previous.equals("register") || previous.equals(">") && closesTemplateParameters(tokens, i - 1)
+					//or after another macro before the type, i.e., SQLITE_EXTERN in SQLITE_API SQLITE_EXTERN void (SQLITE_CDECL *sqlite3IoTrace)(const char*,...);
+					|| annotations.contains(previous) && isMacroName(previous))
+					&& (TYPE_KEYWORDS.contains(next) && !qualifiedDeclarator(tokens, nextIndex) || isPlainIdentifier(next) && (isPlainIdentifier(afterNext) || afterNext.equals("*") || afterNext.equals("&"))
+							|| isMacroName(token) && isMacroName(next) && TYPE_KEYWORDS.contains(afterNext));
 			//a macro between if and its condition, i.e., if UNLIKELY (x)
 			boolean afterIf = (previous.equals("if") || previous.equals("while")) && next.equals("(");
 			//a macro after the name of a class, i.e., class X FINAL {
@@ -2111,11 +2321,17 @@ public class CppTreeGenerator {
 			boolean afterClassName = isPlainIdentifier(previous) && !emptyMacros.contains(previous) && (beforePrevious.equals("class") || beforePrevious.equals("struct") || beforePrevious.equals("union"))
 					&& (next.equals(":") || next.equals("{") && bracesHoldSemicolon(tokens, nextIndex));
 			//a calling convention in the declarator of a pointer to a function, i.e., CV_STDCALL in typedef IppStatus (CV_STDCALL* f)(const void *, int);
-			boolean callingConvention = previous.equals("(") && i > 1 && isPlainIdentifier(beforePrevious) && !KEYWORDS.contains(beforePrevious)
+			//also after a type keyword, i.e., SQLITE_CDECL in void (SQLITE_CDECL *sqlite3IoTrace)(const char*,...);
+			boolean callingConvention = previous.equals("(") && i > 1 && (isPlainIdentifier(beforePrevious) && !KEYWORDS.contains(beforePrevious) || TYPE_KEYWORDS.contains(beforePrevious))
 					&& next.equals("*") && isPlainIdentifier(afterNext) && nextIndex + 3 < tokens.size() && tokenText(tokens.get(nextIndex + 2)).equals(")")
 					&& tokenText(tokens.get(nextIndex + 3)).equals("(") && token.chars().anyMatch(Character::isUpperCase) && token.equals(token.toUpperCase());
 			if(afterType || beforeType || afterIf || afterClassName || callingConvention) {
 				annotations.add(token);
+			}
+			//a call of a macro between the type and the declarator, i.e., CV_DECL_ALIGNED(16) in float CV_DECL_ALIGNED(16) nA11[] = { 0, 0, 0, 0 }, nA12[] = ...;
+			else if(next.equals("(") && nextIndex == i + 1 && isMacroName(token) && (TYPE_KEYWORDS.contains(previous) || isPlainIdentifier(previous) && !KEYWORDS.contains(previous))
+					&& declaratorAfterCall(tokens, i + 1)) {
+				annotations.add(token + "(...)");
 			}
 			//a macro after the parameters of a function, i.e., f() ABSL_LOCKS_EXCLUDED(mutex) {...}, but not a call after a cast,
 			//i.e., CURLMIN in (unsigned int)CURLMIN(len, UINT_MAX); of curl lib/sha256.c
@@ -2912,6 +3128,22 @@ public class CppTreeGenerator {
 	//the offsets of the directives whose branches the parser took, but whose text is not code
 	private Set<Integer> untakenDirectives = Set.of();
 
+	//whether a declarator follows the call whose arguments start at the index, i.e., nA11[] after CV_DECL_ALIGNED(16)
+	private boolean declaratorAfterCall(List<int[]> tokens, int open) {
+		int close = matchingParenthesis(tokens, open);
+		if(close < 0 || close + 2 >= tokens.size()) {
+			return false;
+		}
+		String name = tokenText(tokens.get(close + 1));
+		String after = tokenText(tokens.get(close + 2));
+		return isPlainIdentifier(name) && !KEYWORDS.contains(name) && (after.equals("[") || after.equals("=") || after.equals(";") || after.equals(","));
+	}
+
+	//a name written in capitals, digits and underscores, with a capital, i.e., CV_DECL_ALIGNED
+	private static boolean isMacroName(String name) {
+		return name.length() > 1 && name.chars().anyMatch(Character::isUpperCase) && name.chars().allMatch(c -> Character.isUpperCase(c) || Character.isDigit(c) || c == '_');
+	}
+
 	//the index of the token closing the parenthesis at the index, or -1
 	//the calls of function-like macros expanded to nothing from the index are followed by an opening brace
 	private boolean emptyFunctionMacroCallsBeforeBody(List<int[]> tokens, int index) {
@@ -2952,6 +3184,19 @@ public class CppTreeGenerator {
 	private Node translationUnit(IASTTranslationUnit translationUnit) {
 		source = new Source(translationUnit, 0, false);
 		untakenRegions = inactiveRegions(translationUnit);
+		if(keywordNames) {
+			//the keywords that the parsed code uses as keywords, without the code of the branches that are not taken, i.e., private in void *private;
+			//of a union in #ifdef CONFIG_X of linux sched.h, which is a name of C code
+			StringBuilder parsedCode = new StringBuilder(content);
+			for(int[] region : untakenRegions) {
+				for(int k = region[0]; k < region[1]; k++) {
+					if(parsedCode.charAt(k) != '\n') {
+						parsedCode.setCharAt(k, ' ');
+					}
+				}
+			}
+			keywords = CppFileProcessor.keywords(translationUnit, parsedCode.toString());
+		}
 		typedefNames = new HashSet<>();
 		for(IASTDeclaration declaration : translationUnit.getDeclarations(true)) {
 			if(declaration.isPartOfTranslationUnitFile() && declaration instanceof IASTSimpleDeclaration simple
@@ -3058,6 +3303,9 @@ public class CppTreeGenerator {
 				Node call = context == Context.CLASS ? macroCallStatement(start, end, true) : null;
 				if(call == null) {
 					call = macroTypeDeclaration(start, end, context);
+				}
+				if(call == null && context == Context.TOP) {
+					call = macroCallDefinition(start, end);
 				}
 				nodes.add(call != null ? call : error(start, end));
 			}
@@ -3183,6 +3431,9 @@ public class CppTreeGenerator {
 				}
 				if(call == null && context == Context.CLASS) {
 					call = leadingMacroCallMembers(start(declaration), end(declaration));
+				}
+				if(call == null && context == Context.TOP) {
+					call = macroCallDefinition(start(declaration), end(declaration));
 				}
 				return call != null ? call : error(start(declaration), end(declaration));
 			}
@@ -4685,6 +4936,9 @@ public class CppTreeGenerator {
 			if(source.reparsed) {
 				//the call of a macro in a function parsed again, i.e., TF_ASSERT_OK_AND_ASSIGN(auto x, f()); in TEST(A, B) {...}
 				Node call = macroCallStatement(start(statement), end(statement));
+				if(call == null) {
+					call = macroCallWithBlock(start(statement), end(statement));
+				}
 				return call != null ? call : error(start(statement), end(statement));
 			}
 			if(statement instanceof IASTDeclarationStatement declarationStatement && isFunctionWithMacroFreeHeader(declarationStatement.getDeclaration())) {

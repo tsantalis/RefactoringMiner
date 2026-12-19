@@ -6,6 +6,7 @@ import extension.ast.node.LangASTNode;
 import extension.base.lang.csharp.CSharpParser;
 import extension.base.lang.python.PythonLexer;
 import extension.base.lang.python.PythonParser;
+import extension.base.lang.python.PythonParsing;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -44,7 +45,7 @@ public class LangASTUtil {
         PythonParser parser = new PythonParser(tokens);
 
         // Get the parse tree
-        PythonParser.File_inputContext parseTree = parser.file_input();
+        PythonParser.File_inputContext parseTree = PythonParsing.fileInput(parser, tokens);
 
     //    System.out.println(parseTree.getText() + "\n");
 

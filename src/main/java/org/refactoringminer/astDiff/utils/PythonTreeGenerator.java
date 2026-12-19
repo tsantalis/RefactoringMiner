@@ -22,6 +22,7 @@ import com.github.gumtreediff.tree.TypeSet;
 import extension.base.Utf16CharStream;
 import extension.base.lang.python.PythonLexer;
 import extension.base.lang.python.PythonParser;
+import extension.base.lang.python.PythonParsing;
 
 /**
  * Generates the AST diff tree of a Python file from the ANTLR parse tree, which is also used to generate the RefactoringMiner model,
@@ -49,7 +50,7 @@ public class PythonTreeGenerator {
 		CommonTokenStream tokens = new CommonTokenStream(lexer);
 		PythonParser parser = new PythonParser(tokens);
 		parser.removeErrorListeners();
-		PythonParser.File_inputContext fileInput = parser.file_input();
+		PythonParser.File_inputContext fileInput = PythonParsing.fileInput(parser, tokens);
 		return generate(content, tokens, fileInput);
 	}
 
@@ -79,7 +80,7 @@ public class PythonTreeGenerator {
 				tokens = new CommonTokenStream(new PythonLexer(new Utf16CharStream(new String(chars))));
 				PythonParser parser = new PythonParser(tokens);
 				parser.removeErrorListeners();
-				fileInput = parser.file_input();
+				fileInput = PythonParsing.fileInput(parser, tokens);
 				tokens.fill();
 				generator = new PythonTreeGenerator(content, tokens.getTokens());
 				generator.prints.putAll(prints);

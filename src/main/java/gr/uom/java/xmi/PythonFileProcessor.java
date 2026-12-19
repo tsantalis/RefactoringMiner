@@ -18,6 +18,7 @@ import extension.ast.node.LangASTNode;
 import extension.base.Utf16CharStream;
 import extension.base.lang.python.PythonLexer;
 import extension.base.lang.python.PythonParser;
+import extension.base.lang.python.PythonParsing;
 import extension.umladapter.UMLAdapterUtil;
 import extension.umladapter.UMLModelAdapter;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
@@ -80,7 +81,7 @@ public class PythonFileProcessor {
 		PythonParser parser = new PythonParser(tokens);
 		parser.removeErrorListeners();
 		parser.addErrorListener(listener);
-		PythonParser.File_inputContext parseTree = parser.file_input();
+		PythonParser.File_inputContext parseTree = PythonParsing.fileInput(parser, tokens);
 		return new ParseResult(content, tokens, parseTree, errors);
 	}
 
@@ -258,9 +259,10 @@ public class PythonFileProcessor {
 	public static List<UMLOperation> parseOperations(String filePath, String code) {
 		PythonLexer lexer = new PythonLexer(new Utf16CharStream(code));
 		lexer.removeErrorListeners();
-		PythonParser parser = new PythonParser(new CommonTokenStream(lexer));
+		CommonTokenStream tokens = new CommonTokenStream(lexer);
+		PythonParser parser = new PythonParser(tokens);
 		parser.removeErrorListeners();
-		PythonParser.File_inputContext parseTree = parser.file_input();
+		PythonParser.File_inputContext parseTree = PythonParsing.fileInput(parser, tokens);
 		if(parser.getNumberOfSyntaxErrors() > 0) {
 			return null;
 		}

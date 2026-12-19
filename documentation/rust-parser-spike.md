@@ -1,6 +1,6 @@
 # Spike: a Rust parser in Java, ported from rust-analyzer
 
-Date: 2026-12-19. Status: in progress (step 1 done, step 2 next).
+Date: 2026-12-19. Status: in progress (steps 1 to 3 done, step 4 next).
 
 ## Progress
 
@@ -14,7 +14,7 @@ Decisions:
 
 Steps:
 - [x] 1. Lexer: `rustc_lexer` (§3.1), rust-analyzer's `LexedStr` and the `SyntaxKind`s. Check: the 84 lexer cases of rust-analyzer (`test_data/lexer/ok` and `err`) give their expected token dumps; every file of the corpus (§4.2) is lexed without errors, and the tokens put together give back the file.
-  - 2026-12-19, done (not committed yet). Files in `src/main/java/extension/base/lang/rust/`:
+  - 2026-12-19, done in 11de7dcbb2. Files in `src/main/java/extension/base/lang/rust/`:
     - `RustcLexer` (port of `rustc_lexer`, about 800 lines);
     - `LexedStr` (port of `lexed_str.rs`, with the part of `frontmatter.rs` that it uses);
     - `LiteralEscaper` (the error checks of `rustc-literal-escaper` 0.0.8);
@@ -31,8 +31,31 @@ Steps:
     - The generator must keep every edition guard of the match arms: `dyn` is a strict keyword from 2018 and a contextual one before. A first version of the script dropped the guards that contain `<=`.
     - The emoji check is a table of 147 code point ranges, generated with `Character.isEmoji` of JDK 25.
     - `rustc_lexer::strip_shebang` (used when the frontmatter is invalid) stops before the newline, while cargo's (used when it is valid) includes it. The port keeps the difference.
-- [ ] 2. Parser: the parser core (`input`, `event`, `parser`, `token_set`, `output`, `shortcuts`) and the grammar (`grammar/*`), with the tree builder. Check: the 442 parser cases of rust-analyzer (`test_data/parser/ok`, `err`, `inline/ok`, `inline/err`) give their expected trees, errors included.
-- [ ] 3. Corpus: every file of the corpus parses without errors, and the tree gives back the file. Timing against tree-sitter-rust and the ANTLR grammar (§5).
+- [x] 2. Parser: the parser core (`input`, `event`, `parser`, `token_set`, `output`, `shortcuts`) and the grammar (`grammar/*`), with the tree builder. Check: the 442 parser cases of rust-analyzer (`test_data/parser/ok`, `err`, `inline/ok`, `inline/err`) give their expected trees, errors included.
+  - 2026-12-19, done (not committed yet). Files in `src/main/java/extension/base/lang/rust/`:
+    - the parser core: `TokenSet`, `Input`, `Parser` (with `event.rs`: markers, forward parents, the event processing), `Output`, `Shortcuts` (the input of the parser, and the tree steps with whitespace and comments put back);
+    - the grammar, one class per Rust module: `Grammar` (`grammar.rs`, the entry points, and all token sets in the order of their dependencies, so that the classes initialize in any order), `Attributes`, `Paths`, `GenericArgs`, `GenericParams`, `Params`, `Types`, `Patterns`, `Items` (`items.rs` with `adt.rs`, `consts.rs`, `traits.rs`, `use_item.rs`), `Expressions` (`expressions.rs` with `atom.rs`); 3,800 lines of Java for 4,900 lines of Rust;
+    - `RustParser` and `RustSyntaxNode`: the entry point and the tree.
+  - Test: `RustParserTest` writes the dump of rust-analyzer's `tests.rs` and compares it with the 442 cases (75 `parser/ok`, 56 `parser/err`, 252 `inline/ok`, 59 `inline/err`; the edition of an inline case is on its first line, i.e., `// 2015`). All 442 give the expected tree and errors. The error offsets of the dumps are UTF-8 byte offsets, converted from our UTF-16 offsets in the test.
+  - Port findings:
+    - Recent rust-analyzer parses doc comments as `DOC_COMMENT` nodes of the attributes, not as trivia; the port follows it.
+    - A `match` arm with a guard falls through to the next arms when the guard fails, so the arms become `if` chains in the same order; arms with side effects in the guard (`p.eat(…)`) keep the short-circuit order.
+    - `Result<(), Marker>` (an item, or the marker back) is a `Marker` that is null on success; `Option<(CompletedMarker, BlockLike)>` is a `Parsed` or null.
+    - A static field of a grammar class must not have the name of a `SyntaxKind` (`ASM_OPTIONS` shadowed the kind of the same name).
+- [x] 3. Corpus: every file of the corpus parses without errors, and the tree gives back the file. Timing against tree-sitter-rust and the ANTLR grammar (§5).
+  - 2026-12-19, done (not committed yet).
+    - All 2,436 files parse without errors, and every tree gives back its file.
+    - Parsing (lexing included) takes about 490 ms for the corpus (warm JVM, best of 6 runs), against 1.7 s for tree-sitter-rust and about 190 s for the ANTLR grammar (§5.1). The default thread stack is enough.
+    - The 20 probes of §5.1 parse without errors.
+    - The constructs that tree-sitter or ANTLR got wrong (§5.2) give the right trees:
+      - `buf[..=index] = 0` and `x = ..*me.written`;
+      - `break (a, b)`;
+      - `tokio::pin! { f1 }` followed by `(&mut f1).await` on the next line (two statements);
+      - `if let Some(x) = a && cond`;
+      - `if c { } *x = y;`;
+      - closures in argument lists;
+      - `|acc, x| acc | x`;
+      - an empty `//` comment.
 - [ ] 4. Tree-sitter-shaped tree (`RustTreeGenerator`) built from the syntax tree, with tree-sitter-rust's node types. Check: span comparison with tree-sitter-rust on the corpus, as in §5.2, each disagreement judged from the source; tree-sitter's misparses (§5.2) are not copied.
 - [ ] 5. Decide the next steps with the user: the Rust model (`UMLModel` from the syntax tree) and the AST diff wiring are outside this spike.
 

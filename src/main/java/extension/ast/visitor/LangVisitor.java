@@ -1,7 +1,6 @@
 package extension.ast.visitor;
 
 import extension.ast.node.LangASTNode;
-import extension.ast.node.OperatorEnum;
 import extension.ast.node.declaration.LangMethodDeclaration;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
 import extension.ast.node.declaration.LangTypeDeclaration;
@@ -17,6 +16,7 @@ import extension.ast.node.unit.LangCompilationUnit;
 import extension.ast.stringifier.CSharpASTFlattener;
 import extension.ast.stringifier.LangASTFlattener;
 import extension.ast.stringifier.PyASTFlattener;
+import extension.base.LangSupportedEnum;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.UMLAnonymousClass;
 import gr.uom.java.xmi.UMLAttribute;
@@ -26,12 +26,18 @@ import gr.uom.java.xmi.decomposition.*;
 
 import javax.swing.tree.DefaultMutableTreeNode;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-public class LangVisitor implements LangASTVisitor {
+/**
+ * Collects the code elements of a statement or expression of a LangAST, i.e., variables, calls, creations, literals and lambdas.
+ * The base class reads the nodes with the semantics of Java, which the model is built around:
+ * variables are declared by declarations, not by assignments, a call is a call whatever the case of its name,
+ * objects are created by creation expressions, and a lambda's parameters and body belong to its lambda object.
+ * Each language has a subclass, chosen by {@link #create}, which overrides only where the language differs from Java.
+ */
+public abstract class LangVisitor implements LangASTVisitor {
 
     protected LangCompilationUnit cu;
     protected String sourceFolder;
@@ -71,13 +77,14 @@ public class LangVisitor implements LangASTVisitor {
     protected Map<String, Set<VariableDeclaration>> activeVariableDeclarations; 
 	protected final String fileContent;
 
-    //the visitor of the language of the compilation unit, i.e., the C# visitor, which reads the C# nodes with C# semantics
+    //the visitor of the language of the compilation unit; a compilation unit without a language is Python's
     public static LangVisitor create(LangCompilationUnit cu, String sourceFolder, String filePath, VariableDeclarationContainer container,
     		Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
-        if (cu != null && cu.getLanguage() == extension.base.LangSupportedEnum.CSHARP) {
-            return new CSharpLangVisitor(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
-        }
-        return new LangVisitor(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+        LangSupportedEnum language = cu != null && cu.getLanguage() != null ? cu.getLanguage() : LangSupportedEnum.PYTHON;
+        return switch (language) {
+            case PYTHON -> new PythonLangVisitor(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+            case CSHARP -> new CSharpLangVisitor(cu, sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+        };
     }
 
     public LangVisitor(LangCompilationUnit cu, String sourceFolder, String filePath, VariableDeclarationContainer container,
@@ -88,6 +95,19 @@ public class LangVisitor implements LangASTVisitor {
         this.container = container;
         this.activeVariableDeclarations = activeVariableDeclarations;
 		this.fileContent = fileContent;
+    }
+
+    //whether the name refers to the current object, like this in Java
+    protected abstract boolean isThisReference(String identifier);
+
+    protected void visitNode(LangASTNode node) {
+        if (node != null) {
+            node.accept(this);
+        }
+    }
+
+    protected LeafExpression leaf(LangASTNode node, LocationInfo.CodeElementType type) {
+        return new LeafExpression(cu, sourceFolder, filePath, node, type, container);
     }
 
     @Override
@@ -108,7 +128,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangMethodDeclaration methodDeclaration) {
         // Visit method parameters
@@ -127,22 +146,21 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
+    //a declared variable with its initializer, i.e., x = f() in var x = f();, or a lambda parameter
     @Override
     public void visit(LangSingleVariableDeclaration langSingleVariableDeclaration) {
-        // Create variable declaration for parameters
-        VariableDeclaration varDecl = new VariableDeclaration(
-                cu, sourceFolder, filePath, langSingleVariableDeclaration, container, activeVariableDeclarations, fileContent);
-
-        variableDeclarations.add(varDecl);
-
-        LeafExpression variable = new LeafExpression(cu, sourceFolder, filePath,
-                langSingleVariableDeclaration,
-                LocationInfo.CodeElementType.SIMPLE_NAME,
-                container);
-        variables.add(variable);
+        variableDeclarations.add(new VariableDeclaration(cu, sourceFolder, filePath, langSingleVariableDeclaration, container, activeVariableDeclarations, fileContent));
+        //the declared name is a variable, as in Java
+        variables.add(leaf(langSingleVariableDeclaration.getLangSimpleName(), LocationInfo.CodeElementType.SIMPLE_NAME));
+        visitNode(langSingleVariableDeclaration.getDefaultValue());
     }
 
+    @Override
+    public void visit(LangVariableDeclarationStatement statement) {
+        for (LangSingleVariableDeclaration declarator : statement.getDeclarators()) {
+            declarator.accept(this);
+        }
+    }
 
     @Override
     public void visit(LangBlock langBlock) {
@@ -159,111 +177,56 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
+    //the infix expression alone, as in Java, without partial expressions
     @Override
-    public void visit(LangInfixExpression langInfixExpression) {
-        // Add infix expressions and operators
-        LeafExpression infix = new LeafExpression(cu, sourceFolder, filePath,
-                langInfixExpression, LocationInfo.CodeElementType.INFIX_EXPRESSION, container);
-        infixExpressions.add(infix);
-        infixOperators.add(langInfixExpression.getOperator().getSymbol());
-        LangASTNode leftSide = langInfixExpression.getLeft();
-        LangASTNode rightSide = langInfixExpression.getRight();
-
-        // Pattern: x + y * 2 -> we want to create "x + y"
-        if (langInfixExpression.getOperator() == OperatorEnum.PLUS) {
-            leftSide = langInfixExpression.getLeft();
-            rightSide = langInfixExpression.getRight();
-
-            if (rightSide instanceof LangInfixExpression rightInfix) {
-                if (rightInfix.getOperator() == OperatorEnum.MULTIPLY) {
-                    LangInfixExpression syntheticExpr = new LangInfixExpression(
-                            leftSide,
-                            OperatorEnum.PLUS,
-                            rightInfix.getLeft(),
-                            langInfixExpression.getPositionInfo()
-                    );
-
-                    LeafExpression syntheticLeaf = new LeafExpression(cu, sourceFolder, filePath,
-                            syntheticExpr, LocationInfo.CodeElementType.INFIX_EXPRESSION, container);
-                    infixExpressions.add(syntheticLeaf);
-                    infixOperators.add(OperatorEnum.PLUS.getSymbol());
-
-                    //System.out.println("Created synthetic: " + LangVisitor.stringify(syntheticExpr));
-                }
-            }
-        }
-
-        // Visit operands
-        leftSide.accept(this);
-        rightSide.accept(this);
-
+    public void visit(LangInfixExpression infix) {
+        infixExpressions.add(leaf(infix, LocationInfo.CodeElementType.INFIX_EXPRESSION));
+        infixOperators.add(infix.getOperator().getSymbol());
+        visitNode(infix.getLeft());
+        visitNode(infix.getRight());
     }
 
-
-    //a capitalized name is a class, also when it is private by a leading underscore, i.e., _DatabaseStepError in raise _DatabaseStepError(...)
-    private static boolean isClassName(String identifier) {
-        int start = 0;
-        while (start < identifier.length() && identifier.charAt(start) == '_')
-            start++;
-        return start < identifier.length() && Character.isUpperCase(identifier.charAt(start));
-    }
-
+    //the name of the called method is not a variable, but its receiver is, i.e., items in items.Add(x)
     @Override
     public void visit(LangMethodInvocation langMethodInvocation) {
-        LangASTNode expression = langMethodInvocation.getExpression();
-        if(expression != null && expression instanceof LangSimpleName simpleName && isClassName(simpleName.getIdentifier())) {
-            ObjectCreation creation = new ObjectCreation(cu, sourceFolder, filePath, langMethodInvocation, container, fileContent);
-            creations.add(creation);
+        methodInvocations.add(new OperationInvocation(cu, sourceFolder, filePath, langMethodInvocation, container, fileContent));
+        LangASTNode callee = langMethodInvocation.getExpression();
+        if (callee instanceof LangFieldAccess fieldAccess) {
+            visitNode(fieldAccess.getExpression());
         }
-        else if(expression != null && expression instanceof LangFieldAccess fieldAccess && isClassName(fieldAccess.getName().getIdentifier())) {
-            ObjectCreation creation = new ObjectCreation(cu, sourceFolder, filePath, langMethodInvocation, container, fileContent);
-            creations.add(creation);
+        else if (!(callee instanceof LangSimpleName)) {
+            visitNode(callee);
         }
-        else {
-            OperationInvocation invocation = new OperationInvocation(cu, sourceFolder, filePath, langMethodInvocation, container, fileContent);
-            methodInvocations.add(invocation);
-        }
-
-        if (expression instanceof LangSimpleName) {
-            LangSimpleName simpleName = (LangSimpleName) expression;
-            if ("self".equals(simpleName.getIdentifier()) || "cls".equals(simpleName.getIdentifier())) {
-                // This is a 'this' expression in Python (self.method())
-                LeafExpression thisExpr = new LeafExpression(cu, sourceFolder, filePath,
-                        expression, LocationInfo.CodeElementType.THIS_EXPRESSION, container);
-                thisExpressions.add(thisExpr);
-            }
-        }
-
-        // Visit child nodes for further processing
-        if (langMethodInvocation.getExpression() != null) {
-            langMethodInvocation.getExpression().accept(this);
-        }
-
-        // Visit child nodes for further processing (but don't re-process arguments)
-        List<LangASTNode> arguments = langMethodInvocation.getArguments();
-        for(LangASTNode argument : arguments) {
-            argument.accept(this);
+        for (LangASTNode argument : langMethodInvocation.getArguments()) {
+            processArgument(argument);
+            visitNode(argument);
         }
     }
 
+    //the arguments that are compound expressions, as in Java, i.e., a + b in f(a + b), but not x, 1 or this.x in f(x, 1, this.x)
+    private void processArgument(LangASTNode argument) {
+        if (argument instanceof LangSimpleName || argument instanceof LangStringLiteral ||
+                argument instanceof LangBooleanLiteral || argument instanceof LangNumberLiteral ||
+                argument instanceof LangFieldAccess fieldAccess && (fieldAccess.getExpression() instanceof LangSimpleName || fieldAccess.getExpression() instanceof LangFieldAccess) ||
+                argument instanceof LangIndexAccess indexAccess && indexAccess.getTarget() instanceof LangSimpleName && simpleNameOrNumberLiteral(indexAccess.getIndex()) ||
+                argument instanceof LangInfixExpression infix && simpleNameOrNumberLiteral(infix.getLeft()) && simpleNameOrNumberLiteral(infix.getRight()) ||
+                argument instanceof LangSingleVariableDeclaration) {
+            return;
+        }
+        arguments.add(leaf(argument, LocationInfo.CodeElementType.EXPRESSION));
+    }
+
+    private static boolean simpleNameOrNumberLiteral(LangASTNode node) {
+        return node instanceof LangSimpleName || node instanceof LangNumberLiteral;
+    }
 
     @Override
     public void visit(LangSimpleName langSimpleName) {
-        // Add variable references to the variables list
-        LeafExpression variable = new LeafExpression(cu, sourceFolder, filePath,
-                langSimpleName, LocationInfo.CodeElementType.SIMPLE_NAME, container);
-        if(langSimpleName.getParent() instanceof LangMethodInvocation parent) {
-            // Avoid adding function name as a variable
-            String parentAsString = LangVisitor.stringify(parent);
-            if(!parentAsString.contains(langSimpleName.getIdentifier() + "(") || parent.getArguments().contains(langSimpleName)) {
-                variables.add(variable);
-            }
+        if (isThisReference(langSimpleName.getIdentifier())) {
+            thisExpressions.add(leaf(langSimpleName, LocationInfo.CodeElementType.THIS_EXPRESSION));
         }
-        else if(!"self".equals(langSimpleName.getIdentifier()) && !"cls".equals(langSimpleName.getIdentifier())) {
-            variables.add(variable);
-        }
-        else if("self".equals(langSimpleName.getIdentifier()) || "cls".equals(langSimpleName.getIdentifier())) {
-            thisExpressions.add(variable);
+        else {
+            variables.add(leaf(langSimpleName, LocationInfo.CodeElementType.SIMPLE_NAME));
         }
     }
 
@@ -281,7 +244,6 @@ public class LangVisitor implements LangASTVisitor {
 
     }
 
-
     @Override
     public void visit(LangWhileStatement langWhileStatement) {
         // Visit condition
@@ -295,9 +257,11 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangForStatement langForStatement) {
+        for (LangASTNode initializer : langForStatement.getInitializerExpressions()) {
+            visitNode(initializer);
+        }
         // Handle for loop variable declarations: for var in collection:
         if (langForStatement.getInitializers() != null) {
             // Process each loop variable (e.g., 'num' in 'for num in numbers:')
@@ -330,7 +294,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangExpressionStatement langExpressionStatement) {
         LangASTNode expression = langExpressionStatement.getExpression();
@@ -339,70 +302,15 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
+    //an assignment declares nothing, as in Java
     @Override
     public void visit(LangAssignment langAssignment) {
-        // Add assignments, but not declarations without a value, i.e., id: int
-        if (langAssignment.getRightSide() != null) {
-            LeafExpression assignment = new LeafExpression(cu, sourceFolder, filePath,
-                    langAssignment, LocationInfo.CodeElementType.ASSIGNMENT, container);
-            assignments.add(assignment);
-        }
-
-        if (langAssignment.getLeftSide() != null) {
-            langAssignment.getLeftSide().accept(this);
-        }
-        if (langAssignment.getRightSide() != null) {
-            langAssignment.getRightSide().accept(this);
-        }
-
-        if (langAssignment.isAugmented()) {
-            return;
-        }
-        if (langAssignment.getLeftSide() instanceof LangSimpleName) {
-            String varName = ((LangSimpleName) langAssignment.getLeftSide()).getIdentifier();
-            if (addVariableDeclaration(varName)) {
-                VariableDeclaration varDecl = new VariableDeclaration(cu, sourceFolder, filePath,
-                        langAssignment, container, varName, activeVariableDeclarations, fileContent);
-                variableDeclarations.add(varDecl);
-                if(varDecl.getScope().getEndOffset() == container.getLocationInfo().getEndOffset()) {
-                    if(activeVariableDeclarations.containsKey(varName)) {
-                        activeVariableDeclarations.get(varName).add(varDecl);
-                    }
-                    else {
-                        Set<VariableDeclaration> list = new LinkedHashSet<VariableDeclaration>();
-                        list.add(varDecl);
-                        activeVariableDeclarations.put(varName, list);
-                    }
-                }
-            }
-        }
-        else if(langAssignment.getLeftSide() instanceof LangTupleLiteral tuple) {
-            for(LangASTNode element : tuple.getElements()) {
-                if(element instanceof LangSimpleName simpleName) {
-                    String varName = simpleName.getIdentifier();
-                    if (addVariableDeclaration(varName)) {
-                        VariableDeclaration varDecl = new VariableDeclaration(cu, sourceFolder, filePath,
-                                langAssignment, container, varName, activeVariableDeclarations, fileContent);
-                        variableDeclarations.add(varDecl);
-                        if(varDecl.getScope().getEndOffset() == container.getLocationInfo().getEndOffset()) {
-                            if(activeVariableDeclarations.containsKey(varName)) {
-                                activeVariableDeclarations.get(varName).add(varDecl);
-                            }
-                            else {
-                                Set<VariableDeclaration> list = new LinkedHashSet<VariableDeclaration>();
-                                list.add(varDecl);
-                                activeVariableDeclarations.put(varName, list);
-                            }
-                        }
-                    }
-                }
-                // TODO handle scenarios, where element is not SimpleName
-            }
-        }
+        assignments.add(leaf(langAssignment, LocationInfo.CodeElementType.ASSIGNMENT));
+        visitNode(langAssignment.getLeftSide());
+        visitNode(langAssignment.getRightSide());
     }
 
-    private boolean addVariableDeclaration(String varName) {
+    protected boolean addVariableDeclaration(String varName) {
         if(!activeVariableDeclarations.containsKey(varName)) {
             return true;
         }
@@ -432,7 +340,6 @@ public class LangVisitor implements LangASTVisitor {
         booleanLiterals.add(booleanLit);
     }
 
-
     @Override
     public void visit(LangNumberLiteral langNumberLiteral) {
         // Add number literals
@@ -440,7 +347,6 @@ public class LangVisitor implements LangASTVisitor {
                 langNumberLiteral, LocationInfo.CodeElementType.NUMBER_LITERAL, container);
         numberLiterals.add(numberLit);
     }
-
 
     @Override
     public void visit(LangStringLiteral langStringLiteral) {
@@ -450,7 +356,6 @@ public class LangVisitor implements LangASTVisitor {
         stringLiterals.add(stringLit);
     }
 
-
     @Override
     public void visit(LangListLiteral langListLiteral) {
         // Process list elements: [1, 2, 3, variable]
@@ -459,80 +364,12 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
-    //a read of self.x or cls.x, where x is a @property method of the enclosing class, calls that method like a getter,
-    //i.e., return ceil(self.model_call_budget_seconds / 60) for @property def model_call_budget_seconds(self)
-    private static boolean propertyRead(LangFieldAccess fieldAccess) {
-        if (!(fieldAccess.getExpression() instanceof LangSimpleName receiver) ||
-                !(receiver.getIdentifier().equals("self") || receiver.getIdentifier().equals("cls"))) {
-            return false;
-        }
-        LangASTNode parent = fieldAccess.getParent();
-        //self.x(...) is a call already and self.x = value assigns through the setter
-        if (parent instanceof LangMethodInvocation call && call.getExpression() == fieldAccess ||
-                parent instanceof LangAssignment assignment && assignment.getLeftSide() == fieldAccess) {
-            return false;
-        }
-        String name = fieldAccess.getName().getIdentifier();
-        for (LangASTNode node = parent; node != null; node = node.getParent()) {
-            if (node instanceof LangTypeDeclaration type) {
-                for (LangMethodDeclaration method : type.getMethods()) {
-                    if (method.getName().equals(name) && method.getLangAnnotations().stream().anyMatch(LangVisitor::propertyDecorator)) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    }
-
-    private static boolean propertyDecorator(LangAnnotation annotation) {
-        String name = annotation.getName().getIdentifier();
-        return name.equals("property") || name.equals("cached_property") || name.equals("functools.cached_property");
-    }
-
+    //a.b is a field access, whose receiver is visited too, like a Java field access or qualified name
     @Override
     public void visit(LangFieldAccess langFieldAccess) {
-        // Handle field access like self.add, self.value, etc.
-        // Check if this is a 'self' reference (Python's equivalent of 'this')
-        LangASTNode expression = langFieldAccess.getExpression();
-        if (propertyRead(langFieldAccess)) {
-            OperationInvocation invocation = new OperationInvocation(cu, sourceFolder, filePath, langFieldAccess, container, fileContent);
-            methodInvocations.add(invocation);
-            thisExpressions.add(new LeafExpression(cu, sourceFolder, filePath, expression, LocationInfo.CodeElementType.THIS_EXPRESSION, container));
-            expression.accept(this);
-            return;
-        }
-        if (expression instanceof LangSimpleName simpleName) {
-            if(langFieldAccess.getParent() != null) {
-                String parentAsString = LangVisitor.stringify(langFieldAccess.getParent());
-                String fieldAccessAsString = LangVisitor.stringify(langFieldAccess);
-                if(!parentAsString.contains(fieldAccessAsString + "(")) {
-                    LeafExpression fieldAccessExpression = new LeafExpression(cu, sourceFolder, filePath, langFieldAccess, LocationInfo.CodeElementType.FIELD_ACCESS, container);
-                    variables.add(fieldAccessExpression);
-                }
-             }
-             else {
-                LeafExpression fieldAccessExpression = new LeafExpression(cu, sourceFolder, filePath, langFieldAccess, LocationInfo.CodeElementType.FIELD_ACCESS, container);
-                variables.add(fieldAccessExpression);
-            }
-        }
-        else if (expression instanceof LangFieldAccess parentFieldAccess) {
-            // This is a composite field access self.location.address
-            // Avoid adding self.functionName as a variable
-            if (langFieldAccess.getParent() != null) {
-                String parentAsString = LangVisitor.stringify(langFieldAccess.getParent());
-                String fieldAccessAsString = LangVisitor.stringify(langFieldAccess);
-                if (!parentAsString.contains(fieldAccessAsString + "(")) {
-                    LeafExpression fieldAccessExpression = new LeafExpression(cu, sourceFolder, filePath, langFieldAccess, LocationInfo.CodeElementType.FIELD_ACCESS, container);
-                    variables.add(fieldAccessExpression);
-                }
-            }
-        }
-        expression.accept(this);
+        variables.add(leaf(langFieldAccess, LocationInfo.CodeElementType.FIELD_ACCESS));
+        visitNode(langFieldAccess.getExpression());
     }
-
 
     @Override
     public void visit(LangDictionaryLiteral langDictionaryLiteral) {
@@ -555,7 +392,6 @@ public class LangVisitor implements LangASTVisitor {
             }
         }
     }
-
 
     private UMLAnonymousClass createAnonymousClass(LangDictionaryLiteral dictionary) {
         LocationInfo location = new LocationInfo(cu, sourceFolder, filePath, dictionary, LocationInfo.CodeElementType.ANONYMOUS_CLASS_DECLARATION);
@@ -648,7 +484,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangImportStatement langImportStatement) {
 
@@ -672,7 +507,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangPostfixExpression langPostFixExpression) {
         // Add postfix expressions
@@ -686,7 +520,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangNullLiteral langNullLiteral) {
         // Add null literals
@@ -694,7 +527,6 @@ public class LangVisitor implements LangASTVisitor {
                 langNullLiteral, LocationInfo.CodeElementType.NULL_LITERAL, container);
         nullLiterals.add(nullLit);
     }
-
 
     @Override
     public void visit(LangTryStatement langTryStatement) {
@@ -714,10 +546,10 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangCatchClause langCatchClause) {
-
+        visitNode(langCatchClause.getFilter());
+        visitNode(langCatchClause.getBody());
     }
 
     @Override
@@ -745,7 +577,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangPassStatement langPassStatement) {
 
@@ -758,7 +589,6 @@ public class LangVisitor implements LangASTVisitor {
             langYieldStatement.getExpression().accept(this);
         }
     }
-
 
     @Override
     public void visit(LangAnnotation langAnnotation) {
@@ -787,7 +617,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangWithContextItem langWithContextItem) {
         // Visit the context expression
@@ -800,7 +629,6 @@ public class LangVisitor implements LangASTVisitor {
             langWithContextItem.getAlias().accept(this);
         }
     }
-
 
     @Override
     public void visit(LangWithStatement langWithStatement) {
@@ -815,7 +643,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangNonLocalStatement langNonLocalStatement) {
 
@@ -829,7 +656,6 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
-
     @Override
     public void visit(LangAwaitExpression langAwaitExpression) {
         if (langAwaitExpression.getExpression() != null) {
@@ -837,50 +663,27 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
+    //a lambda is a code element of its own, whose parameters and body belong to its lambda object, as in Java
     @Override
     public void visit(LangLambdaExpression langLambdaExpression) {
-        // Create lambda expression object
-        LambdaExpressionObject lambdaObj = new LambdaExpressionObject(
-                cu, sourceFolder, filePath, langLambdaExpression, container, activeVariableDeclarations, fileContent);
-        lambdas.add(lambdaObj);
-
-        // Visit lambda parameters
-        for (LangASTNode param : langLambdaExpression.getParameters()) {
-            param.accept(this);
-        }
-
-        // Visit lambda body
-        if (langLambdaExpression.getBody() != null) {
-            langLambdaExpression.getBody().accept(this);
-        }
+        lambdas.add(new LambdaExpressionObject(cu, sourceFolder, filePath, langLambdaExpression, container, activeVariableDeclarations, fileContent));
     }
 
+    //a switch holds its labels and statements in order, as in Java
     @Override
     public void visit(LangSwitchStatement langSwitchStatement) {
-        // Visit the match expression
-        if (langSwitchStatement.getExpression() != null) {
-            langSwitchStatement.getExpression().accept(this);
-        }
-
-        // Visit all case statements
-        for (LangCaseStatement caseStmt : langSwitchStatement.getCases()) {
-            caseStmt.accept(this);
+        visitNode(langSwitchStatement.getExpression());
+        for (LangASTNode statement : langSwitchStatement.getSectionStatements()) {
+            visitNode(statement);
         }
     }
 
     @Override
     public void visit(LangCaseStatement langCaseStatement) {
-        // Visit the case pattern (can contain variables and expressions)
-        if (langCaseStatement.getPattern() != null) {
-            langCaseStatement.getPattern().accept(this);
-        }
-
-        // Visit the case body
-        if (langCaseStatement.getBody() != null) {
-            langCaseStatement.getBody().accept(this);
-        }
+        visitNode(langCaseStatement.getPattern());
+        visitNode(langCaseStatement.getGuard());
+        visitNode(langCaseStatement.getBody());
     }
-
 
     @Override
     public void visit(LangVariablePattern langVariablePattern) {
@@ -1030,7 +833,68 @@ public class LangVisitor implements LangASTVisitor {
         }
     }
 
+    @Override
+    public void visit(LangObjectCreation creation) {
+        creations.add(new ObjectCreation(cu, sourceFolder, filePath, creation, container, fileContent));
+        for (LangASTNode argument : creation.getArguments()) {
+            processArgument(argument);
+            visitNode(argument);
+        }
+        for (LangASTNode dimension : creation.getDimensions()) {
+            visitNode(dimension);
+        }
+        visitNode(creation.getInitializer());
+    }
 
+    @Override
+    public void visit(LangCastExpression cast) {
+        castExpressions.add(leaf(cast, LocationInfo.CodeElementType.CAST_EXPRESSION));
+        visitNode(cast.getExpression());
+    }
+
+    //o is string s is a pattern instanceof, o is string an instanceof, and o is null or o is > 0 are comparisons
+    @Override
+    public void visit(LangIsExpression isExpression) {
+        if (isExpression.getTypeName() != null) {
+            if (isExpression.getDeclarations().isEmpty()) {
+                instanceofExpressions.add(leaf(isExpression, LocationInfo.CodeElementType.INSTANCEOF_EXPRESSION));
+            }
+            else {
+                patternInstanceofExpressions.add(leaf(isExpression, LocationInfo.CodeElementType.PATTERN_INSTANCEOF_EXPRESSION));
+            }
+        }
+        visitNode(isExpression.getExpression());
+        visitNode(isExpression.getPattern());
+    }
+
+    @Override
+    public void visit(LangTokenExpression tokenExpression) {
+        for (LangASTNode child : tokenExpression.getChildren()) {
+            visitNode(child);
+        }
+    }
+
+    @Override
+    public void visit(LangDoStatement statement) {
+        visitNode(statement.getBody());
+        visitNode(statement.getCondition());
+    }
+
+    @Override
+    public void visit(LangLockStatement statement) {
+        visitNode(statement.getExpression());
+        visitNode(statement.getBody());
+    }
+
+    @Override
+    public void visit(LangLabeledStatement statement) {
+        visitNode(statement.getStatement());
+    }
+
+    @Override
+    public void visit(LangGotoStatement statement) {
+        visitNode(statement.getCaseExpression());
+    }
 
     public LangCompilationUnit getCu() {
         return cu;

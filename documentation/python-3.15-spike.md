@@ -1,6 +1,6 @@
 # Spike: Python 3.15.3 grammar and faster Python parsing
 
-Date: 2026-12-18. Status: steps 1-4 done; step 5 (`lazy import`) next.
+Date: 2026-12-18. Status: steps 1-5 done; step 6 (timing) next.
 
 ## Progress
 
@@ -28,7 +28,10 @@ Steps:
   - Check: the AST diff trees (type, label, position and length of every node) of the 2,119 cached `.py` files, HEAD against the working tree: identical for 2,118 files; the difference is the syntax-error file of step 3.
   - Tests: `PythonDiffTest` (21) passes with no expected-file changes; full suite 3,849 tests, 0 failures, 188 skipped. The changed sources compile with `javac --release 17`.
   - Steps 2-4 are committed together in [98f35b8f8f](https://github.com/tsantalis/RefactoringMiner/commit/98f35b8f8f), since no step compiles or passes the tests alone.
-- [ ] 5. `lazy import` in the model and the AST diff, with tests.
+- [x] 5. `lazy import` in the model and the AST diff, with tests.
+  - 2026-12-18. Model: a lazy import is an import; the builders read the import rules through their accessors, so `lazy import x` and `lazy from x import y` give the same `UMLImport`s as without `lazy` (no lazy flag: nothing in refactoring detection would use it). AST diff: the `lazy` token is the first child of `import_statement` (added in `PythonTreeGenerator.importStatement`) and of `import_from_statement` (already added by the loop over the children), like `async` in `async def`. `lazy` outside an import stays an identifier (variable, parameter, receiver, keyword argument). `PythonFileProcessor.itemStart`/`itemEnd` (the missing-comma repair) accept `NAME_OR_LAZY` like `NAME`, since `lazy` was a `NAME` token with the 3.14.2 lexer.
+  - Test: `TestPythonLazyImport` (model imports, attributes, parameters and variables named `lazy`; AST diff tree shapes). Python tests pass with no expected-file changes.
+  - Found on the way, not changed: `from . import x` (a relative import without a module name) gives the import name `null.x`, with or without `lazy`.
 - [ ] 6. Validation: no expected-file changes in the Python tests, timing before/after (§5).
 
 ## 1. Versions

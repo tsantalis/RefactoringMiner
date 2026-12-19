@@ -243,14 +243,14 @@ public class PythonFileProcessor {
 
 	private static boolean itemEnd(Token token) {
 		int type = token.getType();
-		return type == PythonLexer.NAME || type == PythonLexer.NUMBER || type == PythonLexer.STRING || type == PythonLexer.FSTRING_END ||
+		return type == PythonLexer.NAME || type == PythonLexer.NAME_OR_LAZY || type == PythonLexer.NUMBER || type == PythonLexer.STRING || type == PythonLexer.FSTRING_END ||
 				type == PythonLexer.TRUE || type == PythonLexer.FALSE || type == PythonLexer.NONE ||
 				type == PythonLexer.RPAR || type == PythonLexer.RSQB || type == PythonLexer.RBRACE;
 	}
 
 	private static boolean itemStart(Token token) {
 		int type = token.getType();
-		return type == PythonLexer.NAME || type == PythonLexer.NUMBER || type == PythonLexer.STRING || type == PythonLexer.FSTRING_START ||
+		return type == PythonLexer.NAME || type == PythonLexer.NAME_OR_LAZY || type == PythonLexer.NUMBER || type == PythonLexer.STRING || type == PythonLexer.FSTRING_START ||
 				type == PythonLexer.TRUE || type == PythonLexer.FALSE || type == PythonLexer.NONE ||
 				type == PythonLexer.LSQB || type == PythonLexer.LBRACE;
 	}

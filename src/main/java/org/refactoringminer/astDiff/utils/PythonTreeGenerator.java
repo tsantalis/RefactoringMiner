@@ -497,7 +497,8 @@ public class PythonTreeGenerator {
 	private Node importStatement(PythonParser.Import_stmtContext ctx) {
 		if(ctx.import_name() != null) {
 			PythonParser.Import_nameContext importName = ctx.import_name();
-			Node node = node("import_statement", token(importName.IMPORT()));
+			//lazy import x (Python 3.15): the soft keyword like the async of async def
+			Node node = importName.NAME_OR_LAZY() != null ? node("import_statement", token(importName.NAME_OR_LAZY()), token(importName.IMPORT())) : node("import_statement", token(importName.IMPORT()));
 			for(ParseTree child : children(importName.dotted_as_names())) {
 				if(child instanceof PythonParser.Dotted_as_nameContext dottedAsName) {
 					Node dottedName = dottedName(dottedAsName.dotted_name());

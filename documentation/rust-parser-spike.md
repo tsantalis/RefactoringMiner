@@ -1,6 +1,6 @@
 # Spike: a Rust parser in Java, ported from rust-analyzer
 
-Date: 2026-12-19. Status: in progress (steps 1 to 3 done, step 4 next).
+Date: 2026-12-19. Status: in progress (steps 1 to 4 done, step 5 next).
 
 ## Progress
 
@@ -32,7 +32,7 @@ Steps:
     - The emoji check is a table of 147 code point ranges, generated with `Character.isEmoji` of JDK 25.
     - `rustc_lexer::strip_shebang` (used when the frontmatter is invalid) stops before the newline, while cargo's (used when it is valid) includes it. The port keeps the difference.
 - [x] 2. Parser: the parser core (`input`, `event`, `parser`, `token_set`, `output`, `shortcuts`) and the grammar (`grammar/*`), with the tree builder. Check: the 442 parser cases of rust-analyzer (`test_data/parser/ok`, `err`, `inline/ok`, `inline/err`) give their expected trees, errors included.
-  - 2026-12-19, done (not committed yet). Files in `src/main/java/extension/base/lang/rust/`:
+  - 2026-12-19, done in 3c241be183. Files in `src/main/java/extension/base/lang/rust/`:
     - the parser core: `TokenSet`, `Input`, `Parser` (with `event.rs`: markers, forward parents, the event processing), `Output`, `Shortcuts` (the input of the parser, and the tree steps with whitespace and comments put back);
     - the grammar, one class per Rust module: `Grammar` (`grammar.rs`, the entry points, and all token sets in the order of their dependencies, so that the classes initialize in any order), `Attributes`, `Paths`, `GenericArgs`, `GenericParams`, `Params`, `Types`, `Patterns`, `Items` (`items.rs` with `adt.rs`, `consts.rs`, `traits.rs`, `use_item.rs`), `Expressions` (`expressions.rs` with `atom.rs`); 3,800 lines of Java for 4,900 lines of Rust;
     - `RustParser` and `RustSyntaxNode`: the entry point and the tree.
@@ -43,7 +43,7 @@ Steps:
     - `Result<(), Marker>` (an item, or the marker back) is a `Marker` that is null on success; `Option<(CompletedMarker, BlockLike)>` is a `Parsed` or null.
     - A static field of a grammar class must not have the name of a `SyntaxKind` (`ASM_OPTIONS` shadowed the kind of the same name).
 - [x] 3. Corpus: every file of the corpus parses without errors, and the tree gives back the file. Timing against tree-sitter-rust and the ANTLR grammar (§5).
-  - 2026-12-19, done (not committed yet).
+  - 2026-12-19, done in 3c241be183.
     - All 2,436 files parse without errors, and every tree gives back its file.
     - Parsing (lexing included) takes about 490 ms for the corpus (warm JVM, best of 6 runs), against 1.7 s for tree-sitter-rust and about 190 s for the ANTLR grammar (§5.1). The default thread stack is enough.
     - The 20 probes of §5.1 parse without errors.
@@ -56,7 +56,27 @@ Steps:
       - closures in argument lists;
       - `|acc, x| acc | x`;
       - an empty `//` comment.
-- [ ] 4. Tree-sitter-shaped tree (`RustTreeGenerator`) built from the syntax tree, with tree-sitter-rust's node types. Check: span comparison with tree-sitter-rust on the corpus, as in §5.2, each disagreement judged from the source; tree-sitter's misparses (§5.2) are not copied.
+- [x] 4. Tree-sitter-shaped tree (`RustTreeGenerator`) built from the syntax tree, with tree-sitter-rust's node types. Check: span comparison with tree-sitter-rust on the corpus, as in §5.2, each disagreement judged from the source; tree-sitter's misparses (§5.2) are not copied.
+  - 2026-12-19, done (not committed yet). `RustTreeGenerator` (in `org.refactoringminer.astDiff.utils`, next to the other generators) turns rust-analyzer's tree into the tree that GumTree's tree-sitter generator gives for tree-sitter-rust v0.24.2 with the `rust` rules of `rules.yml`:
+    - the ignored tokens are `; . , ( ) { } [ ] :: : fn ->`;
+    - `string_literal`, `scoped_identifier` and `visibility_modifier` are flattened, and `scoped_identifier` is aliased to `identifier`;
+    - comments are placed like tree-sitter's extras, in the smallest node holding the tokens before and after them; a line doc comment includes its newline, as in tree-sitter;
+    - an empty file gives `empty_root`, as in the other generators.
+  - Shapes that rust-analyzer's tree does not give directly:
+    - tree-sitter's names depend on the position: a path is `identifier` / `scoped_identifier` / `generic_function` in expressions, `type_identifier` / `primitive_type` / `scoped_type_identifier` / `generic_type` in types, `generic_type_with_turbofish` in struct expressions; names are `identifier`, `type_identifier`, `field_identifier` or `shorthand_field_identifier`;
+    - a method call is a `call_expression` of a `field_expression`; a let chain in a condition is a flat `let_chain`;
+    - attributes of items, statements, fields, variants and parameters are siblings, before them; inner attributes of a `match` go into the next arm;
+    - a block-like expression statement is an `expression_statement` (a tail expression too), and its `;` an `empty_statement`; a macro call in braces is a statement on its own, and with a `;` an `expression_statement`, except in declaration lists;
+    - `mut x` in a `let` or a parameter is `mutable_specifier` and `identifier`, elsewhere a `mut_pattern`; or-patterns nest to the left;
+    - `impl A + B` is `bounded_type(abstract_type(impl A), +, B)`, and `dyn` likewise;
+    - token trees are rebuilt from the tokens: punctuation split as tree-sitter's lexer does, `$x` metavariables, `token_repetition` and, in `macro_rules` matchers, `token_binding_pattern` and `token_repetition_pattern` (the separator is a hidden token); `cfg(…)` attributes, which rust-analyzer parses, become token trees again;
+    - the content of a raw string starts after the whitespace after the quote, as tree-sitter's scanner skips it.
+  - Corpus check: the types and ranges of every node, after the rules, compared with tree-sitter's (`ts_node` byte offsets, ours converted from UTF-16). 2,387 of the 2,436 files are identical. Of the other 49:
+    - 23 are the files where tree-sitter has errors (§5.1); the first difference is at the error, or at the node holding it;
+    - 26 are misparses of tree-sitter on valid code, the kinds of §5.2 and a few more: a range followed by `=`, `*` or `&` (11: `..=index`, `..*n`, `..&x`); `break` followed by `(`, `&`, `*` or an assignment (7); a closure body `_ = x`, read as an assignment of the closure (4); a macro call in braces followed by a parenthesized expression (2); `return a |= b` (1); a string with a suffix (`""huh`, 1). The generator follows rust-analyzer there.
+  - rust-analyzer's test data (`parser/ok` and `inline/ok`, 327 files, many on purpose): 232 identical, 82 with tree-sitter errors, and 13 more: tree-sitter misparses (`a = b = c` is left-associative, `|| _ = 0`, closures in tuple patterns, `for<> ?Sized`, `..=1 + 1`), invalid code (`x.self`, a variant named `_`), an edition difference (`macro_rules! try` in 2015), `union union<'union>` (a reserved word as an identifier) and the empty files (`empty_root`).
+  - Test: `RustTreeGeneratorTest` compares the trees of 4 files of `src/test/resources/rust-trees` (items, expressions, comments, macros; 1,046 nodes), which are identical to tree-sitter's, and checks the labels and the UTF-16 positions of the leaves. It needs no test data from outside.
+  - Time: the tree takes about 800 ms on top of the 490 ms of parsing for the corpus (warm JVM, best of 6 runs), 1.3 s in all, against 1.7 s for tree-sitter's parsing alone. No profile hotspot stands out: the GumTree trees, the comment placement and the range computation each take a small share.
 - [ ] 5. Decide the next steps with the user: the Rust model (`UMLModel` from the syntax tree) and the AST diff wiring are outside this spike.
 
 ## 1. Goal

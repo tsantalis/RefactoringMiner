@@ -1,0 +1,158 @@
+0 source_file 0 440
+1 macro_definition 0 204
+2 macro_rules! 0 12 macro_rules!
+2 identifier 13 14 m
+2 macro_rule 21 82
+3 token_tree_pattern 21 48
+4 token_binding_pattern 22 29
+5 metavariable 22 24 $x
+5 fragment_specifier 25 29
+6 expr 25 29 expr
+4 token_repetition_pattern 31 41
+5 $ 31 32 $
+5 token_binding_pattern 33 38
+6 metavariable 33 35 $y
+6 fragment_specifier 36 38
+7 tt 36 38 tt
+5 * 40 41 *
+4 token_repetition_pattern 42 47
+5 $ 42 43 $
+5 ? 46 47 ?
+3 => 49 51 =>
+3 token_tree 52 82
+4 let 54 57 let
+4 identifier 58 59 a
+4 = 60 61 =
+4 & 62 63 &
+4 * 63 64 *
+4 metavariable 64 66 $x
+4 token_repetition 68 80
+5 $ 68 69 $
+5 identifier 71 72 f
+5 token_tree 72 76
+6 metavariable 73 75 $y
+5 * 79 80 *
+2 macro_rule 88 172
+3 token_tree_pattern 88 116
+4 impl 89 93 impl
+4 < 93 94 <
+4 token_repetition_pattern 94 108
+5 $ 94 95 $
+5 token_binding_pattern 96 106
+6 metavariable 96 100 $gen
+6 fragment_specifier 101 106
+7 ident 101 106 ident
+5 * 107 108 *
+4 > 108 109 >
+4 token_binding_pattern 110 115
+5 metavariable 110 112 $t
+5 fragment_specifier 113 115
+6 ty 113 115 ty
+3 => 117 119 =>
+3 token_tree 120 172
+4 impl 122 126 impl
+4 < 126 127 <
+4 token_repetition 127 136
+5 $ 127 128 $
+5 metavariable 129 133 $gen
+5 * 135 136 *
+4 > 136 137 >
+4 identifier 138 140 Tr
+4 for 141 144 for
+4 metavariable 145 147 $t
+4 where 148 153 where
+4 identifier 154 158 Self
+4 ' 160 161 '
+4 static 161 167 static
+4 token_tree 168 170 
+2 macro_rule 178 202
+3 token_tree_pattern 178 196
+4 token_repetition_pattern 179 195
+5 $ 179 180 $
+5 token_binding_pattern 181 191
+6 metavariable 181 185 $sup
+6 fragment_specifier 186 191
+7 ident 186 191 ident
+5 + 194 195 +
+3 => 197 199 =>
+3 token_tree 200 202 
+1 attribute_item 205 242
+2 # 205 206 #
+2 attribute 207 241
+3 identifier 207 210 cfg
+3 token_tree 210 241
+4 identifier 211 214 all
+4 token_tree 214 240
+5 identifier 215 222 feature
+5 = 223 224 =
+5 string_literal 225 228 "x"
+5 identifier 230 233 not
+5 token_tree 233 239
+6 identifier 234 238 test
+1 attribute_item 243 287
+2 # 243 244 #
+2 attribute 245 286
+3 identifier 245 253 cfg_attr
+3 token_tree 253 286
+4 identifier 254 260 docsrs
+4 identifier 262 265 doc
+4 token_tree 265 285
+5 identifier 266 269 cfg
+5 token_tree 269 284
+6 identifier 270 277 feature
+6 = 278 279 =
+6 string_literal 280 283 "y"
+1 attribute_item 288 304
+2 # 288 289 #
+2 attribute 290 303
+3 identifier 290 296 derive
+3 token_tree 296 303
+4 identifier 297 302 Debug
+1 struct_item 305 314
+2 struct 305 311 struct
+2 type_identifier 312 313 S
+1 function_item 315 439
+2 identifier 318 319 g
+2 parameters 319 321 
+2 block 322 439
+3 expression_statement 324 360
+4 macro_invocation 324 359
+5 identifier 324 333 assert_eq
+5 ! 333 334 !
+5 token_tree 334 359
+6 identifier 335 336 a
+6 identifier 338 339 b
+6 string_literal 341 348 "{} {}"
+6 char_literal 350 353 'c'
+6 float_literal 355 358 1.5
+3 expression_statement 361 372
+4 macro_invocation 361 371
+5 identifier 361 364 vec
+5 ! 364 365 !
+5 token_tree 365 371
+6 integer_literal 366 367 1
+6 integer_literal 369 370 2
+3 expression_statement 373 409
+4 macro_invocation 373 408
+5 identifier 373 380 println
+5 ! 380 381 !
+5 token_tree 381 408
+6 string_literal 382 389 "{x:?}"
+6 identifier 391 392 x
+6 = 393 394 =
+6 & 395 396 &
+6 identifier 396 399 raw
+6 const 400 405 const
+6 identifier 406 407 y
+3 expression_statement 410 437
+4 macro_invocation 410 436
+5 identifier 410 411 m
+5 ! 411 412 !
+5 token_tree 412 436
+6 primitive_type 413 415 u8
+6 ' 416 417 '
+6 identifier 417 418 a
+6 ' 419 420 '
+6 static 420 426 static
+6 mutable_specifier 427 430 mut
+6 self 431 435 self

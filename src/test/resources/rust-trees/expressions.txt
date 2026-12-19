@@ -1,0 +1,406 @@
+0 source_file 0 784
+1 use_declaration 0 30
+2 use 0 3 use
+2 scoped_use_list 4 29
+3 identifier 4 7 ::a
+3 use_list 9 29
+4 use_as_clause 10 16
+5 identifier 10 11 b
+5 as 12 14 as
+5 identifier 15 16 c
+4 self 18 22 self
+4 use_wildcard 24 28
+5 identifier 24 25 d
+5 * 27 28 *
+1 function_item 31 783
+2 identifier 34 35 f
+2 parameters 35 123
+3 self_parameter 36 45
+4 & 36 37 &
+4 mutable_specifier 37 40 mut
+4 self 41 45 self
+3 parameter 47 62
+4 identifier 47 48 x
+4 scoped_type_identifier 50 62
+5 bracketed_type 50 59
+6 < 50 51 <
+6 qualified_type 51 58
+7 type_identifier 51 52 T
+7 as 53 55 as
+7 type_identifier 56 58 Tr
+6 > 58 59 >
+5 type_identifier 61 62 A
+3 parameter 64 77
+4 identifier 64 65 y
+4 bounded_type 67 77
+5 abstract_type 67 73
+6 impl 67 71 impl
+6 type_identifier 72 73 A
+5 + 74 75 +
+5 type_identifier 76 77 B
+3 parameter 79 94
+4 identifier 79 80 w
+4 function_type 82 94
+5 parameters 84 88
+6 primitive_type 85 87 u8
+5 primitive_type 92 94 u8
+3 parameter 96 122
+4 identifier 96 97 g
+4 generic_type 99 122
+5 type_identifier 99 102 Box
+5 type_arguments 102 122
+6 < 102 103 <
+6 dynamic_type 103 121
+7 dyn 103 106 dyn
+7 function_type 107 121
+8 type_identifier 107 109 Fn
+8 parameters 109 114
+9 primitive_type 110 113 i32
+8 primitive_type 118 121 i32
+6 > 121 122 >
+2 where_clause 124 157
+3 where 124 129 where
+3 where_predicate 130 157
+4 higher_ranked_trait_bound 130 139
+5 for 130 133 for
+5 type_parameters 133 137
+6 < 133 134 <
+6 lifetime_parameter 134 136
+7 lifetime 134 136
+8 ' 134 135 '
+8 identifier 135 136 a
+6 > 136 137 >
+5 type_identifier 138 139 T
+4 trait_bounds 139 157
+5 generic_type 141 157
+6 type_identifier 141 142 X
+6 type_arguments 142 157
+7 < 142 143 <
+7 lifetime 143 145
+8 ' 143 144 '
+8 identifier 144 145 a
+7 type_binding 147 156
+8 type_identifier 147 151 Item
+8 = 152 153 =
+8 primitive_type 154 156 u8
+7 > 156 157 >
+2 block 158 783
+3 let_declaration 164 201
+4 let 164 167 let
+4 struct_pattern 168 196
+5 type_identifier 168 169 S
+5 field_pattern 172 173
+6 shorthand_field_identifier 172 173 a
+5 field_pattern 175 184
+6 ref 175 178 ref
+6 mutable_specifier 179 182 mut
+6 shorthand_field_identifier 183 184 b
+5 field_pattern 186 190
+6 field_identifier 186 187 c
+6 identifier 189 190 d
+5 remaining_field_pattern 192 194
+6 .. 192 194 ..
+4 = 197 198 =
+4 identifier 199 200 s
+3 let_declaration 206 233
+4 let 206 209 let
+4 identifier 210 211 x
+4 = 212 213 =
+4 struct_expression 214 232
+5 type_identifier 214 215 A
+5 field_initializer_list 216 232
+6 shorthand_field_initializer 218 219
+7 identifier 218 219 a
+6 field_initializer 221 225
+7 field_identifier 221 222 b
+7 integer_literal 224 225 1
+6 base_field_initializer 227 230
+7 .. 227 229 ..
+7 identifier 229 230 c
+3 expression_statement 238 255
+4 closure_expression 238 254
+5 closure_parameters 238 252
+6 | 238 239 |
+6 parameter 239 244
+7 identifier 239 240 x
+7 primitive_type 242 244 u8
+6 mut_pattern 246 251
+7 mutable_specifier 246 249 mut
+7 identifier 250 251 y
+6 | 251 252 |
+5 identifier 253 254 x
+3 expression_statement 260 265
+4 closure_expression 260 264
+5 closure_parameters 260 262
+6 | 260 261 |
+6 | 261 262 |
+5 integer_literal 263 264 1
+3 expression_statement 270 276
+4 field_expression 270 275
+5 field_expression 270 273
+6 identifier 270 271 x
+6 integer_literal 272 273 0
+5 integer_literal 274 275 1
+3 expression_statement 281 289
+4 macro_invocation 281 288
+5 identifier 281 284 foo
+5 ! 284 285 !
+5 token_tree 285 288
+6 identifier 286 287 x
+3 macro_invocation 290 296
+4 identifier 290 293 foo
+4 ! 293 294 !
+4 token_tree 294 296 
+3 expression_statement 297 305
+4 macro_invocation 297 304
+5 identifier 297 300 bar
+5 ! 300 301 !
+5 token_tree 301 304
+6 integer_literal 302 303 1
+3 let_declaration 310 335
+4 let 310 313 let
+4 identifier 314 315 s
+4 = 316 317 =
+4 call_expression 318 334
+5 identifier 318 332 Vec::<u8>::new
+5 arguments 332 334 
+3 expression_statement 340 351
+4 call_expression 340 350
+5 generic_function 340 348
+6 field_expression 340 343
+7 identifier 340 341 x
+7 field_identifier 342 343 y
+6 type_arguments 345 348
+7 < 345 346 <
+7 type_identifier 346 347 T
+7 > 347 348 >
+5 arguments 348 350 
+3 expression_statement 356 416
+4 if_expression 356 416
+5 if 356 358 if
+5 let_chain 359 392
+6 let_condition 359 374
+7 let 359 362 let
+7 tuple_struct_pattern 363 370
+8 identifier 363 367 Some
+8 identifier 368 369 a
+7 = 371 372 =
+7 identifier 373 374 b
+6 && 375 377 &&
+6 identifier 378 379 c
+6 && 380 382 &&
+6 let_condition 383 392
+7 let 383 386 let
+7 identifier 387 388 d
+7 = 389 390 =
+7 identifier 391 392 e
+5 block 393 395 
+5 else_clause 396 416
+6 else 396 400 else
+6 if_expression 401 416
+7 if 401 403 if
+7 identifier 404 405 x
+7 block 406 408 
+7 else_clause 409 416
+8 else 409 413 else
+8 block 414 416 
+3 expression_statement 421 539
+4 match_expression 421 539
+5 match 421 426 match
+5 identifier 427 428 x
+5 match_block 429 539
+6 match_arm 431 443
+7 match_pattern 431 437
+8 _ 431 432 _
+8 if 433 435 if
+8 identifier 436 437 a
+7 => 438 440 =>
+7 integer_literal 441 442 1
+6 match_arm 444 459
+7 match_pattern 444 453
+8 or_pattern 444 453
+9 or_pattern 444 449
+10 identifier 444 445 A
+10 | 446 447 |
+10 identifier 448 449 B
+9 | 450 451 |
+9 identifier 452 453 C
+7 => 454 456 =>
+7 integer_literal 457 458 2
+6 match_arm 460 468
+7 match_pattern 460 462
+8 negative_literal 460 462
+9 - 460 461 -
+9 integer_literal 461 462 1
+7 => 463 465 =>
+7 block 466 468 
+6 match_arm 469 503
+7 match_pattern 469 496
+8 or_pattern 469 487
+9 tuple_struct_pattern 469 480
+10 identifier 469 473 Some
+10 ref_pattern 474 479
+11 ref 474 477 ref
+11 identifier 478 479 x
+9 | 481 482 |
+9 identifier 483 487 None
+8 if 488 490 if
+8 binary_expression 491 496
+9 identifier 491 492 x
+9 > 493 494 >
+9 integer_literal 495 496 1
+7 => 497 499 =>
+7 block 500 502 
+6 match_arm 504 521
+7 match_pattern 504 514
+8 slice_pattern 504 514
+9 identifier 505 506 a
+9 remaining_field_pattern 508 510
+10 .. 508 510 ..
+9 identifier 512 513 b
+7 => 515 517 =>
+7 unit_expression 518 520 
+6 match_arm 522 537
+7 match_pattern 522 531
+8 captured_pattern 522 531
+9 identifier 522 523 x
+9 @ 524 525 @
+9 range_pattern 526 531
+10 integer_literal 526 527 1
+10 ..= 527 530 ..=
+10 integer_literal 530 531 5
+7 => 532 534 =>
+7 block 535 537 
+3 expression_statement 544 628
+4 while_expression 544 628
+5 while 544 549 while
+5 let_condition 550 573
+6 let 550 553 let
+6 tuple_struct_pattern 554 561
+7 identifier 554 558 Some
+7 identifier 559 560 x
+6 = 562 563 =
+6 call_expression 564 573
+7 field_expression 564 571
+8 identifier 564 566 it
+8 field_identifier 567 571 next
+7 arguments 571 573 
+5 block 574 628
+6 expression_statement 576 626
+7 for_expression 576 626
+8 for 576 579 for
+8 tuple_pattern 580 590
+9 identifier 581 582 i
+9 mut_pattern 584 589
+10 mutable_specifier 584 587 mut
+10 identifier 588 589 v
+8 in 591 593 in
+8 call_expression 594 614
+9 field_expression 594 612
+10 call_expression 594 602
+11 field_expression 594 600
+12 identifier 594 595 x
+12 field_identifier 596 600 iter
+11 arguments 600 602 
+10 field_identifier 603 612 enumerate
+9 arguments 612 614 
+8 block 615 626
+9 expression_statement 617 624
+10 compound_assignment_expr 617 623
+11 identifier 617 618 v
+11 += 619 621 +=
+11 identifier 622 623 i
+3 let_declaration 633 691
+4 let 633 636 let
+4 identifier 637 638 v
+4 generic_type 640 646
+5 type_identifier 640 643 Vec
+5 type_arguments 643 646
+6 < 643 644 <
+6 type_identifier 644 645 _
+6 > 645 646 >
+4 = 647 648 =
+4 call_expression 649 690
+5 generic_function 649 688
+6 field_expression 649 678
+7 call_expression 649 670
+8 field_expression 649 659
+9 parenthesized_expression 649 655
+10 range_expression 650 654
+11 integer_literal 650 651 0
+11 .. 651 653 ..
+11 identifier 653 654 n
+9 field_identifier 656 659 map
+8 arguments 659 670
+9 closure_expression 660 669
+10 closure_parameters 660 663
+11 | 660 661 |
+11 identifier 661 662 i
+11 | 662 663 |
+10 binary_expression 664 669
+11 identifier 664 665 i
+11 * 666 667 *
+11 integer_literal 668 669 2
+7 field_identifier 671 678 collect
+6 type_arguments 680 688
+7 < 680 681 <
+7 generic_type 681 687
+8 type_identifier 681 684 Vec
+8 type_arguments 684 687
+9 < 684 685 <
+9 type_identifier 685 686 _
+9 > 686 687 >
+7 > 687 688 >
+5 arguments 688 690 
+3 expression_statement 696 758
+4 assignment_expression 696 757
+5 identifier 696 697 a
+5 = 698 699 =
+5 binary_expression 700 757
+6 binary_expression 700 749
+7 binary_expression 700 745
+8 binary_expression 700 740
+9 binary_expression 700 735
+10 type_cast_expression 700 713
+11 index_expression 700 706
+12 field_expression 700 703
+13 identifier 700 701 b
+13 field_identifier 702 703 c
+12 identifier 704 705 d
+11 as 707 709 as
+11 primitive_type 710 713 u64
+10 + 714 715 +
+10 binary_expression 716 735
+11 binary_expression 716 731
+12 binary_expression 716 727
+13 parenthesized_expression 716 723
+14 binary_expression 717 722
+15 identifier 717 718 e
+15 - 719 720 -
+15 identifier 721 722 f
+13 * 724 725 *
+13 identifier 726 727 g
+12 / 728 729 /
+12 identifier 730 731 h
+11 % 732 733 %
+11 identifier 734 735 i
+9 << 736 738 <<
+9 integer_literal 739 740 2
+8 >> 741 743 >>
+8 integer_literal 744 745 1
+7 & 746 747 &
+7 identifier 748 749 j
+6 | 750 751 |
+6 binary_expression 752 757
+7 identifier 752 753 k
+7 ^ 754 755 ^
+7 identifier 756 757 l
+3 expression_statement 763 781
+4 async_block 763 781
+5 async 763 768 async
+5 block 769 781
+6 try_expression 771 779
+7 await_expression 771 778
+8 identifier 771 772 x
+8 await 773 778 await
+7 ? 778 779 ?

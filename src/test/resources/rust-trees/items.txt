@@ -1,0 +1,430 @@
+0 source_file 0 967
+1 inner_attribute_item 0 12
+2 # 0 1 #
+2 ! 1 2 !
+2 attribute 3 11
+3 identifier 3 8 allow
+3 token_tree 8 11
+4 identifier 9 10 x
+1 attribute_item 13 35
+2 # 13 14 #
+2 attribute 15 34
+3 identifier 15 18 cfg
+3 token_tree 18 34
+4 identifier 19 22 all
+4 token_tree 22 33
+5 identifier 23 24 a
+5 identifier 26 29 not
+5 token_tree 29 32
+6 identifier 30 31 b
+1 attribute_item 36 48
+2 # 36 37 #
+2 attribute 38 47
+3 identifier 38 41 doc
+3 = 42 43 =
+3 string_literal 44 47 "x"
+1 enum_item 49 125
+2 visibility_modifier 49 59 pub(crate)
+2 enum 60 64 enum
+2 type_identifier 65 66 E
+2 type_parameters 66 69
+3 < 66 67 <
+3 type_parameter 67 68
+4 type_identifier 67 68 T
+3 > 68 69 >
+2 where_clause 70 83
+3 where 70 75 where
+3 where_predicate 76 83
+4 type_identifier 76 77 T
+4 trait_bounds 77 83
+5 type_identifier 79 83 Copy
+2 enum_variant_list 84 125
+3 attribute_item 86 90
+4 # 86 87 #
+4 attribute 88 89
+5 identifier 88 89 a
+3 enum_variant 91 96
+4 identifier 91 92 A
+4 = 93 94 =
+4 integer_literal 95 96 1
+3 enum_variant 98 110
+4 identifier 98 99 B
+4 ordered_field_declaration_list 99 110
+5 visibility_modifier 100 103 pub
+5 primitive_type 104 106 u8
+5 type_identifier 108 109 T
+3 enum_variant 112 123
+4 identifier 112 113 C
+4 field_declaration_list 114 123
+5 field_declaration 116 121
+6 field_identifier 116 117 x
+6 primitive_type 119 121 u8
+1 struct_item 126 139
+2 struct 126 132 struct
+2 type_identifier 133 134 T
+2 ordered_field_declaration_list 134 138
+3 primitive_type 135 137 u8
+1 trait_item 140 241
+2 visibility_modifier 140 143 pub
+2 unsafe 144 150 unsafe
+2 trait 151 156 trait
+2 type_identifier 157 159 Tr
+2 type_parameters 159 163
+3 < 159 160 <
+3 lifetime_parameter 160 162
+4 lifetime 160 162
+5 ' 160 161 '
+5 identifier 161 162 a
+3 > 162 163 >
+2 trait_bounds 163 175
+3 type_identifier 165 170 Sized
+3 + 171 172 +
+3 lifetime 173 175
+4 ' 173 174 '
+4 identifier 174 175 a
+2 declaration_list 176 241
+3 associated_type 178 188
+4 type 178 182 type
+4 type_identifier 183 184 X
+4 trait_bounds 184 187
+5 type_identifier 186 187 Y
+3 type_item 189 201
+4 type 189 193 type
+4 type_identifier 194 195 Z
+4 = 196 197 =
+4 primitive_type 198 200 u8
+3 const_item 202 214
+4 const 202 207 const
+4 identifier 208 209 C
+4 primitive_type 211 213 u8
+3 function_signature_item 215 239
+4 function_modifiers 215 220
+5 async 215 220 async
+4 identifier 224 225 f
+4 parameters 225 232
+5 self_parameter 226 231
+6 & 226 227 &
+6 self 227 231 self
+4 never_type 236 237
+5 ! 236 237 !
+1 impl_item 242 285
+2 impl 242 246 impl
+2 type_parameters 246 266
+3 < 246 247 <
+3 lifetime_parameter 247 249
+4 lifetime 247 249
+5 ' 247 248 '
+5 identifier 248 249 a
+3 const_parameter 251 265
+4 const 251 256 const
+4 identifier 257 258 N
+4 primitive_type 260 265 usize
+3 > 265 266 >
+2 ! 267 268 !
+2 type_identifier 268 270 Tr
+2 for 271 274 for
+2 array_type 275 282
+3 primitive_type 276 278 u8
+3 identifier 280 281 N
+2 declaration_list 283 285 
+1 foreign_mod_item 286 325
+2 extern_modifier 286 296
+3 extern 286 292 extern
+3 string_literal 293 296 "C"
+2 declaration_list 297 325
+3 static_item 299 323
+4 static 299 305 static
+4 mutable_specifier 306 309 mut
+4 identifier 310 311 G
+4 pointer_type 313 322
+5 * 313 314 *
+5 const 314 319 const
+5 primitive_type 320 322 u8
+1 extern_crate_declaration 326 350
+2 extern 326 332 extern
+2 crate 333 338 crate
+2 identifier 339 342 foo
+2 as 343 345 as
+2 identifier 346 349 bar
+1 mod_item 351 357
+2 mod 351 354 mod
+2 identifier 355 356 m
+1 type_item 358 399
+2 type 358 362 type
+2 type_identifier 363 364 A
+2 type_parameters 364 372
+3 < 364 365 <
+3 type_parameter 365 371
+4 type_identifier 365 366 T
+4 = 367 368 =
+4 primitive_type 369 371 u8
+3 > 371 372 >
+2 = 373 374 =
+2 tuple_type 375 398
+3 type_identifier 376 377 T
+3 array_type 379 383
+4 primitive_type 380 382 u8
+3 reference_type 385 397
+4 & 385 386 &
+4 lifetime 386 393
+5 ' 386 387 '
+5 identifier 387 393 static
+4 primitive_type 394 397 str
+1 function_item 400 437
+2 visibility_modifier 400 403 pub
+2 function_modifiers 404 427
+3 const 404 409 const
+3 unsafe 410 416 unsafe
+3 extern_modifier 417 427
+4 extern 417 423 extern
+4 string_literal 424 427 "C"
+2 identifier 431 432 g
+2 parameters 432 434 
+2 block 435 437 
+1 static_item 438 463
+2 static 438 444 static
+2 identifier 445 446 S
+2 reference_type 448 452
+3 & 448 449 &
+3 primitive_type 449 452 str
+2 = 453 454 =
+2 raw_string_literal 455 461
+3 string_content 458 459 a
+1 function_item 464 693
+2 identifier 467 468 h
+2 parameters 468 470 
+2 block 471 693
+3 expression_statement 473 507
+4 loop_expression 473 507
+5 label 473 475
+6 ' 473 474 '
+6 identifier 474 475 l
+5 loop 477 481 loop
+5 block 482 507
+6 expression_statement 484 495
+7 break_expression 484 494
+8 break 484 489 break
+8 label 490 492
+9 ' 490 491 '
+9 identifier 491 492 l
+8 integer_literal 493 494 1
+6 expression_statement 496 505
+7 continue_expression 496 504
+8 continue 496 504 continue
+3 let_declaration 508 541
+4 let 508 511 let
+4 tuple_struct_pattern 512 519
+5 identifier 512 516 Some
+5 identifier 517 518 x
+4 = 520 521 =
+4 identifier 522 523 y
+4 else 524 528 else
+4 block 529 540
+5 expression_statement 531 538
+6 return_expression 531 537
+7 return 531 537 return
+3 expression_statement 542 547
+4 macro_invocation 542 546
+5 identifier 542 543 m
+5 ! 543 544 !
+5 token_tree 544 546 
+3 empty_statement 548 549 
+3 expression_statement 550 563
+4 async_block 550 563
+5 async 550 555 async
+5 move 556 560 move
+5 block 561 563 
+3 empty_statement 563 564 
+3 expression_statement 565 574
+4 unsafe_block 565 574
+5 unsafe 565 571 unsafe
+5 block 572 574 
+3 empty_statement 574 575 
+3 expression_statement 576 581
+4 boolean_literal 576 580
+5 true 576 580 true
+3 expression_statement 582 586
+4 char_literal 582 585 'c'
+3 expression_statement 587 592
+4 char_literal 587 591 b'c'
+3 expression_statement 593 597
+4 float_literal 593 596 1.5
+3 expression_statement 598 604
+4 range_expression 598 603
+5 identifier 598 599 a
+5 ..= 599 602 ..=
+5 identifier 602 603 b
+3 expression_statement 605 608
+4 range_expression 605 607
+5 .. 605 607 ..
+3 expression_statement 609 617
+4 type_cast_expression 609 616
+5 identifier 609 610 x
+5 as 611 613 as
+5 primitive_type 614 616 u8
+3 expression_statement 618 621
+4 unary_expression 618 620
+5 - 618 619 -
+5 identifier 619 620 x
+3 expression_statement 622 625
+4 unary_expression 622 624
+5 * 622 623 *
+5 identifier 623 624 x
+3 expression_statement 626 629
+4 unary_expression 626 628
+5 ! 626 627 !
+5 identifier 627 628 x
+3 expression_statement 630 635
+4 index_expression 630 634
+5 identifier 630 631 a
+5 integer_literal 632 633 0
+3 expression_statement 636 639
+4 try_expression 636 638
+5 identifier 636 637 x
+5 ? 637 638 ?
+3 expression_statement 640 648
+4 await_expression 640 647
+5 identifier 640 641 x
+5 await 642 647 await
+3 expression_statement 649 654
+4 tuple_expression 649 653
+5 integer_literal 650 651 1
+3 expression_statement 655 658
+4 unit_expression 655 657 
+3 expression_statement 659 666
+4 array_expression 659 665
+5 integer_literal 660 661 1
+5 integer_literal 663 664 2
+3 expression_statement 667 691
+4 call_expression 667 690
+5 identifier 667 668 f
+5 arguments 668 690
+6 reference_expression 669 675
+7 & 669 670 &
+7 mutable_specifier 670 673 mut
+7 identifier 674 675 x
+6 reference_expression 677 689
+7 & 677 678 &
+7 raw 678 681 raw
+7 const 682 687 const
+7 identifier 688 689 y
+1 line_comment 694 708
+2 // 694 696 //
+2 outer_doc_comment_marker 696 697
+3 / 696 697 /
+2 doc_comment 697 708  outer doc\n
+1 attribute_item 708 731
+2 # 708 709 #
+2 attribute 710 730
+3 identifier 710 716 derive
+3 token_tree 716 730
+4 identifier 717 722 Debug
+4 identifier 724 729 Clone
+1 struct_item 732 798
+2 visibility_modifier 732 742 pub(crate)
+2 struct 743 749 struct
+2 type_identifier 750 751 S
+2 type_parameters 751 765
+3 < 751 752 <
+3 lifetime_parameter 752 754
+4 lifetime 752 754
+5 ' 752 753 '
+5 identifier 753 754 a
+3 type_parameter 756 764
+4 type_identifier 756 757 T
+4 trait_bounds 757 764
+5 type_identifier 759 764 Clone
+3 > 764 765 >
+2 field_declaration_list 766 798
+3 field_declaration 768 784
+4 visibility_modifier 768 771 pub
+4 field_identifier 772 773 x
+4 reference_type 775 784
+5 & 775 776 &
+5 lifetime 776 778
+6 ' 776 777 '
+6 identifier 777 778 a
+5 mutable_specifier 779 782 mut
+5 type_identifier 783 784 T
+3 field_declaration 786 796
+4 field_identifier 786 787 y
+4 generic_type 789 796
+5 type_identifier 789 792 Vec
+5 type_arguments 792 796
+6 < 792 793 <
+6 primitive_type 793 795 u8
+6 > 795 796 >
+1 line_comment 799 807
+2 // 799 801 //
+1 impl_item 808 966
+2 impl 808 812 impl
+2 type_parameters 812 815
+3 < 812 813 <
+3 type_parameter 813 814
+4 type_identifier 813 814 T
+3 > 814 815 >
+2 generic_type 816 824
+3 type_identifier 816 817 S
+3 type_arguments 817 824
+4 < 817 818 <
+4 lifetime 818 820
+5 ' 818 819 '
+5 identifier 819 820 _
+4 type_identifier 822 823 T
+4 > 823 824 >
+2 where_clause 825 838
+3 where 825 830 where
+3 where_predicate 831 838
+4 type_identifier 831 832 T
+4 trait_bounds 832 838
+5 type_identifier 834 838 Copy
+2 declaration_list 839 966
+3 function_item 845 964
+4 visibility_modifier 845 848 pub
+4 identifier 852 855 new
+4 parameters 855 878
+5 parameter 856 862
+6 identifier 856 857 x
+6 primitive_type 859 862 i32
+5 parameter 864 877
+6 mutable_specifier 864 867 mut
+6 identifier 868 869 y
+6 type_identifier 871 877 String
+4 type_identifier 882 886 Self
+4 block 887 964
+5 let_declaration 889 916
+6 let 889 892 let
+6 identifier 893 894 a
+6 = 895 896 =
+6 field_expression 897 915
+7 call_expression 897 911
+8 generic_function 897 908
+9 field_expression 897 902
+10 identifier 897 898 x
+10 field_identifier 899 902 foo
+9 type_arguments 904 908
+10 < 904 905 <
+10 primitive_type 905 907 u8
+10 > 907 908 >
+8 arguments 908 911
+9 integer_literal 909 910 1
+7 field_identifier 912 915 bar
+5 expression_statement 917 940
+6 call_expression 917 939
+7 identifier 917 931 std::mem::take
+7 arguments 931 939
+8 reference_expression 932 938
+9 & 932 933 &
+9 mutable_specifier 933 936 mut
+9 identifier 937 938 y
+5 expression_statement 941 949
+6 identifier 941 948 Self::C
+5 expression_statement 950 957
+6 compound_assignment_expr 950 956
+7 identifier 950 951 a
+7 += 952 954 +=
+7 integer_literal 955 956 1
+5 expression_statement 958 962
+6 field_expression 958 961
+7 identifier 958 959 s
+7 integer_literal 960 961 0

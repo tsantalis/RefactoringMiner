@@ -161,7 +161,7 @@ public class FilePathResolver {
 				paths.addAll(resolvePaths(currentFilePath, umlImport.isOnDemand() ? name + ".*" : name));
 				break;
 			case PYTHON:
-				paths.addAll(resolvePaths(currentFilePath, pythonModuleSpec(name)));
+				paths.addAll(resolvePaths(currentFilePath, name));
 				break;
 			case TYPESCRIPT:
 				// recorded as "<module source>.<local identifier>"; named imports are recorded as static
@@ -445,12 +445,6 @@ public class FilePathResolver {
 
 	// The module specifier of a Python import as RM records it: "from . import x" is recorded as "null.x" and
 	// "from . import *" as null
-	private static String pythonModuleSpec(String name) {
-		if (name == null)
-			return ".";
-		return name.startsWith("null.") ? name.substring("null".length()) : name;
-	}
-
 	private Set<String> pythonReExports(String initFile, String importedName, Set<String> visited) throws Exception {
 		// follows the imports of a package binding the imported name ("from m import name [as alias]"), by the imports RM
 		// records of the package's file: each binds its alias, or else the last segment of its name
@@ -462,11 +456,11 @@ public class FilePathResolver {
 			imports.addAll(umlClass.getImportedTypes());
 		for (UMLImport umlImport : imports) {
 			String name = umlImport.getName();
-			if (name == null || umlImport.isOnDemand())
+			if (umlImport.isOnDemand())
 				continue;
 			String exported = umlImport.getAlias().orElse(name.substring(name.lastIndexOf('.') + 1));
 			if (exported.equals(importedName))
-				resolved.addAll(resolvePython(initFile, pythonModuleSpec(name), visited));
+				resolved.addAll(resolvePython(initFile, name, visited));
 		}
 		return resolved;
 	}

@@ -173,9 +173,11 @@ public class UMLAdapterUtil {
 
         if (importStmt.isFromImport()) {
             // Handle 'from' imports (from X import Y)
+            // a relative import without a module name is named by its dots, i.e., from . import x gives .x and from .. import * gives ..
+            String moduleName = importStmt.getModuleName() != null ? importStmt.getModuleName() : ".".repeat(importStmt.getRelativeLevel());
             if (importStmt.isWildcardImport()) {
                 // from module import *
-                String importName = importStmt.getModuleName();
+                String importName = moduleName;
                 // isOnDemand is true for wildcard imports
                 // isStatic is false since Python doesn't have static imports like Java
                 UMLImport umlImport = new UMLImport(importName, importStmt.isWildcardImport(), false, locationInfo);
@@ -184,7 +186,7 @@ public class UMLAdapterUtil {
                 // from module import specific items
                 // Create separate UMLImport for each imported item
                 for (LangImportStatement.LangImportItem item : importStmt.getImports()) {
-                    String fullImportName = importStmt.getModuleName() + "." + item.getName();
+                    String fullImportName = importStmt.getModuleName() != null ? moduleName + "." + item.getName() : moduleName + item.getName();
                     // isOnDemand is false because we're importing specific items
                     // isStatic is false since Python doesn't have static imports like Java
                     UMLImport umlImport = new UMLImport(fullImportName, false, false, new LocationInfo(

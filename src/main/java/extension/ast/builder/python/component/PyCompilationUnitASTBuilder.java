@@ -101,13 +101,8 @@ public class PyCompilationUnitASTBuilder extends PyBaseASTBuilder {
                 fromModule = importFromCtx.dotted_name().getText();
             }
 
-            // Handle relative imports (dots before module name)
-            int relativeLevel = 0;
-            if (importFromCtx.DOT() != null && !importFromCtx.DOT().isEmpty()) {
-                relativeLevel = importFromCtx.DOT().size();
-            } else if (importFromCtx.ELLIPSIS() != null && !importFromCtx.ELLIPSIS().isEmpty()) {
-                relativeLevel = 3 * importFromCtx.ELLIPSIS().size(); // Each ... is 3 dots
-            }
+            // Handle relative imports (dots before module name); the lexer gives "...." as an ELLIPSIS and a DOT
+            int relativeLevel = importFromCtx.DOT().size() + 3 * importFromCtx.ELLIPSIS().size(); // Each ... is 3 dots
 
             if (importFromCtx.import_from_targets() != null) {
                 PythonParser.Import_from_targetsContext targets = importFromCtx.import_from_targets();

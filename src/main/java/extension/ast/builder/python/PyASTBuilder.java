@@ -88,7 +88,8 @@ public class PyASTBuilder extends PythonParserBaseVisitor<LangASTNode> implement
     @Override public LangASTNode visitPrimary(PythonParser.PrimaryContext ctx) {return expressionBuilder.visitPrimary(ctx);}
     @Override public LangASTNode visitAtom(PythonParser.AtomContext ctx) {return expressionBuilder.visitAtom(ctx);}
     @Override public LangASTNode visitAssignment(PythonParser.AssignmentContext ctx) {return expressionBuilder.visitAssignment(ctx);}
-    @Override public LangASTNode visitExpression(PythonParser.ExpressionContext ctx) {return expressionBuilder.visitExpression(ctx);}
+    @Override public LangASTNode visitIf_expression(PythonParser.If_expressionContext ctx) {return expressionBuilder.visitExpression(ctx);}
+    @Override public LangASTNode visitLamb_def(PythonParser.Lamb_defContext ctx) {return expressionBuilder.visitExpression(ctx);}
     @Override public LangASTNode visitDisjunction(PythonParser.DisjunctionContext ctx) {return expressionBuilder.visitDisjunction(ctx);}
     @Override public LangASTNode visitConjunction(PythonParser.ConjunctionContext ctx) {return expressionBuilder.visitConjunction(ctx);}
     @Override public LangASTNode visitInversion(PythonParser.InversionContext ctx) {return expressionBuilder.visitInversion(ctx);}
@@ -132,6 +133,7 @@ public class PyASTBuilder extends PythonParserBaseVisitor<LangASTNode> implement
     @Override public LangASTNode visitStarred_expression(PythonParser.Starred_expressionContext ctx) {return expressionBuilder.visitStarred_expression(ctx);}
     @Override public LangASTNode visitKwarg_or_starred(PythonParser.Kwarg_or_starredContext ctx) {return expressionBuilder.visitKwarg_or_starred(ctx);}
     @Override public LangASTNode visitKwarg_or_double_starred(PythonParser.Kwarg_or_double_starredContext ctx) {return expressionBuilder.visitKwarg_or_double_starred(ctx);}
+    @Override public LangASTNode visitDouble_starred_argument(PythonParser.Double_starred_argumentContext ctx) {return expressionBuilder.visitDouble_starred_argument(ctx);}
     @Override public LangASTNode visitStar_targets(PythonParser.Star_targetsContext ctx) {return expressionBuilder.visitStar_targets(ctx);}
     @Override public LangASTNode visitStar_target(PythonParser.Star_targetContext ctx) {return expressionBuilder.visitStar_target(ctx);}
     @Override public LangASTNode visitSingle_target(PythonParser.Single_targetContext ctx) {return expressionBuilder.visitSingle_target(ctx);}

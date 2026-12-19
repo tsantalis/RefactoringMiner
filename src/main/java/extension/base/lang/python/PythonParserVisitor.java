@@ -665,11 +665,19 @@ public interface PythonParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitExpressions(PythonParser.ExpressionsContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link PythonParser#expression}.
+	 * Visit a parse tree produced by the {@code if_expression}
+	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitExpression(PythonParser.ExpressionContext ctx);
+	T visitIf_expression(PythonParser.If_expressionContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code lamb_def}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLamb_def(PythonParser.Lamb_defContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link PythonParser#yield_expr}.
 	 * @param ctx the parse tree
@@ -695,11 +703,23 @@ public interface PythonParserVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitStar_named_expressions(PythonParser.Star_named_expressionsContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link PythonParser#star_named_expressions_sequence}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitStar_named_expressions_sequence(PythonParser.Star_named_expressions_sequenceContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link PythonParser#star_named_expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
 	T visitStar_named_expression(PythonParser.Star_named_expressionContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PythonParser#star_named_expression_sequence}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitStar_named_expression_sequence(PythonParser.Star_named_expression_sequenceContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link PythonParser#assignment_expression}.
 	 * @param ctx the parse tree
@@ -1138,6 +1158,12 @@ public interface PythonParserVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitKwarg_or_starred(PythonParser.Kwarg_or_starredContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link PythonParser#double_starred_argument}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitDouble_starred_argument(PythonParser.Double_starred_argumentContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link PythonParser#kwarg_or_double_starred}.
 	 * @param ctx the parse tree

@@ -1325,13 +1325,25 @@ public class PythonParserBaseListener implements PythonParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterExpression(PythonParser.ExpressionContext ctx) { }
+	@Override public void enterIf_expression(PythonParser.If_expressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void exitExpression(PythonParser.ExpressionContext ctx) { }
+	@Override public void exitIf_expression(PythonParser.If_expressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLamb_def(PythonParser.Lamb_defContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLamb_def(PythonParser.Lamb_defContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -1385,6 +1397,18 @@ public class PythonParserBaseListener implements PythonParserListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterStar_named_expressions_sequence(PythonParser.Star_named_expressions_sequenceContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitStar_named_expressions_sequence(PythonParser.Star_named_expressions_sequenceContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterStar_named_expression(PythonParser.Star_named_expressionContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -1392,6 +1416,18 @@ public class PythonParserBaseListener implements PythonParserListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitStar_named_expression(PythonParser.Star_named_expressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterStar_named_expression_sequence(PythonParser.Star_named_expression_sequenceContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitStar_named_expression_sequence(PythonParser.Star_named_expression_sequenceContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *
@@ -2268,6 +2304,18 @@ public class PythonParserBaseListener implements PythonParserListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitKwarg_or_starred(PythonParser.Kwarg_or_starredContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterDouble_starred_argument(PythonParser.Double_starred_argumentContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitDouble_starred_argument(PythonParser.Double_starred_argumentContext ctx) { }
 	/**
 	 * {@inheritDoc}
 	 *

@@ -1,6 +1,6 @@
 # Spike: Python 3.15.3 grammar and faster Python parsing
 
-Date: 2026-12-18. Status: step 1 done; step 2 in progress.
+Date: 2026-12-18. Status: steps 1-4 done; step 5 (`lazy import`) next.
 
 ## Progress
 
@@ -15,9 +15,19 @@ Steps:
   - Done 2026-12-18 in [73d68e26bf](https://github.com/tsantalis/RefactoringMiner/commit/73d68e26bf): `extension.base.lang.python.PythonParsing.fileInput(parser, tokens)` parses with `PredictionMode.SLL` and `BailErrorStrategy`; on a `ParseCancellationException` it rewinds the tokens and reparses with LL, the default error strategy and the caller's error listeners, so a file with syntax errors gets the same parse and error reports as before. All five Python parse sites use it: `LangASTUtil.getCustomPythonAST`, `PythonFileProcessor` (the file parse and `parseOperations`) and `PythonTreeGenerator.generate` (the file parse and the reparse with Python 2 prints blanked). The dictionary/set comprehension check of `PythonLexerBase` parses short snippets and is left as is.
   - Tests: `PythonDiffTest` (21), `TestPythonDatasetRefactorings`, `TestPythonAttributeLambda`, `TestPythonDecoratorDictionary`, `TestObjectLiteralVariable`, `TestCommentedCodeLanguages`, `TestRenamedModuleFiles`, `Utf16OffsetsTest`, `TestStatementMappings` pass; no expected file changes.
   - Timing: refactoring detection of the 203 Python dataset commits, one JVM, sequential, 3 alternating pairs against HEAD on an idle machine: process CPU 60.3 s -> 47.1 s on average (-22%; runs 59.8/60.3/60.7 s against 46.2/47.0/48.2 s), wall time 12.9 s -> 9.6 s (-25%); identical refactorings in all 6 runs.
-- [ ] 2. Generate the 3.15.3 parser into `extension.base.lang.python` and merge `PythonLexerBase` (§4.1, §4.5).
-- [ ] 3. Port the model builders (`extension/ast/builder/python`) to the changed rules (§4.1-§4.4).
-- [ ] 4. Port `PythonTreeGenerator` to the changed rules (§4.1-§4.4).
+- [x] 2. Generate the 3.15.3 parser into `extension.base.lang.python` and merge `PythonLexerBase` (§4.1, §4.5).
+  - 2026-12-18, working tree: the ten generated files come from `PythonLexer.g4` and `PythonParser.g4` of commit `8652959`, generated with ANTLR 4.13.2 (`-package extension.base.lang.python -visitor -listener`). `PythonLexerBase` is upstream's `port_Java/PythonLexerBase.java` of `8652959` with our three changes re-applied (§4.5).
+  - Compile errors left for step 3: 90, all in `PyExpressionASTBuilder` (88) and `PyASTBuilder` (2): `visitExpression` (the `if` expression and `lambdef` alternatives), the iterative operator rules, `list`/`tuple`/`set` (the `*_sequence` rules), `listcomp`/`setcomp`, and the comprehension `if` clauses (`disjunction`). `PythonTreeGenerator` compiles, because it tests context classes with `instanceof`; its changed shapes are found in step 4 by the tests.
+  - SLL-first parsing (step 1) is kept: with the 3.15.3 parser it still saves 29% of the parse time of the 2,119 files (544 ms against 767 ms with LL prediction, warm rounds), with 10 files reparsed with LL and identical trees.
+- [x] 3. Port the model builders (`extension/ast/builder/python`) to the changed rules (§4.1-§4.4).
+  - 2026-12-18, working tree. `PyExpressionASTBuilder`: `visitExpression` takes the labeled alternatives (`If_expressionContext`, `Lamb_defContext`), dispatched from `PyASTBuilder.visitIf_expression`/`visitLamb_def`; the six iterative operator rules fold their operands to the left in `visitInfixOperands`, each infix expression spanning from the first operand to its right operand, as the nested contexts of the left-recursive rules did; `list`, `tuple` and `set` read the `*_sequence` rules; `listcomp`/`setcomp` visit `star_named_expression`; `genexp` accepts a `starred_expression` and `dictcomp` a `**` element (new in 3.15); the `**` arguments of `kwargs` are visited through `double_starred_argument` (`visitDouble_starred_argument`), in calls and in decorators (`PyDeclarationASTBuilder`). `LangASTNodeFactory` gets `createInfixExpression` and `createPrefixExpression` overloads taking a `PositionInfo`.
+  - Check: the full `LangAST` (every field of every node, by reflection) of the 2,119 cached `.py` files, HEAD against the working tree (HEAD compiled as an overlay of every class referring to `PythonParser`/`PythonLexer`, since token constants are inlined): identical for 2,118 files. The one difference is `texar-151bd0b3.../examples/tsf/tsf_trainer.py`, which has a syntax error (line 209, `tx.global_mode(): ...` inside a call): the two grammars recover from it differently.
+  - Tests: `TestPythonDatasetRefactorings`, `TestPythonAttributeLambda`, `TestPythonDecoratorDictionary`, `TestObjectLiteralVariable`, `TestCommentedCodeLanguages`, `TestRenamedModuleFiles`, `TestStatementMappings`, `Utf16OffsetsTest` pass; `PythonDiffTest` fails in 19 of its cases (step 4).
+- [x] 4. Port `PythonTreeGenerator` to the changed rules (§4.1-§4.4).
+  - 2026-12-18: the six iterative operator rules fold their operands to the left into nested `binary_operator` nodes, like `disjunction`; `collection` flattens `star_named_expressions_sequence` like `star_named_expressions`; the `**` arguments (`double_starred_argument`, directly in `kwargs` or in `kwarg_or_double_starred`) become `dictionary_splat` nodes; signed numbers in patterns keep a `+` sign; `NAME_OR_LAZY` is a name token in `error` and `startsPrintedExpression`. The `if` expression needed no change: its labeled alternative keeps `RULE_expression`.
+  - Check: the AST diff trees (type, label, position and length of every node) of the 2,119 cached `.py` files, HEAD against the working tree: identical for 2,118 files; the difference is the syntax-error file of step 3.
+  - Tests: `PythonDiffTest` (21) passes with no expected-file changes; full suite 3,849 tests, 0 failures, 188 skipped. The changed sources compile with `javac --release 17`.
+  - Steps 2-4 are committed together, since no step compiles or passes the tests alone.
 - [ ] 5. `lazy import` in the model and the AST diff, with tests.
 - [ ] 6. Validation: no expected-file changes in the Python tests, timing before/after (§5).
 
@@ -25,14 +35,15 @@ Steps:
 
 - Ours: RobEin's Python 3.14.2 grammar, generated with ANTLR 4.13.2 into `extension.base.lang.python` (migrated in [91c9a2ffcf](https://github.com/tsantalis/RefactoringMiner/commit/91c9a2ffcf), 2026-03-03). The `.g4` files are not kept in the repo. Our `PythonLexerBase` has three local changes: no crash on an unterminated f/t-string ([8f8cc23e21](https://github.com/tsantalis/RefactoringMiner/commit/8f8cc23e21)), the CPython-style report of inconsistent tabs and spaces ([716aa3be01](https://github.com/tsantalis/RefactoringMiner/commit/716aa3be01)), and UTF-16 offsets through `Utf16CharStream`.
 - antlr/grammars-v4 `python/python3_14` is at 3.14.6. It has no 3.15 grammar yet.
-- Latest: [RobEin/ANTLR4-parser-for-Python-3.15.3](https://github.com/RobEin/ANTLR4-parser-for-Python-3.15.3), commit `8652959` (2026-12-17; the grammar dates from 2026-11-25, the later commits add ports to other languages). Its `changes.md` lists:
+- Latest: [RobEin/ANTLR4-parser-for-Python-3.15.3](https://github.com/RobEin/ANTLR4-parser-for-Python-3.15.3), commit `8652959` (2026-12-17), which we pin. The grammar changed after the 3.15 update of 2026-11-25 (`313a956`): the `.g4` files and `port_Java/PythonLexerBase.java` changed on 2026-11-26, 12-04, 12-05, 12-07, 12-08 and 12-09; the later commits add ports to other languages. Its `changes.md` lists:
   - the `lazy` soft keyword (`lazy import`, Python 3.15);
   - the `if_expression` rule replaced by a labeled alternative of `expression`;
   - left recursion replaced by iterative forms in `bitwise_or`, `bitwise_xor`, `bitwise_and`, `shift_expr`, `sum` and `term`;
   - `kwargs` split at the first `**` argument, with a new `double_starred_argument` rule, to remove overlapping argument sequences;
   - the check of inconsistent tabs and spaces removed from `PythonLexerBase`;
   - a claimed parser speedup of 2-3x.
-- Parser rules: 205 -> 208. None is removed; `double_starred_argument`, `star_named_expression_sequence` and `star_named_expressions_sequence` are added.
+- Parser rules: 205 -> 208. None is removed; `double_starred_argument`, `star_named_expression_sequence` and `star_named_expressions_sequence` are added. Changed rules (from `74732c1`, the source of our 3.14.2 parser, to `8652959`): `simple_stmt` (`import_stmt` moved), `import_name` and `import_from` (`'lazy'?`), `try_stmt` (factored), `signed_number` and `signed_real_number` (`('+'|'-')?`), `expression` (labeled alternatives `# if_expression` and `# lamb_def`), `noteq_bitwise_or`, `bitwise_or`, `bitwise_xor`, `bitwise_and`, `shift_expr`, `sum` and `term` (iterative), `slices` (first `slice` alternative removed), `atom` (alternatives flattened and reordered), `strings`, `list`, `tuple` and `set` (the `*_sequence` rules), `listcomp` and `setcomp` (`star_named_expression`), `genexp` (`starred_expression`), `dictcomp` (`'**' expression`), `args`, `kwargs` and `kwarg_or_double_starred` (`double_starred_argument`), `star_target`, `name_except_underscore` (`NAME_OR_LAZY`).
+- Lexer tokens: `INEQUAL` and `NAME_OR_LAZY` are added; the `ID_START`/`ID_CONTINUE` fragments changed.
 
 ## 2. Speed
 
@@ -87,7 +98,10 @@ The new token is a soft keyword: it is accepted as a name, as `type` and `match`
 
 ### 4.5 `PythonLexerBase`
 
-Merged, not replaced: our three changes of §1 stay, including the tabs-and-spaces check that upstream removed.
+Merged, not replaced: upstream's file renames most fields and methods (`ffgToken` -> `laToken`, `checkCurToken` -> `normalizeCurToken`, `opened` -> `openParenBracketBraceCount`, ...), builds the f/t-string mode map statically, and adds `IllegalStateException` checks of the brace and mode stacks. A three-way `git merge-file` gave ten conflicts, so the merged file is upstream's `8652959` version with our changes re-applied by hand:
+- the `package` line;
+- the unterminated f/t-string handling of [8f8cc23e21](https://github.com/tsantalis/RefactoringMiner/commit/8f8cc23e21) (`Token.EOF` and `ERRORTOKEN` cases in `normalizeCurToken`);
+- the CPython tabs-and-spaces check of [716aa3be01](https://github.com/tsantalis/RefactoringMiner/commit/716aa3be01) (`altIndentationLengthStack`, `getAltIndentationLength`, `isConsistentIndentation`), which upstream removed.
 
 ## 5. Validation
 

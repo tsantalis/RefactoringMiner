@@ -991,7 +991,8 @@ public class PythonTreeGenerator {
 		}
 		if(ctx instanceof PythonParser.Signed_numberContext signedNumber) {
 			Node number = number(signedNumber.NUMBER());
-			return signedNumber.MINUS() != null ? node(INLINE, token(signedNumber.MINUS()), number) : number;
+			TerminalNode sign = signedNumber.MINUS() != null ? signedNumber.MINUS() : signedNumber.PLUS();
+			return sign != null ? node(INLINE, token(sign), number) : number;
 		}
 		if(ctx instanceof PythonParser.Complex_numberContext complexNumber) {
 			Node node = new Node("complex_pattern");
@@ -1002,7 +1003,8 @@ public class PythonTreeGenerator {
 		}
 		if(ctx instanceof PythonParser.Signed_real_numberContext signedRealNumber) {
 			Node number = number(signedRealNumber.real_number().NUMBER());
-			return signedRealNumber.MINUS() != null ? node(INLINE, token(signedRealNumber.MINUS()), number) : number;
+			TerminalNode sign = signedRealNumber.MINUS() != null ? signedRealNumber.MINUS() : signedRealNumber.PLUS();
+			return sign != null ? node(INLINE, token(sign), number) : number;
 		}
 		if(ctx instanceof PythonParser.Imaginary_numberContext imaginaryNumber) {
 			return number(imaginaryNumber.NUMBER());
@@ -1326,11 +1328,14 @@ public class PythonTreeGenerator {
 		case PythonParser.RULE_bitwise_and:
 		case PythonParser.RULE_shift_expr:
 		case PythonParser.RULE_sum:
-		case PythonParser.RULE_term:
-			if(children.size() == 1) {
-				return expression((ParserRuleContext) children.get(0));
+		case PythonParser.RULE_term: {
+			//operand (operator operand)*, folded to the left like the left-recursive rules of the 3.14 grammar
+			Node node = expression((ParserRuleContext) children.get(0));
+			for(int i = 1; i < children.size(); i += 2) {
+				node = node("binary_operator", node, token((TerminalNode) children.get(i)), expression((ParserRuleContext) children.get(i + 1)));
 			}
-			return node("binary_operator", expression((ParserRuleContext) children.get(0)), token((TerminalNode) children.get(1)), expression((ParserRuleContext) children.get(2)));
+			return node;
+		}
 		case PythonParser.RULE_factor:
 			if(children.size() == 2) {
 				return node("unary_operator", token((TerminalNode) children.get(0)), expression((ParserRuleContext) children.get(1)));
@@ -1499,14 +1504,17 @@ public class PythonTreeGenerator {
 			else if(child instanceof PythonParser.ArgsContext || child instanceof PythonParser.KwargsContext) {
 				arguments((ParserRuleContext) child, arguments);
 			}
+			else if(child instanceof PythonParser.Double_starred_argumentContext argument) {
+				arguments.add(dictionarySplat(argument));
+			}
 			else if(child instanceof PythonParser.Kwarg_or_starredContext || child instanceof PythonParser.Kwarg_or_double_starredContext) {
 				ParserRuleContext argument = (ParserRuleContext) child;
 				if(argument.getChild(0) instanceof PythonParser.NameContext name) {
 					//the name of a keyword argument is not a variable, so it is not matched with the variables, i.e., the value in ids_rank=ids_rank
 					arguments.add(node("keyword_argument", leaf("keyword_identifier", firstTerminal(name)), token((TerminalNode) argument.getChild(1)), expression((ParserRuleContext) argument.getChild(2))));
 				}
-				else if(argument.getChildCount() == 2) {
-					arguments.add(node("dictionary_splat", token((TerminalNode) argument.getChild(0)), expression((ParserRuleContext) argument.getChild(1))));
+				else if(argument.getChild(0) instanceof PythonParser.Double_starred_argumentContext doubleStarred) {
+					arguments.add(dictionarySplat(doubleStarred));
 				}
 				else {
 					arguments.add(expression((ParserRuleContext) argument.getChild(0)));
@@ -1516,6 +1524,10 @@ public class PythonTreeGenerator {
 				arguments.add(expression((ParserRuleContext) child));
 			}
 		}
+	}
+
+	private Node dictionarySplat(PythonParser.Double_starred_argumentContext ctx) {
+		return node("dictionary_splat", token(ctx.DOUBLESTAR()), expression(ctx.expression()));
 	}
 
 	private Node atom(ParserRuleContext ctx) {
@@ -1579,7 +1591,8 @@ public class PythonTreeGenerator {
 			if(child instanceof TerminalNode terminal) {
 				node.add(token(terminal));
 			}
-			else if(child instanceof PythonParser.Star_named_expressionsContext || child instanceof PythonParser.Double_starred_kvpairsContext) {
+			else if(child instanceof PythonParser.Star_named_expressionsContext || child instanceof PythonParser.Star_named_expressions_sequenceContext
+					|| child instanceof PythonParser.Double_starred_kvpairsContext) {
 				for(ParseTree element : children((ParserRuleContext) child)) {
 					node.add(element instanceof TerminalNode terminal ? token(terminal) : expression((ParserRuleContext) element));
 				}
@@ -1815,7 +1828,7 @@ public class PythonTreeGenerator {
 
 	private static boolean startsPrintedExpression(int type) {
 		return switch(type) {
-			case PythonParser.NAME, PythonParser.NAME_OR_TYPE, PythonParser.NAME_OR_MATCH, PythonParser.NAME_OR_CASE, PythonParser.NAME_OR_WILDCARD,
+			case PythonParser.NAME, PythonParser.NAME_OR_TYPE, PythonParser.NAME_OR_MATCH, PythonParser.NAME_OR_CASE, PythonParser.NAME_OR_LAZY, PythonParser.NAME_OR_WILDCARD,
 				PythonParser.STRING, PythonParser.NUMBER, PythonParser.FSTRING_START, PythonParser.TSTRING_START, PythonParser.LBRACE,
 				PythonParser.NONE, PythonParser.TRUE, PythonParser.FALSE, PythonParser.NOT, PythonParser.LAMBDA, PythonParser.TILDE, PythonParser.RIGHTSHIFT -> true;
 			default -> false;
@@ -1879,7 +1892,7 @@ public class PythonTreeGenerator {
 			}
 			switch(token.getType()) {
 			case PythonParser.NEWLINE, PythonParser.INDENT, PythonParser.DEDENT -> tokenOwners[i] = node;
-			case PythonParser.NAME, PythonParser.NAME_OR_TYPE, PythonParser.NAME_OR_MATCH, PythonParser.NAME_OR_CASE, PythonParser.NAME_OR_WILDCARD -> node.add(tokenNode("identifier", token));
+			case PythonParser.NAME, PythonParser.NAME_OR_TYPE, PythonParser.NAME_OR_MATCH, PythonParser.NAME_OR_CASE, PythonParser.NAME_OR_LAZY, PythonParser.NAME_OR_WILDCARD -> node.add(tokenNode("identifier", token));
 			case PythonParser.STRING -> node.add(tokenNode("string", token));
 			case PythonParser.NUMBER -> {
 				String text = token.getText().toLowerCase();

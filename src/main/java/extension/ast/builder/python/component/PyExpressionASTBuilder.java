@@ -4,6 +4,7 @@ import extension.ast.builder.python.PyASTBuilder;
 import extension.ast.builder.python.PyASTBuilderUtil;
 import extension.ast.node.LangASTNode;
 import extension.ast.node.LangASTNodeFactory;
+import extension.ast.node.PositionInfo;
 import extension.ast.node.PositionUtils;
 import extension.ast.node.expression.*;
 import extension.ast.node.literal.LangDictionaryLiteral;
@@ -158,8 +159,11 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
                 invocation.addArgument(mainBuilder.visit(child.starred_expression()));
             }
         }
+        if (ctx.double_starred_argument() != null) {
+            invocation.addArgument(mainBuilder.visit(ctx.double_starred_argument().expression()));
+        }
         for (PythonParser.Kwarg_or_double_starredContext child : ctx.kwarg_or_double_starred()) {
-            invocation.addArgument(mainBuilder.visit(child.expression()));
+            invocation.addArgument(mainBuilder.visit(child.name() != null ? child.expression() : child.double_starred_argument().expression()));
         }
     }
 
@@ -178,6 +182,10 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
             LangASTNode right = mainBuilder.visit(ctx.expression());
             return LangASTNodeFactory.createAssignment("=", left, right, ctx);
         }
+        return mainBuilder.visit(ctx.double_starred_argument());
+    }
+
+    public LangASTNode visitDouble_starred_argument(PythonParser.Double_starred_argumentContext ctx) {
         LangASTNode expr = mainBuilder.visit(ctx.expression());
         return LangASTNodeFactory.createPrefixExpression(expr, "**", ctx);
     }
@@ -275,16 +283,16 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
     }
 
     public LangASTNode visitExpression(PythonParser.ExpressionContext ctx) {
-        if (ctx.disjunction() != null && !ctx.disjunction().isEmpty()) {
-            if (ctx.disjunction().size() > 1 && ctx.expression() != null) {
-                LangASTNode thenExpr = mainBuilder.visit(ctx.disjunction(0));
-                LangASTNode condition = mainBuilder.visit(ctx.disjunction(1));
-                LangASTNode elseExpr = mainBuilder.visit(ctx.expression());
+        if (ctx instanceof PythonParser.If_expressionContext ifCtx && !ifCtx.disjunction().isEmpty()) {
+            if (ifCtx.disjunction().size() > 1 && ifCtx.expression() != null) {
+                LangASTNode thenExpr = mainBuilder.visit(ifCtx.disjunction(0));
+                LangASTNode condition = mainBuilder.visit(ifCtx.disjunction(1));
+                LangASTNode elseExpr = mainBuilder.visit(ifCtx.expression());
                 return LangASTNodeFactory.createTernaryExpression(ctx, condition, thenExpr, elseExpr);
             }
-            return mainBuilder.visit(ctx.disjunction(0));
+            return mainBuilder.visit(ifCtx.disjunction(0));
         }
-        if (ctx.lambdef() != null) return mainBuilder.visit(ctx.lambdef());
+        if (ctx instanceof PythonParser.Lamb_defContext lambdaCtx && lambdaCtx.lambdef() != null) return mainBuilder.visit(lambdaCtx.lambdef());
         return null;
     }
 
@@ -342,54 +350,40 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
     }
 
     public LangASTNode visitBitwise_or(PythonParser.Bitwise_orContext ctx) {
-        if (ctx.bitwise_or() == null) return mainBuilder.visit(ctx.bitwise_xor());
-        
-        LangASTNode left = mainBuilder.visit(ctx.bitwise_or());
-        LangASTNode right = mainBuilder.visit(ctx.bitwise_xor());
-        return LangASTNodeFactory.createInfixExpression(left, right, "|", ctx);
+        return visitInfixOperands(ctx, ctx.bitwise_xor());
     }
 
     public LangASTNode visitBitwise_xor(PythonParser.Bitwise_xorContext ctx) {
-        if (ctx.bitwise_xor() == null) return mainBuilder.visit(ctx.bitwise_and());
-        
-        LangASTNode left = mainBuilder.visit(ctx.bitwise_xor());
-        LangASTNode right = mainBuilder.visit(ctx.bitwise_and());
-        return LangASTNodeFactory.createInfixExpression(left, right, "^", ctx);
+        return visitInfixOperands(ctx, ctx.bitwise_and());
     }
 
     public LangASTNode visitBitwise_and(PythonParser.Bitwise_andContext ctx) {
-        if (ctx.bitwise_and() == null) return mainBuilder.visit(ctx.shift_expr());
-        
-        LangASTNode left = mainBuilder.visit(ctx.bitwise_and());
-        LangASTNode right = mainBuilder.visit(ctx.shift_expr());
-        return LangASTNodeFactory.createInfixExpression(left, right, "&", ctx);
+        return visitInfixOperands(ctx, ctx.shift_expr());
     }
 
     public LangASTNode visitShift_expr(PythonParser.Shift_exprContext ctx) {
-        if (ctx.shift_expr() == null) return mainBuilder.visit(ctx.sum());
-        
-        LangASTNode left = mainBuilder.visit(ctx.shift_expr());
-        LangASTNode right = mainBuilder.visit(ctx.sum());
-        String op = ctx.getChild(1).getText();
-        return LangASTNodeFactory.createInfixExpression(left, right, op, ctx);
+        return visitInfixOperands(ctx, ctx.sum());
     }
 
     public LangASTNode visitSum(PythonParser.SumContext ctx) {
-        if (ctx.sum() == null) return mainBuilder.visit(ctx.term());
-        
-        LangASTNode left = mainBuilder.visit(ctx.sum());
-        LangASTNode right = mainBuilder.visit(ctx.term());
-        String op = ctx.getChild(1).getText();
-        return LangASTNodeFactory.createInfixExpression(left, right, op, ctx);
+        return visitInfixOperands(ctx, ctx.term());
     }
 
     public LangASTNode visitTerm(PythonParser.TermContext ctx) {
-        if (ctx.term() == null) return mainBuilder.visit(ctx.factor());
-        
-        LangASTNode left = mainBuilder.visit(ctx.term());
-        LangASTNode right = mainBuilder.visit(ctx.factor());
-        String op = ctx.getChild(1).getText();
-        return LangASTNodeFactory.createInfixExpression(left, right, op, ctx);
+        return visitInfixOperands(ctx, ctx.factor());
+    }
+
+    //the operands of an iterative operator rule (operand (op operand)*) folded to the left, as the left-recursive rules of the 3.14 grammar nested them:
+    //each infix expression spans from the first operand to its right operand
+    private LangASTNode visitInfixOperands(ParserRuleContext ctx, List<? extends ParserRuleContext> operands) {
+        LangASTNode left = mainBuilder.visit(operands.get(0));
+        for (int i = 1; i < operands.size(); i++) {
+            LangASTNode right = mainBuilder.visit(operands.get(i));
+            String op = ctx.getChild(2 * i - 1).getText();
+            PositionInfo position = i == operands.size() - 1 ? PositionUtils.getPositionInfo(ctx) : PositionUtils.getPositionInfo(operands.get(0), operands.get(i));
+            left = LangASTNodeFactory.createInfixExpression(left, right, op, position);
+        }
+        return left;
     }
 
     public LangASTNode visitFactor(PythonParser.FactorContext ctx) {
@@ -419,12 +413,7 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
 
     public LangASTNode visitList(PythonParser.ListContext ctx) {
         List<LangASTNode> elements = new ArrayList<>();
-        if (ctx.star_named_expressions() != null) {
-            for (PythonParser.Star_named_expressionContext exprCtx : ctx.star_named_expressions().star_named_expression()) {
-                LangASTNode expr = mainBuilder.visit(exprCtx);
-                if (expr != null) elements.add(expr);
-            }
-        }
+        visitSequenceElements(ctx.star_named_expressions_sequence(), elements);
         if (elements.size() == 1) {
             return elements.get(0);
         } else if (elements.size() > 1) {
@@ -436,31 +425,30 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
     public LangASTNode visitTuple(PythonParser.TupleContext ctx) {
         List<LangASTNode> elements = new ArrayList<>();
         
-        if (ctx.star_named_expression() != null) {
-            LangASTNode firstExpr = mainBuilder.visit(ctx.star_named_expression());
+        if (ctx.star_named_expression_sequence() != null) {
+            LangASTNode firstExpr = mainBuilder.visit(ctx.star_named_expression_sequence().star_named_expression());
             if (firstExpr != null) elements.add(firstExpr);
         }
         
-        if (ctx.star_named_expressions() != null) {
-            for (PythonParser.Star_named_expressionContext exprCtx : ctx.star_named_expressions().star_named_expression()) {
-                LangASTNode expr = mainBuilder.visit(exprCtx);
-                if (expr != null) elements.add(expr);
-            }
-        }
+        visitSequenceElements(ctx.star_named_expressions_sequence(), elements);
         return LangASTNodeFactory.createTupleLiteral(ctx, elements);
     }
 
     public LangASTNode visitSet(PythonParser.SetContext ctx) {
         List<LangASTNode> elements = new ArrayList<>();
-        if (ctx.star_named_expressions() != null) {
-            for (PythonParser.Star_named_expressionContext exprCtx : ctx.star_named_expressions().star_named_expression()) {
-                LangASTNode expr = mainBuilder.visit(exprCtx);
-                if (expr != null) elements.add(expr);
-            }
-        }
+        visitSequenceElements(ctx.star_named_expressions_sequence(), elements);
         return LangASTNodeFactory.createListLiteral(ctx, elements);
     }
 
+
+    private void visitSequenceElements(PythonParser.Star_named_expressions_sequenceContext ctx, List<LangASTNode> elements) {
+        if (ctx != null) {
+            for (PythonParser.Star_named_expression_sequenceContext exprCtx : ctx.star_named_expression_sequence()) {
+                LangASTNode expr = mainBuilder.visit(exprCtx.star_named_expression());
+                if (expr != null) elements.add(expr);
+            }
+        }
+    }
 
     public LangASTNode visitDict(PythonParser.DictContext ctx) {
         LangDictionaryLiteral dict = LangASTNodeFactory.createDictionaryLiteral(ctx);
@@ -509,29 +497,38 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
     }
 
     public LangASTNode visitListcomp(PythonParser.ListcompContext ctx) {
-        LangASTNode expression = mainBuilder.visit(ctx.named_expression());
+        LangASTNode expression = mainBuilder.visit(ctx.star_named_expression());
         List<LangComprehensionExpression.LangComprehensionClause> clauses = new ArrayList<>();
         processComprehensionClauses(ctx.for_if_clauses(), clauses);
         return LangASTNodeFactory.createListComprehension(ctx, expression, clauses);
     }
 
     public LangASTNode visitSetcomp(PythonParser.SetcompContext ctx) {
-        LangASTNode expression = mainBuilder.visit(ctx.named_expression());
+        LangASTNode expression = mainBuilder.visit(ctx.star_named_expression());
         List<LangComprehensionExpression.LangComprehensionClause> clauses = new ArrayList<>();
         processComprehensionClauses(ctx.for_if_clauses(), clauses);
         return LangASTNodeFactory.createSetComprehension(ctx, expression, clauses);
     }
 
     public LangASTNode visitGenexp(PythonParser.GenexpContext ctx) {
-        LangASTNode expression = ctx.assignment_expression() != null ? mainBuilder.visit(ctx.assignment_expression()) : mainBuilder.visit(ctx.expression());
+        LangASTNode expression = ctx.assignment_expression() != null ? mainBuilder.visit(ctx.assignment_expression()) :
+                ctx.expression() != null ? mainBuilder.visit(ctx.expression()) : mainBuilder.visit(ctx.starred_expression());
         List<LangComprehensionExpression.LangComprehensionClause> clauses = new ArrayList<>();
         processComprehensionClauses(ctx.for_if_clauses(), clauses);
         return LangASTNodeFactory.createGeneratorExpression(ctx, expression, clauses);
     }
 
     public LangASTNode visitDictcomp(PythonParser.DictcompContext ctx) {
-        LangASTNode key = mainBuilder.visit(ctx.kvpair().expression(0));
-        LangASTNode value = mainBuilder.visit(ctx.kvpair().expression(1));
+        LangASTNode key = null;
+        LangASTNode value;
+        if (ctx.kvpair() != null) {
+            key = mainBuilder.visit(ctx.kvpair().expression(0));
+            value = mainBuilder.visit(ctx.kvpair().expression(1));
+        } else {
+            // {**d for d in ds} (Python 3.15)
+            LangASTNode expr = mainBuilder.visit(ctx.expression());
+            value = LangASTNodeFactory.createPrefixExpression(expr, "**", PositionUtils.getPositionInfo(ctx.DOUBLESTAR().getSymbol(), ctx.expression()));
+        }
         List<LangComprehensionExpression.LangComprehensionClause> clauses = new ArrayList<>();
         processComprehensionClauses(ctx.for_if_clauses(), clauses);
         return LangASTNodeFactory.createDictComprehension(ctx, key, value, clauses);

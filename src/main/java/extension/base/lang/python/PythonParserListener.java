@@ -1098,15 +1098,29 @@ public interface PythonParserListener extends ParseTreeListener {
 	 */
 	void exitExpressions(PythonParser.ExpressionsContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link PythonParser#expression}.
+	 * Enter a parse tree produced by the {@code if_expression}
+	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterExpression(PythonParser.ExpressionContext ctx);
+	void enterIf_expression(PythonParser.If_expressionContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link PythonParser#expression}.
+	 * Exit a parse tree produced by the {@code if_expression}
+	 * labeled alternative in {@link PythonParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitExpression(PythonParser.ExpressionContext ctx);
+	void exitIf_expression(PythonParser.If_expressionContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code lamb_def}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterLamb_def(PythonParser.Lamb_defContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code lamb_def}
+	 * labeled alternative in {@link PythonParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitLamb_def(PythonParser.Lamb_defContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#yield_expr}.
 	 * @param ctx the parse tree
@@ -1148,6 +1162,16 @@ public interface PythonParserListener extends ParseTreeListener {
 	 */
 	void exitStar_named_expressions(PythonParser.Star_named_expressionsContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link PythonParser#star_named_expressions_sequence}.
+	 * @param ctx the parse tree
+	 */
+	void enterStar_named_expressions_sequence(PythonParser.Star_named_expressions_sequenceContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#star_named_expressions_sequence}.
+	 * @param ctx the parse tree
+	 */
+	void exitStar_named_expressions_sequence(PythonParser.Star_named_expressions_sequenceContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link PythonParser#star_named_expression}.
 	 * @param ctx the parse tree
 	 */
@@ -1157,6 +1181,16 @@ public interface PythonParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitStar_named_expression(PythonParser.Star_named_expressionContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#star_named_expression_sequence}.
+	 * @param ctx the parse tree
+	 */
+	void enterStar_named_expression_sequence(PythonParser.Star_named_expression_sequenceContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#star_named_expression_sequence}.
+	 * @param ctx the parse tree
+	 */
+	void exitStar_named_expression_sequence(PythonParser.Star_named_expression_sequenceContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#assignment_expression}.
 	 * @param ctx the parse tree
@@ -1887,6 +1921,16 @@ public interface PythonParserListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitKwarg_or_starred(PythonParser.Kwarg_or_starredContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link PythonParser#double_starred_argument}.
+	 * @param ctx the parse tree
+	 */
+	void enterDouble_starred_argument(PythonParser.Double_starred_argumentContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link PythonParser#double_starred_argument}.
+	 * @param ctx the parse tree
+	 */
+	void exitDouble_starred_argument(PythonParser.Double_starred_argumentContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link PythonParser#kwarg_or_double_starred}.
 	 * @param ctx the parse tree

@@ -92,8 +92,12 @@ public class LangASTNodeFactory {
     }
 
     public static LangInfixExpression createInfixExpression(LangASTNode left, LangASTNode right, String operatorSymbol, ParserRuleContext ctx) {
+        return createInfixExpression(left, right, operatorSymbol, PositionUtils.getPositionInfo(ctx));
+    }
+
+    public static LangInfixExpression createInfixExpression(LangASTNode left, LangASTNode right, String operatorSymbol, PositionInfo positionInfo) {
         OperatorEnum operator = OperatorEnum.fromSymbol(operatorSymbol);
-        return new LangInfixExpression(left, operator, right, PositionUtils.getPositionInfo(ctx));
+        return new LangInfixExpression(left, operator, right, positionInfo);
     }
 
     public static LangMethodInvocation createMethodInvocation(ParserRuleContext ctx) {
@@ -107,7 +111,11 @@ public class LangASTNodeFactory {
 
     /** Prefix and Postfix Expressions */
     public static LangPrefixExpression createPrefixExpression(LangASTNode operand, String operatorSymbol, ParserRuleContext ctx) {
-        LangPrefixExpression expression = new LangPrefixExpression(PositionUtils.getPositionInfo(ctx));
+        return createPrefixExpression(operand, operatorSymbol, PositionUtils.getPositionInfo(ctx));
+    }
+
+    public static LangPrefixExpression createPrefixExpression(LangASTNode operand, String operatorSymbol, PositionInfo positionInfo) {
+        LangPrefixExpression expression = new LangPrefixExpression(positionInfo);
         expression.setOperand(operand);
         expression.setOperator(OperatorEnum.fromSymbol(operatorSymbol));
         return expression;

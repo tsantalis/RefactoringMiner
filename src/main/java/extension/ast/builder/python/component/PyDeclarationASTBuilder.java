@@ -403,6 +403,9 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
                                 positionalArgs.add(mainBuilder.visit(kws));
                             }
                         }
+                        if (args.kwargs().double_starred_argument() != null) {
+                            positionalArgs.add(mainBuilder.visit(args.kwargs().double_starred_argument()));
+                        }
                         for (PythonParser.Kwarg_or_double_starredContext kwds : args.kwargs().kwarg_or_double_starred()) {
                             if (kwds.name() != null) {
                                 LangASTNode value = mainBuilder.visit(kwds.expression());
@@ -422,6 +425,9 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
                             } else {
                                 positionalArgs.add(mainBuilder.visit(kws));
                             }
+                        }
+                        if (kwargsCtx.double_starred_argument() != null) {
+                            positionalArgs.add(mainBuilder.visit(kwargsCtx.double_starred_argument()));
                         }
                         for (PythonParser.Kwarg_or_double_starredContext kwds : kwargsCtx.kwarg_or_double_starred()) {
                             if (kwds.name() != null) {

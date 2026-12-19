@@ -57,7 +57,7 @@ Steps:
       - `|acc, x| acc | x`;
       - an empty `//` comment.
 - [x] 4. Tree-sitter-shaped tree (`RustTreeGenerator`) built from the syntax tree, with tree-sitter-rust's node types. Check: span comparison with tree-sitter-rust on the corpus, as in §5.2, each disagreement judged from the source; tree-sitter's misparses (§5.2) are not copied.
-  - 2026-12-19, done (not committed yet). `RustTreeGenerator` (in `org.refactoringminer.astDiff.utils`, next to the other generators) turns rust-analyzer's tree into the tree that GumTree's tree-sitter generator gives for tree-sitter-rust v0.24.2 with the `rust` rules of `rules.yml`:
+  - 2026-12-19, done in 47c76ba06c. `RustTreeGenerator` (in `org.refactoringminer.astDiff.utils`, next to the other generators) turns rust-analyzer's tree into the tree that GumTree's tree-sitter generator gives for tree-sitter-rust v0.24.2 with the `rust` rules of `rules.yml`:
     - the ignored tokens are `; . , ( ) { } [ ] :: : fn ->`;
     - `string_literal`, `scoped_identifier` and `visibility_modifier` are flattened, and `scoped_identifier` is aliased to `identifier`;
     - comments are placed like tree-sitter's extras, in the smallest node holding the tokens before and after them; a line doc comment includes its newline, as in tree-sitter;

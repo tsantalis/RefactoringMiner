@@ -163,6 +163,27 @@ public class UMLAdapterUtil {
         return umlImports;
     }
 
+    //the module of a from-import, with a relative import resolved against the package of the importing file, as the classes are named,
+    //i.e., from .m import x in pkg/sub/a.py (source folder pkg/) gives sub.m and from .. import x gives the root package, an empty name;
+    //a relative import above the source folder keeps one dot per level, i.e., .. for from .. import x in pkg/a.py
+    private static String fromImportModuleName(LangImportStatement importStmt, String sourceFolder, String filepath) {
+        String module = importStmt.getModuleName() != null ? importStmt.getModuleName() : "";
+        int level = importStmt.getRelativeLevel();
+        if (level == 0) {
+            return module;
+        }
+        String packageName = extractPackageName(filepath, sourceFolder);
+        List<String> packageParts = packageName.isEmpty() ? new ArrayList<>() : new ArrayList<>(List.of(packageName.split("\\.")));
+        if (level - 1 <= packageParts.size()) {
+            List<String> parts = new ArrayList<>(packageParts.subList(0, packageParts.size() - (level - 1)));
+            if (!module.isEmpty()) {
+                parts.add(module);
+            }
+            return String.join(".", parts);
+        }
+        return ".".repeat(level) + module;
+    }
+
     public static void createImports(List<UMLImport> umlImports, String sourceFolder, String filepath, LangImportStatement importStmt) {
         LocationInfo locationInfo = new LocationInfo(
                 sourceFolder,
@@ -173,11 +194,11 @@ public class UMLAdapterUtil {
 
         if (importStmt.isFromImport()) {
             // Handle 'from' imports (from X import Y)
-            // a relative import without a module name is named by its dots, i.e., from . import x gives .x and from .. import * gives ..
-            String moduleName = importStmt.getModuleName() != null ? importStmt.getModuleName() : ".".repeat(importStmt.getRelativeLevel());
+            String moduleName = fromImportModuleName(importStmt, sourceFolder, filepath);
             if (importStmt.isWildcardImport()) {
                 // from module import *
-                String importName = moduleName;
+                // the wildcard import of the root package keeps its dot, since an empty name would match any name
+                String importName = moduleName.isEmpty() ? "." : moduleName;
                 // isOnDemand is true for wildcard imports
                 // isStatic is false since Python doesn't have static imports like Java
                 UMLImport umlImport = new UMLImport(importName, importStmt.isWildcardImport(), false, locationInfo);
@@ -186,7 +207,7 @@ public class UMLAdapterUtil {
                 // from module import specific items
                 // Create separate UMLImport for each imported item
                 for (LangImportStatement.LangImportItem item : importStmt.getImports()) {
-                    String fullImportName = importStmt.getModuleName() != null ? moduleName + "." + item.getName() : moduleName + item.getName();
+                    String fullImportName = moduleName.isEmpty() || moduleName.endsWith(".") ? moduleName + item.getName() : moduleName + "." + item.getName();
                     // isOnDemand is false because we're importing specific items
                     // isStatic is false since Python doesn't have static imports like Java
                     UMLImport umlImport = new UMLImport(fullImportName, false, false, new LocationInfo(

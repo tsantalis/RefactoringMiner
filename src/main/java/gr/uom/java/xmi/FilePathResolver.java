@@ -46,8 +46,6 @@ public class FilePathResolver {
 	//  - Kotlin: import aliases ("import a.b.C as D") are not recorded in UMLImport, so names used through an alias are not resolved.
 	//  - Java/Kotlin: inferred types ("var x = f()", "val x = f()") are recorded as "var"/InferredType, so the used type is only
 	//    reachable by resolving the return type of the called declaration (resolveType with the declaring class).
-	//  - Python: the relative level of from-imports (LangImportStatement.getRelativeLevel()) is not recorded,
-	//    so relative imports are only resolved within the importing file's own package.
 	//  - Python: "import a.b" and "from a import b" are both recorded as "a.b", so names are matched against both bindings,
 	//    and a package re-exporting through "import a.b" (binding a) is followed as if it bound b.
 	//  - Python: importlib.import_module(...) / __import__(...) do not create a UMLImport.
@@ -378,7 +376,7 @@ public class FilePathResolver {
 			roots.add(dir);
 		}
 		else {
-			// the importing file's folder also covers relative imports whose level is not recorded
+			// the importing file's folder also covers the sibling modules a script imports (its folder is on sys.path)
 			roots.add(parent(currentFilePath));
 			roots.add("");
 			roots.add("src");

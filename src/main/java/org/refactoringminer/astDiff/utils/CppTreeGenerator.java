@@ -1565,7 +1565,7 @@ public class CppTreeGenerator {
 	}
 
 	private static IASTTranslationUnit parseFragment(String code) throws CoreException {
-		return CppLanguage.getDefault().getASTTranslationUnit(FileContent.create("__rm_reparsed__.cpp", code.toCharArray()), new ScannerInfo(),
+		return CppLanguage.getDefault().getASTTranslationUnit(FileContent.create("__rm_reparsed__.cpp", CppFileProcessor.withoutAssemblerBlocks(code).toCharArray()), new ScannerInfo(),
 				IncludeFileContentProvider.getEmptyFilesProvider(), EmptyCIndex.INSTANCE, GPPLanguage.OPTION_IS_SOURCE_UNIT, new DefaultLogService());
 	}
 
@@ -5064,6 +5064,19 @@ public class CppTreeGenerator {
 	private Node statement(IASTStatement statement) {
 		if(statement == null || !hasLocation(statement)) {
 			return null;
+		}
+		//an assembler block of MSVC, i.e., __asm { mov eax, 1 }, which the parsed code has as an empty block, is an ERROR of its tokens, like tree-sitter parses it
+		if(statement instanceof IASTCompoundStatement && content.charAt(start(statement)) == '{') {
+			int keywordEnd = start(statement);
+			while(keywordEnd > 0 && Character.isWhitespace(content.charAt(keywordEnd - 1))) {
+				keywordEnd--;
+			}
+			for(String keyword : List.of("__asm", "_asm")) {
+				int keywordStart = keywordEnd - keyword.length();
+				if(keywordStart >= 0 && content.startsWith(keyword, keywordStart) && (keywordStart == 0 || !Character.isJavaIdentifierPart(content.charAt(keywordStart - 1)))) {
+					return error(keywordStart, end(statement));
+				}
+			}
 		}
 		if(direct) {
 			//the statement whose code parsed again has errors

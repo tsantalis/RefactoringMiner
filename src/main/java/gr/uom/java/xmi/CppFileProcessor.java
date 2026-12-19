@@ -2435,12 +2435,84 @@ public class CppFileProcessor {
 		return last == ';' || last == '}';
 	}
 
+	//the start of an assembler block of MSVC, i.e., __asm { mov eax, 1 }
+	private static final Pattern ASSEMBLER_BLOCK = Pattern.compile("\\b_{1,2}asm\\s*\\{");
+
+	//the code with the keyword and the instructions of the assembler blocks of MSVC as spaces, i.e., __asm { mov eax, 1 cpuid } as {    } with its lines and comments,
+	//which CDT parses as an empty block, so that the block does not end the function before the code after it, and the offsets of the code do not change
+	public static String withoutAssemblerBlocks(String code) {
+		if(!code.contains("asm")) {
+			return code;
+		}
+		Matcher matcher = ASSEMBLER_BLOCK.matcher(code);
+		StringBuilder masked = null;
+		int from = 0;
+		while(matcher.find(from)) {
+			int open = matcher.end() - 1;
+			int close = -1;
+			int k = open + 1;
+			while(k < code.length()) {
+				char c = code.charAt(k);
+				if(c == '/' && k + 1 < code.length() && code.charAt(k + 1) == '/') {
+					int lineEnd = code.indexOf('\n', k);
+					k = lineEnd < 0 ? code.length() : lineEnd;
+				}
+				else if(c == '/' && k + 1 < code.length() && code.charAt(k + 1) == '*') {
+					int commentEnd = code.indexOf("*/", k + 2);
+					k = commentEnd < 0 ? code.length() : commentEnd + 2;
+				}
+				else if(c == '{') {
+					break;
+				}
+				else if(c == '}') {
+					close = k;
+					break;
+				}
+				else {
+					k++;
+				}
+			}
+			if(close < 0) {
+				from = matcher.end();
+				continue;
+			}
+			if(masked == null) {
+				masked = new StringBuilder(code);
+			}
+			for(int i = matcher.start(); i < open; i++) {
+				if(!Character.isWhitespace(code.charAt(i))) {
+					masked.setCharAt(i, ' ');
+				}
+			}
+			k = open + 1;
+			while(k < close) {
+				char c = code.charAt(k);
+				if(c == '/' && code.charAt(k + 1) == '/') {
+					int lineEnd = code.indexOf('\n', k);
+					k = lineEnd < 0 || lineEnd > close ? close : lineEnd;
+				}
+				else if(c == '/' && code.charAt(k + 1) == '*') {
+					k = code.indexOf("*/", k + 2) + 2;
+				}
+				else {
+					if(c != '\n' && c != '\r') {
+						masked.setCharAt(k, ' ');
+					}
+					k++;
+				}
+			}
+			from = close + 1;
+		}
+		return masked == null ? code : masked.toString();
+	}
+
 	//a lambda without parameters and with a return type of C++23, i.e., [this] -> PHLWINDOW { ... } of Hyprland, which CDT does not parse
 	private static final Pattern LAMBDA_WITHOUT_PARAMETERS = Pattern.compile("([=(,{]\\s*\\[[^\\[\\]\\n;]*\\]) -> (?=[A-Za-z_:][A-Za-z0-9_:<>, *&]*\\s*\\{)");
 
 	static IASTTranslationUnit parse(String filePath, String fileContent, boolean astDiff, String templates) throws CoreException {
 		//is parsed with empty parentheses in place of the spaces around its arrow, [this]()->PHLWINDOW, so that the offsets of the code do not change
 		String parsedContent = fileContent.contains("] -> ") ? LAMBDA_WITHOUT_PARAMETERS.matcher(fileContent).replaceAll("$1()->") : fileContent;
+		parsedContent = withoutAssemblerBlocks(parsedContent);
 		FileContent content = FileContent.create(filePath, parsedContent.toCharArray());
 		Map<String, String> predefinedMacros = new HashMap<>();
 		String[] includeFiles = templates.isEmpty() ? new String[] {STUBS_FILE} : new String[] {STUBS_FILE, TEMPLATES_FILE};

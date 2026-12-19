@@ -20,3 +20,6 @@
 #define SHARED_LOCKS_REQUIRED(...)
 #define ASSERT_EXCLUSIVE_LOCK(...)
 #define NO_THREAD_SAFETY_ANALYSIS
+// The lock of Bitcoin Core's sync.h around code that returns a value, i.e., WITH_LOCK(::cs_main, return m_chain.Height()), a lambda called at once,
+// since its second argument is statements.
+#define WITH_LOCK(cs, code) ([&]() -> decltype(auto) { (void)(cs); code; }())

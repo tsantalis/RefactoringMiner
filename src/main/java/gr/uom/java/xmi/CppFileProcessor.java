@@ -1396,8 +1396,9 @@ public class CppFileProcessor {
 		if(fileContent.contains("#include <linux/") || fileContent.contains("#include <asm/")) {
 			stubs.append("\n").append(LINUX_KERNEL_STUB);
 		}
-		//the names of the annotations contain LOCK, GUARDED_BY or ACQUIRED_, which are found much faster than the pattern, run on every parse of the file
-		if((fileContent.contains("LOCK") || fileContent.contains("GUARDED_BY") || fileContent.contains("ACQUIRED_")) && THREAD_SAFETY_ANNOTATION.matcher(fileContent).find()) {
+		//the names of the annotations contain LOCK, GUARDED_BY or ACQUIRED_, which are found much faster than the pattern, run on every parse of the file,
+		//also the files using WITH_LOCK of Bitcoin Core without an annotation, i.e., its tests
+		if((fileContent.contains("LOCK") || fileContent.contains("GUARDED_BY") || fileContent.contains("ACQUIRED_")) && (fileContent.contains("WITH_LOCK(") || THREAD_SAFETY_ANNOTATION.matcher(fileContent).find())) {
 			stubs.append("\n").append(THREAD_SAFETY_STUB);
 		}
 		//the tests of Catch2, found at their TEST_CASE( or SCENARIO(, since the files include Catch2 through different headers, i.e., catch.hpp or catch2/catch_test_macros.hpp

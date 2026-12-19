@@ -1030,6 +1030,33 @@ public class CppTreeGenerator {
 			nodes.add(error(start, end));
 			return nodes;
 		}
+		//the return statements in the arguments of macros, i.e., return index.GetUndoPos() in WITH_LOCK(::cs_main, return index.GetUndoPos()) of Bitcoin Core,
+		//are parsed with their return blanked, when the code has problems with it and fewer without it
+		List<int[]> returnArguments = List.of();
+		try {
+			List<int[]> candidates = CppFileProcessor.problems(translationUnit) > 0 ? returnArguments(start, end) : List.of();
+			if(!candidates.isEmpty()) {
+				StringBuilder blankedCode = new StringBuilder(code);
+				int codeStart = code.length() - suffix.length() - (end - start) - inserted.values().stream().mapToInt(String::length).sum();
+				for(int[] argument : candidates) {
+					int offset = codeStart + argument[0] - start;
+					for(var entry : inserted.headMap(argument[0], true).entrySet()) {
+						offset += entry.getValue().length();
+					}
+					if(blankedCode.substring(offset, offset + "return".length()).equals("return")) {
+						blankedCode.replace(offset, offset + "return".length(), " ".repeat("return".length()));
+					}
+				}
+				IASTTranslationUnit reparsed = parseFragment(blankedCode.toString());
+				if(CppFileProcessor.problems(reparsed) < CppFileProcessor.problems(translationUnit)) {
+					translationUnit = reparsed;
+					returnArguments = candidates;
+				}
+			}
+		}
+		catch(Exception e) {
+			returnArguments = List.of();
+		}
 		Source previous = source;
 		source = new Source(translationUnit, start - prefix.length(), true);
 		source.functions = functions;
@@ -1103,7 +1130,70 @@ public class CppTreeGenerator {
 		for(int[] call : passThroughCalls) {
 			addPassThroughCall(nodes, call);
 		}
+		for(int[] argument : returnArguments) {
+			addReturn(nodes, argument);
+		}
 		return nodes;
+	}
+
+	//the start of the return and the end of each argument of a call starting with return, i.e., return m_chain.Height() in WITH_LOCK(::cs_main, return m_chain.Height())
+	private List<int[]> returnArguments(int start, int end) {
+		List<int[]> arguments = new ArrayList<>();
+		int previous = -1;
+		for(int offset = skip(start, end); offset < end; offset = skip(offset + Math.max(1, tokenAt(offset).length()), end)) {
+			if(tokenAt(offset).equals("return") && previous >= 0 && (tokenAt(previous).equals("(") || tokenAt(previous).equals(","))) {
+				int depth = 0;
+				int position = skip(offset + "return".length(), end);
+				while(position < end) {
+					String token = tokenAt(position);
+					if(token.equals("(") || token.equals("[") || token.equals("{")) {
+						depth++;
+					}
+					else if(token.equals(")") || token.equals("]") || token.equals("}")) {
+						if(depth == 0) {
+							break;
+						}
+						depth--;
+					}
+					else if(depth == 0 && (token.equals(",") || token.equals(";"))) {
+						break;
+					}
+					position = skip(position + Math.max(1, token.length()), end);
+				}
+				if(position < end && tokenAt(position).equals(")")) {
+					arguments.add(new int[] {offset, previousTokenEnd(offset, position)});
+				}
+			}
+			previous = offset;
+		}
+		return arguments;
+	}
+
+	//the expression after the blanked return is the expression of a return statement, which is the argument
+	private void addReturn(List<Node> nodes, int[] argument) {
+		int expressionStart = skip(argument[0] + "return".length(), argument[1]);
+		for(Node node : nodes) {
+			Node enclosing = smallestEnclosing(node, argument[0], argument[1]);
+			if(enclosing == null) {
+				continue;
+			}
+			for(int i = 0; i < enclosing.children.size(); i++) {
+				Node child = enclosing.children.get(i);
+				if(child.start == expressionStart && child.end == argument[1]) {
+					Node statement = new Node("return_statement");
+					statement.start = argument[0];
+					statement.end = argument[1];
+					statement.parent = enclosing;
+					statement.add(leaf("return", argument[0], argument[0] + "return".length()));
+					statement.add(child);
+					enclosing.children.set(i, statement);
+					//the return that the conversion added as a token of the enclosing node
+					enclosing.children.removeIf(token -> token.leaf && token.start == argument[0]);
+					return;
+				}
+			}
+			return;
+		}
 	}
 
 	//the name and the parentheses of a call of a macro expanded to its argument, which were masked, are leaves of the smallest node around them,
@@ -1839,9 +1929,10 @@ public class CppTreeGenerator {
 					|| afterNext.equals("(") || afterNext.equals("[") || afterNext.equals("{"));
 			//the macro at the start of a declaration, i.e., LLAMA_API int f(), unlike a type followed by a qualifier and the declarator,
 			//i.e., code in code const FAR *lcode; or z_word_t in z_word_t const *words;
-			//or after its storage class, i.e., __always_inline in static __always_inline void scheduler_ipi(void) of linux
+			//or after its storage class, i.e., __always_inline in static __always_inline void scheduler_ipi(void) of linux,
+			//or after its template parameters, i.e., TFLITE_NOINLINE in template <typename T> TFLITE_NOINLINE void TypedMemset(void* ptr, T value, size_t num)
 			boolean beforeType = (previous.equals(";") || previous.equals("}") || previous.equals("{") || previous.equals("(") || previous.equals(":") && i > 1 && isAccessSpecifier(tokenText(tokens.get(i - 2)))
-					|| STORAGE_CLASSES.contains(previous) && !previous.equals("register"))
+					|| STORAGE_CLASSES.contains(previous) && !previous.equals("register") || previous.equals(">") && closesTemplateParameters(tokens, i - 1))
 					&& (TYPE_KEYWORDS.contains(next) && !qualifiedDeclarator(tokens, nextIndex) || isPlainIdentifier(next) && (isPlainIdentifier(afterNext) || afterNext.equals("*") || afterNext.equals("&")));
 			//a macro between if and its condition, i.e., if UNLIKELY (x)
 			boolean afterIf = (previous.equals("if") || previous.equals("while")) && next.equals("(");

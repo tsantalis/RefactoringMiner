@@ -308,6 +308,9 @@ public class CppTreeGenerator {
 		private Map<Integer, Integer> maskedArguments = Map.of();
 		//the start and end offsets of the macro expansions, and of the calls of the prototype macros blanked for the parser
 		private int[][] expansions;
+		//the offsets in the file of the code parsed again, which a statement covering all of it does not parse again
+		private int start = -1;
+		private int end = -1;
 
 		private Source(IASTTranslationUnit translationUnit, int delta, boolean reparsed) {
 			this.translationUnit = translationUnit;
@@ -374,6 +377,8 @@ public class CppTreeGenerator {
 	//the comments and the directives
 	private final TreeMap<Integer, Integer> extras = new TreeMap<>();
 	private Source source;
+	//the outermost regions of the branches of the file that are not taken
+	private List<int[]> untakenRegions = List.of();
 	//the macros of the file expanded to nothing, i.e., LLAMA_API in #define LLAMA_API, which the code parsed again does not know
 	private Set<String> emptyMacros = Set.of();
 	//the function-like macros expanded to nothing, i.e., __releases(x) of the linux stub
@@ -1000,8 +1005,15 @@ public class CppTreeGenerator {
 		source.functions = functions;
 		source.insertions = insertions;
 		source.maskedArguments = masked;
+		source.start = start;
+		source.end = end;
 		try {
 			IASTDeclaration[] declarations = withoutPreamble(translationUnit.getDeclarations(false), start);
+			if(context != Context.TOP) {
+				//the empty problem that CDT gives at the end of the code without a closing brace, i.e., the code of a branch whose block is closed in a nested branch
+				//that is not taken, like CV_IPP_CHECK() { ... #if IPP_VERSION_X100 >= 810 ... } #endif of opencv
+				declarations = Arrays.stream(declarations).filter(d -> !(d instanceof IASTProblemDeclaration && d.getRawSignature().isEmpty())).toArray(IASTDeclaration[]::new);
+			}
 			if(context == Context.TOP) {
 				for(IASTDeclaration declaration : declarations) {
 					nodes.add(declaration(declaration, Context.TOP));
@@ -1022,16 +1034,24 @@ public class CppTreeGenerator {
 			}
 			else if(declarations.length == 1 && declarations[0] instanceof IASTFunctionDefinition function && function.getBody() instanceof IASTCompoundStatement body) {
 				IASTStatement[] statements = body.getStatements();
-				for(IASTStatement statement : statements) {
-					Node node = statement(statement);
-					if(elseStart >= 0 && nodes.isEmpty() && node != null && node.type.equals("if_statement") && node.start == elseStart
-							&& node.last() != null && node.last().type.equals("else_clause")) {
-						//the else and the if statement of the else clause are in the branch, since the if statement they continue is not
-						node = inline(new ArrayList<>(node.last().children));
-					}
-					nodes.add(node);
+				if(inUntakenBranch(start)) {
+					//the statements of a branch that is not taken are converted like the statements of a block of the file, i.e., CV_IPP_CHECK() { ... } of a macro
+					//used as a statement header, without the calls of macros between them, which the block of the branch adds after the macros are absorbed
+					nodes.addAll(blockStatements(statements, start, end, false));
 				}
-				nodes.addAll(inactive(translationUnit, start, end, Context.BLOCK, statements));
+				else {
+					//the problems of the code of the file parsed again are errors, so that the code is converted otherwise
+					for(IASTStatement statement : statements) {
+						nodes.add(statement(statement));
+					}
+					nodes.addAll(inactive(translationUnit, start, end, Context.BLOCK, statements));
+				}
+				Node first = nodes.isEmpty() ? null : nodes.get(0);
+				if(elseStart >= 0 && first != null && first.type.equals("if_statement") && first.start == elseStart
+						&& first.last() != null && first.last().type.equals("else_clause")) {
+					//the else and the if statement of the else clause are in the branch, since the if statement they continue is not
+					nodes.set(0, inline(new ArrayList<>(first.last().children)));
+				}
 			}
 			else {
 				nodes.clear();
@@ -1294,8 +1314,44 @@ public class CppTreeGenerator {
 			if(call != null) {
 				return List.of(call);
 			}
+			List<Node> calls = macroCallsInGap(start, end);
+			if(!calls.isEmpty()) {
+				return calls;
+			}
+			//the calls of macros expanded to definitions, followed by declarations, which CDT parsed as one problem, i.e., MAP_COLOR_FUNCS(...) MAP_COLOR_FUNCS(...)
+			//followed by a function definition in a branch that is not taken, are call statements, and the declarations are parsed again without them
+			int callsEnd = leadingMacroCallsEnd(start, end);
+			if(callsEnd > start) {
+				calls = macroCallsInGap(start, callsEnd);
+				if(!calls.isEmpty()) {
+					List<Node> result = new ArrayList<>(calls);
+					result.addAll(reparse(skip(callsEnd, end), end, Context.TOP));
+					return result;
+				}
+			}
 		}
 		return nodes;
+	}
+
+	//the end of the calls of macros at the start of the code between the offsets, each at the end of its line and followed by code that is not a body,
+	//a semicolon or a comma, or the start when there is none
+	private int leadingMacroCallsEnd(int start, int end) {
+		int callsEnd = start;
+		int offset = skip(start, end);
+		while(offset < end && isIdentifierStart(content.charAt(offset)) && !KEYWORDS.contains(tokenAt(offset))) {
+			int open = skip(offset + tokenAt(offset).length(), end);
+			if(open >= end || !tokenAt(open).equals("(")) {
+				break;
+			}
+			int close = matching(open, end);
+			int next = close < end ? skip(close + 1, end) : end;
+			if(next >= end || content.substring(close + 1, next).indexOf('\n') < 0 || "{;,".indexOf(content.charAt(next)) >= 0) {
+				break;
+			}
+			callsEnd = close + 1;
+			offset = next;
+		}
+		return callsEnd;
 	}
 
 	//using enum A::B; which CDT does not parse
@@ -2236,6 +2292,15 @@ public class CppTreeGenerator {
 		return nodes;
 	}
 
+	private boolean inUntakenBranch(int offset) {
+		for(int[] region : untakenRegions) {
+			if(region[0] <= offset && offset < region[1]) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	//the outermost inactive regions between the offsets that do not overlap the active nodes
 	private List<int[]> inactiveRegions(IASTTranslationUnit translationUnit, int start, int end, IASTNode[] activeNodes) {
 		List<int[]> regions = new ArrayList<>();
@@ -2457,6 +2522,7 @@ public class CppTreeGenerator {
 
 	private Node translationUnit(IASTTranslationUnit translationUnit) {
 		source = new Source(translationUnit, 0, false);
+		untakenRegions = inactiveRegions(translationUnit);
 		typedefNames = new HashSet<>();
 		for(IASTDeclaration declaration : translationUnit.getDeclarations(true)) {
 			if(declaration.isPartOfTranslationUnitFile() && declaration instanceof IASTSimpleDeclaration simple
@@ -2752,7 +2818,11 @@ public class CppTreeGenerator {
 
 	private Node declaration(IASTDeclaration declaration, Context context) {
 		if(declaration instanceof IASTProblemHolder) {
-			return source.reparsed ? error(start(declaration), end(declaration)) : inline(reparseDeclaration(start(declaration), end(declaration), context));
+			//a problem of code of a branch that is not taken is parsed again on its own, like a problem of the file, unless it covers all of the code parsed again,
+			//i.e., the calls MAP_COLOR_FUNCS(...) MAP_COLOR_FUNCS(...) of a macro expanded to definitions, while the problems of the code of the file parsed again
+			//are errors, so that the declaration of CDT replaces them
+			boolean again = !source.reparsed || inUntakenBranch(start(declaration)) && (start(declaration) > source.start || end(declaration) < source.end);
+			return again ? inline(reparseDeclaration(start(declaration), end(declaration), context)) : error(start(declaration), end(declaration));
 		}
 		if(declaration instanceof ICPPASTTemplateDeclaration template) {
 			return templateDeclaration(template);
@@ -4307,8 +4377,17 @@ public class CppTreeGenerator {
 	}
 
 	private Node compoundStatement(IASTCompoundStatement compound) {
+		List<Node> children = blockStatements(compound.getStatements(), start(compound) + 1, end(compound) - 1, true);
+		//the body without its closing brace, which CDT gives as empty at the opening brace, i.e., TEST(A, B) { in an inactive branch
+		if(end(compound) == start(compound) && content.startsWith("{", start(compound))) {
+			return node("compound_statement", start(compound), start(compound) + 1, children);
+		}
+		return node("compound_statement", compound, children);
+	}
+
+	//the nodes of the statements of a block, and of the inactive branches and the calls of macros without statements between the offsets
+	private List<Node> blockStatements(IASTStatement[] statements, int blockStart, int blockEnd, boolean macroCalls) {
 		List<Node> children = new ArrayList<>();
-		IASTStatement[] statements = compound.getStatements();
 		List<IASTStatement> active = new ArrayList<>();
 		for(IASTStatement statement : statements) {
 			if(hasLocation(statement) && end(statement) > start(statement)) {
@@ -4367,7 +4446,8 @@ public class CppTreeGenerator {
 					continue;
 				}
 			}
-			if(j > i + 1) {
+			//the statements of code parsed again that cover all of it are not parsed again, which would give the same statements
+			if(j > i + 1 && !(start(statement) <= source.start && end >= source.end)) {
 				List<Node> nodes = reparse(start(statement), end, Context.BLOCK);
 				Node call = failed(nodes) ? macroCallStatement(start(statement), end) : null;
 				children.add(call != null ? call : single(nodes, statement));
@@ -4377,18 +4457,16 @@ public class CppTreeGenerator {
 				children.add(statement(statement));
 			}
 		}
-		for(int[] region : inactiveRegions(source.translationUnit, start(compound) + 1, end(compound) - 1, active.toArray(new IASTNode[0]))) {
+		for(int[] region : inactiveRegions(source.translationUnit, blockStart, blockEnd, active.toArray(new IASTNode[0]))) {
 			List<Node> nodes = reparse(region[0], region[1], Context.BLOCK);
 			if(elseContinuation(region[0], region[1]) < 0 || !continueIfStatement(children, region[0], nodes)) {
 				children.addAll(nodes);
 			}
 		}
-		children.addAll(macroCallsWithoutStatements(start(compound) + 1, end(compound) - 1, children));
-		//the body without its closing brace, which CDT gives as empty at the opening brace, i.e., TEST(A, B) { in an inactive branch
-		if(end(compound) == start(compound) && content.startsWith("{", start(compound))) {
-			return node("compound_statement", start(compound), start(compound) + 1, children);
+		if(macroCalls) {
+			children.addAll(macroCallsWithoutStatements(blockStart, blockEnd, children));
 		}
-		return node("compound_statement", compound, children);
+		return children;
 	}
 
 	//the calls of macros without semicolon in the code between the statements that CDT gives no statement for, i.e., TFLITE_SHUFFLED_FC_ACCUM(0) in a branch

@@ -1,6 +1,6 @@
 # Spike: a Rust parser in Java, ported from rust-analyzer
 
-Date: 2026-12-19. Status: in progress (steps 1 to 7 done; steps 5 to 8 port the macro expansion of `macro_rules!`, step 8 next).
+Date: 2026-12-19. Status: in progress (steps 1 to 8 done; steps 5 to 8 ported the macro expansion of `macro_rules!`; step 9, the decision on the next steps, is next).
 
 ## Progress
 
@@ -119,7 +119,17 @@ Steps:
     - `MbeTest` (`RUST_ANALYZER` set): the 19 `check` cases of `mbe/src/tests.rs` (unbalanced braces, token mapping with spans, floats, `expr` and `expr_2021` by edition, negative literals), compared on the error, the debug form of the output token tree with its spans, and the prettified expansion; and 3 cases with no outside data (repetitions, nested repetitions with `${count}` and `${index}`, fragments, rule errors, the matched rule).
     - Corpus (§4.2): the 479 `macro_rules!` of the corpus give 1,078 rules and no error, in 1.1 s with the parsing of the files.
     - The other Rust tests are unchanged: `RustLexerTest` 84, `RustParserTest` 442, `TtTest` 12, `SyntaxBridgeTest` 12.
-- [ ] 8. Validation against `hir-def/src/macro_expansion_tests` (about 260 cases of `macro_rules!` in `mbe.rs` and `mbe/`: matching, meta syntax, metavariable expressions, regressions, token tree conversion; the cases that need name resolution or built-in macros are listed apart), and a corpus run: every call of a `macro_rules!` defined in the same file is expanded, and the failures are counted and judged.
+- [x] 8. Validation against `hir-def/src/macro_expansion_tests` (about 260 cases of `macro_rules!` in `mbe.rs` and `mbe/`: matching, meta syntax, metavariable expressions, regressions, token tree conversion; the cases that need name resolution or built-in macros are listed apart), and a corpus run: every call of a `macro_rules!` defined in the same file is expanded, and the failures are counted and judged.
+  - 2026-12-19. Test: `src/test/java/extension/base/lang/rust/mbe/MacroExpansionTest.java` (`RUST_ANALYZER` set). The `mbe` cases of `hir-def/src/macro_expansion_tests` are 138 `check` cases (`mbe.rs` and the 5 files of `mbe/`; the estimate of about 260 above counted the tests of the whole folder). rust-analyzer's `check` expands the calls of the file after name resolution, and puts the pretty-printed expansions in place of the calls; the test does the same for a single file, with:
+    - the textual resolution of a call to the last `macro_rules!` (or `macro`) of its name before it, else the last one of the file;
+    - hir-expand's parts around `mbe`: the call's token tree with its delimiters as the input (an unbalanced call gives an empty one), `ExpandTo::from_call_site` for the entry point, "macro definition has parse errors" for a definition with an error;
+    - the pretty printer, the re-indentation, `+tree` and `+errors` of the harness, and the modules declared in expansions printed again at the end, as the harness does for the modules of the def map (a module behind `#[cfg(...)]` is taken as configured out, as no cfg is set).
+  - Result: 123 of 138 cases give rust-analyzer's expected text exactly. The 15 others are reported as skipped with their reason, as they need what the spike does not port:
+    - 5 have several files or crates (`token_mapping_across_files`, `test_hygienic_pat` ×2, `test_edition_handling_out`, `per_token_edition`): name resolution across modules and crates, and per-crate editions;
+    - 4 print spans or hygiene contexts (`+spans`, `+syntaxctxt`: `token_mapping_smoke_test`, `token_mapping_floats`, `concat_spans`, `test_match_group_pattern_with_multiple_defs`), which show rust-analyzer's AST id hashes and interned contexts;
+    - 5 call eager built-in macros (`concat!`, `concat_bytes!`, `format_args!`), which are not `macro_rules!`;
+    - 1 (`test_dollar_dollar`) calls macros defined by the expansions of other macros.
+  - Corpus (§4.2): every call of a `macro_rules!` defined earlier in the same file (textual scope; calls of macros from other files or crates are not resolved): 3,004 calls, all matched without error; 2,999 expansions parse without error at the entry point of their call site, in 1.3 s with the parsing of the files. The 5 others are calls of `pattern_type!` in rust-analyzer's `minicore.rs`, a `#[rustc_builtin_macro]` whose `macro_rules!` body is a placeholder: the empty expansion is not a type, as expected.
 - [ ] 9. Decide the next steps with the user: the Rust model (`UMLModel` from the syntax tree) and the AST diff wiring are outside this spike.
 
 ## 1. Goal

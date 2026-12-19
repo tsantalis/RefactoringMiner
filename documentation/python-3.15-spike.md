@@ -1,6 +1,6 @@
 # Spike: Python 3.15.3 grammar and faster Python parsing
 
-Date: 2026-12-18. Status: investigation done; step 1 implemented, not committed.
+Date: 2026-12-18. Status: step 1 done; step 2 in progress.
 
 ## Progress
 
@@ -11,8 +11,8 @@ Decisions:
 - 2026-12-18: the migration keeps the trees we build unchanged. The model (`PyASTBuilder`) and the AST diff trees (`PythonTreeGenerator`) must give the same output as with the 3.14.2 grammar, so the expected files of the Python tests do not change. Only `lazy import`, which the 3.14.2 grammar cannot parse, adds new behavior.
 
 Steps:
-- [ ] 1. SLL-first parsing with the current 3.14.2 grammar: parse with SLL prediction and a bail-out error strategy, and reparse with full LL only when that fails, as `CSharpFileProcessor.parse` does (§3).
-  - Implemented 2026-12-18 (uncommitted): `extension.base.lang.python.PythonParsing.fileInput(parser, tokens)` parses with `PredictionMode.SLL` and `BailErrorStrategy`; on a `ParseCancellationException` it rewinds the tokens and reparses with LL, the default error strategy and the caller's error listeners, so a file with syntax errors gets the same parse and error reports as before. All five Python parse sites use it: `LangASTUtil.getCustomPythonAST`, `PythonFileProcessor` (the file parse and `parseOperations`) and `PythonTreeGenerator.generate` (the file parse and the reparse with Python 2 prints blanked). The dictionary/set comprehension check of `PythonLexerBase` parses short snippets and is left as is.
+- [x] 1. SLL-first parsing with the current 3.14.2 grammar: parse with SLL prediction and a bail-out error strategy, and reparse with full LL only when that fails, as `CSharpFileProcessor.parse` does (§3).
+  - Done 2026-12-18 in [73d68e26bf](https://github.com/tsantalis/RefactoringMiner/commit/73d68e26bf): `extension.base.lang.python.PythonParsing.fileInput(parser, tokens)` parses with `PredictionMode.SLL` and `BailErrorStrategy`; on a `ParseCancellationException` it rewinds the tokens and reparses with LL, the default error strategy and the caller's error listeners, so a file with syntax errors gets the same parse and error reports as before. All five Python parse sites use it: `LangASTUtil.getCustomPythonAST`, `PythonFileProcessor` (the file parse and `parseOperations`) and `PythonTreeGenerator.generate` (the file parse and the reparse with Python 2 prints blanked). The dictionary/set comprehension check of `PythonLexerBase` parses short snippets and is left as is.
   - Tests: `PythonDiffTest` (21), `TestPythonDatasetRefactorings`, `TestPythonAttributeLambda`, `TestPythonDecoratorDictionary`, `TestObjectLiteralVariable`, `TestCommentedCodeLanguages`, `TestRenamedModuleFiles`, `Utf16OffsetsTest`, `TestStatementMappings` pass; no expected file changes.
   - Timing: refactoring detection of the 203 Python dataset commits, one JVM, sequential, 3 alternating pairs against HEAD on an idle machine: process CPU 60.3 s -> 47.1 s on average (-22%; runs 59.8/60.3/60.7 s against 46.2/47.0/48.2 s), wall time 12.9 s -> 9.6 s (-25%); identical refactorings in all 6 runs.
 - [ ] 2. Generate the 3.15.3 parser into `extension.base.lang.python` and merge `PythonLexerBase` (§4.1, §4.5).

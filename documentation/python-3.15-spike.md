@@ -1,6 +1,6 @@
 # Spike: Python 3.15.3 grammar and faster Python parsing
 
-Date: 2026-12-18. Status: steps 1-5 done; step 6 (timing) next.
+Date: 2026-12-18. Status: done (steps 1-6).
 
 ## Progress
 
@@ -34,7 +34,8 @@ Steps:
   - Test: `TestPythonLazyImport` (model imports, attributes, parameters and variables named `lazy`; AST diff tree shapes). Python tests pass with no expected-file changes.
   - Found on the way: `from . import x` (a relative import without a module name) gave the import name `null.x`, and `from . import *` no name, with or without `lazy`; `FilePathResolver.pythonModuleSpec` mapped them back to `.x` and `.`. Fixed in the commit after e7676bdb7c: such imports are named by one dot per level (`.x`, `..x`, `.` for the wildcard), the specifier format `FilePathResolver` reads, and its workaround is removed. The relative level of `from .... import x` (lexed as `...` and `.`) was 1; it is now the sum of both. Test: `TestPythonRelativeImports`.
   - Follow-up (user request): relative imports with a module name were named without their level (`from .m import x` gave `m.x` in any package), which equals the class name only for files at the root of their source folder. All relative imports are now resolved against the package of the importing file, as the classes are named: `from .m import X` in `pkg/sub/inner/a.py` (source folder `pkg/`) gives `sub.inner.m.X`, the name of class `X` of `pkg/sub/inner/m.py`; `from . import a` gives `sub.inner.a`, and `a` at the root. An import above the source folder keeps one dot per level (`..b` in `pkg/a.py`), and so does the wildcard import of the root package (`.`), since an empty name would match any name in `UMLImportListDiff`. A leading dot on all relative imports was tried first and rejected: `UMLImportListDiff.findMatchingImport` pairs the imports of renamed and moved classes by equality with the class names (15 lost import mappings in two dit commits of `PythonDiffTest`), and `resolveQualifiedTypeName` would put the dot into superclass names.
-- [ ] 6. Validation: no expected-file changes in the Python tests, timing before/after (§5).
+- [x] 6. Validation: no expected-file changes in the Python tests, timing before/after (§5).
+  - 2026-12-18: no expected-file changes in any step (steps 2-5 above). Timing in §5.
 
 ## 1. Versions
 
@@ -110,5 +111,14 @@ Merged, not replaced: upstream's file renames most fields and methods (`ffgToken
 
 ## 5. Validation
 
-- No expected-file changes in `PythonDiffTest` and in the Python dataset test (`TestPythonDatasetRefactorings`), and the other Python test classes pass.
-- Timing: the Python dataset commits, before and after each step, by process CPU per commit.
+- No expected-file changes in `PythonDiffTest`, `TestPythonDatasetRefactorings` and the other Python test classes in any step; full suite after step 4: 3,849 tests, 0 failures.
+- Models and AST diff trees of the 2,119 cached `.py` files: identical before and after the migration, except for one file with a syntax error (step 3).
+- Timing, 2026-12-18: refactoring detection of the 203 Python dataset commits, one JVM per run, sequential, process CPU and wall time summed per commit, A/B/C alternated 3 times. A is 8a9f58a971 (3.14.2 grammar, LL parsing), B is 6b422acac2 (3.14.2, SLL-first parsing, step 1), C is HEAD (3.15.3, SLL-first); A and B run as compiled overlays of their Python classes. The 1,258 refactorings, and the warnings and syntax errors printed, are identical in all 9 runs.
+
+| Build | Process CPU (3 runs) | Mean | Wall (mean) |
+|:--|:--|--:|--:|
+| A: 3.14.2, LL | 59.7 / 60.5 / 60.0 s | 60.1 s | 12.8 s |
+| B: 3.14.2, SLL first | 48.2 / 47.9 / 47.9 s | 48.0 s | 9.8 s |
+| C: 3.15.3, SLL first | 47.5 / 47.1 / 47.5 s | 47.4 s | 9.6 s |
+
+From A to C: process CPU -21%, wall time -25%. The SLL-first parsing gives almost all of it (A to B, -20%); the 3.15.3 grammar itself adds about 1% (B to C, lower in each of the 3 pairs), as §3 predicts: both grammars parse equally fast with SLL prediction.

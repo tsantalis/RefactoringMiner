@@ -27,7 +27,7 @@ import org.eclipse.cdt.core.dom.ast.IASTTranslationUnit;
  * the bodies of the function definitions in a branch that is not taken, i.e., #ifdef CONFIG_X ... #endif without CONFIG_X, which are empty,
  * and the bodies with conditional groups between their statements, whose branches that are not taken have no statements.
  * The file is parsed again with the text of these directives blanked, which keeps the offsets, and for a function definition in a branch that is not taken,
- * with the text of the sibling branches of its enclosing groups blanked too, once per set of enclosing branches.
+ * with the text of the sibling branches of its enclosing groups blanked too, once for the sets of enclosing branches that take no other branch of the same groups.
  * The branches of a group inside a body are combined only when each of them is a sequence of whole statements, i.e., not #if X if (a) { #else if (b) { #endif,
  * and a function definition is replaced only when it has the same location in the code parsed again.
  */
@@ -69,6 +69,8 @@ class CppConditionalBodies {
 		//the functions to parse again by the branches enclosing them, i.e., "" for the functions in taken branches
 		Map<String, List<Function>> functionsByBranches = new LinkedHashMap<>();
 		Map<String, List<int[]>> blankedByBranches = new HashMap<>();
+		//the branch taken in each group enclosing the functions, by the text of the directives of the group
+		Map<String, Map<String, Integer>> selectionsByBranches = new HashMap<>();
 		for(Function function : functions) {
 			boolean combined = false;
 			for(Group group : bodies.groups) {
@@ -83,11 +85,13 @@ class CppConditionalBodies {
 				if(combined) {
 					functionsByBranches.computeIfAbsent("", k -> new ArrayList<>()).add(function);
 					blankedByBranches.putIfAbsent("", new ArrayList<>());
+					selectionsByBranches.putIfAbsent("", new HashMap<>());
 				}
 				continue;
 			}
 			StringBuilder key = new StringBuilder();
 			List<int[]> blanked = new ArrayList<>();
+			Map<String, Integer> selection = new HashMap<>();
 			for(int i = 0; i < bodies.groups.size(); i++) {
 				Group group = bodies.groups.get(i);
 				if(group.start() < function.start() && group.end() > function.end()) {
@@ -107,6 +111,7 @@ class CppConditionalBodies {
 					//i.e., the move constructors in the many #if LANG_CXX11 groups of a protobuf header, are parsed again together, in the configuration
 					//that the preprocessor takes when the condition holds, instead of parsing the file again for each group
 					key.append(bodies.directivesText(group)).append(':').append(branch).append(' ');
+					selection.put(bodies.directivesText(group), branch);
 					blanked.addAll(group.directives);
 					for(int j = 0; j < group.branches.size(); j++) {
 						if(j != branch) {
@@ -118,15 +123,53 @@ class CppConditionalBodies {
 			if(key != null) {
 				functionsByBranches.computeIfAbsent(key.toString(), k -> new ArrayList<>()).add(function);
 				blankedByBranches.computeIfAbsent(key.toString(), k -> new ArrayList<>()).addAll(blanked);
+				selectionsByBranches.putIfAbsent(key.toString(), selection);
 			}
+		}
+		//the sets of branches that take no other branch of the same groups are parsed again together, instead of parsing the file again once per set,
+		//except the functions in taken branches, which are parsed in the configuration of the preprocessor, since the branches taken for the other sets
+		//can define the macros that their bodies use, i.e., W of #ifdef W in crc32_z of zlib, so that their definitions are not found at the same location
+		List<Map<String, Integer>> mergedSelections = new ArrayList<>();
+		List<List<String>> mergedKeys = new ArrayList<>();
+		for(String key : functionsByBranches.keySet()) {
+			Map<String, Integer> selection = selectionsByBranches.get(key);
+			int target = -1;
+			for(int i = 0; i < mergedSelections.size() && target == -1 && !key.isEmpty(); i++) {
+				if(mergedKeys.get(i).contains("")) {
+					continue;
+				}
+				Map<String, Integer> merged = mergedSelections.get(i);
+				boolean compatible = true;
+				for(Map.Entry<String, Integer> entry : selection.entrySet()) {
+					Integer branch = merged.get(entry.getKey());
+					if(branch != null && !branch.equals(entry.getValue())) {
+						compatible = false;
+						break;
+					}
+				}
+				if(compatible) {
+					target = i;
+				}
+			}
+			if(target == -1) {
+				mergedSelections.add(new HashMap<>());
+				mergedKeys.add(new ArrayList<>());
+				target = mergedSelections.size() - 1;
+			}
+			mergedSelections.get(target).putAll(selection);
+			mergedKeys.get(target).add(key);
 		}
 		Map<Integer, IASTFunctionDefinition> parsed = new HashMap<>();
 		//the stubs that the whole file needs, the only ones that the code parsed again can need, found once instead of once per parse
 		List<CppFileProcessor.Stub> stubs = functionsByBranches.isEmpty() ? List.of() : CppFileProcessor.neededStubs(fileContent);
-		for(Map.Entry<String, List<Function>> entry : functionsByBranches.entrySet()) {
+		for(List<String> keys : mergedKeys) {
 			char[] content = fileContent.toCharArray();
-			for(int[] range : blankedByBranches.get(entry.getKey())) {
-				blank(content, range[0], range[1]);
+			List<Function> keyFunctions = new ArrayList<>();
+			for(String key : keys) {
+				keyFunctions.addAll(functionsByBranches.get(key));
+				for(int[] range : blankedByBranches.get(key)) {
+					blank(content, range[0], range[1]);
+				}
 			}
 			for(int[] range : combinedDirectives) {
 				blank(content, range[0], range[1]);
@@ -142,7 +185,7 @@ class CppConditionalBodies {
 			for(Function function : functions(reparsed)) {
 				reparsedFunctions.put(function.start(), function);
 			}
-			for(Function function : entry.getValue()) {
+			for(Function function : keyFunctions) {
 				Function reparsedFunction = reparsedFunctions.get(function.start());
 				if(reparsedFunction != null && reparsedFunction.end() == function.end() && reparsedFunction.definition().isActive() &&
 						reparsedFunction.definition().getBody() instanceof IASTCompoundStatement) {

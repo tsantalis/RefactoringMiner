@@ -3,6 +3,7 @@ package gr.uom.java.xmi;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -599,7 +600,7 @@ public class RustFileProcessorTest {
 				labeledStatements.stream().map(composite -> composite.getStatements().get(0).getLocationInfo().getCodeElementType()).toList());
 		assertEquals(List.of("values[0]", "index"), firstValue.getBody().getCompositeStatement().getInnerNodes().stream()
 				.filter(composite -> composite.getTailExpression() != null).map(composite -> composite.getTailExpression().getString()).toList());
-		//the tails of unsafe, async, const, gen and try blocks are tail expressions, while a closure that is only an async block keeps its body
+		//the tails of unsafe, const and try blocks are tail expressions, while async and gen blocks are lambdas without parameters, and the async block of a closure is its expression
 		String modifiers = """
 				fn read(ptr: *const u32) -> u32 {
 				    let value = unsafe {
@@ -618,10 +619,14 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("doubled"), read.getBody().getCompositeStatement().getInnerNodes().stream()
 				.filter(composite -> composite.getTailExpression() != null).map(composite -> composite.getTailExpression().getString()).toList());
 		List<LambdaExpressionObject> asyncClosures = read.getAllLambdas();
-		assertEquals("fetched", asyncClosures.get(0).getExpression().getString());
-		assertEquals(1, asyncClosures.get(0).getBody().getCompositeStatement().getStatements().size());
-		assertEquals("load().await", asyncClosures.get(1).getExpression().getString());
-		assertEquals(0, asyncClosures.get(1).getBody().getCompositeStatement().getStatements().size());
+		assertEquals(4, asyncClosures.size());
+		assertEquals("async { let fetched = load().await; fetched }", asyncClosures.get(0).getExpression().getString());
+		assertEquals(1, asyncClosures.get(0).getExpression().getLambdas().size());
+		assertEquals("fetched", asyncClosures.get(1).getExpression().getString());
+		assertEquals(1, asyncClosures.get(1).getBody().getCompositeStatement().getStatements().size());
+		assertEquals("async { load().await }", asyncClosures.get(2).getExpression().getString());
+		assertEquals("load().await", asyncClosures.get(3).getExpression().getString());
+		assertNull(asyncClosures.get(3).getBody());
 		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private read(ptr *const u32) : u32 from class geo.shapes.__module__"),
 				refactorings(Map.of(FILE, modifiers), Map.of(FILE, modifiers.replace("doubled", "result"))));
 		//a return, break or continue at the end of a block is its statement, not a tail expression
@@ -651,5 +656,37 @@ public class RustFileProcessorTest {
 				"Extract Method\tprivate report(v u32) : u32 extracted from private area(w u32, h u32) : u32 in class geo.shapes.__module__",
 				"Parameterize Variable\tproduct : Inferred to v : u32 in method private report(v u32) : u32 from class geo.shapes.__module__"),
 				refactorings(files, Map.of(FILE, before.replace("    println!(\"{}\", product);\n    product + 1\n}\n", "    report(product)\n}\n\nfn report(v: u32) -> u32 {\n    println!(\"{}\", v);\n    v + 1\n}\n"))));
+	}
+
+	@Test
+	public void asyncAndGenBlocksAreLambdas() throws Exception {
+		//an async or gen block is a lambda without parameters in every position, i.e., in a call argument, whose body was not in the model as a block
+		String before = """
+				fn serve(url: &str) -> usize {
+				    spawn(async move {
+				        let response = fetch(url).await;
+				        response.len()
+				    });
+				    let task = async { work().await };
+				    let numbers = gen { yield 1; };
+				    0
+				}
+				""";
+		UMLOperation serve = model(Map.of(FILE, before)).getClassList().get(0).getOperations().get(0);
+		assertEquals(List.of(LocationInfo.CodeElementType.EXPRESSION_STATEMENT, LocationInfo.CodeElementType.VARIABLE_DECLARATION_STATEMENT,
+				LocationInfo.CodeElementType.VARIABLE_DECLARATION_STATEMENT), serve.getBody().getCompositeStatement().getStatements().stream()
+				.map(statement -> statement.getLocationInfo().getCodeElementType()).toList());
+		List<LambdaExpressionObject> lambdas = serve.getAllLambdas();
+		assertEquals(List.of("async move { let response = fetch(url).await; response.len() }", "async { work().await }", "gen { yield 1; }"),
+				lambdas.stream().map(LambdaExpressionObject::getString).toList());
+		assertEquals("response.len()", lambdas.get(0).getExpression().getString());
+		assertEquals(List.of("let response = fetch(url).await;"), lambdas.get(0).getBody().getCompositeStatement().getLeaves().stream()
+				.map(leaf -> leaf.getString().trim()).toList());
+		assertEquals(List.of("Rename Variable\tresponse : Inferred to reply : Inferred in method private serve(url &str) : usize from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("response", "reply"))));
+		//a function returning an async block has it as its expression
+		UMLOperation make = model(Map.of(FILE, "fn make() -> impl Future<Output = u32> {\n    async move { compute().await }\n}\n")).getClassList().get(0).getOperations().get(0);
+		assertEquals("async move { compute().await }", make.getDefaultExpression().getString());
+		assertEquals(1, make.getAllLambdas().size());
 	}
 }

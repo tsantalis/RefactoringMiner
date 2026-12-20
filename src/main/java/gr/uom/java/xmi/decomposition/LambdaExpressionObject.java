@@ -47,6 +47,7 @@ import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeAnn;
 
 import extension.ast.node.LangASTNode;
 import extension.base.lang.rust.RustSyntaxNode;
+import extension.base.lang.rust.SyntaxKind;
 import extension.base.lang.rust.ast.RustAst;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
 import extension.ast.node.expression.LangExpression;
@@ -226,14 +227,15 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 		this.expression = new AbstractExpression(cu, sourceFolder, filePath, reference, CodeElementType.LAMBDA_EXPRESSION_BODY, this, activeVariableDeclarations, javaFileContent);
 	}
 
-	//a Rust closure |a, (b, c): (u8, u8)| e or move || { … }, whose parameters declare the bindings of their patterns
+	//a Rust closure |a, (b, c): (u8, u8)| e or move || { … }, whose parameters declare the bindings of their patterns, or an async or gen block, a lambda without parameters
+	//whose block is its body, i.e., async move { let r = fetch(url).await; r.len() }
 	public LambdaExpressionObject(String sourceFolder, String filePath, RustSyntaxNode closure, VariableDeclarationContainer owner, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items) {
 		this.owner = owner;
 		this.asString = RustFlattener.flatten(closure, fileContent);
 		this.locationInfo = new LocationInfo(sourceFolder, filePath, closure, CodeElementType.LAMBDA_EXPRESSION, fileContent);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
-		RustAst.ClosureExpr closureExpr = RustAst.cast(closure, RustAst.ClosureExpr.class);
-		if(closureExpr.paramList() != null) {
+		RustAst.ClosureExpr closureExpr = closure.kind() == SyntaxKind.CLOSURE_EXPR ? RustAst.cast(closure, RustAst.ClosureExpr.class) : null;
+		if(closureExpr != null && closureExpr.paramList() != null) {
 			for(RustAst.Param param : closureExpr.paramList().params()) {
 				if(param.pat() == null) {
 					continue;
@@ -250,16 +252,19 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 				}
 			}
 		}
-		RustAst.Expr body = closureExpr.body();
+		RustAst.Expr body = closureExpr != null ? closureExpr.body() : RustAst.cast(closure, RustAst.BlockExpr.class);
 		if(body != null) {
 			Map<String, Set<VariableDeclaration>> active = new HashMap<>(activeVariableDeclarations);
 			for(VariableDeclaration parameter : this.parameters) {
 				active.computeIfAbsent(parameter.getVariableName(), k -> new HashSet<>()).add(parameter);
 			}
 			//a block is the body of the closure, and its tail expression the closure's expression, which it has with its body, i.e., s of |y: u32| { let s = y + 1; s },
-			//while a block that is only a tail expression, i.e., |y: u32| { y + 1 }, is the expression of the closure, as for a function
-			RustAst.BlockExpr block = body instanceof RustAst.BlockExpr blockExpr && blockExpr.label() == null ? blockExpr : null;
-			RustAst.Expr expressionBody = block == null ? body : (block.statements().isEmpty() ? RustOperationBody.expressionTail(block) : null);
+			//while a block that is only a tail expression, i.e., |y: u32| { y + 1 }, is the expression of the closure, as for a function; an async or gen block that is the
+			//body of a closure is its expression, holding the lambda of the block, i.e., async { fetch() } of || async { fetch() }
+			RustAst.BlockExpr block = closureExpr == null ? (RustAst.BlockExpr)body :
+				body instanceof RustAst.BlockExpr blockExpr && blockExpr.label() == null && !RustVisitor.isLambdaBlock(blockExpr.syntax()) ? blockExpr : null;
+			RustAst.Expr expressionBody = block == null ? body : (block.statements().isEmpty() ?
+					(closureExpr == null ? RustOperationBody.tail(block) : RustOperationBody.expressionTail(block)) : null);
 			if(expressionBody != null) {
 				this.expression = RustVisitor.expression(sourceFolder, filePath, expressionBody.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent, items);
 			}

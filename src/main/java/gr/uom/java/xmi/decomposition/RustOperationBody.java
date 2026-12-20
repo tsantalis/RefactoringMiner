@@ -67,7 +67,7 @@ public class RustOperationBody extends OperationBody {
 	}
 
 	//the tail expression of a block that is only a tail expression and can be the expression of its function or closure, i.e., not the tail of an unsafe,
-	//async, const, gen or try block, which the closure || async { fetch() } returns as a whole
+	//const or try block, which the closure || unsafe { read(p) } returns as a whole
 	public static RustAst.Expr expressionTail(RustAst.BlockExpr block) {
 		if(block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null || block.tryBlockModifier() != null) {
 			return null;
@@ -78,12 +78,15 @@ public class RustOperationBody extends OperationBody {
 	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block; a return, break or continue
 	//is its statement, and an assignment of an if, match, block or loop is the statement placed after its composite, i.e., if done { return x } or
 	//match y { A => { n = if c { 1 } else { 2 } } … }; the tails of labeled, unsafe, async, const, gen and try blocks are tail expressions, i.e., v of
-	//'found: { if x { break 'found 0; } v } or p of unsafe { let p = ptr.add(1); p }
-	private static RustAst.Expr tail(RustAst.BlockExpr block) {
+	//'found: { if x { break 'found 0; } v } or p of unsafe { let p = ptr.add(1); p }; an async or gen block is a lambda, and can be a tail expression
+	static RustAst.Expr tail(RustAst.BlockExpr block) {
 		if(block.tailExpr() == null) {
 			return null;
 		}
 		RustAst.Expr tail = block.tailExpr();
+		if(RustVisitor.isLambdaBlock(tail.syntax())) {
+			return tail;
+		}
 		return switch(tail.syntax().kind()) {
 			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR, RETURN_EXPR, BREAK_EXPR, CONTINUE_EXPR -> null;
 			case BIN_EXPR -> assignedComposite(RustAst.cast(tail.syntax(), RustAst.BinExpr.class)) ? null : tail;
@@ -92,7 +95,7 @@ public class RustOperationBody extends OperationBody {
 	}
 
 	private static boolean assignedComposite(RustAst.BinExpr binary) {
-		if(binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null) {
+		if(binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null && !RustVisitor.isLambdaBlock(binary.rhs().syntax())) {
 			return switch(binary.rhs().syntax().kind()) {
 				case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> true;
 				default -> false;
@@ -241,6 +244,11 @@ public class RustOperationBody extends OperationBody {
 			}
 			expression = exprStmt.expr().syntax();
 		}
+		//an async or gen block is a lambda of its statement, i.e., async { work().await };
+		if(RustVisitor.isLambdaBlock(expression)) {
+			addStatementInVariableScopes(leaf(parent, statement, CodeElementType.EXPRESSION_STATEMENT));
+			return;
+		}
 		switch(expression.kind()) {
 			case BLOCK_EXPR, IF_EXPR, MATCH_EXPR, WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> processValue(parent, expression);
 			case RETURN_EXPR -> {
@@ -271,8 +279,12 @@ public class RustOperationBody extends OperationBody {
 	}
 
 	//an if, match, loop or block in statement position, or whose value initializes a let, is returned or assigned, as a composite before the statement;
-	//a labeled block or loop is in a labeled statement in both positions, i.e., let found = 'search: { … };
+	//a labeled block or loop is in a labeled statement in both positions, i.e., let found = 'search: { … };, while an async or gen block is a lambda of the statement,
+	//i.e., let task = async move { … };
 	private void processValue(CompositeStatementObject parent, RustSyntaxNode value) {
+		if(RustVisitor.isLambdaBlock(value)) {
+			return;
+		}
 		switch(value.kind()) {
 			case IF_EXPR -> processIf(parent, value);
 			case MATCH_EXPR -> processMatch(parent, value);
@@ -402,7 +414,7 @@ public class RustOperationBody extends OperationBody {
 			}
 			RustAst.Expr body = arm.expr();
 			if(body != null) {
-				if(body.syntax().kind() == SyntaxKind.BLOCK_EXPR) {
+				if(body.syntax().kind() == SyntaxKind.BLOCK_EXPR && !RustVisitor.isLambdaBlock(body.syntax())) {
 					addStatementInVariableScopes(entry);
 					processValue(entry, body.syntax());
 				}

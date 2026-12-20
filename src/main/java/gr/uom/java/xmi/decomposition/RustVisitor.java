@@ -16,7 +16,7 @@ import gr.uom.java.xmi.VariableDeclarationContainer;
 
 //the elements of a Rust statement or expression (step 3 of the Rust model spike), collected as the Java visitor collects them:
 //calls a.f(x), T::f(x) and f(x) with their receivers, macro calls name!(…) with their arguments when these parse as expressions (D7),
-//struct expressions and tuple struct calls as creations, names, self, literals, operators, casts, closures as lambdas; patterns declare variables
+//struct expressions and tuple struct calls as creations, names, self, literals, operators, casts, closures and async and gen blocks as lambdas; patterns declare variables
 //and are not variables themselves, and the items declared in a body are not visited
 public class RustVisitor implements ExpressionElements {
 	private final String sourceFolder;
@@ -90,6 +90,14 @@ public class RustVisitor implements ExpressionElements {
 		}
 		switch(kind) {
 			case CLOSURE_EXPR -> closure(node);
+			case BLOCK_EXPR -> {
+				if(isLambdaBlock(node)) {
+					lambdaBlock(node);
+				}
+				else {
+					visitChildren(node);
+				}
+			}
 			case MACRO_CALL -> macroCall(node);
 			case CALL_EXPR -> call(node);
 			case METHOD_CALL_EXPR -> methodCall(node);
@@ -177,6 +185,21 @@ public class RustVisitor implements ExpressionElements {
 		if(closure.body() != null) {
 			visit(closure.body().syntax());
 		}
+	}
+
+	//an async or gen block, which is a lambda without parameters, since its body runs only when the future or iterator it makes is polled, i.e., spawn(async move { … }),
+	//as a closure || { … } runs when it is called
+	static boolean isLambdaBlock(RustSyntaxNode node) {
+		if(node.kind() != SyntaxKind.BLOCK_EXPR) {
+			return false;
+		}
+		RustAst.BlockExpr block = RustAst.cast(node, RustAst.BlockExpr.class);
+		return block.asyncToken() != null || block.genToken() != null;
+	}
+
+	private void lambdaBlock(RustSyntaxNode node) {
+		lambdas.add(new LambdaExpressionObject(sourceFolder, filePath, node, container, activeVariableDeclarations, fileContent, items));
+		visitChildren(node);
 	}
 
 	//a macro call, named with its !, i.e., assert_eq! and vec!, whose arguments are expressions when its token tree parses as a list of them

@@ -531,6 +531,54 @@ public class RustFileProcessorTest {
 		//the tail expressions of the closures are mapped with the statements of their bodies
 		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private total(values &[u32]) : u32 from class geo.shapes.__module__"),
 				refactorings(Map.of(FILE, closures), Map.of(FILE, closures.replace("doubled", "result"))));
+		//the tail expression of an inner block is the tail expression of its block, which is not one of the block's statements
+		String blocks = """
+				fn price(ok: bool, x: u32, opt: Option<&str>) -> usize {
+				    let total = if ok {
+				        let doubled = x * 2;
+				        doubled
+				    } else {
+				        0
+				    };
+				    let name = match opt {
+				        Some(v) => {
+				            let trimmed = v.trim();
+				            trimmed
+				        }
+				        None => "",
+				    };
+				    total as usize + name.len()
+				}
+				""";
+		UMLOperation price = model(Map.of(FILE, blocks)).getClassList().get(0).getOperations().get(0);
+		List<CompositeStatementObject> tailBlocks = price.getBody().getCompositeStatement().getInnerNodes().stream()
+				.filter(composite -> composite.getTailExpression() != null).toList();
+		assertEquals(List.of("doubled", "0", "trimmed"), tailBlocks.stream().map(block -> block.getTailExpression().getString()).toList());
+		assertEquals(List.of("{", "{", "{"), tailBlocks.stream().map(CompositeStatementObject::toString).toList());
+		assertEquals(LocationInfo.CodeElementType.BLOCK_TAIL_EXPRESSION, tailBlocks.get(0).getTailExpression().getLocationInfo().getCodeElementType());
+		assertEquals(List.of("let doubled = x * 2;", "doubled"), tailBlocks.get(0).getLeaves().stream().map(leaf -> leaf.getString().strip()).toList());
+		//a return, break or continue at the end of a block is its statement, not a tail expression
+		String jumps = """
+				fn first(values: &[u32]) -> u32 {
+				    for v in values {
+				        if *v > 10 {
+				            return *v
+				        }
+				        if *v == 0 {
+				            continue
+				        }
+				    }
+				    0
+				}
+				""";
+		UMLOperation first = model(Map.of(FILE, jumps)).getClassList().get(0).getOperations().get(0);
+		assertEquals(List.of(LocationInfo.CodeElementType.RETURN_STATEMENT, LocationInfo.CodeElementType.CONTINUE_STATEMENT), first.getBody().getCompositeStatement().getLeaves().stream()
+				.map(leaf -> leaf.getLocationInfo().getCodeElementType()).toList());
+		assertEquals("0", first.getDefaultExpression().getString());
+		//the tail expressions of mapped blocks are mapped with the statements of the blocks
+		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private price(ok bool, x u32, opt Option<&str>) : usize from class geo.shapes.__module__",
+				"Rename Variable\ttrimmed : Inferred to clean : Inferred in method private price(ok bool, x u32, opt Option<&str>) : usize from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, blocks), Map.of(FILE, blocks.replace("doubled", "result").replace("trimmed", "clean"))));
 		//a function extracted from a statement and the tail expression, whose call is the new tail expression, reported as for Kotlin
 		assertEquals(List.of("Change Variable Type\tproduct : Inferred to v : u32 in method private report(v u32) : u32 from class geo.shapes.__module__",
 				"Extract Method\tprivate report(v u32) : u32 extracted from private area(w u32, h u32) : u32 in class geo.shapes.__module__",

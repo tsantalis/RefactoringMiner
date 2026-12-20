@@ -4786,11 +4786,23 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 	}
 
-	//the tail expressions of two bodies, the default expressions of operations or the expressions of closures with a body, are the values of their containers:
-	//they are mapped to each other when the statement matching left them unmapped, whatever their texts, i.e., doubled -> result of a variable renamed in a Rust function
+	//the tail expressions of two bodies, the default expressions of operations or the expressions of closures with a body, are the values of their containers,
+	//and the tail expressions of two mapped blocks the values of the blocks: they are mapped to each other when the statement matching left them unmapped,
+	//whatever their texts, i.e., doubled -> result of a variable renamed in a Rust function
 	private void mapTailExpressions(VariableDeclarationContainer container1, VariableDeclarationContainer container2, boolean isomorphic) {
 		AbstractExpression tail1 = container1.getBody() != null ? container1.getDefaultExpression() : null;
 		AbstractExpression tail2 = container2.getBody() != null ? container2.getDefaultExpression() : null;
+		mapTailExpressions(tail1, tail2, isomorphic);
+		//the tail expressions of mapped blocks, i.e., doubled -> result of if ok { let doubled = x * 2; doubled } else { 0 }
+		for(AbstractCodeMapping mapping : new ArrayList<>(mappings)) {
+			if(mapping instanceof CompositeStatementObjectMapping && mapping.getFragment1() instanceof CompositeStatementObject block1 &&
+					mapping.getFragment2() instanceof CompositeStatementObject block2) {
+				mapTailExpressions(block1.getTailExpression(), block2.getTailExpression(), isomorphic);
+			}
+		}
+	}
+
+	private void mapTailExpressions(AbstractExpression tail1, AbstractExpression tail2, boolean isomorphic) {
 		if(tail1 != null && tail2 != null && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
 			addMapping(createLeafMapping(tail1, tail2, new LinkedHashMap<String, String>(), false, isomorphic));
 			nonMappedLeavesT1.remove(tail1);

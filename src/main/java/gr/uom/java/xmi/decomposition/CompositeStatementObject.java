@@ -33,6 +33,7 @@ public class CompositeStatementObject extends AbstractStatement {
 	private List<AbstractStatement> statementList;
 	private List<CompositeStatementObject> compositeStatements;
 	private int compositeStatementsOf = -1;
+	private AbstractExpression tailExpression;
 	private List<AbstractExpression> expressionList;
 	private List<VariableDeclaration> variableDeclarations;
 	//lazily computed by getAllVariableDeclarations(), after the parser has built the tree
@@ -228,6 +229,19 @@ public class CompositeStatementObject extends AbstractStatement {
 		return expressionList;
 	}
 
+	//the tail expression of a Rust block, its value, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }, which follows the statements of the block,
+	//like the default expression of a function with its body; it is not one of the expressions of the composite, which are checked or iterated by it
+	public void setTailExpression(AbstractExpression tailExpression) {
+		tailExpression.setDepth(this.getDepth() + 1);
+		tailExpression.setIndex(statementList.size());
+		tailExpression.setOwner(this);
+		this.tailExpression = tailExpression;
+	}
+
+	public AbstractExpression getTailExpression() {
+		return tailExpression;
+	}
+
 	public void addVariableDeclaration(VariableDeclaration declaration) {
 		this.variableDeclarations.add(declaration);
 		declaration.getScope().setParentSignature(this.getSignature());
@@ -239,11 +253,17 @@ public class CompositeStatementObject extends AbstractStatement {
 		for(AbstractStatement statement : statementList) {
 			leaves.addAll(statement.getLeaves());
 		}
+		if(tailExpression != null) {
+			leaves.add(tailExpression);
+		}
 		return leaves;
 	}
 
 	//whether getLeaves() is not empty, without copying the leaves, i.e., for the checks in the loops over all mappings
 	public boolean hasLeaves() {
+		if(tailExpression != null) {
+			return true;
+		}
 		for(AbstractStatement statement : statementList) {
 			if(statement instanceof CompositeStatementObject composite ? composite.hasLeaves() : !statement.getLeaves().isEmpty()) {
 				return true;
@@ -272,7 +292,7 @@ public class CompositeStatementObject extends AbstractStatement {
 			return getInnerNodes().contains(fragment);
 		}
 		else if(fragment instanceof AbstractExpression) {
-			return getExpressions().contains(fragment);
+			return getExpressions().contains(fragment) || getLeaves().contains(fragment);
 		}
 		return false;
 	}
@@ -736,6 +756,9 @@ public class CompositeStatementObject extends AbstractStatement {
 				}
 			}
 		}
+		if(tailExpression != null) {
+			list.addAll(tailExpression.getAllStringLiterals());
+		}
 		return list;
 	}
 
@@ -757,6 +780,9 @@ public class CompositeStatementObject extends AbstractStatement {
 					list.addAll(anonymous.getCreations());
 				}
 			}
+		}
+		if(tailExpression != null) {
+			list.addAll(tailExpression.getAllCreations());
 		}
 		return list;
 	}
@@ -782,6 +808,9 @@ public class CompositeStatementObject extends AbstractStatement {
 				}
 			}
 		}
+		if(tailExpression != null) {
+			list.addAll(tailExpression.getAllOperationInvocations());
+		}
 		return list;
 	}
 
@@ -798,6 +827,9 @@ public class CompositeStatementObject extends AbstractStatement {
 				anonymousClassDeclarations.addAll(statementObject.getAnonymousClassDeclarations());
 			}
 		}
+		if(tailExpression != null) {
+			anonymousClassDeclarations.addAll(tailExpression.getAnonymousClassDeclarations());
+		}
 		return anonymousClassDeclarations;
 	}
 
@@ -813,6 +845,9 @@ public class CompositeStatementObject extends AbstractStatement {
 				StatementObject statementObject = (StatementObject)statement;
 				lambdas.addAll(statementObject.getLambdas());
 			}
+		}
+		if(tailExpression != null) {
+			lambdas.addAll(tailExpression.getLambdas());
 		}
 		return lambdas;
 	}
@@ -832,6 +867,11 @@ public class CompositeStatementObject extends AbstractStatement {
 				for(LeafExpression variable : statementObject.getVariables()) {
 					variables.add(variable.getString());
 				}
+			}
+		}
+		if(tailExpression != null) {
+			for(LeafExpression variable : tailExpression.getVariables()) {
+				variables.add(variable.getString());
 			}
 		}
 		return variables;
@@ -864,6 +904,9 @@ public class CompositeStatementObject extends AbstractStatement {
 				}
 			}
 		}
+		if(tailExpression != null) {
+			variableDeclarations.addAll(tailExpression.getAllVariableDeclarations());
+		}
 		return variableDeclarations;
 	}
 
@@ -886,6 +929,8 @@ public class CompositeStatementObject extends AbstractStatement {
 		for(AbstractStatement statement : statementList) {
 			count += statement.statementCount();
 		}
+		if(tailExpression != null)
+			count++;
 		return count;
 	}
 
@@ -895,6 +940,8 @@ public class CompositeStatementObject extends AbstractStatement {
 		for(AbstractStatement statement : statementList) {
 			count += statement.statementCountIncludingBlocks();
 		}
+		if(tailExpression != null)
+			count++;
 		return count;
 	}
 
@@ -1053,6 +1100,9 @@ public class CompositeStatementObject extends AbstractStatement {
 		for(AbstractStatement statement : statementList) {
 			stringRepresentation.addAll(statement.stringRepresentation());
 		}
+		if(tailExpression != null) {
+			stringRepresentation.add(tailExpression.getString());
+		}
 		if(getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
 			stringRepresentation.add(LANG.CLOSE_BLOCK);
 		}
@@ -1063,6 +1113,9 @@ public class CompositeStatementObject extends AbstractStatement {
 		List<String> stringRepresentation = new ArrayList<String>();
 		for(AbstractStatement statement : statementList) {
 			stringRepresentation.addAll(statement.stringRepresentation());
+		}
+		if(tailExpression != null) {
+			stringRepresentation.add(tailExpression.getString());
 		}
 		if(getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
 			stringRepresentation.add(LANG.CLOSE_BLOCK);

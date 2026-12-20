@@ -863,7 +863,8 @@ public class LocationInfo {
 		PRIMARY_CONSTRUCTOR,
 		SUPER_TYPE_CALL_ENTRY,
 		KEY_EXPRESSION,
-		TUPLE_LITERAL;
+		TUPLE_LITERAL,
+		BLOCK_TAIL_EXPRESSION;
 
 		private final String name;
 

@@ -125,7 +125,8 @@ public abstract class OperationBody {
 		return compositeStatement.getVariableDeclaration(variableName);
 	}
 
-	protected void addStatementInVariableScopes(AbstractStatement statement) {
+	//a statement, or a Rust tail expression, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }
+	protected void addStatementInVariableScopes(AbstractCodeFragment statement) {
 		List<AbstractCodeFragment> nestedStatements = new ArrayList<>();
 		//the parameter names of the lambda declaring each nested statement, which shadow the variables with the same name
 		Map<AbstractCodeFragment, Set<String>> shadowedNames = new IdentityHashMap<>();
@@ -197,17 +198,18 @@ public abstract class OperationBody {
 				}
 			}
 		}
-		if(container instanceof ModuleContainer module) {
+		//the parent statement of a nested class, which a Rust tail expression is not
+		if(statement instanceof AbstractStatement parentStatement && container instanceof ModuleContainer module) {
 			for(UMLClass nestedClass : module.getNestedClasses()) {
 				if(statement.getLocationInfo().subsumes(nestedClass.getLocationInfo())) {
-					nestedClass.setParentStatement(statement);
+					nestedClass.setParentStatement(parentStatement);
 				}
 			}
 		}
-		else if(container instanceof UMLOperation op) {
+		else if(statement instanceof AbstractStatement parentStatement && container instanceof UMLOperation op) {
 			for(UMLClass nestedClass : op.getNestedClasses()) {
 				if(statement.getLocationInfo().subsumes(nestedClass.getLocationInfo())) {
-					nestedClass.setParentStatement(statement);
+					nestedClass.setParentStatement(parentStatement);
 				}
 			}
 		}

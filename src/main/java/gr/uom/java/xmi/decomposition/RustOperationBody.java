@@ -67,7 +67,8 @@ public class RustOperationBody extends OperationBody {
 	}
 
 	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block, nor the tail of a labeled,
-	//unsafe, async, const, gen or try block
+	//unsafe, async, const, gen or try block; a return, break or continue is its statement, and an assignment of an if, match, block or loop is
+	//the statement placed after its composite, i.e., if done { return x } or match y { A => { n = if c { 1 } else { 2 } } … }
 	public static RustAst.Expr expressionTail(RustAst.BlockExpr block) {
 		if(block.label() != null || block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null ||
 				block.tryBlockModifier() != null || block.tailExpr() == null) {
@@ -75,9 +76,20 @@ public class RustOperationBody extends OperationBody {
 		}
 		RustAst.Expr tail = block.tailExpr();
 		return switch(tail.syntax().kind()) {
-			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> null;
+			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR, RETURN_EXPR, BREAK_EXPR, CONTINUE_EXPR -> null;
+			case BIN_EXPR -> assignedComposite(RustAst.cast(tail.syntax(), RustAst.BinExpr.class)) ? null : tail;
 			default -> tail;
 		};
+	}
+
+	private static boolean assignedComposite(RustAst.BinExpr binary) {
+		if(binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null) {
+			return switch(binary.rhs().syntax().kind()) {
+				case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> true;
+				default -> false;
+			};
+		}
+		return false;
 	}
 
 	//the statements of a block and its tail expression; the bindings of a let are active until the end of the block, while a later let of the same name ends them
@@ -90,7 +102,11 @@ public class RustOperationBody extends OperationBody {
 		for(RustAst.Stmt statement : blockExpr.statements()) {
 			statements.add(statement.syntax());
 		}
-		RustAst.Expr expressionTail = parent == compositeStatement && tailExpressionType != null ? expressionTail(blockExpr) : null;
+		//the tail expression of the body of a function or closure is its default expression or expression, while the tail expression of an inner block is the tail
+		//expression of its block composite, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }
+		boolean bodyBlock = parent == compositeStatement;
+		RustAst.Expr expressionTail = (bodyBlock && tailExpressionType != null) || (!bodyBlock && parent.getLocationInfo().getCodeElementType() == CodeElementType.BLOCK) ?
+				expressionTail(blockExpr) : null;
 		if(blockExpr.tailExpr() != null && expressionTail == null) {
 			statements.add(blockExpr.tailExpr().syntax());
 		}
@@ -126,8 +142,15 @@ public class RustOperationBody extends OperationBody {
 		}
 		//the tail expression is in the scope of the declarations of the block
 		if(expressionTail != null) {
-			tailExpression = RustVisitor.expression(sourceFolder, filePath, expressionTail.syntax(), tailExpressionType, container,
-					activeVariableDeclarations, fileContent, items);
+			AbstractExpression tail = RustVisitor.expression(sourceFolder, filePath, expressionTail.syntax(), bodyBlock ? tailExpressionType : CodeElementType.BLOCK_TAIL_EXPRESSION,
+					container, activeVariableDeclarations, fileContent, items);
+			if(bodyBlock) {
+				tailExpression = tail;
+			}
+			else {
+				parent.setTailExpression(tail);
+			}
+			addStatementInVariableScopes(tail);
 		}
 		for(List<VariableDeclaration> declarations : declaredInBlock.values()) {
 			removeAllFromActiveVariableDeclarations(declarations);

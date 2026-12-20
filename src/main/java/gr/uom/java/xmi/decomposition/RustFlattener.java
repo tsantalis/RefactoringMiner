@@ -101,7 +101,7 @@ public class RustFlattener {
 		if(kind.isTrivia() || kind == SyntaxKind.OUTER_DOC_COMMENT || kind == SyntaxKind.INNER_DOC_COMMENT) {
 			return;
 		}
-		//a trailing comma before a closing bracket, i.e., f(a, b,) and S { a, b, }
+		//a trailing comma before a closing bracket, i.e., f(a, b,), S { a, b, } and Iterator<Item = T,>
 		if(kind == SyntaxKind.COMMA && nextIsClosing(token)) {
 			return;
 		}
@@ -117,6 +117,19 @@ public class RustFlattener {
 	private boolean space(RustSyntaxNode token, SyntaxKind kind, String text) {
 		String last = sb.length() > 0 ? String.valueOf(sb.charAt(sb.length() - 1)) : "";
 		SyntaxKind lastKind = this.lastKind;
+		//two tokens of a token tree that does not parse, i.e., info_span!("parse", ?self) and quote! { #a + 1 }, spaced as in the source, since rustfmt keeps it as it is;
+		//a line break after an opening bracket, before a closing one or before a . or ? of a chain, i.e., quote! { Builder::new()\n.build() }, is not a space
+		if(previous != null && token.parent().kind() == SyntaxKind.TOKEN_TREE && previous.parent().kind() == SyntaxKind.TOKEN_TREE) {
+			if(previous.end() == token.start() || OPENING.contains(lastKind) || (CLOSING.contains(kind) && kind != SyntaxKind.R_CURLY)) {
+				return false;
+			}
+			return !((kind == SyntaxKind.DOT || kind == SyntaxKind.QUESTION) && fileContent.substring(previous.end(), token.start()).contains("\n"));
+		}
+		//the braces of a use tree list, i.e., use std::{fmt, io}
+		if((lastKind == SyntaxKind.L_CURLY && previous != null && previous.parent().kind() == SyntaxKind.USE_TREE_LIST) ||
+				(kind == SyntaxKind.R_CURLY && token.parent().kind() == SyntaxKind.USE_TREE_LIST)) {
+			return false;
+		}
 		if(lastKind == SyntaxKind.COMMA || lastKind == SyntaxKind.SEMICOLON || lastKind == SyntaxKind.COLON) {
 			return kind == SyntaxKind.R_CURLY || !CLOSING.contains(kind);
 		}
@@ -126,19 +139,56 @@ public class RustFlattener {
 		if(kind == SyntaxKind.R_CURLY) {
 			return true;
 		}
-		//a match arm or a statement after a block, i.e., } _ => {}
-		if(lastKind == SyntaxKind.R_CURLY) {
+		//the closing bar of closure parameters, i.e., |&S { a, .. }| a
+		if(kind == SyntaxKind.PIPE && closureParameters(token) && token == lastSignificantChild(token.parent())) {
+			return false;
+		}
+		//after a lifetime or a label, i.e., &'a [u8], &'a &'b T and break 'search *v, but not before a closing bracket or a separator, i.e., Ref<'a>
+		if(lastKind == SyntaxKind.LIFETIME_IDENT) {
+			return (OPENING.contains(kind) || !NO_SPACE_BEFORE.contains(kind)) && kind != SyntaxKind.R_ANGLE;
+		}
+		//the generic parameters of a for binder or an impl, i.e., for<'b> FnMut(&'b T) and impl<T> Trait for S<T>, and the captures of use<'a>
+		if(kind == SyntaxKind.L_ANGLE && token.parent() != null &&
+				(token.parent().kind() == SyntaxKind.GENERIC_PARAM_LIST || token.parent().kind() == SyntaxKind.USE_BOUND_GENERIC_ARGS)) {
+			return false;
+		}
+		if(lastKind == SyntaxKind.R_ANGLE && previous != null && previous.parent().kind() == SyntaxKind.GENERIC_PARAM_LIST &&
+				previous.parent().parent() != null && (previous.parent().parent().kind() == SyntaxKind.FOR_BINDER || previous.parent().parent().kind() == SyntaxKind.IMPL)) {
 			return !NO_SPACE_BEFORE.contains(kind);
 		}
-		//a keyword after a bracket, i.e., for (i, v) in it and Kind::A(n) if n > 0, or before one, i.e., for (i, v) and match (a, b)
-		if(keyword(kind) && CLOSING.contains(lastKind)) {
+		//a match arm or a statement after a block, i.e., } _ => {} and } (a, b) => {}, but not the arguments of a call or an index
+		if(lastKind == SyntaxKind.R_CURLY) {
+			if(OPENING.contains(kind)) {
+				return token.parent().kind() != SyntaxKind.ARG_LIST && token.parent().kind() != SyntaxKind.INDEX_EXPR;
+			}
+			return !NO_SPACE_BEFORE.contains(kind);
+		}
+		//after an attribute, i.e., #[cfg(unix)] #[inline] f()
+		if(lastKind == SyntaxKind.R_BRACK && previous != null && previous.parent().kind() == SyntaxKind.ATTR) {
+			return !NO_SPACE_BEFORE.contains(kind);
+		}
+		//macro_rules! m and pub(crate) x
+		if(kind == SyntaxKind.BANG && token.parent().kind() == SyntaxKind.MACRO_RULES) {
+			return false;
+		}
+		if(previous != null && ((lastKind == SyntaxKind.BANG && previous.parent().kind() == SyntaxKind.MACRO_RULES) ||
+				(lastKind == SyntaxKind.R_PAREN && previous.parent().kind() == SyntaxKind.VISIBILITY_INNER))) {
+			return !NO_SPACE_BEFORE.contains(kind);
+		}
+		//a keyword after a bracket, a type or a ?, i.e., for (i, v) in it, Kind::A(n) if n > 0, p as *const Cell<T> as usize and f()? else { … },
+		//or before a bracket, i.e., for (i, v), match (a, b), let [a, b] and &mut [u8]
+		if(keyword(kind) && (CLOSING.contains(lastKind) || lastKind == SyntaxKind.R_ANGLE || lastKind == SyntaxKind.QUESTION)) {
 			return true;
 		}
-		if(keyword(lastKind) && lastKind != SyntaxKind.FN_KW && kind == SyntaxKind.L_PAREN) {
+		if(keyword(lastKind) && lastKind != SyntaxKind.FN_KW && lastKind != SyntaxKind.PUB_KW && lastKind != SyntaxKind.CFG_KW &&
+				lastKind != SyntaxKind.CFG_ATTR_KW && OPENING.contains(kind)) {
 			return true;
 		}
+		//a brace after a macro name is spaced, i.e., thread_local! { … }, as rustfmt keeps it in most code
+		//but not after a prefix operator, i.e., &{ … }
 		if(kind == SyntaxKind.L_CURLY) {
-			return !OPENING.contains(lastKind) && lastKind != SyntaxKind.BANG && lastKind != SyntaxKind.COLON2;
+			boolean prefix = previous != null && (previous.parent().kind() == SyntaxKind.REF_EXPR || previous.parent().kind() == SyntaxKind.PREFIX_EXPR) && !keyword(lastKind);
+			return !OPENING.contains(lastKind) && lastKind != SyntaxKind.COLON2 && !prefix;
 		}
 		if(spaced(token, kind) || (previous != null && spaced(previous, lastKind))) {
 			return true;
@@ -176,8 +226,11 @@ public class RustFlattener {
 		if(kind == SyntaxKind.PLUS && (parent.kind() == SyntaxKind.TYPE_BOUND_LIST)) {
 			return true;
 		}
-		//an operator between operands in an unparsed token tree, i.e., a + b in custom!(a + b)
-		return parent.kind() == SyntaxKind.TOKEN_TREE && kind == SyntaxKind.PLUS;
+		//the alternatives of a pattern and a binding of a subpattern, i.e., A(_) | B and x @ 1..=9
+		if((kind == SyntaxKind.PIPE && parent.kind() == SyntaxKind.OR_PAT) || (kind == SyntaxKind.AT && parent.kind() == SyntaxKind.IDENT_PAT)) {
+			return true;
+		}
+		return false;
 	}
 
 	private static boolean closureParameters(RustSyntaxNode token) {
@@ -200,7 +253,8 @@ public class RustFlattener {
 			if(next.kind().isTrivia()) {
 				continue;
 			}
-			return CLOSING.contains(next.kind());
+			return CLOSING.contains(next.kind()) || (next.kind() == SyntaxKind.R_ANGLE &&
+					(next.parent().kind() == SyntaxKind.GENERIC_ARG_LIST || next.parent().kind() == SyntaxKind.GENERIC_PARAM_LIST));
 		}
 		return false;
 	}

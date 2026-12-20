@@ -97,7 +97,15 @@ Steps:
     - a body with statements that becomes only its tail expression (`let doubled = x * 2; doubled` → `x * 2`) maps nothing, as for Kotlin's block body → `= x * 2`, in the shared mapper branch of an expression function and a body;
     - the `unsafe`, `async`, `const`, `gen` and `try` modifiers of inner blocks are not in the model (`BLOCK` prints `{`), and the string of a closure drops `async` (`|| async { … }` prints `{…}`);
     - a labeled block initializing a `let` has no `LABELED_STATEMENT` composite, unlike one in statement position;
-    - `RustFlattener` prints `break 'search *v` as `break 'search*v`;
+    - ~~`RustFlattener` prints `break 'search *v` as `break 'search*v`.~~ Fixed with the other spacing gaps that a corpus probe found: it flattens every expression, statement, pattern and type of the corpus, and compares the result with the source, whose whitespace is collapsed. 2,101 of 1,045,597 single-line nodes differed and 16 differ now; each of the 16 is source that is not rustfmt'ed (`["a","b"]`, `index* size`). The fixes:
+      - a space after a lifetime or label (`&'a [u8]`, `&'a &'b T`) and between a keyword and a bracket (`&mut [u8]`, `let [a, b]`);
+      - a space around the `|` of or-patterns and the `@` of bindings, and before a keyword after `>` or `?` (`f()? as u64`, `f()? else`);
+      - no space in `for<'b>`, `use<'a>`, `impl<T>`, `macro_rules!`, `pub(crate)`, `use a::{b, c}` and `&{ … }`;
+      - after `}`, a `(` or `[` that starts a match arm pattern;
+      - a trailing comma before `>`;
+      - the tokens of an unparsed token tree (`quote! { … }`, `info_span!("p", ?self)`) keep the source spacing, since rustfmt does not format them, except at line breaks inside brackets and before the `.` of a chain.
+
+      `RustFlattenerTest` checks these cases. Left: clap's `arg!(-c --config <FILE> "help")` parses as expressions (`-c - -config < FILE > "help"`), since the parser accepts a comparison chain, which rustc rejects; this is a question of which macro arguments are modelled (D7), not of spacing.
     - ~~two same-named locals in sibling blocks both renamed give a third, spurious Rename Variable between them (no references); Java gives the same for the equivalent code, so it is in the shared rename analysis.~~ Fixed in the shared rename analysis: each old declaration is paired with the new declaration in the mappings that use it.
 - [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
 - [ ] 5. Commented-out and uncommented code (§7).

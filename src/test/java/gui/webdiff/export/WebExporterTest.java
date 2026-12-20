@@ -107,6 +107,27 @@ class WebExporterTest {
 	}
 
 	@Test
+	void leavesFragmentsAndJavaScriptLinksAlone() {
+		String html = new WebExporter(null).doProperReplacement(
+				"<a class=\"disabled\" href=\"#\">Prev</a>"
+						+ "<a href=\"#collapseRefactorings\" data-bs-toggle=\"collapse\">r</a>"
+						+ "<a href=\"javascript:history.back()\">Back</a>",
+				MONACO_PAGE_DEPTH);
+
+		assertTrue(html.contains("href=\"#\""), html);
+		assertTrue(html.contains("href=\"#collapseRefactorings\""), html);
+		assertTrue(html.contains("href=\"javascript:history.back()\""), html);
+	}
+
+	@Test
+	void sendsTheFaviconToTheResourcesFolder() {
+		String html = new WebExporter(null).doProperReplacement(
+				"<link rel=\"icon\" type=\"image/x-icon\" href=\"/favicon.ico\"/>", 1);
+
+		assertTrue(html.contains("href=\"../resources/favicon.ico\""), html);
+	}
+
+	@Test
 	void leavesUnknownContentLinksAndServerOnlyEndpointsAlone() {
 		// No content files registered, so a /content link names a file we did
 		// not export: leave it as-is rather than pointing at a missing folder.
@@ -297,12 +318,6 @@ class WebExporterTest {
 			while (matcher.find()) {
 				String target = matcher.group(1);
 				if (target.startsWith("https:") || target.startsWith("#") || target.startsWith("javascript:"))
-					continue;
-				//known exporter issues, as with the earlier web framework: it prefixes fragments ("../../#" of the disabled
-				//Prev and Next buttons, "../#collapseRefactorings") and "javascript:history.back()", and leaves favicon.ico
-				//out of the resources folder
-				String unprefixed = target.replaceFirst("^(\\.\\./)+", "");
-				if (unprefixed.startsWith("#") || unprefixed.startsWith("javascript:") || unprefixed.equals("favicon.ico"))
 					continue;
 				String file = folder.resolve(target.replaceAll("[?#].*", "")).normalize().toString().replace('\\', '/');
 				assertTrue(exported.containsKey(file), page + " links to " + target + ", which is not exported");

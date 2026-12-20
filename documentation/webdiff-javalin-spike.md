@@ -89,12 +89,11 @@ The requests cover:
 
 ## Leftovers
 
-Exporter issues that were there with Spark too; the link test skips them:
-- The exporter prefixes fragments and `javascript:` links:
-  - `../../#` on the disabled Prev and Next buttons;
-  - `../#collapseRefactorings` on the list page;
-  - `../../../javascript:history.back()` on the Back button of deleted and added files, a broken link in the export.
-- `favicon.ico` is not routed to `resources/`, so the exported list and single-page view link to a missing favicon.
+Exporter issues that were there with Spark too, fixed after the migration:
+- The exporter prefixed fragments and `javascript:` links like file paths, i.e., `../../#` on the disabled Prev and Next buttons, `../#collapseRefactorings` on the list page and `../../../javascript:history.back()` on the Back button of deleted and added files, a broken link in the export. They now stay as they are, as on the live pages.
+- `favicon.ico` was not routed to `resources/`, so the exported list and single-page view linked to a missing favicon.
+
+The link check of `WebExporterTest` has no exceptions since.
 
 Other changes:
 - A port in use now throws `JavalinBindException` from `start()`. Spark logged the error and exited the JVM.

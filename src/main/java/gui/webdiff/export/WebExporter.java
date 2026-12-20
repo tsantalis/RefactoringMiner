@@ -201,7 +201,9 @@ public class WebExporter {
     String doProperReplacement(String content, int nestingLevel) {
         String baseAddon = "../".repeat(nestingLevel);
         String baseAddonWithResources = baseAddon + resourceFolderNameInFinalExport + "/";
-        Pattern pattern = Pattern.compile("(?<=\\b(href|src)=['\"])(/?)(?!https:)([^'\"]+)(?=['\"])");
+        // A fragment ("#" of a disabled button, "#collapseRefactorings") and a "javascript:" link name no file, so they
+        // stay as they are, as the https: links do.
+        Pattern pattern = Pattern.compile("(?<=\\b(href|src)=['\"])(/?)(?!https:|#|javascript:)([^'\"]+)(?=['\"])");
 
 
         Matcher matcher = pattern.matcher(content);
@@ -210,7 +212,8 @@ public class WebExporter {
         while (matcher.find()) {
             String filePath = matcher.group(3); // Extract the actual path
             String addon;
-            if (filePath.endsWith(".css") || filePath.endsWith(".scss") || filePath.endsWith(".js") || filePath.endsWith(".svg")) {
+            if (filePath.endsWith(".css") || filePath.endsWith(".scss") || filePath.endsWith(".js") || filePath.endsWith(".svg")
+                    || filePath.endsWith(".ico")) {
                 addon = baseAddonWithResources;
             } else {
                 addon = baseAddon;

@@ -21,6 +21,10 @@ public class PathFileUtils {
         return path.endsWith(".cs");
     }
 
+    public static boolean isRustFile(String path){
+        return path.endsWith(".rs");
+    }
+
     public static boolean isKotlinFile(String path){
         return path.endsWith(".kt");
     }
@@ -89,6 +93,8 @@ public class PathFileUtils {
             return Constants.CPP;
         else if (isCSharpFile(path))
             return Constants.CSHARP;
+        else if (isRustFile(path))
+            return Constants.RUST;
         return Constants.JAVA;
     }
 }

@@ -19,7 +19,12 @@ public enum Constants {
 			" -> ", "::", " + ", "throw ", "case ", "try", "{", "}", "{", "}", "this", "this.", "this;\n", " ? ", " : ", "assertThrows", "assertThatThrownBy", " && ", " || ", "!", "nullptr", "true", "false"),
 
 	CSHARP(";\n", "return ", "return;\n", "return true;\n", "return false;\n", "return null;\n", "return this;\n", " = ", "break;\n", "continue;\n",
-			" => ", "::", " + ", "throw ", "case ", "try", "{", "}", "{", "}", "this", "this.", "this;\n", " ? ", " : ", "Assert.Throws", "Assert.ThrowsAsync", " && ", " || ", "!", "null", "true", "false");
+			" => ", "::", " + ", "throw ", "case ", "try", "{", "}", "{", "}", "this", "this.", "this;\n", " ? ", " : ", "Assert.Throws", "Assert.ThrowsAsync", " && ", " || ", "!", "null", "true", "false"),
+
+	//Rust statement strings keep the Rust syntax (a::b, |x| x + 1), so the method reference and lambda arrow are values that never occur
+	//in them, and the heuristics on Java method references and lambda arrows stay off for Rust, as for Python (decision D8 of the Rust model spike)
+	RUST(";\n", "return ", "return;\n", "return true;\n", "return false;\n", "return None;\n", "return self;\n", " = ", "break;\n", "continue;\n",
+			"\u0000->\u0000", "\u0000::\u0000", " + ", "throw ", "case ", "try", "{", "}", "[", "]", "self", "self.", "self;\n", " ? ", " : ", "catch_unwind", "catch_unwind", " && ", " || ", "!", "None", "true", "false");
 
 	public final String STATEMENT_TERMINATION;
 	public final String RETURN_SPACE;
@@ -192,6 +197,18 @@ public enum Constants {
 					case NEXT: return name.equals("MoveNext");
 					default: return false;
 				}
+			case RUST:
+				switch(operation) {
+					case STREAM: return name.equals("iter") || name.equals("into_iter") || name.equals("iter_mut");
+					case FOR_EACH: return name.equals("for_each");
+					case FILTER: return name.equals("filter");
+					case MAP: return name.equals("map");
+					case FLAT_MAP: return name.equals("flat_map");
+					case COLLECT: return name.equals("collect");
+					case ITERATOR: return name.equals("iter");
+					case NEXT: return name.equals("next");
+					default: return false;
+				}
 			default:
 				switch(operation) {
 					case STREAM: return name.equals("stream");
@@ -210,9 +227,9 @@ public enum Constants {
 		}
 	}
 
-	/** Whether the lambdas of this language have no arrow to find in the code: Python lambda x: ..., C++ [](auto x) {...} */
+	/** Whether the lambdas of this language have no arrow to find in the code: Python lambda x: ..., C++ [](auto x) {...}, Rust |x| ... */
 	public boolean lambdaWithoutArrow() {
-		return this == PYTHON || this == CPP;
+		return this == PYTHON || this == CPP || this == RUST;
 	}
 
 	/** Whether a call name starts or continues a collection pipeline (Java stream, C# LINQ). */

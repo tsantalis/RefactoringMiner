@@ -225,6 +225,8 @@ public class FilePathResolver {
 			case CPP -> resolveCppInclude(currentFilePath, importSpec);
 			// C# namespaces are not tied to files and folders
 			case CSHARP -> new LinkedHashSet<>();
+			// Rust use paths are not resolved to files yet (Rust model spike)
+			case RUST -> new LinkedHashSet<>();
 		};
 	}
 
@@ -775,6 +777,8 @@ public class FilePathResolver {
 			case CPP -> new LinkedHashSet<>();
 			// C# namespaces are not tied to files and folders
 			case CSHARP -> new LinkedHashSet<>();
+			// Rust use paths are not resolved to files yet (Rust model spike)
+			case RUST -> new LinkedHashSet<>();
 		};
 	}
 

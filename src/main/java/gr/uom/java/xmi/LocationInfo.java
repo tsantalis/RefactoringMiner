@@ -3,6 +3,9 @@ package gr.uom.java.xmi;
 import java.util.Arrays;
 import java.util.List;
 
+import extension.base.lang.rust.RustSyntaxNode;
+import extension.base.lang.rust.SyntaxKind;
+
 import org.eclipse.cdt.core.dom.ast.IASTDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTFieldDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTFileLocation;
@@ -211,6 +214,38 @@ public class LocationInfo {
 		//1-based lines, also for a location starting at the beginning of a line
 		this.startLine = computeLine(fileContent, startOffset);
 		this.endLine = computeLine(fileContent, Math.max(startOffset, endOffset - 1));
+	}
+
+	//the range of a Rust syntax node without the comments, doc comments, attributes and whitespace that rust-analyzer puts at its start,
+	//i.e., fn f() {} without the // comment, /// doc comment and #[test] before it, as in the tree-sitter-shaped tree of the AST diff,
+	//where these are nodes before the item; and without the comments and whitespace at its end
+	public LocationInfo(String sourceFolder, String filePath, RustSyntaxNode node, CodeElementType codeElementType, String fileContent) {
+		this.sourceFolder = sourceFolder;
+		this.filePath = filePath;
+		this.codeElementType = codeElementType;
+		RustSyntaxNode first = null;
+		for(RustSyntaxNode child : node.isToken() ? List.of(node) : node.children()) {
+			if(child.isToken() ? !child.kind().isTrivia() : child.kind() != SyntaxKind.DOC_COMMENT && child.kind() != SyntaxKind.ATTR) {
+				first = child.isToken() ? child : child.firstToken();
+				break;
+			}
+		}
+		while(first != null && first.start() < node.end() && first.kind().isTrivia()) {
+			first = first.nextToken();
+		}
+		RustSyntaxNode last = node.lastToken();
+		while(last != null && last.end() > node.start() && last.kind().isTrivia()) {
+			last = last.prevToken();
+		}
+		boolean onlyTrivia = first == null || last == null || first.start() >= node.end() || last.end() <= first.start();
+		this.startOffset = onlyTrivia ? node.start() : first.start();
+		this.endOffset = onlyTrivia ? node.end() : last.end();
+		this.length = this.endOffset - this.startOffset;
+		this.startLine = computeLine(fileContent, startOffset);
+		this.endLine = computeLine(fileContent, Math.max(startOffset, endOffset - 1));
+		this.startColumn = computeColumn(fileContent, startOffset);
+		this.endColumn = computeColumn(fileContent, Math.max(startOffset, endOffset - 1));
+		this.compilationUnitLength = computeCompilationUnitLength(fileContent);
 	}
 
 	public LocationInfo(String sourceFolder, String filePath, ISwc4jAst node, CodeElementType codeElementType, String fileContent) {

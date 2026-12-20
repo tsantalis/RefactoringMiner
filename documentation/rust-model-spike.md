@@ -1,6 +1,6 @@
 # Spike: a RefactoringMiner model for Rust
 
-Date: 2026-12-19. Status: analysis written; no step started. The decisions of §3.1 are open and need the user.
+Date: 2026-12-19. Status: step 1 (infrastructure) done; D1 to D5, D7, D8 and D10 decided; D6 and D9 open.
 
 This spike builds on the parser spike ([rust-parser-spike.md](rust-parser-spike.md)), which ported three things to Java (`extension.base.lang.rust`):
 - rust-analyzer's lexer and parser (lossless syntax tree, `RustSyntaxNode`);
@@ -13,10 +13,37 @@ This spike designs the RefactoringMiner model (`UMLModel` from the syntax tree) 
 
 This section is the progress tracker for Rust support. The steps are those of §10. Each step is ticked here with its commit and date when it lands.
 
-Decisions: none yet. The open ones are D1 to D9 in §3.1, and the architecture, D10 in §4.1.
+Decisions (§3.1, §4.1):
+- 2026-12-19 (user):
+  - D10, architecture: direct, as for Kotlin, TypeScript and C++ (`RustFileProcessor`, `RustOperationBody`, `RustVisitor`, `RustFlattener` over `RustSyntaxNode`).
+  - D1, `impl` blocks: folded into the type's `UMLClass` when the type is in the same file; in another file, a linked part per file, as for C# partial types.
+  - D4, packages: the crate name and the module path (`RustModulePath`).
+  - D3, enum variants: unit and tuple variants are `UMLEnumConstant`s; record variants are nested classes.
+  - D2, methods: the `self` kind is a modifier; `new` is not a constructor; `pub(super)` and `pub(in path)` are `PACKAGE`.
+  - D5, tail expressions: an expression statement, not a return. This was not the recommendation (a): implicit returns are not returns for Extract Method's return analysis, and `return e;` ↔ `e` is a statement change.
+  - D7, macros: calls in bodies are invocations; item-position calls to a `macro_rules!` of the same repository are expanded.
+  - D8, `Constants`: the statement strings keep the Rust syntax, and `RUST.METHOD_REFERENCE` and `LAMBDA_ARROW` are values that never occur (`\u0000::\u0000`, `\u0000->\u0000`), so the Java heuristics on method references and lambda arrows stay off for Rust.
+- Open: D6 (`let` shadowing, step 3) and D9 (`#[cfg]` variants, step 6).
 
 Steps:
-- [ ] 1. Infrastructure: `.rs` files, `Constants.RUST`, module paths from file paths, typed accessors over the syntax tree, `LocationInfo` from `RustSyntaxNode` (§4.1, §4.6).
+- [x] 1. Infrastructure: `.rs` files, `Constants.RUST`, module paths from file paths, typed accessors over the syntax tree, `LocationInfo` from `RustSyntaxNode` (§4.1, §4.6). Done 2026-12-19.
+  - Typed accessors: `scripts/rust/generate_ast_nodes.py` generates `extension.base.lang.rust.ast.RustAst` from rust-analyzer's `ast/generated/nodes.rs`:
+    - a class per node kind (172), with the accessors of rust-analyzer (`child`, `children`, `token`);
+    - an interface per `ast` enum (`Expr`, `Item`, `Pat`, `Type`, …; `Item` extends `Stmt`) and per `ast` trait (`HasName`, `HasAttrs`, `HasVisibility`, …);
+    - `RustAst.cast(node)`.
+    - The accessors that rust-analyzer writes by hand and that pick a child by position are ported in the script: `Impl.trait_`/`selfTy`, `IfExpr.condition`/`thenBranch`/`elseBranch`, `BinExpr.lhs`/`rhs`/`opToken`, `PrefixExpr.opToken`, `IndexExpr.base`/`index`, `RangeExpr.start`/`end`/`opToken`, `Literal.token`.
+    - Corpus: all 5,069,551 nodes of the 2,436 files have a class; the positional accessors are never missing or out of order. Viewing every node takes 1.3 s on top of parsing.
+  - `Constants.RUST` (D8): Java-like statement strings (`;\n`, `return None;\n`, `self.`), Rust's iterator names for the collection pipelines (`iter`, `filter`, `map`, `flat_map`, `collect`), and closures as lambdas without an arrow, as for Python and C++. `PathFileUtils.isRustFile` and `getLang`; `.rs` is not yet a supported file, which waits for `RustFileProcessor` (step 2). `FilePathResolver` resolves no Rust paths yet.
+  - `RustModulePath` (D4): the crate folder is the parent of the leftmost `src` folder, or else of the leftmost `tests`, `benches` or `examples` folder. The crate name is that folder's name with `-` as `_`. The module path is the path below `src` (below the crate folder for the other targets) without the extension:
+    - `lib.rs` is the crate root, and `mod.rs` the module of its folder;
+    - `src/bin/x.rs` and `src/bin/x/main.rs` are `bin.x`;
+    - `src/main.rs` is the module `main`, so that a package with a library and a binary (rust-analyzer's `proc-macro-srv-cli`) gives two packages, which a single path cannot otherwise tell apart.
+
+    Corpus: 2,434 packages for 2,436 files; the one shared package is two `xtask` crates in different folders of rust-analyzer, which keep their own module classes (one per file).
+  - `LocationInfo(sourceFolder, filePath, RustSyntaxNode, type, fileContent)`: the node's range without the comments, doc comments (`DOC_COMMENT` nodes), attributes and whitespace that rust-analyzer puts at its start, as in the tree-sitter-shaped tree, where they are nodes before the item.
+    - Corpus check against `RustTreeGenerator`'s ranges: every `fn` (40,541), `impl`, struct, enum, union, trait, variant, record field, parameter, `self` parameter, `use`, `mod`, `const`, `static`, type alias, `macro_rules!` and `let` has a tree node with its range.
+    - Not yet: 78 tuple fields with a visibility (`pub T`), which have no node of their own in tree-sitter (step 2); 578 of 70,626 expression statements, whose attribute is on the inner expression (`#[cfg(x)] { … }`) or which are block-like (`match …`, `unsafe { … };`) (steps 3 and 4).
+  - Tests: `RustAstTest` (every node of the `rust-trees` files has a class; declaration and expression accessors; locations) and `RustModulePathTest`.
 - [ ] 2. Declarations and types + `RustFileProcessor` (milestone: class-level refactorings).
 - [ ] 3. Statements, expressions, patterns + `RustOperationBody` + `RustVisitor` + `RustFlattener` (milestone: method-body refactorings).
 - [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
@@ -38,9 +65,7 @@ Steps:
   - D6: `let` shadowing. 2,586 `let`s redeclare a name of the same block.
   - D7: macro calls. There are 35,722; `assert_eq!` alone has 6,544.
   - D8: `::` paths, which collide with the Java method-reference string of `Constants`.
-- **Architecture (D10):** two options.
-  - A direct visitor over the syntax tree, as for Kotlin, TypeScript and C++.
-  - LangAST, as for Python and C#. Its visitor now has Java semantics by default, with a subclass per language. It shares the body processing, at the cost of a second tree and its builders.
+- **Architecture (D10, decided):** a direct visitor over the syntax tree, as for Kotlin, TypeScript and C++. LangAST (as for Python and C#) would have shared the body processing, at the cost of a second tree and its builders.
 - **Formatting:** `rustfmt` is applied almost everywhere, so a formatting change is usually a `rustfmt` version or config change. The flattener prints from tokens with a canonical spacing; whitespace, comments and trailing commas then vanish by construction.
 - **Commented-out code:** the C# mechanism carries over:
   - a wrapper `fn` for statements;
@@ -116,7 +141,7 @@ Mostly yes. The counts in the table are from the corpus (`scripts/rust/RustModel
 | `'a: loop`, `break 'a v`, `continue 'a` | — | `LABELED_STATEMENT`, `BREAK_STATEMENT` with a label and a value | Java labels |
 | closures `\|x\| x + 1`, `move \|\| { … }` | 12,541 | `LambdaExpressionObject` | Java lambdas |
 | `return e` | 5,533 | `RETURN_STATEMENT` | all |
-| tail expression | 25,728 bodies | implicit return (D5) | Kotlin expression bodies (`FUNCTION_INITIALIZER_EXPRESSION`) |
+| tail expression | 25,728 bodies | `EXPRESSION_STATEMENT` (D5, decided) | — |
 | `e?` | 8,469 | postfix operator in the expression text; no element (D5) | Kotlin `!!` |
 | `async fn`, `.await`, `async { }` | — | `async` modifier; await expressions | TS, C# |
 | `unsafe { }`, `const { }`, labeled blocks | — | `BLOCK` | C# `unsafe` blocks |
@@ -142,9 +167,9 @@ Options:
 - (b) C++ style: operations of the module class named `T::f`, resolved to the type for Pull Up/Push Down by `UMLModelDiff.declaringClassName` (45a94d312e).
 - (c) A `UMLClass` per impl block, named `impl Display for S`. Moving a method between two impls of one type would then be a Move Method, which is wrong: it is the same type.
 
-Recommendation: (a). For trait methods, the trait has to enter the identity of the operation: the signature `fmt(…)` is printed as `Display::fmt(…)`, much as C++ prints a qualified name. Otherwise the two `fmt` methods are ambiguous. A blanket impl (`impl<T: X> Y for T`) has no class; its methods go to the module class with the impl's header as their qualifier.
+Decided 2026-12-19 (user): (a). For trait methods, the trait has to enter the identity of the operation: the signature `fmt(…)` is printed as `Display::fmt(…)`, much as C++ prints a qualified name. Otherwise the two `fmt` methods are ambiguous. A blanket impl (`impl<T: X> Y for T`) has no class; its methods go to the module class with the impl's header as their qualifier.
 
-**D2. Methods and visibility.**
+**D2. Methods and visibility.** Decided 2026-12-19 (user): as below.
 - The `self` kind (`self`, `&self`, `&mut self`, `self: Box<Self>`) is a modifier. Changing it is not a refactoring type today; Change Parameter Type would be wrong.
 - `new` is not a constructor: Rust has no constructors, and treating `new` as one would turn a rename `new` → `with_capacity` into something other than a Rename Method.
 - `pub(super)` and `pub(in path)` map to `PACKAGE`. A change between them stays invisible, as `protected internal` vs `private protected` does in C#.
@@ -153,14 +178,14 @@ Recommendation: (a). For trait methods, the trait has to enter the identity of t
 - (a) Every variant is a `UMLEnumConstant`; the fields of a variant are its arguments as types (`A(T, U)`), so a field change is a change of the constant.
 - (b) A data-carrying variant is a nested class `E.B` with attributes, as Kotlin sealed subclasses are. Then Extract Class (rust-analyzer's `extract_struct_from_enum_variant`) and field renames are detectable.
 
-Recommendation: (b) for record variants and (a) for unit and tuple variants; to be checked on the dataset.
+Decided 2026-12-19 (user): (b) for record variants and (a) for unit and tuple variants.
 
 **D4. Modules and packages.** A file is a module, and its path follows the file path:
-- `src/lib.rs` and `src/main.rs` are the crate root;
+- `src/lib.rs` is the crate root, and `src/main.rs` the root of the default binary;
 - `src/a/b.rs` and `src/a/b/mod.rs` are `crate::a::b`.
 
 Proposal:
-- The package of a file is its module path with `.` separators, prefixed by the crate name (the folder of `Cargo.toml`). `FilePathResolver` resolves these paths, as it does for Java packages.
+- The package of a file is its module path with `.` separators, prefixed by the crate name (the folder of `Cargo.toml`). `FilePathResolver` resolves these paths, as it does for Java packages. Decided 2026-12-19; implemented by `RustModulePath` (step 1), where `src/main.rs` is the module `main`.
 - An inline `mod m { … }` adds the segment `m`.
 - Free items go to a module class per (file, module), so `#[cfg(test)] mod tests { … }` is its own module class, marked as a test class.
 - A `#[path = "…"]` attribute overrides the path; it is rare and can be ignored at first.
@@ -174,11 +199,13 @@ Options:
 
 Recommendation: (a). A composite tail (`if`/`match`) is the composite itself, as Kotlin's `return if (…)` is processed as the `if`; its branch tails are returns in turn.
 
+Decided 2026-12-19 (user): the tail expression is an `EXPRESSION_STATEMENT`, not a return.
+
 `?` stays in the expression text. Extract Method has to treat an extracted `?` like a thrown exception: the extracted function returns `Result`.
 
 **D6. `let` shadowing.** 2,586 `let`s redeclare a name of an earlier `let` in the same block (`let x = x.trim();`). The model has never needed this: Java and C# forbid it, and Kotlin warns. The scope of a variable declaration ends at the next declaration of the same name. Without this, a reference after the second `let` binds to both declarations, which upsets Rename Variable and Extract/Inline Variable.
 
-**D7. Macros.**
+**D7. Macros.** Decided 2026-12-19 (user): as proposed below.
 - In bodies (32,569 calls), a macro call is a `METHOD_INVOCATION` named with the `!` (`assert_eq!`, `vec!`, `format!`, `println!`). If its token tree parses as a comma-separated expression list, the arguments are expressions. That holds for the top macros: `assert_eq`, `assert`, `vec`, `format`, `matches`, `write`, `panic`. Otherwise the call is one token expression, as `LangTokenExpression` is for C#. Not expanding keeps statements as the developer wrote them, as `CppStatusMacros` does for `TF_RET_CHECK`.
   - `assert!`, `assert_eq!`, `assert_ne!`, `debug_assert*!` and `#[should_panic]` are the assertions for test detection.
 - In item position (2,499 calls), a macro can generate items (impls, functions, types). In the corpus:
@@ -189,6 +216,8 @@ Recommendation: (a). A composite tail (`if`/`match`) is the composite itself, as
 - `macro_rules!` definitions are not modelled at first; Rename Macro or Move Macro could be added later (a macro as an operation whose rules are its body).
 
 **D8. `Constants` collisions.** `Constants.METHOD_REFERENCE` is `::`, which in Rust is a path separator (`Vec::new`, `std::mem::take`). RM's string heuristics would read every path as a method reference. `RUST` needs a `METHOD_REFERENCE` that never occurs (or the checks guarded by language), as Python has `::` with no meaning.
+
+Decided 2026-12-19 (user): the statement strings keep the Rust syntax, and `METHOD_REFERENCE` and `LAMBDA_ARROW` are values that never occur.
 
 The other values:
 - `LAMBDA_ARROW` has no Rust equivalent; closures start with `|`.
@@ -205,7 +234,7 @@ Follow the Java model where Rust has the same construct. Use Kotlin's choices fo
 
 Concretely:
 - statements end with `;\n` in the flattened text, as in Java, C# and C++, since Rust statements end with `;`;
-- tail expressions are flattened as returns without `return` (D5);
+- tail expressions are expression statements (D5);
 - Java `CodeElementType`s are reused wherever the construct is the same;
 - no new element type is added where an existing one carries the same meaning.
 
@@ -229,7 +258,7 @@ There are two options. Both read `RustSyntaxNode`, and both need the typed acces
     - LangAST is a second tree, built by per-language builders; C# has three builders, for declarations, statements and expressions.
     - Rust needs Lang nodes for `impl`, `match` arms with patterns, `let … else`, tail expressions and macro calls. Following the redesign, nodes only one language builds should be classes of their own, not fields on shared nodes.
 
-To be decided with the user in step 1. (a) keeps the typed rust-analyzer tree as the only tree; (b) shares the body processing with Python and C#.
+Decided 2026-12-19 (user): (a). It keeps the typed rust-analyzer tree as the only tree; (b) would have shared the body processing with Python and C#.
 
 §4.2 to §4.5 use the class names of (a). With (b), the same content goes into the builders and `RustLangVisitor`.
 
@@ -260,7 +289,7 @@ Typed accessors: rust-analyzer's `syntax/src/ast/generated/nodes.rs` (generated 
 - `match` → `WHEN_STATEMENT`, arms → `WHEN_ENTRY` with the pattern (and guard) as the condition, and the arm body as statements; an arm `p => e,` holds `e` as one statement;
 - `while`, `while let` → `WHILE_STATEMENT`; `loop` → `WHILE_STATEMENT` with no condition; `for p in e` → `ENHANCED_FOR_STATEMENT` (with destructuring);
 - labels → `LABELED_STATEMENT`; `break 'a v` → `BREAK_STATEMENT` with its value; `continue` → `CONTINUE_STATEMENT`;
-- `return` → `RETURN_STATEMENT`; tail expressions → returns (D5);
+- `return` → `RETURN_STATEMENT`; tail expressions → `EXPRESSION_STATEMENT` (D5);
 - nested `fn`, `struct`, `use` and `const` in a body → nested operations, classes, imports and locals;
 - macro calls as statements → `EXPRESSION_STATEMENT` of the call (D7).
 
@@ -322,7 +351,7 @@ Because the syntax tree is lossless, the flattener prints from tokens. It has th
 - a single-expression arm block `{ e }` prints as `e`, if the dataset shows that `rustfmt`'s `match_arm_blocks` changes are noise;
 - string literals, raw strings and byte strings are kept as written;
 - `self.` stays as written; unlike Java's `this.`, it is never implicit;
-- the tail of a body prints as a return without `return` (D5);
+- the tail of a body prints as an expression statement (D5);
 - a macro call prints its token tree with the same canonical spacing, so a reformatted `vec![…]` or `assert_eq!(…)` is unchanged;
 - imports are one `UMLImport` per leaf (§4.2), so `use` regrouping changes no import.
 

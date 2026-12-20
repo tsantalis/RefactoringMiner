@@ -89,11 +89,13 @@ function setAllFoldings(config, leftEditor, rightEditor) {
             }));
         },
     };
-    //Assume both languages are the same
-    var languageId = rightEditor.getModel().getLanguageId();
-    if (!monaco.languages.getLanguages().some(lang => lang.id === languageId && lang.foldingRangeProvider)) {
-        monaco.languages.registerFoldingRangeProvider(languageId, foldingRangeProvider);
-    }
+    //the two sides of a migration (e.g., Java to Kotlin) have different languages, and a side without the provider would
+    //fold every block of the language's default folding
+    new Set([leftEditor.getModel().getLanguageId(), rightEditor.getModel().getLanguageId()]).forEach(languageId => {
+        if (!monaco.languages.getLanguages().some(lang => lang.id === languageId && lang.foldingRangeProvider)) {
+            monaco.languages.registerFoldingRangeProvider(languageId, foldingRangeProvider);
+        }
+    });
 }
 
 //expanding collapsed code in one side expands the code mapped to it in the other side, so that the two sides do not drift apart

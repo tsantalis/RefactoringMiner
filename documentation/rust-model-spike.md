@@ -1,6 +1,6 @@
 # Spike: a RefactoringMiner model for Rust
 
-Date: 2026-12-19. Status: steps 1 (infrastructure) and 2 (declarations) done; D1 to D5, D7, D8 and D10 decided; D6 and D9 open.
+Date: 2026-12-19. Status: steps 1 (infrastructure) and 2 (declarations) done, step 3 (bodies) in progress; D1 to D8 and D10 decided; D9 open.
 
 This spike builds on the parser spike ([rust-parser-spike.md](rust-parser-spike.md)), which ported three things to Java (`extension.base.lang.rust`):
 - rust-analyzer's lexer and parser (lossless syntax tree, `RustSyntaxNode`);
@@ -21,9 +21,11 @@ Decisions (§3.1, §4.1):
   - D3, enum variants: unit and tuple variants are `UMLEnumConstant`s; record variants are nested classes.
   - D2, methods: the `self` kind is a modifier; `new` is not a constructor; `pub(super)` and `pub(in path)` are `PACKAGE`.
   - D5, tail expressions: an expression statement, not a return. This was not the recommendation (a): implicit returns are not returns for Extract Method's return analysis, and `return e;` ↔ `e` is a statement change.
+    - Refined 2026-12-19 (user), after step 3 showed that Extract Method missed extracted functions ending with a tail: the Kotlin model. A function whose body is only an expression has it as its expression (`FUNCTION_INITIALIZER_EXPRESSION`), as a Kotlin `fun f() = e`, which the Extract/Inline Method mapper already handles; a body that is only an `if`, `match`, block or loop is a body holding its composite, as a Kotlin `= when`. A tail after statements stays an expression statement.
   - D7, macros: calls in bodies are invocations; item-position calls to a `macro_rules!` of the same repository are expanded.
   - D8, `Constants`: the statement strings keep the Rust syntax, and `RUST.METHOD_REFERENCE` and `LAMBDA_ARROW` are values that never occur (`\u0000::\u0000`, `\u0000->\u0000`), so the Java heuristics on method references and lambda arrows stay off for Rust.
-- Open: D6 (`let` shadowing, step 3) and D9 (`#[cfg]` variants, step 6).
+  - D6, `let` shadowing: the scope of a `let`'s bindings ends with the next `let` of the same name in the same block, which is in it (`let x = x + 1;`); a later reference binds only to the second `let`.
+- Open: D9 (`#[cfg]` variants, step 6).
 
 Steps:
 - [x] 1. Infrastructure: `.rs` files, `Constants.RUST`, module paths from file paths, typed accessors over the syntax tree, `LocationInfo` from `RustSyntaxNode` (§4.1, §4.6). Done 2026-12-19.
@@ -59,7 +61,33 @@ Steps:
   - Corpus: the 2,436 files give no exception in 1.4 s: 3,245 module classes, 3,191 structs, 1,225 enums (523 record variants), 325 traits, 4 unions, 911 parts, 39,749 operations (7,711 named after a trait, 12,930 tests), 9,857 attributes, 4,218 enum constants, 1,587 type aliases, 5,769 realizations. These are exactly the items outside bodies and macro calls; the 792 functions, 543 structs, 166 enums and 5 traits inside function bodies or macro token trees are nested declarations of step 3 and expansions of step 6.
   - Refactorings without bodies (`RustFileProcessorTest`): Rename Class, Move Class (a file renamed moves its module class and its types), Move Method (equal signatures), Change Attribute Type, Change Return Type, and Extract Partial Class with the Move Methods for an impl block moved to another file. Rename Method, Rename Attribute, Add Parameter and renamed variants need the bodies (step 3).
   - Open for later steps: `#[cfg]` variants (D9, step 6), item-position macro expansions (D7, step 6), attribute arguments, comments distributed to the declarations.
-- [ ] 3. Statements, expressions, patterns + `RustOperationBody` + `RustVisitor` + `RustFlattener` (milestone: method-body refactorings).
+- [ ] 3. Statements, expressions, patterns + `RustOperationBody` + `RustVisitor` + `RustFlattener` (milestone: method-body refactorings). In progress 2026-12-19.
+  - `RustFlattener`: one-line text from the tokens, with canonical spacing (binary operators, `=`, `=>`, `->`, `, `, `: `, closure bars, keywords after brackets) and without trailing commas, attributes or doc comments, so that rustfmt and line breaks do not change statements. A macro call whose arguments parse prints them as expressions (`assert_eq!(a + 1, b)` for `assert_eq!(a+1,b)`).
+  - `RustMacroArguments` (D7): the token tree of a body macro call is parsed as `g(…)`, or `[…]` for brackets (`vec![0; n]`), padded to the call's offsets, so that the argument nodes have the file's offsets for their locations and text. In the corpus, 32,510 of 35,534 body macro calls have arguments or none; the other 3,024 (8.5%) are DSLs (`T![…]`, `quote!`, clap's `arg!`, `select!`), `matches!` (a pattern argument) and tracing macros with `?x`/`%x` fields, which stay calls without arguments.
+  - `RustVisitor` implements `ExpressionElements`, as `CppVisitor` does:
+    - `a.f(x)` is a call with the receiver `a`; the sub-expressions of a chain are the calls after its first variable (`[iter()]` for `v.iter().map(f)`);
+    - `T::f(x)`, `Self::f(x)` and `f(x)` are calls with the qualifier as the receiver; a call of an upper-case name (`Meters(1.0)`, `Some(x)`) and a struct expression (`Point { x, y: 0 }`) are creations;
+    - `name!(…)` is a call named with the `!`;
+    - names are variables, `a.b.c` and `self.x` are field accesses, `self` is the this-expression and `None` the null literal;
+    - operators, casts, `?` (postfix), `&`/`*`/`!`/`-` (prefix), indexing, tuples, literals and closures (`LambdaExpressionObject`) are collected as for Java;
+    - patterns declare variables and are not variables themselves; items declared in a body are not visited.
+  - `RustOperationBody`:
+    - blocks are `BLOCK`s;
+    - `let` is a `VARIABLE_DECLARATION_STATEMENT` declaring the bindings of its pattern; a single binding has the `let`'s type, or `Inferred`, and the initializer;
+    - `if`, `if let` and let chains are `IF_STATEMENT`s, and an `else if` is nested; the bindings of the let expressions are declared for the then branch;
+    - `match` is a `WHEN_STATEMENT` with a `WHEN_ENTRY` per arm, whose conditions are the pattern and the guard, and whose expression is a non-block body; the arm's bindings are declared by the entry;
+    - `while`, `while let` and `loop` are `WHILE_STATEMENT`s, and `for` is an `ENHANCED_FOR_STATEMENT` declaring its pattern's bindings; labels are `LABELED_STATEMENT`s;
+    - `return`, `break` and `continue` are their statements; the tail expression is an `EXPRESSION_STATEMENT` (D5), and a body that is only an expression other than an `if`, `match`, block or loop is the function's `FUNCTION_INITIALIZER_EXPRESSION` instead of a body, as for Kotlin;
+    - an `if`, `match`, loop or block that initializes a `let`, is returned or assigned is a composite before its statement, as for Kotlin;
+    - D6: the scope of a `let` binding ends with the next `let` of the same name in the block, and that `let` removes it from the active declarations;
+    - `let … else { … }`: the declaration, then the else block.
+  - New language-neutral constructors: `StatementObject` from a location, text and `ExpressionElements`; `CompositeStatementObject` from a location; `LeafExpression`, `ObjectCreation` and `OperationInvocation` from parser-located parts; `LambdaExpressionObject` for Rust closures.
+  - `OperationInvocation.matchesOperation`: `Self::f(…)` calls the associated function `f` of the caller's type (Rust only).
+  - Function bodies and `const`/`static` initializers are in the model; an operation holds the comments inside it.
+  - Corpus (2,436 files): no failures; 6 s for the whole model, against 1.4 s for declarations only. 39,243 functions with a block: 13,865 expression functions and 25,378 bodies. In the bodies: 41,380 `let` statements, 63,915 expression statements, 4,077 returns, 10,867 `if`s, 5,785 `match`es (19,490 arms), 3,341 loops, 215,330 calls, 34,043 macro calls, 32,616 creations, 12,358 closures.
+  - Detected in tests (`RustFileProcessorTest.methodBodyRefactorings`): Rename Method, Rename Variable, Rename Attribute, Add Parameter, Extract Variable, Inline Variable, Extract Method (called as `self.f(…)` or `Self::f(…)`, with a `return` or an expression function), Inline Method, Extract And Move Method (to a free function).
+  - Rejected: ending the text of a tail statement with `;`, which also detected the extraction of an expression function, but gave the tail `x` and the statement `x;` the same text.
+  - Open: nested items in bodies (FN 792, STRUCT 543, ENUM 166, TRAIT 5) are skipped; `matches!` patterns as arguments.
 - [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
 - [ ] 5. Commented-out and uncommented code (§7).
 - [ ] 6. Macros in the model, and `#[cfg]` variants (§8).
@@ -213,11 +241,11 @@ Options:
 
 Recommendation: (a). A composite tail (`if`/`match`) is the composite itself, as Kotlin's `return if (…)` is processed as the `if`; its branch tails are returns in turn.
 
-Decided 2026-12-19 (user): the tail expression is an `EXPRESSION_STATEMENT`, not a return.
+Decided 2026-12-19 (user): the tail expression is an `EXPRESSION_STATEMENT`, not a return. Refined the same day (user): a body that is only an expression is the function's expression, as for a Kotlin `fun f() = e` (13,865 of the 39,243 functions with a body in the corpus).
 
 `?` stays in the expression text. Extract Method has to treat an extracted `?` like a thrown exception: the extracted function returns `Result`.
 
-**D6. `let` shadowing.** 2,586 `let`s redeclare a name of an earlier `let` in the same block (`let x = x.trim();`). The model has never needed this: Java and C# forbid it, and Kotlin warns. The scope of a variable declaration ends at the next declaration of the same name. Without this, a reference after the second `let` binds to both declarations, which upsets Rename Variable and Extract/Inline Variable.
+**D6. `let` shadowing.** 2,586 `let`s redeclare a name of an earlier `let` in the same block (`let x = x.trim();`). The model has never needed this: Java and C# forbid it, and Kotlin warns. The scope of a variable declaration ends at the next declaration of the same name. Decided 2026-12-19 (user): the scope ends with the next `let` of the same name in the same block. Without this, a reference after the second `let` binds to both declarations, which upsets Rename Variable and Extract/Inline Variable.
 
 **D7. Macros.** Decided 2026-12-19 (user): as proposed below.
 - In bodies (32,569 calls), a macro call is a `METHOD_INVOCATION` named with the `!` (`assert_eq!`, `vec!`, `format!`, `println!`). If its token tree parses as a comma-separated expression list, the arguments are expressions. That holds for the top macros: `assert_eq`, `assert`, `vec`, `format`, `matches`, `write`, `panic`. Otherwise the call is one token expression, as `LangTokenExpression` is for C#. Not expanding keeps statements as the developer wrote them, as `CppStatusMacros` does for `TF_RET_CHECK`.

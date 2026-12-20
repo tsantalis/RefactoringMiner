@@ -1,0 +1,516 @@
+package gr.uom.java.xmi.decomposition;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import extension.base.lang.rust.RustSyntaxNode;
+import extension.base.lang.rust.SyntaxKind;
+import extension.base.lang.rust.ast.RustAst;
+import gr.uom.java.xmi.InferredType;
+import gr.uom.java.xmi.LocationInfo;
+import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.UMLComment;
+import gr.uom.java.xmi.UMLType;
+import gr.uom.java.xmi.VariableDeclarationContainer;
+
+//the body of a Rust function or closure (step 3 of the Rust model spike): blocks are BLOCK composites; let is a variable declaration statement declaring
+//the bindings of its pattern, whose scope ends at the next let of the same name in the same block (D6); if, if let and let chains are if statements whose
+//pattern bindings are declared for the then branch; match is a when statement with an entry per arm; while, while let and loop are while statements and for
+//is an enhanced for; a label is a labeled statement; the tail expression of a block is an expression statement (D5); an if, match, loop or block initializing
+//a let or returned is a composite placed before its statement, as for Kotlin
+public class RustOperationBody extends OperationBody {
+	private final String sourceFolder;
+	private final String filePath;
+	private final String fileContent;
+
+	public RustOperationBody(String sourceFolder, String filePath, RustSyntaxNode block, VariableDeclarationContainer container,
+			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
+		this.sourceFolder = sourceFolder;
+		this.filePath = filePath;
+		this.fileContent = fileContent;
+		this.container = container;
+		this.comments = container.getComments();
+		this.compositeStatement = new CompositeStatementObject(location(block, CodeElementType.BLOCK), 0, fileContent);
+		this.compositeStatement.setOwner(container);
+		this.bodyHashCode = RustFlattener.flatten(block, fileContent).hashCode();
+		this.activeVariableDeclarations = new HashMap<>(activeVariableDeclarations);
+		addAllInActiveVariableDeclarations(container.getParameterDeclarationList());
+		processBlockStatements(compositeStatement, block);
+		for(AbstractCall invocation : getAllOperationInvocations()) {
+			if(invocation.isAssertion()) {
+				containsAssertion = true;
+				break;
+			}
+		}
+		this.activeVariableDeclarations = null;
+	}
+
+	//the statements of a block and its tail expression; the bindings of a let are active until the end of the block, while a later let of the same name ends them
+	private void processBlockStatements(CompositeStatementObject parent, RustSyntaxNode block) {
+		RustAst.BlockExpr blockExpr = RustAst.cast(block, RustAst.BlockExpr.class);
+		if(blockExpr == null) {
+			return;
+		}
+		List<RustSyntaxNode> statements = new ArrayList<>();
+		for(RustAst.Stmt statement : blockExpr.statements()) {
+			statements.add(statement.syntax());
+		}
+		if(blockExpr.tailExpr() != null) {
+			statements.add(blockExpr.tailExpr().syntax());
+		}
+		int blockEnd = block.end();
+		Map<String, List<VariableDeclaration>> declaredInBlock = new HashMap<>();
+		for(int i = 0; i < statements.size(); i++) {
+			RustSyntaxNode statement = statements.get(i);
+			if(statement.kind() == SyntaxKind.LET_STMT) {
+				List<VariableDeclaration> declarations = processLet(parent, statement, statements, i, blockEnd);
+				for(VariableDeclaration declaration : declarations) {
+					List<VariableDeclaration> shadowed = declaredInBlock.remove(declaration.getVariableName());
+					if(shadowed != null) {
+						removeAllFromActiveVariableDeclarations(shadowed);
+					}
+				}
+				for(VariableDeclaration declaration : declarations) {
+					declaredInBlock.computeIfAbsent(declaration.getVariableName(), k -> new ArrayList<>()).add(declaration);
+				}
+			}
+			else {
+				processStatement(parent, statement);
+			}
+		}
+		for(List<VariableDeclaration> declarations : declaredInBlock.values()) {
+			removeAllFromActiveVariableDeclarations(declarations);
+		}
+	}
+
+	//let p: T = e else { … }; with the composite of an initializer if, match, loop or block placed before it, and the else block after it
+	private List<VariableDeclaration> processLet(CompositeStatementObject parent, RustSyntaxNode statement, List<RustSyntaxNode> statements, int index, int blockEnd) {
+		assignComments(parent);
+		RustAst.LetStmt let = RustAst.cast(statement, RustAst.LetStmt.class);
+		if(let.initializer() != null) {
+			processValue(parent, let.initializer().syntax());
+		}
+		StatementObject child = leaf(parent, statement, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
+		List<VariableDeclaration> declarations = new ArrayList<>();
+		if(let.pat() != null) {
+			List<RustSyntaxNode> bindings = bindings(let.pat().syntax(), fileContent);
+			boolean single = bindings.size() == 1 && bindings.get(0) == let.pat().syntax();
+			for(RustSyntaxNode binding : bindings) {
+				String name = bindingName(binding, fileContent);
+				int scopeEnd = scopeEnd(name, statements, index, blockEnd);
+				UMLType type = single && let.ty() != null ? UMLType.extractRustTypeObject(RustFlattener.flatten(let.ty().syntax(), fileContent).replace("::", "."),
+						location(let.ty().syntax(), CodeElementType.TYPE)) : new InferredType();
+				LocationInfo locationInfo;
+				if(single) {
+					int start = binding.start();
+					int end = let.initializer() != null ? let.initializer().syntax().end() : let.ty() != null ? let.ty().syntax().end() : binding.end();
+					locationInfo = new LocationInfo(sourceFolder, filePath, start, end - start, end, CodeElementType.VARIABLE_DECLARATION_STATEMENT, fileContent);
+				}
+				else {
+					locationInfo = location(binding, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
+				}
+				VariableDeclaration declaration = declaration(binding, name, type, locationInfo, scopeEnd);
+				if(single && let.initializer() != null) {
+					declaration.setInitializer(RustVisitor.expression(sourceFolder, filePath, let.initializer().syntax(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER,
+							container, activeVariableDeclarations, fileContent));
+				}
+				child.addVariableDeclaration(declaration);
+				declarations.add(declaration);
+			}
+		}
+		addStatementInVariableScopes(child);
+		addAllInActiveVariableDeclarations(declarations);
+		if(let.letElse() != null && let.letElse().blockExpr() != null) {
+			processStatement(parent, let.letElse().blockExpr().syntax());
+		}
+		return declarations;
+	}
+
+	//the scope of a binding of the let at the index ends with the next let of the same name in the block, which is in its scope, i.e., let x = x + 1
+	private int scopeEnd(String name, List<RustSyntaxNode> statements, int index, int blockEnd) {
+		for(int i = index + 1; i < statements.size(); i++) {
+			RustSyntaxNode statement = statements.get(i);
+			if(statement.kind() == SyntaxKind.LET_STMT) {
+				RustAst.LetStmt let = RustAst.cast(statement, RustAst.LetStmt.class);
+				if(let.pat() != null) {
+					for(RustSyntaxNode binding : bindings(let.pat().syntax(), fileContent)) {
+						if(bindingName(binding, fileContent).equals(name)) {
+							return statement.end();
+						}
+					}
+				}
+			}
+		}
+		return blockEnd;
+	}
+
+	private void processStatement(CompositeStatementObject parent, RustSyntaxNode statement) {
+		assignComments(parent);
+		if(RustVisitor.ITEMS.contains(statement.kind())) {
+			//the items declared in a body, i.e., a nested fn or struct, are not statements
+			return;
+		}
+		RustSyntaxNode expression = statement;
+		if(statement.kind() == SyntaxKind.EXPR_STMT) {
+			RustAst.ExprStmt exprStmt = RustAst.cast(statement, RustAst.ExprStmt.class);
+			if(exprStmt.expr() == null) {
+				return;
+			}
+			expression = exprStmt.expr().syntax();
+		}
+		switch(expression.kind()) {
+			case BLOCK_EXPR -> {
+				RustAst.BlockExpr block = RustAst.cast(expression, RustAst.BlockExpr.class);
+				if(block.label() != null) {
+					CompositeStatementObject labeled = labeled(parent, expression, block.label());
+					processBlock(labeled, expression);
+				}
+				else {
+					processBlock(parent, expression);
+				}
+			}
+			case IF_EXPR -> processIf(parent, expression);
+			case MATCH_EXPR -> processMatch(parent, expression);
+			case WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> {
+				RustSyntaxNode label = labelOf(expression);
+				if(label != null) {
+					processLoop(labeled(parent, expression, RustAst.cast(label, RustAst.Label.class)), expression);
+				}
+				else {
+					processLoop(parent, expression);
+				}
+			}
+			case RETURN_EXPR -> {
+				RustAst.ReturnExpr returnExpr = RustAst.cast(expression, RustAst.ReturnExpr.class);
+				if(returnExpr.expr() != null) {
+					processValue(parent, returnExpr.expr().syntax());
+				}
+				addStatementInVariableScopes(leaf(parent, statement, CodeElementType.RETURN_STATEMENT));
+			}
+			case BREAK_EXPR -> {
+				RustAst.BreakExpr breakExpr = RustAst.cast(expression, RustAst.BreakExpr.class);
+				if(breakExpr.expr() != null) {
+					processValue(parent, breakExpr.expr().syntax());
+				}
+				addStatementInVariableScopes(leaf(parent, statement, CodeElementType.BREAK_STATEMENT));
+			}
+			case CONTINUE_EXPR -> addStatementInVariableScopes(leaf(parent, statement, CodeElementType.CONTINUE_STATEMENT));
+			case BIN_EXPR -> {
+				//an assignment of an if or match, i.e., x = match y { … };
+				RustAst.BinExpr binary = RustAst.cast(expression, RustAst.BinExpr.class);
+				if(binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null) {
+					processValue(parent, binary.rhs().syntax());
+				}
+				addStatementInVariableScopes(leaf(parent, statement, CodeElementType.EXPRESSION_STATEMENT));
+			}
+			default -> addStatementInVariableScopes(leaf(parent, statement, CodeElementType.EXPRESSION_STATEMENT));
+		}
+	}
+
+	//the if, match, loop or block whose value initializes a let, is returned or assigned, as a composite before the statement
+	private void processValue(CompositeStatementObject parent, RustSyntaxNode value) {
+		switch(value.kind()) {
+			case IF_EXPR -> processIf(parent, value);
+			case MATCH_EXPR -> processMatch(parent, value);
+			case WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> processLoop(parent, value);
+			case BLOCK_EXPR -> processBlock(parent, value);
+			default -> {}
+		}
+	}
+
+	private void processBlock(CompositeStatementObject parent, RustSyntaxNode block) {
+		CompositeStatementObject child = composite(parent, block, CodeElementType.BLOCK);
+		addStatementInVariableScopes(child);
+		processBlockStatements(child, block);
+	}
+
+	private CompositeStatementObject labeled(CompositeStatementObject parent, RustSyntaxNode node, RustAst.Label label) {
+		CompositeStatementObject child = composite(parent, node, CodeElementType.LABELED_STATEMENT);
+		if(label.lifetime() != null) {
+			child.setLabel(fileContent.substring(label.lifetime().syntax().start(), label.lifetime().syntax().end()));
+		}
+		addStatementInVariableScopes(child);
+		return child;
+	}
+
+	private static RustSyntaxNode labelOf(RustSyntaxNode loop) {
+		for(RustSyntaxNode child : loop.children()) {
+			if(child.kind() == SyntaxKind.LABEL) {
+				return child;
+			}
+		}
+		return null;
+	}
+
+	//if c { … } else if let Some(x) = o { … } else { … }; the bindings of the let expressions in the condition are declared for the then branch
+	private void processIf(CompositeStatementObject parent, RustSyntaxNode node) {
+		RustAst.IfExpr ifExpr = RustAst.cast(node, RustAst.IfExpr.class);
+		CompositeStatementObject child = composite(parent, node, CodeElementType.IF_STATEMENT);
+		List<VariableDeclaration> declarations = new ArrayList<>();
+		if(ifExpr.condition() != null) {
+			child.addExpression(RustVisitor.expression(sourceFolder, filePath, ifExpr.condition().syntax(), CodeElementType.IF_STATEMENT_CONDITION,
+					container, activeVariableDeclarations, fileContent));
+			int scopeEnd = ifExpr.thenBranch() != null ? ifExpr.thenBranch().syntax().end() : node.end();
+			for(RustSyntaxNode let : letExpressions(ifExpr.condition().syntax())) {
+				declarations.addAll(patternDeclarations(let, scopeEnd));
+			}
+		}
+		for(VariableDeclaration declaration : declarations) {
+			child.addVariableDeclaration(declaration);
+		}
+		addStatementInVariableScopes(child);
+		addAllInActiveVariableDeclarations(declarations);
+		if(ifExpr.thenBranch() != null) {
+			processBlock(child, ifExpr.thenBranch().syntax());
+		}
+		removeAllFromActiveVariableDeclarations(declarations);
+		RustSyntaxNode elseBranch = ifExpr.elseBranch() != null ? ifExpr.elseBranch().syntax() : null;
+		if(elseBranch != null) {
+			if(elseBranch.kind() == SyntaxKind.IF_EXPR) {
+				processIf(child, elseBranch);
+			}
+			else {
+				processBlock(child, elseBranch);
+			}
+		}
+	}
+
+	//the bindings of the pattern of a let expression, i.e., x of let Some(x) = o
+	private List<VariableDeclaration> patternDeclarations(RustSyntaxNode let, int scopeEnd) {
+		RustAst.LetExpr letExpr = RustAst.cast(let, RustAst.LetExpr.class);
+		List<VariableDeclaration> declarations = new ArrayList<>();
+		if(letExpr.pat() != null) {
+			declarations.addAll(declarations(letExpr.pat().syntax(), null, scopeEnd, CodeElementType.SINGLE_VARIABLE_DECLARATION));
+		}
+		return declarations;
+	}
+
+	//the let expressions of a condition, i.e., both of let Some(a) = x && let Some(b) = y, without those of nested closures or blocks
+	private static List<RustSyntaxNode> letExpressions(RustSyntaxNode condition) {
+		List<RustSyntaxNode> lets = new ArrayList<>();
+		if(condition.kind() == SyntaxKind.LET_EXPR) {
+			lets.add(condition);
+		}
+		else if(condition.kind() == SyntaxKind.BIN_EXPR || condition.kind() == SyntaxKind.PAREN_EXPR) {
+			for(RustSyntaxNode child : condition.children()) {
+				if(!child.isToken()) {
+					lets.addAll(letExpressions(child));
+				}
+			}
+		}
+		return lets;
+	}
+
+	//match e { p if g => e, p => { … } } as a when statement with the subject e, and an entry per arm, whose conditions are the pattern and the guard
+	private void processMatch(CompositeStatementObject parent, RustSyntaxNode node) {
+		RustAst.MatchExpr matchExpr = RustAst.cast(node, RustAst.MatchExpr.class);
+		CompositeStatementObject child = composite(parent, node, CodeElementType.WHEN_STATEMENT);
+		if(matchExpr.expr() != null) {
+			child.addExpression(RustVisitor.expression(sourceFolder, filePath, matchExpr.expr().syntax(), CodeElementType.WHEN_SUBJECT_EXPRESSION,
+					container, activeVariableDeclarations, fileContent));
+		}
+		addStatementInVariableScopes(child);
+		if(matchExpr.matchArmList() == null) {
+			return;
+		}
+		for(RustAst.MatchArm arm : matchExpr.matchArmList().arms()) {
+			assignComments(child);
+			CompositeStatementObject entry = composite(child, arm.syntax(), CodeElementType.WHEN_ENTRY);
+			List<VariableDeclaration> declarations = new ArrayList<>();
+			if(arm.pat() != null) {
+				entry.addExpression(RustVisitor.expression(sourceFolder, filePath, arm.pat().syntax(), CodeElementType.WHEN_ENTRY_CONDITION,
+						container, activeVariableDeclarations, fileContent));
+				declarations.addAll(declarations(arm.pat().syntax(), null, arm.syntax().end(), CodeElementType.SINGLE_VARIABLE_DECLARATION));
+			}
+			for(VariableDeclaration declaration : declarations) {
+				entry.addVariableDeclaration(declaration);
+			}
+			addAllInActiveVariableDeclarations(declarations);
+			if(arm.guard() != null && arm.guard().condition() != null) {
+				entry.addExpression(RustVisitor.expression(sourceFolder, filePath, arm.guard().condition().syntax(), CodeElementType.WHEN_ENTRY_CONDITION,
+						container, activeVariableDeclarations, fileContent));
+			}
+			RustAst.Expr body = arm.expr();
+			if(body != null) {
+				if(body.syntax().kind() == SyntaxKind.BLOCK_EXPR) {
+					addStatementInVariableScopes(entry);
+					processBlock(entry, body.syntax());
+				}
+				else {
+					//an arm whose value is a match or an if, i.e., A => if c { … } else { … }, has its composite, while its expression is the value of the arm
+					if(body.syntax().kind() == SyntaxKind.MATCH_EXPR || body.syntax().kind() == SyntaxKind.IF_EXPR) {
+						processValue(entry, body.syntax());
+					}
+					entry.addExpression(RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.WHEN_ENTRY_EXPRESSION,
+							container, activeVariableDeclarations, fileContent));
+					addStatementInVariableScopes(entry);
+				}
+			}
+			else {
+				addStatementInVariableScopes(entry);
+			}
+			removeAllFromActiveVariableDeclarations(declarations);
+		}
+	}
+
+	//while c { … } and while let p = e { … } as while statements, loop { … } as a while statement without a condition, for p in e { … } as an enhanced for
+	private void processLoop(CompositeStatementObject parent, RustSyntaxNode node) {
+		List<VariableDeclaration> declarations = new ArrayList<>();
+		CompositeStatementObject child;
+		RustSyntaxNode body;
+		if(node.kind() == SyntaxKind.FOR_EXPR) {
+			RustAst.ForExpr forExpr = RustAst.cast(node, RustAst.ForExpr.class);
+			child = composite(parent, node, CodeElementType.ENHANCED_FOR_STATEMENT);
+			if(forExpr.pat() != null) {
+				declarations.addAll(declarations(forExpr.pat().syntax(), null, node.end(), CodeElementType.SINGLE_VARIABLE_DECLARATION));
+				child.addExpression(RustVisitor.expression(sourceFolder, filePath, forExpr.pat().syntax(), CodeElementType.ENHANCED_FOR_STATEMENT_PARAMETER_NAME,
+						container, activeVariableDeclarations, fileContent));
+			}
+			if(forExpr.iterable() != null) {
+				child.addExpression(RustVisitor.expression(sourceFolder, filePath, forExpr.iterable().syntax(), CodeElementType.ENHANCED_FOR_STATEMENT_EXPRESSION,
+						container, activeVariableDeclarations, fileContent));
+			}
+			body = loopBody(node);
+		}
+		else if(node.kind() == SyntaxKind.WHILE_EXPR) {
+			RustAst.WhileExpr whileExpr = RustAst.cast(node, RustAst.WhileExpr.class);
+			child = composite(parent, node, CodeElementType.WHILE_STATEMENT);
+			if(whileExpr.condition() != null) {
+				child.addExpression(RustVisitor.expression(sourceFolder, filePath, whileExpr.condition().syntax(), CodeElementType.WHILE_STATEMENT_CONDITION,
+						container, activeVariableDeclarations, fileContent));
+				for(RustSyntaxNode let : letExpressions(whileExpr.condition().syntax())) {
+					declarations.addAll(patternDeclarations(let, node.end()));
+				}
+			}
+			body = loopBody(node);
+		}
+		else {
+			child = composite(parent, node, CodeElementType.WHILE_STATEMENT);
+			body = loopBody(node);
+		}
+		for(VariableDeclaration declaration : declarations) {
+			child.addVariableDeclaration(declaration);
+		}
+		addStatementInVariableScopes(child);
+		addAllInActiveVariableDeclarations(declarations);
+		if(body != null) {
+			processBlock(child, body);
+		}
+		removeAllFromActiveVariableDeclarations(declarations);
+	}
+
+	//the body of a loop is its last block, after the iterable or condition, which can be a block, i.e., while { i += 1; i < n } {}
+	private static RustSyntaxNode loopBody(RustSyntaxNode loop) {
+		RustSyntaxNode body = null;
+		for(RustSyntaxNode child : loop.children()) {
+			if(child.kind() == SyntaxKind.BLOCK_EXPR) {
+				body = child;
+			}
+		}
+		return body;
+	}
+
+	//the variables a pattern binds, i.e., a and b of (a, mut b), x of Some(x), x and y of Point { x, y: y }, with their scope ending at the offset
+	private List<VariableDeclaration> declarations(RustSyntaxNode pattern, UMLType type, int scopeEnd, CodeElementType codeElementType) {
+		return declarations(sourceFolder, filePath, pattern, type, scopeEnd, codeElementType, fileContent);
+	}
+
+	//the variables a pattern binds, i.e., the parameters of a closure |(a, b), c|; the type is the type of a pattern that is a single binding
+	static List<VariableDeclaration> declarations(String sourceFolder, String filePath, RustSyntaxNode pattern, UMLType type, int scopeEnd,
+			CodeElementType codeElementType, String fileContent) {
+		List<VariableDeclaration> declarations = new ArrayList<>();
+		for(RustSyntaxNode binding : bindings(pattern, fileContent)) {
+			UMLType bindingType = type != null && binding == pattern ? type : new InferredType();
+			declarations.add(declaration(filePath, binding, bindingName(binding, fileContent), bindingType,
+					new LocationInfo(sourceFolder, filePath, binding, codeElementType, fileContent), scopeEnd));
+		}
+		return declarations;
+	}
+
+	private VariableDeclaration declaration(RustSyntaxNode binding, String name, UMLType type, LocationInfo locationInfo, int scopeEnd) {
+		return declaration(filePath, binding, name, type, locationInfo, scopeEnd);
+	}
+
+	private static VariableDeclaration declaration(String filePath, RustSyntaxNode binding, String name, UMLType type, LocationInfo locationInfo, int scopeEnd) {
+		RustAst.IdentPat identPat = RustAst.cast(binding, RustAst.IdentPat.class);
+		boolean mutable = identPat != null && identPat.mutToken() != null;
+		return new VariableDeclaration(filePath, name, type, locationInfo, scopeEnd, !mutable, new ArrayList<>(), new ArrayList<>());
+	}
+
+	//the variables a pattern binds: its identifier patterns, without those starting with an upper case letter, which name constants and unit variants, i.e., None and MAX
+	static List<RustSyntaxNode> bindings(RustSyntaxNode pattern, String fileContent) {
+		List<RustSyntaxNode> bindings = new ArrayList<>();
+		collectBindings(pattern, bindings, fileContent);
+		return bindings;
+	}
+
+	private static void collectBindings(RustSyntaxNode node, List<RustSyntaxNode> bindings, String fileContent) {
+		if(node.isToken() || node.kind() == SyntaxKind.PATH || node.kind() == SyntaxKind.LITERAL || node.kind() == SyntaxKind.ATTR ||
+				node.kind() == SyntaxKind.MACRO_CALL || node.kind() == SyntaxKind.CONST_BLOCK_PAT) {
+			return;
+		}
+		if(node.kind() == SyntaxKind.IDENT_PAT) {
+			RustAst.IdentPat identPat = RustAst.cast(node, RustAst.IdentPat.class);
+			String name = bindingName(node, fileContent);
+			boolean binding = identPat.mutToken() != null || identPat.refToken() != null || identPat.atToken() != null ||
+					(!name.isEmpty() && !Character.isUpperCase(name.charAt(0)));
+			if(binding) {
+				bindings.add(node);
+			}
+		}
+		for(RustSyntaxNode child : node.children()) {
+			collectBindings(child, bindings, fileContent);
+		}
+	}
+
+	static String bindingName(RustSyntaxNode identPat, String fileContent) {
+		for(RustSyntaxNode child : identPat.children()) {
+			if(child.kind() == SyntaxKind.NAME) {
+				RustSyntaxNode token = child.firstToken();
+				return token != null ? fileContent.substring(token.start(), token.end()) : "";
+			}
+		}
+		return "";
+	}
+
+	private CompositeStatementObject composite(CompositeStatementObject parent, RustSyntaxNode node, CodeElementType codeElementType) {
+		CompositeStatementObject child = new CompositeStatementObject(location(node, codeElementType), parent.getDepth() + 1, fileContent);
+		parent.addStatement(child);
+		return child;
+	}
+
+	private StatementObject leaf(CompositeStatementObject parent, RustSyntaxNode statement, CodeElementType codeElementType) {
+		RustVisitor visitor = new RustVisitor(sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+		visitor.visit(statement);
+		StatementObject child = new StatementObject(location(statement, codeElementType), RustFlattener.flatten(statement, fileContent), visitor, parent.getDepth() + 1);
+		parent.addStatement(child);
+		return child;
+	}
+
+	private LocationInfo location(RustSyntaxNode node, CodeElementType codeElementType) {
+		return new LocationInfo(sourceFolder, filePath, node, codeElementType, fileContent);
+	}
+
+	private void assignComments(CompositeStatementObject parent) {
+		if(comments == null) {
+			return;
+		}
+		for(UMLComment comment : comments) {
+			if(comment.getParent() != null && comment.getParent().equals(parent))
+				continue;
+			if(parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
+				if(comment.getParent() != null) {
+					if(!parent.getLocationInfo().subsumes(comment.getParent().getLocationInfo())) {
+						comment.setParent(parent);
+					}
+				}
+				else {
+					comment.setParent(parent);
+				}
+			}
+		}
+	}
+}

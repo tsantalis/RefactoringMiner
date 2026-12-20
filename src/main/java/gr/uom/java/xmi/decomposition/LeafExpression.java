@@ -65,6 +65,12 @@ public class LeafExpression extends AbstractCodeFragment {
 		this.string = string;
 	}
 
+	public LeafExpression(String string, LocationInfo locationInfo, VariableDeclarationContainer container) {
+		super(locationInfo);
+		this.string = string;
+		this.container = container;
+	}
+
 	protected LeafExpression(LocationInfo locationInfo) {
 		super(locationInfo);
 	}

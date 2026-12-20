@@ -10,6 +10,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import gr.uom.java.xmi.decomposition.AbstractCall;
+import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
+import gr.uom.java.xmi.decomposition.AbstractExpression;
+import gr.uom.java.xmi.decomposition.CompositeStatementObject;
+import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import org.junit.jupiter.api.Test;
 import org.refactoringminer.api.Refactoring;
 
@@ -277,5 +282,133 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("Extract Partial Class\tgeo/src/norm.rs from class geo.shapes.Point in geo/src/shapes.rs",
 				"Move Method\tpublic norm() : f64 from class geo.shapes.Point to public norm() : f64 from class geo.shapes.Point"),
 				refactorings(Map.of(FILE, shapes), Map.of(FILE, shapes.replace(norm, ""), "geo/src/norm.rs", "use crate::shapes::Point;\n\nimpl Point {\n" + norm + "}\n")));
+	}
+
+	private static final String PARSER = """
+			pub struct Parser {
+			    tokens: Vec<String>,
+			    pos: usize,
+			}
+
+			impl Parser {
+			    pub fn new(tokens: Vec<String>) -> Self {
+			        Parser { tokens, pos: 0 }
+			    }
+
+			    pub fn next_token(&mut self) -> Option<String> {
+			        if self.pos < self.tokens.len() {
+			            let token = self.tokens[self.pos].clone();
+			            self.pos += 1;
+			            Some(token)
+			        } else {
+			            None
+			        }
+			    }
+
+			    pub fn parse_all(&mut self) -> Vec<String> {
+			        let mut result = Vec::new();
+			        while let Some(token) = self.next_token() {
+			            let trimmed = token.trim().to_string();
+			            if !trimmed.is_empty() {
+			                result.push(trimmed);
+			            }
+			        }
+			        result
+			    }
+			}
+			""";
+
+	@Test
+	public void methodBodyRefactorings() throws Exception {
+		Map<String, String> before = Map.of(FILE, PARSER);
+		String parser = "geo.shapes.Parser";
+		assertEquals(List.of("Rename Method\tpublic next_token() : Option<String> renamed to public advance() : Option<String> in class " + parser),
+				refactorings(before, Map.of(FILE, PARSER.replace("next_token", "advance"))));
+		assertEquals(List.of("Rename Variable\ttrimmed : Inferred to cleaned : Inferred in method public parse_all() : Vec<String> from class " + parser),
+				refactorings(before, Map.of(FILE, PARSER.replace("trimmed", "cleaned"))));
+		assertEquals(List.of("Rename Attribute\tpos : usize to index : usize in class " + parser),
+				refactorings(before, Map.of(FILE, PARSER.replace("pos", "index"))));
+		assertEquals(List.of("Add Parameter\tskip_empty : bool in method public parse_all(skip_empty bool) : Vec<String> from class " + parser),
+				refactorings(before, Map.of(FILE, PARSER.replace("parse_all(&mut self)", "parse_all(&mut self, skip_empty: bool)")
+						.replace("if !trimmed.is_empty() {", "if !skip_empty || !trimmed.is_empty() {"))));
+		String extractedVariable = PARSER.replace("            let token = self.tokens[self.pos].clone();",
+				"            let current = self.pos;\n            let token = self.tokens[current].clone();");
+		assertEquals(List.of("Extract Variable\tcurrent : Inferred in method public next_token() : Option<String> from class " + parser),
+				refactorings(before, Map.of(FILE, extractedVariable)));
+		assertEquals(List.of("Inline Variable\tcurrent : Inferred in method public next_token() : Option<String> from class " + parser),
+				refactorings(Map.of(FILE, extractedVariable), before));
+		//an associated function called on Self, a free function of the module, and a method called on self
+		String body = "            let trimmed = token.trim().to_string();\n            if !trimmed.is_empty() {\n                result.push(trimmed);\n            }\n";
+		String extracted = "    fn push_trimmed(result: &mut Vec<String>, token: String) {\n        let trimmed = token.trim().to_string();\n" +
+				"        if !trimmed.is_empty() {\n            result.push(trimmed);\n        }\n    }\n\n";
+		assertEquals(List.of("Extract Method\tprivate push_trimmed(result &mut Vec<String>, token String) extracted from public parse_all() : Vec<String> in class " + parser),
+				refactorings(before, Map.of(FILE, PARSER.replace(body, "            Self::push_trimmed(&mut result, token);\n")
+						.replace("    pub fn parse_all", extracted + "    pub fn parse_all"))));
+		assertEquals(List.of("Extract And Move Method\tprivate push_trimmed(result &mut Vec<String>, token String) extracted from public parse_all() : Vec<String> in class " +
+				parser + " & moved to class geo.shapes.__module__"),
+				refactorings(before, Map.of(FILE, PARSER.replace(body, "            push_trimmed(&mut result, token);\n")
+						.replace("impl Parser {", extracted.replace("    ", "") + "impl Parser {"))));
+		assertEquals(List.of("Extract Method\tprivate clean(token &str) : String extracted from public parse_all() : Vec<String> in class " + parser),
+				refactorings(before, Map.of(FILE, PARSER.replace("let trimmed = token.trim().to_string();", "let trimmed = self.clean(&token);")
+						.replace("    pub fn parse_all", "    fn clean(&self, token: &str) -> String {\n        return token.trim().to_string();\n    }\n\n    pub fn parse_all"))));
+		//a function whose body is only an expression has it as its expression, as a Kotlin fun clean(token: String) = token.trim()
+		String clean = "    fn clean(token: &str) -> String {\n        token.trim().to_string()\n    }\n\n";
+		String extractedClean = PARSER.replace("let trimmed = token.trim().to_string();", "let trimmed = Self::clean(&token);")
+				.replace("    pub fn parse_all", clean + "    pub fn parse_all");
+		assertEquals(List.of("Extract Method\tprivate clean(token &str) : String extracted from public parse_all() : Vec<String> in class " + parser),
+				refactorings(before, Map.of(FILE, extractedClean)));
+		assertEquals(List.of("Extract Method\tprivate clean(token &str) : String extracted from public parse_all() : Vec<String> in class " + parser),
+				refactorings(before, Map.of(FILE, PARSER.replace("let trimmed = token.trim().to_string();", "let trimmed = self.clean(&token);")
+						.replace("    pub fn parse_all", clean.replace("clean(token", "clean(&self, token") + "    pub fn parse_all"))));
+		assertEquals(List.of("Inline Method\tprivate clean(token &str) : String inlined to public parse_all() : Vec<String> in class " + parser),
+				refactorings(Map.of(FILE, extractedClean), before));
+		UMLOperation cleanOperation = operationNamed(classNamed(model(Map.of(FILE, extractedClean)), parser), "clean");
+		assertEquals(null, cleanOperation.getBody());
+		assertEquals("token.trim().to_string()", cleanOperation.getDefaultExpression().getString());
+	}
+
+	@Test
+	public void statementsOfBodies() {
+		String source = """
+				fn total(items: &[u32], limit: Option<u32>) -> u32 {
+				    let sum = items.iter().map(|v| v * 2).sum::<u32>();
+				    let sum = sum + 1;
+				    if let Some(max) = limit {
+				        assert_eq!(max  >  0, true, "limit {}", max);
+				    }
+				    match limit {
+				        Some(n) if n > sum => n,
+				        _ => sum,
+				    }
+				}
+				""";
+		UMLModel model = model(Map.of(FILE, source));
+		UMLOperation total = operationNamed(classNamed(model, "geo.shapes.__module__"), "total");
+		CompositeStatementObject body = total.getBody().getCompositeStatement();
+		List<String> statements = body.getStatements().stream().map(s -> s.getLocationInfo().getCodeElementType() + " " + s.getString()).toList();
+		assertEquals(List.of("VARIABLE_DECLARATION_STATEMENT let sum = items.iter().map(|v| v * 2).sum::<u32>();\n",
+				"VARIABLE_DECLARATION_STATEMENT let sum = sum + 1;\n",
+				"IF_STATEMENT if(let Some(max) = limit)",
+				"WHEN_STATEMENT when(limit)"), statements);
+		//the scope of the first sum ends with the let that shadows it, which uses it (D6)
+		VariableDeclaration first = body.getStatements().get(0).getVariableDeclarations().get(0);
+		VariableDeclaration second = body.getStatements().get(1).getVariableDeclarations().get(0);
+		assertEquals(body.getStatements().get(1).getLocationInfo().getEndOffset(), first.getScope().getEndOffset());
+		assertTrue(first.getStatementsInScopeUsingVariable().contains(body.getStatements().get(1)));
+		assertEquals(2, second.getStatementsInScopeUsingVariable().size());
+		//the binding of if let is declared by the if, the macro arguments are expressions
+		CompositeStatementObject ifLet = (CompositeStatementObject)body.getStatements().get(2);
+		assertEquals("max", ifLet.getVariableDeclarations().get(0).getVariableName());
+		AbstractCodeFragment assertion = ifLet.getLeaves().get(0);
+		assertEquals("assert_eq!(max > 0, true, \"limit {}\", max);\n", assertion.getString());
+		AbstractCall call = assertion.getMethodInvocations().get(0);
+		assertEquals("assert_eq!", call.getName());
+		assertEquals(List.of("max > 0", "true", "\"limit {}\"", "max"), call.arguments());
+		//a match arm is an entry whose pattern and guard are its conditions, and n is declared by the arm
+		CompositeStatementObject match = (CompositeStatementObject)body.getStatements().get(3);
+		CompositeStatementObject arm = (CompositeStatementObject)match.getStatements().get(0);
+		assertEquals(List.of("Some(n)", "n > sum", "n"), arm.getExpressions().stream().map(AbstractExpression::getString).toList());
+		assertEquals("n", arm.getVariableDeclarations().get(0).getVariableName());
+		assertEquals(1, total.getAllLambdas().size());
 	}
 }

@@ -278,6 +278,15 @@ public class ObjectCreation extends AbstractCall {
 		this.anonymousClassDeclaration = anonymous;
 	}
 
+	//a creation located and flattened by its parser, i.e., a Rust struct expression Point { x, y: 0 } or tuple struct call Meters(1.0)
+	public ObjectCreation(String string, LocationInfo locationInfo, VariableDeclarationContainer container, UMLType type, List<String> arguments) {
+		super(string, locationInfo);
+		this.container = container;
+		this.type = type;
+		this.arguments = new ArrayList<String>(arguments);
+		this.numberOfArguments = arguments.size();
+	}
+
 	private ObjectCreation(LocationInfo locationInfo) {
 		super(locationInfo);
 	}

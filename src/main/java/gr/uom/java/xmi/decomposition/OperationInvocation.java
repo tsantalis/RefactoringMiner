@@ -711,7 +711,9 @@ public class OperationInvocation extends AbstractCall {
 						}
 					}
 				}
-				return operation.getClassName().endsWith("." + expression) || operation.getClassName().equals(expression) || expression.equals(LANG.THIS);
+				//Self names the type of a Rust impl, i.e., Self::parse(text) calls the associated function parse of the type implemented
+				boolean rustSelfType = LANG.equals(Constants.RUST) && expression.equals("Self") && callerOperation.getClassName().equals(operation.getClassName());
+				return operation.getClassName().endsWith("." + expression) || operation.getClassName().equals(expression) || expression.equals(LANG.THIS) || rustSelfType;
 			}
 			else if(classDiff != null) {
 				if(classDiff.getNextClass().importsType(operation.getClassName() + "." + operationName)) {
@@ -1739,6 +1741,22 @@ public class OperationInvocation extends AbstractCall {
 			//the other called expressions are named by their code, i.e., the string literal of the asm operand "r" (x),
 			//or the macro call IPW2100_FW_NAME("-i") expanded to string literals (Issue #1219)
 			this.methodName = CppVisitor.singleLine(nameExpr.getRawSignature());
+		}
+	}
+
+	//a call located and flattened by its parser, i.e., a Rust call v.iter().map(f), whose receiver v.iter() has the sub-expressions [iter()],
+	//the calls of the chain after the variable starting it, as for the other languages
+	public OperationInvocation(String fullCall, LocationInfo location, VariableDeclarationContainer container, String methodName, String expression,
+			List<String> arguments, List<String> subExpressions, List<UMLType> typeArguments) {
+		this(fullCall, location);
+		this.container = container;
+		this.methodName = methodName;
+		this.expression = expression;
+		this.arguments = new ArrayList<String>(arguments);
+		this.numberOfArguments = arguments.size();
+		this.subExpressions = subExpressions.isEmpty() ? Collections.emptyList() : new ArrayList<String>(subExpressions);
+		for(UMLType typeArgument : typeArguments) {
+			addTypeArgument(typeArgument);
 		}
 	}
 

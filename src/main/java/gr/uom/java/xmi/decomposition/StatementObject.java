@@ -454,6 +454,43 @@ public class StatementObject extends AbstractStatement {
 		setDepth(depth);
 	}
 
+	//a statement modeled from the elements a visitor collected for it, i.e., a Rust statement collected by RustVisitor, with its flattened text
+	public StatementObject(LocationInfo locationInfo, String statement, ExpressionElements elements, int depth) {
+		super(locationInfo);
+		this.variables = compact(elements.getVariables());
+		this.types = compact(elements.getTypes());
+		this.variableDeclarations = compact(elements.getVariableDeclarations());
+		this.methodInvocations = compact(elements.getMethodInvocations());
+		this.anonymousClassDeclarations = compact(elements.getAnonymousClassDeclarations());
+		this.textBlocks = compact(elements.getTextBlocks());
+		this.stringLiterals = compact(elements.getStringLiterals());
+		this.charLiterals = compact(elements.getCharLiterals());
+		this.numberLiterals = compact(elements.getNumberLiterals());
+		this.nullLiterals = compact(elements.getNullLiterals());
+		this.booleanLiterals = compact(elements.getBooleanLiterals());
+		this.typeLiterals = compact(elements.getTypeLiterals());
+		this.creations = compact(elements.getCreations());
+		this.infixExpressions = compact(elements.getInfixExpressions());
+		this.assignments = compact(elements.getAssignments());
+		this.infixOperators = compact(elements.getInfixOperators());
+		this.arrayAccesses = compact(elements.getArrayAccesses());
+		this.prefixExpressions = compact(elements.getPrefixExpressions());
+		this.postfixExpressions = compact(elements.getPostfixExpressions());
+		this.thisExpressions = compact(elements.getThisExpressions());
+		this.arguments = compact(elements.getArguments());
+		this.parenthesizedExpressions = compact(elements.getParenthesizedExpressions());
+		this.castExpressions = compact(elements.getCastExpressions());
+		this.instanceofExpressions = compact(elements.getInstanceofExpressions());
+		this.patternInstanceofExpressions = compact(elements.getPatternInstanceofExpressions());
+		this.tupleLiterals = compact(elements.getTupleLiterals());
+		this.ternaryOperatorExpressions = compact(elements.getTernaryOperatorExpressions());
+		this.lambdas = compact(elements.getLambdas());
+		this.comprehensions = compact(elements.getComprehensions());
+		this.statement = statement.endsWith("\n") ? statement : statement + "\n";
+		this.actualSignature = this.statement;
+		setDepth(depth);
+	}
+
 	@Override
 	public List<AbstractCodeFragment> getLeaves() {
 		List<AbstractCodeFragment> leaves = new ArrayList<AbstractCodeFragment>();

@@ -91,6 +91,16 @@ public class CompositeStatementObject extends AbstractStatement {
 		computeActualSignature(javaFileContent, start, end);
 	}
 
+	//a composite located by its parser, i.e., a Rust if, match or loop
+	public CompositeStatementObject(LocationInfo locationInfo, int depth, String fileContent) {
+		super(locationInfo);
+		this.setDepth(depth);
+		this.statementList = new ArrayList<AbstractStatement>();
+		this.expressionList = new ArrayList<AbstractExpression>();
+		this.variableDeclarations = new ArrayList<VariableDeclaration>();
+		computeActualSignature(fileContent, this.locationInfo.getStartOffset(), this.locationInfo.getEndOffset());
+	}
+
 	private void computeActualSignature(String fileContent, int start, int end) {
 		String whole = fileContent.substring(start, end);
 		if(whole.contains("{")) {

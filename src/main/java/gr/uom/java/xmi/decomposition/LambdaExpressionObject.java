@@ -2,6 +2,7 @@ package gr.uom.java.xmi.decomposition;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -45,6 +46,8 @@ import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstBlockStmt;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeAnn;
 
 import extension.ast.node.LangASTNode;
+import extension.base.lang.rust.RustSyntaxNode;
+import extension.base.lang.rust.ast.RustAst;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
 import extension.ast.node.expression.LangExpression;
 import extension.ast.node.expression.LangLambdaExpression;
@@ -221,6 +224,43 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, reference, CodeElementType.METHOD_REFERENCE);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		this.expression = new AbstractExpression(cu, sourceFolder, filePath, reference, CodeElementType.LAMBDA_EXPRESSION_BODY, this, activeVariableDeclarations, javaFileContent);
+	}
+
+	//a Rust closure |a, (b, c): (u8, u8)| e or move || { … }, whose parameters declare the bindings of their patterns
+	public LambdaExpressionObject(String sourceFolder, String filePath, RustSyntaxNode closure, VariableDeclarationContainer owner, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
+		this.owner = owner;
+		this.asString = RustFlattener.flatten(closure, fileContent);
+		this.locationInfo = new LocationInfo(sourceFolder, filePath, closure, CodeElementType.LAMBDA_EXPRESSION, fileContent);
+		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
+		RustAst.ClosureExpr closureExpr = RustAst.cast(closure, RustAst.ClosureExpr.class);
+		if(closureExpr.paramList() != null) {
+			for(RustAst.Param param : closureExpr.paramList().params()) {
+				if(param.pat() == null) {
+					continue;
+				}
+				UMLType type = param.ty() != null ? UMLType.extractRustTypeObject(RustFlattener.flatten(param.ty().syntax(), fileContent).replace("::", "."),
+						new LocationInfo(sourceFolder, filePath, param.ty().syntax(), CodeElementType.TYPE, fileContent)) : null;
+				for(VariableDeclaration parameter : RustOperationBody.declarations(sourceFolder, filePath, param.pat().syntax(), type, closure.end(),
+						CodeElementType.LAMBDA_EXPRESSION_PARAMETER, fileContent)) {
+					parameter.setParameter(true);
+					this.parameters.add(parameter);
+					this.umlParameters.add(new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", false));
+				}
+			}
+		}
+		RustAst.Expr body = closureExpr.body();
+		if(body != null) {
+			Map<String, Set<VariableDeclaration>> active = new HashMap<>(activeVariableDeclarations);
+			for(VariableDeclaration parameter : this.parameters) {
+				active.computeIfAbsent(parameter.getVariableName(), k -> new HashSet<>()).add(parameter);
+			}
+			if(body instanceof RustAst.BlockExpr && ((RustAst.BlockExpr)body).label() == null) {
+				this.body = new RustOperationBody(sourceFolder, filePath, body.syntax(), this, activeVariableDeclarations, fileContent);
+			}
+			else {
+				this.expression = RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent);
+			}
+		}
 	}
 
 	public LambdaExpressionObject(KtFile ktFile, String sourceFolder, String filePath, KtLambdaExpression lambda, VariableDeclarationContainer owner, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {

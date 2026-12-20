@@ -30,6 +30,8 @@ import extension.base.lang.rust.ast.RustAst.Meta;
 import extension.base.lang.rust.ast.RustAst.Type;
 import extension.umladapter.UMLAdapterUtil;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.decomposition.RustOperationBody;
+import gr.uom.java.xmi.decomposition.RustVisitor;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 
 //the declarations of a Rust file (step 2 of the Rust model spike): the module classes of the file and its inline modules (D4),
@@ -39,6 +41,7 @@ public class RustFileProcessor {
 	private String filePath;
 	private String sourceFolder;
 	private String fileContent;
+	private List<UMLComment> fileComments;
 	private RustModulePath modulePath;
 	//the types declared in the file by qualified name, into which the impl blocks of the file are folded
 	private final Map<String, UMLClass> typesOfFile = new HashMap<>();
@@ -66,7 +69,8 @@ public class RustFileProcessor {
 		if(astDiff) {
 			umlModel.getTreeContextMap().put(filePath, RustTreeGenerator.generate(fileContent, parse));
 		}
-		umlModel.getCommentMap().put(filePath, comments(parse.root));
+		this.fileComments = comments(parse.root);
+		umlModel.getCommentMap().put(filePath, fileComments);
 		RustAst.SourceFile sourceFile = RustAst.cast(parse.root, RustAst.SourceFile.class);
 		LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, 0, fileContent.length(), fileContent.length(), CodeElementType.TYPE_DECLARATION, fileContent);
 		processModule(sourceFile, null, modulePath.getPackageName(), locationInfo);
@@ -265,6 +269,11 @@ public class RustFileProcessor {
 		VariableDeclaration declaration = new VariableDeclaration(filePath, name, umlType, locationInfo, umlClass.getLocationInfo().getEndOffset(), isFinal, annotations((HasAttrs)item, false), new ArrayList<>());
 		declaration.setAttribute(true);
 		attribute.setVariableDeclaration(declaration);
+		RustAst.Expr initializer = item instanceof RustAst.Const constItem ? constItem.body() : item instanceof RustAst.Static staticItem ? staticItem.body() : null;
+		if(initializer != null) {
+			declaration.setInitializer(RustVisitor.expression(sourceFolder, filePath, initializer.syntax(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER,
+					attribute, new HashMap<>(), fileContent));
+		}
 		return attribute;
 	}
 
@@ -482,7 +491,40 @@ public class RustFileProcessor {
 			operation.addParameter(new UMLParameter("return", type(fn.retType().ty()), "return", false));
 		}
 		operation.setStatic(!hasSelf);
+		for(UMLComment comment : fileComments) {
+			if(locationInfo.subsumes(comment.getLocationInfo())) {
+				operation.getComments().add(comment);
+			}
+		}
+		if(fn.body() != null) {
+			RustAst.Expr expression = bodyExpression(fn.body());
+			if(expression != null) {
+				Map<String, Set<VariableDeclaration>> activeParameters = new HashMap<>();
+				for(VariableDeclaration parameter : operation.getParameterDeclarationList()) {
+					activeParameters.computeIfAbsent(parameter.getVariableName(), k -> new HashSet<>()).add(parameter);
+				}
+				operation.setDefaultExpression(RustVisitor.expression(sourceFolder, filePath, expression.syntax(), CodeElementType.FUNCTION_INITIALIZER_EXPRESSION,
+						operation, activeParameters, fileContent));
+			}
+			else {
+				operation.setBody(new RustOperationBody(sourceFolder, filePath, fn.body().syntax(), operation, new HashMap<>(), fileContent));
+			}
+		}
 		return operation;
+	}
+
+	//the expression of a body that is only a tail expression, i.e., t.trim().to_string() of fn clean(t: &str) -> String { t.trim().to_string() }, which is the function's
+	//expression, as for a Kotlin function fun clean(t: String) = t.trim(); a body that is only an if, match, block or loop is a body holding its composite, as for Kotlin's = when
+	private static RustAst.Expr bodyExpression(RustAst.BlockExpr body) {
+		if(body.label() != null || body.unsafeToken() != null || body.asyncToken() != null || body.constToken() != null || body.genToken() != null ||
+				body.tryBlockModifier() != null || !body.statements().isEmpty() || body.tailExpr() == null) {
+			return null;
+		}
+		RustAst.Expr tail = body.tailExpr();
+		return switch(tail.syntax().kind()) {
+			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> null;
+			default -> tail;
+		};
 	}
 
 	private UMLTypeAlias processTypeAlias(RustAst.TypeAlias typeAlias, String packageName, Visibility visibility) {

@@ -574,6 +574,31 @@ public class RustFileProcessorTest {
 				.filter(composite -> composite.getTailExpression() != null).map(composite -> composite.getTailExpression().getString()).toList());
 		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private find(values &[u32]) : u32 from class geo.shapes.__module__"),
 				refactorings(Map.of(FILE, labeled), Map.of(FILE, labeled.replace("doubled", "result"))));
+		//a labeled block or loop whose value initializes a let or is returned is a labeled statement before the statement, as in statement position
+		String labeledValues = """
+				fn first(values: &[u32]) -> u32 {
+				    let found = 'search: {
+				        if values.is_empty() {
+				            break 'search 0;
+				        }
+				        values[0]
+				    };
+				    let index = 'scan: loop {
+				        break 'scan found;
+				    };
+				    return 'end: {
+				        index
+				    };
+				}
+				""";
+		UMLOperation firstValue = model(Map.of(FILE, labeledValues)).getClassList().get(0).getOperations().get(0);
+		List<CompositeStatementObject> labeledStatements = firstValue.getBody().getCompositeStatement().getInnerNodes().stream()
+				.filter(composite -> composite.getLocationInfo().getCodeElementType() == LocationInfo.CodeElementType.LABELED_STATEMENT).toList();
+		assertEquals(List.of("'search", "'scan", "'end"), labeledStatements.stream().map(CompositeStatementObject::getLabel).toList());
+		assertEquals(List.of(LocationInfo.CodeElementType.BLOCK, LocationInfo.CodeElementType.WHILE_STATEMENT, LocationInfo.CodeElementType.BLOCK),
+				labeledStatements.stream().map(composite -> composite.getStatements().get(0).getLocationInfo().getCodeElementType()).toList());
+		assertEquals(List.of("values[0]", "index"), firstValue.getBody().getCompositeStatement().getInnerNodes().stream()
+				.filter(composite -> composite.getTailExpression() != null).map(composite -> composite.getTailExpression().getString()).toList());
 		//the tails of unsafe, async, const, gen and try blocks are tail expressions, while a closure that is only an async block keeps its body
 		String modifiers = """
 				fn read(ptr: *const u32) -> u32 {

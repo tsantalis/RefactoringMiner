@@ -242,27 +242,7 @@ public class RustOperationBody extends OperationBody {
 			expression = exprStmt.expr().syntax();
 		}
 		switch(expression.kind()) {
-			case BLOCK_EXPR -> {
-				RustAst.BlockExpr block = RustAst.cast(expression, RustAst.BlockExpr.class);
-				if(block.label() != null) {
-					CompositeStatementObject labeled = labeled(parent, expression, block.label());
-					processBlock(labeled, expression);
-				}
-				else {
-					processBlock(parent, expression);
-				}
-			}
-			case IF_EXPR -> processIf(parent, expression);
-			case MATCH_EXPR -> processMatch(parent, expression);
-			case WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> {
-				RustSyntaxNode label = labelOf(expression);
-				if(label != null) {
-					processLoop(labeled(parent, expression, RustAst.cast(label, RustAst.Label.class)), expression);
-				}
-				else {
-					processLoop(parent, expression);
-				}
-			}
+			case BLOCK_EXPR, IF_EXPR, MATCH_EXPR, WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> processValue(parent, expression);
 			case RETURN_EXPR -> {
 				RustAst.ReturnExpr returnExpr = RustAst.cast(expression, RustAst.ReturnExpr.class);
 				if(returnExpr.expr() != null) {
@@ -290,13 +270,20 @@ public class RustOperationBody extends OperationBody {
 		}
 	}
 
-	//the if, match, loop or block whose value initializes a let, is returned or assigned, as a composite before the statement
+	//an if, match, loop or block in statement position, or whose value initializes a let, is returned or assigned, as a composite before the statement;
+	//a labeled block or loop is in a labeled statement in both positions, i.e., let found = 'search: { … };
 	private void processValue(CompositeStatementObject parent, RustSyntaxNode value) {
 		switch(value.kind()) {
 			case IF_EXPR -> processIf(parent, value);
 			case MATCH_EXPR -> processMatch(parent, value);
-			case WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> processLoop(parent, value);
-			case BLOCK_EXPR -> processBlock(parent, value);
+			case WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> {
+				RustSyntaxNode label = labelOf(value);
+				processLoop(label != null ? labeled(parent, value, RustAst.cast(label, RustAst.Label.class)) : parent, value);
+			}
+			case BLOCK_EXPR -> {
+				RustAst.BlockExpr block = RustAst.cast(value, RustAst.BlockExpr.class);
+				processBlock(block.label() != null ? labeled(parent, value, block.label()) : parent, value);
+			}
 			default -> {}
 		}
 	}
@@ -417,7 +404,7 @@ public class RustOperationBody extends OperationBody {
 			if(body != null) {
 				if(body.syntax().kind() == SyntaxKind.BLOCK_EXPR) {
 					addStatementInVariableScopes(entry);
-					processBlock(entry, body.syntax());
+					processValue(entry, body.syntax());
 				}
 				else {
 					//an arm whose value is a match or an if, i.e., A => if c { … } else { … }, has its composite, while its expression is the value of the arm

@@ -121,6 +121,8 @@ class CppConditionalBodies {
 			}
 		}
 		Map<Integer, IASTFunctionDefinition> parsed = new HashMap<>();
+		//the stubs that the whole file needs, the only ones that the code parsed again can need, found once instead of once per parse
+		List<CppFileProcessor.Stub> stubs = functionsByBranches.isEmpty() ? List.of() : CppFileProcessor.neededStubs(fileContent);
 		for(Map.Entry<String, List<Function>> entry : functionsByBranches.entrySet()) {
 			char[] content = fileContent.toCharArray();
 			for(int[] range : blankedByBranches.get(entry.getKey())) {
@@ -131,7 +133,7 @@ class CppConditionalBodies {
 			}
 			IASTTranslationUnit reparsed;
 			try {
-				reparsed = CppFileProcessor.parse(filePath, new String(content), astDiff, preamble);
+				reparsed = CppFileProcessor.parse(filePath, new String(content), astDiff, preamble, stubs);
 			}
 			catch(Exception e) {
 				continue;

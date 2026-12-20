@@ -31,6 +31,12 @@ public class UMLModifier implements Serializable, LocationInfoProvider {
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, modifier, CodeElementType.MODIFIER);
 	}
 
+	//a modifier located by its parser, i.e., async or &self of a Rust function
+	public UMLModifier(String keyword, LocationInfo locationInfo) {
+		this.keyword = keyword;
+		this.locationInfo = locationInfo;
+	}
+
 	public String getKeyword() {
 		return keyword;
 	}

@@ -289,6 +289,21 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.actualSignature = name.getRawSignature();
 	}
 
+	//a Rust parameter, field or constant, typed and located by RustFileProcessor, whose scope ends at the end offset,
+	//i.e., the end of its function for a parameter and of its type or module for a field
+	public VariableDeclaration(String filePath, String name, UMLType type, LocationInfo locationInfo, int scopeEndOffset, boolean isFinal,
+			List<UMLAnnotation> annotations, List<UMLModifier> modifiers) {
+		this.annotations = annotations;
+		this.modifiers = modifiers;
+		this.locationInfo = locationInfo;
+		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
+		this.variableName = name;
+		this.type = type;
+		this.isFinal = isFinal;
+		this.scope = new VariableScope(filePath, locationInfo.getStartOffset(), scopeEndOffset);
+		this.actualSignature = name;
+	}
+
 	public VariableDeclaration(String sourceFolder, String filePath, IASTEnumerator enumerator, IASTEnumerationSpecifier enumSpecifier,
 			VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
 		this.annotations = new ArrayList<UMLAnnotation>();

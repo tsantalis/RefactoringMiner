@@ -386,6 +386,17 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return (LeafType)typeObject;
 	}
 
+	//a Rust type in its canonical text, i.e., std.collections.HashMap<K, V> or &'a mut [u8], whose type arguments are between < and >;
+	//a qualified path type, i.e., <T as Iterator>.Item, is one name, since its angle brackets do not hold type arguments
+	public static UMLType extractRustTypeObject(String text, LocationInfo location) {
+		if(text.startsWith("<")) {
+			UMLType typeObject = new LeafType(text, Constants.RUST);
+			typeObject.locationInfo = location;
+			return typeObject;
+		}
+		return extractTypeObject(text, "<", ">", location, Constants.RUST);
+	}
+
 	//a Python type expression, which may be a union of types and may be parenthesized over several lines,
 	//i.e., (int | dict[str, int] | list[int]) is the union of int, dict[str, int] and list[int]
 	public static UMLType extractPythonTypeObject(String expression, LocationInfo location, Constants LANG) {

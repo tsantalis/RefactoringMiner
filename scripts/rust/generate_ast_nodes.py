@@ -80,6 +80,56 @@ EXTRAS = {
         'public Expr start() { RustSyntaxNode op = opToken(); if(op == null) return null; for(RustSyntaxNode child : syntax.children()) { if(child == op) break; if(cast(child) instanceof Expr e) return e; } return null; }',
         'public Expr end() { RustSyntaxNode op = opToken(); if(op == null) return null; boolean after = false; for(RustSyntaxNode child : syntax.children()) { if(child == op) after = true; else if(after && cast(child) instanceof Expr e) return e; } return null; }',
     ],
+    'Fn': [
+        'public BlockExpr body() { return child(syntax, BlockExpr.class); }',
+    ],
+    'Const': [
+        '//the value, i.e., 1 in const N: usize = 1;',
+        'public Expr body() { return child(syntax, Expr.class); }',
+    ],
+    'Static': [
+        'public Expr body() { return child(syntax, Expr.class); }',
+    ],
+    'ClosureExpr': [
+        'public Expr body() { return child(syntax, Expr.class); }',
+    ],
+    'MacroDef': [
+        '//the parameters, i.e., ($x:expr) in macro m($x:expr) { ... }, which only a macro with two token trees has',
+        'public TokenTree args() { List<TokenTree> tts = children(syntax, TokenTree.class); return tts.size() > 1 ? tts.get(0) : null; }',
+        'public TokenTree body() { List<TokenTree> tts = children(syntax, TokenTree.class); return tts.isEmpty() ? null : tts.get(tts.size() - 1); }',
+    ],
+    'ArgList': [
+        'public List<Expr> args() { return children(syntax, Expr.class); }',
+    ],
+    'FormatArgsExpr': [
+        'public List<FormatArgsArg> args() { return children(syntax, FormatArgsArg.class); }',
+    ],
+    'ForExpr': [
+        '//the iterated expression, the first expression, which precedes the loop body; a block alone is the loop body',
+        'public Expr iterable() { List<Expr> exprs = children(syntax, Expr.class); if(exprs.isEmpty()) return null; return exprs.size() > 1 || !(exprs.get(0) instanceof BlockExpr) ? exprs.get(0) : null; }',
+    ],
+    'WhileExpr': [
+        '//the condition, the first expression, which precedes the loop body; a block alone is the loop body',
+        'public Expr condition() { List<Expr> exprs = children(syntax, Expr.class); if(exprs.isEmpty()) return null; return exprs.size() > 1 || !(exprs.get(0) instanceof BlockExpr) ? exprs.get(0) : null; }',
+    ],
+    'MatchGuard': [
+        'public Expr condition() { return child(syntax, Expr.class); }',
+    ],
+    'BlockExpr': [
+        'public List<Stmt> statements() { StmtList list = stmtList(); return list == null ? List.of() : list.statements(); }',
+        'public Expr tailExpr() { StmtList list = stmtList(); return list == null ? null : list.tailExpr(); }',
+    ],
+    'TypeAnchor': [
+        '//T and Trait in <T as Trait>',
+        'public Type selfTy() { return child(syntax, Type.class); }',
+        'public PathType trait_() { if(asToken() == null) return null; List<Type> types = children(syntax, Type.class); return types.size() > 1 && types.get(1) instanceof PathType pathType ? pathType : null; }',
+    ],
+    'RangePat': [
+        '//the operator, .., ..= or ...',
+        'public RustSyntaxNode opToken() { for(RustSyntaxNode child : syntax.children()) { if(child.isToken() && (child.kind() == SyntaxKind.DOT2 || child.kind() == SyntaxKind.DOT2EQ || child.kind() == SyntaxKind.DOT3)) return child; } return null; }',
+        'public Pat start() { RustSyntaxNode op = opToken(); if(op == null) return null; for(RustSyntaxNode child : syntax.children()) { if(child == op) break; if(cast(child) instanceof Pat p) return p; } return null; }',
+        'public Pat end() { RustSyntaxNode op = opToken(); if(op == null) return null; boolean after = false; for(RustSyntaxNode child : syntax.children()) { if(child == op) after = true; else if(after && cast(child) instanceof Pat p) return p; } return null; }',
+    ],
     'Literal': [
         '//the literal token, the first child that is neither an attribute nor trivia',
         'public RustSyntaxNode token() { for(RustSyntaxNode child : syntax.children()) { if(child.isToken() && !child.kind().isTrivia()) return child; } return null; }',

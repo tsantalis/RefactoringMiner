@@ -397,6 +397,8 @@ public final class RustAst {
         public RustSyntaxNode rParenToken() {
             return token(syntax, SyntaxKind.R_PAREN);
         }
+
+        public List<Expr> args() { return children(syntax, Expr.class); }
     }
 
     public static final class ArrayExpr extends Node implements HasAttrs, Expr {
@@ -882,6 +884,10 @@ public final class RustAst {
         public RustSyntaxNode unsafeToken() {
             return token(syntax, SyntaxKind.UNSAFE_KW);
         }
+
+        public List<Stmt> statements() { StmtList list = stmtList(); return list == null ? List.of() : list.statements(); }
+
+        public Expr tailExpr() { StmtList list = stmtList(); return list == null ? null : list.tailExpr(); }
     }
 
     public static final class BoxPat extends Node implements Pat {
@@ -1136,6 +1142,8 @@ public final class RustAst {
         public RustSyntaxNode staticToken() {
             return token(syntax, SyntaxKind.STATIC_KW);
         }
+
+        public Expr body() { return child(syntax, Expr.class); }
     }
 
     public static final class Const extends Node implements HasAttrs, HasGenericParams, HasName, HasVisibility, AssocItem, Item {
@@ -1174,6 +1182,9 @@ public final class RustAst {
         public RustSyntaxNode typeToken() {
             return token(syntax, SyntaxKind.TYPE_KW);
         }
+
+        //the value, i.e., 1 in const N: usize = 1;
+        public Expr body() { return child(syntax, Expr.class); }
     }
 
     public static final class ConstArg extends Node implements GenericArg {
@@ -1446,6 +1457,8 @@ public final class RustAst {
         public RustSyntaxNode unsafeToken() {
             return token(syntax, SyntaxKind.UNSAFE_KW);
         }
+
+        public BlockExpr body() { return child(syntax, BlockExpr.class); }
     }
 
     public static final class FnPtrType extends Node implements Type {
@@ -1512,6 +1525,9 @@ public final class RustAst {
         public RustSyntaxNode inToken() {
             return token(syntax, SyntaxKind.IN_KW);
         }
+
+        //the iterated expression, the first expression, which precedes the loop body; a block alone is the loop body
+        public Expr iterable() { List<Expr> exprs = children(syntax, Expr.class); if(exprs.isEmpty()) return null; return exprs.size() > 1 || !(exprs.get(0) instanceof BlockExpr) ? exprs.get(0) : null; }
     }
 
     public static final class ForType extends Node implements Type {
@@ -1566,6 +1582,8 @@ public final class RustAst {
         public RustSyntaxNode formatArgsToken() {
             return token(syntax, SyntaxKind.FORMAT_ARGS_KW);
         }
+
+        public List<FormatArgsArg> args() { return children(syntax, FormatArgsArg.class); }
     }
 
     public static final class GenericArgList extends Node {
@@ -1975,6 +1993,11 @@ public final class RustAst {
         public RustSyntaxNode macroToken() {
             return token(syntax, SyntaxKind.MACRO_KW);
         }
+
+        //the parameters, i.e., ($x:expr) in macro m($x:expr) { ... }, which only a macro with two token trees has
+        public TokenTree args() { List<TokenTree> tts = children(syntax, TokenTree.class); return tts.size() > 1 ? tts.get(0) : null; }
+
+        public TokenTree body() { List<TokenTree> tts = children(syntax, TokenTree.class); return tts.isEmpty() ? null : tts.get(tts.size() - 1); }
     }
 
     public static final class MacroExpr extends Node implements Expr {
@@ -2115,6 +2138,8 @@ public final class RustAst {
         public RustSyntaxNode ifToken() {
             return token(syntax, SyntaxKind.IF_KW);
         }
+
+        public Expr condition() { return child(syntax, Expr.class); }
     }
 
     public static final class MethodCallExpr extends Node implements HasArgList, HasAttrs, HasGenericArgs, Expr {
@@ -2577,6 +2602,13 @@ public final class RustAst {
         RangePat(RustSyntaxNode syntax) {
             super(syntax);
         }
+
+        //the operator, .., ..= or ...
+        public RustSyntaxNode opToken() { for(RustSyntaxNode child : syntax.children()) { if(child.isToken() && (child.kind() == SyntaxKind.DOT2 || child.kind() == SyntaxKind.DOT2EQ || child.kind() == SyntaxKind.DOT3)) return child; } return null; }
+
+        public Pat start() { RustSyntaxNode op = opToken(); if(op == null) return null; for(RustSyntaxNode child : syntax.children()) { if(child == op) break; if(cast(child) instanceof Pat p) return p; } return null; }
+
+        public Pat end() { RustSyntaxNode op = opToken(); if(op == null) return null; boolean after = false; for(RustSyntaxNode child : syntax.children()) { if(child == op) after = true; else if(after && cast(child) instanceof Pat p) return p; } return null; }
     }
 
     public static final class RecordExpr extends Node implements Expr {
@@ -2987,6 +3019,8 @@ public final class RustAst {
         public RustSyntaxNode unsafeToken() {
             return token(syntax, SyntaxKind.UNSAFE_KW);
         }
+
+        public Expr body() { return child(syntax, Expr.class); }
     }
 
     public static final class StmtList extends Node implements HasAttrs {
@@ -3289,6 +3323,11 @@ public final class RustAst {
         public RustSyntaxNode asToken() {
             return token(syntax, SyntaxKind.AS_KW);
         }
+
+        //T and Trait in <T as Trait>
+        public Type selfTy() { return child(syntax, Type.class); }
+
+        public PathType trait_() { if(asToken() == null) return null; List<Type> types = children(syntax, Type.class); return types.size() > 1 && types.get(1) instanceof PathType pathType ? pathType : null; }
     }
 
     public static final class TypeArg extends Node implements GenericArg {
@@ -3617,6 +3656,9 @@ public final class RustAst {
         public RustSyntaxNode whileToken() {
             return token(syntax, SyntaxKind.WHILE_KW);
         }
+
+        //the condition, the first expression, which precedes the loop body; a block alone is the loop body
+        public Expr condition() { List<Expr> exprs = children(syntax, Expr.class); if(exprs.isEmpty()) return null; return exprs.size() > 1 || !(exprs.get(0) instanceof BlockExpr) ? exprs.get(0) : null; }
     }
 
     public static final class WildcardPat extends Node implements Pat {

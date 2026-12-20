@@ -280,8 +280,12 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
     	annotations.add(annotation);
     }
 
-    //a part of a C# partial type, i.e., partial class Cart, whose other parts are classes with the same name in other files
+    //a part of a C# partial type, i.e., partial class Cart, whose other parts are classes with the same name in other files,
+    //or a Rust type, whose impl blocks in other files are parts of it (decision D1 of the Rust model spike)
     public boolean isPartial() {
+        if(!(this instanceof UMLClass umlClass && umlClass.isModule()) && PathFileUtils.isRustFile(getSourceFile())) {
+            return true;
+        }
         for(UMLModifier modifier : getModifiers()) {
             if(modifier.getKeyword().equals("partial")) {
                 return true;

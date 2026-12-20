@@ -98,6 +98,10 @@ public class UMLModelASTReader {
 				CSharpFileProcessor processor = new CSharpFileProcessor(umlModel);
 				processor.processCSharpFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
 			}
+			else if(PathFileUtils.isRustFile(filePath)) {
+				RustFileProcessor processor = new RustFileProcessor(umlModel);
+				processor.processRustFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
+			}
 		}
 		resolveIncludedModules();
 	}

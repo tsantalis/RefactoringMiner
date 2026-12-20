@@ -53,6 +53,11 @@ public class RustTreeGenerator {
 	}
 
 	public static TreeContext generate(String content) {
+		return generate(content, content.isEmpty() ? null : RustParser.parse(content));
+	}
+
+	//the tree of the parse of the content, which the model reuses
+	public static TreeContext generate(String content, RustParser.Parse parse) {
 		TreeContext context = new TreeContext();
 		if(content.isEmpty()) {
 			Tree root = context.createTree(TypeSet.type("empty_root"));
@@ -61,7 +66,6 @@ public class RustTreeGenerator {
 			context.setRoot(root);
 			return context;
 		}
-		RustParser.Parse parse = RustParser.parse(content);
 		RustTreeGenerator generator = new RustTreeGenerator(content);
 		Node root = generator.sourceFile(parse.root);
 		root.computeRange();

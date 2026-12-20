@@ -531,7 +531,7 @@ public class RustFileProcessor {
 			}
 			else {
 				RustOperationBody body = new RustOperationBody(sourceFolder, filePath, fn.body().syntax(), operation, new HashMap<>(), fileContent,
-						(items, container) -> processNestedItems(items, container, module), true);
+						(items, container) -> processNestedItems(items, container, module), CodeElementType.FUNCTION_INITIALIZER_EXPRESSION);
 				operation.setBody(body);
 				operation.setDefaultExpression(body.getTailExpression());
 			}

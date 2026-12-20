@@ -14,6 +14,7 @@ import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
+import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import org.junit.jupiter.api.Test;
 import org.refactoringminer.api.Refactoring;
@@ -510,6 +511,26 @@ public class RustFileProcessorTest {
 		//a variable inlined to the tail expression
 		assertEquals(List.of("Inline Variable\tproduct : Inferred in method private area(w u32, h u32) : u32 from class geo.shapes.__module__"),
 				refactorings(files, Map.of(FILE, before.replace("    let product = w * h;\n    println!(\"{}\", product);\n    product + 1\n", "    println!(\"{}\", w * h);\n    w * h + 1\n"))));
+		//a closure body with statements has its tail expression as the closure's expression, while a block that is only a tail is the closure's expression
+		String closures = """
+				fn total(values: &[u32]) -> u32 {
+				    values.iter().map(|v| {
+				        let doubled = v * 2;
+				        doubled
+				    }).map(|v| { v + 1 }).sum()
+				}
+				""";
+		UMLOperation total = model(Map.of(FILE, closures)).getClassList().get(0).getOperations().get(0);
+		List<LambdaExpressionObject> lambdas = total.getAllLambdas();
+		assertEquals(2, lambdas.size());
+		assertEquals(List.of("let doubled = v * 2;"), lambdas.get(0).getBody().getCompositeStatement().getStatements().stream()
+				.map(statement -> statement.getString().strip()).toList());
+		assertEquals("doubled", lambdas.get(0).getExpression().getString());
+		assertEquals(null, lambdas.get(1).getBody());
+		assertEquals("v + 1", lambdas.get(1).getExpression().getString());
+		//the tail expressions of the closures are mapped with the statements of their bodies
+		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private total(values &[u32]) : u32 from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, closures), Map.of(FILE, closures.replace("doubled", "result"))));
 		//a function extracted from a statement and the tail expression, whose call is the new tail expression, reported as for Kotlin
 		assertEquals(List.of("Change Variable Type\tproduct : Inferred to v : u32 in method private report(v u32) : u32 from class geo.shapes.__module__",
 				"Extract Method\tprivate report(v u32) : u32 extracted from private area(w u32, h u32) : u32 in class geo.shapes.__module__",

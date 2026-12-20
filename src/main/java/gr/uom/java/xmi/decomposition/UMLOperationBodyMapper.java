@@ -3104,7 +3104,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.operationSignatureDiff =  new UMLOperationDiff(lambda1, lambda2, classDiff);
 		this.parameterNameList1 = container1.getParameterNameList();
 		this.parameterNameList2 = container2.getParameterNameList();
-		if(lambda1.getExpression() != null && lambda2.getExpression() != null) {
+		//the expression of a lambda with a body, the tail expression of a Rust closure body, is a leaf of its body
+		if(lambda1.getExpression() != null && lambda2.getExpression() != null && lambda1.getBody() == null && lambda2.getBody() == null) {
 			if(lambda1.toString().equals(lambda2.toString())) {
 				this.identicalLambdaBodyMapper = true;
 			}
@@ -3121,7 +3122,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		else if(lambda1.getBody() != null && lambda2.getBody() != null) {
 			CompositeStatementObject composite1 = lambda1.getBody().getCompositeStatement();
 			CompositeStatementObject composite2 = lambda2.getBody().getCompositeStatement();
-			if(composite1.getStatements().size() == 0 && composite2.getStatements().size() == 0) {
+			if(composite1.getStatements().size() == 0 && composite2.getStatements().size() == 0 && lambda1.getExpression() == null && lambda2.getExpression() == null) {
 				CompositeStatementObjectMapping mapping = createCompositeMapping(composite1, composite2, new LinkedHashMap<String, String>(), 0);
 				addMapping(mapping);
 			}
@@ -3134,27 +3135,28 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						addMapping(mapping);
 					}
 					else {
-						processCompositeStatements(composite1.getLeaves(), composite2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
+						processCompositeStatements(lambda1.getLeaves(), lambda2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
 					}
 				}
 				else {
-					processCompositeStatements(composite1.getLeaves(), composite2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
+					processCompositeStatements(lambda1.getLeaves(), lambda2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
 				}
+				mapTailExpressions(lambda1, lambda2, false);
 			}
 		}
-		else if(lambda1.getExpression() != null && lambda2.getBody() != null) {
+		else if(lambda1.getExpression() != null && lambda1.getBody() == null && lambda2.getBody() != null) {
 			List<AbstractCodeFragment> leaves1 = new ArrayList<AbstractCodeFragment>();
 			leaves1.add(lambda1.getExpression());
 			CompositeStatementObject composite2 = lambda2.getBody().getCompositeStatement();
 			this.lambdaBodyMapper = true;
-			processCompositeStatements(leaves1, composite2.getLeaves(), Collections.emptyList(), composite2.getInnerNodes());
+			processCompositeStatements(leaves1, lambda2.getLeaves(), Collections.emptyList(), composite2.getInnerNodes());
 		}
-		else if(lambda1.getBody() != null && lambda2.getExpression() != null) {
+		else if(lambda1.getBody() != null && lambda2.getExpression() != null && lambda2.getBody() == null) {
 			CompositeStatementObject composite1 = lambda1.getBody().getCompositeStatement();
 			List<AbstractCodeFragment> leaves2 = new ArrayList<AbstractCodeFragment>();
 			leaves2.add(lambda2.getExpression());
 			this.lambdaBodyMapper = true;
-			processCompositeStatements(composite1.getLeaves(), leaves2, composite1.getInnerNodes(), Collections.emptyList());
+			processCompositeStatements(lambda1.getLeaves(), leaves2, composite1.getInnerNodes(), Collections.emptyList());
 		}
 		if(testCallbackMapper) {
 			TestSuiteMatcher testSuiteMatcher = new TestSuiteMatcher(this);
@@ -3367,7 +3369,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			CompositeStatementObject composite1 = anonymousClassOperation.getBody().getCompositeStatement();
 			if(lambda2.getBody() != null) {
 				CompositeStatementObject composite2 = lambda2.getBody().getCompositeStatement();
-				processCompositeStatements(composite1.getLeaves(), composite2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
+				processCompositeStatements(composite1.getLeaves(), lambda2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
 			}
 			else if(lambda2.getExpression() != null) {
 				List<AbstractCodeFragment> leaves2 = new ArrayList<AbstractCodeFragment>();
@@ -3404,7 +3406,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			CompositeStatementObject composite2 = anonymousClassOperation.getBody().getCompositeStatement();
 			if(lambda1.getBody() != null) {
 				CompositeStatementObject composite1 = lambda1.getBody().getCompositeStatement();
-				processCompositeStatements(composite1.getLeaves(), composite2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
+				processCompositeStatements(lambda1.getLeaves(), composite2.getLeaves(), composite1.getInnerNodes(), composite2.getInnerNodes());
 			}
 			else if(lambda1.getExpression() != null) {
 				List<AbstractCodeFragment> leaves1 = new ArrayList<AbstractCodeFragment>();
@@ -4422,7 +4424,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 		}
-		else if(lambda.getExpression() != null) {
+		//the expression of a lambda, or the tail expression of a Rust closure body, which the closure has with its body
+		if(lambda.getExpression() != null) {
 			AbstractCodeFragment lambdaLeaf = lambda.getExpression();
 			if(!leaves.contains(lambdaLeaf)) {
 				leaves.add(lambdaLeaf);
@@ -4783,13 +4786,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 	}
 
-	//the tail expressions of two bodies, the default expressions of operations with a body, are the values of their operations: they are mapped
-	//to each other when the statement matching left them unmapped, whatever their texts, i.e., doubled -> result of a variable renamed in a Rust function
-	private void mapTailExpressions(UMLOperation operation1, UMLOperation operation2, boolean isomorphic) {
-		AbstractExpression tail1 = operation1.getDefaultExpression();
-		AbstractExpression tail2 = operation2.getDefaultExpression();
+	//the tail expressions of two bodies, the default expressions of operations or the expressions of closures with a body, are the values of their containers:
+	//they are mapped to each other when the statement matching left them unmapped, whatever their texts, i.e., doubled -> result of a variable renamed in a Rust function
+	private void mapTailExpressions(VariableDeclarationContainer container1, VariableDeclarationContainer container2, boolean isomorphic) {
+		AbstractExpression tail1 = container1.getBody() != null ? container1.getDefaultExpression() : null;
+		AbstractExpression tail2 = container2.getBody() != null ? container2.getDefaultExpression() : null;
 		if(tail1 != null && tail2 != null && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
 			addMapping(createLeafMapping(tail1, tail2, new LinkedHashMap<String, String>(), false, isomorphic));
+			nonMappedLeavesT1.remove(tail1);
+			nonMappedLeavesT2.remove(tail2);
 		}
 	}
 

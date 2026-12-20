@@ -244,7 +244,9 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 						CodeElementType.LAMBDA_EXPRESSION_PARAMETER, fileContent)) {
 					parameter.setParameter(true);
 					this.parameters.add(parameter);
-					this.umlParameters.add(new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", false));
+					UMLParameter umlParameter = new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", false);
+					umlParameter.setVariableDeclaration(parameter);
+					this.umlParameters.add(umlParameter);
 				}
 			}
 		}
@@ -254,11 +256,21 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 			for(VariableDeclaration parameter : this.parameters) {
 				active.computeIfAbsent(parameter.getVariableName(), k -> new HashSet<>()).add(parameter);
 			}
-			if(body instanceof RustAst.BlockExpr && ((RustAst.BlockExpr)body).label() == null) {
-				this.body = new RustOperationBody(sourceFolder, filePath, body.syntax(), this, activeVariableDeclarations, fileContent, items);
+			//a block is the body of the closure, and its tail expression the closure's expression, which it has with its body, i.e., s of |y: u32| { let s = y + 1; s },
+			//while a block that is only a tail expression, i.e., |y: u32| { y + 1 }, is the expression of the closure, as for a function
+			RustAst.BlockExpr block = body instanceof RustAst.BlockExpr blockExpr && blockExpr.label() == null ? blockExpr : null;
+			RustAst.Expr expressionBody = block == null ? body : (block.statements().isEmpty() ? RustOperationBody.expressionTail(block) : null);
+			if(expressionBody != null) {
+				this.expression = RustVisitor.expression(sourceFolder, filePath, expressionBody.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent, items);
 			}
 			else {
-				this.expression = RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent, items);
+				RustOperationBody rustBody = new RustOperationBody(sourceFolder, filePath, body.syntax(), this, activeVariableDeclarations, fileContent, items,
+						CodeElementType.LAMBDA_EXPRESSION_BODY);
+				this.body = rustBody;
+				this.expression = rustBody.getTailExpression();
+			}
+			if(this.expression != null) {
+				this.expression.setLambdaOwner(this);
 			}
 		}
 	}
@@ -537,14 +549,18 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 		if(parameters.size() > 0 || hasParentheses) {
 			sb.append(LANG.LAMBDA_ARROW);
 		}
-		if(expression != null) {
-			sb.append(expression.getString());
-		}
-		else if(body != null) {
+		//the tail expression of a Rust closure body, its expression, is printed before the closing bracket of the body
+		if(body != null) {
 			List<String> statements = body.stringRepresentation();
-			for(String statement : statements) {
-				sb.append(statement);
+			for(int i = 0; i < statements.size(); i++) {
+				if(expression != null && i == statements.size() - 1) {
+					sb.append(expression.getString());
+				}
+				sb.append(statements.get(i));
 			}
+		}
+		else if(expression != null) {
+			sb.append(expression.getString());
 		}
 		appendNestedOperations(sb, nestedOperations);
 		return sb.toString();
@@ -636,62 +652,46 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 		return Collections.emptyList();
 	}
 
+	//the elements of the body and of the expression, which a Rust closure has with its body as the tail expression of the body
+	private static <T> List<T> combine(List<T> bodyElements, List<T> expressionElements) {
+		if(expressionElements == null)
+			return bodyElements != null ? bodyElements : Collections.emptyList();
+		if(bodyElements == null)
+			return expressionElements;
+		List<T> elements = new ArrayList<>(bodyElements);
+		elements.addAll(expressionElements);
+		return elements;
+	}
+
 	@Override
 	public List<LambdaExpressionObject> getAllLambdas() {
-		if(expression != null) {
-			return expression.getLambdas();
-		}
-		if(body != null) {
-			return body.getAllLambdas();
-		}
-		return Collections.emptyList();
+		return combine(body != null ? body.getAllLambdas() : null, expression != null ? expression.getLambdas() : null);
 	}
 
 	@Override
 	public List<AbstractCall> getAllOperationInvocations() {
-		if(expression != null) {
-			return new ArrayList<>(expression.getAllOperationInvocations());
-		}
-		if(body != null) {
-			return body.getAllOperationInvocations();
-		}
-		return Collections.emptyList();
+		return combine(body != null ? body.getAllOperationInvocations() : null, expression != null ? new ArrayList<>(expression.getAllOperationInvocations()) : null);
 	}
 
 	public List<LeafExpression> getAllStringLiterals() {
-		if(expression != null) {
-			return new ArrayList<>(expression.getAllStringLiterals());
-		}
-		if(body != null) {
-			return body.getAllStringLiterals();
-		}
-		return Collections.emptyList();
+		return combine(body != null ? body.getAllStringLiterals() : null, expression != null ? new ArrayList<>(expression.getAllStringLiterals()) : null);
 	}
 
 	@Override
 	public List<AbstractCall> getAllCreations() {
-		if(expression != null) {
-			return new ArrayList<>(expression.getCreations());
-		}
-		if(body != null) {
-			return body.getAllCreations();
-		}
-		return Collections.emptyList();
+		return combine(body != null ? body.getAllCreations() : null, expression != null ? new ArrayList<>(expression.getCreations()) : null);
 	}
 
 	@Override
 	public List<String> getAllVariables() {
+		List<String> variables = null;
 		if(expression != null) {
-			List<String> variables = new ArrayList<>();
+			variables = new ArrayList<>();
 			for(LeafExpression variable : expression.getVariables()) {
 				variables.add(variable.getString());
 			}
-			return variables;
 		}
-		if(body != null) {
-			return body.getAllVariables();
-		}
-		return Collections.emptyList();
+		return combine(body != null ? body.getAllVariables() : null, variables);
 	}
 
 	@Override

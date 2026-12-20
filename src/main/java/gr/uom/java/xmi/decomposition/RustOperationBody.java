@@ -19,27 +19,27 @@ import gr.uom.java.xmi.VariableDeclarationContainer;
 //the body of a Rust function or closure (step 3 of the Rust model spike): blocks are BLOCK composites; let is a variable declaration statement declaring
 //the bindings of its pattern, whose scope ends at the next let of the same name in the same block (D6); if, if let and let chains are if statements whose
 //pattern bindings are declared for the then branch; match is a when statement with an entry per arm; while, while let and loop are while statements and for
-//is an enhanced for; a label is a labeled statement; the tail expression of a function body is the function's default expression, which it has with its body,
-//and the tail expression of another block is an expression statement (D5); an if, match, loop or block initializing a let or returned is a composite placed
+//is an enhanced for; a label is a labeled statement; the tail expression of a function or closure body is the default expression of the function or the expression
+//of the closure, which it has with its body, and the tail expression of another block is an expression statement (D5); an if, match, loop or block initializing a let or returned is a composite placed
 //before its statement, as for Kotlin
 public class RustOperationBody extends OperationBody {
 	private final String sourceFolder;
 	private final String filePath;
 	private final String fileContent;
 	private final RustItems items;
-	private final boolean tailAsExpression;
+	private final CodeElementType tailExpressionType;
 	private AbstractExpression tailExpression;
 
 	public RustOperationBody(String sourceFolder, String filePath, RustSyntaxNode block, VariableDeclarationContainer container,
 			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items) {
-		this(sourceFolder, filePath, block, container, activeVariableDeclarations, fileContent, items, false);
+		this(sourceFolder, filePath, block, container, activeVariableDeclarations, fileContent, items, null);
 	}
 
-	//with tailAsExpression, the tail expression of the block is not a statement of the body, but its tail expression, i.e., doubled of
-	//fn double(x: u32) -> u32 { let doubled = x * 2; doubled }, as the function's default expression
+	//with a tailExpressionType, the tail expression of the block is not a statement of the body, but its tail expression of this type, i.e., doubled of
+	//fn double(x: u32) -> u32 { let doubled = x * 2; doubled }, the function's default expression, or s of |y: u32| { let s = y + 1; s }, the closure's expression
 	public RustOperationBody(String sourceFolder, String filePath, RustSyntaxNode block, VariableDeclarationContainer container,
-			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items, boolean tailAsExpression) {
-		this.tailAsExpression = tailAsExpression;
+			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items, CodeElementType tailExpressionType) {
+		this.tailExpressionType = tailExpressionType;
 		this.sourceFolder = sourceFolder;
 		this.items = items;
 		this.filePath = filePath;
@@ -90,7 +90,7 @@ public class RustOperationBody extends OperationBody {
 		for(RustAst.Stmt statement : blockExpr.statements()) {
 			statements.add(statement.syntax());
 		}
-		RustAst.Expr expressionTail = parent == compositeStatement && tailAsExpression ? expressionTail(blockExpr) : null;
+		RustAst.Expr expressionTail = parent == compositeStatement && tailExpressionType != null ? expressionTail(blockExpr) : null;
 		if(blockExpr.tailExpr() != null && expressionTail == null) {
 			statements.add(blockExpr.tailExpr().syntax());
 		}
@@ -126,7 +126,7 @@ public class RustOperationBody extends OperationBody {
 		}
 		//the tail expression is in the scope of the declarations of the block
 		if(expressionTail != null) {
-			tailExpression = RustVisitor.expression(sourceFolder, filePath, expressionTail.syntax(), CodeElementType.FUNCTION_INITIALIZER_EXPRESSION, container,
+			tailExpression = RustVisitor.expression(sourceFolder, filePath, expressionTail.syntax(), tailExpressionType, container,
 					activeVariableDeclarations, fileContent, items);
 		}
 		for(List<VariableDeclaration> declarations : declaredInBlock.values()) {

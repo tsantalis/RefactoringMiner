@@ -557,6 +557,23 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("{", "{", "{"), tailBlocks.stream().map(CompositeStatementObject::toString).toList());
 		assertEquals(LocationInfo.CodeElementType.BLOCK_TAIL_EXPRESSION, tailBlocks.get(0).getTailExpression().getLocationInfo().getCodeElementType());
 		assertEquals(List.of("let doubled = x * 2;", "doubled"), tailBlocks.get(0).getLeaves().stream().map(leaf -> leaf.getString().strip()).toList());
+		//the tail expression of a labeled block is the tail expression of its block
+		String labeled = """
+				fn find(values: &[u32]) -> u32 {
+				    'search: {
+				        if values.is_empty() {
+				            break 'search 0;
+				        }
+				        let doubled = values[0] * 2;
+				        doubled
+				    }
+				}
+				""";
+		UMLOperation find = model(Map.of(FILE, labeled)).getClassList().get(0).getOperations().get(0);
+		assertEquals(List.of("doubled"), find.getBody().getCompositeStatement().getInnerNodes().stream()
+				.filter(composite -> composite.getTailExpression() != null).map(composite -> composite.getTailExpression().getString()).toList());
+		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private find(values &[u32]) : u32 from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, labeled), Map.of(FILE, labeled.replace("doubled", "result"))));
 		//a return, break or continue at the end of a block is its statement, not a tail expression
 		String jumps = """
 				fn first(values: &[u32]) -> u32 {

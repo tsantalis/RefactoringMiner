@@ -66,11 +66,12 @@ public class RustOperationBody extends OperationBody {
 		return tailExpression;
 	}
 
-	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block, nor the tail of a labeled,
-	//unsafe, async, const, gen or try block; a return, break or continue is its statement, and an assignment of an if, match, block or loop is
-	//the statement placed after its composite, i.e., if done { return x } or match y { A => { n = if c { 1 } else { 2 } } … }
+	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block, nor the tail of an unsafe,
+	//async, const, gen or try block; a return, break or continue is its statement, and an assignment of an if, match, block or loop is the statement
+	//placed after its composite, i.e., if done { return x } or match y { A => { n = if c { 1 } else { 2 } } … }; the tail of a labeled block is its
+	//tail expression, i.e., v of 'found: { if x { break 'found 0; } v }, while a labeled closure body is the closure's expression
 	public static RustAst.Expr expressionTail(RustAst.BlockExpr block) {
-		if(block.label() != null || block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null ||
+		if(block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null ||
 				block.tryBlockModifier() != null || block.tailExpr() == null) {
 			return null;
 		}

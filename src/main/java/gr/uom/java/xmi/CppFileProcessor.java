@@ -1872,6 +1872,17 @@ public class CppFileProcessor {
 						if(specifier.lookingAt() && isMacroName(specifier.group(1)) && !expanded.contains(specifier.group(1)) && followsParameters(fileContent, specifierStart)) {
 							definitions.add("#define " + specifier.group(1));
 						}
+						//the annotations between the parameters of a function and its body, which are names or macro calls in any case,
+						//i.e., __context_unsafe() or __no_context_analysis in void f(struct rq *rq) __context_unsafe() {...} of the Linux kernel
+						//where CDT ends the declaration of the function before them, without its body
+						if(followsBodilessFunction(declaration, fileContent, specifierStart)) {
+							for(String annotation : bodyAnnotationMacros(fileContent, specifierStart)) {
+								String name = annotation.split("\\(")[0];
+								if(!expanded.contains(name)) {
+									definitions.add("#define " + annotation);
+								}
+							}
+						}
 						//a macro name on its own line that is the whole declaration, i.e., CV__DNN_INLINE_NS_BEGIN, which opens a namespace, or SQLITE_EXTENSION_INIT1,
 						//which declares a variable, but not a type before a name in its line, i.e., LRESULT in LRESULT PASCAL f(
 						String lone = fileContent.substring(location.getNodeOffset(), end).strip();
@@ -2414,6 +2425,108 @@ public class CppFileProcessor {
 	}
 
 	//whether the offset follows the parameters of a function and the keywords after them, i.e., CV_OVERRIDE after void f() const
+	//the definitions of the names and macro calls from the offset to the brace opening a body, i.e., __context_unsafe(...) and __acquires(x)
+	//in void f(struct rq *rq) __context_unsafe(...) __acquires(&rq->lock) {...}, which are empty, or none when anything else comes before the brace
+	private static List<String> bodyAnnotationMacros(String fileContent, int offset) {
+		List<String> annotations = new ArrayList<>();
+		int i = skipWhitespaceAndComments(fileContent, offset);
+		while(i < fileContent.length() && Character.isJavaIdentifierStart(fileContent.charAt(i))) {
+			int nameEnd = i;
+			while(nameEnd < fileContent.length() && Character.isJavaIdentifierPart(fileContent.charAt(nameEnd))) {
+				nameEnd++;
+			}
+			String name = fileContent.substring(i, nameEnd);
+			//a keyword starts a declaration, i.e., void in CV_IMPL void f(int x) {, which is not an annotation
+			if(KEYWORDS.contains(name)) {
+				return List.of();
+			}
+			i = skipWhitespaceAndComments(fileContent, nameEnd);
+			if(i < fileContent.length() && fileContent.charAt(i) == '(') {
+				int depth = 0;
+				int j = i;
+				for(; j < fileContent.length(); j++) {
+					char c = fileContent.charAt(j);
+					if(c == '(') {
+						depth++;
+					}
+					else if(c == ')' && --depth == 0) {
+						break;
+					}
+					else if(c == '{' || c == '}' || c == ';') {
+						return List.of();
+					}
+				}
+				if(j == fileContent.length()) {
+					return List.of();
+				}
+				annotations.add(name + "(...)");
+				i = skipWhitespaceAndComments(fileContent, j + 1);
+			}
+			else {
+				annotations.add(name);
+			}
+		}
+		return i < fileContent.length() && fileContent.charAt(i) == '{' ? annotations : List.of();
+	}
+
+	//whether the declaration before the problem is the declaration of a function that CDT ended without its body and without a semicolon,
+	//followed only by the closing parenthesis of its parameters, i.e., void f(struct rq *rq) before __context_unsafe() {...}
+	private static boolean followsBodilessFunction(IASTDeclaration problem, String fileContent, int start) {
+		IASTNode parent = problem.getParent();
+		if(parent == null) {
+			return false;
+		}
+		IASTDeclaration previous = null;
+		for(IASTNode child : parent.getChildren()) {
+			if(child == problem) {
+				break;
+			}
+			if(child instanceof IASTDeclaration sibling && sibling.getFileLocation() != null && isPartOfFile(sibling)) {
+				IASTFileLocation location = sibling.getFileLocation();
+				boolean parenthesis = sibling instanceof IASTProblemDeclaration && fileContent.substring(location.getNodeOffset(), Math.min(fileContent.length(), location.getNodeOffset() + location.getNodeLength())).strip().equals(")");
+				if(!parenthesis) {
+					previous = sibling;
+				}
+			}
+		}
+		if(!(previous instanceof IASTSimpleDeclaration simple) || simple.getDeclarators().length != 1 || !(simple.getDeclarators()[0] instanceof IASTFunctionDeclarator)
+				|| endsDeclaration(fileContent, previous.getFileLocation())) {
+			return false;
+		}
+		int i = previous.getFileLocation().getNodeOffset() + previous.getFileLocation().getNodeLength();
+		while(i < start) {
+			i = skipWhitespaceAndComments(fileContent, i);
+			if(i < start && fileContent.charAt(i) == ')') {
+				i++;
+			}
+			else {
+				break;
+			}
+		}
+		return i >= start;
+	}
+
+	private static int skipWhitespaceAndComments(String fileContent, int offset) {
+		int i = offset;
+		while(i < fileContent.length()) {
+			if(Character.isWhitespace(fileContent.charAt(i))) {
+				i++;
+			}
+			else if(fileContent.startsWith("/*", i)) {
+				int end = fileContent.indexOf("*/", i + 2);
+				i = end < 0 ? fileContent.length() : end + 2;
+			}
+			else if(fileContent.startsWith("//", i)) {
+				int end = fileContent.indexOf('\n', i);
+				i = end < 0 ? fileContent.length() : end + 1;
+			}
+			else {
+				break;
+			}
+		}
+		return i;
+	}
+
 	private static boolean followsParameters(String fileContent, int offset) {
 		int i = offset - 1;
 		while(i >= 0) {

@@ -2061,6 +2061,25 @@ class CppFileProcessorTest {
 	}
 
 	@Test
+	void keepsBodiesOfFunctionsWithAnnotationsBeforeTheBody() {
+		// Issue #1273: the context analysis annotations of the Linux kernel between the parameters and the body, i.e., __context_unsafe() in
+		// void raw_spin_rq_lock_nested(struct rq *rq, int subclass) __context_unsafe() {...} of kernel/sched/core.c, which no stub defines
+		List<String> annotations = List.of("__context_unsafe()", "__context_unsafe(/* acquires multiple */)", "__no_context_analysis", "__must_not_hold(&rq->lock)",
+				"__acquires(rq->lock)", "__context_unsafe(/* acquires multiple */)\n\t__acquires(&runqueues.__lock) /* overapproximation */");
+		for(String include : List.of("", "#include <linux/spinlock.h>\n")) {
+			for(String annotation : annotations) {
+				String fileContent = include + "struct rq { int lock; };\n\nvoid lock_rq(struct rq *rq, int subclass)\n\t" + annotation + "\n{\n\tint x = subclass;\n\trq->lock = x;\n}\n\nint other(int a)\n{\n\treturn a + 1;\n}\n";
+				UMLOperation lockRq = findOperation(findClass(processCppModel("kernel/sched/f.c", fileContent).getClassList(), "f").getOperations(), "lock_rq");
+				assertNotNull(lockRq.getBody(), include + annotation);
+				assertEquals(List.of("int x = subclass;", "rq->lock = x;"), lockRq.getBody().getCompositeStatement().getLeaves().stream().map(leaf -> leaf.getString().trim()).toList(), include + annotation);
+			}
+		}
+		// the lock annotations of the stub take several locks, i.e., __releases(__rq_lockp(rq), &p->pi_lock) of affine_move_task
+		String fileContent = "#include <linux/spinlock.h>\nstatic int affine_move_task(struct rq *rq, struct task_struct *p)\n\t__releases(__rq_lockp(rq), &p->pi_lock)\n{\n\treturn 0;\n}\n";
+		assertNotNull(findOperation(findClass(processCppModel("kernel/sched/core.c", fileContent).getClassList(), "core").getOperations(), "affine_move_task").getBody());
+	}
+
+	@Test
 	void keepsCppFunctionVariantsOfNestedConditionalGroups() {
 		// Issue #1218: linux kernel/fork.c defines alloc_thread_stack_node in three branches of nested conditional groups
 		String filePath = "kernel/fork.c";

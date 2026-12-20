@@ -46,9 +46,10 @@
 #define __alias(x)
 #define __printf(a, b)
 #define __scanf(a, b)
-#define __acquires(x)
-#define __releases(x)
-#define __must_hold(x)
+// The lock annotations take several locks since the context analysis of the kernel, i.e., __releases(__rq_lockp(rq), &p->pi_lock)
+#define __acquires(...)
+#define __releases(...)
+#define __must_hold(...)
 #define __cond_acquires(...)
 #define __cond_releases(...)
 #define __meminit

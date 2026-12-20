@@ -702,28 +702,27 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		return comments;
 	}
 
+	//the elements of the body and of the default expression, which a Rust function has with its body as the tail expression of the body
+	private static <T> List<T> combine(List<T> bodyElements, List<T> expressionElements) {
+		if(expressionElements == null)
+			return bodyElements != null ? bodyElements : Collections.emptyList();
+		if(bodyElements == null)
+			return expressionElements;
+		List<T> elements = new ArrayList<>(bodyElements);
+		elements.addAll(expressionElements);
+		return elements;
+	}
+
 	public List<AbstractCall> getAllOperationInvocations() {
-		if(operationBody != null)
-			return operationBody.getAllOperationInvocations();
-		if(defaultExpression != null)
-			return defaultExpression.getAllOperationInvocations();
-		return Collections.emptyList();
+		return combine(operationBody != null ? operationBody.getAllOperationInvocations() : null, defaultExpression != null ? defaultExpression.getAllOperationInvocations() : null);
 	}
 
 	public List<AbstractCall> getAllCreations() {
-		if(operationBody != null)
-			return operationBody.getAllCreations();
-		if(defaultExpression != null)
-			return defaultExpression.getAllCreations();
-		return Collections.emptyList();
+		return combine(operationBody != null ? operationBody.getAllCreations() : null, defaultExpression != null ? defaultExpression.getAllCreations() : null);
 	}
 
 	public List<LeafExpression> getAllStringLiterals() {
-		if(operationBody != null)
-			return operationBody.getAllStringLiterals();
-		if(defaultExpression != null)
-			return defaultExpression.getAllStringLiterals();
-		return Collections.emptyList();
+		return combine(operationBody != null ? operationBody.getAllStringLiterals() : null, defaultExpression != null ? defaultExpression.getAllStringLiterals() : null);
 	}
 
 	public boolean containsAssertion() {
@@ -733,11 +732,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	}
 
 	public List<LambdaExpressionObject> getAllLambdas() {
-		if(operationBody != null)
-			return operationBody.getAllLambdas();
-		if(defaultExpression != null)
-			return defaultExpression.getAllLambdas();
-		return Collections.emptyList();
+		return combine(operationBody != null ? operationBody.getAllLambdas() : null, defaultExpression != null ? defaultExpression.getAllLambdas() : null);
 	}
 
 	public List<CompositeStatementObject> getSynchronizedStatements() {
@@ -747,11 +742,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	}
 
 	public List<String> getAllVariables() {
-		if(operationBody != null)
-			return operationBody.getAllVariables();
-		if(defaultExpression != null)
-			return defaultExpression.getAllVariables();
-		return Collections.emptyList();
+		return combine(operationBody != null ? operationBody.getAllVariables() : null, defaultExpression != null ? defaultExpression.getAllVariables() : null);
 	}
 
 	public Map<String, Set<VariableDeclaration>> variableDeclarationMap() {
@@ -775,8 +766,9 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	}
 
 	public int statementCount() {
+		//the default expression of a Rust function with a body is the tail expression of its body
 		if(operationBody != null)
-			return operationBody.statementCount();
+			return operationBody.statementCount() + (defaultExpression != null ? 1 : 0);
 		return 0;
 	}
 

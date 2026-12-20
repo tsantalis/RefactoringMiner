@@ -19,16 +19,27 @@ import gr.uom.java.xmi.VariableDeclarationContainer;
 //the body of a Rust function or closure (step 3 of the Rust model spike): blocks are BLOCK composites; let is a variable declaration statement declaring
 //the bindings of its pattern, whose scope ends at the next let of the same name in the same block (D6); if, if let and let chains are if statements whose
 //pattern bindings are declared for the then branch; match is a when statement with an entry per arm; while, while let and loop are while statements and for
-//is an enhanced for; a label is a labeled statement; the tail expression of a block is an expression statement (D5); an if, match, loop or block initializing
-//a let or returned is a composite placed before its statement, as for Kotlin
+//is an enhanced for; a label is a labeled statement; the tail expression of a function body is the function's default expression, which it has with its body,
+//and the tail expression of another block is an expression statement (D5); an if, match, loop or block initializing a let or returned is a composite placed
+//before its statement, as for Kotlin
 public class RustOperationBody extends OperationBody {
 	private final String sourceFolder;
 	private final String filePath;
 	private final String fileContent;
 	private final RustItems items;
+	private final boolean tailAsExpression;
+	private AbstractExpression tailExpression;
 
 	public RustOperationBody(String sourceFolder, String filePath, RustSyntaxNode block, VariableDeclarationContainer container,
 			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items) {
+		this(sourceFolder, filePath, block, container, activeVariableDeclarations, fileContent, items, false);
+	}
+
+	//with tailAsExpression, the tail expression of the block is not a statement of the body, but its tail expression, i.e., doubled of
+	//fn double(x: u32) -> u32 { let doubled = x * 2; doubled }, as the function's default expression
+	public RustOperationBody(String sourceFolder, String filePath, RustSyntaxNode block, VariableDeclarationContainer container,
+			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items, boolean tailAsExpression) {
+		this.tailAsExpression = tailAsExpression;
 		this.sourceFolder = sourceFolder;
 		this.items = items;
 		this.filePath = filePath;
@@ -50,6 +61,25 @@ public class RustOperationBody extends OperationBody {
 		this.activeVariableDeclarations = null;
 	}
 
+	//the tail expression of the block, when it is not one of its statements
+	public AbstractExpression getTailExpression() {
+		return tailExpression;
+	}
+
+	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block, nor the tail of a labeled,
+	//unsafe, async, const, gen or try block
+	public static RustAst.Expr expressionTail(RustAst.BlockExpr block) {
+		if(block.label() != null || block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null ||
+				block.tryBlockModifier() != null || block.tailExpr() == null) {
+			return null;
+		}
+		RustAst.Expr tail = block.tailExpr();
+		return switch(tail.syntax().kind()) {
+			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> null;
+			default -> tail;
+		};
+	}
+
 	//the statements of a block and its tail expression; the bindings of a let are active until the end of the block, while a later let of the same name ends them
 	private void processBlockStatements(CompositeStatementObject parent, RustSyntaxNode block) {
 		RustAst.BlockExpr blockExpr = RustAst.cast(block, RustAst.BlockExpr.class);
@@ -60,7 +90,8 @@ public class RustOperationBody extends OperationBody {
 		for(RustAst.Stmt statement : blockExpr.statements()) {
 			statements.add(statement.syntax());
 		}
-		if(blockExpr.tailExpr() != null) {
+		RustAst.Expr expressionTail = parent == compositeStatement && tailAsExpression ? expressionTail(blockExpr) : null;
+		if(blockExpr.tailExpr() != null && expressionTail == null) {
 			statements.add(blockExpr.tailExpr().syntax());
 		}
 		//the items of the block are declared before its statements run, i.e., an impl of a struct declared after it in the block
@@ -92,6 +123,11 @@ public class RustOperationBody extends OperationBody {
 			else {
 				processStatement(parent, statement);
 			}
+		}
+		//the tail expression is in the scope of the declarations of the block
+		if(expressionTail != null) {
+			tailExpression = RustVisitor.expression(sourceFolder, filePath, expressionTail.syntax(), CodeElementType.FUNCTION_INITIALIZER_EXPRESSION, container,
+					activeVariableDeclarations, fileContent, items);
 		}
 		for(List<VariableDeclaration> declarations : declaredInBlock.values()) {
 			removeAllFromActiveVariableDeclarations(declarations);
@@ -464,18 +500,22 @@ public class RustOperationBody extends OperationBody {
 				node.kind() == SyntaxKind.MACRO_CALL || node.kind() == SyntaxKind.CONST_BLOCK_PAT) {
 			return;
 		}
-		if(node.kind() == SyntaxKind.IDENT_PAT) {
-			RustAst.IdentPat identPat = RustAst.cast(node, RustAst.IdentPat.class);
-			String name = bindingName(node, fileContent);
-			boolean binding = identPat.mutToken() != null || identPat.refToken() != null || identPat.atToken() != null ||
-					(!name.isEmpty() && !Character.isUpperCase(name.charAt(0)));
-			if(binding) {
-				bindings.add(node);
-			}
+		if(isBinding(node, fileContent)) {
+			bindings.add(node);
 		}
 		for(RustSyntaxNode child : node.children()) {
 			collectBindings(child, bindings, fileContent);
 		}
+	}
+
+	static boolean isBinding(RustSyntaxNode node, String fileContent) {
+		if(node.kind() != SyntaxKind.IDENT_PAT) {
+			return false;
+		}
+		RustAst.IdentPat identPat = RustAst.cast(node, RustAst.IdentPat.class);
+		String name = bindingName(node, fileContent);
+		return identPat.mutToken() != null || identPat.refToken() != null || identPat.atToken() != null ||
+				(!name.isEmpty() && !Character.isUpperCase(name.charAt(0)));
 	}
 
 	static String bindingName(RustSyntaxNode identPat, String fileContent) {

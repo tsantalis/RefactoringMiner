@@ -411,14 +411,21 @@ public class RustFileProcessorTest {
 		//the impl of a nested struct is folded into it
 		assertEquals(List.of("add"), nestedClasses.get(0).getOperations().stream().map(UMLOperation::getName).toList());
 		assertEquals(2, nestedClasses.get(1).getEnumConstants().size());
-		//the items are not statements: let, for and the tail
-		assertEquals(3, summarize.getBody().getCompositeStatement().getStatements().size());
+		//the items are not statements: let and for, while the tail is the function's default expression, with its body
+		assertEquals(2, summarize.getBody().getCompositeStatement().getStatements().size());
+		assertEquals("acc.total", summarize.getDefaultExpression().getString());
+		assertEquals(LocationInfo.CodeElementType.FUNCTION_INITIALIZER_EXPRESSION, summarize.getDefaultExpression().getLocationInfo().getCodeElementType());
+		//the tail expression is in the scope of the let of its body
+		assertEquals(List.of("values", "acc"), summarize.getVariableDeclarationsInScope(summarize.getDefaultExpression().getLocationInfo()).stream()
+				.map(VariableDeclaration::getVariableName).toList());
 		Map<String, String> before = Map.of(FILE, NESTED);
-		assertEquals(List.of("Rename Method\tprivate double(x u32) : u32 renamed to private twice(x u32) : u32 in class geo.shapes.__module__.summarize"),
+		//the replacement also renames doubled to twiced
+		assertEquals(List.of("Rename Method\tprivate double(x u32) : u32 renamed to private twice(x u32) : u32 in class geo.shapes.__module__.summarize",
+				"Rename Variable\tdoubled : Inferred to twiced : Inferred in method private twice(x u32) : u32 from class geo.shapes.__module__.summarize"),
 				refactorings(before, Map.of(FILE, NESTED.replace("double", "twice"))));
-		String plusOne = NESTED.replace("        doubled\n", "        doubled + 1\n");
+		//the variable is the whole tail of the block: the renamed let and the tail are mapped
 		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private double(x u32) : u32 from class geo.shapes.__module__.summarize"),
-				refactorings(Map.of(FILE, plusOne), Map.of(FILE, plusOne.replace("doubled", "result"))));
+				refactorings(before, Map.of(FILE, NESTED.replace("doubled", "result"))));
 		assertEquals(List.of("Rename Method\tprivate add(v u32) renamed to private push(v u32) in class geo.shapes.Acc"),
 				refactorings(before, Map.of(FILE, NESTED.replace("fn add(&mut self, v: u32)", "fn push(&mut self, v: u32)").replace("acc.add(", "acc.push("))));
 		assertEquals(List.of("Rename Attribute\ttotal : u32 to sum : u32 in class geo.shapes.Acc"),
@@ -474,5 +481,39 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("Some(n)", "n > sum", "n"), arm.getExpressions().stream().map(AbstractExpression::getString).toList());
 		assertEquals("n", arm.getVariableDeclarations().get(0).getVariableName());
 		assertEquals(1, total.getAllLambdas().size());
+	}
+
+	@Test
+	public void tailExpressions() throws Exception {
+		String before = """
+				fn double(x: u32) -> u32 {
+				    let doubled = x * 2;
+				    doubled
+				}
+
+				fn area(w: u32, h: u32) -> u32 {
+				    let product = w * h;
+				    println!("{}", product);
+				    product + 1
+				}
+				""";
+		Map<String, String> files = Map.of(FILE, before);
+		UMLModel model = model(files);
+		UMLOperation area = model.getClassList().get(0).getOperations().get(1);
+		//a body with statements has its tail expression as its default expression
+		assertEquals(List.of("let product = w * h;", "println!(\"{}\", product);"), area.getBody().getCompositeStatement().getStatements().stream()
+				.map(statement -> statement.getString().strip()).toList());
+		assertEquals("product + 1", area.getDefaultExpression().getString());
+		//the tail expression is mapped with the statements of the body
+		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private double(x u32) : u32 from class geo.shapes.__module__"),
+				refactorings(files, Map.of(FILE, before.replace("doubled", "result"))));
+		//a variable inlined to the tail expression
+		assertEquals(List.of("Inline Variable\tproduct : Inferred in method private area(w u32, h u32) : u32 from class geo.shapes.__module__"),
+				refactorings(files, Map.of(FILE, before.replace("    let product = w * h;\n    println!(\"{}\", product);\n    product + 1\n", "    println!(\"{}\", w * h);\n    w * h + 1\n"))));
+		//a function extracted from a statement and the tail expression, whose call is the new tail expression, reported as for Kotlin
+		assertEquals(List.of("Change Variable Type\tproduct : Inferred to v : u32 in method private report(v u32) : u32 from class geo.shapes.__module__",
+				"Extract Method\tprivate report(v u32) : u32 extracted from private area(w u32, h u32) : u32 in class geo.shapes.__module__",
+				"Parameterize Variable\tproduct : Inferred to v : u32 in method private report(v u32) : u32 from class geo.shapes.__module__"),
+				refactorings(files, Map.of(FILE, before.replace("    println!(\"{}\", product);\n    product + 1\n}\n", "    report(product)\n}\n\nfn report(v: u32) -> u32 {\n    println!(\"{}\", v);\n    v + 1\n}\n"))));
 	}
 }

@@ -307,7 +307,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		//the top-level statements of a deleted module, which has no body
 		ModuleContainer module1 = removedOperation instanceof ModuleContainer m ? m : null;
 		if(body1 != null || module1 != null) {
-			List<AbstractCodeFragment> leaves1 = new ArrayList<>(body1 != null ? body1.getCompositeStatement().getLeaves() : module1.getLeaves());
+			List<AbstractCodeFragment> leaves1 = new ArrayList<>(body1 != null ? removedOperation.getLeaves() : module1.getLeaves());
 			List<AbstractCodeFragment> leaves2 = new ArrayList<>(mapper2.getNonMappedLeavesT2());
 			List<CompositeStatementObject> innerNodes1 = new ArrayList<>(body1 != null ? body1.getCompositeStatement().getInnerNodes() : module1.getInnerNodes());
 			List<CompositeStatementObject> innerNodes2 = new ArrayList<>(mapper2.getNonMappedInnerNodesT2());
@@ -355,8 +355,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		OperationBody body1 = removedOperation.getBody();
 		OperationBody body2 = addedOperation.getBody();
 		if(body1 != null && body2 != null) {
-			List<AbstractCodeFragment> leaves1 = new ArrayList<>(body1.getCompositeStatement().getLeaves());
-			List<AbstractCodeFragment> leaves2 = new ArrayList<>(body2.getCompositeStatement().getLeaves());
+			List<AbstractCodeFragment> leaves1 = new ArrayList<>(removedOperation.getLeaves());
+			List<AbstractCodeFragment> leaves2 = new ArrayList<>(addedOperation.getLeaves());
 			List<CompositeStatementObject> innerNodes1 = new ArrayList<>(body1.getCompositeStatement().getInnerNodes());
 			List<CompositeStatementObject> innerNodes2 = new ArrayList<>(body2.getCompositeStatement().getInnerNodes());
 			if(!parameterToArgumentMap1.isEmpty()) {
@@ -390,7 +390,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		OperationBody body2 = addedOperation.getBody();
 		if(body2 != null) {
 			List<AbstractCodeFragment> leaves1 = new ArrayList<>(mapper1.getNonMappedLeavesT1());
-			List<AbstractCodeFragment> leaves2 = new ArrayList<>(body2.getCompositeStatement().getLeaves());
+			List<AbstractCodeFragment> leaves2 = new ArrayList<>(addedOperation.getLeaves());
 			List<CompositeStatementObject> innerNodes1 = new ArrayList<>(mapper1.getNonMappedInnerNodesT1());
 			List<CompositeStatementObject> innerNodes2 = new ArrayList<>(body2.getCompositeStatement().getInnerNodes());
 			processLeaves(leaves1, leaves2, new LinkedHashMap<String, String>(), false);
@@ -665,8 +665,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			CompositeStatementObject composite1 = body1.getCompositeStatement();
 			CompositeStatementObject composite2 = body2.getCompositeStatement();
-			List<AbstractCodeFragment> leaves1 = composite1.getLeaves();
-			List<AbstractCodeFragment> leaves2 = composite2.getLeaves();
+			//the leaves of a Rust body end with its tail expression, the default expression of its function
+			List<AbstractCodeFragment> leaves1 = operation1.getLeaves();
+			List<AbstractCodeFragment> leaves2 = operation2.getLeaves();
 			List<CompositeStatementObject> innerNodes1 = composite1.getInnerNodes();
 			if(composite1.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK))
 				innerNodes1.remove(composite1);
@@ -1411,6 +1412,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(container1.getBodyHashCode() != container2.getBodyHashCode()) {
 				repairDeclarationsReplacingAssignments(leaves1, leaves2, isomorphic);
 			}
+			mapTailExpressions(operation1, operation2, isomorphic);
 			updateNonMappedLeavesT1(leaves1);
 			updateNonMappedLeavesT2(leaves2);
 			nonMappedInnerNodesT1.addAll(innerNodes1);
@@ -1421,9 +1423,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			detectConditionalOverridingDefaultValue();
 			processRemainingAnonymousClasses(classDiff, operation1.getAnonymousClassList(), body1.getAllAnonymousClassDeclarations(), operation2.getAnonymousClassList(), body2.getAllAnonymousClassDeclarations());
 		}
+		//the default expression of an operation with a body, the tail expression of a Rust body, is a leaf of its body
 		AbstractExpression defaultExpression1 = operation1.getDefaultExpression();
 		AbstractExpression defaultExpression2 = operation2.getDefaultExpression();
-		if(defaultExpression1 != null && defaultExpression2 != null) {
+		if(defaultExpression1 != null && defaultExpression2 != null && body1 == null && body2 == null) {
 			List<AbstractCodeFragment> leaves1 = new ArrayList<AbstractCodeFragment>();
 			leaves1.add(defaultExpression1);
 			List<AbstractCodeFragment> leaves2 = new ArrayList<AbstractCodeFragment>();
@@ -1474,11 +1477,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			detectExtractVariableWithinUnmatchedStatements(operation1, operation2);
 			detectInlineVariableWithinUnmatchedStatements(operation1, operation2);
 		}
-		if(defaultExpression1 != null && body2 != null) {
+		if(defaultExpression1 != null && body1 == null && body2 != null) {
 			List<AbstractCodeFragment> leaves1 = new ArrayList<AbstractCodeFragment>();
 			leaves1.add(defaultExpression1);
 			CompositeStatementObject composite2 = body2.getCompositeStatement();
-			List<AbstractCodeFragment> leaves2 = composite2.getLeaves();
+			List<AbstractCodeFragment> leaves2 = operation2.getLeaves();
 			
 			List<LambdaExpressionObject> lambdas1 = defaultExpression1.getLambdas();
 			List<LambdaExpressionObject> lambdas2 = body2.getAllLambdas();
@@ -1503,9 +1506,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			nonMappedInnerNodesT1.addAll(innerNodes1);
 			nonMappedInnerNodesT2.addAll(innerNodes2);
 		}
-		else if(defaultExpression2 != null && body1 != null) {
+		else if(defaultExpression2 != null && body2 == null && body1 != null) {
 			CompositeStatementObject composite1 = body1.getCompositeStatement();
-			List<AbstractCodeFragment> leaves1 = composite1.getLeaves();
+			List<AbstractCodeFragment> leaves1 = operation1.getLeaves();
 			List<AbstractCodeFragment> leaves2 = new ArrayList<AbstractCodeFragment>();
 			leaves2.add(defaultExpression2);
 			
@@ -2743,7 +2746,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		this.parameterNameList1 = container1.getParameterNameList();
 		this.parameterNameList2 = container2.getParameterNameList();
 		if(container1.getBody() != null && fragment2 != null) {
-			List<AbstractCodeFragment> leaves1 = new ArrayList<>(container1.getBody().getCompositeStatement().getLeaves());
+			List<AbstractCodeFragment> leaves1 = new ArrayList<>(container1.getLeaves());
 			List<AbstractCodeFragment> leaves2 = new ArrayList<AbstractCodeFragment>();
 			leaves2.add(fragment2);
 			processLeaves(leaves1, leaves2, new LinkedHashMap<String, String>(), false);
@@ -3721,7 +3724,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			//adding leaves that were mapped with replacements
 			Set<AbstractCodeFragment> addedLeaves1 = new LinkedHashSet<AbstractCodeFragment>();
 			Set<CompositeStatementObject> addedInnerNodes1 = new LinkedHashSet<CompositeStatementObject>();
-			List<AbstractCodeFragment> leaves2 = addedOperationBody != null ? addedOperationBody.getCompositeStatement().getLeaves() : new ArrayList<>(List.of(addedOperationDefaultExpression));
+			List<AbstractCodeFragment> leaves2 = addedOperationBody != null ? addedOperation.getLeaves() : new ArrayList<>(List.of(addedOperationDefaultExpression));
 			List<String> leaves2AsStrings = new ArrayList<>();
 			for(AbstractCodeFragment fragment2 : leaves2) {
 				leaves2AsStrings.add(fragment2.getString());
@@ -4494,7 +4497,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			for(AbstractCodeFragment statement : new ArrayList<>(operationBodyMapper.getNonMappedLeavesT2())) {
 				expandAnonymousAndLambdas(statement, leaves2, innerNodes2, addedLeaves2, addedInnerNodes2, operationBodyMapper.anonymousClassList2(), codeFragmentOperationMap2, container2, false);
 			}
-			List<AbstractCodeFragment> leaves1 = removedOperationBody != null ? removedOperationBody.getCompositeStatement().getLeaves() : new ArrayList<>(List.of(removedOperationDefaultExpression));
+			List<AbstractCodeFragment> leaves1 = removedOperationBody != null ? removedOperation.getLeaves() : new ArrayList<>(List.of(removedOperationDefaultExpression));
 			for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
 				if(!returnWithVariableReplacement(mapping) && (!mapping.getReplacements().isEmpty() || !equalFragments(mapping) ||
 						!mapping.getFragment1().getClass().equals(mapping.getFragment2().getClass()))) {
@@ -4777,6 +4780,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						addedComments.addAll(mapper.commentListDiff.getAddedComments());
 				}
 			}
+		}
+	}
+
+	//the tail expressions of two bodies, the default expressions of operations with a body, are the values of their operations: they are mapped
+	//to each other when the statement matching left them unmapped, whatever their texts, i.e., doubled -> result of a variable renamed in a Rust function
+	private void mapTailExpressions(UMLOperation operation1, UMLOperation operation2, boolean isomorphic) {
+		AbstractExpression tail1 = operation1.getDefaultExpression();
+		AbstractExpression tail2 = operation2.getDefaultExpression();
+		if(tail1 != null && tail2 != null && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
+			addMapping(createLeafMapping(tail1, tail2, new LinkedHashMap<String, String>(), false, isomorphic));
 		}
 	}
 

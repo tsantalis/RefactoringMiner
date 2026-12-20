@@ -181,6 +181,11 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		return expression.matches("[A-Za-z_][A-Za-z0-9_]*") ? expression : null;
 	}
 
+	//a container whose body is only its default expression, i.e., the Kotlin function fun f() = e, while a Rust function has a default expression with its body
+	private static boolean expressionBodied(VariableDeclarationContainer container) {
+		return container.getDefaultExpression() != null && container.getBody() == null;
+	}
+
 	public UMLClassBaseDiff(UMLClass originalClass, UMLClass nextClass, UMLModelDiff modelDiff) {
 		super(originalClass, nextClass, modelDiff);
 		this.visibilityChanged = false;
@@ -936,7 +941,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 					}
 				}
 			}
-			if(mapper.getLambdaMappers().size() > 0 && mapper.nonMappedElementsT2() > 0 && mapper.getContainer1().getDefaultExpression() == null && mapper.getContainer2().getDefaultExpression() == null) {
+			if(mapper.getLambdaMappers().size() > 0 && mapper.nonMappedElementsT2() > 0 && !expressionBodied(mapper.getContainer1()) && !expressionBodied(mapper.getContainer2())) {
 				for(UMLOperationBodyMapper lambdaMapper : mapper.getLambdaMappers()) {
 					if(lambdaMapper.nonMappedElementsT1() > 0) {
 						UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(lambdaMapper, mapper, this);

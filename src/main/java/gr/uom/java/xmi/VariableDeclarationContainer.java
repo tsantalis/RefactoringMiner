@@ -26,18 +26,16 @@ import gr.uom.java.xmi.diff.UMLModelDiff;
 public interface VariableDeclarationContainer extends CommentProvider, AnnotationProvider {
 
 	default List<VariableDeclaration> getAllVariableDeclarations() {
+		//a Rust function has both, its default expression being the tail expression of its body
 		OperationBody operationBody = getBody();
-		if(operationBody != null) {
-			List<VariableDeclaration> allVariableDeclarations = new ArrayList<VariableDeclaration>();
-			allVariableDeclarations.addAll(this.getParameterDeclarationList());
-			allVariableDeclarations.addAll(operationBody.getAllVariableDeclarations());
-			return allVariableDeclarations;
-		}
 		AbstractExpression expression = getDefaultExpression();
-		if(expression != null) {
+		if(operationBody != null || expression != null) {
 			List<VariableDeclaration> allVariableDeclarations = new ArrayList<VariableDeclaration>();
 			allVariableDeclarations.addAll(this.getParameterDeclarationList());
-			allVariableDeclarations.addAll(expression.getAllVariableDeclarations());
+			if(operationBody != null)
+				allVariableDeclarations.addAll(operationBody.getAllVariableDeclarations());
+			if(expression != null)
+				allVariableDeclarations.addAll(expression.getAllVariableDeclarations());
 			return allVariableDeclarations;
 		}
 		return getParameterDeclarationList();
@@ -238,8 +236,9 @@ public interface VariableDeclarationContainer extends CommentProvider, Annotatio
 
 	default boolean hasEmptyBody() {
 		OperationBody operationBody = getBody();
+		//the tail expression of a Rust body, its function's default expression, is not a statement of the body, i.e., fn f() -> u32 { fn g() -> u32 { 1 } g() }
 		if(operationBody != null) {
-			return operationBody.getCompositeStatement().getStatements().size() == 0;
+			return operationBody.getCompositeStatement().getStatements().size() == 0 && getDefaultExpression() == null;
 		}
 		return false;
 	}
@@ -298,6 +297,7 @@ public interface VariableDeclarationContainer extends CommentProvider, Annotatio
 
 	default int getBodyHashCode() {
 		OperationBody operationBody = getBody();
+		//the default expression of a Rust function is the tail expression of its body, which is part of the hash code of the body
 		if(operationBody != null)
 			return operationBody.getBodyHashCode();
 		/*AbstractExpression expression = getDefaultExpression();
@@ -311,9 +311,15 @@ public interface VariableDeclarationContainer extends CommentProvider, Annotatio
 
 	default List<String> stringRepresentation() {
 		OperationBody operationBody = getBody();
+		AbstractExpression expression = getDefaultExpression();
+		//the tail expression of a Rust body is printed before the closing bracket of the body
+		if(operationBody != null && expression != null) {
+			List<String> stringRepresentation = new ArrayList<>(operationBody.stringRepresentation());
+			stringRepresentation.add(stringRepresentation.size() > 0 ? stringRepresentation.size() - 1 : 0, expression.getString());
+			return stringRepresentation;
+		}
 		if(operationBody != null)
 			return operationBody.stringRepresentation();
-		AbstractExpression expression = getDefaultExpression();
 		if(expression != null) {
 			if(expression.getLambdas().size() > 0 && expression.getLambdas().get(0).getBody() != null) {
 				return expression.getLambdas().get(0).getBody().stringRepresentation();
@@ -324,10 +330,15 @@ public interface VariableDeclarationContainer extends CommentProvider, Annotatio
 
 	default List<AbstractCodeFragment> getLeaves() {
 		OperationBody operationBody = getBody();
-		if(operationBody != null) {
-			return operationBody.getCompositeStatement().getLeaves();
-		}
 		AbstractExpression expression = getDefaultExpression();
+		if(operationBody != null) {
+			List<AbstractCodeFragment> leaves = operationBody.getCompositeStatement().getLeaves();
+			//the tail expression of a Rust body
+			if(expression != null) {
+				leaves.add(expression);
+			}
+			return leaves;
+		}
 		if(expression != null) {
 			List<LambdaExpressionObject> lambdas = expression.getLambdas();
 			if(lambdas.size() > 0 && lambdas.get(0).getBody() != null) {

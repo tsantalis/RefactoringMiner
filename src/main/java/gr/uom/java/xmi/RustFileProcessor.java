@@ -530,8 +530,10 @@ public class RustFileProcessor {
 						operation, activeParameters, fileContent, (items, container) -> processNestedItems(items, container, module)));
 			}
 			else {
-				operation.setBody(new RustOperationBody(sourceFolder, filePath, fn.body().syntax(), operation, new HashMap<>(), fileContent,
-						(items, container) -> processNestedItems(items, container, module)));
+				RustOperationBody body = new RustOperationBody(sourceFolder, filePath, fn.body().syntax(), operation, new HashMap<>(), fileContent,
+						(items, container) -> processNestedItems(items, container, module), true);
+				operation.setBody(body);
+				operation.setDefaultExpression(body.getTailExpression());
 			}
 		}
 		return operation;
@@ -601,17 +603,10 @@ public class RustFileProcessor {
 	}
 
 	//the expression of a body that is only a tail expression, i.e., t.trim().to_string() of fn clean(t: &str) -> String { t.trim().to_string() }, which is the function's
-	//expression, as for a Kotlin function fun clean(t: String) = t.trim(); a body that is only an if, match, block or loop is a body holding its composite, as for Kotlin's = when
+	//expression, as for a Kotlin function fun clean(t: String) = t.trim(); a body that is only an if, match, block or loop is a body holding its composite, as for Kotlin's = when,
+	//and the tail expression of a body with statements is the function's default expression with its body
 	private static RustAst.Expr bodyExpression(RustAst.BlockExpr body) {
-		if(body.label() != null || body.unsafeToken() != null || body.asyncToken() != null || body.constToken() != null || body.genToken() != null ||
-				body.tryBlockModifier() != null || !body.statements().isEmpty() || body.tailExpr() == null) {
-			return null;
-		}
-		RustAst.Expr tail = body.tailExpr();
-		return switch(tail.syntax().kind()) {
-			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> null;
-			default -> tail;
-		};
+		return body.statements().isEmpty() ? RustOperationBody.expressionTail(body) : null;
 	}
 
 	private UMLTypeAlias processTypeAlias(RustAst.TypeAlias typeAlias, String packageName, Visibility visibility) {

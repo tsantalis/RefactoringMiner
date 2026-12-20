@@ -150,8 +150,16 @@ public class RustVisitor implements ExpressionElements {
 		return kind.name().endsWith("_PAT");
 	}
 
-	//a pattern declares variables, and holds literals and the paths of constants and variants, i.e., Some(1) and Kind::A(n)
+	//a pattern declares variables, and holds literals and the paths of constants and variants, i.e., Some(1) and Kind::A(n); the variables it declares
+	//are names of its statement, as Java's declared names are, i.e., doubled of let doubled = x * 2, so that a renamed declaration is a variable replacement
 	private void pattern(RustSyntaxNode node) {
+		if(RustOperationBody.isBinding(node, fileContent)) {
+			for(RustSyntaxNode child : node.children()) {
+				if(child.kind() == SyntaxKind.NAME) {
+					variables.add(leaf(child, CodeElementType.SIMPLE_NAME));
+				}
+			}
+		}
 		if(node.kind() == SyntaxKind.LITERAL_PAT || node.kind() == SyntaxKind.RANGE_PAT) {
 			visitChildren(node);
 			return;

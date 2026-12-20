@@ -22,6 +22,8 @@ Decisions (§3.1, §4.1):
   - D2, methods: the `self` kind is a modifier; `new` is not a constructor; `pub(super)` and `pub(in path)` are `PACKAGE`.
   - D5, tail expressions: an expression statement, not a return. This was not the recommendation (a): implicit returns are not returns for Extract Method's return analysis, and `return e;` ↔ `e` is a statement change.
     - Refined 2026-12-19 (user), after step 3 showed that Extract Method missed extracted functions ending with a tail: the Kotlin model. A function whose body is only an expression has it as its expression (`FUNCTION_INITIALIZER_EXPRESSION`), as a Kotlin `fun f() = e`, which the Extract/Inline Method mapper already handles; a body that is only an `if`, `match`, block or loop is a body holding its composite, as a Kotlin `= when`. A tail after statements stays an expression statement.
+    - Refined again 2026-12-19 (user), after a renamed variable that is the whole tail (`let doubled = x * 2; doubled`) was missed: the tail expression of a function body with statements is the function's default expression, which it has with its body (7,251 bodies in the corpus). The shared model no longer assumes an operation has one of the two: the accessors of `UMLOperation` and `VariableDeclarationContainer` combine them, the tail is the last leaf of the body for the mappers, and the expression-only branches of the mapper run only for operations without a body. Two tails left unmapped by the statement matching are mapped to each other whatever their texts (`mapTailExpressions`). Tails of inner blocks (`if` branches, `match` arms, labeled blocks) and closure bodies stay expression statements.
+    - Rejected: replacing a name that is the whole text of a statement or expression in `ReplacementUtil` (the line `doubled` ↔ `result`), a shared text rule.
   - D7, macros: calls in bodies are invocations; item-position calls to a `macro_rules!` of the same repository are expanded.
   - D8, `Constants`: the statement strings keep the Rust syntax, and `RUST.METHOD_REFERENCE` and `LAMBDA_ARROW` are values that never occur (`\u0000::\u0000`, `\u0000->\u0000`), so the Java heuristics on method references and lambda arrows stay off for Rust.
   - D6, `let` shadowing: the scope of a `let`'s bindings ends with the next `let` of the same name in the same block, which is in it (`let x = x + 1;`); a later reference binds only to the second `let`.
@@ -77,7 +79,7 @@ Steps:
     - `if`, `if let` and let chains are `IF_STATEMENT`s, and an `else if` is nested; the bindings of the let expressions are declared for the then branch;
     - `match` is a `WHEN_STATEMENT` with a `WHEN_ENTRY` per arm, whose conditions are the pattern and the guard, and whose expression is a non-block body; the arm's bindings are declared by the entry;
     - `while`, `while let` and `loop` are `WHILE_STATEMENT`s, and `for` is an `ENHANCED_FOR_STATEMENT` declaring its pattern's bindings; labels are `LABELED_STATEMENT`s;
-    - `return`, `break` and `continue` are their statements; the tail expression is an `EXPRESSION_STATEMENT` (D5), and a body that is only an expression other than an `if`, `match`, block or loop is the function's `FUNCTION_INITIALIZER_EXPRESSION` instead of a body, as for Kotlin;
+    - `return`, `break` and `continue` are their statements; the tail expression is an `EXPRESSION_STATEMENT` (D5), and a body that is only an expression other than an `if`, `match`, block or loop is the function's `FUNCTION_INITIALIZER_EXPRESSION` instead of a body, as for Kotlin; the tail of a function body with statements is the function's default expression with its body;
     - an `if`, `match`, loop or block that initializes a `let`, is returned or assigned is a composite before its statement, as for Kotlin;
     - D6: the scope of a `let` binding ends with the next `let` of the same name in the block, and that `let` removes it from the active declarations;
     - `let … else { … }`: the declaration, then the else block.
@@ -92,7 +94,8 @@ Steps:
   - Open:
     - the impls of other types in a body, and `const`, `static` and `use` items in bodies, are not modelled;
     - `matches!` patterns as arguments;
-    - Rename Variable is missed when the variable is the whole tail of the body (`let doubled = x * 2; doubled`), while `return doubled;` and `doubled + 1` work, as in Java.
+    - a body with statements that becomes only its tail expression (`let doubled = x * 2; doubled` → `x * 2`) maps nothing, as for Kotlin's block body → `= x * 2`, in the shared mapper branch of an expression function and a body;
+    - a renamed variable that is the whole tail of an inner block (`if` branch, `match` arm block, closure body).
 - [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
 - [ ] 5. Commented-out and uncommented code (§7).
 - [ ] 6. Macros in the model, and `#[cfg]` variants (§8).

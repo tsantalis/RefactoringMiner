@@ -13,6 +13,8 @@ import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstTryStmt;
 
 import extension.ast.node.LangASTNode;
 import extension.ast.node.unit.LangCompilationUnit;
+import extension.base.lang.rust.RustSyntaxNode;
+import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 
 public class TryStatementObject extends CompositeStatementObject {
@@ -42,6 +44,12 @@ public class TryStatementObject extends CompositeStatementObject {
 
 	public TryStatementObject(String sourceFolder, String filePath, ICPPASTTryBlockStatement statement, int depth, String fileContent) {
 		super(sourceFolder, filePath, statement, depth, CodeElementType.TRY_STATEMENT, fileContent);
+		this.catchClauses = new ArrayList<CompositeStatementObject>();
+	}
+
+	//a Rust try { ... } block, which has no catch clauses: the ? operators in it end the block instead of the function
+	public TryStatementObject(String sourceFolder, String filePath, RustSyntaxNode tryBlock, int depth, String fileContent) {
+		super(new LocationInfo(sourceFolder, filePath, tryBlock, CodeElementType.TRY_STATEMENT, fileContent), depth, fileContent);
 		this.catchClauses = new ArrayList<CompositeStatementObject>();
 	}
 

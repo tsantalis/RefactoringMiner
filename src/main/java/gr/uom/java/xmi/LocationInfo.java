@@ -832,10 +832,12 @@ public class LocationInfo {
 		DEBUGGER_STATEMENT,
 		PREPROCESSOR_DIRECTIVE,
 		BLOCK("{"),
-		//the C# checked { ... }, unchecked { ... } and unsafe { ... }, which are blocks run in a checked, unchecked or unsafe context
+		//the C# checked { ... }, unchecked { ... } and unsafe { ... }, which are blocks run in a checked, unchecked or unsafe context, and the Rust unsafe { ... }
 		CHECKED_STATEMENT("checked {"),
 		UNCHECKED_STATEMENT("unchecked {"),
 		UNSAFE_STATEMENT("unsafe {"),
+		//the Rust const { ... }, a block evaluated at compile time, i.e., const { assert!(T::USE_GC) };
+		CONST_STATEMENT("const {"),
 		FINALLY_BLOCK("finally"),
 		WITH_STATEMENT("with"),
 		TYPE,

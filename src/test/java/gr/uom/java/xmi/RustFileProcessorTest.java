@@ -689,4 +689,36 @@ public class RustFileProcessorTest {
 		assertEquals("async move { compute().await }", make.getDefaultExpression().getString());
 		assertEquals(1, make.getAllLambdas().size());
 	}
+
+	@Test
+	public void unsafeConstAndTryBlocksAreCompositesOfTheirOwnKind() throws Exception {
+		//unsafe { … }, const { … } and try { … } are composites of their own kind, whose statements are their children and whose tails are their own
+		String before = """
+				fn read<T: Gc>(ptr: *mut u32) -> Option<u32> {
+				    const { assert!(T::USE_GC) };
+				    unsafe {
+				        let doubled = *ptr * 2;
+				        ptr.write(doubled);
+				    }
+				    let parsed: Option<u32> = try {
+				        let a = first()?;
+				        a + 1
+				    };
+				    parsed
+				}
+				""";
+		UMLOperation read = model(Map.of(FILE, before)).getClassList().get(0).getOperations().get(0);
+		CompositeStatementObject body = read.getBody().getCompositeStatement();
+		assertEquals(List.of("const {", "unsafe {", "try"), body.getInnerNodes().stream().filter(composite -> composite != body).map(CompositeStatementObject::getString).toList());
+		assertEquals(List.of(LocationInfo.CodeElementType.CONST_STATEMENT, LocationInfo.CodeElementType.UNSAFE_STATEMENT, LocationInfo.CodeElementType.TRY_STATEMENT),
+				body.getInnerNodes().stream().filter(composite -> composite != body).map(composite -> composite.getLocationInfo().getCodeElementType()).toList());
+		CompositeStatementObject tryBlock = (CompositeStatementObject)body.getStatements().get(2);
+		assertTrue(tryBlock instanceof gr.uom.java.xmi.decomposition.TryStatementObject);
+		assertEquals(List.of("let a = first()?;"), tryBlock.getStatements().stream().map(statement -> statement.getString().trim()).toList());
+		assertEquals("a + 1", tryBlock.getTailExpression().getString());
+		assertEquals("assert!(T::USE_GC)", ((CompositeStatementObject)body.getStatements().get(0)).getTailExpression().getString());
+		assertEquals(List.of("Rename Variable\ta : Inferred to b : Inferred in method private read(ptr *mut u32) : Option<u32> from class geo.shapes.__module__",
+				"Rename Variable\tdoubled : Inferred to twice : Inferred in method private read(ptr *mut u32) : Option<u32> from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("doubled", "twice").replace("let a =", "let b =").replace("a + 1", "b + 1"))));
+	}
 }

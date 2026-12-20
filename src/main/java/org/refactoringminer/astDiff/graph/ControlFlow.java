@@ -70,7 +70,7 @@ final class ControlFlow {
   // The composites running their only body once, every time they run, as a block does
   private static final Set<CodeElementType> PASS_THROUGH = EnumSet.of(CodeElementType.BLOCK, CodeElementType.SYNCHRONIZED_STATEMENT,
           CodeElementType.LABELED_STATEMENT, CodeElementType.WITH_STATEMENT, CodeElementType.CHECKED_STATEMENT,
-          CodeElementType.UNCHECKED_STATEMENT, CodeElementType.UNSAFE_STATEMENT);
+          CodeElementType.UNCHECKED_STATEMENT, CodeElementType.UNSAFE_STATEMENT, CodeElementType.CONST_STATEMENT);
 
   /**
    * A check before the statement it guards: a statement leaving when at most one condition of its own holds (see

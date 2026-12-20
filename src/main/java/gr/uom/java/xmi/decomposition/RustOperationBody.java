@@ -1,6 +1,7 @@
 package gr.uom.java.xmi.decomposition;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -117,7 +118,7 @@ public class RustOperationBody extends OperationBody {
 		//the tail expression of the body of a function or closure is its default expression or expression, while the tail expression of an inner block is the tail
 		//expression of its block composite, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }
 		boolean bodyBlock = parent == compositeStatement;
-		RustAst.Expr expressionTail = (bodyBlock && tailExpressionType != null) || (!bodyBlock && parent.getLocationInfo().getCodeElementType() == CodeElementType.BLOCK) ?
+		RustAst.Expr expressionTail = (bodyBlock && tailExpressionType != null) || (!bodyBlock && BLOCKS.contains(parent.getLocationInfo().getCodeElementType())) ?
 				tail(blockExpr) : null;
 		if(blockExpr.tailExpr() != null && expressionTail == null) {
 			statements.add(blockExpr.tailExpr().syntax());
@@ -300,8 +301,22 @@ public class RustOperationBody extends OperationBody {
 		}
 	}
 
+	//the composites of blocks, whose tail expressions are their own: a plain or labeled block, and the unsafe, const and try blocks, which are blocks of their own kind
+	private static final Set<CodeElementType> BLOCKS = EnumSet.of(CodeElementType.BLOCK, CodeElementType.UNSAFE_STATEMENT, CodeElementType.CONST_STATEMENT,
+			CodeElementType.TRY_STATEMENT);
+
+	//a block, or an unsafe { … }, const { … } or try { … } block as a composite of its kind, whose statements are its children, as for C#'s unsafe { … } and Java's try { … }
 	private void processBlock(CompositeStatementObject parent, RustSyntaxNode block) {
-		CompositeStatementObject child = composite(parent, block, CodeElementType.BLOCK);
+		RustAst.BlockExpr blockExpr = RustAst.cast(block, RustAst.BlockExpr.class);
+		CompositeStatementObject child;
+		if(blockExpr.tryBlockModifier() != null) {
+			child = new TryStatementObject(sourceFolder, filePath, block, parent.getDepth() + 1, fileContent);
+			parent.addStatement(child);
+		}
+		else {
+			child = composite(parent, block, blockExpr.unsafeToken() != null ? CodeElementType.UNSAFE_STATEMENT :
+				blockExpr.constToken() != null ? CodeElementType.CONST_STATEMENT : CodeElementType.BLOCK);
+		}
 		addStatementInVariableScopes(child);
 		processBlockStatements(child, block);
 	}

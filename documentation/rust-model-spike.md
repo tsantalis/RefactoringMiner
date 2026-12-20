@@ -98,7 +98,7 @@ Steps:
     - the `unsafe`, `async`, `const`, `gen` and `try` modifiers of inner blocks are not in the model (`BLOCK` prints `{`), and the string of a closure drops `async` (`|| async { … }` prints `{…}`);
     - a labeled block initializing a `let` has no `LABELED_STATEMENT` composite, unlike one in statement position;
     - `RustFlattener` prints `break 'search *v` as `break 'search*v`;
-    - two same-named locals in sibling blocks both renamed give a third, spurious Rename Variable between them (no references); Java gives the same for the equivalent code, so it is in the shared rename analysis.
+    - ~~two same-named locals in sibling blocks both renamed give a third, spurious Rename Variable between them (no references); Java gives the same for the equivalent code, so it is in the shared rename analysis.~~ Fixed in the shared rename analysis: each old declaration is paired with the new declaration in the mappings that use it.
 - [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
 - [ ] 5. Commented-out and uncommented code (§7).
 - [ ] 6. Macros in the model, and `#[cfg]` variants (§8).

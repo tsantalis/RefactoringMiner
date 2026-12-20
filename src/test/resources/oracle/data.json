@@ -112169,14 +112169,14 @@
         "type": "Rename Variable",
         "description": "Rename Variable i : int to item : short in method public pack(obj Object) : void from class org.neo4j.ndp.messaging.v1.Neo4jPack.Packer",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Variable Type",
         "description": "Change Variable Type i : int to item : short in method public pack(obj Object) : void from class org.neo4j.ndp.messaging.v1.Neo4jPack.Packer",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }],

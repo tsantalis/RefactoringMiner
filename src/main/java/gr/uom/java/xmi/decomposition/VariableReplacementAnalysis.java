@@ -2387,7 +2387,7 @@ public class VariableReplacementAnalysis {
 			if(!v1s.isEmpty() && v2 != null) {
 				for(SimpleEntry<VariableDeclaration, VariableDeclarationContainer> v1 : v1s) {
 					VariableDeclaration variableDeclaration1 = v1.getKey();
-					VariableDeclaration variableDeclaration2 = v2.getKey();
+					VariableDeclaration variableDeclaration2 = counterpartDeclaration(replacement, variableDeclaration1, v2.getKey());
 					VariableDeclarationContainer operation1 = v1.getValue();
 					VariableDeclarationContainer operation2 = v2.getValue();
 					Set<AbstractCodeMapping> actualReferences = new LinkedHashSet<>();
@@ -3197,7 +3197,7 @@ public class VariableReplacementAnalysis {
 					}
 				}
 			}
-			if(mapping.getReplacements().isEmpty() && mapping.getFragment1().getVariableDeclarations().size() > 0 && mapping.getFragment2().getVariableDeclarations().size() > 0) {
+			if(mapping.getReplacements().isEmpty() && mapping.getFragment1().getVariableDeclarations().size() > 0 && mapping.getFragment2().getVariableDeclarations().size() > 0 && !traditionalForWithEnhancedFor(mapping)) {
 				if(mapping.getFragment1().getVariableDeclarations().size() == 1 && mapping.getFragment2().getVariableDeclarations().size() == 1) {
 					VariableDeclaration v1 = mapping.getFragment1().getVariableDeclarations().get(0);
 					VariableDeclaration v2 = mapping.getFragment2().getVariableDeclarations().get(0);
@@ -3922,6 +3922,32 @@ public class VariableReplacementAnalysis {
 			}
 		}
 		return false;
+	}
+
+	//the declaration of the new name in the mappings whose statements use the declaration of the old name, i.e., String result of the second of
+	//if(ok) { int doubled = x * 2; total = doubled; } if(opt != null) { String doubled = opt.trim(); name = doubled; } with both doubled renamed to result,
+	//the counter of a traditional for and the variable of an enhanced for are different variables, i.e., i of
+	//for(int i=0; i < arr.length; i++) { pack(arr[i]); } and item of for(short item : arr) { pack(item); }, whose counterpart is arr[i]
+	private static boolean traditionalForWithEnhancedFor(AbstractCodeMapping mapping) {
+		CodeElementType type1 = mapping.getFragment1().getLocationInfo().getCodeElementType();
+		CodeElementType type2 = mapping.getFragment2().getLocationInfo().getCodeElementType();
+		return (type1.equals(CodeElementType.FOR_STATEMENT) && type2.equals(CodeElementType.ENHANCED_FOR_STATEMENT)) ||
+				(type1.equals(CodeElementType.ENHANCED_FOR_STATEMENT) && type2.equals(CodeElementType.FOR_STATEMENT));
+	}
+
+	//instead of the first declaration of result for both declarations of doubled
+	private VariableDeclaration counterpartDeclaration(Replacement replacement, VariableDeclaration declaration1, VariableDeclaration defaultDeclaration2) {
+		for(AbstractCodeMapping mapping : mappings) {
+			if(mapping.getReplacements().contains(replacement) || replacement.isInferred()) {
+				if(declaration1.equals(mapping.getFragment1().searchVariableDeclaration(replacement.getBefore()))) {
+					VariableDeclaration declaration2 = mapping.getFragment2().searchVariableDeclaration(replacement.getAfter());
+					if(declaration2 != null) {
+						return declaration2;
+					}
+				}
+			}
+		}
+		return defaultDeclaration2;
 	}
 
 	private Set<SimpleEntry<VariableDeclaration, VariableDeclarationContainer>> getVariableDeclaration1(Replacement replacement) {

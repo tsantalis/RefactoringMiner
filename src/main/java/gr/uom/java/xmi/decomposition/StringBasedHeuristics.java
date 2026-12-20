@@ -3485,6 +3485,17 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	private static boolean variableReplacedWithElementOfAnotherArray(String variableName1, String variableName2, ReplacementInfo replacementInfo) {
+		for(Replacement replacement : replacementInfo.getReplacements()) {
+			if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_ARRAY_ACCESS) &&
+					variableName1.equals(replacement.getBefore()) && variableName2.equals(replacement.getAfter()) &&
+					!variableName2.startsWith(variableName1 + "[")) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	protected static boolean variableAssignmentWithEverythingReplaced(AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			ReplacementInfo replacementInfo, UMLOperationBodyMapper mapper) {
 		Constants LANG1 = mapper.LANG1;
@@ -3593,6 +3604,11 @@ public class StringBasedHeuristics {
 						assignment1.equals(replacement.getBefore()) && assignment2.equals(replacement.getAfter()) &&
 						!mapper.getContainer1().isConstructor() && !mapper.getContainer2().isConstructor() && !mapper.getContainer1().getName().equals(mapper.getContainer2().getName()) &&
 						zeroCallsToExtractedMethodsOrParentMapperWithNonIdenticalSignature(mapper))
+					rightHandSideReplacement = true;
+				//an assignment to a variable and a store into the element of another array are not two renames, i.e., defaultInters = NULL_INTERCEPTOR_ARRAY; and result[index++] = inter;
+				else if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) &&
+						assignment1.equals(replacement.getBefore()) && assignment2.equals(replacement.getAfter()) &&
+						variableReplacedWithElementOfAnotherArray(variableName1, variableName2, replacementInfo))
 					rightHandSideReplacement = true;
 				//an assignment and the declaration of another variable with another right-hand side, i.e., roundedStart = me.firstTick; and var dataMin = me.dataMin;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) &&

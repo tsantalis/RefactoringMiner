@@ -366,6 +366,13 @@ public class CSharpASTFlattener implements LangASTFlattener {
         body(statement.getBody());
     }
 
+    //checked { ... }, unchecked { ... } and unsafe { ... }
+    @Override
+    public void visit(LangKeywordBlock statement) {
+        builder.append(statement.getKeyword()).append(" ");
+        statement.getBody().accept(this);
+    }
+
     //using (var s = Open()) { ... }, whose resource is printed alone as var s = Open()
     @Override
     public void visit(LangWithStatement statement) {

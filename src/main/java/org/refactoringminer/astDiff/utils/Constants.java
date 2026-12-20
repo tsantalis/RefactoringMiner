@@ -45,6 +45,11 @@ public class Constants {
                 csharp && CSHARP_DECLARATIONS.contains(treeType);
     }
 
+    //a C# checked { ... }, unchecked { ... } or unsafe { ... }, which holds the braces and statements of its block
+    public boolean isKeywordBlock(String treeType) {
+        return csharp && (treeType.equals("checked_statement") || treeType.equals("unsafe_statement"));
+    }
+
     //a C# property or event with accessors, which is the declaration of its attribute, i.e., public int Count { get; set; }
     public boolean isPropertyOrEventDeclaration(String treeType) {
         return csharp && (treeType.equals("property_declaration") || treeType.equals("event_declaration"));

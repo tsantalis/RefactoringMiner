@@ -887,6 +887,11 @@ public abstract class LangVisitor implements LangASTVisitor {
     }
 
     @Override
+    public void visit(LangKeywordBlock statement) {
+        visitNode(statement.getBody());
+    }
+
+    @Override
     public void visit(LangLabeledStatement statement) {
         visitNode(statement.getStatement());
     }

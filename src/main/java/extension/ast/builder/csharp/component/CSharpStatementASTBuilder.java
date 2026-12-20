@@ -21,6 +21,7 @@ import extension.ast.node.statement.LangDoStatement;
 import extension.ast.node.statement.LangForStatement;
 import extension.ast.node.statement.LangGotoStatement;
 import extension.ast.node.statement.LangIfStatement;
+import extension.ast.node.statement.LangKeywordBlock;
 import extension.ast.node.statement.LangLabeledStatement;
 import extension.ast.node.statement.LangLockStatement;
 import extension.ast.node.statement.LangSwitchStatement;
@@ -34,7 +35,8 @@ import extension.base.lang.csharp.CSharpParser;
 
 /**
  * Builds the LangAST of C# statements, following the Java model: a foreach is an enhanced for, a lock is a synchronized statement,
- * a using statement is a with statement whose resources are its context items, and the labels and statements of a switch are its children in order.
+ * a using statement is a with statement whose resources are its context items, and the labels and statements of a switch are its children in order;
+ * a checked, unchecked or unsafe block is a keyword block.
  */
 public class CSharpStatementASTBuilder {
 
@@ -161,13 +163,13 @@ public class CSharpStatementASTBuilder {
             return tryStatement(tryStatement);
         }
         if (ctx instanceof CSharpParser.CheckedStatementContext checkedStatement) {
-            return block(checkedStatement.block());
+            return new LangKeywordBlock(PositionUtils.getPositionInfo(checkedStatement), "checked", block(checkedStatement.block()));
         }
         if (ctx instanceof CSharpParser.UncheckedStatementContext uncheckedStatement) {
-            return block(uncheckedStatement.block());
+            return new LangKeywordBlock(PositionUtils.getPositionInfo(uncheckedStatement), "unchecked", block(uncheckedStatement.block()));
         }
         if (ctx instanceof CSharpParser.UnsafeStatementContext unsafeStatement) {
-            return block(unsafeStatement.block());
+            return new LangKeywordBlock(PositionUtils.getPositionInfo(unsafeStatement), "unsafe", block(unsafeStatement.block()));
         }
         if (ctx instanceof CSharpParser.LockStatementContext lockStatement) {
             return new LangLockStatement(PositionUtils.getPositionInfo(lockStatement), expression(lockStatement.expression()), embedded(lockStatement.embedded_statement()));

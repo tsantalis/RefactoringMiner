@@ -17,6 +17,8 @@ import org.junit.jupiter.api.Test;
 import org.refactoringminer.api.Refactoring;
 
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
+import gr.uom.java.xmi.decomposition.CompositeStatementObject;
+import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 
@@ -252,6 +254,67 @@ public class CSharpFileProcessorTest {
 		AbstractCodeFragment throwStatement = total.getBody().getCompositeStatement().getLeaves().get(1);
 		assertEquals("nameof(id)", throwStatement.getMethodInvocations().get(0).getString());
 		assertEquals("new ArgumentException(nameof(id))", throwStatement.getCreations().get(0).getString());
+	}
+
+	private static final String KEYWORD_BLOCKS = """
+			namespace Shop;
+
+			public class Buffer
+			{
+			    public int Fill(byte[] bytes, int total, int step)
+			    {
+			        checked
+			        {
+			            total += step;
+			        }
+			        unsafe
+			        {
+			            fixed (byte* p = bytes)
+			            {
+			                *p = 1;
+			            }
+			        }
+			        return total;
+			    }
+			}
+			""";
+
+	//checked, unchecked and unsafe blocks are composites of their own kind, whose statements are their children
+	@Test
+	public void keywordBlocksAreCompositesOfTheirOwnKind() {
+		UMLOperation fill = classNamed(model(KEYWORD_BLOCKS), "Shop.Buffer").getOperations().get(0);
+		CompositeStatementObject body = fill.getBody().getCompositeStatement();
+		List<String> composites = body.getInnerNodes().stream().map(AbstractCodeFragment::getString).toList();
+		assertEquals(List.of("checked {", "{", "with(fixed byte* p = bytes)", "unsafe {", "{"), composites);
+		CompositeStatementObject checked = (CompositeStatementObject)body.getStatements().get(0);
+		assertEquals(LocationInfo.CodeElementType.CHECKED_STATEMENT, checked.getLocationInfo().getCodeElementType());
+		assertEquals("total += step;\n", checked.getStatements().get(0).getString());
+		assertEquals(7, checked.getLocationInfo().getStartLine());
+		assertEquals(LocationInfo.CodeElementType.UNSAFE_STATEMENT, body.getStatements().get(1).getLocationInfo().getCodeElementType());
+	}
+
+	//a checked block becoming unchecked is a changed composite, as the overflow context of the same statements changes
+	@Test
+	public void checkedBlockBecomingUncheckedIsMapped() throws Exception {
+		List<String> mapped = mappings(KEYWORD_BLOCKS, KEYWORD_BLOCKS.replace("checked", "unchecked"));
+		assertTrue(mapped.contains("checked { -> unchecked {"), mapped.toString());
+		assertTrue(mapped.contains("total += step; -> total += step;"), mapped.toString());
+	}
+
+	//an unsafe block losing its keyword is a changed composite, whose statements stay mapped
+	@Test
+	public void unsafeBlockBecomingPlainBlockIsMapped() throws Exception {
+		List<String> mapped = mappings(KEYWORD_BLOCKS, KEYWORD_BLOCKS.replace("unsafe\n", ""));
+		assertTrue(mapped.contains("unsafe { -> {"), mapped.toString());
+		assertTrue(mapped.contains("*p = 1; -> *p = 1;"), mapped.toString());
+	}
+
+	private static List<String> mappings(String before, String after) throws Exception {
+		return mappings(model(before).diff(model(after)).getUMLClassDiff("Shop.Buffer").getOperationBodyMapperList().get(0));
+	}
+
+	private static List<String> mappings(UMLOperationBodyMapper mapper) {
+		return mapper.getMappings().stream().map(m -> m.getFragment1().getString().trim() + " -> " + m.getFragment2().getString().trim()).sorted().toList();
 	}
 
 	//the same refactorings as for the same change in Java, including the rename of the variable that receives the result of the extracted method

@@ -18,9 +18,10 @@ import com.github.gumtreediff.tree.TreeContext;
 /**
  * The C# trees have the node types and the structure of tree-sitter-c-sharp 0.24.
  * Each .txt file in csharp-trees is the tree of the .cs file of the same name, a line per node (depth, type, start, end and the label of a leaf),
- * which is the tree of tree-sitter-c-sharp, except for two deliberate deviations for the model, whose elements must have nodes:
+ * which is the tree of tree-sitter-c-sharp, except for three deliberate deviations for the model, whose elements must have nodes:
  * a switch_section holds only its label, with the statements after it in the switch_body, as in the C++ trees,
- * and a params parameter is a parameter node; and except where tree-sitter misparses or loses text:
+ * a params parameter is a parameter node, and a checked_statement or unsafe_statement holds the braces and statements of its block,
+ * as the model makes checked { ... }, unchecked { ... } and unsafe { ... } blocks of their own kind; and except where tree-sitter misparses or loses text:
  * in statements-and-patterns.cs, tree-sitter reads {@code not null and > 3} as {@code not (null and > 3)},
  * and the format text of an interpolation ({@code N2} in {@code {x:N2}}), which has no node in tree-sitter, is a string_content leaf.
  * conditional-compilation-unplaced.cs has #if groups that split a base list, a statement and an if statement, where tree-sitter gives ERROR nodes:

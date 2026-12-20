@@ -332,15 +332,12 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 return;
             if (srcStatementNode.getType().name.equals(dstStatementNode.getType().name)) {
                 mappingStore.addMapping(srcStatementNode,dstStatementNode);
-                if(srcStatementNode.getType().name.equals(LANG1.STATEMENT_BLOCK) && dstStatementNode.getType().name.equals(LANG2.STATEMENT_BLOCK)) {
-                    Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
-                    if (matched != null) {
-                        mappingStore.addMapping(matched.first,matched.second);
-                    }
-                    matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
-                    if (matched != null) {
-                        mappingStore.addMapping(matched.first,matched.second);
-                    }
+                if(isStatementBlock(srcStatementNode, LANG1) && isStatementBlock(dstStatementNode, LANG2)) {
+                    matchBraces(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2);
+                }
+                if(LANG1.isKeywordBlock(srcStatementNode.getType().name) && LANG2.isKeywordBlock(dstStatementNode.getType().name)) {
+                    //the keywords of the blocks of the same kind, i.e., checked in checked { ... }, and checked -> unchecked, which is an update
+                    mappingStore.addMapping(srcStatementNode.getChild(0), dstStatementNode.getChild(0));
                 }
                 if(srcStatementNode.getType().name.equals(LANG1.CLASS_BLOCK) && dstStatementNode.getType().name.equals(LANG2.CLASS_BLOCK) &&
                         srcStatementNode.getParent().getType().name.equals(LANG1.ELSE) && dstStatementNode.getParent().getType().name.equals(LANG2.ELSE)) {
@@ -420,6 +417,12 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                     Tree parent2 = dstStatementNode.getParent();
                     mappingStore.addMapping(parent1, parent2);
                 }
+            }
+            else if(isStatementBlock(srcStatementNode, LANG1) && isStatementBlock(dstStatementNode, LANG2)) {
+                //a block whose keyword is added, removed or replaced, i.e., unsafe { ... } -> { ... }, is mapped with its braces
+                mappingStore.addMapping(srcStatementNode, dstStatementNode);
+                matchBraces(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2);
+                return;
             }
             else if(Constants.isCrossLanguage(LANG1, LANG2)) {
                 boolean skip = srcStatementNode.getType().name.equals(LANG1.BLOCK) && dstStatementNode.getType().name.equals(LANG2.STATEMENTS) && !dstStatementNode.getParent().getType().name.equals(LANG2.LAMBDA_LITERAL);
@@ -1133,6 +1136,22 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             }
         }
         return false;
+    }
+
+    //a C# block, plain or with a keyword, whose braces are its children, i.e., { ... } and unsafe { ... }
+    private static boolean isStatementBlock(Tree node, Constants LANG) {
+        return node.getType().name.equals(LANG.STATEMENT_BLOCK) || LANG.isKeywordBlock(node.getType().name);
+    }
+
+    private static void matchBraces(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
+        Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.OPENING_CURLY_BRACE, LANG2.OPENING_CURLY_BRACE);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+        }
+        matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.CLOSING_CURLY_BRACE, LANG2.CLOSING_CURLY_BRACE);
+        if (matched != null) {
+            mappingStore.addMapping(matched.first,matched.second);
+        }
     }
 
     private static void matchBlockWithBraces(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2, String blockType1, String blockType2) {

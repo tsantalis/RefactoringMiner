@@ -25,6 +25,7 @@ import extension.ast.node.statement.LangBreakStatement;
 import extension.ast.node.statement.LangDoStatement;
 import extension.ast.node.statement.LangGotoStatement;
 import extension.ast.node.statement.LangLabeledStatement;
+import extension.ast.node.statement.LangKeywordBlock;
 import extension.ast.node.statement.LangLockStatement;
 import extension.ast.node.statement.LangVariableDeclarationStatement;
 import extension.ast.node.statement.LangCaseStatement;
@@ -364,6 +365,20 @@ public class LangOperationBody extends OperationBody {
 			child.addExpression(abstractExpression);
 			addStatementInVariableScopes(child);
 			processStatement(cu, sourceFolder, filePath, child, lockStatement.getBody(), fileContent);
+		}
+		else if(statement instanceof LangKeywordBlock keywordBlock) {
+			//a C# checked { ... }, unchecked { ... } or unsafe { ... } is a block of its own kind, whose statements are its children
+			CodeElementType type = switch(keywordBlock.getKeyword()) {
+				case "checked" -> CodeElementType.CHECKED_STATEMENT;
+				case "unchecked" -> CodeElementType.UNCHECKED_STATEMENT;
+				default -> CodeElementType.UNSAFE_STATEMENT;
+			};
+			CompositeStatementObject child = new CompositeStatementObject(cu, sourceFolder, filePath, keywordBlock, parent.getDepth()+1, type, fileContent);
+			parent.addStatement(child);
+			addStatementInVariableScopes(child);
+			for(LangASTNode blockStatement : keywordBlock.getBody().getStatements()) {
+				processStatement(cu, sourceFolder, filePath, child, blockStatement, fileContent);
+			}
 		}
 		else if(statement instanceof LangLabeledStatement labeledStatement) {
 			CompositeStatementObject child = new CompositeStatementObject(cu, sourceFolder, filePath, labeledStatement, parent.getDepth()+1, CodeElementType.LABELED_STATEMENT, fileContent);

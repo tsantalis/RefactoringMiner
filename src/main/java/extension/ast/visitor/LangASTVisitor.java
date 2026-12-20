@@ -79,6 +79,7 @@ public interface LangASTVisitor {
     default void visit(extension.ast.node.statement.LangVariableDeclarationStatement statement) {}
     default void visit(extension.ast.node.statement.LangDoStatement statement) {}
     default void visit(extension.ast.node.statement.LangLockStatement statement) {}
+    default void visit(extension.ast.node.statement.LangKeywordBlock statement) {}
     default void visit(extension.ast.node.statement.LangLabeledStatement statement) {}
     default void visit(extension.ast.node.statement.LangGotoStatement statement) {}
     default void visit(extension.ast.node.expression.LangObjectCreation creation) {}

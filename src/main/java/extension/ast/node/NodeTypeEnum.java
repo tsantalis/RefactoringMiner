@@ -12,6 +12,7 @@ public enum NodeTypeEnum {
     VARIABLE_DECLARATION_STATEMENT("LangVariableDeclarationStatement"),
     DO_STATEMENT("LangDoStatement"),
     LOCK_STATEMENT("LangLockStatement"),
+    KEYWORD_BLOCK("LangKeywordBlock"),
     LABELED_STATEMENT("LangLabeledStatement"),
     GOTO_STATEMENT("LangGotoStatement"),
     OBJECT_CREATION("LangObjectCreation"),

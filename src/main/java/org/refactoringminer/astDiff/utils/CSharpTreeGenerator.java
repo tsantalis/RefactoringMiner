@@ -657,6 +657,20 @@ public class CSharpTreeGenerator {
 		return withChildren("parameter", ctx);
 	}
 
+	//checked { ... }, unchecked { ... } and unsafe { ... } hold the braces and statements of their block, as the model makes them blocks of their own kind
+	private Node keywordBlock(String type, ParserRuleContext ctx, BlockContext block) {
+		Node node = node(type, ctx);
+		for(ParseTree child : kids(ctx)) {
+			if(child == block) {
+				addChildren(node, block);
+			}
+			else {
+				node.add(build(child));
+			}
+		}
+		return node;
+	}
+
 	private Node withChildren(String type, ParserRuleContext ctx) {
 		Node node = node(type, ctx);
 		addChildren(node, ctx);
@@ -1577,8 +1591,11 @@ public class CSharpTreeGenerator {
 		if(ctx instanceof TryStatementContext) {
 			return withChildren("try_statement", ctx);
 		}
-		if(ctx instanceof CheckedStatementContext || ctx instanceof UncheckedStatementContext) {
-			return withChildren("checked_statement", ctx);
+		if(ctx instanceof CheckedStatementContext checked) {
+			return keywordBlock("checked_statement", checked, checked.block());
+		}
+		if(ctx instanceof UncheckedStatementContext unchecked) {
+			return keywordBlock("checked_statement", unchecked, unchecked.block());
 		}
 		if(ctx instanceof LockStatementContext) {
 			return withChildren("lock_statement", ctx);
@@ -1589,8 +1606,8 @@ public class CSharpTreeGenerator {
 		if(ctx instanceof YieldStatementContext) {
 			return withChildren("yield_statement", ctx);
 		}
-		if(ctx instanceof UnsafeStatementContext) {
-			return withChildren("unsafe_statement", ctx);
+		if(ctx instanceof UnsafeStatementContext unsafe) {
+			return keywordBlock("unsafe_statement", unsafe, unsafe.block());
 		}
 		if(ctx instanceof FixedStatementContext) {
 			FixedStatementContext fixed = (FixedStatementContext)ctx;
@@ -2932,6 +2949,8 @@ public class CSharpTreeGenerator {
 			case "declaration_list":
 				return container.parent != null && container.parent.type.equals("namespace_declaration") ? "top" : "members";
 			case "block":
+			case "checked_statement":
+			case "unsafe_statement":
 			case "switch_body":
 				return "statements";
 			case "enum_member_declaration_list":

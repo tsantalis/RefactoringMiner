@@ -832,6 +832,10 @@ public class LocationInfo {
 		DEBUGGER_STATEMENT,
 		PREPROCESSOR_DIRECTIVE,
 		BLOCK("{"),
+		//the C# checked { ... }, unchecked { ... } and unsafe { ... }, which are blocks run in a checked, unchecked or unsafe context
+		CHECKED_STATEMENT("checked {"),
+		UNCHECKED_STATEMENT("unchecked {"),
+		UNSAFE_STATEMENT("unsafe {"),
 		FINALLY_BLOCK("finally"),
 		WITH_STATEMENT("with"),
 		TYPE,

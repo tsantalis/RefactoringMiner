@@ -87,7 +87,12 @@ Steps:
   - Corpus (2,436 files): no failures; 6 s for the whole model, against 1.4 s for declarations only. 39,243 functions with a block: 13,865 expression functions and 25,378 bodies. In the bodies: 41,380 `let` statements, 63,915 expression statements, 4,077 returns, 10,867 `if`s, 5,785 `match`es (19,490 arms), 3,341 loops, 215,330 calls, 34,043 macro calls, 32,616 creations, 12,358 closures.
   - Detected in tests (`RustFileProcessorTest.methodBodyRefactorings`): Rename Method, Rename Variable, Rename Attribute, Add Parameter, Extract Variable, Inline Variable, Extract Method (called as `self.f(…)` or `Self::f(…)`, with a `return` or an expression function), Inline Method, Extract And Move Method (to a free function).
   - Rejected: ending the text of a tail statement with `;`, which also detected the extraction of an expression function, but gave the tail `x` and the statement `x;` the same text.
-  - Open: nested items in bodies (FN 792, STRUCT 543, ENUM 166, TRAIT 5) are skipped; `matches!` patterns as arguments.
+  - Items in bodies (user, 2026-12-19), with the infrastructure of Python and TypeScript (`addNestedOperation`, `addNestedClass`): a `fn` is a nested operation of the function or closure declaring it, of the class named after that function as for Python (`geo.shapes.__module__.summarize`); a `struct`, `union`, `enum` or `trait` is a nested class, named as a type of the module and not in the model's class list; an `impl` of such a type in the same block is folded into it. `RustOperationBody` hands the items of each block to `RustFileProcessor` (`RustItems`) before its statements. Corpus: 381 nested functions (10 more nested in them), 783 nested classes with 364 methods; the other 37 of the 792 nested `fn`s are in macro calls (step 6). Kotlin does not model local functions and classes: they are one expression statement.
+  - Detected in tests (`nestedItems`): Rename Method of a nested function and of a method of a nested struct, Rename Variable in a nested function, Rename Attribute and Rename Class of a nested struct, Move Method of a nested function to the module.
+  - Open:
+    - the impls of other types in a body, and `const`, `static` and `use` items in bodies, are not modelled;
+    - `matches!` patterns as arguments;
+    - Rename Variable is missed when the variable is the whole tail of the body (`let doubled = x * 2; doubled`), while `return doubled;` and `doubled + 1` work, as in Java.
 - [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
 - [ ] 5. Commented-out and uncommented code (§7).
 - [ ] 6. Macros in the model, and `#[cfg]` variants (§8).

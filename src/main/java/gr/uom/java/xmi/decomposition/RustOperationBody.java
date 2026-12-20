@@ -25,10 +25,12 @@ public class RustOperationBody extends OperationBody {
 	private final String sourceFolder;
 	private final String filePath;
 	private final String fileContent;
+	private final RustItems items;
 
 	public RustOperationBody(String sourceFolder, String filePath, RustSyntaxNode block, VariableDeclarationContainer container,
-			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
+			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items) {
 		this.sourceFolder = sourceFolder;
+		this.items = items;
 		this.filePath = filePath;
 		this.fileContent = fileContent;
 		this.container = container;
@@ -60,6 +62,16 @@ public class RustOperationBody extends OperationBody {
 		}
 		if(blockExpr.tailExpr() != null) {
 			statements.add(blockExpr.tailExpr().syntax());
+		}
+		//the items of the block are declared before its statements run, i.e., an impl of a struct declared after it in the block
+		List<RustSyntaxNode> blockItems = new ArrayList<>();
+		for(RustSyntaxNode statement : statements) {
+			if(RustVisitor.ITEMS.contains(statement.kind())) {
+				blockItems.add(statement);
+			}
+		}
+		if(!blockItems.isEmpty() && items != null) {
+			items.process(blockItems, container);
 		}
 		int blockEnd = block.end();
 		Map<String, List<VariableDeclaration>> declaredInBlock = new HashMap<>();
@@ -115,7 +127,7 @@ public class RustOperationBody extends OperationBody {
 				VariableDeclaration declaration = declaration(binding, name, type, locationInfo, scopeEnd);
 				if(single && let.initializer() != null) {
 					declaration.setInitializer(RustVisitor.expression(sourceFolder, filePath, let.initializer().syntax(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER,
-							container, activeVariableDeclarations, fileContent));
+							container, activeVariableDeclarations, fileContent, items));
 				}
 				child.addVariableDeclaration(declaration);
 				declarations.add(declaration);
@@ -150,7 +162,7 @@ public class RustOperationBody extends OperationBody {
 	private void processStatement(CompositeStatementObject parent, RustSyntaxNode statement) {
 		assignComments(parent);
 		if(RustVisitor.ITEMS.contains(statement.kind())) {
-			//the items declared in a body, i.e., a nested fn or struct, are not statements
+			//the items declared in a body, i.e., a nested fn or struct, are not statements, but nested operations and classes (RustItems)
 			return;
 		}
 		RustSyntaxNode expression = statement;
@@ -252,7 +264,7 @@ public class RustOperationBody extends OperationBody {
 		List<VariableDeclaration> declarations = new ArrayList<>();
 		if(ifExpr.condition() != null) {
 			child.addExpression(RustVisitor.expression(sourceFolder, filePath, ifExpr.condition().syntax(), CodeElementType.IF_STATEMENT_CONDITION,
-					container, activeVariableDeclarations, fileContent));
+					container, activeVariableDeclarations, fileContent, items));
 			int scopeEnd = ifExpr.thenBranch() != null ? ifExpr.thenBranch().syntax().end() : node.end();
 			for(RustSyntaxNode let : letExpressions(ifExpr.condition().syntax())) {
 				declarations.addAll(patternDeclarations(let, scopeEnd));
@@ -310,7 +322,7 @@ public class RustOperationBody extends OperationBody {
 		CompositeStatementObject child = composite(parent, node, CodeElementType.WHEN_STATEMENT);
 		if(matchExpr.expr() != null) {
 			child.addExpression(RustVisitor.expression(sourceFolder, filePath, matchExpr.expr().syntax(), CodeElementType.WHEN_SUBJECT_EXPRESSION,
-					container, activeVariableDeclarations, fileContent));
+					container, activeVariableDeclarations, fileContent, items));
 		}
 		addStatementInVariableScopes(child);
 		if(matchExpr.matchArmList() == null) {
@@ -322,7 +334,7 @@ public class RustOperationBody extends OperationBody {
 			List<VariableDeclaration> declarations = new ArrayList<>();
 			if(arm.pat() != null) {
 				entry.addExpression(RustVisitor.expression(sourceFolder, filePath, arm.pat().syntax(), CodeElementType.WHEN_ENTRY_CONDITION,
-						container, activeVariableDeclarations, fileContent));
+						container, activeVariableDeclarations, fileContent, items));
 				declarations.addAll(declarations(arm.pat().syntax(), null, arm.syntax().end(), CodeElementType.SINGLE_VARIABLE_DECLARATION));
 			}
 			for(VariableDeclaration declaration : declarations) {
@@ -331,7 +343,7 @@ public class RustOperationBody extends OperationBody {
 			addAllInActiveVariableDeclarations(declarations);
 			if(arm.guard() != null && arm.guard().condition() != null) {
 				entry.addExpression(RustVisitor.expression(sourceFolder, filePath, arm.guard().condition().syntax(), CodeElementType.WHEN_ENTRY_CONDITION,
-						container, activeVariableDeclarations, fileContent));
+						container, activeVariableDeclarations, fileContent, items));
 			}
 			RustAst.Expr body = arm.expr();
 			if(body != null) {
@@ -345,7 +357,7 @@ public class RustOperationBody extends OperationBody {
 						processValue(entry, body.syntax());
 					}
 					entry.addExpression(RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.WHEN_ENTRY_EXPRESSION,
-							container, activeVariableDeclarations, fileContent));
+							container, activeVariableDeclarations, fileContent, items));
 					addStatementInVariableScopes(entry);
 				}
 			}
@@ -367,11 +379,11 @@ public class RustOperationBody extends OperationBody {
 			if(forExpr.pat() != null) {
 				declarations.addAll(declarations(forExpr.pat().syntax(), null, node.end(), CodeElementType.SINGLE_VARIABLE_DECLARATION));
 				child.addExpression(RustVisitor.expression(sourceFolder, filePath, forExpr.pat().syntax(), CodeElementType.ENHANCED_FOR_STATEMENT_PARAMETER_NAME,
-						container, activeVariableDeclarations, fileContent));
+						container, activeVariableDeclarations, fileContent, items));
 			}
 			if(forExpr.iterable() != null) {
 				child.addExpression(RustVisitor.expression(sourceFolder, filePath, forExpr.iterable().syntax(), CodeElementType.ENHANCED_FOR_STATEMENT_EXPRESSION,
-						container, activeVariableDeclarations, fileContent));
+						container, activeVariableDeclarations, fileContent, items));
 			}
 			body = loopBody(node);
 		}
@@ -380,7 +392,7 @@ public class RustOperationBody extends OperationBody {
 			child = composite(parent, node, CodeElementType.WHILE_STATEMENT);
 			if(whileExpr.condition() != null) {
 				child.addExpression(RustVisitor.expression(sourceFolder, filePath, whileExpr.condition().syntax(), CodeElementType.WHILE_STATEMENT_CONDITION,
-						container, activeVariableDeclarations, fileContent));
+						container, activeVariableDeclarations, fileContent, items));
 				for(RustSyntaxNode let : letExpressions(whileExpr.condition().syntax())) {
 					declarations.addAll(patternDeclarations(let, node.end()));
 				}
@@ -483,7 +495,7 @@ public class RustOperationBody extends OperationBody {
 	}
 
 	private StatementObject leaf(CompositeStatementObject parent, RustSyntaxNode statement, CodeElementType codeElementType) {
-		RustVisitor visitor = new RustVisitor(sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+		RustVisitor visitor = new RustVisitor(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, items);
 		visitor.visit(statement);
 		StatementObject child = new StatementObject(location(statement, codeElementType), RustFlattener.flatten(statement, fileContent), visitor, parent.getDepth() + 1);
 		parent.addStatement(child);

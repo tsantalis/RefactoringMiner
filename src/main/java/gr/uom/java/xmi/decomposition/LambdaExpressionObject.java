@@ -227,7 +227,7 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 	}
 
 	//a Rust closure |a, (b, c): (u8, u8)| e or move || { … }, whose parameters declare the bindings of their patterns
-	public LambdaExpressionObject(String sourceFolder, String filePath, RustSyntaxNode closure, VariableDeclarationContainer owner, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
+	public LambdaExpressionObject(String sourceFolder, String filePath, RustSyntaxNode closure, VariableDeclarationContainer owner, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items) {
 		this.owner = owner;
 		this.asString = RustFlattener.flatten(closure, fileContent);
 		this.locationInfo = new LocationInfo(sourceFolder, filePath, closure, CodeElementType.LAMBDA_EXPRESSION, fileContent);
@@ -255,10 +255,10 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 				active.computeIfAbsent(parameter.getVariableName(), k -> new HashSet<>()).add(parameter);
 			}
 			if(body instanceof RustAst.BlockExpr && ((RustAst.BlockExpr)body).label() == null) {
-				this.body = new RustOperationBody(sourceFolder, filePath, body.syntax(), this, activeVariableDeclarations, fileContent);
+				this.body = new RustOperationBody(sourceFolder, filePath, body.syntax(), this, activeVariableDeclarations, fileContent, items);
 			}
 			else {
-				this.expression = RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent);
+				this.expression = RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent, items);
 			}
 		}
 	}

@@ -367,6 +367,70 @@ public class RustFileProcessorTest {
 		assertEquals("token.trim().to_string()", cleanOperation.getDefaultExpression().getString());
 	}
 
+	private static final String NESTED = """
+			pub fn summarize(values: &[u32]) -> u32 {
+			    fn double(x: u32) -> u32 {
+			        let doubled = x * 2;
+			        doubled
+			    }
+
+			    struct Acc {
+			        total: u32,
+			    }
+
+			    impl Acc {
+			        fn add(&mut self, v: u32) {
+			            self.total += v;
+			        }
+			    }
+
+			    enum Mode { Sum, Max }
+
+			    let mut acc = Acc { total: 0 };
+			    for v in values {
+			        acc.add(double(*v));
+			    }
+			    acc.total
+			}
+			""";
+
+	@Test
+	public void nestedItems() throws Exception {
+		UMLModel model = model(Map.of(FILE, NESTED));
+		//the items of a body are nested in its function, not types of the module
+		assertEquals(List.of("geo.shapes.__module__"), model.getClassList().stream().map(UMLClass::getName).toList());
+		UMLOperation summarize = operationNamed(classNamed(model, "geo.shapes.__module__"), "summarize");
+		UMLOperation nestedDouble = summarize.getNestedOperations().get(0);
+		assertEquals(1, summarize.getNestedOperations().size());
+		assertEquals("geo.shapes.__module__.summarize", nestedDouble.getClassName());
+		assertEquals("double", nestedDouble.getName());
+		assertTrue(nestedDouble.isStatic());
+		List<UMLClass> nestedClasses = summarize.getNestedClasses();
+		assertEquals(List.of("geo.shapes.Acc", "geo.shapes.Mode"), nestedClasses.stream().map(UMLClass::getName).toList());
+		assertFalse(nestedClasses.get(0).isTopLevel());
+		//the impl of a nested struct is folded into it
+		assertEquals(List.of("add"), nestedClasses.get(0).getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(2, nestedClasses.get(1).getEnumConstants().size());
+		//the items are not statements: let, for and the tail
+		assertEquals(3, summarize.getBody().getCompositeStatement().getStatements().size());
+		Map<String, String> before = Map.of(FILE, NESTED);
+		assertEquals(List.of("Rename Method\tprivate double(x u32) : u32 renamed to private twice(x u32) : u32 in class geo.shapes.__module__.summarize"),
+				refactorings(before, Map.of(FILE, NESTED.replace("double", "twice"))));
+		String plusOne = NESTED.replace("        doubled\n", "        doubled + 1\n");
+		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private double(x u32) : u32 from class geo.shapes.__module__.summarize"),
+				refactorings(Map.of(FILE, plusOne), Map.of(FILE, plusOne.replace("doubled", "result"))));
+		assertEquals(List.of("Rename Method\tprivate add(v u32) renamed to private push(v u32) in class geo.shapes.Acc"),
+				refactorings(before, Map.of(FILE, NESTED.replace("fn add(&mut self, v: u32)", "fn push(&mut self, v: u32)").replace("acc.add(", "acc.push("))));
+		assertEquals(List.of("Rename Attribute\ttotal : u32 to sum : u32 in class geo.shapes.Acc"),
+				refactorings(before, Map.of(FILE, NESTED.replace("total", "sum"))));
+		assertEquals(List.of("Rename Class\tgeo.shapes.Acc renamed to geo.shapes.Accumulator"),
+				refactorings(before, Map.of(FILE, NESTED.replace("Acc", "Accumulator"))));
+		//a nested function moved out to the module
+		String nestedFunction = "    fn double(x: u32) -> u32 {\n        let doubled = x * 2;\n        doubled\n    }\n\n";
+		assertEquals(List.of("Move Method\tprivate double(x u32) : u32 from class geo.shapes.__module__.summarize to private double(x u32) : u32 from class geo.shapes.__module__"),
+				refactorings(before, Map.of(FILE, NESTED.replace(nestedFunction, "") + "\nfn double(x: u32) -> u32 {\n    let doubled = x * 2;\n    doubled\n}\n")));
+	}
+
 	@Test
 	public void statementsOfBodies() {
 		String source = """

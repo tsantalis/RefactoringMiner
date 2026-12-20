@@ -24,6 +24,7 @@ public class RustVisitor implements ExpressionElements {
 	private final VariableDeclarationContainer container;
 	private final Map<String, Set<VariableDeclaration>> activeVariableDeclarations;
 	private final String fileContent;
+	private final RustItems items;
 	private final List<LeafExpression> variables = new ArrayList<>();
 	private final List<String> types = new ArrayList<>();
 	private final List<VariableDeclaration> variableDeclarations = new ArrayList<>();
@@ -61,8 +62,10 @@ public class RustVisitor implements ExpressionElements {
 			SyntaxKind.USE, SyntaxKind.CONST, SyntaxKind.STATIC, SyntaxKind.TYPE_ALIAS, SyntaxKind.MODULE, SyntaxKind.MACRO_RULES, SyntaxKind.MACRO_DEF,
 			SyntaxKind.EXTERN_BLOCK, SyntaxKind.EXTERN_CRATE);
 
-	public RustVisitor(String sourceFolder, String filePath, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
+	public RustVisitor(String sourceFolder, String filePath, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations,
+			String fileContent, RustItems items) {
 		this.sourceFolder = sourceFolder;
+		this.items = items;
 		this.filePath = filePath;
 		this.container = container;
 		this.activeVariableDeclarations = activeVariableDeclarations;
@@ -71,8 +74,8 @@ public class RustVisitor implements ExpressionElements {
 
 	//an expression of a statement, i.e., the condition of an if, modeled with its own visitor
 	public static AbstractExpression expression(String sourceFolder, String filePath, RustSyntaxNode node, CodeElementType codeElementType,
-			VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent) {
-		RustVisitor visitor = new RustVisitor(sourceFolder, filePath, container, activeVariableDeclarations, fileContent);
+			VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items) {
+		RustVisitor visitor = new RustVisitor(sourceFolder, filePath, container, activeVariableDeclarations, fileContent, items);
 		visitor.visit(node);
 		return new AbstractExpression(new LocationInfo(sourceFolder, filePath, node, codeElementType, fileContent), RustFlattener.flatten(node, fileContent), visitor);
 	}
@@ -161,7 +164,7 @@ public class RustVisitor implements ExpressionElements {
 	}
 
 	private void closure(RustSyntaxNode node) {
-		lambdas.add(new LambdaExpressionObject(sourceFolder, filePath, node, container, activeVariableDeclarations, fileContent));
+		lambdas.add(new LambdaExpressionObject(sourceFolder, filePath, node, container, activeVariableDeclarations, fileContent, items));
 		RustAst.ClosureExpr closure = RustAst.cast(node, RustAst.ClosureExpr.class);
 		if(closure.body() != null) {
 			visit(closure.body().syntax());

@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import org.refactoringminer.astDiff.utils.RustTreeGenerator;
 
@@ -30,6 +31,7 @@ import extension.base.lang.rust.ast.RustAst.Meta;
 import extension.base.lang.rust.ast.RustAst.Type;
 import extension.umladapter.UMLAdapterUtil;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.RustOperationBody;
 import gr.uom.java.xmi.decomposition.RustVisitor;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
@@ -133,23 +135,10 @@ public class RustFileProcessor {
 	private void processItem(Item item, Module module) {
 		UMLClass moduleClass = module.moduleClass();
 		if(item instanceof RustAst.Fn fn) {
-			moduleClass.addOperation(processFunction(fn, moduleClass.getName(), null, visibility(fn), true));
+			moduleClass.addOperation(processFunction(fn, moduleClass.getName(), null, visibility(fn), true, module));
 		}
-		else if(item instanceof RustAst.Struct struct) {
-			processStruct(struct, module);
-		}
-		else if(item instanceof RustAst.Union union) {
-			UMLClass umlClass = createType(union, module, CodeElementType.TYPE_DECLARATION);
-			umlClass.setUnion(true);
-			if(union.recordFieldList() != null) {
-				processRecordFields(union.recordFieldList(), umlClass);
-			}
-		}
-		else if(item instanceof RustAst.Enum enumItem) {
-			processEnum(enumItem, module);
-		}
-		else if(item instanceof RustAst.Trait trait) {
-			processTrait(trait, module);
+		else if(item instanceof RustAst.Struct || item instanceof RustAst.Union || item instanceof RustAst.Enum || item instanceof RustAst.Trait) {
+			processType(item, module, true, this::addTopLevelType);
 		}
 		else if(item instanceof RustAst.Impl impl) {
 			impls.add(new PendingImpl(impl, module));
@@ -171,7 +160,7 @@ public class RustFileProcessor {
 		else if(item instanceof RustAst.ExternBlock externBlock && externBlock.externItemList() != null) {
 			for(ExternItem externItem : externBlock.externItemList().externItems()) {
 				if(externItem instanceof RustAst.Fn fn) {
-					moduleClass.addOperation(processFunction(fn, moduleClass.getName(), null, visibility(fn), true));
+					moduleClass.addOperation(processFunction(fn, moduleClass.getName(), null, visibility(fn), true, module));
 				}
 				else if(externItem instanceof RustAst.Static staticItem) {
 					moduleClass.addAttribute(processConstant(staticItem, staticItem.ty(), moduleClass, visibility(staticItem), staticItem.mutToken() == null));
@@ -181,10 +170,37 @@ public class RustFileProcessor {
 		//uses and extern crates are the imports of the module; macro_rules! definitions and macro calls are not modelled yet (D7, step 6)
 	}
 
-	private UMLClass createType(RustAst.Node item, Module module, CodeElementType codeElementType) {
+	//a struct, union, enum or trait, registered as a type of the file, or as a nested class of the function declaring it
+	private UMLClass processType(Item item, Module module, boolean topLevel, Consumer<UMLClass> register) {
+		if(item instanceof RustAst.Struct struct) {
+			return processStruct(struct, module, topLevel, register);
+		}
+		else if(item instanceof RustAst.Union union) {
+			UMLClass umlClass = createType(union, module, CodeElementType.TYPE_DECLARATION, topLevel, register);
+			umlClass.setUnion(true);
+			if(union.recordFieldList() != null) {
+				processRecordFields(union.recordFieldList(), umlClass);
+			}
+			return umlClass;
+		}
+		else if(item instanceof RustAst.Enum enumItem) {
+			return processEnum(enumItem, module, topLevel, register);
+		}
+		else if(item instanceof RustAst.Trait trait) {
+			return processTrait(trait, module, topLevel, register);
+		}
+		return null;
+	}
+
+	private void addTopLevelType(UMLClass umlClass) {
+		typesOfFile.put(umlClass.getName(), umlClass);
+		umlModel.addClass(umlClass);
+	}
+
+	private UMLClass createType(RustAst.Node item, Module module, CodeElementType codeElementType, boolean topLevel, Consumer<UMLClass> register) {
 		HasAttrs attrs = (HasAttrs)item;
 		String name = name(((RustAst.HasName)item).name());
-		UMLClass umlClass = new UMLClass(module.packageName(), name, location(item, codeElementType), true, module.imports());
+		UMLClass umlClass = new UMLClass(module.packageName(), name, location(item, codeElementType), topLevel, module.imports());
 		umlClass.setVisibility(visibility((HasVisibility)item));
 		umlClass.setActualSignature(name);
 		for(UMLAnnotation annotation : annotations(attrs, false)) {
@@ -199,17 +215,16 @@ public class RustFileProcessor {
 				umlClass.addTypeParameter(typeParameter);
 			}
 		}
-		typesOfFile.put(umlClass.getName(), umlClass);
-		umlModel.addClass(umlClass);
+		register.accept(umlClass);
 		return umlClass;
 	}
 
 	//a struct with named fields, a tuple struct, whose fields are named 0, 1, ..., or a unit struct
-	private void processStruct(RustAst.Struct struct, Module module) {
+	private UMLClass processStruct(RustAst.Struct struct, Module module, boolean topLevel, Consumer<UMLClass> register) {
 		if(struct.name() == null) {
-			return;
+			return null;
 		}
-		UMLClass umlClass = createType(struct, module, CodeElementType.TYPE_DECLARATION);
+		UMLClass umlClass = createType(struct, module, CodeElementType.TYPE_DECLARATION, topLevel, register);
 		umlClass.setStruct(true);
 		if(struct.fieldList() instanceof RustAst.RecordFieldList recordFields) {
 			processRecordFields(recordFields, umlClass);
@@ -217,6 +232,7 @@ public class RustFileProcessor {
 		else if(struct.fieldList() instanceof RustAst.TupleFieldList tupleFields) {
 			processTupleFields(tupleFields, umlClass);
 		}
+		return umlClass;
 	}
 
 	private void processRecordFields(RustAst.RecordFieldList fields, UMLClass umlClass) {
@@ -272,21 +288,21 @@ public class RustFileProcessor {
 		RustAst.Expr initializer = item instanceof RustAst.Const constItem ? constItem.body() : item instanceof RustAst.Static staticItem ? staticItem.body() : null;
 		if(initializer != null) {
 			declaration.setInitializer(RustVisitor.expression(sourceFolder, filePath, initializer.syntax(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER,
-					attribute, new HashMap<>(), fileContent));
+					attribute, new HashMap<>(), fileContent, null));
 		}
 		return attribute;
 	}
 
 	//an enum, whose unit and tuple variants are enum constants, with the types of a tuple variant and the value of a discriminant as arguments,
 	//and whose record variants are nested classes E.B (decision D3)
-	private void processEnum(RustAst.Enum enumItem, Module module) {
+	private UMLClass processEnum(RustAst.Enum enumItem, Module module, boolean topLevel, Consumer<UMLClass> register) {
 		if(enumItem.name() == null) {
-			return;
+			return null;
 		}
-		UMLClass umlClass = createType(enumItem, module, CodeElementType.ENUM_DECLARATION);
+		UMLClass umlClass = createType(enumItem, module, CodeElementType.ENUM_DECLARATION, topLevel, register);
 		umlClass.setEnum(true);
 		if(enumItem.variantList() == null) {
-			return;
+			return umlClass;
 		}
 		for(RustAst.Variant variant : enumItem.variantList().variants()) {
 			if(variant.name() == null) {
@@ -306,7 +322,12 @@ public class RustFileProcessor {
 					variantClass.setJavadoc(javadoc);
 				}
 				processRecordFields(recordFields, variantClass);
-				umlModel.addClass(variantClass);
+				if(topLevel) {
+					umlModel.addClass(variantClass);
+				}
+				else {
+					register.accept(variantClass);
+				}
 				continue;
 			}
 			LocationInfo locationInfo = location(variant, CodeElementType.ENUM_CONSTANT_DECLARATION);
@@ -332,14 +353,15 @@ public class RustFileProcessor {
 			constant.setVariableDeclaration(declaration);
 			umlClass.addEnumConstant(constant);
 		}
+		return umlClass;
 	}
 
 	//a trait, an interface whose supertraits are implemented interfaces, i.e., Display in trait Error: Debug + Display
-	private void processTrait(RustAst.Trait trait, Module module) {
+	private UMLClass processTrait(RustAst.Trait trait, Module module, boolean topLevel, Consumer<UMLClass> register) {
 		if(trait.name() == null) {
-			return;
+			return null;
 		}
-		UMLClass umlClass = createType(trait, module, CodeElementType.TYPE_DECLARATION);
+		UMLClass umlClass = createType(trait, module, CodeElementType.TYPE_DECLARATION, topLevel, register);
 		umlClass.setInterface(true);
 		if(trait.typeBoundList() != null) {
 			for(RustAst.TypeBound bound : trait.typeBoundList().bounds()) {
@@ -349,8 +371,9 @@ public class RustFileProcessor {
 			}
 		}
 		if(trait.assocItemList() != null) {
-			processAssocItems(trait.assocItemList(), umlClass, null, Visibility.PUBLIC, umlClass.getName());
+			processAssocItems(trait.assocItemList(), umlClass, null, Visibility.PUBLIC, umlClass.getName(), module);
 		}
+		return umlClass;
 	}
 
 	//an impl block, folded into its type when the type is declared in the file, or else into the part of the type in the file (decision D1);
@@ -388,12 +411,12 @@ public class RustFileProcessor {
 				owner.addImplementedInterface(type(traitType));
 			}
 			String qualifier = traitType != null ? lastSegmentText(traitType) : null;
-			processAssocItems(impl.assocItemList(), owner, qualifier, defaultVisibility, owner.getName());
+			processAssocItems(impl.assocItemList(), owner, qualifier, defaultVisibility, owner.getName(), module);
 		}
 		else {
 			String qualifier = "<" + typeText(selfType) + (traitType != null ? " as " + typeText(traitType) : "") + ">";
 			UMLClass moduleClass = module.moduleClass();
-			processAssocItems(impl.assocItemList(), moduleClass, qualifier, defaultVisibility, moduleClass.getName());
+			processAssocItems(impl.assocItemList(), moduleClass, qualifier, defaultVisibility, moduleClass.getName(), module);
 		}
 	}
 
@@ -410,13 +433,13 @@ public class RustFileProcessor {
 
 	//the functions, constants and associated types of a trait or impl block; the functions of a trait impl are named after the trait (qualifier),
 	//and the constants and associated types of an impl in the module class too, i.e., <T as Area>::SIDES, apart from the items of the module
-	private void processAssocItems(RustAst.AssocItemList items, UMLClass owner, String qualifier, Visibility defaultVisibility, String className) {
+	private void processAssocItems(RustAst.AssocItemList items, UMLClass owner, String qualifier, Visibility defaultVisibility, String className, Module module) {
 		boolean inTrait = owner.isInterface() && qualifier == null && defaultVisibility == Visibility.PUBLIC;
 		String memberQualifier = owner.isModule() ? qualifier + "::" : "";
 		for(AssocItem item : items.assocItems()) {
 			if(item instanceof RustAst.Fn fn && fn.name() != null) {
 				Visibility visibility = defaultVisibility != null ? defaultVisibility : visibility(fn);
-				UMLOperation operation = processFunction(fn, className, qualifier, visibility, false);
+				UMLOperation operation = processFunction(fn, className, qualifier, visibility, false, module);
 				if(inTrait) {
 					if(fn.body() == null) {
 						operation.setAbstract(true);
@@ -437,7 +460,7 @@ public class RustFileProcessor {
 	}
 
 	//a function or method: its self parameter, if any, is a modifier (&self, &mut self, self, mut self or self: Box<Self>), and without one it is static (D2)
-	private UMLOperation processFunction(RustAst.Fn fn, String className, String qualifier, Visibility visibility, boolean free) {
+	private UMLOperation processFunction(RustAst.Fn fn, String className, String qualifier, Visibility visibility, boolean free, Module module) {
 		String name = name(fn.name());
 		if(qualifier != null) {
 			name = qualifier + "::" + name;
@@ -504,13 +527,77 @@ public class RustFileProcessor {
 					activeParameters.computeIfAbsent(parameter.getVariableName(), k -> new HashSet<>()).add(parameter);
 				}
 				operation.setDefaultExpression(RustVisitor.expression(sourceFolder, filePath, expression.syntax(), CodeElementType.FUNCTION_INITIALIZER_EXPRESSION,
-						operation, activeParameters, fileContent));
+						operation, activeParameters, fileContent, (items, container) -> processNestedItems(items, container, module)));
 			}
 			else {
-				operation.setBody(new RustOperationBody(sourceFolder, filePath, fn.body().syntax(), operation, new HashMap<>(), fileContent));
+				operation.setBody(new RustOperationBody(sourceFolder, filePath, fn.body().syntax(), operation, new HashMap<>(), fileContent,
+						(items, container) -> processNestedItems(items, container, module)));
 			}
 		}
 		return operation;
+	}
+
+	//the items declared in a function or closure body: functions are its nested operations, structs, unions, enums and traits its nested classes,
+	//named as the types of the module, and the impls of these types are folded into them; the impls of other types, and the other items, are not modelled yet
+	private void processNestedItems(List<RustSyntaxNode> items, VariableDeclarationContainer container, Module module) {
+		Map<String, UMLClass> nestedTypes = new HashMap<>();
+		Consumer<UMLClass> register = nestedClass -> addNestedClass(container, nestedClass);
+		for(RustSyntaxNode node : items) {
+			AstNode item = RustAst.cast(node);
+			if(item instanceof RustAst.Fn fn && fn.name() != null) {
+				addNestedOperation(container, processFunction(fn, nestedClassName(container), null, visibility(fn), true, module));
+			}
+			else if(item instanceof RustAst.Struct || item instanceof RustAst.Union || item instanceof RustAst.Enum || item instanceof RustAst.Trait) {
+				UMLClass nestedClass = processType((Item)item, module, false, register);
+				if(nestedClass != null) {
+					nestedTypes.put(nestedClass.getNonQualifiedName(), nestedClass);
+				}
+			}
+		}
+		for(RustSyntaxNode node : items) {
+			if(RustAst.cast(node) instanceof RustAst.Impl impl && impl.selfTy() instanceof RustAst.PathType pathType && pathType.path() != null && impl.assocItemList() != null) {
+				List<String> segments = segments(pathType.path());
+				UMLClass owner = segments.size() == 1 ? nestedTypes.get(segments.get(0)) : null;
+				if(owner != null) {
+					Type traitType = impl.trait_();
+					if(traitType != null) {
+						owner.addImplementedInterface(type(traitType));
+					}
+					processAssocItems(impl.assocItemList(), owner, traitType != null ? lastSegmentText(traitType) : null, traitType != null ? Visibility.PUBLIC : null, owner.getName(), module);
+				}
+			}
+		}
+	}
+
+	//the class of a nested function is its function, as for Python, i.e., geo.shapes.__module__.summarize for fn double in fn summarize,
+	//and the function owning a closure for a function nested in the closure
+	private static String nestedClassName(VariableDeclarationContainer container) {
+		VariableDeclarationContainer function = container instanceof LambdaExpressionObject lambda && lambda.getOwner() != null ? lambda.getOwner() : container;
+		return function.getClassName() + "." + function.getName();
+	}
+
+	private static void addNestedOperation(VariableDeclarationContainer container, UMLOperation nested) {
+		if(container instanceof UMLOperation operation) {
+			operation.addNestedOperation(nested);
+		}
+		else if(container instanceof LambdaExpressionObject lambda) {
+			lambda.addNestedOperation(nested);
+			if(lambda.getOwner() instanceof UMLOperation owner) {
+				owner.addNestedOperation(nested);
+			}
+		}
+	}
+
+	private static void addNestedClass(VariableDeclarationContainer container, UMLClass nested) {
+		if(container instanceof UMLOperation operation) {
+			operation.addNestedClass(nested);
+		}
+		else if(container instanceof LambdaExpressionObject lambda) {
+			lambda.addNestedClass(nested);
+			if(lambda.getOwner() instanceof UMLOperation owner) {
+				owner.addNestedClass(nested);
+			}
+		}
 	}
 
 	//the expression of a body that is only a tail expression, i.e., t.trim().to_string() of fn clean(t: &str) -> String { t.trim().to_string() }, which is the function's

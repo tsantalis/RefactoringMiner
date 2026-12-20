@@ -48,6 +48,14 @@ public class TreeUtilFunctions {
 				treeBetweenPositions = child;
 			}
 		}
+		//a conditional group spanning the whole file has the range of the file's root, i.e., #if !NO_RUNTIME ... #endif without a newline after #endif
+		if (locationInfo.getCodeElementType().equals(LocationInfo.CodeElementType.PREPROCESSOR_DIRECTIVE)) {
+			while (!treeBetweenPositions.getType().name.startsWith("preproc")) {
+				Tree child = childWithSameRange(treeBetweenPositions);
+				if (child == null) break;
+				treeBetweenPositions = child;
+			}
+		}
 		return treeBetweenPositions;
 	}
 

@@ -574,6 +574,31 @@ public class RustFileProcessorTest {
 				.filter(composite -> composite.getTailExpression() != null).map(composite -> composite.getTailExpression().getString()).toList());
 		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private find(values &[u32]) : u32 from class geo.shapes.__module__"),
 				refactorings(Map.of(FILE, labeled), Map.of(FILE, labeled.replace("doubled", "result"))));
+		//the tails of unsafe, async, const, gen and try blocks are tail expressions, while a closure that is only an async block keeps its body
+		String modifiers = """
+				fn read(ptr: *const u32) -> u32 {
+				    let value = unsafe {
+				        let doubled = *ptr * 2;
+				        doubled
+				    };
+				    let task = || async {
+				        let fetched = load().await;
+				        fetched
+				    };
+				    let quick = || async { load().await };
+				    value
+				}
+				""";
+		UMLOperation read = model(Map.of(FILE, modifiers)).getClassList().get(0).getOperations().get(0);
+		assertEquals(List.of("doubled"), read.getBody().getCompositeStatement().getInnerNodes().stream()
+				.filter(composite -> composite.getTailExpression() != null).map(composite -> composite.getTailExpression().getString()).toList());
+		List<LambdaExpressionObject> asyncClosures = read.getAllLambdas();
+		assertEquals("fetched", asyncClosures.get(0).getExpression().getString());
+		assertEquals(1, asyncClosures.get(0).getBody().getCompositeStatement().getStatements().size());
+		assertEquals("load().await", asyncClosures.get(1).getExpression().getString());
+		assertEquals(0, asyncClosures.get(1).getBody().getCompositeStatement().getStatements().size());
+		assertEquals(List.of("Rename Variable\tdoubled : Inferred to result : Inferred in method private read(ptr *const u32) : u32 from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, modifiers), Map.of(FILE, modifiers.replace("doubled", "result"))));
 		//a return, break or continue at the end of a block is its statement, not a tail expression
 		String jumps = """
 				fn first(values: &[u32]) -> u32 {

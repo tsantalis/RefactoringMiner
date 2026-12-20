@@ -66,13 +66,21 @@ public class RustOperationBody extends OperationBody {
 		return tailExpression;
 	}
 
-	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block, nor the tail of an unsafe,
-	//async, const, gen or try block; a return, break or continue is its statement, and an assignment of an if, match, block or loop is the statement
-	//placed after its composite, i.e., if done { return x } or match y { A => { n = if c { 1 } else { 2 } } … }; the tail of a labeled block is its
-	//tail expression, i.e., v of 'found: { if x { break 'found 0; } v }, while a labeled closure body is the closure's expression
+	//the tail expression of a block that is only a tail expression and can be the expression of its function or closure, i.e., not the tail of an unsafe,
+	//async, const, gen or try block, which the closure || async { fetch() } returns as a whole
 	public static RustAst.Expr expressionTail(RustAst.BlockExpr block) {
-		if(block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null ||
-				block.tryBlockModifier() != null || block.tailExpr() == null) {
+		if(block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null || block.tryBlockModifier() != null) {
+			return null;
+		}
+		return tail(block);
+	}
+
+	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block; a return, break or continue
+	//is its statement, and an assignment of an if, match, block or loop is the statement placed after its composite, i.e., if done { return x } or
+	//match y { A => { n = if c { 1 } else { 2 } } … }; the tails of labeled, unsafe, async, const, gen and try blocks are tail expressions, i.e., v of
+	//'found: { if x { break 'found 0; } v } or p of unsafe { let p = ptr.add(1); p }
+	private static RustAst.Expr tail(RustAst.BlockExpr block) {
+		if(block.tailExpr() == null) {
 			return null;
 		}
 		RustAst.Expr tail = block.tailExpr();
@@ -107,7 +115,7 @@ public class RustOperationBody extends OperationBody {
 		//expression of its block composite, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }
 		boolean bodyBlock = parent == compositeStatement;
 		RustAst.Expr expressionTail = (bodyBlock && tailExpressionType != null) || (!bodyBlock && parent.getLocationInfo().getCodeElementType() == CodeElementType.BLOCK) ?
-				expressionTail(blockExpr) : null;
+				tail(blockExpr) : null;
 		if(blockExpr.tailExpr() != null && expressionTail == null) {
 			statements.add(blockExpr.tailExpr().syntax());
 		}

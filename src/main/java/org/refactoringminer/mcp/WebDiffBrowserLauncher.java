@@ -149,11 +149,6 @@ final class WebDiffBrowserLauncher implements DiffBrowserLauncher {
 		@Override
 		public void terminate() {
 			webDiff.terminate();
-			try {
-				spark.Spark.awaitStop();
-			} catch (IllegalStateException ignored) {
-				// Spark never finished starting, so there is nothing to wait for.
-			}
 		}
 	}
 }

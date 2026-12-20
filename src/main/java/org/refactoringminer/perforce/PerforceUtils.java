@@ -3,9 +3,8 @@ package org.refactoringminer.perforce;
 import com.perforce.p4java.core.file.FileSpecBuilder;
 import com.perforce.p4java.core.file.IFileSpec;
 import com.perforce.p4java.server.IOptionsServer;
-import spark.utils.IOUtils;
-
 import java.io.InputStream;
+import java.nio.charset.Charset;
 import java.util.List;
 
 /**
@@ -31,7 +30,7 @@ public class PerforceUtils {
         boolean noHeaderLine = true;
 
         try (InputStream fileContentsStream = perforceServer.getFileContents(previousFileSpecList, getAllRevisions, noHeaderLine)) {
-            return IOUtils.toString(fileContentsStream);
+            return new String(fileContentsStream.readAllBytes(), Charset.defaultCharset());
         }
     }
 
@@ -42,7 +41,7 @@ public class PerforceUtils {
         // Exclude the header line from the contents (only bring the contents of the file)
         boolean noHeaderLine = true;
         try (InputStream fileContentsInputStream = fileSpec.getContents(noHeaderLine)) {
-            return IOUtils.toString(fileContentsInputStream);
+            return new String(fileContentsInputStream.readAllBytes(), Charset.defaultCharset());
         }
     }
 

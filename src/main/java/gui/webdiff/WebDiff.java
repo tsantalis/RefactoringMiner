@@ -22,7 +22,14 @@ import org.refactoringminer.astDiff.utils.Constants;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
 import gui.webdiff.html.HtmlCanvas;
 import gui.webdiff.html.Renderable;
-import spark.Request;
+import io.javalin.Javalin;
+import io.javalin.compression.CompressionStrategy;
+import io.javalin.config.JavalinConfig;
+import io.javalin.config.RoutesConfig;
+import io.javalin.http.Context;
+import io.javalin.http.staticfiles.Location;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.awt.Desktop;
 import java.io.BufferedReader;
@@ -47,8 +54,6 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
-import static spark.Spark.*;
-
 public class WebDiff  {
     public static final String JQUERY_JS_URL = "https://code.jquery.com/jquery-3.4.1.min.js";
     public static final String BOOTSTRAP_CSS_URL = "https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css";
@@ -62,6 +67,11 @@ public class WebDiff  {
     public static final String BIND_HOST_ENV = "REFACTORINGMINER_WEBDIFF_BIND_HOST";
     public static final String PUBLIC_HOST_ENV = "REFACTORINGMINER_WEBDIFF_PUBLIC_HOST";
     public static final int DEFAULT_PORT = 6789;
+    //the pages Spark, the previous web framework, answered for unknown routes and failed handlers
+    static final String NOT_FOUND_PAGE = "<html><body><h2>404 Not found</h2></body></html>";
+    static final String SERVER_ERROR_PAGE = "<html><body><h2>500 Internal Server Error</h2></body></html>";
+    static final String HTML_CONTENT_TYPE = "text/html;charset=utf-8";
+    private static final Logger logger = LoggerFactory.getLogger(WebDiff.class);
     public int port = DEFAULT_PORT;
     private static final AtomicInteger DIFF_LOADER_THREAD_SEQUENCE = new AtomicInteger();
 
@@ -105,6 +115,7 @@ public class WebDiff  {
     private final Map<Integer, CompletableFuture<DiffViewState>> diffStates = new ConcurrentHashMap<>();
     private final ExecutorService diffLoader = Executors.newCachedThreadPool(createDiffLoaderThreadFactory());
     private volatile DiffViewState currentState;
+    private volatile Javalin server;
 
     private static ThreadFactory createDiffLoaderThreadFactory() {
         return runnable -> {
@@ -258,9 +269,10 @@ public class WebDiff  {
 
     public String start() {
 //        killProcessOnPort(this.port);
-        configureSpark(this.port);
+        Javalin javalin = Javalin.create(config -> configureServer(config, this.port));
+        javalin.start();
+        server = javalin;
         warmUpMergeParents();
-        awaitInitialization();
         return startupMessage(this.publicHost, this.port);
     }
 
@@ -269,7 +281,11 @@ public class WebDiff  {
     }
     public void terminate(){
         diffLoader.shutdownNow();
-        stop();
+        Javalin javalin = server;
+        server = null;
+        if (javalin != null) {
+            javalin.stop();
+        }
     }
 
     public void openInBrowser() {
@@ -305,22 +321,39 @@ public class WebDiff  {
         }
     }
 
-    public void configureSpark(int port) {
-        ipAddress(bindHost);
-        port(port);
-        staticFiles.location(getResources());
-        get("/", (request, response) -> {
-//            if (comparator.isDirMode())
-                response.redirect("/list");
-//            else
-//                response.redirect("/monaco-page/0");
-            return "";
+    private void configureServer(JavalinConfig config, int port) {
+        config.jetty.host = bindHost;
+        config.jetty.port = port;
+        config.startup.showJavalinBanner = false;
+        config.startup.showOldJavalinVersionWarning = false;
+        //the pages are fetched from the local machine, and the static export reads them uncompressed
+        config.http.compressionStrategy = CompressionStrategy.NONE;
+        config.http.defaultContentType = HTML_CONTENT_TYPE;
+        //a route with a trailing slash is a different route, e.g., /list/ is not found, as /monaco-page/:id/ is registered on its own
+        config.router.ignoreTrailingSlashes = false;
+        //Location headers name the full URL of the target
+        config.jetty.modifyHttpConfiguration(httpConfiguration -> httpConfiguration.setRelativeRedirectAllowed(false));
+        config.staticFiles.add(staticFiles -> {
+            staticFiles.hostedPath = "/";
+            staticFiles.directory = getResources();
+            staticFiles.location = Location.CLASSPATH;
         });
-        get("/switch-parent/:parentIndex", (request, response) -> {
+        RoutesConfig routes = config.routes;
+        routes.error(404, ctx -> ctx.contentType(HTML_CONTENT_TYPE).result(NOT_FOUND_PAGE));
+        routes.exception(Exception.class, (e, ctx) -> {
+            logger.error("", e);
+            ctx.status(500).contentType(HTML_CONTENT_TYPE).result(SERVER_ERROR_PAGE);
+        });
+        routes.get("/", ctx -> {
+//            if (comparator.isDirMode())
+                redirect(ctx, "/list");
+//            else
+//                redirect(ctx, "/monaco-page/0");
+        });
+        routes.get("/switch-parent/{parentIndex}", ctx -> {
             try {
-                switchToParent(Integer.parseInt(request.params(":parentIndex")));
-                response.redirect("/list");
-                return "";
+                switchToParent(Integer.parseInt(ctx.pathParam("parentIndex")));
+                redirect(ctx, "/list");
             } catch (RuntimeException e) {
                 if (e.getCause() instanceof Exception cause) {
                     throw cause;
@@ -328,85 +361,73 @@ public class WebDiff  {
                 throw e;
             }
         });
-        get("/list", (request, response) -> {
+        routes.get("/list", ctx -> {
             DiffViewState state = currentState;
             Renderable view = new DirectoryDiffView(state.comparator(), false, state.projectASTDiff().getMetaInfo(),
                     !staticExport, quitEnabled);
-            return render(view);
+            ctx.result(render(view));
         });
-        get("/vanilla-diff/:id", (request, response) -> {
-            return getVanillaDiff(request);
-        });
-        get("/vanilla-diff/:id/", (request, response) -> {
-            return getVanillaDiff(request);
-        });
+        routes.get("/vanilla-diff/{id}", ctx -> ctx.result(getVanillaDiff(ctx)));
+        routes.get("/vanilla-diff/{id}/", ctx -> ctx.result(getVanillaDiff(ctx)));
 
+        routes.get("/monaco-page/{id}", ctx -> ctx.result(returnMonacoView(ctx)));
+        routes.get("/monaco-page/{id}/", ctx -> ctx.result(returnMonacoView(ctx)));
 
-        get("/monaco-page/:id", (request, response) -> {
-            return returnMonacoView(request);
-        });
-        get("/monaco-page/:id/", (request, response) -> {
-            return returnMonacoView(request);
-        });
-
-        get("/monaco-minimal/:id", (request, response) -> {
+        routes.get("/monaco-minimal/{id}", ctx -> {
             DiffViewState state = currentState;
-            int id = Integer.parseInt(request.params(":id"));
+            int id = Integer.parseInt(ctx.pathParam("id"));
             MonacoView view = new MonacoView(
-                    toolName, state.comparator(), request.pathInfo().split("/")[0], id
+                    toolName, state.comparator(), ctx.path().split("/")[0], id
             );
             view.setButtons(false);
-            return render(view);
+            ctx.result(render(view));
         });
-        get("/monaco-diff/:id", (request, response) -> {
+        routes.get("/monaco-diff/{id}", ctx -> {
             DiffViewState state = currentState;
-            int id = Integer.parseInt(request.params(":id"));
+            int id = Integer.parseInt(ctx.pathParam("id"));
             MonacoView view = new MonacoView(
-                    toolName, state.comparator(), request.pathInfo().split("/")[0], id
+                    toolName, state.comparator(), ctx.path().split("/")[0], id
             );
             view.setDecorate(false);
-            return render(view);
+            ctx.result(render(view));
         });
 
-        get("/left/:id", (request, response) -> {
+        routes.get("/left/{id}", ctx -> {
             DiffViewState state = currentState;
-            int id = Integer.parseInt(request.params(":id"));
-//            String id = (request.params(":id"));
-//            String _id = id.replace("*","/");
+            int id = Integer.parseInt(ctx.pathParam("id"));
             Pair<String, String> pair = state.comparator().getFileContentsPair(id);
-            return pair.first;
+            ctx.result(pair.first);
         });
-        get("/right/:id", (request, response) -> {
+        routes.get("/right/{id}", ctx -> {
             DiffViewState state = currentState;
-            int id = Integer.parseInt(request.params(":id"));
-//            String id = (request.params(":id"));
-//            String _id = id.replace("*","/");
+            int id = Integer.parseInt(ctx.pathParam("id"));
             Pair<String, String> pair = state.comparator().getFileContentsPair(id);
-            return pair.second;
+            ctx.result(pair.second);
         });
-        get("/singleView", (request, response) -> {
+        routes.get("/singleView", ctx -> {
             DiffViewState state = currentState;
-            return render(new SinglePageView(state.comparator(), state.projectASTDiff().getMetaInfo(), !staticExport, !staticExport, !staticExport));
+            ctx.result(render(new SinglePageView(state.comparator(), state.projectASTDiff().getMetaInfo(), !staticExport, !staticExport, !staticExport)));
         });
         //the config of a diff of the single page view, fetched when the diff comes into view
-        get("/monaco-config/:id", (request, response) -> {
+        routes.get("/monaco-config/{id}", ctx -> {
             DiffViewState state = currentState;
-            int id = Integer.parseInt(request.params(":id"));
+            int id = Integer.parseInt(ctx.pathParam("id"));
             Pair<String, String> pair = state.comparator().getFileContentsPair(id);
             MonacoCore core = new MonacoCore(state.comparator(), state.comparator().getASTDiff(id), id, state.comparator().isMoveDiff(id),
                     pair.first, pair.second, state.comparator().getRefactorings(), state.projectASTDiff().getMetaInfo().getComments());
             core.setShowFilenames(false);
-            response.type("application/javascript");
-            return core.makeDiffConfig();
+            ctx.contentType("application/javascript");
+            ctx.result(core.makeDiffConfig());
         });
-        get("/quit", (request, response) -> {
+        routes.get("/quit", ctx -> {
             if (!quitEnabled) {
-                response.status(403);
-                return "WebDiff quit is disabled.";
+                ctx.status(403);
+                ctx.result("WebDiff quit is disabled.");
+                return;
             }
             if (exitJvmOnQuit) {
                 System.exit(0);
-                return "";
+                return;
             }
             Thread stopper = new Thread(() -> {
                 try {
@@ -418,12 +439,12 @@ public class WebDiff  {
             }, "webdiff-quit");
             stopper.setDaemon(true);
             stopper.start();
-            return "WebDiff server stopping.";
+            ctx.result("WebDiff server stopping.");
         });
-        get("/content", (request, response) -> {
+        routes.get("/content", ctx -> {
             DiffViewState state = currentState;
-            String rawFilePath = request.queryParams("path");
-            String side = request.queryParams("side");
+            String rawFilePath = ctx.queryParam("path");
+            String side = ctx.queryParam("side");
             Map<String, String> contentsMap;
 
             boolean isAdded = "right".equals(side) || "added".equals(side);
@@ -439,15 +460,15 @@ public class WebDiff  {
 
             String path = URLDecoder.decode(rawFilePath, StandardCharsets.UTF_8);
             String content = contentsMap.getOrDefault(path, "");
-            return render(new SingleMonacoContent(toolName, request.pathInfo(), state.comparator().getNumOfDiffs(),
+            ctx.result(render(new SingleMonacoContent(toolName, ctx.path(), state.comparator().getNumOfDiffs(),
                     isAdded, path, content, state.projectASTDiff().getMetaInfo(),
                     state.comparator().getRemovedFilesName().stream().collect(Collectors.toList()),
-                    state.comparator().getAddedFilesName().stream().collect(Collectors.toList())));
+                    state.comparator().getAddedFilesName().stream().collect(Collectors.toList()))));
         });
-        get("/onDemand", (request, response) -> {
+        routes.get("/onDemand", ctx -> {
             DiffViewState state = currentState;
-            String rawFile1 = request.queryParams("file1");
-            String rawFile2 = request.queryParams("file2");
+            String rawFile1 = ctx.queryParam("file1");
+            String rawFile2 = ctx.queryParam("file2");
             String srcPath = URLDecoder.decode(rawFile1, StandardCharsets.UTF_8);
             String dstPath = URLDecoder.decode(rawFile2, StandardCharsets.UTF_8);
             String srcContent = state.projectASTDiff().getFileContentsBefore().get(srcPath);
@@ -484,10 +505,10 @@ public class WebDiff  {
                 astDiff.computeVanillaEditScript();
             }
             MonacoView view = new MonacoView(
-                    toolName, state.comparator(), request.pathInfo().split("/")[0], -1, astDiff
+                    toolName, state.comparator(), ctx.path().split("/")[0], -1, astDiff
             );
             view.setDecorate(true);
-            return render(view);
+            ctx.result(render(view));
         });
     }
 
@@ -516,13 +537,21 @@ public class WebDiff  {
             originals.put(copyNode, originalNodes.next());
     }
 
-    private String getVanillaDiff(Request request) throws IOException {
+    /**
+     * Answers 302 with the full URL of the target and no body, as the servlet API does, while ctx.redirect writes a
+     * relative Location and a "Redirected" body.
+     */
+    private static void redirect(Context ctx, String location) throws IOException {
+        ctx.res().sendRedirect(location);
+    }
+
+    private String getVanillaDiff(Context ctx) throws IOException {
         DiffViewState state = currentState;
-        int id = Integer.parseInt(request.params(":id"));
+        int id = Integer.parseInt(ctx.pathParam("id"));
         ASTDiff astDiff = state.comparator().getASTDiff(id);
         Renderable view = new VanillaDiffView(
                 toolName, state.projectASTDiff().getMetaInfo(), astDiff.getSrcPath(),  astDiff.getDstPath(),
-                astDiff, id, state.comparator().getNumOfDiffs(), routePrefix(request),
+                astDiff, id, state.comparator().getNumOfDiffs(), routePrefix(ctx.path()),
                 state.comparator().isMoveDiff(id),
                 state.projectASTDiff().getFileContentsBefore().get(astDiff.getSrcPath()),
                 state.projectASTDiff().getFileContentsAfter().get(astDiff.getDstPath()),
@@ -530,11 +559,11 @@ public class WebDiff  {
         return render(view);
     }
 
-    private String returnMonacoView(Request request) throws IOException {
+    private String returnMonacoView(Context ctx) throws IOException {
         DiffViewState state = currentState;
-        int id = Integer.parseInt(request.params(":id"));
+        int id = Integer.parseInt(ctx.pathParam("id"));
         Renderable view = new MonacoView(
-                toolName, state.comparator(), routePrefix(request), id
+                toolName, state.comparator(), routePrefix(ctx.path()), id
         );
         return render(view);
     }
@@ -546,11 +575,6 @@ public class WebDiff  {
      * (e.g. /monaco-page/6) instead of a bare index (6), which 404s in the
      * static export where there is no live server to fill in the route.
      */
-    private static String routePrefix(Request request) {
-        return routePrefix(request.pathInfo());
-    }
-
-    /** Package-private for testing; see {@link #routePrefix(Request)}. */
     static String routePrefix(String pathInfo) {
         String path = pathInfo;
         if (path.endsWith("/")) {

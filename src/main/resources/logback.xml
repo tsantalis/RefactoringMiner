@@ -15,7 +15,5 @@
     <!-- Keep dependency logs quiet. -->
     <logger name="org.eclipse.jetty" level="WARN" />
     <logger name="org.eclipse.jetty.util.log" level="WARN" />
-    <logger name="spark.embeddedserver" level="WARN" />
-    <logger name="spark.staticfiles" level="WARN" />
-    <logger name="spark.http.matching.MatcherFilter" level="WARN" />
+    <logger name="io.javalin" level="WARN" />
 </configuration>

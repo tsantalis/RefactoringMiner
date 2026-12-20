@@ -8,13 +8,24 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.ServerSocket;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
@@ -22,12 +33,12 @@ import java.util.zip.ZipInputStream;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import gui.webdiff.WebDiff;
+import gui.webdiff.WebDiffServerTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.refactoringminer.astDiff.models.DiffMetaInfo;
 import org.refactoringminer.astDiff.models.ProjectASTDiff;
 import org.refactoringminer.rm1.GitHistoryRefactoringMinerImpl;
-import spark.Spark;
 
 class WebExporterTest {
 
@@ -160,7 +171,6 @@ class WebExporterTest {
 			exporter.export(diskExportDir.toString());
 		} finally {
 			webDiff.terminate();
-			Spark.awaitStop();
 		}
 
 		assertNotNull(zipBytes);
@@ -204,6 +214,108 @@ class WebExporterTest {
 			assertArrayEquals(entry.getValue(), zipEntries.get(entry.getKey()),
 					"Mismatch for exported entry: " + entry.getKey());
 		}
+	}
+
+	/**
+	 * The static export is the served site: each page is the page the server answers with its links made
+	 * relative, each resource is the classpath resource, and each relative link of a page names an exported file.
+	 */
+	@Test
+	void exportedPagesAreTheServedPagesWithRelativeLinks(@TempDir Path tempDir) throws Exception {
+		ProjectASTDiff projectASTDiff = WebDiffServerTest.directoryDiff(tempDir);
+		int port = WebDiffServerTest.freePort();
+		WebDiff webDiff = new WebDiff(projectASTDiff);
+		webDiff.setPort(port);
+		webDiff.setStaticExport(true);
+		webDiff.setExitJvmOnQuit(false);
+		webDiff.setQuitEnabled(false);
+		Path exportRoot = tempDir.resolve("export");
+		List<String> deleted;
+		List<String> added;
+		int numOfDiffs;
+		Map<String, String> servedPages = new LinkedHashMap<>();
+		try {
+			webDiff.start();
+			numOfDiffs = webDiff.getComparator().getNumOfDiffs();
+			deleted = new ArrayList<>(webDiff.getComparator().getRemovedFilesName());
+			added = new ArrayList<>(webDiff.getComparator().getAddedFilesName());
+			servedPages.put("list", fetch(port, "/list"));
+			servedPages.put("singleView", fetch(port, "/singleView"));
+			for (int id = 0; id < numOfDiffs; id++) {
+				servedPages.put("monaco-page/" + id, fetch(port, "/monaco-page/" + id));
+				servedPages.put("vanilla-diff/" + id, fetch(port, "/vanilla-diff/" + id));
+			}
+			for (int i = 0; i < deleted.size(); i++)
+				servedPages.put("content/deleted/" + i, fetch(port, "/content?side=deleted&path=" + URLEncoder.encode(deleted.get(i), StandardCharsets.UTF_8)));
+			for (int i = 0; i < added.size(); i++)
+				servedPages.put("content/added/" + i, fetch(port, "/content?side=added&path=" + URLEncoder.encode(added.get(i), StandardCharsets.UTF_8)));
+			new WebExporter(webDiff).export(exportRoot.toString());
+		} finally {
+			webDiff.terminate();
+		}
+		WebDiffServerTest.awaitClosed(port);
+		assertEquals(1, deleted.size());
+		assertEquals(1, added.size());
+		assertTrue(numOfDiffs >= 3, "fixture must produce several diffs");
+
+		Map<String, byte[]> exported = readDiskEntries(exportRoot.resolve("web"));
+		WebExporter rewriter = new WebExporter(null);
+		rewriter.setContentFiles(deleted, added);
+		Set<String> pages = new HashSet<>();
+		for (Map.Entry<String, String> page : servedPages.entrySet()) {
+			String file = page.getKey() + "/index.html";
+			pages.add(file);
+			assertTrue(exported.containsKey(file), "missing exported page " + file);
+			int depth = page.getKey().split("/").length;
+			assertEquals(rewriter.doProperReplacement(page.getValue(), depth), new String(exported.get(file), StandardCharsets.UTF_8), file);
+		}
+		for (Map.Entry<String, byte[]> entry : exported.entrySet()) {
+			String file = entry.getKey();
+			if (file.startsWith("resources/")) {
+				String resourcePath = file.substring("resources/".length());
+				//the exporter copies the resource folder of the sources when it runs in the repository, and the classpath otherwise
+				Path sourceFolder = Path.of("src/main/resources/web");
+				if (Files.isDirectory(sourceFolder)) {
+					assertArrayEquals(Files.readAllBytes(sourceFolder.resolve(resourcePath)), entry.getValue(), file);
+				}
+				else {
+					try (InputStream resource = WebExporterTest.class.getResourceAsStream("/web/" + resourcePath)) {
+						assertNotNull(resource, file);
+						assertArrayEquals(resource.readAllBytes(), entry.getValue(), file);
+					}
+				}
+			}
+			else {
+				assertTrue(pages.contains(file) || file.equals("info.json"), "unexpected exported file " + file);
+			}
+		}
+
+		Pattern link = Pattern.compile("\\b(?:href|src)=['\"]([^'\"]+)['\"]");
+		for (String page : pages) {
+			Path folder = Path.of(page).getParent();
+			Matcher matcher = link.matcher(new String(exported.get(page), StandardCharsets.UTF_8));
+			while (matcher.find()) {
+				String target = matcher.group(1);
+				if (target.startsWith("https:") || target.startsWith("#") || target.startsWith("javascript:"))
+					continue;
+				//known exporter issues, as with the earlier web framework: it prefixes fragments ("../../#" of the disabled
+				//Prev and Next buttons, "../#collapseRefactorings") and "javascript:history.back()", and leaves favicon.ico
+				//out of the resources folder
+				String unprefixed = target.replaceFirst("^(\\.\\./)+", "");
+				if (unprefixed.startsWith("#") || unprefixed.startsWith("javascript:") || unprefixed.equals("favicon.ico"))
+					continue;
+				String file = folder.resolve(target.replaceAll("[?#].*", "")).normalize().toString().replace('\\', '/');
+				assertTrue(exported.containsKey(file), page + " links to " + target + ", which is not exported");
+			}
+		}
+	}
+
+	private static String fetch(int port, String path) throws Exception {
+		HttpResponse<String> response = HttpClient.newHttpClient().send(
+				HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).build(),
+				HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+		assertEquals(200, response.statusCode(), path);
+		return response.body();
 	}
 
 	private static Map<String, byte[]> readZipEntries(byte[] zipBytes) throws IOException {

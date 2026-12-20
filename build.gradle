@@ -116,7 +116,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     implementation 'it.unimi.dsi:fastutil:8.5.19'
-    implementation 'com.sparkjava:spark-core:2.9.4'
+    implementation 'io.javalin:javalin:7.3.0'
 }
 
 java {

@@ -9,7 +9,7 @@
 ### Programming languages supported by RefactoringMiner:
 | Language | Refactoring detection | AST diff generation | Language version |
 |:-----------------------|:-----------|:--------|:--------|
-|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java&amp;theme=dark"><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="Java" width="24" height="24" align="middle"></picture>&nbsp;Java | ✅ | ✅ | Java 21 |
+|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java&amp;theme=dark"><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="Java" width="24" height="24" align="middle"></picture>&nbsp;Java | ✅ | ✅ | Java 26 |
 |<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python&amp;theme=dark"><img src="https://skillicons.dev/icons?i=python&amp;theme=light" alt="Python" width="24" height="24" align="middle"></picture>&nbsp;Python | ✅ | ✅ | Python 3.15 |
 |<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin&amp;theme=dark"><img src="https://skillicons.dev/icons?i=kotlin&amp;theme=light" alt="Kotlin" width="24" height="24" align="middle"></picture>&nbsp;Kotlin | ✅ | ✅ | Kotlin 2.5 |
 |<img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="24" height="24" align="middle">&nbsp;TypeScript | ✅ | ✅ | TypeScript 7 |

@@ -61,6 +61,7 @@ import org.eclipse.jdt.core.dom.ThisExpression;
 import org.eclipse.jdt.core.dom.Type;
 import org.eclipse.jdt.core.dom.TypeLiteral;
 import org.eclipse.jdt.core.dom.TypeMethodReference;
+import org.eclipse.jdt.core.dom.TypePattern;
 import org.eclipse.jdt.core.dom.VariableDeclarationFragment;
 import org.eclipse.jdt.core.dom.WildcardType;
 import org.eclipse.jdt.core.dom.YieldStatement;
@@ -227,7 +228,8 @@ public class Visitor extends ASTVisitor implements ExpressionElements {
 	}
 
 	public boolean visit(VariableDeclarationFragment node) {
-		if(!(node.getParent() instanceof LambdaExpression)) {
+		//the unnamed pattern of Java 22 declares no variable, i.e., the _ of r instanceof ColoredPoint(Point(int x, int y), _) is a type pattern without a type
+		if(!(node.getParent() instanceof LambdaExpression) && !(node.getParent() instanceof TypePattern)) {
 			VariableDeclaration variableDeclaration = new VariableDeclaration(cu, sourceFolder, filePath, node, container, activeVariableDeclarations, javaFileContent);
 			variableDeclarations.add(variableDeclaration);
 			if(current.getUserObject() != null) {

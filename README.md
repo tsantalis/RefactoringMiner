@@ -3,20 +3,20 @@
 [![Maven Central Version](https://img.shields.io/maven-central/v/com.github.tsantalis/refactoring-miner)](https://mvnrepository.com/artifact/com.github.tsantalis/refactoring-miner)
 [![Docker Pulls](https://img.shields.io/docker/pulls/tsantalis/refactoringminer)](https://hub.docker.com/r/tsantalis/refactoringminer)
 [![Chrome Web Store Version](https://img.shields.io/chrome-web-store/v/lnloiaibmonmmpnfibfjjlfcddoppmgd)](https://chrome.google.com/webstore/detail/refactoring-aware-commit/lnloiaibmonmmpnfibfjjlfcddoppmgd)
-[![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/lnloiaibmonmmpnfibfjjlfcddoppmgd)](https://chrome.google.com/webstore/detail/refactoring-aware-commit/lnloiaibmonmmpnfibfjjlfcddoppmgd)
 [![Tests](https://github.com/tsantalis/RefactoringMiner/actions/workflows/gradle.yml/badge.svg?branch=master)](https://github.com/tsantalis/RefactoringMiner/actions/workflows/gradle.yml)
 [![Test Results](https://img.shields.io/endpoint?url=https%3A%2F%2Fgist.githubusercontent.com%2Ftsantalis%2F19fb416d06d1b4d40820e0209540f6c0%2Fraw%2FRefactoringMiner-junit-tests.json)](https://github.com/tsantalis/RefactoringMiner/actions/workflows/gradle.yml)
 
 ### Programming languages supported by RefactoringMiner:
-| Language | Refactoring detection | AST diff generation | Roadmap |
+| Language | Refactoring detection | AST diff generation | Language version |
 |:-----------------------|:-----------|:--------|:--------|
-|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java&amp;theme=dark"><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="Java" width="24" height="24" align="middle"></picture>&nbsp;Java | ✅ | ✅ | |
-|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python&amp;theme=dark"><img src="https://skillicons.dev/icons?i=python&amp;theme=light" alt="Python" width="24" height="24" align="middle"></picture>&nbsp;Python | ✅ | ✅ | <ul><li>- [x] Support comments</li><li>- [x] Support version 3.15.3</li></ul> |
-|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin&amp;theme=dark"><img src="https://skillicons.dev/icons?i=kotlin&amp;theme=light" alt="Kotlin" width="24" height="24" align="middle"></picture>&nbsp;Kotlin | ✅ | ✅ | <ul><li>- [ ] Validate precision/recall</li></ul> |
-|<img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="24" height="24" align="middle">&nbsp;TypeScript | ✅ | ✅ | <ul><li>- [x] swc4j Parser</li><li>- [ ] Create benchmark</li></ul> |
-|<img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="24" height="24" align="middle">&nbsp;JavaScript | ✅ | ✅ | <ul><li>- [x] swc4j Parser</li><li>- [ ] Validate precision/recall</li></ul> |
-|<img src="https://skillicons.dev/icons?i=c" alt="C" width="24" height="24" align="middle">&nbsp;C / <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="24" height="24" align="middle">&nbsp;C++ | ✅ | ✅ | <ul><li>- [x] Eclipse CDT Parser</li></ul> |
-|<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="24" height="24" align="middle">&nbsp;C# | ✅ | ✅ | <ul><li>- [x] ANTLR Parser C# 15</li><li>- [x] Create benchmark</li></ul> |
+|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=java&amp;theme=dark"><img src="https://skillicons.dev/icons?i=java&amp;theme=light" alt="Java" width="24" height="24" align="middle"></picture>&nbsp;Java | ✅ | ✅ | Java 21 |
+|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python&amp;theme=dark"><img src="https://skillicons.dev/icons?i=python&amp;theme=light" alt="Python" width="24" height="24" align="middle"></picture>&nbsp;Python | ✅ | ✅ | Python 3.15 |
+|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin&amp;theme=dark"><img src="https://skillicons.dev/icons?i=kotlin&amp;theme=light" alt="Kotlin" width="24" height="24" align="middle"></picture>&nbsp;Kotlin | ✅ | ✅ | Kotlin 2.5 |
+|<img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" width="24" height="24" align="middle">&nbsp;TypeScript | ✅ | ✅ | TypeScript 7 |
+|<img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="24" height="24" align="middle">&nbsp;JavaScript | ✅ | ✅ | ES2024 / ESNext |
+|<img src="https://skillicons.dev/icons?i=c" alt="C" width="24" height="24" align="middle">&nbsp;C / <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="24" height="24" align="middle">&nbsp;C++ | ✅ | ✅ | C99 / C++17 (C++20 partially) |
+|<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="24" height="24" align="middle">&nbsp;C# | ✅ | ✅ | C# 15 |
+|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=rust&amp;theme=dark"><img src="https://skillicons.dev/icons?i=rust&amp;theme=light" alt="Rust" width="24" height="24" align="middle"></picture>&nbsp;Rust | 🚧 In progress | 🚧 In progress | Edition 2024 |
 
 ### Cross-language diff scenarios supported by RefactoringMiner:
 <table>

@@ -291,7 +291,11 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			}
 		}
 		fileContentsBefore.keySet().removeAll(identicalFiles.keySet());
-		fileContentsCurrent.keySet().removeAll(identicalFiles.values());
+		fileContentsCurrent.keySet().removeAll(new HashSet<>(identicalFiles.values()));
+		//the files after the commit that are already matched, collected in a set, because searching the values of a map is linear (issue #1274)
+		Set<String> matchedFilesCurrent = new HashSet<>(identicalFiles.values());
+		matchedFilesCurrent.addAll(nonIdenticalFiles.values());
+		Map<String, Long> lineCountsCurrent = new HashMap<>();
 		//second iteration to find renamed/moved files with identical contents
 		for(String key1 : fileContentsBefore.keySet()) {
 			if(!identicalFiles.containsKey(key1) && !nonIdenticalFiles.containsKey(key1) && key1.contains("/")) {
@@ -299,13 +303,18 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 				String fileBefore = fileContentsBefore.get(key1);
 				boolean matchWithConsistentSourceFolderChangeFound = false;
 				List<String> matches = new ArrayList<String>();
+				long lineCountBefore = fileBefore.lines().count();
 				for(String key2 : fileContentsCurrent.keySet()) {
-					if(!identicalFiles.containsValue(key2) && !nonIdenticalFiles.containsValue(key2) && key2.contains("/")) {
+					if(!matchedFilesCurrent.contains(key2) && key2.contains("/")) {
 						String prefix2 = key2.substring(0, key2.indexOf("/"));
 						String fileAfter = fileContentsCurrent.get(key2);
-						if(matchCondition(fileBefore, fileAfter, astDiff)) {
+						//files with a different length and a different number of lines never match, so their contents are not split into lines for every pair
+						boolean sameSize = fileBefore.length() == fileAfter.length() ||
+								lineCountBefore == lineCountsCurrent.computeIfAbsent(key2, key -> fileAfter.lines().count());
+						if(sameSize && matchCondition(fileBefore, fileAfter, astDiff)) {
 							if(consistentSourceFolderChanges.containsKey(Pair.of(prefix1, prefix2))) {
 								identicalFiles.put(key1, key2);
+								matchedFilesCurrent.add(key2);
 								matchWithConsistentSourceFolderChangeFound = true;
 								break;
 							}
@@ -318,6 +327,7 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 				if(!matchWithConsistentSourceFolderChangeFound) {
 					if(matches.size() == 1) {
 						identicalFiles.put(key1, matches.get(0));
+						matchedFilesCurrent.add(matches.get(0));
 					}
 					else if(matches.size() > 1) {
 						int minEditDistance = key1.length();
@@ -332,13 +342,14 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 						}
 						if(bestMatch != null) {
 							identicalFiles.put(key1, bestMatch);
+							matchedFilesCurrent.add(bestMatch);
 						}
 					}
 				}
 			}
 		}
 		fileContentsBefore.keySet().removeAll(identicalFiles.keySet());
-		fileContentsCurrent.keySet().removeAll(identicalFiles.values());
+		fileContentsCurrent.keySet().removeAll(new HashSet<>(identicalFiles.values()));
 
 		if(renamedModuleRefactorings != null) {
 			for(String key : identicalFiles.keySet()) {

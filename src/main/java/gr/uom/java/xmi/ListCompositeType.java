@@ -22,6 +22,17 @@ public class ListCompositeType extends UMLType {
 		this.kind = kind;
 	}
 
+	public ListCompositeType(List<UMLType> types, Kind kind, Constants LANG) {
+		super(LANG);
+		this.types = types;
+		this.kind = kind;
+	}
+
+	@Override
+	boolean isListOfBounds() {
+		return kind == Kind.INTERSECTION && types.size() > 1;
+	}
+
 	public List<UMLType> getTypes() {
 		return types;
 	}
@@ -68,11 +79,14 @@ public class ListCompositeType extends UMLType {
 				return false;
 		} else if (!types.equals(other.types))
 			return false;
-		return true;
+		return LANG == null || equalOperators(other, true);
 	}
 
 	@Override
 	public String toString() {
+		if(LANG == Constants.RUST) {
+			return rustString(types.stream().map(UMLType::toString).toList());
+		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {
 			sb.append("{");
@@ -96,6 +110,9 @@ public class ListCompositeType extends UMLType {
 
 	@Override
 	public String toQualifiedString() {
+		if(LANG == Constants.RUST) {
+			return rustString(types.stream().map(UMLType::toQualifiedString).toList());
+		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {
 			sb.append("{");
@@ -115,6 +132,14 @@ public class ListCompositeType extends UMLType {
 			sb.append("]");
 		}
 		return sb.toString();
+	}
+
+	//a tuple, i.e., (A, B) and (A,), or a list of bounds, i.e., A + 'a
+	private String rustString(List<String> types) {
+		if(kind.equals(Kind.TUPLE)) {
+			return withOperators("(" + String.join(", ", types) + (types.size() == 1 ? ",)" : ")"));
+		}
+		return withOperators(String.join(" + ", types));
 	}
 
 	@Override

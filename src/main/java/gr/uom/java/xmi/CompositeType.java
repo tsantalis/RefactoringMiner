@@ -12,6 +12,12 @@ public class CompositeType extends UMLType {
 		this.rightType = rightType;
 	}
 
+	public CompositeType(UMLType leftType, LeafType rightType, Constants LANG) {
+		super(LANG);
+		this.leftType = leftType;
+		this.rightType = rightType;
+	}
+
 	public UMLType getLeftType() {
 		return leftType;
 	}
@@ -71,7 +77,7 @@ public class CompositeType extends UMLType {
 				return false;
 		} else if (!rightType.equals(other.rightType))
 			return false;
-		return getArrayDimension() == other.getArrayDimension();
+		return equalOperators(other, true);
 	}
 
 	@Override
@@ -83,11 +89,15 @@ public class CompositeType extends UMLType {
 
 	@Override
 	public String toString() {
+		if(LANG == Constants.RUST)
+			return withOperators(leftType.toString() + "." + rightType.toString());
 		return leftType.toString() + "." + rightType.toString() + arrayDimensionToString();
 	}
 
 	@Override
 	public String toQualifiedString() {
+		if(LANG == Constants.RUST)
+			return withOperators(leftType.toQualifiedString() + "." + rightType.toQualifiedString());
 		return leftType.toQualifiedString() + "." + rightType.toQualifiedString() + arrayDimensionToString();
 	}
 

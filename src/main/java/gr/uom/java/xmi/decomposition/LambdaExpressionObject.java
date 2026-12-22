@@ -240,8 +240,7 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 				if(param.pat() == null) {
 					continue;
 				}
-				UMLType type = param.ty() != null ? UMLType.extractRustTypeObject(RustFlattener.flatten(param.ty().syntax(), fileContent).replace("::", "."),
-						new LocationInfo(sourceFolder, filePath, param.ty().syntax(), CodeElementType.TYPE, fileContent)) : null;
+				UMLType type = param.ty() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, param.ty()) : null;
 				for(VariableDeclaration parameter : RustOperationBody.declarations(sourceFolder, filePath, param.pat().syntax(), type, closure.end(),
 						CodeElementType.LAMBDA_EXPRESSION_PARAMETER, fileContent)) {
 					parameter.setParameter(true);

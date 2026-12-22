@@ -9,6 +9,7 @@ import java.util.Set;
 import extension.base.lang.rust.RustSyntaxNode;
 import extension.base.lang.rust.SyntaxKind;
 import extension.base.lang.rust.ast.RustAst;
+import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLType;
@@ -246,7 +247,7 @@ public class RustVisitor implements ExpressionElements {
 			if(path.segment().genericArgList() != null) {
 				for(RustAst.GenericArg argument : path.segment().genericArgList().genericArgs()) {
 					if(argument instanceof RustAst.TypeArg typeArg && typeArg.ty() != null) {
-						typeArguments.add(UMLType.extractRustTypeObject(typeText(typeArg.ty().syntax()), location(typeArg.ty().syntax(), CodeElementType.TYPE)));
+						typeArguments.add(UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeArg.ty()));
 					}
 				}
 			}
@@ -256,7 +257,7 @@ public class RustVisitor implements ExpressionElements {
 			if(startsUpperCase(name) && !name.equals(name.toUpperCase())) {
 				String typeName = (qualifier != null ? qualifier + "::" : "") + name;
 				creations.add(new ObjectCreation(text, location(node, CodeElementType.CLASS_INSTANCE_CREATION), container,
-						UMLType.extractRustTypeObject(typeName.replace("::", "."), location(pathExpr.syntax(), CodeElementType.TYPE)), argumentTexts));
+						UMLType.extractTypeObject(sourceFolder, filePath, fileContent, path), argumentTexts));
 				types.add(typeName);
 			}
 			else {
@@ -305,7 +306,7 @@ public class RustVisitor implements ExpressionElements {
 		if(call.genericArgList() != null) {
 			for(RustAst.GenericArg argument : call.genericArgList().genericArgs()) {
 				if(argument instanceof RustAst.TypeArg typeArg && typeArg.ty() != null) {
-					typeArguments.add(UMLType.extractRustTypeObject(typeText(typeArg.ty().syntax()), location(typeArg.ty().syntax(), CodeElementType.TYPE)));
+					typeArguments.add(UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeArg.ty()));
 				}
 			}
 		}
@@ -415,7 +416,7 @@ public class RustVisitor implements ExpressionElements {
 		}
 		String typeName = record.path() != null ? RustFlattener.flatten(record.path().syntax(), fileContent) : "";
 		creations.add(new ObjectCreation(RustFlattener.flatten(node, fileContent), location(node, CodeElementType.CLASS_INSTANCE_CREATION), container,
-				UMLType.extractRustTypeObject(typeName.replace("::", "."), record.path() != null ? location(record.path().syntax(), CodeElementType.TYPE) : null), fields));
+				record.path() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, record.path()) : UMLType.extractTypeObject("", Constants.RUST), fields));
 		if(!typeName.isEmpty()) {
 			types.add(typeName);
 		}

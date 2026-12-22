@@ -1,6 +1,6 @@
 # Spike: types built from the parser's nodes, for all languages
 
-Date: 2026-12-22. Status: design approved with the recommended decisions T1 to T7; steps 0 and 1 done.
+Date: 2026-12-22. Status: design approved with the recommended decisions T1 to T7; steps 0 to 2 done.
 
 ## TL;DR
 
@@ -108,7 +108,7 @@ Today `equals` decides both whether two elements can match and whether their typ
 | only for reporting | 42 | **0** |
 
 So there are two comparisons:
-- **Matching** (`equals`, `equalClassType`, `compatibleTypes`) compares what it compares today. The newly modelled operators do not count.
+- **Matching** (`equals`, `equalClassType`, `compatibleTypes`) compares what it compares today. The operators that were ignored until now, i.e., nullability, do not count, while references, pointers and `const` still do.
 - **Reporting** (`UMLParameterDiff`, `UMLAttributeDiff`, `UMLOperationDiff`, `VariableDeclaration`, `UMLTypeAliasDiff`) compares the core, the arguments and the operators exactly.
 
 Between languages, an operator that one of them does not have is ignored, i.e., the Java `String` and the Kotlin `String?`. `UMLOperationDiff` also compares the return types by their text, which this replaces.
@@ -150,7 +150,11 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
 
 - [x] 0. The safety net: `TypeChangeTest`, with the changes of §2.1 for all languages, the known gaps, and the locations of the inner types. It fails when a gap is closed, so the list of gaps stays correct.
 - [x] 1. The model: `TypeOperator`, the chain of operators on `UMLType` with the array dimensions in it, and the comparison for reporting (`unchanged`). No result changes in any language: 1.29 million types of the cached files are printed as before. Two fields remain for later steps: `nullable`, since moving it to the operators reports the Kotlin changes of step 6, and `suffix`, since it is not always an operator (`::iterator`) and step 5 replaces it.
-- [ ] 2. Rust.
+- [x] 2. Rust. All changes of §2.1 are reported, and all inner types have their own location. Of the 100,891 types of the corpus, 62 are printed differently from the source: redundant parentheses, spacing, and code of parser tests that is not valid. Findings:
+  - `NamedType` is new, for a type after a name, i.e., `Item = u8` in `Iterator<Item = u8>`. It also fits the tuple elements of C# (`(A x, B y)`).
+  - `dyn A` and `impl A` are the type `A` with an operator, and only several bounds are an `INTERSECTION`. The unit type `()` stays a name.
+  - `A<X>::B` is a `CompositeType`, and `Fn(A) -> B` is a `FunctionType` with a name.
+  - References, pointers and qualifiers are part of equality, like today in Rust and C++, since they also separate overloads in C++. Only nullability is not.
 - [ ] 3. Python: `LangType`, parameters included.
 - [ ] 4. C#, with `LangType`.
 - [ ] 5. C++: template arguments from their nodes.

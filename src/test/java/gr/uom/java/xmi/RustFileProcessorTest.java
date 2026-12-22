@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -783,5 +784,38 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("Rename Variable\titem : Inferred to entry : Inferred in method private run(x u32) from class geo.shapes.__module__",
 				"Rename Variable\ttwice : Inferred to double : Inferred in method private run(x u32) from class geo.shapes.__module__"),
 				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("item", "entry").replace("twice", "double"))));
+	}
+
+	//every type inside a type has its own location, and the operators applied on a type are in its list of operators
+	@Test
+	public void typesAreBuiltFromTheirNodes() throws Exception {
+		Map<String, String> types = new LinkedHashMap<>();
+		types.put("&'a mut [Vec<u8>]", "LeafType[u8] operators [&'a mut , []]");
+		types.put("&[Option<&str>; 4]", "LeafType[&str] operators [&, [; 4]]");
+		types.put("*const u8", "LeafType[] operators [*const ]");
+		types.put("(Arc<Self>, Map<K, V>)", "ListCompositeType[Arc<Self>, Map<K, V>] operators []");
+		types.put("()", "LeafType[] operators []");
+		types.put("&impl Fn(Vec<u8>) -> bool", "FunctionType[Vec<u8>, bool] operators [&, impl ]");
+		types.put("unsafe extern \"C\" fn(x: u8, ...)", "FunctionType[x: u8, ...] operators []");
+		types.put("&(dyn Error + 'a)", "ListCompositeType[Error, 'a] operators [&, dyn ]");
+		types.put("impl Iterator<Item = &'a str>", "LeafType[Item = &'a str] operators [impl ]");
+		types.put("Vec<T>::Item", "CompositeType[Vec<T>, Item] operators []");
+		types.put("<T as Iterator>::Item", "LeafType[] operators []");
+		types.put("dyn for<'a> Visitor<'a>", "LeafType['a] operators [dyn , for<'a> ]");
+		types.put("Buffer<{ N + 1 }>", "LeafType[{ N + 1 }] operators []");
+		for(String text : types.keySet()) {
+			String source = "fn f(p: " + text + ") {}\n";
+			UMLType type = new UMLModelASTReader(Map.of(FILE, source), Set.of(), false).getUmlModel().getClassList().get(0).getOperations().get(0).getParametersWithoutReturnType().get(0).getType();
+			assertEquals(text.replace("::", "."), type.toString());
+			assertEquals(types.get(text), type.getClass().getSimpleName() + type.components() + " operators " + type.getOperators().stream().map(TypeOperator::text).toList());
+			assertLocations(type, source);
+		}
+	}
+
+	private static void assertLocations(UMLType type, String source) {
+		assertEquals(type.toQualifiedString(), source.substring(type.getLocationInfo().getStartOffset(), type.getLocationInfo().getEndOffset()).replace("::", "."));
+		for(UMLType component : type.components()) {
+			assertLocations(component, source);
+		}
 	}
 }

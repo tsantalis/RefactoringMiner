@@ -110,14 +110,19 @@ import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeQuery;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeRef;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsUnionType;
 
+import extension.base.lang.rust.RustSyntaxNode;
+import extension.base.lang.rust.ast.RustAst;
 import gr.uom.java.xmi.ListCompositeType.Kind;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.LeafExpression;
+import gr.uom.java.xmi.decomposition.RustFlattener;
 import gr.uom.java.xmi.diff.CodeRange;
 import gr.uom.java.xmi.diff.StringDistance;
 import gr.uom.java.xmi.diff.UMLTypeParameterDiff;
 
 public abstract class UMLType implements Serializable, AnnotationProvider {
+	//the language of the type, or null for the types other than a LeafType of the languages whose operators are not modelled yet
+	protected final Constants LANG;
 	private LocationInfo locationInfo;
 	//the operators applied on this type, from the outermost to the innermost one, in an immutable list, which is shared with the clones of the type
 	private List<TypeOperator> operators = Collections.emptyList();
@@ -128,6 +133,14 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	//most types have no type arguments or annotations, the lists are created on the first element (Issue #1220)
 	private List<UMLType> typeArguments = Collections.emptyList();
 	protected List<UMLAnnotation> annotations = Collections.emptyList();
+
+	protected UMLType() {
+		this(null);
+	}
+
+	protected UMLType(Constants LANG) {
+		this.LANG = LANG;
+	}
 
 	public LocationInfo getLocationInfo() {
 		return locationInfo;
@@ -214,11 +227,39 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			for(int i = 0; i < typeArguments.size(); i++) {
 				sb.append(typeArguments.get(i).toQualifiedString());
 				if(i < typeArguments.size() - 1)
-					sb.append(",");
+					sb.append(LANG == Constants.RUST ? ", " : ",");
 			}
 			sb.append(closingTag);
 		}
 		return sb.toString();
+	}
+
+	/**
+	 * @param type the text of this type without its operators
+	 * @return the text with the operators around it, i.e., &[&str] for str in Rust
+	 */
+	protected String withOperators(String type) {
+		//several bounds are parenthesized after a reference or a pointer, i.e., &(dyn Read + Send)
+		boolean bounds = isListOfBounds();
+		for(int i=operators.size()-1; i>=0; i--) {
+			TypeOperator operator = operators.get(i);
+			switch(operator.kind()) {
+				case ARRAY -> type = "[" + type + operator.text().substring(1);
+				case REFERENCE, POINTER -> type = operator.text() + (bounds ? "(" + type + ")" : type);
+				default -> type = operator.text() + type;
+			}
+			bounds = bounds && operator.kind() == TypeOperator.Kind.QUALIFIER;
+		}
+		return type;
+	}
+
+	boolean isListOfBounds() {
+		return false;
+	}
+
+	//the operators around the bounds are only keywords, i.e., dyn Read + Send, but not &(dyn Read + Send)
+	boolean printedAsListOfBounds() {
+		return isListOfBounds() && operators.stream().allMatch(operator -> operator.kind() == TypeOperator.Kind.QUALIFIER);
 	}
 
 	protected String typeArgumentsAndArrayDimensionToString() {
@@ -266,11 +307,11 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(!Objects.equals(this.suffix, typeObject.suffix))
 			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
-			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
+			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() != typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
 		return false;
 	}
 
@@ -278,13 +319,13 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(!Objects.equals(this.suffix, typeObject.suffix))
 			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
-			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
+			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && this.typeArgumentsToString().equals("<?>") && !typeObject.isParameterized())
-			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
+			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
 		else if(!this.isParameterized() && typeObject.isParameterized() && typeObject.typeArgumentsToString().equals("<?>"))
-			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
+			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
 		return false;
 	}
 
@@ -326,15 +367,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(this.getClass() != type.getClass() || !sameLanguage(type)) {
 			return true;
 		}
-		List<TypeOperator> thisOperators = operatorsNotPartOfEquality();
-		List<TypeOperator> otherOperators = type.operatorsNotPartOfEquality();
-		if(thisOperators.size() != otherOperators.size()) {
+		if(!equalOperators(type, false)) {
 			return false;
-		}
-		for(int i=0; i<thisOperators.size(); i++) {
-			if(!thisOperators.get(i).sameOperator(otherOperators.get(i))) {
-				return false;
-			}
 		}
 		List<UMLType> thisComponents = this.components();
 		List<UMLType> otherComponents = type.components();
@@ -349,17 +383,31 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return true;
 	}
 
-	private List<TypeOperator> operatorsNotPartOfEquality() {
-		if(operators.isEmpty()) {
-			return operators;
+	//whether the operators applied on the two types themselves, which are part of equality or not, are the same and in the same order
+	protected boolean equalOperators(UMLType type, boolean partOfEquality) {
+		if(operators.isEmpty() && type.operators.isEmpty()) {
+			return true;
 		}
-		List<TypeOperator> list = new ArrayList<>(operators);
-		list.removeIf(operator -> operator.kind().isPartOfEquality());
-		return list;
+		int i = nextOperator(0, partOfEquality), j = type.nextOperator(0, partOfEquality);
+		while(i < operators.size() && j < type.operators.size()) {
+			if(!operators.get(i).sameOperator(type.operators.get(j))) {
+				return false;
+			}
+			i = nextOperator(i + 1, partOfEquality);
+			j = type.nextOperator(j + 1, partOfEquality);
+		}
+		return i == operators.size() && j == type.operators.size();
 	}
 
-	protected boolean sameLanguage(UMLType type) {
-		return true;
+	private int nextOperator(int index, boolean partOfEquality) {
+		while(index < operators.size() && operators.get(index).kind().isPartOfEquality() != partOfEquality) {
+			index++;
+		}
+		return index;
+	}
+
+	private boolean sameLanguage(UMLType type) {
+		return this.LANG == null || type.LANG == null || this.LANG.equals(type.LANG);
 	}
 
 	//the types this type consists of, in the order they are written
@@ -465,15 +513,222 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return (LeafType)typeObject;
 	}
 
-	//a Rust type in its canonical text, i.e., std.collections.HashMap<K, V> or &'a mut [u8], whose type arguments are between < and >;
-	//a qualified path type, i.e., <T as Iterator>.Item, is one name, since its angle brackets do not hold type arguments
-	public static UMLType extractRustTypeObject(String text, LocationInfo location) {
-		if(text.startsWith("<")) {
-			UMLType typeObject = new LeafType(text, Constants.RUST);
-			typeObject.locationInfo = location;
-			return typeObject;
+	/**
+	 * @return the type of a Rust type node, built from its nodes, and located on them. A type inside operators has them in its list of operators,
+	 * i.e., Vec with the type argument u8 and the operators & and [] for &[Vec<u8>], and the locations of these operators are &[Vec<u8>] and [Vec<u8>].
+	 */
+	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, RustAst.Type type) {
+		if(type instanceof RustAst.RefType reference && reference.ty() != null) {
+			String operator = "&" + (reference.lifetime() != null ? rustText(reference.lifetime().syntax(), fileContent) + " " : "") + (reference.mutToken() != null ? "mut " : "");
+			return rustOperator(sourceFolder, filePath, fileContent, reference.ty(), TypeOperator.Kind.REFERENCE, operator, type);
 		}
-		return extractTypeObject(text, "<", ">", location, Constants.RUST);
+		else if(type instanceof RustAst.PtrType pointer && pointer.ty() != null) {
+			return rustOperator(sourceFolder, filePath, fileContent, pointer.ty(), TypeOperator.Kind.POINTER, pointer.mutToken() != null ? "*mut " : "*const ", type);
+		}
+		else if(type instanceof RustAst.SliceType slice && slice.ty() != null) {
+			return rustOperator(sourceFolder, filePath, fileContent, slice.ty(), TypeOperator.Kind.ARRAY, "[]", type);
+		}
+		else if(type instanceof RustAst.ArrayType array && array.ty() != null) {
+			String length = array.constArg() != null ? rustText(array.constArg().syntax(), fileContent) : "";
+			return rustOperator(sourceFolder, filePath, fileContent, array.ty(), TypeOperator.Kind.ARRAY, "[; " + length + "]", type);
+		}
+		else if(type instanceof RustAst.ForType forType && forType.ty() != null && forType.forBinder() != null) {
+			String operator = rustText(forType.forBinder().syntax(), fileContent) + " ";
+			return rustOperator(sourceFolder, filePath, fileContent, forType.ty(), TypeOperator.Kind.QUALIFIER, operator, type);
+		}
+		else if(type instanceof RustAst.ParenType parenthesized && parenthesized.ty() != null) {
+			UMLType umlType = extractTypeObject(sourceFolder, filePath, fileContent, parenthesized.ty());
+			umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, type.syntax());
+			return umlType;
+		}
+		else if(type instanceof RustAst.DynTraitType dynType && dynType.typeBoundList() != null) {
+			return rustBounds(sourceFolder, filePath, fileContent, dynType.typeBoundList(), dynType.dynToken() != null ? "dyn " : null, type);
+		}
+		else if(type instanceof RustAst.ImplTraitType implType && implType.typeBoundList() != null) {
+			return rustBounds(sourceFolder, filePath, fileContent, implType.typeBoundList(), "impl ", type);
+		}
+		//the unit type () is a name, like void in other languages
+		else if(type instanceof RustAst.TupleType tuple && !tuple.fields().isEmpty()) {
+			List<UMLType> types = new ArrayList<>();
+			for(RustAst.Type field : tuple.fields()) {
+				types.add(extractTypeObject(sourceFolder, filePath, fileContent, field));
+			}
+			UMLType umlType = new ListCompositeType(types, Kind.TUPLE, Constants.RUST);
+			umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, type.syntax());
+			return umlType;
+		}
+		else if(type instanceof RustAst.FnPtrType function && function.paramList() != null) {
+			List<UMLType> parameterTypes = new ArrayList<>();
+			for(RustAst.Param param : function.paramList().params()) {
+				if(param.ty() == null) {
+					parameterTypes.add(rustName(sourceFolder, filePath, fileContent, param.syntax()));
+				}
+				else {
+					UMLType parameterType = extractTypeObject(sourceFolder, filePath, fileContent, param.ty());
+					parameterTypes.add(param.pat() == null ? parameterType :
+						rustNamedType(sourceFolder, filePath, fileContent, rustText(param.pat().syntax(), fileContent), ": ", parameterType, param.syntax()));
+				}
+			}
+			//the keywords before the parameters, i.e., unsafe extern "C" fn
+			String text = rustText(type.syntax(), fileContent);
+			return rustFunction(sourceFolder, filePath, fileContent, text.substring(0, text.indexOf('(')), parameterTypes, function.retType(), type.syntax());
+		}
+		else if(type instanceof RustAst.PathType pathType && pathType.path() != null) {
+			return extractTypeObject(sourceFolder, filePath, fileContent, pathType.path());
+		}
+		return rustName(sourceFolder, filePath, fileContent, type.syntax());
+	}
+
+	/**
+	 * @return the type named by a Rust path, i.e., HashMap with the type arguments K and V for std::collections::HashMap<K, V>, the composite type of Vec<T> and Item for Vec<T>::Item,
+	 * and the function type named Fn for Fn(A) -> B; a path with a qualified type, i.e., <T as Iterator>::Item, is one name
+	 */
+	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, RustAst.Path path) {
+		RustAst.PathSegment segment = path.segment();
+		if(segment == null || segment.nameRef() == null || segment.returnTypeSyntax() != null) {
+			return rustName(sourceFolder, filePath, fileContent, path.syntax());
+		}
+		UMLType qualifierType = null;
+		String prefix = "";
+		if(path.qualifier() != null) {
+			qualifierType = extractTypeObject(sourceFolder, filePath, fileContent, path.qualifier());
+			if(!(qualifierType instanceof LeafType || qualifierType instanceof CompositeType) || qualifierType.getClassType().startsWith("<")) {
+				return rustName(sourceFolder, filePath, fileContent, path.syntax());
+			}
+			if(qualifierType instanceof LeafType && !qualifierType.isParameterized()) {
+				prefix = qualifierType.getClassType() + ".";
+				qualifierType = null;
+			}
+		}
+		//a path from the root, i.e., ::std::vec::Vec
+		else if(segment.coloncolonToken() != null) {
+			prefix = ".";
+		}
+		String name = prefix + rustText(segment.nameRef().syntax(), fileContent);
+		if(segment.parenthesizedArgList() != null) {
+			if(qualifierType != null) {
+				return rustName(sourceFolder, filePath, fileContent, path.syntax());
+			}
+			List<UMLType> parameterTypes = new ArrayList<>();
+			for(RustAst.TypeArg typeArg : segment.parenthesizedArgList().typeArgs()) {
+				parameterTypes.add(extractTypeObject(sourceFolder, filePath, fileContent, typeArg.ty()));
+			}
+			return rustFunction(sourceFolder, filePath, fileContent, name, parameterTypes, segment.retType(), path.syntax());
+		}
+		LeafType leafType = new LeafType(name, Constants.RUST);
+		if(segment.genericArgList() != null) {
+			UMLType parameterizedType = leafType;
+			parameterizedType.parameterized = true;
+			for(RustAst.GenericArg argument : segment.genericArgList().genericArgs()) {
+				leafType.addTypeArgument(rustTypeArgument(sourceFolder, filePath, fileContent, argument));
+			}
+		}
+		UMLType umlType = leafType;
+		if(qualifierType != null) {
+			umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, segment.syntax());
+			umlType = new CompositeType(qualifierType, leafType, Constants.RUST);
+		}
+		umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, path.syntax());
+		return umlType;
+	}
+
+	private static UMLType rustTypeArgument(String sourceFolder, String filePath, String fileContent, RustAst.GenericArg argument) {
+		if(argument instanceof RustAst.TypeArg typeArg && typeArg.ty() != null) {
+			return extractTypeObject(sourceFolder, filePath, fileContent, typeArg.ty());
+		}
+		//an associated type, i.e., Item = u8 or Item: Display; one with parameters of its own, i.e., Item<'a> = &'a u8, is one name
+		if(argument instanceof RustAst.AssocTypeArg associatedType && associatedType.nameRef() != null) {
+			String name = rustText(associatedType.nameRef().syntax(), fileContent);
+			String text = rustText(argument.syntax(), fileContent);
+			if(associatedType.ty() != null && text.startsWith(name + " = ")) {
+				return rustNamedType(sourceFolder, filePath, fileContent, name, " = ", extractTypeObject(sourceFolder, filePath, fileContent, associatedType.ty()), argument.syntax());
+			}
+			if(associatedType.typeBoundList() != null && text.startsWith(name + ": ")) {
+				return rustNamedType(sourceFolder, filePath, fileContent, name, ": ", extractTypeObject(sourceFolder, filePath, fileContent, associatedType.typeBoundList()), argument.syntax());
+			}
+		}
+		return rustName(sourceFolder, filePath, fileContent, argument.syntax());
+	}
+
+	/**
+	 * @return the type of a list of Rust bounds, i.e., Clone + Send, which is the bound itself, if there is only one
+	 */
+	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, RustAst.TypeBoundList bounds) {
+		return rustBounds(sourceFolder, filePath, fileContent, bounds, null, bounds);
+	}
+
+	private static UMLType rustBounds(String sourceFolder, String filePath, String fileContent, RustAst.TypeBoundList bounds, String keyword, RustAst.AstNode node) {
+		List<UMLType> types = new ArrayList<>();
+		for(RustAst.TypeBound bound : bounds.bounds()) {
+			types.add(extractTypeObject(sourceFolder, filePath, fileContent, bound));
+		}
+		UMLType umlType = types.size() == 1 ? types.get(0) : new ListCompositeType(types, Kind.INTERSECTION, Constants.RUST);
+		umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, node.syntax());
+		if(keyword != null) {
+			umlType.applyOperator(new TypeOperator(TypeOperator.Kind.QUALIFIER, keyword, umlType.locationInfo));
+		}
+		return umlType;
+	}
+
+	/**
+	 * @return the type of a Rust bound with its modifiers, i.e., Sized with the operator ? for ?Sized, or the name of a lifetime, i.e., 'a
+	 */
+	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, RustAst.TypeBound bound) {
+		if(bound.ty() == null) {
+			return rustName(sourceFolder, filePath, fileContent, bound.syntax());
+		}
+		StringBuilder modifiers = new StringBuilder();
+		if(bound.forBinder() != null) {
+			modifiers.append(rustText(bound.forBinder().syntax(), fileContent)).append(" ");
+		}
+		if(bound.constToken() != null) {
+			modifiers.append(bound.tildeToken() != null ? "~const " : bound.lBrackToken() != null ? "[const] " : "const ");
+		}
+		if(bound.asyncToken() != null) {
+			modifiers.append("async ");
+		}
+		if(bound.questionMarkToken() != null) {
+			modifiers.append("?");
+		}
+		if(modifiers.isEmpty()) {
+			return extractTypeObject(sourceFolder, filePath, fileContent, bound.ty());
+		}
+		return rustOperator(sourceFolder, filePath, fileContent, bound.ty(), TypeOperator.Kind.QUALIFIER, modifiers.toString(), bound);
+	}
+
+	private static UMLType rustOperator(String sourceFolder, String filePath, String fileContent, RustAst.Type type, TypeOperator.Kind kind, String text, RustAst.AstNode node) {
+		UMLType umlType = extractTypeObject(sourceFolder, filePath, fileContent, type);
+		umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, node.syntax());
+		umlType.applyOperator(new TypeOperator(kind, text, umlType.locationInfo));
+		return umlType;
+	}
+
+	private static UMLType rustFunction(String sourceFolder, String filePath, String fileContent, String name, List<UMLType> parameterTypes, RustAst.RetType retType, RustSyntaxNode node) {
+		UMLType returnType = retType != null && retType.ty() != null ? extractTypeObject(sourceFolder, filePath, fileContent, retType.ty()) : null;
+		UMLType umlType = new FunctionType(name, returnType, parameterTypes, Constants.RUST);
+		umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, node);
+		return umlType;
+	}
+
+	private static UMLType rustNamedType(String sourceFolder, String filePath, String fileContent, String name, String separator, UMLType type, RustSyntaxNode node) {
+		UMLType umlType = new NamedType(name, separator, type, Constants.RUST);
+		umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, node);
+		return umlType;
+	}
+
+	private static UMLType rustName(String sourceFolder, String filePath, String fileContent, RustSyntaxNode node) {
+		UMLType umlType = new LeafType(rustText(node, fileContent), Constants.RUST);
+		umlType.locationInfo = rustLocation(sourceFolder, filePath, fileContent, node);
+		return umlType;
+	}
+
+	private static LocationInfo rustLocation(String sourceFolder, String filePath, String fileContent, RustSyntaxNode node) {
+		return new LocationInfo(sourceFolder, filePath, node, CodeElementType.TYPE, fileContent);
+	}
+
+	//the canonical text of a node inside a type, with . for ::
+	private static String rustText(RustSyntaxNode node, String fileContent) {
+		return RustFlattener.flatten(node, fileContent).replace("::", ".");
 	}
 
 	//a Python type expression, which may be a union of types and may be parenthesized over several lines,

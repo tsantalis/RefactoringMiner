@@ -38,11 +38,10 @@ public class LeafType extends UMLType implements Cloneable {
 		tokens.add(s.substring(tokenStart));
 		return tokens.toArray(new String[0]);
 	}
-	private final Constants LANG;
-	
+
 	public LeafType(String type, Constants LANG) {
+		super(LANG);
 		this.classType = type;
-		this.LANG = LANG;
 		if(type.equals("..."))
 			this.nonQualifiedClassType = type;
 		else
@@ -143,11 +142,6 @@ public class LeafType extends UMLType implements Cloneable {
 			return equalsCompositeTypeInOtherLanguage(compositeType);
 		}
 		return false;
-	}
-
-	@Override
-	protected boolean sameLanguage(UMLType type) {
-		return type instanceof LeafType leafType && this.LANG.equals(leafType.LANG);
 	}
 
 	private boolean equalsTypeScript(UMLType type) {
@@ -321,6 +315,8 @@ public class LeafType extends UMLType implements Cloneable {
 
 	@Override
 	public String toString() {
+		if(LANG == Constants.RUST)
+			return withOperators(isParameterized() ? nonQualifiedClassType + typeArgumentsToString() : nonQualifiedClassType);
 		StringBuilder sb = new StringBuilder();
 		sb.append(nonQualifiedClassType);
 		sb.append(typeArgumentsAndArrayDimensionToString());
@@ -329,6 +325,8 @@ public class LeafType extends UMLType implements Cloneable {
 
 	@Override
 	public String toQualifiedString() {
+		if(LANG == Constants.RUST)
+			return withOperators(isParameterized() ? classType + typeArgumentsToString() : classType);
 		StringBuilder sb = new StringBuilder();
 		sb.append(classType);
 		sb.append(typeArgumentsAndArrayDimensionToString());

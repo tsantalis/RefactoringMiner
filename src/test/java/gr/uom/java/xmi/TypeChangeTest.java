@@ -228,8 +228,7 @@ public class TypeChangeTest {
 				! ==> A
 				dyn for<'a> F<'a> ==> dyn F<'a>
 				A<3> ==> A<4>
-				""", everywhere("&[Vec<A>] ==> &[Vec<A>; 4]", "(Vec<A>, B) ==> (Vec<A>, C)", "fn(Vec<A>) -> B ==> fn(Vec<A>) -> C",
-						"impl A<X> + B ==> impl A<X> + C", "A<X>::B ==> A<X>::C"));
+				""", Map.of());
 	}
 
 	//the source code at the location of every type inside the type of a parameter, or none if the inner type has no location;
@@ -243,7 +242,7 @@ public class TypeChangeTest {
 		assertEquals(List.of("K: " + map, " List<A>: " + map, "A: " + map), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
 		assertEquals(List.of("K: " + map, "List<A>: " + map, "A: " + map), innerTypes("a/A.cs", "class C { void F(Map<K, List<A>> m) { } }"));
 		assertEquals(List.of(), innerTypes("a/a.py", "def f(m: Map[K, List[A]]):\n    pass\n"));
-		assertEquals(List.of("K: " + map, " List<A>: " + map, "A: " + map), innerTypes("a/src/a.rs", "fn f(m: Map<K, List<A>>) { }"));
+		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/src/a.rs", "fn f(m: Map<K, List<A>>) { }"));
 	}
 
 	//an operator that is not part of equality does not separate two types, but it is a change of the type

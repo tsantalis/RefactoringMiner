@@ -2,23 +2,38 @@ package gr.uom.java.xmi;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * Wrapper for function types in Kotlin.
+ * Wrapper for function types in Kotlin, and for the function pointers and Fn traits in Rust, which have a name, i.e., fn(A) -> B and FnMut(A), and possibly no return type.
  * Examples of function types:
  * (Int) -> String
  * (Int, Int) -> String
  * () -> Unit
  */
 public class FunctionType extends UMLType {
+	private final String name;
 	private final UMLType receiver;
 	private final UMLType returnType;
 	private final List<UMLType> parameterList;
 
 	public FunctionType(UMLType receiver, UMLType returnType, List<UMLType> parameterList) {
+		this.name = null;
 		this.receiver = receiver;
 		this.returnType = returnType;
 		this.parameterList = parameterList;
+	}
+
+	public FunctionType(String name, UMLType returnType, List<UMLType> parameterList, Constants LANG) {
+		super(LANG);
+		this.name = name;
+		this.receiver = null;
+		this.returnType = returnType;
+		this.parameterList = parameterList;
+	}
+
+	public String getName() {
+		return name;
 	}
 
 	public UMLType getReturnType() {
@@ -39,7 +54,8 @@ public class FunctionType extends UMLType {
 		if(receiver != null)
 			components.add(receiver);
 		components.addAll(parameterList);
-		components.add(returnType);
+		if(returnType != null)
+			components.add(returnType);
 		return components;
 	}
 
@@ -67,7 +83,7 @@ public class FunctionType extends UMLType {
 				return false;
 		} else if (!parameterList.equals(other.parameterList))
 			return false;
-		return true;
+		return LANG == null || (Objects.equals(name, other.name) && equalOperators(other, true));
 	}
 
 	@Override
@@ -82,6 +98,9 @@ public class FunctionType extends UMLType {
 
 	@Override
 	public String toString() {
+		if(LANG == Constants.RUST) {
+			return rustString(parameterList.stream().map(UMLType::toString).toList(), returnType != null ? returnType.toString() : null);
+		}
 		StringBuilder s = new StringBuilder();
 		if(receiver != null) {
 			s.append(receiver.toString()).append(".");
@@ -100,6 +119,9 @@ public class FunctionType extends UMLType {
 
 	@Override
 	public String toQualifiedString() {
+		if(LANG == Constants.RUST) {
+			return rustString(parameterList.stream().map(UMLType::toQualifiedString).toList(), returnType != null ? returnType.toQualifiedString() : null);
+		}
 		StringBuilder s = new StringBuilder();
 		if(receiver != null) {
 			s.append(receiver.toQualifiedString()).append(".");
@@ -116,8 +138,20 @@ public class FunctionType extends UMLType {
 		return s.toString();
 	}
 
+	private String rustString(List<String> parameterTypes, String returnType) {
+		String s = name + "(" + String.join(", ", parameterTypes) + ")";
+		if(returnType != null) {
+			//several bounds are parenthesized as a return type, i.e., Fn() -> (dyn Read + Send)
+			s += " -> " + (this.returnType.printedAsListOfBounds() ? "(" + returnType + ")" : returnType);
+		}
+		return withOperators(s);
+	}
+
 	@Override
 	public String getClassType() {
+		if(name != null) {
+			return name;
+		}
 		return returnType.getClassType();
 	}
 }

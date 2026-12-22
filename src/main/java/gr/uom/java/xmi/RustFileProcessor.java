@@ -331,7 +331,7 @@ public class RustFileProcessor {
 				continue;
 			}
 			LocationInfo locationInfo = location(variant, CodeElementType.ENUM_CONSTANT_DECLARATION);
-			UMLType enumType = UMLType.extractRustTypeObject(umlClass.getNonQualifiedName(), null);
+			UMLType enumType = UMLType.extractTypeObject(umlClass.getNonQualifiedName(), Constants.RUST);
 			UMLEnumConstant constant = new UMLEnumConstant(name, enumType, locationInfo, umlClass.getName());
 			constant.setVisibility(Visibility.PUBLIC);
 			constant.setStatic(true);
@@ -500,7 +500,7 @@ public class RustFileProcessor {
 				String parameterName = param.pat() instanceof RustAst.IdentPat identPat && identPat.name() != null ? name(identPat.name()) :
 					(param.pat() != null ? canonicalText(param.pat().syntax()) : "...");
 				boolean varargs = param.dotdotdotToken() != null;
-				UMLType type = param.ty() != null ? type(param.ty()) : UMLType.extractRustTypeObject("...", null);
+				UMLType type = param.ty() != null ? type(param.ty()) : UMLType.extractTypeObject("...", Constants.RUST);
 				UMLParameter parameter = new UMLParameter(parameterName, type, "in", varargs);
 				boolean mutable = param.pat() instanceof RustAst.IdentPat identPat && identPat.mutToken() != null;
 				VariableDeclaration declaration = new VariableDeclaration(filePath, parameterName, type, location(param, CodeElementType.SINGLE_VARIABLE_DECLARATION),
@@ -615,7 +615,7 @@ public class RustFileProcessor {
 
 	private UMLTypeAlias processTypeAlias(RustAst.TypeAlias typeAlias, String name, String packageName, Visibility visibility) {
 		UMLType rightType = typeAlias.ty() != null ? type(typeAlias.ty()) :
-			UMLType.extractRustTypeObject(typeAlias.typeBoundList() != null ? canonicalText(typeAlias.typeBoundList().syntax()) : "", null);
+			typeAlias.typeBoundList() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeAlias.typeBoundList()) : UMLType.extractTypeObject("", Constants.RUST);
 		UMLTypeAlias umlTypeAlias = new UMLTypeAlias(name, rightType, location(typeAlias, CodeElementType.TYPE_ALIAS));
 		umlTypeAlias.setPackageName(packageName);
 		umlTypeAlias.setVisibility(visibility);
@@ -776,11 +776,8 @@ public class RustFileProcessor {
 			return;
 		}
 		for(RustAst.TypeBound bound : bounds.bounds()) {
-			if(bound.ty() != null) {
-				typeParameter.addTypeBound(UMLType.extractRustTypeObject((bound.questionMarkToken() != null ? "?" : "") + typeText(bound.ty()), location(bound, CodeElementType.TYPE)));
-			}
-			else if(bound.lifetime() != null) {
-				typeParameter.addTypeBound(UMLType.extractRustTypeObject(text(bound.lifetime().syntax()), location(bound, CodeElementType.TYPE)));
+			if(bound.ty() != null || bound.lifetime() != null) {
+				typeParameter.addTypeBound(UMLType.extractTypeObject(sourceFolder, filePath, fileContent, bound));
 			}
 		}
 	}
@@ -883,9 +880,9 @@ public class RustFileProcessor {
 
 	private UMLType type(Type type) {
 		if(type == null) {
-			return UMLType.extractRustTypeObject("_", null);
+			return UMLType.extractTypeObject("_", Constants.RUST);
 		}
-		return UMLType.extractRustTypeObject(typeText(type), location(type, CodeElementType.TYPE));
+		return UMLType.extractTypeObject(sourceFolder, filePath, fileContent, type);
 	}
 
 	//the canonical text of a type, with . for ::, i.e., std.collections.HashMap<K, V>

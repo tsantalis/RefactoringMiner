@@ -193,8 +193,7 @@ public class RustOperationBody extends OperationBody {
 			for(RustSyntaxNode binding : bindings) {
 				String name = bindingName(binding, fileContent);
 				int scopeEnd = scopeEnd(name, statements, index, blockEnd);
-				UMLType type = single && let.ty() != null ? UMLType.extractRustTypeObject(RustFlattener.flatten(let.ty().syntax(), fileContent).replace("::", "."),
-						location(let.ty().syntax(), CodeElementType.TYPE)) : new InferredType();
+				UMLType type = single && let.ty() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, let.ty()) : new InferredType();
 				LocationInfo locationInfo;
 				if(single) {
 					int start = binding.start();

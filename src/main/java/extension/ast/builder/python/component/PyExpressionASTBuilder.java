@@ -4,6 +4,7 @@ import extension.ast.builder.python.PyASTBuilder;
 import extension.ast.builder.python.PyASTBuilderUtil;
 import extension.ast.node.LangASTNode;
 import extension.ast.node.LangASTNodeFactory;
+import extension.ast.node.LangType;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.PositionUtils;
 import extension.ast.node.expression.*;
@@ -195,6 +196,12 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
         return LangASTNodeFactory.createPrefixExpression(expr, "*", ctx);
     }
 
+    //the annotation of a PEP 613 type alias, also qualified, i.e., TypeAlias, typing.TypeAlias and t.TypeAlias
+    private static boolean isTypeAliasAnnotation(LangType annotation) {
+        return annotation.kind() == LangType.Kind.NAMED && annotation.components().isEmpty() &&
+                (annotation.name().equals("TypeAlias") || annotation.name().endsWith(".TypeAlias"));
+    }
+
     public LangASTNode visitAssignment(PythonParser.AssignmentContext ctx) {
 
         if (ctx.COLON() != null) {
@@ -212,7 +219,11 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
             // annotated assignment, i.e., MAX_COMMENT_CHARS: Final = 60_000, or a declaration without a value, i.e., id: int
             LangASTNode rhs = rhsCtx == null ? null : rhsCtx.yield_expr() != null ? mainBuilder.visit(rhsCtx.yield_expr()) : mainBuilder.visit(rhsCtx.star_expressions());
             LangAssignment assignment = LangASTNodeFactory.createAssignment("=", target, rhs, ctx);
-            assignment.setTypeAnnotation(ctx.expression().getText());
+            assignment.setTypeAnnotation(PyTypeBuilder.type(ctx.expression()));
+            // a PEP 613 type alias, i.e., Vector: TypeAlias = list[float]
+            if (rhsCtx != null && rhsCtx.star_expressions() != null && isTypeAliasAnnotation(assignment.getTypeAnnotation())) {
+                assignment.setAliasedType(PyTypeBuilder.aliasedType(rhsCtx.star_expressions()));
+            }
             return assignment;
         }
 
@@ -246,6 +257,9 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
                 );
             }
 
+            if (currentRight instanceof LangAssignment assignment && assignment.typeAliasTypeCall() != null && rhsCtx != null) {
+                assignment.setAliasedType(PyTypeBuilder.typeAliasTypeArgument(rhsCtx.star_expressions()));
+            }
             return currentRight;
         }
 

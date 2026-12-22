@@ -1,6 +1,7 @@
 package extension.ast.node.declaration;
 
 import extension.ast.node.LangASTNode;
+import extension.ast.node.LangType;
 import extension.ast.node.NodeTypeEnum;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.metadata.LangAnnotation;
@@ -27,6 +28,8 @@ public class LangMethodDeclaration extends LangDeclaration {
     private boolean isSynchronized;
     private boolean isAsync;
     private String returnTypeAnnotation;
+    //the annotation of the return type in Python, i.e., list[int] in -> list[int], or null
+    private LangType returnType;
     //the position of the written return type annotation, i.e., tuple[list[str], bool] in def f() -> tuple[list[str], bool]:
     private PositionInfo returnTypePositionInfo;
     //the member whose header the method shares and whose leading comments it takes, i.e., the indexer public T this[int i] of its first accessor get => a[i];
@@ -139,6 +142,14 @@ public class LangMethodDeclaration extends LangDeclaration {
 
     public void setSynchronized(boolean aSynchronized) {
         isSynchronized = aSynchronized;
+    }
+
+    public LangType getReturnType() {
+        return returnType;
+    }
+
+    public void setReturnType(LangType returnType) {
+        this.returnType = returnType;
     }
 
     public String getReturnTypeAnnotation() {

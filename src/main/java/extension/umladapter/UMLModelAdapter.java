@@ -2,7 +2,6 @@ package extension.umladapter;
 
 import extension.ast.node.LangASTNode;
 import extension.ast.node.PositionInfo;
-import extension.ast.node.TypeObjectEnum;
 import extension.ast.node.declaration.LangMethodDeclaration;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
 import extension.ast.node.declaration.LangTypeDeclaration;
@@ -31,7 +30,6 @@ import java.util.*;
 import org.refactoringminer.util.PathFileUtils;
 
 import static extension.umladapter.UMLAdapterUtil.extractUMLImports;
-import static extension.umladapter.processor.UMLAdapterVariableProcessor.processVariableDeclarations;
 
 public class UMLModelAdapter {
 
@@ -280,17 +278,11 @@ public class UMLModelAdapter {
 
         if (!typeDecl.getSuperClassNames().isEmpty()) {
             // Qualify and set the first superclass as the main superclass
-            LangSimpleName primarySuperClassRaw = typeDecl.getSuperClassNames().get(0);
-            LocationInfo superTypeLocationInfo = new LocationInfo(sourceFolder, filePath, primarySuperClassRaw, LocationInfo.CodeElementType.TYPE);
-            UMLType superClassType = UMLType.extractTypeObject(primarySuperClassRaw.getIdentifier(), "[", "]", superTypeLocationInfo, PathFileUtils.getLang(filePath));
-            umlClass.setSuperclass(superClassType);
+            umlClass.setSuperclass(UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeDecl.getSuperClassTypes().get(0)));
 
             // For additional base classes, also add as generalizations (Python multiple inheritance)
-            for (int i = 1; i < typeDecl.getSuperClassNames().size(); i++) {
-                LangSimpleName additionalSuperClassRaw = typeDecl.getSuperClassNames().get(i);
-                LocationInfo additionalSuperTypeLocationInfo = new LocationInfo(sourceFolder, filePath, additionalSuperClassRaw, LocationInfo.CodeElementType.TYPE);
-                UMLType additionalSuperClassType = UMLType.extractTypeObject(additionalSuperClassRaw.getIdentifier(), "[", "]", additionalSuperTypeLocationInfo, PathFileUtils.getLang(filePath));
-                umlClass.addImplementedInterface(additionalSuperClassType);
+            for (int i = 1; i < typeDecl.getSuperClassTypes().size(); i++) {
+                umlClass.addImplementedInterface(UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeDecl.getSuperClassTypes().get(i)));
             }
         }
 
@@ -390,23 +382,9 @@ public class UMLModelAdapter {
 
         for (int i = paramOffset; i < params.size(); i++) {
             LangSingleVariableDeclaration param = params.get(i);
-            UMLType typeObject = UMLType.extractTypeObject("Object", PathFileUtils.getLang(filePath));
-            LocationInfo paramLocationInfo = new LocationInfo(sourceFolder, filePath, param, LocationInfo.CodeElementType.TYPE);
-            if (LangSupportedEnum.PYTHON.equals(language)) {
-                if (param.getTypeAnnotation() != null) {
-                    typeObject = UMLType.extractTypeObject(param.getTypeAnnotation().getName(), "[", "]", paramLocationInfo, PathFileUtils.getLang(filePath));
-                }
-            } else {
-                if (param.getTypeAnnotation() != null) {
-                    String typeName = param.getTypeAnnotation().getName();
-                    if (typeName != null && !typeName.isEmpty()) {
-                        typeObject = UMLType.extractTypeObject(typeName, "[", "]", paramLocationInfo, PathFileUtils.getLang(filePath));
-                    }
-                }
-            }
-
-            UMLParameter umlParam = new UMLParameter(param.getLangSimpleName().getIdentifier(), typeObject, "in", param.isVarArgs());
-            processVariableDeclarations(param, umlParam, typeObject, sourceFolder, filePath, umlOperation, fileContent);
+            VariableDeclaration parameterDeclaration = UMLAdapterVariableProcessor.processParameter(param, sourceFolder, filePath, umlOperation, fileContent);
+            UMLParameter umlParam = new UMLParameter(param.getLangSimpleName().getIdentifier(), parameterDeclaration.getType(), "in", param.isVarArgs());
+            umlParam.setVariableDeclaration(parameterDeclaration);
             umlOperation.addParameter(umlParam);
             parameterNames.add(param.getLangSimpleName().getIdentifier());
         }
@@ -427,32 +405,10 @@ public class UMLModelAdapter {
 
         processComments(methodDecl, sourceFolder, filePath, umlOperation);
 
-        UMLType returnType;
-        LocationInfo returnTypeLocationInfo = new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE);
-        if (LangSupportedEnum.PYTHON.equals(language)){
-            //the location of the written annotation, so that the AST diff finds its tree, i.e., -> tuple[list[str], bool]
-            PositionInfo returnTypePosition = methodDecl.getReturnTypePositionInfo();
-            if (returnTypePosition != null) {
-                int endOffset = returnTypePosition.getEndChar() + 1;
-                returnTypeLocationInfo = new LocationInfo(sourceFolder, filePath, returnTypePosition.getStartChar(), endOffset - returnTypePosition.getStartChar(), endOffset, LocationInfo.CodeElementType.TYPE, fileContent);
-            }
-            returnType = UMLType.extractTypeObject(methodDecl.getReturnTypeAnnotation(), "[", "]", returnTypeLocationInfo, PathFileUtils.getLang(filePath));
-        } else {
-            String resolvedReturnType = methodDecl.getReturnTypeAnnotation();
-            if (resolvedReturnType == null || resolvedReturnType.isEmpty()) {
-                resolvedReturnType = TypeObjectEnum.VOID.name();
-            }
-            returnType = UMLType.extractTypeObject(resolvedReturnType, "[", "]", returnTypeLocationInfo, PathFileUtils.getLang(filePath));
-            if (methodDecl.getReturnTypeAnnotation() == null) {
-                methodDecl.setReturnTypeAnnotation(resolvedReturnType);
-            }
-        }
-        String returnTypeString = methodDecl.getReturnTypeAnnotation() != null ? methodDecl.getReturnTypeAnnotation() : "void";
-        if (!(TypeObjectEnum.VOID.name().equals(returnTypeString))) {
-            UMLParameter returnParam = new UMLParameter("", returnType, "return", false);
-            umlOperation.addParameter(returnParam);
-        }
-
+        //a function without a return type annotation has the type Object or None, depending on whether it returns a value, located at the function
+        UMLType returnType = methodDecl.getReturnType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, methodDecl.getReturnType()) :
+                UMLType.extractTypeObject(methodDecl.getReturnTypeAnnotation(), "[", "]", new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE), PathFileUtils.getLang(filePath));
+        umlOperation.addParameter(new UMLParameter("", returnType, "return", false));
 
         OperationBody opBody = new LangOperationBody(
                 methodDecl.getRootCompilationUnit(),
@@ -577,66 +533,10 @@ public class UMLModelAdapter {
         }
     }
 
-    //the annotation of a PEP 613 type alias, also qualified, i.e., TypeAlias, typing.TypeAlias and t.TypeAlias
-    private static final Pattern TYPE_ALIAS_ANNOTATION = Pattern.compile("(?:[A-Za-z_]\\w*\\.)*TypeAlias");
-
-    //a PEP 695 type statement, a PEP 613 annotated assignment of a type alias, or the assignment of a type alias created at runtime with TypeAliasType,
-    //i.e., type Vector = list[float], Vector: TypeAlias = list[float] and Vector = TypeAliasType("Vector", list[float])
-    private static boolean isTypeAlias(LangAssignment assignment) {
-        return assignment.getRightSide() != null && (assignment.isTypeAliasStatement() ||
-                (assignment.getTypeAnnotation() != null && TYPE_ALIAS_ANNOTATION.matcher(assignment.getTypeAnnotation().strip()).matches()) ||
-                typeAliasTypeCall(assignment) != null);
-    }
-
-    //the call of the PEP 695 runtime constructor of a type alias, named as the variable it is assigned to, i.e., typing.TypeAliasType and typing_extensions.TypeAliasType,
-    //whose arguments are the name, the value and the type_params tuple, i.e., CodecT = compat.TypeAliasType("CodecT", Codec, type_params=(T,))
-    private static LangMethodInvocation typeAliasTypeCall(LangAssignment assignment) {
-        if (assignment.getRightSide() instanceof LangMethodInvocation call && "TypeAliasType".equals(call.getName()) &&
-                assignment.getLeftSide() instanceof LangSimpleName name && assignment.getTypeAnnotation() == null &&
-                call.getArguments().size() >= 2 && call.getArguments().size() <= 3 &&
-                call.getArguments().get(0) instanceof LangStringLiteral aliasName && name.getIdentifier().equals(aliasName.getValue())) {
-            return call;
-        }
-        return null;
-    }
-
-    private static final Pattern STRING_LITERAL = Pattern.compile("\"((?:\\\\.|[^\"\\\\])*)\"|'((?:\\\\.|[^'\\\\])*)'");
-
-    //the contents of a value made only of adjacent string literals, possibly parenthesized, or null, i.e., int | list[int] for ("int | " "list[int]")
-    private static String forwardReference(String value) {
-        String strings = value.strip();
-        while (strings.startsWith("(") && strings.endsWith(")")) {
-            strings = strings.substring(1, strings.length() - 1).strip();
-        }
-        java.util.regex.Matcher matcher = STRING_LITERAL.matcher(strings);
-        StringBuilder contents = new StringBuilder();
-        int end = 0;
-        while (matcher.find()) {
-            if (!strings.substring(end, matcher.start()).isBlank()) {
-                return null;
-            }
-            contents.append(matcher.group(1) != null ? matcher.group(1) : matcher.group(2));
-            end = matcher.end();
-        }
-        return end > 0 && strings.substring(end).isBlank() ? contents.toString() : null;
-    }
-
     private static UMLTypeAlias createTypeAlias(LangAssignment assignment, LangSimpleName aliasName, String sourceFolder, String filePath, String fileContent) {
         LocationInfo locationInfo = new LocationInfo(assignment.getRootCompilationUnit(), sourceFolder, filePath, assignment, CodeElementType.TYPE_ALIAS);
-        LangMethodInvocation typeAliasTypeCall = typeAliasTypeCall(assignment);
-        LangASTNode valueNode = typeAliasTypeCall != null ? typeAliasTypeCall.getArguments().get(1) : assignment.getRightSide();
-        LocationInfo valueLocationInfo = new LocationInfo(assignment.getRootCompilationUnit(), sourceFolder, filePath, valueNode, CodeElementType.TYPE);
-        String value = fileContent.substring(valueLocationInfo.getStartOffset(), valueLocationInfo.getEndOffset());
-        //the value of a PEP 613 type alias may be a string, as a forward reference, also written as adjacent strings,
-        //i.e., ContextT: TypeAlias = "ctx.TypeContext[AbstractMarshaller]" and ValueT: TypeAlias = ("int | " "list[ValueT]")
-        String forwardReference = forwardReference(value);
-        if (forwardReference != null) {
-            value = forwardReference;
-        }
-        //the layout of the value is not part of its type, which is written without spaces like the annotations of the operations,
-        //i.e., dict[\n    str,\n    int,\n] is dict[str,int], so that the return type -> dict[str, int] equals the type alias it is extracted to
-        value = value.strip().replaceAll("\\s+", " ").replaceAll("([\\[(])\\s+", "$1").replaceAll("\\s+([\\]),])", "$1").replaceAll(",\\s+", ",").replaceAll(",([\\])])", "$1");
-        UMLType rightType = UMLType.extractPythonTypeObject(value, null, PathFileUtils.getLang(filePath));
+        LangMethodInvocation typeAliasTypeCall = assignment.typeAliasTypeCall();
+        UMLType rightType = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, assignment.getAliasedType());
         UMLTypeAlias typeAlias = new UMLTypeAlias(aliasName.getIdentifier(), rightType, locationInfo);
         for (LangASTNode typeParameter : assignment.getTypeParameters()) {
             if (typeParameter instanceof LangSingleVariableDeclaration declaration) {
@@ -664,7 +564,7 @@ public class UMLModelAdapter {
         }
         LangASTNode leftSide = assignment.getLeftSide();
 
-        if (leftSide instanceof LangSimpleName aliasName && isTypeAlias(assignment)) {
+        if (leftSide instanceof LangSimpleName aliasName && assignment.getAliasedType() != null) {
             typeDeclaration.addTypeAlias(createTypeAlias(assignment, aliasName, sourceFolder, filePath, fileContent));
             return;
         }
@@ -681,7 +581,7 @@ public class UMLModelAdapter {
             );
             UMLAttribute attribute = new UMLAttribute(
                     attributeName,
-                    assignment.getDeclaredType() != null ? UMLType.extractTypeObject(assignment.getDeclaredType(), "[", "]", null, PathFileUtils.getLang(filePath)) : UMLType.extractTypeObject("Object", PathFileUtils.getLang(filePath)),
+                    assignment.getDeclaredType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, assignment.getDeclaredType()) : UMLType.extractTypeObject("Object", PathFileUtils.getLang(filePath)),
                     attributeLocationInfo,
                     typeDeclaration.getName()
             );

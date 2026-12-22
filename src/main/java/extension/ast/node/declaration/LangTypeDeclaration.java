@@ -1,6 +1,7 @@
 package extension.ast.node.declaration;
 
 import extension.ast.node.LangASTNode;
+import extension.ast.node.LangType;
 import extension.ast.node.NodeTypeEnum;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.expression.LangAssignment;
@@ -20,6 +21,8 @@ public class LangTypeDeclaration extends LangDeclaration {
     private List<LangAssignment> classLevelAssignments = new ArrayList<>();
     private List<LangASTNode> statements = new ArrayList<>();
     private List<LangSimpleName> superClassNames = new ArrayList<>();
+    //the types of the Python base classes in the order of their names, i.e., Generic[T] in class Box(Generic[T])
+    private List<LangType> superClassTypes = new ArrayList<>();
     private Visibility visibility;
     private boolean isAbstract;
     private boolean isInterface;
@@ -197,6 +200,10 @@ public class LangTypeDeclaration extends LangDeclaration {
 
     public void setActualSignature(String actualSignature) {
         this.actualSignature = actualSignature;
+    }
+
+    public List<LangType> getSuperClassTypes() {
+        return superClassTypes;
     }
 
     public List<LangSimpleName> getSuperClassNames() {

@@ -169,7 +169,7 @@ public class TypeChangeTest {
 	public void python() throws Exception {
 		Map<String, String> code = code("def f(m: %s, k):\n    n = g(m)\n    return n\n", "def f(m, k) -> %s:\n    n = g(m)\n    return h(n)\n",
 				"class C:\n    m: %s = q()\n    def f(self):\n        n = g(self.m)\n        return n\n", "def f(k):\n    m: %s = q()\n    n = g(m)\n    return n\n");
-		String changes = """
+		check("a/a.py", code, """
 				int ==> str
 				int ==> float
 				A ==> B
@@ -190,10 +190,42 @@ public class TypeChangeTest {
 				Annotated[A, 1] ==> Annotated[A, 2]
 				m.A[X] ==> m.A[Y]
 				None ==> A
+				Callable[..., A] ==> Callable[[], A]
+				Generic[*A] ==> Generic[*B]
+				(A | B) | C ==> A | B
+				""", Map.of());
+	}
+
+	//the annotations of the Python parameters are not checked, so an argument with another type does not prevent the detection of an extracted function,
+	//and a parameter of the extracted function with another type and the same name is not renamed
+	@Test
+	public void pythonArgumentsWithOtherTypes() throws Exception {
+		String before = """
+				def receive(settings: Annotated[Settings, Depends(get_settings)], stories: list[Story]):
+				    url = settings.database_url
+				    if url is None:
+				        raise ConfigurationError("Set DATABASE_URL")
+				    titles = ", ".join(clean(story.title) for story in stories)
+				    save(url, titles)
 				""";
-		Map<String, List<String>> gaps = everywhere("list[A] | B ==> list[A] | C");
-		gaps.put(PARAMETER, changes.lines().toList());
-		check("a/a.py", code, changes, gaps);
+		String after = """
+				def receive(settings: Annotated[Settings, Depends(get_settings)], stories: list[Story]):
+				    url = database_url(settings)
+				    titles = titles_of(stories)
+				    save(url, titles)
+
+				def database_url(settings: Settings):
+				    url = settings.database_url
+				    if url is None:
+				        raise ConfigurationError("Set DATABASE_URL")
+				    return url
+
+				def titles_of(stories: Sequence[Story]):
+				    return ", ".join(clean(story.title) for story in stories[:MAX_STORIES])
+				""";
+		List<String> refactorings = model("a/a.py", before).diff(model("a/a.py", after)).getRefactorings().stream().map(r -> r.getName()).toList();
+		assertEquals(2, refactorings.stream().filter(name -> name.equals("Extract Method")).count(), refactorings.toString());
+		assertFalse(refactorings.contains("Rename Parameter"), refactorings.toString());
 	}
 
 	@Test
@@ -241,7 +273,9 @@ public class TypeChangeTest {
 		String map = "Map<K, List<A>>";
 		assertEquals(List.of("K: " + map, " List<A>: " + map, "A: " + map), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
 		assertEquals(List.of("K: " + map, "List<A>: " + map, "A: " + map), innerTypes("a/A.cs", "class C { void F(Map<K, List<A>> m) { } }"));
-		assertEquals(List.of(), innerTypes("a/a.py", "def f(m: Map[K, List[A]]):\n    pass\n"));
+		assertEquals(List.of("K: K", "List[A]: List[A]", "A: A"), innerTypes("a/a.py", "def f(m: Map[K, List[A]]):\n    pass\n"));
+		assertEquals(List.of("[A,'B']: [A, 'B']", "A: A", "'B': 'B'", "C|None: (C | None)", "C: C", "None: None"), innerTypes("a/a.py", "def f(m: Callable[[A, 'B'], (C | None)]):\n    pass\n"));
+		assertEquals(List.of("A: A", "*B: *B"), innerTypes("a/a.py", "def f(*m: Map[A, *B]):\n    pass\n"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/src/a.rs", "fn f(m: Map<K, List<A>>) { }"));
 	}
 

@@ -1352,16 +1352,71 @@
   "firstEndPos" : 1469,
   "secondEndPos" : 1816
 }, {
+  "firstType" : "generic_type",
+  "secondType" : "generic_type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type",
+  "secondParentType" : "type",
+  "firstPos" : 1471,
+  "secondPos" : 1629,
+  "firstEndPos" : 1506,
+  "secondEndPos" : 1664
+}, {
   "firstType" : "type",
   "secondType" : "type",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "typed_parameter",
-  "secondParentType" : "typed_parameter",
+  "secondParentType" : "type_alias_statement",
   "firstPos" : 1471,
-  "secondPos" : 1818,
+  "secondPos" : 1629,
   "firstEndPos" : 1506,
-  "secondEndPos" : 1830
+  "secondEndPos" : 1664
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "GitHub",
+  "secondLabel" : "GitHub",
+  "firstParentType" : "generic_type",
+  "secondParentType" : "generic_type",
+  "firstPos" : 1471,
+  "secondPos" : 1629,
+  "firstEndPos" : 1477,
+  "secondEndPos" : 1635
+}, {
+  "firstType" : "type_parameter",
+  "secondType" : "type_parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "generic_type",
+  "secondParentType" : "generic_type",
+  "firstPos" : 1477,
+  "secondPos" : 1635,
+  "firstEndPos" : 1506,
+  "secondEndPos" : 1664
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "AppInstallationAuthStrategy",
+  "secondLabel" : "AppInstallationAuthStrategy",
+  "firstParentType" : "type",
+  "secondParentType" : "type",
+  "firstPos" : 1478,
+  "secondPos" : 1636,
+  "firstEndPos" : 1505,
+  "secondEndPos" : 1663
+}, {
+  "firstType" : "type",
+  "secondType" : "type",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "type_parameter",
+  "secondParentType" : "type_parameter",
+  "firstPos" : 1478,
+  "secondPos" : 1636,
+  "firstEndPos" : 1505,
+  "secondEndPos" : 1663
 }, {
   "firstType" : "typed_parameter",
   "secondType" : "typed_parameter",

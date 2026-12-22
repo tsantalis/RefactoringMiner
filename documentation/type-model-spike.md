@@ -155,13 +155,17 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
   - `dyn A` and `impl A` are the type `A` with an operator, and only several bounds are an `INTERSECTION`. The unit type `()` stays a name.
   - `A<X>::B` is a `CompositeType`, and `Fn(A) -> B` is a `FunctionType` with a name.
   - References, pointers and qualifiers are part of equality, like today in Rust and C++, since they also separate overloads in C++. Only nullability is not.
-- [ ] 3. Python: `LangType`, parameters included.
+- [x] 3. Python: `LangType`, parameters included. `PyTypeBuilder` makes the types of the annotations, base classes and type aliases from the parser nodes; `TypeObjectEnum` and `extractPythonTypeObject` are deleted.
+  - All 20 changes are reported in the 4 positions (parameters: 0 before). In the 2,119 cached files, all written types have their location.
+  - Printed types: the fields and variables printed `list<int>`, now `list[int]`; the text after the last type argument is no longer lost (`dict[str, Any] | None` was `dict[str, Any]`).
+  - The annotation of a parameter does not decide whether a call refers to a function (`OperationInvocation.compatibleTypes`), since Python does not check it. Without this rule, 17 correct `Extract Method` of the cached commits were lost.
+  - In the 244 cached commits with Python files, 22 changes of parameter types are new. The dataset results do not change.
 - [ ] 4. C#, with `LangType`.
 - [ ] 5. C++: template arguments from their nodes.
 - [ ] 6. Kotlin: nullability, `suspend`, `in`/`out`, and the locations. Dataset update (T3).
 - [ ] 7. TypeScript: the missing operators.
 - [ ] 8. Java: the locations, and T7.
-- [ ] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag`, `equalOpeningClosingTags`, `extractPythonTypeObject` and `extractRustTypeObject`. Rename the remaining one, so that its name says it is for types without a node.
+- [ ] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag` and `equalOpeningClosingTags`. Rename the remaining one, so that its name says it is for types without a node.
 - [ ] 10. (T6) The AST diff of types by role.
 
 **Checks of every step:**

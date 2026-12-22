@@ -3,8 +3,8 @@ package extension.ast.builder.python.component;
 import extension.ast.builder.python.PyASTBuilder;
 import extension.ast.node.LangASTNode;
 import extension.ast.node.LangASTNodeFactory;
+import extension.ast.node.LangType;
 import extension.ast.node.NodeTypeEnum;
-import extension.ast.node.TypeObjectEnum;
 import extension.ast.node.declaration.LangMethodDeclaration;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
 import extension.ast.node.declaration.LangTypeDeclaration;
@@ -117,6 +117,7 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
             superClasses.add(
                     LangASTNodeFactory.createSimpleName(argText, expr)
             );
+            typeDeclaration.getSuperClassTypes().add(PyTypeBuilder.type(expr));
         }
         typeDeclaration.setSuperClassNames(superClasses);
     }
@@ -205,8 +206,7 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
 //        }
 
         if (ctx.expression() != null) {
-            methodDeclaration.setReturnTypeAnnotation(ctx.expression().getText());
-            methodDeclaration.setReturnTypePositionInfo(PositionUtils.getPositionInfo(ctx.expression()));
+            methodDeclaration.setReturnType(PyTypeBuilder.type(ctx.expression()));
         } else {
             boolean hasReturn = false;
             if (body != null && body.getStatements() != null) {
@@ -218,7 +218,7 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
                 }
             }
             if (hasReturn) {
-                methodDeclaration.setReturnTypeAnnotation(TypeObjectEnum.OBJECT.getName());
+                methodDeclaration.setReturnTypeAnnotation("Object");
             } else {
                 methodDeclaration.setReturnTypeAnnotation("None");
             }
@@ -270,11 +270,11 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
             PythonParser.Star_etcContext s = ctx.star_etc();
             if (s.param_no_default() != null) {
                 PythonParser.ParamContext p = s.param_no_default().param();
-                parameters.add(createStarParam(s.STAR().getSymbol(), p.name(), p, p.annotation(), true, false));
+                parameters.add(createStarParam(s.STAR().getSymbol(), p.name(), p, annotationType(p.annotation()), true, false));
             }
             if (s.param_no_default_star_annotation() != null) {
                 PythonParser.Param_star_annotationContext p = s.param_no_default_star_annotation().param_star_annotation();
-                parameters.add(createStarParam(s.STAR().getSymbol(), p.name(), p, null, true, false));
+                parameters.add(createStarParam(s.STAR().getSymbol(), p.name(), p, PyTypeBuilder.type(p.star_annotation().star_expression()), true, false));
             }
             if (s.param_maybe_default() != null) {
                 for (PythonParser.Param_maybe_defaultContext p : s.param_maybe_default()) {
@@ -283,7 +283,7 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
             }
             if (s.kwds() != null) {
                 PythonParser.ParamContext p = s.kwds().param_no_default().param();
-                parameters.add(createStarParam(s.kwds().DOUBLESTAR().getSymbol(), p.name(), p, p.annotation(), false, true));
+                parameters.add(createStarParam(s.kwds().DOUBLESTAR().getSymbol(), p.name(), p, annotationType(p.annotation()), false, true));
             }
         }
     }
@@ -294,25 +294,23 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
         LangSingleVariableDeclaration decl = defaultAssignment != null ?
                 LangASTNodeFactory.createSingleVariableDeclaration(paramContext.name().getText(), defaultValueExpression, paramContext, PositionUtils.getPositionInfo(paramContext, defaultAssignment)) :
                 LangASTNodeFactory.createSingleVariableDeclaration(paramContext.name().getText(), null, paramContext);
-        decl.setTypeAnnotation(TypeObjectEnum.OBJECT);
         decl.setParameter(true);
-        if (paramContext.annotation() != null) {
-            decl.setTypeAnnotation(TypeObjectEnum.fromType(paramContext.annotation().expression().getText()));
-        }
+        decl.setType(annotationType(paramContext.annotation()));
         return decl;
     }
 
     //a star parameter is located at its * or **, like the list_splat_pattern and dictionary_splat_pattern of the tree, i.e., *args: int and **kwargs
-    private LangSingleVariableDeclaration createStarParam(Token star, PythonParser.NameContext name, ParserRuleContext param, PythonParser.AnnotationContext annotation, boolean isStar, boolean isDoubleStar) {
+    private LangSingleVariableDeclaration createStarParam(Token star, PythonParser.NameContext name, ParserRuleContext param, LangType type, boolean isStar, boolean isDoubleStar) {
         LangSingleVariableDeclaration decl = LangASTNodeFactory.createSingleVariableDeclaration(name.getText(), null, param, PositionUtils.getPositionInfo(star, param));
-        decl.setTypeAnnotation(TypeObjectEnum.OBJECT);
         decl.setParameter(true);
         decl.setVarArgs(isStar);
         decl.setKwArgs(isDoubleStar);
-        if (annotation != null) {
-            decl.setTypeAnnotation(TypeObjectEnum.fromType(annotation.expression().getText()));
-        }
+        decl.setType(type);
         return decl;
+    }
+
+    private static LangType annotationType(PythonParser.AnnotationContext annotation) {
+        return annotation != null ? PyTypeBuilder.type(annotation.expression()) : null;
     }
 
     private Visibility getMethodVisibility(LangMethodDeclaration methodDecl) {

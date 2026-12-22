@@ -858,6 +858,11 @@ public class OperationInvocation extends AbstractCall {
 	}
 
     public static boolean compatibleTypes(UMLParameter parameter, UMLType type, UMLAbstractClassDiff classDiff, UMLModelDiff modelDiff) {
+    	//the annotation of a Python parameter is not checked, and does not separate overloaded functions, so any argument is compatible with it,
+    	//i.e., settings: Annotated[Settings, Depends(get_settings)] passed to def _database_url(settings: Settings)
+    	if(PathFileUtils.isPythonFile(parameter.getVariableDeclaration().getLocationInfo().getFilePath())) {
+    		return true;
+    	}
     	UMLType parameterType = parameter.getType();
     	boolean varargsParameter = parameter.isVarargs();
 		return compatibleTypes(parameterType, type, classDiff, modelDiff, varargsParameter);

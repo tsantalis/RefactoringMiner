@@ -110,6 +110,7 @@ import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeQuery;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeRef;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsUnionType;
 
+import extension.ast.node.LangType;
 import extension.base.lang.rust.RustSyntaxNode;
 import extension.base.lang.rust.ast.RustAst;
 import gr.uom.java.xmi.ListCompositeType.Kind;
@@ -213,7 +214,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	public String typeArgumentsToString() {
-		boolean isPython = locationInfo != null && PathFileUtils.isPythonFile(locationInfo.getFilePath());
+		boolean isPython = LANG == Constants.PYTHON;
 		String openingTag = isPython ? "[" : "<";
 		String closingTag = isPython ? "]" : ">";
 		StringBuilder sb = new StringBuilder();
@@ -731,47 +732,32 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return RustFlattener.flatten(node, fileContent).replace("::", ".");
 	}
 
-	//a Python type expression, which may be a union of types and may be parenthesized over several lines,
-	//i.e., (int | dict[str, int] | list[int]) is the union of int, dict[str, int] and list[int]
-	public static UMLType extractPythonTypeObject(String expression, LocationInfo location, Constants LANG) {
-		String type = expression.strip();
-		while(type.startsWith("(") && type.endsWith(")") && closingParenthesis(type, 0) == type.length() - 1) {
-			type = type.substring(1, type.length() - 1).strip();
+	/**
+	 * @return the type of a type node of the Lang AST, with the locations of the types it consists of
+	 */
+	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, LangType type) {
+		Constants LANG = PathFileUtils.getLang(filePath);
+		LocationInfo location = type.position() == null ? null : new LocationInfo(sourceFolder, filePath, type.position().getStartChar(),
+				type.position().getEndChar() + 1 - type.position().getStartChar(), type.position().getEndChar() + 1, CodeElementType.TYPE, fileContent);
+		List<UMLType> components = new ArrayList<>();
+		for(LangType component : type.components()) {
+			components.add(extractTypeObject(sourceFolder, filePath, fileContent, component));
 		}
-		List<String> members = new ArrayList<String>();
-		int depth = 0, start = 0;
-		char quote = 0;
-		for(int i=0; i<type.length(); i++) {
-			char c = type.charAt(i);
-			if(quote != 0) {
-				if(c == quote && type.charAt(i - 1) != '\\') quote = 0;
+		UMLType umlType;
+		switch(type.kind()) {
+			case UNION -> umlType = new ListCompositeType(components, Kind.UNION, LANG);
+			case LIST -> umlType = new ListCompositeType(components, Kind.TUPLE, LANG);
+			case OPERATOR -> {
+				umlType = components.get(0);
+				umlType.applyOperator(new TypeOperator(TypeOperator.Kind.QUALIFIER, type.name(), location));
 			}
-			else if(c == '"' || c == '\'') quote = c;
-			else if(c == '(' || c == '[' || c == '{') depth++;
-			else if(c == ')' || c == ']' || c == '}') depth--;
-			else if(c == '|' && depth == 0) {
-				members.add(type.substring(start, i).strip());
-				start = i + 1;
+			default -> {
+				umlType = new LeafType(type.name(), LANG);
+				components.forEach(umlType::addTypeArgument);
 			}
 		}
-		members.add(type.substring(start).strip());
-		if(members.size() > 1) {
-			List<UMLType> types = new ArrayList<UMLType>();
-			for(String member : members) {
-				types.add(extractPythonTypeObject(member, location, LANG));
-			}
-			return new ListCompositeType(types, Kind.UNION);
-		}
-		return extractTypeObject(type, "[", "]", location, LANG);
-	}
-
-	private static int closingParenthesis(String s, int open) {
-		int depth = 0;
-		for(int i=open; i<s.length(); i++) {
-			if(s.charAt(i) == '(') depth++;
-			else if(s.charAt(i) == ')' && --depth == 0) return i;
-		}
-		return -1;
+		umlType.locationInfo = location;
+		return umlType;
 	}
 
 	private static boolean closingTagBeforeOpeningTag(String typeArguments, String openingTag, String closingTag) {

@@ -1,9 +1,9 @@
 package extension.ast.node.declaration;
 
 import extension.ast.node.LangASTNode;
+import extension.ast.node.LangType;
 import extension.ast.node.NodeTypeEnum;
 import extension.ast.node.PositionInfo;
-import extension.ast.node.TypeObjectEnum;
 import extension.ast.node.expression.LangSimpleName;
 import extension.ast.visitor.LangASTVisitor;
 
@@ -12,16 +12,16 @@ import extension.ast.visitor.LangASTVisitor;
  */
 public class LangSingleVariableDeclaration extends LangDeclaration {
     private LangSimpleName langSimpleName;
-    private TypeObjectEnum typeAnnotation;
+    //the annotation of a Python parameter, i.e., list[int] in items: list[int], or null
+    private LangType type;
     private LangASTNode defaultValue;
-    private boolean hasTypeAnnotation;
     private boolean isVarArgs;
     private boolean isKwArgs;
     private boolean isAttribute;
     private boolean isParameter;
     private boolean isEnumConstant;
     private boolean isFinal;
-    //the written type of a typed language, i.e., Dictionary<string, List<int>> in C#, with its position; null for Python, which uses typeAnnotation
+    //the written type of a typed language, i.e., Dictionary<string, List<int>> in C#, with its position; null for Python, which uses type
     private String typeName;
     private PositionInfo typePositionInfo;
 
@@ -68,20 +68,12 @@ public class LangSingleVariableDeclaration extends LangDeclaration {
         this.langSimpleName = langSimpleName;
     }
 
-    public TypeObjectEnum getTypeAnnotation() {
-        return typeAnnotation;
+    public LangType getType() {
+        return type;
     }
 
-    public void setTypeAnnotation(TypeObjectEnum typeAnnotation) {
-        this.typeAnnotation = typeAnnotation;
-    }
-
-    public boolean hasTypeAnnotation() {
-        return hasTypeAnnotation;
-    }
-
-    public void setHasTypeAnnotation(boolean hasTypeAnnotation) {
-        this.hasTypeAnnotation = hasTypeAnnotation;
+    public void setType(LangType type) {
+        this.type = type;
     }
 
     public boolean isVarArgs() {
@@ -136,9 +128,8 @@ public class LangSingleVariableDeclaration extends LangDeclaration {
     public String toString() {
         return "LangSingleVariableDeclaration{" +
                 "langSimpleName=" + langSimpleName +
-                ", typeAnnotation=" + typeAnnotation +
+                ", type=" + type +
                 ", defaultValue=" + defaultValue +
-                ", hasTypeAnnotation=" + hasTypeAnnotation +
                 ", isVarArgs=" + isVarArgs +
                 ", isKwArgs=" + isKwArgs +
                 ", isAttribute=" + isAttribute +

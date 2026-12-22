@@ -12,6 +12,10 @@ import gr.uom.java.xmi.decomposition.VariableDeclaration;
 public class UMLAdapterVariableProcessor {
 
     public static void processVariableDeclarations(LangSingleVariableDeclaration param, UMLParameter umlParam, UMLType typeObject, String sourceFolder, String filePath, VariableDeclarationContainer container, String fileContent){
+        umlParam.setVariableDeclaration(processParameter(param, sourceFolder, filePath, container, fileContent));
+    }
+
+    public static VariableDeclaration processParameter(LangSingleVariableDeclaration param, String sourceFolder, String filePath, VariableDeclarationContainer container, String fileContent) {
         VariableDeclaration vd = new VariableDeclaration(
                 param.getRootCompilationUnit(),
                 sourceFolder,
@@ -25,7 +29,7 @@ public class UMLAdapterVariableProcessor {
         vd.setAttribute(param.isAttribute());
         vd.setParameter(param.isParameter());
 
-        umlParam.setVariableDeclaration(vd);
+        return vd;
     }
 
     /**

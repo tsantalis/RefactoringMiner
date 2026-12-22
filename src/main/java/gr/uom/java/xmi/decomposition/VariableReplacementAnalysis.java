@@ -2363,6 +2363,10 @@ public class VariableReplacementAnalysis {
 		findAttributeMergesAcrossStatements(replacementOccurrenceMap, allConsistentRenames);
 		Map<Replacement, Set<AbstractCodeMapping>> finalConsistentRenames = new LinkedHashMap<Replacement, Set<AbstractCodeMapping>>();
 		for(Replacement replacement : allConsistentRenames) {
+			//a variable replaced with an access to itself keeps its name, i.e., stories -> stories[:MAX_USER_STORIES]
+			if(replacement.getBefore().equals(replacement.getAfter())) {
+				continue;
+			}
 			Set<SimpleEntry<VariableDeclaration, VariableDeclarationContainer>> v1s = getVariableDeclaration1(replacement);
 			SimpleEntry<VariableDeclaration, VariableDeclarationContainer> v1 = !v1s.isEmpty() ? v1s.iterator().next() : null;
 			SimpleEntry<VariableDeclaration, VariableDeclarationContainer> v2 = getVariableDeclaration2(replacement);

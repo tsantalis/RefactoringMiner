@@ -99,12 +99,13 @@ public class PyStatementASTBuilder extends PyBaseASTBuilder {
         String name = ctx.name().getText();
         LangASTNode value = mainBuilder.visit(ctx.expression());
         LangASTNode left = LangASTNodeFactory.createSimpleName(name, ctx.name());
-        LangASTNode assignment = LangASTNodeFactory.createAssignment("type", left, value, ctx);
-        if (ctx.type_params() != null && assignment instanceof LangAssignment langAssignment &&
+        LangAssignment langAssignment = LangASTNodeFactory.createAssignment("type", left, value, ctx);
+        langAssignment.setAliasedType(PyTypeBuilder.aliasedType(ctx.expression()));
+        if (ctx.type_params() != null &&
                 mainBuilder.visit(ctx.type_params()) instanceof LangBlock typeParameters) {
             langAssignment.setTypeParameters(typeParameters.getStatements());
         }
-        return assignment;
+        return langAssignment;
     }
 
     public LangASTNode visitIf_stmt(PythonParser.If_stmtContext ctx) {

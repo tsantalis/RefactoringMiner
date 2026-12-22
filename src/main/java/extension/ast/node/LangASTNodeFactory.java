@@ -61,8 +61,6 @@ public class LangASTNodeFactory {
     public static LangSingleVariableDeclaration createSingleVariableDeclaration(String name, LangASTNode defaultValue, ParserRuleContext ctx) {
         LangSimpleName langSimpleName = createSimpleName(name, ctx);
         LangSingleVariableDeclaration decl = new LangSingleVariableDeclaration(langSimpleName, defaultValue, PositionUtils.getPositionInfo(ctx));
-        // Default sane values for non-annotated languages (e.g., C# minimal support)
-        decl.setTypeAnnotation(TypeObjectEnum.OBJECT);
         //decl.setParameter(true);
         return decl;
     }
@@ -71,14 +69,12 @@ public class LangASTNodeFactory {
     public static LangSingleVariableDeclaration createSingleVariableDeclaration(String name, LangASTNode defaultValue, ParserRuleContext nameCtx, PositionInfo positionInfo) {
         LangSimpleName langSimpleName = createSimpleName(name, nameCtx);
         LangSingleVariableDeclaration decl = new LangSingleVariableDeclaration(langSimpleName, defaultValue, positionInfo);
-        decl.setTypeAnnotation(TypeObjectEnum.OBJECT);
         return decl;
     }
 
     public static LangSingleVariableDeclaration createSingleVariableDeclaration(String name, LangASTNode defaultValue, PositionInfo positionInfo) {
         LangSimpleName langSimpleName = new LangSimpleName(name, positionInfo);
         LangSingleVariableDeclaration decl = new LangSingleVariableDeclaration(langSimpleName, defaultValue, positionInfo);
-        decl.setTypeAnnotation(TypeObjectEnum.OBJECT);
         return decl;
     }
 

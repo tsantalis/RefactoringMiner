@@ -424,8 +424,8 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 					param.getTypePositionInfo().getEndChar() + 1 - param.getTypePositionInfo().getStartChar(), param.getTypePositionInfo().getEndChar() + 1,
 					LocationInfo.CodeElementType.TYPE, fileContent);
 			this.type = UMLType.extractTypeObject(param.getTypeName(), "<", ">", typeLocationInfo, LANG);
-		} else if (param.hasTypeAnnotation() && param.getTypeAnnotation() != null) {
-			this.type = UMLType.extractTypeObject(param.getTypeAnnotation().getName(), LANG);
+		} else if (param.getType() != null) {
+			this.type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, param.getType());
 		} else if (csharp && codeElementType == LocationInfo.CodeElementType.LAMBDA_EXPRESSION_PARAMETER) {
 			//an implicitly typed C# lambda parameter has no type, like an untyped Java lambda parameter
 			this.type = null;
@@ -461,18 +461,6 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 					param
 			);
 			modifiers.add(varargsModifier);
-		}
-
-		// Handle parameters with type annotations
-		if (param.hasTypeAnnotation() && param.getTypeName() == null) {
-			UMLModifier typedModifier = new UMLModifier(
-					param.getRootCompilationUnit(),
-					sourceFolder,
-					filePath,
-					"typed",
-					param
-			);
-			modifiers.add(typedModifier);
 		}
 
 		//the written modifiers of a typed language, i.e., static readonly in C#
@@ -694,7 +682,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 			}
 		}
 		if(assignment.getDeclaredType() != null) {
-			this.type = UMLType.extractTypeObject(assignment.getDeclaredType(), "[", "]", null, LANG);
+			this.type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, assignment.getDeclaredType());
 		}
 
 		this.isAttribute = false;

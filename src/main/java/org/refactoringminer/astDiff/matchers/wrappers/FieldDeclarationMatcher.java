@@ -234,7 +234,7 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 List<Tree> dstChildren = childrenAfterComments(dstFieldDeclaration, LANG2);
                 if(srcChildren.size() == dstChildren.size()) {
                     for(int i = 0; i < srcChildren.size(); i++) {
-                        mappingStore.addMappingRecursively(srcChildren.get(i), dstChildren.get(i));
+                        matchByPosition(srcChildren.get(i), dstChildren.get(i), mappingStore);
                     }
                 }
             }
@@ -439,6 +439,8 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 if (propertyNames != null)
                     mappingStore.addMapping(propertyNames.first,propertyNames.second);
             }
+            else if (PathFileUtils.isKotlinFile(srcUMLAttribute.getLocationInfo().getFilePath()))
+                matchLeavesAtSameLambdaDepth(srcVarDeclaration, dstVarDeclaration, mappingStore);
             else
                 new LeafMatcher(LANG1, LANG2).match(srcVarDeclaration,dstVarDeclaration,mappingStore);
             //the name of a class field becoming private with a # name, or the reverse, i.e., private translations -> #translations (pf2e 4a785a63)
@@ -648,4 +650,66 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
         return attribute.getType().name.equals(LANG.PROPERTY_IDENTIFIER) && attribute.getParent() != null && attribute.getParent().getType().name.equals(LANG.ENUM_BODY);
     }
 
+
+    //pairs the nodes by position, except for the type arguments with a different structure, which are matched by the LeafMatcher,
+    //as pairing them by position shifts them, i.e., Async<Result<List<Task>>> -> Async<List<Task>> pairs Result with List (architecture-samples a3d0c076)
+    private void matchByPosition(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+        if(!src.getType().equals(dst.getType()) || src.isIsoStructuralTo(dst)) {
+            mappingStore.addMappingRecursively(src, dst);
+            return;
+        }
+        if(src.getType().name.equals(LANG1.TYPE_ARGUMENTS))
+            return;
+        //call chains of different length ending in a different call are not paired by position, as this shifts their calls,
+        //i.e., HomeAdapter(homeItemData).apply {...} -> HomeAdapter(homeItemData) (BaseRecyclerViewAdapterHelper 29dc3c5f),
+        //and values().map {...} -> values().map {...}.toMap() pairs map with toMap (leakcanary 84d97ed9)
+        if(src.getType().name.equals(LANG1.METHOD_INVOCATION) && callChainLength(src) != callChainLength(dst) &&
+                !calledName(src).equals(calledName(dst)))
+            return;
+        mappingStore.addMapping(src, dst);
+        if(src.getChildren().size() == dst.getChildren().size()) {
+            for(int i = 0; i < src.getChildren().size(); i++) {
+                matchByPosition(src.getChild(i), dst.getChild(i), mappingStore);
+            }
+        }
+    }
+
+    //a node within a lambda is not matched with a node outside it that has already been matched, i.e., Success(it.values.toList()) within
+    //savedTasks.map {...} with the call savedTasks.map {...} itself, which makes the call and its lambda look moved (architecture-samples a3d0c076)
+    private void matchLeavesAtSameLambdaDepth(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+        ExtendedMultiMappingStore leafMappings = new ExtendedMultiMappingStore(src, dst, LANG1, LANG2);
+        new LeafMatcher(LANG1, LANG2).match(src, dst, leafMappings);
+        for (com.github.gumtreediff.matchers.Mapping mapping : leafMappings) {
+            boolean mapped = mappingStore.isSrcMapped(mapping.first) || mappingStore.isDstMapped(mapping.second);
+            if (!mapped || enclosingLambdas(mapping.first, src) == enclosingLambdas(mapping.second, dst))
+                mappingStore.addMapping(mapping.first, mapping.second);
+        }
+    }
+
+    private int enclosingLambdas(Tree node, Tree root) {
+        int lambdas = 0;
+        for (Tree current = node; current != null && current != root; current = current.getParent())
+            if (current.getType().name.equals(LANG1.LAMBDA_LITERAL))
+                lambdas++;
+        return lambdas;
+    }
+
+    //i.e., apply for HomeAdapter(homeItemData).apply {...}
+    private String calledName(Tree call) {
+        Tree name = call;
+        while(!name.isLeaf())
+            name = name.getChild(name == call ? 0 : name.getChildren().size() - 1);
+        return name.getLabel();
+    }
+
+    //the number of calls in a chain, i.e., 2 for HomeAdapter(homeItemData).apply {...}
+    private int callChainLength(Tree call) {
+        int length = 1;
+        while(!call.isLeaf() && call.getChild(0).getType().name.equals(LANG1.NAVIGATION_EXPRESSION) &&
+                !call.getChild(0).isLeaf() && call.getChild(0).getChild(0).getType().name.equals(LANG1.METHOD_INVOCATION)) {
+            call = call.getChild(0).getChild(0);
+            length++;
+        }
+        return length;
+    }
 }

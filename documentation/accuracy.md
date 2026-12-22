@@ -10,11 +10,11 @@
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **December 18, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 21, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|12727  | 13  | 209  | 0.999  | 0.984|
+|**Total**|12730  | 13  | 209  | 0.999  | 0.984|
 |Extract Method|1021  |  1  | 20  | 0.999  | 0.981|
 |Rename Class|56  |  0  |  2  | 1.000  | 0.966|
 |Move Attribute|260  |  0  |  8  | 1.000  | 0.970|
@@ -42,7 +42,7 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 |Move Package|10  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|326  |  0  |  0  | 1.000  | 1.000|
 |Extract Attribute|32  |  0  |  0  | 1.000  | 1.000|
-|Inline Variable|148  |  0  |  0  | 1.000  | 1.000|
+|Inline Variable|149  |  0  |  0  | 1.000  | 1.000|
 |Inline Attribute| 9  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|348  |  2  | 11  | 0.994  | 0.969|
 |Rename Parameter|513  |  2  | 24  | 0.996  | 0.955|
@@ -110,7 +110,7 @@ As of **December 18, 2026** the precision and recall of RefactoringMiner on this
 |Merge Catch| 2  |  0  |  0  | 1.000  | 1.000|
 |Merge Method| 3  |  0  |  0  | 1.000  | 1.000|
 |Split Method| 6  |  0  |  0  | 1.000  | 1.000|
-|Move Code|26  |  0  |  0  | 1.000  | 1.000|
+|Move Code|28  |  0  |  0  | 1.000  | 1.000|
 |Assert Throws|14  |  0  |  0  | 1.000  | 1.000|
 |Try With Resources| 4  |  0  |  0  | 1.000  | 1.000|
 |Replace Generic With Diamond|77  |  0  |  0  | 1.000  | 1.000|
@@ -311,16 +311,16 @@ Python commits may not always be syntactically valid, leading to parsing errors.
 
 **File**: [kotlin-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/kotlin-dataset/data.json)
 
-As of **December 10, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 22, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2142  |  3  |  0  | 0.999  | 1.000|
-|Extract Method|10  |  0  |  0  | 1.000  | 1.000|
+|**Total**|2168  |  2  |  0  | 0.999  | 1.000|
+|Extract Method|11  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|53  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Attribute| 3  |  0  |  0  | 1.000  | 1.000|
-|Rename Method|144  |  0  |  0  | 1.000  | 1.000|
+|Rename Method|145  |  0  |  0  | 1.000  | 1.000|
 |Inline Method|15  |  0  |  0  | 1.000  | 1.000|
 |Move Method|78  |  0  |  0  | 1.000  | 1.000|
 |Move And Rename Method| 9  |  0  |  0  | 1.000  | 1.000|
@@ -340,21 +340,21 @@ As of **December 10, 2026** the precision and recall of RefactoringMiner on this
 |Move Package| 5  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|18  |  0  |  0  | 1.000  | 1.000|
 |Extract Attribute| 2  |  0  |  0  | 1.000  | 1.000|
-|Inline Variable|16  |  1  |  0  | 0.941  | 1.000|
+|Inline Variable|19  |  0  |  0  | 1.000  | 1.000|
 |Inline Attribute| 3  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|70  |  0  |  0  | 1.000  | 1.000|
+|Rename Variable|84  |  0  |  0  | 1.000  | 1.000|
 |Rename Parameter|76  |  0  |  0  | 1.000  | 1.000|
 |Rename Attribute|80  |  1  |  0  | 0.988  | 1.000|
 |Merge Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Merge Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Split Parameter| 1  |  0  |  0  | 1.000  | 1.000|
-|Replace Variable With Attribute| 3  |  0  |  0  | 1.000  | 1.000|
+|Replace Variable With Attribute| 4  |  0  |  0  | 1.000  | 1.000|
 |Replace Attribute With Variable| 3  |  0  |  0  | 1.000  | 1.000|
-|Parameterize Variable|11  |  0  |  0  | 1.000  | 1.000|
+|Parameterize Variable|10  |  0  |  0  | 1.000  | 1.000|
 |Localize Parameter| 9  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-|Change Return Type|118  |  0  |  0  | 1.000  | 1.000|
-|Change Variable Type|150  |  0  |  0  | 1.000  | 1.000|
+|Change Return Type|119  |  0  |  0  | 1.000  | 1.000|
+|Change Variable Type|149  |  0  |  0  | 1.000  | 1.000|
 |Change Parameter Type|154  |  0  |  0  | 1.000  | 1.000|
 |Change Attribute Type|72  |  1  |  0  | 0.986  | 1.000|
 |Add Method Annotation|24  |  0  |  0  | 1.000  | 1.000|
@@ -365,10 +365,10 @@ As of **December 10, 2026** the precision and recall of RefactoringMiner on this
 |Remove Class Annotation| 7  |  0  |  0  | 1.000  | 1.000|
 |Add Parameter Annotation| 1  |  0  |  0  | 1.000  | 1.000|
 |Remove Parameter Annotation| 4  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|144  |  0  |  0  | 1.000  | 1.000|
-|Remove Parameter|118  |  0  |  0  | 1.000  | 1.000|
+|Add Parameter|146  |  0  |  0  | 1.000  | 1.000|
+|Remove Parameter|121  |  0  |  0  | 1.000  | 1.000|
 |Reorder Parameter| 2  |  0  |  0  | 1.000  | 1.000|
-|Remove Variable Annotation| 1  |  0  |  0  | 1.000  | 1.000|
+|Remove Variable Annotation| 2  |  0  |  0  | 1.000  | 1.000|
 |Remove Thrown Exception Type|34  |  0  |  0  | 1.000  | 1.000|
 |Change Method Access Modifier|51  |  0  |  0  | 1.000  | 1.000|
 |Change Attribute Access Modifier|82  |  0  |  0  | 1.000  | 1.000|
@@ -383,7 +383,7 @@ As of **December 10, 2026** the precision and recall of RefactoringMiner on this
 |Merge Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Invert Condition| 2  |  0  |  0  | 1.000  | 1.000|
 |Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
-|Move Code| 3  |  0  |  0  | 1.000  | 1.000|
+|Move Code| 4  |  0  |  0  | 1.000  | 1.000|
 |Extract Type Alias| 8  |  0  |  0  | 1.000  | 1.000|
 |Replace Method With Property| 6  |  0  |  0  | 1.000  | 1.000|
 |Replace Property With Method| 1  |  0  |  0  | 1.000  | 1.000|
@@ -465,11 +465,11 @@ every refactoring reported by RefactoringMiner is validated against the source c
 and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
 The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
 
-As of **December 19, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 21, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2573  | 177  | 202  | 0.936  | 0.927|
+|**Total**|2574  | 177  | 202  | 0.936  | 0.927|
 |Extract Method|92  |  6  |  9  | 0.939  | 0.911|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -540,7 +540,7 @@ As of **December 19, 2026** the precision and recall of RefactoringMiner on this
 |Split Conditional| 6  |  2  |  0  | 0.750  | 1.000|
 |Invert Condition|16  |  3  |  0  | 0.842  | 1.000|
 |Merge Conditional| 1  |  4  |  0  | 0.200  | 1.000|
-|Move Code|10  |  7  |  1  | 0.588  | 0.909|
+|Move Code|11  |  7  |  1  | 0.611  | 0.917|
 |Replace Conditional With Ternary| 3  |  3  |  0  | 0.500  | 1.000|
 |Extract Partial Class| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Method With Property| 6  |  0  |  0  | 1.000  | 1.000|

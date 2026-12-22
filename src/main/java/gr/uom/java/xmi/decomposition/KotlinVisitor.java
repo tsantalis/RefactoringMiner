@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.psi.KtConstantExpression;
 import org.jetbrains.kotlin.psi.KtConstructorCalleeExpression;
 import org.jetbrains.kotlin.psi.KtDelegatedSuperTypeEntry;
 import org.jetbrains.kotlin.psi.KtDestructuringDeclaration;
+import org.jetbrains.kotlin.psi.KtDestructuringDeclarationEntry;
 import org.jetbrains.kotlin.psi.KtDotQualifiedExpression;
 import org.jetbrains.kotlin.psi.KtExpression;
 import org.jetbrains.kotlin.psi.KtFile;
@@ -31,6 +32,7 @@ import org.jetbrains.kotlin.psi.KtLabeledExpression;
 import org.jetbrains.kotlin.psi.KtLambdaExpression;
 import org.jetbrains.kotlin.psi.KtNameReferenceExpression;
 import org.jetbrains.kotlin.psi.KtQualifiedExpression;
+import org.jetbrains.kotlin.psi.KtNamedDeclaration;
 import org.jetbrains.kotlin.psi.KtObjectDeclaration;
 import org.jetbrains.kotlin.psi.KtObjectLiteralExpression;
 import org.jetbrains.kotlin.psi.KtParenthesizedExpression;
@@ -261,6 +263,7 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 	}
 
 	private void processVariableDeclaration(KtVariableDeclaration decl, Object data) {
+		processDeclaredName(decl);
 		KtExpression initializer = decl.getInitializer();
 		if(initializer != null) {
 			this.visitExpression(initializer, data);
@@ -268,6 +271,9 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 	}
 
 	private void processDestructuringDeclaration(KtDestructuringDeclaration decl, Object data) {
+		for(KtDestructuringDeclarationEntry entry : decl.getEntries()) {
+			processDeclaredName(entry);
+		}
 		KtExpression initializer = decl.getInitializer();
 		if(initializer != null) {
 			this.visitExpression(initializer, data);
@@ -281,7 +287,18 @@ public class KotlinVisitor extends KtVisitor<Object, Object> {
 		}
 	}
 
+	//the name declared by a variable declaration is a variable of the statement, like the name of a Java variable declaration fragment,
+	//i.e., lastReachableElementIndex in var lastReachableElementIndex = 0, while the _ of a destructuring declaration declares no variable
+	private void processDeclaredName(KtNamedDeclaration decl) {
+		PsiElement nameIdentifier = decl.getNameIdentifier();
+		if(nameIdentifier != null && !nameIdentifier.getText().equals("_")) {
+			LeafExpression name = new LeafExpression(nameIdentifier.getText(), new LocationInfo(cu, sourceFolder, filePath, nameIdentifier, CodeElementType.SIMPLE_NAME), container);
+			variables.add(name);
+		}
+	}
+
 	private void processPropertyExpression(KtProperty ktProperty, Object data) {
+		processDeclaredName(ktProperty);
 		if (ktProperty.getInitializer() != null)
 			this.visitExpression(ktProperty.getInitializer(), data);
 		if (ktProperty.getDelegateExpression() != null)

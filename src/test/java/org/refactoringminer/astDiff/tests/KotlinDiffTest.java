@@ -17,7 +17,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import org.apache.commons.io.FileUtils;
-import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.condition.DisabledIfEnvironmentVariable;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.converter.ConvertWith;
 import org.refactoringminer.astDiff.models.ASTDiff;
@@ -27,8 +27,8 @@ import org.refactoringminer.astDiff.utils.MappingExportModel;
 import net.joshka.junit.json.params.JsonFileSource;
 import org.refactoringminer.astDiff.utils.MappingAssertions;
 
-//the commits of the Kotlin refactoring dataset are already processed by TestKotlinDatasetRefactorings in the CI, so this test is run on demand to track the AST diff changes
-@Disabled("run on demand; the commits are processed by TestKotlinDatasetRefactorings in the CI")
+//the commits of the Kotlin refactoring dataset are already processed by TestKotlinDatasetRefactorings in the CI, so this test runs only locally, to track the AST diff changes
+@DisabledIfEnvironmentVariable(named = "CI", matches = "true")
 public class KotlinDiffTest {
 	private static final String dir = getCommitsMappingsPath();
     @ParameterizedTest(name= "{index}: {0}")

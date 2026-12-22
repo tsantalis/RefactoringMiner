@@ -466,6 +466,12 @@ public class ReplacementAlgorithm {
 
 	protected static Set<Replacement> findReplacementsWithExactMatching(AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			Map<String, String> parameterToArgumentMap, ReplacementInfo replacementInfo, boolean equalNumberOfAssertions, UMLOperationBodyMapper operationBodyMapper, boolean isomorphic) throws RefactoringMinerTimedOutException {
+		if(branchOfIfExpressionReplacingTernary(statement2, operationBodyMapper)) {
+			return null;
+		}
+		if(returnedValueIsTailExpression(statement1, statement2, operationBodyMapper)) {
+			return replacementInfo.getReplacements();
+		}
 		Set<Replacement> replacements = exactMatchingReplacements(statement1, statement2, parameterToArgumentMap, replacementInfo, equalNumberOfAssertions, operationBodyMapper, isomorphic);
 		if(replacements != null && fieldOfAnotherObjectReplaced(statement1, replacements, operationBodyMapper)) {
 			return null;
@@ -864,11 +870,6 @@ public class ReplacementAlgorithm {
 			findReplacements(lambdaParameterNames1, lambdaParameterNames2, replacementInfo, ReplacementType.VARIABLE_DECLARATION, container1, container2, classDiff);
 			variables1 = convertToStringSet(statement1.getVariables());
 			variables2 = convertToStringSet(statement2.getVariables());
-			if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN) && variableDeclarations2.size() > 0) {
-				for(VariableDeclaration variable : variableDeclarations2) {
-					variables2.add(variable.getVariableName());
-				}
-			}
 			variableIntersection = new LinkedHashSet<String>(variables1);
 			variableIntersection.retainAll(variables2);
 			// ignore the variables in the intersection that also appear with "this." prefix in the sets of variables
@@ -1051,7 +1052,8 @@ public class ReplacementAlgorithm {
 					partiallyUndoParameterToArgumentMap(s1, s2, parameterToArgumentMap) ||
 					javaToKotlin(s1, s2, statement1, statement2, replacementInfo, LANG1, LANG2) ||
 					multipleVariableDeclarationMatch(variableDeclarations1, variableDeclarations2) ||
-					returnedVariableInitializedWithTernaryComponent();
+					returnedVariableInitializedWithTernaryComponent() ||
+					returnedTryReplacedWithItsValue(statement1, statement2, LANG1, LANG2);
 			refactoringsAfter = operationBodyMapper.getRefactoringsAfterPostProcessing().size();
 			orderedRefactorings = new ArrayList<>(operationBodyMapper.getRefactoringsAfterPostProcessing());
 			newRefactorings = new LinkedHashSet<>();
@@ -1163,6 +1165,9 @@ public class ReplacementAlgorithm {
 			if(sameVariableAssignedWithAnotherCallOnTheSameValue()) {
 				return replacementInfo.getReplacements();
 			}
+			if(samePropertyOfArrayElementAssignedToSameVariable()) {
+				return replacementInfo.getReplacements();
+			}
 			return null;
 		}
 
@@ -1182,6 +1187,39 @@ public class ReplacementAlgorithm {
 				}
 			}
 			return false;
+		}
+
+		//the same variable is assigned with the same property, which is read from an element of an array or list instead of a variable, or the opposite,
+		//i.e., val parentClassName = classObj.superClassObj.className -> val parentClassName = instance.classHierarchy[1].className
+		private boolean samePropertyOfArrayElementAssignedToSameVariable() {
+			String string1 = statement1.getString();
+			String string2 = statement2.getString();
+			int index1 = string1.indexOf(LANG1.ASSIGNMENT);
+			int index2 = string2.indexOf(LANG2.ASSIGNMENT);
+			if(index1 == -1 || index2 == -1 || !string1.substring(0, index1).equals(string2.substring(0, index2))) {
+				return false;
+			}
+			String value1 = string1.substring(index1 + LANG1.ASSIGNMENT.length());
+			String value2 = string2.substring(index2 + LANG2.ASSIGNMENT.length());
+			int property1 = value1.lastIndexOf(".");
+			int property2 = value2.lastIndexOf(".");
+			if(property1 == -1 || property2 == -1 || !value1.substring(property1).equals(value2.substring(property2))) {
+				return false;
+			}
+			String object1 = value1.substring(0, property1);
+			String object2 = value2.substring(0, property2);
+			if((containsExpression(statement1.getVariables(), object1) && containsExpression(statement2.getArrayAccesses(), object2)) ||
+					(containsExpression(statement1.getArrayAccesses(), object1) && containsExpression(statement2.getVariables(), object2))) {
+				//the parts of the objects have been replaced one by one, i.e., classObj -> instance
+				replacementInfo.removeReplacements(new LinkedHashSet<>(replacementInfo.getReplacements()));
+				replacementInfo.addReplacement(new Replacement(object1, object2, ReplacementType.VARIABLE_REPLACED_WITH_ARRAY_ACCESS));
+				return true;
+			}
+			return false;
+		}
+
+		private static boolean containsExpression(List<LeafExpression> expressions, String string) {
+			return expressions.stream().anyMatch(expression -> expression.getString().equals(string));
 		}
 
 		private Set<Replacement> matchAssignedCallChains() throws RefactoringMinerTimedOutException {
@@ -2960,7 +2998,7 @@ public class ReplacementAlgorithm {
 						}
 					}
 				}
-				if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2) &&
+				if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2, classDiff) &&
 						!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
 						!statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
 						!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) &&
@@ -3675,7 +3713,7 @@ public class ReplacementAlgorithm {
 					for(AbstractCall invocation1 : methodInvocationMap1.get(key1)) {
 						if(invocation1.identical(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, replacementInfo.getLambdaMappers()) &&
 								(!containsInArguments(assignmentInvocationCoveringTheEntireStatement1, key1) || operationBodyMapper.parentMapperContainsMapping(statement1))) {
-							if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2) &&
+							if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2, classDiff) &&
 									!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
 									!statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT)) {
 								return null;
@@ -4131,7 +4169,7 @@ public class ReplacementAlgorithm {
 				//calls on receivers identical only after replacements are not the same call evolving, when the declared variables have also everything replaced,
 				//i.e., String sha512 = Util.getSHA512(x) -> String[] parts = IdentityMemo.get(x, Block::statementParts), but not boolean result = UriUtil.routeMatchesUri(r, u) -> CloudRoute route = UriUtil.matchRoute(l, s)
 				if(!invocationCoveringTheEntireStatement1.identicalExpression(invocationCoveringTheEntireStatement2) &&
-						variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2)) {
+						variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2, classDiff)) {
 					return null;
 				}
 				if(invocationCoveringTheEntireStatement2.arguments().size() > 0) {
@@ -4290,7 +4328,7 @@ public class ReplacementAlgorithm {
 							replacementInfo.addReplacement(replacement);
 							//a call nested in the initializer of a renamed variable is not the initializer of the other declaration, as the call around it is dropped,
 							//i.e., storyEstimatesSchema = object({ ..., state: literal("open", "closed"), ... }) -> boardFieldSchema = literal("story_points", "priority", "risk")
-							if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2)) {
+							if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2, classDiff)) {
 								return null;
 							}
 							return replacementInfo.getReplacements();
@@ -4500,7 +4538,7 @@ public class ReplacementAlgorithm {
 								Replacement replacement = new MethodInvocationReplacement(invocation1.actualString(),
 										invocationCoveringTheEntireStatement2.actualString(), invocation1, invocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION);
 								replacementInfo.addReplacement(replacement);
-								if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2) &&
+								if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2, classDiff) &&
 										invocationCoveringTheEntireStatement2.arguments().contains(invocation1.getExpression()) &&
 										!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
 										!statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT)) {
@@ -4569,7 +4607,7 @@ public class ReplacementAlgorithm {
 								Replacement replacement = new MethodInvocationReplacement(invocationCoveringTheEntireStatement1.actualString(),
 										invocation2.actualString(), invocationCoveringTheEntireStatement1, invocation2, ReplacementType.METHOD_INVOCATION);
 								replacementInfo.addReplacement(replacement);
-								if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2) &&
+								if(variableDeclarationsWithEverythingReplaced(variableDeclarations1, variableDeclarations2, replacementInfo, LANG1, LANG2, container1, container2, classDiff) &&
 										invocationCoveringTheEntireStatement1.arguments().contains(invocation2.getExpression()) &&
 										!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
 										!statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT)) {
@@ -4641,6 +4679,7 @@ public class ReplacementAlgorithm {
 				//assertTrue(==0) to fluid assertThat().isZero()
 				//assertTrue(x < y) to fluid assertThat(x).isLessThan(y), and similarly for >, <=, >=
 				//assertEquals(y, x.size()) to assertThat(x).hasSize(y)
+				//assertThat(x.size(), is(y)) to assertThat(x).hasSize(y), where the Kotlin matcher is `is`(y)
 				if((invocationCoveringTheEntireStatement1.getName().equals("assertTrue") && invocationCoveringTheEntireStatement2.getName().equals("isTrue")) ||
 						(invocationCoveringTheEntireStatement1.getName().equals("assertSame") && invocationCoveringTheEntireStatement2.getName().equals("isSameAs")) ||
 						(invocationCoveringTheEntireStatement1.getName().equals("assertFalse") && invocationCoveringTheEntireStatement2.getName().equals("isFalse")) ||
@@ -4652,6 +4691,8 @@ public class ReplacementAlgorithm {
 						(invocationCoveringTheEntireStatement1.getName().equals("assertEquals") && invocationCoveringTheEntireStatement2.getName().equals("hasValue")) ||
 						(invocationCoveringTheEntireStatement1.getName().equals("assertEquals") && invocationCoveringTheEntireStatement2.getName().equals("hasSize") &&
 								invocationCoveringTheEntireStatement1.arguments().size() > 1 && invocationCoveringTheEntireStatement1.arguments().get(1).contains("size()")) ||
+						(invocationCoveringTheEntireStatement1.getName().equals("assertThat") && invocationCoveringTheEntireStatement2.getName().equals("hasSize") &&
+								invocationCoveringTheEntireStatement1.arguments().size() > 1 && (invocationCoveringTheEntireStatement1.arguments().get(1).contains("equalTo(") || invocationCoveringTheEntireStatement1.arguments().get(1).contains("is(") || invocationCoveringTheEntireStatement1.arguments().get(1).contains("`is`("))) ||
 						(invocationCoveringTheEntireStatement1.getName().equals("assertEquals") && invocationCoveringTheEntireStatement2.getName().equals("isZero") &&
 								invocationCoveringTheEntireStatement1.arguments().size() > 0 && invocationCoveringTheEntireStatement1.arguments().get(0).startsWith("0")) ||
 						(invocationCoveringTheEntireStatement1.getName().equals("assertEquals") && invocationCoveringTheEntireStatement2.getName().equals("isOne") &&
@@ -4776,6 +4817,16 @@ public class ReplacementAlgorithm {
 												return replacementInfo.getReplacements();
 											}
 										}
+										else if(arg.endsWith(".size()") || arg.endsWith(".size")) {
+											String before = arg.substring(0, arg.lastIndexOf(".size"));
+											if(operationBodyMapper.getArgumentizedString(statement2).contains(before)) {
+												Replacement replacement = new MethodInvocationReplacement(
+														invocationCoveringTheEntireStatement1.actualString(), invocation2.actualString(),
+														invocationCoveringTheEntireStatement1, invocation2, ReplacementType.ASSERTION_CONVERSION);
+												replacementInfo.addReplacement(replacement);
+												return replacementInfo.getReplacements();
+											}
+										}
 										else {
 											for(AbstractCodeFragment fragment2 : replacementInfo.getStatements2()) {
 												VariableDeclaration variableDeclaration = fragment2.getVariableDeclaration(arguments.get(0));
@@ -4811,6 +4862,8 @@ public class ReplacementAlgorithm {
 						(invocationCoveringTheEntireStatement1.getName().equals("hasValue") && invocationCoveringTheEntireStatement2.getName().equals("assertEquals")) ||
 						(invocationCoveringTheEntireStatement2.getName().equals("assertEquals") && invocationCoveringTheEntireStatement1.getName().equals("hasSize") &&
 								invocationCoveringTheEntireStatement2.arguments().size() > 1 && invocationCoveringTheEntireStatement2.arguments().get(1).contains("size()")) ||
+						(invocationCoveringTheEntireStatement2.getName().equals("assertThat") && invocationCoveringTheEntireStatement1.getName().equals("hasSize") &&
+								invocationCoveringTheEntireStatement2.arguments().size() > 1 && (invocationCoveringTheEntireStatement2.arguments().get(1).contains("equalTo(") || invocationCoveringTheEntireStatement2.arguments().get(1).contains("is(") || invocationCoveringTheEntireStatement2.arguments().get(1).contains("`is`("))) ||
 						(invocationCoveringTheEntireStatement2.getName().equals("assertEquals") && invocationCoveringTheEntireStatement1.getName().equals("isZero") &&
 								invocationCoveringTheEntireStatement2.arguments().size() > 0 && invocationCoveringTheEntireStatement2.arguments().get(0).startsWith("0")) ||
 						(invocationCoveringTheEntireStatement2.getName().equals("assertEquals") && invocationCoveringTheEntireStatement1.getName().equals("isOne") &&
@@ -4927,6 +4980,16 @@ public class ReplacementAlgorithm {
 										}
 										else if(arg.endsWith(".isEmpty()")) {
 											String before = arg.substring(0, arg.indexOf(".isEmpty()"));
+											if(operationBodyMapper.getArgumentizedString(statement1).contains(before)) {
+												Replacement replacement = new MethodInvocationReplacement(
+														invocation1.actualString(), invocationCoveringTheEntireStatement2.actualString(),
+														invocation1, invocationCoveringTheEntireStatement2, ReplacementType.ASSERTION_CONVERSION);
+												replacementInfo.addReplacement(replacement);
+												return replacementInfo.getReplacements();
+											}
+										}
+										else if(arg.endsWith(".size()") || arg.endsWith(".size")) {
+											String before = arg.substring(0, arg.lastIndexOf(".size"));
 											if(operationBodyMapper.getArgumentizedString(statement1).contains(before)) {
 												Replacement replacement = new MethodInvocationReplacement(
 														invocation1.actualString(), invocationCoveringTheEntireStatement2.actualString(),

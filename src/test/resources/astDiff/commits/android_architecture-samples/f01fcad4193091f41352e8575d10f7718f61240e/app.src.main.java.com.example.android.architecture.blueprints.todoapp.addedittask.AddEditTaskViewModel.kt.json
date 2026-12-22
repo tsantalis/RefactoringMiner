@@ -5059,39 +5059,6 @@
   "firstEndPos" : 3479,
   "secondEndPos" : 3376
 }, {
-  "firstType" : "call_expression",
-  "secondType" : "call_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "statements",
-  "firstPos" : 3309,
-  "secondPos" : 3226,
-  "firstEndPos" : 3361,
-  "secondEndPos" : 3300
-}, {
-  "firstType" : "call_suffix",
-  "secondType" : "call_suffix",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "call_expression",
-  "secondParentType" : "call_expression",
-  "firstPos" : 3313,
-  "secondPos" : 3252,
-  "firstEndPos" : 3361,
-  "secondEndPos" : 3300
-}, {
-  "firstType" : "value_arguments",
-  "secondType" : "value_arguments",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "call_suffix",
-  "secondParentType" : "call_suffix",
-  "firstPos" : 3313,
-  "secondPos" : 3252,
-  "firstEndPos" : 3361,
-  "secondEndPos" : 3300
-}, {
   "firstType" : "navigation_expression",
   "secondType" : "navigation_expression",
   "firstLabel" : "",
@@ -5290,6 +5257,17 @@
   "firstEndPos" : 3360,
   "secondEndPos" : 3299
 }, {
+  "firstType" : "call_expression",
+  "secondType" : "call_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statements",
+  "secondParentType" : "statements",
+  "firstPos" : 3370,
+  "secondPos" : 3226,
+  "firstEndPos" : 3403,
+  "secondEndPos" : 3300
+}, {
   "firstType" : "navigation_expression",
   "secondType" : "navigation_expression",
   "firstLabel" : "",
@@ -5333,6 +5311,28 @@
   "secondPos" : 3242,
   "firstEndPos" : 3394,
   "secondEndPos" : 3252
+}, {
+  "firstType" : "call_suffix",
+  "secondType" : "call_suffix",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "call_expression",
+  "secondParentType" : "call_expression",
+  "firstPos" : 3394,
+  "secondPos" : 3252,
+  "firstEndPos" : 3403,
+  "secondEndPos" : 3300
+}, {
+  "firstType" : "value_arguments",
+  "secondType" : "value_arguments",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "call_suffix",
+  "secondParentType" : "call_suffix",
+  "firstPos" : 3394,
+  "secondPos" : 3252,
+  "firstEndPos" : 3403,
+  "secondEndPos" : 3300
 }, {
   "firstType" : "call_expression",
   "secondType" : "call_expression",

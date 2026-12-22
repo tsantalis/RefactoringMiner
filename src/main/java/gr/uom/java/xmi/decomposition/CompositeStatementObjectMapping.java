@@ -14,6 +14,9 @@ import gr.uom.java.xmi.diff.StringDistance;
 
 public class CompositeStatementObjectMapping extends AbstractCodeMapping implements Comparable<CompositeStatementObjectMapping> {
 
+	private boolean ifBranchesMapped;
+	private boolean ifBranch1MappedElsewhere;
+	private boolean ifBranch2MappedElsewhere;
 	private double compositeChildMatchingScore;
 	private boolean identicalCommentsInBody;
 	
@@ -51,6 +54,12 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 		if(this.compositeChildMatchingScore >= 2.0*o.compositeChildMatchingScore ||
 				o.compositeChildMatchingScore >= 2.0*this.compositeChildMatchingScore) {
 			return -Double.compare(this.compositeChildMatchingScore, o.compositeChildMatchingScore);
+		}
+		if(this.ifBranchesMapped && !o.identicalHeader() && o.ifStatementOfAnotherBranch(this)) {
+			return -1;
+		}
+		if(o.ifBranchesMapped && !this.identicalHeader() && this.ifStatementOfAnotherBranch(o)) {
+			return 1;
 		}
 		double distance1 = this.editDistance();
 		double distance2 = o.editDistance();
@@ -140,6 +149,40 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 				}
 			}
 		}
+	}
+
+	public void setIfBranchesMapped(boolean ifBranchesMapped, boolean ifBranch1MappedElsewhere, boolean ifBranch2MappedElsewhere) {
+		this.ifBranchesMapped = ifBranchesMapped;
+		this.ifBranch1MappedElsewhere = ifBranch1MappedElsewhere;
+		this.ifBranch2MappedElsewhere = ifBranch2MappedElsewhere;
+	}
+
+	private boolean identicalHeader() {
+		return this.getFragment1().getString().equals(this.getFragment2().getString());
+	}
+
+	//The same if statement is matched with two if statements, one of which is nested in the else branch of the other.
+	//The child matching score of the outer if statement includes the statements mapped in its else branch, i.e., in the rest of the chain.
+	//This pair is supported only by such statements, when the conditions have nothing in common, no statement is mapped between the branches executed when the conditions hold,
+	//and the branch of the competing if statement is mapped to the branch of another if statement
+	private boolean ifStatementOfAnotherBranch(CompositeStatementObjectMapping o) {
+		if(!this.ifBranchesMapped && this.getReplacements().isEmpty()) {
+			if(this.getFragment1().equals(o.getFragment1())) {
+				return this.ifBranch2MappedElsewhere && (nestedInElseBranch(this.getFragment2(), o.getFragment2()) || nestedInElseBranch(o.getFragment2(), this.getFragment2()));
+			}
+			if(this.getFragment2().equals(o.getFragment2())) {
+				return this.ifBranch1MappedElsewhere && (nestedInElseBranch(this.getFragment1(), o.getFragment1()) || nestedInElseBranch(o.getFragment1(), this.getFragment1()));
+			}
+		}
+		return false;
+	}
+
+	private static boolean nestedInElseBranch(AbstractCodeFragment outer, AbstractCodeFragment inner) {
+		if(outer.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT) && inner.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT)) {
+			List<AbstractStatement> branches = ((CompositeStatementObject)outer).getStatements();
+			return branches.size() == 2 && branches.get(1).getLocationInfo().subsumes(inner.getLocationInfo());
+		}
+		return false;
 	}
 
 	private boolean replacementsOnSameASTNodes(CompositeStatementObjectMapping o) {

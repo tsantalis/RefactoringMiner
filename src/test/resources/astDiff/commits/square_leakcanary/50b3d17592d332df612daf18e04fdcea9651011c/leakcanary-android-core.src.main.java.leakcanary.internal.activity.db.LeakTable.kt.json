@@ -5719,6 +5719,28 @@
   "firstEndPos" : 5938,
   "secondEndPos" : 5881
 }, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "cursor",
+  "secondLabel" : "cursor",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 5378,
+  "secondPos" : 4989,
+  "firstEndPos" : 5384,
+  "secondEndPos" : 4995
+}, {
+  "firstType" : "variable_declaration",
+  "secondType" : "variable_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "lambda_parameters",
+  "secondParentType" : "lambda_parameters",
+  "firstPos" : 5378,
+  "secondPos" : 4989,
+  "firstEndPos" : 5384,
+  "secondEndPos" : 4995
+}, {
   "firstType" : "statements",
   "secondType" : "statements",
   "firstLabel" : "",

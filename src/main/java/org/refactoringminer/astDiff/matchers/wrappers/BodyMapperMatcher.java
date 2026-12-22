@@ -1109,7 +1109,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
     }
 
     //an empty block is a statements node spanning its braces, possibly with comments, which is not mapped as the parent of mapped statements
-    private static void matchEmptyStatements(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
+    static void matchEmptyStatements(Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
         Tree statements1 = findEmptyStatements(srcStatementNode, LANG1);
         Tree statements2 = findEmptyStatements(dstStatementNode, LANG2);
         if (statements1 != null && statements2 != null && !mappingStore.isSrcMapped(statements1) && !mappingStore.isDstMapped(statements2))
@@ -1649,7 +1649,8 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 return;
             }
             else {
-                mappingStore.addMapping(srcStatementNode, dstStatementNode);
+                if(!isReceiverOfCallChain(srcStatementNode, dstStatementNode) && !isReceiverOfCallChain(dstStatementNode, srcStatementNode))
+                    mappingStore.addMapping(srcStatementNode, dstStatementNode);
                 //handle following error node
                 int index1 = srcStatementNode.getParent().getChildren().indexOf(srcStatementNode);
                 int index2 = dstStatementNode.getParent().getChildren().indexOf(dstStatementNode);
@@ -1773,6 +1774,12 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             //i.e., body: JSON.stringify({ origin: ... }) -> body: JSON.stringify(this.buildRequestBody(origin, destination)) keeps origin mapped in the extracted method
             if (declaredInAnonymousClass(bodyMapper))
                 matchUnmappedLeaves(srcTree, dstTree, srcStatementNode, dstStatementNode, mappingStore);
+            //the lambda mappers match the statements within the lambdas of the expression, so only the rest of the expression is matched here
+            else if (matchedAnonymousClassDiffs.isEmpty() && !abstractCodeMapping.getLambdaMappers().isEmpty() && !Constants.isCrossLanguage(LANG1, LANG2)) {
+                matchLeavesOutsideLambdas(srcTree, dstTree, srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
+                optimizationData.getLastStepMappings().add(abstractCodeMapping);
+                optimizationData.getLambdaMatchedExpressionMappings().add(abstractCodeMapping);
+            }
             else if (matchedAnonymousClassDiffs.isEmpty()) {
                 optimizationData.getLastStepMappings().add(abstractCodeMapping);
                 if (isPartOfExtractedMethod && withinSingleReturnStatement(abstractCodeMapping.getFragment2(), bodyMapper.getContainer2()))
@@ -1984,15 +1991,22 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
     //the parents of two mapped statements correspond in the mapper of two corresponding functions, while in an extracted, inlined or moved code fragment only if the model maps them,
     //i.e., not the body of skipLong() { skip(LONG_SIZE) } and the body of the scan it is inlined to, which the scan before the commit is mapped to
     private static boolean correspondingParents(AbstractCodeMapping mapping, UMLOperationBodyMapper bodyMapper) {
-        if(!bodyMapper.isMoveCode() && bodyMapper.getOperationInvocation() == null)
-            return true;
         CompositeStatementObject parent1 = mapping.getFragment1().getParent();
         CompositeStatementObject parent2 = mapping.getFragment2().getParent();
+        if(!bodyMapper.isMoveCode() && bodyMapper.getOperationInvocation() == null)
+            return !isTryBlockOfBody(parent1, parent2) && !isTryBlockOfBody(parent2, parent1);
         for(AbstractCodeMapping m : bodyMapper.getMappings()) {
             if(m.getFragment1() == parent1 && m.getFragment2() == parent2)
                 return true;
         }
         return false;
+    }
+
+    //the body block of a function or lambda corresponds to the body block of the other one, and not to the block of an added or removed try, i.e.,
+    //withContext(ioDispatcher) { try { val task = tasksDao.getTaskById(taskId) ... } } -> withContext(ioDispatcher) { return@withContext tasksDao.getTaskById(taskId) }
+    private static boolean isTryBlockOfBody(CompositeStatementObject tryBlock, CompositeStatementObject body) {
+        return tryBlock != null && body != null && body.getParent() == null &&
+                tryBlock.getLocationInfo().getCodeElementType().equals(CodeElementType.TRY_STATEMENT);
     }
 
     //Kotlin call_expression -> [callee, call_suffix -> [value_arguments?, annotated_lambda -> lambda_literal -> [lambda_parameters?, arrow?, statements]]],
@@ -2410,5 +2424,19 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 if (abstractCodeMapping.getFragment1().toString().contains(variableDeclarations2.get(0).getInitializer().toString()))
                     optimizationData.getLastStepMappings().add(new LeafMapping(abstractCodeMapping.getFragment1(),variableDeclarations2.get(0).getInitializer(),null,null));
         }
+    }
+
+    //a Kotlin call with a trailing lambda is removed from (added to) the end of a call chain, so the other call corresponds only to its receiver,
+    //i.e., HomeAdapter(homeItemData).apply { animationEnable = true } -> HomeAdapter(homeItemData) (BaseRecyclerViewAdapterHelper 29dc3c5f)
+    private boolean isReceiverOfCallChain(Tree chain, Tree call) {
+        Tree current = chain;
+        while(current.getType().name.equals(LANG1.METHOD_INVOCATION) && current.getChildren().size() == 2 &&
+                current.getChild(0).getType().name.equals(LANG1.NAVIGATION_EXPRESSION) && !current.getChild(0).isLeaf() &&
+                !current.getChild(1).isLeaf() && current.getChild(1).getChild(0).getType().name.equals(LANG1.ANNOTATED_LAMBDA)) {
+            current = current.getChild(0).getChild(0);
+            if(current.getType().name.equals(LANG1.METHOD_INVOCATION) && current.isIsomorphicTo(call))
+                return true;
+        }
+        return false;
     }
 }

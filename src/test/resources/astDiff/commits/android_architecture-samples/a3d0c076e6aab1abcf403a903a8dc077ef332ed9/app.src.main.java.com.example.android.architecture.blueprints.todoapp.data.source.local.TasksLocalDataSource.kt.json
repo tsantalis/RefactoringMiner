@@ -1550,6 +1550,17 @@
   "firstEndPos" : 1892,
   "secondEndPos" : 1426
 }, {
+  "firstType" : "statements",
+  "secondType" : "statements",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_body",
+  "secondParentType" : "function_body",
+  "firstPos" : 1884,
+  "secondPos" : 1418,
+  "firstEndPos" : 1892,
+  "secondEndPos" : 1426
+}, {
   "firstType" : "function_declaration",
   "secondType" : "function_declaration",
   "firstLabel" : "",
@@ -1666,6 +1677,17 @@
   "secondLabel" : "// NO-OP",
   "firstParentType" : "statements",
   "secondParentType" : "statements",
+  "firstPos" : 1950,
+  "secondPos" : 1484,
+  "firstEndPos" : 1958,
+  "secondEndPos" : 1492
+}, {
+  "firstType" : "statements",
+  "secondType" : "statements",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_body",
+  "secondParentType" : "function_body",
   "firstPos" : 1950,
   "secondPos" : 1484,
   "firstEndPos" : 1958,
@@ -1946,6 +1968,17 @@
   "firstEndPos" : 2195,
   "secondEndPos" : 1630
 }, {
+  "firstType" : "call_suffix",
+  "secondType" : "call_suffix",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "call_expression",
+  "secondParentType" : "call_expression",
+  "firstPos" : 2050,
+  "secondPos" : 1576,
+  "firstEndPos" : 2195,
+  "secondEndPos" : 1630
+}, {
   "firstType" : "lambda_literal",
   "secondType" : "lambda_literal",
   "firstLabel" : "",
@@ -1963,6 +1996,17 @@
   "secondLabel" : "",
   "firstParentType" : "statements",
   "secondParentType" : "statements",
+  "firstPos" : 2060,
+  "secondPos" : 1586,
+  "firstEndPos" : 2189,
+  "secondEndPos" : 1624
+}, {
+  "firstType" : "statements",
+  "secondType" : "statements",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "lambda_literal",
+  "secondParentType" : "lambda_literal",
   "firstPos" : 2060,
   "secondPos" : 1586,
   "firstEndPos" : 2189,
@@ -1989,28 +2033,6 @@
   "secondPos" : 1593,
   "firstEndPos" : 2078,
   "secondEndPos" : 1604
-}, {
-  "firstType" : "statements",
-  "secondType" : "statements",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "try_expression",
-  "secondParentType" : "lambda_literal",
-  "firstPos" : 2083,
-  "secondPos" : 1586,
-  "firstEndPos" : 2135,
-  "secondEndPos" : 1624
-}, {
-  "firstType" : "call_suffix",
-  "secondType" : "call_suffix",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "call_expression",
-  "secondParentType" : "call_expression",
-  "firstPos" : 2104,
-  "secondPos" : 1576,
-  "firstEndPos" : 2125,
-  "secondEndPos" : 1630
 }, {
   "firstType" : "call_expression",
   "secondType" : "call_expression",

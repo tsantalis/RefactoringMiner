@@ -6031,6 +6031,28 @@ public abstract class UMLAbstractClassDiff {
 		return operationsBeforeAndAfterMatch(removedOperation, addedOperation);
 	}
 
+	//the Kotlin when, if or try that is the value of a statement is modeled as a composite placed before the statement, so when neither is mapped
+	//its elements are already counted with the statement, i.e., leakStatuses[0] = when (leakStatuses[0].status) { UNKNOWN -> ... } (leakcanary 01210bbb),
+	//while the composites within the lambdas of the statement are not part of its value
+	private static int compositesWithinValues(List<? extends AbstractCodeFragment> nonMappedLeaves, List<? extends AbstractCodeFragment> nonMappedInnerNodes, Constants LANG) {
+		if(!LANG.equals(Constants.KOTLIN)) {
+			return 0;
+		}
+		int count = 0;
+		for(AbstractCodeFragment composite : nonMappedInnerNodes) {
+			if(composite.countableStatement()) {
+				for(AbstractCodeFragment leaf : nonMappedLeaves) {
+					if(leaf.getLocationInfo().subsumes(composite.getLocationInfo()) &&
+							leaf.getLambdas().stream().noneMatch(lambda -> lambda.getLocationInfo().subsumes(composite.getLocationInfo()))) {
+						count++;
+						break;
+					}
+				}
+			}
+		}
+		return count;
+	}
+
 	private boolean mappedElementsMoreThanNonMappedT1AndT2(int mappings, UMLOperationBodyMapper operationBodyMapper) {
 		List<CompositeReplacement> composites = operationBodyMapper.getCompositeReplacements();
 		int additionallyMatchedStatements1 = 0;
@@ -6060,8 +6082,10 @@ public abstract class UMLAbstractClassDiff {
 			return true;
 		}
 		mappings += additionallyMatchedStatements1 + additionallyMatchedStatements2;
-		int nonMappedElementsT1 = operationBodyMapper.nonMappedElementsT1() - additionallyMatchedStatements1;
-		int nonMappedElementsT2 = operationBodyMapper.nonMappedElementsT2() - additionallyMatchedStatements2;
+		int nonMappedElementsT1 = operationBodyMapper.nonMappedElementsT1() - additionallyMatchedStatements1 -
+				compositesWithinValues(operationBodyMapper.getNonMappedLeavesT1(), operationBodyMapper.getNonMappedInnerNodesT1(), LANG1);
+		int nonMappedElementsT2 = operationBodyMapper.nonMappedElementsT2() - additionallyMatchedStatements2 -
+				compositesWithinValues(operationBodyMapper.getNonMappedLeavesT2(), operationBodyMapper.getNonMappedInnerNodesT2(), LANG2);
 		int exactMappings = operationBodyMapper.exactMatches();
 		if(operationBodyMapper.getContainer1() instanceof UMLOperation && operationBodyMapper.getContainer2() instanceof UMLOperation) {
 			UMLParameter returnParameter1 = ((UMLOperation)operationBodyMapper.getContainer1()).getReturnParameter();

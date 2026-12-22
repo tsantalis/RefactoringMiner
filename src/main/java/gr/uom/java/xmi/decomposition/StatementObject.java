@@ -72,6 +72,7 @@ public class StatementObject extends AbstractStatement {
 	private List<TernaryOperatorExpression> ternaryOperatorExpressions;
 	private List<LambdaExpressionObject> lambdas;
 	private List<ComprehensionExpression> comprehensions;
+	private boolean tailExpression;
 
 	public StatementObject(LangCompilationUnit cu, String sourceFolder, String filePath,
 			LangASTNode statement, int depth, CodeElementType codeElementType,
@@ -691,5 +692,14 @@ public class StatementObject extends AbstractStatement {
 		List<String> stringRepresentation = new ArrayList<String>();
 		stringRepresentation.add(this.toString());
 		return stringRepresentation;
+	}
+
+	//the last expression of a Kotlin block, which is the value of the block, i.e., builder of position < count - 1 -> { val builder = ...; builder }
+	public boolean isTailExpression() {
+		return tailExpression;
+	}
+
+	void setTailExpression(boolean tailExpression) {
+		this.tailExpression = tailExpression;
 	}
 }

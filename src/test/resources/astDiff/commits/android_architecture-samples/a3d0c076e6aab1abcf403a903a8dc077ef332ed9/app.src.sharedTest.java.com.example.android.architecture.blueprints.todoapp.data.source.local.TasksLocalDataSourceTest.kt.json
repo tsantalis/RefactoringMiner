@@ -10548,6 +10548,28 @@
   "firstEndPos" : 6484,
   "secondEndPos" : 5990
 }, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "results",
+  "secondLabel" : "tasks",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 6485,
+  "secondPos" : 5991,
+  "firstEndPos" : 6492,
+  "secondEndPos" : 5996
+}, {
+  "firstType" : "variable_declaration",
+  "secondType" : "variable_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 6485,
+  "secondPos" : 5991,
+  "firstEndPos" : 6492,
+  "secondEndPos" : 5996
+}, {
   "firstType" : "affectation_operator",
   "secondType" : "affectation_operator",
   "firstLabel" : "=",
@@ -10635,28 +10657,6 @@
   "secondPos" : 6023,
   "firstEndPos" : 6521,
   "secondEndPos" : 6025
-}, {
-  "firstType" : "simple_identifier",
-  "secondType" : "simple_identifier",
-  "firstLabel" : "tasks",
-  "secondLabel" : "tasks",
-  "firstParentType" : "variable_declaration",
-  "secondParentType" : "variable_declaration",
-  "firstPos" : 6557,
-  "secondPos" : 5991,
-  "firstEndPos" : 6562,
-  "secondEndPos" : 5996
-}, {
-  "firstType" : "variable_declaration",
-  "secondType" : "variable_declaration",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "property_declaration",
-  "secondParentType" : "property_declaration",
-  "firstPos" : 6557,
-  "secondPos" : 5991,
-  "firstEndPos" : 6562,
-  "secondEndPos" : 5996
 }, {
   "firstType" : "call_expression",
   "secondType" : "call_expression",

@@ -6,13 +6,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.jetbrains.kotlin.com.intellij.psi.PsiElement;
+import org.jetbrains.kotlin.com.intellij.psi.util.PsiTreeUtil;
 import org.jetbrains.kotlin.lexer.KtTokens;
+import org.jetbrains.kotlin.psi.KtAnnotatedExpression;
 import org.jetbrains.kotlin.psi.KtBinaryExpression;
 import org.jetbrains.kotlin.psi.KtBlockExpression;
 import org.jetbrains.kotlin.psi.KtBreakExpression;
 import org.jetbrains.kotlin.psi.KtCallExpression;
 import org.jetbrains.kotlin.psi.KtCatchClause;
+import org.jetbrains.kotlin.psi.KtContainerNode;
 import org.jetbrains.kotlin.psi.KtContinueExpression;
+import org.jetbrains.kotlin.psi.KtDeclaration;
 import org.jetbrains.kotlin.psi.KtDestructuringDeclaration;
 import org.jetbrains.kotlin.psi.KtDestructuringDeclarationEntry;
 import org.jetbrains.kotlin.psi.KtDoWhileExpression;
@@ -24,8 +29,10 @@ import org.jetbrains.kotlin.psi.KtForExpression;
 import org.jetbrains.kotlin.psi.KtIfExpression;
 import org.jetbrains.kotlin.psi.KtLabeledExpression;
 import org.jetbrains.kotlin.psi.KtLambdaArgument;
+import org.jetbrains.kotlin.psi.KtLoopExpression;
 import org.jetbrains.kotlin.psi.KtNameReferenceExpression;
 import org.jetbrains.kotlin.psi.KtParameter;
+import org.jetbrains.kotlin.psi.KtParenthesizedExpression;
 import org.jetbrains.kotlin.psi.KtProperty;
 import org.jetbrains.kotlin.psi.KtReturnExpression;
 import org.jetbrains.kotlin.psi.KtThrowExpression;
@@ -229,13 +236,10 @@ public class KotlinOperationBody extends OperationBody {
 			}
 		}
 		if(statement instanceof KtBlockExpression block) {
-			List<KtExpression> blockStatements = block.getStatements();
 			CompositeStatementObject child = new CompositeStatementObject(ktFile, sourceFolder, filePath, block, parent.getDepth()+1, CodeElementType.BLOCK, fileContent);
 			parent.addStatement(child);
 			addStatementInVariableScopes(child);
-			for(KtExpression blockStatement : blockStatements) {
-				processStatement(ktFile, sourceFolder, filePath, child, blockStatement, fileContent);
-			}
+			processBlockStatements(ktFile, sourceFolder, filePath, child, block, fileContent);
 		}
 		else if(statement instanceof KtIfExpression ifStatement) {
 			processIfStatement(ktFile, sourceFolder, filePath, parent, fileContent, ifStatement);
@@ -306,16 +310,7 @@ public class KotlinOperationBody extends OperationBody {
 			}
 		}
 		else if(statement instanceof KtReturnExpression returnStatement) {
-			KtExpression returnedExpression = returnStatement.getReturnedExpression();
-			if(returnedExpression instanceof KtWhenExpression whenStatement) {
-				processWhenStatement(ktFile, sourceFolder, filePath, parent, fileContent, whenStatement);
-			}
-			else if(returnedExpression instanceof KtIfExpression ifStatement) {
-				processIfStatement(ktFile, sourceFolder, filePath, parent, fileContent, ifStatement);
-			}
-			else if(returnedExpression instanceof KtTryExpression tryStatement) {
-				processTryStatement(ktFile, sourceFolder, filePath, parent, fileContent, tryStatement);
-			}
+			processValue(ktFile, sourceFolder, filePath, parent, fileContent, returnStatement.getReturnedExpression());
 			StatementObject child = new StatementObject(ktFile, sourceFolder, filePath, returnStatement, parent.getDepth()+1, CodeElementType.RETURN_STATEMENT, container, activeVariableDeclarations, fileContent);
 			parent.addStatement(child);
 			addStatementInVariableScopes(child);
@@ -336,16 +331,7 @@ public class KotlinOperationBody extends OperationBody {
 			addStatementInVariableScopes(child);
 		}
 		else if(statement instanceof KtVariableDeclaration variableDeclaration) {
-			KtExpression initializer = variableDeclaration.getInitializer();
-			if(initializer instanceof KtWhenExpression whenStatement) {
-				processWhenStatement(ktFile, sourceFolder, filePath, parent, fileContent, whenStatement);
-			}
-			else if(initializer instanceof KtIfExpression ifStatement) {
-				processIfStatement(ktFile, sourceFolder, filePath, parent, fileContent, ifStatement);
-			}
-			else if(initializer instanceof KtTryExpression tryStatement) {
-				processTryStatement(ktFile, sourceFolder, filePath, parent, fileContent, tryStatement);
-			}
+			processValue(ktFile, sourceFolder, filePath, parent, fileContent, variableDeclaration.getInitializer());
 			StatementObject child = new StatementObject(ktFile, sourceFolder, filePath, variableDeclaration, parent.getDepth()+1, CodeElementType.VARIABLE_DECLARATION_STATEMENT, container, activeVariableDeclarations, fileContent);
 			parent.addStatement(child);
 			VariableDeclaration vd = variableDeclaration instanceof KtProperty ?
@@ -356,13 +342,7 @@ public class KotlinOperationBody extends OperationBody {
 			addAllInActiveVariableDeclarations(child.getVariableDeclarations());
 		}
 		else if(statement instanceof KtDestructuringDeclaration destructuringDeclaration) {
-			KtExpression initializer = destructuringDeclaration.getInitializer();
-			if(initializer instanceof KtWhenExpression whenStatement) {
-				processWhenStatement(ktFile, sourceFolder, filePath, parent, fileContent, whenStatement);
-			}
-			else if(initializer instanceof KtIfExpression ifStatement) {
-				processIfStatement(ktFile, sourceFolder, filePath, parent, fileContent, ifStatement);
-			}
+			processValue(ktFile, sourceFolder, filePath, parent, fileContent, destructuringDeclaration.getInitializer());
 			StatementObject child = new StatementObject(ktFile, sourceFolder, filePath, destructuringDeclaration, parent.getDepth()+1, CodeElementType.VARIABLE_DECLARATION_STATEMENT, container, activeVariableDeclarations, fileContent);
 			parent.addStatement(child);
 			for(KtDestructuringDeclarationEntry entry : destructuringDeclaration.getEntries()) {
@@ -447,13 +427,102 @@ public class KotlinOperationBody extends OperationBody {
 			removeAllFromActiveVariableDeclarations(variableDeclarations);
 		}
 		else {
-			//the try expression assigned to a variable, i.e., listener = try {...} catch (...) {...}, is processed like the initializer of a variable declaration
-			if(statement instanceof KtBinaryExpression assignment && assignment.getOperationToken() == KtTokens.EQ && assignment.getRight() instanceof KtTryExpression tryStatement) {
-				processTryStatement(ktFile, sourceFolder, filePath, parent, fileContent, tryStatement);
+			//the value assigned to a variable, i.e., listener = try {...} catch (...) {...}, is processed like the initializer of a variable declaration
+			if(statement instanceof KtBinaryExpression assignment && assignment.getOperationToken() == KtTokens.EQ) {
+				processValue(ktFile, sourceFolder, filePath, parent, fileContent, assignment.getRight());
 			}
 			StatementObject child = new StatementObject(ktFile, sourceFolder, filePath, statement, parent.getDepth()+1, CodeElementType.EXPRESSION_STATEMENT, container, activeVariableDeclarations, fileContent);
 			parent.addStatement(child);
 			addStatementInVariableScopes(child);
+		}
+	}
+
+	//the statements of a block, whose last statement is marked as its tail expression, when the block is a branch of an if, when or try used as a value,
+	//i.e., builder of titleView.text = when { position < count - 1 -> { val builder = ...; builder } } (leakcanary 50b3d175)
+	private void processBlockStatements(KtFile ktFile, String sourceFolder, String filePath, CompositeStatementObject parent, KtBlockExpression block, String fileContent) {
+		List<KtExpression> statements = block.getStatements();
+		for(KtExpression statement : statements) {
+			processStatement(ktFile, sourceFolder, filePath, parent, statement, fileContent);
+		}
+		if(tail(statements) != null && isBranchUsedAsValue(block) && parent.getStatements().get(parent.getStatements().size()-1) instanceof StatementObject last) {
+			last.setTailExpression(true);
+		}
+	}
+
+	//the last expression of a block, unless it is processed as a composite or another kind of statement
+	private static KtExpression tail(List<KtExpression> statements) {
+		if(statements.isEmpty()) {
+			return null;
+		}
+		KtExpression last = statements.get(statements.size()-1);
+		if(last instanceof KtIfExpression || last instanceof KtWhenExpression || last instanceof KtTryExpression || last instanceof KtBlockExpression || last instanceof KtLoopExpression ||
+				last instanceof KtLabeledExpression || last instanceof KtReturnExpression || last instanceof KtThrowExpression || last instanceof KtBreakExpression || last instanceof KtContinueExpression ||
+				last instanceof KtDeclaration || last instanceof KtDestructuringDeclaration || isProcessedAsComposite(last) ||
+				(last instanceof KtBinaryExpression binary && KtTokens.ALL_ASSIGNMENTS.contains(binary.getOperationToken()))) {
+			return null;
+		}
+		return last;
+	}
+
+	//synchronized(lock) {}, require(condition) {}, ignoreIoExceptions {}, and resource.use {}
+	private static boolean isProcessedAsComposite(KtExpression expression) {
+		KtExpression call = expression instanceof KtDotQualifiedExpression qualified ? qualified.getSelectorExpression() : expression;
+		return call instanceof KtCallExpression invocation && invocation.getCalleeExpression() instanceof KtNameReferenceExpression name &&
+				(expression instanceof KtDotQualifiedExpression ? name.getReferencedName().equals("use") :
+				List.of("synchronized", "require", "check", "requireNotNull", "checkNotNull", "ignoreIoExceptions").contains(name.getReferencedName()));
+	}
+
+	//the block is a branch of an if with an else, a when, or a try with its value used by the code around it
+	private static boolean isBranchUsedAsValue(KtBlockExpression block) {
+		PsiElement parent = enclosing(block);
+		if(parent instanceof KtWhenEntry entry) {
+			return isUsedAsValue(entry.getParent());
+		}
+		if(parent instanceof KtCatchClause catchClause) {
+			return isUsedAsValue(catchClause.getParent());
+		}
+		return (parent instanceof KtIfExpression || parent instanceof KtTryExpression) && isUsedAsValue(parent);
+	}
+
+	private static boolean isUsedAsValue(PsiElement expression) {
+		if(expression instanceof KtIfExpression ifExpression && ifExpression.getElse() == null) {
+			return false;
+		}
+		PsiElement parent = enclosing(expression);
+		if(parent instanceof KtBlockExpression block) {
+			//the last expression of a branch, whose value is the value of the branch
+			List<KtExpression> statements = block.getStatements();
+			return statements.get(statements.size()-1) == expression && isBranchUsedAsValue(block);
+		}
+		if(parent instanceof KtWhenEntry entry) {
+			return isUsedAsValue(entry.getParent());
+		}
+		if(parent instanceof KtIfExpression ifExpression && !PsiTreeUtil.isAncestor(ifExpression.getCondition(), expression, false)) {
+			return isUsedAsValue(ifExpression);
+		}
+		return !(parent instanceof KtLoopExpression) && !(parent instanceof KtLabeledExpression) && !(parent instanceof KtAnnotatedExpression);
+	}
+
+	//the parent of an expression, without the parentheses around it, and the nodes holding the condition and the branches of an if
+	private static PsiElement enclosing(PsiElement expression) {
+		PsiElement parent = expression.getParent();
+		while(parent instanceof KtParenthesizedExpression || parent instanceof KtContainerNode) {
+			parent = parent.getParent();
+		}
+		return parent;
+	}
+
+	//a when, if or try that is the value of a statement (returned, initializing a variable or a destructuring declaration, or assigned)
+	//is a composite placed before the statement, i.e., return when (x) {...}, val (a, b) = if (c) p else q, listener = try {...} catch (...) {...}
+	private void processValue(KtFile ktFile, String sourceFolder, String filePath, CompositeStatementObject parent, String fileContent, KtExpression value) {
+		if(value instanceof KtWhenExpression whenStatement) {
+			processWhenStatement(ktFile, sourceFolder, filePath, parent, fileContent, whenStatement);
+		}
+		else if(value instanceof KtIfExpression ifStatement) {
+			processIfStatement(ktFile, sourceFolder, filePath, parent, fileContent, ifStatement);
+		}
+		else if(value instanceof KtTryExpression tryStatement) {
+			processTryStatement(ktFile, sourceFolder, filePath, parent, fileContent, tryStatement);
 		}
 	}
 
@@ -467,9 +536,7 @@ public class KotlinOperationBody extends OperationBody {
 		List<VariableDeclaration> variableDeclarations = child.getVariableDeclarations();
 		addAllInActiveVariableDeclarations(variableDeclarations);
 		KtBlockExpression tryBlock = tryStatement.getTryBlock();
-		for(KtExpression blockStatement : tryBlock.getStatements()) {
-			processStatement(ktFile, sourceFolder, filePath, child, blockStatement, fileContent);
-		}
+		processBlockStatements(ktFile, sourceFolder, filePath, child, tryBlock, fileContent);
 		removeAllFromActiveVariableDeclarations(variableDeclarations);
 		List<KtCatchClause> catchClauses = tryStatement.getCatchClauses();
 		for(KtCatchClause catchClause : catchClauses) {
@@ -492,9 +559,7 @@ public class KotlinOperationBody extends OperationBody {
 			List<VariableDeclaration> catchClauseVariableDeclarations = catchClauseStatementObject.getVariableDeclarations();
 			addAllInActiveVariableDeclarations(catchClauseVariableDeclarations);
 			if(catchClauseBody instanceof KtBlockExpression catchBlock) {
-				for(KtExpression blockStatement : catchBlock.getStatements()) {
-					processStatement(ktFile, sourceFolder, filePath, catchClauseStatementObject, blockStatement, fileContent);
-				}
+				processBlockStatements(ktFile, sourceFolder, filePath, catchClauseStatementObject, catchBlock, fileContent);
 			}
 			removeAllFromActiveVariableDeclarations(catchClauseVariableDeclarations);
 		}

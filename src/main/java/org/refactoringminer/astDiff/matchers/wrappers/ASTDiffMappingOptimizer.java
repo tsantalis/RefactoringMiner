@@ -1,6 +1,7 @@
 package org.refactoringminer.astDiff.matchers.wrappers;
 
 import com.github.gumtreediff.tree.Tree;
+import com.github.gumtreediff.matchers.Mapping;
 import com.github.gumtreediff.tree.TreeContext;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
@@ -108,6 +109,11 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
                 Tree srcExp = TreeUtilFunctions.findByLocationInfo(srcTree, lastStepMapping.getFragment1().getLocationInfo(), astDiff.LANG1);
                 Tree dstExp = TreeUtilFunctions.findByLocationInfo(dstTree, lastStepMapping.getFragment2().getLocationInfo(), astDiff.LANG2);
                 if (srcExp == null || dstExp == null) continue;
+                if (optimizationData.getLambdaMatchedExpressionMappings().contains(lastStepMapping)) {
+                    completeUnmappedNodes(srcExp, dstExp, input.getAllMappings());
+                    matchCalleesOfSwappedCalls(srcExp, input.getAllMappings());
+                    continue;
+                }
                 if(Constants.isCrossLanguage(astDiff.LANG1, astDiff.LANG2)) {
                     JavaToKotlinMigration.handleLeafMapping(lastStepMappingStore, srcExp, dstExp, astDiff.LANG1, astDiff.LANG2, lastStepMapping.getRefactorings(), optimizationData.getDeferredFlattenings());
                 }
@@ -143,6 +149,56 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
         ExtendedMultiMappingStore allMappings = input.getAllMappings();
         allMappings.replaceWithOptimizedMappings(lastStepMappingStore, sharedExtractedReturnedExpressionStore, sharedInlinedReturnedExpressionStore);
         allMappings.replaceWithOptimizedMappings(optimizationData.getSubtreeMappings());
+    }
+
+    //two nested calls that swapped places are matched by their nesting, so their callees are matched crosswise,
+    //i.e., taskId?.let { viewModelScope.launch {...} } -> viewModelScope.launch { taskId?.let {...} }
+    private void matchCalleesOfSwappedCalls(Tree srcExp, ExtendedMultiMappingStore allMappings) {
+        for (Tree outer1 : srcExp.preOrder()) {
+            Tree outer2 = matchedCall(outer1, allMappings);
+            if (outer2 == null || outer1.getChild(0).isIsomorphicTo(outer2.getChild(0)))
+                continue;
+            for (Tree inner1 : outer1.getDescendants()) {
+                Tree inner2 = matchedCall(inner1, allMappings);
+                if (inner2 != null && outer2.getDescendants().contains(inner2) &&
+                        outer1.getChild(0).isIsomorphicTo(inner2.getChild(0)) && inner1.getChild(0).isIsomorphicTo(outer2.getChild(0))) {
+                    replaceMappings(outer1.getChild(0), inner2.getChild(0), allMappings);
+                    replaceMappings(inner1.getChild(0), outer2.getChild(0), allMappings);
+                    break;
+                }
+            }
+        }
+    }
+
+    private static Tree matchedCall(Tree call1, ExtendedMultiMappingStore allMappings) {
+        if (!call1.getType().name.equals("call_expression") || call1.getChildren().isEmpty() || allMappings.getDsts(call1) == null)
+            return null;
+        for (Tree call2 : allMappings.getDsts(call1))
+            if (call2.getType().name.equals("call_expression") && !call2.getChildren().isEmpty())
+                return call2;
+        return null;
+    }
+
+    private static void replaceMappings(Tree src, Tree dst, ExtendedMultiMappingStore allMappings) {
+        for (Tree node : src.preOrder())
+            if (allMappings.getDsts(node) != null)
+                for (Tree mapped : Set.copyOf(allMappings.getDsts(node)))
+                    allMappings.removeMapping(node, mapped);
+        for (Tree node : dst.preOrder())
+            if (allMappings.getSrcs(node) != null)
+                for (Tree mapped : Set.copyOf(allMappings.getSrcs(node)))
+                    allMappings.removeMapping(mapped, node);
+        allMappings.addMappingRecursively(src, dst);
+    }
+
+    //matches the nodes of the expressions as leaves, keeping only the mappings of nodes without a mapping
+    private void completeUnmappedNodes(Tree srcExp, Tree dstExp, ExtendedMultiMappingStore allMappings) {
+        ExtendedMultiMappingStore leafMappings = new ExtendedMultiMappingStore(astDiff.src.getRoot(), astDiff.dst.getRoot(), astDiff.LANG1, astDiff.LANG2);
+        new IgnoringCommentsLeafMatcher(astDiff.LANG1, astDiff.LANG2).match(srcExp, dstExp, leafMappings);
+        for (Mapping mapping : leafMappings) {
+            if (!allMappings.isSrcMapped(mapping.first) && !allMappings.isDstMapped(mapping.second))
+                allMappings.addMapping(mapping.first, mapping.second);
+        }
     }
 
     private static boolean needToOverride(ASTDiff input, Tree srcExp, Tree dstExp) {

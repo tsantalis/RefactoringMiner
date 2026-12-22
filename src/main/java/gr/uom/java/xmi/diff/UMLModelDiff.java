@@ -8835,6 +8835,21 @@ public class UMLModelDiff {
 		return mappers;
 	}
 
+	//the declarations mapped only with the return statement of the extracted operation are inlined in the statements, where the call of the extracted operation replaced the variable
+	private void processInlinedVariablesReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper, List<AbstractCall> addedOperationInvocations) {
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			if(mapping.getFragment2().getString().startsWith(operationBodyMapper.LANG2.RETURN_SPACE) && !parentMapper.alreadyMatched1(mapping.getFragment1())) {
+				for(VariableDeclaration declaration : mapping.getFragment1().getVariableDeclarations()) {
+					for(AbstractCodeMapping parentMapping : parentMapper.getMappings()) {
+						for(AbstractCall call : addedOperationInvocations) {
+							parentMapping.inlinedVariableReplacedWithCallOfExtractedMethod(declaration, call, refactorings);
+						}
+					}
+				}
+			}
+		}
+	}
+
 	private void createExtractAndMoveMethodRefactoring(UMLOperation addedOperation, UMLOperationBodyMapper mapper,
 			List<AbstractCall> addedOperationInvocations, UMLOperationBodyMapper operationBodyMapper, boolean nested)
 			throws RefactoringMinerTimedOutException {
@@ -8870,6 +8885,9 @@ public class UMLModelDiff {
 			MappingOptimizer optimizer = new MappingOptimizer(mapper.getClassDiff());
 			optimizer.optimizeDuplicateMappingsForExtract(mapper, refactorings);
 			refactorings.addAll(operationBodyMapper.getRefactoringsAfterPostProcessing());
+			if(refactorings.contains(extractOperationRefactoring)) {
+				processInlinedVariablesReplacedWithCall(operationBodyMapper, mapper, addedOperationInvocations);
+			}
 			
 			Set<UMLOperationBodyMapper> mappers = findMappersWithTheSameFragment1(operationBodyMapper.getMappings());
 			if(mappers.size() > 0) {

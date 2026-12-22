@@ -1235,6 +1235,20 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable task1SecondTime : Inferred to initial : Inferred in method public getTask_repositoryCachesAfterFirstApiCall() from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepositoryTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable task2SecondTime : Inferred to second : Inferred in method public getTask_repositoryCachesAfterFirstApiCall() from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepositoryTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -6196,6 +6210,20 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable nextReachableName : Inferred to nextNotLeakingName : Inferred in method private computeLeakStatuses(parser HprofParser, leakInspectors List<LeakInspector>, nodes List<LeakNode>) : List<LeakNodeStatusAndReason> from class leakcanary.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable previousUnreachableName : Inferred to previousLeakingName : Inferred in method private computeLeakStatuses(parser HprofParser, leakInspectors List<LeakInspector>, nodes List<LeakNode>) : List<LeakNodeStatusAndReason> from class leakcanary.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -8381,6 +8409,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Remove Variable Annotation",
+        "description": "Remove Variable Annotation @Suppress(\"UNCHECKED_CAST\") in variable screens : Inferred in method public installNavigation(savedInstanceState Bundle, container ViewGroup) from class leakcanary.internal.navigation.NavigatingActivity",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -10496,6 +10531,104 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter typeName : String in method private LeakTraceObject.asHtmlString(typeName String) : String from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type Spanned to String in method private LeakTraceObject.asHtmlString(typeName String) : String from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method private LeakTraceObject.styledClassSimpleName() : String extracted from private htmlTitle(element LeakTraceElement, maybeLeakCause Boolean, context Context) : Spanned in class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable builder : Inferred in method private htmlTitle(element LeakTraceElement, maybeLeakCause Boolean, context Context) : Spanned from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": "builder is not inlined, as its declaration and return builder moved to a when branch of bindConnectorRow, where builder is the value of the branch",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter context : Context in method private htmlTitle(element LeakTraceElement, maybeLeakCause Boolean, context Context) : Spanned from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter element : LeakTraceElement in method private htmlTitle(element LeakTraceElement, maybeLeakCause Boolean, context Context) : Spanned from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter maybeLeakCause : Boolean in method private htmlTitle(element LeakTraceElement, maybeLeakCause Boolean, context Context) : Spanned from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method private htmlTitle(element LeakTraceElement, maybeLeakCause Boolean, context Context) : Spanned renamed to private LeakTraceObject.asHtmlString(typeName String) : String in class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable element : Inferred to referencePath : Inferred in method private bindConnectorRow(view View, position Int) from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable elementIndex : Inferred to referencePathIndex : Inferred in method private bindConnectorRow(view View, position Int) from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable leaks : Inferred to leak : Inferred in method public createView(container ViewGroup) from class leakcanary.internal.activity.screen.LeakScreen",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable mayBeLeakCause : Inferred to isSuspect : Inferred in method private bindConnectorRow(view View, position Int) from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Replace Variable With Attribute",
+        "description": "Replace Variable With Attribute indentation : Inferred to INDENTATION : Inferred in method private LeakTraceObject.asHtmlString(typeName String) : String from class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Code",
+        "description": "Move Code from private htmlTitle(element LeakTraceElement, maybeLeakCause Boolean, context Context) : Spanned to private bindConnectorRow(view View, position Int) in class leakcanary.internal.DisplayLeakAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -10664,8 +10797,8 @@
     }, {
         "type": "Parameterize Variable",
         "description": "Parameterize Variable holder : Inferred to parser : HprofParser in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
-        "comment": null,
-        "validation": "TP",
+        "comment": "parser is an added parameter, and holder is renamed to objectId",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
@@ -10678,8 +10811,8 @@
     }, {
         "type": "Change Variable Type",
         "description": "Change Variable Type holder : Inferred to parser : HprofParser in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
-        "comment": null,
-        "validation": "TP",
+        "comment": "parser is an added parameter, and holder is renamed to objectId",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
@@ -10930,6 +11063,20 @@
     }, {
         "type": "Extract Variable",
         "description": "Extract Variable name : Inferred in method private addRemainingInstancesWithNoPath(hprofParser HprofParser, leakingWeakRefs List<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>) from class leakcanary.updated.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter parser : HprofParser in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable holder : Inferred to objectId : Inferred in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11424,6 +11571,20 @@
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable result : Inferred to retainedInstance : Inferred in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance from class leakcanary.internal.TestUtil.module",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable analysisResults : Inferred to heapAnalysis : Inferred in method public onHandleIntentInForeground(intent Intent) from class leakcanary.internal.HeapAnalyzerService",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable leak : Inferred to retainedInstance : Inferred in method public findsExpectedRef() from class leakcanary.internal.HeapAnalyzerHeapDumpTest",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -13056,6 +13217,41 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public readRecord() : ObjectArrayDumpRecord extracted from public findPaths(graph HprofGraph, exclusions List<Exclusion>, leakingWeakRefs List<KeyedWeakReferenceMirror>, gcRootIds MutableList<GcRoot>, computeDominators Boolean, listener AnalyzerProgressListener) : Results in class leakcanary.internal.ShortestPathFinder & moved to class leakcanary.GraphObjectRecord.GraphObjectArrayRecord",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable callbacks : Inferred to recordListener : Inferred in method private scan(hprofFile File, computeRetainedSize Boolean) : ScanResult from class leakcanary.HeapAnalyzer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable classDumpRecord : Inferred to record : Inferred in method private SeekableHprofReader.readHprofRecords(listeners Set<OnRecordListener>) from class leakcanary.HprofPushRecordsParser",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable arrayRecord : Inferred in method private undominateWithSkips(graph HprofGraph, objectId Long) from class leakcanary.internal.ShortestPathFinder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable arrayRecord : Inferred in method private updateDominatorWithSkips(graph HprofGraph, parentObjectId Long, objectId Long) from class leakcanary.internal.ShortestPathFinder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -13881,6 +14077,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable boring : Inferred to metadataByte : Inferred in method public objectIdMetadata(objectId Long) : ObjectIdMetadata from class leakcanary.HprofParser",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -14026,6 +14229,13 @@
     }, {
         "type": "Merge Attribute",
         "description": "Merge Attribute [classPositions : Inferred, instancePositions : Inferred] to objectPositions : Inferred in class leakcanary.internal.haha.HprofParser",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable primitiveArrayDumpRecord : Inferred in method private SeekableHprofReader.scan(callbacks RecordCallbacks) from class leakcanary.internal.haha.HprofParser",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

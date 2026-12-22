@@ -18,6 +18,9 @@ public class OptimizationData {
     //the last step mappings from the expression returned by an inlined method, which is shared by the expressions replacing its calls,
     //so they keep the other mappings of their nodes, i.e., the mappings to the other call sites
     private final Set<AbstractCodeMapping> sharedInlinedReturnedExpressionMappings = Collections.newSetFromMap(new IdentityHashMap<>());
+    //the last step mappings of expressions whose lambdas have mappers, which match the statements within the lambdas,
+    //so the last step only completes the unmapped nodes, i.e., the statements of the test fun getTask() = runTest { ... } keep their mappings (architecture-samples a3d0c076)
+    private final Set<AbstractCodeMapping> lambdaMatchedExpressionMappings = Collections.newSetFromMap(new IdentityHashMap<>());
     //the flattenings of the source trees, shared by all OptimizationData of the project and applied after all diffs are matched
     private DeferredFlattenings deferredFlattenings;
 
@@ -39,6 +42,10 @@ public class OptimizationData {
 
     public Set<AbstractCodeMapping> getSharedInlinedReturnedExpressionMappings() {
         return sharedInlinedReturnedExpressionMappings;
+    }
+
+    public Set<AbstractCodeMapping> getLambdaMatchedExpressionMappings() {
+        return lambdaMatchedExpressionMappings;
     }
 
     public DeferredFlattenings getDeferredFlattenings() {

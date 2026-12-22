@@ -3178,17 +3178,6 @@
   "firstEndPos" : 2738,
   "secondEndPos" : 1912
 }, {
-  "firstType" : ";",
-  "secondType" : ";",
-  "firstLabel" : ";",
-  "secondLabel" : ";",
-  "firstParentType" : "lexical_declaration",
-  "secondParentType" : "return_statement",
-  "firstPos" : 2738,
-  "secondPos" : 1912,
-  "firstEndPos" : 2739,
-  "secondEndPos" : 1913
-}, {
   "firstType" : "return_statement",
   "secondType" : "return_statement",
   "firstLabel" : "",
@@ -3210,6 +3199,17 @@
   "secondPos" : 1840,
   "firstEndPos" : 2750,
   "secondEndPos" : 1846
+}, {
+  "firstType" : ";",
+  "secondType" : ";",
+  "firstLabel" : ";",
+  "secondLabel" : ";",
+  "firstParentType" : "return_statement",
+  "secondParentType" : "return_statement",
+  "firstPos" : 2753,
+  "secondPos" : 1912,
+  "firstEndPos" : 2754,
+  "secondEndPos" : 1913
 }, {
   "firstType" : "}",
   "secondType" : "}",

@@ -65,6 +65,28 @@
   "firstEndPos" : 22,
   "secondEndPos" : 32
 }, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "object",
+  "secondParentType" : "object",
+  "firstPos" : 51,
+  "secondPos" : 33,
+  "firstEndPos" : 52,
+  "secondEndPos" : 34
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "object",
+  "secondParentType" : "object",
+  "firstPos" : 52,
+  "secondPos" : 514,
+  "firstEndPos" : 53,
+  "secondEndPos" : 515
+}, {
   "firstType" : "member_expression",
   "secondType" : "member_expression",
   "firstLabel" : "",
@@ -702,17 +724,6 @@
   "secondPos" : 229,
   "firstEndPos" : 240,
   "secondEndPos" : 230
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "object",
-  "firstPos" : 241,
-  "secondPos" : 33,
-  "firstEndPos" : 242,
-  "secondEndPos" : 34
 }, {
   "firstType" : "switch_statement",
   "secondType" : "switch_statement",
@@ -1505,17 +1516,6 @@
   "secondPos" : 484,
   "firstEndPos" : 552,
   "secondEndPos" : 485
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "object",
-  "firstPos" : 559,
-  "secondPos" : 514,
-  "firstEndPos" : 560,
-  "secondEndPos" : 515
 }, {
   "firstType" : "}",
   "secondType" : "}",

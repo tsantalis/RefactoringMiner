@@ -2320,6 +2320,138 @@
   "firstEndPos" : 2176,
   "secondEndPos" : 1950
 }, {
+  "firstType" : "property_declaration",
+  "secondType" : "property_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statements",
+  "secondParentType" : "statements",
+  "firstPos" : 2185,
+  "secondPos" : 1959,
+  "firstEndPos" : 2234,
+  "secondEndPos" : 2003
+}, {
+  "firstType" : "binding_pattern_kind",
+  "secondType" : "binding_pattern_kind",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 2185,
+  "secondPos" : 1959,
+  "firstEndPos" : 2188,
+  "secondEndPos" : 1962
+}, {
+  "firstType" : "property_declaration_keyword",
+  "secondType" : "property_declaration_keyword",
+  "firstLabel" : "val",
+  "secondLabel" : "val",
+  "firstParentType" : "binding_pattern_kind",
+  "secondParentType" : "binding_pattern_kind",
+  "firstPos" : 2185,
+  "secondPos" : 1959,
+  "firstEndPos" : 2188,
+  "secondEndPos" : 1962
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "hprofVersion",
+  "secondLabel" : "version",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "variable_declaration",
+  "firstPos" : 2189,
+  "secondPos" : 1963,
+  "firstEndPos" : 2201,
+  "secondEndPos" : 1970
+}, {
+  "firstType" : "variable_declaration",
+  "secondType" : "variable_declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 2189,
+  "secondPos" : 1963,
+  "firstEndPos" : 2201,
+  "secondEndPos" : 1970
+}, {
+  "firstType" : "affectation_operator",
+  "secondType" : "affectation_operator",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 2202,
+  "secondPos" : 1971,
+  "firstEndPos" : 2203,
+  "secondEndPos" : 1972
+}, {
+  "firstType" : "indexing_expression",
+  "secondType" : "indexing_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "property_declaration",
+  "secondParentType" : "property_declaration",
+  "firstPos" : 2204,
+  "secondPos" : 1973,
+  "firstEndPos" : 2234,
+  "secondEndPos" : 2003
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "supportedVersions",
+  "secondLabel" : "supportedVersions",
+  "firstParentType" : "indexing_expression",
+  "secondParentType" : "indexing_expression",
+  "firstPos" : 2204,
+  "secondPos" : 1973,
+  "firstEndPos" : 2221,
+  "secondEndPos" : 1990
+}, {
+  "firstType" : "indexing_suffix",
+  "secondType" : "indexing_suffix",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "indexing_expression",
+  "secondParentType" : "indexing_expression",
+  "firstPos" : 2221,
+  "secondPos" : 1990,
+  "firstEndPos" : 2234,
+  "secondEndPos" : 2003
+}, {
+  "firstType" : "[",
+  "secondType" : "[",
+  "firstLabel" : "[",
+  "secondLabel" : "[",
+  "firstParentType" : "indexing_suffix",
+  "secondParentType" : "indexing_suffix",
+  "firstPos" : 2221,
+  "secondPos" : 1990,
+  "firstEndPos" : 2222,
+  "secondEndPos" : 1991
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "versionName",
+  "secondLabel" : "versionName",
+  "firstParentType" : "indexing_suffix",
+  "secondParentType" : "indexing_suffix",
+  "firstPos" : 2222,
+  "secondPos" : 1991,
+  "firstEndPos" : 2233,
+  "secondEndPos" : 2002
+}, {
+  "firstType" : "]",
+  "secondType" : "]",
+  "firstLabel" : "]",
+  "secondLabel" : "]",
+  "firstParentType" : "indexing_suffix",
+  "secondParentType" : "indexing_suffix",
+  "firstPos" : 2233,
+  "secondPos" : 2002,
+  "firstEndPos" : 2234,
+  "secondEndPos" : 2003
+}, {
   "firstType" : "call_expression",
   "secondType" : "call_expression",
   "firstLabel" : "",

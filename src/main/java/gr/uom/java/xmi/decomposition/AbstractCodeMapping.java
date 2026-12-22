@@ -1300,6 +1300,22 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 		inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, insideExtractedOrInlinedMethod, Set.of());
 	}
 
+	//the initializer of the variable moved to an extracted method, whose call replaced the variable, so the initializer does not appear in this statement,
+	//i.e., val arrayRecord = graph.readObjectRecord(objectId) as ObjectArrayDumpRecord; for(wrapperId in arrayRecord.elementIds) -> for(wrapperId in graphObject.readRecord().elementIds) (leakcanary 9e84be45)
+	public void inlinedVariableReplacedWithCallOfExtractedMethod(VariableDeclaration declaration, AbstractCall call, Set<Refactoring> refactorings) {
+		if(declaration.getInitializer() == null || !declaration.getScope().subsumes(getFragment1().getLocationInfo())) {
+			return;
+		}
+		for(Replacement replacement : getReplacements()) {
+			if(replacement.getBefore().equals(declaration.getVariableName()) && replacement instanceof VariableReplacementWithMethodInvocation r &&
+					r.getInvokedOperation().getLocationInfo().equals(call.getLocationInfo())) {
+				InlineVariableRefactoring ref = new InlineVariableRefactoring(declaration, operation1, operation2, false);
+				addSubExpressionMappingsForInline(declaration.getInitializer(), replacement.getAfter(), ref, replacement);
+				processInlineVariableRefactoring(ref, refactorings);
+			}
+		}
+	}
+
 	//the current mappings give the variable renames of the mappings enclosing this mapping, which the inlined initializer may contain,
 	//i.e., final byte b=subarray[j]; if(a != b) -> if(buffer[i + l] != searchbuffer[l]) within for(int j...) -> for(int l...) with j -> l, subarray -> searchbuffer
 	public void inlinedVariableAssignment(AbstractCodeFragment statement,

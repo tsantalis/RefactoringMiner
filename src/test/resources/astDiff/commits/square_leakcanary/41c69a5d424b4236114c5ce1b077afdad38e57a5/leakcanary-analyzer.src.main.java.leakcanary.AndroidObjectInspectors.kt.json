@@ -28148,6 +28148,39 @@
   "firstEndPos" : 16825,
   "secondEndPos" : 17105
 }, {
+  "firstType" : "jump_expression",
+  "secondType" : "jump_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "statements",
+  "secondParentType" : "statements",
+  "firstPos" : 16791,
+  "secondPos" : 17069,
+  "firstEndPos" : 16815,
+  "secondEndPos" : 17093
+}, {
+  "firstType" : "statements",
+  "secondType" : "statements",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "function_body",
+  "secondParentType" : "function_body",
+  "firstPos" : 16791,
+  "secondPos" : 17069,
+  "firstEndPos" : 16815,
+  "secondEndPos" : 17093
+}, {
+  "firstType" : "jump_keyword",
+  "secondType" : "jump_keyword",
+  "firstLabel" : "return",
+  "secondLabel" : "return",
+  "firstParentType" : "jump_expression",
+  "secondParentType" : "jump_expression",
+  "firstPos" : 16791,
+  "secondPos" : 17069,
+  "firstEndPos" : 16797,
+  "secondEndPos" : 17075
+}, {
   "firstType" : "call_expression",
   "secondType" : "call_expression",
   "firstLabel" : "",

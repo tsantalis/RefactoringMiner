@@ -24397,6 +24397,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Move Code",
+        "description": "Move Code from private CheckGroupRoot(hoveredObject GameObject, groupRoot GameObject) : GameObject to public SelectObject(hoveredObject GameObject, rayOrigin Transform, multiSelect bool, useGroupRoot bool) : void in class UnityEngine.Experimental.EditorVR.Modules.SelectionModule",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
       }
     ]
   },

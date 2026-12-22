@@ -5052,11 +5052,11 @@
   "secondType" : "{",
   "firstLabel" : "{",
   "secondLabel" : "{",
-  "firstParentType" : "statement_block",
+  "firstParentType" : "object",
   "secondParentType" : "object",
-  "firstPos" : 2121,
+  "firstPos" : 2090,
   "secondPos" : 1851,
-  "firstEndPos" : 2122,
+  "firstEndPos" : 2091,
   "secondEndPos" : 1852
 }, {
   "firstType" : "object",
@@ -5312,17 +5312,6 @@
   "firstEndPos" : 2435,
   "secondEndPos" : 2133
 }, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "statement_block",
-  "secondParentType" : "object",
-  "firstPos" : 2448,
-  "secondPos" : 2125,
-  "firstEndPos" : 2449,
-  "secondEndPos" : 2126
-}, {
   "firstType" : "statement_block",
   "secondType" : "statement_block",
   "firstLabel" : "",
@@ -5388,6 +5377,17 @@
   "secondPos" : 2095,
   "firstEndPos" : 2536,
   "secondEndPos" : 2096
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "object",
+  "secondParentType" : "object",
+  "firstPos" : 2548,
+  "secondPos" : 2125,
+  "firstEndPos" : 2549,
+  "secondEndPos" : 2126
 }, {
   "firstType" : "jsx_opening_element",
   "secondType" : "jsx_opening_element",

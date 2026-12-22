@@ -1273,6 +1273,35 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				}
 			}
 		}
+		//the opposite direction, i.e., the statements of htmlTitle(), which is renamed to asHtmlString(), moved to its caller bindConnectorRow(),
+		//when the statement calling the operation is removed from the caller, i.e., titleView.text = htmlTitle(element, mayBeLeakCause, view.context) (leakcanary 50b3d175)
+		for(UMLOperationBodyMapper called : mappers) {
+			if(called.nonMappedElementsT1() == 0 || called.getOperation1() == null || called.getOperation2() == null) {
+				continue;
+			}
+			for(UMLOperationBodyMapper caller : mappers) {
+				if(called == caller || caller.nonMappedElementsT2() == 0 || caller.getOperation1() == null || caller.getOperation2() == null ||
+						!containCallToOperation(called.getContainer1(), caller.getContainer1()) || !containCallToOperation(called.getContainer2(), caller.getContainer2()) ||
+						!removedCall(called, caller) || codeMovedBetween(called, caller, moveCodeMappers)) {
+					continue;
+				}
+				UMLOperationBodyMapper moveCodeMapper = new UMLOperationBodyMapper(called, caller, this);
+				int movedStatements = 0;
+				for(AbstractCodeMapping mapping : moveCodeMapper.getExactMatchesWithoutLoggingStatements()) {
+					if(movedStatement(mapping, called, caller)) {
+						movedStatements++;
+					}
+				}
+				if(movedStatements > 0) {
+					MoveCodeRefactoring ref = new MoveCodeRefactoring(moveCodeMapper.getContainer1(), moveCodeMapper.getContainer2(), moveCodeMapper, Type.MOVE_BETWEEN_EXISTING);
+					if(!moveCodeMappers.contains(moveCodeMapper))
+						moveCodeMappers.add(moveCodeMapper);
+					if(!moveCodeMappers.contains(called))
+						moveCodeMappers.add(called);
+					refactorings.add(ref);
+				}
+			}
+		}
 		//the statements moved from a C/C++ function to an added function called by the added variant of the function in a sibling preprocessor branch,
 		//with the moved expressions replaced by the parameters of the added function, i.e., __free_pages(virt_to_page(tsk->stack), THREAD_SIZE_ORDER); moved from
 		//free_thread_stack() of #ifdef CONFIG_VMAP_STACK to thread_stack_free_rcu(struct rcu_head *rh) passed to call_rcu() by thread_stack_delayed_free(), which
@@ -3466,6 +3495,28 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		}
 		removedOperations.removeAll(removedOperationsToBeRemoved);
 		addedOperations.removeAll(addedOperationsToBeRemoved);
+	}
+
+	//the code moved between the operations is already reported, i.e., from processCommandLine() to main() (checkstyle 1a2c318e)
+	private static boolean codeMovedBetween(UMLOperationBodyMapper source, UMLOperationBodyMapper target, List<UMLOperationBodyMapper> moveCodeMappers) {
+		for(UMLOperationBodyMapper moveCodeMapper : moveCodeMappers) {
+			if(moveCodeMapper.getContainer1() == source.getContainer1() && moveCodeMapper.getContainer2() == target.getContainer2()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//a statement of the caller calling the operation is not mapped
+	private boolean removedCall(UMLOperationBodyMapper called, UMLOperationBodyMapper caller) {
+		for(AbstractCodeFragment leaf : caller.getNonMappedLeavesT1()) {
+			for(AbstractCall call : leaf.getMethodInvocations()) {
+				if(call.matchesOperation(called.getContainer1(), caller.getContainer1(), this, modelDiff)) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	//a statement removed from the caller and added to the called operation, which is not trivial, i.e., return; return null; break; continue; int i; or throw e;

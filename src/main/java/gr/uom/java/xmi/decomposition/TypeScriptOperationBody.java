@@ -202,6 +202,19 @@ public class TypeScriptOperationBody extends OperationBody {
 		this.activeVariableDeclarations = null;
 	}
 
+	//a class declared in the body of a function is visible to the statements following it, like the classes of the module,
+	//i.e., Foo in (function () { class Foo {...} _class = Foo; }), where babel extracts Foo to _class (babel 3caeeb18)
+	private void addToVisibleClasses(UMLClass umlClass) {
+		for(UMLClass moduleClass : moduleClasses) {
+			if(moduleClass == umlClass) {
+				return;
+			}
+		}
+		//the list is shared with the module and the enclosing functions, where the class is not visible
+		moduleClasses = new ArrayList<>(moduleClasses);
+		moduleClasses.add(umlClass);
+	}
+
 	private void processStatement(String sourceFolder, String filePath, CompositeStatementObject parent,
 			ISwc4jAstModuleItem statement, String fileContent) {
 		for(UMLComment comment : comments) {
@@ -885,6 +898,7 @@ public class TypeScriptOperationBody extends OperationBody {
 			}
 			processTypeScriptClass(sourceFolder, filePath, fileContent, typeDeclarations, umlClass, clazz, comments);
 			addToContainer(container, umlClass);
+			addToVisibleClasses(umlClass);
 			if(container instanceof ModuleContainer) {
 				umlClass.getImportedTypes().addAll(((ModuleContainer)container).getNestedImports());
 			}

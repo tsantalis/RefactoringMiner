@@ -26073,6 +26073,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable rpcOptions : RpcOptions in method protected prepareOnAffectedNodes(ctx TxInvocationContext<?>, command PrepareCommand, recipients Collection<Address>, ignored boolean) : void from class org.infinispan.interceptors.distribution.VersionedDistributionInterceptor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 7011
 }, {
@@ -36624,6 +36631,20 @@
         "type": "Inline Variable",
         "description": "Inline Variable recipient : Recipient in method private getAsynchronousRecipient(context Context, recipientId long) : Recipient from class org.thoughtcrime.securesms.recipients.RecipientProvider",
         "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Code",
+        "description": "Move Code from private getSynchronousRecipient(context Context, recipientId long) : Recipient to package getRecipient(context Context, recipientId long, asynchronous boolean) : Recipient in class org.thoughtcrime.securesms.recipients.RecipientProvider",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Code",
+        "description": "Move Code from private getAsynchronousRecipient(context Context, recipientId long) : Recipient to package getRecipient(context Context, recipientId long, asynchronous boolean) : Recipient in class org.thoughtcrime.securesms.recipients.RecipientProvider",
+        "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
@@ -40871,6 +40892,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable digest : MessageDigest in method public hash(contents byte[]) : Sha256Hash from class org.bitcoinj.core.Sha256Hash",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 1994
 }, {

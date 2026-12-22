@@ -516,6 +516,28 @@
   "firstEndPos" : 805,
   "secondEndPos" : 725
 }, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "reporter",
+  "secondLabel" : "reporter",
+  "firstParentType" : "variable_declaration",
+  "secondParentType" : "parameter",
+  "firstPos" : 435,
+  "secondPos" : 360,
+  "firstEndPos" : 443,
+  "secondEndPos" : 368
+}, {
+  "firstType" : "variable_declaration",
+  "secondType" : "parameter",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "lambda_parameters",
+  "secondParentType" : "function_value_parameters",
+  "firstPos" : 435,
+  "secondPos" : 360,
+  "firstEndPos" : 443,
+  "secondEndPos" : 384
+}, {
   "firstType" : "if_expression",
   "secondType" : "if_expression",
   "firstLabel" : "",

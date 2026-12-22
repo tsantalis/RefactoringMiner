@@ -269,6 +269,14 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 		}
 		List<AbstractCodeFragment> leaves2 = new ArrayList<>(mapper2.getNonMappedLeavesT2());
+		//a returned value, which became the tail expression of a branch, is a candidate even when its mapping follows the block of a lambda,
+		//i.e., return builder after element.labels.forEach { ... } -> builder (leakcanary 50b3d175)
+		for(AbstractCodeMapping mapping : mapper1.getMappings()) {
+			if(mapping instanceof LeafMapping && !leaves1.contains(mapping.getFragment1()) && !mapping.getFragment1().getString().equals(mapping.getFragment2().getString()) &&
+					leaves2.stream().anyMatch(leaf2 -> StringBasedHeuristics.returnedTailExpression(mapping.getFragment1(), leaf2))) {
+				leaves1.add(mapping.getFragment1());
+			}
+		}
 		List<CompositeStatementObject> innerNodes1 = new ArrayList<>(mapper1.getNonMappedInnerNodesT1());
 		List<CompositeStatementObject> innerNodes2 = new ArrayList<>(mapper2.getNonMappedInnerNodesT2());
 		processLeaves(leaves1, leaves2, new LinkedHashMap<String, String>(), false);
@@ -8264,12 +8272,52 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return compositeChildMatchingScore(statement1, statement2, replacementInfo, mappings, removedOperations, addedOperations);
 	}
 
+	//finds the statements mapped in the branches executed when the conditions of the if statements hold, ignoring their else branches
+	private void checkIfBranches(CompositeStatementObjectMapping ifMapping, CompositeStatementObject if1, CompositeStatementObject if2) {
+		if(isIfStatement(if1) && isIfStatement(if2) && if1.getStatements().size() > 0 && if2.getStatements().size() > 0) {
+			boolean mapped = false;
+			boolean mappedElsewhere1 = false;
+			boolean mappedElsewhere2 = false;
+			for(AbstractCodeMapping mapping : mappings) {
+				boolean inside1 = insideIfBranch(mapping.getFragment1(), if1);
+				boolean inside2 = insideIfBranch(mapping.getFragment2(), if2);
+				if(inside1 && inside2) {
+					mapped = true;
+				}
+				else if(inside1) {
+					mappedElsewhere1 |= insideBranchOfAnotherIf(mapping.getFragment2(), if2);
+				}
+				else if(inside2) {
+					mappedElsewhere2 |= insideBranchOfAnotherIf(mapping.getFragment1(), if1);
+				}
+			}
+			ifMapping.setIfBranchesMapped(mapped, mappedElsewhere1, mappedElsewhere2);
+		}
+	}
+
+	private static boolean isIfStatement(CompositeStatementObject composite) {
+		return composite.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT);
+	}
+
+	private static boolean insideIfBranch(AbstractCodeFragment fragment, CompositeStatementObject ifStatement) {
+		return ifStatement.getStatements().get(0).getLocationInfo().subsumes(fragment.getLocationInfo());
+	}
+
+	private static boolean insideBranchOfAnotherIf(AbstractCodeFragment fragment, CompositeStatementObject ifStatement) {
+		CompositeStatementObject parent = fragment.getParent();
+		while(parent != null && !isIfStatement(parent)) {
+			parent = parent.getParent();
+		}
+		return parent != null && !parent.equals(ifStatement) && insideIfBranch(fragment, parent);
+	}
+
 	private CompositeStatementObjectMapping createCompositeMapping(CompositeStatementObject statement1,
 			CompositeStatementObject statement2, Map<String, String> parameterToArgumentMap, double score) {
 		VariableDeclarationContainer container1 = codeFragmentOperationMap1.containsKey(statement1) ? codeFragmentOperationMap1.get(statement1) : this.container1;
 		VariableDeclarationContainer container2 = codeFragmentOperationMap2.containsKey(statement2) ? codeFragmentOperationMap2.get(statement2) : this.container2;
 		CompositeStatementObjectMapping mapping = new CompositeStatementObjectMapping(statement1, statement2, container1, container2, score, identicalCommentsInBody(statement1, statement2));
 		mapping.setArgumentization(argumentization);
+		checkIfBranches(mapping, statement1, statement2);
 		if(ifBecomingElseIf(mapping)) {
 			ifBecomingElseIf.add(mapping);
 		}
@@ -8848,7 +8896,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								mapping.addSubExpressionMappings(replacementInfo.getSubExpressionMappings());
 								extractInlineVariableAnalysis(leaves1, leaves2, leaf1, leaf2, mapping, replacementInfo);
 								mappingSet.add(mapping);
-								if(allIdenticalStatementsHaveSameIndex) {
+								if(allIdenticalStatementsHaveSameIndex && leaf1.getDepth() == leaf2.getDepth()) {
 									break;
 								}
 							}

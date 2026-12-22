@@ -90,6 +90,7 @@ public class MappingOptimizer {
 					}
 				}
 			}
+			skipGroupsOfSingleMapper(oneToManyMappings, oneToManyMappers);
 			optimizeDuplicateMappings(oneToManyMappings, oneToManyMappers, refactorings);
 			oneToManyMappings = new HashMap<>();
 			oneToManyMappers = new HashMap<>();
@@ -115,13 +116,31 @@ public class MappingOptimizer {
 					}
 				}
 			}
+			skipGroupsOfSingleMapper(oneToManyMappings, oneToManyMappers);
 			optimizeDuplicateMappings(oneToManyMappings, oneToManyMappers, refactorings);
+		}
+	}
+
+	//the mappings of the same mapper do not compete with moved code, i.e., var simpleName = element.classSimpleName and simpleName = simpleName.replace("[]", "[ ]")
+	//merged into val simpleName = classSimpleName.replace("[]", "[ ]") of the extracted method styledClassSimpleName() (leakcanary 50b3d175)
+	private static void skipGroupsOfSingleMapper(Map<AbstractCodeFragment, List<AbstractCodeMapping>> oneToManyMappings,
+			Map<AbstractCodeFragment, List<UMLOperationBodyMapper>> oneToManyMappers) {
+		for(Iterator<Map.Entry<AbstractCodeFragment, List<UMLOperationBodyMapper>>> it = oneToManyMappers.entrySet().iterator(); it.hasNext();) {
+			Map.Entry<AbstractCodeFragment, List<UMLOperationBodyMapper>> entry = it.next();
+			List<UMLOperationBodyMapper> mappers = entry.getValue();
+			if(mappers.size() > 1 && mappers.stream().allMatch(mapper -> mapper == mappers.get(0))) {
+				oneToManyMappings.remove(entry.getKey());
+				it.remove();
+			}
 		}
 	}
 
 	private boolean callsExtractedMethod(AbstractCodeFragment fragment, Set<UMLOperationBodyMapper> childMappers) {
 		for(UMLOperationBodyMapper childMapper : childMappers) {
-			if(childMapper.getOperationInvocation() == null || fragment.getString().contains(childMapper.getOperationInvocation().actualString())) {
+			AbstractCall call = childMapper.getOperationInvocation();
+			//the text of the call may be formatted differently from the statement, i.e., imc.Escape(GetKeyboardLayout(0),IME_ESC_HANJA_MODE,uniChar.data()) for
+			//if(imc.Escape(GetKeyboardLayout(0), IME_ESC_HANJA_MODE, uniChar.data())) (notepad-plus-plus e85c3541), so the location of the call is checked too
+			if(call == null || fragment.getString().contains(call.actualString()) || ExtractOperationRefactoring.containsCall(fragment, call)) {
 				return true;
 			}
 		}
@@ -159,19 +178,6 @@ public class MappingOptimizer {
 						return true;
 					}
 				}
-			}
-		}
-		return false;
-	}
-
-	private boolean introducesCall(AbstractCodeMapping mapping) {
-		Set<String> names1 = new LinkedHashSet<String>();
-		for(AbstractCall call : mapping.getFragment1().getMethodInvocations()) {
-			names1.add(call.getName());
-		}
-		for(AbstractCall call : mapping.getFragment2().getMethodInvocations()) {
-			if(!names1.contains(call.getName())) {
-				return true;
 			}
 		}
 		return false;
@@ -345,7 +351,7 @@ public class MappingOptimizer {
 				//or if(!acquireEquipment(shoppingItem)) -> if(!acquireEquipment(shoppingItem, person)) calling the extracted method
 				else if(mapping.getFragment1() instanceof CompositeStatementObject &&
 						(expressionOfComposite = findExpressionOfComposite(oneToManyMappings.keySet(), (CompositeStatementObject)mapping.getFragment1())) != null &&
-						!introducesCall(mapping) && !callsExtractedMethod(mapping.getFragment2(), parentMapper.getChildMappers())) {
+						!callsExtractedMethod(mapping.getFragment2(), parentMapper.getChildMappers())) {
 					oneToManyMappings.get(expressionOfComposite).add(mapping);
 					oneToManyMappers.get(expressionOfComposite).add(parentMapper);
 				}
@@ -607,6 +613,15 @@ public class MappingOptimizer {
 			if(parentMappingOfMovedComposite != -1) {
 				indicesToBeRemoved.add(parentMappingOfMovedComposite);
 			}
+			else if(returnedValueIsTailExpression(mappings)) {
+				//the value is returned unchanged by the tail expression, and not by the statements returning another value,
+				//i.e., return builder -> builder, and not return htmlString with builder inlined (leakcanary 50b3d175)
+				for(int i=0; i<mappings.size(); i++) {
+					if(!StringBasedHeuristics.returnedTailExpression(mappings.get(i).getFragment1(), mappings.get(i).getFragment2()) && !identical.get(i)) {
+						indicesToBeRemoved.add(i);
+					}
+				}
+			}
 			else if(callsExtractedInlinedMethod.contains(true) && callsExtractedInlinedMethod.contains(false)) {
 				int getterCount = 0;
 				int setterCount = 0;
@@ -800,6 +815,15 @@ public class MappingOptimizer {
 			}
 		}
 		updateRefactorings(updatedMappers, refactorings);
+	}
+
+	private static boolean returnedValueIsTailExpression(List<AbstractCodeMapping> mappings) {
+		for(AbstractCodeMapping mapping : mappings) {
+			if(StringBasedHeuristics.returnedTailExpression(mapping.getFragment1(), mapping.getFragment2())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static boolean inlineMapper(UMLOperationBodyMapper mapper) {

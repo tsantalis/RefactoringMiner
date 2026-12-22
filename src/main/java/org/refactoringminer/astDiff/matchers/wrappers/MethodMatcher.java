@@ -1446,6 +1446,8 @@ public class MethodMatcher extends BodyMapperMatcher{
         matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.FUNCTION_BODY,LANG2.FUNCTION_BODY);
         if (matched != null) {
             mappingStore.addMapping(matched.first,matched.second);
+            //a body having only comments has no statements to map its statements node, i.e., override suspend fun refreshTasks() { // NO-OP } (architecture-samples a3d0c076)
+            BodyMapperMatcher.matchEmptyStatements(matched.first, matched.second, mappingStore, LANG1, LANG2);
         }
         matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.STATEMENT_BLOCK,LANG2.STATEMENT_BLOCK);
         if (matched != null) {

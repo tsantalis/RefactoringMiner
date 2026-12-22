@@ -363,6 +363,37 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return agreement;
 	}
 
+	//the statements differ only in string literals, which contain the entire text of the string literal they are replaced with, or the other way around,
+	//but not msg = '`events` cannot have zero length if `alphabet` is `None`' -> msg += '`alphabet` is `None`' (dit 4b99425d)
+	private boolean extendedStringLiteral() {
+		boolean found = false;
+		String statement = getFragment1().getString();
+		for(Replacement r : getReplacements()) {
+			if(r.getType().equals(ReplacementType.STRING_LITERAL)) {
+				statement = statement.replace(r.getBefore(), r.getAfter());
+				String before = textOfStringLiteral(r.getBefore());
+				String after = textOfStringLiteral(r.getAfter());
+				if(before.isBlank() || after.isBlank() || (!before.contains(after) && !after.contains(before))) {
+					return false;
+				}
+				found = true;
+			}
+		}
+		return found && statement.equals(getFragment2().getString());
+	}
+
+	private static String textOfStringLiteral(String literal) {
+		int start = 0, end = literal.length();
+		while(start < end && (literal.charAt(start) == '"' || literal.charAt(start) == '\'' || literal.charAt(start) == '`')) {
+			start++;
+		}
+		while(end > start && (literal.charAt(end - 1) == '"' || literal.charAt(end - 1) == '\'' || literal.charAt(end - 1) == '`')) {
+			end--;
+		}
+		return literal.substring(start, end);
+	}
+
+
 	@Override
 	public int compareTo(LeafMapping o) {
 		CompositeReplacement compositeReplacement1 = this.containsCompositeReplacement();
@@ -568,6 +599,15 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 							else if(identicalStringLiterals2)
 								return 1;
 						}
+					}
+				}
+				//a string literal extended with additional text is preferred over a modified string literal,
+				//i.e., "<i>$referenceName</i>" -> "static <i>$referenceName</i>" over "<i>$referenceName</i>" -> "<b>$referenceName</b>" (leakcanary 50b3d175)
+				if(intersection.size() == 1 && intersection.contains(ReplacementType.STRING_LITERAL)) {
+					boolean extendedStringLiteral1 = this.extendedStringLiteral();
+					boolean extendedStringLiteral2 = o.extendedStringLiteral();
+					if(extendedStringLiteral1 != extendedStringLiteral2) {
+						return extendedStringLiteral1 ? -1 : 1;
 					}
 				}
 				if(intersection.size() == 1 && intersection.contains(ReplacementType.STRING_LITERAL) && this.stringLiteralRatio() > 0.5 && o.stringLiteralRatio() > 0.5) {

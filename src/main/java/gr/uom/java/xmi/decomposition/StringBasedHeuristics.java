@@ -22,6 +22,7 @@ import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.util.PathFileUtils;
 import org.refactoringminer.util.PrefixSuffixUtils;
 
+import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.LeafType;
@@ -190,6 +191,38 @@ public class StringBasedHeuristics {
 		return code2;
 	}
 
+	private static String kotlinIfExpression(TernaryOperatorExpression ternary) {
+		return "if (" + ternary.getCondition().getString() + ") " + ternary.getThenExpression().getString() + " else " + ternary.getElseExpression().getString();
+	}
+
+	//a branch of the Kotlin if expression replacing a Java ternary operator is not matched on its own, since the statement having the if expression as its value
+	//matches the statement with the ternary operator, i.e., newline = newline != -1 ? newline : length; -> newline = if (newline != -1) newline else length
+	protected static boolean branchOfIfExpressionReplacingTernary(AbstractCodeFragment statement2, UMLOperationBodyMapper mapper) {
+		if(!mapper.LANG1.equals(Constants.JAVA) || !mapper.LANG2.equals(Constants.KOTLIN) || mapper.getContainer1().getBody() == null) {
+			return false;
+		}
+		CompositeStatementObject ifStatement = statement2.getParent();
+		while(ifStatement != null && !ifStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT)) {
+			ifStatement = ifStatement.getParent();
+		}
+		if(ifStatement == null || ifStatement.getParent() == null) {
+			return false;
+		}
+		for(AbstractStatement statement : ifStatement.getParent().getStatements()) {
+			if(statement != ifStatement && statement.getLocationInfo().subsumes(ifStatement.getLocationInfo())) {
+				String statementWithValue = statement.getString().replaceAll("\\s+", " ");
+				for(AbstractCodeFragment leaf1 : mapper.getContainer1().getBody().getCompositeStatement().getLeaves()) {
+					for(TernaryOperatorExpression ternary : leaf1.getTernaryOperatorExpressions()) {
+						if(statementWithValue.contains(kotlinIfExpression(ternary))) {
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	protected static boolean javaToKotlin(String s1, String s2, AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			ReplacementInfo info, Constants LANG1, Constants LANG2) {
 		if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN)) {
@@ -231,7 +264,7 @@ public class StringBasedHeuristics {
 			for(TernaryOperatorExpression ternary1 : statement1.getTernaryOperatorExpressions()) {
 				//Java ternary operator replaced with Kotlin if expression, i.e., x != null ? a : b -> if (x != null) a else b
 				String before = ternary1.getString();
-				String after = "if (" + ternary1.getCondition().getString() + ") " + ternary1.getThenExpression().getString() + " else " + ternary1.getElseExpression().getString();
+				String after = kotlinIfExpression(ternary1);
 				if(temp.contains(before) && s2.replaceAll("\\s+", " ").contains(after)) {
 					temp = temp.replace(before, after);
 					appliedReplacements.add(new Replacement(before, after, ReplacementType.VARIABLE_NAME));
@@ -3496,6 +3529,29 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	//the statements read properties of different objects without having any name in common, although their names are replaced one by one,
+	//i.e., classObj = classObj.superClassObj and val parentClassName = instance.classHierarchy[1].className
+	private static boolean propertiesOfDifferentObjects(AbstractCodeFragment statement1, AbstractCodeFragment statement2, String assignment1, String assignment2) {
+		int property1 = assignment1.lastIndexOf(".");
+		int property2 = assignment2.lastIndexOf(".");
+		return property1 != -1 && property2 != -1 && !assignment1.substring(property1).equals(assignment2.substring(property2)) &&
+				onlyVariables(statement1) && onlyVariables(statement2) && Collections.disjoint(variableNames(statement1), variableNames(statement2));
+	}
+
+	private static boolean onlyVariables(AbstractCodeFragment statement) {
+		return statement.getMethodInvocations().isEmpty() && statement.getCreations().isEmpty() && statement.getInfixExpressions().isEmpty() &&
+				statement.getTernaryOperatorExpressions().isEmpty() && statement.getStringLiterals().isEmpty() && statement.getLambdas().isEmpty();
+	}
+
+	//the names in the variables and field accesses of the statement, i.e., me, chart and data for me.chart.data
+	private static Set<String> variableNames(AbstractCodeFragment statement) {
+		Set<String> names = new LinkedHashSet<>();
+		for(LeafExpression variable : statement.getVariables()) {
+			names.addAll(Arrays.asList(variable.getString().split("\\.")));
+		}
+		return names;
+	}
+
 	protected static boolean variableAssignmentWithEverythingReplaced(AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			ReplacementInfo replacementInfo, UMLOperationBodyMapper mapper) {
 		Constants LANG1 = mapper.LANG1;
@@ -3715,6 +3771,11 @@ public class StringBasedHeuristics {
 			}
 			if(inv1 != null && inv2 != null) {
 				equalArguments = inv1.equalArguments(inv2) && inv1.arguments().size() > 0;
+			}
+			//an assignment and the declaration of another variable
+			if(statement1.getVariableDeclarations().size() != statement2.getVariableDeclarations().size() && variableRename &&
+					propertiesOfDifferentObjects(statement1, statement2, assignment1, assignment2)) {
+				rightHandSideReplacement = true;
 			}
 			if(typeReplacement && !compatibleTypes && variableRename && classInstanceCreationReplacement && !equalArguments) {
 				return true;
@@ -4055,7 +4116,7 @@ public class StringBasedHeuristics {
 	}
 
 	protected static boolean variableDeclarationsWithEverythingReplaced(List<VariableDeclaration> variableDeclarations1,
-			List<VariableDeclaration> variableDeclarations2, ReplacementInfo replacementInfo, Constants LANG1, Constants LANG2, VariableDeclarationContainer container1, VariableDeclarationContainer container2) {
+			List<VariableDeclaration> variableDeclarations2, ReplacementInfo replacementInfo, Constants LANG1, Constants LANG2, VariableDeclarationContainer container1, VariableDeclarationContainer container2, UMLAbstractClassDiff classDiff) {
 		if(variableDeclarations1.size() == 1 && variableDeclarations2.size() == 1) {
 			boolean typeReplacement = false, variableRename = false, initializerReplacement = false, nullInitializer = false, zeroArgumentClassInstantiation = false, classInstantiationArgumentReplacement = false;
 			VariableDeclaration v1 = variableDeclarations1.get(0);
@@ -4073,7 +4134,7 @@ public class StringBasedHeuristics {
 					AbstractCall creation1 = initializer1.getCreations().get(0);
 					AbstractCall creation2 = initializer2.getCreations().get(0);
 					if(creation1.arguments().size() == 0 && creation2.arguments().size() == 0) {
-						zeroArgumentClassInstantiation = true;
+						zeroArgumentClassInstantiation = !kotlinCreationsOfSameOrReplacedClass(creation1, creation2, LANG1, LANG2, classDiff);
 					}
 					else if(creation1.arguments().size() == 1 && creation2.arguments().size() == 1) {
 						String argument1 = creation1.arguments().get(0);
@@ -4150,6 +4211,25 @@ public class StringBasedHeuristics {
 		}
 		return false;
 	}
+
+	//the type of a Kotlin variable declared without a type is the class it is initialized with, so the type supports the match,
+	//i.e., val fieldsBuffer = Buffer() -> val valuesBuffer = Buffer()
+	//or val emptySource = FakeDataSource() -> val emptyRemoteSource = FakeNetworkDataSource(), when FakeDataSource is removed and FakeNetworkDataSource is added,
+	//as the renamed classes are not known yet, when the methods of the common classes are matched
+	private static boolean kotlinCreationsOfSameOrReplacedClass(AbstractCall call1, AbstractCall call2, Constants LANG1, Constants LANG2, UMLAbstractClassDiff classDiff) {
+		if(LANG1.equals(Constants.KOTLIN) && LANG2.equals(Constants.KOTLIN) && call1 instanceof ObjectCreation creation1 && call2 instanceof ObjectCreation creation2) {
+			String class1 = creation1.getType().getClassType();
+			String class2 = creation2.getType().getClassType();
+			UMLModelDiff modelDiff = classDiff != null ? classDiff.getModelDiff() : null;
+			return class1.equals(class2) || (modelDiff != null && containsClass(modelDiff.getRemovedClasses(), class1) && containsClass(modelDiff.getAddedClasses(), class2));
+		}
+		return false;
+	}
+
+	private static boolean containsClass(List<UMLClass> classes, String nonQualifiedName) {
+		return classes.stream().anyMatch(umlClass -> umlClass.getNonQualifiedName().equals(nonQualifiedName));
+	}
+
 
 	private static boolean nestedCallReplacedWithEntireInitializer(String nested, String entire, AbstractExpression initializer1, AbstractExpression initializer2) {
 		AbstractCall call1 = initializer1.invocationCoveringEntireFragment();
@@ -6222,5 +6302,71 @@ public class StringBasedHeuristics {
 			}
 		}
 		return false;
+	}
+
+	//a returned Kotlin try expression replaced with the value of its try block, or an argument of it, or the reverse, i.e.,
+	//return@withContext try { Success(tasksDao.getTasks()) } catch (e: Exception) { Error(e) } -> return@withContext tasksDao.getTasks()
+	protected static boolean returnedTryReplacedWithItsValue(AbstractCodeFragment statement1, AbstractCodeFragment statement2, Constants LANG1, Constants LANG2) {
+		return LANG1.equals(Constants.KOTLIN) && LANG2.equals(Constants.KOTLIN) &&
+				(returnedTryWithValue(statement1, statement2) || returnedTryWithValue(statement2, statement1));
+	}
+
+	private static boolean returnedTryWithValue(AbstractCodeFragment statementWithTry, AbstractCodeFragment statement) {
+		if(!statementWithTry.getString().startsWith("return") || !statement.getString().startsWith("return") || statementWithTry.getParent() == null) {
+			return false;
+		}
+		//the returned try is a composite placed before the return statement
+		for(AbstractStatement sibling : statementWithTry.getParent().getStatements()) {
+			if(sibling instanceof TryStatementObject tryStatement && statementWithTry.getLocationInfo().subsumes(tryStatement.getLocationInfo()) && !tryStatement.getStatements().isEmpty()) {
+				int start = statementWithTry.getString().indexOf("try");
+				AbstractStatement lastStatement = tryStatement.getStatements().get(tryStatement.getStatements().size()-1);
+				if(start == -1 || !statement.getString().startsWith(statementWithTry.getString().substring(0, start))) {
+					return false;
+				}
+				String returned = statement.getString().substring(start).strip();
+				if(lastStatement.getString().strip().equals(returned)) {
+					return true;
+				}
+				AbstractCall value = lastStatement.invocationCoveringEntireFragment();
+				return value != null && value.arguments().contains(returned);
+			}
+		}
+		return false;
+	}
+
+	//a returned value became the tail expression of a branch used as a value, or the other way around, i.e., return builder -> builder of
+	//titleView.text = when { position < count - 1 -> { val builder = ...; builder } }, when the statements of the method moved to the branch (leakcanary 50b3d175)
+	protected static boolean returnedValueIsTailExpression(AbstractCodeFragment statement1, AbstractCodeFragment statement2, UMLOperationBodyMapper mapper) {
+		if(!returnedTailExpression(statement1, statement2)) {
+			return false;
+		}
+		//a returned variable corresponds to the variable with the same name, only if their declarations correspond to each other
+		AbstractCodeFragment tail = isTailExpression(statement1) ? statement1 : statement2;
+		String value = tail.getString().strip();
+		if(tail.getVariables().size() == 1 && tail.getVariables().get(0).getString().equals(value)) {
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				if(mapping.getFragment1().getVariableDeclaration(value) != null && mapping.getFragment2().getVariableDeclaration(value) != null) {
+					return true;
+				}
+			}
+			return false;
+		}
+		return true;
+	}
+
+	private static boolean isTailExpression(AbstractCodeFragment fragment) {
+		return fragment instanceof StatementObject statement && statement.isTailExpression();
+	}
+
+	//one of the statements returns the value of the other one, which is the tail expression of a branch, i.e., return builder and builder
+	public static boolean returnedTailExpression(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		boolean tail1 = isTailExpression(statement1);
+		if(tail1 == isTailExpression(statement2)) {
+			return false;
+		}
+		AbstractCodeFragment returned = tail1 ? statement2 : statement1;
+		AbstractCodeFragment tail = tail1 ? statement1 : statement2;
+		Constants LANG = PathFileUtils.getLang(returned.getLocationInfo().getFilePath());
+		return returned.getString().equals(LANG.RETURN_SPACE + tail.getString().strip() + LANG.STATEMENT_TERMINATION);
 	}
 }

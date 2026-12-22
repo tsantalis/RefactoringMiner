@@ -302,6 +302,20 @@ public class ReplacementAlgorithm {
 		return false;
 	}
 
+	//the size of hasSize is the value asserted for the size of the collection, i.e., numElements of assertEquals(numElements, map.size()) and assertThat(map).hasSize(numElements),
+	//or 2 of assertThat(list.size(), is(2)) and assertThat(list).hasSize(2), but not i + 1 of assertEquals(i + 1, map.size()) and assertThat(map).hasSize(numElements) (flink 62f44e01)
+	private static boolean assertsSize(AbstractCall assertion, AbstractCall hasSize) {
+		if(hasSize.arguments().size() == 1) {
+			String size = hasSize.arguments().get(0);
+			for(String argument : assertion.arguments()) {
+				if(argument.equals(size) || argument.endsWith("(" + size + ")")) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	//the comparison operator asserted by a fluent assertion, i.e., " < " for assertThat(x).isLessThan(y)
 	private static String comparisonOperatorOfAssertion(String name) {
 		switch(name) {
@@ -4819,7 +4833,7 @@ public class ReplacementAlgorithm {
 										}
 										else if(arg.endsWith(".size()") || arg.endsWith(".size")) {
 											String before = arg.substring(0, arg.lastIndexOf(".size"));
-											if(operationBodyMapper.getArgumentizedString(statement2).contains(before)) {
+											if(operationBodyMapper.getArgumentizedString(statement2).contains(before) && assertsSize(invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2)) {
 												Replacement replacement = new MethodInvocationReplacement(
 														invocationCoveringTheEntireStatement1.actualString(), invocation2.actualString(),
 														invocationCoveringTheEntireStatement1, invocation2, ReplacementType.ASSERTION_CONVERSION);
@@ -4990,7 +5004,7 @@ public class ReplacementAlgorithm {
 										}
 										else if(arg.endsWith(".size()") || arg.endsWith(".size")) {
 											String before = arg.substring(0, arg.lastIndexOf(".size"));
-											if(operationBodyMapper.getArgumentizedString(statement1).contains(before)) {
+											if(operationBodyMapper.getArgumentizedString(statement1).contains(before) && assertsSize(invocationCoveringTheEntireStatement2, invocationCoveringTheEntireStatement1)) {
 												Replacement replacement = new MethodInvocationReplacement(
 														invocation1.actualString(), invocationCoveringTheEntireStatement2.actualString(),
 														invocation1, invocationCoveringTheEntireStatement2, ReplacementType.ASSERTION_CONVERSION);

@@ -130,7 +130,9 @@ public class CompositeMatcher extends BasicTreeMatcher implements TreeMatcher {
 		if (tree.getType().name.equals(LANG.FOR_STATEMENT)) return cpy;
 		for (VariableDeclaration variableDeclaration : fragment.getVariableDeclarations()) {
 			Tree varTree = TreeUtilFunctions.findByLocationInfo(tree, variableDeclaration.getLocationInfo(),LANG);
-			if (varTree == null) continue;
+			//a variable declared inside an expression is already copied with it, i.e., val x = f() in when (val x = f()) and foo in if (o instanceof Foo foo),
+			//while two copies of the same nodes compete for the same counterparts
+			if (varTree == null || cpyMap.containsValue(varTree)) continue;
 			Tree varCopy = TreeUtilFunctions.deepCopyWithMap(varTree, cpyMap);
 			cpy.addChild(varCopy);
 		}

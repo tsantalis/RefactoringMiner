@@ -119,7 +119,8 @@ import gr.uom.java.xmi.diff.UMLTypeParameterDiff;
 
 public abstract class UMLType implements Serializable, AnnotationProvider {
 	private LocationInfo locationInfo;
-	private int arrayDimension;
+	//the operators applied on this type, from the outermost to the innermost one, in an immutable list, which is shared with the clones of the type
+	private List<TypeOperator> operators = Collections.emptyList();
 	private boolean parameterized;
 	private boolean nullable;
 	//the C++ text written after the type arguments, which are not the end of the type, i.e., & in const std::vector<int>&, or null
@@ -133,7 +134,31 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	public int getArrayDimension() {
-		return this.arrayDimension;
+		int arrayDimension = 0;
+		for(int i=0; i<operators.size(); i++) {
+			if(operators.get(i).kind() == TypeOperator.Kind.ARRAY) {
+				arrayDimension++;
+			}
+		}
+		return arrayDimension;
+	}
+
+	public List<TypeOperator> getOperators() {
+		return operators;
+	}
+
+	//applies an operator on this type together with its current operators
+	void applyOperator(TypeOperator operator) {
+		List<TypeOperator> list = new ArrayList<>(operators.size() + 1);
+		list.add(operator);
+		list.addAll(operators);
+		operators = List.copyOf(list);
+	}
+
+	private void addArrayDimensions(int dimensions) {
+		for(int i=0; i<dimensions; i++) {
+			applyOperator(TypeOperator.ARRAY_DIMENSION);
+		}
 	}
 
 	public void addTypeArgument(UMLType typeArgument) {
@@ -167,7 +192,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	public void setVarargs() {
-		arrayDimension++;
+		addArrayDimensions(1);
 	}
 
 	public boolean isNullable() {
@@ -241,11 +266,11 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(!Objects.equals(this.suffix, typeObject.suffix))
 			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
-			return this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
+			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() != typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
 		return false;
 	}
 
@@ -253,13 +278,13 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(!Objects.equals(this.suffix, typeObject.suffix))
 			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
-			return this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
+			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && this.typeArgumentsToString().equals("<?>") && !typeObject.isParameterized())
-			return this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
+			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
 		else if(!this.isParameterized() && typeObject.isParameterized() && typeObject.typeArgumentsToString().equals("<?>"))
-			return this.arrayDimension == typeObject.arrayDimension && this.annotations.equals(typeObject.annotations);
+			return this.getArrayDimension() == typeObject.getArrayDimension() && this.annotations.equals(typeObject.annotations);
 		return false;
 	}
 
@@ -288,6 +313,60 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		}
 		return false;
 	}
+	/**
+	 * Whether this type did not change to the given one. In contrast to {@link #equalsQualified(UMLType)}, which is meant for matching,
+	 * it also compares the operators that are not part of equality, i.e., ? in String?, in all parts of the types.
+	 */
+	public boolean unchanged(UMLType type) {
+		return equalsQualified(type) && equalOperators(type);
+	}
+
+	//the operators of two languages are not comparable, i.e., the Java String corresponds to both String and String? in Kotlin
+	public boolean equalOperators(UMLType type) {
+		if(this.getClass() != type.getClass() || !sameLanguage(type)) {
+			return true;
+		}
+		List<TypeOperator> thisOperators = operatorsNotPartOfEquality();
+		List<TypeOperator> otherOperators = type.operatorsNotPartOfEquality();
+		if(thisOperators.size() != otherOperators.size()) {
+			return false;
+		}
+		for(int i=0; i<thisOperators.size(); i++) {
+			if(!thisOperators.get(i).sameOperator(otherOperators.get(i))) {
+				return false;
+			}
+		}
+		List<UMLType> thisComponents = this.components();
+		List<UMLType> otherComponents = type.components();
+		//the equal types with a different number of components have no corresponding components, i.e., List<?> and List
+		if(thisComponents.size() == otherComponents.size()) {
+			for(int i=0; i<thisComponents.size(); i++) {
+				if(!thisComponents.get(i).equalOperators(otherComponents.get(i))) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private List<TypeOperator> operatorsNotPartOfEquality() {
+		if(operators.isEmpty()) {
+			return operators;
+		}
+		List<TypeOperator> list = new ArrayList<>(operators);
+		list.removeIf(operator -> operator.kind().isPartOfEquality());
+		return list;
+	}
+
+	protected boolean sameLanguage(UMLType type) {
+		return true;
+	}
+
+	//the types this type consists of, in the order they are written
+	protected List<UMLType> components() {
+		return typeArguments;
+	}
+
 	public boolean equalsWithSubType(UMLType type) {
 		if(this.getClass() == type.getClass()) {
 			return this.equals(type);
@@ -379,7 +458,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		}
 		UMLType typeObject = new LeafType(qualifiedName, LANG);
 		typeObject.suffix = suffix;
-		typeObject.arrayDimension = arrayDimension;
+		typeObject.addArrayDimensions(arrayDimension);
 		typeObject.typeArguments = typeArgumentDecomposition.isEmpty() ? Collections.emptyList() : typeArgumentDecomposition;
 		typeObject.parameterized = parameterized;
 		typeObject.locationInfo = location;
@@ -473,7 +552,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	public static UMLType extractTypeObject(CompilationUnit cu, String sourceFolder, String filePath, Type type, int extraDimensions, String javaFileContent) {
 		UMLType umlType = extractTypeObject(cu, sourceFolder, filePath, type, javaFileContent);
 		umlType.locationInfo = new LocationInfo(cu, sourceFolder, filePath, type, CodeElementType.TYPE);
-		umlType.arrayDimension += extraDimensions;
+		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
 	}
 
@@ -536,7 +615,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 					arrayType.addAnnotation(new UMLAnnotation(cu, sourceFolder, filePath, annotation, javaFileContent));
 				}
 			}
-			arrayType.arrayDimension = array.getDimensions();
+			arrayType.addArrayDimensions(array.getDimensions());
 			return arrayType;
 		}
 		else if(type instanceof ParameterizedType) {
@@ -608,7 +687,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		UMLType umlType = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, type);
 		if (!(umlType instanceof InferredType)) {
 			umlType.locationInfo = new LocationInfo(ktFile, sourceFolder, filePath, type, CodeElementType.TYPE);
-			umlType.arrayDimension += extraDimensions;
+			umlType.addArrayDimensions(extraDimensions);
 		}
 		return umlType;
 	}
@@ -706,7 +785,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, Swc4jAstIdent type, int extraDimensions) {
 		UMLType umlType = UMLType.extractTypeObject(type.getSym(), PathFileUtils.getLang(filePath));
 		umlType.locationInfo = new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent);
-		umlType.arrayDimension += extraDimensions;
+		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
 	}
 
@@ -737,7 +816,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		UMLType umlType = extractTypeObject(type, sourceFolder, filePath, fileContent);
 		if (!(umlType instanceof InferredType)) {
 			umlType.locationInfo = new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent);
-			umlType.arrayDimension += extraDimensions;
+			umlType.addArrayDimensions(extraDimensions);
 		}
 		return umlType;
 	}
@@ -760,7 +839,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		}
 		else if(type instanceof Swc4jAstTsArrayType arrayType) {
 			UMLType elementType = extractTypeObject(arrayType.getElemType(), sourceFolder, filePath, fileContent);
-			elementType.arrayDimension += 1;
+			elementType.addArrayDimensions(1);
 			return elementType;
 		}
 		else if(type instanceof Swc4jAstTsConditionalType conditionalType) {
@@ -1061,11 +1140,11 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			}
 			UMLType umlType = new LeafType(typeText + " (" + pointer + ")(" + String.join(", ", parameterTypes) + ")", PathFileUtils.getLang(filePath));
 			umlType.locationInfo = locationInfo;
-			umlType.arrayDimension += extraDimensions;
+			umlType.addArrayDimensions(extraDimensions);
 			return umlType;
 		}
 		UMLType umlType = UMLType.extractTypeObject(typeText, "<", ">", locationInfo, PathFileUtils.getLang(filePath));
-		umlType.arrayDimension += extraDimensions;
+		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
 	}
 
@@ -1182,7 +1261,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		typeText = typeText.replace("::", ".");
 		LocationInfo locationInfo = cppTypeLocation(sourceFolder, filePath, declSpecifier, CodeElementType.TYPE, fileContent);
 		UMLType umlType = UMLType.extractTypeObject(typeText, "<", ">", locationInfo, PathFileUtils.getLang(filePath));
-		umlType.arrayDimension += extraDimensions;
+		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
 	}
 

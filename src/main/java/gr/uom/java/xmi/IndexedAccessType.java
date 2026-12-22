@@ -1,5 +1,7 @@
 package gr.uom.java.xmi;
 
+import java.util.List;
+
 public class IndexedAccessType extends UMLType {
 	private UMLType objectType;
 	private UMLType indexType;
@@ -15,6 +17,11 @@ public class IndexedAccessType extends UMLType {
 
 	public UMLType getIndexType() {
 		return indexType;
+	}
+
+	@Override
+	protected List<UMLType> components() {
+		return List.of(objectType, indexType);
 	}
 
 	@Override

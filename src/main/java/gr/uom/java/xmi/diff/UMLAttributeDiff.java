@@ -141,7 +141,7 @@ public class UMLAttributeDiff implements UMLDocumentationDiffProvider {
 			visibilityChanged = true;
 		if(removedAttribute.getType() != null && addedAttribute.getType() != null && !removedAttribute.getType().equals(addedAttribute.getType()))
 			typeChanged = true;
-		else if(removedAttribute.getType() != null && addedAttribute.getType() != null && !removedAttribute.getType().equalsQualified(addedAttribute.getType()))
+		else if(removedAttribute.getType() != null && addedAttribute.getType() != null && !removedAttribute.getType().unchanged(addedAttribute.getType()))
 			qualifiedTypeChanged = true;
 		if(removedAttribute.getType() != null && addedAttribute.getType() != null && !removedAttribute.getType().toString().equals(addedAttribute.getType().toString()))
 			typeChanged = true;

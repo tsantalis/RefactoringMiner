@@ -2690,7 +2690,7 @@ public class VariableReplacementAnalysis {
 				}
 			}
 			if(!skip) {
-				if(!equalType(variableDeclaration2, variableDeclaration1) || !variableDeclaration1.equalQualifiedType(variableDeclaration2) || !typeArguments1.equals(typeArguments2)) {
+				if(!equalType(variableDeclaration2, variableDeclaration1) || !variableDeclaration1.getType().unchanged(variableDeclaration2.getType()) || !typeArguments1.equals(typeArguments2)) {
 					skip = variableDeclaration1.isParameter() && variableDeclaration2.isParameter() && !operation1.getParameterDeclarationList().contains(variableDeclaration1) && !operation2.getParameterDeclarationList().contains(variableDeclaration2);
 					if(!skip) {
 						ChangeVariableTypeRefactoring refactoring = new ChangeVariableTypeRefactoring(variableDeclaration1, variableDeclaration2, operation1, operation2, variableReferences, insideExtractedOrInlinedMethod);

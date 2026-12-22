@@ -39,6 +39,11 @@ public class ListCompositeType extends UMLType {
 	}
 
 	@Override
+	protected List<UMLType> components() {
+		return types;
+	}
+
+	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;

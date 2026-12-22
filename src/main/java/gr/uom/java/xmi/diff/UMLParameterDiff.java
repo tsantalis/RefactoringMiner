@@ -44,7 +44,7 @@ public class UMLParameterDiff {
 		this.nameChanged = false;
 		if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().equals(addedParameter.getType()))
 			typeChanged = true;
-		else if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().equalsQualified(addedParameter.getType()))
+		else if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().unchanged(addedParameter.getType()))
 			qualifiedTypeChanged = true;
 		if(!typeChanged && !qualifiedTypeChanged) {
 			if(removedParameter.isVarargs() && !addedParameter.isVarargs()) {
@@ -78,7 +78,7 @@ public class UMLParameterDiff {
 		this.nameChanged = false;
 		if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().equals(addedParameter.getType()))
 			typeChanged = true;
-		else if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().equalsQualified(addedParameter.getType()))
+		else if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().unchanged(addedParameter.getType()))
 			qualifiedTypeChanged = true;
 		if(!typeChanged && !qualifiedTypeChanged) {
 			UMLParameter removedUMLParameter = null;

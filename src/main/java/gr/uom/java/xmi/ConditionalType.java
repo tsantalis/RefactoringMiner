@@ -1,5 +1,7 @@
 package gr.uom.java.xmi;
 
+import java.util.List;
+
 //a TypeScript conditional type, i.e., C extends Check<infer T> ? T : never
 public class ConditionalType extends UMLType {
 	private UMLType checkType;
@@ -28,6 +30,11 @@ public class ConditionalType extends UMLType {
 
 	public UMLType getFalseType() {
 		return falseType;
+	}
+
+	@Override
+	protected List<UMLType> components() {
+		return List.of(checkType, extendsType, trueType, falseType);
 	}
 
 	@Override

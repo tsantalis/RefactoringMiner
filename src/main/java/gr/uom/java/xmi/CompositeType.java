@@ -1,5 +1,8 @@
 package gr.uom.java.xmi;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class CompositeType extends UMLType {
 	private UMLType leftType;
 	private LeafType rightType;
@@ -18,6 +21,16 @@ public class CompositeType extends UMLType {
 	}
 
 	//the hash code is computed as in LeafType, so that the CompositeType has the same hash code with an equal LeafType of another language (see LeafType.equalsCompositeTypeInOtherLanguage)
+	@Override
+	protected List<UMLType> components() {
+		List<UMLType> components = new ArrayList<>();
+		if(leftType != null)
+			components.add(leftType);
+		if(rightType != null)
+			components.add(rightType);
+		return components;
+	}
+
 	@Override
 	public int hashCode() {
 		int result = 17;

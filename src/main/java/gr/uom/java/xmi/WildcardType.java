@@ -1,5 +1,7 @@
 package gr.uom.java.xmi;
 
+import java.util.List;
+
 public class WildcardType extends UMLType {
 	private UMLType bound;
 	private boolean upperBound;
@@ -7,6 +9,11 @@ public class WildcardType extends UMLType {
 	public WildcardType(UMLType bound, boolean upperBound) {
 		this.bound = bound;
 		this.upperBound = upperBound;
+	}
+
+	@Override
+	protected List<UMLType> components() {
+		return bound != null ? List.of(bound) : List.of();
 	}
 
 	@Override

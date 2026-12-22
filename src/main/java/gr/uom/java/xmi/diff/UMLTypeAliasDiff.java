@@ -17,7 +17,7 @@ public class UMLTypeAliasDiff {
 		if(!removedTypeAlias.getNonQualifiedName().equals(addedTypeAlias.getNonQualifiedName())) {
 			nameChanged = true;
 		}
-		if(!removedTypeAlias.getRightType().equals(addedTypeAlias.getRightType())) {
+		if(!removedTypeAlias.getRightType().equals(addedTypeAlias.getRightType()) || !removedTypeAlias.getRightType().equalOperators(addedTypeAlias.getRightType())) {
 			typeChanged = true;
 		}
 		if(removedTypeAlias.getVisibility() != addedTypeAlias.getVisibility()) {

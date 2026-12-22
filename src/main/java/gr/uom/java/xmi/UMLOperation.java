@@ -873,7 +873,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		UMLParameter thisReturnParameter = this.getReturnParameter();
 		UMLParameter otherReturnParameter = operation.getReturnParameter();
 		if(thisReturnParameter != null && otherReturnParameter != null)
-			return thisReturnParameter.equalsQualified(otherReturnParameter);
+			return thisReturnParameter.equalsQualified(otherReturnParameter) && thisReturnParameter.getType().unchanged(otherReturnParameter.getType());
 		else if(thisReturnParameter == null && otherReturnParameter == null)
 			return true;
 		else

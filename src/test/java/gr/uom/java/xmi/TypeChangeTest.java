@@ -1,0 +1,338 @@
+package gr.uom.java.xmi;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
+import org.junit.jupiter.api.Test;
+
+//the changes of a type that are reported in each language, and the locations of the types inside a type (step 0 of documentation/type-model-spike.md);
+//the changes that are not reported yet are listed as gaps, so that the test fails when a gap is closed and its line should be deleted
+public class TypeChangeTest {
+	private static final String PARAMETER = "Change Parameter Type", RETURN = "Change Return Type", FIELD = "Change Attribute Type", VARIABLE = "Change Variable Type";
+
+	@Test
+	public void java() throws Exception {
+		Map<String, String> code = code("class C { int f(%s m) { int n = g(m); return n; } }", "class C { %s f(int m) { int n = g(m); return h(n); } }",
+				"class C { %s m; int f() { int n = g(m); return n; } }", "class C { int f() { %s m = h(); int n = g(m); return n; } }");
+		check("a/A.java", code, """
+				int ==> long
+				List<A> ==> List<B>
+				Map<K,List<A>> ==> Map<K,List<B>>
+				A[] ==> A[][]
+				A[] ==> A
+				java.util.List<A> ==> java.awt.List<A>
+				List<? extends A> ==> List<? super A>
+				List<?> ==> List<A>
+				Outer.A ==> Outer.B
+				Outer.A<X> ==> Outer.A<Y>
+				""", Map.of());
+	}
+
+	@Test
+	public void kotlin() throws Exception {
+		Map<String, String> code = code("fun f(m: %s): Int { val n = g(m)\n return n }", "fun f(m: Int): %s { val n = g(m)\n return h(n) }",
+				"class C { val m: %s = q()\n fun f(): Int { val n = g(m)\n return n } }", "fun f(): Int { val m: %s = q()\n val n = g(m)\n return n }");
+		check("a/a.kt", code, """
+				Int ==> Long
+				List<A> ==> List<B>
+				Map<K, List<A>> ==> Map<K, List<B>>
+				A? ==> A
+				List<A?> ==> List<A>
+				List<A>? ==> List<A>
+				Array<A> ==> List<A>
+				(A) -> B ==> (A) -> C
+				(A) -> B ==> (A, A) -> B
+				((A) -> B)? ==> (A) -> B
+				A.(X) -> B ==> C.(X) -> B
+				suspend (A) -> B ==> (A) -> B
+				List<out A> ==> List<A>
+				List<out A> ==> List<in A>
+				Outer.A ==> Outer.B
+				Outer.A<X> ==> Outer.A<Y>
+				A & Any ==> A
+				List<*> ==> List<A>
+				@Composable (A) -> B ==> (A) -> B
+				""", everywhere("A? ==> A", "List<A?> ==> List<A>", "List<A>? ==> List<A>", "((A) -> B)? ==> (A) -> B", "suspend (A) -> B ==> (A) -> B",
+						"List<out A> ==> List<A>", "List<out A> ==> List<in A>", "@Composable (A) -> B ==> (A) -> B"));
+	}
+
+	@Test
+	public void typeScript() throws Exception {
+		Map<String, String> code = code("function f(m: %s): number { const n = g(m); return n; }", "function f(m: number): %s { const n = g(m); return h(n); }",
+				"class C { m: %s; f(): number { const n = g(this.m); return n; } }", "function f(): number { const m: %s = q(); const n = g(m); return n; }");
+		check("a/a.ts", code, """
+				number ==> string
+				A<X> ==> A<Y>
+				Map<K, A<X>> ==> Map<K, A<Y>>
+				A[] ==> A[][]
+				A[] ==> A
+				readonly A[] ==> A[]
+				A | B ==> A | C
+				A & B ==> A | B
+				[A, B] ==> [A, C]
+				[A, B?] ==> [A, B]
+				[A, ...B[]] ==> [A, B[]]
+				(a: A) => B ==> (a: A) => C
+				(a: A) => B ==> new (a: A) => B
+				keyof A ==> A
+				typeof a ==> typeof b
+				unique symbol ==> symbol
+				A['x'] ==> A['y']
+				'a' ==> 'b'
+				1 ==> 2
+				{ a: A } ==> { a: B }
+				{ a?: A } ==> { a: A }
+				{ readonly a: A } ==> { a: A }
+				{ [k: string]: A } ==> { [k: string]: B }
+				{ (x: A): B } ==> { (x: A): C }
+				A extends B ? C : D ==> A extends B ? C : E
+				{ [K in A]: B } ==> { [K in A]: C }
+				N.A ==> N.B
+				N.A<X> ==> N.A<Y>
+				(A | B)[] ==> A | B[]
+				`a${A}` ==> `b${A}`
+				import('x').A ==> import('x').B
+				A | undefined ==> A
+				""", everywhere("readonly A[] ==> A[]", "[A, B?] ==> [A, B]", "keyof A ==> A", "unique symbol ==> symbol", "{ a?: A } ==> { a: A }",
+						"{ readonly a: A } ==> { a: A }", "{ [k: string]: A } ==> { [k: string]: B }", "{ (x: A): B } ==> { (x: A): C }", "import('x').A ==> import('x').B"));
+	}
+
+	@Test
+	public void cpp() throws Exception {
+		Map<String, String> code = code("int f(%s m) { int n = g(m); return n; }", "%s f(int m) { int n = g(m); return h(n); }",
+				"class C { %s m; int f() { int n = g(m); return n; } };", "int f() { %s m = q(); int n = g(m); return n; }");
+		Map<String, List<String>> gaps = new LinkedHashMap<>();
+		//the declaration is parsed as an expression, since the file does not declare the template
+		gaps.put(VARIABLE, List.of("array<A, 3> ==> array<A, 4>", "function<int(A)> ==> function<int(B)>", "A<X>::B<Y> ==> A<X>::B<Z>"));
+		check("a/a.cpp", code, """
+				int ==> long
+				vector<A> ==> vector<B>
+				map<K, vector<A>> ==> map<K, vector<B>>
+				A ==> A&
+				A* ==> A&
+				A& ==> A&&
+				const A& ==> A&
+				A* ==> A* const
+				A** ==> A*
+				std::vector<A> ==> my::vector<A>
+				std::vector<A>& ==> std::vector<A>
+				array<A, 3> ==> array<A, 4>
+				function<int(A)> ==> function<int(B)>
+				struct A ==> struct B
+				unsigned int ==> int
+				vector<A>::iterator ==> vector<A>::const_iterator
+				volatile A* ==> A*
+				A<X>::B<Y> ==> A<X>::B<Z>
+				""", gaps);
+	}
+
+	@Test
+	public void csharp() throws Exception {
+		Map<String, String> code = code("class C { int F(%s m) { var n = G(m); return n; } }", "class C { %s F(int m) { var n = G(m); return H(n); } }",
+				"class C { %s m; int F() { var n = G(m); return n; } }", "class C { int F() { %s m = Q(); var n = G(m); return n; } }");
+		check("a/A.cs", code, """
+				int ==> long
+				List<A> ==> List<B>
+				Dictionary<K, List<A>> ==> Dictionary<K, List<B>>
+				A[] ==> A[,]
+				A[] ==> A[][]
+				A[] ==> A
+				A? ==> A
+				List<A>? ==> List<A>
+				List<A?> ==> List<A>
+				List<A>[] ==> List<A>[,]
+				(A, B) ==> (A, C)
+				(A, List<B>) ==> (A, List<C>)
+				(A, List<B>) ==> (A, List<B>, C)
+				(A x, B y) ==> (A x, C y)
+				(List<A> x, B y) ==> (List<A> x, C y)
+				(List<A>, List<B>) ==> (List<A>, List<C>)
+				N.A ==> N.B
+				N.A<X> ==> N.A<Y>
+				A<X>.B ==> A<X>.C
+				A<X>.B<Y> ==> A<X>.B<Z>
+				A* ==> A
+				dynamic ==> object
+				delegate*<A, B> ==> delegate*<A, C>
+				""", everywhere("List<A>? ==> List<A>", "(A, List<B>) ==> (A, List<B>, C)", "(List<A> x, B y) ==> (List<A> x, C y)", "A<X>.B ==> A<X>.C"));
+	}
+
+	@Test
+	public void python() throws Exception {
+		Map<String, String> code = code("def f(m: %s, k):\n    n = g(m)\n    return n\n", "def f(m, k) -> %s:\n    n = g(m)\n    return h(n)\n",
+				"class C:\n    m: %s = q()\n    def f(self):\n        n = g(self.m)\n        return n\n", "def f(k):\n    m: %s = q()\n    n = g(m)\n    return n\n");
+		String changes = """
+				int ==> str
+				int ==> float
+				A ==> B
+				List[A] ==> List[B]
+				List[A] ==> Set[A]
+				Dict[K, List[A]] ==> Dict[K, List[B]]
+				Optional[A] ==> A
+				A | None ==> A
+				A | B ==> A | C
+				list[A] | B ==> list[A] | C
+				list[A] | dict[K, A] ==> list[A] | dict[K, B]
+				m.A ==> m.B
+				'A' ==> 'B'
+				Callable[[A], B] ==> Callable[[A], C]
+				Callable[[A], B] ==> Callable[[C], B]
+				Tuple[A, ...] ==> Tuple[A, B]
+				Literal['a'] ==> Literal['b']
+				Annotated[A, 1] ==> Annotated[A, 2]
+				m.A[X] ==> m.A[Y]
+				None ==> A
+				""";
+		Map<String, List<String>> gaps = everywhere("list[A] | B ==> list[A] | C");
+		gaps.put(PARAMETER, changes.lines().toList());
+		check("a/a.py", code, changes, gaps);
+	}
+
+	@Test
+	public void rust() throws Exception {
+		Map<String, String> code = code("fn f(m: %s) -> u8 { let n = g(m); n }", "fn f(m: u8) -> %s { let n = g(m); h(n) }",
+				"struct C { m: %s }\nimpl C { fn f(&self) -> u8 { let n = g(self.m); n } }", "fn f() -> u8 { let m: %s = q(); let n = g(m); n }");
+		check("a/src/a.rs", code, """
+				u8 ==> u16
+				Vec<A> ==> Vec<B>
+				HashMap<K, Vec<A>> ==> HashMap<K, Vec<B>>
+				&A ==> A
+				&mut A ==> &A
+				&'a A ==> &'b A
+				[A] ==> [B]
+				&[A] ==> &[A; 4]
+				[A; 3] ==> [A; 4]
+				&[Vec<A>] ==> &[Vec<A>; 4]
+				(A, B) ==> (A, C)
+				(Vec<A>, B) ==> (Vec<A>, C)
+				(Vec<A>, Vec<B>) ==> (Vec<A>, Vec<C>)
+				*const A ==> *mut A
+				fn(A) -> B ==> fn(A) -> C
+				fn(Vec<A>) -> B ==> fn(Vec<A>) -> C
+				Box<dyn A> ==> Box<dyn B>
+				Box<dyn A + 'a> ==> Box<dyn A>
+				impl A<X> + B ==> impl A<X> + C
+				dyn Fn(A) -> B ==> dyn Fn(A) -> C
+				a::A ==> b::A
+				&a::b::A ==> a::b::A
+				<T as A>::B ==> <T as A>::C
+				A<X>::B ==> A<X>::C
+				! ==> A
+				dyn for<'a> F<'a> ==> dyn F<'a>
+				A<3> ==> A<4>
+				""", everywhere("&[Vec<A>] ==> &[Vec<A>; 4]", "(Vec<A>, B) ==> (Vec<A>, C)", "fn(Vec<A>) -> B ==> fn(Vec<A>) -> C",
+						"impl A<X> + B ==> impl A<X> + C", "A<X>::B ==> A<X>::C"));
+	}
+
+	//the source code at the location of every type inside the type of a parameter, or none if the inner type has no location;
+	//the types made from text have the location of the whole type, and may keep the space before them
+	@Test
+	public void locationsOfInnerTypes() throws Exception {
+		assertEquals(List.of("K: none", "List<A>: none", "A: none"), innerTypes("a/A.java", "class C { void f(Map<K, List<A>> m) { } }"));
+		assertEquals(List.of("K: none", "List<A>: none", "A: none"), innerTypes("a/a.kt", "fun f(m: Map<K, List<A>>) { }"));
+		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.ts", "function f(m: Map<K, List<A>>) { }"));
+		String map = "Map<K, List<A>>";
+		assertEquals(List.of("K: " + map, " List<A>: " + map, "A: " + map), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
+		assertEquals(List.of("K: " + map, "List<A>: " + map, "A: " + map), innerTypes("a/A.cs", "class C { void F(Map<K, List<A>> m) { } }"));
+		assertEquals(List.of(), innerTypes("a/a.py", "def f(m: Map[K, List[A]]):\n    pass\n"));
+		assertEquals(List.of("K: " + map, " List<A>: " + map, "A: " + map), innerTypes("a/src/a.rs", "fn f(m: Map<K, List<A>>) { }"));
+	}
+
+	//an operator that is not part of equality does not separate two types, but it is a change of the type
+	@Test
+	public void operators() {
+		TypeOperator nullable = new TypeOperator(TypeOperator.Kind.NULLABLE, "?", null);
+		UMLType type = UMLType.extractTypeObject("List<A>", Constants.KOTLIN);
+		UMLType outer = UMLType.extractTypeObject("List<A>", Constants.KOTLIN);
+		outer.applyOperator(nullable);
+		UMLType inner = UMLType.extractTypeObject("List<A>", Constants.KOTLIN);
+		inner.getTypeArguments().get(0).applyOperator(nullable);
+		for(UMLType other : List.of(outer, inner)) {
+			assertEquals(type, other);
+			assertEquals(type.hashCode(), other.hashCode());
+			assertTrue(type.equalsQualified(other));
+			assertFalse(type.unchanged(other));
+			assertTrue(other.unchanged(other));
+		}
+		assertFalse(outer.unchanged(inner));
+		//the Java type corresponds to both
+		assertTrue(UMLType.extractTypeObject("List<A>", Constants.JAVA).unchanged(outer));
+
+		//the operators keep their order, from the outermost to the innermost one, i.e., A?[] is not A[]?
+		UMLType array = UMLType.extractTypeObject("A[][]", Constants.CSHARP);
+		assertEquals(2, array.getArrayDimension());
+		assertEquals("A[][]", array.toString());
+		array.applyOperator(nullable);
+		assertEquals(List.of(TypeOperator.Kind.NULLABLE, TypeOperator.Kind.ARRAY, TypeOperator.Kind.ARRAY), array.getOperators().stream().map(TypeOperator::kind).toList());
+		//a clone does not share the operators applied after it was created
+		LeafType clone = ((LeafType)array).cloneAsQualified();
+		clone.setVarargs();
+		assertEquals(3, clone.getArrayDimension());
+		assertEquals(2, array.getArrayDimension());
+	}
+
+	private static List<String> innerTypes(String file, String source) throws Exception {
+		List<String> result = new ArrayList<>();
+		for(UMLClass umlClass : model(file, source).getClassList()) {
+			for(UMLOperation operation : umlClass.getOperations()) {
+				for(UMLParameter parameter : operation.getParametersWithoutReturnType()) {
+					innerTypes(parameter.getType(), source, result);
+				}
+			}
+		}
+		return result;
+	}
+
+	private static void innerTypes(UMLType type, String source, List<String> result) {
+		for(UMLType component : type.components()) {
+			LocationInfo location = component.getLocationInfo();
+			result.add(component + ": " + (location == null ? "none" : source.substring(location.getStartOffset(), location.getEndOffset())));
+			innerTypes(component, source, result);
+		}
+	}
+
+	private static Map<String, String> code(String parameter, String returnType, String field, String variable) {
+		Map<String, String> code = new LinkedHashMap<>();
+		code.put(PARAMETER, parameter);
+		code.put(RETURN, returnType);
+		code.put(FIELD, field);
+		code.put(VARIABLE, variable);
+		return code;
+	}
+
+	private static Map<String, List<String>> everywhere(String... gaps) {
+		Map<String, List<String>> map = new LinkedHashMap<>();
+		for(String refactoring : List.of(PARAMETER, RETURN, FIELD, VARIABLE)) {
+			map.put(refactoring, List.of(gaps));
+		}
+		return map;
+	}
+
+	//every line of the changes is a type before and after the change
+	private static void check(String file, Map<String, String> code, String changes, Map<String, List<String>> gaps) throws Exception {
+		for(String refactoring : code.keySet()) {
+			Set<String> notReported = new TreeSet<>();
+			for(String change : changes.lines().toList()) {
+				String[] types = change.split(" ==> ");
+				UMLModel before = model(file, code.get(refactoring).replace("%s", types[0]));
+				UMLModel after = model(file, code.get(refactoring).replace("%s", types[1]));
+				if(before.diff(after).getRefactorings().stream().noneMatch(r -> r.getName().equals(refactoring))) {
+					notReported.add(change);
+				}
+			}
+			assertEquals(new TreeSet<>(gaps.getOrDefault(refactoring, List.of())), notReported, file + ": changes not reported as " + refactoring);
+		}
+	}
+
+	private static UMLModel model(String file, String source) throws Exception {
+		return new UMLModelASTReader(Map.of(file, source), Set.of(), false).getUmlModel();
+	}
+}

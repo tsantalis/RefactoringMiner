@@ -1,5 +1,6 @@
 package gr.uom.java.xmi;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -30,6 +31,16 @@ public class FunctionType extends UMLType {
 
 	public List<UMLType> getParameterList() {
 		return parameterList;
+	}
+
+	@Override
+	protected List<UMLType> components() {
+		List<UMLType> components = new ArrayList<>();
+		if(receiver != null)
+			components.add(receiver);
+		components.addAll(parameterList);
+		components.add(returnType);
+		return components;
 	}
 
 	@Override

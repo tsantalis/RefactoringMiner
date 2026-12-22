@@ -145,6 +145,11 @@ public class LeafType extends UMLType implements Cloneable {
 		return false;
 	}
 
+	@Override
+	protected boolean sameLanguage(UMLType type) {
+		return type instanceof LeafType leafType && this.LANG.equals(leafType.LANG);
+	}
+
 	private boolean equalsTypeScript(UMLType type) {
 		// https://www.typescriptlang.org/docs/handbook/utility-types.html
 		// handle Extract and Exclude utility types in TypeScript

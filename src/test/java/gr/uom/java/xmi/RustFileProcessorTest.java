@@ -721,4 +721,67 @@ public class RustFileProcessorTest {
 				"Rename Variable\tdoubled : Inferred to twice : Inferred in method private read(ptr *mut u32) : Option<u32> from class geo.shapes.__module__"),
 				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("doubled", "twice").replace("let a =", "let b =").replace("a + 1", "b + 1"))));
 	}
+
+	@Test
+	public void closuresWithoutBracesAreModelledAsClosuresWithBraces() throws Exception {
+		//the match of |v| match v { … } is a composite of the closure's body, as for |v| { match v { … } }
+		String before = """
+				fn lens(values: &[&str]) -> Vec<usize> {
+				    values.iter().map(|v| match v.get(1..) {
+				        Some(s) => {
+				            let trimmed = s.trim();
+				            log(trimmed);
+				            trimmed.len()
+				        }
+				        None => 0,
+				    }).collect()
+				}
+				""";
+		String braces = before.replace("|v| match v.get(1..) {", "|v| { match v.get(1..) {").replace("    }).collect()", "    } }).collect()");
+		for(String source : List.of(before, braces)) {
+			LambdaExpressionObject closure = model(Map.of(FILE, source)).getClassList().get(0).getOperations().get(0).getAllLambdas().get(0);
+			assertEquals(null, closure.getExpression());
+			assertEquals(List.of("let trimmed = s.trim();", "log(trimmed);", "trimmed.len()"), closure.getBody().getCompositeStatement().getLeaves().stream()
+					.map(leaf -> leaf.getString().trim()).toList());
+			assertEquals(LocationInfo.CodeElementType.WHEN_STATEMENT, closure.getBody().getCompositeStatement().getStatements().get(0).getLocationInfo().getCodeElementType());
+		}
+		List<String> rename = List.of("Rename Variable\ttrimmed : Inferred to clean : Inferred in method private lens(values &[&str]) : Vec<usize> from class geo.shapes.__module__");
+		assertEquals(rename, refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("trimmed", "clean"))));
+		assertEquals(rename, refactorings(Map.of(FILE, before), Map.of(FILE, braces.replace("trimmed", "clean"))));
+		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, braces)));
+		//an if, a loop, a labeled block and a return are statements of the body too, while any other body is the expression of the closure
+		UMLOperation run = model(Map.of(FILE, """
+				fn run() {
+				    a(|x| if x { b() } else { c() });
+				    a(|| loop { b(); });
+				    a(|x| 'found: { if x { break 'found 0; } 1 });
+				    a(|x| return x);
+				    a(|x| x + 1);
+				}
+				""")).getClassList().get(0).getOperations().get(0);
+		List<LambdaExpressionObject> closures = run.getAllLambdas();
+		assertEquals(List.of(LocationInfo.CodeElementType.IF_STATEMENT, LocationInfo.CodeElementType.WHILE_STATEMENT, LocationInfo.CodeElementType.LABELED_STATEMENT,
+				LocationInfo.CodeElementType.RETURN_STATEMENT), closures.subList(0, 4).stream()
+				.map(closure -> closure.getBody().getCompositeStatement().getStatements().get(0).getLocationInfo().getCodeElementType()).toList());
+		assertEquals(null, closures.get(4).getBody());
+		assertEquals("x + 1", closures.get(4).getExpression().getString());
+	}
+
+	@Test
+	public void loopsOfMatchArmsAreComposites() throws Exception {
+		String before = """
+				fn run(x: u32) {
+				    match x {
+				        1 => loop {
+				            let item = next();
+				            if item.done() { break; }
+				        },
+				        _ => for i in 0..x { let twice = i * 2; go(twice); },
+				    }
+				}
+				""";
+		assertEquals(List.of("Rename Variable\titem : Inferred to entry : Inferred in method private run(x u32) from class geo.shapes.__module__",
+				"Rename Variable\ttwice : Inferred to double : Inferred in method private run(x u32) from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("item", "entry").replace("twice", "double"))));
+	}
 }

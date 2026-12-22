@@ -260,10 +260,11 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 			}
 			//a block is the body of the closure, and its tail expression the closure's expression, which it has with its body, i.e., s of |y: u32| { let s = y + 1; s },
 			//while a block that is only a tail expression, i.e., |y: u32| { y + 1 }, is the expression of the closure, as for a function; an async or gen block that is the
-			//body of a closure is its expression, holding the lambda of the block, i.e., async { fetch() } of || async { fetch() }
+			//body of a closure is its expression, holding the lambda of the block, i.e., async { fetch() } of || async { fetch() }; a body without braces is modelled as the
+			//same body with braces, i.e., the match of |x| match x { … } is a composite of the closure's body, as for |x| { match x { … } }
 			RustAst.BlockExpr block = closureExpr == null ? (RustAst.BlockExpr)body :
 				body instanceof RustAst.BlockExpr blockExpr && blockExpr.label() == null && !RustVisitor.isLambdaBlock(blockExpr.syntax()) ? blockExpr : null;
-			RustAst.Expr expressionBody = block == null ? body : (block.statements().isEmpty() ?
+			RustAst.Expr expressionBody = block == null ? (RustOperationBody.isExpression(body.syntax()) ? body : null) : (block.statements().isEmpty() ?
 					(closureExpr == null ? RustOperationBody.tail(block) : RustOperationBody.expressionTail(block)) : null);
 			if(expressionBody != null) {
 				this.expression = RustVisitor.expression(sourceFolder, filePath, expressionBody.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent, items);

@@ -52,7 +52,14 @@ public class RustOperationBody extends OperationBody {
 		this.bodyHashCode = RustFlattener.flatten(block, fileContent).hashCode();
 		this.activeVariableDeclarations = new HashMap<>(activeVariableDeclarations);
 		addAllInActiveVariableDeclarations(container.getParameterDeclarationList());
-		processBlockStatements(compositeStatement, block);
+		RustAst.BlockExpr blockExpr = block.kind() == SyntaxKind.BLOCK_EXPR ? RustAst.cast(block, RustAst.BlockExpr.class) : null;
+		if(blockExpr != null && blockExpr.label() == null) {
+			processBlockStatements(compositeStatement, block);
+		}
+		else {
+			//the body of a closure without braces is the only statement of its body, i.e., |x| match x { … }, as for |x| { match x { … } }
+			processStatement(compositeStatement, block);
+		}
 		for(AbstractCall invocation : getAllOperationInvocations()) {
 			if(invocation.isAssertion()) {
 				containsAssertion = true;
@@ -81,28 +88,29 @@ public class RustOperationBody extends OperationBody {
 	//match y { A => { n = if c { 1 } else { 2 } } … }; the tails of labeled, unsafe, async, const, gen and try blocks are tail expressions, i.e., v of
 	//'found: { if x { break 'found 0; } v } or p of unsafe { let p = ptr.add(1); p }; an async or gen block is a lambda, and can be a tail expression
 	static RustAst.Expr tail(RustAst.BlockExpr block) {
-		if(block.tailExpr() == null) {
-			return null;
-		}
-		RustAst.Expr tail = block.tailExpr();
-		if(RustVisitor.isLambdaBlock(tail.syntax())) {
-			return tail;
-		}
-		return switch(tail.syntax().kind()) {
-			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR, RETURN_EXPR, BREAK_EXPR, CONTINUE_EXPR -> null;
-			case BIN_EXPR -> assignedComposite(RustAst.cast(tail.syntax(), RustAst.BinExpr.class)) ? null : tail;
-			default -> tail;
+		return block.tailExpr() != null && isExpression(block.tailExpr().syntax()) ? block.tailExpr() : null;
+	}
+
+	//the last expression of a block, or the body of a closure without braces, is an expression, and not a statement or a composite, i.e., x + 1 of |x| x + 1, but
+	//not match x { … } of |x| match x { … }
+	static boolean isExpression(RustSyntaxNode value) {
+		return switch(value.kind()) {
+			case RETURN_EXPR, BREAK_EXPR, CONTINUE_EXPR -> false;
+			case BIN_EXPR -> !assignedComposite(RustAst.cast(value, RustAst.BinExpr.class));
+			default -> !isComposite(value);
 		};
 	}
 
 	private static boolean assignedComposite(RustAst.BinExpr binary) {
-		if(binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null && !RustVisitor.isLambdaBlock(binary.rhs().syntax())) {
-			return switch(binary.rhs().syntax().kind()) {
-				case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> true;
-				default -> false;
-			};
-		}
-		return false;
+		return binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null && isComposite(binary.rhs().syntax());
+	}
+
+	//an if, match, block or loop, which processValue makes a composite, while an async or gen block is a lambda
+	private static boolean isComposite(RustSyntaxNode value) {
+		return switch(value.kind()) {
+			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> !RustVisitor.isLambdaBlock(value);
+			default -> false;
+		};
 	}
 
 	//the statements of a block and its tail expression; the bindings of a let are active until the end of the block, while a later let of the same name ends them
@@ -434,10 +442,8 @@ public class RustOperationBody extends OperationBody {
 					processValue(entry, body.syntax());
 				}
 				else {
-					//an arm whose value is a match or an if, i.e., A => if c { … } else { … }, has its composite, while its expression is the value of the arm
-					if(body.syntax().kind() == SyntaxKind.MATCH_EXPR || body.syntax().kind() == SyntaxKind.IF_EXPR) {
-						processValue(entry, body.syntax());
-					}
+					//an arm whose value is a match, an if or a loop, i.e., A => if c { … } else { … }, has its composite, while its expression is the value of the arm
+					processValue(entry, body.syntax());
 					entry.addExpression(RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.WHEN_ENTRY_EXPRESSION,
 							container, activeVariableDeclarations, fileContent, items));
 					addStatementInVariableScopes(entry);

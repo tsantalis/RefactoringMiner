@@ -293,7 +293,7 @@ public class LangOperationBody extends OperationBody {
 				for(LangASTNode exceptionType : exceptionTypes(catchClause)) {
 					AbstractExpression typeExpression = new AbstractExpression(cu, sourceFolder, filePath, exceptionType, CodeElementType.TYPE, container, activeVariableDeclarations, fileContent);
 					catchClauseStatementObject.addExpression(typeExpression);
-					exceptionTypes.add(UMLType.extractTypeObject(typeExpression.getString(), PathFileUtils.getLang(filePath)));
+					exceptionTypes.add(UMLType.namedType(typeExpression.getString(), typeExpression.getLocationInfo(), PathFileUtils.getLang(filePath)));
 				}
 				LangSimpleName variableDeclaration = catchClause.getExceptionVariable();
 				if(variableDeclaration != null) {

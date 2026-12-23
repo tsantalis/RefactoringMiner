@@ -407,7 +407,7 @@ public class UMLModelAdapter {
 
         //a function without a return type annotation has the type Object or None, depending on whether it returns a value, located at the function
         UMLType returnType = methodDecl.getReturnType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, methodDecl.getReturnType()) :
-                UMLType.extractTypeObject(methodDecl.getReturnTypeAnnotation(), "[", "]", new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE), PathFileUtils.getLang(filePath));
+                UMLType.namedType(methodDecl.getReturnTypeAnnotation(), new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE), PathFileUtils.getLang(filePath));
         umlOperation.addParameter(new UMLParameter("", returnType, "return", false));
 
         OperationBody opBody = new LangOperationBody(
@@ -581,7 +581,7 @@ public class UMLModelAdapter {
             );
             UMLAttribute attribute = new UMLAttribute(
                     attributeName,
-                    assignment.getDeclaredType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, assignment.getDeclaredType()) : UMLType.extractTypeObject("Object", PathFileUtils.getLang(filePath)),
+                    assignment.getDeclaredType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, assignment.getDeclaredType()) : UMLType.syntheticType("Object", PathFileUtils.getLang(filePath)),
                     attributeLocationInfo,
                     typeDeclaration.getName()
             );

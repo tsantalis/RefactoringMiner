@@ -485,7 +485,7 @@ final class JavaBindingRules implements BindingRules {
       if (!loose) {
         return Fit.NO;
       }
-      UMLType boxed = UMLType.extractTypeObject(primitives.boxes().get(argumentName), argument.context().getLANG());
+      UMLType boxed = UMLType.syntheticType(primitives.boxes().get(argumentName), argument.context().getLANG());
       return fitReference(new ReceiverType(boxed, argument.context()), parameter, umlModel);
     }
     if (primitiveParameter) {
@@ -847,7 +847,7 @@ final class JavaBindingRules implements BindingRules {
       // interface it stands for
       Map<String, ReceiverType> bindings = new HashMap<>();
       for (UMLTypeParameter typeParameter : umlClass.getTypeParameters()) {
-        bindings.put(typeParameter.getName(), new ReceiverType(UMLType.extractTypeObject(typeParameter.getName(), umlClass.getLANG()),
+        bindings.put(typeParameter.getName(), new ReceiverType(UMLType.syntheticType(typeParameter.getName(), umlClass.getLANG()),
                 umlClass, modelInterface.files()));
       }
       Map.Entry<UMLOperation, ClassRef> function = functionalMethod(new ClassRef(umlClass, modelInterface.files(), bindings), umlModel);

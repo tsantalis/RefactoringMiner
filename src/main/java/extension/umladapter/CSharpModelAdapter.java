@@ -195,7 +195,7 @@ public class CSharpModelAdapter {
 
     private static UMLAttribute createAttribute(LangSingleVariableDeclaration field, UMLClass umlClass, String sourceFolder, String filename, String fileContent) {
         //the type of an enum member is its enum
-        UMLType type = field.isEnumConstant() ? UMLType.extractTypeObject(umlClass.getNonQualifiedName(), Constants.CSHARP) : declaredType(field, sourceFolder, filename, fileContent);
+        UMLType type = field.isEnumConstant() ? UMLType.syntheticType(umlClass.getNonQualifiedName(), Constants.CSHARP) : declaredType(field, sourceFolder, filename, fileContent);
         LocationInfo locationInfo = new LocationInfo(field.getRootCompilationUnit(), sourceFolder, filename, field,
                 field.isEnumConstant() ? CodeElementType.ENUM_CONSTANT_DECLARATION : CodeElementType.FIELD_DECLARATION);
         UMLAttribute attribute = field.isEnumConstant() ?
@@ -214,9 +214,6 @@ public class CSharpModelAdapter {
 
     //the written type of a field, property or parameter, i.e., List<T>
     private static UMLType declaredType(LangSingleVariableDeclaration declaration, String sourceFolder, String filename, String fileContent) {
-        if (declaration.getType() == null) {
-            return UMLType.extractTypeObject("var", Constants.CSHARP);
-        }
         return UMLType.extractTypeObject(sourceFolder, filename, fileContent, declaration.getType());
     }
 

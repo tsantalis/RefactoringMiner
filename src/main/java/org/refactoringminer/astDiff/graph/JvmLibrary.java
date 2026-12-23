@@ -313,7 +313,7 @@ final class JvmLibrary implements PlatformLibrary {
     }
     if (type instanceof GenericArrayType array) {
       ReceiverType component = fromType(array.getGenericComponentType(), bindings, context, files);
-      return component == null ? null : new ReceiverType(UMLType.extractTypeObject(component.type().toQualifiedString() + "[]",
+      return component == null ? null : new ReceiverType(UMLType.syntheticType(component.type().toQualifiedString() + "[]",
               component.context().getLANG()), component.context(), component.files(), component.bindings());
     }
     String name = typeName(type);
@@ -327,7 +327,7 @@ final class JvmLibrary implements PlatformLibrary {
         typeBindings.put(variable.getName(), bound);
       }
     }
-    return new ReceiverType(UMLType.extractTypeObject(name, context.getLANG()), context, files, typeBindings);
+    return new ReceiverType(UMLType.syntheticType(name, context.getLANG()), context, files, typeBindings);
   }
 
   private static Set<TypeVariable<?>> typeVariablesOf(Type type, Set<TypeVariable<?>> variables) {

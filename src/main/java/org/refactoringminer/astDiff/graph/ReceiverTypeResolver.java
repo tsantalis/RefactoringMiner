@@ -596,7 +596,7 @@ public class ReceiverTypeResolver {
         // a class literal (Java "Foo.class") has the type of the language taking the class (Class<Foo>)
         LanguageKnowledge.ClassLiteral classLiteral = LanguageKnowledge.of(context.getLANG()).classLiteral();
         String typeName = classLiteral == null ? null : classLiteral.typeOf(node.getString());
-        return typeName == null ? null : new ReceiverType(UMLType.extractTypeObject(typeName, context.getLANG()), context);
+        return typeName == null ? null : new ReceiverType(UMLType.syntheticType(typeName, context.getLANG()), context);
       }
       case STRING_LITERAL:
       case TEXT_BLOCK:
@@ -650,7 +650,7 @@ public class ReceiverTypeResolver {
     if (separators.isEmpty()) {
       SimpleName simpleName = resolveSimpleName(name, scope);
       // a type variable of the scope names the type of its bound
-      return simpleName.typeName() ? new ReceiverType(boundOf(UMLType.extractTypeObject(name, context.getLANG()), scope.container(), context), context)
+      return simpleName.typeName() ? new ReceiverType(boundOf(UMLType.syntheticType(name, context.getLANG()), scope.container(), context), context)
               : simpleName.type();
     }
     int[] last = separators.get(separators.size() - 1);
@@ -670,7 +670,7 @@ public class ReceiverTypeResolver {
       return memberType;
     }
     if (isStaticName(name, scope)) {
-      return new ReceiverType(UMLType.extractTypeObject(name, context.getLANG()), context);
+      return new ReceiverType(UMLType.syntheticType(name, context.getLANG()), context);
     }
     return null;
   }
@@ -690,14 +690,14 @@ public class ReceiverTypeResolver {
       UMLType superclass = superclassOf(enclosing.umlClass());
       return superclass == null ? null : new ReceiverType(superclass, enclosing.umlClass());
     }
-    return new ReceiverType(UMLType.extractTypeObject(qualifier, context.getLANG()), context);
+    return new ReceiverType(UMLType.syntheticType(qualifier, context.getLANG()), context);
   }
 
   // The type of the literal the language gives the part of the literal types, none when it gives no literal types
   @Nullable
   private static ReceiverType literalType(Function<LanguageKnowledge.LiteralTypes, String> part, UMLAbstractClass context) {
     LanguageKnowledge.LiteralTypes literalTypes = LanguageKnowledge.of(context.getLANG()).literalTypes();
-    return literalTypes == null ? null : new ReceiverType(UMLType.extractTypeObject(part.apply(literalTypes), context.getLANG()), context);
+    return literalTypes == null ? null : new ReceiverType(UMLType.syntheticType(part.apply(literalTypes), context.getLANG()), context);
   }
 
   @Nullable
@@ -712,7 +712,7 @@ public class ReceiverTypeResolver {
     }
     if (hasNestedClass(owner.umlClass(), member, scope.umlModel())) {
       String nestedName = mainTypeName(qualifierType.type()) + "." + member;
-      return new ReceiverType(UMLType.extractTypeObject(nestedName, qualifierType.context().getLANG()), qualifierType.context(), owner.files());
+      return new ReceiverType(UMLType.syntheticType(nestedName, qualifierType.context().getLANG()), qualifierType.context(), owner.files());
     }
     return null;
   }
@@ -778,7 +778,7 @@ public class ReceiverTypeResolver {
       return null;
     }
     if (operators.booleans().contains(operator)) {
-      return new ReceiverType(UMLType.extractTypeObject(primitives.bool(), context.getLANG()), context);
+      return new ReceiverType(UMLType.syntheticType(primitives.bool(), context.getLANG()), context);
     }
     LocationInfo location = infixExpression.getLocationInfo();
     LeafExpression first = scope.nodes().longestStartingAt(location.getStartOffset(), location.getEndOffset(), infixExpression);
@@ -794,15 +794,15 @@ public class ReceiverTypeResolver {
       return null;
     }
     if (operators.shifts().contains(operator)) {
-      return new ReceiverType(UMLType.extractTypeObject(primitives.promoted(firstNumeric, primitives.minimum()), context.getLANG()), context);
+      return new ReceiverType(UMLType.syntheticType(primitives.promoted(firstNumeric, primitives.minimum()), context.getLANG()), context);
     }
     if (operators.bitwise().contains(operator) && firstNumeric.equals(primitives.bool()) && lastNumeric.equals(primitives.bool())) {
-      return new ReceiverType(UMLType.extractTypeObject(primitives.bool(), context.getLANG()), context);
+      return new ReceiverType(UMLType.syntheticType(primitives.bool(), context.getLANG()), context);
     }
     if (firstNumeric.equals(primitives.bool()) || lastNumeric.equals(primitives.bool())) {
       return null;
     }
-    return new ReceiverType(UMLType.extractTypeObject(primitives.promoted(firstNumeric, lastNumeric), context.getLANG()), context);
+    return new ReceiverType(UMLType.syntheticType(primitives.promoted(firstNumeric, lastNumeric), context.getLANG()), context);
   }
 
   // Whether the type is the class string literals have
@@ -849,7 +849,7 @@ public class ReceiverTypeResolver {
 
   static UMLType arrayComponent(UMLType arrayType, Constants language) {
     String qualified = arrayType.toQualifiedString();
-    return UMLType.extractTypeObject(qualified.substring(0, qualified.lastIndexOf("[]")), language);
+    return UMLType.syntheticType(qualified.substring(0, qualified.lastIndexOf("[]")), language);
   }
 
   @Nullable
@@ -876,7 +876,7 @@ public class ReceiverTypeResolver {
     if (typeText == null || typeText.isEmpty()) {
       return null;
     }
-    return new ReceiverType(UMLType.extractTypeObject(typeText, scope.context().getLANG()), scope.context());
+    return new ReceiverType(UMLType.syntheticType(typeText, scope.context().getLANG()), scope.context());
   }
 
   @Nullable
@@ -1008,7 +1008,7 @@ public class ReceiverTypeResolver {
   }
 
   private static ReceiverType rootType(UMLAbstractClass context, Set<String> files) {
-    return new ReceiverType(UMLType.extractTypeObject(LanguageKnowledge.of(context.getLANG()).rootClass(), context.getLANG()), context, files);
+    return new ReceiverType(UMLType.syntheticType(LanguageKnowledge.of(context.getLANG()).rootClass(), context.getLANG()), context, files);
   }
 
   // The class of the platform library of the language that every class and interface has as a supertype
@@ -1261,7 +1261,7 @@ public class ReceiverTypeResolver {
       return new ReceiverType(typeOf(declaringClass), declaringClass, candidate.declaring().files());
     }
     ReceiverType owner = candidate.libraryMethod().owner();
-    return new ReceiverType(UMLType.extractTypeObject(candidate.libraryMethod().declaringClass().qualifiedName(), owner.context().getLANG()),
+    return new ReceiverType(UMLType.syntheticType(candidate.libraryMethod().declaringClass().qualifiedName(), owner.context().getLANG()),
             owner.context(), owner.files());
   }
 
@@ -1417,7 +1417,7 @@ public class ReceiverTypeResolver {
     }
     String enumSuperclass = LanguageKnowledge.of(umlClass.getLANG()).enumSuperclass();
     if (umlClass.getSuperclass() == null && umlClass instanceof UMLClass declared && declared.isEnum() && enumSuperclass != null) {
-      return UMLType.extractTypeObject(enumSuperclass + "<" + declared.getNonQualifiedName() + ">", declared.getLANG());
+      return UMLType.syntheticType(enumSuperclass + "<" + declared.getNonQualifiedName() + ">", declared.getLANG());
     }
     return umlClass.getSuperclass();
   }
@@ -1428,7 +1428,7 @@ public class ReceiverTypeResolver {
       ObjectCreation innermost = null;
       for (VariableDeclarationContainer parent : anonymous.getParentContainers()) {
         if (parent instanceof UMLEnumConstant enumConstant) {
-          return UMLType.extractTypeObject(enumConstant.getNonQualifiedClassName(), anonymous.getLANG());
+          return UMLType.syntheticType(enumConstant.getNonQualifiedClassName(), anonymous.getLANG());
         }
         for (VariableDeclarationContainer container : containerAndLambdas(parent)) {
           for (AbstractCall creation : container.getAllCreations()) {
@@ -1450,7 +1450,7 @@ public class ReceiverTypeResolver {
 
   private static UMLType typeOf(UMLAbstractClass umlClass) {
     // the simple name, as the class is referred to in its own scope
-    return UMLType.extractTypeObject(nonQualifiedName(umlClass.getNonQualifiedName()), umlClass.getLANG());
+    return UMLType.syntheticType(nonQualifiedName(umlClass.getNonQualifiedName()), umlClass.getLANG());
   }
 
   // A call binding to no operation may run the accessor a record declares implicitly for a component (see
@@ -1570,7 +1570,7 @@ public class ReceiverTypeResolver {
       if (boundsNoType(wildcard)) {
         return null;
       }
-      argument = UMLType.extractTypeObject(wildcard.getClassType(), type.context().getLANG());
+      argument = UMLType.syntheticType(wildcard.getClassType(), type.context().getLANG());
     }
     return typeArgument(type, argument);
   }
@@ -1590,7 +1590,7 @@ public class ReceiverTypeResolver {
       if (type.getArrayDimension() == 0) {
         return bound.withFiles(declaring.files());
       }
-      UMLType arrayType = UMLType.extractTypeObject(bound.type().toQualifiedString() + "[]".repeat(type.getArrayDimension()),
+      UMLType arrayType = UMLType.syntheticType(bound.type().toQualifiedString() + "[]".repeat(type.getArrayDimension()),
               bound.context().getLANG());
       return new ReceiverType(arrayType, bound.context(), bound.files(), bound.bindings()).withFiles(declaring.files());
     }
@@ -1606,7 +1606,7 @@ public class ReceiverTypeResolver {
       if (boundsNoType(wildcard) || wildcard.toQualifiedString().startsWith(LOWER_BOUNDED_WILDCARD)) {
         return null;
       }
-      argument = UMLType.extractTypeObject(wildcard.getClassType(), receiverType.context().getLANG());
+      argument = UMLType.syntheticType(wildcard.getClassType(), receiverType.context().getLANG());
     }
     String typeVariable = typeVariableName(argument);
     ReceiverType bound = typeVariable == null ? null : receiverType.bindings().get(typeVariable);

@@ -144,7 +144,7 @@ final class TypeRelations {
     if (context == null) {
       return srcDst.equals(SrcDst.SRC) ? modelDiff.findClassInParentModel(name) : modelDiff.findClassInChildModel(name);
     }
-    UMLType named = type != null ? type : UMLType.extractTypeObject(name, context.getLANG());
+    UMLType named = type != null ? type : UMLType.syntheticType(name, context.getLANG());
     return receiverTypeResolver.modelClassOf(new ReceiverTypeResolver.ReceiverType(named, context), umlModel);
   }
 

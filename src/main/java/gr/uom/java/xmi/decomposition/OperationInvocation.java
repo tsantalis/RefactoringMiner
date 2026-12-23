@@ -503,33 +503,33 @@ public class OperationInvocation extends AbstractCall {
     		else if(arg.startsWith("\"") && arg.endsWith("\"")) {
     			//the string and bool keywords of C# name the types of its literals, i.e., GetBooleanConfigValue(Keys.DONT_SHOW_ON_LOAD, false) calls GetBooleanConfigValue(string name, bool defaultValue)
     			if(LANG.equals(Constants.TYPESCRIPT) || LANG.equals(Constants.CSHARP)) {
-    				inferredArgumentTypes.add(UMLType.extractTypeObject("string", LANG));
+    				inferredArgumentTypes.add(UMLType.syntheticType("string", LANG));
     			}
     			else {
-    				inferredArgumentTypes.add(UMLType.extractTypeObject("String", LANG));
+    				inferredArgumentTypes.add(UMLType.syntheticType("String", LANG));
     			}
     		}
     		else if(StringDistance.isNumeric(arg)) {
-    			inferredArgumentTypes.add(UMLType.extractTypeObject("int", LANG));
+    			inferredArgumentTypes.add(UMLType.syntheticType("int", LANG));
     		}
     		else if(arg.startsWith("\'") && arg.endsWith("\'")) {
     			if(LANG.equals(Constants.TYPESCRIPT)) {
-    				inferredArgumentTypes.add(UMLType.extractTypeObject("string", LANG));
+    				inferredArgumentTypes.add(UMLType.syntheticType("string", LANG));
     			}
     			else {
-    				inferredArgumentTypes.add(UMLType.extractTypeObject("char", LANG));
+    				inferredArgumentTypes.add(UMLType.syntheticType("char", LANG));
     			}
     		}
     		else if(arg.endsWith(".class")) {
-    			inferredArgumentTypes.add(UMLType.extractTypeObject("Class", LANG));
+    			inferredArgumentTypes.add(UMLType.syntheticType("Class", LANG));
     		}
     		//the boolean type of C# and C/C++ is bool, i.e., cellBitMasks.hammingDistanceToId(bytesList, m, true, currentRotation) calls hammingDistanceToId(const Mat& bytesList, int id, bool allRotations, int& rotation) (opencv 37f3c753)
     		else if(arg.equals(LANG.TRUE) || arg.equals(LANG.FALSE)) {
-    			inferredArgumentTypes.add(UMLType.extractTypeObject(LANG.equals(Constants.CSHARP) || LANG.equals(Constants.CPP) ? "bool" : "boolean", LANG));
+    			inferredArgumentTypes.add(UMLType.syntheticType(LANG.equals(Constants.CSHARP) || LANG.equals(Constants.CPP) ? "bool" : "boolean", LANG));
     		}
     		else if(arg.startsWith("new ") && arg.contains("(") && openingParenthesisBeforeSquareBracket) {
     			String type = arg.substring(4, arg.indexOf("("));
-    			inferredArgumentTypes.add(UMLType.extractTypeObject(type, LANG));
+    			inferredArgumentTypes.add(UMLType.syntheticType(type, LANG));
     		}
     		else if(arg.startsWith("new ") && arg.contains("[") && openingSquareBracketBeforeParenthesis) {
     			String type = arg.substring(4, arg.indexOf("["));
@@ -541,24 +541,24 @@ public class OperationInvocation extends AbstractCall {
     					break;
     				}
     			}
-    			inferredArgumentTypes.add(UMLType.extractTypeObject(type, LANG));
+    			inferredArgumentTypes.add(UMLType.syntheticType(type, LANG));
     		}
     		else if(indexOfOpeningParenthesis == 0 && arg.contains(")") && !arg.contains(LANG.LAMBDA_ARROW) && !arg.contains(LANG.METHOD_REFERENCE) && arg.indexOf(")") < arg.length() - 1) {
     			String cast = arg.substring(indexOfOpeningParenthesis + 1, arg.indexOf(")"));
     			if(cast.charAt(0) != '(') {
-    				inferredArgumentTypes.add(UMLType.extractTypeObject(cast, LANG));
+    				inferredArgumentTypes.add(UMLType.syntheticType(cast, LANG));
     			}
     			else {
     				inferredArgumentTypes.add(null);
     			}
     		}
     		else if(arg.endsWith(".getClassLoader()")) {
-    			inferredArgumentTypes.add(UMLType.extractTypeObject("ClassLoader", LANG));
+    			inferredArgumentTypes.add(UMLType.syntheticType("ClassLoader", LANG));
     		}
     		else if(arg.contains(LANG.STRING_CONCATENATION) && !containsMethodSignatureOfAnonymousClass(arg, LANG)) {
     			String[] tokens = SPLIT_CONCAT_STRING_PATTERN.split(arg);
     			if(tokens[0].startsWith("\"") && tokens[0].endsWith("\"")) {
-    				inferredArgumentTypes.add(UMLType.extractTypeObject("String", LANG));
+    				inferredArgumentTypes.add(UMLType.syntheticType("String", LANG));
     			}
     			else {
     				inferredArgumentTypes.add(null);
@@ -571,7 +571,7 @@ public class OperationInvocation extends AbstractCall {
         			Set<VariableDeclaration> variableDeclarations = variableDeclarationMap.get(arrayVariable);
         			for(VariableDeclaration variableDeclaration : variableDeclarations) {
         				if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-        					UMLType elementType = variableDeclaration.getType() != null ? UMLType.extractTypeObject(variableDeclaration.getType().getClassType(), LANG) : null;
+        					UMLType elementType = variableDeclaration.getType() != null ? UMLType.syntheticType(variableDeclaration.getType().getClassType(), LANG) : null;
         					inferredArgumentTypes.add(elementType);
         					break;
         				}
@@ -583,7 +583,7 @@ public class OperationInvocation extends AbstractCall {
         			if(parentFieldDeclarationMap != null && parentFieldDeclarationMap.containsKey(arrayVariable)) {
     	    			VariableDeclaration variableDeclaration = parentFieldDeclarationMap.get(arrayVariable);
     	    			if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-    	    				UMLType elementType = variableDeclaration.getType() != null ? UMLType.extractTypeObject(variableDeclaration.getType().getClassType(), LANG) : null;
+    	    				UMLType elementType = variableDeclaration.getType() != null ? UMLType.syntheticType(variableDeclaration.getType().getClassType(), LANG) : null;
         					inferredArgumentTypes.add(elementType);
     						variableDeclarationFound = true;
     					}
@@ -591,7 +591,7 @@ public class OperationInvocation extends AbstractCall {
         			if(!variableDeclarationFound && childFieldDeclarationMap != null && childFieldDeclarationMap.containsKey(arrayVariable)) {
         				VariableDeclaration variableDeclaration = childFieldDeclarationMap.get(arrayVariable);
             			if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-            				UMLType elementType = variableDeclaration.getType() != null ? UMLType.extractTypeObject(variableDeclaration.getType().getClassType(), LANG) : null;
+            				UMLType elementType = variableDeclaration.getType() != null ? UMLType.syntheticType(variableDeclaration.getType().getClassType(), LANG) : null;
         					inferredArgumentTypes.add(elementType);
         				}
         			}
@@ -600,7 +600,7 @@ public class OperationInvocation extends AbstractCall {
     		else {
     			String numberType = handleNumber(arg);
     			if(numberType != null) {
-    				inferredArgumentTypes.add(UMLType.extractTypeObject(numberType, LANG));
+    				inferredArgumentTypes.add(UMLType.syntheticType(numberType, LANG));
     			}
     			else {
     				UMLType returnType = null;
@@ -1315,7 +1315,7 @@ public class OperationInvocation extends AbstractCall {
 					if(typeInferenceMapFromContext.containsKey(argument)) {
 						UMLType argumentType = typeInferenceMapFromContext.get(argument);
 						UMLType paremeterType = parameter.isVarargs() ?
-								UMLType.extractTypeObject(parameter.getType().getClassType(), LANG) :
+								UMLType.syntheticType(parameter.getType().getClassType(), LANG) :
 								parameter.getType();
 						if(!argumentType.equals(paremeterType))
 							return false;

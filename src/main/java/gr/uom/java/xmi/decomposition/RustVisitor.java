@@ -416,7 +416,7 @@ public class RustVisitor implements ExpressionElements {
 		}
 		String typeName = record.path() != null ? RustFlattener.flatten(record.path().syntax(), fileContent) : "";
 		creations.add(new ObjectCreation(RustFlattener.flatten(node, fileContent), location(node, CodeElementType.CLASS_INSTANCE_CREATION), container,
-				record.path() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, record.path()) : UMLType.extractTypeObject("", Constants.RUST), fields));
+				record.path() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, record.path()) : UMLType.syntheticType("", Constants.RUST), fields));
 		if(!typeName.isEmpty()) {
 			types.add(typeName);
 		}

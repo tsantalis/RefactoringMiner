@@ -1034,7 +1034,7 @@ public class UMLModelDiff {
 		}
 		UMLClassBaseDiff subclassDiff = getUMLClassDiff(subclass);
 		if(subclassDiff == null) {
-			subclassDiff = getUMLClassDiff(UMLType.extractTypeObject(subclass, Constants.JAVA));
+			subclassDiff = getUMLClassDiff(UMLType.syntheticType(subclass, Constants.JAVA));
 		}
 		if(subclassDiff != null) {
 			UMLType superclass = subclassDiff.getSuperclass();
@@ -1059,7 +1059,7 @@ public class UMLModelDiff {
 			}
 			else if(subclassDiff.getOldSuperclass() == null && subclassDiff.getNewSuperclass() != null && looksLikeAddedClass(subclassDiff.getNewSuperclass()) != null) {
 				UMLClass addedClass = looksLikeAddedClass(subclassDiff.getNewSuperclass());
-				return checkInheritanceRelationship(UMLType.extractTypeObject(addedClass.getName(), addedClass.getLANG()), finalSuperclass, visitedClasses);
+				return checkInheritanceRelationship(UMLType.syntheticType(addedClass.getName(), addedClass.getLANG()), finalSuperclass, visitedClasses);
 			}
 			for(UMLType implementedInterface : subclassDiff.getAddedImplementedInterfaces()) {
 				if(checkInheritanceRelationship(implementedInterface, finalSuperclass, visitedClasses)) {
@@ -1074,7 +1074,7 @@ public class UMLModelDiff {
 		}
 		UMLClass addedClass = getAddedClass(subclass);
 		if(addedClass == null) {
-			addedClass = looksLikeAddedClass(UMLType.extractTypeObject(subclass, Constants.JAVA));
+			addedClass = looksLikeAddedClass(UMLType.syntheticType(subclass, Constants.JAVA));
 		}
 		if(addedClass != null) {
 			UMLType superclass = addedClass.getSuperclass();
@@ -1089,7 +1089,7 @@ public class UMLModelDiff {
 		}
 		UMLClass removedClass = getRemovedClass(subclass);
 		if(removedClass == null) {
-			removedClass = looksLikeRemovedClass(UMLType.extractTypeObject(subclass, Constants.JAVA));
+			removedClass = looksLikeRemovedClass(UMLType.syntheticType(subclass, Constants.JAVA));
 		}
 		if(removedClass != null) {
 			UMLType superclass = removedClass.getSuperclass();
@@ -3726,14 +3726,14 @@ public class UMLModelDiff {
 	private boolean sourceClassImportsTargetClass(String sourceClassName, String targetClassName) {
 		UMLClassBaseDiff classDiff = getUMLClassDiff(sourceClassName);
 		if(classDiff == null) {
-			classDiff = getUMLClassDiff(UMLType.extractTypeObject(sourceClassName, Constants.JAVA));
+			classDiff = getUMLClassDiff(UMLType.syntheticType(sourceClassName, Constants.JAVA));
 		}
 		if(classDiff != null) {
 			return classDiff.nextClassImportsType(targetClassName) || classDiff.originalClassImportsType(targetClassName);
 		}
 		UMLClass removedClass = getRemovedClass(sourceClassName);
 		if(removedClass == null) {
-			removedClass = looksLikeRemovedClass(UMLType.extractTypeObject(sourceClassName, Constants.JAVA));
+			removedClass = looksLikeRemovedClass(UMLType.syntheticType(sourceClassName, Constants.JAVA));
 		}
 		if(removedClass != null) {
 			return removedClass.importsType(targetClassName);
@@ -3744,14 +3744,14 @@ public class UMLModelDiff {
 	private boolean targetClassImportsSourceClass(String sourceClassName, String targetClassName) {
 		UMLClassBaseDiff classDiff = getUMLClassDiff(targetClassName);
 		if(classDiff == null) {
-			classDiff = getUMLClassDiff(UMLType.extractTypeObject(targetClassName, Constants.JAVA));
+			classDiff = getUMLClassDiff(UMLType.syntheticType(targetClassName, Constants.JAVA));
 		}
 		if(classDiff != null) {
 			return classDiff.originalClassImportsType(sourceClassName) || classDiff.nextClassImportsType(sourceClassName);
 		}
 		UMLClass addedClass = getAddedClass(targetClassName);
 		if(addedClass == null) {
-			addedClass = looksLikeAddedClass(UMLType.extractTypeObject(targetClassName, Constants.JAVA));
+			addedClass = looksLikeAddedClass(UMLType.syntheticType(targetClassName, Constants.JAVA));
 		}
 		if(addedClass != null) {
 			return addedClass.importsType(sourceClassName);
@@ -4345,7 +4345,7 @@ public class UMLModelDiff {
 		for(UMLClass removedClass : removedClasses) {
 			for(UMLRealization removedRealization : removedRealizations) {
 				UMLClass client = removedRealization.getClient();
-				UMLClassBaseDiff supplierClassDiff = getUMLClassDiff(UMLType.extractTypeObject(removedRealization.getSupplier(), client.getLANG()));
+				UMLClassBaseDiff supplierClassDiff = getUMLClassDiff(UMLType.syntheticType(removedRealization.getSupplier(), client.getLANG()));
 				if(removedClass.equals(client) && supplierClassDiff != null) {
 					int commonOperations = 0;
 					for(UMLOperation operation : removedClass.getOperations()) {
@@ -4400,7 +4400,7 @@ public class UMLModelDiff {
 				if(!addedGeneralization.getParent().equals(removedGeneralization.getParent())) {
 					boolean inferRename = addedGeneralization.getChild().getName().endsWith(addedGeneralization.getParent()) &&
 							removedGeneralization.getChild().getName().endsWith(removedGeneralization.getParent());
-					UMLClassBaseDiff classDiff = getUMLClassDiff(UMLType.extractTypeObject(removedGeneralization.getParent(), addedClass.getLANG()));
+					UMLClassBaseDiff classDiff = getUMLClassDiff(UMLType.syntheticType(removedGeneralization.getParent(), addedClass.getLANG()));
 					if(!(classDiff instanceof UMLClassMoveDiff) && !(classDiff instanceof UMLClassRenameDiff) && !inferRename) {
 						processAddedGeneralization(addedClass, subclassSetBefore, subclassSetAfter, addedGeneralization);
 					}
@@ -4439,7 +4439,7 @@ public class UMLModelDiff {
 								implementedInterfaceOperations++;
 							}
 						}
-						clientImplementsSupplier = clientClassDiff.getOriginalClass().getImplementedInterfaces().contains(UMLType.extractTypeObject(supplier, clientClassDiff.LANG1));
+						clientImplementsSupplier = clientClassDiff.getOriginalClass().getImplementedInterfaces().contains(UMLType.syntheticType(supplier, clientClassDiff.LANG1));
 					}
 					if((implementedInterfaceOperations > 0 || addedClass.getOperations().size() == 0) && !clientImplementsSupplier && clientClassDiff != null) {
 						subclassSetBefore.add(clientClassDiff.getOriginalClass());
@@ -4792,7 +4792,7 @@ public class UMLModelDiff {
 			return addedClassName.equals(parent.substring(parent.lastIndexOf(".") + 1));
 		}
 		if (parent.contains(".") && addedClassName.contains(".")) {
-			return UMLType.extractTypeObject(parent, Constants.JAVA).equalClassType(UMLType.extractTypeObject(addedClassName, Constants.JAVA));
+			return UMLType.syntheticType(parent, Constants.JAVA).equalClassType(UMLType.syntheticType(addedClassName, Constants.JAVA));
 		}
 		return parent.equals(addedClassName);
 	}
@@ -5675,8 +5675,8 @@ public class UMLModelDiff {
 		Map<RenamePattern, Integer> typeRenamePatternMap = typeRenamePatternMap(refactorings);
 		for(RenamePattern pattern : typeRenamePatternMap.keySet()) {
 			if(typeRenamePatternMap.get(pattern) > 1) {
-				UMLClass removedClass = looksLikeRemovedClass(UMLType.extractTypeObject(pattern.getBefore(), Constants.JAVA));
-				UMLClass addedClass = looksLikeAddedClass(UMLType.extractTypeObject(pattern.getAfter(), Constants.JAVA));
+				UMLClass removedClass = looksLikeRemovedClass(UMLType.syntheticType(pattern.getBefore(), Constants.JAVA));
+				UMLClass addedClass = looksLikeAddedClass(UMLType.syntheticType(pattern.getAfter(), Constants.JAVA));
 				if(removedClass != null && addedClass != null) {
 					UMLClassRenameDiff renameDiff = new UMLClassRenameDiff(removedClass, addedClass, this, new Rename().match(removedClass, addedClass));
 					renameDiff.process();
@@ -6819,8 +6819,8 @@ public class UMLModelDiff {
 						UMLOperationBodyMapper initializerMapper = changeAttributeType.getAttributeDiff().getInitializerMapper().get();
 						for(Replacement r : initializerMapper.getReplacements()) {
 							if(r.getType().equals(ReplacementType.TYPE)) {
-								UMLType typeBefore = UMLType.extractTypeObject(r.getBefore(), initializerMapper.LANG1);
-								UMLType typeAfter = UMLType.extractTypeObject(r.getAfter(), initializerMapper.LANG2);
+								UMLType typeBefore = UMLType.syntheticType(r.getBefore(), initializerMapper.LANG1);
+								UMLType typeAfter = UMLType.syntheticType(r.getAfter(), initializerMapper.LANG2);
 								classDiff.findInterfaceChanges(typeBefore, typeAfter);
 								classDiff.findPermittedTypeChanges(typeBefore, typeAfter);
 							}
@@ -6836,8 +6836,8 @@ public class UMLModelDiff {
 			Set<Replacement> replacements = classDiff.getReplacementsOfType(ReplacementType.TYPE);
 			for(Replacement r : replacements) {
 				if(r.getType().equals(ReplacementType.TYPE)) {
-					UMLType typeBefore = UMLType.extractTypeObject(r.getBefore(), classDiff.LANG1);
-					UMLType typeAfter = UMLType.extractTypeObject(r.getAfter(), classDiff.LANG2);
+					UMLType typeBefore = UMLType.syntheticType(r.getBefore(), classDiff.LANG1);
+					UMLType typeAfter = UMLType.syntheticType(r.getAfter(), classDiff.LANG2);
 					classDiff.findInterfaceChanges(typeBefore, typeAfter);
 					classDiff.findPermittedTypeChanges(typeBefore, typeAfter);
 				}
@@ -6859,8 +6859,8 @@ public class UMLModelDiff {
 						UMLOperationBodyMapper initializerMapper = changeAttributeType.getAttributeDiff().getInitializerMapper().get();
 						for(Replacement r : initializerMapper.getReplacements()) {
 							if(r.getType().equals(ReplacementType.TYPE)) {
-								LeafType typeBefore = UMLType.extractTypeObject(r.getBefore(), initializerMapper.LANG1);
-								LeafType typeAfter = UMLType.extractTypeObject(r.getAfter(), initializerMapper.LANG2);
+								LeafType typeBefore = UMLType.syntheticType(r.getBefore(), initializerMapper.LANG1);
+								LeafType typeAfter = UMLType.syntheticType(r.getAfter(), initializerMapper.LANG2);
 								classDiff.findImportChanges(typeBefore, typeAfter);
 							}
 						}
@@ -6874,8 +6874,8 @@ public class UMLModelDiff {
 			Set<Replacement> replacements = classDiff.getReplacementsOfType(ReplacementType.TYPE);
 			for(Replacement r : replacements) {
 				if(r.getType().equals(ReplacementType.TYPE)) {
-					LeafType typeBefore = UMLType.extractTypeObject(r.getBefore(), classDiff.LANG1);
-					LeafType typeAfter = UMLType.extractTypeObject(r.getAfter(), classDiff.LANG2);
+					LeafType typeBefore = UMLType.syntheticType(r.getBefore(), classDiff.LANG1);
+					LeafType typeAfter = UMLType.syntheticType(r.getAfter(), classDiff.LANG2);
 					classDiff.findImportChanges(typeBefore, typeAfter);
 				}
 			}
@@ -9421,7 +9421,7 @@ public class UMLModelDiff {
 		}
 		Set<UMLType> interfaceIntersection = new LinkedHashSet<UMLType>(interfacesImplementedByAddedClasses);
 		interfaceIntersection.retainAll(interfacesImplementedByRemovedClasses);
-		interfaceIntersection.remove(UMLType.extractTypeObject("Serializable", Constants.JAVA));
+		interfaceIntersection.remove(UMLType.syntheticType("Serializable", Constants.JAVA));
 		List<UMLOperation> addedOperations = getAddedAndExtractedOperationsInCommonClasses();
 		addedOperations.addAll(getAddedOperationsInMovedAndRenamedClasses());
 		for(UMLClass addedClass : addedClasses) {

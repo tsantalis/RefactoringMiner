@@ -227,7 +227,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.locationInfo = new LocationInfo(sourceFolder, filePath, location, CodeElementType.SINGLE_VARIABLE_DECLARATION, fileContent);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		this.variableName = name;
-		this.type = declSpecifier != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, 0) : UMLType.extractTypeObject("int", LANG);
+		this.type = declSpecifier != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, declSpecifier, declarator, 0) : UMLType.syntheticType("int", LANG);
 		this.varargsParameter = false;
 		int startOffset = locationInfo.getStartOffset();
 		int endOffset = container != null ? container.getLocationInfo().getEndOffset() : locationInfo.getEndOffset();
@@ -425,7 +425,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 			//an implicitly typed C# lambda parameter has no type, like an untyped Java lambda parameter
 			this.type = null;
 		} else {
-			this.type = UMLType.extractTypeObject("Object", LANG); // Default for untyped Python parameters
+			this.type = UMLType.syntheticType("Object", LANG); // Default for untyped Python parameters
 		}
 
 		this.varargsParameter = param.isVarArgs();
@@ -653,7 +653,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		}
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, assignment, elementType);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
-		this.type = UMLType.extractTypeObject("Object", LANG); // Default type for Python attributes
+		this.type = UMLType.syntheticType("Object", LANG); // Default type for Python attributes
 
 		// No annotations or modifiers for simple assignments
 		this.annotations = new ArrayList<>();
@@ -852,7 +852,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		}
 		if(fragment.getParent() instanceof EnumDeclaration) {
 			EnumDeclaration enumDeclaration = (EnumDeclaration)fragment.getParent();
-			this.type = UMLType.extractTypeObject(enumDeclaration.getName().getIdentifier(), LANG);
+			this.type = UMLType.syntheticType(enumDeclaration.getName().getIdentifier(), LANG);
 		}
 		ASTNode scopeNode = fragment.getParent();
 		int startOffset = scopeNode.getStartPosition();
@@ -1352,7 +1352,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		}
 		this.variableName = enumConstant.getName();
 		if(enumConstant.getParent() instanceof KtClassBody classBody && classBody.getParent() instanceof KtClass enumClass) {
-			this.type = UMLType.extractTypeObject(enumClass.getName(), LANG);
+			this.type = UMLType.syntheticType(enumClass.getName(), LANG);
 		}
 		this.scope = new VariableScope(ktFile, filePath, this.locationInfo.getStartOffset(), parentLocation.getEndOffset());
 	}

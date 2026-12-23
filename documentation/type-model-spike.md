@@ -193,7 +193,9 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
   - The type arguments of a qualified type belong to its right type, as in Kotlin, i.e., `A<X>.B<Y>` instead of `A<X>.B`. This is the only change in the text of the types, in 13 of the 4.3 million.
   - T7 needed no change: `<?>` -> `<? extends X>` was already reported, because the reported types are also compared by their text.
   - The 948 cached commits of the two datasets have the same 22,096 refactorings.
-- [ ] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag` and `equalOpeningClosingTags`. Rename the remaining one, so that its name says it is for types without a node.
+- [x] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag` and `equalOpeningClosingTags`. Rename the remaining one, so that its name says it is for types without a node.
+  - The remaining one is `syntheticType(String, Constants)`. It has the same result for the 95,677 type texts of the Java files.
+  - The class of a creation in Python, Kotlin and TypeScript and a caught exception in Python and C# are written as names, and not as types. They are created with `namedType(String, LocationInfo, Constants)`, and located at the name instead of the whole creation.
 - [ ] 10. (T6) The AST diff of types by role.
 
 **Checks of every step:**

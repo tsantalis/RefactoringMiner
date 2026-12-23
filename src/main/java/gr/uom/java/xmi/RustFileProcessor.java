@@ -331,7 +331,7 @@ public class RustFileProcessor {
 				continue;
 			}
 			LocationInfo locationInfo = location(variant, CodeElementType.ENUM_CONSTANT_DECLARATION);
-			UMLType enumType = UMLType.extractTypeObject(umlClass.getNonQualifiedName(), Constants.RUST);
+			UMLType enumType = UMLType.syntheticType(umlClass.getNonQualifiedName(), Constants.RUST);
 			UMLEnumConstant constant = new UMLEnumConstant(name, enumType, locationInfo, umlClass.getName());
 			constant.setVisibility(Visibility.PUBLIC);
 			constant.setStatic(true);
@@ -500,7 +500,7 @@ public class RustFileProcessor {
 				String parameterName = param.pat() instanceof RustAst.IdentPat identPat && identPat.name() != null ? name(identPat.name()) :
 					(param.pat() != null ? canonicalText(param.pat().syntax()) : "...");
 				boolean varargs = param.dotdotdotToken() != null;
-				UMLType type = param.ty() != null ? type(param.ty()) : UMLType.extractTypeObject("...", Constants.RUST);
+				UMLType type = param.ty() != null ? type(param.ty()) : UMLType.syntheticType("...", Constants.RUST);
 				UMLParameter parameter = new UMLParameter(parameterName, type, "in", varargs);
 				boolean mutable = param.pat() instanceof RustAst.IdentPat identPat && identPat.mutToken() != null;
 				VariableDeclaration declaration = new VariableDeclaration(filePath, parameterName, type, location(param, CodeElementType.SINGLE_VARIABLE_DECLARATION),
@@ -615,7 +615,7 @@ public class RustFileProcessor {
 
 	private UMLTypeAlias processTypeAlias(RustAst.TypeAlias typeAlias, String name, String packageName, Visibility visibility) {
 		UMLType rightType = typeAlias.ty() != null ? type(typeAlias.ty()) :
-			typeAlias.typeBoundList() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeAlias.typeBoundList()) : UMLType.extractTypeObject("", Constants.RUST);
+			typeAlias.typeBoundList() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeAlias.typeBoundList()) : UMLType.syntheticType("", Constants.RUST);
 		UMLTypeAlias umlTypeAlias = new UMLTypeAlias(name, rightType, location(typeAlias, CodeElementType.TYPE_ALIAS));
 		umlTypeAlias.setPackageName(packageName);
 		umlTypeAlias.setVisibility(visibility);
@@ -880,7 +880,7 @@ public class RustFileProcessor {
 
 	private UMLType type(Type type) {
 		if(type == null) {
-			return UMLType.extractTypeObject("_", Constants.RUST);
+			return UMLType.syntheticType("_", Constants.RUST);
 		}
 		return UMLType.extractTypeObject(sourceFolder, filePath, fileContent, type);
 	}

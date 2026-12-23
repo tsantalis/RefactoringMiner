@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 
+import gr.uom.java.xmi.decomposition.ObjectCreation;
 import org.junit.jupiter.api.Test;
 
 import gr.uom.java.xmi.diff.ChangeVariableTypeRefactoring;
@@ -324,14 +325,37 @@ public class TypeChangeTest {
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/src/a.rs", "fn f(m: Map<K, List<A>>) { }"));
 	}
 
+	//the class of a creation is located at its name, and not at the whole creation
+	@Test
+	public void locationsOfCreatedClasses() throws Exception {
+		assertEquals("m.A: m.A", createdClass("a/a.py", "def f():\n    x = m.A(1)\n"));
+		assertEquals("A: A", createdClass("a/a.kt", "fun f() { val x = A<B>(1) }"));
+		assertEquals("A: m.n.A", createdClass("a/a.kt", "fun f() { val x = m.n.A(1) }"));
+		assertEquals("A: A", createdClass("a/a.ts", "function f() { const x = new m.A(1); }"));
+	}
+
+	private static String createdClass(String path, String source) throws Exception {
+		UMLType type = ((ObjectCreation)model(path, source).getClassList().get(0).getOperations().get(0).getAllCreations().get(0)).getType();
+		return type + ": " + source.substring(type.getLocationInfo().getStartOffset(), type.getLocationInfo().getEndOffset());
+	}
+
+	@Test
+	public void syntheticTypes() {
+		UMLType type = UMLType.syntheticType("Map<K,Map<A,List<B>>>[][]", Constants.JAVA);
+		assertEquals("Map<K,Map<A,List<B>>>[][]", type.toString());
+		assertEquals(List.of("K", "Map<A,List<B>>"), type.getTypeArguments().stream().map(UMLType::toString).toList());
+		assertEquals(List.of("(A) -> B"), UMLType.syntheticType("List<(A) -> B>", Constants.KOTLIN).getTypeArguments().stream().map(UMLType::toString).toList());
+		assertEquals("A<B>.C<D<E>>", UMLType.syntheticType("A<B>.C<D<E>>", Constants.JAVA).toString());
+	}
+
 	//an operator that is not part of equality does not separate two types, but it is a change of the type
 	@Test
 	public void operators() {
 		TypeOperator nullable = new TypeOperator(TypeOperator.Kind.NULLABLE, "?", null);
-		UMLType type = UMLType.extractTypeObject("List<A>", Constants.KOTLIN);
-		UMLType outer = UMLType.extractTypeObject("List<A>", Constants.KOTLIN);
+		UMLType type = UMLType.syntheticType("List<A>", Constants.KOTLIN);
+		UMLType outer = UMLType.syntheticType("List<A>", Constants.KOTLIN);
 		outer.applyOperator(nullable);
-		UMLType inner = UMLType.extractTypeObject("List<A>", Constants.KOTLIN);
+		UMLType inner = UMLType.syntheticType("List<A>", Constants.KOTLIN);
 		inner.getTypeArguments().get(0).applyOperator(nullable);
 		for(UMLType other : List.of(outer, inner)) {
 			assertEquals(type, other);
@@ -342,10 +366,10 @@ public class TypeChangeTest {
 		}
 		assertFalse(outer.unchanged(inner));
 		//the Java type corresponds to both
-		assertTrue(UMLType.extractTypeObject("List<A>", Constants.JAVA).unchanged(outer));
+		assertTrue(UMLType.syntheticType("List<A>", Constants.JAVA).unchanged(outer));
 
 		//the operators keep their order, from the outermost to the innermost one, i.e., A?[] is not A[]?
-		UMLType array = UMLType.extractTypeObject("A[][]", Constants.CSHARP);
+		UMLType array = UMLType.syntheticType("A[][]", Constants.CSHARP);
 		assertEquals(2, array.getArrayDimension());
 		assertEquals("A[][]", array.toString());
 		array.applyOperator(nullable);
@@ -364,10 +388,10 @@ public class TypeChangeTest {
 		UMLType kotlin = model("a/a.kt", "fun f(m: (suspend N.B<in C?>?.(D?) -> E?)?) { }").getClassList().get(0).getOperations().get(0).getParametersWithoutReturnType().get(0).getType();
 		assertEquals("(suspend N.B<in C?>?.(D?) -> E?)?", kotlin.toString());
 		UMLType nullable = model("a/a.kt", "fun f(m: List<A?>?) { }").getClassList().get(0).getOperations().get(0).getParametersWithoutReturnType().get(0).getType();
-		assertTrue(UMLType.extractTypeObject("List<A>", Constants.JAVA).equalText(nullable));
-		assertFalse(UMLType.extractTypeObject("List<A>", Constants.JAVA).equalText(UMLType.extractTypeObject("List<B>", Constants.KOTLIN)));
-		assertFalse(UMLType.extractTypeObject("int", Constants.JAVA).equalText(UMLType.extractTypeObject("Int", Constants.KOTLIN)));
-		assertFalse(UMLType.extractTypeObject("List<A>", Constants.KOTLIN).equalText(nullable));
+		assertTrue(UMLType.syntheticType("List<A>", Constants.JAVA).equalText(nullable));
+		assertFalse(UMLType.syntheticType("List<A>", Constants.JAVA).equalText(UMLType.syntheticType("List<B>", Constants.KOTLIN)));
+		assertFalse(UMLType.syntheticType("int", Constants.JAVA).equalText(UMLType.syntheticType("Int", Constants.KOTLIN)));
+		assertFalse(UMLType.syntheticType("List<A>", Constants.KOTLIN).equalText(nullable));
 	}
 
 	//a change in a member of an annotated object pattern is reported only for the variable of the member

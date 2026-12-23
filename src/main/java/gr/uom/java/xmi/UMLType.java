@@ -514,61 +514,71 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	/**
-	 * This method should be used only to generate fake types that do not correspond to an actual program element in the source code.
-	 * In contrast to {@link #extractTypeObject(CompilationUnit, String, String, Type, int, String)}, this method does not create a LocationInfo.
-	 * @param qualifiedName
-	 * @return
+	 * This method should be used only to generate types that do not correspond to an actual program element in the source code, i.e., the inferred type of an argument.
+	 * It parses the text of the type, and the type has no LocationInfo. The types in the source code are created from their nodes.
 	 */
-	public static LeafType extractTypeObject(String qualifiedName, Constants LANG) {
-		String openingTag = "<";
-		String closingTag = ">";
-		return extractTypeObject(qualifiedName, openingTag, closingTag, null, LANG);
+	public static LeafType syntheticType(String text, Constants LANG) {
+		int arrayDimension = 0;
+		while(text.endsWith("[]")) {
+			text = text.substring(0, text.length() - 2);
+			arrayDimension++;
+		}
+		String name = text;
+		List<UMLType> typeArguments = Collections.emptyList();
+		int start = text.indexOf('<');
+		int end = text.lastIndexOf('>');
+		boolean parameterized = start != -1 && start < end && !text.contains(">=") && !text.contains("<=");
+		if(parameterized) {
+			List<String> arguments = splitTypeArguments(text.substring(start + 1, end));
+			//the first and the last tag do not enclose the same type arguments, i.e., A<B>.C<D>
+			parameterized = arguments != null;
+			if(parameterized) {
+				name = text.substring(0, start);
+				typeArguments = new ArrayList<>();
+				for(String argument : arguments) {
+					typeArguments.add(syntheticType(argument, LANG));
+				}
+			}
+		}
+		UMLType type = new LeafType(name, LANG);
+		type.addArrayDimensions(arrayDimension);
+		type.typeArguments = typeArguments;
+		type.parameterized = parameterized;
+		return (LeafType)type;
 	}
 
-	public static LeafType extractTypeObject(String qualifiedName, String openingTag, String closingTag, LocationInfo location, Constants LANG) {
-		int arrayDimension = 0;
-		boolean parameterized = false;
-		List<UMLType> typeArgumentDecomposition = new ArrayList<UMLType>();
-		if(qualifiedName.endsWith("[]")) {
-			while(qualifiedName.endsWith("[]")) {
-				qualifiedName = qualifiedName.substring(0, qualifiedName.lastIndexOf("[]"));
-				arrayDimension++;
+	//the type arguments separated by the commas outside of nested type arguments, or null if a closing tag comes before its opening tag
+	private static List<String> splitTypeArguments(String text) {
+		List<String> arguments = new ArrayList<>();
+		int depth = 0;
+		int start = 0;
+		for(int i=0; i<text.length(); i++) {
+			char c = text.charAt(i);
+			if(c == '<') {
+				depth++;
+			}
+			//the arrow of a function type is not a closing tag, i.e., (A) -> B
+			else if(c == '>' && !(i > 0 && (text.charAt(i-1) == '-' || text.charAt(i-1) == '=')) && --depth < 0) {
+				return null;
+			}
+			else if(c == ',' && depth == 0 && i > start) {
+				arguments.add(text.substring(start, i));
+				start = i + 1;
 			}
 		}
-		//the type arguments are between the first opening tag and the last closing tag, which is not before it, i.e., not in int] | list[int of dict[str, int] | list[int]
-		if(qualifiedName.contains(openingTag) && qualifiedName.contains(closingTag) && !qualifiedName.contains(">=") && !qualifiedName.contains("<=") &&
-				qualifiedName.indexOf(openingTag) < qualifiedName.lastIndexOf(closingTag) &&
-				!closingTagBeforeOpeningTag(qualifiedName.substring(qualifiedName.indexOf(openingTag)+1, qualifiedName.lastIndexOf(closingTag)), openingTag, closingTag)) {
-			String typeArguments = qualifiedName.substring(qualifiedName.indexOf(openingTag)+1, qualifiedName.lastIndexOf(closingTag));
-			parameterized = true;
-			StringBuilder sb = new StringBuilder();
-			for(int i=0; i<typeArguments.length(); i++) {
-				char charAt = typeArguments.charAt(i);
-				if(charAt != ',') {
-					sb.append(charAt);
-				}
-				else {
-					String s = sb.toString();
-					if(sb.length() > 0 && equalOpeningClosingTags(s, openingTag, closingTag) && !closingTagBeforeOpeningTag(s, openingTag, closingTag)) {
-						typeArgumentDecomposition.add(extractTypeObject(sb.toString(), openingTag, closingTag, location, LANG));
-						sb = new StringBuilder();
-					}
-					else {
-						sb.append(charAt);
-					}
-				}
-			}
-			if(sb.length() > 0) {
-				typeArgumentDecomposition.add(extractTypeObject(sb.toString(), openingTag, closingTag, location, LANG));
-			}
-			qualifiedName = qualifiedName.substring(0, qualifiedName.indexOf(openingTag));
+		if(start < text.length()) {
+			arguments.add(text.substring(start));
 		}
-		UMLType typeObject = new LeafType(qualifiedName, LANG);
-		typeObject.addArrayDimensions(arrayDimension);
-		typeObject.typeArguments = typeArgumentDecomposition.isEmpty() ? Collections.emptyList() : typeArgumentDecomposition;
-		typeObject.parameterized = parameterized;
-		typeObject.locationInfo = location;
-		return (LeafType)typeObject;
+		return arguments;
+	}
+
+	/**
+	 * @return the type with the given name, which is written as a name, and not as a type, in the source code, i.e., the class of a creation in Python and Kotlin
+	 */
+	public static LeafType namedType(String name, LocationInfo location, Constants LANG) {
+		UMLType type = new LeafType(name, LANG);
+		type.locationInfo = location;
+		return (LeafType)type;
 	}
 
 	/**
@@ -819,26 +829,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return umlType;
 	}
 
-	private static boolean closingTagBeforeOpeningTag(String typeArguments, String openingTag, String closingTag) {
-		int indexOfOpeningTag = typeArguments.indexOf(openingTag);
-		int indexOfClosingTag = typeArguments.lastIndexOf(closingTag);
-		return indexOfClosingTag < indexOfOpeningTag;
-	}
-
-	private static boolean equalOpeningClosingTags(String typeArguments, String openingTag, String closingTag) {
-		int openingTags = 0;
-		int closingTags = 0;
-		for(int i=0; i<typeArguments.length(); i++) {
-			if(String.valueOf(typeArguments.charAt(i)).equals(openingTag)) {
-				openingTags++;
-			}
-			else if(String.valueOf(typeArguments.charAt(i)).equals(closingTag)) {
-				closingTags++;
-			}
-		}
-		return openingTags == closingTags;
-	}
-
 	/**
 	 * Use this method to generate a type for a Java program element present in the source code.
 	 * @param cu
@@ -858,14 +848,14 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 
 	//the name of a part of a qualified type, i.e., B in A<X>.B
 	private static LeafType extractTypeObject(CompilationUnit cu, String sourceFolder, String filePath, Name name) {
-		LeafType leafType = extractTypeObject(name.getFullyQualifiedName(), PathFileUtils.getLang(filePath));
+		LeafType leafType = new LeafType(name.getFullyQualifiedName(), PathFileUtils.getLang(filePath));
 		((UMLType)leafType).locationInfo = new LocationInfo(cu, sourceFolder, filePath, name, CodeElementType.TYPE);
 		return leafType;
 	}
 
 	private static UMLType extractTypeObject(CompilationUnit cu, String sourceFolder, String filePath, Type type, String javaFileContent) {
 		if(type.isPrimitiveType() || type.isSimpleType()) {
-			LeafType leafType = extractTypeObject(stringify(type), PathFileUtils.getLang(filePath));
+			LeafType leafType = new LeafType(stringify(type), PathFileUtils.getLang(filePath));
 			AnnotatableType annotatableType = (AnnotatableType)type;
 			List<Annotation> annotations = annotatableType.annotations();
 			for(Annotation annotation : annotations) {
@@ -1025,7 +1015,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			return umlType;
 		}
 		else if(type instanceof KtUserType userType && userType.getReferencedName() != null) {
-			LeafType leafType = extractTypeObject(userType.getReferencedName(), Constants.KOTLIN);
+			LeafType leafType = new LeafType(userType.getReferencedName(), Constants.KOTLIN);
 			for(KtTypeProjection typeProjection : userType.getTypeArguments()) {
 				leafType.addTypeArgument(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, typeProjection));
 			}
@@ -1083,7 +1073,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, Swc4jAstIdent type, int extraDimensions) {
-		UMLType umlType = UMLType.extractTypeObject(type.getSym(), PathFileUtils.getLang(filePath));
+		UMLType umlType = new LeafType(type.getSym(), PathFileUtils.getLang(filePath));
 		umlType.locationInfo = new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent);
 		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
@@ -1102,7 +1092,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		else {
 			return null;
 		}
-		UMLType umlType = UMLType.extractTypeObject(name, PathFileUtils.getLang(filePath));
+		UMLType umlType = new LeafType(name, PathFileUtils.getLang(filePath));
 		if(type.getTypeArgs().isPresent()) {
 			for(ISwc4jAstTsType typeArg : type.getTypeArgs().get().getParams()) {
 				umlType.addTypeArgument(extractTypeObject(sourceFolder, filePath, fileContent, typeArg, 0));

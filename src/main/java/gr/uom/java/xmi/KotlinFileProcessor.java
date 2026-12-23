@@ -637,7 +637,7 @@ public class KotlinFileProcessor {
 			for(KtEnumEntry entry : classBody.getEnumEntries()) {
 				UMLJavadoc entryJavadoc = generateDocComment(ktFile, sourceFolder, filePath, fileContent, entry.getDocComment());
 				LocationInfo entryLocationInfo = generateLocationInfo(ktFile, sourceFolder, filePath, entry, CodeElementType.ENUM_CONSTANT_DECLARATION);
-				UMLEnumConstant enumConstant = new UMLEnumConstant(entry.getName(), UMLType.extractTypeObject(umlClass.getName(), PathFileUtils.getLang(filePath)), entryLocationInfo, umlClass.getName());
+				UMLEnumConstant enumConstant = new UMLEnumConstant(entry.getName(), UMLType.syntheticType(umlClass.getName(), PathFileUtils.getLang(filePath)), entryLocationInfo, umlClass.getName());
 				VariableDeclaration variableDeclaration = new VariableDeclaration(ktFile, sourceFolder, filePath, entry, activeVariableDeclarations, fileContent, umlClass.getLocationInfo());
 				enumConstant.setVariableDeclaration(variableDeclaration);
 				enumConstant.setJavadoc(entryJavadoc);

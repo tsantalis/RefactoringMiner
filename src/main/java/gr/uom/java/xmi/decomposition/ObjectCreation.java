@@ -86,11 +86,8 @@ public class ObjectCreation extends AbstractCall {
 
 	public ObjectCreation(LangCompilationUnit cu, String sourceFolder, String filePath, LangMethodInvocation creation, VariableDeclarationContainer container, String fileContent) {
 		super(cu, sourceFolder, filePath, creation, CodeElementType.CLASS_INSTANCE_CREATION, container);
-		if(creation.getExpression() instanceof LangFieldAccess fieldAccess) {
-			this.type = UMLType.extractTypeObject(LangVisitor.stringify(fieldAccess), "[", "]", this.locationInfo, LANG);
-		}
-		else if(creation.getExpression() instanceof LangSimpleName simpleName) {
-			this.type = UMLType.extractTypeObject(simpleName.getIdentifier(), "[", "]", this.locationInfo, LANG);
+		if(creation.getExpression() instanceof LangFieldAccess || creation.getExpression() instanceof LangSimpleName) {
+			this.type = UMLType.namedType(LangVisitor.stringify(creation.getExpression()), new LocationInfo(cu, sourceFolder, filePath, creation.getExpression(), CodeElementType.TYPE), LANG);
 		}
 		this.numberOfArguments = creation.getArguments().size();
 		this.arguments = new ArrayList<String>();
@@ -403,7 +400,7 @@ public class ObjectCreation extends AbstractCall {
 		super(cu, sourceFolder, filePath, input(invocation), CodeElementType.CLASS_INSTANCE_CREATION, container);
 		KtExpression calleeExpression = invocation.getCalleeExpression();
 		if(calleeExpression instanceof KtNameReferenceExpression nameReference) {
-			this.type = UMLType.extractTypeObject(nameReference.getReferencedName(), "<", ">", this.locationInfo, LANG);
+			this.type = UMLType.namedType(nameReference.getReferencedName(), new LocationInfo(cu, sourceFolder, filePath, nameReference, CodeElementType.TYPE), LANG);
 		}
 		this.numberOfArguments = invocation.getValueArguments().size();
 		this.arguments = new ArrayList<String>();
@@ -419,7 +416,8 @@ public class ObjectCreation extends AbstractCall {
 		if(invocation.getParent() instanceof KtDotQualifiedExpression dotQualifiedExpression && dotQualifiedExpression.getSelectorExpression() == invocation &&
 				KotlinVisitor.isPackageQualifiedCreation(dotQualifiedExpression)) {
 			//the package is part of the created type, like in a Java creation, i.e., leakcanary.updated.HeapAnalyzer(listener)
-			this.type = UMLType.extractTypeObject(KotlinFlattener.flatten(dotQualifiedExpression.getReceiverExpression()) + "." + this.type.toString(), "<", ">", this.locationInfo, LANG);
+			this.type = UMLType.namedType(KotlinFlattener.flatten(dotQualifiedExpression.getReceiverExpression()) + "." + this.type.toString(),
+					new LocationInfo(cu, sourceFolder, filePath, dotQualifiedExpression, calleeExpression, CodeElementType.TYPE), LANG);
 		}
 		else if(invocation.getParent() instanceof KtDotQualifiedExpression dotQualifiedExpression && dotQualifiedExpression.getSelectorExpression() == invocation) {
 			KtExpression receiver = dotQualifiedExpression.getReceiverExpression();
@@ -489,11 +487,11 @@ public class ObjectCreation extends AbstractCall {
 		if(callee instanceof Swc4jAstMemberExpr memberExpr) {
 			ISwc4jAstMemberProp prop = memberExpr.getProp();
 			if(prop instanceof Swc4jAstPrivateName privateName)
-				this.type = UMLType.extractTypeObject(privateName.getName(), LANG);
+				this.type = UMLType.namedType(privateName.getName(), new LocationInfo(sourceFolder, filePath, privateName, CodeElementType.TYPE, fileContent), LANG);
 			else if(prop instanceof Swc4jAstIdentName ident)
-				this.type = UMLType.extractTypeObject(ident.getSym(), LANG);
+				this.type = UMLType.namedType(ident.getSym(), new LocationInfo(sourceFolder, filePath, ident, CodeElementType.TYPE, fileContent), LANG);
 			else if(prop instanceof Swc4jAstComputedPropName propName)
-				this.type = UMLType.extractTypeObject(TypeScriptVisitor.text(fileContent, propName.getExpr()), LANG);
+				this.type = UMLType.namedType(TypeScriptVisitor.text(fileContent, propName.getExpr()), new LocationInfo(sourceFolder, filePath, propName.getExpr(), CodeElementType.TYPE, fileContent), LANG);
 			ISwc4jAstExpr receiver = memberExpr.getObj();
 			this.expression = TypeScriptVisitor.text(fileContent, receiver);
 		}
@@ -502,14 +500,14 @@ public class ObjectCreation extends AbstractCall {
 		}
 		//a class or function expression is named by its name, or its keyword when it has none, and not by its body, i.e., Named in new class Named {}() and class in new class {}()
 		else if(callee instanceof Swc4jAstClassExpr classExpr) {
-			this.type = UMLType.extractTypeObject(classExpr.getIdent().map(Swc4jAstIdent::getSym).orElse("class"), LANG);
+			this.type = UMLType.syntheticType(classExpr.getIdent().map(Swc4jAstIdent::getSym).orElse("class"), LANG);
 		}
 		else if(callee instanceof Swc4jAstFnExpr fnExpr) {
-			this.type = UMLType.extractTypeObject(fnExpr.getIdent().map(Swc4jAstIdent::getSym).orElse("function"), LANG);
+			this.type = UMLType.syntheticType(fnExpr.getIdent().map(Swc4jAstIdent::getSym).orElse("function"), LANG);
 		}
 		//any other constructor expression is named by its code, i.e., canUseWeakSet ? WeakSet : Set in new (canUseWeakSet ? WeakSet : Set)(), getCtor() in new (getCtor())() and new.target in new new.target()
 		if(this.type == null) {
-			this.type = UMLType.extractTypeObject(TypeScriptVisitor.text(fileContent, callee), LANG);
+			this.type = UMLType.namedType(TypeScriptVisitor.text(fileContent, callee), new LocationInfo(sourceFolder, filePath, callee, CodeElementType.TYPE, fileContent), LANG);
 		}
 		this.arguments = new ArrayList<String>();
 		Optional<List<Swc4jAstExprOrSpread>> args = invocation.getArgs();

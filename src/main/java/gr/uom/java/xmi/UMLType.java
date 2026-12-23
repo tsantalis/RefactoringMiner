@@ -64,6 +64,7 @@ import org.eclipse.jdt.core.dom.Type;
 import org.eclipse.jdt.core.dom.UnionType;
 import org.eclipse.jdt.core.dom.WildcardType;
 import org.jetbrains.kotlin.com.intellij.psi.PsiElement;
+import org.jetbrains.kotlin.lexer.KtTokens;
 import org.jetbrains.kotlin.psi.KtAnnotationEntry;
 import org.jetbrains.kotlin.psi.KtElement;
 import org.jetbrains.kotlin.psi.KtFile;
@@ -72,8 +73,6 @@ import org.jetbrains.kotlin.psi.KtIntersectionType;
 import org.jetbrains.kotlin.psi.KtModifierList;
 import org.jetbrains.kotlin.psi.KtNullableType;
 import org.jetbrains.kotlin.psi.KtParameter;
-import org.jetbrains.kotlin.psi.KtProjectionKind;
-import org.jetbrains.kotlin.psi.KtTypeElement;
 import org.jetbrains.kotlin.psi.KtTypeProjection;
 import org.jetbrains.kotlin.psi.KtTypeReference;
 import org.jetbrains.kotlin.psi.KtUserType;
@@ -141,7 +140,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	//the operators applied on this type, from the outermost to the innermost one, in an immutable list, which is shared with the clones of the type
 	private List<TypeOperator> operators = Collections.emptyList();
 	private boolean parameterized;
-	private boolean nullable;
 	//most types have no type arguments or annotations, the lists are created on the first element (Issue #1220)
 	private List<UMLType> typeArguments = Collections.emptyList();
 	protected List<UMLAnnotation> annotations = Collections.emptyList();
@@ -217,7 +215,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	public boolean isNullable() {
-		return nullable;
+		return operators.stream().anyMatch(operator -> operator.kind() == TypeOperator.Kind.NULLABLE);
 	}
 
 	public String typeArgumentsToString() {
@@ -247,7 +245,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	 * @return the text with the operators around it, i.e., &[&str] for str in Rust
 	 */
 	protected String withOperators(String type) {
-		if(LANG == Constants.CSHARP || LANG == Constants.CPP) {
+		if(LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN) {
 			return withOperatorsAfter(type);
 		}
 		//several bounds are parenthesized after a reference or a pointer, i.e., &(dyn Read + Send)
@@ -264,16 +262,26 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return type;
 	}
 
-	//the C# and C++ operators are written after the type, except for the keywords before it, i.e., ref int[] and const A&, but A const& in C++
+	//the C#, C++ and Kotlin operators are written after the type, except for the keywords before it, i.e., ref int[] and const A&, but A const& in C++
 	private String withOperatorsAfter(String type) {
 		for(int i=operators.size()-1; i>=0; i--) {
 			TypeOperator operator = operators.get(i);
-			type = operator.kind() == TypeOperator.Kind.QUALIFIER && operator.text().endsWith(" ") ? operator.text() + type : type + operator.text();
+			if(operator.text().endsWith(" ")) {
+				type = operator.text() + type;
+			}
+			else {
+				type = (i == operators.size()-1 || operators.get(i+1).text().endsWith(" ")) && parenthesizedBeforeOperator() ? "(" + type + ")" + operator.text() : type + operator.text();
+			}
 		}
 		return type;
 	}
 
 	boolean isListOfBounds() {
+		return false;
+	}
+
+	//i.e., the Kotlin (suspend (A) -> B)?
+	boolean parenthesizedBeforeOperator() {
 		return false;
 	}
 
@@ -417,6 +425,29 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			j = type.nextOperatorOfEquality(j + 1);
 		}
 		return i == operators.size() && j == type.operators.size();
+	}
+
+	//whether the two types are written in the same way; the operators that only one of two languages has are ignored, i.e., the Java String and the Kotlin String?
+	public boolean equalText(UMLType type) {
+		return toString().equals(type.toString()) || (!sameLanguage(type) && equalNames(type));
+	}
+
+	private boolean equalNames(UMLType type) {
+		//the Java MockResponse.Builder is a LeafType, and the Kotlin one is a CompositeType
+		if(this.getClass() != type.getClass()) {
+			return equals(type);
+		}
+		List<UMLType> thisComponents = this.components();
+		List<UMLType> otherComponents = type.components();
+		if(!getClassType().equals(type.getClassType()) || getArrayDimension() != type.getArrayDimension() || thisComponents.size() != otherComponents.size()) {
+			return false;
+		}
+		for(int i=0; i<thisComponents.size(); i++) {
+			if(!thisComponents.get(i).equalNames(otherComponents.get(i))) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private int nextOperatorOfEquality(int index) {
@@ -939,100 +970,86 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	public static UMLType extractTypeObject(KtFile ktFile, String sourceFolder, String filePath, String fileContent, KtElement type, int extraDimensions) {
-		UMLType umlType = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, type);
-		if (!(umlType instanceof InferredType)) {
-			umlType.locationInfo = new LocationInfo(ktFile, sourceFolder, filePath, type, CodeElementType.TYPE);
-			umlType.addArrayDimensions(extraDimensions);
+		if(type == null) {
+			return new InferredType();
 		}
+		UMLType umlType = kotlinType(ktFile, sourceFolder, filePath, fileContent, type);
+		umlType.locationInfo = new LocationInfo(ktFile, sourceFolder, filePath, type, CodeElementType.TYPE);
+		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
 	}
 
 	private static UMLType extractTypeObject(KtFile ktFile, String sourceFolder, String filePath, String fileContent, KtElement type) {
-		if (type == null) {
-			return new InferredType();
-		} else if (type instanceof KtUserType userType) {
-			KtUserType qualifier = userType.getQualifier();
-			if (qualifier != null) {
-				UMLType left = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, qualifier);
-				UMLType rightType = extractTypeObject(userType.getReferencedName(), PathFileUtils.getLang(filePath));
-				for (KtTypeProjection typeProjection : userType.getTypeArguments()) {
-					UMLType projection = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, typeProjection);
-					rightType.addTypeArgument(projection);
-					rightType.parameterized = true;
-				}
-				return new CompositeType(left, (LeafType) rightType);
-			} else {
-				UMLType leafType = extractTypeObject(userType.getReferencedName(), PathFileUtils.getLang(filePath));
-				for (KtTypeProjection typeProjection : userType.getTypeArguments()) {
-					UMLType projection = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, typeProjection);
-					leafType.addTypeArgument(projection);
-					leafType.parameterized = true;
-				}
+		return extractTypeObject(ktFile, sourceFolder, filePath, fileContent, type, 0);
+	}
+
+	private static UMLType kotlinType(KtFile ktFile, String sourceFolder, String filePath, String fileContent, KtElement type) {
+		if(type instanceof KtTypeReference typeReference && typeReference.getTypeElement() != null) {
+			UMLType umlType = kotlinType(ktFile, sourceFolder, filePath, fileContent, typeReference.getTypeElement());
+			applyModifiers(ktFile, sourceFolder, filePath, fileContent, typeReference.getModifierList(), typeReference, umlType);
+			return umlType;
+		}
+		else if(type instanceof KtNullableType nullableType && nullableType.getInnerType() != null) {
+			UMLType umlType = kotlinType(ktFile, sourceFolder, filePath, fileContent, nullableType.getInnerType());
+			//the modifiers inside the parentheses, i.e., (suspend () -> Unit)?
+			applyModifiers(ktFile, sourceFolder, filePath, fileContent, nullableType.getModifierList(), nullableType, umlType);
+			umlType.applyOperator(new TypeOperator(TypeOperator.Kind.NULLABLE, "?", new LocationInfo(ktFile, sourceFolder, filePath, nullableType, CodeElementType.TYPE)));
+			return umlType;
+		}
+		else if(type instanceof KtUserType userType && userType.getReferencedName() != null) {
+			LeafType leafType = extractTypeObject(userType.getReferencedName(), Constants.KOTLIN);
+			for(KtTypeProjection typeProjection : userType.getTypeArguments()) {
+				leafType.addTypeArgument(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, typeProjection));
+			}
+			if(userType.getQualifier() == null) {
 				return leafType;
 			}
-		} else if (type instanceof KtFunctionType functionType) {
-			FunctionType umlType = processFunctionType(ktFile, sourceFolder, filePath, fileContent, functionType);
+			((UMLType)leafType).locationInfo = new LocationInfo(ktFile, sourceFolder, filePath, userType.getReferenceExpression(), userType.getLastChild(), CodeElementType.TYPE);
+			return new CompositeType(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, userType.getQualifier()), leafType, Constants.KOTLIN);
+		}
+		else if(type instanceof KtFunctionType functionType) {
+			return kotlinFunctionType(ktFile, sourceFolder, filePath, fileContent, functionType);
+		}
+		else if(type instanceof KtIntersectionType intersectionType) {
+			List<UMLType> types = new ArrayList<UMLType>();
+			types.add(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, intersectionType.getLeftTypeRef()));
+			types.add(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, intersectionType.getRightTypeRef()));
+			return new ListCompositeType(types, Kind.INTERSECTION, Constants.KOTLIN);
+		}
+		else if(type instanceof KtTypeProjection typeProjection && typeProjection.getTypeReference() != null) {
+			UMLType umlType = kotlinType(ktFile, sourceFolder, filePath, fileContent, typeProjection.getTypeReference());
+			if(typeProjection.getProjectionToken() != null) {
+				umlType.applyOperator(new TypeOperator(TypeOperator.Kind.MODIFIER, typeProjection.getProjectionToken().getText() + " ",
+						new LocationInfo(ktFile, sourceFolder, filePath, typeProjection, CodeElementType.TYPE)));
+			}
 			return umlType;
-		} else if (type instanceof KtTypeReference typeReference) {
-			KtTypeElement element = typeReference.getTypeElement();
-			if (element instanceof KtFunctionType functionType) {
-				FunctionType umlType = processFunctionType(ktFile, sourceFolder, filePath, fileContent, functionType);
-				processAnnotations(ktFile, sourceFolder, filePath, fileContent, typeReference, umlType);
-				return umlType;
-			} else if(element instanceof KtUserType userType) {
-				UMLType umlType = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, userType);
-				processAnnotations(ktFile, sourceFolder, filePath, fileContent, typeReference, umlType);
-				return umlType;
-			} else if(element instanceof KtNullableType nullableType) {
-				UMLType umlType = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, nullableType.getInnerType());
-				umlType.nullable = true;
-				processAnnotations(ktFile, sourceFolder, filePath, fileContent, typeReference, umlType);
-				return umlType;
-			} else if (element instanceof KtIntersectionType intersectionType) {
-				List<UMLType> umlTypes = new ArrayList<UMLType>();
-				umlTypes.add(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, intersectionType.getLeftTypeRef()));
-				umlTypes.add(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, intersectionType.getRightTypeRef()));
-				ListCompositeType listCompositeType = new ListCompositeType(umlTypes, Kind.INTERSECTION);
-				return listCompositeType;
-			}
-		} else if (type instanceof KtTypeProjection typeProjection) {
-			if(typeProjection.getProjectionKind().equals(KtProjectionKind.STAR)) {
-				UMLType umlType = extractTypeObject("*", PathFileUtils.getLang(filePath));
-				return umlType;
-			}
-			else {
-				UMLType umlType = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, typeProjection.getTypeReference());
-				return umlType;
-			}
 		}
-		return null;
+		//the types without parts, i.e., * and dynamic
+		return new LeafType(type.getText(), Constants.KOTLIN);
 	}
 
-	private static FunctionType processFunctionType(KtFile ktFile, String sourceFolder, String filePath, String fileContent, KtFunctionType functionType) {
-		KtTypeReference returnTypeReference = functionType.getReturnTypeReference();
-		UMLType returnType = returnTypeReference == null ? null : extractTypeObject(ktFile, sourceFolder, filePath, fileContent, returnTypeReference);
-		KtTypeReference receiverTypeReference = functionType.getReceiverTypeReference();
-		UMLType receiverType = receiverTypeReference == null ? null : extractTypeObject(ktFile, sourceFolder, filePath, fileContent, receiverTypeReference);
-		List<UMLType> parameterTypeList = new ArrayList<>();
-		if (functionType.getParameterList() != null) {
-			List<KtParameter> parameterList = functionType.getParameterList().getParameters();
-			for (KtParameter ktParameter : parameterList) {
-				KtTypeReference parameterTypeReference = ktParameter.getTypeReference();
-				UMLType umlType = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, parameterTypeReference);
-				parameterTypeList.add(umlType);
-			}
+	private static FunctionType kotlinFunctionType(KtFile ktFile, String sourceFolder, String filePath, String fileContent, KtFunctionType functionType) {
+		KtTypeReference receiver = functionType.getReceiverTypeReference();
+		UMLType receiverType = receiver == null ? null : extractTypeObject(ktFile, sourceFolder, filePath, fileContent, receiver);
+		UMLType returnType = extractTypeObject(ktFile, sourceFolder, filePath, fileContent, functionType.getReturnTypeReference());
+		List<UMLType> parameterTypes = new ArrayList<>();
+		for(KtParameter parameter : functionType.getParameters()) {
+			parameterTypes.add(extractTypeObject(ktFile, sourceFolder, filePath, fileContent, parameter.getTypeReference()));
 		}
-		FunctionType umlType = new FunctionType(receiverType, returnType, parameterTypeList);
-		return umlType;
+		return new FunctionType(receiverType, returnType, parameterTypes, Constants.KOTLIN);
 	}
 
-	private static void processAnnotations(KtFile ktFile, String sourceFolder, String filePath, String fileContent, KtTypeReference typeReference, UMLType umlType) {
-		KtModifierList modifierList = typeReference.getModifierList();
-		if(modifierList != null) {
-			for (PsiElement modifier : modifierList.getChildren()) {
-				if (modifier instanceof KtAnnotationEntry annotationEntry) {
-					umlType.addAnnotation(new UMLAnnotation(ktFile, sourceFolder, filePath, annotationEntry, fileContent));
-				}
+	//the annotations of a type, and the suspend keyword of a function type
+	private static void applyModifiers(KtFile ktFile, String sourceFolder, String filePath, String fileContent, KtModifierList modifierList, KtElement type, UMLType umlType) {
+		if(modifierList == null) {
+			return;
+		}
+		if(modifierList.hasModifier(KtTokens.SUSPEND_KEYWORD)) {
+			umlType.applyOperator(new TypeOperator(TypeOperator.Kind.MODIFIER, "suspend ", new LocationInfo(ktFile, sourceFolder, filePath, type, CodeElementType.TYPE)));
+		}
+		for(PsiElement modifier : modifierList.getChildren()) {
+			if(modifier instanceof KtAnnotationEntry annotationEntry) {
+				umlType.addAnnotation(new UMLAnnotation(ktFile, sourceFolder, filePath, annotationEntry, fileContent));
 			}
 		}
 	}

@@ -14,7 +14,9 @@ public record TypeOperator(Kind kind, String text, LocationInfo locationInfo) im
 		//the operators that decide whether two types are equal, since they also separate the overloads of a function, i.e., f(A&) and f(A*) in C++
 		ARRAY(true), REFERENCE(true), POINTER(true), QUALIFIER(true),
 		//the operators that do not separate two types when matching program elements, but their changes are reported as type changes
-		NULLABLE(false);
+		NULLABLE(false),
+		//a keyword of the type that does not separate two types either, i.e., suspend, in and out in Kotlin
+		MODIFIER(false);
 
 		private final boolean partOfEquality;
 

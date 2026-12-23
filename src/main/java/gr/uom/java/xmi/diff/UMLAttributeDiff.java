@@ -143,7 +143,7 @@ public class UMLAttributeDiff implements UMLDocumentationDiffProvider {
 			typeChanged = true;
 		else if(removedAttribute.getType() != null && addedAttribute.getType() != null && !removedAttribute.getType().unchanged(addedAttribute.getType()))
 			qualifiedTypeChanged = true;
-		if(removedAttribute.getType() != null && addedAttribute.getType() != null && !removedAttribute.getType().toString().equals(addedAttribute.getType().toString()))
+		if(removedAttribute.getType() != null && addedAttribute.getType() != null && !removedAttribute.getType().equalText(addedAttribute.getType()))
 			typeChanged = true;
 		if(removedAttribute.isStatic() != addedAttribute.isStatic())
 			staticChanged = true;

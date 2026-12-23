@@ -117,7 +117,7 @@ public class LeafType extends UMLType implements Cloneable {
 		if(rightType == null || this.LANG.equals(rightType.LANG))
 			return false;
 		return this.classType.equals(compositeType.qualifiedClassType()) &&
-				this.typeArgumentsToString().equals(rightType.typeArgumentsToString()) &&
+				this.getTypeArguments().equals(rightType.getTypeArguments()) &&
 				this.getArrayDimension() == compositeType.arrayDimensionIncludingRightType();
 	}
 
@@ -236,7 +236,7 @@ public class LeafType extends UMLType implements Cloneable {
 			boolean equalClassType = qualified ?
 					java.classType.toLowerCase().equals(kotlinType.classType.toLowerCase()) || java.rootTypeInOtherLanguage(kotlinType) :
 					java.equalClassType(kotlinType);
-			return equalClassType && java.typeArgumentsToString().equals(kotlinType.typeArgumentsToString());
+			return equalClassType && java.getTypeArguments().equals(kotlinType.getTypeArguments());
 		}
 		if(dimensions == 1 && kotlinType.nonQualifiedClassType.equals(KOTLIN_PRIMITIVE_ARRAYS.get(java.nonQualifiedClassType)))
 			return true;
@@ -305,7 +305,7 @@ public class LeafType extends UMLType implements Cloneable {
 			int result = 17;
 			result = 37*result + classType.hashCode();
 			if(isParameterized())
-				result = 37*result + typeArgumentsToString().hashCode();
+				result = 37*result + getTypeArguments().hashCode();
 			result = 37*result + getArrayDimension();
 			hashCode = result;
 		}
@@ -314,7 +314,7 @@ public class LeafType extends UMLType implements Cloneable {
 
 	@Override
 	public String toString() {
-		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP || LANG == Constants.CPP)
+		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN)
 			return withOperators(isParameterized() ? nonQualifiedClassType + typeArgumentsToString() : nonQualifiedClassType);
 		StringBuilder sb = new StringBuilder();
 		sb.append(nonQualifiedClassType);
@@ -324,7 +324,7 @@ public class LeafType extends UMLType implements Cloneable {
 
 	@Override
 	public String toQualifiedString() {
-		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP || LANG == Constants.CPP)
+		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN)
 			return withOperators(isParameterized() ? classType + typeArgumentsToString() : classType);
 		StringBuilder sb = new StringBuilder();
 		sb.append(classType);

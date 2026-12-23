@@ -53,6 +53,11 @@ public class TypeChangeTest {
 				((A) -> B)? ==> (A) -> B
 				A.(X) -> B ==> C.(X) -> B
 				suspend (A) -> B ==> (A) -> B
+				(suspend (A) -> B)? ==> suspend (A) -> B
+				(A) -> B? ==> ((A) -> B)?
+				((A) -> B).(X) -> C ==> (A) -> B
+				Outer<A?>.B ==> Outer<A>.B
+				Outer.A? ==> Outer.A
 				List<out A> ==> List<A>
 				List<out A> ==> List<in A>
 				Outer.A ==> Outer.B
@@ -60,8 +65,7 @@ public class TypeChangeTest {
 				A & Any ==> A
 				List<*> ==> List<A>
 				@Composable (A) -> B ==> (A) -> B
-				""", everywhere("A? ==> A", "List<A?> ==> List<A>", "List<A>? ==> List<A>", "((A) -> B)? ==> (A) -> B", "suspend (A) -> B ==> (A) -> B",
-						"List<out A> ==> List<A>", "List<out A> ==> List<in A>", "@Composable (A) -> B ==> (A) -> B"));
+				""", everywhere("@Composable (A) -> B ==> (A) -> B"));
 	}
 
 	@Test
@@ -283,7 +287,9 @@ public class TypeChangeTest {
 	@Test
 	public void locationsOfInnerTypes() throws Exception {
 		assertEquals(List.of("K: none", "List<A>: none", "A: none"), innerTypes("a/A.java", "class C { void f(Map<K, List<A>> m) { } }"));
-		assertEquals(List.of("K: none", "List<A>: none", "A: none"), innerTypes("a/a.kt", "fun f(m: Map<K, List<A>>) { }"));
+		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.kt", "fun f(m: Map<K, List<A>>) { }"));
+		assertEquals(List.of("out N.B<C?>.D?: out N.B<C?>.D?", "N.B<C?>: N.B<C?>", "N: N", "B<C?>: B<C?>", "C?: C?", "D: D"), innerTypes("a/a.kt", "fun f(m: List<out N.B<C?>.D?>) { }"));
+		assertEquals(List.of("(suspend A.(B) -> C?)?: (suspend A.(b: B) -> C?)?", "A: A", "B: B", "C?: C?"), innerTypes("a/a.kt", "fun f(m: List<(suspend A.(b: B) -> C?)?>) { }"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.ts", "function f(m: Map<K, List<A>>) { }"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
 		assertEquals(List.of("std.vector<const A*>: std::vector<const A*>", "const A*: const A*", "iterator: iterator"), innerTypes("a/a.cpp", "void f(std::vector<const A*>::iterator m) { }"));
@@ -328,6 +334,19 @@ public class TypeChangeTest {
 		clone.setVarargs();
 		assertEquals(3, clone.getArrayDimension());
 		assertEquals(2, array.getArrayDimension());
+	}
+
+	//the operators that are not part of equality do not separate two methods or two languages
+	@Test
+	public void operatorsNotPartOfEquality() throws Exception {
+		assertEquals("List<A>.f", model("a/a.kt", "fun List<A>?.f() { }").getClassList().get(0).getOperations().get(0).getName());
+		UMLType kotlin = model("a/a.kt", "fun f(m: (suspend N.B<in C?>?.(D?) -> E?)?) { }").getClassList().get(0).getOperations().get(0).getParametersWithoutReturnType().get(0).getType();
+		assertEquals("(suspend N.B<in C?>?.(D?) -> E?)?", kotlin.toString());
+		UMLType nullable = model("a/a.kt", "fun f(m: List<A?>?) { }").getClassList().get(0).getOperations().get(0).getParametersWithoutReturnType().get(0).getType();
+		assertTrue(UMLType.extractTypeObject("List<A>", Constants.JAVA).equalText(nullable));
+		assertFalse(UMLType.extractTypeObject("List<A>", Constants.JAVA).equalText(UMLType.extractTypeObject("List<B>", Constants.KOTLIN)));
+		assertFalse(UMLType.extractTypeObject("int", Constants.JAVA).equalText(UMLType.extractTypeObject("Int", Constants.KOTLIN)));
+		assertFalse(UMLType.extractTypeObject("List<A>", Constants.KOTLIN).equalText(nullable));
 	}
 
 	private static List<String> innerTypes(String file, String source) throws Exception {

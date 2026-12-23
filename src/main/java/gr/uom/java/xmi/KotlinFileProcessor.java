@@ -50,6 +50,7 @@ import org.jetbrains.kotlin.psi.KtModifierList;
 import org.jetbrains.kotlin.psi.KtNamedFunction;
 import org.jetbrains.kotlin.psi.KtObjectDeclaration;
 import org.jetbrains.kotlin.psi.KtPackageDirective;
+import org.jetbrains.kotlin.psi.KtNullableType;
 import org.jetbrains.kotlin.psi.KtParameter;
 import org.jetbrains.kotlin.psi.KtProperty;
 import org.jetbrains.kotlin.psi.KtPropertyAccessor;
@@ -812,7 +813,12 @@ public class KotlinFileProcessor {
 		LocationInfo locationInfo = generateLocationInfo(ktFile, sourceFolder, filePath, function, CodeElementType.METHOD_DECLARATION);
 		UMLOperation umlOperation = null;
 		if(receiver != null) {
-			umlOperation = new UMLOperation(receiver.toQualifiedString() + "." + methodName, locationInfo, className);
+			//the function is not renamed when only the nullability of its receiver changes, i.e., from String?.toNonNegativeInt to String.toNonNegativeInt
+			KtElement receiverType = function.getReceiverTypeReference();
+			if(function.getReceiverTypeReference().getTypeElement() instanceof KtNullableType nullableType && nullableType.getInnerType() != null) {
+				receiverType = nullableType.getInnerType();
+			}
+			umlOperation = new UMLOperation(UMLType.extractTypeObject(ktFile, sourceFolder, filePath, fileContent, receiverType, 0).toQualifiedString() + "." + methodName, locationInfo, className);
 			umlOperation.setReceiver(receiver);
 		}
 		else {

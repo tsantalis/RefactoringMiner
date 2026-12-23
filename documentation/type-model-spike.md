@@ -176,7 +176,12 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
     - A module is not the type of a parameter, i.e., the module of `thread_info.h` and `struct thread_info*`.
     - A class with the same name whose members are all matched is not renamed to a larger class. More calls are resolved with the new types, which matched `magnitude.hpp` with `filter.cpp`.
   - The size of a declared array is still not part of its type, i.e., `char a[3]`.
-- [ ] 6. Kotlin: nullability, `suspend`, `in`/`out`, and the locations. Dataset update (T3).
+- [x] 6. Kotlin: nullability, `suspend`, `in`/`out`, and the locations. Dataset update (T3).
+  - `?` is `NULLABLE`, and `suspend`, `in` and `out` are the new kind `MODIFIER`. Neither is part of equality, so they are reported without changing what matches.
+  - Of the 84,671 types of the 1,967 cached files, 4,725 have another text, and only `?`, `suspend`, `in`, `out` and the parentheses of `((A) -> B)?` are added.
+  - The receiver in the name of an extension function has no `?`, so `String?.f` -> `String.f` is not a renamed function. From Java to Kotlin, `String` -> `String?` is not a change.
+  - The 68 commits of the dataset and the AST diff cases lose no refactoring, and 38 are new: 36 changes of nullability and 2 moved attributes.
+  - `@Composable (A) -> B` -> `(A) -> B` is still not reported, and a change of the nullability of a receiver has no refactoring type.
 - [ ] 7. TypeScript: the missing operators.
 - [ ] 8. Java: the locations, and T7.
 - [ ] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag` and `equalOpeningClosingTags`. Rename the remaining one, so that its name says it is for types without a node.

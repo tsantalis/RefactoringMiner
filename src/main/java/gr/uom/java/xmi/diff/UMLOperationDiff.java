@@ -96,7 +96,7 @@ public class UMLOperationDiff {
 		else if(!removedOperation.equalQualifiedReturnParameter(addedOperation))
 			qualifiedReturnTypeChanged = true;
 		if(removedOperation.getReturnParameter() != null && addedOperation.getReturnParameter() != null &&
-				!removedOperation.getReturnParameter().getType().toString().equals(addedOperation.getReturnParameter().getType().toString()))
+				!removedOperation.getReturnParameter().getType().equalText(addedOperation.getReturnParameter().getType()))
 			returnTypeChanged = true;
 		processThrownExceptionTypes(removedOperation.getThrownExceptionTypes(), addedOperation.getThrownExceptionTypes());
 		this.annotationListDiff = new UMLAnnotationListDiff(removedOperation.getAnnotations(), addedOperation.getAnnotations());

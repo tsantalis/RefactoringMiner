@@ -218,14 +218,21 @@
         "validators": null
     }, {
         "type": "Add Attribute Annotation",
-        "description": "Add Attribute Annotation @Volatile in attribute public tasksRepository : TasksRepository from class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
+        "description": "Add Attribute Annotation @Volatile in attribute public tasksRepository : TasksRepository? from class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier private to public in attribute public tasksRepository : TasksRepository from class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
+        "description": "Change Attribute Access Modifier private to public in attribute public tasksRepository : TasksRepository? from class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type database : ToDoDatabase to database : ToDoDatabase? in class com.example.android.architecture.blueprints.todoapp.ServiceLocator",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -320,70 +327,84 @@
     "time": "6/1/21 07:18 AM",
     "refactorings": [{
         "type": "Rename Method",
-        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle) renamed to public onViewCreated(view View, savedInstanceState Bundle) in class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsFragment",
+        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle?) renamed to public onViewCreated(view View, savedInstanceState Bundle?) in class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle) renamed to public onViewCreated(view View, savedInstanceState Bundle) in class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailFragment",
+        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle?) renamed to public onViewCreated(view View, savedInstanceState Bundle?) in class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle) renamed to public onViewCreated(view View, savedInstanceState Bundle) in class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment",
+        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle?) renamed to public onViewCreated(view View, savedInstanceState Bundle?) in class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle) renamed to public onViewCreated(view View, savedInstanceState Bundle) in class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment",
+        "description": "Rename Method public onActivityCreated(savedInstanceState Bundle?) renamed to public onViewCreated(view View, savedInstanceState Bundle?) in class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle) from class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsFragment",
+        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle?) from class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle) from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailFragment",
+        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle?) from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle) from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment",
+        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle?) from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle) from class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment",
+        "description": "Add Parameter view : View in method public onViewCreated(view View, savedInstanceState Bundle?) from class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type navController : NavController to navController : TestNavHostController in method private launchFragment(navController TestNavHostController) from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragmentTest",
+        "description": "Change Parameter Type navController : NavController? to navController : TestNavHostController in method private launchFragment(navController TestNavHostController) from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragmentTest",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type fragmentScenario : FragmentScenario<Fragment> to fragmentScenario : FragmentScenario<T> in method public DataBindingIdlingResource.monitorFragment(fragmentScenario FragmentScenario<T>) from class com.example.android.architecture.blueprints.todoapp.util.DataBindingIdlingResource.module",
+        "description": "Change Parameter Type fragmentScenario : FragmentScenario<out Fragment> to fragmentScenario : FragmentScenario<T> in method public DataBindingIdlingResource.monitorFragment(fragmentScenario FragmentScenario<T>) from class com.example.android.architecture.blueprints.todoapp.util.DataBindingIdlingResource.module",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type View? to View in method public onCreateView(inflater LayoutInflater, container ViewGroup?, savedInstanceState Bundle?) : View from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type View? to View in method public onCreateView(inflater LayoutInflater, container ViewGroup?, savedInstanceState Bundle?) : View from class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -413,14 +434,14 @@
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private taskId : String from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailViewModel",
+        "description": "Change Attribute Access Modifier public to private in attribute private taskId : String? from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailViewModel",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter forceRefresh : Boolean in method public start(taskId String, forceRefresh Boolean) from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailViewModel",
+        "description": "Add Parameter forceRefresh : Boolean in method public start(taskId String?, forceRefresh Boolean) from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailViewModel",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -636,7 +657,7 @@
     "time": "7/9/19 11:41 AM",
     "refactorings": [{
         "type": "Remove Parameter",
-        "description": "Remove Parameter forceRefresh : Boolean in method public start(taskId String, forceRefresh Boolean) from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailViewModel",
+        "description": "Remove Parameter forceRefresh : Boolean in method public start(taskId String?, forceRefresh Boolean) from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailViewModel",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -694,14 +715,14 @@
     "time": "4/8/19 10:54 AM",
     "refactorings": [{
         "type": "Extract Method",
-        "description": "Extract Method private setupSnackbar() extracted from public onActivityCreated(savedInstanceState Bundle) in class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment",
+        "description": "Extract Method private setupSnackbar() extracted from public onActivityCreated(savedInstanceState Bundle?) in class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method private setupSnackbar() extracted from public onActivityCreated(savedInstanceState Bundle) in class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment",
+        "description": "Extract Method private setupSnackbar() extracted from public onActivityCreated(savedInstanceState Bundle?) in class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -715,28 +736,28 @@
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public obtainViewModel() : TasksViewModel moved from class com.example.android.architecture.blueprints.todoapp.tasks.TasksActivity to class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment & inlined to public onCreateView(inflater LayoutInflater, container ViewGroup, savedInstanceState Bundle) : View",
+        "description": "Move And Inline Method public obtainViewModel() : TasksViewModel moved from class com.example.android.architecture.blueprints.todoapp.tasks.TasksActivity to class com.example.android.architecture.blueprints.todoapp.tasks.TasksFragment & inlined to public onCreateView(inflater LayoutInflater, container ViewGroup?, savedInstanceState Bundle?) : View?",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public obtainViewModel() : AddEditTaskViewModel moved from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskActivity to class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment & inlined to public onCreateView(inflater LayoutInflater, container ViewGroup, savedInstanceState Bundle) : View",
+        "description": "Move And Inline Method public obtainViewModel() : AddEditTaskViewModel moved from class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskActivity to class com.example.android.architecture.blueprints.todoapp.addedittask.AddEditTaskFragment & inlined to public onCreateView(inflater LayoutInflater, container ViewGroup?, savedInstanceState Bundle?) : View?",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public obtainViewModel() : StatisticsViewModel moved from class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsActivity to class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsFragment & inlined to public onActivityCreated(savedInstanceState Bundle)",
+        "description": "Move And Inline Method public obtainViewModel() : StatisticsViewModel moved from class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsActivity to class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsFragment & inlined to public onActivityCreated(savedInstanceState Bundle?)",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public obtainViewModel() : TaskDetailViewModel moved from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailActivity to class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailFragment & inlined to public onCreateView(inflater LayoutInflater, container ViewGroup, savedInstanceState Bundle) : View",
+        "description": "Move And Inline Method public obtainViewModel() : TaskDetailViewModel moved from class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailActivity to class com.example.android.architecture.blueprints.todoapp.taskdetail.TaskDetailFragment & inlined to public onCreateView(inflater LayoutInflater, container ViewGroup?, savedInstanceState Bundle?) : View?",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -936,7 +957,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method public getTask(taskId String) : Task from class com.example.android.architecture.blueprints.todoapp.FakeFailingTasksRemoteDataSource",
+        "description": "Change Return Type Result<Task> to Task? in method public getTask(taskId String) : Task? from class com.example.android.architecture.blueprints.todoapp.FakeFailingTasksRemoteDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -950,7 +971,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Flow<Result<Task>> to Flow<Task> in method public getTaskStream(taskId String) : Flow<Task> from class com.example.android.architecture.blueprints.todoapp.FakeFailingTasksRemoteDataSource",
+        "description": "Change Return Type Flow<Result<Task>> to Flow<Task?> in method public getTaskStream(taskId String) : Flow<Task?> from class com.example.android.architecture.blueprints.todoapp.FakeFailingTasksRemoteDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -971,14 +992,14 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Flow<Result<Task>> to Flow<Task> in method public getTaskStream(taskId String) : Flow<Task> from class com.example.android.architecture.blueprints.todoapp.data.source.TasksDataSource",
+        "description": "Change Return Type Flow<Result<Task>> to Flow<Task?> in method public getTaskStream(taskId String) : Flow<Task?> from class com.example.android.architecture.blueprints.todoapp.data.source.TasksDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method public getTask(taskId String) : Task from class com.example.android.architecture.blueprints.todoapp.data.source.TasksDataSource",
+        "description": "Change Return Type Result<Task> to Task? in method public getTask(taskId String) : Task? from class com.example.android.architecture.blueprints.todoapp.data.source.TasksDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -999,21 +1020,21 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Flow<Result<Task>> to Flow<Task> in method public getTaskStream(taskId String) : Flow<Task> from class com.example.android.architecture.blueprints.todoapp.data.source.TasksRepository",
+        "description": "Change Return Type Flow<Result<Task>> to Flow<Task?> in method public getTaskStream(taskId String) : Flow<Task?> from class com.example.android.architecture.blueprints.todoapp.data.source.TasksRepository",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method public getTask(taskId String, forceUpdate Boolean) : Task from class com.example.android.architecture.blueprints.todoapp.data.source.TasksRepository",
+        "description": "Change Return Type Result<Task> to Task? in method public getTask(taskId String, forceUpdate Boolean) : Task? from class com.example.android.architecture.blueprints.todoapp.data.source.TasksRepository",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Flow<Result<Task>> to Flow<Task> in method public getTaskStream(taskId String) : Flow<Task> from class com.example.android.architecture.blueprints.todoapp.data.source.remote.TasksRemoteDataSource",
+        "description": "Change Return Type Flow<Result<Task>> to Flow<Task?> in method public getTaskStream(taskId String) : Flow<Task?> from class com.example.android.architecture.blueprints.todoapp.data.source.remote.TasksRemoteDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1034,7 +1055,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method public getTask(taskId String) : Task from class com.example.android.architecture.blueprints.todoapp.data.source.remote.TasksRemoteDataSource",
+        "description": "Change Return Type Result<Task> to Task? in method public getTask(taskId String) : Task? from class com.example.android.architecture.blueprints.todoapp.data.source.remote.TasksRemoteDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1048,14 +1069,14 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Flow<Result<Task>> to Flow<Task> in method public getTaskStream(taskId String) : Flow<Task> from class com.example.android.architecture.blueprints.todoapp.data.source.FakeRepository",
+        "description": "Change Return Type Flow<Result<Task>> to Flow<Task?> in method public getTaskStream(taskId String) : Flow<Task?> from class com.example.android.architecture.blueprints.todoapp.data.source.FakeRepository",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method public getTask(taskId String, forceUpdate Boolean) : Task from class com.example.android.architecture.blueprints.todoapp.data.source.FakeRepository",
+        "description": "Change Return Type Result<Task> to Task? in method public getTask(taskId String, forceUpdate Boolean) : Task? from class com.example.android.architecture.blueprints.todoapp.data.source.FakeRepository",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1076,7 +1097,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method public getTask(taskId String) : Task from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource",
+        "description": "Change Return Type Result<Task> to Task? in method public getTask(taskId String) : Task? from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1097,21 +1118,21 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Flow<Result<Task>> to Flow<Task> in method public getTaskStream(taskId String) : Flow<Task> from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository",
+        "description": "Change Return Type Flow<Result<Task>> to Flow<Task?> in method public getTaskStream(taskId String) : Flow<Task?> from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method public getTask(taskId String, forceUpdate Boolean) : Task from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository",
+        "description": "Change Return Type Result<Task> to Task? in method public getTask(taskId String, forceUpdate Boolean) : Task? from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Result<Task> to Task in method private getTaskWithId(id String) : Task from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository",
+        "description": "Change Return Type Result<Task> to Task? in method private getTaskWithId(id String) : Task? from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1245,6 +1266,13 @@
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable task2SecondTime : Inferred to second : Inferred in method public getTask_repositoryCachesAfterFirstApiCall() from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepositoryTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type tasks : List<Task>? to tasks : List<Task> in method internal getActiveAndCompletedStats(tasks List<Task>) : StatsResult from class com.example.android.architecture.blueprints.todoapp.statistics.StatisticsUtils.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1681,7 +1709,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Task to LocalTask in method public getTaskById(taskId String) : LocalTask from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksDao",
+        "description": "Change Return Type Task? to LocalTask? in method public getTaskById(taskId String) : LocalTask? from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksDao",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1849,7 +1877,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Task to NetworkTask in method public getTask(taskId String) : NetworkTask from class com.example.android.architecture.blueprints.todoapp.data.source.NetworkDataSource",
+        "description": "Change Return Type Task? to NetworkTask? in method public getTask(taskId String) : NetworkTask? from class com.example.android.architecture.blueprints.todoapp.data.source.NetworkDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1877,7 +1905,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Task to NetworkTask in method public getTask(taskId String) : NetworkTask from class com.example.android.architecture.blueprints.todoapp.data.source.remote.TasksNetworkDataSource",
+        "description": "Change Return Type Task? to NetworkTask? in method public getTask(taskId String) : NetworkTask? from class com.example.android.architecture.blueprints.todoapp.data.source.remote.TasksNetworkDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1919,7 +1947,7 @@
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type tasks : MutableList<Task> to tasks : MutableList<NetworkTask> in class com.example.android.architecture.blueprints.todoapp.data.source.FakeNetworkDataSource",
+        "description": "Change Attribute Type tasks : MutableList<Task>? to tasks : MutableList<NetworkTask>? in class com.example.android.architecture.blueprints.todoapp.data.source.FakeNetworkDataSource",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1975,7 +2003,7 @@
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public getTaskStream(taskId String) moved from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource to class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository & inlined to public getTaskStream(taskId String) : Flow<Task>",
+        "description": "Move And Inline Method public getTaskStream(taskId String) moved from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource to class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository & inlined to public getTaskStream(taskId String) : Flow<Task?>",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -1989,7 +2017,7 @@
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public getTask(taskId String) : Task moved from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource to class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository & inlined to public getTask(taskId String, forceUpdate Boolean) : Task",
+        "description": "Move And Inline Method public getTask(taskId String) : Task? moved from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource to class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository & inlined to public getTask(taskId String, forceUpdate Boolean) : Task?",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2052,7 +2080,7 @@
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public getTask(taskId String) : Task moved from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource to class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository & inlined to private updateTaskFromRemoteDataSource(taskId String)",
+        "description": "Move And Inline Method public getTask(taskId String) : Task? moved from class com.example.android.architecture.blueprints.todoapp.data.source.local.TasksLocalDataSource to class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepository & inlined to private updateTaskFromRemoteDataSource(taskId String)",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2476,7 +2504,7 @@
         "validators": null
     }, {
         "type": "Pull Up Method",
-        "description": "Pull Up Method public getItemPosition(item T) : Int from class com.chad.library.adapter.base.BaseQuickAdapter to public getItemPosition(item T) : Int from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Method public getItemPosition(item T?) : Int from class com.chad.library.adapter.base.BaseQuickAdapter to public getItemPosition(item T?) : Int from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2497,7 +2525,7 @@
         "validators": null
     }, {
         "type": "Pull Up Method",
-        "description": "Pull Up Method public getViewByPosition(position Int, viewId Int) : View from class com.chad.library.adapter.base.BaseQuickAdapter to public getViewByPosition(position Int, viewId Int) : View from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Method public getViewByPosition(position Int, viewId Int) : View? from class com.chad.library.adapter.base.BaseQuickAdapter to public getViewByPosition(position Int, viewId Int) : View? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2525,28 +2553,28 @@
         "validators": null
     }, {
         "type": "Pull Up Method",
-        "description": "Pull Up Method public setOnItemClickListener(listener OnItemClickListener<T>) from class com.chad.library.adapter.base.BaseQuickAdapter to public setOnItemClickListener(listener OnItemClickListener<T>) from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Method public setOnItemClickListener(listener OnItemClickListener<T>?) from class com.chad.library.adapter.base.BaseQuickAdapter to public setOnItemClickListener(listener OnItemClickListener<T>?) from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Pull Up Method",
-        "description": "Pull Up Method public getOnItemClickListener() : OnItemClickListener<T> from class com.chad.library.adapter.base.BaseQuickAdapter to public getOnItemClickListener() : OnItemClickListener<T> from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Method public getOnItemClickListener() : OnItemClickListener<T>? from class com.chad.library.adapter.base.BaseQuickAdapter to public getOnItemClickListener() : OnItemClickListener<T>? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Pull Up Method",
-        "description": "Pull Up Method public setOnItemLongClickListener(listener OnItemLongClickListener<T>) from class com.chad.library.adapter.base.BaseQuickAdapter to public setOnItemLongClickListener(listener OnItemLongClickListener<T>) from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Method public setOnItemLongClickListener(listener OnItemLongClickListener<T>?) from class com.chad.library.adapter.base.BaseQuickAdapter to public setOnItemLongClickListener(listener OnItemLongClickListener<T>?) from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Pull Up Method",
-        "description": "Pull Up Method public getOnItemLongClickListener() : OnItemLongClickListener<T> from class com.chad.library.adapter.base.BaseQuickAdapter to public getOnItemLongClickListener() : OnItemLongClickListener<T> from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Method public getOnItemLongClickListener() : OnItemLongClickListener<T>? from class com.chad.library.adapter.base.BaseQuickAdapter to public getOnItemLongClickListener() : OnItemLongClickListener<T>? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2672,7 +2700,7 @@
         "validators": null
     }, {
         "type": "Pull Up Attribute",
-        "description": "Pull Up Attribute public adapterAnimation : BaseAnimation from class com.chad.library.adapter.base.BaseQuickAdapter to public adapterAnimation : BaseAnimation from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Attribute public adapterAnimation : BaseAnimation? from class com.chad.library.adapter.base.BaseQuickAdapter to public adapterAnimation : BaseAnimation? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2693,14 +2721,14 @@
         "validators": null
     }, {
         "type": "Pull Up Attribute",
-        "description": "Pull Up Attribute private mOnItemClickListener : OnItemClickListener<T> from class com.chad.library.adapter.base.BaseQuickAdapter to private mOnItemClickListener : OnItemClickListener<T> from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Attribute private mOnItemClickListener : OnItemClickListener<T>? from class com.chad.library.adapter.base.BaseQuickAdapter to private mOnItemClickListener : OnItemClickListener<T>? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Pull Up Attribute",
-        "description": "Pull Up Attribute private mOnItemLongClickListener : OnItemLongClickListener<T> from class com.chad.library.adapter.base.BaseQuickAdapter to private mOnItemLongClickListener : OnItemLongClickListener<T> from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Attribute private mOnItemLongClickListener : OnItemLongClickListener<T>? from class com.chad.library.adapter.base.BaseQuickAdapter to private mOnItemLongClickListener : OnItemLongClickListener<T>? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2721,14 +2749,14 @@
         "validators": null
     }, {
         "type": "Pull Up Attribute",
-        "description": "Pull Up Attribute private mDraggableModule : BaseDraggableModule from class com.chad.library.adapter.base.BaseQuickAdapter to private mDraggableModule : BaseDraggableModule from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Attribute private mDraggableModule : BaseDraggableModule? from class com.chad.library.adapter.base.BaseQuickAdapter to private mDraggableModule : BaseDraggableModule? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Pull Up Attribute",
-        "description": "Pull Up Attribute public recyclerViewOrNull : RecyclerView from class com.chad.library.adapter.base.BaseQuickAdapter to public recyclerViewOrNull : RecyclerView from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Attribute public recyclerViewOrNull : RecyclerView? from class com.chad.library.adapter.base.BaseQuickAdapter to public recyclerViewOrNull : RecyclerView? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2749,7 +2777,7 @@
         "validators": null
     }, {
         "type": "Pull Up Attribute",
-        "description": "Pull Up Attribute private onViewAttachStateChangeListeners : MutableList<OnViewAttachStateChangeListener> from class com.chad.library.adapter.base.BaseQuickAdapter to private onViewAttachStateChangeListeners : MutableList<OnViewAttachStateChangeListener> from class com.chad.library.adapter.base.BrvahAdapter",
+        "description": "Pull Up Attribute private onViewAttachStateChangeListeners : MutableList<OnViewAttachStateChangeListener>? from class com.chad.library.adapter.base.BaseQuickAdapter to private onViewAttachStateChangeListeners : MutableList<OnViewAttachStateChangeListener>? from class com.chad.library.adapter.base.BrvahAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2801,6 +2829,41 @@
     "refactorings": [{
         "type": "Change Parameter Type",
         "description": "Change Parameter Type data : MutableList<HomeEntity> to data : List<HomeEntity> in primary constructor HomeAdapter(data List<HomeEntity>) from class com.chad.baserecyclerviewadapterhelper.activity.home.adapter.HomeAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type data : List<Status?> to data : List<Status> in method public success(data List<Status>) from class com.chad.baserecyclerviewadapterhelper.activity.loadmore.AutoLoadMoreRefreshUseActivity.RequestCallBack",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type data : List<Status?> to data : List<Status> in method public success(data List<Status>) from class com.chad.baserecyclerviewadapterhelper.activity.loadmore.AutoLoadMoreRefreshUseActivity.request.RequestCallBack",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type data : List<Status?> to data : List<Status> in method public success(data List<Status>) from class com.chad.baserecyclerviewadapterhelper.activity.loadmore.NoAutoAutoLoadMoreRefreshUseActivity.RequestCallBack",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type data : List<Status?> to data : List<Status> in method public success(data List<Status>) from class com.chad.baserecyclerviewadapterhelper.activity.loadmore.NoAutoAutoLoadMoreRefreshUseActivity.request.RequestCallBack",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type list : List<Any> to list : List<Any?> in method public getItemViewType(position Int, list List<Any?>) : Int from class com.chad.baserecyclerviewadapterhelper.activity.home.adapter.HomeTopHeaderAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2874,7 +2937,7 @@
     "time": "8/20/22 05:58 AM",
     "refactorings": [{
         "type": "Remove Parameter",
-        "description": "Remove Parameter dragAndSwipe : DragAndSwipeImpl in primary constructor QuickAdapterHelper(contentAdapter BaseQuickAdapter<*,*>, leadingLoadStateAdapter LeadingLoadStateAdapter<*>, trailingLoadStateAdapter TrailingLoadStateAdapter<*>, config ConcatAdapter.Config, dragAndSwipe DragAndSwipeImpl) from class com.chad.library.adapter.base.QuickAdapterHelper",
+        "description": "Remove Parameter dragAndSwipe : DragAndSwipeImpl? in primary constructor QuickAdapterHelper(contentAdapter BaseQuickAdapter<*,*>, leadingLoadStateAdapter LeadingLoadStateAdapter<*>?, trailingLoadStateAdapter TrailingLoadStateAdapter<*>?, config ConcatAdapter.Config, dragAndSwipe DragAndSwipeImpl?) from class com.chad.library.adapter.base.QuickAdapterHelper",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3382,7 +3445,7 @@
     "time": "7/18/22 11:26 PM",
     "refactorings": [{
         "type": "Rename Attribute",
-        "description": "Rename Attribute adapterAnimation : BaseAnimation to itemAnimation : BaseAnimation in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Rename Attribute adapterAnimation : BaseAnimation? to itemAnimation : BaseAnimation? in class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3447,63 +3510,63 @@
     "time": "1/3/20 05:02 AM",
     "refactorings": [{
         "type": "Add Parameter",
-        "description": "Add Parameter parentPayload : Any in method private collapse(position Int, isChangeChildCollapse Boolean, animate Boolean, notify Boolean, parentPayload Any) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter parentPayload : Any? in method private collapse(position Int, isChangeChildCollapse Boolean, animate Boolean, notify Boolean, parentPayload Any?) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter parentPayload : Any in method private expand(position Int, isChangeChildExpand Boolean, animate Boolean, notify Boolean, parentPayload Any) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter parentPayload : Any? in method private expand(position Int, isChangeChildExpand Boolean, animate Boolean, notify Boolean, parentPayload Any?) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter parentPayload : Any in method public collapse(position Int, animate Boolean, notify Boolean, parentPayload Any) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter parentPayload : Any? in method public collapse(position Int, animate Boolean, notify Boolean, parentPayload Any?) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter parentPayload : Any in method public expand(position Int, animate Boolean, notify Boolean, parentPayload Any) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter parentPayload : Any? in method public expand(position Int, animate Boolean, notify Boolean, parentPayload Any?) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter parentPayload : Any in method public expandOrCollapse(position Int, animate Boolean, notify Boolean, parentPayload Any) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter parentPayload : Any? in method public expandOrCollapse(position Int, animate Boolean, notify Boolean, parentPayload Any?) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter parentPayload : Any in method public expandAndChild(position Int, animate Boolean, notify Boolean, parentPayload Any) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter parentPayload : Any? in method public expandAndChild(position Int, animate Boolean, notify Boolean, parentPayload Any?) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter parentPayload : Any in method public collapseAndChild(position Int, animate Boolean, notify Boolean, parentPayload Any) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter parentPayload : Any? in method public collapseAndChild(position Int, animate Boolean, notify Boolean, parentPayload Any?) : Int from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter expandPayload : Any in method public expandAndCollapseOther(position Int, isExpandedChild Boolean, isCollapseChild Boolean, animate Boolean, notify Boolean, expandPayload Any, collapsePayload Any) from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter expandPayload : Any? in method public expandAndCollapseOther(position Int, isExpandedChild Boolean, isCollapseChild Boolean, animate Boolean, notify Boolean, expandPayload Any?, collapsePayload Any?) from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter collapsePayload : Any in method public expandAndCollapseOther(position Int, isExpandedChild Boolean, isCollapseChild Boolean, animate Boolean, notify Boolean, expandPayload Any, collapsePayload Any) from class com.chad.library.adapter.base.BaseNodeAdapter",
+        "description": "Add Parameter collapsePayload : Any? in method public expandAndCollapseOther(position Int, isExpandedChild Boolean, isCollapseChild Boolean, animate Boolean, notify Boolean, expandPayload Any?, collapsePayload Any?) from class com.chad.library.adapter.base.BaseNodeAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3522,6 +3585,34 @@
         "validation": "CTP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type BaseViewHolder? to BaseViewHolder in method public setBackgroundColor(viewId Int, color Int) : BaseViewHolder from class com.chad.library.adapter.base.viewholder.BaseViewHolder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type BaseViewHolder? to BaseViewHolder in method public setBackgroundResource(viewId Int, backgroundRes Int) : BaseViewHolder from class com.chad.library.adapter.base.viewholder.BaseViewHolder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type BaseViewHolder? to BaseViewHolder in method public setImageBitmap(viewId Int, bitmap Bitmap?) : BaseViewHolder from class com.chad.library.adapter.base.viewholder.BaseViewHolder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Return Type",
+        "description": "Change Return Type BaseViewHolder? to BaseViewHolder in method public setImageDrawable(viewId Int, drawable Drawable?) : BaseViewHolder from class com.chad.library.adapter.base.viewholder.BaseViewHolder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -3533,7 +3624,14 @@
     "time": "8/7/23 03:06 AM",
     "refactorings": [{
         "type": "Rename Method",
-        "description": "Rename Method public getItemPosition(item T) : Int renamed to public itemIndexOfFirst(item T) : Int in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Rename Method public getItemPosition(item T?) : Int renamed to public itemIndexOfFirst(item T) : Int in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type item : T? to item : T in method public itemIndexOfFirst(item T) : Int from class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3593,14 +3691,14 @@
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type leadingLoadStateAdapter : LoadStateAdapter<*> to leadingLoadStateAdapter : LeadingLoadStateAdapter<*> in class com.chad.library.adapter.base.QuickAdapterHelper",
+        "description": "Change Attribute Type leadingLoadStateAdapter : LoadStateAdapter<*>? to leadingLoadStateAdapter : LeadingLoadStateAdapter<*>? in class com.chad.library.adapter.base.QuickAdapterHelper",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type trailingLoadStateAdapter : TrailingLoadStateAdapter to trailingLoadStateAdapter : TrailingLoadStateAdapter<*> in class com.chad.library.adapter.base.QuickAdapterHelper",
+        "description": "Change Attribute Type trailingLoadStateAdapter : TrailingLoadStateAdapter? to trailingLoadStateAdapter : TrailingLoadStateAdapter<*>? in class com.chad.library.adapter.base.QuickAdapterHelper",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3614,28 +3712,28 @@
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type leadingLoadStateAdapter : LoadStateAdapter<*> to leadingLoadStateAdapter : LeadingLoadStateAdapter<*> in class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
+        "description": "Change Attribute Type leadingLoadStateAdapter : LoadStateAdapter<*>? to leadingLoadStateAdapter : LeadingLoadStateAdapter<*>? in class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type trailingLoadStateAdapter : TrailingLoadStateAdapter to trailingLoadStateAdapter : TrailingLoadStateAdapter<*> in class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
+        "description": "Change Attribute Type trailingLoadStateAdapter : TrailingLoadStateAdapter? to trailingLoadStateAdapter : TrailingLoadStateAdapter<*>? in class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type loadStateAdapter : TrailingLoadStateAdapter to loadStateAdapter : TrailingLoadStateAdapter<*> in method public setTrailingLoadStateAdapter(loadStateAdapter TrailingLoadStateAdapter<*>) from class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
+        "description": "Change Parameter Type loadStateAdapter : TrailingLoadStateAdapter? to loadStateAdapter : TrailingLoadStateAdapter<*>? in method public setTrailingLoadStateAdapter(loadStateAdapter TrailingLoadStateAdapter<*>?) from class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type loadStateAdapter : LoadStateAdapter<*> to loadStateAdapter : LeadingLoadStateAdapter<*> in method public setLeadingLoadStateAdapter(loadStateAdapter LeadingLoadStateAdapter<*>) from class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
+        "description": "Change Parameter Type loadStateAdapter : LoadStateAdapter<*>? to loadStateAdapter : LeadingLoadStateAdapter<*>? in method public setLeadingLoadStateAdapter(loadStateAdapter LeadingLoadStateAdapter<*>?) from class com.chad.library.adapter.base.QuickAdapterHelper.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3691,21 +3789,21 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute loadMoreListener : OnLoadMoreListener to onTrailingListener : OnTrailingListener in class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
+        "description": "Rename Attribute loadMoreListener : OnLoadMoreListener? to onTrailingListener : OnTrailingListener? in class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type loadMoreListener : OnLoadMoreListener to onTrailingListener : OnTrailingListener in class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
+        "description": "Change Attribute Type loadMoreListener : OnLoadMoreListener? to onTrailingListener : OnTrailingListener? in class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier private to public in attribute public onTrailingListener : OnTrailingListener from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
+        "description": "Change Attribute Access Modifier private to public in attribute public onTrailingListener : OnTrailingListener? from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3726,14 +3824,14 @@
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type onLoadMoreListener : OnLoadMoreListener to listener : OnTrailingListener in method public setOnLoadMoreListener(listener OnTrailingListener) from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
+        "description": "Change Parameter Type onLoadMoreListener : OnLoadMoreListener? to listener : OnTrailingListener? in method public setOnLoadMoreListener(listener OnTrailingListener?) from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Parameter",
-        "description": "Rename Parameter onLoadMoreListener : OnLoadMoreListener to listener : OnTrailingListener in method public setOnLoadMoreListener(listener OnTrailingListener) from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
+        "description": "Rename Parameter onLoadMoreListener : OnLoadMoreListener? to listener : OnTrailingListener? in method public setOnLoadMoreListener(listener OnTrailingListener?) from class com.chad.library.adapter.base.loadState.trailing.TrailingLoadStateAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3833,42 +3931,42 @@
     "time": "8/24/22 09:27 AM",
     "refactorings": [{
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type position : Int to item : Any in method public onBindViewHolder(holder VH, item Any) from class com.chad.baserecyclerviewadapterhelper.activity.headerfooter.adapter.HeaderAdapter",
+        "description": "Change Parameter Type position : Int to item : Any? in method public onBindViewHolder(holder VH, item Any?) from class com.chad.baserecyclerviewadapterhelper.activity.headerfooter.adapter.HeaderAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type listener : OnItemClickListener<T> to listener : (BaseSingleItemAdapter<T,*>,View,T) -> Unit in method public setOnItemClickListener(listener (BaseSingleItemAdapter<T,*>,View,T) -> Unit) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type listener : OnItemClickListener<T>? to listener : ((BaseSingleItemAdapter<T,*>,View,T?) -> Unit)? in method public setOnItemClickListener(listener ((BaseSingleItemAdapter<T,*>,View,T?) -> Unit)?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type listener : OnItemLongClickListener<T> to listener : (BaseSingleItemAdapter<T,*>,View,T) -> Boolean in method public setOnItemLongClickListener(listener (BaseSingleItemAdapter<T,*>,View,T) -> Boolean) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type listener : OnItemLongClickListener<T>? to listener : ((BaseSingleItemAdapter<T,*>,View,T?) -> Boolean)? in method public setOnItemLongClickListener(listener ((BaseSingleItemAdapter<T,*>,View,T?) -> Boolean)?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type mOnItemClickListener : OnItemClickListener<T> to mOnItemClickListener : (BaseSingleItemAdapter<T,*>,View,T) -> Unit in class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Attribute Type mOnItemClickListener : OnItemClickListener<T>? to mOnItemClickListener : ((BaseSingleItemAdapter<T,*>,View,T?) -> Unit)? in class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type mOnItemLongClickListener : OnItemLongClickListener<T> to mOnItemLongClickListener : (BaseSingleItemAdapter<T,*>,View,T) -> Boolean in class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Attribute Type mOnItemLongClickListener : OnItemLongClickListener<T>? to mOnItemLongClickListener : ((BaseSingleItemAdapter<T,*>,View,T?) -> Boolean)? in class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Parameter",
-        "description": "Rename Parameter position : Int to item : Any in method public onBindViewHolder(holder VH, item Any) from class com.chad.baserecyclerviewadapterhelper.activity.headerfooter.adapter.HeaderAdapter",
+        "description": "Rename Parameter position : Int to item : Any? in method public onBindViewHolder(holder VH, item Any?) from class com.chad.baserecyclerviewadapterhelper.activity.headerfooter.adapter.HeaderAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3898,14 +3996,14 @@
     "time": "7/16/22 03:47 AM",
     "refactorings": [{
         "type": "Change Return Type",
-        "description": "Change Return Type BaseViewHolder to QuickViewHolder in method public setText(viewId Int, value CharSequence) : QuickViewHolder from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
+        "description": "Change Return Type BaseViewHolder to QuickViewHolder in method public setText(viewId Int, value CharSequence?) : QuickViewHolder from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type BaseViewHolder to QuickViewHolder in method public setText(viewId Int, strId Int) : QuickViewHolder from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
+        "description": "Change Return Type BaseViewHolder? to QuickViewHolder? in method public setText(viewId Int, strId Int) : QuickViewHolder? from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3933,14 +4031,14 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type BaseViewHolder to QuickViewHolder in method public setImageDrawable(viewId Int, drawable Drawable) : QuickViewHolder from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
+        "description": "Change Return Type BaseViewHolder to QuickViewHolder in method public setImageDrawable(viewId Int, drawable Drawable?) : QuickViewHolder from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type BaseViewHolder to QuickViewHolder in method public setImageBitmap(viewId Int, bitmap Bitmap) : QuickViewHolder from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
+        "description": "Change Return Type BaseViewHolder to QuickViewHolder in method public setImageBitmap(viewId Int, bitmap Bitmap?) : QuickViewHolder from class com.chad.library.adapter.base.viewholder.QuickViewHolder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4131,7 +4229,7 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute mItemTouchHelper : ItemTouchHelper to _itemTouchHelper : ItemTouchHelper in class com.chad.library.adapter.base.dragswipe.DefaultDragAndSwipe",
+        "description": "Rename Attribute mItemTouchHelper : ItemTouchHelper? to _itemTouchHelper : ItemTouchHelper? in class com.chad.library.adapter.base.dragswipe.DefaultDragAndSwipe",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4173,14 +4271,14 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter dragAndSwipe : DragAndSwipeImpl in primary constructor QuickAdapterHelper(contentAdapter BaseQuickAdapter<*,*>, leadingLoadStateAdapter LeadingLoadStateAdapter<*>, trailingLoadStateAdapter TrailingLoadStateAdapter<*>, config ConcatAdapter.Config, dragAndSwipe DragAndSwipeImpl) from class com.chad.library.adapter.base.QuickAdapterHelper",
+        "description": "Add Parameter dragAndSwipe : DragAndSwipeImpl? in primary constructor QuickAdapterHelper(contentAdapter BaseQuickAdapter<*,*>, leadingLoadStateAdapter LeadingLoadStateAdapter<*>?, trailingLoadStateAdapter TrailingLoadStateAdapter<*>?, config ConcatAdapter.Config, dragAndSwipe DragAndSwipeImpl?) from class com.chad.library.adapter.base.QuickAdapterHelper",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute mRecyclerView : RecyclerView to recyclerView : RecyclerView in class com.chad.library.adapter.base.dragswipe.DefaultDragAndSwipe",
+        "description": "Rename Attribute mRecyclerView : RecyclerView? to recyclerView : RecyclerView? in class com.chad.library.adapter.base.dragswipe.DefaultDragAndSwipe",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4245,14 +4343,14 @@
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type mOnItemClickListener : OnItemClickListener to mOnItemClickListener : OnItemClickListener<T> in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Attribute Type mOnItemClickListener : OnItemClickListener? to mOnItemClickListener : OnItemClickListener<T>? in class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type mOnItemLongClickListener : OnItemLongClickListener to mOnItemLongClickListener : OnItemLongClickListener<T> in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Attribute Type mOnItemLongClickListener : OnItemLongClickListener? to mOnItemLongClickListener : OnItemLongClickListener<T>? in class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4280,14 +4378,14 @@
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type listener : OnItemClickListener to listener : OnItemClickListener<T> in method public setOnItemClickListener(listener OnItemClickListener<T>) from class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Parameter Type listener : OnItemClickListener? to listener : OnItemClickListener<T>? in method public setOnItemClickListener(listener OnItemClickListener<T>?) from class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type listener : OnItemLongClickListener to listener : OnItemLongClickListener<T> in method public setOnItemLongClickListener(listener OnItemLongClickListener<T>) from class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Parameter Type listener : OnItemLongClickListener? to listener : OnItemLongClickListener<T>? in method public setOnItemLongClickListener(listener OnItemLongClickListener<T>?) from class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4301,14 +4399,14 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type OnItemClickListener to OnItemClickListener<T> in method public getOnItemClickListener() : OnItemClickListener<T> from class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Return Type OnItemClickListener? to OnItemClickListener<T>? in method public getOnItemClickListener() : OnItemClickListener<T>? from class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type OnItemLongClickListener to OnItemLongClickListener<T> in method public getOnItemLongClickListener() : OnItemLongClickListener<T> from class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Return Type OnItemLongClickListener? to OnItemLongClickListener<T>? in method public getOnItemLongClickListener() : OnItemLongClickListener<T>? from class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4431,77 +4529,77 @@
     "time": "8/7/23 03:06 AM",
     "refactorings": [{
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type item : T to item : Any in method public onBindViewHolder(holder VH, position Int, item Any) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type item : T? to item : Any? in method public onBindViewHolder(holder VH, position Int, item Any?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type item : T to item : Any in method public onBindViewHolder(holder VH, position Int, item Any, payloads List<Any>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type item : T? to item : Any? in method public onBindViewHolder(holder VH, position Int, item Any?, payloads List<Any>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type items : List<T> to items : List<Any> in method public getItemCount(items List<Any>) : Int from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type items : List<T> to items : List<Any?> in method public getItemCount(items List<Any?>) : Int from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type list : List<T> to list : List<Any> in method public submitList(list List<Any>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type list : List<T>? to list : List<Any?>? in method public submitList(list List<Any?>?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type data : T to data : Any in method public add(data Any) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type data : T to data : Any? in method public add(data Any?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type data : T to data : Any in method public add(position Int, data Any) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type data : T to data : Any? in method public add(position Int, data Any?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type collection : Collection<T> to collection : Collection<Any> in method public addAll(collection Collection<Any>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type collection : Collection<T> to collection : Collection<Any?> in method public addAll(collection Collection<Any?>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type collection : Collection<T> to collection : Collection<Any> in method public addAll(position Int, collection Collection<Any>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type collection : Collection<T> to collection : Collection<Any?> in method public addAll(position Int, collection Collection<Any?>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type data : T to data : Any in method public remove(data Any) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type data : T to data : Any? in method public remove(data Any?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type data : T to data : Any in method public set(position Int, data Any) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Change Parameter Type data : T to data : Any? in method public set(position Int, data Any?) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Replace Variable With Attribute",
-        "description": "Replace Variable With Attribute item : T to mItem : T in method public onBindViewHolder(holder VH, position Int, item Any, payloads List<Any>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
+        "description": "Replace Variable With Attribute item : T? to mItem : T? in method public onBindViewHolder(holder VH, position Int, item Any?, payloads List<Any>) from class com.chad.library.adapter.base.BaseSingleItemAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4538,7 +4636,7 @@
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type itemAnimation : ItemAnimation to itemAnimation : ItemAnimator in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Attribute Type itemAnimation : ItemAnimation? to itemAnimation : ItemAnimator? in class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -4759,7 +4857,7 @@
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type itemAnimation : BaseAnimation to itemAnimation : ItemAnimation in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "description": "Change Attribute Type itemAnimation : BaseAnimation? to itemAnimation : ItemAnimation? in class com.chad.library.adapter.base.BaseQuickAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -5342,14 +5440,14 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter heapDumpMemoryStoreClassName : String in primary constructor HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<Inspector>>, keyedWeakReferenceClassName String, heapDumpMemoryStoreClassName String) from class leakcanary.HeapAnalyzer",
+        "description": "Add Parameter heapDumpMemoryStoreClassName : String in primary constructor HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<out Inspector>>, keyedWeakReferenceClassName String, heapDumpMemoryStoreClassName String) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type reachabilityInspectorClasses : List<Class<Reachability.Inspector>> to reachabilityInspectorClasses : List<Class<Inspector>> in method public HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<Inspector>>) from class leakcanary.HeapAnalyzer",
+        "description": "Change Parameter Type reachabilityInspectorClasses : List<Class<out Reachability.Inspector>> to reachabilityInspectorClasses : List<Class<out Inspector>> in method public HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<out Inspector>>) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -5363,7 +5461,7 @@
         "validators": null
     }, {
         "type": "Change Variable Type",
-        "description": "Change Variable Type holderType : LeakTraceElement.Holder to holderType : Holder in method private buildLeakElement(node LeakNode) : LeakTraceElement from class leakcanary.HeapAnalyzer",
+        "description": "Change Variable Type holderType : LeakTraceElement.Holder to holderType : Holder in method private buildLeakElement(node LeakNode) : LeakTraceElement? from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -5477,7 +5575,7 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter leakStatusAndReason : LeakNodeStatusAndReason in method private buildLeakElement(node LeakNode, leakStatusAndReason LeakNodeStatusAndReason) : LeakTraceElement from class leakcanary.internal.perflib.PerflibHeapAnalyzer",
+        "description": "Add Parameter leakStatusAndReason : LeakNodeStatusAndReason in method private buildLeakElement(node LeakNode, leakStatusAndReason LeakNodeStatusAndReason) : LeakTraceElement? from class leakcanary.internal.perflib.PerflibHeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -5491,7 +5589,7 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter leakStatusAndReason : LeakNodeStatusAndReason in primary constructor LeakTraceElement(reference LeakReference, holder Holder, className String, exclusion ExclusionDescription, labels List<String>, leakStatusAndReason LeakNodeStatusAndReason) from class leakcanary.LeakTraceElement",
+        "description": "Add Parameter leakStatusAndReason : LeakNodeStatusAndReason in primary constructor LeakTraceElement(reference LeakReference?, holder Holder, className String, exclusion ExclusionDescription?, labels List<String>, leakStatusAndReason LeakNodeStatusAndReason) from class leakcanary.LeakTraceElement",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -5974,14 +6072,14 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type Reachability to LeakNodeStatusAndReason in method public Pair<HprofParser,LeakNode>.instanceOfOrUnknown(expectedClass KClass<Any>, block HprofParser.(HydratedInstance) -> LeakNodeStatusAndReason) : LeakNodeStatusAndReason from class leakcanary.AndroidLeakInspectors.module",
+        "description": "Change Return Type Reachability to LeakNodeStatusAndReason in method public Pair<HprofParser,LeakNode>.instanceOfOrUnknown(expectedClass KClass<out Any>, block HprofParser.(HydratedInstance) -> LeakNodeStatusAndReason) : LeakNodeStatusAndReason from class leakcanary.AndroidLeakInspectors.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type block : HprofParser.(HydratedInstance) -> Reachability to block : HprofParser.(HydratedInstance) -> LeakNodeStatusAndReason in method public Pair<HprofParser,LeakNode>.instanceOfOrUnknown(expectedClass KClass<Any>, block HprofParser.(HydratedInstance) -> LeakNodeStatusAndReason) : LeakNodeStatusAndReason from class leakcanary.AndroidLeakInspectors.module",
+        "description": "Change Parameter Type block : HprofParser.(HydratedInstance) -> Reachability to block : HprofParser.(HydratedInstance) -> LeakNodeStatusAndReason in method public Pair<HprofParser,LeakNode>.instanceOfOrUnknown(expectedClass KClass<out Any>, block HprofParser.(HydratedInstance) -> LeakNodeStatusAndReason) : LeakNodeStatusAndReason from class leakcanary.AndroidLeakInspectors.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -6536,7 +6634,7 @@
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public List<LeakTraceElementReporter>.forEachInstanceOf(expectedClass KClass<Any>, action LeakTraceElementReporter.(GraphInstanceRecord) -> Unit) renamed to public ObjectReporter.asInstance(expectedClass KClass<Any>, action ObjectReporter.(GraphInstanceRecord) -> Unit) in class leakcanary.AndroidObjectInspectors.module",
+        "description": "Rename Method public List<LeakTraceElementReporter>.forEachInstanceOf(expectedClass KClass<out Any>, action LeakTraceElementReporter.(GraphInstanceRecord) -> Unit) renamed to public ObjectReporter.asInstance(expectedClass KClass<out Any>, action ObjectReporter.(GraphInstanceRecord) -> Unit) in class leakcanary.AndroidObjectInspectors.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -6550,7 +6648,7 @@
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type action : LeakTraceElementReporter.(GraphInstanceRecord) -> Unit to action : ObjectReporter.(GraphInstanceRecord) -> Unit in method public ObjectReporter.asInstance(expectedClass KClass<Any>, action ObjectReporter.(GraphInstanceRecord) -> Unit) from class leakcanary.AndroidObjectInspectors.module",
+        "description": "Change Parameter Type action : LeakTraceElementReporter.(GraphInstanceRecord) -> Unit to action : ObjectReporter.(GraphInstanceRecord) -> Unit in method public ObjectReporter.asInstance(expectedClass KClass<out Any>, action ObjectReporter.(GraphInstanceRecord) -> Unit) from class leakcanary.AndroidObjectInspectors.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -6613,14 +6711,14 @@
         "validators": null
     }, {
         "type": "Change Parameter Type",
-        "description": "Change Parameter Type leakTraceInspectors : List<LeakTraceInspector> to objectInspectors : List<ObjectInspector> in method private buildLeakTraces(objectInspectors List<ObjectInspector>, pathResults List<Result>, graph HprofGraph, leakingWeakRefs MutableList<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>, retainedSizes List<Int>) from class leakcanary.HeapAnalyzer",
+        "description": "Change Parameter Type leakTraceInspectors : List<LeakTraceInspector> to objectInspectors : List<ObjectInspector> in method private buildLeakTraces(objectInspectors List<ObjectInspector>, pathResults List<Result>, graph HprofGraph, leakingWeakRefs MutableList<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>, retainedSizes List<Int>?) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Parameter",
-        "description": "Rename Parameter leakTraceInspectors : List<LeakTraceInspector> to objectInspectors : List<ObjectInspector> in method private buildLeakTraces(objectInspectors List<ObjectInspector>, pathResults List<Result>, graph HprofGraph, leakingWeakRefs MutableList<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>, retainedSizes List<Int>) from class leakcanary.HeapAnalyzer",
+        "description": "Rename Parameter leakTraceInspectors : List<LeakTraceInspector> to objectInspectors : List<ObjectInspector> in method private buildLeakTraces(objectInspectors List<ObjectInspector>, pathResults List<Result>, graph HprofGraph, leakingWeakRefs MutableList<KeyedWeakReferenceMirror>, analysisResults MutableMap<String,RetainedInstance>, retainedSizes List<Int>?) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -6909,7 +7007,7 @@
         "validators": null
     }, {
         "type": "Replace Attribute With Variable",
-        "description": "Replace Attribute With Variable reusedLoadClassRecord : Inferred to reusedLoadClassRecord : Inferred in method public readRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) : Long from class shark.StreamingHprofReader",
+        "description": "Replace Attribute With Variable reusedLoadClassRecord : Inferred to reusedLoadClassRecord : Inferred in method public readRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) : Long from class shark.StreamingHprofReader",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -7539,7 +7637,7 @@
         "validators": null
     }, {
         "type": "Move Code",
-        "description": "Move Code from public readHprofRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) in class shark.HprofReader to public LoadClassRecord.read() in class shark.HprofRecordReader",
+        "description": "Move Code from public readHprofRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) in class shark.HprofReader to public LoadClassRecord.read() in class shark.HprofRecordReader",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -7574,70 +7672,70 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForClassSize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
+        "description": "Add Parameter bytesForClassSize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping?, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForInstanceSize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
+        "description": "Add Parameter bytesForInstanceSize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping?, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForObjectArraySize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
+        "description": "Add Parameter bytesForObjectArraySize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping?, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForPrimitiveArraySize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
+        "description": "Add Parameter bytesForPrimitiveArraySize : Int in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping?, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter useForwardSlashClassPackageSeparator : Boolean in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
+        "description": "Add Parameter useForwardSlashClassPackageSeparator : Boolean in primary constructor HprofInMemoryIndex(positionSize Int, hprofStringCache LongObjectScatterMap<String>, classNames LongLongScatterMap, classIndex SortedBytesMap, instanceIndex SortedBytesMap, objectArrayIndex SortedBytesMap, primitiveArrayIndex SortedBytesMap, gcRoots List<GcRoot>, proguardMapping ProguardMapping?, primitiveWrapperTypes Set<Long>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int, useForwardSlashClassPackageSeparator Boolean) from class shark.internal.HprofInMemoryIndex",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForClassSize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
+        "description": "Add Parameter bytesForClassSize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<out GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForInstanceSize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
+        "description": "Add Parameter bytesForInstanceSize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<out GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForObjectArraySize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
+        "description": "Add Parameter bytesForObjectArraySize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<out GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter bytesForPrimitiveArraySize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
+        "description": "Add Parameter bytesForPrimitiveArraySize : Int in primary constructor Builder(longIdentifiers Boolean, maxPosition Long, classCount Int, instanceCount Int, objectArrayCount Int, primitiveArrayCount Int, indexedGcRootsTypes Set<Class<out GcRoot>>, bytesForClassSize Int, bytesForInstanceSize Int, bytesForObjectArraySize Int, bytesForPrimitiveArraySize Int) from class shark.internal.HprofInMemoryIndex.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hprofHeader : HprofHeader in method public buildIndex(proguardMapping ProguardMapping, hprofHeader HprofHeader) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Builder",
+        "description": "Add Parameter hprofHeader : HprofHeader in method public buildIndex(proguardMapping ProguardMapping?, hprofHeader HprofHeader) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -7854,7 +7952,7 @@
         "validators": null
     }, {
         "type": "Add Method Annotation",
-        "description": "Add Method Annotation @Deprecated(\"Replaced by HprofIndex.indexRecordsOf().openHeapGraph() or File.openHeapGraph()\", replaceWith = ReplaceWith(\"HprofIndex.indexRecordsOf(hprof, proguardMapping, indexedGcRootTypes)\" + \".openHeapGraph()\")) in method public indexHprof(hprof Hprof, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HeapGraph from class shark.HprofHeapGraph.Companion",
+        "description": "Add Method Annotation @Deprecated(\"Replaced by HprofIndex.indexRecordsOf().openHeapGraph() or File.openHeapGraph()\", replaceWith = ReplaceWith(\"HprofIndex.indexRecordsOf(hprof, proguardMapping, indexedGcRootTypes)\" + \".openHeapGraph()\")) in method public indexHprof(hprof Hprof, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HeapGraph from class shark.HprofHeapGraph.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -7889,7 +7987,7 @@
         "validators": null
     }, {
         "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @Suppress(\"ComplexMethod\", \"LongMethod\") in method public readHprofRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) from class shark.HprofReader",
+        "description": "Remove Method Annotation @Suppress(\"ComplexMethod\", \"LongMethod\") in method public readHprofRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) from class shark.HprofReader",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -7903,42 +8001,42 @@
         "validators": null
     }, {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method public readerFor(hprofSourceProvider StreamingSourceProvider, hprofHeader HprofHeader) : StreamingHprofReader extracted from public readHprofRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) in class shark.HprofReader & moved to class shark.StreamingHprofReader.Companion",
+        "description": "Extract And Move Method public readerFor(hprofSourceProvider StreamingSourceProvider, hprofHeader HprofHeader) : StreamingHprofReader extracted from public readHprofRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) in class shark.HprofReader & moved to class shark.StreamingHprofReader.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public createReadingHprof(hprof Hprof, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HprofInMemoryIndex renamed to public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HprofInMemoryIndex in class shark.internal.HprofInMemoryIndex.Companion",
+        "description": "Rename Method public createReadingHprof(hprof Hprof, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HprofInMemoryIndex renamed to public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HprofInMemoryIndex in class shark.internal.HprofInMemoryIndex.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter hprof : Hprof in method public createReadingHprof(hprof Hprof, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
+        "description": "Remove Parameter hprof : Hprof in method public createReadingHprof(hprof Hprof, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hprofHeader : HprofHeader in method public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
+        "description": "Add Parameter hprofHeader : HprofHeader in method public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Parameterize Variable",
-        "description": "Parameterize Variable reader : Inferred to reader : StreamingHprofReader in method public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
+        "description": "Parameterize Variable reader : Inferred to reader : StreamingHprofReader in method public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Variable Type",
-        "description": "Change Variable Type reader : Inferred to reader : StreamingHprofReader in method public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
+        "description": "Change Variable Type reader : Inferred to reader : StreamingHprofReader in method public indexHprof(reader StreamingHprofReader, hprofHeader HprofHeader, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HprofInMemoryIndex from class shark.internal.HprofInMemoryIndex.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -8071,21 +8169,21 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type List<ReferencePathNode> to List<Pair<ReferencePathNode,Int>> in method private deduplicateShortestPaths(inputPathResults List<ReferencePathNode>, retainedSizes List<Int>) : List<Pair<ReferencePathNode,Int>> from class shark.HeapAnalyzer",
+        "description": "Change Return Type List<ReferencePathNode> to List<Pair<ReferencePathNode,Int>> in method private deduplicateShortestPaths(inputPathResults List<ReferencePathNode>, retainedSizes List<Int>?) : List<Pair<ReferencePathNode,Int>> from class shark.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter retainedSizes : List<Int> in method private deduplicateShortestPaths(inputPathResults List<ReferencePathNode>, retainedSizes List<Int>) : List<Pair<ReferencePathNode,Int>> from class shark.HeapAnalyzer",
+        "description": "Add Parameter retainedSizes : List<Int>? in method private deduplicateShortestPaths(inputPathResults List<ReferencePathNode>, retainedSizes List<Int>?) : List<Pair<ReferencePathNode,Int>> from class shark.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Replace Loop With Pipeline",
-        "description": "Replace Loop With Pipeline for(pathNode in inputPathResults) with inputPathResults.forEachIndexed { index, pathNode -> in method private deduplicateShortestPaths(inputPathResults List<ReferencePathNode>, retainedSizes List<Int>) : List<Pair<ReferencePathNode,Int>> from class shark.HeapAnalyzer",
+        "description": "Replace Loop With Pipeline for(pathNode in inputPathResults) with inputPathResults.forEachIndexed { index, pathNode -> in method private deduplicateShortestPaths(inputPathResults List<ReferencePathNode>, retainedSizes List<Int>?) : List<Pair<ReferencePathNode,Int>> from class shark.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -8106,7 +8204,7 @@
         "validators": "Nikos"
     }, {
         "type": "Extract And Move Method",
-        "description": "Extract And Move Method public readRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) : Long extracted from public readHprofRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) in class shark.HprofReader & moved to class shark.StreamingHprofReader",
+        "description": "Extract And Move Method public readRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) : Long extracted from public readHprofRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) in class shark.HprofReader & moved to class shark.StreamingHprofReader",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -8411,7 +8509,7 @@
         "validators": null
     }, {
         "type": "Remove Variable Annotation",
-        "description": "Remove Variable Annotation @Suppress(\"UNCHECKED_CAST\") in variable screens : Inferred in method public installNavigation(savedInstanceState Bundle, container ViewGroup) from class leakcanary.internal.navigation.NavigatingActivity",
+        "description": "Remove Variable Annotation @Suppress(\"UNCHECKED_CAST\") in variable screens : Inferred in method public installNavigation(savedInstanceState Bundle?, container ViewGroup) from class leakcanary.internal.navigation.NavigatingActivity",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -8672,7 +8770,7 @@
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public indexedClass(className String) : GraphClassRecord renamed to public findClassByClassName(className String) : GraphClassRecord in class leakcanary.HprofGraph",
+        "description": "Rename Method public indexedClass(className String) : GraphClassRecord? renamed to public findClassByClassName(className String) : GraphClassRecord? in class leakcanary.HprofGraph",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -8924,7 +9022,7 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute asNonNullObjectIdReference : Long to asNonNullObjectId : Long in class leakcanary.GraphHeapValue",
+        "description": "Rename Attribute asNonNullObjectIdReference : Long? to asNonNullObjectId : Long? in class leakcanary.GraphHeapValue",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -8938,7 +9036,7 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute asObjectIdReference : Long to asObjectId : Long in class leakcanary.GraphHeapValue",
+        "description": "Rename Attribute asObjectIdReference : Long? to asObjectId : Long? in class leakcanary.GraphHeapValue",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9013,6 +9111,41 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type throwable : Throwable? to throwable : Throwable in method private getStackTraceString(throwable Throwable) : String from class leakcanary.CLILogger",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type throwable : Throwable? to throwable : Throwable in method public d(throwable Throwable, message String, args Any?[]) from class leakcanary.CLILogger",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type throwable : Throwable? to throwable : Throwable in method public d(throwable Throwable, message String, args Any?[]) from class leakcanary.CanaryLog",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type throwable : Throwable? to throwable : Throwable in method public d(throwable Throwable, message String, args Any?[]) from class leakcanary.CanaryLog.Logger",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type throwable : Throwable? to throwable : Throwable in method public d(throwable Throwable, message String, args Any?[]) from class leakcanary.internal.DefaultCanaryLog",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -9038,7 +9171,7 @@
         "validators": null
     }, {
         "type": "Add Attribute Annotation",
-        "description": "Add Attribute Annotation @SuppressLint(\"StaticFieldLeak\") in attribute private leakDirectoryProvider : LeakDirectoryProvider from class leakcanary.internal.LeakCanaryUtils",
+        "description": "Add Attribute Annotation @SuppressLint(\"StaticFieldLeak\") in attribute private leakDirectoryProvider : LeakDirectoryProvider? from class leakcanary.internal.LeakCanaryUtils",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9334,21 +9467,21 @@
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter watchActivities : Boolean in primary constructor Config(watchActivities Boolean, watchFragments Boolean, watchFragmentViews Boolean, dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<Reachability.Inspector>>, computeRetainedHeapSize Boolean) from class com.squareup.leakcanary.LeakCanary.Config",
+        "description": "Remove Parameter watchActivities : Boolean in primary constructor Config(watchActivities Boolean, watchFragments Boolean, watchFragmentViews Boolean, dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<out Reachability.Inspector>>, computeRetainedHeapSize Boolean) from class com.squareup.leakcanary.LeakCanary.Config",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter watchFragments : Boolean in primary constructor Config(watchActivities Boolean, watchFragments Boolean, watchFragmentViews Boolean, dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<Reachability.Inspector>>, computeRetainedHeapSize Boolean) from class com.squareup.leakcanary.LeakCanary.Config",
+        "description": "Remove Parameter watchFragments : Boolean in primary constructor Config(watchActivities Boolean, watchFragments Boolean, watchFragmentViews Boolean, dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<out Reachability.Inspector>>, computeRetainedHeapSize Boolean) from class com.squareup.leakcanary.LeakCanary.Config",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter watchFragmentViews : Boolean in primary constructor Config(watchActivities Boolean, watchFragments Boolean, watchFragmentViews Boolean, dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<Reachability.Inspector>>, computeRetainedHeapSize Boolean) from class com.squareup.leakcanary.LeakCanary.Config",
+        "description": "Remove Parameter watchFragmentViews : Boolean in primary constructor Config(watchActivities Boolean, watchFragments Boolean, watchFragmentViews Boolean, dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<out Reachability.Inspector>>, computeRetainedHeapSize Boolean) from class com.squareup.leakcanary.LeakCanary.Config",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9598,6 +9731,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type activity : Activity? to activity : Activity in method public onActivityStarted(activity Activity) from class com.squareup.leakcanary.internal.VisibilityTracker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -9616,7 +9756,7 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable projection : Inferred to leak : Inferred in method public getView(position Int, convertView View, parent ViewGroup) from class leakcanary.internal.activity.screen.HeapDumpScreen.View.onSuccessRetrieved.listView.adapter.BaseAdapter",
+        "description": "Rename Variable projection : Inferred to leak : Inferred in method public getView(position Int, convertView View?, parent ViewGroup) from class leakcanary.internal.activity.screen.HeapDumpScreen.View.onSuccessRetrieved.listView.adapter.BaseAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9693,7 +9833,7 @@
         "validators": null
     }, {
         "type": "Rename Parameter",
-        "description": "Rename Parameter id : Long to heapAnalysisId : Long in method public delete(db SQLiteDatabase, heapAnalysisId Long, heapDumpFile File) from class leakcanary.internal.activity.db.HeapAnalysisTable",
+        "description": "Rename Parameter id : Long to heapAnalysisId : Long in method public delete(db SQLiteDatabase, heapAnalysisId Long, heapDumpFile File?) from class leakcanary.internal.activity.db.HeapAnalysisTable",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9784,7 +9924,7 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter indexedGcRootTypes : Set<KClass<GcRoot>> in method public indexHprof(hprof Hprof, proguardMapping ProguardMapping, indexedGcRootTypes Set<KClass<GcRoot>>) : HeapGraph from class shark.HprofHeapGraph.Companion",
+        "description": "Add Parameter indexedGcRootTypes : Set<KClass<out GcRoot>> in method public indexHprof(hprof Hprof, proguardMapping ProguardMapping?, indexedGcRootTypes Set<KClass<out GcRoot>>) : HeapGraph from class shark.HprofHeapGraph.Companion",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9833,35 +9973,35 @@
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter className : String in primary constructor LibraryLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int, pattern ReferencePattern, description String) from class shark.LibraryLeak",
+        "description": "Remove Parameter className : String in primary constructor LibraryLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int?, pattern ReferencePattern, description String) from class shark.LibraryLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter leakTrace : LeakTrace in primary constructor LibraryLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int, pattern ReferencePattern, description String) from class shark.LibraryLeak",
+        "description": "Remove Parameter leakTrace : LeakTrace in primary constructor LibraryLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int?, pattern ReferencePattern, description String) from class shark.LibraryLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter retainedHeapByteSize : Int in primary constructor LibraryLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int, pattern ReferencePattern, description String) from class shark.LibraryLeak",
+        "description": "Remove Parameter retainedHeapByteSize : Int? in primary constructor LibraryLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int?, pattern ReferencePattern, description String) from class shark.LibraryLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private leakTrace : LeakTrace from class shark.LibraryLeak",
+        "description": "Change Attribute Access Modifier public to private in attribute private leakTrace : LeakTrace? from class shark.LibraryLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private retainedHeapByteSize : Int from class shark.LibraryLeak",
+        "description": "Change Attribute Access Modifier public to private in attribute private retainedHeapByteSize : Int? from class shark.LibraryLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9875,35 +10015,35 @@
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter className : String in primary constructor ApplicationLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int) from class shark.ApplicationLeak",
+        "description": "Remove Parameter className : String in primary constructor ApplicationLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int?) from class shark.ApplicationLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter leakTrace : LeakTrace in primary constructor ApplicationLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int) from class shark.ApplicationLeak",
+        "description": "Remove Parameter leakTrace : LeakTrace in primary constructor ApplicationLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int?) from class shark.ApplicationLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter retainedHeapByteSize : Int in primary constructor ApplicationLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int) from class shark.ApplicationLeak",
+        "description": "Remove Parameter retainedHeapByteSize : Int? in primary constructor ApplicationLeak(className String, leakTrace LeakTrace, retainedHeapByteSize Int?) from class shark.ApplicationLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private leakTrace : LeakTrace from class shark.ApplicationLeak",
+        "description": "Change Attribute Access Modifier public to private in attribute private leakTrace : LeakTrace? from class shark.ApplicationLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private retainedHeapByteSize : Int from class shark.ApplicationLeak",
+        "description": "Change Attribute Access Modifier public to private in attribute private retainedHeapByteSize : Int? from class shark.ApplicationLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9931,21 +10071,21 @@
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type type : Type to type : LeakTraceElement.Type in class shark.LeakReference",
+        "description": "Change Attribute Type type : Type to type : LeakTraceElement.Type? in class shark.LeakReference",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private type : LeakTraceElement.Type from class shark.LeakReference",
+        "description": "Change Attribute Access Modifier public to private in attribute private type : LeakTraceElement.Type? from class shark.LeakReference",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private name : String from class shark.LeakReference",
+        "description": "Change Attribute Access Modifier public to private in attribute private name : String? from class shark.LeakReference",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -9973,42 +10113,42 @@
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private reference : LeakReference from class shark.LeakTraceElement",
+        "description": "Change Attribute Access Modifier public to private in attribute private reference : LeakReference? from class shark.LeakTraceElement",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private holder : Holder from class shark.LeakTraceElement",
+        "description": "Change Attribute Access Modifier public to private in attribute private holder : Holder? from class shark.LeakTraceElement",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private className : String from class shark.LeakTraceElement",
+        "description": "Change Attribute Access Modifier public to private in attribute private className : String? from class shark.LeakTraceElement",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private labels : Set<String> from class shark.LeakTraceElement",
+        "description": "Change Attribute Access Modifier public to private in attribute private labels : Set<String>? from class shark.LeakTraceElement",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private leakStatus : LeakNodeStatus from class shark.LeakTraceElement",
+        "description": "Change Attribute Access Modifier public to private in attribute private leakStatus : LeakNodeStatus? from class shark.LeakTraceElement",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private leakStatusReason : String from class shark.LeakTraceElement",
+        "description": "Change Attribute Access Modifier public to private in attribute private leakStatusReason : String? from class shark.LeakTraceElement",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10148,28 +10288,28 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter gcRootType : GcRootType in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int) from class shark.LeakTrace",
+        "description": "Add Parameter gcRootType : GcRootType in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int?) from class shark.LeakTrace",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter referencePath : List<ReferencePathElement> in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int) from class shark.LeakTrace",
+        "description": "Add Parameter referencePath : List<ReferencePathElement> in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int?) from class shark.LeakTrace",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter leakingObject : LeakTraceObject in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int) from class shark.LeakTrace",
+        "description": "Add Parameter leakingObject : LeakTraceObject in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int?) from class shark.LeakTrace",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter retainedHeapByteSize : Int in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int) from class shark.LeakTrace",
+        "description": "Add Parameter retainedHeapByteSize : Int? in primary constructor LeakTrace(gcRootType GcRootType, referencePath List<ReferencePathElement>, leakingObject LeakTraceObject, retainedHeapByteSize Int?) from class shark.LeakTrace",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10190,7 +10330,7 @@
         "validators": null
     }, {
         "type": "Change Attribute Access Modifier",
-        "description": "Change Attribute Access Modifier public to private in attribute private elements : List<LeakTraceElement> from class shark.LeakTrace",
+        "description": "Change Attribute Access Modifier public to private in attribute private elements : List<LeakTraceElement>? from class shark.LeakTrace",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10288,7 +10428,7 @@
         "validators": null
     }, {
         "type": "Move Attribute",
-        "description": "Move Attribute public retainedHeapByteSize : Int from class shark.Leak to public retainedHeapByteSize : Int from class shark.LeakTrace",
+        "description": "Move Attribute public retainedHeapByteSize : Int? from class shark.Leak to public retainedHeapByteSize : Int? from class shark.LeakTrace",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10407,7 +10547,7 @@
         "validators": "Nikos"
     }, {
         "type": "Inline Method",
-        "description": "Inline Method private buildLeakElement(graph HeapGraph, node ReferencePathNode, reference LeakReference, labels Set<String>, leakStatus LeakNodeStatus, leakStatusReason String) : LeakTraceElement inlined to private buildLeakTraceObjects(objectInspectors List<ObjectInspector>, pathHeapObjects List<HeapObject>) : List<LeakTraceObject> in class shark.HeapAnalyzer",
+        "description": "Inline Method private buildLeakElement(graph HeapGraph, node ReferencePathNode, reference LeakReference?, labels Set<String>, leakStatus LeakNodeStatus, leakStatusReason String) : LeakTraceElement inlined to private buildLeakTraceObjects(objectInspectors List<ObjectInspector>, pathHeapObjects List<HeapObject>) : List<LeakTraceObject> in class shark.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10463,28 +10603,28 @@
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public retrieveLeaksByHash(db SQLiteDatabase, groupHash String) : List<LeakProjection> renamed to public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection in class leakcanary.internal.activity.db.LeakTable",
+        "description": "Rename Method public retrieveLeaksByHash(db SQLiteDatabase, groupHash String) : List<LeakProjection> renamed to public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection? in class leakcanary.internal.activity.db.LeakTable",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Parameter",
-        "description": "Rename Parameter groupHash : String to signature : String in method public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection from class leakcanary.internal.activity.db.LeakTable",
+        "description": "Rename Parameter groupHash : String to signature : String in method public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection? from class leakcanary.internal.activity.db.LeakTable",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type List<LeakProjection> to LeakProjection in method public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection from class leakcanary.internal.activity.db.LeakTable",
+        "description": "Change Return Type List<LeakProjection> to LeakProjection? in method public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection? from class leakcanary.internal.activity.db.LeakTable",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable leaks : Inferred to leakTraces : Inferred in method public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection from class leakcanary.internal.activity.db.LeakTable",
+        "description": "Rename Variable leaks : Inferred to leakTraces : Inferred in method public retrieveLeakBySignature(db SQLiteDatabase, signature String) : LeakProjection? from class leakcanary.internal.activity.db.LeakTable",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10629,6 +10769,83 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type className : String to className : String? in class shark.LeakTraceElement",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type elements : List<LeakTraceElement> to elements : List<LeakTraceElement>? in class shark.LeakTrace",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type holder : Holder to holder : Holder? in class shark.LeakTraceElement",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type labels : Set<String> to labels : Set<String>? in class shark.LeakTraceElement",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type leakStatus : LeakNodeStatus to leakStatus : LeakNodeStatus? in class shark.LeakTraceElement",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type leakStatusReason : String to leakStatusReason : String? in class shark.LeakTraceElement",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type leakTrace : LeakTrace to leakTrace : LeakTrace? in class shark.ApplicationLeak",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type leakTrace : LeakTrace to leakTrace : LeakTrace? in class shark.LibraryLeak",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type name : String to name : String? in class shark.LeakReference",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Attribute",
+        "description": "Move Attribute public className : String from class shark.LeakTraceElement to public className : String from class shark.LeakTraceObject",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Move Attribute",
+        "description": "Move Attribute public labels : Set<String> from class shark.LeakTraceElement to public labels : Set<String> from class shark.LeakTraceObject",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -10689,7 +10906,7 @@
         "validators": null
     }, {
         "type": "Rename Parameter",
-        "description": "Rename Parameter hprofParser : HprofParser to parser : HprofParser in method private enqueue(parser HprofParser, node LeakNode, exclusionPriority Status) from class leakcanary.internal.ShortestPathFinder",
+        "description": "Rename Parameter hprofParser : HprofParser to parser : HprofParser in method private enqueue(parser HprofParser, node LeakNode, exclusionPriority Status?) from class leakcanary.internal.ShortestPathFinder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10703,7 +10920,7 @@
         "validators": null
     }, {
         "type": "Extract Method",
-        "description": "Extract Method public gcRoot(gcRoot GcRoot) extracted from public clazz(className String, superClassId Long, staticFields List<Pair<String,HeapValue>>, fields List<Pair<String,KClass<HeapValue>>>) : Long in class leakcanary.internal.HprofWriterHelper",
+        "description": "Extract Method public gcRoot(gcRoot GcRoot) extracted from public clazz(className String, superClassId Long, staticFields List<Pair<String,HeapValue>>, fields List<Pair<String,KClass<out HeapValue>>>) : Long in class leakcanary.internal.HprofWriterHelper",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10738,7 +10955,7 @@
         "validators": null
     }, {
         "type": "Extract Variable",
-        "description": "Extract Variable gcRoot : Inferred in method public clazz(className String, superClassId Long, staticFields List<Pair<String,HeapValue>>, fields List<Pair<String,KClass<HeapValue>>>) : Long from class leakcanary.internal.HprofWriterHelper",
+        "description": "Extract Variable gcRoot : Inferred in method public clazz(className String, superClassId Long, staticFields List<Pair<String,HeapValue>>, fields List<Pair<String,KClass<out HeapValue>>>) : Long from class leakcanary.internal.HprofWriterHelper",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10803,7 +11020,7 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable classObj : Inferred to instance : Inferred in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
+        "description": "Rename Variable classObj : Inferred to instance : Inferred in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement? from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10817,7 +11034,7 @@
         "validators": null
     }, {
         "type": "Change Variable Type",
-        "description": "Change Variable Type className : String to className : Inferred in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
+        "description": "Change Variable Type className : String to className : Inferred in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement? from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10936,7 +11153,7 @@
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter instance : Instance in method private describeFields(instance Instance) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
+        "description": "Remove Parameter instance : Instance? in method private describeFields(instance Instance?) : List<LeakReference> from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10964,7 +11181,7 @@
         "validators": null
     }, {
         "type": "Inline Method",
-        "description": "Inline Method private getClassName(instance Instance) : String inlined to private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement in class leakcanary.updated.HeapAnalyzer",
+        "description": "Inline Method private getClassName(instance Instance) : String inlined to private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement? in class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11069,14 +11286,14 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter parser : HprofParser in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
+        "description": "Add Parameter parser : HprofParser in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement? from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable holder : Inferred to objectId : Inferred in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement from class leakcanary.updated.HeapAnalyzer",
+        "description": "Rename Variable holder : Inferred to objectId : Inferred in method private buildLeakElement(parser HprofParser, node LeakNode) : LeakTraceElement? from class leakcanary.updated.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11127,7 +11344,7 @@
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter useExperimentalHeapParser : Boolean in primary constructor Config(dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<Reachability.Inspector>>, computeRetainedHeapSize Boolean, useExperimentalHeapParser Boolean) from class leakcanary.LeakCanary.Config",
+        "description": "Add Parameter useExperimentalHeapParser : Boolean in primary constructor Config(dumpHeap Boolean, excludedRefs ExcludedRefs, reachabilityInspectorClasses List<Class<out Reachability.Inspector>>, computeRetainedHeapSize Boolean, useExperimentalHeapParser Boolean) from class leakcanary.LeakCanary.Config",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11178,14 +11395,14 @@
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter excludedRefs : ExcludedRefs in primary constructor HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<Inspector>>, keyedWeakReferenceClassName String, heapDumpMemoryStoreClassName String) from class leakcanary.HeapAnalyzer",
+        "description": "Remove Parameter excludedRefs : ExcludedRefs in primary constructor HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<out Inspector>>, keyedWeakReferenceClassName String, heapDumpMemoryStoreClassName String) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter reachabilityInspectorClasses : List<Class<Inspector>> in primary constructor HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<Inspector>>, keyedWeakReferenceClassName String, heapDumpMemoryStoreClassName String) from class leakcanary.HeapAnalyzer",
+        "description": "Remove Parameter reachabilityInspectorClasses : List<Class<out Inspector>> in primary constructor HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<out Inspector>>, keyedWeakReferenceClassName String, heapDumpMemoryStoreClassName String) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11353,7 +11570,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type AnalysisResult to RetainedInstance in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance from class leakcanary.internal.TestUtil.module",
+        "description": "Change Return Type AnalysisResult? to RetainedInstance? in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance? from class leakcanary.internal.TestUtil.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11367,7 +11584,7 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable results : Inferred to heapAnalysis : Inferred in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance from class leakcanary.internal.TestUtil.module",
+        "description": "Rename Variable results : Inferred to heapAnalysis : Inferred in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance? from class leakcanary.internal.TestUtil.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11486,14 +11703,14 @@
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter excludedRefs : ExcludedRefs in method public HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<Inspector>>) from class leakcanary.HeapAnalyzer",
+        "description": "Remove Parameter excludedRefs : ExcludedRefs in method public HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<out Inspector>>) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Remove Parameter",
-        "description": "Remove Parameter reachabilityInspectorClasses : List<Class<Inspector>> in method public HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<Inspector>>) from class leakcanary.HeapAnalyzer",
+        "description": "Remove Parameter reachabilityInspectorClasses : List<Class<out Inspector>> in method public HeapAnalyzer(excludedRefs ExcludedRefs, listener AnalyzerProgressListener, reachabilityInspectorClasses List<Class<out Inspector>>) from class leakcanary.HeapAnalyzer",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11507,14 +11724,14 @@
         "validators": null
     }, {
         "type": "Replace Loop With Pipeline",
-        "description": "Replace Loop With Pipeline for(result in analysisResults) with heapAnalysis.retainedInstances.forEachIndexed nextResult@{ index, retainedInstance -> in method public onHandleIntentInForeground(intent Intent) from class leakcanary.internal.HeapAnalyzerService",
+        "description": "Replace Loop With Pipeline for(result in analysisResults) with heapAnalysis.retainedInstances.forEachIndexed nextResult@{ index, retainedInstance -> in method public onHandleIntentInForeground(intent Intent?) from class leakcanary.internal.HeapAnalyzerService",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Replace Loop With Pipeline",
-        "description": "Replace Loop With Pipeline for(result in results) with heapAnalysis.retainedInstances.forEach { retainedInstance -> in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance from class leakcanary.internal.TestUtil.module",
+        "description": "Replace Loop With Pipeline for(result in results) with heapAnalysis.retainedInstances.forEach { retainedInstance -> in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance? from class leakcanary.internal.TestUtil.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11556,7 +11773,7 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable i : Inferred to index : Inferred in method public onHandleIntentInForeground(intent Intent) from class leakcanary.internal.HeapAnalyzerService",
+        "description": "Rename Variable i : Inferred to index : Inferred in method public onHandleIntentInForeground(intent Intent?) from class leakcanary.internal.HeapAnalyzerService",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11570,14 +11787,14 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable result : Inferred to retainedInstance : Inferred in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance from class leakcanary.internal.TestUtil.module",
+        "description": "Rename Variable result : Inferred to retainedInstance : Inferred in method internal findLeak(heapDumpFile HeapDumpFile) : RetainedInstance? from class leakcanary.internal.TestUtil.module",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable analysisResults : Inferred to heapAnalysis : Inferred in method public onHandleIntentInForeground(intent Intent) from class leakcanary.internal.HeapAnalyzerService",
+        "description": "Rename Variable analysisResults : Inferred to heapAnalysis : Inferred in method public onHandleIntentInForeground(intent Intent?) from class leakcanary.internal.HeapAnalyzerService",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11585,6 +11802,27 @@
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable leak : Inferred to retainedInstance : Inferred in method public findsExpectedRef() from class leakcanary.internal.HeapAnalyzerHeapDumpTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type excludedRefs : ExcludedRefs? to excludedRefs : ExcludedRefs in class leakcanary.HeapDump.Builder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type heapDumpFile : File? to heapDumpFile : File in class leakcanary.HeapDump.Builder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type reachabilityInspectorClasses : List<Class<out Inspector>>? to reachabilityInspectorClasses : List<Class<out Inspector>> in class leakcanary.HeapDump.Builder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -11992,7 +12230,7 @@
         "validators": null
     }, {
         "type": "Rename Parameter",
-        "description": "Rename Parameter superClassId : Long to superclassId : Long in method public clazz(className String, superclassId Long, staticFields List<Pair<String,ValueHolder>>, fields List<Pair<String,KClass<ValueHolder>>>) : Long from class shark.HprofWriterHelper",
+        "description": "Rename Parameter superClassId : Long to superclassId : Long in method public clazz(className String, superclassId Long, staticFields List<Pair<String,ValueHolder>>, fields List<Pair<String,KClass<out ValueHolder>>>) : Long from class shark.HprofWriterHelper",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -12048,7 +12286,7 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute retainedHeapSize : Int to retainedHeapByteSize : Int in class shark.Leak",
+        "description": "Rename Attribute retainedHeapSize : Int? to retainedHeapByteSize : Int? in class shark.Leak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -12167,7 +12405,7 @@
         "validators": null
     }, {
         "type": "Push Down Method",
-        "description": "Push Down Method public findClassByName(className String) : HeapClass from class shark.HeapGraph to public findClassByName(className String) : HeapClass from class shark.HprofHeapGraph",
+        "description": "Push Down Method public findClassByName(className String) : HeapClass? from class shark.HeapGraph to public findClassByName(className String) : HeapClass? from class shark.HprofHeapGraph",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -12188,14 +12426,14 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute retainedHeapSize : Int to retainedHeapByteSize : Int in class shark.LibraryLeak",
+        "description": "Rename Attribute retainedHeapSize : Int? to retainedHeapByteSize : Int? in class shark.LibraryLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute retainedHeapSize : Int to retainedHeapByteSize : Int in class shark.ApplicationLeak",
+        "description": "Rename Attribute retainedHeapSize : Int? to retainedHeapByteSize : Int? in class shark.ApplicationLeak",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -12288,7 +12526,7 @@
     "time": "7/10/19 08:32 PM",
     "refactorings": [{
         "type": "Replace Method With Property",
-        "description": "Replace Method With Property public readObjectRecord() : GraphObjectRecord with getter of property public asObject : GraphObjectRecord in class leakcanary.GraphHeapValue",
+        "description": "Replace Method With Property public readObjectRecord() : GraphObjectRecord? with getter of property public asObject : GraphObjectRecord? in class leakcanary.GraphHeapValue",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -12722,7 +12960,7 @@
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method public classId(className String) : Long from class leakcanary.HprofParser to public classId(className String) : Long from class leakcanary.internal.HprofInMemoryIndex",
+        "description": "Move Method public classId(className String) : Long? from class leakcanary.HprofParser to public classId(className String) : Long? from class leakcanary.internal.HprofInMemoryIndex",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -13142,7 +13380,7 @@
         "validators": null
     }, {
         "type": "Rename Method",
-        "description": "Rename Method public readClass(className String) : GraphClassRecord renamed to public indexedClass(className String) : GraphClassRecord in class leakcanary.HprofGraph",
+        "description": "Rename Method public readClass(className String) : GraphClassRecord? renamed to public indexedClass(className String) : GraphClassRecord? in class leakcanary.HprofGraph",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -13305,7 +13543,7 @@
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method private FindLeakInput.buildLeakTraces(shortestPaths List<ShortestPath>, inspectedObjectsByPath List<List<InspectedObject>>, retainedSizes Map<Long,Pair<Int,Int>>) : Pair<List<ApplicationLeak>,List<LibraryLeak>> from class shark.HeapAnalyzer to private FindLeakInput.buildLeakTraces(shortestPaths List<ShortestPath>, inspectedObjectsByPath List<List<InspectedObject>>, retainedSizes Map<Long,Pair<Int,Int>>) : Pair<List<ApplicationLeak>,List<LibraryLeak>> from class shark.RealLeakTracerFactory",
+        "description": "Move Method private FindLeakInput.buildLeakTraces(shortestPaths List<ShortestPath>, inspectedObjectsByPath List<List<InspectedObject>>, retainedSizes Map<Long,Pair<Int,Int>>?) : Pair<List<ApplicationLeak>,List<LibraryLeak>> from class shark.HeapAnalyzer to private FindLeakInput.buildLeakTraces(shortestPaths List<ShortestPath>, inspectedObjectsByPath List<List<InspectedObject>>, retainedSizes Map<Long,Pair<Int,Int>>?) : Pair<List<ApplicationLeak>,List<LibraryLeak>> from class shark.RealLeakTracerFactory",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -13326,7 +13564,7 @@
         "validators": null
     }, {
         "type": "Move Method",
-        "description": "Move Method private buildLeakTraceObjects(inspectedObjects List<InspectedObject>, retainedSizes Map<Long,Pair<Int,Int>>) : List<LeakTraceObject> from class shark.HeapAnalyzer to private buildLeakTraceObjects(inspectedObjects List<InspectedObject>, retainedSizes Map<Long,Pair<Int,Int>>) : List<LeakTraceObject> from class shark.RealLeakTracerFactory",
+        "description": "Move Method private buildLeakTraceObjects(inspectedObjects List<InspectedObject>, retainedSizes Map<Long,Pair<Int,Int>>?) : List<LeakTraceObject> from class shark.HeapAnalyzer to private buildLeakTraceObjects(inspectedObjects List<InspectedObject>, retainedSizes Map<Long,Pair<Int,Int>>?) : List<LeakTraceObject> from class shark.RealLeakTracerFactory",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -13837,7 +14075,7 @@
         "validators": null
     }, {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method public readHprofRecords(recordTypes Set<KClass<HprofRecord>>, listener OnHprofRecordListener) moved from class shark.HprofReader to class shark.HprofReaderPrimitiveArrayTest & inlined to public reads_primitive_arrays_correctly()",
+        "description": "Move And Inline Method public readHprofRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) moved from class shark.HprofReader to class shark.HprofReaderPrimitiveArrayTest & inlined to public reads_primitive_arrays_correctly()",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -14300,21 +14538,21 @@
         "validators": null
     }, {
         "type": "Localize Parameter",
-        "description": "Localize Parameter route : Route to route : Inferred in method private followUpRequest(userResponse Response, exchange Exchange) : Request from class okhttp3.internal.http.RetryAndFollowUpInterceptor",
+        "description": "Localize Parameter route : Route? to route : Inferred in method private followUpRequest(userResponse Response, exchange Exchange?) : Request? from class okhttp3.internal.http.RetryAndFollowUpInterceptor",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Variable Type",
-        "description": "Change Variable Type route : Route to route : Inferred in method private followUpRequest(userResponse Response, exchange Exchange) : Request from class okhttp3.internal.http.RetryAndFollowUpInterceptor",
+        "description": "Change Variable Type route : Route? to route : Inferred in method private followUpRequest(userResponse Response, exchange Exchange?) : Request? from class okhttp3.internal.http.RetryAndFollowUpInterceptor",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter exchange : Exchange in method private followUpRequest(userResponse Response, exchange Exchange) : Request from class okhttp3.internal.http.RetryAndFollowUpInterceptor",
+        "description": "Add Parameter exchange : Exchange? in method private followUpRequest(userResponse Response, exchange Exchange?) : Request? from class okhttp3.internal.http.RetryAndFollowUpInterceptor",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -14365,14 +14603,14 @@
     "time": "5/11/20 05:35 PM",
     "refactorings": [{
         "type": "Inline Method",
-        "description": "Inline Method private invokeDelegateMethod(delegateMethod Method, chain Array<X509Certificate>, authType String, host String) : List<Certificate> inlined to public checkServerTrusted(chain Array<X509Certificate>, authType String, host String) : List<Certificate> in class okhttp3.tls.internal.InsecureAndroidTrustManager",
+        "description": "Inline Method private invokeDelegateMethod(delegateMethod Method, chain Array<out X509Certificate>, authType String, host String) : List<Certificate> inlined to public checkServerTrusted(chain Array<out X509Certificate>, authType String, host String) : List<Certificate> in class okhttp3.tls.internal.InsecureAndroidTrustManager",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable ite : InvocationTargetException to e : InvocationTargetException in method public checkServerTrusted(chain Array<X509Certificate>, authType String, host String) : List<Certificate> from class okhttp3.tls.internal.InsecureAndroidTrustManager",
+        "description": "Rename Variable ite : InvocationTargetException to e : InvocationTargetException in method public checkServerTrusted(chain Array<out X509Certificate>, authType String, host String) : List<Certificate> from class okhttp3.tls.internal.InsecureAndroidTrustManager",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -14407,21 +14645,21 @@
         "validators": "Nikos"
     }, {
         "type": "Add Method Annotation",
-        "description": "Add Method Annotation @Suppress(\"unused\", \"UNCHECKED_CAST\") in method public checkServerTrusted(chain Array<X509Certificate>, authType String, host String) : List<Certificate> from class okhttp3.tls.internal.InsecureAndroidTrustManager",
+        "description": "Add Method Annotation @Suppress(\"unused\", \"UNCHECKED_CAST\") in method public checkServerTrusted(chain Array<out X509Certificate>, authType String, host String) : List<Certificate> from class okhttp3.tls.internal.InsecureAndroidTrustManager",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter insecureHosts : List<String> in method public newTrustManager(keyStoreType String, trustedCertificates List<X509Certificate>, insecureHosts List<String>) : X509TrustManager from class okhttp3.tls.internal.TlsUtil",
+        "description": "Add Parameter insecureHosts : List<String> in method public newTrustManager(keyStoreType String?, trustedCertificates List<X509Certificate>, insecureHosts List<String>) : X509TrustManager from class okhttp3.tls.internal.TlsUtil",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Method Annotation",
-        "description": "Add Method Annotation @IgnoreJRERequirement in method public newTrustManager(keyStoreType String, trustedCertificates List<X509Certificate>, insecureHosts List<String>) : X509TrustManager from class okhttp3.tls.internal.TlsUtil",
+        "description": "Add Method Annotation @IgnoreJRERequirement in method public newTrustManager(keyStoreType String?, trustedCertificates List<X509Certificate>, insecureHosts List<String>) : X509TrustManager from class okhttp3.tls.internal.TlsUtil",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -14517,6 +14755,34 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type authType : String? to authType : String in method public checkClientTrusted(chain Array<out X509Certificate>, authType String, engine SSLEngine?) from class okhttp3.tls.internal.InsecureExtendedTrustManager",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type authType : String? to authType : String in method public checkClientTrusted(chain Array<out X509Certificate>, authType String, socket Socket?) from class okhttp3.tls.internal.InsecureExtendedTrustManager",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type chain : Array<out X509Certificate>? to chain : Array<out X509Certificate> in method public checkClientTrusted(chain Array<out X509Certificate>, authType String, engine SSLEngine?) from class okhttp3.tls.internal.InsecureExtendedTrustManager",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type chain : Array<out X509Certificate>? to chain : Array<out X509Certificate> in method public checkClientTrusted(chain Array<out X509Certificate>, authType String, socket Socket?) from class okhttp3.tls.internal.InsecureExtendedTrustManager",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -14528,84 +14794,84 @@
     "time": "1/6/20 09:54 PM",
     "refactorings": [{
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.Android10Platform",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.Android10Platform",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.AndroidPlatform",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.AndroidPlatform",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.ConscryptPlatform",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.ConscryptPlatform",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.Jdk8WithJettyBootPlatform",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.Jdk8WithJettyBootPlatform",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.OpenJSSEPlatform",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.OpenJSSEPlatform",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.android.Android10SocketAdapter",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.android.Android10SocketAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.android.ConscryptSocketAdapter",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.android.ConscryptSocketAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.android.DeferredSocketAdapter",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.android.DeferredSocketAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.Platform",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.Platform",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.android.SocketAdapter",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.android.SocketAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.Jdk9Platform",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.Jdk9Platform",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Add Parameter",
-        "description": "Add Parameter hostname : String in method public configureTlsExtensions(sslSocket SSLSocket, hostname String, protocols List<Protocol>) from class okhttp3.internal.platform.android.AndroidSocketAdapter",
+        "description": "Add Parameter hostname : String? in method public configureTlsExtensions(sslSocket SSLSocket, hostname String?, protocols List<Protocol>) from class okhttp3.internal.platform.android.AndroidSocketAdapter",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -14663,14 +14929,14 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute duplexResponseBody : DuplexResponseBody to streamHandler : StreamHandler in class mockwebserver3.MockResponse",
+        "description": "Rename Attribute duplexResponseBody : DuplexResponseBody? to streamHandler : StreamHandler? in class mockwebserver3.MockResponse",
         "comment": null,
         "validation": "CTP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type duplexResponseBody : DuplexResponseBody to streamHandler : StreamHandler in class mockwebserver3.MockResponse",
+        "description": "Change Attribute Type duplexResponseBody : DuplexResponseBody? to streamHandler : StreamHandler? in class mockwebserver3.MockResponse",
         "comment": null,
         "validation": "CTP",
         "detectionTools": "RefactoringMiner",
@@ -15636,7 +15902,7 @@
         "validators": null
     }, {
         "type": "Change Method Access Modifier",
-        "description": "Change Method Access Modifier public to private in method private getPlatform() : String from class mockwebserver3.MockWebServerTest",
+        "description": "Change Method Access Modifier public to private in method private getPlatform() : String? from class mockwebserver3.MockWebServerTest",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -16084,14 +16350,14 @@
         "validators": null
     }, {
         "type": "Rename Attribute",
-        "description": "Rename Attribute isDuplex : Boolean to streamHandler : StreamHandler in class mockwebserver3.MockResponse",
+        "description": "Rename Attribute isDuplex : Boolean to streamHandler : StreamHandler? in class mockwebserver3.MockResponse",
         "comment": null,
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Change Attribute Type",
-        "description": "Change Attribute Type isDuplex : Boolean to streamHandler : StreamHandler in class mockwebserver3.MockResponse",
+        "description": "Change Attribute Type isDuplex : Boolean to streamHandler : StreamHandler? in class mockwebserver3.MockResponse",
         "comment": null,
         "validation": "FP",
         "detectionTools": "RefactoringMiner",

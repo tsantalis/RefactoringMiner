@@ -25,6 +25,14 @@ public class FunctionType extends UMLType {
 		this.parameterList = parameterList;
 	}
 
+	public FunctionType(UMLType receiver, UMLType returnType, List<UMLType> parameterList, Constants LANG) {
+		super(LANG);
+		this.name = null;
+		this.receiver = receiver;
+		this.returnType = returnType;
+		this.parameterList = parameterList;
+	}
+
 	public FunctionType(String name, UMLType returnType, List<UMLType> parameterList, Constants LANG) {
 		super(LANG);
 		this.name = name;
@@ -105,6 +113,9 @@ public class FunctionType extends UMLType {
 		if(LANG == Constants.CPP) {
 			return cppString(parameterList.stream().map(UMLType::toString).toList(), returnType.toString());
 		}
+		if(LANG == Constants.KOTLIN) {
+			return kotlinString(receiver != null ? receiver.toString() : null, parameterList.stream().map(UMLType::toString).toList(), returnType.toString());
+		}
 		StringBuilder s = new StringBuilder();
 		if(receiver != null) {
 			s.append(receiver.toString()).append(".");
@@ -128,6 +139,9 @@ public class FunctionType extends UMLType {
 		}
 		if(LANG == Constants.CPP) {
 			return cppString(parameterList.stream().map(UMLType::toQualifiedString).toList(), returnType.toQualifiedString());
+		}
+		if(LANG == Constants.KOTLIN) {
+			return kotlinString(receiver != null ? receiver.toQualifiedString() : null, parameterList.stream().map(UMLType::toQualifiedString).toList(), returnType.toQualifiedString());
 		}
 		StringBuilder s = new StringBuilder();
 		if(receiver != null) {
@@ -156,6 +170,20 @@ public class FunctionType extends UMLType {
 
 	private String cppString(List<String> parameterTypes, String returnType) {
 		return withOperators(returnType + (name.isEmpty() ? "" : " " + name) + "(" + String.join(", ", parameterTypes) + ")");
+	}
+
+	private String kotlinString(String receiver, List<String> parameterTypes, String returnType) {
+		String s = "(" + String.join(",", parameterTypes) + ") -> " + returnType;
+		if(receiver != null) {
+			//a function type is parenthesized as a receiver, i.e., (() -> A).(B) -> C
+			s = (this.receiver instanceof FunctionType && !receiver.endsWith("?") ? "(" + receiver + ")" : receiver) + "." + s;
+		}
+		return withOperators(s);
+	}
+
+	@Override
+	boolean parenthesizedBeforeOperator() {
+		return LANG == Constants.KOTLIN;
 	}
 
 	@Override

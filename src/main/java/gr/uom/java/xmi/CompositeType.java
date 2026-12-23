@@ -42,7 +42,7 @@ public class CompositeType extends UMLType {
 		int result = 17;
 		result = 37*result + qualifiedClassType().hashCode();
 		if(rightType != null && rightType.isParameterized())
-			result = 37*result + rightType.typeArgumentsToString().hashCode();
+			result = 37*result + rightType.getTypeArguments().hashCode();
 		result = 37*result + arrayDimensionIncludingRightType();
 		return result;
 	}
@@ -89,14 +89,14 @@ public class CompositeType extends UMLType {
 
 	@Override
 	public String toString() {
-		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP)
+		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN)
 			return withOperators(leftType.toString() + "." + rightType.toString());
 		return leftType.toString() + "." + rightType.toString() + arrayDimensionToString();
 	}
 
 	@Override
 	public String toQualifiedString() {
-		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP)
+		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN)
 			return withOperators(leftType.toQualifiedString() + "." + rightType.toQualifiedString());
 		return leftType.toQualifiedString() + "." + rightType.toQualifiedString() + arrayDimensionToString();
 	}

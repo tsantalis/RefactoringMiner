@@ -18,10 +18,8 @@ import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTFunctionDeclarator;
 import org.eclipse.jdt.core.dom.ASTNode;
 import org.eclipse.jdt.core.dom.CompilationUnit;
 import org.jetbrains.kotlin.com.intellij.openapi.editor.Document;
-import org.jetbrains.kotlin.com.intellij.openapi.util.TextRange;
 import org.jetbrains.kotlin.com.intellij.psi.FileViewProvider;
 import org.jetbrains.kotlin.com.intellij.psi.PsiElement;
-import org.jetbrains.kotlin.psi.KtElement;
 import org.jetbrains.kotlin.psi.KtFile;
 
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAst;
@@ -101,39 +99,18 @@ public class LocationInfo {
 		return offset - (lineBreak + 1);
 	}
 
-	public LocationInfo(KtFile ktFile, String sourceFolder, String filePath, KtElement node, CodeElementType codeElementType) {
-		this.sourceFolder = sourceFolder;
-		this.filePath = filePath;
-		this.codeElementType = codeElementType;
-		TextRange range = node.getTextRange();
-		this.startOffset = range.getStartOffset();
-		this.length = range.getLength();
-		this.endOffset = range.getEndOffset();
-
-		FileViewProvider fileViewProvider = ktFile.getViewProvider();
-		Document document = fileViewProvider.getDocument();
-
-		if (document != null) {
-			this.startLine = document.getLineNumber(startOffset) + 1;
-			this.endLine = document.getLineNumber(endOffset) + 1;
-			this.startColumn = column(document.getCharsSequence(), startOffset) + 1;
-			this.endColumn = column(document.getCharsSequence(), endOffset) + 1;
-		} else {
-			this.startLine = 0;
-			this.endLine = 0;
-			this.startColumn = 0;
-			this.endColumn = 0;
-		}
+	public LocationInfo(KtFile ktFile, String sourceFolder, String filePath, PsiElement node, CodeElementType codeElementType) {
+		this(ktFile, sourceFolder, filePath, node, node, codeElementType);
 	}
 
-	public LocationInfo(KtFile ktFile, String sourceFolder, String filePath, PsiElement node, CodeElementType codeElementType) {
+	//the location from the start of the first element to the end of the last element
+	public LocationInfo(KtFile ktFile, String sourceFolder, String filePath, PsiElement first, PsiElement last, CodeElementType codeElementType) {
 		this.sourceFolder = sourceFolder;
 		this.filePath = filePath;
 		this.codeElementType = codeElementType;
-		TextRange range = node.getTextRange();
-		this.startOffset = range.getStartOffset();
-		this.length = range.getLength();
-		this.endOffset = range.getEndOffset();
+		this.startOffset = first.getTextRange().getStartOffset();
+		this.endOffset = last.getTextRange().getEndOffset();
+		this.length = endOffset - startOffset;
 
 		FileViewProvider fileViewProvider = ktFile.getViewProvider();
 		Document document = fileViewProvider.getDocument();

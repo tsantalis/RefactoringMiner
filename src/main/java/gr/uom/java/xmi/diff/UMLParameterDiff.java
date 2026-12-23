@@ -54,7 +54,7 @@ public class UMLParameterDiff {
 				varArgsChanged = true;
 			}
 		}
-		if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().toString().equals(addedParameter.getType().toString()))
+		if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().equalText(addedParameter.getType()))
 			typeChanged = true;
 		if(!removedParameter.getName().equals(addedParameter.getName()))
 			nameChanged = true;
@@ -102,7 +102,7 @@ public class UMLParameterDiff {
 				varArgsChanged = true;
 			}
 		}
-		if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().toString().equals(addedParameter.getType().toString()))
+		if(removedParameter.getType() != null && addedParameter.getType() != null && !removedParameter.getType().equalText(addedParameter.getType()))
 			typeChanged = true;
 		if(!removedParameter.getVariableName().equals(addedParameter.getVariableName()))
 			nameChanged = true;

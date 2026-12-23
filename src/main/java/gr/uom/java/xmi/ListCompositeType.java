@@ -90,6 +90,9 @@ public class ListCompositeType extends UMLType {
 		if(LANG == Constants.CSHARP) {
 			return withOperators("(" + String.join(",", types.stream().map(UMLType::toString).toList()) + ")");
 		}
+		if(LANG == Constants.KOTLIN) {
+			return withOperators(String.join(kind.operand, types.stream().map(UMLType::toString).toList()));
+		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {
 			sb.append("{");
@@ -118,6 +121,9 @@ public class ListCompositeType extends UMLType {
 		}
 		if(LANG == Constants.CSHARP) {
 			return withOperators("(" + String.join(",", types.stream().map(UMLType::toQualifiedString).toList()) + ")");
+		}
+		if(LANG == Constants.KOTLIN) {
+			return withOperators(String.join(kind.operand, types.stream().map(UMLType::toQualifiedString).toList()));
 		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {

@@ -4538,9 +4538,17 @@ public class ReplacementAlgorithm {
 				return replacementInfo.getReplacements();
 			}
 			//check if the expression of the method call in the second statement is the right hand side of an assignment in the first statement
-			if(invocationCoveringTheEntireStatement2 != null && variableDeclarations1.toString().equals(variableDeclarations2.toString()) && variableDeclarations1.size() > 0 &&
+			//the type of the variable may change with the call, i.e., Map<K, Collection<A>> m = b.asMap(); -> Map<N, List<A>> m = b;
+			boolean sameVariables = variableDeclarations1.size() > 0 && variableNames(variableDeclarations1).equals(variableNames(variableDeclarations2));
+			if(invocationCoveringTheEntireStatement2 != null && sameVariables &&
 					(r = invocationCoveringTheEntireStatement2.makeReplacementForAssignedExpression(replacementInfo.getArgumentizedString1())) != null) {
 				replacementInfo.addReplacement(r);
+				return replacementInfo.getReplacements();
+			}
+			//check if the expression of the method call in the first statement is the right hand side of an assignment in the second statement
+			if(invocationCoveringTheEntireStatement1 != null && sameVariables &&
+					(r = invocationCoveringTheEntireStatement1.makeReplacementForAssignedExpression(replacementInfo.getArgumentizedString2())) != null) {
+				replacementInfo.addReplacement(new Replacement(r.getAfter(), r.getBefore(), r.getType()));
 				return replacementInfo.getReplacements();
 			}
 			//check if the method call in the second statement is the expression (or sub-expression) of the method invocation in the first statement
@@ -7381,6 +7389,10 @@ public class ReplacementAlgorithm {
 			}
 		}
 		return initializedVariables;
+	}
+
+	private static List<String> variableNames(List<VariableDeclaration> variableDeclarations) {
+		return variableDeclarations.stream().map(VariableDeclaration::getVariableName).toList();
 	}
 
 	private static Set<String> objectLiterals(AbstractCodeFragment statement) {

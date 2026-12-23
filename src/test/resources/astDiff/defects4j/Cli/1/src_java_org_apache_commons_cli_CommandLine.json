@@ -7358,6 +7358,72 @@
   "firstEndPos" : 8489,
   "secondEndPos" : 8460
 }, {
+  "firstType" : "VariableDeclarationStatement",
+  "secondType" : "VariableDeclarationStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 8262,
+  "secondPos" : 8242,
+  "firstEndPos" : 8302,
+  "secondEndPos" : 8273
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "Collection",
+  "secondLabel" : "Collection",
+  "firstParentType" : "SimpleType",
+  "secondParentType" : "SimpleType",
+  "firstPos" : 8262,
+  "secondPos" : 8242,
+  "firstEndPos" : 8272,
+  "secondEndPos" : 8252
+}, {
+  "firstType" : "SimpleType",
+  "secondType" : "SimpleType",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "VariableDeclarationStatement",
+  "firstPos" : 8262,
+  "secondPos" : 8242,
+  "firstEndPos" : 8272,
+  "secondEndPos" : 8252
+}, {
+  "firstType" : "VariableDeclarationFragment",
+  "secondType" : "VariableDeclarationFragment",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "VariableDeclarationStatement",
+  "firstPos" : 8273,
+  "secondPos" : 8253,
+  "firstEndPos" : 8301,
+  "secondEndPos" : 8272
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "processed",
+  "secondLabel" : "processed",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 8273,
+  "secondPos" : 8253,
+  "firstEndPos" : 8282,
+  "secondEndPos" : 8262
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "options",
+  "secondLabel" : "options",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 8285,
+  "secondPos" : 8265,
+  "firstEndPos" : 8292,
+  "secondEndPos" : 8272
+}, {
   "firstType" : "LineComment",
   "secondType" : "LineComment",
   "firstLabel" : "// reinitialise array",

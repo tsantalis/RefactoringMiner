@@ -45397,14 +45397,14 @@
         "type": "Inline Variable",
         "description": "Inline Variable exceptionClass : String in method public skipAndLimit() : void from class org.apache.drill.exec.testing.TestExceptionInjection",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Inline Variable",
         "description": "Inline Variable exceptionClass : String in method public injectionOnSpecificBit() : void from class org.apache.drill.exec.testing.TestExceptionInjection",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {

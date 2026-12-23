@@ -12116,8 +12116,19 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	}
 
 	private boolean isScopedMatch(AbstractCodeMapping startMapping, AbstractCodeMapping endMapping, AbstractCodeMapping parentMapping) {
-		if(parentMapper != null && (multipleCallsToExtractedOrInlinedMethod() || nested || parentMapper.getChildMappers().size() > 0)) {
+		if(parentMapper != null && (multipleCallsToExtractedOrInlinedMethod() || nested || competesWithChildMapperOfParent())) {
 			return (startMapping != null && endMapping != null && (mappings.size() > 1 || startMapping.equals(endMapping))) || parentMapping != null;
+		}
+		return false;
+	}
+
+	//another method was extracted from the same method, or inlined to the same method, and may match the same statements,
+	//unlike TryGetAlbedoMap() extracted from FillProperties(), when ExportPBRMetallicRoughness() is inlined to FillProperties() (cvr-sdk-unity f0a0c3a1)
+	private boolean competesWithChildMapperOfParent() {
+		for(UMLOperationBodyMapper childMapper : parentMapper.getChildMappers()) {
+			if(childMapper.container1.equals(container1) || childMapper.container2.equals(container2)) {
+				return true;
+			}
 		}
 		return false;
 	}
@@ -12128,7 +12139,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	private boolean isWithinScope(AbstractCodeMapping startMapping, AbstractCodeMapping endMapping, AbstractCodeMapping parentMapping, AbstractCodeMapping mappingToCheck,
 			Set<VariableDeclaration> referencedVariableDeclarations1, Set<VariableDeclaration> referencedVariableDeclarations2) {
-		if(parentMapper != null && (multipleCallsToExtractedOrInlinedMethod() || nested || parentMapper.getChildMappers().size() > 0)) {
+		if(parentMapper != null && (multipleCallsToExtractedOrInlinedMethod() || nested || competesWithChildMapperOfParent())) {
 			if(startMapping != null && endMapping != null) {
 				List<VariableDeclaration> variableDeclarations1 = mappingToCheck.getFragment1().getVariableDeclarations();
 				List<VariableDeclaration> variableDeclarations2 = mappingToCheck.getFragment2().getVariableDeclarations();

@@ -613,6 +613,17 @@ public class MappingOptimizer {
 			if(parentMappingOfMovedComposite != -1) {
 				indicesToBeRemoved.add(parentMappingOfMovedComposite);
 			}
+			else if(inlinedToExtractedOperation(mappers) && !identical.contains(true) &&
+					Collections.frequency(replacementTypeCount, Collections.min(replacementTypeCount)) == 1) {
+				//a single mapping with the fewest replacements wins over the other mappings of the statement,
+				//i.e., material.EmissiveFactor = ... and not pbr.BaseColorFactor = ... for pbr.BaseColorFactor = tempColor.ToNumericsColorRaw(); (cvr-sdk-unity f0a0c3a1)
+				int minimum = Collections.min(replacementTypeCount);
+				for(int i=0; i<replacementTypeCount.size(); i++) {
+					if(replacementTypeCount.get(i) > minimum) {
+						indicesToBeRemoved.add(i);
+					}
+				}
+			}
 			else if(returnedValueIsTailExpression(mappings)) {
 				//the value is returned unchanged by the tail expression, and not by the statements returning another value,
 				//i.e., return builder -> builder, and not return htmlString with builder inlined (leakcanary 50b3d175)
@@ -820,6 +831,16 @@ public class MappingOptimizer {
 	private static boolean returnedValueIsTailExpression(List<AbstractCodeMapping> mappings) {
 		for(AbstractCodeMapping mapping : mappings) {
 			if(StringBasedHeuristics.returnedTailExpression(mapping.getFragment1(), mapping.getFragment2())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//an operation inlined to an operation, which is itself extracted, competes with the mapper of the extracted operation
+	private static boolean inlinedToExtractedOperation(List<UMLOperationBodyMapper> mappers) {
+		for(UMLOperationBodyMapper mapper : mappers) {
+			if(inlineMapper(mapper) && mapper.getParentMapper().getParentMapper() != null && !inlineMapper(mapper.getParentMapper()) && mappers.contains(mapper.getParentMapper())) {
 				return true;
 			}
 		}
@@ -1180,7 +1201,9 @@ public class MappingOptimizer {
 			if(r instanceof ReferenceBasedRefactoring) {
 				ReferenceBasedRefactoring referenceBased = (ReferenceBasedRefactoring)r;
 				Set<AbstractCodeMapping> references = referenceBased.getReferences();
-				if(references.contains(mapping) && !otherMapperRefactoringsAfterPostProcessing.contains(r)) {
+				//the refactoring is kept, when an exact mapping of the mapper still supports it, i.e., Rename Parameter materialObj to materialAsset in FillProperties() (cvr-sdk-unity f0a0c3a1)
+				boolean supportedByExactMapping = references.stream().anyMatch(reference -> reference.isExact() && mapper.getMappings().contains(reference));
+				if(references.contains(mapping) && !supportedByExactMapping && !otherMapperRefactoringsAfterPostProcessing.contains(r)) {
 					refactoringsToBeRemoved.add(r);
 				}
 			}

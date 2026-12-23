@@ -23137,7 +23137,7 @@
       },
       {
         "type": "Move And Inline Method",
-        "description": "Move And Inline Method private ExportPBRMetallicRoughness(material Material) : PbrMetallicRoughness moved from class UnityGLTF.GLTFSceneExporter to class UnityGLTF.GLTFSceneExporter.ShaderPropertyCollection & inlined to public FillProperties(exporter GLTFSceneExporter, material GLTFMaterial, materialAsset Material)",
+        "description": "Move And Inline Method private ExportPBRMetallicRoughness(material Material) : PbrMetallicRoughness moved from class UnityGLTF.GLTFSceneExporter to class UnityGLTF.GLTFSceneExporter.ShaderPropertyCollection & inlined to public FillProperties(exporter GLTFSceneExporter, material GLTFMaterial, materialAsset Material) : void",
         "comment": "var pbr = new PbrMetallicRoughness ... now in FillProperties (uncertain)",
         "validation": "TP",
         "detectionTools": "Manual",

@@ -6160,6 +6160,7 @@ public class UMLModelDiff {
 			processedOperationPairs.clear();
 			checkForExtractedAndMovedOperations(getOperationBodyMappersInMovedClasses(), allOperationsInAddedClasses);
 		}
+		checkForOperationsInlinedToExtractedAndMovedOperations();
 		List<UMLAttribute> attributesInAddedClasses = getAttributesInAddedClasses();
 		for(UMLClassBaseDiff classDiff : commonClassDiffList) {
 			for(UMLAttributeDiff attributeDiff : classDiff.getAttributeDiffList()) {
@@ -7415,6 +7416,37 @@ public class UMLModelDiff {
 		}
 	}
 
+	//the mapper of an operation extracted to an added class has no class diff
+	private UMLAbstractClassDiff classDiffOfCaller(UMLOperationBodyMapper mapper) {
+		return mapper.getClassDiff() != null ? mapper.getClassDiff() : getUMLClassDiff(mapper.getContainer1().getClassName());
+	}
+
+	//the removed operations called from the code extracted and moved to another class may be inlined to the extracted operation,
+	//i.e., material.PbrMetallicRoughness = ExportPBRMetallicRoughness(materialObj); extracted from ExportMaterial() to FillProperties() as material.PbrMetallicRoughness = pbr; (cvr-sdk-unity f0a0c3a1)
+	private void checkForOperationsInlinedToExtractedAndMovedOperations() throws RefactoringMinerTimedOutException {
+		List<UMLOperationBodyMapper> extractedOperationMappers = new ArrayList<UMLOperationBodyMapper>();
+		for(Refactoring r : refactorings) {
+			if(r instanceof ExtractOperationRefactoring extract && extract.getRefactoringType().equals(RefactoringType.EXTRACT_AND_MOVE_OPERATION)) {
+				extractedOperationMappers.add(extract.getBodyMapper());
+			}
+		}
+		if(extractedOperationMappers.isEmpty()) {
+			return;
+		}
+		for(UMLOperation removedOperation : getRemovedAndInlinedOperationsInCommonClasses()) {
+			List<UMLOperationBodyMapper> callers = new ArrayList<UMLOperationBodyMapper>();
+			for(UMLOperationBodyMapper mapper : extractedOperationMappers) {
+				if(classDiffOfCaller(mapper) != null && mapper.getContainer1().getAllOperationInvocations().stream().anyMatch(call -> call.matchesOperation(removedOperation, mapper.getContainer1(), mapper.getClassDiff(), this)) &&
+						includesReplacementInvolvingRemovedMethod(mapper, removedOperation, mapper.getContainer1(), mapper.getClassDiff())) {
+					callers.add(mapper);
+				}
+			}
+			if(callers.size() > 0) {
+				checkForMovedAndInlinedOperations(callers, new ArrayList<UMLOperation>(List.of(removedOperation)));
+			}
+		}
+	}
+
 	//the moved and inlined operations may have code extracted to added operations called from the target, i.e., computeShallowSize branches extracted to readSize() of the record classes
 	private void checkForExtractedOperationsWithinMovedAndInlinedOperations() throws RefactoringMinerTimedOutException {
 		List<InlineOperationRefactoring> moveAndInlineRefactorings = new ArrayList<InlineOperationRefactoring>();
@@ -7647,7 +7679,7 @@ public class UMLModelDiff {
 										operationBodyMapper.getRefactorings();
 										deleteRemovedOperation(removedOperation);
 										mapper.addChildMapper(operationBodyMapper);
-										MappingOptimizer optimizer = new MappingOptimizer(mapper.getClassDiff());
+										MappingOptimizer optimizer = new MappingOptimizer(classDiffOfCaller(mapper));
 										optimizer.optimizeDuplicateMappingsForInline(mapper, refactorings);
 										refactorings.addAll(operationBodyMapper.getRefactoringsAfterPostProcessing());
 										for(CandidateAttributeRefactoring candidate : operationBodyMapper.getCandidateAttributeRenames()) {
@@ -7737,7 +7769,7 @@ public class UMLModelDiff {
 										refactorings.add(inlineOperationRefactoring);
 										deleteRemovedOperation(removedOperation);
 										mapper.addChildMapper(operationBodyMapper);
-										MappingOptimizer optimizer = new MappingOptimizer(mapper.getClassDiff());
+										MappingOptimizer optimizer = new MappingOptimizer(classDiffOfCaller(mapper));
 										optimizer.optimizeDuplicateMappingsForInline(mapper, refactorings);
 									}
 								}
@@ -7957,7 +7989,7 @@ public class UMLModelDiff {
 		return !Set.of("boolean", "Boolean", "bool", "Object", "any", "unknown", "Inferred").contains(returnType);
 	}
 
-	private boolean moveAndInlineMatchCondition(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) {
+	private boolean moveAndInlineMatchCondition(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) throws RefactoringMinerTimedOutException {
 		List<AbstractCodeMapping> mappingList = new ArrayList<AbstractCodeMapping>(operationBodyMapper.getMappings());
 		boolean inlinedIntoCallingComposite = false;
 		if((operationBodyMapper.getContainer1().isGetter() || operationBodyMapper.getContainer1().isDelegate() != null) && mappingList.size() == 1) {
@@ -8062,7 +8094,20 @@ public class UMLModelDiff {
 		int exactMatchesWithoutMatchesInNestedContainers = exactMatchListWithoutMatchesInNestedContainers.size();
 		return mappings > 0 && (mappings > nonMappedElementsT1 ||
 				(exactMatchesWithoutMatchesInNestedContainers == 1 && !exactMatchListWithoutMatchesInNestedContainers.get(0).getFragment1().throwsNewException() && nonMappedElementsT1-exactMatchesWithoutMatchesInNestedContainers < 10) ||
-				(exactMatches > 1 && nonMappedElementsT1-exactMatches < 20));
+				(exactMatches > 1 && nonMappedElementsT1-exactMatches < 20) ||
+				(mappings > operationBodyMapper.nonMappedElementsT2() && isPartOfInlinedOperationExtracted(operationBodyMapper, parentMapper)));
+	}
+
+	//the target operation is itself extracted, and the statements of the inlined operation without a mapping are extracted to operations called from the target operation,
+	//i.e., var mainTex = material.GetTexture("_MainTex"); of ExportPBRMetallicRoughness() in TryGetAlbedoMap() called from FillProperties() (cvr-sdk-unity f0a0c3a1)
+	private boolean isPartOfInlinedOperationExtracted(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) throws RefactoringMinerTimedOutException {
+		if(parentMapper.getParentMapper() != null && operationBodyMapper.getContainer1() instanceof UMLOperation inlinedOperation && operationBodyMapper.getContainer2() instanceof UMLOperation targetOperation) {
+			List<UMLOperation> addedOperations = new ArrayList<UMLOperation>(getAddedAndExtractedOperationsInCommonClasses());
+			addedOperations.addAll(getAddedOperationsInMovedAndRenamedClasses());
+			addedOperations.addAll(getOperationsInAddedClasses());
+			return isPartOfMethodExtracted(inlinedOperation, targetOperation, addedOperations, parentMapper.getClassDiff());
+		}
+		return false;
 	}
 
 	private boolean invocationMatchesWithAddedOperation(AbstractCall removedOperationInvocation, VariableDeclarationContainer callerOperation, UMLAbstractClassDiff classDiff, List<AbstractCall> operationInvocationsInNewMethod) {

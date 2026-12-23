@@ -8216,6 +8216,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method private exhausted() moved from class shark.HprofReader to class shark.StreamingHprofReader & inlined to public readRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) : Long",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {

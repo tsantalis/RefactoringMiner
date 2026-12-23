@@ -148,7 +148,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3620  | 26  | 50  | 0.993  | 0.986|
+|**Total**|3621  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|375  |  1  |  4  | 0.997  | 0.989|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -168,7 +168,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|47  |  1  |  1  | 0.979  | 0.979|
 |Extract And Move Method|144  |  0  |  3  | 1.000  | 0.980|
-|Move And Inline Method|28  |  1  |  6  | 0.966  | 0.824|
+|Move And Inline Method|29  |  1  |  6  | 0.967  | 0.829|
 |Replace Anonymous With Class| 5  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|296  |  0  |  3  | 1.000  | 0.990|
 |Extract Attribute| 7  |  0  |  0  | 1.000  | 1.000|
@@ -311,11 +311,11 @@ Python commits may not always be syntactically valid, leading to parsing errors.
 
 **File**: [kotlin-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/kotlin-dataset/data.json)
 
-As of **December 22, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 23, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2206  |  2  |  0  | 0.999  | 1.000|
+|**Total**|2207  |  2  |  0  | 0.999  | 1.000|
 |Extract Method|11  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|55  |  0  |  0  | 1.000  | 1.000|
@@ -335,7 +335,7 @@ As of **December 22, 2026** the precision and recall of RefactoringMiner on this
 |Extract Subclass| 2  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|13  |  0  |  0  | 1.000  | 1.000|
 |Extract And Move Method|26  |  0  |  0  | 1.000  | 1.000|
-|Move And Inline Method|27  |  0  |  0  | 1.000  | 1.000|
+|Move And Inline Method|28  |  0  |  0  | 1.000  | 1.000|
 |Rename Package| 3  |  0  |  0  | 1.000  | 1.000|
 |Move Package| 5  |  0  |  0  | 1.000  | 1.000|
 |Extract Variable|18  |  0  |  0  | 1.000  | 1.000|
@@ -469,7 +469,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2591  | 171  | 192  | 0.938  | 0.931|
+|**Total**|2592  | 170  | 191  | 0.938  | 0.931|
 |Extract Method|93  |  6  |  8  | 0.939  | 0.921|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -481,7 +481,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Move And Rename Method|24  |  1  |  7  | 0.960  | 0.774|
 |Pull Up Method|48  |  0  |  7  | 1.000  | 0.873|
 |Move Class|81  |  0  |  2  | 1.000  | 0.976|
-|Move And Rename Class|13  |  3  |  1  | 0.812  | 0.929|
+|Move And Rename Class|13  |  3  |  1  | 0.813  | 0.929|
 |Move Source Folder| 6  |  0  |  0  | 1.000  | 1.000|
 |Pull Up Attribute|47  |  0  |  0  | 1.000  | 1.000|
 |Push Down Attribute|16  |  0  |  3  | 1.000  | 0.842|
@@ -491,12 +491,12 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|19  |  1  |  4  | 0.950  | 0.826|
 |Extract And Move Method|76  |  5  | 12  | 0.938  | 0.864|
-|Move And Inline Method| 3  |  0  |  3  | 1.000  | 0.500|
+|Move And Inline Method| 4  |  0  |  2  | 1.000  | 0.667|
 |Extract Variable|40  |  8  |  3  | 0.833  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
 |Inline Variable|17  |  9  |  0  | 0.654  | 1.000|
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
-|Rename Variable|102  |  9  |  1  | 0.919  | 0.990|
+|Rename Variable|102  |  8  |  1  | 0.927  | 0.990|
 |Rename Parameter|51  |  4  | 10  | 0.927  | 0.836|
 |Rename Attribute|148  |  9  | 28  | 0.943  | 0.841|
 |Merge Variable| 0  |  2  |  0  | 0.000  | NaN|

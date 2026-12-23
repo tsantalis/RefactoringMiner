@@ -469,8 +469,8 @@ As of **December 21, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2574  | 177  | 202  | 0.936  | 0.927|
-|Extract Method|92  |  6  |  9  | 0.939  | 0.911|
+|**Total**|2581  | 177  | 200  | 0.936  | 0.928|
+|Extract Method|93  |  6  |  8  | 0.939  | 0.921|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
 |Move And Rename Attribute|17  |  3  |  8  | 0.850  | 0.680|
@@ -483,13 +483,13 @@ As of **December 21, 2026** the precision and recall of RefactoringMiner on this
 |Move Class|81  |  0  |  2  | 1.000  | 0.976|
 |Move And Rename Class|13  |  3  |  1  | 0.812  | 0.929|
 |Move Source Folder| 6  |  0  |  0  | 1.000  | 1.000|
-|Pull Up Attribute|46  |  0  |  1  | 1.000  | 0.979|
+|Pull Up Attribute|47  |  0  |  0  | 1.000  | 1.000|
 |Push Down Attribute|16  |  0  |  3  | 1.000  | 0.842|
 |Push Down Method|31  |  0  |  0  | 1.000  | 1.000|
 |Extract Interface| 1  |  0  |  1  | 1.000  | 0.500|
 |Extract Superclass|20  |  2  |  1  | 0.909  | 0.952|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
-|Extract Class|17  |  1  |  4  | 0.944  | 0.810|
+|Extract Class|19  |  1  |  4  | 0.950  | 0.826|
 |Extract And Move Method|76  |  5  | 12  | 0.938  | 0.864|
 |Move And Inline Method| 3  |  0  |  3  | 1.000  | 0.500|
 |Extract Variable|40  |  8  |  3  | 0.833  | 0.930|
@@ -508,9 +508,9 @@ As of **December 21, 2026** the precision and recall of RefactoringMiner on this
 |Localize Parameter|16  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 4  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|73  |  1  |  4  | 0.986  | 0.948|
-|Change Variable Type|180  |  3  |  2  | 0.984  | 0.989|
+|Change Variable Type|181  |  3  |  2  | 0.984  | 0.989|
 |Change Parameter Type|60  |  5  |  9  | 0.923  | 0.870|
-|Change Attribute Type|127  |  6  | 10  | 0.955  | 0.927|
+|Change Attribute Type|129  |  6  | 10  | 0.956  | 0.928|
 |Add Method Annotation|21  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Annotation| 7  |  0  |  0  | 1.000  | 1.000|
 |Modify Method Annotation| 5  |  0  |  0  | 1.000  | 1.000|

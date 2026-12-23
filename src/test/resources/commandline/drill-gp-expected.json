@@ -14729,8 +14729,8 @@
 },
 {
 	"type": "Rename Variable",
-	"description": "Rename Variable operatorMemory : null to operatorAndMemory : null in method private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>> from class org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer",
-	"markup": "**Rename Variable** [operatorMemory : null](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731L192) to [operatorAndMemory : null](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731R218) in method `private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>>` from class `org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer`",
+	"description": "Rename Variable operatorMemory : Inferred to operatorAndMemory : Inferred in method private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>> from class org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer",
+	"markup": "**Rename Variable** [operatorMemory : Inferred](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731L192) to [operatorAndMemory : Inferred](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731R218) in method `private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>>` from class `org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer`",
 	"leftSideLocations": [{
 		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/planner/fragment/DistributedQueueParallelizer.java",
 		"startLine": 192,
@@ -14739,7 +14739,7 @@
 		"endColumn": 105,
 		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
 		"description": "original variable declaration",
-		"codeElement": "operatorMemory : null"
+		"codeElement": "operatorMemory : Inferred"
 }, {
 		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/planner/fragment/DistributedQueueParallelizer.java",
 		"startLine": 194,
@@ -14758,7 +14758,7 @@
 		"endColumn": 108,
 		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
 		"description": "renamed variable declaration",
-		"codeElement": "operatorAndMemory : null"
+		"codeElement": "operatorAndMemory : Inferred"
 }, {
 		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/planner/fragment/DistributedQueueParallelizer.java",
 		"startLine": 220,
@@ -14772,8 +14772,8 @@
 },
 {
 	"type": "Rename Variable",
-	"description": "Rename Variable operatorMemory : null to operatorAndMemory : null in method private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>> from class org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer",
-	"markup": "**Rename Variable** [operatorMemory : null](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731L212) to [operatorAndMemory : null](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731R218) in method `private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>>` from class `org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer`",
+	"description": "Rename Variable operatorMemory : Inferred to operatorAndMemory : Inferred in method private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>> from class org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer",
+	"markup": "**Rename Variable** [operatorMemory : Inferred](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731L212) to [operatorAndMemory : Inferred](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731R218) in method `private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>>` from class `org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer`",
 	"leftSideLocations": [{
 		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/planner/fragment/DistributedQueueParallelizer.java",
 		"startLine": 212,
@@ -14782,7 +14782,7 @@
 		"endColumn": 21,
 		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
 		"description": "original variable declaration",
-		"codeElement": "operatorMemory : null"
+		"codeElement": "operatorMemory : Inferred"
 }],
 	"rightSideLocations": [{
 		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/planner/fragment/DistributedQueueParallelizer.java",
@@ -14792,13 +14792,13 @@
 		"endColumn": 108,
 		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
 		"description": "renamed variable declaration",
-		"codeElement": "operatorAndMemory : null"
+		"codeElement": "operatorAndMemory : Inferred"
 }]
 },
 {
 	"type": "Rename Variable",
-	"description": "Rename Variable operatorMemory : null to operatorAndMemory : null in method private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>> from class org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer",
-	"markup": "**Rename Variable** [operatorMemory : null](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731L206) to [operatorAndMemory : null](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731R218) in method `private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>>` from class `org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer`",
+	"description": "Rename Variable operatorMemory : Inferred to operatorAndMemory : Inferred in method private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>> from class org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer",
+	"markup": "**Rename Variable** [operatorMemory : Inferred](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731L206) to [operatorAndMemory : Inferred](https://github.com/apache/drill/commit/1517a87eb1effb2aac0c75b5f5ea6abc25407ab0?diff=split#diff-6e8ac95357904182f048108444573551c6e46c01918762220dd755315af28731R218) in method `private ensureOperatorMemoryWithinLimits(memoryPerOperator Map<DrillNode,List<Pair<PhysicalOperator,Long>>>, nodeResourceMap Map<DrillNode,NodeResources>, nodeLimit long) : Map<DrillNode,List<Pair<PhysicalOperator,Long>>>` from class `org.apache.drill.exec.planner.fragment.DistributedQueueParallelizer`",
 	"leftSideLocations": [{
 		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/planner/fragment/DistributedQueueParallelizer.java",
 		"startLine": 206,
@@ -14807,7 +14807,7 @@
 		"endColumn": 21,
 		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
 		"description": "original variable declaration",
-		"codeElement": "operatorMemory : null"
+		"codeElement": "operatorMemory : Inferred"
 }],
 	"rightSideLocations": [{
 		"filePath": "exec/java-exec/src/main/java/org/apache/drill/exec/planner/fragment/DistributedQueueParallelizer.java",
@@ -14817,7 +14817,7 @@
 		"endColumn": 108,
 		"codeElementType": "LAMBDA_EXPRESSION_PARAMETER",
 		"description": "renamed variable declaration",
-		"codeElement": "operatorAndMemory : null"
+		"codeElement": "operatorAndMemory : Inferred"
 }]
 },
 {

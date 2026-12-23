@@ -270,6 +270,8 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 //the C++ types of functions declared by a typedef, i.e., (*fp)(int x) in typedef int (*fp)(int x);
                 (typedefFunctionDeclarator(srcAttr, LANG1) && typedefFunctionDeclarator(dstAttr, LANG2)) ||
                 (srcAttr.getType().name.equals(LANG1.ENUMERATOR) && dstAttr.getType().name.equals(LANG2.ENUMERATOR)) ||
+                //the C# enum members, i.e., RGB in private enum IMAGETYPE { RGB, RGBA }
+                (srcAttr.getType().name.equals(LANG1.ENUM_MEMBER_DECLARATION) && dstAttr.getType().name.equals(LANG2.ENUM_MEMBER_DECLARATION)) ||
                 (srcAttr.getType().name.equals(LANG1.INDEX_SIGNATURE) && dstAttr.getType().name.equals(LANG2.INDEX_SIGNATURE))) {
             if(srcAttr.getParent() != null && dstAttr.getParent() != null) {
                 int index1 = srcAttr.getParent().getChildPosition(srcAttr);
@@ -545,6 +547,8 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             matchModifierForField(srcFieldDeclaration,dstFieldDeclaration,LANG1.FINAL,mappingStore);
             //the final fields of C#, i.e., readonly in private readonly ILogger _logger;
             matchModifierForField(srcFieldDeclaration,dstFieldDeclaration,LANG1.READONLY_KEYWORD,mappingStore);
+            //and its constants, i.e., const in public const string SDK_VERSION = "0.24.2";
+            matchModifierForField(srcFieldDeclaration,dstFieldDeclaration,LANG1.CONST_KEYWORD,mappingStore);
         }
         if (srcUMLAttribute.isVolatile() && dstUMLAttribute.isVolatile())
             matchModifierForField(srcFieldDeclaration,dstFieldDeclaration,LANG1.VOLATILE,mappingStore);

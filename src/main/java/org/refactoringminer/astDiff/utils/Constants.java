@@ -941,6 +941,9 @@ public class Constants {
     //an indexer, which the model has as its accessors get_Item and set_Item, i.e., public string this[string name] { get => Get(name); set => Set(name, value); }
     public final String INDEXER_DECLARATION = "indexer_declaration";
     public final String ACCESSOR_LIST = "accessor_list";
+    //the body of an enum and its members, i.e., { RGB, RGBA } of private enum IMAGETYPE { RGB, RGBA }
+    public final String ENUM_MEMBER_DECLARATION_LIST = "enum_member_declaration_list";
+    public final String ENUM_MEMBER_DECLARATION = "enum_member_declaration";
     public final String ACCESSOR_DECLARATION = "accessor_declaration";
     public final String BRACKETED_PARAMETER_LIST = "bracketed_parameter_list";
     public final String THIS_KEYWORD = "this";

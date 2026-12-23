@@ -1411,6 +1411,11 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             if(colons != null) {
                 mappingStore.addMapping(colons.first, colons.second);
             }
+            //the body of a C# enum, i.e., { RGB, RGBA } of private enum IMAGETYPE { RGB, RGBA }
+            Pair<Tree, Tree> memberLists = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.ENUM_MEMBER_DECLARATION_LIST, LANG2.ENUM_MEMBER_DECLARATION_LIST);
+            if(memberLists != null) {
+                processObjectTypePair(memberLists.first, memberLists.second, mappingStore);
+            }
             Pair<Tree, Tree> enumerator_lists = Helpers.findPairOfType(srcTypeDeclaration,dstTypeDeclaration, LANG1.ENUMERATOR_LIST, LANG2.ENUMERATOR_LIST);
             if(enumerator_lists != null) {
                 mappingStore.addMapping(enumerator_lists.first, enumerator_lists.second);

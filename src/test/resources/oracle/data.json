@@ -57601,6 +57601,20 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type table : CFMetaData to table : Inferred in method public makeCreateKeyspaceMutation(keyspace KSMetaData, timestamp long, withTablesAndTypesAndFunctions boolean) : Mutation from class org.apache.cassandra.schema.LegacySchemaTables",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type type : UserType to type : Inferred in method public makeCreateKeyspaceMutation(keyspace KSMetaData, timestamp long, withTablesAndTypesAndFunctions boolean) : Mutation from class org.apache.cassandra.schema.LegacySchemaTables",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 8203
 }, {
@@ -113970,6 +113984,132 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type check : AbstractCheck to check : Inferred in method private getExternalResourceLocations(checks Set<AbstractCheck>) : Set<String> from class com.puppycrawl.tools.checkstyle.TreeWalker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type check : Class<?> to check : Inferred in method private getSimpleNames(checks Set<Class<?>>) : Set<String> from class com.puppycrawl.tools.checkstyle.internal.AllChecksTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type check : FileSetCheck to check : Inferred in method private getExternalResourceLocations() : Set<String> from class com.puppycrawl.tools.checkstyle.Checker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type check : String to check : Inferred in method public testAllChecksAreReferencedInConfigFile() : void from class com.puppycrawl.tools.checkstyle.internal.AllChecksTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type detailASTDetailASTEntry : Map.Entry<DetailAST,DetailAST> to detailASTDetailASTEntry : Inferred in method public finishTree(rootAST DetailAST) : void from class com.puppycrawl.tools.checkstyle.checks.coding.EqualsHashCodeCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type exceptionInfo : ExceptionInfo to exceptionInfo : Inferred in method private checkThrowsTags(tags List<JavadocTag>, throwsList List<ExceptionInfo>, reportExpectedTags boolean) : void from class com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type filter : Filter to filter : Inferred in method private getExternalResourceLocations() : Set<String> from class com.puppycrawl.tools.checkstyle.Checker",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type full : FullIdent to full : Inferred in method public visitToken(ast DetailAST) : void from class com.puppycrawl.tools.checkstyle.checks.imports.RedundantImportCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type imp : FullIdent to imp : Inferred in method public finishTree(rootAST DetailAST) : void from class com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type iteratingExpressionAST : DetailAST to iteratingExpressionAST : Inferred in method private getForIteratorVariables(ast DetailAST) : Set<String> from class com.puppycrawl.tools.checkstyle.checks.coding.ModifiedControlVariableCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type javadocTag : JavadocTag to javadocTag : Inferred in method private checkComment(ast DetailAST, comment TextBlock) : void from class com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type moduleName : String to moduleName : Inferred in method public testAllCheckstyleModulesHaveXdocDocumentation() : void from class com.puppycrawl.tools.checkstyle.internal.AllChecksTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type p : String to p : Inferred in method private validatePropertySection(fileName String, sectionName String, subSection Node, instance Object) : void from class com.puppycrawl.tools.checkstyle.internal.XDocsPagesTest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type packageName : String to packageName : Inferred in method private getAllPossibleNames(name String) : Set<String> from class com.puppycrawl.tools.checkstyle.PackageObjectFactory",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type resource : ExternalResource to resource : Inferred in method private fillCacheWithExternalResources(externalResources Set<ExternalResource>) : void from class com.puppycrawl.tools.checkstyle.PropertyCacheFile",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type tag : JavadocTag to tag : Inferred in method private collectReferencesFromJavadoc(textBlock TextBlock) : Set<String> from class com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Remove Variable Modifier",
+        "description": "Remove Variable Modifier final in variable imp : FullIdent in method public finishTree(rootAST DetailAST) : void from class com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Remove Variable Modifier",
+        "description": "Remove Variable Modifier final in variable tag : JavadocTag in method private collectReferencesFromJavadoc(textBlock TextBlock) : Set<String> from class com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheck",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": null
 }, {
@@ -114045,6 +114185,13 @@
     }, {
         "type": "Change Variable Type",
         "description": "Change Variable Type extension : Inferred to callback : BeforeAllCallback in method private invokeBeforeAllCallbacks(registry ExtensionRegistry, context ContainerExtensionContext, throwableCollector ThrowableCollector) : void from class org.junit.jupiter.engine.descriptor.ClassTestDescriptor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type method : Inferred to method : Method in method private invokeBeforeAllMethods(registry ExtensionRegistry, context ContainerExtensionContext, throwableCollector ThrowableCollector) : void from class org.junit.jupiter.engine.descriptor.ClassTestDescriptor",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -114145,6 +114292,20 @@
     }, {
         "type": "Inline Variable",
         "description": "Inline Variable message : String in method private assertStatic(annotationType Class<? extends Annotation>, method Method) : void from class org.junit.gen5.engine.junit5.descriptor.ClassTestDescriptor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type method : Method to method : Inferred in method private invokeAfterAllMethods(registry ExtensionRegistry, context ContainerExtensionContext, throwableCollector ThrowableCollector) : void from class org.junit.gen5.engine.junit5.descriptor.ClassTestDescriptor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type method : Method to method : Inferred in method private invokeBeforeAllMethods(registry ExtensionRegistry, context ContainerExtensionContext) : void from class org.junit.gen5.engine.junit5.descriptor.ClassTestDescriptor",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

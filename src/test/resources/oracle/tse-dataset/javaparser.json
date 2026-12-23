@@ -75,6 +75,11 @@
           "type": "REPLACE_PIPELINE_WITH_LOOP",
           "description": "Replace Pipeline With Loop\tOptional<Class<N>> oType=Arrays.stream(types).filter(type -> type.isAssignableFrom(parent.getClass()) && predicate.test(type.cast(parent))).findFirst(); with for(type: types) in method public findAncestor(predicate Predicate<N>, types Class<N>...) : Optional<N> from class com.github.javaparser.HasParentNode",
           "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\ttype : Inferred to type : Class<N> in method public findAncestor(predicate Predicate<N>, types Class<N>...) : Optional<N> from class com.github.javaparser.HasParentNode",
+          "validation": true
         }
       ]
     },
@@ -353,6 +358,16 @@
         {
           "type": "CHANGE_VARIABLE_TYPE",
           "description": "Change Variable Type\tsubListMetaModel : PropertyMetaModel to listMetaModel : Inferred in method public output(node Node, name String, level int, builder StringBuilder) : void from class com.github.javaparser.printer.XmlPrinter",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tattributeMetaModel : PropertyMetaModel to attributeMetaModel : Inferred in method public output(node Node, name String, level int, builder StringBuilder) : void from class com.github.javaparser.printer.XmlPrinter",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tsubNodeMetaModel : PropertyMetaModel to subNodeMetaModel : Inferred in method public output(node Node, name String, level int, builder StringBuilder) : void from class com.github.javaparser.printer.XmlPrinter",
           "validation": true
         }
       ]

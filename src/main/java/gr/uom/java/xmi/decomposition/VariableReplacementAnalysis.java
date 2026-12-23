@@ -183,12 +183,14 @@ public class VariableReplacementAnalysis {
 			this.removedVariables.remove(matchedVariable.getLeft());
 			this.addedVariables.remove(matchedVariable.getRight());
 			this.matchedVariables.add(matchedVariable);
+			Set<AbstractCodeMapping> variableReferences = VariableReferenceExtractor.findReferences(matchedVariable.getLeft(), matchedVariable.getRight(), mappings);
+			RenameVariableRefactoring ref = null;
 			if(!matchedVariable.getLeft().getVariableName().equals(matchedVariable.getRight().getVariableName())) {
-				Set<AbstractCodeMapping> variableReferences = VariableReferenceExtractor.findReferences(matchedVariable.getLeft(), matchedVariable.getRight(), mappings);
-				RenameVariableRefactoring ref = new RenameVariableRefactoring(matchedVariable.getLeft(), matchedVariable.getRight(), operation1, operation2, variableReferences, insideExtractedOrInlinedMethod);
+				ref = new RenameVariableRefactoring(matchedVariable.getLeft(), matchedVariable.getRight(), operation1, operation2, variableReferences, insideExtractedOrInlinedMethod);
 				variableRenames.add(ref);
-				getVariableRefactorings(matchedVariable.getLeft(), matchedVariable.getRight(), operation1, operation2, variableReferences, ref);
 			}
+			//the type may change without a rename, i.e., for(String s : list) { g(s); } -> list.forEach(s -> g(s));
+			getVariableRefactorings(matchedVariable.getLeft(), matchedVariable.getRight(), operation1, operation2, variableReferences, ref);
 		}
 		processIdenticalAnonymousAndLambdas();
 		findVariableSplits();

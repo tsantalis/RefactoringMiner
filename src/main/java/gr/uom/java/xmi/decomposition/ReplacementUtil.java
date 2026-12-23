@@ -295,6 +295,12 @@ public class ReplacementUtil {
 	}
 
 	private static String computeReplacement(String completeString1, String completeString2, String subString1, String subString2, Constants LANG1, Constants LANG2) {
+		if(LANG1.equals(Constants.CPP) && LANG2.equals(Constants.CPP)) {
+			String result = replacementOfTypeNextToName(completeString1, completeString2, subString1, subString2);
+			if(result != null) {
+				return result;
+			}
+		}
 		String temp = new String(completeString1);
 		boolean replacementOccurred = false;
 		BitSet following1 = followingCharacters(temp, subString1);
@@ -388,6 +394,42 @@ public class ReplacementUtil {
 			}
 		}
 		return temp;
+	}
+
+	//the type of a C/C++ declaration having its pointer or reference operator next to the name of the variable, which is not separated from the name by a space,
+	//i.e., A * and B in A *m = x; -> B m = x; where the variable is the same
+	private static String replacementOfTypeNextToName(String completeString1, String completeString2, String type1, String type2) {
+		if(!endsWithPointerOperator(type1) && !endsWithPointerOperator(type2)) {
+			return null;
+		}
+		int start1 = completeString1.indexOf(type1);
+		int start2 = completeString2.indexOf(type2);
+		if(start1 < 0 || start2 < 0) {
+			return null;
+		}
+		String name1 = completeString1.substring(start1 + type1.length());
+		String name2 = completeString2.substring(start2 + type2.length());
+		boolean separated1 = name1.startsWith(" ");
+		boolean separated2 = name2.startsWith(" ");
+		name1 = name1.stripLeading();
+		name2 = name2.stripLeading();
+		if((separated1 && separated2) || !startWithSameName(name1, name2)) {
+			return null;
+		}
+		return completeString1.substring(0, start1) + type2 + (separated2 ? " " : "") + name1;
+	}
+
+	private static boolean startWithSameName(String s1, String s2) {
+		int length = 0;
+		while(length < s1.length() && length < s2.length() && s1.charAt(length) == s2.charAt(length) && Character.isJavaIdentifierPart(s1.charAt(length))) {
+			length++;
+		}
+		return length > 0 && (length == s1.length() || !Character.isJavaIdentifierPart(s1.charAt(length))) &&
+				(length == s2.length() || !Character.isJavaIdentifierPart(s2.charAt(length)));
+	}
+
+	private static boolean endsWithPointerOperator(String type) {
+		return type.endsWith("*") || type.endsWith("&");
 	}
 
 	private static boolean isStringLiteral(String s) {

@@ -376,6 +376,25 @@ public class TypeChangeTest {
 		return types;
 	}
 
+	//the function returns a boolean or nothing, and not the checked type
+	@Test
+	public void typePredicates() throws Exception {
+		assertEquals(List.of("Change Return Type boolean to x is A"), changedReturnTypes("boolean", "x is A"));
+		assertEquals(List.of("Change Return Type A to x is A"), changedReturnTypes("A", "x is A"));
+		assertEquals(List.of("Change Return Type x is A to x is B[]"), changedReturnTypes("x is A", "x is B[]"));
+		assertEquals(List.of("Change Return Type x is A to asserts x is A"), changedReturnTypes("x is A", "asserts x is A"));
+		assertEquals(List.of("Change Return Type void to asserts x"), changedReturnTypes("void", "asserts x"));
+		assertEquals(List.of("Change Return Type this is A to this is B"), changedReturnTypes("this is A", "this is B"));
+		assertEquals(List.of(), changedReturnTypes("x is A", "x is A"));
+		assertEquals(List.of("(any) -> x is A: (x: any) => x is A", "any: any", "x is A: x is A", "A: A"), innerTypes("a/a.ts", "function f(m: Set<(x: any) => x is A>) { }"));
+	}
+
+	private static List<String> changedReturnTypes(String before, String after) throws Exception {
+		String code = "class C { f(x: any): %s { return g(x); } }";
+		return model("a/a.ts", code.formatted(before)).diff(model("a/a.ts", code.formatted(after))).getRefactorings().stream()
+				.map(r -> r.toString().replace("\t", " ")).map(s -> s.substring(0, s.indexOf(" in method"))).toList();
+	}
+
 	@Test
 	public void syntheticTypes() {
 		UMLType type = UMLType.syntheticType("Map<K,Map<A,List<B>>>[][]", Constants.JAVA);

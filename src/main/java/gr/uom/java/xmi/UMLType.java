@@ -1193,9 +1193,12 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			return textType("infer " + inferType.getTypeParam().getName().getSym());
 		}
 		else if(type instanceof Swc4jAstTsTypePredicate typePredicate) {
-			if(typePredicate.getTypeAnn().isPresent()) {
-				return extractTypeObject(typePredicate.getTypeAnn().get().getTypeAnn(), sourceFolder, filePath, fileContent);
+			//the checked parameter, or this, i.e., x is A, asserts x is A and asserts x
+			String name = (typePredicate.isAsserts() ? "asserts " : "") + (typePredicate.getParamName() instanceof Swc4jAstIdent ident ? ident.getSym() : "this");
+			if(typePredicate.getTypeAnn().isEmpty()) {
+				return textType(name);
 			}
+			return new NamedType(name, " is ", extractTypeObject(sourceFolder, filePath, fileContent, typePredicate.getTypeAnn().get().getTypeAnn(), 0), Constants.TYPESCRIPT);
 		}
 		else if(type instanceof Swc4jAstTsUnionType unionType) {
 			return new ListCompositeType(extractTypeObjects(unionType.getTypes(), sourceFolder, filePath, fileContent), Kind.UNION, Constants.TYPESCRIPT);
@@ -1300,8 +1303,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			//a mapped type has no name, so it is its printed text, i.e., { [P in keyof T]?: T[P] }
 			return textType(TypeScriptFlattener.flatten(mappedType, fileContent));
 		}
-		//TODO this should return null, when all type kinds are supported
-		return new InferredType();
+		throw new IllegalArgumentException("Unsupported TypeScript type " + type.getClass().getSimpleName());
 	}
 
 	//a type with its type arguments, which belong to the last name of a qualified type, as in Kotlin, i.e., foundry.abstract.EmbeddedCollection<T>

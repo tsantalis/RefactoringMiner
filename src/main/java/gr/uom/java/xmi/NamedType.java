@@ -3,7 +3,8 @@ package gr.uom.java.xmi;
 import java.util.List;
 
 /**
- * A type with a name inside another type, i.e., Item = u8 in the Rust Iterator<Item = u8>, or x: u8 in fn(x: u8), and int count in the C# tuple (int count, string name)
+ * A type with a name inside another type, i.e., Item = u8 in the Rust Iterator<Item = u8>, or x: u8 in fn(x: u8), int count in the C# tuple (int count, string name),
+ * and x is A in the TypeScript function isA(x): x is A
  */
 public class NamedType extends UMLType {
 	private final String name;

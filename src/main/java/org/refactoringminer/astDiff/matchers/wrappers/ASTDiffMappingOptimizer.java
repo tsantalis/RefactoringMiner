@@ -155,11 +155,11 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
     //i.e., taskId?.let { viewModelScope.launch {...} } -> viewModelScope.launch { taskId?.let {...} }
     private void matchCalleesOfSwappedCalls(Tree srcExp, ExtendedMultiMappingStore allMappings) {
         for (Tree outer1 : srcExp.preOrder()) {
-            Tree outer2 = matchedCall(outer1, allMappings);
+            Tree outer2 = matchedCall(outer1, allMappings, astDiff.LANG1, astDiff.LANG2);
             if (outer2 == null || outer1.getChild(0).isIsomorphicTo(outer2.getChild(0)))
                 continue;
             for (Tree inner1 : outer1.getDescendants()) {
-                Tree inner2 = matchedCall(inner1, allMappings);
+                Tree inner2 = matchedCall(inner1, allMappings, astDiff.LANG1, astDiff.LANG2);
                 if (inner2 != null && outer2.getDescendants().contains(inner2) &&
                         outer1.getChild(0).isIsomorphicTo(inner2.getChild(0)) && inner1.getChild(0).isIsomorphicTo(outer2.getChild(0))) {
                     replaceMappings(outer1.getChild(0), inner2.getChild(0), allMappings);
@@ -170,11 +170,11 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
         }
     }
 
-    private static Tree matchedCall(Tree call1, ExtendedMultiMappingStore allMappings) {
-        if (!call1.getType().name.equals("call_expression") || call1.getChildren().isEmpty() || allMappings.getDsts(call1) == null)
+    private static Tree matchedCall(Tree call1, ExtendedMultiMappingStore allMappings, Constants LANG1, Constants LANG2) {
+        if (!call1.getType().name.equals(LANG1.METHOD_INVOCATION) || call1.getChildren().isEmpty() || allMappings.getDsts(call1) == null)
             return null;
         for (Tree call2 : allMappings.getDsts(call1))
-            if (call2.getType().name.equals("call_expression") && !call2.getChildren().isEmpty())
+            if (call2.getType().name.equals(LANG2.METHOD_INVOCATION) && !call2.getChildren().isEmpty())
                 return call2;
         return null;
     }

@@ -22,13 +22,6 @@ import gr.uom.java.xmi.diff.JsxElementDiff;
  * i.e., {@code <Draggable onStop={handleStop} zIndex={999}>} -> {@code <Draggable onStop={(e, data) => handleStop(e, data)}>}.
  */
 public class JsxElementDiffMatcher {
-	private static final String JSX_ELEMENT = "jsx_element";
-	private static final String JSX_SELF_CLOSING_ELEMENT = "jsx_self_closing_element";
-	private static final String JSX_OPENING_ELEMENT = "jsx_opening_element";
-	private static final String JSX_CLOSING_ELEMENT = "jsx_closing_element";
-	private static final String JSX_ATTRIBUTE = "jsx_attribute";
-	private static final String JSX_EXPRESSION = "jsx_expression";
-
 	private final Tree srcTree;
 	private final Tree dstTree;
 	private final ExtendedMultiMappingStore mappingStore;
@@ -44,22 +37,22 @@ public class JsxElementDiffMatcher {
 	}
 
 	public void match(JsxElementDiff diff) {
-		Tree element1 = TreeUtilFunctions.findByLocationInfo(srcTree, diff.getElement1().getLocationInfo(), LANG1, JSX_ELEMENT, JSX_SELF_CLOSING_ELEMENT);
-		Tree element2 = TreeUtilFunctions.findByLocationInfo(dstTree, diff.getElement2().getLocationInfo(), LANG2, JSX_ELEMENT, JSX_SELF_CLOSING_ELEMENT);
+		Tree element1 = TreeUtilFunctions.findByLocationInfo(srcTree, diff.getElement1().getLocationInfo(), LANG1, LANG1.JSX_ELEMENT, LANG1.JSX_SELF_CLOSING_ELEMENT);
+		Tree element2 = TreeUtilFunctions.findByLocationInfo(dstTree, diff.getElement2().getLocationInfo(), LANG2, LANG2.JSX_ELEMENT, LANG2.JSX_SELF_CLOSING_ELEMENT);
 		if(element1 == null || element2 == null)
 			return;
 		mappingStore.addMapping(element1, element2);
 		//the opening tag holds the attributes, which are the element itself when it is self closing
-		Tree opening1 = element1.getType().name.equals(JSX_ELEMENT) ? child(element1, JSX_OPENING_ELEMENT) : element1;
-		Tree opening2 = element2.getType().name.equals(JSX_ELEMENT) ? child(element2, JSX_OPENING_ELEMENT) : element2;
+		Tree opening1 = element1.getType().name.equals(LANG1.JSX_ELEMENT) ? child(element1, LANG1.JSX_OPENING_ELEMENT) : element1;
+		Tree opening2 = element2.getType().name.equals(LANG2.JSX_ELEMENT) ? child(element2, LANG2.JSX_OPENING_ELEMENT) : element2;
 		if(opening1 != null && opening2 != null) {
 			if(opening1 != element1 || opening2 != element2)
 				mappingStore.addMapping(opening1, opening2);
 			matchTag(opening1, opening2);
 			matchTokens(opening1, opening2);
 		}
-		Tree closing1 = child(element1, JSX_CLOSING_ELEMENT);
-		Tree closing2 = child(element2, JSX_CLOSING_ELEMENT);
+		Tree closing1 = child(element1, LANG1.JSX_CLOSING_ELEMENT);
+		Tree closing2 = child(element2, LANG2.JSX_CLOSING_ELEMENT);
 		if(closing1 != null && closing2 != null) {
 			mappingStore.addMapping(closing1, closing2);
 			matchTag(closing1, closing2);
@@ -114,8 +107,8 @@ public class JsxElementDiffMatcher {
 
 	//the tag of an opening or closing element, i.e., Draggable in <Draggable ...>
 	private void matchTag(Tree tag1Parent, Tree tag2Parent) {
-		Tree tag1 = tag(tag1Parent);
-		Tree tag2 = tag(tag2Parent);
+		Tree tag1 = tag(tag1Parent, LANG1);
+		Tree tag2 = tag(tag2Parent, LANG2);
 		if(tag1 == null || tag2 == null)
 			return;
 		if(tag1.isIsomorphicTo(tag2))
@@ -124,10 +117,10 @@ public class JsxElementDiffMatcher {
 			new LeafMatcher(LANG1, LANG2).match(tag1, tag2, mappingStore);
 	}
 
-	private static Tree tag(Tree parent) {
+	private static Tree tag(Tree parent, Constants LANG) {
 		for(Tree child : parent.getChildren()) {
 			if(!child.isLeaf() || !child.getLabel().equals(child.getType().name))
-				return child.getType().name.equals(JSX_ATTRIBUTE) ? null : child;
+				return child.getType().name.equals(LANG.JSX_ATTRIBUTE) ? null : child;
 		}
 		return null;
 	}
@@ -157,7 +150,7 @@ public class JsxElementDiffMatcher {
 			return;
 		}
 		mappingStore.addMapping(value1, value2);
-		if(value1.getType().name.equals(JSX_EXPRESSION)) {
+		if(value1.getType().name.equals(LANG1.JSX_EXPRESSION)) {
 			matchTokens(value1, value2);
 			List<Tree> inner1 = nonTokens(value1);
 			List<Tree> inner2 = nonTokens(value2);

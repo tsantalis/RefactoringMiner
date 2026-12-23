@@ -27,6 +27,26 @@ public class Constants {
 				csharp && treeType.equals(CSHARP_COMPILATION_UNIT);
 	}
 
+	//the C, C++ and C# preprocessor directives and conditional groups, i.e., preproc_ifdef
+	public boolean isPreprocessorDirective(String treeType) {
+		return treeType.startsWith(PREPROC_PREFIX);
+	}
+
+	//the Kotlin modifiers of each kind, i.e., visibility_modifier
+	public boolean isModifierOfKind(String treeType) {
+		return treeType.endsWith(MODIFIER_SUFFIX);
+	}
+
+	//the C++ specifiers, i.e., storage_class_specifier
+	public boolean isSpecifier(String treeType) {
+		return treeType.endsWith(SPECIFIER_SUFFIX);
+	}
+
+	//the C++ declarators, i.e., function_declarator
+	public boolean isDeclarator(String treeType) {
+		return treeType.endsWith(DECLARATOR_SUFFIX);
+	}
+
 	public boolean isNamedBlock(String treeType) {
 		return isType(treeType) || isNamedMethod(treeType);
 	}
@@ -429,6 +449,10 @@ public class Constants {
     public final String TYPE_DECLARATION_KIND;
 
     // Keyword labels
+    //the labels of the keywords, whose node types differ from their text
+    public final String RETURN_KEYWORD_LABEL = "return";
+    public final String THROWS_KEYWORD_LABEL = "throws";
+    public final String PERMITS_KEYWORD_LABEL = "permits";
     public final String TRANSIENT = "transient";
     public final String VOLATILE = "volatile";
     public final String SYNCHRONIZED = "synchronized";
@@ -570,6 +594,9 @@ public class Constants {
     public final String POSITIONAL_SEPARATOR = "positional_separator";
     public final String TYPED_DEFAULT_PARAMETER = "typed_default_parameter";
     public final String TYPED_PARAMETER = "typed_parameter";
+    //the names of the receiver parameters of the Python methods
+    public final String SELF = "self";
+    public final String CLS = "cls";
     public final String KEYWORD_ARGUMENT = "keyword_argument";
     public final String KEYWORD_IDENTIFIER = "keyword_identifier";
     public final String TUPLE_PATTERN = "tuple_pattern";
@@ -587,6 +614,7 @@ public class Constants {
     public final String FINALLY_BLOCK = "finally_block";
     public final String IMPORT_LIST = "import_list";
     public final String MODIFIERS = "modifiers"; // This is a node that wraps all modifiers
+    private static final String MODIFIER_SUFFIX = "_modifier";
     public final String TYPE_PARAMETERS = "type_parameters";
     public final String INIT_KEYWORD = "initializer_keyword";
     public final String SECONDARY_CONSTRUCTOR = "secondary_constructor";
@@ -737,6 +765,12 @@ public class Constants {
     }
     public final String OBJECT_PATTERN = "object_pattern";
     public final String REST_PATTERN = "rest_pattern";
+    public final String JSX_ELEMENT = "jsx_element";
+    public final String JSX_SELF_CLOSING_ELEMENT = "jsx_self_closing_element";
+    public final String JSX_OPENING_ELEMENT = "jsx_opening_element";
+    public final String JSX_CLOSING_ELEMENT = "jsx_closing_element";
+    public final String JSX_ATTRIBUTE = "jsx_attribute";
+    public final String JSX_EXPRESSION = "jsx_expression";
     public final String IMPLEMENTS_CLAUSE = "implements_clause";
     public final String IMPLEMENTS_KEYWORD = "implements";
     public final String CLASS_HERITAGE = "class_heritage";
@@ -759,6 +793,7 @@ public class Constants {
     public final String OPTIONAL_KEYWORD = "?";
     public final String READONLY_KEYWORD = "readonly";
     public final String UNION = "|";
+    public final String INTERSECTION = "&";
     public final String GET_KEYWORD = "get";
     public final String SET_KEYWORD = "set";
     public final String EXPORT_SPECIFIER = "export_specifier";
@@ -788,6 +823,9 @@ public class Constants {
     public final String ARRAY = "array";
 
     //C++ specific
+    private static final String SPECIFIER_SUFFIX = "_specifier";
+    private static final String DECLARATOR_SUFFIX = "_declarator";
+    public final String VOID_LABEL = "void"; // the parameter of f(void)
     public final String TRANSLATION_UNIT = "translation_unit"; // This is the root of all trees in C++
     public final String COMPOUND_STATEMENT = "compound_statement";
     public final String NAMESPACE = "namespace";
@@ -864,6 +902,9 @@ public class Constants {
     public final String PREPROC_ELSE = "preproc_else";
     public final String PREPROC_DEFINED = "preproc_defined";
     public final String PREPROC_CALL = "preproc_call";
+    private static final String PREPROC_PREFIX = "preproc_";
+    public final String CHAR_LITERAL = "char_literal";
+    public final String RAW_STRING_LITERAL = "raw_string_literal";
     public final String ENDIF = "#endif";
     public final String ATTRIBUTE_DECLARATION = "attribute_declaration";
     public final String LINKAGE_SPECIFICATION = "linkage_specification";

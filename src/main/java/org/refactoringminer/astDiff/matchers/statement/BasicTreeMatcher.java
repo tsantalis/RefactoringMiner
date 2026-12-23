@@ -84,7 +84,7 @@ public class BasicTreeMatcher implements TreeMatcher {
 
     //the property x of the member expression this.x
     private static Tree thisMemberName(Tree tree, Constants LANG) {
-		if (!tree.getType().name.equals(LANG.MEMBER_EXPRESSION) || tree.getChildren().size() != 3 || !tree.getChild(0).getLabel().equals("this") || !tree.getChild(0).isLeaf())
+		if (!tree.getType().name.equals(LANG.MEMBER_EXPRESSION) || tree.getChildren().size() != 3 || !tree.getChild(0).getLabel().equals(LANG.THIS_KEYWORD) || !tree.getChild(0).isLeaf())
 			return null;
 		Tree name = tree.getChild(2);
 		return name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;

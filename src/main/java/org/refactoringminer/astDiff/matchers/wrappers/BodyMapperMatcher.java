@@ -450,7 +450,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 }
                 else if(srcStatementNode.getParent().getType().name.equals(LANG1.JUMP_EXPRESSION) && dstStatementNode.getParent().getType().name.equals(LANG2.JUMP_EXPRESSION)) {
                     mappingStore.addMapping(srcStatementNode.getParent(), dstStatementNode.getParent());
-                    new KeywordMatcher(LANG1, LANG2, LANG1.JUMP_KEYWORD, LANG2.JUMP_KEYWORD, "return").match(srcStatementNode.getParent(),dstStatementNode.getParent(),mappingStore);
+                    new KeywordMatcher(LANG1, LANG2, LANG1.JUMP_KEYWORD, LANG2.JUMP_KEYWORD, LANG1.RETURN_KEYWORD_LABEL).match(srcStatementNode.getParent(),dstStatementNode.getParent(),mappingStore);
                 }
                 else if(srcStatementNode.getParent().getType().name.equals(LANG1.STATEMENTS) && dstStatementNode.getParent().getType().name.equals(LANG2.STATEMENTS) &&
                         correspondingParents(abstractCodeMapping, bodyMapper)) {
@@ -511,7 +511,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 }
                 else if(srcStatementNode.getParent().getType().name.equals(LANG1.JUMP_EXPRESSION) && dstStatementNode.getParent().getType().name.equals(LANG2.JUMP_EXPRESSION)) {
                     mappingStore.addMapping(srcStatementNode.getParent(), dstStatementNode.getParent());
-                    new KeywordMatcher(LANG1, LANG2, LANG1.JUMP_KEYWORD, LANG2.JUMP_KEYWORD, "return").match(srcStatementNode.getParent(),dstStatementNode.getParent(),mappingStore);
+                    new KeywordMatcher(LANG1, LANG2, LANG1.JUMP_KEYWORD, LANG2.JUMP_KEYWORD, LANG1.RETURN_KEYWORD_LABEL).match(srcStatementNode.getParent(),dstStatementNode.getParent(),mappingStore);
                 }
                 Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode,dstStatementNode, LANG1.WHEN_SUBJECT, LANG2.WHEN_SUBJECT);
                 if (matched != null) {
@@ -937,7 +937,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 }
                 else if(srcStatementNode.getParent().getType().name.equals(LANG1.JUMP_EXPRESSION) && dstStatementNode.getParent().getType().name.equals(LANG2.JUMP_EXPRESSION)) {
                     mappingStore.addMapping(srcStatementNode.getParent(), dstStatementNode.getParent());
-                    new KeywordMatcher(LANG1, LANG2, LANG1.JUMP_KEYWORD, LANG2.JUMP_KEYWORD, "return").match(srcStatementNode.getParent(),dstStatementNode.getParent(),mappingStore);
+                    new KeywordMatcher(LANG1, LANG2, LANG1.JUMP_KEYWORD, LANG2.JUMP_KEYWORD, LANG1.RETURN_KEYWORD_LABEL).match(srcStatementNode.getParent(),dstStatementNode.getParent(),mappingStore);
                 }
                 matchBlocks(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2, firstCatchPairedElsewhere(abstractCodeMapping, bodyMapper));
                 //the declaration of the caught exception with its parentheses, i.e., (IOException ex) in catch (IOException ex) in C#
@@ -1098,7 +1098,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                                 mappingStore.addMapping(parameterName1, parameterName2);
                             }
                         }
-                        Pair<Tree, Tree> arrows = Helpers.findPairOfType(lambdaLiteral1, lambdaLiteral2, "arrow", "arrow");
+                        Pair<Tree, Tree> arrows = Helpers.findPairOfType(lambdaLiteral1, lambdaLiteral2, LANG1.ARROW, LANG2.ARROW);
                         if(arrows != null) {
                             mappingStore.addMapping(arrows.first, arrows.second);
                         }
@@ -1431,7 +1431,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
     }
 
     //the members of the anonymous classes of a mapper and the members the anonymous class diffs pair them with, including renamed ones
-    private static class AnonymousClassMembers {
+    private class AnonymousClassMembers {
         private final List<LocationInfo> members1 = new ArrayList<>();
         private final List<LocationInfo> members2 = new ArrayList<>();
         private final Map<LocationInfo, LocationInfo> paired1 = new java.util.HashMap<>();
@@ -1477,8 +1477,8 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         boolean crossMember(Tree src, Tree dst) {
             if (paired1.isEmpty())
                 return false;
-            LocationInfo member1 = member(members1, src);
-            LocationInfo member2 = member(members2, dst);
+            LocationInfo member1 = member(members1, src, LANG1);
+            LocationInfo member2 = member(members2, dst, LANG2);
             if (member1 == null || member2 == null)
                 return false;
             //a member the anonymous class diff removed is not another member it added, i.e., createEvent: function(e, chart) {...} moved out of the
@@ -1494,12 +1494,12 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
 
         //the member containing the node, or the member that is the value of the pair the node is or is the key of,
         //i.e., the pair createEvent: function(e, chart) {...} and its key createEvent, as the member starts at function
-        private static LocationInfo member(List<LocationInfo> members, Tree node) {
+        private static LocationInfo member(List<LocationInfo> members, Tree node, Constants LANG) {
             LocationInfo innermost = innermost(members, node);
             if (innermost != null)
                 return innermost;
-            Tree pair = node.getType().name.equals("pair") ? node :
-                    node.getParent() != null && node.getParent().getType().name.equals("pair") ? node.getParent() : null;
+            Tree pair = node.getType().name.equals(LANG.PAIR) ? node :
+                    node.getParent() != null && node.getParent().getType().name.equals(LANG.PAIR) ? node.getParent() : null;
             if (pair != null) {
                 for (Tree child : pair.getChildren()) {
                     for (LocationInfo member : members) {

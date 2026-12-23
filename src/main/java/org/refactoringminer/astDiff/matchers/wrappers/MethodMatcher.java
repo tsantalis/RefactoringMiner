@@ -26,7 +26,6 @@ import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 /* Created by pourya on 2024-05-22*/
 public class MethodMatcher extends BodyMapperMatcher{
 
-    private static final String THROWS_KEYWORD_LABEL = "throws";
     private boolean refactoringProcessor = false;
 
     public MethodMatcher(UMLOperationBodyMapper bodyMapper, boolean isPartOfExtractMethod, boolean refactoringProcessor, Constants LANG1, Constants LANG2) {
@@ -955,7 +954,7 @@ public class MethodMatcher extends BodyMapperMatcher{
                 }
             }
         }
-        if (srcOperationNode != null && dstOperationNode != null && !srcOperationNode.getType().name.equals("ERROR") && !dstOperationNode.getType().name.equals("ERROR")) {
+        if (srcOperationNode != null && dstOperationNode != null && !srcOperationNode.getType().name.equals(LANG1.ERROR) && !dstOperationNode.getType().name.equals(LANG2.ERROR)) {
             processMethodSignature(srcOperationNode, dstOperationNode, umlOperationBodyMapper, mappingStore);
             if(umlOperationBodyMapper.getOperation1() != null && umlOperationBodyMapper.getOperation2() != null) {
                 Tree srcOperationFunctionBody = srcOperationNode.getChild(srcOperationNode.getChildren().size()-1);
@@ -1151,9 +1150,9 @@ public class MethodMatcher extends BodyMapperMatcher{
     }
 
     //the declaration containing the declarator of a C++ function declaration, or the operation node itself, i.e., the field_declaration of static int f();
-    private static Tree declarationOfDeclarator(Tree operationNode) {
+    private static Tree declarationOfDeclarator(Tree operationNode, Constants LANG) {
         Tree node = operationNode;
-        while (node.getType().name.endsWith("_declarator") && node.getParent() != null)
+        while (LANG.isDeclarator(node.getType().name) && node.getParent() != null)
             node = node.getParent();
         return node;
     }
@@ -1240,7 +1239,7 @@ public class MethodMatcher extends BodyMapperMatcher{
     //the name of a self or cls parameter, bare or with a type annotation
     private static String receiverName(Tree parameter, Constants LANG) {
         Tree name = parameter.getType().name.equals(LANG.TYPED_PARAMETER) && parameter.getChildren().size() > 0 ? parameter.getChild(0) : parameter;
-        if(name.getType().name.equals(LANG.SIMPLE_NAME) && (name.getLabel().equals("self") || name.getLabel().equals("cls")))
+        if(name.getType().name.equals(LANG.SIMPLE_NAME) && (name.getLabel().equals(LANG.SELF) || name.getLabel().equals(LANG.CLS)))
             return name.getLabel();
         return null;
     }
@@ -1322,7 +1321,7 @@ public class MethodMatcher extends BodyMapperMatcher{
         List<Tree> children = operationNode.getChildren();
         for (int i = 1; i < children.size(); i++) {
             String type = children.get(i).getType().name;
-            if ((type.equals("parameter_list") || type.equals("type_parameter_list")) && children.get(i - 1).getType().name.equals("identifier")) {
+            if ((type.equals(LANG.PARAMETER_LIST) || type.equals(LANG.TYPE_PARAMETER_LIST)) && children.get(i - 1).getType().name.equals(LANG.SIMPLE_NAME)) {
                 return children.get(i - 1);
             }
         }
@@ -1572,8 +1571,8 @@ public class MethodMatcher extends BodyMapperMatcher{
 
         if (umlOperationBodyMapper.getOperation1() != null && umlOperationBodyMapper.getOperation2() != null) {
             //the specifiers of a C++ function declaration are siblings of its declarator, i.e., static in static int f();
-            Tree srcModifiersOwner = declarationOfDeclarator(srcOperationNode);
-            Tree dstModifiersOwner = declarationOfDeclarator(dstOperationNode);
+            Tree srcModifiersOwner = declarationOfDeclarator(srcOperationNode, LANG1);
+            Tree dstModifiersOwner = declarationOfDeclarator(dstOperationNode, LANG2);
             if (srcModifiersOwner != srcOperationNode && dstModifiersOwner != dstOperationNode) {
                 List<Tree> qualifiers1 = TreeUtilFunctions.findChildrenByType(srcModifiersOwner, LANG1.TYPE_QUALIFIER);
                 List<Tree> qualifiers2 = TreeUtilFunctions.findChildrenByType(dstModifiersOwner, LANG2.TYPE_QUALIFIER);
@@ -1856,7 +1855,7 @@ public class MethodMatcher extends BodyMapperMatcher{
             com.github.gumtreediff.utils.Pair<Tree,Tree> parameter_declarations = Helpers.findPairOfType(parameter_lists.first,parameter_lists.second, LANG1.PARAMETER_DECLARATION, LANG2.PARAMETER_DECLARATION);
             if(parameter_declarations != null) {
                 if(parameter_declarations.first.getChildren().size() > 0 && parameter_declarations.second.getChildren().size() > 0 &&
-                        parameter_declarations.first.getChild(0).getLabel().equals("void") && parameter_declarations.second.getChild(0).getLabel().equals("void")) {
+                        parameter_declarations.first.getChild(0).getLabel().equals(LANG1.VOID_LABEL) && parameter_declarations.second.getChild(0).getLabel().equals(LANG2.VOID_LABEL)) {
                     mappingStore.addMappingRecursively(parameter_declarations.first, parameter_declarations.second);
                 }
             }
@@ -2123,7 +2122,7 @@ public class MethodMatcher extends BodyMapperMatcher{
             }
         }
         Set<org.apache.commons.lang3.tuple.Pair<UMLType, UMLType>> commonExceptionTypes = umlOperationDiff.getCommonExceptionTypes();
-        new KeywordMatcher(LANG1, LANG2, LANG1.THROWS_KEYWORD, LANG2.THROWS_KEYWORD, THROWS_KEYWORD_LABEL).match(srcTree, dstTree, mappingStore);
+        new KeywordMatcher(LANG1, LANG2, LANG1.THROWS_KEYWORD, LANG2.THROWS_KEYWORD, LANG1.THROWS_KEYWORD_LABEL).match(srcTree, dstTree, mappingStore);
         if (commonExceptionTypes != null) {
             for (org.apache.commons.lang3.tuple.Pair<UMLType, UMLType> matchedException : commonExceptionTypes) {
                 Tree srcExceptionNode =TreeUtilFunctions.findByLocationInfo(srcTree, matchedException.getLeft().getLocationInfo(), LANG1);

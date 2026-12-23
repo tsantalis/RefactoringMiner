@@ -92,7 +92,7 @@ public enum LRAScenarios {
             return true;
         Tree arguments1 = TreeUtilFunctions.findChildByType(call1, LANG1.METHOD_INVOCATION_ARGUMENTS);
         Tree arguments2 = TreeUtilFunctions.findChildByType(call2, LANG2.METHOD_INVOCATION_ARGUMENTS);
-        return arguments1 != null && arguments2 != null && hasArgument(arguments1) && TreeUtilFunctions.isIsomorphicTo(arguments1, arguments2);
+        return arguments1 != null && arguments2 != null && hasArgument(arguments1, LANG1) && TreeUtilFunctions.isIsomorphicTo(arguments1, arguments2);
     }
 
     //the name of the called function, which is a child of a Java method invocation, or the last leaf of the callee, i.e., tx.utils.compat_as_text
@@ -108,9 +108,9 @@ public enum LRAScenarios {
         return callee.getLabel();
     }
 
-    private static boolean hasArgument(Tree arguments) {
+    private static boolean hasArgument(Tree arguments, Constants LANG) {
         for (Tree child : arguments.getChildren())
-            if (!(child.isLeaf() && (child.getLabel().equals("(") || child.getLabel().equals(")") || child.getLabel().equals(","))))
+            if (!(child.isLeaf() && (child.getLabel().equals(LANG.OPENING_PARENTHESIS) || child.getLabel().equals(LANG.CLOSING_PARENTHESIS) || child.getLabel().equals(LANG.COMMA))))
                 return true;
         return false;
     }

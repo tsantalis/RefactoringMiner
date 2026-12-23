@@ -56,7 +56,7 @@ public class TreeUtilFunctions {
 		}
 		//a conditional group spanning the whole file has the range of the file's root, i.e., #if !NO_RUNTIME ... #endif without a newline after #endif
 		if (locationInfo.getCodeElementType().equals(LocationInfo.CodeElementType.PREPROCESSOR_DIRECTIVE)) {
-			while (!treeBetweenPositions.getType().name.startsWith("preproc")) {
+			while (!LANG.isPreprocessorDirective(treeBetweenPositions.getType().name)) {
 				Tree child = childWithSameRange(treeBetweenPositions);
 				if (child == null) break;
 				treeBetweenPositions = child;
@@ -163,11 +163,11 @@ public class TreeUtilFunctions {
 					return child;
 				if (child.getType().name.equals(LANG.MODIFIERS)) {
 					for (Tree grandChild : child.getChildren()) {
-						if (grandChild.getType().name.endsWith("_modifier") && grandChild.getChildren().size() > 0 && grandChild.getChild(0).getLabel().equals(label))
+						if (LANG.isModifierOfKind(grandChild.getType().name) && grandChild.getChildren().size() > 0 && grandChild.getChild(0).getLabel().equals(label))
 							return grandChild;
 					}
 				}
-				else if (child.getType().name.endsWith("_modifier") && child.getLabel().equals(label)) {
+				else if (LANG.isModifierOfKind(child.getType().name) && child.getLabel().equals(label)) {
 					return child;
 				}
 				else if(child.getType().name.equals(label) && child.getLabel().equals(label)) {
@@ -178,7 +178,7 @@ public class TreeUtilFunctions {
 					return child;
 				}
 				//a C++ specifier wraps its keyword, i.e., static in storage_class_specifier
-				else if(child.getType().name.endsWith("_specifier") && child.getChildren().size() == 1 && child.getChild(0).getLabel().equals(label)) {
+				else if(LANG.isSpecifier(child.getType().name) && child.getChildren().size() == 1 && child.getChild(0).getLabel().equals(label)) {
 					return child;
 				}
 			}

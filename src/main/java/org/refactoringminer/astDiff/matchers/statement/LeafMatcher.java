@@ -84,15 +84,15 @@ public class LeafMatcher extends BasicTreeMatcher implements TreeMatcher {
 	}
 	//the braces of a JavaScript or TypeScript statement block do not correspond to the braces of an object literal,
 	//i.e., while (1) { ... } and { [Symbol.iterator]: x => [] } (babel 859daa3c)
-	private static boolean bracesOfBlockAndObjectLiteral(Tree src, Tree dst) {
-		return isBrace(src) && isBrace(dst) && src.getParent() != null && dst.getParent() != null &&
-				((isStatementBlock(src.getParent()) && isObjectLiteral(dst.getParent())) || (isObjectLiteral(src.getParent()) && isStatementBlock(dst.getParent())));
+	private boolean bracesOfBlockAndObjectLiteral(Tree src, Tree dst) {
+		return isBrace(src, LANG1) && isBrace(dst, LANG2) && src.getParent() != null && dst.getParent() != null &&
+				((isStatementBlock(src.getParent(), LANG1) && isObjectLiteral(dst.getParent(), LANG2)) || (isObjectLiteral(src.getParent(), LANG1) && isStatementBlock(dst.getParent(), LANG2)));
 	}
 
 	//a semicolon belongs to the statement it ends, so the semicolons of two different kinds of statements within the compared trees do not correspond,
 	//i.e., const ds = manager.getDataService(id); return ds; -> return manager.getDataService(id); (compass 00209272)
-	private static boolean semicolonsOfDifferentNestedStatements(Tree semicolon1, Tree semicolon2, Tree src, Tree dst) {
-		if (!semicolon1.isLeaf() || !semicolon2.isLeaf() || !semicolon1.getType().name.equals(";") || !semicolon2.getType().name.equals(";"))
+	private boolean semicolonsOfDifferentNestedStatements(Tree semicolon1, Tree semicolon2, Tree src, Tree dst) {
+		if (!semicolon1.isLeaf() || !semicolon2.isLeaf() || !semicolon1.getType().name.equals(LANG1.SEMICOLON) || !semicolon2.getType().name.equals(LANG2.SEMICOLON))
 			return false;
 		Tree statement1 = semicolon1.getParent();
 		Tree statement2 = semicolon2.getParent();
@@ -102,11 +102,11 @@ public class LeafMatcher extends BasicTreeMatcher implements TreeMatcher {
 
 	//the expression of an expression statement is returned after the change, or the reverse, i.e.,
 	//useHadronPluginActivate(config, services, props); -> return useHadronPluginActivate(config, services, props) as A; (compass 00209272)
-	private static boolean returnedExpression(Mapping semicolons, Iterable<Mapping> match) {
+	private boolean returnedExpression(Mapping semicolons, Iterable<Mapping> match) {
 		Tree statement1 = semicolons.first.getParent();
 		Tree statement2 = semicolons.second.getParent();
-		boolean returned = statement1.getType().name.equals("expression_statement") && statement2.getType().name.equals("return_statement");
-		boolean noLongerReturned = statement1.getType().name.equals("return_statement") && statement2.getType().name.equals("expression_statement");
+		boolean returned = statement1.getType().name.equals(LANG1.EXPRESSION_STATEMENT) && statement2.getType().name.equals(LANG2.RETURN_STATEMENT);
+		boolean noLongerReturned = statement1.getType().name.equals(LANG1.RETURN_STATEMENT) && statement2.getType().name.equals(LANG2.EXPRESSION_STATEMENT);
 		if (!returned && !noLongerReturned)
 			return false;
 		for (Mapping mapping : match) {
@@ -118,23 +118,23 @@ public class LeafMatcher extends BasicTreeMatcher implements TreeMatcher {
 		return false;
 	}
 
-	private static boolean isBrace(Tree tree) {
-		return tree.isLeaf() && (tree.getType().name.equals("{") || tree.getType().name.equals("}"));
+	private static boolean isBrace(Tree tree, Constants LANG) {
+		return tree.isLeaf() && (tree.getType().name.equals(LANG.OPENING_CURLY_BRACE) || tree.getType().name.equals(LANG.CLOSING_CURLY_BRACE));
 	}
 
-	private static boolean isStatementBlock(Tree tree) {
-		return tree.getType().name.equals("statement_block");
+	private static boolean isStatementBlock(Tree tree, Constants LANG) {
+		return tree.getType().name.equals(LANG.STATEMENT_BLOCK);
 	}
 
-	private static boolean isObjectLiteral(Tree tree) {
-		return tree.getType().name.equals("object");
+	private static boolean isObjectLiteral(Tree tree, Constants LANG) {
+		return tree.getType().name.equals(LANG.OBJECT);
 	}
 
 	//the object literal whose braces were matched with a statement block corresponds to the only other object literal left without a match,
 	//i.e., defineProperty({}, Symbol.iterator, ...) -> { [Symbol.iterator]: ... } (babel 859daa3c)
-	private static void matchBracesOfRemainingObjectLiterals(Map<Tree, Tree> srcCopy, Map<Tree, Tree> dstCopy, Set<Tree> matched, ExtendedMultiMappingStore mappingStore) {
-		List<Tree> remaining1 = objectLiteralsWithoutMatchedBraces(srcCopy, matched);
-		List<Tree> remaining2 = objectLiteralsWithoutMatchedBraces(dstCopy, matched);
+	private void matchBracesOfRemainingObjectLiterals(Map<Tree, Tree> srcCopy, Map<Tree, Tree> dstCopy, Set<Tree> matched, ExtendedMultiMappingStore mappingStore) {
+		List<Tree> remaining1 = objectLiteralsWithoutMatchedBraces(srcCopy, matched, LANG1);
+		List<Tree> remaining2 = objectLiteralsWithoutMatchedBraces(dstCopy, matched, LANG2);
 		if (remaining1.size() != 1 || remaining2.size() != 1)
 			return;
 		List<Tree> children1 = remaining1.get(0).getChildren();
@@ -143,9 +143,9 @@ public class LeafMatcher extends BasicTreeMatcher implements TreeMatcher {
 		mappingStore.addMapping(children1.get(children1.size() - 1), children2.get(children2.size() - 1));
 	}
 
-	private static List<Tree> objectLiteralsWithoutMatchedBraces(Map<Tree, Tree> copies, Set<Tree> matched) {
-		return copies.values().stream().filter(tree -> isObjectLiteral(tree) && tree.getChildren().size() > 1 &&
-				tree.getChildren().stream().noneMatch(child -> isBrace(child) && matched.contains(child))).toList();
+	private static List<Tree> objectLiteralsWithoutMatchedBraces(Map<Tree, Tree> copies, Set<Tree> matched, Constants LANG) {
+		return copies.values().stream().filter(tree -> isObjectLiteral(tree, LANG) && tree.getChildren().size() > 1 &&
+				tree.getChildren().stream().noneMatch(child -> isBrace(child, LANG) && matched.contains(child))).toList();
 	}
 
 	//the number of bodies of JavaScript or TypeScript functions nested in the matched statement that contain the node, i.e., 1 for return ... in
@@ -155,8 +155,8 @@ public class LeafMatcher extends BasicTreeMatcher implements TreeMatcher {
 		int bodies = 0;
 		for (Tree current = node.getParent(); current != null && current != root; current = current.getParent()) {
 			if (current.getType().name.equals(LANG.STATEMENT_BLOCK) && current.getParent() != null && current.getParent() != root &&
-					(LANG.isFunctionExpression(current.getParent().getType().name) || current.getParent().getType().name.equals("arrow_function") ||
-					LANG.isNamedMethod(current.getParent().getType().name) || current.getParent().getType().name.equals("function_declaration")))
+					(LANG.isFunctionExpression(current.getParent().getType().name) || current.getParent().getType().name.equals(LANG.ARROW_FUNCTION) ||
+					LANG.isNamedMethod(current.getParent().getType().name)))
 				bodies++;
 		}
 		return bodies;

@@ -66,9 +66,6 @@ import static org.refactoringminer.astDiff.utils.Helpers.findPairOfType;
 public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
 
     private final UMLClassBaseDiff baseClassDiff;
-    private final String IMPLEMENTS_KEYWORD_LABEL = "implements";
-    private final String EXTENDS_KEYWORD_LABEL = "extends";
-    private final String PERMITS_KEYWORD_LABEL = "permits";
     private final Constants LANG1;
     private final Constants LANG2;
 
@@ -863,7 +860,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         for(int i = 0; i < srcStatement.getChildren().size(); i++) {
             Tree child1 = srcStatement.getChild(i);
             Tree child2 = dstStatement.getChild(i);
-            if(child1.getType().name.startsWith("preproc_") && !child1.isIsomorphicTo(child2)) {
+            if(LANG1.isPreprocessorDirective(child1.getType().name) && !child1.isIsomorphicTo(child2)) {
                 continue;
             }
             //the functions with changes, whose code is mapped by the mappers of their operations, and not by its positions
@@ -890,7 +887,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         }
         Tree last1 = srcStatement.getChild(srcStatement.getChildren().size() - 1);
         Tree last2 = dstStatement.getChild(dstStatement.getChildren().size() - 1);
-        if(last1 != directive1 && last1.isLeaf() && last2.isLeaf() && last1.getType().name.equals("#endif") && last2.getType().name.equals("#endif"))
+        if(last1 != directive1 && last1.isLeaf() && last2.isLeaf() && last1.getType().name.equals(LANG1.ENDIF) && last2.getType().name.equals(LANG2.ENDIF))
             mappingStore.addMapping(last1, last2);
     }
 
@@ -963,7 +960,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                         mappingStore.addMappingRecursively(child1, child2);
                     }
                 }
-                else if(child1.getType().name.startsWith("preproc_")) {
+                else if(LANG1.isPreprocessorDirective(child1.getType().name)) {
                     //a nested conditional group or branch, whose children follow the same rule
                     mappingStore.addMapping(child1, child2);
                     processConditionalGroupChildren(child1, child2, mappingStore);
@@ -1902,9 +1899,9 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, commonInterface.getLeft(), commonInterface.getRight());
         for (org.apache.commons.lang3.tuple.Pair<UMLType, UMLType> changedInterface : classDiff.getInterfaceListDiff().getChangedTypes())
             processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, changedInterface.getLeft(), changedInterface.getRight());
-        String keyword = IMPLEMENTS_KEYWORD_LABEL;
+        String keyword = LANG1.IMPLEMENTS_KEYWORD;
         if (classDiff.getOriginalClass().isInterface())
-            keyword = EXTENDS_KEYWORD_LABEL;
+            keyword = LANG1.EXTENDS_KEYWORD;
         new KeywordMatcher(LANG1, LANG2, LANG1.TYPE_INHERITANCE_KEYWORD, LANG2.TYPE_INHERITANCE_KEYWORD, keyword).match(srcTree, dstTree, mappingStore);
         Pair<Tree, Tree> extendTypeClause = Helpers.findPairOfType(srcTree,dstTree, LANG1.EXTENDS_TYPE_CLAUSE, LANG2.EXTENDS_TYPE_CLAUSE);
         if(extendTypeClause != null) {
@@ -1922,7 +1919,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, commonInterface.getLeft(), commonInterface.getRight());
         for (org.apache.commons.lang3.tuple.Pair<UMLType, UMLType> changedInterface : classDiff.getPermittedTypeListDiff().getChangedTypes())
             processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, changedInterface.getLeft(), changedInterface.getRight());
-        new KeywordMatcher(LANG1, LANG2, LANG1.PERMITS_KEYWORD, LANG2.PERMITS_KEYWORD, PERMITS_KEYWORD_LABEL).match(srcTree, dstTree, mappingStore);
+        new KeywordMatcher(LANG1, LANG2, LANG1.PERMITS_KEYWORD, LANG2.PERMITS_KEYWORD, LANG1.PERMITS_KEYWORD_LABEL).match(srcTree, dstTree, mappingStore);
     }
 
     private void processLocationInfoProvidersRecursively(Tree srcTree, Tree dstTree, ExtendedMultiMappingStore mappingStore, LocationInfoProvider left, LocationInfoProvider right) {
@@ -1954,8 +1951,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                     matchFollowingCommas(parent1, parent2, srcSubTree, dstSubTree, mappingStore);
                     //the identical access specifier and virtual keyword before the base type, i.e., public in public Base and public virtual Base
                     for(String keyword : new String[] {LANG1.ACCESS_SPECIFIER, LANG1.VIRTUAL_KEYWORD}) {
-                        Tree t1 = precedingInBaseSpecifier(parent1, index1, keyword);
-                        Tree t2 = precedingInBaseSpecifier(parent2, index2, keyword);
+                        Tree t1 = precedingInBaseSpecifier(parent1, index1, keyword, LANG1);
+                        Tree t2 = precedingInBaseSpecifier(parent2, index2, keyword, LANG2);
                         if(t1 != null && t2 != null && t1.isIsoStructuralTo(t2))
                             mappingStore.addMappingRecursively(t1,t2);
                     }
@@ -1998,12 +1995,12 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         }
     }
     //the node of the type before the base type in the same base specifier of the base class clause, i.e., public in public virtual Base
-    private static Tree precedingInBaseSpecifier(Tree baseClassClause, int typeIndex, String type) {
+    private static Tree precedingInBaseSpecifier(Tree baseClassClause, int typeIndex, String type, Constants LANG) {
         for(int i = typeIndex-1; i >= 0; i--) {
             Tree child = baseClassClause.getChild(i);
             if(child.getType().name.equals(type))
                 return child;
-            if(child.isLeaf() && (child.getLabel().equals(",") || child.getLabel().equals(":")))
+            if(child.isLeaf() && (child.getLabel().equals(LANG.COMMA) || child.getLabel().equals(LANG.COLON)))
                 return null;
         }
         return null;
@@ -2017,7 +2014,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             processArgumentList(srcTree, dstTree, mappingStore, srcParentUML, dstParentUML);
 
         }
-        new KeywordMatcher(LANG1, LANG2, LANG1.TYPE_INHERITANCE_KEYWORD, LANG2.TYPE_INHERITANCE_KEYWORD, EXTENDS_KEYWORD_LABEL).match(srcTree, dstTree, mappingStore);
+        new KeywordMatcher(LANG1, LANG2, LANG1.TYPE_INHERITANCE_KEYWORD, LANG2.TYPE_INHERITANCE_KEYWORD, LANG1.EXTENDS_KEYWORD).match(srcTree, dstTree, mappingStore);
         //the C# base list, with its colon and commas, i.e., : Base, IDisposable in class C : Base, IDisposable
         Pair<Tree, Tree> baseLists = Helpers.findPairOfType(srcTree,dstTree, LANG1.BASE_LIST, LANG2.BASE_LIST);
         if(baseLists != null) {
@@ -2362,14 +2359,14 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (statement.getType().name.equals(LANG.TYPE_ALIAS_STATEMENT) && statement.getChildren().size() == 4) {
             for (Tree descendant : statement.getChild(1).preOrder()) {
                 if (descendant.getType().name.equals(LANG.SIMPLE_NAME) && descendant.getParent().getType().name.equals(LANG.TYPE) &&
-                        descendant.getParent().getParent() != null && descendant.getParent().getParent().getType().name.equals("type_parameter")) {
+                        descendant.getParent().getParent() != null && descendant.getParent().getParent().getType().name.equals(LANG.TYPE_PARAMETER)) {
                     typeParameters.add(descendant);
                 }
             }
         }
         else {
             for (Tree descendant : statement.preOrder()) {
-                if (descendant.getType().name.equals("keyword_argument") && descendant.getChildren().size() == 3 &&
+                if (descendant.getType().name.equals(LANG.KEYWORD_ARGUMENT) && descendant.getChildren().size() == 3 &&
                         descendant.getChild(0).getLabel().equals("type_params")) {
                     for (Tree element : descendant.getChild(2).getChildren()) {
                         if (element.getType().name.equals(LANG.SIMPLE_NAME)) {
@@ -2636,7 +2633,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
     //the member after the leading separator of a union or an intersection, i.e., A of the | A in type T = | A | B, a composite with the separator and the member
     private static Tree withoutLeadingSeparator(Tree member, Constants lang) {
         if(compositeType(member, lang) && member.getChildren().size() == 2 && member.getChild(0).isLeaf() &&
-                (member.getChild(0).getLabel().equals("|") || member.getChild(0).getLabel().equals("&"))) {
+                (member.getChild(0).getLabel().equals(lang.UNION) || member.getChild(0).getLabel().equals(lang.INTERSECTION))) {
             return member.getChild(1);
         }
         return member;
@@ -2831,7 +2828,7 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         List<Tree> declarators = new ArrayList<>();
         for (int i = children.indexOf(typeDeclaration) + 1; i < children.size(); i++) {
             Tree child = children.get(i);
-            if (!child.isLeaf() || !child.getType().name.equals(LANG1.SEMICOLON) && !child.getLabel().equals(",")) {
+            if (!child.isLeaf() || !child.getType().name.equals(LANG1.SEMICOLON) && !child.getLabel().equals(LANG1.COMMA)) {
                 declarators.add(child);
             }
         }

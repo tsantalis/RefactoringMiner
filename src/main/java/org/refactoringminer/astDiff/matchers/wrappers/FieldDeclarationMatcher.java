@@ -475,7 +475,7 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
         if (assignment != null && assignment.getType().name.equals(LANG.ASSIGNMENT_EXPRESSION) && assignment.getChildren().size() == 3 &&
                 assignment.getChild(0).getType().name.equals(LANG.MEMBER_EXPRESSION) && assignment.getChild(0).getChildren().size() == 3) {
             String receiver = assignment.getChild(0).getChild(0).getType().name;
-            if (receiver.equals(LANG.SIMPLE_NAME) || receiver.equals("this"))
+            if (receiver.equals(LANG.SIMPLE_NAME) || receiver.equals(LANG.THIS_KEYWORD))
                 return assignment;
         }
         return null;
@@ -609,7 +609,7 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 if (child.getLabel().equals(label))
                     return child;
                 //a C++ specifier or qualifier wraps its keyword, i.e., static in storage_class_specifier and constexpr in type_qualifier
-                if ((child.getType().name.endsWith("_specifier") || child.getType().name.equals(LANG.TYPE_QUALIFIER)) && child.getChildren().size() == 1 && child.getChild(0).getLabel().equals(label))
+                if ((LANG.isSpecifier(child.getType().name) || child.getType().name.equals(LANG.TYPE_QUALIFIER)) && child.getChildren().size() == 1 && child.getChild(0).getLabel().equals(label))
                     return child;
                 //a C# modifier wraps its keyword, i.e., static in modifier
                 if (child.getType().name.equals(LANG.MODIFIER) && child.getChildren().size() == 1 && child.getChild(0).getLabel().equals(label))

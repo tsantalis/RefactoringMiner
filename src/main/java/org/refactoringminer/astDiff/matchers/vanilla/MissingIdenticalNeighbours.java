@@ -5,6 +5,7 @@ import java.util.Set;
 
 import org.refactoringminer.astDiff.matchers.TreeMatcher;
 import org.refactoringminer.astDiff.models.ExtendedMultiMappingStore;
+import org.refactoringminer.astDiff.utils.Constants;
 import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
 
 import com.github.gumtreediff.tree.Tree;
@@ -17,6 +18,13 @@ import com.github.gumtreediff.tree.Tree;
  * Only the leaves and the literals are matched, because the code elements, i.e., the statements and the calls, are matched by the other matchers.
  */
 public class MissingIdenticalNeighbours implements TreeMatcher {
+	private final Constants LANG1;
+	private final Constants LANG2;
+
+	public MissingIdenticalNeighbours(Constants LANG1, Constants LANG2) {
+		this.LANG1 = LANG1;
+		this.LANG2 = LANG2;
+	}
 
 	@Override
 	public void match(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
@@ -38,7 +46,7 @@ public class MissingIdenticalNeighbours implements TreeMatcher {
 		}
 	}
 
-	private static boolean matchChildren(Tree srcParent, Tree dstParent, ExtendedMultiMappingStore mappingStore) {
+	private boolean matchChildren(Tree srcParent, Tree dstParent, ExtendedMultiMappingStore mappingStore) {
 		boolean changed = false;
 		List<Tree> srcChildren = srcParent.getChildren();
 		List<Tree> dstChildren = dstParent.getChildren();
@@ -51,7 +59,7 @@ public class MissingIdenticalNeighbours implements TreeMatcher {
 			if (dstChild == null && srcChildren.size() == dstChildren.size()) {
 				dstChild = dstChildren.get(i);
 			}
-			if (dstChild != null && (isToken(srcChild) || betweenDirectives(srcChild) && betweenDirectives(dstChild)) && !mappingStore.isDstMappedConsideringSubTrees(dstChild) && TreeUtilFunctions.isIsomorphicTo(srcChild, dstChild)) {
+			if (dstChild != null && (isToken(srcChild, LANG1) || betweenDirectives(srcChild, LANG1) && betweenDirectives(dstChild, LANG2)) && !mappingStore.isDstMappedConsideringSubTrees(dstChild) && TreeUtilFunctions.isIsomorphicTo(srcChild, dstChild)) {
 				mappingStore.addMappingRecursively(srcChild, dstChild);
 				changed = true;
 			}
@@ -61,27 +69,30 @@ public class MissingIdenticalNeighbours implements TreeMatcher {
 
 	//the literals, the directives that are not grouped with their branches, i.e., #ifdef NAS in an if statement whose #endif is after the if statement,
 	//and the code that cannot be parsed, which has no element in the model, i.e., the half of a call split across branches in #ifdef NAS sprintf(buf, a, #else sprintf(buf, b, #endif c);
-	private static final Set<String> LITERALS = Set.of("string_literal", "char_literal", "raw_string_literal", "concatenated_string", "preproc_call", "ERROR");
+	private static boolean isLiteralOrDirective(String type, Constants LANG) {
+		return type.equals(LANG.STRING_LITERAL) || type.equals(LANG.CHAR_LITERAL) || type.equals(LANG.RAW_STRING_LITERAL) ||
+				type.equals(LANG.CONCATENATED_STRING) || type.equals(LANG.PREPROC_CALL) || type.equals(LANG.ERROR);
+	}
 
 	//a leaf, a literal, a directive or code that cannot be parsed
-	private static boolean isToken(Tree tree) {
-		return tree.isLeaf() || LITERALS.contains(tree.getType().name);
+	private static boolean isToken(Tree tree, Constants LANG) {
+		return tree.isLeaf() || isLiteralOrDirective(tree.getType().name, LANG);
 	}
 
 	//the code of a branch that is not taken, which has no element in the model, between the directives of a statement,
 	//i.e., return Z_STREAM_ERROR; in if (x) #ifdef Z_SOLO return Z_STREAM_ERROR; #else f(); #endif
-	private static boolean betweenDirectives(Tree tree) {
+	private static boolean betweenDirectives(Tree tree, Constants LANG) {
 		Tree parent = tree.getParent();
 		if (parent == null) {
 			return false;
 		}
 		List<Tree> siblings = parent.getChildren();
 		int index = siblings.indexOf(tree);
-		return index > 0 && index + 1 < siblings.size() && isDirective(siblings.get(index - 1)) && isDirective(siblings.get(index + 1));
+		return index > 0 && index + 1 < siblings.size() && isDirective(siblings.get(index - 1), LANG) && isDirective(siblings.get(index + 1), LANG);
 	}
 
-	private static boolean isDirective(Tree tree) {
-		return tree.getType().name.equals("preproc_call");
+	private static boolean isDirective(Tree tree, Constants LANG) {
+		return tree.getType().name.equals(LANG.PREPROC_CALL);
 	}
 
 	//the child of the destination parent after the child mapped to the previous sibling, or before the child mapped to the next sibling

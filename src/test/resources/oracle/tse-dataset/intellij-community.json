@@ -406,7 +406,7 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tfiles : null to __ : null in method public choose(project Project, toSelect VirtualFile...) : VirtualFile @NotNull [] from class com.intellij.openapi.fileChooser.impl.NativeFileChooserDialogImpl",
+          "description": "Rename Variable\tfiles : Inferred to __ : Inferred in method public choose(project Project, toSelect VirtualFile...) : VirtualFile @NotNull [] from class com.intellij.openapi.fileChooser.impl.NativeFileChooserDialogImpl",
           "validation": true
         },
         {
@@ -431,12 +431,12 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\towner : null to dialog : null in method package NativeFileSaverDialogImpl(descriptor FileSaverDescriptor, parent Component) from class com.intellij.openapi.fileChooser.impl.NativeFileSaverDialogImpl",
+          "description": "Rename Variable\towner : Inferred to dialog : Inferred in method package NativeFileSaverDialogImpl(descriptor FileSaverDescriptor, parent Component) from class com.intellij.openapi.fileChooser.impl.NativeFileSaverDialogImpl",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\towner : null to frame : null in method package NativeFileSaverDialogImpl(descriptor FileSaverDescriptor, parent Component) from class com.intellij.openapi.fileChooser.impl.NativeFileSaverDialogImpl",
+          "description": "Rename Variable\towner : Inferred to frame : Inferred in method package NativeFileSaverDialogImpl(descriptor FileSaverDescriptor, parent Component) from class com.intellij.openapi.fileChooser.impl.NativeFileSaverDialogImpl",
           "validation": true
         },
         {

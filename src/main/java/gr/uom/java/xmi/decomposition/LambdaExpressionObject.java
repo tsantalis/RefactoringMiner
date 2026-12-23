@@ -95,12 +95,9 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 			if(param instanceof LangSingleVariableDeclaration) {
 				VariableDeclaration parameter = new VariableDeclaration(cu, sourceFolder, filePath, (LangSingleVariableDeclaration)param, this, activeVariableDeclarations, fileContent);
 				parameters.add(parameter);
-				//like an untyped Java lambda parameter, an implicitly typed C# lambda parameter has no UMLParameter
-				if(parameter.getType() != null) {
-					UMLParameter umlParameter = new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", ((LangSingleVariableDeclaration)param).isVarArgs());
-					umlParameter.setVariableDeclaration(parameter);
-					umlParameters.add(umlParameter);
-				}
+				UMLParameter umlParameter = new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", ((LangSingleVariableDeclaration)param).isVarArgs());
+				umlParameter.setVariableDeclaration(parameter);
+				umlParameters.add(umlParameter);
 			}
 		}
 		if(lambda.getBody() instanceof LangBlock) {
@@ -136,6 +133,9 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 			VariableDeclaration parameter = null;
 			if(param instanceof VariableDeclarationFragment) {
 				parameter = new VariableDeclaration(cu, sourceFolder, filePath, (VariableDeclarationFragment)param, this, activeVariableDeclarations, javaFileContent);
+				UMLParameter umlParameter = new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", false);
+				umlParameter.setVariableDeclaration(parameter);
+				umlParameters.add(umlParameter);
 			}
 			else if(param instanceof SingleVariableDeclaration) {
 				parameter = new VariableDeclaration(cu, sourceFolder, filePath, (SingleVariableDeclaration)param, this, activeVariableDeclarations, javaFileContent);

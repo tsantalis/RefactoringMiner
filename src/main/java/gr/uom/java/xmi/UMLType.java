@@ -475,6 +475,16 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return this.LANG == null || type.LANG == null || this.LANG.equals(type.LANG);
 	}
 
+	//the type is left to be inferred, either without a written type, or with a keyword in its place, i.e., var in Java and C#, and auto in C++
+	public boolean isInferred() {
+		return false;
+	}
+
+	//no type is written on both sides, with the same operators, i.e., var x and x -> ... in C#, but not auto and const auto& in C++
+	public boolean bothInferred(UMLType type) {
+		return isInferred() && type.isInferred() && equalOperators(type);
+	}
+
 	//the types this type consists of, in the order they are written
 	protected List<UMLType> components() {
 		return typeArguments;
@@ -570,6 +580,15 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			arguments.add(text.substring(start));
 		}
 		return arguments;
+	}
+
+	/**
+	 * @return the type of a declaration without a written type, located at the declaration
+	 */
+	public static UMLType inferredType(LocationInfo location) {
+		UMLType type = new InferredType();
+		type.locationInfo = location;
+		return type;
 	}
 
 	/**

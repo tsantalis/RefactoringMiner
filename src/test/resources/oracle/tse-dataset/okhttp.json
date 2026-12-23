@@ -342,7 +342,13 @@
           "validation": false
         }
       ],
-      "baseline": []
+      "baseline": [
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tsuppressedExceptions : Throwable[] to suppressedExceptions : Inferred in method public getConnectionIOException_multiple() : void from class okhttp3.internal.connection.RouteExceptionTest",
+          "validation": true
+        }
+      ]
     },
     {
       "repository": "https://github.com/square/okhttp.git",

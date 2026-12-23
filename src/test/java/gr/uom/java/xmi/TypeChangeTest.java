@@ -12,7 +12,9 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import gr.uom.java.xmi.decomposition.ObjectCreation;
+import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import org.junit.jupiter.api.Test;
+import org.refactoringminer.api.Refactoring;
 
 import gr.uom.java.xmi.diff.ChangeVariableTypeRefactoring;
 
@@ -337,6 +339,41 @@ public class TypeChangeTest {
 	private static String createdClass(String path, String source) throws Exception {
 		UMLType type = ((ObjectCreation)model(path, source).getClassList().get(0).getOperations().get(0).getAllCreations().get(0)).getType();
 		return type + ": " + source.substring(type.getLocationInfo().getStartOffset(), type.getLocationInfo().getEndOffset());
+	}
+
+	//a declaration without a written type is inferred in every language, also when a keyword is written in its place
+	@Test
+	public void inferredTypes() throws Exception {
+		assertEquals(List.of("var", "Inferred"), inferredVariables("a/A.java", "class C { void f() { var x = g(); int y = 1; h(z -> z); } }"));
+		assertEquals(List.of("var", "Inferred"), inferredVariables("a/A.cs", "class C { void F() { var x = G(); int y = 1; H(z => z); } }"));
+		assertEquals(List.of("auto"), inferredVariables("a/a.cpp", "void f() { auto x = g(); int y = 1; }"));
+		assertEquals(List.of("Inferred"), inferredVariables("a/a.kt", "fun f() { val x = g(); val y: Int = 1 }"));
+		assertEquals(List.of("Inferred"), inferredVariables("a/a.ts", "function f() { const x = g(); const y: number = 1; }"));
+		assertEquals(List.of("Inferred", "Inferred"), inferredVariables("a/a.py", "def f(p):\n    x = g()\n    y: int = 1\n"));
+		assertEquals(List.of("Inferred"), inferredVariables("a/src/a.rs", "fn f() { let x = g(); let y: i32 = 1; }"));
+		assertEquals("Inferred", model("a/a.py", "def f(p):\n    return p\n").getClassList().get(0).getOperations().get(0).getReturnParameter().getType().toString());
+	}
+
+	//a change between two inferred types is only a change of their operators
+	@Test
+	public void changesOfInferredTypes() throws Exception {
+		assertTrue(UMLType.syntheticType("var", Constants.CSHARP).bothInferred(new InferredType()));
+		assertFalse(UMLType.syntheticType("int", Constants.CSHARP).bothInferred(new InferredType()));
+		List<Refactoring> refactorings = model("a/a.cpp", "void f() { auto x = g(); h(x); }").diff(model("a/a.cpp", "void f() { const auto& x = g(); h(x); }")).getRefactorings();
+		assertEquals(List.of("Change Variable Type"), refactorings.stream().map(r -> r.getRefactoringType().getDisplayName()).toList());
+	}
+
+	private static List<String> inferredVariables(String path, String source) throws Exception {
+		List<String> types = new ArrayList<>();
+		UMLOperation operation = model(path, source).getClassList().get(0).getOperations().get(0);
+		List<VariableDeclaration> variables = new ArrayList<>(operation.getAllVariableDeclarations());
+		operation.getAllLambdas().forEach(lambda -> variables.addAll(lambda.getParameters()));
+		for(VariableDeclaration variable : new java.util.LinkedHashSet<>(variables)) {
+			if(variable.getType().isInferred()) {
+				types.add(variable.getType().toString());
+			}
+		}
+		return types;
 	}
 
 	@Test

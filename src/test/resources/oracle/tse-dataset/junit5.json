@@ -92,7 +92,7 @@
       "commonRefactoring": [
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\ttype : null to it : null in method protected printDeclarationSection(statuses Set<Status>, status Status, declarations List<Declaration>, out PrintWriter) : void from class org.junit.api.tools.AbstractApiReportWriter",
+          "description": "Rename Variable\ttype : Inferred to it : Inferred in method protected printDeclarationSection(statuses Set<Status>, status Status, declarations List<Declaration>, out PrintWriter) : void from class org.junit.api.tools.AbstractApiReportWriter",
           "validation": true
         }
       ],
@@ -202,6 +202,11 @@
         {
           "type": "CHANGE_TYPE_DECLARATION_KIND",
           "description": "Change Type Declaration Kind\tclass to record in type org.junit.api.tools.ApiReport",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tstatus : Status to status : Inferred in method public main(args String...) : void from class org.junit.api.tools.ApiReportGenerator",
           "validation": true
         }
       ]
@@ -1740,19 +1745,19 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tuidList : null to testMethodNames : null in method package testWatcherIsInvokedForTestMethodsInTopLevelAndNestedTestClasses() : void from class org.junit.jupiter.engine.extension.TestWatcherTests",
+          "description": "Rename Variable\tuidList : Inferred to testMethodNames : Inferred in method package testWatcherIsInvokedForTestMethodsInTopLevelAndNestedTestClasses() : void from class org.junit.jupiter.engine.extension.TestWatcherTests",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tuidList : null to testMethodNames : null in method package testWatcherIsInvokedForRepeatedTestMethods() : void from class org.junit.jupiter.engine.extension.TestWatcherTests",
+          "description": "Rename Variable\tuidList : Inferred to testMethodNames : Inferred in method package testWatcherIsInvokedForRepeatedTestMethods() : void from class org.junit.jupiter.engine.extension.TestWatcherTests",
           "validation": true
         }
       ],
       "ourApproach": [
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tmethodName : null to testWatcherMethod : null in method package testWatcherIsInvokedForRepeatedTestMethods() : void from class org.junit.jupiter.engine.extension.TestWatcherTests",
+          "description": "Rename Variable\tmethodName : Inferred to testWatcherMethod : Inferred in method package testWatcherIsInvokedForRepeatedTestMethods() : void from class org.junit.jupiter.engine.extension.TestWatcherTests",
           "validation": true
         }
       ],

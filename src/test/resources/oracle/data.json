@@ -93128,7 +93128,7 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable entry : null to layout : null in method public getLayouts(session Session, table TableHandle, constraint Constraint<ColumnHandle>, desiredColumns Optional<Set<ColumnHandle>>) : List<TableLayoutResult> from class com.facebook.presto.metadata.MetadataManager",
+        "description": "Rename Variable entry : Inferred to layout : Inferred in method public getLayouts(session Session, table TableHandle, constraint Constraint<ColumnHandle>, desiredColumns Optional<Set<ColumnHandle>>) : List<TableLayoutResult> from class com.facebook.presto.metadata.MetadataManager",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -114037,7 +114037,14 @@
         "validators": null
     }, {
         "type": "Rename Variable",
-        "description": "Rename Variable extension : null to callback : BeforeAllCallback in method private invokeBeforeAllCallbacks(registry ExtensionRegistry, context ContainerExtensionContext, throwableCollector ThrowableCollector) : void from class org.junit.jupiter.engine.descriptor.ClassTestDescriptor",
+        "description": "Rename Variable extension : Inferred to callback : BeforeAllCallback in method private invokeBeforeAllCallbacks(registry ExtensionRegistry, context ContainerExtensionContext, throwableCollector ThrowableCollector) : void from class org.junit.jupiter.engine.descriptor.ClassTestDescriptor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type extension : Inferred to callback : BeforeAllCallback in method private invokeBeforeAllCallbacks(registry ExtensionRegistry, context ContainerExtensionContext, throwableCollector ThrowableCollector) : void from class org.junit.jupiter.engine.descriptor.ClassTestDescriptor",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

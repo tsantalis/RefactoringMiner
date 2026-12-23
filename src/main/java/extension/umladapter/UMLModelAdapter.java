@@ -405,9 +405,11 @@ public class UMLModelAdapter {
 
         processComments(methodDecl, sourceFolder, filePath, umlOperation);
 
-        //a function without a return type annotation has the type Object or None, depending on whether it returns a value, located at the function
+        //a function without a return type annotation has an inferred type or None, depending on whether it returns a value, located at the function
+        LocationInfo functionLocation = new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE);
         UMLType returnType = methodDecl.getReturnType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, methodDecl.getReturnType()) :
-                UMLType.namedType(methodDecl.getReturnTypeAnnotation(), new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE), PathFileUtils.getLang(filePath));
+                methodDecl.getReturnTypeAnnotation() != null ? UMLType.namedType(methodDecl.getReturnTypeAnnotation(), functionLocation, PathFileUtils.getLang(filePath)) :
+                UMLType.inferredType(functionLocation);
         umlOperation.addParameter(new UMLParameter("", returnType, "return", false));
 
         OperationBody opBody = new LangOperationBody(
@@ -581,7 +583,7 @@ public class UMLModelAdapter {
             );
             UMLAttribute attribute = new UMLAttribute(
                     attributeName,
-                    assignment.getDeclaredType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, assignment.getDeclaredType()) : UMLType.syntheticType("Object", PathFileUtils.getLang(filePath)),
+                    assignment.getDeclaredType() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, assignment.getDeclaredType()) : new InferredType(),
                     attributeLocationInfo,
                     typeDeclaration.getName()
             );

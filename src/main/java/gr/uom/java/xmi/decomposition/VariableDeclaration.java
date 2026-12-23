@@ -143,6 +143,7 @@ import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.LocationInfoProvider;
 import gr.uom.java.xmi.TypeScriptFileProcessor;
 import gr.uom.java.xmi.UMLAnnotation;
+import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLJavadoc;
 import gr.uom.java.xmi.UMLModifier;
@@ -421,11 +422,10 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		// Extract type from parameter
 		if (param.getType() != null) {
 			this.type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, param.getType());
-		} else if (csharp && codeElementType == LocationInfo.CodeElementType.LAMBDA_EXPRESSION_PARAMETER) {
-			//an implicitly typed C# lambda parameter has no type, like an untyped Java lambda parameter
-			this.type = null;
+		} else if (param.isEnumConstant() && container instanceof UMLAttribute enumConstant) {
+			this.type = enumConstant.getType();
 		} else {
-			this.type = UMLType.syntheticType("Object", LANG); // Default for untyped Python parameters
+			this.type = new InferredType();
 		}
 
 		this.varargsParameter = param.isVarArgs();
@@ -501,7 +501,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		} else {
 			signature.append(variableName);
 		}
-		if (type != null && !type.toString().equals("Object")) {
+		if (type != null && !(type instanceof InferredType)) {
 			signature.append(": ").append(type.toString());
 		}
 		this.actualSignature = signature.toString();
@@ -653,7 +653,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		}
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, assignment, elementType);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
-		this.type = UMLType.syntheticType("Object", LANG); // Default type for Python attributes
+		this.type = new InferredType();
 
 		// No annotations or modifiers for simple assignments
 		this.annotations = new ArrayList<>();
@@ -700,7 +700,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 
 		StringBuilder signature = new StringBuilder();
 		signature.append(variableName);
-		if (!type.toString().equals("Object")) {
+		if (!(type instanceof InferredType)) {
 			signature.append(": ").append(type.toString());
 		}
 		this.actualSignature = signature.toString();
@@ -760,6 +760,10 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 			if(startSignatureOffset == -1) {
 				startSignatureOffset = astType.getStartPosition();
 			}
+		}
+		//a lambda parameter without a type, i.e., x in x -> x + 1
+		else {
+			this.type = new InferredType();
 		}
 		if(startSignatureOffset == -1) {
 			startSignatureOffset = fragment.getName().getStartPosition();
@@ -995,7 +999,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
         sb.append(variableName);
-        if(LANG.equals(Constants.PYTHON) && type.getClassType().equals("Object")) {
+        if(LANG.equals(Constants.PYTHON) && type instanceof InferredType) {
         	return sb.toString();
         }
         sb.append(" : ");
@@ -1012,7 +1016,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 	public String toQualifiedString() {
 		StringBuilder sb = new StringBuilder();
         sb.append(variableName);
-        if(LANG.equals(Constants.PYTHON) && type.getClassType().equals("Object")) {
+        if(LANG.equals(Constants.PYTHON) && type instanceof InferredType) {
         	return sb.toString();
         }
         sb.append(" : ");
@@ -1149,12 +1153,9 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		return false;
 	}
 
-	//the type is written in the code, unlike the inferred type of an unannotated TypeScript or Kotlin parameter, or the Object of an unannotated Python one
+	//the type is written in the code, unlike the inferred type of an unannotated TypeScript, Kotlin or Python parameter
 	public boolean hasDeclaredType() {
-		if(type == null || type instanceof InferredType) {
-			return false;
-		}
-		return !(LANG.equals(Constants.PYTHON) && type.getClassType().equals("Object"));
+		return type != null && !(type instanceof InferredType);
 	}
 
 	public boolean equalQualifiedType(VariableDeclaration other) {

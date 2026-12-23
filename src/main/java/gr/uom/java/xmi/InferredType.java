@@ -1,10 +1,8 @@
 package gr.uom.java.xmi;
 
 /**
- * Represents missing type from variable/property/methodReturn that is inferred by Kotlin
- * fun add(a: Int, b: Int) = a + b
- * val PI = 3.14159
- * var counter = 0
+ * Represents the missing type of a variable, a property or a returned value, for which no type is written in the code, i.e.,
+ * val PI = 3.14159 in Kotlin, const x = f() in TypeScript, def add(a, b) in Python
  */
 public class InferredType extends UMLType {
 	@Override
@@ -30,5 +28,16 @@ public class InferredType extends UMLType {
 	@Override
 	public String getClassType() {
 		return "Inferred";
+	}
+
+	@Override
+	public boolean isInferred() {
+		return true;
+	}
+
+	//the type is not known, so it can be any type
+	@Override
+	public boolean compatibleTypes(UMLType type) {
+		return true;
 	}
 }

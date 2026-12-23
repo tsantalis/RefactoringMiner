@@ -1600,17 +1600,17 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tbuilder : null to b : null in method package setup() : void from class org.hibernate.search.integrationtest.mapper.pojo.work.PojoIndexingPlanBaseIT",
+          "description": "Rename Variable\tbuilder : Inferred to b : Inferred in method package setup() : void from class org.hibernate.search.integrationtest.mapper.pojo.work.PojoIndexingPlanBaseIT",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tc : null to ctx : null in method package binder_inheritance() : void from class org.hibernate.search.integrationtest.mapper.pojo.loading.EntityLoadingBinderInheritanceIT",
+          "description": "Rename Variable\tc : Inferred to ctx : Inferred in method package binder_inheritance() : void from class org.hibernate.search.integrationtest.mapper.pojo.loading.EntityLoadingBinderInheritanceIT",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tc : null to ctx : null in method package inheritance_explicitName() : void from class org.hibernate.search.integrationtest.mapper.pojo.loading.EntityLoadingBinderInheritanceIT",
+          "description": "Rename Variable\tc : Inferred to ctx : Inferred in method package inheritance_explicitName() : void from class org.hibernate.search.integrationtest.mapper.pojo.loading.EntityLoadingBinderInheritanceIT",
           "validation": true
         },
         {
@@ -1903,7 +1903,7 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\ttype : null to typeId : null in method public conditionalExpression(typeContext PojoLoadingTypeContext<?>) : Optional<ConditionalExpression> from class org.hibernate.search.mapper.orm.massindexing.impl.HibernateOrmMassIndexingContext",
+          "description": "Rename Variable\ttype : Inferred to typeId : Inferred in method public conditionalExpression(typeContext PojoLoadingTypeContext<?>) : Optional<ConditionalExpression> from class org.hibernate.search.mapper.orm.massindexing.impl.HibernateOrmMassIndexingContext",
           "validation": true
         },
         {
@@ -3040,7 +3040,7 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tclazz : null to superTypeIdentifier : null in method private registerSuperTypes(bySuperType Map<PojoRawTypeIdentifier<?>,Set<T>>, entityType PojoRawTypeModel<?>, value T) : void from class org.hibernate.search.mapper.pojo.mapping.impl.PojoTypeManagerContainer.Builder",
+          "description": "Rename Variable\tclazz : Inferred to superTypeIdentifier : Inferred in method private registerSuperTypes(bySuperType Map<PojoRawTypeIdentifier<?>,Set<T>>, entityType PojoRawTypeModel<?>, value T) : void from class org.hibernate.search.mapper.pojo.mapping.impl.PojoTypeManagerContainer.Builder",
           "validation": true
         },
         {

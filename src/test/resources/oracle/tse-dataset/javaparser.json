@@ -332,7 +332,7 @@
       "baseline": [
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tsubListMetaModel : PropertyMetaModel to listMetaModel : null in method public output(node Node, name String, level int, builder StringBuilder) : void from class com.github.javaparser.printer.XmlPrinter",
+          "description": "Rename Variable\tsubListMetaModel : PropertyMetaModel to listMetaModel : Inferred in method public output(node Node, name String, level int, builder StringBuilder) : void from class com.github.javaparser.printer.XmlPrinter",
           "validation": true
         },
         {
@@ -348,6 +348,11 @@
         {
           "type": "REPLACE_LOOP_WITH_PIPELINE",
           "description": "Replace Loop With Pipeline\tfor(subNodeMetaModel: subNodes) with allPropertyMetaModels.stream().filter(PropertyMetaModel::isNode).filter(PropertyMetaModel::isSingular).filter(nonNullNode).forEach(subNodeMetaModel -> { in method public output(node Node, name String, level int, builder StringBuilder) : void from class com.github.javaparser.printer.XmlPrinter",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tsubListMetaModel : PropertyMetaModel to listMetaModel : Inferred in method public output(node Node, name String, level int, builder StringBuilder) : void from class com.github.javaparser.printer.XmlPrinter",
           "validation": true
         }
       ]

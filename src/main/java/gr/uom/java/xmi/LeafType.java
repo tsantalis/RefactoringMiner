@@ -253,6 +253,11 @@ public class LeafType extends UMLType implements Cloneable {
 	}
 
 	@Override
+	public boolean isInferred() {
+		return LANG.equals(Constants.CPP) ? classType.equals("auto") : (LANG.equals(Constants.JAVA) || LANG.equals(Constants.CSHARP)) && classType.equals("var");
+	}
+
+	@Override
 	public boolean compatibleTypes(UMLType type) {
 		if(this.getClass() == type.getClass()) {
 			LeafType leafType = (LeafType)type;
@@ -271,7 +276,7 @@ public class LeafType extends UMLType implements Cloneable {
 					(this.getClassType().equals("List") && leafType.getClassType().equals("Set") && this.getTypeArguments().equals(leafType.getTypeArguments())) ||
 					(this.getClassType().equals("ArrayList") && leafType.getClassType().equals("LinkedHashSet") && this.getTypeArguments().equals(leafType.getTypeArguments()));
 		}
-		return false;
+		return type instanceof InferredType;
 	}
 
 	public boolean pluralClassType(UMLType type) {

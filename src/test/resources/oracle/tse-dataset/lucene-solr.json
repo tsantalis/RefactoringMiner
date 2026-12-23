@@ -204,6 +204,11 @@
           "type": "CHANGE_VARIABLE_TYPE",
           "description": "Change Variable Type\tmapping : IntsRefFSTEnum.InputOutput<IntsRef> to mapping : InputOutput<IntsRef> in method private findSimilarDictionaryEntries(word String, originalCase WordCase) : List<Weighted<Root<String>>> from class org.apache.lucene.analysis.hunspell.GeneratingSuggester",
           "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tkey : Inferred to key : IntsRef in method private findSimilarDictionaryEntries(word String, originalCase WordCase) : List<Weighted<Root<String>>> from class org.apache.lucene.analysis.hunspell.GeneratingSuggester",
+          "validation": true
         }
       ]
     },
@@ -313,7 +318,7 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\ts : null to candidate : String in method package suggest(word String, wordCase WordCase) : boolean from class org.apache.lucene.analysis.hunspell.ModifyingSuggester",
+          "description": "Rename Variable\ts : Inferred to candidate : String in method package suggest(word String, wordCase WordCase) : boolean from class org.apache.lucene.analysis.hunspell.ModifyingSuggester",
           "validation": true
         },
         {
@@ -324,6 +329,11 @@
         {
           "type": "REPLACE_ATTRIBUTE_WITH_VARIABLE",
           "description": "Replace Attribute With Variable\thasGoodSuggestions : boolean to hasGoodSuggestions : boolean in method private tryVariationsOf(word String) : boolean from class org.apache.lucene.analysis.hunspell.ModifyingSuggester",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\ts : Inferred to candidate : String in method package suggest(word String, wordCase WordCase) : boolean from class org.apache.lucene.analysis.hunspell.ModifyingSuggester",
           "validation": true
         }
       ]
@@ -526,6 +536,16 @@
         {
           "type": "CHANGE_VARIABLE_TYPE",
           "description": "Change Variable Type\tch : char to ch : int in method package nextArc(fst FST<IntsRef>, arc FST.Arc<IntsRef>, reader FST.BytesReader, output IntsRef, ch int) : IntsRef from class org.apache.lucene.analysis.hunspell.Dictionary",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tprefixId : int to prefixId : Inferred in method private expandRoot(root Root<String>, misspelled String) : List<String> from class org.apache.lucene.analysis.hunspell.GeneratingSuggester",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tsuffixId : int to suffixId : Inferred in method private expandRoot(root Root<String>, misspelled String) : List<String> from class org.apache.lucene.analysis.hunspell.GeneratingSuggester",
           "validation": true
         }
       ]
@@ -823,6 +843,11 @@
         {
           "type": "EXTRACT_OPERATION",
           "description": "Extract Method\tprivate hasQuickSuggestions(speller Hunspell, word String) : boolean extracted from private checkSuggestionPerformance(code String, wordCount int) : void in class org.apache.lucene.analysis.hunspell.TestPerformance",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\tw : Inferred to word : String in method private hasQuickSuggestions(speller Hunspell, word String) : boolean from class org.apache.lucene.analysis.hunspell.TestPerformance",
           "validation": true
         }
       ]

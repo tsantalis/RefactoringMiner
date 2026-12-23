@@ -2358,6 +2358,13 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable c to b in method public lower_intrinsic_mutual_information_directed(dist, X, Y, Z, rv_mode) from class multivariate.secret_key_agreement.trivial_bounds.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {
@@ -4527,7 +4534,7 @@
         "validators": null
     }, {
         "type": "Change Return Type",
-        "description": "Change Return Type None to Object in method protected _build_pool_hparams() from class modules.encoders.conv_encoders.SimpleConv1DEncoder",
+        "description": "Change Return Type None to Inferred in method protected _build_pool_hparams() from class modules.encoders.conv_encoders.SimpleConv1DEncoder",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

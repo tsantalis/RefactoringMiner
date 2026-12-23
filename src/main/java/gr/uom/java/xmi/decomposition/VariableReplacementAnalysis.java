@@ -2693,7 +2693,7 @@ public class VariableReplacementAnalysis {
 					skip = true;
 				}
 			}
-			if(!skip) {
+			if(!skip && !variableDeclaration1.getType().bothInferred(variableDeclaration2.getType())) {
 				if(!variableDeclaration1.unchangedObjectPatternMember(variableDeclaration2) &&
 						(!equalType(variableDeclaration2, variableDeclaration1) || !variableDeclaration1.getType().unchanged(variableDeclaration2.getType()) || !typeArguments1.equals(typeArguments2))) {
 					skip = variableDeclaration1.isParameter() && variableDeclaration2.isParameter() && !operation1.getParameterDeclarationList().contains(variableDeclaration1) && !operation2.getParameterDeclarationList().contains(variableDeclaration2);

@@ -258,7 +258,7 @@ final class DependencyRelations {
       String path = declarationLocation.getFilePath();
       usedNodeRelations.pushUsedNodes(usesUsedNodes, accessNodes, editingAccessNodes, declarationLocation,
               tree -> rmIndex.declaringTree(srcDst, path, tree),
-              rmIndex.isLambdaParameter(srcDst, path, local) && local.getType() == null, srcDst);
+              rmIndex.isLambdaParameter(srcDst, path, local) && !local.hasDeclaredType(), srcDst);
       pushDefiningNodes(usesUsedNodes, local, fragments, umlModel, srcDst);
     }
   }

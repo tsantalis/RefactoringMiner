@@ -10879,12 +10879,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	//the stricter check for a declaration taken from another mapping, i.e., std::unique_ptr<AutotunerCacheInterface> autotuner_cache; for auto autotuner_cache = ...;
 	private static boolean sameOrInferredDeclarationTypes(VariableDeclaration declaration1, VariableDeclaration declaration2) {
 		return declaration1.getType() != null && declaration2.getType() != null &&
-				(declaration1.getType().equals(declaration2.getType()) || inferredType(declaration1) || inferredType(declaration2));
-	}
-
-	private static boolean inferredType(VariableDeclaration declaration) {
-		String classType = declaration.getType().getClassType();
-		return classType.equals("var") || classType.equals("auto");
+				(declaration1.getType().equals(declaration2.getType()) || declaration1.getType().isInferred() || declaration2.getType().isInferred());
 	}
 
 	private boolean checkForSplitVariableDeclaration(AbstractCodeFragment leaf1, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,

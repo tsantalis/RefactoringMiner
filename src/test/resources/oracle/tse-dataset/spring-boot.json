@@ -117,17 +117,17 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\thostName : null to serverName : null in method private createServerNameSslProviders(serverNameSslBundles Map<String,SslBundle>) : Map<String,SslProvider> from class org.springframework.boot.web.embedded.netty.SslServerCustomizer",
+          "description": "Rename Variable\thostName : Inferred to serverName : Inferred in method private createServerNameSslProviders(serverNameSslBundles Map<String,SslBundle>) : Map<String,SslProvider> from class org.springframework.boot.web.embedded.netty.SslServerCustomizer",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\thostName : null to serverName : null in method private configureSsl(protocol AbstractHttp11JsseProtocol<?>, sslBundle SslBundle, serverNameSslBundles Map<String,SslBundle>) : void from class org.springframework.boot.web.embedded.tomcat.SslConnectorCustomizer",
+          "description": "Rename Variable\thostName : Inferred to serverName : Inferred in method private configureSsl(protocol AbstractHttp11JsseProtocol<?>, sslBundle SslBundle, serverNameSslBundles Map<String,SslBundle>) : void from class org.springframework.boot.web.embedded.tomcat.SslConnectorCustomizer",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tserver : null to serverName : null in method private createSslContext() : SSLContext from class org.springframework.boot.web.embedded.undertow.SslBuilderCustomizer",
+          "description": "Rename Variable\tserver : Inferred to serverName : Inferred in method private createSslContext() : SSLContext from class org.springframework.boot.web.embedded.undertow.SslBuilderCustomizer",
           "validation": true
         }
       ],
@@ -139,7 +139,7 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tdomainName : null to serverName : null in method private applySecurity(spec SslContextSpec) : void from class org.springframework.boot.web.embedded.netty.SslServerCustomizer",
+          "description": "Rename Variable\tdomainName : Inferred to serverName : Inferred in method private applySecurity(spec SslContextSpec) : void from class org.springframework.boot.web.embedded.netty.SslServerCustomizer",
           "validation": true
         },
         {
@@ -391,12 +391,12 @@
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tasciidoctorTask : null to antoraTask : null in method private apply(project Project, antoraPlugin AntoraPlugin) : void from class org.springframework.boot.build.AntoraConventions",
+          "description": "Rename Variable\tasciidoctorTask : Inferred to antoraTask : Inferred in method private apply(project Project, antoraPlugin AntoraPlugin) : void from class org.springframework.boot.build.AntoraConventions",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tasciidoctorPlugin : null to javaBasePlugin : null in method private configureAntoraTask(project Project, antoraTask AntoraTask, generateAntoraPlaybookTask GenerateAntoraPlaybook) : void from class org.springframework.boot.build.AntoraConventions",
+          "description": "Rename Variable\tasciidoctorPlugin : Inferred to javaBasePlugin : Inferred in method private configureAntoraTask(project Project, antoraTask AntoraTask, generateAntoraPlaybookTask GenerateAntoraPlaybook) : void from class org.springframework.boot.build.AntoraConventions",
           "validation": true
         },
         {
@@ -460,17 +460,17 @@
       "ourApproach": [
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tzipEntry : null to jarEntry : null in method private extractLibraries(fileResolver FileResolver, jarStructure JarStructure, options Map<Option,String>) : void from class org.springframework.boot.jarmode.tools.ExtractCommand",
+          "description": "Rename Variable\tzipEntry : Inferred to jarEntry : Inferred in method private extractLibraries(fileResolver FileResolver, jarStructure JarStructure, options Map<Option,String>) : void from class org.springframework.boot.jarmode.tools.ExtractCommand",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tzipEntry : null to jarEntry : null in method private extractArchive(fileResolver FileResolver, entryNameTransformer EntryNameTransformer) : void from class org.springframework.boot.jarmode.tools.ExtractCommand",
+          "description": "Rename Variable\tzipEntry : Inferred to jarEntry : Inferred in method private extractArchive(fileResolver FileResolver, entryNameTransformer EntryNameTransformer) : void from class org.springframework.boot.jarmode.tools.ExtractCommand",
           "validation": true
         },
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tzipEntry : null to jarEntry : null in method private createApplication(jarStructure JarStructure, fileResolver FileResolver, options Map<Option,String>) : void from class org.springframework.boot.jarmode.tools.ExtractCommand",
+          "description": "Rename Variable\tzipEntry : Inferred to jarEntry : Inferred in method private createApplication(jarStructure JarStructure, fileResolver FileResolver, options Map<Option,String>) : void from class org.springframework.boot.jarmode.tools.ExtractCommand",
           "validation": true
         },
         {
@@ -1120,7 +1120,7 @@
       "baseline": [
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tkey : null to name : null in method package postSpans(endpoint URI, headers HttpHeaders, body byte[]) : void from class org.springframework.boot.actuate.autoconfigure.tracing.zipkin.ZipkinHttpClientSender",
+          "description": "Rename Variable\tkey : Inferred to name : Inferred in method package postSpans(endpoint URI, headers HttpHeaders, body byte[]) : void from class org.springframework.boot.actuate.autoconfigure.tracing.zipkin.ZipkinHttpClientSender",
           "validation": true
         },
         {

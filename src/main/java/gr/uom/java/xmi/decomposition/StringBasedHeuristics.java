@@ -3887,8 +3887,8 @@ public class StringBasedHeuristics {
 		if(statement.getVariableDeclarations().size() != 1) {
 			return false;
 		}
-		VariableDeclaration declaration = statement.getVariableDeclarations().get(0);
-		return !declaration.hasDeclaredType() || declaration.getType().getClassType().equals("var");
+		UMLType type = statement.getVariableDeclarations().get(0).getType();
+		return type == null || type.isInferred();
 	}
 
 	//every argument is a literal on exactly one side, i.e., useRef(watchQueryOptions) and useRef(false)

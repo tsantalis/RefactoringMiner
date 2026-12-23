@@ -217,9 +217,8 @@ public class PyDeclarationASTBuilder extends PyBaseASTBuilder {
                     }
                 }
             }
-            if (hasReturn) {
-                methodDeclaration.setReturnTypeAnnotation("Object");
-            } else {
+            //the type of the returned value is inferred
+            if (!hasReturn) {
                 methodDeclaration.setReturnTypeAnnotation("None");
             }
         }

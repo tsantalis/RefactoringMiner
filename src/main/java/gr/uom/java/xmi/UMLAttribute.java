@@ -570,7 +570,7 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 
 	public String toString() {
 		StringBuilder sb = new StringBuilder();
-		if(LANG.equals(Constants.PYTHON) && type.getClassType().equals("Object")) {
+		if(LANG.equals(Constants.PYTHON) && type instanceof InferredType) {
 			sb.append(name);
 			return sb.toString();
 		}
@@ -584,7 +584,7 @@ public class UMLAttribute implements Comparable<UMLAttribute>, Serializable, Var
 
 	public String toQualifiedString() {
 		StringBuilder sb = new StringBuilder();
-		if(LANG.equals(Constants.PYTHON) && type.getClassType().equals("Object")) {
+		if(LANG.equals(Constants.PYTHON) && type instanceof InferredType) {
 			sb.append(name);
 			return sb.toString();
 		}

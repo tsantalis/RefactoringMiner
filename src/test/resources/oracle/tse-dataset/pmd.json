@@ -281,7 +281,7 @@
       "baseline": [
         {
           "type": "RENAME_VARIABLE",
-          "description": "Rename Variable\tdead : null to errorMessage : null in method public checkDeadLinks(rootDirectory Path) : void from class net.sourceforge.pmd.doc.internal.DeadLinksChecker",
+          "description": "Rename Variable\tdead : Inferred to errorMessage : Inferred in method public checkDeadLinks(rootDirectory Path) : void from class net.sourceforge.pmd.doc.internal.DeadLinksChecker",
           "validation": true
         }
       ]
@@ -847,6 +847,16 @@
         {
           "type": "EXTRACT_AND_MOVE_OPERATION",
           "description": "Extract And Move Method\tpublic createRuleViolation(theRule Rule, location FileLocation, message String, additionalInfo Map<String,String>) : ParametricRuleViolation extracted from package testDefaultStylesheet() : void in class net.sourceforge.pmd.renderers.XSLTRendererTest & moved to class net.sourceforge.pmd.reporting.InternalApiBridge",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\trv : RuleViolation to rv : Inferred in method package testCreateRV() : void from class net.sourceforge.pmd.AbstractRuleTest",
+          "validation": true
+        },
+        {
+          "type": "CHANGE_VARIABLE_TYPE",
+          "description": "Change Variable Type\trv : RuleViolation to rv : Inferred in method package testCreateRV2() : void from class net.sourceforge.pmd.AbstractRuleTest",
           "validation": true
         }
       ]

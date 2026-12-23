@@ -10930,7 +10930,7 @@
     "refactorings": [
       {
         "type": "Rename Attribute",
-        "description": "Rename Attribute REQUEST_NOT_ALLOW : Object to REQUEST_NOT_ALLOWED : Object in class API.API_Error",
+        "description": "Rename Attribute REQUEST_NOT_ALLOW : API_Error to REQUEST_NOT_ALLOWED : API_Error in class API.API_Error",
         "comment": "R4/R5 one per extracted fragment",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -10970,7 +10970,7 @@
       },
       {
         "type": "Rename Variable",
-        "description": "Rename Variable new_request : null to request : null in method private sendRequest(sendRequest HTTP.Request, success Action<HTTP.Response>, error Action<API.API_Error>, authToken bool) : HTTP.Request from class API.APIConnection",
+        "description": "Rename Variable new_request : Inferred to request : Inferred in method private sendRequest(sendRequest HTTP.Request, success Action<HTTP.Response>, error Action<API.API_Error>, authToken bool) : HTTP.Request from class API.APIConnection",
         "comment": "lambda parameter renamed (Rename Variable since lambda parameters are not parameters)",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -16253,7 +16253,7 @@
       },
       {
         "type": "Merge Variable",
-        "description": "Merge Variable [velocity : TargetVelocity, timelineTargetIcon : TargetIcon] to intent : null in method public DoAction(timeline Timeline) : void from class NotReaper.Tools.NRActionSetTargetHitsound",
+        "description": "Merge Variable [velocity : TargetVelocity, timelineTargetIcon : TargetIcon] to intent : Inferred in method public DoAction(timeline Timeline) : void from class NotReaper.Tools.NRActionSetTargetHitsound",
         "comment": "intent is the lambda parameter that existed before; velocity and timelineTargetIcon were moved and inlined [ISSUE-60]",
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
@@ -16269,7 +16269,7 @@
       },
       {
         "type": "Merge Variable",
-        "description": "Merge Variable [velocity : TargetVelocity, timelineTargetIcon : TargetIcon] to intent : null in method public UndoAction(timeline Timeline) : void from class NotReaper.Tools.NRActionSetTargetHitsound",
+        "description": "Merge Variable [velocity : TargetVelocity, timelineTargetIcon : TargetIcon] to intent : Inferred in method public UndoAction(timeline Timeline) : void from class NotReaper.Tools.NRActionSetTargetHitsound",
         "comment": "like R53 [ISSUE-60]",
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
@@ -20723,7 +20723,7 @@
       },
       {
         "type": "Rename Attribute",
-        "description": "Rename Attribute ScrollSpeed : Object to TextList : Object in class VRCOSC.Modules.ChatBoxText.ChatBoxTextModule.ChatBoxTextSetting",
+        "description": "Rename Attribute ScrollSpeed : ChatBoxTextSetting to TextList : ChatBoxTextSetting in class VRCOSC.Modules.ChatBoxText.ChatBoxTextModule.ChatBoxTextSetting",
         "comment": "the five setting keys were replaced by one TextList key, no rename",
         "validation": "FP",
         "detectionTools": "RefactoringMiner",

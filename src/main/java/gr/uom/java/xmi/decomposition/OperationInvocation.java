@@ -1,7 +1,6 @@
 package gr.uom.java.xmi.decomposition;
 
 import gr.uom.java.xmi.Constants;
-import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLAbstractClass;
@@ -633,11 +632,10 @@ public class OperationInvocation extends AbstractCall {
     			if(exactlyMatchingArgumentType(parameterType, inferredArgumentTypes.get(i))) {
     				originalExactlyMatchingArguments++;
     			}
-    			boolean pythonMatch = LANG.equals(Constants.PYTHON) && inferredArgumentTypes.get(i).toString().equals("Object");
     			if(!parameterType.getClassType().equals(inferredArgumentTypes.get(i).toString()) &&
     					!parameterType.toString().equals(inferredArgumentTypes.get(i).toString()) &&
     					!compatibleTypes(parameter, inferredArgumentTypes.get(i), classDiff, modelDiff) &&
-    					!pythonMatch && !templateParameterType(parameterType, operation)) {
+    					!templateParameterType(parameterType, operation)) {
     				return false;
     			}
     		}
@@ -907,7 +905,7 @@ public class OperationInvocation extends AbstractCall {
 			UMLModelDiff modelDiff, boolean varargsParameter) {
 		String type1 = parameterType.toString();
     	String type2 = type.toString();
-    	if(type instanceof InferredType || parameterType instanceof InferredType)
+    	if(type.isInferred() || parameterType.isInferred())
     		return true;
     	if(parameterType.getClassType().length() == 1) {
     		return true;
@@ -921,14 +919,8 @@ public class OperationInvocation extends AbstractCall {
     	if(type1.startsWith("int") && type2.startsWith("int")) {
     		return true;
     	}
-    	if(type2.matches("(const )?auto[*&]*")) {
-    		return true;
-    	}
     	//a C/C++ object pointer converts implicitly to a void pointer, i.e., set_uniq(&set->gen, set) calls set_uniq(set_rand_t *gen, const void *ptr) with set_t *set (zlib 40d05192)
     	if(type1.replaceAll("\\b(const|volatile)\\b|\\s", "").equals("void*") && type2.endsWith("*")) {
-    		return true;
-    	}
-    	if(type2.equals("var")) {
     		return true;
     	}
     	if(collectionMatch(parameterType, type))

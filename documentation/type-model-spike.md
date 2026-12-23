@@ -188,7 +188,11 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
   - `import('x').A<B>` keeps the name and the type arguments, `1` is not `'1'`, and `(A|B)[]` keeps its `[]` and its parentheses.
   - Of the 128,505 types of the 2,574 cached files, 10,498 have another text. Every type written in the source has a location, except for some class names in `new A()`.
   - The methods of a type alias with a changed number of parameters are matched like the ones of an interface, i.e., `withMockServices(mocks)` -> `withMockServices(mocks, options?)`.
-- [ ] 8. Java: the locations, and T7.
+- [x] 8. Java: the locations, and T7.
+  - Every type of the 41,380 cached files has a location; about 730,000 inner types had none. The time to build the models does not change.
+  - The type arguments of a qualified type belong to its right type, as in Kotlin, i.e., `A<X>.B<Y>` instead of `A<X>.B`. This is the only change in the text of the types, in 13 of the 4.3 million.
+  - T7 needed no change: `<?>` -> `<? extends X>` was already reported, because the reported types are also compared by their text.
+  - The 948 cached commits of the two datasets have the same 22,096 refactorings.
 - [ ] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag` and `equalOpeningClosingTags`. Rename the remaining one, so that its name says it is for types without a node.
 - [ ] 10. (T6) The AST diff of types by role.
 

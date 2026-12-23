@@ -33,8 +33,11 @@ public class TypeChangeTest {
 				java.util.List<A> ==> java.awt.List<A>
 				List<? extends A> ==> List<? super A>
 				List<?> ==> List<A>
+				List<?> ==> List<? extends A>
+				Map<K,List<? super A>> ==> Map<K,List<?>>
 				Outer.A ==> Outer.B
 				Outer.A<X> ==> Outer.A<Y>
+				Outer<X>.A<Y> ==> Outer<X>.A<Z>
 				""", Map.of());
 	}
 
@@ -297,11 +300,12 @@ public class TypeChangeTest {
 				""", Map.of());
 	}
 
-	//the source code at the location of every type inside the type of a parameter, or none if the inner type has no location;
+	//the source code at the location of every type inside the type of a parameter;
 	//the types made from text have the location of the whole type, and may keep the space before them
 	@Test
 	public void locationsOfInnerTypes() throws Exception {
-		assertEquals(List.of("K: none", "List<A>: none", "A: none"), innerTypes("a/A.java", "class C { void f(Map<K, List<A>> m) { } }"));
+		assertEquals(List.of("K: K", "List<A[]>: List<A[]>", "A[]: A[]"), innerTypes("a/A.java", "class C { void f(Map<K, List<A[]>> m) { } }"));
+		assertEquals(List.of("? extends O<X>.B<Y>: ? extends O<X>.B<Y>", "O<X>.B<Y>: O<X>.B<Y>", "O<X>: O<X>", "X: X", "B<Y>: B<Y>", "Y: Y"), innerTypes("a/A.java", "class C { void f(List<? extends O<X>.B<Y>> m) { } }"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.kt", "fun f(m: Map<K, List<A>>) { }"));
 		assertEquals(List.of("out N.B<C?>.D?: out N.B<C?>.D?", "N.B<C?>: N.B<C?>", "N: N", "B<C?>: B<C?>", "C?: C?", "D: D"), innerTypes("a/a.kt", "fun f(m: List<out N.B<C?>.D?>) { }"));
 		assertEquals(List.of("(suspend A.(B) -> C?)?: (suspend A.(b: B) -> C?)?", "A: A", "B: B", "C?: C?"), innerTypes("a/a.kt", "fun f(m: List<(suspend A.(b: B) -> C?)?>) { }"));

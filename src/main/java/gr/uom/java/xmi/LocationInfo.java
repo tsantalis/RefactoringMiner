@@ -129,11 +129,16 @@ public class LocationInfo {
 	}
 
 	public LocationInfo(CompilationUnit cu, String sourceFolder, String filePath, ASTNode node, CodeElementType codeElementType) {
+		this(cu, sourceFolder, filePath, node.getStartPosition(), node.getLength(), codeElementType);
+	}
+
+	//only for the parts of a type, which are not AST nodes, i.e., B<Y> in A<X>.B<Y>
+	LocationInfo(CompilationUnit cu, String sourceFolder, String filePath, int startOffset, int length, CodeElementType codeElementType) {
 		this.sourceFolder = sourceFolder;
 		this.filePath = filePath;
 		this.codeElementType = codeElementType;
-		this.startOffset = node.getStartPosition();
-		this.length = node.getLength();
+		this.startOffset = startOffset;
+		this.length = length;
 		this.endOffset = startOffset + length;
 
 		//lines are 1-based

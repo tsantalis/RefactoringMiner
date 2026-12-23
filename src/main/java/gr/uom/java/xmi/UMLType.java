@@ -59,6 +59,7 @@ import org.eclipse.jdt.core.dom.ArrayType;
 import org.eclipse.jdt.core.dom.CompilationUnit;
 import org.eclipse.jdt.core.dom.Dimension;
 import org.eclipse.jdt.core.dom.IntersectionType;
+import org.eclipse.jdt.core.dom.Name;
 import org.eclipse.jdt.core.dom.NameQualifiedType;
 import org.eclipse.jdt.core.dom.ParameterizedType;
 import org.eclipse.jdt.core.dom.QualifiedType;
@@ -855,6 +856,13 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return umlType;
 	}
 
+	//the name of a part of a qualified type, i.e., B in A<X>.B
+	private static LeafType extractTypeObject(CompilationUnit cu, String sourceFolder, String filePath, Name name) {
+		LeafType leafType = extractTypeObject(name.getFullyQualifiedName(), PathFileUtils.getLang(filePath));
+		((UMLType)leafType).locationInfo = new LocationInfo(cu, sourceFolder, filePath, name, CodeElementType.TYPE);
+		return leafType;
+	}
+
 	private static UMLType extractTypeObject(CompilationUnit cu, String sourceFolder, String filePath, Type type, String javaFileContent) {
 		if(type.isPrimitiveType() || type.isSimpleType()) {
 			LeafType leafType = extractTypeObject(stringify(type), PathFileUtils.getLang(filePath));
@@ -867,8 +875,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		}
 		else if(type instanceof QualifiedType) {
 			QualifiedType qualified = (QualifiedType)type;
-			UMLType leftType = extractTypeObject(cu, sourceFolder, filePath, qualified.getQualifier(), javaFileContent);
-			LeafType rightType = extractTypeObject(qualified.getName().getFullyQualifiedName(), PathFileUtils.getLang(filePath));
+			UMLType leftType = extractTypeObject(cu, sourceFolder, filePath, qualified.getQualifier(), 0, javaFileContent);
+			LeafType rightType = extractTypeObject(cu, sourceFolder, filePath, qualified.getName());
 			AnnotatableType annotatableType = (AnnotatableType)qualified;
 			List<Annotation> annotations = annotatableType.annotations();
 			for(Annotation annotation : annotations) {
@@ -878,8 +886,8 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		}
 		else if(type instanceof NameQualifiedType) {
 			NameQualifiedType nameQualified = (NameQualifiedType)type;
-			LeafType leftType = extractTypeObject(nameQualified.getQualifier().getFullyQualifiedName(), PathFileUtils.getLang(filePath));
-			LeafType rightType = extractTypeObject(nameQualified.getName().getFullyQualifiedName(), PathFileUtils.getLang(filePath));
+			LeafType leftType = extractTypeObject(cu, sourceFolder, filePath, nameQualified.getQualifier());
+			LeafType rightType = extractTypeObject(cu, sourceFolder, filePath, nameQualified.getName());
 			AnnotatableType annotatableType = (AnnotatableType)nameQualified;
 			List<Annotation> annotations = annotatableType.annotations();
 			for(Annotation annotation : annotations) {
@@ -891,7 +899,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			WildcardType wildcard = (WildcardType)type;
 			gr.uom.java.xmi.WildcardType myWildcardType = null;
 			if(wildcard.getBound() != null) {
-				UMLType bound = extractTypeObject(cu, sourceFolder, filePath, wildcard.getBound(), javaFileContent);
+				UMLType bound = extractTypeObject(cu, sourceFolder, filePath, wildcard.getBound(), 0, javaFileContent);
 				myWildcardType = new gr.uom.java.xmi.WildcardType(bound, wildcard.isUpperBound());
 			}
 			else {
@@ -920,10 +928,17 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		else if(type instanceof ParameterizedType) {
 			ParameterizedType parameterized = (ParameterizedType)type;
 			UMLType container = extractTypeObject(cu, sourceFolder, filePath, parameterized.getType(), javaFileContent);
-			container.parameterized = true;
+			UMLType genericType = container;
+			//the type arguments belong to the right type, as in Kotlin, i.e., B<Y> in A<X>.B<Y>
+			if(container instanceof CompositeType compositeType) {
+				genericType = compositeType.getRightType();
+				int startOffset = genericType.locationInfo.getStartOffset();
+				genericType.locationInfo = new LocationInfo(cu, sourceFolder, filePath, startOffset, type.getStartPosition() + type.getLength() - startOffset, CodeElementType.TYPE);
+			}
+			genericType.parameterized = true;
 			List<Type> typeArguments = parameterized.typeArguments();
 			for(Type argument : typeArguments) {
-				container.addTypeArgument(extractTypeObject(cu, sourceFolder, filePath, argument, javaFileContent));
+				genericType.addTypeArgument(extractTypeObject(cu, sourceFolder, filePath, argument, 0, javaFileContent));
 			}
 			return container;
 		}
@@ -932,7 +947,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			List<Type> types = union.types();
 			List<UMLType> umlTypes = new ArrayList<UMLType>();
 			for(Type unionType : types) {
-				umlTypes.add(extractTypeObject(cu, sourceFolder, filePath, unionType, javaFileContent));
+				umlTypes.add(extractTypeObject(cu, sourceFolder, filePath, unionType, 0, javaFileContent));
 			}
 			return new ListCompositeType(umlTypes, Kind.UNION);
 		}
@@ -941,7 +956,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			List<Type> types = intersection.types();
 			List<UMLType> umlTypes = new ArrayList<UMLType>();
 			for(Type unionType : types) {
-				umlTypes.add(extractTypeObject(cu, sourceFolder, filePath, unionType, javaFileContent));
+				umlTypes.add(extractTypeObject(cu, sourceFolder, filePath, unionType, 0, javaFileContent));
 			}
 			return new ListCompositeType(umlTypes, Kind.INTERSECTION);
 		}

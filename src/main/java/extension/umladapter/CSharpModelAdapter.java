@@ -63,6 +63,9 @@ public class CSharpModelAdapter {
             topLevelClasses.add(addClass(model, type, type.getNamespaceName(), filename, imports, fileContent, comments));
         }
         addFileComments(topLevelClasses, comments);
+        if (!topLevelClasses.isEmpty()) {
+            addFileDocumentation(topLevelClasses.get(0), filename, fileContent);
+        }
     }
 
     //the comments of the file outside its types, i.e., the license in #region License ... #endregion of Newtonsoft.Json before the using directives,
@@ -82,6 +85,22 @@ public class CSharpModelAdapter {
             }
             comments.removeAll(umlClass.getPackageDeclarationComments());
         }
+    }
+
+    //the /// lines at the start of the file are one Javadoc, like the /// lines before a declaration, i.e., the license
+    //from "OSVR-Unity Connection" to "</summary>" before the using directives of DisplayController.cs (OSVR-Unity 67cac9c8)
+    private static void addFileDocumentation(UMLClass firstClass, String filename, String fileContent) {
+        List<UMLComment> header = new ArrayList<>();
+        for (UMLComment comment : firstClass.getPackageDeclarationComments()) {
+            if (!header.isEmpty() && !comment.getLocationInfo().nextLine(header.get(header.size() - 1).getLocationInfo())) {
+                break;
+            }
+            header.add(comment);
+        }
+        List<UMLComment> documentation = new ArrayList<>(header);
+        firstClass.setPackageDeclarationJavadoc(javadoc(header, firstClass.getLocationInfo(), UMLAdapterUtil.extractSourceFolder(filename), filename, fileContent));
+        documentation.removeAll(header);
+        firstClass.getPackageDeclarationComments().removeAll(documentation);
     }
 
     private static List<UMLImport> imports(LangCompilationUnit compilationUnit, String filename, String fileContent) {

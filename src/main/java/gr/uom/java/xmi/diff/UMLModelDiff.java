@@ -5907,6 +5907,13 @@ public class UMLModelDiff {
 										}
 									}
 									else {
+										//a field accessed through the property replacing it becomes the backing field of the property, i.e., facade -> _facade of
+										//public Facade facade; -> public Facade Facade { get { return _facade; } }
+										UMLAttribute backingField = !a1.isProperty() ? diff.addedBackingField(a2) : null;
+										if(backingField != null) {
+											a2 = backingField;
+										}
+										refactorings.addAll(diff.renamedBackingField(a1, a2));
 										UMLAttributeDiff attributeDiff = new UMLAttributeDiff(a1, a2, diff, this);
 										if(!movedAttributeDiffList.contains(attributeDiff) && !a1.getClassName().equals(a2.getClassName())) {
 											movedAttributeDiffList.add(attributeDiff);

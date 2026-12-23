@@ -264,6 +264,65 @@ public abstract class UMLAbstractClassDiff {
 		return removedAttributes;
 	}
 
+	//the added field returned by the getter of an added property, which a field moved to this class becomes, i.e., private Dictionary<TSetting, bool> values;
+	//of public Dictionary<TSetting, bool> Values { get { return values; } }, when the settings of a subclass are pulled up as values
+	public UMLAttribute addedBackingField(UMLAttribute property) {
+		if(!addedAttributes.contains(property) || property.getCustomGetter().isEmpty()) {
+			return null;
+		}
+		String backingName = returnedAttributeName(property.getCustomGetter().get());
+		if(backingName == null || backingName.equals(property.getName())) {
+			return null;
+		}
+		UMLAttribute backingField = nextClass.attributeWithName(backingName);
+		return backingField != null && !backingField.isProperty() && addedAttributes.contains(backingField) ? backingField : null;
+	}
+
+	//the attribute returned by the last return statement of a getter, i.e., return m_x; of get { return m_x; } and of => m_x,
+	//or return cache; of a getter that creates the cached value first
+	static String returnedAttributeName(UMLOperation getter) {
+		if(getter.getBody() == null) {
+			return null;
+		}
+		String returned = null;
+		for(AbstractCodeFragment leaf : getter.getBody().getCompositeStatement().getLeaves()) {
+			if(leaf.getLocationInfo().getCodeElementType().equals(CodeElementType.RETURN_STATEMENT)) {
+				returned = leaf.getString();
+			}
+		}
+		if(returned == null || !returned.startsWith(getter.getLANG().RETURN_SPACE)) {
+			return null;
+		}
+		String expression = returned.substring(getter.getLANG().RETURN_SPACE.length()).trim();
+		if(expression.endsWith(";")) {
+			expression = expression.substring(0, expression.length() - 1).trim();
+		}
+		if(expression.startsWith(getter.getLANG().THIS_DOT)) {
+			expression = expression.substring(getter.getLANG().THIS_DOT.length());
+		}
+		return expression.matches("[A-Za-z_][A-Za-z0-9_]*") ? expression : null;
+	}
+
+	//the backing fields of a renamed property, renamed with it, i.e., m_HandleFlags -> m_SelectionFlags of
+	//public HandleFlags handleFlags { get { return m_HandleFlags; } } -> public SelectionFlags selectionFlags { get { return m_SelectionFlags; } }
+	protected Set<Refactoring> renamedBackingField(UMLAttribute originalProperty, UMLAttribute nextProperty) throws RefactoringMinerTimedOutException {
+		UMLAttribute nextField = addedBackingField(nextProperty);
+		if(nextField == null || !originalProperty.isProperty() || originalProperty.getCustomGetter().isEmpty()) {
+			return Collections.emptySet();
+		}
+		String originalName = returnedAttributeName(originalProperty.getCustomGetter().get());
+		UMLAttribute originalField = originalName != null ? originalClass.attributeWithName(originalName) : null;
+		if(originalField == null || originalField.isProperty() || !removedAttributes.contains(originalField)) {
+			return Collections.emptySet();
+		}
+		UMLAttributeDiff attributeDiff = new UMLAttributeDiff(originalField, nextField, this, modelDiff);
+		if(attributeDiffList.contains(attributeDiff)) {
+			return Collections.emptySet();
+		}
+		attributeDiffList.add(attributeDiff);
+		return attributeDiff.getRefactorings(Collections.emptySet());
+	}
+
 	//the removed and added definitions of a renamed member, outside the class declaring it, as one renamed attribute,
 	//i.e., const int PlanFragment::kEndpointUUIDFieldNumber; -> const int PlanFragment::kAssignedEndpointUUIDFieldNumber; of BitControl.pb.cc,
 	//like the definitions of the renamed member functions, i.e., OperatorProfile::has_optimal_mem_allocation() -> OperatorProfile::has_max_allocation() (drill a3f8b366)
@@ -1808,6 +1867,13 @@ public abstract class UMLAbstractClassDiff {
 									}
 								}
 								if(!a1ReferencedInItsOwnInitializer && !a2ReferencedInItsOwnInitializer) {
+									//a field accessed through the property replacing it becomes the backing field of the property, i.e., facade -> _facade of
+									//public Facade facade; -> public Facade Facade { get { return _facade; } }
+									UMLAttribute backingField = !a1.isProperty() ? addedBackingField(a2) : null;
+									if(backingField != null) {
+										a2 = backingField;
+									}
+									refactorings.addAll(renamedBackingField(a1, a2));
 									UMLAttributeDiff attributeDiff = new UMLAttributeDiff(a1, a2, this, modelDiff);
 									if(!attributeDiffList.contains(attributeDiff)) {
 										attributeDiffList.add(attributeDiff);

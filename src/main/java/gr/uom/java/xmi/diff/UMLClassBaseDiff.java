@@ -142,45 +142,6 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		return backingField != null && !backingField.isProperty() ? backingField : null;
 	}
 
-	//the added field returned by the getter of an added property, which a field moved to this class becomes, i.e., private Dictionary<TSetting, bool> values;
-	//of public Dictionary<TSetting, bool> Values { get { return values; } }, when the settings of a subclass are pulled up as values
-	public UMLAttribute addedBackingField(UMLAttribute property) {
-		if(!addedAttributes.contains(property) || property.getCustomGetter().isEmpty()) {
-			return null;
-		}
-		String backingName = returnedAttributeName(property.getCustomGetter().get());
-		if(backingName == null || backingName.equals(property.getName())) {
-			return null;
-		}
-		UMLAttribute backingField = nextClass.attributeWithName(backingName);
-		return backingField != null && !backingField.isProperty() && addedAttributes.contains(backingField) ? backingField : null;
-	}
-
-	//the attribute returned by the last return statement of a getter, i.e., return m_x; of get { return m_x; } and of => m_x,
-	//or return cache; of a getter that creates the cached value first
-	static String returnedAttributeName(UMLOperation getter) {
-		if(getter.getBody() == null) {
-			return null;
-		}
-		String returned = null;
-		for(AbstractCodeFragment leaf : getter.getBody().getCompositeStatement().getLeaves()) {
-			if(leaf.getLocationInfo().getCodeElementType().equals(CodeElementType.RETURN_STATEMENT)) {
-				returned = leaf.getString();
-			}
-		}
-		if(returned == null || !returned.startsWith(getter.getLANG().RETURN_SPACE)) {
-			return null;
-		}
-		String expression = returned.substring(getter.getLANG().RETURN_SPACE.length()).trim();
-		if(expression.endsWith(";")) {
-			expression = expression.substring(0, expression.length() - 1).trim();
-		}
-		if(expression.startsWith(getter.getLANG().THIS_DOT)) {
-			expression = expression.substring(getter.getLANG().THIS_DOT.length());
-		}
-		return expression.matches("[A-Za-z_][A-Za-z0-9_]*") ? expression : null;
-	}
-
 	//a container whose body is only its default expression, i.e., the Kotlin function fun f() = e, while a Rust function has a default expression with its body
 	private static boolean expressionBodied(VariableDeclarationContainer container) {
 		return container.getDefaultExpression() != null && container.getBody() == null;

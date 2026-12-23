@@ -209,7 +209,8 @@ public class CSharpDeclarationASTBuilder {
         keywords.forEach(type::addModifier);
         type.setVisibility(visibility(keywords, outer == null ? Visibility.INTERNAL : (outer.isInterface() ? Visibility.PUBLIC : Visibility.PRIVATE)));
         type.setAbstract(type.hasModifier("abstract") || (type.isInterface() && !type.isDelegate()));
-        type.setFinal(type.hasModifier("sealed") || type.isStruct() || type.isEnum());
+        //a struct cannot be inherited, but has no sealed modifier, so that a class becoming a struct does not gain the modifier
+        type.setFinal(type.hasModifier("sealed") || type.isEnum());
         type.setStatic(type.hasModifier("static"));
         if (type.hasModifier("closed")) {
             type.setSealed(true);

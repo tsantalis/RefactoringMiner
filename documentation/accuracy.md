@@ -465,11 +465,11 @@ every refactoring reported by RefactoringMiner is validated against the source c
 and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
 The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
 
-As of **December 21, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 23, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2581  | 177  | 200  | 0.936  | 0.928|
+|**Total**|2591  | 171  | 192  | 0.938  | 0.931|
 |Extract Method|93  |  6  |  8  | 0.939  | 0.921|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -498,7 +498,7 @@ As of **December 21, 2026** the precision and recall of RefactoringMiner on this
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
 |Rename Variable|102  |  9  |  1  | 0.919  | 0.990|
 |Rename Parameter|51  |  4  | 10  | 0.927  | 0.836|
-|Rename Attribute|144  | 10  | 31  | 0.935  | 0.823|
+|Rename Attribute|148  |  9  | 28  | 0.943  | 0.841|
 |Merge Variable| 0  |  2  |  0  | 0.000  | NaN|
 |Merge Parameter| 2  |  1  |  3  | 0.667  | 0.400|
 |Merge Attribute| 4  |  0  |  1  | 1.000  | 0.800|
@@ -510,12 +510,12 @@ As of **December 21, 2026** the precision and recall of RefactoringMiner on this
 |Change Return Type|73  |  1  |  4  | 0.986  | 0.948|
 |Change Variable Type|181  |  3  |  2  | 0.984  | 0.989|
 |Change Parameter Type|60  |  5  |  9  | 0.923  | 0.870|
-|Change Attribute Type|129  |  6  | 10  | 0.956  | 0.928|
+|Change Attribute Type|132  |  6  |  8  | 0.957  | 0.943|
 |Add Method Annotation|21  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Annotation| 7  |  0  |  0  | 1.000  | 1.000|
 |Modify Method Annotation| 5  |  0  |  0  | 1.000  | 1.000|
-|Add Attribute Annotation|96  |  0  |  3  | 1.000  | 0.970|
-|Remove Attribute Annotation|10  |  2  |  1  | 0.833  | 0.909|
+|Add Attribute Annotation|97  |  0  |  2  | 1.000  | 0.980|
+|Remove Attribute Annotation|10  |  0  |  1  | 1.000  | 0.909|
 |Modify Attribute Annotation| 5  |  0  |  0  | 1.000  | 1.000|
 |Add Class Annotation| 5  |  0  |  0  | 1.000  | 1.000|
 |Remove Class Annotation| 6  |  0  |  0  | 1.000  | 1.000|
@@ -524,15 +524,15 @@ As of **December 21, 2026** the precision and recall of RefactoringMiner on this
 |Remove Parameter|52  |  8  |  3  | 0.867  | 0.945|
 |Reorder Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Change Method Access Modifier|170  |  5  |  2  | 0.971  | 0.988|
-|Change Attribute Access Modifier|123  |  1  |  5  | 0.992  | 0.961|
-|Encapsulate Attribute|36  |  0  |  6  | 1.000  | 0.857|
+|Change Attribute Access Modifier|124  |  1  |  4  | 0.992  | 0.969|
+|Encapsulate Attribute|37  |  0  |  5  | 1.000  | 0.881|
 |Add Method Modifier|16  |  3  |  0  | 0.842  | 1.000|
 |Remove Method Modifier|11  |  2  |  0  | 0.846  | 1.000|
 |Add Attribute Modifier|23  |  1  |  0  | 0.958  | 1.000|
 |Remove Attribute Modifier|16  |  0  |  0  | 1.000  | 1.000|
 |Change Class Access Modifier|22  |  2  |  0  | 0.917  | 1.000|
-|Add Class Modifier|16  |  4  |  1  | 0.800  | 0.941|
-|Remove Class Modifier| 1  |  1  |  0  | 0.500  | 1.000|
+|Add Class Modifier|16  |  2  |  1  | 0.889  | 0.941|
+|Remove Class Modifier| 1  |  0  |  0  | 1.000  | 1.000|
 |Change Type Declaration Kind| 3  |  0  |  0  | 1.000  | 1.000|
 |Replace Loop With Pipeline|50  |  0  |  0  | 1.000  | 1.000|
 |Merge Class| 1  |  0  |  2  | 1.000  | 0.333|

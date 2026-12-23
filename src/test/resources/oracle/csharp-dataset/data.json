@@ -3653,6 +3653,22 @@
         "validators": "Nikos"
       },
       {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute _head : VRHead to viewers : VRViewer[] in class OSVR.Unity.DisplayController",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type _head : VRHead to viewers : VRViewer[] in class OSVR.Unity.DisplayController",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
         "type": "Replace Attribute With Variable",
         "description": "Replace Attribute With Variable _head : VRHead to vrViewerComponent : VRViewer in method private CreateHeadAndEyes() from class OSVR.Unity.DisplayController",
         "comment": "_head = vrHead.AddComponent<VRHead>() -> VRViewer vrViewerComponent = vrViewer.AddComponent<VRViewer>()",

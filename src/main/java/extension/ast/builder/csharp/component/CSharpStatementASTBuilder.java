@@ -129,7 +129,7 @@ public class CSharpStatementASTBuilder {
             CSharpParser.Foreach_deconstructionContext deconstruction = foreach.foreach_deconstruction();
             if (deconstruction.parenthesized_variable_designation() != null) {
                 LangTokenExpression designations = new LangTokenExpression(PositionUtils.getPositionInfo(deconstruction), CSharpExpressionASTBuilder.tokenText(deconstruction));
-                mainBuilder.addPattern(designations, deconstruction.parenthesized_variable_designation());
+                mainBuilder.addDesignations(designations, deconstruction.parenthesized_variable_designation(), deconstruction.VAR());
                 declarations.addAll(designations.getDeclarations());
             }
             else {

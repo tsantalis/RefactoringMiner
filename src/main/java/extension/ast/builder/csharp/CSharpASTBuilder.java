@@ -1,6 +1,7 @@
 package extension.ast.builder.csharp;
 
 import org.antlr.v4.runtime.ParserRuleContext;
+import org.antlr.v4.runtime.tree.TerminalNode;
 import org.antlr.v4.runtime.tree.ParseTree;
 
 import extension.ast.builder.LangASTBuilder;
@@ -47,5 +48,9 @@ public class CSharpASTBuilder implements LangASTBuilder<CSharpParser.Compilation
 
     public void addPattern(LangTokenExpression owner, ParserRuleContext pattern) {
         expressionBuilder.addPattern(owner, pattern);
+    }
+
+    public void addDesignations(LangTokenExpression owner, CSharpParser.Parenthesized_variable_designationContext designations, TerminalNode var) {
+        expressionBuilder.addDesignations(owner, designations, var);
     }
 }

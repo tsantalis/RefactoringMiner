@@ -137,6 +137,7 @@ import gr.uom.java.xmi.AnnotationProvider;
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.KotlinFileProcessor;
+import gr.uom.java.xmi.ListCompositeType;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.LocationInfoProvider;
@@ -1742,6 +1743,14 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 
 	public String getObjectPatternProperty() {
 		return objectPatternProperty;
+	}
+
+	//the variables destructured from object patterns annotated with type literals, whose own members did not change, although other members changed,
+	//i.e., track in { track, showAlbum }: { track: MediaItem, showAlbum: boolean } -> { track, showAlbum }: { track: MediaItem, showAlbum?: boolean } (Musish eadddbcd)
+	public boolean unchangedObjectPatternMember(VariableDeclaration other) {
+		return objectPatternProperty != null && other.objectPatternProperty != null &&
+				type instanceof ListCompositeType literal && other.type instanceof ListCompositeType otherLiteral &&
+				literal.unchangedMember(objectPatternProperty, otherLiteral, other.objectPatternProperty);
 	}
 
 	private static ISwc4jAstExpr parameterDefaultValue(Swc4jAstBindingIdent identifier) {

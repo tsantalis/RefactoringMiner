@@ -180,7 +180,7 @@ public class UMLParameterDiff {
 			}
 		}
 		boolean varArgsChangedJava = isVarArgsChanged() && PathFileUtils.isJavaFile(removedParameter.getLocationInfo().getFilePath());
-		if((isTypeChanged() || isQualifiedTypeChanged() || varArgsChangedJava) && !inconsistentReplacement(originalVariable, newVariable)) {
+		if((isTypeChanged() || isQualifiedTypeChanged() || varArgsChangedJava) && !originalVariable.unchangedObjectPatternMember(newVariable) && !inconsistentReplacement(originalVariable, newVariable)) {
 			ChangeVariableTypeRefactoring refactoring = new ChangeVariableTypeRefactoring(originalVariable, newVariable, removedOperation, addedOperation, references, false);
 			if(renameRefactoring != null) {
 				refactoring.addRelatedRefactoring(renameRefactoring);

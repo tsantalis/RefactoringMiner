@@ -39,6 +39,33 @@ public class ListCompositeType extends UMLType {
 		this.memberNames = memberNames;
 	}
 
+	//a member of two TypeScript type literals has the same type and modifiers, i.e., a and b in { a?: A, x: X } and { b?: A, x: Y }
+	public boolean unchangedMember(String name, ListCompositeType other, String otherName) {
+		Member member = member(name);
+		Member otherMember = other.member(otherName);
+		return member != null && otherMember != null && member.readonly == otherMember.readonly && member.optional == otherMember.optional &&
+				member.type.unchanged(otherMember.type);
+	}
+
+	private record Member(UMLType type, boolean readonly, boolean optional) { }
+
+	//the member of a type literal, or of the type literals of an intersection, i.e., a in { a: A } & Props
+	private Member member(String name) {
+		for(int i=0; i<types.size(); i++) {
+			if(kind.equals(Kind.LITERAL)) {
+				String member = memberNames.get(i);
+				String key = member.replaceFirst("^readonly ", "").replaceFirst("\\?$", "");
+				if(key.equals(name) || key.equals("'" + name + "'") || key.equals("\"" + name + "\"")) {
+					return new Member(types.get(i), member.startsWith("readonly "), member.endsWith("?"));
+				}
+			}
+			else if(kind.equals(Kind.INTERSECTION) && types.get(i) instanceof ListCompositeType operand && operand.member(name) != null) {
+				return operand.member(name);
+			}
+		}
+		return null;
+	}
+
 	public List<UMLType> getTypes() {
 		return types;
 	}

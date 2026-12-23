@@ -13,6 +13,8 @@ import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
 
+import gr.uom.java.xmi.diff.ChangeVariableTypeRefactoring;
+
 //the changes of a type that are reported in each language, and the locations of the types inside a type (step 0 of documentation/type-model-spike.md);
 //the changes that are not reported yet are listed as gaps, so that the test fails when a gap is closed and its line should be deleted
 public class TypeChangeTest {
@@ -362,6 +364,24 @@ public class TypeChangeTest {
 		assertFalse(UMLType.extractTypeObject("List<A>", Constants.JAVA).equalText(UMLType.extractTypeObject("List<B>", Constants.KOTLIN)));
 		assertFalse(UMLType.extractTypeObject("int", Constants.JAVA).equalText(UMLType.extractTypeObject("Int", Constants.KOTLIN)));
 		assertFalse(UMLType.extractTypeObject("List<A>", Constants.KOTLIN).equalText(nullable));
+	}
+
+	//a change in a member of an annotated object pattern is reported only for the variable of the member
+	@Test
+	public void destructuredMembers() throws Exception {
+		assertEquals(List.of("b"), changedParameters("{ a, b }: { a: A, b: B }", "{ a, b }: { a: A, b?: B }"));
+		assertEquals(List.of("b"), changedParameters("{ a, b }: { a: A, b: B[] }", "{ a, b }: { a: A, b: C[] }"));
+		assertEquals(List.of(), changedParameters("{ a, b }: { a: A, b: B }", "{ a, c }: { a: A, c: B }"));
+		assertEquals(List.of("d"), changedParameters("{ a, 'b': d }: { a: A, 'b': B }", "{ a, 'b': d }: { a: A, 'b': C }"));
+		assertEquals(List.of("b"), changedParameters("{ a, b }: { a: A, b: B } & P", "{ a, b }: { a: A, b?: B } & P"));
+		assertEquals(List.of("b"), changedParameters("{ a, b }: { a: A } & P", "{ a, b }: { a: A } & Q"));
+		assertEquals(List.of("a", "b"), changedParameters("{ a, b }: P", "{ a, b }: Q"));
+	}
+
+	private static List<String> changedParameters(String before, String after) throws Exception {
+		String code = "function f(%s) { const n = g(a); h(n); return n; }";
+		return model("a/a.ts", code.formatted(before)).diff(model("a/a.ts", code.formatted(after))).getRefactorings().stream()
+				.filter(r -> r.getName().equals(PARAMETER)).map(r -> ((ChangeVariableTypeRefactoring)r).getOriginalVariable().getVariableName()).sorted().toList();
 	}
 
 	private static List<String> innerTypes(String file, String source) throws Exception {

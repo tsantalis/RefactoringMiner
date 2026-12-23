@@ -218,6 +218,7 @@ Steps:
     | 2026-12-19 | [d9a24fc78a](https://github.com/tsantalis/RefactoringMiner/commit/d9a24fc78a) (CTP counted as TP) | 2,606 | 188 | 202 | 0.933 | 0.928 |
     | 2026-12-22 | [181cd28b12](https://github.com/tsantalis/RefactoringMiner/commit/181cd28b12) (from here on, the counts asserted by `TestCSharpDatasetRefactorings`) | 2,581 | 177 | 200 | 0.936 | 0.928 |
     | 2026-12-23 | [31b0b26fd5](https://github.com/tsantalis/RefactoringMiner/commit/31b0b26fd5) | 2,591 | 171 | 192 | 0.938 | 0.931 |
+    | 2026-12-23 | [1e2509226b](https://github.com/tsantalis/RefactoringMiner/commit/1e2509226b) | 2,592 | 170 | 191 | 0.938 | 0.931 |
   - fixes from the benchmark:
     - [f9a7f0630d](https://github.com/tsantalis/RefactoringMiner/commit/f9a7f0630d): a file starting with a byte order mark loses its first `#if`/`using` line (C#, C/C++, Kotlin), and code starting with `??` threw an exception.
     - [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68): the module class of a file was paired with a class named after the file (ISSUE-1).

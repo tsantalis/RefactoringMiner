@@ -880,6 +880,11 @@
           "validation": true
         },
         {
+          "type": "REPLACE_TERNARY_WITH_CONDITIONAL",
+          "description": "Replace Ternary With Conditional\treturn testRules.isEmpty() ? statement : new RunRules(statement,testRules,describeChild(method)); to if(methodRules.isEmpty() && testRules.isEmpty()) in method public apply(method FrameworkMethod, description Description, target Object, statement Statement) : Statement from class org.junit.runners.RuleContainer",
+          "validation": true
+        },
+        {
           "type": "INLINE_OPERATION",
           "description": "Inline Method\tprivate getMethodRules(target Object) : List<org.junit.rules.MethodRule> inlined to private withRules(method FrameworkMethod, target Object, statement Statement) : Statement in class org.junit.runners.BlockJUnit4ClassRunner",
           "validation": true

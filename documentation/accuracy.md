@@ -104,7 +104,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Replace Anonymous With Lambda|45  |  0  |  0  | 1.000  | 1.000|
 |Merge Class| 5  |  0  |  0  | 1.000  | 1.000|
 |Split Class| 3  |  0  |  0  | 1.000  | 1.000|
-|Split Conditional|19  |  0  |  0  | 1.000  | 1.000|
+|Split Conditional|17  |  0  |  0  | 1.000  | 1.000|
 |Invert Condition|50  |  0  |  0  | 1.000  | 1.000|
 |Merge Conditional|14  |  0  |  0  | 1.000  | 1.000|
 |Merge Catch| 2  |  0  |  0  | 1.000  | 1.000|
@@ -115,6 +115,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Try With Resources| 4  |  0  |  0  | 1.000  | 1.000|
 |Replace Generic With Diamond|77  |  0  |  0  | 1.000  | 1.000|
 |Replace Conditional With Ternary| 8  |  0  |  0  | 1.000  | 1.000|
+|Replace Ternary With Conditional| 2  |  0  |  0  | 1.000  | 1.000|
 |Extract Fixture| 3  |  0  |  0  | 1.000  | 1.000|
 |Move Annotation|22  |  0  |  0  | 1.000  | 1.000|
 
@@ -148,7 +149,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3621  | 26  | 50  | 0.993  | 0.986|
+|**Total**|3622  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|375  |  1  |  4  | 0.997  | 0.989|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -191,6 +192,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Split Method| 8  |  0  |  0  | 1.000  | 1.000|
 |Move Code|13  |  0  |  0  | 1.000  | 1.000|
 |Move Annotation| 3  |  0  |  0  | 1.000  | 1.000|
+|Replace Ternary With Conditional| 1  |  0  |  0  | 1.000  | 1.000|
 
 ## Python Benchmark
 **Source**: Hassan Atwi, Bin Lin, Nikolaos Tsantalis, Yutaro Kashiwa, Yasutaka Kamei, Naoyasu Ubayashi, Gabriele Bavota, and Michele Lanza, "[PyRef: Refactoring Detection in Python Projects](https://doi.org/10.1109/SCAM52516.2021.00025)," 21st IEEE International Working Conference on Source Code Analysis and Manipulation (SCAM'2021), Engineering Track, Luxembourg City, Luxembourg, September 27-28, 2021.

@@ -51,6 +51,7 @@ import gr.uom.java.xmi.diff.InvertConditionRefactoring;
 import gr.uom.java.xmi.diff.LeafMappingProvider;
 import gr.uom.java.xmi.diff.MergeConditionalRefactoring;
 import gr.uom.java.xmi.diff.ReplaceConditionalWithTernaryRefactoring;
+import gr.uom.java.xmi.diff.ReplaceTernaryWithConditionalRefactoring;
 import gr.uom.java.xmi.diff.SplitConditionalRefactoring;
 import gr.uom.java.xmi.diff.StringDistance;
 import gr.uom.java.xmi.diff.UMLAbstractClassDiff;
@@ -5321,7 +5322,9 @@ public class StringBasedHeuristics {
 								splitConditionals.addAll(((CompositeReplacement)compositeReplacement).getAdditionallyMatchedStatements2());
 							}
 							if(sequentiallySplitConditionals(statement1, splitConditionals, mappings, info)) {
-								SplitConditionalRefactoring split = new SplitConditionalRefactoring(statement1, splitConditionals, container1, container2);
+								SplitConditionalRefactoring split = ReplaceTernaryWithConditionalRefactoring.isTernaryReplacedWithConditional(statement1, splitConditionals) ?
+										new ReplaceTernaryWithConditionalRefactoring(statement1, splitConditionals, container1, container2) :
+										new SplitConditionalRefactoring(statement1, splitConditionals, container1, container2);
 								//special handling for conflicting split conditionals
 								boolean splitConditionalConflict = false;
 								Set<Refactoring> refactoringsToBeRemoved = new LinkedHashSet<Refactoring>();

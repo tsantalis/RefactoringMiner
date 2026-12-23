@@ -25906,8 +25906,8 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
-        "type": "Split Conditional",
-        "description": "Split Conditional int localTopologyId=cacheTopology != null ? cacheTopology.getTopologyId() : -1; to [int localTopologyId=cacheTopology.getTopologyId();, if(cacheTopology == null)] in method public forwardCommandIfNeeded(command TopologyAffectedCommand, affectedKeys Set<Object>, origin Address) : Map<Address,Response> from class org.infinispan.statetransfer.StateTransferManagerImpl",
+        "type": "Replace Ternary With Conditional",
+        "description": "Replace Ternary With Conditional int localTopologyId=cacheTopology != null ? cacheTopology.getTopologyId() : -1; to if(cacheTopology == null) in method public forwardCommandIfNeeded(command TopologyAffectedCommand, affectedKeys Set<Object>, origin Address) : Map<Address,Response> from class org.infinispan.statetransfer.StateTransferManagerImpl",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -88286,8 +88286,8 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
-        "type": "Split Conditional",
-        "description": "Split Conditional return myModuleAtom != null ? ErlangPsiImplUtil.getName(myModuleAtom) : \"\"; to [String moduleName=ErlangPsiImplUtil.getName(myModuleAtom);, if(myModuleAtom != null)] in method public resolve() : PsiElement from class org.intellij.erlang.psi.impl.ErlangFunctionReferenceImpl",
+        "type": "Replace Ternary With Conditional",
+        "description": "Replace Ternary With Conditional return myModuleAtom != null ? ErlangPsiImplUtil.getName(myModuleAtom) : \"\"; to if(myModuleAtom != null) in method public resolve() : PsiElement from class org.intellij.erlang.psi.impl.ErlangFunctionReferenceImpl",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

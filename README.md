@@ -285,7 +285,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 </details>
 
 <details>
-<summary>Migrations (8)</summary>
+<summary>Migrations (9)</summary>
 
 	1. Replace Loop with Pipeline
 	2. Replace Anonymous with Lambda
@@ -295,6 +295,7 @@ Our tool can match Javadoc and inline comments with formatting changes. You can 
 	6. Replace Generic With Diamond
 	7. Try With Resources
 	8. Replace Conditional With Ternary
+	9. Replace Ternary With Conditional
 </details>
 
 <details>

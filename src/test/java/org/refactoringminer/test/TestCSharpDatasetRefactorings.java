@@ -84,6 +84,7 @@ public class TestCSharpDatasetRefactorings {
 					.or(Refactorings.ReplaceAttribute.getValue())
 					.or(Refactorings.ReplaceAttributeWithVariable.getValue())
 					.or(Refactorings.ReplaceConditionalWithTernary.getValue())
+					.or(Refactorings.ReplaceTernaryWithConditional.getValue())
 					.or(Refactorings.ReplaceLoopWithPipeline.getValue())
 					.or(Refactorings.ReplaceMethodWithProperty.getValue())
 					.or(Refactorings.ReplacePropertyWithMethod.getValue())

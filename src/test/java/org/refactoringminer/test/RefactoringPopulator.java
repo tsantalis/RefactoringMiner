@@ -152,7 +152,8 @@ public class RefactoringPopulator {
 		ReplacePropertyWithMethod(new BigInteger("166153499473114484112975882535043072")),
 		ExtractPartialClass(new BigInteger("332306998946228968225951765070086144")),
 		InlinePartialClass(new BigInteger("664613997892457936451903530140172288")),
-		All(new BigInteger("1329227995784915872903807060280344575"));
+		ReplaceTernaryWithConditional(new BigInteger("1329227995784915872903807060280344576")),
+		All(new BigInteger("2658455991569831745807614120560689151"));
 
 		private BigInteger value;
 

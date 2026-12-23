@@ -54,6 +54,7 @@ public class TestJavaScriptDatasetRefactorings {
 					.or(Refactorings.SplitParameter.getValue())
 					.or(Refactorings.ChangeMethodAccessModifier.getValue())
 					.or(Refactorings.ReplaceConditionalWithTernary.getValue())
+					.or(Refactorings.ReplaceTernaryWithConditional.getValue())
 					.or(Refactorings.MergeConditional.getValue())
 					.or(Refactorings.ChangeTypeDeclarationKind.getValue())
 					.or(Refactorings.ExtractTypeAlias.getValue())

@@ -54,9 +54,10 @@ public class TestNewDatasetRefactorings {
 				.or(Refactorings.MergeVariable.getValue())
 				.or(Refactorings.MergeParameter.getValue())
 				.or(Refactorings.InvertCondition.getValue())
+				.or(Refactorings.ReplaceTernaryWithConditional.getValue())
 				.or(Refactorings.MoveAnnotation.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.feedTSERefactoringInstances(test);
-		test.assertExpectationsWithGitHubAPI(3621, 26, 50);
+		test.assertExpectationsWithGitHubAPI(3622, 26, 50);
 	}
 }

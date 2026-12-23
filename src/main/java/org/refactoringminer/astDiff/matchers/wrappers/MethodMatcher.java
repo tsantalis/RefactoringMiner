@@ -2269,6 +2269,47 @@ public class MethodMatcher extends BodyMapperMatcher{
         }
     }
 
+    private void matchTypeAnnotations(Tree parameter1, Tree parameter2, ExtendedMultiMappingStore mappingStore) {
+        com.github.gumtreediff.utils.Pair<Tree,Tree> typeAnnotations = Helpers.findPairOfType(parameter1, parameter2, LANG1.TYPE_ANNOTATION, LANG2.TYPE_ANNOTATION);
+        if(typeAnnotations != null) {
+            if(TreeUtilFunctions.isIsomorphicTo(typeAnnotations.first, typeAnnotations.second)) {
+                mappingStore.addMappingRecursively(typeAnnotations.first, typeAnnotations.second);
+            }
+            else {
+                matchChangedTypeAnnotation(typeAnnotations.first, typeAnnotations.second, mappingStore);
+            }
+        }
+    }
+
+    //the rest element of a destructured parameter, which is declared with the type of the whole parameter, i.e., ...props in { readOnly, ...props }: Props
+    private static Tree restElement(Tree tree, Constants LANG) {
+        Tree rest = tree.getType().name.equals(LANG.REST_PATTERN) ? tree : tree.getParent();
+        return rest != null && rest.getType().name.equals(LANG.REST_PATTERN) ? rest : null;
+    }
+
+    //a parameter that is destructured on the other side, and keeps its name in the rest element, i.e., props: Props -> { readOnly, ...props }: Props
+    private static boolean destructuredParameter(Tree parameter, Tree restTree, Constants parameterLANG, Constants restLANG) {
+        Tree rest = restElement(restTree, restLANG);
+        return isParameterWrapper(parameter, parameterLANG) && rest != null && rest.getParent().getType().name.equals(restLANG.OBJECT_PATTERN) &&
+                rest.getParent().getParent().getType().name.equals(parameter.getType().name);
+    }
+
+    private void matchDestructuredParameter(Tree tree1, Tree tree2, ExtendedMultiMappingStore mappingStore) {
+        Tree rest1 = restElement(tree1, LANG1);
+        Tree rest2 = restElement(tree2, LANG2);
+        Tree parameter1 = rest1 != null ? rest1.getParent().getParent() : tree1;
+        Tree parameter2 = rest2 != null ? rest2.getParent().getParent() : tree2;
+        mappingStore.addMapping(parameter1, parameter2);
+        Tree name1 = childOfType(rest1 != null ? rest1 : parameter1, LANG1.SIMPLE_NAME);
+        Tree name2 = childOfType(rest2 != null ? rest2 : parameter2, LANG2.SIMPLE_NAME);
+        if(name1 != null && name2 != null) {
+            mappingStore.addMapping(name1, name2);
+        }
+        matchTypeAnnotations(parameter1, parameter2, mappingStore);
+        processPatternDefault(parameter1, parameter2, mappingStore);
+        mapFollowingComma(parameter1, parameter2, mappingStore);
+    }
+
     private static boolean isParameterWrapper(Tree tree, Constants LANG) {
         String type = tree.getType().name;
         return type.equals(LANG.REQUIRED_PARAMETER) || type.equals(LANG.OPTIONAL_PARAMETER) || type.equals(LANG.ASSIGNMENT_PATTERN);
@@ -2373,6 +2414,9 @@ public class MethodMatcher extends BodyMapperMatcher{
                 //whose name is matched with the name in the declaration of the other parameter
                 new LeafMatcher(LANG1, LANG2).match(leftTree,rightTree,mappingStore);
             }
+            else if(destructuredParameter(leftTree, rightTree, LANG1, LANG2) || destructuredParameter(rightTree, leftTree, LANG2, LANG1)) {
+                matchDestructuredParameter(leftTree, rightTree, mappingStore);
+            }
             else {
                 new LeafMatcher(LANG1, LANG2).match(leftTree,rightTree,mappingStore);
                 Tree name1 = parameterName(leftTree, LANG1);
@@ -2428,17 +2472,7 @@ public class MethodMatcher extends BodyMapperMatcher{
                         if(optionals != null) {
                             mappingStore.addMapping(optionals.first, optionals.second);
                         }
-                        com.github.gumtreediff.utils.Pair<Tree,Tree> typeAnnotations = Helpers.findPairOfType(requiredParameter1, requiredParameter2, LANG1.TYPE_ANNOTATION, LANG2.TYPE_ANNOTATION);
-                        if(typeAnnotations != null) {
-                            Tree typeAnnotation1 = typeAnnotations.first;
-                            Tree typeAnnotation2 = typeAnnotations.second;
-                            if(TreeUtilFunctions.isIsomorphicTo(typeAnnotation1, typeAnnotation2)) {
-                                mappingStore.addMappingRecursively(typeAnnotation1, typeAnnotation2);
-                            }
-                            else {
-                                matchChangedTypeAnnotation(typeAnnotation1, typeAnnotation2, mappingStore);
-                            }
-                        }
+                        matchTypeAnnotations(requiredParameter1, requiredParameter2, mappingStore);
                         processPatternDefault(requiredParameter1, requiredParameter2, mappingStore);
                         mapFollowingComma(requiredParameter1, requiredParameter2, mappingStore);
                     }

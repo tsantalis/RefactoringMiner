@@ -42,6 +42,12 @@ public class TreeUtilFunctions {
 		//a wrapper with a single child has the range of the child, so it is located only for a block of the model,
 		//i.e., the block of if x: return y, the statements of a Kotlin statement, the arguments of f(x), or the parameters of the Kotlin lambda { x -> ... }
 		if (!locationInfo.getCodeElementType().equals(LocationInfo.CodeElementType.BLOCK)) {
+			//the only declaration of a file without a newline at its end has the range of the file's root, i.e., void f() { ... },
+			//and only the class of the module, which holds the declarations of the file, is the root itself
+			if (treeBetweenPositions.isRoot() && !locationInfo.getCodeElementType().equals(LocationInfo.CodeElementType.TYPE_DECLARATION)) {
+				Tree child = childWithSameRange(treeBetweenPositions);
+				if (child != null) treeBetweenPositions = child;
+			}
 			while (isFromType(treeBetweenPositions, LANG.CLASS_BLOCK, LANG.STATEMENTS, LANG.METHOD_INVOCATION_ARGUMENTS, LANG.LAMBDA_PARAMETERS)) {
 				Tree child = childWithSameRange(treeBetweenPositions);
 				if (child == null) break;

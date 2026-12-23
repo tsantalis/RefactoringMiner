@@ -736,6 +736,7 @@ public class Constants {
         return treeType.equals(PUBLIC_FIELD_DEFINITION) || treeType.equals(FIELD_DEFINITION);
     }
     public final String OBJECT_PATTERN = "object_pattern";
+    public final String REST_PATTERN = "rest_pattern";
     public final String IMPLEMENTS_CLAUSE = "implements_clause";
     public final String IMPLEMENTS_KEYWORD = "implements";
     public final String CLASS_HERITAGE = "class_heritage";

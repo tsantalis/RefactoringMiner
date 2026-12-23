@@ -196,7 +196,11 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
 - [x] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag` and `equalOpeningClosingTags`. Rename the remaining one, so that its name says it is for types without a node.
   - The remaining one is `syntheticType(String, Constants)`. It has the same result for the 95,677 type texts of the Java files.
   - The class of a creation in Python, Kotlin and TypeScript and a caught exception in Python and C# are written as names, and not as types. They are created with `namedType(String, LocationInfo, Constants)`, and located at the name instead of the whole creation.
-- [ ] 10. (T6) The AST diff of types by role.
+- [x] 10. (T6) The AST diff of types by role: **closed without a change**, after measuring 2,219 changed types in the commits of the AST diff tests.
+  - `Map<K, List<A>>` → `Map<K, List<B>>` already highlights only `A` → `B` in Java, TypeScript, C#, Kotlin, Python and C++.
+  - In 20 types a part is mapped to another position, and all 20 mappings are correct, i.e., `Embedded<ArmorPF2e>` → `ArmorPF2e<this>` maps `ArmorPF2e` to itself, and by position it would be paired with `this`.
+  - In 98 types a replaced part is shown as removed and added, nearly always because the two nodes have different kinds, i.e., `any` → `IPreviewUrlResponse`.
+  - In 11 types the same text is on both sides without a mapping. The shape of the type changes in most of them, so matching by position would not map them.
 
 **Checks of every step:**
 1. All changes of §2.1 are reported for the language.

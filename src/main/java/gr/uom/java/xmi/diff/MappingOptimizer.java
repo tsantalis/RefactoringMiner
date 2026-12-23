@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -66,8 +65,8 @@ public class MappingOptimizer {
 			}
 		}
 		if(moveCodeMappers.size() > 1) {
-			Map<AbstractCodeFragment, List<AbstractCodeMapping>> oneToManyMappings = new HashMap<>();
-			Map<AbstractCodeFragment, List<UMLOperationBodyMapper>> oneToManyMappers = new HashMap<>();
+			Map<AbstractCodeFragment, List<AbstractCodeMapping>> oneToManyMappings = new LinkedHashMap<>();
+			Map<AbstractCodeFragment, List<UMLOperationBodyMapper>> oneToManyMappers = new LinkedHashMap<>();
 			for(UMLOperationBodyMapper moveCodeMapper : moveCodeMappers) {
 				for(AbstractCodeMapping mapping : moveCodeMapper.getMappings()) {
 					AbstractCodeFragment fragmentContainingExpression = null;
@@ -92,8 +91,8 @@ public class MappingOptimizer {
 			}
 			skipGroupsOfSingleMapper(oneToManyMappings, oneToManyMappers);
 			optimizeDuplicateMappings(oneToManyMappings, oneToManyMappers, refactorings);
-			oneToManyMappings = new HashMap<>();
-			oneToManyMappers = new HashMap<>();
+			oneToManyMappings = new LinkedHashMap<>();
+			oneToManyMappers = new LinkedHashMap<>();
 			for(UMLOperationBodyMapper moveCodeMapper : moveCodeMappers) {
 				for(AbstractCodeMapping mapping : moveCodeMapper.getMappings()) {
 					AbstractCodeFragment fragmentContainingExpression = null;
@@ -206,8 +205,8 @@ public class MappingOptimizer {
 
 	public void optimizeDuplicateMappingsForInline(UMLOperationBodyMapper parentMapper, Collection<Refactoring> refactorings) {
 		if(parentMapper.getChildMappers().size() > 0) {
-			Map<AbstractCodeFragment, List<AbstractCodeMapping>> oneToManyMappings = new HashMap<>();
-			Map<AbstractCodeFragment, List<UMLOperationBodyMapper>> oneToManyMappers = new HashMap<>();
+			Map<AbstractCodeFragment, List<AbstractCodeMapping>> oneToManyMappings = new LinkedHashMap<>();
+			Map<AbstractCodeFragment, List<UMLOperationBodyMapper>> oneToManyMappers = new LinkedHashMap<>();
 			for(UMLOperationBodyMapper childMapper : parentMapper.getChildMappers()) {
 				for(AbstractCodeMapping mapping : childMapper.getMappings()) {
 					AbstractCodeFragment fragmentContainingExpression = null;
@@ -313,8 +312,8 @@ public class MappingOptimizer {
 
 	public void optimizeDuplicateMappingsForExtract(UMLOperationBodyMapper parentMapper, Collection<Refactoring> refactorings) {
 		if(parentMapper.getChildMappers().size() > 0) {
-			Map<AbstractCodeFragment, List<AbstractCodeMapping>> oneToManyMappings = new HashMap<>();
-			Map<AbstractCodeFragment, List<UMLOperationBodyMapper>> oneToManyMappers = new HashMap<>();
+			Map<AbstractCodeFragment, List<AbstractCodeMapping>> oneToManyMappings = new LinkedHashMap<>();
+			Map<AbstractCodeFragment, List<UMLOperationBodyMapper>> oneToManyMappers = new LinkedHashMap<>();
 			for(UMLOperationBodyMapper childMapper : parentMapper.getChildMappers()) {
 				for(AbstractCodeMapping mapping : childMapper.getMappings()) {
 					AbstractCodeFragment fragmentContainingExpression = null;

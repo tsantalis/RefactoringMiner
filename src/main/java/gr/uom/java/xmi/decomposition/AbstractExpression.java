@@ -55,7 +55,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 	private List<LeafExpression> castExpressions;
 	private List<LeafExpression> instanceofExpressions;
 	private List<LeafExpression> patternInstanceofExpressions;
-	private List<LeafExpression> tupleLiterals;
+	private List<CollectionLiteral> collectionLiterals;
 	private List<TernaryOperatorExpression> ternaryOperatorExpressions;
 	private List<LambdaExpressionObject> lambdas;
 	private List<ComprehensionExpression> comprehensions;
@@ -89,7 +89,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.castExpressions = compact(visitor.getCastExpressions());
 		this.instanceofExpressions = compact(visitor.getInstanceofExpressions());
 		this.patternInstanceofExpressions = compact(visitor.getPatternInstanceofExpressions());
-		this.tupleLiterals = compact(visitor.getTupleLiterals());
+		this.collectionLiterals = compact(visitor.getCollectionLiterals());
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
@@ -127,7 +127,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.castExpressions = compact(visitor.getCastExpressions());
 		this.instanceofExpressions = compact(visitor.getInstanceofExpressions());
 		this.patternInstanceofExpressions = compact(visitor.getPatternInstanceofExpressions());
-		this.tupleLiterals = compact(visitor.getTupleLiterals());
+		this.collectionLiterals = compact(visitor.getCollectionLiterals());
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
@@ -165,7 +165,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.castExpressions = compact(visitor.getCastExpressions());
 		this.instanceofExpressions = compact(visitor.getInstanceofExpressions());
 		this.patternInstanceofExpressions = compact(visitor.getPatternInstanceofExpressions());
-		this.tupleLiterals = compact(visitor.getTupleLiterals());
+		this.collectionLiterals = compact(visitor.getCollectionLiterals());
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
@@ -203,7 +203,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.castExpressions = compact(elements.getCastExpressions());
 		this.instanceofExpressions = compact(elements.getInstanceofExpressions());
 		this.patternInstanceofExpressions = compact(elements.getPatternInstanceofExpressions());
-		this.tupleLiterals = compact(elements.getTupleLiterals());
+		this.collectionLiterals = compact(elements.getCollectionLiterals());
 		this.ternaryOperatorExpressions = compact(elements.getTernaryOperatorExpressions());
 		this.lambdas = compact(elements.getLambdas());
 		this.comprehensions = compact(elements.getComprehensions());
@@ -242,7 +242,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.castExpressions = compact(visitor.getCastExpressions());
 		this.instanceofExpressions = compact(visitor.getInstanceofExpressions());
 		this.patternInstanceofExpressions = compact(visitor.getPatternInstanceofExpressions());
-		this.tupleLiterals = compact(visitor.getTupleLiterals());
+		this.collectionLiterals = compact(visitor.getCollectionLiterals());
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
@@ -281,7 +281,7 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.castExpressions = compact(visitor.getCastExpressions());
 		this.instanceofExpressions = compact(visitor.getInstanceofExpressions());
 		this.patternInstanceofExpressions = compact(visitor.getPatternInstanceofExpressions());
-		this.tupleLiterals = compact(visitor.getTupleLiterals());
+		this.collectionLiterals = compact(visitor.getCollectionLiterals());
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
@@ -552,8 +552,8 @@ public class AbstractExpression extends AbstractCodeFragment {
 	}
 
 	@Override
-	public List<LeafExpression> getTupleLiterals() {
-		return tupleLiterals;
+	public List<CollectionLiteral> getCollectionLiterals() {
+		return collectionLiterals;
 	}
 
 	@Override

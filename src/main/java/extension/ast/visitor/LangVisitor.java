@@ -68,7 +68,7 @@ public abstract class LangVisitor implements LangASTVisitor {
     protected List<LeafExpression> castExpressions = new ArrayList<>();
     protected List<LeafExpression> instanceofExpressions = new ArrayList<>();
     protected List<LeafExpression> patternInstanceofExpressions = new ArrayList<>();
-    protected List<LeafExpression> tupleLiterals = new ArrayList<>();
+    protected List<CollectionLiteral> collectionLiterals = new ArrayList<>();
     protected List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<TernaryOperatorExpression>();
     protected List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
     protected List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
@@ -359,6 +359,8 @@ public abstract class LangVisitor implements LangASTVisitor {
     @Override
     public void visit(LangListLiteral langListLiteral) {
         // Process list elements: [1, 2, 3, variable]
+        collectionLiterals.add(new CollectionLiteral(cu, sourceFolder, filePath,
+                langListLiteral, langListLiteral.getElements(), LocationInfo.CodeElementType.LIST_LITERAL, container));
         for (LangASTNode element : langListLiteral.getElements()) {
             element.accept(this);
         }
@@ -476,9 +478,8 @@ public abstract class LangVisitor implements LangASTVisitor {
     @Override
     public void visit(LangTupleLiteral langTupleLiteral) {
         // Process tuple elements: (1, 2, variable)
-        LeafExpression tupleLiteral = new LeafExpression(cu, sourceFolder, filePath,
-                langTupleLiteral, LocationInfo.CodeElementType.TUPLE_LITERAL, container);
-        tupleLiterals.add(tupleLiteral);
+        collectionLiterals.add(new CollectionLiteral(cu, sourceFolder, filePath,
+                langTupleLiteral, langTupleLiteral.getElements(), LocationInfo.CodeElementType.TUPLE_LITERAL, container));
         for (LangASTNode element : langTupleLiteral.getElements()) {
             element.accept(this);
         }
@@ -1009,8 +1010,8 @@ public abstract class LangVisitor implements LangASTVisitor {
         return castExpressions;
     }
 
-	public List<LeafExpression> getTupleLiterals() {
-		return tupleLiterals;
+	public List<CollectionLiteral> getCollectionLiterals() {
+		return collectionLiterals;
 	}
 
 	public List<LeafExpression> getInstanceofExpressions() {

@@ -39,6 +39,7 @@ import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTConstructorInitializer;
 import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTInitializerList;
 import org.eclipse.cdt.core.dom.ast.IASTEqualsInitializer;
 import org.eclipse.cdt.core.dom.ast.IASTInitializer;
+import org.eclipse.cdt.core.dom.ast.IASTInitializerList;
 import org.eclipse.cdt.core.dom.ast.IASTFunctionDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTArrayDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTNamedTypeSpecifier;
@@ -83,7 +84,7 @@ public class CppVisitor extends ASTVisitor implements ExpressionElements {
 	private List<LeafExpression> castExpressions = new ArrayList<>();
 	private List<LeafExpression> instanceofExpressions = new ArrayList<>();
 	private List<LeafExpression> patternInstanceofExpressions = new ArrayList<>();
-	private List<LeafExpression> tupleLiterals = new ArrayList<>();
+	private List<CollectionLiteral> collectionLiterals = new ArrayList<>();
 	private List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<TernaryOperatorExpression>();
 	private List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
 	private List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
@@ -100,6 +101,7 @@ public class CppVisitor extends ASTVisitor implements ExpressionElements {
 		this.shouldVisitExpressions = true;
 		this.shouldVisitProblems = true;
 		this.shouldVisitNames = true;
+		this.shouldVisitInitializers = true;
 	}
 
 	public int visit(IASTDeclaration declaration) {
@@ -162,6 +164,13 @@ public class CppVisitor extends ASTVisitor implements ExpressionElements {
 
 	private static boolean calledFunctionName(IASTName name) {
 		return name.getParent() instanceof IASTIdExpression id && id.getParent() instanceof IASTFunctionCallExpression call && call.getFunctionNameExpression() == id;
+	}
+
+	public int visit(IASTInitializer initializer) {
+		if(initializer instanceof IASTInitializerList list) {
+			collectionLiterals.add(new CollectionLiteral(sourceFolder, filePath, list, container, fileContent));
+		}
+		return PROCESS_CONTINUE;
 	}
 
 	public int visit(IASTName name) {
@@ -680,8 +689,8 @@ public class CppVisitor extends ASTVisitor implements ExpressionElements {
 		return patternInstanceofExpressions;
 	}
 
-	public List<LeafExpression> getTupleLiterals() {
-		return tupleLiterals;
+	public List<CollectionLiteral> getCollectionLiterals() {
+		return collectionLiterals;
 	}
 
 	public List<TernaryOperatorExpression> getTernaryOperatorExpressions() {

@@ -12880,6 +12880,39 @@
   "firstEndPos" : 7877,
   "secondEndPos" : 8864
 }, {
+  "firstType" : "assert_statement",
+  "secondType" : "assert_statement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "block",
+  "secondParentType" : "block",
+  "firstPos" : 7891,
+  "secondPos" : 8878,
+  "firstEndPos" : 8073,
+  "secondEndPos" : 9173
+}, {
+  "firstType" : "assert",
+  "secondType" : "assert",
+  "firstLabel" : "assert",
+  "secondLabel" : "assert",
+  "firstParentType" : "assert_statement",
+  "secondParentType" : "assert_statement",
+  "firstPos" : 7891,
+  "secondPos" : 8878,
+  "firstEndPos" : 7897,
+  "secondEndPos" : 8884
+}, {
+  "firstType" : "comparison_operator",
+  "secondType" : "comparison_operator",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "assert_statement",
+  "secondParentType" : "assert_statement",
+  "firstPos" : 7898,
+  "secondPos" : 8885,
+  "firstEndPos" : 8073,
+  "secondEndPos" : 9173
+}, {
   "firstType" : "call",
   "secondType" : "call",
   "firstLabel" : "",
@@ -12934,6 +12967,83 @@
   "secondPos" : 8919,
   "firstEndPos" : 7934,
   "secondEndPos" : 8921
+}, {
+  "firstType" : "comparison_operator_literal",
+  "secondType" : "comparison_operator_literal",
+  "firstLabel" : "==",
+  "secondLabel" : "==",
+  "firstParentType" : "comparison_operator",
+  "secondParentType" : "comparison_operator",
+  "firstPos" : 7935,
+  "secondPos" : 8922,
+  "firstEndPos" : 7937,
+  "secondEndPos" : 8924
+}, {
+  "firstType" : "list",
+  "secondType" : "list",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "comparison_operator",
+  "secondParentType" : "comparison_operator",
+  "firstPos" : 7938,
+  "secondPos" : 8925,
+  "firstEndPos" : 8073,
+  "secondEndPos" : 9173
+}, {
+  "firstType" : "string",
+  "secondType" : "string",
+  "firstLabel" : "\"OPENROUTER_API_KEY\"",
+  "secondLabel" : "\"OPENROUTER_API_KEY\"",
+  "firstParentType" : "list",
+  "secondParentType" : "list",
+  "firstPos" : 7948,
+  "secondPos" : 8935,
+  "firstEndPos" : 7968,
+  "secondEndPos" : 8955
+}, {
+  "firstType" : "string",
+  "secondType" : "string",
+  "firstLabel" : "\"DATABASE_URL\"",
+  "secondLabel" : "\"DATABASE_URL\"",
+  "firstParentType" : "list",
+  "secondParentType" : "list",
+  "firstPos" : 7978,
+  "secondPos" : 8965,
+  "firstEndPos" : 7992,
+  "secondEndPos" : 8979
+}, {
+  "firstType" : "string",
+  "secondType" : "string",
+  "firstLabel" : "\"APP_ID\"",
+  "secondLabel" : "\"APP_ID\"",
+  "firstParentType" : "list",
+  "secondParentType" : "list",
+  "firstPos" : 8002,
+  "secondPos" : 8989,
+  "firstEndPos" : 8010,
+  "secondEndPos" : 8997
+}, {
+  "firstType" : "string",
+  "secondType" : "string",
+  "firstLabel" : "\"WEBHOOK_SECRET\"",
+  "secondLabel" : "\"WEBHOOK_SECRET\"",
+  "firstParentType" : "list",
+  "secondParentType" : "list",
+  "firstPos" : 8020,
+  "secondPos" : 9007,
+  "firstEndPos" : 8036,
+  "secondEndPos" : 9023
+}, {
+  "firstType" : "string",
+  "secondType" : "string",
+  "firstLabel" : "\"GITHUB_PRIVATE_KEY\"",
+  "secondLabel" : "\"GITHUB_PRIVATE_KEY\"",
+  "firstParentType" : "list",
+  "secondParentType" : "list",
+  "firstPos" : 8046,
+  "secondPos" : 9033,
+  "firstEndPos" : 8066,
+  "secondEndPos" : 9053
 }, {
   "firstType" : "function_definition",
   "secondType" : "function_definition",

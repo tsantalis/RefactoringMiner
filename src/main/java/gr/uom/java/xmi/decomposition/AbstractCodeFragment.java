@@ -106,7 +106,7 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 	public abstract List<LeafExpression> getCastExpressions();
 	public abstract List<LeafExpression> getInstanceofExpressions();
 	public abstract List<LeafExpression> getPatternInstanceofExpressions();
-	public abstract List<LeafExpression> getTupleLiterals();
+	public abstract List<CollectionLiteral> getCollectionLiterals();
 	public abstract List<TernaryOperatorExpression> getTernaryOperatorExpressions();
 	public abstract List<LambdaExpressionObject> getLambdas();
 	public abstract List<ComprehensionExpression> getComprehensions();
@@ -242,8 +242,9 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 				locations.add(expression.getLocationInfo());
 			}
 		}
-		for(LeafExpression expression : getTupleLiterals()) {
-			if(expression.getString().equals(s)) {
+		//lists are not searched by their text, because short ones, i.e., [], appear in many places
+		for(LeafExpression expression : getCollectionLiterals()) {
+			if(!expression.getLocationInfo().getCodeElementType().equals(CodeElementType.LIST_LITERAL) && expression.getString().equals(s)) {
 				if(!locations.contains(expression.getLocationInfo()))
 					matchingExpressions.add(expression);
 				locations.add(expression.getLocationInfo());

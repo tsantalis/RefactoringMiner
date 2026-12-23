@@ -1136,6 +1136,10 @@ public class ReplacementAlgorithm {
 			if(result != CONTINUE_MATCHING) {
 				return result;
 			}
+			result = matchCollectionLiterals();
+			if(result != CONTINUE_MATCHING) {
+				return result;
+			}
 			ternaryOperatorExpressions1 = statement1.getTernaryOperatorExpressions();
 			ternaryOperatorExpressions2 = statement2.getTernaryOperatorExpressions();
 			result = matchConditionalExpressionsAndCreations();
@@ -4522,6 +4526,46 @@ public class ReplacementAlgorithm {
 				}
 			}
 			return CONTINUE_MATCHING;
+		}
+
+		//the elements of a list are only added or only removed, i.e., const m: T[] = ['a', 'b']; -> const m: T[] = ['a', 'b', 'c'];
+		private Set<Replacement> matchCollectionLiterals() {
+			if(!(statement1 instanceof AbstractStatement) || !(statement2 instanceof AbstractStatement)) {
+				return CONTINUE_MATCHING;
+			}
+			for(CollectionLiteral literal1 : statement1.getCollectionLiterals()) {
+				for(CollectionLiteral literal2 : statement2.getCollectionLiterals()) {
+					if(!literal1.getString().equals(literal2.getString()) && literal1.containsOrIsContainedIn(literal2) &&
+							(initializesSameVariable(literal1, literal2) || sameCodeAround(literal1, literal2))) {
+						replacementInfo.addReplacement(new Replacement(literal1.getString(), literal2.getString(), ReplacementType.COLLECTION_LITERAL));
+						return replacementInfo.getReplacements();
+					}
+				}
+			}
+			return CONTINUE_MATCHING;
+		}
+
+		//the type of the variable may change, i.e., const m: Exclude<T, 'c'>[] = ['a', 'b']; -> const m: T[] = ['a', 'b', 'c'];
+		private boolean initializesSameVariable(CollectionLiteral literal1, CollectionLiteral literal2) {
+			return variableDeclarations1.size() == 1 && variableNames(variableDeclarations1).equals(variableNames(variableDeclarations2)) &&
+					isInitializer(variableDeclarations1.get(0), literal1) && isInitializer(variableDeclarations2.get(0), literal2);
+		}
+
+		private static boolean isInitializer(VariableDeclaration declaration, CollectionLiteral literal) {
+			return declaration.getInitializer() != null && declaration.getInitializer().getString().equals(literal.getString());
+		}
+
+		//the statements differ only in the literal, i.e., return [x, y]; -> return [x, y, z];
+		//but not the values of a variable declared before, which may be assigned many times, i.e., argv = {"binary_name", "--no-mmap"};
+		private boolean sameCodeAround(CollectionLiteral literal1, CollectionLiteral literal2) {
+			if(!statement1.getAssignments().isEmpty() || !statement2.getAssignments().isEmpty()) {
+				return false;
+			}
+			String s1 = statement1.getString();
+			String s2 = statement2.getString();
+			int start = s1.lastIndexOf(literal1.getString());
+			return start > 0 && start == s2.lastIndexOf(literal2.getString()) && s1.substring(0, start).equals(s2.substring(0, start)) &&
+					s1.substring(start + literal1.getString().length()).equals(s2.substring(start + literal2.getString().length()));
 		}
 
 		private Set<Replacement> matchAssignedArguments() throws RefactoringMinerTimedOutException {

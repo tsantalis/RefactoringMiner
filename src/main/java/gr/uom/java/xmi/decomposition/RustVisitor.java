@@ -51,7 +51,7 @@ public class RustVisitor implements ExpressionElements {
 	private final List<LeafExpression> castExpressions = new ArrayList<>();
 	private final List<LeafExpression> instanceofExpressions = new ArrayList<>();
 	private final List<LeafExpression> patternInstanceofExpressions = new ArrayList<>();
-	private final List<LeafExpression> tupleLiterals = new ArrayList<>();
+	private final List<CollectionLiteral> collectionLiterals = new ArrayList<>();
 	private final List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<>();
 	private final List<LambdaExpressionObject> lambdas = new ArrayList<>();
 	private final List<ComprehensionExpression> comprehensions = new ArrayList<>();
@@ -127,7 +127,8 @@ public class RustVisitor implements ExpressionElements {
 				visitChildren(node);
 			}
 			case TUPLE_EXPR -> {
-				tupleLiterals.add(leaf(node, CodeElementType.EXPRESSION));
+				collectionLiterals.add(new CollectionLiteral(RustFlattener.flatten(node, fileContent), location(node, CodeElementType.EXPRESSION), container,
+						node.children().stream().map(element -> RustFlattener.flatten(element, fileContent)).toList()));
 				visitChildren(node);
 			}
 			case RECORD_EXPR -> record(node);
@@ -470,7 +471,7 @@ public class RustVisitor implements ExpressionElements {
 	@Override public List<LeafExpression> getCastExpressions() { return castExpressions; }
 	@Override public List<LeafExpression> getInstanceofExpressions() { return instanceofExpressions; }
 	@Override public List<LeafExpression> getPatternInstanceofExpressions() { return patternInstanceofExpressions; }
-	@Override public List<LeafExpression> getTupleLiterals() { return tupleLiterals; }
+	@Override public List<CollectionLiteral> getCollectionLiterals() { return collectionLiterals; }
 	@Override public List<TernaryOperatorExpression> getTernaryOperatorExpressions() { return ternaryOperatorExpressions; }
 	@Override public List<LambdaExpressionObject> getLambdas() { return lambdas; }
 	@Override public List<ComprehensionExpression> getComprehensions() { return comprehensions; }

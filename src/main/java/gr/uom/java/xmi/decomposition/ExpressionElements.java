@@ -39,7 +39,7 @@ public interface ExpressionElements {
 	List<LeafExpression> getCastExpressions();
 	List<LeafExpression> getInstanceofExpressions();
 	List<LeafExpression> getPatternInstanceofExpressions();
-	List<LeafExpression> getTupleLiterals();
+	List<CollectionLiteral> getCollectionLiterals();
 	List<TernaryOperatorExpression> getTernaryOperatorExpressions();
 	List<LambdaExpressionObject> getLambdas();
 	List<ComprehensionExpression> getComprehensions();
@@ -51,7 +51,7 @@ public interface ExpressionElements {
 				elements.getCreations(), elements.getJsxElements(), elements.getInfixExpressions(), elements.getAssignments(),
 				elements.getInfixOperators(), elements.getArrayAccesses(), elements.getPrefixExpressions(), elements.getPostfixExpressions(),
 				elements.getThisExpressions(), elements.getArguments(), elements.getParenthesizedExpressions(), elements.getCastExpressions(),
-				elements.getInstanceofExpressions(), elements.getPatternInstanceofExpressions(), elements.getTupleLiterals(),
+				elements.getInstanceofExpressions(), elements.getPatternInstanceofExpressions(), elements.getCollectionLiterals(),
 				elements.getTernaryOperatorExpressions(), elements.getLambdas(), elements.getComprehensions());
 	}
 
@@ -111,7 +111,7 @@ public interface ExpressionElements {
 		public List<LeafExpression> getCastExpressions() { return get(23); }
 		public List<LeafExpression> getInstanceofExpressions() { return get(24); }
 		public List<LeafExpression> getPatternInstanceofExpressions() { return get(25); }
-		public List<LeafExpression> getTupleLiterals() { return get(26); }
+		public List<CollectionLiteral> getCollectionLiterals() { return get(26); }
 		public List<TernaryOperatorExpression> getTernaryOperatorExpressions() { return get(27); }
 		public List<LambdaExpressionObject> getLambdas() { return get(28); }
 		public List<ComprehensionExpression> getComprehensions() { return get(29); }

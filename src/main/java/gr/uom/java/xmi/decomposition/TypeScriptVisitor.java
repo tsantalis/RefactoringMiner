@@ -38,6 +38,7 @@ import com.caoccao.javet.swc4j.ast.expr.Swc4jAstUnaryExpr;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstBool;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstNull;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstNumber;
+import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstArrayLit;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstObjectLit;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstJsxElement;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstJsxFragment;
@@ -96,7 +97,7 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 	private List<LeafExpression> castExpressions = new ArrayList<>();
 	private List<LeafExpression> instanceofExpressions = new ArrayList<>();
 	private List<LeafExpression> patternInstanceofExpressions = new ArrayList<>();
-	private List<LeafExpression> tupleLiterals = new ArrayList<>();
+	private List<CollectionLiteral> collectionLiterals = new ArrayList<>();
 	private List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<TernaryOperatorExpression>();
 	private List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
 	private List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
@@ -496,6 +497,11 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 		return super.visitClassExpr(node);
 	}
 
+	public Swc4jAstVisitorResponse visitArrayLit(Swc4jAstArrayLit node) {
+		collectionLiterals.add(new CollectionLiteral(sourceFolder, filePath, node, container, fileContent));
+		return super.visitArrayLit(node);
+	}
+
 	public Swc4jAstVisitorResponse visitObjectLit(Swc4jAstObjectLit node) {
 		if(node.getProps().isEmpty()) {
 			return super.visitObjectLit(node);
@@ -612,8 +618,8 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 		return patternInstanceofExpressions;
 	}
 
-	public List<LeafExpression> getTupleLiterals() {
-		return tupleLiterals;
+	public List<CollectionLiteral> getCollectionLiterals() {
+		return collectionLiterals;
 	}
 
 	public List<TernaryOperatorExpression> getTernaryOperatorExpressions() {

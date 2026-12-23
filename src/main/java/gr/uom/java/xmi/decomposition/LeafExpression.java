@@ -215,7 +215,7 @@ public class LeafExpression extends AbstractCodeFragment {
 	}
 
 	@Override
-	public List<LeafExpression> getTupleLiterals() {
+	public List<CollectionLiteral> getCollectionLiterals() {
 		return Collections.emptyList();
 	}
 

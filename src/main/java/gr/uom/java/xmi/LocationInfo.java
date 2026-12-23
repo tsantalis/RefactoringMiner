@@ -852,6 +852,7 @@ public class LocationInfo {
 		SUPER_TYPE_CALL_ENTRY,
 		KEY_EXPRESSION,
 		TUPLE_LITERAL,
+		LIST_LITERAL,
 		BLOCK_TAIL_EXPRESSION;
 
 		private final String name;

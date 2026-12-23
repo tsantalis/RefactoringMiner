@@ -684,12 +684,12 @@ public class CompositeStatementObject extends AbstractStatement {
 	}
 
 	@Override
-	public List<LeafExpression> getTupleLiterals() {
-		List<LeafExpression> typeLiterals = new ArrayList<>();
+	public List<CollectionLiteral> getCollectionLiterals() {
+		List<CollectionLiteral> collectionLiterals = new ArrayList<>();
 		for(AbstractExpression expression : expressionList) {
-			typeLiterals.addAll(expression.getTupleLiterals());
+			collectionLiterals.addAll(expression.getCollectionLiterals());
 		}
-		return typeLiterals;
+		return collectionLiterals;
 	}
 
 	@Override

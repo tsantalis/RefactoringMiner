@@ -102,7 +102,7 @@ public class Visitor extends ASTVisitor implements ExpressionElements {
 	private List<LeafExpression> castExpressions = new ArrayList<>();
 	private List<LeafExpression> instanceofExpressions = new ArrayList<>();
 	private List<LeafExpression> patternInstanceofExpressions = new ArrayList<>();
-	private List<LeafExpression> tupleLiterals = new ArrayList<>();
+	private List<CollectionLiteral> collectionLiterals = new ArrayList<>();
 	private List<TernaryOperatorExpression> ternaryOperatorExpressions = new ArrayList<TernaryOperatorExpression>();
 	private List<LambdaExpressionObject> lambdas = new ArrayList<LambdaExpressionObject>();
 	private List<ComprehensionExpression> comprehensions = new ArrayList<ComprehensionExpression>();
@@ -986,8 +986,8 @@ public class Visitor extends ASTVisitor implements ExpressionElements {
 		return patternInstanceofExpressions;
 	}
 
-	public List<LeafExpression> getTupleLiterals() {
-		return tupleLiterals;
+	public List<CollectionLiteral> getCollectionLiterals() {
+		return collectionLiterals;
 	}
 
 	public List<TernaryOperatorExpression> getTernaryOperatorExpressions() {

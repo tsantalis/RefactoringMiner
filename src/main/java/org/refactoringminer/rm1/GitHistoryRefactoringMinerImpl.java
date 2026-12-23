@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.StringWriter;
+import java.io.UncheckedIOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
@@ -1686,11 +1687,28 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 		return null;
 	}
 
+	private static void readCachedFiles(File folder, List<String> filePaths, Map<String, String> fileContents) throws IOException {
+		List<String> contents;
+		try {
+			contents = filePaths.parallelStream().map(filePath -> {
+				try {
+					return FileUtils.readFileToString(new File(folder, filePath), StandardCharsets.UTF_8);
+				} catch (IOException e) {
+					throw new UncheckedIOException(e);
+				}
+			}).collect(Collectors.toList());
+		} catch (UncheckedIOException e) {
+			throw e.getCause();
+		}
+		for(int i = 0; i < filePaths.size(); i++) {
+			fileContents.put(filePaths.get(i), contents.get(i));
+		}
+	}
+
 	public static ChangedFileInfo populateWithLocalRepositoryAndSaveFiles(Repository repository, String currentCommitId,
 			Map<String, String> filesBefore, Map<String, String> filesCurrent, Map<String, String> renamedFilesHint,
 			Set<String> repositoryDirectoriesBefore, Set<String> repositoryDirectoriesCurrent, File rootFolder) throws IOException {
 		String cloneURL = repository.getConfig().getString("remote", "origin", "url");
-		logger.info("Processing {} {} ...", cloneURL, currentCommitId);
 		String repoName = cloneURL.substring(cloneURL.lastIndexOf('/') + 1, cloneURL.lastIndexOf('.'));
 		String jsonFilePath = repoName + "-" + currentCommitId + ".json";
 		File jsonFile = new File(rootFolder, jsonFilePath);
@@ -1702,18 +1720,11 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			repositoryDirectoriesBefore.addAll(changedFileInfo.getRepositoryDirectoriesBefore());
 			repositoryDirectoriesCurrent.addAll(changedFileInfo.getRepositoryDirectoriesCurrent());
 			renamedFilesHint.putAll(changedFileInfo.getRenamedFilesHint());
-			for(String filePathBefore : changedFileInfo.getFilesBefore()) {
-				String fullPath = rootFolder + File.separator + repoName + "-" + parentCommitId + File.separator + filePathBefore.replaceAll("/", systemFileSeparator);
-				String contents = FileUtils.readFileToString(new File(fullPath), StandardCharsets.UTF_8);
-				filesBefore.put(filePathBefore, contents);
-			}
-			for(String filePathCurrent : changedFileInfo.getFilesCurrent()) {
-				String fullPath = rootFolder + File.separator + repoName + "-" + commitId + File.separator + filePathCurrent.replaceAll("/", systemFileSeparator);
-				String contents = FileUtils.readFileToString(new File(fullPath), StandardCharsets.UTF_8);
-				filesCurrent.put(filePathCurrent, contents);
-			}
+			readCachedFiles(new File(rootFolder, repoName + "-" + parentCommitId), changedFileInfo.getFilesBefore(), filesBefore);
+			readCachedFiles(new File(rootFolder, repoName + "-" + commitId), changedFileInfo.getFilesCurrent(), filesCurrent);
 			return changedFileInfo;
 		}
+		logger.info("Processing {} {} ...", cloneURL, currentCommitId);
 		RevWalk walk = new RevWalk(repository);
 		try {
 			RevCommit currentCommit = walk.parseCommit(repository.resolve(currentCommitId));
@@ -1766,7 +1777,6 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 	public ChangedFileInfo populateWithGitHubAPIAndSaveFiles(String cloneURL, String currentCommitId,
 			Map<String, String> filesBefore, Map<String, String> filesCurrent, Map<String, String> renamedFilesHint,
 			Set<String> repositoryDirectoriesBefore, Set<String> repositoryDirectoriesCurrent, File rootFolder, int parentIndex) throws IOException, InterruptedException {
-		logger.info("Processing {} {} ...", cloneURL, currentCommitId);
 		String repoName = cloneURL.substring(cloneURL.lastIndexOf('/') + 1, cloneURL.lastIndexOf('.'));
 		String jsonFilePath = changedFileInfoCacheFileName(repoName, currentCommitId, parentIndex);
 		File jsonFile = new File(rootFolder, jsonFilePath);
@@ -1778,18 +1788,11 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			repositoryDirectoriesBefore.addAll(changedFileInfo.getRepositoryDirectoriesBefore());
 			repositoryDirectoriesCurrent.addAll(changedFileInfo.getRepositoryDirectoriesCurrent());
 			renamedFilesHint.putAll(changedFileInfo.getRenamedFilesHint());
-			for(String filePathBefore : changedFileInfo.getFilesBefore()) {
-				String fullPath = rootFolder + File.separator + repoName + "-" + parentCommitId + File.separator + filePathBefore.replaceAll("/", systemFileSeparator);
-				String contents = FileUtils.readFileToString(new File(fullPath), StandardCharsets.UTF_8);
-				filesBefore.put(filePathBefore, contents);
-			}
-			for(String filePathCurrent : changedFileInfo.getFilesCurrent()) {
-				String fullPath = rootFolder + File.separator + repoName + "-" + commitId + File.separator + filePathCurrent.replaceAll("/", systemFileSeparator);
-				String contents = FileUtils.readFileToString(new File(fullPath), StandardCharsets.UTF_8);
-				filesCurrent.put(filePathCurrent, contents);
-			}
+			readCachedFiles(new File(rootFolder, repoName + "-" + parentCommitId), changedFileInfo.getFilesBefore(), filesBefore);
+			readCachedFiles(new File(rootFolder, repoName + "-" + commitId), changedFileInfo.getFilesCurrent(), filesCurrent);
 			return changedFileInfo;
 		}
+		logger.info("Processing {} {} ...", cloneURL, currentCommitId);
 		GHRepository repository = getGitHubRepository(cloneURL);
 		GHCommit currentCommit = repository.getCommit(currentCommitId);
 		final String commitId = currentCommit.getSHA1();
@@ -2354,12 +2357,8 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			ChangedFileInfo changedFileInfo = new ObjectMapper().readValue(jsonFile, ChangedFileInfo.class);
 			Map<String, String> filesBefore = new ConcurrentHashMap<String, String>();
 			Map<String, String> filesCurrent = new ConcurrentHashMap<String, String>();
-			for(String fileName : changedFileInfo.getFilesBefore()) {
-				filesBefore.put(fileName, FileUtils.readFileToString(new File(rootFolder, cacheName + "/before/" + fileName), StandardCharsets.UTF_8));
-			}
-			for(String fileName : changedFileInfo.getFilesCurrent()) {
-				filesCurrent.put(fileName, FileUtils.readFileToString(new File(rootFolder, cacheName + "/after/" + fileName), StandardCharsets.UTF_8));
-			}
+			readCachedFiles(new File(rootFolder, cacheName + "/before"), changedFileInfo.getFilesBefore(), filesBefore);
+			readCachedFiles(new File(rootFolder, cacheName + "/after"), changedFileInfo.getFilesCurrent(), filesCurrent);
 			return diffAtPullRequest(cloneURL, pullRequestId, timeout, filesBefore, filesCurrent, changedFileInfo.getFilesBefore(), changedFileInfo.getFilesCurrent(),
 					changedFileInfo.getRenamedFilesHint(), changedFileInfo.getRepositoryDirectoriesBefore(), changedFileInfo.getRepositoryDirectoriesCurrent());
 		}
@@ -2928,12 +2927,8 @@ public class GitHistoryRefactoringMinerImpl implements GitHistoryRefactoringMine
 			ChangedFileInfo changedFileInfo = new ObjectMapper().readValue(jsonFile, ChangedFileInfo.class);
 			Map<String, String> fileContentsBefore = new ConcurrentHashMap<String, String>();
 			Map<String, String> fileContentsCurrent = new ConcurrentHashMap<String, String>();
-			for(String fileName : changedFileInfo.getFilesBefore()) {
-				fileContentsBefore.put(fileName, FileUtils.readFileToString(new File(rootFolder, cacheName + "/before/" + fileName), StandardCharsets.UTF_8));
-			}
-			for(String fileName : changedFileInfo.getFilesCurrent()) {
-				fileContentsCurrent.put(fileName, FileUtils.readFileToString(new File(rootFolder, cacheName + "/after/" + fileName), StandardCharsets.UTF_8));
-			}
+			readCachedFiles(new File(rootFolder, cacheName + "/before"), changedFileInfo.getFilesBefore(), fileContentsBefore);
+			readCachedFiles(new File(rootFolder, cacheName + "/after"), changedFileInfo.getFilesCurrent(), fileContentsCurrent);
 			return diffAtGitHubCompare(gitURL, startCommit, endCommit, fileContentsBefore, fileContentsCurrent,
 					changedFileInfo.getRepositoryDirectoriesBefore(), changedFileInfo.getRepositoryDirectoriesCurrent());
 		}

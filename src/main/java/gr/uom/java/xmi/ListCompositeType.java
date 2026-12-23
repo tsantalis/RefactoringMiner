@@ -47,6 +47,21 @@ public class ListCompositeType extends UMLType {
 				member.type.unchanged(otherMember.type);
 	}
 
+	//the type of a variable destructured from this type, i.e., A for a and B|undefined for b in { a: A, b?: B }, or null for a name that is not a member
+	public UMLType destructuredType(String name) {
+		Member member = member(name);
+		if(member == null) {
+			return null;
+		}
+		UMLType undefined = new LeafType(UNDEFINED, Constants.TYPESCRIPT);
+		if(!member.optional || (member.type instanceof ListCompositeType union && union.kind.equals(Kind.UNION) && union.types.contains(undefined))) {
+			return member.type;
+		}
+		return new ListCompositeType(List.of(member.type, undefined), Kind.UNION, Constants.TYPESCRIPT);
+	}
+
+	private static final String UNDEFINED = "undefined";
+
 	private record Member(UMLType type, boolean readonly, boolean optional) { }
 
 	//the member of a type literal, or of the type literals of an intersection, i.e., a in { a: A } & Props

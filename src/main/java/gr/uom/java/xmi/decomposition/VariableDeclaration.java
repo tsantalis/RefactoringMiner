@@ -1008,7 +1008,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
         	sb.append("...");
         }
         else {
-        	sb.append(type);
+        	sb.append(reportedType());
         }
         return sb.toString();
 	}
@@ -1025,9 +1025,20 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
         	sb.append("...");
         }
         else {
-        	sb.append(type.toQualifiedString());
+        	sb.append(reportedType().toQualifiedString());
         }
         return sb.toString();
+	}
+
+	//the type of the member for a variable destructured from an object pattern annotated with a type literal, i.e., string for name in { name }: { name: string, age: number }
+	public UMLType reportedType() {
+		if(objectPatternProperty != null && type instanceof ListCompositeType literal) {
+			UMLType memberType = literal.destructuredType(objectPatternProperty);
+			if(memberType != null) {
+				return memberType;
+			}
+		}
+		return type;
 	}
 
 	public LocationInfo getLocationInfo() {
@@ -1748,7 +1759,11 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 
 	//the variables destructured from object patterns annotated with type literals, whose own members did not change, although other members changed,
 	//i.e., track in { track, showAlbum }: { track: MediaItem, showAlbum: boolean } -> { track, showAlbum }: { track: MediaItem, showAlbum?: boolean } (Musish eadddbcd)
+	//or a variable destructured on one side only, i.e., track in { track }: { track: MediaItem } -> track: MediaItem
 	public boolean unchangedObjectPatternMember(VariableDeclaration other) {
+		if((objectPatternProperty != null) != (other.objectPatternProperty != null)) {
+			return type != null && other.type != null && reportedType().unchanged(other.reportedType());
+		}
 		return objectPatternProperty != null && other.objectPatternProperty != null &&
 				type instanceof ListCompositeType literal && other.type instanceof ListCompositeType otherLiteral &&
 				literal.unchangedMember(objectPatternProperty, otherLiteral, other.objectPatternProperty);

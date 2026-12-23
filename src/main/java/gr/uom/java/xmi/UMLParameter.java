@@ -109,9 +109,13 @@ public class UMLParameter implements Serializable, VariableDeclarationProvider, 
 				return name.equals("kwargs") ? "**" : "*" + name + type.toString();
 			}
 			else {
-				return name + " " + type;
+				return name + " " + reportedType();
 			}
 		}
+	}
+
+	private UMLType reportedType() {
+		return variableDeclaration != null && variableDeclaration.getObjectPatternProperty() != null ? variableDeclaration.reportedType() : type;
 	}
 
 	public String toQualifiedString() {
@@ -125,7 +129,7 @@ public class UMLParameter implements Serializable, VariableDeclarationProvider, 
 				return name.equals("kwargs") ? "**" : "*" + name + type.toQualifiedString();
 			}
 			else {
-				return name + " " + type.toQualifiedString();
+				return name + " " + reportedType().toQualifiedString();
 			}
 		}
 	}

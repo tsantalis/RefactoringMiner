@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.eclipse.cdt.core.dom.ast.IASTPointerOperator;
 import org.eclipse.cdt.core.dom.ast.IASTPreprocessorMacroExpansion;
 import org.eclipse.cdt.core.dom.ast.IASTNode;
 import org.eclipse.cdt.core.dom.ast.IASTNodeLocation;
@@ -106,7 +107,7 @@ public class CppVisitor extends ASTVisitor implements ExpressionElements {
 
 	public int visit(IASTDeclaration declaration) {
 		if(declaration instanceof IASTSimpleDeclaration simpleDeclaration) {
-			String type = declaredType(simpleDeclaration.getDeclSpecifier());
+			String type = declaredType(simpleDeclaration);
 			if(type != null) {
 				types.add(type);
 			}
@@ -129,19 +130,30 @@ public class CppVisitor extends ASTVisitor implements ExpressionElements {
 		return super.visit(declaration);
 	}
 
-	//the type of the declared variables without the storage classes and qualifiers, i.e., std::vector<int> in static const std::vector<int> x;, like the types of Java
-	private static String declaredType(IASTDeclSpecifier declSpecifier) {
-		if(declSpecifier instanceof IASTNamedTypeSpecifier named) {
-			return singleLine(named.getName().getRawSignature());
+	//the type of the first declared variable as written, without the storage classes, i.e., const std::vector<int>& in static const std::vector<int>& x = y;
+	private static String declaredType(IASTSimpleDeclaration declaration) {
+		IASTDeclSpecifier declSpecifier = declaration.getDeclSpecifier();
+		if(!(declSpecifier instanceof IASTNamedTypeSpecifier) && !(declSpecifier instanceof IASTSimpleDeclSpecifier)) {
+			return null;
 		}
-		if(declSpecifier instanceof IASTSimpleDeclSpecifier) {
-			String type = DECLARATION_KEYWORDS.matcher(singleLine(declSpecifier.getRawSignature())).replaceAll("").strip();
-			return type.isEmpty() ? null : type;
+		String type = declSpecifier.getRawSignature();
+		//the pointer and reference operators belong to the declarator, i.e., * in A* x;
+		if(declaration.getDeclarators().length > 0) {
+			IASTPointerOperator[] operators = declaration.getDeclarators()[0].getPointerOperators();
+			if(operators.length > 0) {
+				IASTFileLocation start = declSpecifier.getFileLocation();
+				IASTFileLocation end = operators[operators.length-1].getFileLocation();
+				if(start != null && end != null) {
+					int offset = declaration.getFileLocation().getNodeOffset();
+					type = declaration.getRawSignature().substring(start.getNodeOffset() - offset, end.getNodeOffset() + end.getNodeLength() - offset);
+				}
+			}
 		}
-		return null;
+		type = STORAGE_CLASSES.matcher(singleLine(type)).replaceFirst("");
+		return type.isEmpty() ? null : type;
 	}
 
-	private static final Pattern DECLARATION_KEYWORDS = Pattern.compile("\\b(static|const|volatile|constexpr|inline|extern|mutable|thread_local|register)\\b\\s*");
+	private static final Pattern STORAGE_CLASSES = Pattern.compile("^((static|constexpr|inline|extern|mutable|thread_local|register)\\b\\s*)+");
 
 	//the construction of a variable of a class type with arguments, i.e., T x(a, b), T x{a, b} and T x = {a, b}, but not int x{0} or int x[] = {1, 2}
 	private ObjectCreation construction(IASTDeclarator declarator, IASTDeclSpecifier declSpecifier, VariableDeclaration variableDeclaration) {

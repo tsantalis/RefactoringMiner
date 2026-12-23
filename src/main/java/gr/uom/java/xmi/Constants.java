@@ -240,4 +240,12 @@ public enum Constants {
 				isStreamOperation(name, StreamOperation.REMOVE_IF) || isStreamOperation(name, StreamOperation.IF_PRESENT) ||
 				isStreamOperation(name, StreamOperation.IF_PRESENT_OR_ELSE);
 	}
+
+	private static final String MEMBER_ACCESS = ".";
+	private static final String POINTER_MEMBER_ACCESS = "->";
+
+	//the expression is an access to the member with the given name, i.e., it.enc, and it->enc in C/C++
+	public boolean isAccessToMember(String expression, String memberName) {
+		return expression.endsWith(MEMBER_ACCESS + memberName) || (this == CPP && expression.endsWith(POINTER_MEMBER_ACCESS + memberName));
+	}
 }

@@ -1452,13 +1452,13 @@ public class ReplacementAlgorithm {
 					if(declaration.getVariableName().equals(variable)) {
 						foundInDeclaration1 = true;
 						AbstractExpression initializer = declaration.getInitializer();
-						if(initializer != null && initializer.getString().endsWith("." + declaration.getVariableName())) {
+						if(initializer != null && LANG1.isAccessToMember(initializer.getString(), declaration.getVariableName())) {
 							variablesToBeRemovedFromTheIntersection.add(variable);
 						}
 						break;
 					}
 					AbstractExpression initializer = declaration.getInitializer();
-					if(initializer != null && initializer.getString().endsWith("." + variable)) {
+					if(initializer != null && LANG1.isAccessToMember(initializer.getString(), variable)) {
 						foundInInitializer1 = true;
 					}
 				}
@@ -1468,13 +1468,13 @@ public class ReplacementAlgorithm {
 					if(declaration.getVariableName().equals(variable)) {
 						foundInDeclaration2 = true;
 						AbstractExpression initializer = declaration.getInitializer();
-						if(initializer != null && initializer.getString().endsWith("." + declaration.getVariableName())) {
+						if(initializer != null && LANG2.isAccessToMember(initializer.getString(), declaration.getVariableName())) {
 							variablesToBeRemovedFromTheIntersection.add(variable);
 						}
 						break;
 					}
 					AbstractExpression initializer = declaration.getInitializer();
-					if(initializer != null && initializer.getString().endsWith("." + variable)) {
+					if(initializer != null && LANG2.isAccessToMember(initializer.getString(), variable)) {
 						foundInInitializer2 = true;
 					}
 				}

@@ -28,10 +28,8 @@ public class LangMethodDeclaration extends LangDeclaration {
     private boolean isSynchronized;
     private boolean isAsync;
     private String returnTypeAnnotation;
-    //the annotation of the return type in Python, i.e., list[int] in -> list[int], or null
+    //the written return type, i.e., list[int] in the Python -> list[int] and List<int> in the C# List<int> F(), or null
     private LangType returnType;
-    //the position of the written return type annotation, i.e., tuple[list[str], bool] in def f() -> tuple[list[str], bool]:
-    private PositionInfo returnTypePositionInfo;
     //the member whose header the method shares and whose leading comments it takes, i.e., the indexer public T this[int i] of its first accessor get => a[i];
     private PositionInfo memberPositionInfo;
     //the member that contains the method and keeps the comments before it, i.e., the event of its add and remove accessors
@@ -168,10 +166,6 @@ public class LangMethodDeclaration extends LangDeclaration {
         this.typeParameters = typeParameters;
     }
 
-    public PositionInfo getReturnTypePositionInfo() {
-        return returnTypePositionInfo;
-    }
-
     public PositionInfo getMemberPositionInfo() {
         return memberPositionInfo;
     }
@@ -186,10 +180,6 @@ public class LangMethodDeclaration extends LangDeclaration {
 
     public void setContainerPositionInfo(PositionInfo containerPositionInfo) {
         this.containerPositionInfo = containerPositionInfo;
-    }
-
-    public void setReturnTypePositionInfo(PositionInfo returnTypePositionInfo) {
-        this.returnTypePositionInfo = returnTypePositionInfo;
     }
 
     public String getCleanName() {

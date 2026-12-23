@@ -12,7 +12,7 @@ import extension.ast.visitor.LangASTVisitor;
  */
 public class LangSingleVariableDeclaration extends LangDeclaration {
     private LangSimpleName langSimpleName;
-    //the annotation of a Python parameter, i.e., list[int] in items: list[int], or null
+    //the written type, i.e., list[int] in the Python parameter items: list[int], and Dictionary<string, List<int>> in C#, or null
     private LangType type;
     private LangASTNode defaultValue;
     private boolean isVarArgs;
@@ -21,9 +21,8 @@ public class LangSingleVariableDeclaration extends LangDeclaration {
     private boolean isParameter;
     private boolean isEnumConstant;
     private boolean isFinal;
-    //the written type of a typed language, i.e., Dictionary<string, List<int>> in C#, with its position; null for Python, which uses type
+    //the text of the type in the string representation of a C# declaration, i.e., Dictionary<string,List<int>>; null for Python
     private String typeName;
-    private PositionInfo typePositionInfo;
 
     public LangSingleVariableDeclaration() {super(NodeTypeEnum.SINGLE_VARIABLE_DECLARATION);}
 
@@ -141,12 +140,8 @@ public class LangSingleVariableDeclaration extends LangDeclaration {
         return typeName;
     }
 
-    public PositionInfo getTypePositionInfo() {
-        return typePositionInfo;
-    }
-
-    public void setTypeName(String typeName, PositionInfo typePositionInfo) {
+    public void setType(LangType type, String typeName) {
+        this.type = type;
         this.typeName = typeName;
-        this.typePositionInfo = typePositionInfo;
     }
 }

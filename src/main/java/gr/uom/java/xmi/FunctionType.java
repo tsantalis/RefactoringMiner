@@ -83,7 +83,7 @@ public class FunctionType extends UMLType {
 				return false;
 		} else if (!parameterList.equals(other.parameterList))
 			return false;
-		return LANG == null || (Objects.equals(name, other.name) && equalOperators(other, true));
+		return LANG == null || (Objects.equals(name, other.name) && equalOperatorsForMatching(other));
 	}
 
 	@Override

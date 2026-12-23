@@ -118,7 +118,7 @@ public class CSharpStatementASTBuilder {
         if (ctx instanceof CSharpParser.ForeachStatementContext foreach) {
             CSharpParser.Foreach_variableContext variable = foreach.foreach_variable();
             LangSingleVariableDeclaration declaration = LangASTNodeFactory.createSingleVariableDeclaration(variable.identifier().getText(), null, variable.identifier(), PositionUtils.getPositionInfo(variable));
-            declaration.setTypeName(CSharpExpressionASTBuilder.typeText(variable.local_variable_type()), PositionUtils.getPositionInfo(variable.local_variable_type()));
+            declaration.setType(CSharpTypeBuilder.type(variable.local_variable_type()), CSharpExpressionASTBuilder.typeText(variable.local_variable_type()));
             List<LangSingleVariableDeclaration> declarations = new ArrayList<>();
             declarations.add(declaration);
             return foreach(foreach, declarations, foreach.expression(), foreach.embedded_statement());
@@ -201,7 +201,7 @@ public class CSharpStatementASTBuilder {
             for (CSharpParser.Fixed_pointer_declaratorContext declarator : fixedStatement.fixed_pointer_declarators().fixed_pointer_declarator()) {
                 LangSingleVariableDeclaration variable = LangASTNodeFactory.createSingleVariableDeclaration(declarator.identifier().getText(), expression(declarator.fixed_pointer_initializer()),
                         declarator.identifier(), PositionUtils.getPositionInfo(declarator));
-                variable.setTypeName(declaration.getTypeName(), PositionUtils.getPositionInfo(fixedStatement.pointer_type()));
+                variable.setType(CSharpTypeBuilder.type(fixedStatement.pointer_type()), declaration.getTypeName());
                 declaration.addDeclarator(variable);
             }
             resources.add(declaration);
@@ -326,7 +326,7 @@ public class CSharpStatementASTBuilder {
             for (CSharpParser.Fixed_pointer_declaratorContext declarator : ctx.fixed_pointer_declarators().fixed_pointer_declarator()) {
                 LangSingleVariableDeclaration variable = LangASTNodeFactory.createSingleVariableDeclaration(declarator.identifier().getText(), expression(declarator.fixed_pointer_initializer()),
                         declarator.identifier(), PositionUtils.getPositionInfo(declarator));
-                variable.setTypeName(declaration.getTypeName(), PositionUtils.getPositionInfo(ctx.pointer_type()));
+                variable.setType(CSharpTypeBuilder.type(ctx.pointer_type()), declaration.getTypeName());
                 declaration.addDeclarator(variable);
             }
             return declaration;
@@ -345,7 +345,7 @@ public class CSharpStatementASTBuilder {
         for (CSharpParser.Local_variable_declaratorContext declarator : ctx.local_variable_declarator()) {
             LangASTNode initializer = declarator.local_variable_initializer() != null ? expression(declarator.local_variable_initializer()) : null;
             LangSingleVariableDeclaration variable = LangASTNodeFactory.createSingleVariableDeclaration(declarator.identifier().getText(), initializer, declarator.identifier(), PositionUtils.getPositionInfo(declarator));
-            variable.setTypeName(typeName, PositionUtils.getPositionInfo(ctx.local_variable_type()));
+            variable.setType(CSharpTypeBuilder.type(ctx.local_variable_type()), typeName);
             for (String keyword : keywords) {
                 variable.addModifier(new LangSimpleName(keyword, PositionUtils.getPositionInfo(ctx.getStart())));
             }
@@ -361,7 +361,7 @@ public class CSharpStatementASTBuilder {
         for (CSharpParser.Constant_declaratorContext declarator : ctx.constant_declarators().constant_declarator()) {
             LangSingleVariableDeclaration variable = LangASTNodeFactory.createSingleVariableDeclaration(declarator.identifier().getText(), expression(declarator.expression()),
                     declarator.identifier(), PositionUtils.getPositionInfo(declarator));
-            variable.setTypeName(typeName, PositionUtils.getPositionInfo(ctx.type_()));
+            variable.setType(CSharpTypeBuilder.type(ctx.type_()), typeName);
             variable.addModifier(new LangSimpleName("const", PositionUtils.getPositionInfo(ctx.CONST().getSymbol())));
             variable.setFinal(true);
             declaration.addDeclarator(variable);

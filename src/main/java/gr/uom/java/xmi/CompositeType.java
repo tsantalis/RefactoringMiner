@@ -77,7 +77,7 @@ public class CompositeType extends UMLType {
 				return false;
 		} else if (!rightType.equals(other.rightType))
 			return false;
-		return equalOperators(other, true);
+		return equalOperatorsForMatching(other);
 	}
 
 	@Override
@@ -89,14 +89,14 @@ public class CompositeType extends UMLType {
 
 	@Override
 	public String toString() {
-		if(LANG == Constants.RUST)
+		if(LANG == Constants.RUST || LANG == Constants.CSHARP)
 			return withOperators(leftType.toString() + "." + rightType.toString());
 		return leftType.toString() + "." + rightType.toString() + arrayDimensionToString();
 	}
 
 	@Override
 	public String toQualifiedString() {
-		if(LANG == Constants.RUST)
+		if(LANG == Constants.RUST || LANG == Constants.CSHARP)
 			return withOperators(leftType.toQualifiedString() + "." + rightType.toQualifiedString());
 		return leftType.toQualifiedString() + "." + rightType.toQualifiedString() + arrayDimensionToString();
 	}

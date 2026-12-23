@@ -7539,10 +7539,18 @@
     "refactorings": [
       {
         "type": "Extract Method",
-        "description": "Extract Method private notifyParameterReceived(key Enum, value object) extracted from internal OnOSCMessage(message OscMessage) in class VRCOSC.Game.Modules.Module",
+        "description": "Extract Method private notifyParameterReceived(key Enum, value object) : void extracted from internal OnOSCMessage(message OscMessage) : void in class VRCOSC.Game.Modules.Module",
         "comment": "switch on value + OnParameterReceived moved out unchanged [ISSUE-35]",
         "validation": "TP",
         "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type key : var to key : Enum? in method internal OnOSCMessage(message OscMessage) : void from class VRCOSC.Game.Modules.Module",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -8127,6 +8135,14 @@
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Class",
+        "description": "Extract Class VRCOSC.Game.Modules.ChatBox.ChatBoxData from class VRCOSC.Game.Modules.ChatBox",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -9914,6 +9930,14 @@
         "comment": "subclass collapsed into its parent",
         "validation": "TP",
         "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type ActionType : Type to ActionType : Type? in class VRCOSC.App.SDK.Modules.Attributes.Settings.QueryableParameterListModuleSetting",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -21157,7 +21181,7 @@
       },
       {
         "type": "Change Return Type",
-        "description": "Change Return Type bool to (booleyeSuccess,boollipSuccess) in method public Initialize(eye bool, lip bool) : (booleyeSuccess,boollipSuccess) from class VRCFaceTracking.Pimax.PimaxTrackingInterface",
+        "description": "Change Return Type bool to (bool eyeSuccess,bool lipSuccess) in method public Initialize(eye bool, lip bool) : (bool eyeSuccess,bool lipSuccess) from class VRCFaceTracking.Pimax.PimaxTrackingInterface",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21165,7 +21189,7 @@
       },
       {
         "type": "Add Parameter",
-        "description": "Add Parameter eye : bool in method public Initialize(eye bool, lip bool) : (booleyeSuccess,boollipSuccess) from class VRCFaceTracking.Pimax.PimaxTrackingInterface",
+        "description": "Add Parameter eye : bool in method public Initialize(eye bool, lip bool) : (bool eyeSuccess,bool lipSuccess) from class VRCFaceTracking.Pimax.PimaxTrackingInterface",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21173,7 +21197,7 @@
       },
       {
         "type": "Add Parameter",
-        "description": "Add Parameter lip : bool in method public Initialize(eye bool, lip bool) : (booleyeSuccess,boollipSuccess) from class VRCFaceTracking.Pimax.PimaxTrackingInterface",
+        "description": "Add Parameter lip : bool in method public Initialize(eye bool, lip bool) : (bool eyeSuccess,bool lipSuccess) from class VRCFaceTracking.Pimax.PimaxTrackingInterface",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21245,7 +21269,7 @@
       },
       {
         "type": "Change Return Type",
-        "description": "Change Return Type (ErroreyeError,ErrorlipError) to (booleyeSuccess,boollipSuccess) in method public Initialize(eye bool, lip bool) : (booleyeSuccess,boollipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
+        "description": "Change Return Type (Error eyeError,Error lipError) to (bool eyeSuccess,bool lipSuccess) in method public Initialize(eye bool, lip bool) : (bool eyeSuccess,bool lipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21253,7 +21277,7 @@
       },
       {
         "type": "Remove Method Modifier",
-        "description": "Remove Method Modifier static in method public Initialize(eye bool, lip bool) : (ErroreyeError,ErrorlipError) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
+        "description": "Remove Method Modifier static in method public Initialize(eye bool, lip bool) : (Error eyeError,Error lipError) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21301,7 +21325,7 @@
       },
       {
         "type": "Invert Condition",
-        "description": "Invert Condition if(lipError != Error.WORK) to if(lipError == Error.WORK) in method private HandleSrErrors(eyeError Error, lipError Error) : (booleyeSuccess,boollipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
+        "description": "Invert Condition if(lipError != Error.WORK) to if(lipError == Error.WORK) in method private HandleSrErrors(eyeError Error, lipError Error) : (bool eyeSuccess,bool lipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
         "comment": "if (lipError != Error.WORK) return; LipEnabled = true; -> if (lipError == Error.WORK) lipEnabled = true; in the moved HandleSrErrors [ISSUE-85]",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21309,7 +21333,7 @@
       },
       {
         "type": "Change Return Type",
-        "description": "Change Return Type void to (booleyeSuccess,boollipSuccess) in method private HandleSrErrors(eyeError Error, lipError Error) : (booleyeSuccess,boollipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
+        "description": "Change Return Type void to (bool eyeSuccess,bool lipSuccess) in method private HandleSrErrors(eyeError Error, lipError Error) : (bool eyeSuccess,bool lipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
         "comment": "the moved HandleSrErrors returns (eyeSuccess, lipSuccess) instead of setting the flags [ISSUE-85]",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21317,7 +21341,7 @@
       },
       {
         "type": "Move Method",
-        "description": "Move Method private HandleSrErrors(eyeError Error, lipError Error) : void from class VRCFaceTracking.UnifiedLibManager to private HandleSrErrors(eyeError Error, lipError Error) : (booleyeSuccess,boollipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
+        "description": "Move Method private HandleSrErrors(eyeError Error, lipError Error) : void from class VRCFaceTracking.UnifiedLibManager to private HandleSrErrors(eyeError Error, lipError Error) : (bool eyeSuccess,bool lipSuccess) from class VRCFaceTracking.SRanipal.SRanipalTrackingInterface",
         "comment": "was FN, detected since ISSUE-85 [ISSUE-85]",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -21711,6 +21735,14 @@
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Class",
+        "description": "Extract Class VRCOSC.Game.OpenVR.OpenVRController from class VRCOSC.Game.Modules.OpenVRInterface",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -24999,6 +25031,14 @@
       {
         "type": "Extract Variable",
         "description": "Extract Variable isFinalResult : var in method private analyseAudio(buffer byte[], bytesRecorded int) : void from class VRCOSC.Modules.SpeechToText.SpeechToTextModule",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Attribute Type",
+        "description": "Change Attribute Type Result : List<WordResult> to Result : List<WordResult>? in class VRCOSC.Modules.SpeechToText.SpeechToTextModule.Recognition",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

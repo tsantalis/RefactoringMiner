@@ -11,6 +11,7 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 import extension.ast.builder.csharp.CSharpASTBuilder;
 import extension.ast.node.LangASTNode;
 import extension.ast.node.LangASTNodeFactory;
+import extension.ast.node.LangType;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.PositionUtils;
 import extension.ast.node.declaration.LangDeclaration;
@@ -32,6 +33,8 @@ import gr.uom.java.xmi.Visibility;
  * The method bodies are built by the statement and expression builders through the main builder.
  */
 public class CSharpDeclarationASTBuilder {
+    //the return type of the methods, for which void is not written, i.e., of the accessors
+    private static final LangType VOID = new LangType(LangType.Kind.NAMED, "void", List.of(), null);
 
     protected final CSharpASTBuilder mainBuilder;
 
@@ -249,18 +252,14 @@ public class CSharpDeclarationASTBuilder {
         if (classBase == null) {
             return;
         }
-        type.getSuperClassNames().add(typeName(classBase.class_type()));
+        type.getSuperClassTypes().add(CSharpTypeBuilder.type(classBase.class_type()));
         addBaseTypes(type, classBase.namespace_or_type_name());
     }
 
     private void addBaseTypes(LangTypeDeclaration type, List<CSharpParser.Namespace_or_type_nameContext> names) {
         for (CSharpParser.Namespace_or_type_nameContext name : names) {
-            type.getSuperClassNames().add(typeName(name));
+            type.getSuperClassTypes().add(CSharpTypeBuilder.type(name));
         }
-    }
-
-    private static LangSimpleName typeName(ParserRuleContext type) {
-        return new LangSimpleName(type.getText(), PositionUtils.getPositionInfo(type));
     }
 
     //the primary constructor of a class, struct or record, i.e., class Point(int x, int y); the parameters of a record are also its properties
@@ -278,7 +277,7 @@ public class CSharpDeclarationASTBuilder {
         if (record) {
             for (LangSingleVariableDeclaration parameter : parameters) {
                 LangSimpleName name = new LangSimpleName(parameter.getLangSimpleName().getIdentifier(), positionOf(parameter.getLangSimpleName()));
-                LangPropertyDeclaration property = new LangPropertyDeclaration(name, parameter.getTypeName(), parameter.getTypePositionInfo(), positionOf(parameter));
+                LangPropertyDeclaration property = new LangPropertyDeclaration(name, parameter.getType(), parameter.getTypeName(), positionOf(parameter));
                 property.setVisibility(Visibility.PUBLIC);
                 property.getAccessorKeywords().add("get");
                 property.getAccessorKeywords().add(type.isStruct() ? "set" : "init");
@@ -352,7 +351,7 @@ public class CSharpDeclarationASTBuilder {
             CSharpParser.Method_declarationContext methodDeclaration = member.method_declaration();
             LangMethodDeclaration method = method(methodDeclaration, declaration, false);
             method.setReturnTypeAnnotation("void");
-            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(member.VOID().getSymbol()));
+            method.setReturnType(VOID.withPosition(PositionUtils.getPositionInfo(member.VOID().getSymbol())));
             finishMember(method, attributes, modifiers, type, declaration);
             type.addMethod(method);
         }
@@ -360,6 +359,7 @@ public class CSharpDeclarationASTBuilder {
             //C# 14: void operator +=(T x)
             LangMethodDeclaration method = operator(member.operator_declaration(), declaration);
             method.setReturnTypeAnnotation("void");
+            method.setReturnType(VOID.withPosition(PositionUtils.getPositionInfo(member.VOID().getSymbol())));
             finishMember(method, attributes, modifiers, type, declaration);
             type.addMethod(method);
         }
@@ -371,7 +371,7 @@ public class CSharpDeclarationASTBuilder {
             parameters.add(parameter(conversion.fixed_parameter()));
             LangMethodDeclaration method = LangASTNodeFactory.createMethodDeclaration(kind + " operator " + conversion.type_().getText(), declaration, parameters, body(member.body(), true));
             method.setReturnTypeAnnotation(conversion.type_().getText());
-            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(conversion.type_()));
+            method.setReturnType(CSharpTypeBuilder.type(conversion.type_()));
             finishMember(method, attributes, modifiers, type, declaration);
             type.addMethod(method);
         }
@@ -419,7 +419,7 @@ public class CSharpDeclarationASTBuilder {
                 LangSingleVariableDeclaration receiver = LangASTNodeFactory.createSingleVariableDeclaration(extension.identifier().getText(), null, extension.identifier(),
                         PositionUtils.getPositionInfo(extension.type_().start, extension.identifier()));
                 receiver.setParameter(true);
-                receiver.setTypeName(extension.type_().getText(), PositionUtils.getPositionInfo(extension.type_()));
+                receiver.setType(CSharpTypeBuilder.type(extension.type_()), extension.type_().getText());
                 if (extension.parameter_modifier() != null) {
                     for (int i = 0; i < extension.parameter_modifier().getChildCount(); i++) {
                         if (extension.parameter_modifier().getChild(i) instanceof TerminalNode terminal) {
@@ -453,8 +453,8 @@ public class CSharpDeclarationASTBuilder {
         }
         String typeText = event.type_().getText();
         CSharpParser.Member_nameContext name = event.member_name();
-        LangPropertyDeclaration attribute = new LangPropertyDeclaration(new LangSimpleName(name.getText(), PositionUtils.getPositionInfo(name)), typeText,
-                PositionUtils.getPositionInfo(event.type_()), PositionUtils.getPositionInfo(declaration));
+        LangPropertyDeclaration attribute = new LangPropertyDeclaration(new LangSimpleName(name.getText(), PositionUtils.getPositionInfo(name)), CSharpTypeBuilder.type(event.type_()), typeText,
+                PositionUtils.getPositionInfo(declaration));
         addAttributes(attribute, attributes);
         List<LangSimpleName> keywords = modifiers(modifiers);
         keywords.forEach(attribute::addModifier);
@@ -487,10 +487,11 @@ public class CSharpDeclarationASTBuilder {
         method.setName(name);
         LangSingleVariableDeclaration value = LangASTNodeFactory.createSingleVariableDeclaration("value", null, position);
         value.setParameter(true);
-        value.setTypeName(eventType.getText(), PositionUtils.getPositionInfo(eventType));
+        value.setType(CSharpTypeBuilder.type(eventType), eventType.getText());
         method.addParameter(value);
         method.setBody(body.block() != null ? block(body.block()) : expressionBody(body.throwable_expression(), body, false));
         method.setReturnTypeAnnotation("void");
+        method.setReturnType(VOID);
         method.setContainerPositionInfo(PositionUtils.getPositionInfo(declaration));
         finishMember(method, null, modifiers, type, declaration);
         type.addMethod(method);
@@ -510,22 +511,22 @@ public class CSharpDeclarationASTBuilder {
         else if (member.method_declaration() != null) {
             LangMethodDeclaration method = method(member.method_declaration(), declaration, true);
             method.setReturnTypeAnnotation(typeText);
-            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(memberType));
+            method.setReturnType(CSharpTypeBuilder.type(member));
             finishMember(method, attributes, modifiers, type, declaration);
             type.addMethod(method);
         }
         else if (member.property_declaration() != null) {
-            type.addProperty(property(member.property_declaration(), typeText, memberType, attributes, modifiers, type, declaration));
+            type.addProperty(property(member.property_declaration(), typeText, CSharpTypeBuilder.type(member), attributes, modifiers, type, declaration));
         }
         else if (member.indexer_declaration() != null) {
             //an explicit interface implementation keeps its interface, i.e., IList<T>.get_Item
             String qualifier = member.namespace_or_type_name() != null ? member.namespace_or_type_name().getText() + "." : "";
-            indexer(member.indexer_declaration(), qualifier, typeText, memberType, attributes, modifiers, type, declaration);
+            indexer(member.indexer_declaration(), qualifier, typeText, CSharpTypeBuilder.type(member), attributes, modifiers, type, declaration);
         }
         else if (member.operator_declaration() != null) {
             LangMethodDeclaration method = operator(member.operator_declaration(), declaration);
             method.setReturnTypeAnnotation(typeText);
-            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(memberType));
+            method.setReturnType(CSharpTypeBuilder.type(member));
             finishMember(method, attributes, modifiers, type, declaration);
             type.addMethod(method);
         }
@@ -534,7 +535,7 @@ public class CSharpDeclarationASTBuilder {
     //an indexer is its accessors, the methods the compiler generates, i.e., get_Item(int i) and set_Item(int i, T value) of public T this[int i] { get; set; },
     //as indexing is an operator[] method in C++, operator fun get in Kotlin and __getitem__ in Python;
     //each accessor is located at its accessor, and the getter of an expression-bodied indexer (this[int i] => a[i];) at the whole declaration
-    private void indexer(CSharpParser.Indexer_declarationContext indexer, String qualifier, String typeText, CSharpParser.Type_Context memberType,
+    private void indexer(CSharpParser.Indexer_declarationContext indexer, String qualifier, String typeText, LangType memberType,
                          CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
                          LangTypeDeclaration type, ParserRuleContext declaration) {
         if (indexer.throwable_expression() != null) {
@@ -564,7 +565,7 @@ public class CSharpDeclarationASTBuilder {
     //an accessor without a body (get; of an interface or abstract indexer) is a method without a body
     private LangMethodDeclaration indexerAccessor(LangTypeDeclaration type, String qualifier, String keyword, PositionInfo position, CSharpParser.Accessor_bodyContext body,
                                  CSharpParser.Accessor_modifierContext modifier, CSharpParser.Indexer_declarationContext indexer, String typeText,
-                                 CSharpParser.Type_Context memberType, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
+                                 LangType memberType, CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
                                  ParserRuleContext declaration) {
         boolean getter = keyword.equals("get");
         LangBlock block = body.block() != null ? block(body.block()) : (body.throwable_expression() != null ? expressionBody(body.throwable_expression(), body, getter) : null);
@@ -585,7 +586,7 @@ public class CSharpDeclarationASTBuilder {
 
     //the index parameters, and the implicit value parameter of a setter
     private LangMethodDeclaration addIndexerAccessor(LangTypeDeclaration type, String name, PositionInfo position, CSharpParser.Indexer_declarationContext indexer,
-                                                     String valueType, LangBlock body, String typeText, CSharpParser.Type_Context memberType,
+                                                     String valueType, LangBlock body, String typeText, LangType memberType,
                                                      CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
                                                      ParserRuleContext declaration) {
         LangMethodDeclaration method = new LangMethodDeclaration(position);
@@ -594,16 +595,14 @@ public class CSharpDeclarationASTBuilder {
         if (valueType != null) {
             LangSingleVariableDeclaration value = LangASTNodeFactory.createSingleVariableDeclaration("value", null, position);
             value.setParameter(true);
-            value.setTypeName(valueType, PositionUtils.getPositionInfo(memberType));
+            value.setType(memberType, valueType);
             method.addParameter(value);
         }
         if (body != null) {
             method.setBody(body);
         }
         method.setReturnTypeAnnotation(valueType == null ? typeText : "void");
-        if (valueType == null) {
-            method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(memberType));
-        }
+        method.setReturnType(valueType == null ? memberType : VOID);
         finishMember(method, attributes, modifiers, type, declaration);
         type.addMethod(method);
         return method;
@@ -636,12 +635,12 @@ public class CSharpDeclarationASTBuilder {
         return LangASTNodeFactory.createMethodDeclaration(name, declaration, parameters, body(operator.body(), true));
     }
 
-    private LangPropertyDeclaration property(CSharpParser.Property_declarationContext property, String typeText, CSharpParser.Type_Context memberType,
+    private LangPropertyDeclaration property(CSharpParser.Property_declarationContext property, String typeText, LangType memberType,
                                              CSharpParser.AttributesContext attributes, CSharpParser.All_member_modifiersContext modifiers,
                                              LangTypeDeclaration type, ParserRuleContext declaration) {
         CSharpParser.Member_nameContext name = property.member_name();
         LangSimpleName nameNode = new LangSimpleName(name.getText(), PositionUtils.getPositionInfo(name));
-        LangPropertyDeclaration propertyNode = new LangPropertyDeclaration(nameNode, typeText, PositionUtils.getPositionInfo(memberType), PositionUtils.getPositionInfo(declaration));
+        LangPropertyDeclaration propertyNode = new LangPropertyDeclaration(nameNode, memberType, typeText, PositionUtils.getPositionInfo(declaration));
         addAttributes(propertyNode, attributes);
         List<LangSimpleName> keywords = modifiers(modifiers);
         keywords.forEach(propertyNode::addModifier);
@@ -651,7 +650,7 @@ public class CSharpDeclarationASTBuilder {
             //located at the whole declaration, as the getter of an expression-bodied indexer
             LangMethodDeclaration getter = LangASTNodeFactory.createMethodDeclaration("get_" + name.getText(), declaration, new ArrayList<>(), expressionBody(property.throwable_expression(), property, true));
             getter.setReturnTypeAnnotation(typeText);
-            getter.setReturnTypePositionInfo(propertyNode.getTypePositionInfo());
+            getter.setReturnType(memberType);
             getter.setVisibility(propertyNode.getVisibility());
             propertyNode.getAccessorKeywords().add("get");
             propertyNode.setGetter(getter);
@@ -691,7 +690,7 @@ public class CSharpDeclarationASTBuilder {
             //the implicit value parameter of a setter
             LangSingleVariableDeclaration value = LangASTNodeFactory.createSingleVariableDeclaration("value", null, position);
             value.setParameter(true);
-            value.setTypeName(typeText, property.getTypePositionInfo());
+            value.setType(property.getType(), typeText);
             parameters.add(value);
         }
         LangMethodDeclaration method = new LangMethodDeclaration(position);
@@ -699,10 +698,8 @@ public class CSharpDeclarationASTBuilder {
         parameters.forEach(method::addParameter);
         method.setBody(block);
         method.setReturnTypeAnnotation(getter ? typeText : "void");
-        if (getter) {
-            //the type of the property is the return type of its getter, as for an indexer
-            method.setReturnTypePositionInfo(property.getTypePositionInfo());
-        }
+        //the type of the property is the return type of its getter, as for an indexer
+        method.setReturnType(getter ? property.getType() : VOID);
         Visibility visibility = property.getVisibility();
         if (modifier != null) {
             List<LangSimpleName> keywords = new ArrayList<>();
@@ -727,7 +724,7 @@ public class CSharpDeclarationASTBuilder {
     private LangSingleVariableDeclaration field(CSharpParser.IdentifierContext name, ParserRuleContext initializer, ParserRuleContext declarator, CSharpParser.Type_Context type) {
         LangASTNode value = code(initializer);
         LangSingleVariableDeclaration field = LangASTNodeFactory.createSingleVariableDeclaration(name.getText(), value, name, PositionUtils.getPositionInfo(declarator));
-        field.setTypeName(type.getText(), PositionUtils.getPositionInfo(type));
+        field.setType(CSharpTypeBuilder.type(type), type.getText());
         field.setAttribute(true);
         return field;
     }
@@ -817,7 +814,7 @@ public class CSharpDeclarationASTBuilder {
             LangSingleVariableDeclaration declaration = LangASTNodeFactory.createSingleVariableDeclaration(array.identifier().getText(), null, array.identifier(), PositionUtils.getPositionInfo(array));
             declaration.setParameter(true);
             declaration.setVarArgs(true);
-            declaration.setTypeName(array.type_().getText(), PositionUtils.getPositionInfo(array.type_()));
+            declaration.setType(CSharpTypeBuilder.type(array.type_()), array.type_().getText());
             addAttributes(declaration, array.attributes());
             declaration.addModifier(new LangSimpleName(array.PARAMS().getText(), PositionUtils.getPositionInfo(array.PARAMS().getSymbol())));
             parameters.add(declaration);
@@ -835,7 +832,7 @@ public class CSharpDeclarationASTBuilder {
         LangASTNode defaultValue = code(argument.expression());
         LangSingleVariableDeclaration declaration = LangASTNodeFactory.createSingleVariableDeclaration(argument.identifier().getText(), defaultValue, argument.identifier(), PositionUtils.getPositionInfo(parameter));
         declaration.setParameter(true);
-        declaration.setTypeName(argument.type_().getText(), PositionUtils.getPositionInfo(argument.type_()));
+        declaration.setType(CSharpTypeBuilder.type(argument.type_()), argument.type_().getText());
         addAttributes(declaration, parameter.attributes());
         if (parameter.parameter_modifier() != null) {
             for (int i = 0; i < parameter.parameter_modifier().getChildCount(); i++) {
@@ -849,7 +846,7 @@ public class CSharpDeclarationASTBuilder {
 
     private void setReturnType(LangMethodDeclaration method, CSharpParser.Return_typeContext returnType) {
         method.setReturnTypeAnnotation(returnType.getText());
-        method.setReturnTypePositionInfo(PositionUtils.getPositionInfo(returnType));
+        method.setReturnType(CSharpTypeBuilder.type(returnType));
     }
 
     /** Bodies **/

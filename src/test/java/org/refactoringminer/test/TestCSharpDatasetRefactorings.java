@@ -92,6 +92,6 @@ public class TestCSharpDatasetRefactorings {
 					.or(Refactorings.SplitConditional.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareCSharpRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(2574, 177, 202);
+		test.assertExpectationsWithGitHubAPI(2581, 177, 200);
 	}
 }

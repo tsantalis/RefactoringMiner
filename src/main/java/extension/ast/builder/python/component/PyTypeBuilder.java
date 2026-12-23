@@ -68,7 +68,7 @@ public class PyTypeBuilder {
                 ctx instanceof PythonParser.Star_expressionContext star ? star.bitwise_or() :
                 ctx instanceof PythonParser.Star_named_expressionContext starNamed ? starNamed.bitwise_or() : null;
         if (unpacked != null) {
-            return new LangType(LangType.Kind.OPERATOR, "*", List.of(type(unpacked)), position);
+            return new LangType(LangType.Kind.QUALIFIER, "*", List.of(type(unpacked)), position);
         }
         return new LangType(LangType.Kind.NAMED, ctx.getText(), List.of(), position);
     }

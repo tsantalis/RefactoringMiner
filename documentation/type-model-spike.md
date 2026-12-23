@@ -160,7 +160,12 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
   - Printed types: the fields and variables printed `list<int>`, now `list[int]`; the text after the last type argument is no longer lost (`dict[str, Any] | None` was `dict[str, Any]`).
   - The annotation of a parameter does not decide whether a call refers to a function (`OperationInvocation.compatibleTypes`), since Python does not check it. Without this rule, 17 correct `Extract Method` of the cached commits were lost.
   - In the 244 cached commits with Python files, 22 changes of parameter types are new. The dataset results do not change.
-- [ ] 4. C#, with `LangType`.
+- [x] 4. C#, with `LangType`. `CSharpTypeBuilder` makes the types of the declarations, base types, patterns and created objects from the parser nodes.
+  - All changes of §2.1 are reported, and 5 more in the test: tuple element names, `(A, B)?`, `A<X>.B[]`, `A[]?` → `A?[]`, and `ref` in a function pointer.
+  - Of the 266,202 types of the 2,830 cached files, 218 are printed differently, and all of them lost text before: `Func<bool>?` was `Func<bool>`, `List<T>.Enumerator` was `List<T>`, and `(int Min, int Max)` was `(intMin,intMax)`.
+  - About 23,000 types, most of them inner types, had a location with another text. Now 10 have, which are arrays created with a size, i.e., `new double[n]`, located at their element type. An inferred `var` that is not written for the variable has no location, i.e., in `var (a, b)` and `is { } x`.
+  - `string?` is `string` with an operator, so it matches `string`, and the change is reported. In the 251 commits, no refactoring is lost and 7 are new; two of them are true positives of the dataset that were not detected, and the other five were validated and added to it.
+  - The operators are compared in their order for reporting (`equalOperators`), since `A[]?` is not `A?[]`.
 - [ ] 5. C++: template arguments from their nodes.
 - [ ] 6. Kotlin: nullability, `suspend`, `in`/`out`, and the locations. Dataset update (T3).
 - [ ] 7. TypeScript: the missing operators.

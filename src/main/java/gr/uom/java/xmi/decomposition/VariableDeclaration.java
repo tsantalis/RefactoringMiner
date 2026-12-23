@@ -418,13 +418,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.locationInfo = new LocationInfo(cu, sourceFolder, filePath, param, codeElementType);
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 		// Extract type from parameter
-		if (param.getTypeName() != null) {
-			//the written type of a typed language, i.e., List<int> in C#
-			LocationInfo typeLocationInfo = new LocationInfo(sourceFolder, filePath, param.getTypePositionInfo().getStartChar(),
-					param.getTypePositionInfo().getEndChar() + 1 - param.getTypePositionInfo().getStartChar(), param.getTypePositionInfo().getEndChar() + 1,
-					LocationInfo.CodeElementType.TYPE, fileContent);
-			this.type = UMLType.extractTypeObject(param.getTypeName(), "<", ">", typeLocationInfo, LANG);
-		} else if (param.getType() != null) {
+		if (param.getType() != null) {
 			this.type = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, param.getType());
 		} else if (csharp && codeElementType == LocationInfo.CodeElementType.LAMBDA_EXPRESSION_PARAMETER) {
 			//an implicitly typed C# lambda parameter has no type, like an untyped Java lambda parameter

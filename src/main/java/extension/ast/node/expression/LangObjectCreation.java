@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import extension.ast.node.LangASTNode;
+import extension.ast.node.LangType;
 import extension.ast.node.NodeTypeEnum;
 import extension.ast.node.PositionInfo;
 import extension.ast.visitor.LangASTVisitor;
@@ -14,7 +15,7 @@ import extension.ast.visitor.LangASTVisitor;
 public class LangObjectCreation extends LangExpression {
     //the written type, which a target-typed new(), an implicitly typed new[] and an anonymous object do not have
     private final String typeName;
-    private final PositionInfo typePositionInfo;
+    private final LangType type;
     private final boolean array;
     private final List<LangASTNode> arguments = new ArrayList<>();
     //the argument names and passing modes in argument order, like those of a call
@@ -26,10 +27,10 @@ public class LangObjectCreation extends LangExpression {
     //the object, collection or array initializer
     private LangASTNode initializer;
 
-    public LangObjectCreation(PositionInfo positionInfo, String typeName, PositionInfo typePositionInfo, boolean array, String rankSpecifiers) {
+    public LangObjectCreation(PositionInfo positionInfo, LangType type, String typeName, boolean array, String rankSpecifiers) {
         super(NodeTypeEnum.OBJECT_CREATION, positionInfo);
         this.typeName = typeName;
-        this.typePositionInfo = typePositionInfo;
+        this.type = type;
         this.array = array;
         this.rankSpecifiers = rankSpecifiers;
     }
@@ -53,8 +54,8 @@ public class LangObjectCreation extends LangExpression {
         return typeName;
     }
 
-    public PositionInfo getTypePositionInfo() {
-        return typePositionInfo;
+    public LangType getType() {
+        return type;
     }
 
     public boolean isArray() {

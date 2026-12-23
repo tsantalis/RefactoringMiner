@@ -1,6 +1,7 @@
 package extension.ast.node.declaration;
 
 import extension.ast.node.LangASTNode;
+import extension.ast.node.LangType;
 import extension.ast.node.NodeTypeEnum;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.expression.LangSimpleName;
@@ -14,7 +15,7 @@ import gr.uom.java.xmi.Visibility;
 public class LangPropertyDeclaration extends LangDeclaration {
     private final LangSimpleName langSimpleName;
     private final String typeName;
-    private final PositionInfo typePositionInfo;
+    private final LangType type;
     private Visibility visibility;
     private LangASTNode initializer;
     //the accessors with a body or an expression body, i.e., get => field; an auto-accessor get; has none
@@ -23,11 +24,11 @@ public class LangPropertyDeclaration extends LangDeclaration {
     //the accessors written in the declaration, with bodies or not, i.e., get, set, init
     private final java.util.List<String> accessorKeywords = new java.util.ArrayList<>();
 
-    public LangPropertyDeclaration(LangSimpleName langSimpleName, String typeName, PositionInfo typePositionInfo, PositionInfo positionInfo) {
+    public LangPropertyDeclaration(LangSimpleName langSimpleName, LangType type, String typeName, PositionInfo positionInfo) {
         super(NodeTypeEnum.PROPERTY_DECLARATION, positionInfo);
         this.langSimpleName = langSimpleName;
         this.typeName = typeName;
-        this.typePositionInfo = typePositionInfo;
+        this.type = type;
         addChild(langSimpleName);
     }
 
@@ -48,8 +49,8 @@ public class LangPropertyDeclaration extends LangDeclaration {
         return typeName;
     }
 
-    public PositionInfo getTypePositionInfo() {
-        return typePositionInfo;
+    public LangType getType() {
+        return type;
     }
 
     public Visibility getVisibility() {

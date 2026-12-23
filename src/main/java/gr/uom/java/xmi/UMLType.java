@@ -240,6 +240,9 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	 * @return the text with the operators around it, i.e., &[&str] for str in Rust
 	 */
 	protected String withOperators(String type) {
+		if(LANG == Constants.CSHARP) {
+			return withOperatorsAfter(type);
+		}
 		//several bounds are parenthesized after a reference or a pointer, i.e., &(dyn Read + Send)
 		boolean bounds = isListOfBounds();
 		for(int i=operators.size()-1; i>=0; i--) {
@@ -250,6 +253,15 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 				default -> type = operator.text() + type;
 			}
 			bounds = bounds && operator.kind() == TypeOperator.Kind.QUALIFIER;
+		}
+		return type;
+	}
+
+	//the C# operators are written after the type, except for ref, i.e., ref int[]
+	private String withOperatorsAfter(String type) {
+		for(int i=operators.size()-1; i>=0; i--) {
+			TypeOperator operator = operators.get(i);
+			type = operator.kind() == TypeOperator.Kind.QUALIFIER ? operator.text() + type : type + operator.text();
 		}
 		return type;
 	}
@@ -308,11 +320,11 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(!Objects.equals(this.suffix, typeObject.suffix))
 			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
-			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
+			return this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() != typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		return false;
 	}
 
@@ -320,13 +332,13 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(!Objects.equals(this.suffix, typeObject.suffix))
 			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
-			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
+			return this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
-			return equalTypeArguments(typeObject) && this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
+			return equalTypeArguments(typeObject) && this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && this.typeArgumentsToString().equals("<?>") && !typeObject.isParameterized())
-			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
+			return this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		else if(!this.isParameterized() && typeObject.isParameterized() && typeObject.typeArgumentsToString().equals("<?>"))
-			return this.equalOperators(typeObject, true) && this.annotations.equals(typeObject.annotations);
+			return this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		return false;
 	}
 
@@ -368,8 +380,14 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		if(this.getClass() != type.getClass() || !sameLanguage(type)) {
 			return true;
 		}
-		if(!equalOperators(type, false)) {
+		//in their order, i.e., string?[] is not string[]? in C#
+		if(operators.size() != type.operators.size()) {
 			return false;
+		}
+		for(int i=0; i<operators.size(); i++) {
+			if(!operators.get(i).sameOperator(type.operators.get(i))) {
+				return false;
+			}
 		}
 		List<UMLType> thisComponents = this.components();
 		List<UMLType> otherComponents = type.components();
@@ -384,24 +402,24 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return true;
 	}
 
-	//whether the operators applied on the two types themselves, which are part of equality or not, are the same and in the same order
-	protected boolean equalOperators(UMLType type, boolean partOfEquality) {
+	//whether the operators applied on the two types themselves, which are part of equality, are the same and in the same order
+	protected boolean equalOperatorsForMatching(UMLType type) {
 		if(operators.isEmpty() && type.operators.isEmpty()) {
 			return true;
 		}
-		int i = nextOperator(0, partOfEquality), j = type.nextOperator(0, partOfEquality);
+		int i = nextOperatorOfEquality(0), j = type.nextOperatorOfEquality(0);
 		while(i < operators.size() && j < type.operators.size()) {
 			if(!operators.get(i).sameOperator(type.operators.get(j))) {
 				return false;
 			}
-			i = nextOperator(i + 1, partOfEquality);
-			j = type.nextOperator(j + 1, partOfEquality);
+			i = nextOperatorOfEquality(i + 1);
+			j = type.nextOperatorOfEquality(j + 1);
 		}
 		return i == operators.size() && j == type.operators.size();
 	}
 
-	private int nextOperator(int index, boolean partOfEquality) {
-		while(index < operators.size() && operators.get(index).kind().isPartOfEquality() != partOfEquality) {
+	private int nextOperatorOfEquality(int index) {
+		while(index < operators.size() && !operators.get(index).kind().isPartOfEquality()) {
 			index++;
 		}
 		return index;
@@ -747,9 +765,11 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		switch(type.kind()) {
 			case UNION -> umlType = new ListCompositeType(components, Kind.UNION, LANG);
 			case LIST -> umlType = new ListCompositeType(components, Kind.TUPLE, LANG);
-			case OPERATOR -> {
+			case NAMED_ELEMENT -> umlType = new NamedType(type.name(), " ", components.get(0), LANG);
+			case NESTED -> umlType = new CompositeType(components.get(0), (LeafType)components.get(1), LANG);
+			case ARRAY, NULLABLE, POINTER, QUALIFIER -> {
 				umlType = components.get(0);
-				umlType.applyOperator(new TypeOperator(TypeOperator.Kind.QUALIFIER, type.name(), location));
+				umlType.applyOperator(new TypeOperator(TypeOperator.Kind.valueOf(type.kind().name()), type.name(), location));
 			}
 			default -> {
 				umlType = new LeafType(type.name(), LANG);

@@ -11,6 +11,7 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 import extension.ast.builder.csharp.CSharpASTBuilder;
 import extension.ast.node.LangASTNode;
 import extension.ast.node.LangASTNodeFactory;
+import extension.ast.node.LangType;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.PositionUtils;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
@@ -291,8 +292,7 @@ public class CSharpExpressionASTBuilder {
             LangASTNode value;
             if (argument.variable_designation() != null) {
                 //out var x declares x
-                String type = argument.VAR() != null ? "var" : typeText(argument.type_());
-                value = designation(argument.variable_designation(), type, argument);
+                value = designation(argument.variable_designation(), argument.VAR(), argument.type_(), argument);
             }
             else {
                 value = expression(argument.expression());
@@ -313,7 +313,7 @@ public class CSharpExpressionASTBuilder {
         if (ctx instanceof CSharpParser.DeclarationExpressionContext declaration) {
             //var (a, b) in var (a, b) = e declares a and b; _ is a discard
             LangTokenExpression deconstruction = new LangTokenExpression(PositionUtils.getPositionInfo(declaration), tokenText(declaration));
-            addPattern(deconstruction, declaration.parenthesized_variable_designation(), declaration.VAR() != null ? "var" : tokenText(declaration.predefined_type()));
+            addPattern(deconstruction, declaration.parenthesized_variable_designation(), declaration.predefined_type());
             return deconstruction;
         }
         if (ctx instanceof CSharpParser.ParenthesisExpressionsContext parenthesized) {
@@ -390,8 +390,7 @@ public class CSharpExpressionASTBuilder {
     //(a, b), (name: a, b), and the declarations of a deconstruction, i.e., (var a, int b)
     private LangASTNode tupleElement(CSharpParser.Tuple_element_expressionContext element) {
         if (element.variable_designation() != null) {
-            String type = element.VAR() != null ? "var" : typeText(element.type_());
-            return designation(element.variable_designation(), type, element);
+            return designation(element.variable_designation(), element.VAR(), element.type_(), element);
         }
         LangASTNode value = expression(element.expression());
         if (element.identifier() != null) {
@@ -431,15 +430,15 @@ public class CSharpExpressionASTBuilder {
             return creation;
         }
         String typeName = typeText(ctx.type_());
-        PositionInfo typePosition = PositionUtils.getPositionInfo(ctx.type_());
+        LangType type = CSharpTypeBuilder.arrayType(ctx);
         if (ctx.object_creation_expression() != null) {
-            LangObjectCreation creation = new LangObjectCreation(position, typeName, typePosition, false, "");
+            LangObjectCreation creation = new LangObjectCreation(position, type, typeName, false, "");
             addCreationArguments(creation, ctx.object_creation_expression());
             return creation;
         }
         if (ctx.object_or_collection_initializer() != null) {
             //new T { A = 1 }
-            LangObjectCreation creation = new LangObjectCreation(position, typeName, typePosition, false, "");
+            LangObjectCreation creation = new LangObjectCreation(position, type, typeName, false, "");
             creation.setInitializer(objectOrCollectionInitializer(ctx.object_or_collection_initializer()));
             return creation;
         }
@@ -448,7 +447,7 @@ public class CSharpExpressionASTBuilder {
         for (CSharpParser.Rank_specifierContext rank : ctx.rank_specifier()) {
             ranks.append(tokenText(rank));
         }
-        LangObjectCreation creation = new LangObjectCreation(position, typeName, typePosition, true, ranks.toString());
+        LangObjectCreation creation = new LangObjectCreation(position, type, typeName, true, ranks.toString());
         if (ctx.expression_list() != null) {
             for (CSharpParser.ExpressionContext dimension : ctx.expression_list().expression()) {
                 creation.addDimension(expression(dimension));
@@ -586,7 +585,7 @@ public class CSharpExpressionASTBuilder {
     private LangSingleVariableDeclaration lambdaParameter(CSharpParser.IdentifierContext name, CSharpParser.Type_Context type, ParserRuleContext parameter) {
         LangSingleVariableDeclaration declaration = LangASTNodeFactory.createSingleVariableDeclaration(name.getText(), null, name, PositionUtils.getPositionInfo(parameter));
         if (type != null) {
-            declaration.setTypeName(typeText(type), PositionUtils.getPositionInfo(type));
+            declaration.setType(CSharpTypeBuilder.type(type), typeText(type));
         }
         return declaration;
     }
@@ -640,13 +639,13 @@ public class CSharpExpressionASTBuilder {
 
     //the expressions and declared variables of a pattern, i.e., 0 in o is 0, and s in o is string s
     public void addPattern(LangTokenExpression owner, ParserRuleContext pattern) {
-        addPattern(owner, pattern, "var");
+        addPattern(owner, pattern, null);
     }
 
     //the type of a declared variable is the type of its pattern, i.e., string of string s, and var otherwise, i.e., var x and (var a, var b)
-    private void addPattern(LangTokenExpression owner, ParserRuleContext pattern, String type) {
+    private void addPattern(LangTokenExpression owner, ParserRuleContext pattern, ParserRuleContext type) {
         if (pattern instanceof CSharpParser.Primary_patternContext primaryPattern && primaryPattern.type_() != null) {
-            type = typeText(primaryPattern.type_());
+            type = primaryPattern.type_();
         }
         for (ParseTree child : pattern.children) {
             if (child instanceof CSharpParser.Shift_expressionContext constant) {
@@ -658,27 +657,32 @@ public class CSharpExpressionASTBuilder {
             else if (child instanceof CSharpParser.Simple_designationContext designation) {
                 if (!designation.getText().equals("_")) {
                     LangSingleVariableDeclaration variable = LangASTNodeFactory.createSingleVariableDeclaration(designation.getText(), null, designation, PositionUtils.getPositionInfo(designation));
-                    variable.setTypeName(type, PositionUtils.getPositionInfo(designation));
+                    setType(variable, type, null);
                     owner.addDeclaration(variable);
                 }
             }
             else if (child instanceof ParserRuleContext rule && !(child instanceof CSharpParser.Type_Context)) {
-                addPattern(owner, rule, rule instanceof CSharpParser.Primary_patternContext || rule instanceof CSharpParser.SubpatternContext ? "var" : type);
+                addPattern(owner, rule, rule instanceof CSharpParser.Primary_patternContext || rule instanceof CSharpParser.SubpatternContext ? null : type);
             }
         }
     }
 
     //the variables declared by out var x or var (a, b)
-    private LangASTNode designation(CSharpParser.Variable_designationContext designation, String type, ParserRuleContext context) {
+    private LangASTNode designation(CSharpParser.Variable_designationContext designation, TerminalNode var, CSharpParser.Type_Context type, ParserRuleContext context) {
         if (designation.simple_designation() != null) {
             CSharpParser.Simple_designationContext simple = designation.simple_designation();
             LangSingleVariableDeclaration variable = LangASTNodeFactory.createSingleVariableDeclaration(simple.getText(), null, simple, PositionUtils.getPositionInfo(context));
-            variable.setTypeName(type, PositionUtils.getPositionInfo(context.getStart(), context.getStart()));
+            setType(variable, var != null ? null : type, var != null ? PositionUtils.getPositionInfo(var.getSymbol()) : null);
             return variable;
         }
         LangTokenExpression deconstruction = new LangTokenExpression(PositionUtils.getPositionInfo(context), tokenText(context));
         addPattern(deconstruction, designation);
         return deconstruction;
+    }
+
+    //the type of a variable is the written one, or var, which has a position of its own only if it is written for this variable, i.e., not in var (a, b)
+    private static void setType(LangSingleVariableDeclaration variable, ParserRuleContext type, PositionInfo varPosition) {
+        variable.setType(type != null ? CSharpTypeBuilder.type(type) : CSharpTypeBuilder.var(varPosition), type != null ? typeText(type) : "var");
     }
 
     /** Tokens **/

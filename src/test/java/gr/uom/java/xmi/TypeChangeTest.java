@@ -162,7 +162,12 @@ public class TypeChangeTest {
 				A* ==> A
 				dynamic ==> object
 				delegate*<A, B> ==> delegate*<A, C>
-				""", everywhere("List<A>? ==> List<A>", "(A, List<B>) ==> (A, List<B>, C)", "(List<A> x, B y) ==> (List<A> x, C y)", "A<X>.B ==> A<X>.C"));
+				(A x, B y) ==> (A x, B z)
+				(A, B)? ==> (A, B)
+				A<X>.B[] ==> A<X>.B
+				A[]? ==> A?[]
+				delegate* unmanaged<ref A, B> ==> delegate* unmanaged<A, B>
+				""", Map.of());
 	}
 
 	@Test
@@ -272,7 +277,9 @@ public class TypeChangeTest {
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.ts", "function f(m: Map<K, List<A>>) { }"));
 		String map = "Map<K, List<A>>";
 		assertEquals(List.of("K: " + map, " List<A>: " + map, "A: " + map), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
-		assertEquals(List.of("K: " + map, "List<A>: " + map, "A: " + map), innerTypes("a/A.cs", "class C { void F(Map<K, List<A>> m) { } }"));
+		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/A.cs", "class C { void F(Map<K, List<A>> m) { } }"));
+		assertEquals(List.of("A x: A x", "A: A", "N.B<C>.D[]? y: N.B<C>.D[]? y", "N.B<C>.D[]?: N.B<C>.D[]?", "N.B<C>: N.B<C>", "C: C", "D: D"),
+				innerTypes("a/A.cs", "class C { void F((A x, N.B<C>.D[]? y) m) { } }"));
 		assertEquals(List.of("K: K", "List[A]: List[A]", "A: A"), innerTypes("a/a.py", "def f(m: Map[K, List[A]]):\n    pass\n"));
 		assertEquals(List.of("[A,'B']: [A, 'B']", "A: A", "'B': 'B'", "C|None: (C | None)", "C: C", "None: None"), innerTypes("a/a.py", "def f(m: Callable[[A, 'B'], (C | None)]):\n    pass\n"));
 		assertEquals(List.of("A: A", "*B: *B"), innerTypes("a/a.py", "def f(*m: Map[A, *B]):\n    pass\n"));

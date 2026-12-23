@@ -3,7 +3,7 @@ package gr.uom.java.xmi;
 import java.util.List;
 
 /**
- * A type written after a name inside another type, i.e., Item = u8 in the Rust Iterator<Item = u8>, or x: u8 in fn(x: u8)
+ * A type with a name inside another type, i.e., Item = u8 in the Rust Iterator<Item = u8>, or x: u8 in fn(x: u8), and int count in the C# tuple (int count, string name)
  */
 public class NamedType extends UMLType {
 	private final String name;
@@ -44,12 +44,17 @@ public class NamedType extends UMLType {
 
 	@Override
 	public String toString() {
-		return name + separator + type.toString();
+		return withName(type.toString());
 	}
 
 	@Override
 	public String toQualifiedString() {
-		return name + separator + type.toQualifiedString();
+		return withName(type.toQualifiedString());
+	}
+
+	//the name is written after the type in C#
+	private String withName(String type) {
+		return LANG == Constants.CSHARP ? type + separator + name : name + separator + type;
 	}
 
 	@Override

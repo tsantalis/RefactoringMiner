@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import extension.ast.node.LangASTNode;
+import extension.ast.node.LangType;
 import extension.ast.node.PositionInfo;
 import extension.ast.node.declaration.LangMethodDeclaration;
 import extension.ast.node.declaration.LangPropertyDeclaration;
@@ -177,11 +178,10 @@ public class CSharpModelAdapter {
 
     //a class or record takes its first base type as its superclass, unless it is named like an interface; structs and interfaces have only interfaces
     private static void addBaseTypes(UMLModel model, UMLClass umlClass, LangTypeDeclaration type, String sourceFolder, String filename, String fileContent) {
-        List<LangSimpleName> baseTypes = type.getSuperClassNames();
+        List<LangType> baseTypes = type.getSuperClassTypes();
         for (int i = 0; i < baseTypes.size(); i++) {
-            LangSimpleName baseType = baseTypes.get(i);
-            UMLType umlType = UMLType.extractTypeObject(baseType.getIdentifier(), "<", ">", location(sourceFolder, filename, positionOf(baseType), fileContent), Constants.CSHARP);
-            boolean superclass = i == 0 && !type.isInterface() && !type.isStruct() && !type.isEnum() && !INTERFACE_NAME.matcher(baseType.getIdentifier()).matches();
+            UMLType umlType = UMLType.extractTypeObject(sourceFolder, filename, fileContent, baseTypes.get(i));
+            boolean superclass = i == 0 && !type.isInterface() && !type.isStruct() && !type.isEnum() && !INTERFACE_NAME.matcher(umlType.toQualifiedString()).matches();
             if (superclass) {
                 umlClass.setSuperclass(umlType);
                 model.addGeneralization(new UMLGeneralization(umlClass, umlType.getClassType()));
@@ -214,10 +214,10 @@ public class CSharpModelAdapter {
 
     //the written type of a field, property or parameter, i.e., List<T>
     private static UMLType declaredType(LangSingleVariableDeclaration declaration, String sourceFolder, String filename, String fileContent) {
-        if (declaration.getTypeName() == null) {
+        if (declaration.getType() == null) {
             return UMLType.extractTypeObject("var", Constants.CSHARP);
         }
-        return UMLType.extractTypeObject(declaration.getTypeName(), "<", ">", location(sourceFolder, filename, declaration.getTypePositionInfo(), fileContent), Constants.CSHARP);
+        return UMLType.extractTypeObject(sourceFolder, filename, fileContent, declaration.getType());
     }
 
     //a property is an attribute, and its accessors with bodies are its custom getter and setter, i.e., public int Count => items.Count;
@@ -225,7 +225,7 @@ public class CSharpModelAdapter {
         PositionInfo position = positionOf(property);
         LangSingleVariableDeclaration declaration = new LangSingleVariableDeclaration(property.getLangSimpleName(), property.getInitializer(), position);
         declaration.setParent(property);
-        declaration.setTypeName(property.getTypeName(), property.getTypePositionInfo());
+        declaration.setType(property.getType(), property.getTypeName());
         declaration.setAttribute(true);
         property.getModifiers().forEach(declaration::addModifier);
         LocationInfo locationInfo = new LocationInfo(property.getRootCompilationUnit(), sourceFolder, filename, declaration, CodeElementType.FIELD_DECLARATION);
@@ -291,12 +291,10 @@ public class CSharpModelAdapter {
             processVariableDeclarations(parameter, umlParameter, type, sourceFolder, filename, operation, fileContent);
             operation.addParameter(umlParameter);
         }
-        String returnType = method.getReturnTypeAnnotation();
+        LangType returnType = method.getReturnType();
         //a void method has a void return parameter and a constructor none, like in Java
         if (returnType != null && !method.isConstructor()) {
-            PositionInfo position = method.getReturnTypePositionInfo();
-            LocationInfo returnTypeLocation = position != null ? location(sourceFolder, filename, position, fileContent) : null;
-            operation.addParameter(new UMLParameter("", UMLType.extractTypeObject(returnType, "<", ">", returnTypeLocation, Constants.CSHARP), "return", false));
+            operation.addParameter(new UMLParameter("", UMLType.extractTypeObject(sourceFolder, filename, fileContent, returnType), "return", false));
         }
         operation.setVisibility(method.getVisibility());
         operation.setStatic(method.isStatic());
@@ -390,10 +388,5 @@ public class CSharpModelAdapter {
 
     private static PositionInfo positionOf(LangASTNode node) {
         return new PositionInfo(node.getStartLine(), node.getEndLine(), node.getStartChar(), node.getEndChar() - 1, node.getStartColumn(), node.getEndColumn());
-    }
-
-    private static LocationInfo location(String sourceFolder, String filename, PositionInfo position, String fileContent) {
-        int end = position.getEndChar() + 1;
-        return new LocationInfo(sourceFolder, filename, position.getStartChar(), end - position.getStartChar(), end, CodeElementType.TYPE, fileContent);
     }
 }

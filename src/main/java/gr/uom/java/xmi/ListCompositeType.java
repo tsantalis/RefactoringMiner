@@ -79,13 +79,16 @@ public class ListCompositeType extends UMLType {
 				return false;
 		} else if (!types.equals(other.types))
 			return false;
-		return LANG == null || equalOperators(other, true);
+		return LANG == null || equalOperatorsForMatching(other);
 	}
 
 	@Override
 	public String toString() {
 		if(LANG == Constants.RUST) {
 			return rustString(types.stream().map(UMLType::toString).toList());
+		}
+		if(LANG == Constants.CSHARP) {
+			return withOperators("(" + String.join(",", types.stream().map(UMLType::toString).toList()) + ")");
 		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {
@@ -112,6 +115,9 @@ public class ListCompositeType extends UMLType {
 	public String toQualifiedString() {
 		if(LANG == Constants.RUST) {
 			return rustString(types.stream().map(UMLType::toQualifiedString).toList());
+		}
+		if(LANG == Constants.CSHARP) {
+			return withOperators("(" + String.join(",", types.stream().map(UMLType::toQualifiedString).toList()) + ")");
 		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {

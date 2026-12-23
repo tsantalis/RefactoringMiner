@@ -306,7 +306,7 @@ public class LocationInfo {
 		return end;
 	}
 
-	//only for the TypeScript comments, which are not AST nodes; the AST nodes use the constructor with the node, which aligns the members with the AST
+	//only for the TypeScript comments and the parts of a qualified type, which are not AST nodes; the AST nodes use the constructor with the node, which aligns the members with the AST
 	LocationInfo(String sourceFolder, String filePath, Swc4jSpan span, CodeElementType codeElementType, String fileContent) {
 		this.sourceFolder = sourceFolder;
 		this.filePath = filePath;

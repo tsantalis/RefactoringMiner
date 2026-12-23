@@ -7,6 +7,7 @@ public class IndexedAccessType extends UMLType {
 	private UMLType indexType;
 	
 	public IndexedAccessType(UMLType objectType, UMLType indexType) {
+		super(Constants.TYPESCRIPT);
 		this.objectType = objectType;
 		this.indexType = indexType;
 	}
@@ -43,7 +44,7 @@ public class IndexedAccessType extends UMLType {
 				return false;
 		} else if (!indexType.equals(other.indexType))
 			return false;
-		return true;
+		return equalOperatorsForMatching(other);
 	}
 
 	@Override
@@ -57,22 +58,18 @@ public class IndexedAccessType extends UMLType {
 
 	@Override
 	public String toString() {
-		StringBuilder sb = new StringBuilder();
-		sb.append(objectType.toString());
-		sb.append("[");
-		sb.append(indexType.toString());
-		sb.append("]");
-		return sb.toString();
+		return withOperators(objectType(objectType.toString()) + "[" + indexType + "]");
 	}
 
 	@Override
 	public String toQualifiedString() {
-		StringBuilder sb = new StringBuilder();
-		sb.append(objectType.toQualifiedString());
-		sb.append("[");
-		sb.append(indexType.toQualifiedString());
-		sb.append("]");
-		return sb.toString();
+		return withOperators(objectType(objectType.toQualifiedString()) + "[" + indexType.toQualifiedString() + "]");
+	}
+
+	//i.e., (A|B)['x'] and (keyof A)['x']
+	private String objectType(String type) {
+		boolean parenthesized = objectType.getOperators().isEmpty() ? objectType.parenthesizedBeforeOperator() : objectType.getOperators().get(0).isPrefix();
+		return parenthesized ? "(" + type + ")" : type;
 	}
 
 	@Override

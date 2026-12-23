@@ -1,12 +1,12 @@
-private connectVerticalNodesBySuffix(nodes Map<string,IndoorNode>, adjacency Map<string,{string;number}>, noStairs boolean, noEscalators boolean, noElevators boolean) : void -> private shouldSkipInterFloorConnection(a IndoorNode, noStairs boolean, noEscalators boolean, noElevators boolean)
+private connectVerticalNodesBySuffix(nodes Map<string,IndoorNode>, adjacency Map<string,{neighbor: string;weight: number}[]>, noStairs boolean, noEscalators boolean, noElevators boolean) : void -> private shouldSkipInterFloorConnection(a IndoorNode, noStairs boolean, noEscalators boolean, noElevators boolean)
 line range:280-280==line range:277-277
 line range:281-281==line range:278-278
 line range:282-282==line range:279-279
 line range:283-283==line range:280-285
-private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{string;number}>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {string[];number}|null -> private shouldSkipDijkstraNeighbor(neighbor string, visited Set<string>, hasRestrictions boolean, nodes Map<string,IndoorNode>, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean)
+private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{neighbor: string;weight: number}[]>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {path: string[];distance: number}|null -> private shouldSkipDijkstraNeighbor(neighbor string, visited Set<string>, hasRestrictions boolean, nodes Map<string,IndoorNode>, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean)
 line range:461-461==line range:460-460
 line range:463-473==line range:462-473
-private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{string;number}>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {string[];number}|null -> private relaxDijkstraNeighbor(current string, neighbor string, weight number, dist Map<string,number>, prev Map<string,string|null>, heap {(string,number) -> void})
+private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{neighbor: string;weight: number}[]>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {path: string[];distance: number}|null -> private relaxDijkstraNeighbor(current string, neighbor string, weight number, dist Map<string,number>, prev Map<string,string|null>, heap {push: (string,number) -> void})
 line range:475-475==line range:486-486
 line range:477-477==line range:489-489
 line range:478-478==line range:490-490
@@ -37,7 +37,7 @@ line range:265-265==line range:190-190
 line range:264-264==line range:189-189
 line range:262-266==line range:187-191
 line range:262-266==line range:187-191
-public findNearestWashroomTarget(category WashroomCategory, campusBuildings FindNearestWashroomParams, actualOriginPoint FindNearestWashroomParams, originBuildingCode FindNearestWashroomParams, originRoom FindNearestWashroomParams, destinationBuildingCode FindNearestWashroomParams, destinationRoom FindNearestWashroomParams) : NearestWashroomTarget|null -> private findNearestWashroomInContextBuilding(washroomsForCategory WashroomRoom[], roomContext {string|null;string}) : NearestWashroomTarget|null
+public findNearestWashroomTarget(category WashroomCategory, campusBuildings FindNearestWashroomParams, actualOriginPoint FindNearestWashroomParams, originBuildingCode FindNearestWashroomParams, originRoom FindNearestWashroomParams, destinationBuildingCode FindNearestWashroomParams, destinationRoom FindNearestWashroomParams) : NearestWashroomTarget|null -> private findNearestWashroomInContextBuilding(washroomsForCategory WashroomRoom[], roomContext {buildingCode: string|null;roomLabel: string}) : NearestWashroomTarget|null
 line range:224-224==line range:208-208
 line range:216-218==line range:199-201
 line range:218-218==line range:201-201
@@ -61,7 +61,7 @@ line range:227-260==line range:211-244
 line range:220-272==line range:203-203
 line range:238-259==line range:222-243
 line range:227-260==line range:211-244
-private connectVerticalNodesBySuffix(nodes Map<string,IndoorNode>, adjacency Map<string,{string;number}>, noStairs boolean, noEscalators boolean, noElevators boolean) : void -> private connectVerticalNodesBySuffix(nodes Map<string,IndoorNode>, adjacency Map<string,{string;number}>, noStairs boolean, noEscalators boolean, noElevators boolean) : void
+private connectVerticalNodesBySuffix(nodes Map<string,IndoorNode>, adjacency Map<string,{neighbor: string;weight: number}[]>, noStairs boolean, noEscalators boolean, noElevators boolean) : void -> private connectVerticalNodesBySuffix(nodes Map<string,IndoorNode>, adjacency Map<string,{neighbor: string;weight: number}[]>, noStairs boolean, noEscalators boolean, noElevators boolean) : void
 line range:260-260==line range:260-260
 line range:262-270==line range:262-270
 line range:263-263==line range:263-263
@@ -86,7 +86,7 @@ line range:276-286==line range:293-309
 line range:276-286==line range:293-309
 line range:272-287==line range:304-306
 line range:272-287==line range:289-310
-private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{string;number}>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {string[];number}|null -> private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{string;number}>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {string[];number}|null
+private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{neighbor: string;weight: number}[]>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {path: string[];distance: number}|null -> private dijkstra(nodes Map<string,IndoorNode>, adjacency Map<string,{neighbor: string;weight: number}[]>, startId string, endId string, restrictToFloor number|null, restrictToBuildingId string|null, excludeVerticalTransit boolean) : {path: string[];distance: number}|null
 line range:437-437==line range:503-503
 line range:438-438==line range:504-504
 line range:439-439==line range:505-505

@@ -89,14 +89,14 @@ public class CompositeType extends UMLType {
 
 	@Override
 	public String toString() {
-		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN)
+		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN || LANG == Constants.TYPESCRIPT)
 			return withOperators(leftType.toString() + "." + rightType.toString());
 		return leftType.toString() + "." + rightType.toString() + arrayDimensionToString();
 	}
 
 	@Override
 	public String toQualifiedString() {
-		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN)
+		if(LANG == Constants.RUST || LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN || LANG == Constants.TYPESCRIPT)
 			return withOperators(leftType.toQualifiedString() + "." + rightType.toQualifiedString());
 		return leftType.toQualifiedString() + "." + rightType.toQualifiedString() + arrayDimensionToString();
 	}

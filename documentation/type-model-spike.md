@@ -182,7 +182,12 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
   - The receiver in the name of an extension function has no `?`, so `String?.f` -> `String.f` is not a renamed function. From Java to Kotlin, `String` -> `String?` is not a change.
   - The 68 commits of the dataset and the AST diff cases lose no refactoring, and 38 are new: 36 changes of nullability and 2 moved attributes.
   - `@Composable (A) -> B` -> `(A) -> B` is still not reported, and a change of the nullability of a receiver has no refactoring type.
-- [ ] 7. TypeScript: the missing operators.
+- [x] 7. TypeScript: the missing operators.
+  - `keyof`, `readonly`, `unique` and the `...` of a tuple element are `MODIFIER`, and the `?` of a tuple element or a parameter is `NULLABLE`. Neither is part of equality.
+  - A type literal and a tuple keep the names of their members with their modifiers, i.e., `{readonly a?: A;[k: string]: B}` instead of `{A}`. The names are not part of equality, but their changes are reported. The index, call and construct signatures are members, and a method signature has its parameters.
+  - `import('x').A<B>` keeps the name and the type arguments, `1` is not `'1'`, and `(A|B)[]` keeps its `[]` and its parentheses.
+  - Of the 128,505 types of the 2,574 cached files, 10,498 have another text. Every type written in the source has a location, except for some class names in `new A()`.
+  - The methods of a type alias with a changed number of parameters are matched like the ones of an interface, i.e., `withMockServices(mocks)` -> `withMockServices(mocks, options?)`.
 - [ ] 8. Java: the locations, and T7.
 - [ ] 9. Delete the string factory with a location, `closingTagBeforeOpeningTag` and `equalOpeningClosingTags`. Rename the remaining one, so that its name says it is for types without a node.
 - [ ] 10. (T6) The AST diff of types by role.

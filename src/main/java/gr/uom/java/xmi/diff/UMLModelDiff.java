@@ -6498,9 +6498,11 @@ public class UMLModelDiff {
 				this.refactorings.removeAll(toBeRemoved);
 			}
 		}
-		//match any remaining interface methods with changes in signature
+		//match any remaining methods of interfaces and type aliases with changes in signature,
+		//i.e., type HadronPluginComponent = ... & { withMockServices(mocks): FunctionComponent<T> } -> { withMockServices(mocks, options?): FunctionComponent<T> } (compass 63036d30)
 		for(UMLClassDiff classDiff : commonClassDiffList) {
-			if(classDiff.getOriginalClass().isInterface() && classDiff.getNextClass().isInterface()) {
+			if((classDiff.getOriginalClass().isInterface() && classDiff.getNextClass().isInterface()) ||
+					(classDiff.getOriginalClass().isTypeAlias() && classDiff.getNextClass().isTypeAlias())) {
 				List<UMLOperation> removedOperations = classDiff.getRemovedOperations();
 				List<UMLOperation> addedOperations = classDiff.getAddedOperations();
 				if(removedOperations.size() == addedOperations.size()) {

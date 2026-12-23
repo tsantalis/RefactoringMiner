@@ -105,8 +105,21 @@ public class TypeChangeTest {
 				`a${A}` ==> `b${A}`
 				import('x').A ==> import('x').B
 				A | undefined ==> A
-				""", everywhere("readonly A[] ==> A[]", "[A, B?] ==> [A, B]", "keyof A ==> A", "unique symbol ==> symbol", "{ a?: A } ==> { a: A }",
-						"{ readonly a: A } ==> { a: A }", "{ [k: string]: A } ==> { [k: string]: B }", "{ (x: A): B } ==> { (x: A): C }", "import('x').A ==> import('x').B"));
+				{ a: A } ==> { b: A }
+				{ f(x: A): B } ==> { f(x: C): B }
+				{ f(x: A): B } ==> { f?(x: A): B }
+				{ new (x: A): B } ==> { (x: A): B }
+				{ [k: string]: A } ==> { [k: number]: A }
+				[x: A, y: B] ==> [x: A, y?: B]
+				[x: A] ==> [A]
+				(a?: A) => B ==> (a: A) => B
+				(a, b) => B ==> (a) => B
+				(keyof A)[] ==> keyof A[]
+				(() => A) | B ==> () => A | B
+				(A | B) & C ==> A | B & C
+				import('x').A<B> ==> import('x').A<C>
+				1 ==> '1'
+				""", Map.of());
 	}
 
 	@Test
@@ -291,6 +304,8 @@ public class TypeChangeTest {
 		assertEquals(List.of("out N.B<C?>.D?: out N.B<C?>.D?", "N.B<C?>: N.B<C?>", "N: N", "B<C?>: B<C?>", "C?: C?", "D: D"), innerTypes("a/a.kt", "fun f(m: List<out N.B<C?>.D?>) { }"));
 		assertEquals(List.of("(suspend A.(B) -> C?)?: (suspend A.(b: B) -> C?)?", "A: A", "B: B", "C?: C?"), innerTypes("a/a.kt", "fun f(m: List<(suspend A.(b: B) -> C?)?>) { }"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.ts", "function f(m: Map<K, List<A>>) { }"));
+		assertEquals(List.of("N.M.A<B[]>: N.M.A<B[]>", "N.M: N.M", "A<B[]>: A<B[]>", "B[]: B[]"), innerTypes("a/a.ts", "function f(m: Set<N.M.A<B[]>>) { }"));
+		assertEquals(List.of("A: A", "(B|((C?) -> D))[]: (B | ((c?: C) => D))[]", "B: B", "(C?) -> D: ((c?: C) => D)", "C?: C", "D: D"), innerTypes("a/a.ts", "function f(m: { readonly a?: A, [k: string]: (B | ((c?: C) => D))[] }) { }"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
 		assertEquals(List.of("std.vector<const A*>: std::vector<const A*>", "const A*: const A*", "iterator: iterator"), innerTypes("a/a.cpp", "void f(std::vector<const A*>::iterator m) { }"));
 		assertEquals(List.of("void(A*, int): void(A* a, int)", "A*: A", "int: int", "void: void"), innerTypes("a/a.cpp", "void f(function<void(A* a, int)> m) { }"));

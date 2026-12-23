@@ -18,19 +18,17 @@ public class FunctionType extends UMLType {
 	private final UMLType returnType;
 	private final List<UMLType> parameterList;
 
-	public FunctionType(UMLType receiver, UMLType returnType, List<UMLType> parameterList) {
-		this.name = null;
-		this.receiver = receiver;
-		this.returnType = returnType;
-		this.parameterList = parameterList;
-	}
-
 	public FunctionType(UMLType receiver, UMLType returnType, List<UMLType> parameterList, Constants LANG) {
 		super(LANG);
 		this.name = null;
 		this.receiver = receiver;
 		this.returnType = returnType;
 		this.parameterList = parameterList;
+	}
+
+	//a TypeScript function type, i.e., (a: A) => B
+	public FunctionType(UMLType returnType, List<UMLType> parameterList) {
+		this((UMLType)null, returnType, parameterList, Constants.TYPESCRIPT);
 	}
 
 	public FunctionType(String name, UMLType returnType, List<UMLType> parameterList, Constants LANG) {
@@ -116,20 +114,7 @@ public class FunctionType extends UMLType {
 		if(LANG == Constants.KOTLIN) {
 			return kotlinString(receiver != null ? receiver.toString() : null, parameterList.stream().map(UMLType::toString).toList(), returnType.toString());
 		}
-		StringBuilder s = new StringBuilder();
-		if(receiver != null) {
-			s.append(receiver.toString()).append(".");
-		}
-		s.append("(");
-		for (int i = 0; i < parameterList.size(); i++) {
-			UMLType parameter = parameterList.get(i);
-			s.append(parameter.toString());
-			if (i < parameterList.size() - 1) {
-				s.append(",");
-			}
-		}
-		s.append(")").append(" -> ").append(returnType.toString());
-		return s.toString();
+		return withOperators(keyword() + "(" + String.join(",", parameterList.stream().map(UMLType::toString).toList()) + ") -> " + returnType.toString());
 	}
 
 	@Override
@@ -143,20 +128,12 @@ public class FunctionType extends UMLType {
 		if(LANG == Constants.KOTLIN) {
 			return kotlinString(receiver != null ? receiver.toQualifiedString() : null, parameterList.stream().map(UMLType::toQualifiedString).toList(), returnType.toQualifiedString());
 		}
-		StringBuilder s = new StringBuilder();
-		if(receiver != null) {
-			s.append(receiver.toQualifiedString()).append(".");
-		}
-		s.append("(");
-		for (int i = 0; i < parameterList.size(); i++) {
-			UMLType parameter = parameterList.get(i);
-			s.append(parameter.toQualifiedString());
-			if (i < parameterList.size() - 1) {
-				s.append(",");
-			}
-		}
-		s.append(")").append(" -> ").append(returnType.toQualifiedString());
-		return s.toString();
+		return withOperators(keyword() + "(" + String.join(",", parameterList.stream().map(UMLType::toQualifiedString).toList()) + ") -> " + returnType.toQualifiedString());
+	}
+
+	//the keyword before the parameters
+	String keyword() {
+		return "";
 	}
 
 	private String rustString(List<String> parameterTypes, String returnType) {
@@ -183,7 +160,7 @@ public class FunctionType extends UMLType {
 
 	@Override
 	boolean parenthesizedBeforeOperator() {
-		return LANG == Constants.KOTLIN;
+		return LANG == Constants.KOTLIN || LANG == Constants.TYPESCRIPT;
 	}
 
 	@Override

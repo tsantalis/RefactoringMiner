@@ -15,7 +15,7 @@ public record TypeOperator(Kind kind, String text, LocationInfo locationInfo) im
 		ARRAY(true), REFERENCE(true), POINTER(true), QUALIFIER(true),
 		//the operators that do not separate two types when matching program elements, but their changes are reported as type changes
 		NULLABLE(false),
-		//a keyword of the type that does not separate two types either, i.e., suspend, in and out in Kotlin
+		//a keyword of the type that does not separate two types either, i.e., suspend, in and out in Kotlin, and keyof and readonly in TypeScript
 		MODIFIER(false);
 
 		private final boolean partOfEquality;
@@ -30,6 +30,11 @@ public record TypeOperator(Kind kind, String text, LocationInfo locationInfo) im
 	}
 
 	static final TypeOperator ARRAY_DIMENSION = new TypeOperator(Kind.ARRAY, "[]", null);
+
+	//a keyword, i.e., const A&, or the ... of an element of a TypeScript tuple, i.e., [A, ...B[]], which is written after the type in C++
+	boolean isPrefix() {
+		return text.endsWith(" ") || kind == Kind.MODIFIER;
+	}
 
 	boolean sameOperator(TypeOperator other) {
 		return kind == other.kind && text.equals(other.text);

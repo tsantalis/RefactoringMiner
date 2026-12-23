@@ -1,6 +1,7 @@
 package gr.uom.java.xmi;
 
 import gr.uom.java.xmi.decomposition.TypeScriptFlattener;
+import gr.uom.java.xmi.decomposition.TypeScriptVisitor;
 import gr.uom.java.xmi.decomposition.CppVisitor;
 
 import static gr.uom.java.xmi.decomposition.Visitor.stringify;
@@ -15,6 +16,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import org.eclipse.cdt.core.dom.ast.IASTExpression;
 import org.eclipse.cdt.core.dom.ast.IASTIdExpression;
@@ -82,6 +84,7 @@ import com.caoccao.javet.swc4j.ast.expr.Swc4jAstIdent;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstIdentName;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstMemberExpr;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstStr;
+import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAst;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstExpr;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstTsEntityName;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstTsFnParam;
@@ -93,12 +96,15 @@ import com.caoccao.javet.swc4j.ast.pat.Swc4jAstBindingIdent;
 import com.caoccao.javet.swc4j.ast.pat.Swc4jAstObjectPat;
 import com.caoccao.javet.swc4j.ast.pat.Swc4jAstRestPat;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsArrayType;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsCallSignatureDecl;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsConditionalType;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsConstructSignatureDecl;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsConstructorType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsExprWithTypeArgs;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsFnType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsImportType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsIndexedAccessType;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsIndexSignature;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsInferType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsIntersectionType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsKeywordType;
@@ -109,6 +115,7 @@ import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsMethodSignature;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsOptionalType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsParenthesizedType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsPropertySignature;
+import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsRestType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsThisType;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsQualifiedName;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTupleElement;
@@ -121,6 +128,7 @@ import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypePredicate;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeQuery;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeRef;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsUnionType;
+import com.caoccao.javet.swc4j.span.Swc4jSpan;
 
 import extension.ast.node.LangType;
 import extension.base.lang.rust.RustSyntaxNode;
@@ -245,7 +253,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	 * @return the text with the operators around it, i.e., &[&str] for str in Rust
 	 */
 	protected String withOperators(String type) {
-		if(LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN) {
+		if(LANG == Constants.CSHARP || LANG == Constants.CPP || LANG == Constants.KOTLIN || LANG == Constants.TYPESCRIPT) {
 			return withOperatorsAfter(type);
 		}
 		//several bounds are parenthesized after a reference or a pointer, i.e., &(dyn Read + Send)
@@ -262,15 +270,20 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return type;
 	}
 
-	//the C#, C++ and Kotlin operators are written after the type, except for the keywords before it, i.e., ref int[] and const A&, but A const& in C++
+	//the C#, C++, Kotlin and TypeScript operators are written after the type, except for the keywords before it, i.e., ref int[] and const A&, but A const& in C++
 	private String withOperatorsAfter(String type) {
+		boolean parenthesized = parenthesizedBeforeOperator();
 		for(int i=operators.size()-1; i>=0; i--) {
 			TypeOperator operator = operators.get(i);
-			if(operator.text().endsWith(" ")) {
-				type = operator.text() + type;
+			if(operator.isPrefix()) {
+				//i.e., keyof (A|B) and (keyof A)[] in TypeScript, but suspend (A) -> B in Kotlin
+				boolean keyword = LANG == Constants.TYPESCRIPT && operator.text().endsWith(" ");
+				type = operator.text() + (parenthesized && keyword ? "(" + type + ")" : type);
+				parenthesized = parenthesized || keyword;
 			}
 			else {
-				type = (i == operators.size()-1 || operators.get(i+1).text().endsWith(" ")) && parenthesizedBeforeOperator() ? "(" + type + ")" + operator.text() : type + operator.text();
+				type = (parenthesized ? "(" + type + ")" : type) + operator.text();
+				parenthesized = false;
 			}
 		}
 		return type;
@@ -280,7 +293,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return false;
 	}
 
-	//i.e., the Kotlin (suspend (A) -> B)?
+	//i.e., the Kotlin (suspend (A) -> B)? and the TypeScript (A|B)[]
 	boolean parenthesizedBeforeOperator() {
 		return false;
 	}
@@ -1095,23 +1108,53 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 
 	private static List<UMLType> extractParameterTypes(List<ISwc4jAstTsFnParam> params, String sourceFolder, String filePath, String fileContent) {
 		List<UMLType> parameterTypeList = new ArrayList<>();
-		for (ISwc4jAstTsFnParam fnParam : params) {
-			Swc4jAstTsTypeAnn typeAnnotation = extractTypeAnnotation(fnParam);
-			if(typeAnnotation != null) {
-				UMLType umlType = extractTypeObject(typeAnnotation.getTypeAnn(), sourceFolder, filePath, fileContent);
-				parameterTypeList.add(umlType);
+		for(ISwc4jAstTsFnParam fnParam : params) {
+			UMLType umlType = typeOrAny(extractTypeAnnotation(fnParam), fnParam, sourceFolder, filePath, fileContent);
+			//i.e., (a?: A) => B
+			if(isOptional(fnParam)) {
+				umlType.applyOperator(new TypeOperator(TypeOperator.Kind.NULLABLE, "?", new LocationInfo(sourceFolder, filePath, fnParam, CodeElementType.TYPE, fileContent)));
 			}
+			parameterTypeList.add(umlType);
 		}
 		return parameterTypeList;
 	}
 
+	private static boolean isOptional(ISwc4jAst pattern) {
+		return pattern instanceof Swc4jAstBindingIdent binding && binding.getId().isOptional() ||
+				pattern instanceof Swc4jAstObjectPat object && object.isOptional() ||
+				pattern instanceof Swc4jAstArrayPat array && array.isOptional();
+	}
+
+	//the annotated type, or any located on the node without a type annotation, i.e., any for a in (a) => B
+	private static UMLType typeOrAny(Swc4jAstTsTypeAnn typeAnnotation, ISwc4jAst node, String sourceFolder, String filePath, String fileContent) {
+		if(typeAnnotation != null) {
+			return extractTypeObject(sourceFolder, filePath, fileContent, typeAnnotation.getTypeAnn(), 0);
+		}
+		UMLType umlType = new LeafType("any", Constants.TYPESCRIPT);
+		umlType.locationInfo = new LocationInfo(sourceFolder, filePath, node, CodeElementType.TYPE, fileContent);
+		return umlType;
+	}
+
+	//a type printed as it is written, i.e., 'a.B', which is not the class B of the package a
+	private static UMLType textType(String text) {
+		return new LeafType(text, Constants.TYPESCRIPT).cloneAsQualified();
+	}
+
+	private static List<UMLType> extractTypeObjects(List<ISwc4jAstTsType> types, String sourceFolder, String filePath, String fileContent) {
+		List<UMLType> list = new ArrayList<>();
+		for(ISwc4jAstTsType type : types) {
+			list.add(extractTypeObject(sourceFolder, filePath, fileContent, type, 0));
+		}
+		return list;
+	}
+
 	private static UMLType extractTypeObject(ISwc4jAstTsType type, String sourceFolder, String filePath, String fileContent) {
-		if (type == null) {
+		if(type == null) {
 			return new InferredType();
 		}
 		else if(type instanceof Swc4jAstTsArrayType arrayType) {
 			UMLType elementType = extractTypeObject(arrayType.getElemType(), sourceFolder, filePath, fileContent);
-			elementType.addArrayDimensions(1);
+			elementType.applyOperator(new TypeOperator(TypeOperator.Kind.ARRAY, "[]", new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent)));
 			return elementType;
 		}
 		else if(type instanceof Swc4jAstTsConditionalType conditionalType) {
@@ -1123,200 +1166,209 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		}
 		else if(type instanceof Swc4jAstTsInferType inferType) {
 			//the type variable declared in the extends clause of a conditional type, i.e., infer T in C extends Check<infer T> ? T : never
-			UMLType leafType = extractTypeObject("infer " + inferType.getTypeParam().getName().getSym(), PathFileUtils.getLang(filePath));
-			return leafType;
+			return textType("infer " + inferType.getTypeParam().getName().getSym());
 		}
 		else if(type instanceof Swc4jAstTsTypePredicate typePredicate) {
 			if(typePredicate.getTypeAnn().isPresent()) {
-				UMLType umlType = extractTypeObject(typePredicate.getTypeAnn().get().getTypeAnn(), sourceFolder, filePath, fileContent);
-				return umlType;
+				return extractTypeObject(typePredicate.getTypeAnn().get().getTypeAnn(), sourceFolder, filePath, fileContent);
 			}
 		}
 		else if(type instanceof Swc4jAstTsUnionType unionType) {
-			List<ISwc4jAstTsType> types = unionType.getTypes();
-			List<UMLType> unionTypes = new ArrayList<>();
-			for(ISwc4jAstTsType t : types) {
-				UMLType umlType = extractTypeObject(sourceFolder, filePath, fileContent, t, 0);
-				unionTypes.add(umlType);
-			}
-			return new ListCompositeType(unionTypes, Kind.UNION);
+			return new ListCompositeType(extractTypeObjects(unionType.getTypes(), sourceFolder, filePath, fileContent), Kind.UNION, Constants.TYPESCRIPT);
 		}
 		else if(type instanceof Swc4jAstTsIntersectionType intersectionType) {
-			List<ISwc4jAstTsType> types = intersectionType.getTypes();
-			List<UMLType> unionTypes = new ArrayList<>();
-			for(ISwc4jAstTsType t : types) {
-				UMLType umlType = extractTypeObject(sourceFolder, filePath, fileContent, t, 0);
-				unionTypes.add(umlType);
-			}
-			return new ListCompositeType(unionTypes, Kind.INTERSECTION);
+			return new ListCompositeType(extractTypeObjects(intersectionType.getTypes(), sourceFolder, filePath, fileContent), Kind.INTERSECTION, Constants.TYPESCRIPT);
 		}
 		else if(type instanceof Swc4jAstTsKeywordType keywordType) {
-			UMLType leafType = extractTypeObject(keywordType.getKind().getName(), PathFileUtils.getLang(filePath));
-			return leafType;
+			return new LeafType(keywordType.getKind().getName(), Constants.TYPESCRIPT);
 		}
 		else if(type instanceof Swc4jAstTsTypeRef typeRef) {
-			ISwc4jAstTsEntityName reference = typeRef.getTypeName();
-			Optional<Swc4jAstTsTypeParamInstantiation> instantiation = typeRef.getTypeParams();
-			List<UMLType> typeArguments = new ArrayList<>();
-			if(instantiation.isPresent()) {
-				List<ISwc4jAstTsType> params = instantiation.get().getParams();
-				for(ISwc4jAstTsType param : params) {
-					UMLType paramType = extractTypeObject(sourceFolder, filePath, fileContent, param, 0);
-					typeArguments.add(paramType);
-				}
+			return typeWithArguments(typeRef.getTypeName(), null, typeRef.getTypeParams(), type, sourceFolder, filePath, fileContent);
+		}
+		else if(type instanceof Swc4jAstTsImportType importType) {
+			UMLType module = textType("import('" + importType.getArg().getValue() + "')");
+			module.locationInfo = new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent);
+			if(importType.getQualifier().isPresent()) {
+				//the qualified type of the module, i.e., import('x').A<B>
+				return typeWithArguments(importType.getQualifier().get(), module, importType.getTypeArgs(), type, sourceFolder, filePath, fileContent);
 			}
-			if(reference instanceof Swc4jAstIdent typeIdentifier) {
-				UMLType leafType = extractTypeObject(typeIdentifier.getSym(), PathFileUtils.getLang(filePath));
-				if(typeArguments.size() > 0)
-					leafType.parameterized = true;
-				for(UMLType typeArg : typeArguments) {
-					leafType.addTypeArgument(typeArg);
-				}
-				return leafType;
-			}
-			else if(reference instanceof Swc4jAstTsQualifiedName qualified) {
-				ISwc4jAstTsEntityName leftEntityName = qualified.getLeft();
-				UMLType left = null;
-				if(leftEntityName instanceof Swc4jAstIdent ident)
-					left = extractTypeObject(ident.getSym(), PathFileUtils.getLang(filePath));
-				else if(leftEntityName instanceof Swc4jAstTsQualifiedName qualifiedName) {
-					String q = qualifiedName(qualifiedName);
-					left = extractTypeObject(q, PathFileUtils.getLang(filePath));
-				}
-				//the type arguments belong to the right type, as in Kotlin, i.e., foundry.abstract.EmbeddedCollection<T>
-				UMLType rightType = extractTypeObject(qualified.getRight().getSym(), PathFileUtils.getLang(filePath));
-				if(typeArguments.size() > 0)
-					rightType.parameterized = true;
-				for(UMLType typeArg : typeArguments) {
-					rightType.addTypeArgument(typeArg);
-				}
-				return new CompositeType(left, (LeafType) rightType);
-			}
+			return module;
 		}
 		else if(type instanceof Swc4jAstTsTypeLit typeLiteral) {
-			List<ISwc4jAstTsTypeElement> members = typeLiteral.getMembers();
-			List<UMLType> memberTypeList = new ArrayList<>();
-			List<LeafExpression> keys = new ArrayList<>();
-			for(ISwc4jAstTsTypeElement member : members) {
-				if(member instanceof Swc4jAstTsPropertySignature signature) {
-					ISwc4jAstExpr key = signature.getKey();
-					LeafExpression leafExpression = new LeafExpression(sourceFolder, filePath, key, CodeElementType.KEY_EXPRESSION, null, fileContent);
-					keys.add(leafExpression);
-					if(signature.getTypeAnn().isPresent()) {
-						Swc4jAstTsTypeAnn typeAnnotation = signature.getTypeAnn().get();
-						UMLType signatureType = extractTypeObject(sourceFolder, filePath, fileContent, typeAnnotation.getTypeAnn(), 0);
-						memberTypeList.add(signatureType);
-					}
-				}
-				else if(member instanceof Swc4jAstTsMethodSignature signature) {
-					ISwc4jAstExpr key = signature.getKey();
-					LeafExpression leafExpression = new LeafExpression(sourceFolder, filePath, key, CodeElementType.KEY_EXPRESSION, null, fileContent);
-					keys.add(leafExpression);
-					if(signature.getTypeAnn().isPresent()) {
-						Swc4jAstTsTypeAnn typeAnnotation = signature.getTypeAnn().get();
-						UMLType signatureType = extractTypeObject(sourceFolder, filePath, fileContent, typeAnnotation.getTypeAnn(), 0);
-						memberTypeList.add(signatureType);
-					}
-				}
-			}
-			ListCompositeType listCompositeType = new ListCompositeType(memberTypeList, Kind.LITERAL);
-			listCompositeType.setKeys(keys);
-			return listCompositeType;
+			return typeLiteral(typeLiteral, sourceFolder, filePath, fileContent);
 		}
 		else if(type instanceof Swc4jAstTsThisType) {
 			//the polymorphic this type, i.e., restore(data): this
-			UMLType leafType = extractTypeObject("this", PathFileUtils.getLang(filePath));
-			return leafType;
+			return new LeafType("this", Constants.TYPESCRIPT);
 		}
 		else if(type instanceof Swc4jAstTsLitType literalType) {
 			//a template literal type has no text of its own (its toString is the identity of the node), so it is printed, i.e., `"${AssumptionName}"`
 			if(literalType.getLit() instanceof Swc4jAstTsTplLitType templateLiteralType) {
-				return extractTypeObject(TypeScriptFlattener.flatten(templateLiteralType, fileContent), PathFileUtils.getLang(filePath));
+				return textType(TypeScriptFlattener.flatten(templateLiteralType, fileContent));
 			}
-			UMLType leafType = extractTypeObject("'" + literalType.getLit().toString() + "'", PathFileUtils.getLang(filePath));
-			return leafType;
+			//1 is not the string '1'
+			String literal = literalType.getLit().toString();
+			return textType(literalType.getLit() instanceof Swc4jAstStr ? "'" + literal + "'" : literal);
 		}
 		else if(type instanceof Swc4jAstTsFnType functionType) {
 			List<UMLType> parameterTypeList = extractParameterTypes(functionType.getParams(), sourceFolder, filePath, fileContent);
-			UMLType returnType = extractTypeObject(functionType.getTypeAnn().getTypeAnn(), sourceFolder, filePath, fileContent);
-			return new FunctionType(null, returnType, parameterTypeList);
+			UMLType returnType = extractTypeObject(sourceFolder, filePath, fileContent, functionType.getTypeAnn().getTypeAnn(), 0);
+			return new FunctionType(returnType, parameterTypeList);
 		}
 		//the constructor type, i.e., new (...args: any[]) => DocumentData (pf2e 9f1447ab)
 		else if(type instanceof Swc4jAstTsConstructorType constructorType) {
 			List<UMLType> parameterTypeList = extractParameterTypes(constructorType.getParams(), sourceFolder, filePath, fileContent);
-			UMLType returnType = extractTypeObject(constructorType.getTypeAnn().getTypeAnn(), sourceFolder, filePath, fileContent);
+			UMLType returnType = extractTypeObject(sourceFolder, filePath, fileContent, constructorType.getTypeAnn().getTypeAnn(), 0);
 			return new ConstructorType(returnType, parameterTypeList);
 		}
 		else if(type instanceof Swc4jAstTsTypeQuery typeQuery) {
 			ISwc4jAstTsTypeQueryExpr expr = typeQuery.getExprName();
 			String ref = null;
-			if(expr instanceof ISwc4jAstTsEntityName entityName) {
-				if(entityName instanceof Swc4jAstIdent ident) {
-					ref = ident.getSym();
-				}
-				else if(entityName instanceof Swc4jAstTsQualifiedName qualified) {
-					ISwc4jAstTsEntityName leftEntityName = qualified.getLeft();
-					UMLType left = null;
-					if(leftEntityName instanceof Swc4jAstIdent ident)
-						left = extractTypeObject(ident.getSym(), PathFileUtils.getLang(filePath));
-					else if(leftEntityName instanceof Swc4jAstTsQualifiedName qualifiedName) {
-						String q = qualifiedName(qualifiedName);
-						left = extractTypeObject(q, PathFileUtils.getLang(filePath));
-					}
-					UMLType rightType = extractTypeObject(qualified.getRight().getSym(), PathFileUtils.getLang(filePath));
-					UMLType compositeType = new CompositeType(left, (LeafType) rightType);
-					ref = compositeType.toString();
-				}
+			if(expr instanceof Swc4jAstIdent ident) {
+				ref = ident.getSym();
+			}
+			else if(expr instanceof Swc4jAstTsQualifiedName qualified) {
+				ref = qualifiedName(qualified);
 			}
 			else if(expr instanceof Swc4jAstTsImportType importType) {
-				ref = importType.getArg().getValue();
+				ref = extractTypeObject(importType, sourceFolder, filePath, fileContent).toString();
 			}
-			UMLType leafType = extractTypeObject("typeof " + ref, PathFileUtils.getLang(filePath));
-			return leafType;
+			return textType("typeof " + ref);
 		}
 		else if(type instanceof Swc4jAstTsIndexedAccessType indexedAccessType) {
-			ISwc4jAstTsType objectType = indexedAccessType.getObjType();
-			UMLType umlObjectType = extractTypeObject(objectType, sourceFolder, filePath, fileContent);
-			ISwc4jAstTsType indexType = indexedAccessType.getIndexType();
-			UMLType umlIndexType = extractTypeObject(indexType, sourceFolder, filePath, fileContent);
-			IndexedAccessType umlIndexedAccessType = new IndexedAccessType(umlObjectType, umlIndexType);
-			return umlIndexedAccessType;
+			UMLType objectType = extractTypeObject(sourceFolder, filePath, fileContent, indexedAccessType.getObjType(), 0);
+			UMLType indexType = extractTypeObject(sourceFolder, filePath, fileContent, indexedAccessType.getIndexType(), 0);
+			return new IndexedAccessType(objectType, indexType);
 		}
 		else if(type instanceof Swc4jAstTsParenthesizedType parenthesizedType) {
-			ISwc4jAstTsType parenType = parenthesizedType.getTypeAnn();
-			UMLType umlType = extractTypeObject(parenType, sourceFolder, filePath, fileContent);
-			return umlType;
+			return extractTypeObject(parenthesizedType.getTypeAnn(), sourceFolder, filePath, fileContent);
 		}
 		else if(type instanceof Swc4jAstTsTypeOperator typeOperator) {
-			ISwc4jAstTsType operatorType = typeOperator.getTypeAnn();
-			UMLType umlType = extractTypeObject(operatorType, sourceFolder, filePath, fileContent);
+			//i.e., keyof A, readonly A[] and unique symbol
+			UMLType umlType = extractTypeObject(typeOperator.getTypeAnn(), sourceFolder, filePath, fileContent);
+			umlType.applyOperator(new TypeOperator(TypeOperator.Kind.MODIFIER, typeOperator.getOp().getName() + " ", new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent)));
 			return umlType;
 		}
 		else if(type instanceof Swc4jAstTsTupleType tupleType) {
-			List<UMLType> elementTypeList = new ArrayList<>();
-			List<Swc4jAstTsTupleElement> elements = tupleType.getElemTypes();
-			for(Swc4jAstTsTupleElement element : elements) {
-				UMLType elementType = extractTypeObject(sourceFolder, filePath, fileContent, element.getTy(), 0);
-				elementTypeList.add(elementType);
+			List<UMLType> elementTypes = new ArrayList<>();
+			List<String> labels = new ArrayList<>();
+			for(Swc4jAstTsTupleElement element : tupleType.getElemTypes()) {
+				elementTypes.add(extractTypeObject(sourceFolder, filePath, fileContent, element.getTy(), 0));
+				labels.add(element.getLabel().map(label -> tupleLabel(label, fileContent)).orElse(""));
 			}
-			ListCompositeType listCompositeType = new ListCompositeType(elementTypeList, Kind.TUPLE);
+			ListCompositeType listCompositeType = new ListCompositeType(elementTypes, Kind.TUPLE, Constants.TYPESCRIPT);
+			listCompositeType.setMemberNames(labels);
 			return listCompositeType;
 		}
-		else if(type instanceof Swc4jAstTsImportType importType) {
-			Swc4jAstStr arg = importType.getArg();
-			return extractTypeObject(arg.getValue(), PathFileUtils.getLang(filePath));
-		}
+		//an element of a tuple, i.e., [A, B?]
 		else if(type instanceof Swc4jAstTsOptionalType optionalType) {
-			ISwc4jAstTsType operatorType = optionalType.getTypeAnn();
-			UMLType umlType = extractTypeObject(operatorType, sourceFolder, filePath, fileContent);
+			UMLType umlType = extractTypeObject(optionalType.getTypeAnn(), sourceFolder, filePath, fileContent);
+			umlType.applyOperator(new TypeOperator(TypeOperator.Kind.NULLABLE, "?", new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent)));
+			return umlType;
+		}
+		//an element of a tuple, i.e., [A, ...B[]]
+		else if(type instanceof Swc4jAstTsRestType restType) {
+			UMLType umlType = extractTypeObject(restType.getTypeAnn(), sourceFolder, filePath, fileContent);
+			umlType.applyOperator(new TypeOperator(TypeOperator.Kind.MODIFIER, "...", new LocationInfo(sourceFolder, filePath, type, CodeElementType.TYPE, fileContent)));
 			return umlType;
 		}
 		else if(type instanceof Swc4jAstTsMappedType mappedType) {
 			//a mapped type has no name, so it is its printed text, i.e., { [P in keyof T]?: T[P] }
-			return new LeafType(TypeScriptFlattener.flatten(mappedType, fileContent), PathFileUtils.getLang(filePath));
+			return textType(TypeScriptFlattener.flatten(mappedType, fileContent));
 		}
 		//TODO this should return null, when all type kinds are supported
 		return new InferredType();
+	}
+
+	//a type with its type arguments, which belong to the last name of a qualified type, as in Kotlin, i.e., foundry.abstract.EmbeddedCollection<T>
+	private static UMLType typeWithArguments(ISwc4jAstTsEntityName name, UMLType module, Optional<Swc4jAstTsTypeParamInstantiation> typeArguments, ISwc4jAstTsType type, String sourceFolder, String filePath, String fileContent) {
+		UMLType left = module;
+		LeafType leafType;
+		ISwc4jAst start;
+		if(name instanceof Swc4jAstTsQualifiedName qualified) {
+			String qualifier = qualified.getLeft() instanceof Swc4jAstTsQualifiedName qualifiedName ? qualifiedName(qualifiedName) : ((Swc4jAstIdent)qualified.getLeft()).getSym();
+			left = module == null ? new LeafType(qualifier, Constants.TYPESCRIPT) : textType(module + "." + qualifier);
+			left.locationInfo = new LocationInfo(sourceFolder, filePath, span(type, qualified.getLeft()), CodeElementType.TYPE, fileContent);
+			leafType = new LeafType(qualified.getRight().getSym(), Constants.TYPESCRIPT);
+			start = qualified.getRight();
+		}
+		else {
+			leafType = new LeafType(((Swc4jAstIdent)name).getSym(), Constants.TYPESCRIPT);
+			start = name;
+		}
+		if(typeArguments.isPresent()) {
+			for(UMLType typeArgument : extractTypeObjects(typeArguments.get().getParams(), sourceFolder, filePath, fileContent)) {
+				leafType.addTypeArgument(typeArgument);
+			}
+		}
+		if(left == null) {
+			return leafType;
+		}
+		((UMLType)leafType).locationInfo = new LocationInfo(sourceFolder, filePath, span(start, type), CodeElementType.TYPE, fileContent);
+		return new CompositeType(left, leafType, Constants.TYPESCRIPT);
+	}
+
+	//the span from the start of the first node to the end of the last node
+	private static Swc4jSpan span(ISwc4jAst first, ISwc4jAst last) {
+		return new Swc4jSpan(first.getSpan().getStart(), last.getSpan().getEnd(), first.getSpan().getLine(), first.getSpan().getColumn());
+	}
+
+	//the label of a tuple element without its type, i.e., x? in [x?: A]
+	private static String tupleLabel(ISwc4jAst label, String fileContent) {
+		if(label instanceof Swc4jAstRestPat rest) {
+			return "..." + tupleLabel(rest.getArg(), fileContent);
+		}
+		return label instanceof Swc4jAstBindingIdent binding ? binding.getId().getSym() + (binding.getId().isOptional() ? "?" : "") : TypeScriptVisitor.text(fileContent, label);
+	}
+
+	private static ListCompositeType typeLiteral(Swc4jAstTsTypeLit typeLiteral, String sourceFolder, String filePath, String fileContent) {
+		List<UMLType> memberTypes = new ArrayList<>();
+		List<String> memberNames = new ArrayList<>();
+		List<LeafExpression> keys = new ArrayList<>();
+		for(ISwc4jAstTsTypeElement member : typeLiteral.getMembers()) {
+			if(member instanceof Swc4jAstTsPropertySignature signature) {
+				keys.add(new LeafExpression(sourceFolder, filePath, signature.getKey(), CodeElementType.KEY_EXPRESSION, null, fileContent));
+				memberNames.add(memberName(signature.getKey(), signature.isComputed(), signature.isReadonly(), signature.isOptional(), fileContent));
+				memberTypes.add(typeOrAny(signature.getTypeAnn().orElse(null), member, sourceFolder, filePath, fileContent));
+			}
+			else if(member instanceof Swc4jAstTsMethodSignature signature) {
+				keys.add(new LeafExpression(sourceFolder, filePath, signature.getKey(), CodeElementType.KEY_EXPRESSION, null, fileContent));
+				memberNames.add(memberName(signature.getKey(), signature.isComputed(), false, signature.isOptional(), fileContent));
+				memberTypes.add(signatureType(signature.getParams(), signature.getTypeAnn(), member, false, sourceFolder, filePath, fileContent));
+			}
+			else if(member instanceof Swc4jAstTsIndexSignature signature) {
+				String parameters = signature.getParams().stream().map(parameter -> TypeScriptVisitor.text(fileContent, parameter)).collect(Collectors.joining(","));
+				memberNames.add((signature.isReadonly() ? "readonly " : "") + "[" + parameters + "]");
+				memberTypes.add(typeOrAny(signature.getTypeAnn().orElse(null), member, sourceFolder, filePath, fileContent));
+			}
+			else if(member instanceof Swc4jAstTsCallSignatureDecl signature) {
+				memberNames.add("");
+				memberTypes.add(signatureType(signature.getParams(), signature.getTypeAnn(), member, false, sourceFolder, filePath, fileContent));
+			}
+			else if(member instanceof Swc4jAstTsConstructSignatureDecl signature) {
+				memberNames.add("");
+				memberTypes.add(signatureType(signature.getParams(), signature.getTypeAnn(), member, true, sourceFolder, filePath, fileContent));
+			}
+		}
+		ListCompositeType listCompositeType = new ListCompositeType(memberTypes, Kind.LITERAL, Constants.TYPESCRIPT);
+		listCompositeType.setKeys(keys);
+		listCompositeType.setMemberNames(memberNames);
+		return listCompositeType;
+	}
+
+	//the name of a member with its modifiers, i.e., readonly a? in { readonly a?: A }
+	private static String memberName(ISwc4jAstExpr key, boolean computed, boolean readonly, boolean optional, String fileContent) {
+		String name = TypeScriptVisitor.text(fileContent, key);
+		return (readonly ? "readonly " : "") + (computed && !name.startsWith("[") ? "[" + name + "]" : name) + (optional ? "?" : "");
+	}
+
+	//the type of a method, call or construct signature, i.e., (A) -> B for f(x: A): B
+	private static UMLType signatureType(List<ISwc4jAstTsFnParam> params, Optional<Swc4jAstTsTypeAnn> typeAnnotation, ISwc4jAst signature, boolean constructor, String sourceFolder, String filePath, String fileContent) {
+		List<UMLType> parameterTypes = extractParameterTypes(params, sourceFolder, filePath, fileContent);
+		UMLType returnType = typeOrAny(typeAnnotation.orElse(null), signature, sourceFolder, filePath, fileContent);
+		UMLType umlType = constructor ? new ConstructorType(returnType, parameterTypes) : new FunctionType(returnType, parameterTypes);
+		umlType.locationInfo = new LocationInfo(sourceFolder, filePath, signature, CodeElementType.TYPE, fileContent);
+		return umlType;
 	}
 
 	private static String qualifiedName(Swc4jAstTsQualifiedName type) {

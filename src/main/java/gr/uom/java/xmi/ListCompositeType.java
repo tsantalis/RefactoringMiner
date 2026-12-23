@@ -16,6 +16,8 @@ public class ListCompositeType extends UMLType {
 	private List<LeafExpression> keys = new ArrayList<LeafExpression>();
 	private List<UMLType> types = new ArrayList<UMLType>();
 	private Kind kind;
+	//the names of the members of a TypeScript type literal or tuple with their modifiers, i.e., readonly a? in { readonly a?: A }, or an empty text for a member without a name
+	private List<String> memberNames = List.of();
 
 	public ListCompositeType(List<UMLType> types, Kind kind) {
 		this.types = types;
@@ -31,6 +33,10 @@ public class ListCompositeType extends UMLType {
 	@Override
 	boolean isListOfBounds() {
 		return kind == Kind.INTERSECTION && types.size() > 1;
+	}
+
+	void setMemberNames(List<String> memberNames) {
+		this.memberNames = memberNames;
 	}
 
 	public List<UMLType> getTypes() {
@@ -93,6 +99,9 @@ public class ListCompositeType extends UMLType {
 		if(LANG == Constants.KOTLIN) {
 			return withOperators(String.join(kind.operand, types.stream().map(UMLType::toString).toList()));
 		}
+		if(LANG == Constants.TYPESCRIPT) {
+			return typeScriptString(types.stream().map(UMLType::toString).toList());
+		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {
 			sb.append("{");
@@ -125,6 +134,9 @@ public class ListCompositeType extends UMLType {
 		if(LANG == Constants.KOTLIN) {
 			return withOperators(String.join(kind.operand, types.stream().map(UMLType::toQualifiedString).toList()));
 		}
+		if(LANG == Constants.TYPESCRIPT) {
+			return typeScriptString(types.stream().map(UMLType::toQualifiedString).toList());
+		}
 		StringBuilder sb = new StringBuilder();
 		if(kind.equals(Kind.LITERAL)) {
 			sb.append("{");
@@ -144,6 +156,37 @@ public class ListCompositeType extends UMLType {
 			sb.append("]");
 		}
 		return sb.toString();
+	}
+
+	//i.e., {a: A;b?: B}, [x: A,...B[]] and A|((B) -> C)
+	private String typeScriptString(List<String> types) {
+		List<String> members = new ArrayList<>();
+		for(int i=0; i<types.size(); i++) {
+			String name = memberNames.isEmpty() ? "" : memberNames.get(i);
+			String type = parenthesizedMember(this.types.get(i)) ? "(" + types.get(i) + ")" : types.get(i);
+			members.add(name.isEmpty() ? type : name + ": " + type);
+		}
+		String s = String.join(kind.operand, members);
+		return withOperators(kind.equals(Kind.LITERAL) ? "{" + s + "}" : kind.equals(Kind.TUPLE) ? "[" + s + "]" : s);
+	}
+
+	private boolean parenthesizedMember(UMLType member) {
+		if(!parenthesizedBeforeOperator() || !member.getOperators().isEmpty()) {
+			return false;
+		}
+		return member instanceof FunctionType || member instanceof ConditionalType ||
+				(kind.equals(Kind.INTERSECTION) && member instanceof ListCompositeType list && list.kind.equals(Kind.UNION));
+	}
+
+	@Override
+	boolean parenthesizedBeforeOperator() {
+		return LANG == Constants.TYPESCRIPT && (kind.equals(Kind.UNION) || kind.equals(Kind.INTERSECTION));
+	}
+
+	//the names of the members are not part of equality, but their changes are reported, i.e., { a?: A } to { a: A }
+	@Override
+	public boolean equalOperators(UMLType type) {
+		return super.equalOperators(type) && (!(type instanceof ListCompositeType other) || memberNames.equals(other.memberNames));
 	}
 
 	//a tuple, i.e., (A, B) and (A,), or a list of bounds, i.e., A + 'a

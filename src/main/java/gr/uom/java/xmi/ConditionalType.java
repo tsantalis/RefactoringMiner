@@ -10,6 +10,7 @@ public class ConditionalType extends UMLType {
 	private UMLType falseType;
 
 	public ConditionalType(UMLType checkType, UMLType extendsType, UMLType trueType, UMLType falseType) {
+		super(Constants.TYPESCRIPT);
 		this.checkType = checkType;
 		this.extendsType = extendsType;
 		this.trueType = trueType;
@@ -47,7 +48,7 @@ public class ConditionalType extends UMLType {
 			return false;
 		ConditionalType other = (ConditionalType) obj;
 		return checkType.equals(other.checkType) && extendsType.equals(other.extendsType) &&
-				trueType.equals(other.trueType) && falseType.equals(other.falseType);
+				trueType.equals(other.trueType) && falseType.equals(other.falseType) && equalOperatorsForMatching(other);
 	}
 
 	@Override
@@ -63,12 +64,17 @@ public class ConditionalType extends UMLType {
 
 	@Override
 	public String toString() {
-		return checkType.toString() + " extends " + extendsType.toString() + " ? " + trueType.toString() + " : " + falseType.toString();
+		return withOperators(checkType.toString() + " extends " + extendsType.toString() + " ? " + trueType.toString() + " : " + falseType.toString());
 	}
 
 	@Override
 	public String toQualifiedString() {
-		return checkType.toQualifiedString() + " extends " + extendsType.toQualifiedString() + " ? " + trueType.toQualifiedString() + " : " + falseType.toQualifiedString();
+		return withOperators(checkType.toQualifiedString() + " extends " + extendsType.toQualifiedString() + " ? " + trueType.toQualifiedString() + " : " + falseType.toQualifiedString());
+	}
+
+	@Override
+	boolean parenthesizedBeforeOperator() {
+		return true;
 	}
 
 	@Override

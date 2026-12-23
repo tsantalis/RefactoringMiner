@@ -6,6 +6,7 @@ import java.util.Objects;
 
 /**
  * Wrapper for function types in Kotlin, and for the function pointers and Fn traits in Rust, which have a name, i.e., fn(A) -> B and FnMut(A), and possibly no return type.
+ * The name of a C++ function pointer is its pointer, i.e., (*) for void (*)(int), and the name of a C++ function type is empty, i.e., void(int).
  * Examples of function types:
  * (Int) -> String
  * (Int, Int) -> String
@@ -101,6 +102,9 @@ public class FunctionType extends UMLType {
 		if(LANG == Constants.RUST) {
 			return rustString(parameterList.stream().map(UMLType::toString).toList(), returnType != null ? returnType.toString() : null);
 		}
+		if(LANG == Constants.CPP) {
+			return cppString(parameterList.stream().map(UMLType::toString).toList(), returnType.toString());
+		}
 		StringBuilder s = new StringBuilder();
 		if(receiver != null) {
 			s.append(receiver.toString()).append(".");
@@ -121,6 +125,9 @@ public class FunctionType extends UMLType {
 	public String toQualifiedString() {
 		if(LANG == Constants.RUST) {
 			return rustString(parameterList.stream().map(UMLType::toQualifiedString).toList(), returnType != null ? returnType.toQualifiedString() : null);
+		}
+		if(LANG == Constants.CPP) {
+			return cppString(parameterList.stream().map(UMLType::toQualifiedString).toList(), returnType.toQualifiedString());
 		}
 		StringBuilder s = new StringBuilder();
 		if(receiver != null) {
@@ -147,9 +154,13 @@ public class FunctionType extends UMLType {
 		return withOperators(s);
 	}
 
+	private String cppString(List<String> parameterTypes, String returnType) {
+		return withOperators(returnType + (name.isEmpty() ? "" : " " + name) + "(" + String.join(", ", parameterTypes) + ")");
+	}
+
 	@Override
 	public String getClassType() {
-		if(name != null) {
+		if(name != null && !name.isEmpty()) {
 			return name;
 		}
 		return returnType.getClassType();

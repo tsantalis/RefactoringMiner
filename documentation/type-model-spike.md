@@ -166,7 +166,16 @@ Each step is one commit with its own tests. The steps are ordered so that the mo
   - About 23,000 types, most of them inner types, had a location with another text. Now 10 have, which are arrays created with a size, i.e., `new double[n]`, located at their element type. An inferred `var` that is not written for the variable has no location, i.e., in `var (a, b)` and `is { } x`.
   - `string?` is `string` with an operator, so it matches `string`, and the change is reported. In the 251 commits, no refactoring is lost and 7 are new; two of them are true positives of the dataset that were not detected, and the other five were validated and added to it.
   - The operators are compared in their order for reporting (`equalOperators`), since `A[]?` is not `A?[]`.
-- [ ] 5. C++: template arguments from their nodes.
+- [x] 5. C++ and C, from the nodes of the parser. The name of the type gives the core, `const`, `struct`, `*` and `&` are operators, and each template argument is built from its own node.
+  - `getClassType()` of `const A&` is `A`. The two places that removed the qualifiers with regular expressions use it directly.
+  - A type nested in a template type is a `CompositeType`, i.e., `vector<A>::iterator`, and function pointers and function types are `FunctionType`s, i.e., `void (*)(int)` and `function<void(int)>`.
+  - Of the 760,933 types of the 2,066 cached files, 1,475 have another text and 1,293 only other spaces. Almost all of the first had a wrong or incomplete text, i.e., `StatusOr<string>` for `StatusOr<std::string>` in a mock method, or `PropertyType (Class::*)()` without its `const`.
+  - Outside macro calls, 46,614 inner types had a location with another text, and now 133 have.
+  - The 45 commits of the C++ dataset and the 61 AST diff cases give the same refactorings and mappings. This needed three rules:
+    - `equalClassType` compares the operators in C++, since `VP8Io*` was matched with `VP8Io`.
+    - A module is not the type of a parameter, i.e., the module of `thread_info.h` and `struct thread_info*`.
+    - A class with the same name whose members are all matched is not renamed to a larger class. More calls are resolved with the new types, which matched `magnitude.hpp` with `filter.cpp`.
+  - The size of a declared array is still not part of its type, i.e., `char a[3]`.
 - [ ] 6. Kotlin: nullability, `suspend`, `in`/`out`, and the locations. Dataset update (T3).
 - [ ] 7. TypeScript: the missing operators.
 - [ ] 8. Java: the locations, and T7.

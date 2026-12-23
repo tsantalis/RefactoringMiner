@@ -16,6 +16,19 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.eclipse.cdt.core.dom.ast.IASTExpression;
+import org.eclipse.cdt.core.dom.ast.IASTIdExpression;
+import org.eclipse.cdt.core.dom.ast.IASTArrayDeclarator;
+import org.eclipse.cdt.core.dom.ast.IASTArrayModifier;
+import org.eclipse.cdt.core.dom.ast.IASTTypeId;
+import org.eclipse.cdt.core.dom.ast.IASTName;
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTTemplateId;
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTTypeId;
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTDeclarator;
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTQualifiedName;
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTNameSpecifier;
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTPackExpansionExpression;
+import org.eclipse.cdt.core.dom.ast.cpp.ICPPASTFunctionDeclarator;
 import org.eclipse.cdt.core.dom.ast.IASTDeclSpecifier;
 import org.eclipse.cdt.core.dom.ast.IASTCompositeTypeSpecifier;
 import org.eclipse.cdt.core.dom.ast.IASTEnumerationSpecifier;
@@ -129,8 +142,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	private List<TypeOperator> operators = Collections.emptyList();
 	private boolean parameterized;
 	private boolean nullable;
-	//the C++ text written after the type arguments, which are not the end of the type, i.e., & in const std::vector<int>&, or null
-	private String suffix;
 	//most types have no type arguments or annotations, the lists are created on the first element (Issue #1220)
 	private List<UMLType> typeArguments = Collections.emptyList();
 	protected List<UMLAnnotation> annotations = Collections.emptyList();
@@ -189,10 +200,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		annotations.add(annotation);
 	}
 
-	String getSuffix() {
-		return suffix;
-	}
-
 	public List<UMLType> getTypeArguments() {
 		return typeArguments;
 	}
@@ -228,7 +235,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			for(int i = 0; i < typeArguments.size(); i++) {
 				sb.append(typeArguments.get(i).toQualifiedString());
 				if(i < typeArguments.size() - 1)
-					sb.append(LANG == Constants.RUST ? ", " : ",");
+					sb.append(LANG == Constants.RUST || LANG == Constants.CPP ? ", " : ",");
 			}
 			sb.append(closingTag);
 		}
@@ -240,7 +247,7 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	 * @return the text with the operators around it, i.e., &[&str] for str in Rust
 	 */
 	protected String withOperators(String type) {
-		if(LANG == Constants.CSHARP) {
+		if(LANG == Constants.CSHARP || LANG == Constants.CPP) {
 			return withOperatorsAfter(type);
 		}
 		//several bounds are parenthesized after a reference or a pointer, i.e., &(dyn Read + Send)
@@ -257,11 +264,11 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return type;
 	}
 
-	//the C# operators are written after the type, except for ref, i.e., ref int[]
+	//the C# and C++ operators are written after the type, except for the keywords before it, i.e., ref int[] and const A&, but A const& in C++
 	private String withOperatorsAfter(String type) {
 		for(int i=operators.size()-1; i>=0; i--) {
 			TypeOperator operator = operators.get(i);
-			type = operator.kind() == TypeOperator.Kind.QUALIFIER ? operator.text() + type : type + operator.text();
+			type = operator.kind() == TypeOperator.Kind.QUALIFIER && operator.text().endsWith(" ") ? operator.text() + type : type + operator.text();
 		}
 		return type;
 	}
@@ -279,8 +286,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		StringBuilder sb = new StringBuilder();
 		if(isParameterized())
 			sb.append(typeArgumentsToString());
-		if(suffix != null)
-			sb.append(suffix);
 		for(int i=0; i<getArrayDimension(); i++) {
 			for(int j=0; j<annotations.size(); j++) {
 				if(i == j) {
@@ -317,8 +322,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	protected boolean equalTypeArgumentsAndArrayDimension(UMLType typeObject) {
-		if(!Objects.equals(this.suffix, typeObject.suffix))
-			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
 			return this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
@@ -329,8 +332,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	}
 
 	protected boolean equalTypeArgumentsAndArrayDimensionForSubType(UMLType typeObject) {
-		if(!Objects.equals(this.suffix, typeObject.suffix))
-			return false;
 		if(!this.isParameterized() && !typeObject.isParameterized())
 			return this.equalOperatorsForMatching(typeObject) && this.annotations.equals(typeObject.annotations);
 		else if(this.isParameterized() && typeObject.isParameterized())
@@ -481,7 +482,6 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 
 	public static LeafType extractTypeObject(String qualifiedName, String openingTag, String closingTag, LocationInfo location, Constants LANG) {
 		int arrayDimension = 0;
-		String suffix = null;
 		boolean parameterized = false;
 		List<UMLType> typeArgumentDecomposition = new ArrayList<UMLType>();
 		if(qualifiedName.endsWith("[]")) {
@@ -516,15 +516,9 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 			if(sb.length() > 0) {
 				typeArgumentDecomposition.add(extractTypeObject(sb.toString(), openingTag, closingTag, location, LANG));
 			}
-			//a C++ type goes on after its type arguments with its pointer and reference operators or a nested name, i.e., & in const std.vector<int>&
-			//without the spaces around it, i.e., A<B<C> > is A<B<C>> and std.vector<int> & is std.vector<int>&
-			if(LANG == Constants.CPP && !qualifiedName.substring(qualifiedName.lastIndexOf(closingTag) + 1).isBlank()) {
-				suffix = qualifiedName.substring(qualifiedName.lastIndexOf(closingTag) + 1).strip();
-			}
 			qualifiedName = qualifiedName.substring(0, qualifiedName.indexOf(openingTag));
 		}
 		UMLType typeObject = new LeafType(qualifiedName, LANG);
-		typeObject.suffix = suffix;
 		typeObject.addArrayDimensions(arrayDimension);
 		typeObject.typeArguments = typeArgumentDecomposition.isEmpty() ? Collections.emptyList() : typeArgumentDecomposition;
 		typeObject.parameterized = parameterized;
@@ -1357,56 +1351,283 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 	private static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator, int extraDimensions, boolean functionPointer) {
 		//a type written as an argument of a function-like macro, whose text is the call of the macro, i.e., unsigned long in SYSCALL_DEFINE1(unshare, unsigned long, unshare_flags)
 		boolean expanded = inMacroCall(declSpecifier);
-		String rawType = declSpecifier.getRawSignature();
-		//the type of the variables declared with the definition of their type is the head of the definition, i.e., struct S in static struct S {...} *p = 0;
-		if((declSpecifier instanceof IASTCompositeTypeSpecifier || declSpecifier instanceof IASTEnumerationSpecifier) && rawType.contains("{")) {
-			rawType = rawType.substring(0, rawType.indexOf('{'));
-		}
-		StringBuilder type = new StringBuilder(expanded ? cleanTypeText(expandedText(declSpecifier)) :
-			cleanTypeText(withoutSpecifierMacros(CppVisitor.singleLine(rawType), declSpecifier)));
-		if(type.isEmpty() && declarator instanceof CASTDeclarator cDeclarator) {
-			type = new StringBuilder(cleanTypeText(cDeclarator.getName().toString()));
-		}
-		if(!expanded && !type.isEmpty()) {
-			String macros = qualifierMacros(fileContent, declSpecifier, declarator);
-			if(!macros.isEmpty()) {
-				type.append(" ").append(macros);
-			}
-		}
-		if(declarator != null) {
-			for(IASTPointerOperator pointerOperator : declarator.getPointerOperators()) {
-				type.append(expanded ? pointerOperatorText(pointerOperator) : pointerOperator.getRawSignature());
-			}
-		}
-		String typeText = type.toString().trim();
-		if(typeText.isEmpty())
+		UMLType umlType = cppSpecifierType(sourceFolder, filePath, fileContent, declSpecifier, declarator, expanded);
+		if(umlType == null) {
 			return null;
-		typeText = typeText.replace("::", ".");
-		LocationInfo locationInfo = cppTypeLocation(sourceFolder, filePath, declSpecifier, CodeElementType.TYPE, fileContent);
-		//a function pointer is typed by its return type, its pointer and the types of its parameters, i.e., void (*)(void) for void (*init)(void),
-		//as one name, since the type arguments of a parameter type are not type arguments of the function pointer
+		}
+		umlType.locationInfo = cppTypeLocation(sourceFolder, filePath, declSpecifier, CodeElementType.TYPE, fileContent);
+		if(!expanded) {
+			umlType.applyQualifiersAfter(qualifierMacros(fileContent, declSpecifier, declarator));
+		}
+		umlType.applyPointerOperators(declarator, expanded);
+		//a function pointer is typed by its return type, its pointer and the types of its parameters, i.e., void (*)(void) for void (*init)(void)
 		if(functionPointer && declarator instanceof IASTStandardFunctionDeclarator functionDeclarator && functionDeclarator.getNestedDeclarator() != null &&
 				!(functionDeclarator.getNestedDeclarator() instanceof IASTFunctionDeclarator) && functionDeclarator.getNestedDeclarator().getPointerOperators().length > 0) {
-			StringBuilder pointer = new StringBuilder();
-			for(IASTPointerOperator pointerOperator : functionDeclarator.getNestedDeclarator().getPointerOperators()) {
-				pointer.append(CppVisitor.singleLine(pointerOperator.getRawSignature()));
-			}
-			List<String> parameterTypes = new ArrayList<String>();
-			for(IASTParameterDeclaration parameter : functionDeclarator.getParameters()) {
-				UMLType parameterType = extractTypeObject(sourceFolder, filePath, fileContent, parameter.getDeclSpecifier(), parameter.getDeclarator(), 0);
-				parameterTypes.add(parameterType != null ? parameterType.toString() : CppVisitor.singleLine(parameter.getRawSignature()));
-			}
-			if(functionDeclarator.takesVarArgs()) {
-				parameterTypes.add("...");
-			}
-			UMLType umlType = new LeafType(typeText + " (" + pointer + ")(" + String.join(", ", parameterTypes) + ")", PathFileUtils.getLang(filePath));
-			umlType.locationInfo = locationInfo;
-			umlType.addArrayDimensions(extraDimensions);
-			return umlType;
+			umlType = cppFunctionType(sourceFolder, filePath, fileContent, umlType, functionDeclarator);
 		}
-		UMLType umlType = UMLType.extractTypeObject(typeText, "<", ">", locationInfo, PathFileUtils.getLang(filePath));
 		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
+	}
+
+	/**
+	 * @return the type written as a type id, i.e., as a template argument or as the type of an alias. In contrast to the type of a declaration, its declarator has no name,
+	 * and belongs to the type as a whole, i.e., int[3] and void(int)
+	 */
+	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, IASTTypeId typeId) {
+		IASTDeclarator declarator = typeId.getAbstractDeclarator();
+		UMLType umlType = extractTypeObject(sourceFolder, filePath, fileContent, typeId.getDeclSpecifier(), declarator, 0, true);
+		if(umlType == null) {
+			return null;
+		}
+		if(declarator instanceof IASTStandardFunctionDeclarator functionDeclarator && !(umlType instanceof FunctionType)) {
+			umlType = cppFunctionType(sourceFolder, filePath, fileContent, umlType, functionDeclarator);
+		}
+		else if(declarator instanceof IASTArrayDeclarator arrayDeclarator) {
+			IASTArrayModifier[] modifiers = arrayDeclarator.getArrayModifiers();
+			//the first brackets are the outermost ones, i.e., int[2][3] is an array of 2 arrays of 3 int
+			for(int i=0; i<modifiers.length; i++) {
+				IASTExpression size = modifiers[i].getConstantExpression();
+				umlType.applyOperator(size == null ? TypeOperator.ARRAY_DIMENSION : new TypeOperator(TypeOperator.Kind.ARRAY, "[" + cppText(size, false) + "]", null));
+			}
+		}
+		if(typeId instanceof ICPPASTTypeId cppTypeId && cppTypeId.isPackExpansion()) {
+			umlType.applyOperator(PACK_EXPANSION);
+		}
+		return umlType;
+	}
+
+	private static final TypeOperator PACK_EXPANSION = new TypeOperator(TypeOperator.Kind.QUALIFIER, "...", null);
+
+	private static UMLType cppFunctionType(String sourceFolder, String filePath, String fileContent, UMLType returnType, IASTStandardFunctionDeclarator declarator) {
+		StringBuilder pointer = new StringBuilder();
+		if(declarator.getNestedDeclarator() != null) {
+			for(IASTPointerOperator pointerOperator : declarator.getNestedDeclarator().getPointerOperators()) {
+				pointer.append(CppVisitor.singleLine(pointerOperator.getRawSignature()));
+			}
+		}
+		List<UMLType> parameterTypes = new ArrayList<UMLType>();
+		for(IASTParameterDeclaration parameter : declarator.getParameters()) {
+			UMLType parameterType = extractTypeObject(sourceFolder, filePath, fileContent, parameter.getDeclSpecifier(), parameter.getDeclarator(), 0);
+			if(parameterType == null) {
+				parameterType = cppLeafType(sourceFolder, filePath, fileContent, parameter, cppText(parameter, false));
+			}
+			else if(parameter.getDeclarator() instanceof ICPPASTDeclarator parameterDeclarator && parameterDeclarator.declaresParameterPack()) {
+				parameterType.applyOperator(PACK_EXPANSION);
+			}
+			parameterTypes.add(parameterType);
+		}
+		if(declarator.takesVarArgs()) {
+			parameterTypes.add(new LeafType("...", Constants.CPP));
+		}
+		String qualifiers = "";
+		if(declarator instanceof ICPPASTFunctionDeclarator cppDeclarator) {
+			//the return type written after the parameters, i.e., bool in auto(int) -> bool
+			if(cppDeclarator.getTrailingReturnType() != null) {
+				UMLType trailingReturnType = extractTypeObject(sourceFolder, filePath, fileContent, cppDeclarator.getTrailingReturnType());
+				returnType = trailingReturnType != null ? trailingReturnType : returnType;
+			}
+			qualifiers = (cppDeclarator.isConst() ? "const " : "") + (cppDeclarator.isVolatile() ? "volatile " : "") +
+					(cppDeclarator.getRefQualifier() == null ? "" : cppDeclarator.getRefQualifier() == ICPPASTFunctionDeclarator.RefQualifier.RVALUE ? "&& " : "& ") +
+					(cppDeclarator.getNoexceptExpression() != null ? "noexcept" : "");
+		}
+		UMLType umlType = new FunctionType(pointer.isEmpty() ? "" : "(" + pointer + ")", returnType, parameterTypes, Constants.CPP);
+		umlType.locationInfo = returnType.locationInfo;
+		umlType.applyQualifiersAfter(qualifiers.strip());
+		return umlType;
+	}
+
+	//the type written in the specifiers of a declaration, i.e., std::vector with the type argument int and the qualifier const for static const std::vector<int> v;
+	private static UMLType cppSpecifierType(String sourceFolder, String filePath, String fileContent, IASTDeclSpecifier declSpecifier, IASTDeclarator declarator, boolean expanded) {
+		String rawType = declSpecifier.getRawSignature();
+		//the type of the variables declared with the definition of their type is the head of the definition, i.e., struct S in static struct S {...} *p = 0;
+		boolean definition = declSpecifier instanceof IASTCompositeTypeSpecifier || declSpecifier instanceof IASTEnumerationSpecifier;
+		if(definition && rawType.contains("{")) {
+			rawType = rawType.substring(0, rawType.indexOf('{'));
+		}
+		IASTName name = cppTypeName(declSpecifier);
+		if(name != null && !name.toString().isEmpty()) {
+			UMLType umlType = cppNamedType(sourceFolder, filePath, fileContent, name, expanded);
+			if(expanded) {
+				String text = expandedText(declSpecifier);
+				umlType.applyQualifiersBefore(cleanTypeText(text.substring(0, text.length() - name.toString().length())));
+				return umlType;
+			}
+			IASTFileLocation specifierLocation = declSpecifier.getFileLocation();
+			IASTFileLocation nameLocation = name.getFileLocation();
+			int start = nameLocation.getNodeOffset() - specifierLocation.getNodeOffset();
+			int end = start + nameLocation.getNodeLength();
+			umlType.applyQualifiersBefore(cppSpecifierText(rawType.substring(0, start), declSpecifier));
+			if(!definition) {
+				umlType.applyQualifiersAfter(cppSpecifierText(rawType.substring(end), declSpecifier));
+			}
+			return umlType;
+		}
+		String type = expanded ? cleanTypeText(expandedText(declSpecifier)) : cppSpecifierText(rawType, declSpecifier);
+		if(type.isEmpty() && declarator instanceof CASTDeclarator cDeclarator) {
+			type = cleanTypeText(cDeclarator.getName().toString());
+		}
+		if(type.isEmpty()) {
+			return null;
+		}
+		//a type without a name has only keywords, i.e., const unsigned int
+		int start = 0;
+		int end = type.length();
+		for(int space = type.indexOf(' '); space != -1 && CPP_TYPE_SURROUNDING_KEYWORDS.contains(type.substring(start, space)); space = type.indexOf(' ', start)) {
+			start = space + 1;
+		}
+		for(int space = type.lastIndexOf(' '); space >= start && CPP_TYPE_SURROUNDING_KEYWORDS.contains(type.substring(space + 1, end)); space = type.lastIndexOf(' ', end - 1)) {
+			end = space;
+		}
+		UMLType umlType = new LeafType(type.substring(start, end).replace("::", "."), Constants.CPP);
+		umlType.applyQualifiersBefore(type.substring(0, start).strip());
+		umlType.applyQualifiersAfter(type.substring(end).strip());
+		return umlType;
+	}
+
+	private static String cppSpecifierText(String text, IASTDeclSpecifier declSpecifier) {
+		return cleanTypeText(withoutSpecifierMacros(CppVisitor.singleLine(text), declSpecifier));
+	}
+
+	private static IASTName cppTypeName(IASTDeclSpecifier declSpecifier) {
+		if(declSpecifier instanceof IASTNamedTypeSpecifier named)
+			return named.getName();
+		if(declSpecifier instanceof IASTElaboratedTypeSpecifier elaborated)
+			return elaborated.getName();
+		if(declSpecifier instanceof IASTCompositeTypeSpecifier composite)
+			return composite.getName();
+		if(declSpecifier instanceof IASTEnumerationSpecifier enumeration)
+			return enumeration.getName();
+		return null;
+	}
+
+	/**
+	 * @return the type with the given name, i.e., std.map with the type arguments K and V for std::map<K, V>, and the composite type of std.vector<int> and iterator for std::vector<int>::iterator
+	 */
+	private static UMLType cppNamedType(String sourceFolder, String filePath, String fileContent, IASTNode name, boolean expanded) {
+		//the name of an object-like macro is the name of the type, i.e., STRING_MAP defined as std::map<std::string, std::string>
+		if(!expanded && inObjectMacro(name)) {
+			return cppLeafType(sourceFolder, filePath, fileContent, name, cppText(name, false));
+		}
+		if(name instanceof ICPPASTTemplateId templateId) {
+			return cppTemplateType(sourceFolder, filePath, fileContent, "", templateId, templateId, expanded);
+		}
+		if(!(name instanceof ICPPASTQualifiedName qualifiedName)) {
+			return cppLeafType(sourceFolder, filePath, fileContent, name, cppText(name, expanded));
+		}
+		UMLType umlType = null;
+		StringBuilder prefix = new StringBuilder(qualifiedName.isFullyQualified() ? "." : "");
+		for(ICPPASTNameSpecifier qualifier : qualifiedName.getQualifier()) {
+			if(qualifier instanceof ICPPASTTemplateId templateId) {
+				umlType = nestedIn(umlType, cppTemplateType(sourceFolder, filePath, fileContent, prefix.toString(), qualifiedName, templateId, expanded));
+				prefix.setLength(0);
+			}
+			else {
+				prefix.append(cppText(qualifier, expanded)).append(".");
+			}
+		}
+		IASTName lastName = qualifiedName.getLastName();
+		LeafType lastType = lastName instanceof ICPPASTTemplateId templateId ?
+				cppTemplateType(sourceFolder, filePath, fileContent, prefix.toString(), umlType == null ? qualifiedName : templateId, templateId, expanded) :
+				cppLeafType(sourceFolder, filePath, fileContent, umlType == null ? qualifiedName : lastName, prefix + cppText(lastName, expanded));
+		if(umlType == null) {
+			return lastType;
+		}
+		umlType = nestedIn(umlType, lastType);
+		umlType.locationInfo = new LocationInfo(sourceFolder, filePath, qualifiedName, CodeElementType.TYPE, fileContent);
+		return umlType;
+	}
+
+	private static UMLType nestedIn(UMLType outerType, LeafType type) {
+		if(outerType == null) {
+			return type;
+		}
+		UMLType umlType = new CompositeType(outerType, type, Constants.CPP);
+		umlType.locationInfo = outerType.locationInfo;
+		return umlType;
+	}
+
+	//the type is located from the start of the given node, which is the qualified name for its first type with arguments, i.e., std::vector<int> in std::vector<int>::iterator
+	private static LeafType cppTemplateType(String sourceFolder, String filePath, String fileContent, String prefix, IASTNode start, ICPPASTTemplateId templateId, boolean expanded) {
+		LeafType leafType = cppLeafType(sourceFolder, filePath, fileContent, templateId, prefix + cppText(templateId.getTemplateName(), expanded));
+		UMLType umlType = leafType;
+		if(!prefix.isEmpty() && !expanded) {
+			int startOffset = start.getFileLocation().getNodeOffset();
+			int endOffset = umlType.locationInfo.getEndOffset();
+			umlType.locationInfo = new LocationInfo(sourceFolder, filePath, startOffset, endOffset - startOffset, endOffset, CodeElementType.TYPE, fileContent);
+		}
+		umlType.parameterized = true;
+		for(IASTNode argument : templateId.getTemplateArguments()) {
+			umlType.addTypeArgument(cppTemplateArgument(sourceFolder, filePath, fileContent, argument, expanded));
+		}
+		return leafType;
+	}
+
+	private static UMLType cppTemplateArgument(String sourceFolder, String filePath, String fileContent, IASTNode argument, boolean expanded) {
+		//the call of a function-like macro is the name of the argument, i.e., REMOVE_REFERENCE(T) in Matcher<REMOVE_REFERENCE(T)>
+		if(!expanded && inMacroCall(argument)) {
+			return cppLeafType(sourceFolder, filePath, fileContent, argument, cppText(argument, false));
+		}
+		if(argument instanceof IASTTypeId typeId && typeId.getDeclSpecifier() != null) {
+			UMLType umlType = extractTypeObject(sourceFolder, filePath, fileContent, typeId);
+			if(umlType != null) {
+				umlType.locationInfo = new LocationInfo(sourceFolder, filePath, typeId, CodeElementType.TYPE, fileContent);
+				return umlType;
+			}
+		}
+		if(argument instanceof ICPPASTPackExpansionExpression pack) {
+			UMLType umlType = cppTemplateArgument(sourceFolder, filePath, fileContent, pack.getPattern(), expanded);
+			umlType.applyOperator(PACK_EXPANSION);
+			return umlType;
+		}
+		//the parser does not know whether a name is a type or a constant
+		if(argument instanceof IASTIdExpression idExpression) {
+			return cppNamedType(sourceFolder, filePath, fileContent, idExpression.getName(), expanded);
+		}
+		return cppLeafType(sourceFolder, filePath, fileContent, argument, cppText(argument, expanded));
+	}
+
+	private static LeafType cppLeafType(String sourceFolder, String filePath, String fileContent, IASTNode node, String name) {
+		LeafType leafType = new LeafType(name, Constants.CPP);
+		((UMLType)leafType).locationInfo = new LocationInfo(sourceFolder, filePath, node, CodeElementType.TYPE, fileContent);
+		return leafType;
+	}
+
+	private static String cppText(IASTNode node, boolean expanded) {
+		String text = expanded ? node instanceof IASTExpression expression ? ASTSignatureUtil.getExpressionString(expression) : node.toString() : CppVisitor.singleLine(node.getRawSignature());
+		return cleanTypeText(text).replace("::", ".");
+	}
+
+	private static boolean inObjectMacro(IASTNode node) {
+		IASTNodeLocation[] locations = node.getNodeLocations();
+		return locations.length == 1 && locations[0] instanceof IASTMacroExpansionLocation;
+	}
+
+	//the qualifiers written before the type, i.e., const struct for const struct A
+	private void applyQualifiersBefore(String qualifiers) {
+		if(!qualifiers.isEmpty()) {
+			String[] words = qualifiers.split(" ");
+			for(int i=words.length-1; i>=0; i--) {
+				applyOperator(new TypeOperator(TypeOperator.Kind.QUALIFIER, words[i] + " ", null));
+			}
+		}
+	}
+
+	//the qualifiers written after the type, i.e., const for A const
+	private void applyQualifiersAfter(String qualifiers) {
+		if(!qualifiers.isEmpty()) {
+			for(String word : qualifiers.split(" ")) {
+				applyOperator(new TypeOperator(TypeOperator.Kind.QUALIFIER, " " + word, null));
+			}
+		}
+	}
+
+	private void applyPointerOperators(IASTDeclarator declarator, boolean expanded) {
+		if(declarator != null) {
+			for(IASTPointerOperator pointerOperator : declarator.getPointerOperators()) {
+				String text = expanded ? pointerOperatorText(pointerOperator) : pointerOperator.getRawSignature().strip();
+				applyOperator(new TypeOperator(pointerOperator instanceof ICPPASTReferenceOperator ? TypeOperator.Kind.REFERENCE : TypeOperator.Kind.POINTER, text.replace("::", "."), null));
+			}
+		}
 	}
 
 	private static final Pattern QUALIFIER_MACROS = Pattern.compile("(?:\\s|/\\*.*?\\*/)*((?:[A-Za-z_][A-Za-z0-9_]*(?:\\s|/\\*.*?\\*/)*)+)", Pattern.DOTALL);
@@ -1509,20 +1730,12 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return pointerOperator.getRawSignature();
 	}
 
-	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, ICPPASTBaseSpecifier declSpecifier, IASTDeclarator declarator, int extraDimensions) {
-		StringBuilder type = new StringBuilder(cleanTypeText(CppVisitor.singleLine(declSpecifier.getRawSignature())));
-		if(declarator != null) {
-			for(IASTPointerOperator pointerOperator : declarator.getPointerOperators()) {
-				type.append(pointerOperator.getRawSignature());
-			}
+	public static UMLType extractTypeObject(String sourceFolder, String filePath, String fileContent, ICPPASTBaseSpecifier baseSpecifier) {
+		UMLType umlType = cppNamedType(sourceFolder, filePath, fileContent, baseSpecifier.getNameSpecifier(), inMacroCall(baseSpecifier));
+		umlType.locationInfo = cppTypeLocation(sourceFolder, filePath, baseSpecifier, CodeElementType.TYPE, fileContent);
+		if(baseSpecifier.isPackExpansion()) {
+			umlType.applyOperator(PACK_EXPANSION);
 		}
-		String typeText = type.toString().trim();
-		if(typeText.isEmpty())
-			return null;
-		typeText = typeText.replace("::", ".");
-		LocationInfo locationInfo = cppTypeLocation(sourceFolder, filePath, declSpecifier, CodeElementType.TYPE, fileContent);
-		UMLType umlType = UMLType.extractTypeObject(typeText, "<", ">", locationInfo, PathFileUtils.getLang(filePath));
-		umlType.addArrayDimensions(extraDimensions);
 		return umlType;
 	}
 

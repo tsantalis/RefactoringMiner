@@ -938,7 +938,7 @@ public class UMLModelDiff {
 			//the class of the type without its qualifiers, references and pointers, i.e., cmd_params for const cmd_params& or struct llama_model_params *,
 			//or the class accessed by its name, i.e., LeakSentry in LeakSentry.refWatcher
 			String type = declaration == null ? qualifier : declaration.getType() == null ? "" :
-				declaration.getType().getClassType().replaceAll("\\b(const|volatile|struct|class|enum|union)\\b", "").replaceAll("[&*\\s]", "");
+				declaration.getType().getClassType();
 			String typeName = type.contains(".") ? type.substring(type.lastIndexOf('.') + 1) : type;
 			for(UMLClassBaseDiff diff : diffs) {
 				if(diff.getOriginalClass().getNonQualifiedName().equals(typeName)) {
@@ -1344,7 +1344,9 @@ public class UMLModelDiff {
 						UMLClassRenameDiff minClassRenameDiff = renameDiffSet.first();
 						int matchedMembers1 = minClassMoveDiff.getMatchResult().getMatchedOperations() + minClassMoveDiff.getMatchResult().getMatchedAttributes();
 						int matchedMembers2 = matchedMembers(minClassRenameDiff, new UMLClassMatcher.RelaxedRename());
-						if(matchedMembers2 > matchedMembers1 && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
+						//a class with the same name and only matched members is the counterpart, even if a larger class has more matched members,
+						//i.e., magnitude.hpp moved to magnitude.cpp, and not renamed to filter.cpp (opencv 547cef4e)
+						if(matchedMembers2 > matchedMembers1 && !minClassMoveDiff.getMatchResult().allMembersMatched() && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
 							minClassRenameDiff.process();
 							classRenameDiffList.add(minClassRenameDiff);
 							addedClasses.remove(minClassRenameDiff.getRenamedClass());
@@ -1412,7 +1414,9 @@ public class UMLModelDiff {
 						UMLClassRenameDiff minClassRenameDiff = renameDiffSet.first();
 						int matchedMembers1 = minClassMoveDiff.getMatchResult().getMatchedOperations() + minClassMoveDiff.getMatchResult().getMatchedAttributes();
 						int matchedMembers2 = matchedMembers(minClassRenameDiff, new UMLClassMatcher.RelaxedRename());
-						if(matchedMembers2 > matchedMembers1 && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
+						//a class with the same name and only matched members is the counterpart, even if a larger class has more matched members,
+						//i.e., magnitude.hpp moved to magnitude.cpp, and not renamed to filter.cpp (opencv 547cef4e)
+						if(matchedMembers2 > matchedMembers1 && !minClassMoveDiff.getMatchResult().allMembersMatched() && !betterMoveOfRenamedClass(minClassRenameDiff, matcher)) {
 							minClassRenameDiff.process();
 							classRenameDiffList.add(minClassRenameDiff);
 							removedClasses.remove(minClassRenameDiff.getOriginalClass());
@@ -9092,15 +9096,6 @@ public class UMLModelDiff {
 		return elementTypes.size() == 1 ? elementTypes.get(0) : null;
 	}
 
-	//the class of the type, without the qualifiers, references and pointers of a C/C++ type, i.e., IMContext for const IMContext& imc in imc.SetCandidateWindowPos(...) (notepad-plus-plus e85c3541)
-	private static String classType(UMLType type, AbstractCall invocation) {
-		String filePath = invocation.getLocationInfo().getFilePath();
-		if(PathFileUtils.isCFile(filePath) || PathFileUtils.isCppFile(filePath)) {
-			return type.getClassType().replaceAll("\\b(const|volatile|struct|class|enum|union)\\b", "").replaceAll("[&*\\s]", "");
-		}
-		return type.getClassType();
-	}
-
 	private boolean conflictingExpression(AbstractCall invocation, UMLOperation addedOperation, Map<String, Set<VariableDeclaration>> variableDeclarationMap, Map<String, VariableDeclaration> childFieldDeclarationMap) {
 		String expression = invocation.getExpression();
 		if(expression != null && expression.startsWith(invocation.getLANG().THIS_DOT)) {
@@ -9125,7 +9120,7 @@ public class UMLModelDiff {
 						classDiff.getNewSuperclass().equals(type) && callThroughSupertype(addedOperation, type)) {
 					superclassRelationship = true;
 				}
-				if(type != null && !(type instanceof InferredType) && !addedOperation.getNonQualifiedClassName().equals(classType(type, invocation)) && !superclassRelationship) {
+				if(type != null && !(type instanceof InferredType) && !addedOperation.getNonQualifiedClassName().equals(type.getClassType()) && !superclassRelationship) {
 					return true;
 				}
 			}
@@ -11426,9 +11421,7 @@ public class UMLModelDiff {
 				List<UMLParameter> oldParameters = new ArrayList<UMLParameter>();
 				Set<String> oldParameterNames = new LinkedHashSet<String>();
 				for (UMLParameter oldParameter : removedOperation.getParameters()) {
-					if (!oldParameter.getKind().equals("return")
-							&& !looksLikeSameType(oldParameter.getType().getClassType(), addedOperation.getClassName())
-							&& !looksLikeSameType(oldParameter.getType().getClassType(), removedOperation.getClassName())) {
+					if (!oldParameter.getKind().equals("return") && !isSourceOrTargetClass(oldParameter.getType(), removedOperation, addedOperation)) {
 						oldParameters.add(oldParameter);
 						oldParameterNames.add(oldParameter.getName());
 					}
@@ -11436,9 +11429,7 @@ public class UMLModelDiff {
 				List<UMLParameter> newParameters = new ArrayList<UMLParameter>();
 				Set<String> newParameterNames = new LinkedHashSet<String>();
 				for (UMLParameter newParameter : addedOperation.getParameters()) {
-					if (!newParameter.getKind().equals("return") &&
-							!looksLikeSameType(newParameter.getType().getClassType(), addedOperation.getClassName()) &&
-							!looksLikeSameType(newParameter.getType().getClassType(), removedOperation.getClassName())) {
+					if (!newParameter.getKind().equals("return") && !isSourceOrTargetClass(newParameter.getType(), removedOperation, addedOperation)) {
 						newParameters.add(newParameter);
 						newParameterNames.add(newParameter.getName());
 					}
@@ -11457,6 +11448,14 @@ public class UMLModelDiff {
 			return true;
 		}
 		return false;
+	}
+
+	//a module is not a class its functions can have as a parameter, i.e., the module of thread_info.h and struct thread_info* in C
+	private boolean isSourceOrTargetClass(UMLType type, UMLOperation removedOperation, UMLOperation addedOperation) {
+		return (looksLikeSameType(type.getClassType(), addedOperation.getClassName()) &&
+				!(findClassInChildModel(addedOperation.getClassName()) instanceof UMLClass addedClass && addedClass.isModule())) ||
+				(looksLikeSameType(type.getClassType(), removedOperation.getClassName()) &&
+				!(findClassInParentModel(removedOperation.getClassName()) instanceof UMLClass removedClass && removedClass.isModule()));
 	}
 
 	private boolean movedMethodSignature(UMLOperation removedOperation, UMLOperation addedOperation, UMLOperationBodyMapper mapper, boolean multipleMappers) {
@@ -11517,9 +11516,7 @@ public class UMLModelDiff {
 				List<UMLParameter> oldParameters = new ArrayList<UMLParameter>();
 				Set<String> oldParameterNames = new LinkedHashSet<String>();
 				for (UMLParameter oldParameter : removedOperation.getParameters()) {
-					if (!oldParameter.getKind().equals("return")
-							&& !looksLikeSameType(oldParameter.getType().getClassType(), addedOperation.getClassName())
-							&& !looksLikeSameType(oldParameter.getType().getClassType(), removedOperation.getClassName())) {
+					if (!oldParameter.getKind().equals("return") && !isSourceOrTargetClass(oldParameter.getType(), removedOperation, addedOperation)) {
 						oldParameters.add(oldParameter);
 						oldParameterNames.add(oldParameter.getName());
 					}
@@ -11527,9 +11524,7 @@ public class UMLModelDiff {
 				List<UMLParameter> newParameters = new ArrayList<UMLParameter>();
 				Set<String> newParameterNames = new LinkedHashSet<String>();
 				for (UMLParameter newParameter : addedOperation.getParameters()) {
-					if (!newParameter.getKind().equals("return") &&
-							!looksLikeSameType(newParameter.getType().getClassType(), addedOperation.getClassName()) &&
-							!looksLikeSameType(newParameter.getType().getClassType(), removedOperation.getClassName())) {
+					if (!newParameter.getKind().equals("return") && !isSourceOrTargetClass(newParameter.getType(), removedOperation, addedOperation)) {
 						newParameters.add(newParameter);
 						newParameterNames.add(newParameter.getName());
 					}

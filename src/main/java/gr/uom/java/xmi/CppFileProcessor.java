@@ -3798,7 +3798,7 @@ public class CppFileProcessor {
 				ICPPASTBaseSpecifier[] baseSpecifiers = cppCompositeTypeSpecifier.getBaseSpecifiers();
 				int index = 0;
 				for(ICPPASTBaseSpecifier base : baseSpecifiers) {
-					UMLType umlType = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, base, null, 0);
+					UMLType umlType = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, base);
 					if(index == 0) {
 						UMLGeneralization umlGeneralization = new UMLGeneralization(umlClass, umlType.getClassType());
 						umlClass.setSuperclass(umlType);
@@ -4325,7 +4325,7 @@ public class CppFileProcessor {
 		LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, aliasDeclaration, CodeElementType.TYPE_ALIAS, fileContent);
 		UMLType rightType = null;
 		if(mappingTypeId.getDeclSpecifier() != null) {
-			rightType = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, mappingTypeId.getDeclSpecifier(), mappingTypeId.getAbstractDeclarator(), 0);
+			rightType = UMLType.extractTypeObject(sourceFolder, filePath, fileContent, mappingTypeId);
 		}
 		//if structured extraction can’t model that perfectly, the fallback stores something based on the raw text
 		if(rightType == null) {

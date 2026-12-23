@@ -111,7 +111,8 @@ public class TypeChangeTest {
 				"class C { %s m; int f() { int n = g(m); return n; } };", "int f() { %s m = q(); int n = g(m); return n; }");
 		Map<String, List<String>> gaps = new LinkedHashMap<>();
 		//the declaration is parsed as an expression, since the file does not declare the template
-		gaps.put(VARIABLE, List.of("array<A, 3> ==> array<A, 4>", "function<int(A)> ==> function<int(B)>", "A<X>::B<Y> ==> A<X>::B<Z>"));
+		gaps.put(VARIABLE, List.of("array<A, 3> ==> array<A, 4>", "function<int(A)> ==> function<int(B)>", "A<X>::B<Y> ==> A<X>::B<Z>",
+				"function<void(A) const> ==> function<void(A)>", "tuple<A, B...> ==> tuple<A, B>"));
 		check("a/a.cpp", code, """
 				int ==> long
 				vector<A> ==> vector<B>
@@ -131,6 +132,15 @@ public class TypeChangeTest {
 				vector<A>::iterator ==> vector<A>::const_iterator
 				volatile A* ==> A*
 				A<X>::B<Y> ==> A<X>::B<Z>
+				A const& ==> A&
+				struct A* ==> A*
+				vector<const A*> ==> vector<A*>
+				map<K, vector<A>::iterator> ==> map<K, vector<B>::iterator>
+				const vector<A*>* const ==> const vector<A*>*
+				function<void(A) const> ==> function<void(A)>
+				function<int(*)(A)> ==> function<int(*)(B)>
+				unique_ptr<A[]> ==> unique_ptr<A>
+				tuple<A, B...> ==> tuple<A, B>
 				""", gaps);
 	}
 
@@ -275,8 +285,9 @@ public class TypeChangeTest {
 		assertEquals(List.of("K: none", "List<A>: none", "A: none"), innerTypes("a/A.java", "class C { void f(Map<K, List<A>> m) { } }"));
 		assertEquals(List.of("K: none", "List<A>: none", "A: none"), innerTypes("a/a.kt", "fun f(m: Map<K, List<A>>) { }"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.ts", "function f(m: Map<K, List<A>>) { }"));
-		String map = "Map<K, List<A>>";
-		assertEquals(List.of("K: " + map, " List<A>: " + map, "A: " + map), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
+		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/a.cpp", "void f(Map<K, List<A>> m) { }"));
+		assertEquals(List.of("std.vector<const A*>: std::vector<const A*>", "const A*: const A*", "iterator: iterator"), innerTypes("a/a.cpp", "void f(std::vector<const A*>::iterator m) { }"));
+		assertEquals(List.of("void(A*, int): void(A* a, int)", "A*: A", "int: int", "void: void"), innerTypes("a/a.cpp", "void f(function<void(A* a, int)> m) { }"));
 		assertEquals(List.of("K: K", "List<A>: List<A>", "A: A"), innerTypes("a/A.cs", "class C { void F(Map<K, List<A>> m) { } }"));
 		assertEquals(List.of("A x: A x", "A: A", "N.B<C>.D[]? y: N.B<C>.D[]? y", "N.B<C>.D[]?: N.B<C>.D[]?", "N.B<C>: N.B<C>", "C: C", "D: D"),
 				innerTypes("a/A.cs", "class C { void F((A x, N.B<C>.D[]? y) m) { } }"));

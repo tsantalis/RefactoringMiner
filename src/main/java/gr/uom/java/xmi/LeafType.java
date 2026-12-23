@@ -205,7 +205,8 @@ public class LeafType extends UMLType implements Cloneable {
 			LeafType leafType = (LeafType)type;
 			if(!this.LANG.equals(leafType.LANG) && (this.nonQualifiedClassType.toLowerCase().equals(leafType.nonQualifiedClassType.toLowerCase()) || rootTypeInOtherLanguage(leafType)))
 				return true;
-			return this.nonQualifiedClassType.equals(leafType.nonQualifiedClassType);
+			//a pointer or a reference to a class is not matched with the class in C++, i.e., VP8Io* and VP8Io
+			return this.nonQualifiedClassType.equals(leafType.nonQualifiedClassType) && (LANG != Constants.CPP || equalOperatorsForMatching(type));
 		}
 		if(equalsTypeScript(type)) {
 			return true;
@@ -306,8 +307,6 @@ public class LeafType extends UMLType implements Cloneable {
 			if(isParameterized())
 				result = 37*result + typeArgumentsToString().hashCode();
 			result = 37*result + getArrayDimension();
-			if(getSuffix() != null)
-				result = 37*result + getSuffix().hashCode();
 			hashCode = result;
 		}
 		return hashCode;
@@ -315,7 +314,7 @@ public class LeafType extends UMLType implements Cloneable {
 
 	@Override
 	public String toString() {
-		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP)
+		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP || LANG == Constants.CPP)
 			return withOperators(isParameterized() ? nonQualifiedClassType + typeArgumentsToString() : nonQualifiedClassType);
 		StringBuilder sb = new StringBuilder();
 		sb.append(nonQualifiedClassType);
@@ -325,7 +324,7 @@ public class LeafType extends UMLType implements Cloneable {
 
 	@Override
 	public String toQualifiedString() {
-		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP)
+		if(LANG == Constants.RUST || LANG == Constants.PYTHON || LANG == Constants.CSHARP || LANG == Constants.CPP)
 			return withOperators(isParameterized() ? classType + typeArgumentsToString() : classType);
 		StringBuilder sb = new StringBuilder();
 		sb.append(classType);

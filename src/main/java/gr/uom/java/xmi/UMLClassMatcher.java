@@ -36,6 +36,10 @@ public interface UMLClassMatcher {
 					matchedAttributes == identicalAttributeInitializers && matchedOperations == identicalBodyOperations;
 		}
 
+		public boolean allMembersMatched() {
+			return totalOperations + totalAttributes > 0 && matchedOperations == totalOperations && matchedAttributes == totalAttributes;
+		}
+
 		public int getIdenticalBodyOperations() {
 			return identicalBodyOperations;
 		}

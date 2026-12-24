@@ -51,6 +51,13 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 		if(o.identicalCommentsInBody && !o.isMatchedWithNullReplacements() && !this.identicalCommentsInBody && o.compositeChildMatchingScore > 0) {
 			return 1;
 		}
+		//the statement with the extracted condition is better than a statement nested in it, i.e., if(startElementNext) { if(text == null || _allWs(text)) { ... } } (Defects4J JacksonXml 2)
+		if(this.compositeChildMatchingScore > 0 && this.conditionExtractedToVariable() && !o.conditionExtractedToVariable()) {
+			return -1;
+		}
+		if(o.compositeChildMatchingScore > 0 && o.conditionExtractedToVariable() && !this.conditionExtractedToVariable()) {
+			return 1;
+		}
 		if(this.compositeChildMatchingScore >= 2.0*o.compositeChildMatchingScore ||
 				o.compositeChildMatchingScore >= 2.0*this.compositeChildMatchingScore) {
 			return -Double.compare(this.compositeChildMatchingScore, o.compositeChildMatchingScore);
@@ -155,6 +162,11 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 		this.ifBranchesMapped = ifBranchesMapped;
 		this.ifBranch1MappedElsewhere = ifBranch1MappedElsewhere;
 		this.ifBranch2MappedElsewhere = ifBranch2MappedElsewhere;
+	}
+
+	//unlike if(interactable) -> if(buttonPressed), where buttonPressed = inputManager.GetFinger(hand, finger) and only the initializer of finger has interactable (Kinteractions-VR becf357e)
+	private boolean conditionExtractedToVariable() {
+		return this.isIdenticalWithExtractedVariable() && ReplacementAlgorithm.conditionExtractedToVariable(this.getFragment1(), this.getFragment2(), this.getOperation2());
 	}
 
 	private boolean identicalHeader() {

@@ -8741,8 +8741,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						}
 						boolean identicalPreviousAndNextStatement = mappingSet.first().hasDistinguishingSurroundingStatements();
 						if(mappingSet.size() > 1 && (parentMapper != null || codeUnderIfMovedUnderElse) && mappings.size() > 1 && !identicalPreviousAndNextStatement) {
-							LeafMapping bestMapping = parentMapper != null ? mappingSet.first() :
-								mappingWithMinLineDistance(mappingSet, false);
+							LeafMapping bestMapping = mappingSet.first();
 							addMapping(bestMapping);
 							processAnonymousClassDeclarationsInIdenticalStatements(bestMapping);
 							leaves2.remove(bestMapping.getFragment2());
@@ -9253,7 +9252,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						boolean identicalPreviousAndNextStatement = parentMapper == null && mappingSet.first().hasDistinguishingSurroundingStatements();
 						if(mappingSet.size() > 1 && (parentMapper != null || (!identicalDepthAndIndex && !leaf2.isKeyword() && !leaf2.isLogCall())) && mappings.size() > 0 && !allMappingsAreKeywords() && !identicalPreviousAndNextStatement) {
 							LeafMapping bestMapping = parentMapper != null ? mappingSet.first() :
-								mappingWithMinLineDistance(candidatesWithoutBetterMatch(mappingSet, leaf2, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic), true);
+								Collections.min(candidatesWithoutBetterMatch(mappingSet, leaf2, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic));
 							Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
 							if(movedOutOfIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
 								for(AbstractCodeMapping mapping : movedOutOfIfElseBranch) {
@@ -12369,43 +12368,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			occurrences.merge(leaf.getString(), 1, Integer::sum);
 		}
 		return occurrences;
-	}
-
-	private LeafMapping mappingWithMinLineDistance(Collection<LeafMapping> candidates, boolean oldStatements) {
-		TreeMap<Integer, LeafMapping> lineDistanceMap = new TreeMap<>();
-		TreeMap<Double, LeafMapping> levelParentEditDistanceSum = new TreeMap<>();
-		for(LeafMapping mapping : candidates) {
-			int lineDistance = (oldStatements ? lineDistanceFromExistingMappings1(mapping) : lineDistanceFromExistingMappings2(mapping)).getMiddle();
-			double parentEditDistanceSum = mapping.levelParentEditDistanceSum();
-			if(!levelParentEditDistanceSum.containsKey(parentEditDistanceSum)) {
-				levelParentEditDistanceSum.put(parentEditDistanceSum, mapping);
-			}
-			if(!lineDistanceMap.containsKey(lineDistance)) {
-				lineDistanceMap.put(lineDistance, mapping);
-			}
-		}
-		LeafMapping minLineDistanceStatementMapping = null;
-		if(!levelParentEditDistanceSum.firstEntry().getValue().equals(lineDistanceMap.firstEntry().getValue())) {
-			int lineDistance1 = 0, lineDistance2 = 0;
-			for(Map.Entry<Integer,LeafMapping> entry : lineDistanceMap.entrySet()) {
-				if(entry.getValue().equals(levelParentEditDistanceSum.firstEntry().getValue())) {
-					lineDistance1 = entry.getKey();
-				}
-				if(entry.getValue().equals(lineDistanceMap.firstEntry().getValue())) {
-					lineDistance2 = entry.getKey();
-				}
-			}
-			if(levelParentEditDistanceSum.size() > 1 && Math.abs(lineDistance1 - lineDistance2) <= Math.min(lineDistance1, lineDistance2)) {
-				minLineDistanceStatementMapping = levelParentEditDistanceSum.firstEntry().getValue();
-			}
-			else {
-				minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
-			}
-		}
-		else {
-			minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
-		}
-		return minLineDistanceStatementMapping;
 	}
 
 	private Triple<Integer, Integer, Integer> lineDistanceFromExistingMappings1(AbstractCodeMapping mapping) {

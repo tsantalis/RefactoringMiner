@@ -7,6 +7,7 @@ import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.hasElseBranch;
 import static gr.uom.java.xmi.decomposition.UMLOperationBodyMapper.extractCommentsWithinStatement;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -826,6 +827,12 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 						return Integer.compare(commonEnclosingTypes2, commonEnclosingTypes1);
 					}
 				}
+				if(!extractedOrInlinedCode && this.identicalFragments() && o.identicalFragments()) {
+					int surroundingCode = this.compareSurroundingCode(o);
+					if(surroundingCode != 0) {
+						return surroundingCode;
+					}
+				}
 				List<Double> levelParentEditDistance1 = this.levelParentEditDistance();
 				List<Double> levelParentEditDistance2 = o.levelParentEditDistance();
 				double nLevelParentEditDistance1 = 0, nLevelParentEditDistance2 = 0;
@@ -1254,6 +1261,101 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return Double.compare(mappedStatementAgreement(otherParent1, otherParent2), mappedStatementAgreement(parent1, parent2));
 	}
 
+	//the first difference in the code surrounding the identical statements determines the better mapping
+	private int compareSurroundingCode(LeafMapping o) {
+		//i.e., ::SetFocus(MainHWND()); of case WM_LBUTTONDOWN (notepad-plus-plus e85c3541)
+		int switchCase = Boolean.compare(o.identicalSwitchCase(), this.identicalSwitchCase());
+		if(switchCase != 0) {
+			return switchCase;
+		}
+		//i.e., return; in the if with the same condition (javaparser acdac679)
+		int enclosingStatement = Boolean.compare(o.identicalEnclosingStatement(), this.identicalEnclosingStatement());
+		if(enclosingStatement != 0) {
+			return enclosingStatement;
+		}
+		//i.e., the assertion after the mapped x = s.sample(d), and not the one after its copy (dit eb5df875)
+		int mappedNeighbours = Integer.compare(mappedNeighbours(o.getFragment1(), o.getFragment2()), mappedNeighbours(getFragment1(), getFragment2()));
+		if(mappedNeighbours != 0) {
+			return mappedNeighbours;
+		}
+		//i.e., return ::DefWindowProc(hWnd, iMessage, wParam, lParam); under if(sciThis == nullptr) (notepad-plus-plus 5c181318)
+		int commonConditions = Integer.compare(o.commonEnclosingConditions(), this.commonEnclosingConditions());
+		if(commonConditions != 0) {
+			return commonConditions;
+		}
+		//i.e., int status = httpOperation.getStatusCode(); with identical previous and next statements (hadoop dbe2d612)
+		return Boolean.compare(o.identicalPreviousAndNextStatements(), this.identicalPreviousAndNextStatements());
+	}
+
+	//the statements enclosing the first fragment, whose condition encloses also the second fragment.
+	//Nested if statements merged into a single one, or the reverse, keep the number of sub-conditions, and are compared based on them,
+	//i.e., if(borderType == BORDER_CONSTANT) { if(!IPPSet(...)) and if(borderType == BORDER_CONSTANT && !IPPSet(...)) (opencv 9e515cae)
+	private int commonEnclosingConditions() {
+		List<List<String>> conditions1 = enclosingConditions(getFragment1());
+		List<List<String>> conditions2 = enclosingConditions(getFragment2());
+		boolean equalNumberOfSubConditions = conditions1.stream().mapToInt(List::size).sum() == conditions2.stream().mapToInt(List::size).sum();
+		int count = 0;
+		for(List<String> condition1 : conditions1) {
+			if(equalNumberOfSubConditions ? conditions2.stream().anyMatch(condition2 -> !Collections.disjoint(condition1, condition2)) : conditions2.contains(condition1)) {
+				count++;
+			}
+		}
+		return count;
+	}
+
+	//the sub-conditions of each statement with an expression enclosing the fragment, where the else branch is different from the if branch
+	private static List<List<String>> enclosingConditions(AbstractCodeFragment fragment) {
+		List<List<String>> conditions = new ArrayList<>();
+		AbstractCodeFragment child = fragment;
+		for(CompositeStatementObject parent = fragment.getParent(); parent != null; parent = parent.getParent()) {
+			if(parent.getExpressions().size() > 0) {
+				boolean elseBranch = parent.getStatements().size() > 1 && parent.getStatements().get(0) != child;
+				if(elseBranch) {
+					conditions.add(List.of(fragment.getLANG().NOT + parent.getString()));
+				}
+				else if(parent.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT)) {
+					List<String> subConditions = new ArrayList<>();
+					for(AbstractExpression expression : parent.getExpressions()) {
+						subConditions.addAll(Arrays.asList(expression.getString().split(fragment.getLANG().AND)));
+					}
+					conditions.add(subConditions);
+				}
+				else {
+					conditions.add(List.of(parent.getString()));
+				}
+			}
+			child = parent;
+		}
+		return conditions;
+	}
+
+	//both statements are directly in the body of the method, or in the same branch of the same statement with an expression, i.e., if(condition), unlike try
+	private boolean identicalEnclosingStatement() {
+		CompositeStatementObject parent1 = enclosingStatement(getFragment1());
+		CompositeStatementObject parent2 = enclosingStatement(getFragment2());
+		if(parent1 == null || parent2 == null) {
+			return false;
+		}
+		if(parent1.getParent() == null || parent2.getParent() == null) {
+			return parent1.getParent() == null && parent2.getParent() == null;
+		}
+		return parent1.getExpressions().size() > 0 &&
+				isUnderElseBranch(getFragment1()) == isUnderElseBranch(getFragment2()) &&
+				parent1.getLocationInfo().getCodeElementType().equals(parent2.getLocationInfo().getCodeElementType()) &&
+				parent1.getString().equals(parent2.getString());
+	}
+
+	private boolean identicalPreviousAndNextStatements() {
+		CompositeStatementObject parent1 = getFragment1().getParent();
+		CompositeStatementObject parent2 = getFragment2().getParent();
+		int index1 = getFragment1().getIndex();
+		int index2 = getFragment2().getIndex();
+		return parent1 != null && parent2 != null && index1 > 0 && index2 > 0 &&
+				index1 < parent1.getStatements().size()-1 && index2 < parent2.getStatements().size()-1 &&
+				parent1.getStatements().get(index1-1).getString().equals(parent2.getStatements().get(index2-1).getString()) &&
+				parent1.getStatements().get(index1+1).getString().equals(parent2.getStatements().get(index2+1).getString());
+	}
+
 	private boolean identicalFragments() {
 		return getReplacements().isEmpty() && getFragment1().getString().equals(getFragment2().getString());
 	}
@@ -1330,32 +1432,37 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return either == 0 ? 0 : (double)both/either;
 	}
 
-	//the fragments are nested in switch cases with identical labels
+	//the fragments are nested in switch cases with a common label
 	private boolean identicalSwitchCase() {
-		AbstractCodeFragment switchCase1 = enclosingSwitchCase(getFragment1());
-		AbstractCodeFragment switchCase2 = enclosingSwitchCase(getFragment2());
-		return switchCase1 != null && switchCase2 != null && switchCase1.getString().equals(switchCase2.getString());
+		return !Collections.disjoint(enclosingSwitchCases(getFragment1()), enclosingSwitchCases(getFragment2()));
 	}
 
-	//the last case label before the fragment, or before the statement enclosing it, in the body of the innermost switch
-	private static AbstractCodeFragment enclosingSwitchCase(AbstractCodeFragment fragment) {
+	//the last case labels before the fragment, or before the statement enclosing it, in the body of the innermost switch,
+	//i.e., both labels of case JD_PAGE: case JD_CURSORED_PAGE: (hibernate-orm 15a2d5cb)
+	private static List<String> enclosingSwitchCases(AbstractCodeFragment fragment) {
 		AbstractCodeFragment child = fragment;
 		for(CompositeStatementObject parent = fragment.getParent(); parent != null; parent = parent.getParent()) {
-			AbstractCodeFragment switchCase = null;
+			List<String> switchCases = new ArrayList<>();
+			boolean previousIsSwitchCase = false;
 			for(AbstractStatement statement : parent.getStatements()) {
 				if(statement == child) {
 					break;
 				}
-				if(statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE)) {
-					switchCase = statement;
+				boolean isSwitchCase = statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE);
+				if(isSwitchCase) {
+					if(!previousIsSwitchCase) {
+						switchCases.clear();
+					}
+					switchCases.add(statement.getString());
 				}
+				previousIsSwitchCase = isSwitchCase;
 			}
-			if(switchCase != null) {
-				return switchCase;
+			if(!switchCases.isEmpty()) {
+				return switchCases;
 			}
 			child = parent;
 		}
-		return null;
+		return Collections.emptyList();
 	}
 
 	private boolean isUnderElseBranch(AbstractCodeFragment fragment) {

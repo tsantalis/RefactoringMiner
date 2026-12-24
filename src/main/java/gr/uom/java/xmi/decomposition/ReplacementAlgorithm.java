@@ -617,6 +617,22 @@ public class ReplacementAlgorithm {
 		return new ExactMatching(statement1, statement2, parameterToArgumentMap, replacementInfo, equalNumberOfAssertions, operationBodyMapper, isomorphic).match();
 	}
 
+	//the condition of the second statement is a variable initialized with the condition of the first statement, i.e., if(_xmlReader.getEventType() == XMLStreamReader.START_ELEMENT) ->
+	//final boolean startElementNext = _xmlReader.getEventType() == XMLStreamReader.START_ELEMENT; if(startElementNext) (Defects4J JacksonXml 2 XmlTokenStream.java)
+	protected static boolean conditionExtractedToVariable(AbstractCodeFragment statement1, AbstractCodeFragment statement2, VariableDeclarationContainer container2) {
+		if(statement1 instanceof CompositeStatementObject composite1 && statement2 instanceof CompositeStatementObject composite2 &&
+				composite1.getExpressions().size() == 1 && composite2.getExpressions().size() == 1) {
+			String condition1 = composite1.getExpressions().get(0).getString();
+			String condition2 = composite2.getExpressions().get(0).getString();
+			for(VariableDeclaration declaration : container2.getVariableDeclarationsInScope(composite2.getLocationInfo())) {
+				if(declaration.getVariableName().equals(condition2) && declaration.getInitializer() != null && declaration.getInitializer().getString().equals(condition1)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	//the state of exactMatchingReplacements for a pair of statements, split in methods small enough to be compiled by the JIT
 	private static final class ExactMatching {
 		private final AbstractCodeFragment statement1;
@@ -1814,7 +1830,8 @@ public class ReplacementAlgorithm {
 					boolean skip = false;
 					if(statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT) || statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.WHILE_STATEMENT)) {
 						if(infixExpressionCoveringTheEntireFragment.contains(LANG1.OR) || infixExpressionCoveringTheEntireFragment.contains(LANG1.AND) ||
-								infixExpressionCoveringTheEntireFragment.contains(" ||\n") || infixExpressionCoveringTheEntireFragment.contains(" &&\n")) {
+								infixExpressionCoveringTheEntireFragment.contains(" ||\n") || infixExpressionCoveringTheEntireFragment.contains(" &&\n") ||
+								conditionExtractedToVariable(statement1, statement2, container2)) {
 							skip = true;
 						}
 					}

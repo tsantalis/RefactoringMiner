@@ -5657,10 +5657,32 @@ public class ReplacementAlgorithm {
 			return CONTINUE_MATCHING;
 		}
 
+		//the variable assigned to the target that the other statement assigns the conditional expression to,
+		//i.e., pbr.MetallicFactor = (metallicGlossMap != null) ? 1.0 : material.GetFloat("_Metallic"); -> pbr.MetallicFactor = tempFactor; (cvr-sdk-unity f0a0c3a1)
+		private static String variableAssignedToTargetOfTernary(AbstractCodeFragment variableStatement, Constants variableLang, AbstractCodeFragment ternaryStatement, Constants ternaryLang, TernaryOperatorExpression ternary) {
+			String value = ternaryLang.ASSIGNMENT + ternary.getExpression() + ternaryLang.STATEMENT_TERMINATION;
+			if(ternaryStatement.getVariableDeclarations().size() > 0 || !ternaryStatement.getString().endsWith(value)) {
+				return null;
+			}
+			String target = ternaryStatement.getString().substring(0, ternaryStatement.getString().length() - value.length());
+			for(LeafExpression variable : variableStatement.getVariables()) {
+				if(variableStatement.getString().equals(target + variableLang.ASSIGNMENT + variable.getString() + variableLang.STATEMENT_TERMINATION)) {
+					return variable.getString();
+				}
+			}
+			return null;
+		}
+
 		private Set<Replacement> matchConditionalExpressionsAndCreations() throws RefactoringMinerTimedOutException {
 			Replacement r;
 			if(ternaryOperatorExpressions1.isEmpty() && ternaryOperatorExpressions2.size() == 1) {
 				TernaryOperatorExpression ternary = ternaryOperatorExpressions2.get(0);
+				String variable = variableAssignedToTargetOfTernary(statement1, LANG1, statement2, LANG2, ternary);
+				if(variable != null) {
+					replacementInfo.removeReplacements(replacementInfo.getReplacements());
+					replacementInfo.addReplacement(new Replacement(variable, ternary.getExpression(), ReplacementType.VARIABLE_REPLACED_WITH_CONDITIONAL_EXPRESSION));
+					return replacementInfo.getReplacements();
+				}
 				for(String creation : creationIntersection) {
 					if((r = ternary.makeReplacementWithTernaryOnTheRight(creation, parameterToArgumentMap)) != null) {
 						replacementInfo.addReplacement(r);
@@ -5703,6 +5725,12 @@ public class ReplacementAlgorithm {
 			}
 			if(ternaryOperatorExpressions1.size() == 1 && ternaryOperatorExpressions2.isEmpty()) {
 				TernaryOperatorExpression ternary = ternaryOperatorExpressions1.get(0);
+				String variable = variableAssignedToTargetOfTernary(statement2, LANG2, statement1, LANG1, ternary);
+				if(variable != null) {
+					replacementInfo.removeReplacements(replacementInfo.getReplacements());
+					replacementInfo.addReplacement(new Replacement(ternary.getExpression(), variable, ReplacementType.VARIABLE_REPLACED_WITH_CONDITIONAL_EXPRESSION));
+					return replacementInfo.getReplacements();
+				}
 				for(String creation : creationIntersection) {
 					if((r = ternary.makeReplacementWithTernaryOnTheLeft(creation, parameterToArgumentMap)) != null) {
 						replacementInfo.addReplacement(r);

@@ -7637,6 +7637,13 @@ public class UMLModelDiff {
 									!refactoringListContainsAnotherMoveRefactoringWithTheSameRemovedOperation(removedOperation)) {
 								Map<String, String> parameterToArgumentMap1 = removedOperationInvocation.parameterToArgumentMap(removedOperation.getParametersWithoutReturnType());
 								Map<String, String> parameterToArgumentMap2 = new LinkedHashMap<String, String>();
+								//the arguments of the call are expressed with the parameters of the extracted operation, in which the removed operation is inlined,
+								//i.e., materialObj is passed as parameter materialAsset to FillProperties() (cvr-sdk-unity f0a0c3a1)
+								if(mapper.getParentMapper() != null && mapper.getParameterToArgumentMap2().isPresent()) {
+									for(Map.Entry<String, String> entry : mapper.getParameterToArgumentMap2().get().entrySet()) {
+										parameterToArgumentMap1.replaceAll((parameter, argument) -> argument.equals(entry.getValue()) ? entry.getKey() : argument);
+									}
+								}
 								String expression = removedOperationInvocation.getExpression();
 								if(expression != null && !removedOperation.getClassName().endsWith("." + expression)) {
 									parameterToArgumentMap2.put(expression + ".", "");

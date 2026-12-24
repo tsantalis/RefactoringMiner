@@ -2720,8 +2720,9 @@ public class StringBasedHeuristics {
 				Set<String> filteredIntersection = new LinkedHashSet<>();
 				for(String common : commonTokens) {
 					boolean foundInReplacements = false;
+					String commonWithoutClosing = common.replaceFirst("[);\\s]+$", "");
 					for(Replacement r : info.getReplacements()) {
-						if(r.getBefore().contains(common) || r.getAfter().contains(common)) {
+						if(r.getBefore().contains(commonWithoutClosing) || r.getAfter().contains(commonWithoutClosing)) {
 							foundInReplacements = true;
 							break;
 						}

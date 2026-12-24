@@ -446,8 +446,20 @@ public class MappingOptimizer {
 		//sort oneToManyMappings keys to put first composite statements, then blocks, then leaf statements
 		TreeSet<AbstractCodeFragment> sortedKeys = new TreeSet<>(new CodeFragmentComparator());
 		sortedKeys.addAll(oneToManyMappings.keySet());
-		Set<UMLOperationBodyMapper> updatedMappers = new LinkedHashSet<>();
+		//the composite statements, for which an inlined and an extracted operation compete, are decided last, as the statements inside them support them
+		List<AbstractCodeFragment> orderedKeys = new ArrayList<>();
+		List<AbstractCodeFragment> postponedKeys = new ArrayList<>();
 		for(AbstractCodeFragment fragment : sortedKeys) {
+			if(fragment instanceof CompositeStatementObject && inlinedToExtractedOperation(oneToManyMappers.get(fragment))) {
+				postponedKeys.add(fragment);
+			}
+			else {
+				orderedKeys.add(fragment);
+			}
+		}
+		orderedKeys.addAll(postponedKeys);
+		Set<UMLOperationBodyMapper> updatedMappers = new LinkedHashSet<>();
+		for(AbstractCodeFragment fragment : orderedKeys) {
 			List<AbstractCodeMapping> mappings = oneToManyMappings.get(fragment);
 			List<UMLOperationBodyMapper> mappers = oneToManyMappers.get(fragment);
 			boolean identicalExtractedMethod = false;
@@ -489,6 +501,7 @@ public class MappingOptimizer {
 			List<UMLOperationBodyMapper> parentMappers = new ArrayList<>();
 			List<Double> editDistances = new ArrayList<>();
 			List<Double> compositeChildMatchingScores = new ArrayList<>();
+			List<Integer> nestedLeafMappings = new ArrayList<>();
 			//check if mappings are the same references
 			Set<AbstractCodeMapping> mappingsAsSet = new LinkedHashSet<>();
 			mappingsAsSet.addAll(mappings);
@@ -537,6 +550,7 @@ public class MappingOptimizer {
 					exactMappingsNestedUnderCompositeExcludingBlocks.add(0);
 					compositeChildMatchingScores.add(0.0);
 				}
+				nestedLeafMappings.add(nestedLeafMappings(mapping, mapper));
 				returnObjectLiteral.add(mapping.isReturnWithObjectLiteralCoveringEntireBody());
 				callsExtractedInlinedMethod.add(mapper.containsExtractedOrInlinedOperationInvocation(mapping) && !callExistedBeforeExtraction(mapping, mapper, mappers));
 				parentMappingFound.add(mapper.containsParentMapping(mapping));
@@ -611,6 +625,15 @@ public class MappingOptimizer {
 			int parentMappingOfMovedComposite = parentMappingOfCompositeMovedToExtractedMethod(mappings, mappers);
 			if(parentMappingOfMovedComposite != -1) {
 				indicesToBeRemoved.add(parentMappingOfMovedComposite);
+			}
+			else if(fragment instanceof CompositeStatementObject && inlinedToExtractedOperation(mappers) && nestedLeafMappings.contains(0) && Collections.max(nestedLeafMappings) > 0) {
+				//the composite statements without any mapped statement inside them lose,
+				//i.e., if(material.HasProperty("_BaseMap")) loses to if(materialObj.HasProperty("_BumpMap")) for if(TryGetNormalMap(materialAsset, out tempTexture)) (cvr-sdk-unity f0a0c3a1)
+				for(int i=0; i<nestedLeafMappings.size(); i++) {
+					if(nestedLeafMappings.get(i) == 0) {
+						indicesToBeRemoved.add(i);
+					}
+				}
 			}
 			else if(inlinedToExtractedOperation(mappers) && !identical.contains(true) &&
 					Collections.frequency(replacementTypeCount, Collections.min(replacementTypeCount)) == 1) {
@@ -834,6 +857,18 @@ public class MappingOptimizer {
 			}
 		}
 		return false;
+	}
+
+	private static int nestedLeafMappings(AbstractCodeMapping compositeMapping, UMLOperationBodyMapper mapper) {
+		int count = 0;
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(mapping instanceof LeafMapping && !mapping.equals(compositeMapping) &&
+					compositeMapping.getFragment1().getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
+					compositeMapping.getFragment2().getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+				count++;
+			}
+		}
+		return count;
 	}
 
 	//an operation inlined to an operation, which is itself extracted, competes with the mapper of the extracted operation

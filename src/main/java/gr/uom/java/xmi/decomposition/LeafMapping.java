@@ -416,6 +416,17 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			if(parameterRenameAgreements1 != parameterRenameAgreements2) {
 				return -Integer.compare(parameterRenameAgreements1, parameterRenameAgreements2);
 			}
+			//the variable replaced with a conditional expression is assigned to the same target, unlike the target of the other mapping,
+			//i.e., this.documentRouter = builder.documentRouter; -> this.documentRouter = builder.routingBridge != null ? ... : ...;
+			//and not this.documentRouter = builder.documentRouter; -> this.processor = builder.indexingProcessor; (hibernate-search 9a25c9dd)
+			boolean conditionalAssignedToIdenticalTarget1 = this.conditionalAssignedToIdenticalTarget();
+			boolean conditionalAssignedToIdenticalTarget2 = o.conditionalAssignedToIdenticalTarget();
+			if(conditionalAssignedToIdenticalTarget1 && !o.identicalAssignedTarget()) {
+				return -1;
+			}
+			else if(conditionalAssignedToIdenticalTarget2 && !this.identicalAssignedTarget()) {
+				return 1;
+			}
 			//the variable renames backed by declarations with identical initializers distinguish the mappings of statements in loops with identical bodies,
 			//i.e., s.remove() -> openClientSocket.remove(), when Iterator<Socket> s=openClientSockets.iterator() -> val openClientSocket = openClientSockets.iterator()
 			int renamedVariablesWithIdenticalInitializers1 = this.renamedVariablesWithIdenticalInitializers();
@@ -423,6 +434,24 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			if(renamedVariablesWithIdenticalInitializers1 >= 0 && renamedVariablesWithIdenticalInitializers2 >= 0 &&
 					renamedVariablesWithIdenticalInitializers1 != renamedVariablesWithIdenticalInitializers2) {
 				return -Integer.compare(renamedVariablesWithIdenticalInitializers1, renamedVariablesWithIdenticalInitializers2);
+			}
+			int identicalArguments1 = this.identicalArgumentsOfSameCall();
+			int identicalArguments2 = o.identicalArgumentsOfSameCall();
+			//the calls to the same method with as many identical arguments are distinguished by the statements before them, which assign one of the arguments and are already mapped to each other,
+			//i.e., ExportTextureTransform(...) after pbr.MetallicRoughnessTexture = ExportTextureInfo(...) (cvr-sdk-unity f0a0c3a1)
+			if(identicalArguments1 > 0 && identicalArguments1 == identicalArguments2) {
+				//the when entries of the calls, i.e., listener.onHprofRecord(recordPosition, record) -> listener.onHprofRecord(recordPosition, reusedClassSkipContentRecord)
+				//in readClassSkipContentRecord -> { ... } (leakcanary 297fa598)
+				boolean callInIdenticalWhenEntry1 = this.identicalWhenEntry();
+				boolean callInIdenticalWhenEntry2 = o.identicalWhenEntry();
+				if(callInIdenticalWhenEntry1 != callInIdenticalWhenEntry2) {
+					return callInIdenticalWhenEntry1 ? -1 : 1;
+				}
+				boolean previousAssignmentsOfArgumentMapped1 = this.previousAssignmentsOfArgumentMapped();
+				boolean previousAssignmentsOfArgumentMapped2 = o.previousAssignmentsOfArgumentMapped();
+				if(previousAssignmentsOfArgumentMapped1 != previousAssignmentsOfArgumentMapped2) {
+					return previousAssignmentsOfArgumentMapped1 ? -1 : 1;
+				}
 			}
 			double distance1 = this.editDistance();
 			double distance2 = o.editDistance();
@@ -1613,6 +1642,52 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			return -1;
 		}
 		return assignment1[1].equals(assignment2[1]) && !assignment1[0].equals(assignment2[0]) ? 1 : 0;
+	}
+
+	private boolean identicalAssignedTarget() {
+		String[] assignment1 = assignment(getFragment1());
+		String[] assignment2 = assignment(getFragment2());
+		return assignment1 != null && assignment2 != null && assignment1[0].equals(assignment2[0]);
+	}
+
+	//0 when one of the statements is not just a call, but declares or assigns a variable
+	private int identicalArgumentsOfSameCall() {
+		return identicalArgumentsOfSameCall(getFragment1(), getFragment2());
+	}
+
+	static int identicalArgumentsOfSameCall(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		AbstractCall call1 = callStatement(fragment1);
+		AbstractCall call2 = callStatement(fragment2);
+		if(call1 != null && call2 != null && call1.identicalName(call2) && call1.arguments().size() == call2.arguments().size()) {
+			return call1.argumentIntersection(call2).size();
+		}
+		return 0;
+	}
+
+	private boolean previousAssignmentsOfArgumentMapped() {
+		AbstractCodeFragment previous1 = neighbour(getFragment1(), -1);
+		AbstractCodeFragment previous2 = neighbour(getFragment2(), -1);
+		if(previous1 != null && previous2 != null && assignsArgument(previous1, getFragment1()) && assignsArgument(previous2, getFragment2())) {
+			for(AbstractCodeMapping mapping : mappings) {
+				if(mapping.getFragment1().equals(previous1) && mapping.getFragment2().equals(previous2)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static AbstractCall callStatement(AbstractCodeFragment fragment) {
+		return fragment.getVariableDeclarations().isEmpty() && assignment(fragment) == null ? fragment.invocationCoveringEntireFragment() : null;
+	}
+
+	private static boolean assignsArgument(AbstractCodeFragment statement, AbstractCodeFragment call) {
+		String[] assignment = assignment(statement);
+		return assignment != null && call.invocationCoveringEntireFragment().arguments().contains(assignment[0]);
+	}
+
+	private boolean conditionalAssignedToIdenticalTarget() {
+		return getReplacementTypes().contains(ReplacementType.VARIABLE_REPLACED_WITH_CONDITIONAL_EXPRESSION) && identicalAssignedTarget();
 	}
 
 	//the target and the value of an assignment statement, not of a declaration

@@ -7903,6 +7903,31 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return true;
 	}
 
+	//the unmatched leaf declares a variable referenced by a matched statement of the same block,
+	//i.e., var metallicGlossMap = ...; in the block of pbr.MetallicFactor = (metallicGlossMap != null) ? 1.0 : ...; -> pbr.MetallicFactor = tempFactor; (cvr-sdk-unity f0a0c3a1)
+	private boolean declaresVariableOfMappedLeaf(AbstractCodeFragment leaf, CompositeStatementObject statement, CompositeStatementObject otherStatement, boolean left) {
+		if(leaf.getVariableDeclarations().size() != 1) {
+			return false;
+		}
+		String name = leaf.getVariableDeclarations().get(0).getVariableName();
+		//the variable declared by the other composite is moved in the body, i.e., for(id in ids) -> for(i in 0 until array.size()) { val id = array.keyAt(i) } (BaseRecyclerViewAdapterHelper dbe23d12)
+		for(VariableDeclaration declaration : otherStatement.getVariableDeclarations()) {
+			if(declaration.getVariableName().equals(name)) {
+				return false;
+			}
+		}
+		for(AbstractCodeFragment other : statement.getLeaves()) {
+			if(!other.equals(leaf) && other.getParent() == leaf.getParent() && (left ? alreadyMatched1(other) : alreadyMatched2(other))) {
+				for(LeafExpression variable : other.getVariables()) {
+					if(variable.getString().equals(name)) {
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	private boolean allLeavesWithinBodyMapped(CompositeStatementObject statement1, CompositeStatementObject statement2) {
 		if(statement1.getLocationInfo().getCodeElementType().equals(statement2.getLocationInfo().getCodeElementType())) {
 			int allLeaves1 = 0;
@@ -7910,6 +7935,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			for(AbstractCodeFragment leaf1 : statement1.getLeaves()) {
 				if(alreadyMatched1(leaf1)) {
 					mappedLeaves1++;
+				}
+				else if(declaresVariableOfMappedLeaf(leaf1, statement1, statement2, true)) {
+					continue;
 				}
 				allLeaves1++;
 			}
@@ -7919,6 +7947,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			for(AbstractCodeFragment leaf2 : statement2.getLeaves()) {
 				if(alreadyMatched2(leaf2)) {
 					mappedLeaves2++;
+				}
+				else if(declaresVariableOfMappedLeaf(leaf2, statement2, statement1, false)) {
+					continue;
 				}
 				allLeaves2++;
 			}
@@ -8953,7 +8984,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									}
 								}
 								if(!scopedMappingSet.isEmpty()) {
-									if(allUnderTheSameParent(scopedMappingSet)) {
+									if(allUnderTheSameParent(scopedMappingSet) || distinguishedByArguments(scopedMappingSet)) {
 										LeafMapping minStatementMapping = scopedMappingSet.first();
 										if(canBeAdded(minStatementMapping, parameterToArgumentMap)) {
 											addToMappings(minStatementMapping, scopedMappingSet);
@@ -9487,7 +9518,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									}
 								}
 								if(!scopedMappingSet.isEmpty()) {
-									if(allUnderTheSameParent(scopedMappingSet)) {
+									if(allUnderTheSameParent(scopedMappingSet) || distinguishedByArguments(scopedMappingSet)) {
 										LeafMapping minStatementMapping = scopedMappingSet.first();
 										if(canBeAdded(minStatementMapping, parameterToArgumentMap)) {
 											addToMappings(minStatementMapping, scopedMappingSet);
@@ -10427,6 +10458,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 		}
+	}
+
+	//the best mapping calls the same method with more identical arguments than another mapping,
+	//i.e., skip(identifierByteSize) -> reader.skip(identifierByteSize) and not reader.skip(identifierByteSize + identifierByteSize) (leakcanary 297fa598)
+	private static boolean distinguishedByArguments(TreeSet<LeafMapping> mappingSet) {
+		LeafMapping best = mappingSet.first();
+		for(LeafMapping mapping : mappingSet) {
+			if(LeafMapping.identicalArgumentsOfSameCall(best.getFragment1(), best.getFragment2()) > LeafMapping.identicalArgumentsOfSameCall(mapping.getFragment1(), mapping.getFragment2())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private void checkForOtherPossibleMatchesForFragment1(List<? extends AbstractCodeFragment> leaves1,

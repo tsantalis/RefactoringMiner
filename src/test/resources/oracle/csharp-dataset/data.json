@@ -19160,6 +19160,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private UpdateActionIcon(go GameObject) : void extracted from private Awake() : void in class LockModule",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

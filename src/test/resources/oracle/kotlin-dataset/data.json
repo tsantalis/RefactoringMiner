@@ -8003,7 +8003,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public readerFor(hprofSourceProvider StreamingSourceProvider, hprofHeader HprofHeader) : StreamingHprofReader extracted from public readHprofRecords(recordTypes Set<KClass<out HprofRecord>>, listener OnHprofRecordListener) in class shark.HprofReader & moved to class shark.StreamingHprofReader.Companion",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {

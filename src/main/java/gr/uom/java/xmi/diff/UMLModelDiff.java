@@ -3258,6 +3258,11 @@ public class UMLModelDiff {
 
 	private MoveAttributeRefactoring processPairOfAttributes(UMLAttribute addedAttribute, UMLAttribute removedAttribute, Map<Replacement,
 			Set<CandidateAttributeRefactoring>> renameMap, Set<Refactoring> pastRefactorings) throws RefactoringMinerTimedOutException {
+		//attributes with different names are candidates only when a variable replacement renames one to the other
+		if(!removedAttribute.getName().equals(addedAttribute.getName()) &&
+				!renameMap.containsKey(new Replacement(removedAttribute.getName(), addedAttribute.getName(), ReplacementType.VARIABLE_NAME))) {
+			return null;
+		}
 		Set<Refactoring> conflictingRefactorings = movedAttributeRenamed(removedAttribute.getVariableDeclaration(), addedAttribute.getVariableDeclaration(), pastRefactorings);
 		boolean conflictingWithChangedType = false;
 		for(Refactoring r : conflictingRefactorings) {

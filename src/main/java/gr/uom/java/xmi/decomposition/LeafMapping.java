@@ -16,6 +16,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.function.BiPredicate;
 
 import org.refactoringminer.api.RefactoringType;
 
@@ -808,10 +809,10 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 					return identicalWhenEntry1 ? -1 : 1;
 				}
 				//the statements of reordered or inserted switch cases follow their cases, i.e., break; of case SettingsFrame.ENABLE_PUSH (jetty 420ec7cc)
-				boolean identicalSwitchCase1 = extractedOrInlinedCode && this.identicalSwitchCase();
-				boolean identicalSwitchCase2 = extractedOrInlinedCode && o.identicalSwitchCase();
-				if(identicalSwitchCase1 != identicalSwitchCase2) {
-					return identicalSwitchCase1 ? -1 : 1;
+				int identicalSwitchCases1 = extractedOrInlinedCode ? this.identicalSwitchCases() : 0;
+				int identicalSwitchCases2 = extractedOrInlinedCode ? o.identicalSwitchCases() : 0;
+				if(identicalSwitchCases1 != identicalSwitchCases2) {
+					return Integer.compare(identicalSwitchCases2, identicalSwitchCases1);
 				}
 				//identical statements in extracted or inlined code belong to the copy with the already mapped statements,
 				//i.e., return false; in the loop before the mapped testIndex++; in DataStructuresTiming (java-algorithms-implementation ab98bcac)
@@ -1264,7 +1265,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	//the first difference in the code surrounding the identical statements determines the better mapping
 	private int compareSurroundingCode(LeafMapping o) {
 		//i.e., ::SetFocus(MainHWND()); of case WM_LBUTTONDOWN (notepad-plus-plus e85c3541)
-		int switchCase = Boolean.compare(o.identicalSwitchCase(), this.identicalSwitchCase());
+		int switchCase = Integer.compare(o.identicalSwitchCases(), this.identicalSwitchCases());
 		if(switchCase != 0) {
 			return switchCase;
 		}
@@ -1371,15 +1372,17 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 
 	//the length of the longest common subsequence of the types of the statements enclosing the fragments
 	private int commonEnclosingStatementTypes() {
-		List<CodeElementType> types1 = enclosingStatementTypes(getFragment1());
-		List<CodeElementType> types2 = enclosingStatementTypes(getFragment2());
-		int[][] length = new int[types1.size() + 1][types2.size() + 1];
-		for(int i = 1; i <= types1.size(); i++) {
-			for(int j = 1; j <= types2.size(); j++) {
-				length[i][j] = types1.get(i-1).equals(types2.get(j-1)) ? length[i-1][j-1] + 1 : Math.max(length[i-1][j], length[i][j-1]);
+		return longestCommonSubsequence(enclosingStatementTypes(getFragment1()), enclosingStatementTypes(getFragment2()), CodeElementType::equals);
+	}
+
+	private static <T> int longestCommonSubsequence(List<T> list1, List<T> list2, BiPredicate<T, T> match) {
+		int[][] length = new int[list1.size() + 1][list2.size() + 1];
+		for(int i = 1; i <= list1.size(); i++) {
+			for(int j = 1; j <= list2.size(); j++) {
+				length[i][j] = match.test(list1.get(i-1), list2.get(j-1)) ? length[i-1][j-1] + 1 : Math.max(length[i-1][j], length[i][j-1]);
 			}
 		}
-		return length[types1.size()][types2.size()];
+		return length[list1.size()][list2.size()];
 	}
 
 	private static List<CodeElementType> enclosingStatementTypes(AbstractCodeFragment fragment) {
@@ -1432,37 +1435,48 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return either == 0 ? 0 : (double)both/either;
 	}
 
-	//the fragments are nested in switch cases with a common label
-	private boolean identicalSwitchCase() {
-		return !Collections.disjoint(enclosingSwitchCases(getFragment1()), enclosingSwitchCases(getFragment2()));
+	//the number of enclosing switch statements, in which the fragments are under cases with a common label, given that the innermost cases have a common label,
+	//i.e., case Token.INC: within case Token.NAME: and not within case Token.GETPROP: (Closure 119).
+	//A switch added between two other switch statements is skipped, i.e., switch(typeName(parameterType)) (hibernate-orm 3315135d)
+	private int identicalSwitchCases() {
+		List<List<String>> switchCases1 = enclosingSwitchCases(getFragment1());
+		List<List<String>> switchCases2 = enclosingSwitchCases(getFragment2());
+		if(switchCases1.isEmpty() || switchCases2.isEmpty() || Collections.disjoint(switchCases1.get(0), switchCases2.get(0))) {
+			return 0;
+		}
+		return longestCommonSubsequence(switchCases1, switchCases2, (cases1, cases2) -> !Collections.disjoint(cases1, cases2));
 	}
 
-	//the last case labels before the fragment, or before the statement enclosing it, in the body of the innermost switch,
+	//for each enclosing switch, the last case labels before the fragment, including the fragment if it is a case label, or before the statement enclosing it, in the body of the switch,
 	//i.e., both labels of case JD_PAGE: case JD_CURSORED_PAGE: (hibernate-orm 15a2d5cb)
-	private static List<String> enclosingSwitchCases(AbstractCodeFragment fragment) {
+	private static List<List<String>> enclosingSwitchCases(AbstractCodeFragment fragment) {
+		List<List<String>> enclosingSwitchCases = new ArrayList<>();
 		AbstractCodeFragment child = fragment;
 		for(CompositeStatementObject parent = fragment.getParent(); parent != null; parent = parent.getParent()) {
 			List<String> switchCases = new ArrayList<>();
 			boolean previousIsSwitchCase = false;
 			for(AbstractStatement statement : parent.getStatements()) {
-				if(statement == child) {
+				boolean isSwitchCase = statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE);
+				if(statement == child && !isSwitchCase) {
 					break;
 				}
-				boolean isSwitchCase = statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE);
 				if(isSwitchCase) {
 					if(!previousIsSwitchCase) {
 						switchCases.clear();
 					}
 					switchCases.add(statement.getString());
 				}
+				if(statement == child) {
+					break;
+				}
 				previousIsSwitchCase = isSwitchCase;
 			}
 			if(!switchCases.isEmpty()) {
-				return switchCases;
+				enclosingSwitchCases.add(switchCases);
 			}
 			child = parent;
 		}
-		return Collections.emptyList();
+		return enclosingSwitchCases;
 	}
 
 	private boolean isUnderElseBranch(AbstractCodeFragment fragment) {

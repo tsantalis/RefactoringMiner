@@ -265,4 +265,27 @@
   "src_files" : [
     "lib/vtls/openssl.c"
   ]
+},
+{
+  "repo" : "https://github.com/opencv/opencv.git",
+  "commit" : "3eb143cc2238f73c5fb3df35340f7d2b89fb5dd9",
+  "src_files" : [
+    "3rdparty/libwebp/src/dsp/enc_mips_dsp_r2.c",
+    "3rdparty/libwebp/src/dsp/filters_mips_dsp_r2.c",
+    "3rdparty/libwebp/src/dsp/filters_msa.c",
+    "3rdparty/libwebp/src/dsp/filters_neon.c",
+    "3rdparty/libwebp/src/dsp/filters_sse2.c",
+    "3rdparty/libwebp/src/dsp/filters.c",
+    "3rdparty/libwebp/src/dsp/lossless_enc_sse2.c",
+    "3rdparty/libwebp/src/dsp/lossless_neon.c",
+    "3rdparty/libwebp/src/dsp/lossless_sse2.c",
+    "3rdparty/libwebp/src/dsp/upsampling_mips_dsp_r2.c",
+    "3rdparty/libwebp/src/dsp/upsampling_msa.c",
+    "3rdparty/libwebp/src/dsp/upsampling_neon.c",
+    "3rdparty/libwebp/src/dsp/upsampling_sse2.c",
+    "3rdparty/libwebp/src/dsp/upsampling_sse41.c",
+    "3rdparty/libwebp/src/dsp/upsampling.c",
+    "3rdparty/libwebp/src/dsp/yuv_mips_dsp_r2.c",
+    "3rdparty/libwebp/src/dsp/yuv_mips32.c"
+  ]
 }]

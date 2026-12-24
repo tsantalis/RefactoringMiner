@@ -124,7 +124,7 @@ public class MissingIdenticalNonAmbiguousSubtrees extends GreedySubtreeMatcher i
     }
 
     public void filterMappings(MultiMappingStore multiMappings) {
-        List<Mapping> ambiguousList = new ArrayList<>();
+        List<Mapping> allAmbiguous = new ArrayList<>();
         Set<Tree> ignored = new HashSet<>();
         //the rank of each ambiguous subtree among the identical subtrees of its group in textual order
         Map<Tree, Integer> srcRanks = new HashMap<>();
@@ -159,6 +159,8 @@ public class MissingIdenticalNonAmbiguousSubtrees extends GreedySubtreeMatcher i
             }
             if (!tinyTrees(src,multiMappings,minPriority,LANG1) && !(ignored.contains(src) || isMappingUnique))
             {
+                //the pairs of one group of identical subtrees, which is handled once
+                List<Mapping> ambiguousList = new ArrayList<>();
                 var adsts = multiMappings.getDsts(src);
                 var asrcs = multiMappings.getSrcs(multiMappings.getDsts(src).iterator().next());
                 for (Tree asrc : asrcs)
@@ -171,15 +173,21 @@ public class MissingIdenticalNonAmbiguousSubtrees extends GreedySubtreeMatcher i
                     rankInTextualOrder(asrcs, srcRanks);
                     rankInTextualOrder(adsts, dstRanks);
                 }
+                sortAndRetainBestMappings(ambiguousList, srcRanks, dstRanks);
+                allAmbiguous.addAll(ambiguousList);
             }
-            Set<Tree> srcIgnored = new HashSet<>();
-            Set<Tree> dstIgnored = new HashSet<>();
-            //a list of fewer than two mappings is never compared, so the one-to-one mappings are not needed
-            if (ambiguousList.size() > 1)
-                Collections.sort(ambiguousList, new CustomTopDownMatcher.ExtendedFullMappingComparator(mappings.getMonoMappingStore(), srcRanks, dstRanks));
-            // Select the best ambiguous mappings
-            retainBestMapping(ambiguousList, srcIgnored, dstIgnored);
         }
+        //the parents of the ambiguous subtrees may be matched by the subtrees after them, which gives a subtree another match,
+        //i.e., the same statements of two tests merged into one (InputSystem c1c9328f)
+        sortAndRetainBestMappings(allAmbiguous, srcRanks, dstRanks);
+    }
+
+    private void sortAndRetainBestMappings(List<Mapping> ambiguousList, Map<Tree, Integer> srcRanks, Map<Tree, Integer> dstRanks) {
+        //a list of fewer than two mappings is never compared, so the one-to-one mappings are not needed
+        if (ambiguousList.size() > 1)
+            ambiguousList.sort(new CustomTopDownMatcher.ExtendedFullMappingComparator(mappings.getMonoMappingStore(), srcRanks, dstRanks));
+        // Select the best ambiguous mappings
+        retainBestMapping(ambiguousList, new HashSet<>(), new HashSet<>());
     }
 
     //an identical subtree of a type that is not acceptable, i.e., an await expression, may contain identical subtrees of acceptable types, i.e., a method invocation

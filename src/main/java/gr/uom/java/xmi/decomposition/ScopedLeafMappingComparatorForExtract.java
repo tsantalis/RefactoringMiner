@@ -11,6 +11,11 @@ public class ScopedLeafMappingComparatorForExtract implements Comparator<LeafMap
 
 	@Override
 	public int compare(LeafMapping o1, LeafMapping o2) {
+		//the already mapped statements are stronger evidence than the scope of the call, i.e., when the call moved into another block (htsjdk 210045f0)
+		int mappedSurroundingStatements = o1.compareMappedSurroundingStatements(o2);
+		if(mappedSurroundingStatements != 0) {
+			return mappedSurroundingStatements;
+		}
 		if(parentMapping != null) {
 			if(parentMapping.getFragment1().getLocationInfo().subsumes(o1.getFragment1().getLocationInfo()) &&
 					!parentMapping.getFragment1().getLocationInfo().subsumes(o2.getFragment1().getLocationInfo())) {

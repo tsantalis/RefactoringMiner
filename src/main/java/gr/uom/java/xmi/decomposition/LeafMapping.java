@@ -46,6 +46,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	private Map<UMLOperation, Set<AbstractCodeFragment>> extractedStatements;
 	private boolean previousCodeExtracted;
 	private Set<AbstractCodeMapping> mappings = Collections.emptySet();
+	private boolean extractedOrInlinedCode;
 	private Map<String, String> renamedParameters = Collections.emptyMap();
 	private Boolean mutuallyMostSimilarParents;
 	private Boolean identicalCompositeChildrenStructure;
@@ -108,6 +109,10 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	}
 
 	//the parameters renamed with very high confidence according to the signatures, i.e., alphabet -> sample_space
+	public void setExtractedOrInlinedCode(boolean extractedOrInlinedCode) {
+		this.extractedOrInlinedCode = extractedOrInlinedCode;
+	}
+
 	public void setRenamedParameters(Map<String, String> renamedParameters) {
 		this.renamedParameters = renamedParameters;
 	}
@@ -801,6 +806,26 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				if(identicalWhenEntry1 != identicalWhenEntry2) {
 					return identicalWhenEntry1 ? -1 : 1;
 				}
+				//the statements of reordered or inserted switch cases follow their cases, i.e., break; of case SettingsFrame.ENABLE_PUSH (jetty 420ec7cc)
+				boolean identicalSwitchCase1 = extractedOrInlinedCode && this.identicalSwitchCase();
+				boolean identicalSwitchCase2 = extractedOrInlinedCode && o.identicalSwitchCase();
+				if(identicalSwitchCase1 != identicalSwitchCase2) {
+					return identicalSwitchCase1 ? -1 : 1;
+				}
+				//identical statements in extracted or inlined code belong to the copy with the already mapped statements,
+				//i.e., return false; in the loop before the mapped testIndex++; in DataStructuresTiming (java-algorithms-implementation ab98bcac)
+				if(extractedOrInlinedCode && this.getReplacements().isEmpty() && o.getReplacements().isEmpty()) {
+					int mappedSurroundingStatements = this.compareMappedSurroundingStatements(o);
+					if(mappedSurroundingStatements != 0) {
+						return mappedSurroundingStatements;
+					}
+					//an if within a for is closer to an if within an if within a for, than to an if within an if (tensorflow c55f79bc)
+					int commonEnclosingTypes1 = this.commonEnclosingStatementTypes();
+					int commonEnclosingTypes2 = o.commonEnclosingStatementTypes();
+					if(commonEnclosingTypes1 != commonEnclosingTypes2) {
+						return Integer.compare(commonEnclosingTypes2, commonEnclosingTypes1);
+					}
+				}
 				List<Double> levelParentEditDistance1 = this.levelParentEditDistance();
 				List<Double> levelParentEditDistance2 = o.levelParentEditDistance();
 				double nLevelParentEditDistance1 = 0, nLevelParentEditDistance2 = 0;
@@ -989,16 +1014,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 								return 1;
 							}
 						}
-						boolean directParentsReferenceSameVariables1 = this.directParentsReferenceSameVariables();
-						boolean directParentsReferenceSameVariables2 = o.directParentsReferenceSameVariables();
-						if(parentEditDistance1 >= 0 && parentEditDistance2 >= 0 && directParentsReferenceSameVariables1 != directParentsReferenceSameVariables2) {
-							if(directParentsReferenceSameVariables1 && !directParentsReferenceSameVariables2) {
-								return -1;
-							}
-							if(!directParentsReferenceSameVariables1 && directParentsReferenceSameVariables2) {
-								return 1;
-							}
-						}
+						//a common condition of the parents, i.e., digit < 0, distinguishes them better than their variables (guava 31fc1920)
 						int commonConditionalsInParent1 = this.commonConditionalsInParent();
 						int commonConditionalsInParent2 = o.commonConditionalsInParent();
 						if(parentEditDistance1 >= 0 && parentEditDistance2 >= 0 && commonConditionalsInParent1 != commonConditionalsInParent2) {
@@ -1006,6 +1022,16 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 								return -1;
 							}
 							else if(commonConditionalsInParent1 < commonConditionalsInParent2) {
+								return 1;
+							}
+						}
+						boolean directParentsReferenceSameVariables1 = this.directParentsReferenceSameVariables();
+						boolean directParentsReferenceSameVariables2 = o.directParentsReferenceSameVariables();
+						if(parentEditDistance1 >= 0 && parentEditDistance2 >= 0 && directParentsReferenceSameVariables1 != directParentsReferenceSameVariables2) {
+							if(directParentsReferenceSameVariables1 && !directParentsReferenceSameVariables2) {
+								return -1;
+							}
+							if(!directParentsReferenceSameVariables1 && directParentsReferenceSameVariables2) {
 								return 1;
 							}
 						}
@@ -1179,6 +1205,155 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			if(parent.getLocationInfo().getCodeElementType().equals(CodeElementType.WHEN_ENTRY)) {
 				return parent;
 			}
+		}
+		return null;
+	}
+
+	//the comments in the innermost blocks enclosing the fragments determine the better mapping, and then the already mapped statements:
+	//starting from the fragments, the first enclosing statements that differ in their mapped neighbours, or in the agreement of the mapped statements
+	//in their parents, determine the better mapping
+	int compareMappedSurroundingStatements(LeafMapping o) {
+		if(!extractedOrInlinedCode || !this.identicalFragments() || !o.identicalFragments()) {
+			return 0;
+		}
+		//i.e., listener.result(result); in the blocks with // RECORD and // ANY OTHER (INCLUDING LITERALS) (orientdb b40adc25)
+		int identicalComments = Boolean.compare(o.identicalCommentsInBlock(), this.identicalCommentsInBlock());
+		if(identicalComments != 0) {
+			return identicalComments;
+		}
+		AbstractCodeFragment statement1 = getFragment1(), statement2 = getFragment2();
+		AbstractCodeFragment otherStatement1 = o.getFragment1(), otherStatement2 = o.getFragment2();
+		while(statement1 != null && statement2 != null && otherStatement1 != null && otherStatement2 != null &&
+				!(statement1 == otherStatement1 && statement2 == otherStatement2)) {
+			int neighbours = Integer.compare(mappedNeighbours(otherStatement1, otherStatement2), mappedNeighbours(statement1, statement2));
+			if(neighbours != 0) {
+				return neighbours;
+			}
+			//the parent block is compared, and not its if statement, whose location includes the else branch
+			int agreement = compareMappedStatementAgreement(statement1.getParent(), statement2.getParent(), otherStatement1.getParent(), otherStatement2.getParent());
+			if(agreement != 0) {
+				return agreement;
+			}
+			statement1 = enclosingStatement(statement1);
+			statement2 = enclosingStatement(statement2);
+			otherStatement1 = enclosingStatement(otherStatement1);
+			otherStatement2 = enclosingStatement(otherStatement2);
+		}
+		return 0;
+	}
+
+	private int compareMappedStatementAgreement(CompositeStatementObject parent1, CompositeStatementObject parent2,
+			CompositeStatementObject otherParent1, CompositeStatementObject otherParent2) {
+		if(parent1 == null || parent2 == null || otherParent1 == null || otherParent2 == null || (parent1 == otherParent1 && parent2 == otherParent2)) {
+			return 0;
+		}
+		//the entire body of a method contains all mapped statements, and thus it is comparable only with another entire body
+		if((parent1.getParent() == null) != (otherParent1.getParent() == null) || (parent2.getParent() == null) != (otherParent2.getParent() == null)) {
+			return 0;
+		}
+		return Double.compare(mappedStatementAgreement(otherParent1, otherParent2), mappedStatementAgreement(parent1, parent2));
+	}
+
+	private boolean identicalFragments() {
+		return getReplacements().isEmpty() && getFragment1().getString().equals(getFragment2().getString());
+	}
+
+	//the parent of the fragment, or the statement whose body is the parent block, i.e., the same if statement for if(c) continue; and if(c) { continue; }
+	private static CompositeStatementObject enclosingStatement(AbstractCodeFragment fragment) {
+		CompositeStatementObject parent = fragment.getParent();
+		if(parent != null && parent.getParent() != null && parent.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+			return parent.getParent();
+		}
+		return parent;
+	}
+
+	//the length of the longest common subsequence of the types of the statements enclosing the fragments
+	private int commonEnclosingStatementTypes() {
+		List<CodeElementType> types1 = enclosingStatementTypes(getFragment1());
+		List<CodeElementType> types2 = enclosingStatementTypes(getFragment2());
+		int[][] length = new int[types1.size() + 1][types2.size() + 1];
+		for(int i = 1; i <= types1.size(); i++) {
+			for(int j = 1; j <= types2.size(); j++) {
+				length[i][j] = types1.get(i-1).equals(types2.get(j-1)) ? length[i-1][j-1] + 1 : Math.max(length[i-1][j], length[i][j-1]);
+			}
+		}
+		return length[types1.size()][types2.size()];
+	}
+
+	private static List<CodeElementType> enclosingStatementTypes(AbstractCodeFragment fragment) {
+		List<CodeElementType> types = new ArrayList<>();
+		for(CompositeStatementObject parent = fragment.getParent(); parent != null && parent.getParent() != null; parent = parent.getParent()) {
+			CodeElementType type = parent.getLocationInfo().getCodeElementType();
+			if(!type.equals(CodeElementType.BLOCK)) {
+				types.add(type);
+			}
+		}
+		return types;
+	}
+
+	//the number of previous and next statements that are mapped to each other, or contain statements mapped to each other
+	private int mappedNeighbours(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		int count = 0;
+		for(int offset = -1; offset <= 1; offset += 2) {
+			AbstractCodeFragment neighbour1 = neighbour(statement1, offset);
+			AbstractCodeFragment neighbour2 = neighbour(statement2, offset);
+			if(neighbour1 != null && neighbour2 != null && containMappedStatements(neighbour1, neighbour2)) {
+				count++;
+			}
+		}
+		return count;
+	}
+
+	private boolean containMappedStatements(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		for(AbstractCodeMapping mapping : mappings) {
+			if(statement1.getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
+					statement2.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the mappings between statements of the two blocks, divided by the mappings of the statements of either block
+	private double mappedStatementAgreement(CompositeStatementObject parent1, CompositeStatementObject parent2) {
+		int both = 0, either = 0;
+		for(AbstractCodeMapping mapping : mappings) {
+			boolean within1 = parent1.getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo());
+			boolean within2 = parent2.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo());
+			if(within1 && within2) {
+				both++;
+			}
+			if(within1 || within2) {
+				either++;
+			}
+		}
+		return either == 0 ? 0 : (double)both/either;
+	}
+
+	//the fragments are nested in switch cases with identical labels
+	private boolean identicalSwitchCase() {
+		AbstractCodeFragment switchCase1 = enclosingSwitchCase(getFragment1());
+		AbstractCodeFragment switchCase2 = enclosingSwitchCase(getFragment2());
+		return switchCase1 != null && switchCase2 != null && switchCase1.getString().equals(switchCase2.getString());
+	}
+
+	//the last case label before the fragment, or before the statement enclosing it, in the body of the innermost switch
+	private static AbstractCodeFragment enclosingSwitchCase(AbstractCodeFragment fragment) {
+		AbstractCodeFragment child = fragment;
+		for(CompositeStatementObject parent = fragment.getParent(); parent != null; parent = parent.getParent()) {
+			AbstractCodeFragment switchCase = null;
+			for(AbstractStatement statement : parent.getStatements()) {
+				if(statement == child) {
+					break;
+				}
+				if(statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE)) {
+					switchCase = statement;
+				}
+			}
+			if(switchCase != null) {
+				return switchCase;
+			}
+			child = parent;
 		}
 		return null;
 	}
@@ -2113,6 +2288,44 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			return commentsWithinStatement1.size() > 0 && commentsWithinStatement1.equals(commentsWithinStatement2);
 		}
 		return false;
+	}
+
+	private boolean identicalCommentsInBlock() {
+		List<String> comments1 = commentsInBlock(getFragment1(), getOperation1());
+		List<String> comments2 = commentsInBlock(getFragment2(), getOperation2());
+		return comments1.size() > 0 && comments1.equals(comments2);
+	}
+
+	//the comments in the innermost block enclosing the fragment, which is not its parent in if(c) statement; or only those of its case in a switch
+	private static List<String> commentsInBlock(AbstractCodeFragment fragment, VariableDeclarationContainer container) {
+		List<String> comments = new ArrayList<>();
+		AbstractCodeFragment child = fragment;
+		CompositeStatementObject block = fragment.getParent();
+		while(block != null && block.getParent() != null && !block.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) &&
+				!block.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_STATEMENT)) {
+			child = block;
+			block = block.getParent();
+		}
+		if(block == null) {
+			return comments;
+		}
+		int startOffset = block.getLocationInfo().getStartOffset();
+		int endOffset = block.getLocationInfo().getEndOffset();
+		for(AbstractStatement statement : block.getStatements()) {
+			if(statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE)) {
+				if(statement.getLocationInfo().getStartOffset() > child.getLocationInfo().getStartOffset()) {
+					endOffset = statement.getLocationInfo().getStartOffset();
+					break;
+				}
+				startOffset = statement.getLocationInfo().getStartOffset();
+			}
+		}
+		for(UMLComment comment : container.getComments()) {
+			if(comment.getLocationInfo().getStartOffset() >= startOffset && comment.getLocationInfo().getEndOffset() <= endOffset) {
+				comments.add(comment.getFullText());
+			}
+		}
+		return comments;
 	}
 
 	public Set<String> callChainIntersection() {

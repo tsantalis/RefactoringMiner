@@ -185,5 +185,12 @@ public class Replacement {
 		STATUS_OR_DECLARATION_REPLACED_WITH_ASSIGN_OR_RETURN,
 		PATTERN_INSTANCE,
 		COMPREHENSION_CLAUSE;
+
+		private static final String REPLACED_WITH = "_REPLACED_WITH_";
+
+		//an expression is replaced with another kind of expression, i.e., a variable with a method invocation
+		public boolean changesExpressionKind() {
+			return name().contains(REPLACED_WITH);
+		}
 	}
 }

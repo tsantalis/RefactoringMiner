@@ -8057,7 +8057,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private boolean replacementsOrBodyMatch(Set<Replacement> replacements, CompositeStatementObject statement1, CompositeStatementObject statement2, Map<String, String> parameterToArgumentMap,
 			List<AbstractCodeFragment> allUnmatchedNodes1, List<AbstractCodeFragment> allUnmatchedNodes2, boolean isomorphic) throws RefactoringMinerTimedOutException {
 		if(replacements != null) {
-			return true;
+			return parentMapper == null || !allOperandsReplaced(statement1, statement2, replacements) || identicalLeafWithinBody(statement1, statement2);
 		}
 		return (identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2)) &&
 				!enclosingStatement2MatchesCondition(statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic);
@@ -8079,6 +8079,37 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		//the conditions share their sub-conditions, unlike a condition replaced as a whole, i.e., if(NodeUtil.mayHaveSideEffects(cArg, compiler)) -> if(hasArgs) (Closure 175 FunctionInjector.java)
 		return findReplacementsWithExactMatching(statement1, parent2, parameterToArgumentMap, replacementInfo, false, this, isomorphic) != null &&
 				(replacementInfo.getReplacements(ReplacementType.CONDITIONAL).size() > 0 || replacementInfo.getReplacements(ReplacementType.INVERT_CONDITIONAL).size() > 0);
+	}
+
+	//the conditions of extracted or inlined code have only their operators in common, i.e., if(matching_mode_ == KeyMatchingMode::kLoose) ->
+	//if(env.codegen_version() == context_.codegen_version()) (tensorflow a2393f49 tiered_cache.cc), unlike the renamed operands
+	//in if(this.concast && this.observer) -> if(this.linkObservable && this.linkSubscription) (apollo-client 6aa6fd31)
+	private static boolean allOperandsReplaced(CompositeStatementObject statement1, CompositeStatementObject statement2, Set<Replacement> replacements) {
+		if(replacements.isEmpty() || statement1.getInfixOperators().isEmpty() || statement2.getInfixOperators().isEmpty() ||
+				statement1.getExpressions().size() != 1 || statement2.getExpressions().size() != 1) {
+			return false;
+		}
+		String condition1 = statement1.getExpressions().get(0).getString();
+		String condition2 = statement2.getExpressions().get(0).getString();
+		for(Replacement replacement : replacements) {
+			if(!replacement.getType().changesExpressionKind()) {
+				return false;
+			}
+			condition1 = condition1.replace(replacement.getBefore(), "");
+			condition2 = condition2.replace(replacement.getAfter(), "");
+		}
+		return condition1.chars().noneMatch(Character::isLetterOrDigit) && condition2.chars().noneMatch(Character::isLetterOrDigit);
+	}
+
+	private boolean identicalLeafWithinBody(CompositeStatementObject statement1, CompositeStatementObject statement2) {
+		for(AbstractCodeMapping mapping : mappings) {
+			if(mapping instanceof LeafMapping && mapping.getFragment1().getString().equals(mapping.getFragment2().getString()) &&
+					statement1.getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
+					statement2.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private boolean identicalBody(CompositeStatementObject statement1, CompositeStatementObject statement2) {
@@ -8611,182 +8642,160 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			//exact string matching - leaf nodes - finds moves to another level
 			Set<AbstractCodeFragment> mutuallyMatchedLeaves1 = new LinkedHashSet<>();
-			for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
-				AbstractCodeFragment leaf1 = leafIterator1.next();
-				if(!alreadyMatched1(leaf1)) {
-					List<AbstractCodeFragment> matchingLeaves1 = new ArrayList<>();
-					Set<AbstractCodeFragment> parents1 = new HashSet<>();
-					for(AbstractCodeFragment l1 : leaves1) {
-						if(l1.getString().equals(leaf1.getString())) {
-							matchingLeaves1.add(l1);
-							parents1.add(l1.getParent());
-						}
-					}
-					List<AbstractCodeFragment> matchingLeaves2 = new ArrayList<>();
-					Set<AbstractCodeFragment> parents2 = new HashSet<>();
-					for(AbstractCodeFragment l2 : leaves2) {
-						if(l2.getString().equals(leaf1.getString())) {
-							matchingLeaves2.add(l2);
-							parents2.add(l2.getParent());
-						}
-					}
-					boolean foundInExtractedStatements = false;
-					for(Set<AbstractCodeFragment> set : extractedStatements.values()) {
-						if(set.contains(leaf1)) {
-							foundInExtractedStatements = true;
-							break;
-						}
-					}
-					if(foundInExtractedStatements && !leaf1.isKeyword()) {
-						continue;
-					}
-					boolean allMatchingLeaves1InMethodScope = parents1.size() == 1 && parents1.iterator().next() != null && parents1.iterator().next().getParent() == null;
-					boolean allMatchingLeaves2InMethodScope = parents2.size() == 1 && parents2.iterator().next() != null && parents2.iterator().next().getParent() == null;
-					if(matchingLeaves1.size() > matchingLeaves2.size() && matchingLeaves2.size() > 0 && !allMatchingLeaves1InMethodScope && !allMatchingLeaves2InMethodScope) {
-						processLeaves(matchingLeaves1, matchingLeaves2, parameterToArgumentMap, isomorphic);
-						boolean alreadyRemoved = false;
-						for(AbstractCodeMapping mapping : this.mappings) {
-							leaves2.remove(mapping.getFragment2());
-							if(mapping.getFragment1().equals(leaf1) && !alreadyRemoved) {
-								leafIterator1.remove();
-								alreadyRemoved = true;
+			//in extracted or inlined code, the statements with a single candidate are mapped first, to be used for selecting among multiple candidates
+			for(boolean postponeTies : parentMapper != null ? new boolean[] {true, false} : new boolean[] {false}) {
+				for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
+					AbstractCodeFragment leaf1 = leafIterator1.next();
+					if(!alreadyMatched1(leaf1)) {
+						List<AbstractCodeFragment> matchingLeaves1 = new ArrayList<>();
+						Set<AbstractCodeFragment> parents1 = new HashSet<>();
+						for(AbstractCodeFragment l1 : leaves1) {
+							if(l1.getString().equals(leaf1.getString())) {
+								matchingLeaves1.add(l1);
+								parents1.add(l1.getParent());
 							}
 						}
-						continue;
-					}
-					TreeSet<LeafMapping> mappingSet = initializeMappingSetForInlineScenario(parentMapping);
-					for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {
-						AbstractCodeFragment leaf2 = leafIterator2.next();
-						if((mappingSet.size() == 1 || mappings.size() == 1) && parentMapper != null && operationInvocation != null && this.callsToExtractedMethod > matchingLeaves1.size() && matchingLeaves1.size() > 0) {
-							//find previous and next mapping in parentMapper
-							AbstractCodeMapping mappingBefore = null;
-							AbstractCodeMapping mappingAfter = null;
-							AbstractCodeMapping first = mappings.size() == 1 ? mappings.iterator().next() : mappingSet.iterator().next();
-							for(AbstractCodeMapping pMapping : parentMapper.mappings) {
-								if(pMapping.getFragment1().getLocationInfo().getStartLine() <= first.getFragment1().getLocationInfo().getStartLine()) {
-									mappingBefore = pMapping;
-								}
-								else if(pMapping.getFragment1().getLocationInfo().getStartLine() >= first.getFragment1().getLocationInfo().getStartLine()) {
-									mappingAfter = pMapping;
-									break;
-								}
-							}
-							if(mappingBefore != null && mappingAfter != null) {
-								int inBetween = 0;
-								for(AbstractCodeFragment leafX1 : matchingLeaves1) {
-									if(!leafX1.equals(leaf1)) {
-										if(leafX1.getLocationInfo().getStartLine() >= mappingBefore.getFragment1().getLocationInfo().getStartLine() &&
-												leafX1.getLocationInfo().getStartLine() <= mappingAfter.getFragment1().getLocationInfo().getStartLine()) {
-											inBetween++;
-										}
-									}
-								}
-								if(inBetween == 0) {
-									continue;
-								}
+						List<AbstractCodeFragment> matchingLeaves2 = new ArrayList<>();
+						Set<AbstractCodeFragment> parents2 = new HashSet<>();
+						for(AbstractCodeFragment l2 : leaves2) {
+							if(l2.getString().equals(leaf1.getString())) {
+								matchingLeaves2.add(l2);
+								parents2.add(l2.getParent());
 							}
 						}
-						if(!alreadyMatched2(leaf2)) {
-							String argumentizedString1 = preprocessInput1(leaf1, leaf2);
-							String argumentizedString2 = preprocessInput2(leaf1, leaf2);
-							if((leaf1.getString().equals(leaf2.getString()) || match(argumentizedString1, argumentizedString2))) {
-								LeafMapping mapping = createLeafMapping(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
-								mappingSet.add(mapping);
+						boolean foundInExtractedStatements = false;
+						for(Set<AbstractCodeFragment> set : extractedStatements.values()) {
+							if(set.contains(leaf1)) {
+								foundInExtractedStatements = true;
+								break;
 							}
 						}
-					}
-					if(equalNumberOfAssertions && leaf1.isAssertCall() && mappingSet.size() > 0) {
-						LeafMapping minStatementMapping = mappingSet.first();
-						int index1 = leaves1.indexOf(minStatementMapping.getFragment1());
-						int index2 = leaves2.indexOf(minStatementMapping.getFragment2());
-						if(index1 != index2) {
+						if(foundInExtractedStatements && !leaf1.isKeyword()) {
 							continue;
 						}
-					}
-					if(!mappingSet.isEmpty()) {
-						boolean codeUnderIfMovedUnderElse = false;
-						if(!leaf1.isKeyword()) {
-							codeUnderIfMovedUnderElse = codeUnderIfMovedUnderElse(mappingSet);
-						}
-						boolean identicalPreviousAndNextStatement = mappingSet.first().hasDistinguishingSurroundingStatements();
-						if(mappingSet.size() > 1 && (parentMapper != null || codeUnderIfMovedUnderElse) && mappings.size() > 1 && !identicalPreviousAndNextStatement) {
-							TreeMap<Integer, LeafMapping> lineDistanceMap = new TreeMap<>();
-							TreeMap<Double, LeafMapping> levelParentEditDistanceSum = new TreeMap<>();
-							for(LeafMapping mapping : mappingSet) {
-								int lineDistance = lineDistanceFromExistingMappings2(mapping).getMiddle();
-								double parentEditDistanceSum = mapping.levelParentEditDistanceSum();
-								if(!levelParentEditDistanceSum.containsKey(parentEditDistanceSum)) {
-									levelParentEditDistanceSum.put(parentEditDistanceSum, mapping);
-								}
-								if(!lineDistanceMap.containsKey(lineDistance)) {
-									lineDistanceMap.put(lineDistance, mapping);
-								}
+						boolean allMatchingLeaves1InMethodScope = parents1.size() == 1 && parents1.iterator().next() != null && parents1.iterator().next().getParent() == null;
+						boolean allMatchingLeaves2InMethodScope = parents2.size() == 1 && parents2.iterator().next() != null && parents2.iterator().next().getParent() == null;
+						if(matchingLeaves1.size() > matchingLeaves2.size() && matchingLeaves2.size() > 0 && !allMatchingLeaves1InMethodScope && !allMatchingLeaves2InMethodScope) {
+							if(postponeTies) {
+								continue;
 							}
-							LeafMapping minLineDistanceStatementMapping = null;
-							if(!levelParentEditDistanceSum.firstEntry().getValue().equals(lineDistanceMap.firstEntry().getValue())) {
-								int lineDistance1 = 0, lineDistance2 = 0;
-								for(Map.Entry<Integer,LeafMapping> entry : lineDistanceMap.entrySet()) {
-									if(entry.getValue().equals(levelParentEditDistanceSum.firstEntry().getValue())) {
-										lineDistance1 = entry.getKey();
-									}
-									if(entry.getValue().equals(lineDistanceMap.firstEntry().getValue())) {
-										lineDistance2 = entry.getKey();
-									}
-								}
-								if(levelParentEditDistanceSum.size() > 1 && Math.abs(lineDistance1 - lineDistance2) <= Math.min(lineDistance1, lineDistance2)) {
-									minLineDistanceStatementMapping = levelParentEditDistanceSum.firstEntry().getValue();
-								}
-								else {
-									minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
-								}
-							}
-							else {
-								minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
-							}
-							addMapping(minLineDistanceStatementMapping);
-							processAnonymousClassDeclarationsInIdenticalStatements(minLineDistanceStatementMapping);
-							leaves2.remove(minLineDistanceStatementMapping.getFragment2());
-							leafIterator1.remove();
-						}
-						else {
-							Set<AbstractCodeMapping> movedInIfElseBranch = movedInIfElseIfBranch(mappingSet);
-							if(movedInIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
-								for(AbstractCodeMapping mapping : movedInIfElseBranch) {
-									addToMappings((LeafMapping) mapping, mappingSet);
-									leaves2.remove(mapping.getFragment2());
-								}
-								leafIterator1.remove();
-								checkForMatchingSplitVariableDeclaration(leaf1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
-							}
-							else {
-								Pair<CompositeStatementObject, CompositeStatementObject> switchParentEntry = null;
-								if((switchParentEntry = multipleMappingsUnderTheSameSwitch(mappingSet)) != null) {
-									LeafMapping bestMapping = findBestMappingBasedOnMappedSwitchCases(switchParentEntry, mappingSet);
-									addToMappings(bestMapping, mappingSet);
-									leaves2.remove(bestMapping.getFragment2());
+							processLeaves(matchingLeaves1, matchingLeaves2, parameterToArgumentMap, isomorphic);
+							boolean alreadyRemoved = false;
+							for(AbstractCodeMapping mapping : this.mappings) {
+								leaves2.remove(mapping.getFragment2());
+								if(mapping.getFragment1().equals(leaf1) && !alreadyRemoved) {
 									leafIterator1.remove();
+									alreadyRemoved = true;
 								}
-								else {
-									//the candidate is taken first by another unmatched identical leaf, if each is the best match of the other
-									LeafMapping minStatementMapping = mappingSet.first();
-									LeafMapping mutualMapping;
-									while((mutualMapping = mutuallyBestIdenticalLeafMapping(minStatementMapping, leaves1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) != null) {
-										addMapping(mutualMapping);
-										processAnonymousClassDeclarationsInIdenticalStatements(mutualMapping);
-										leaves2.remove(mutualMapping.getFragment2());
-										mutuallyMatchedLeaves1.add(mutualMapping.getFragment1());
-										AbstractCodeFragment taken2 = mutualMapping.getFragment2();
-										mappingSet.removeIf(m -> m.getFragment2() == taken2);
-										minStatementMapping = mappingSet.isEmpty() ? null : mappingSet.first();
-										if(minStatementMapping == null) {
-											break;
+							}
+							continue;
+						}
+						TreeSet<LeafMapping> mappingSet = initializeMappingSetForInlineScenario(parentMapping);
+						for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {
+							AbstractCodeFragment leaf2 = leafIterator2.next();
+							if((mappingSet.size() == 1 || mappings.size() == 1) && parentMapper != null && operationInvocation != null && this.callsToExtractedMethod > matchingLeaves1.size() && matchingLeaves1.size() > 0) {
+								//find previous and next mapping in parentMapper
+								AbstractCodeMapping mappingBefore = null;
+								AbstractCodeMapping mappingAfter = null;
+								AbstractCodeMapping first = mappings.size() == 1 ? mappings.iterator().next() : mappingSet.iterator().next();
+								for(AbstractCodeMapping pMapping : parentMapper.mappings) {
+									if(pMapping.getFragment1().getLocationInfo().getStartLine() <= first.getFragment1().getLocationInfo().getStartLine()) {
+										mappingBefore = pMapping;
+									}
+									else if(pMapping.getFragment1().getLocationInfo().getStartLine() >= first.getFragment1().getLocationInfo().getStartLine()) {
+										mappingAfter = pMapping;
+										break;
+									}
+								}
+								if(mappingBefore != null && mappingAfter != null) {
+									int inBetween = 0;
+									for(AbstractCodeFragment leafX1 : matchingLeaves1) {
+										if(!leafX1.equals(leaf1)) {
+											if(leafX1.getLocationInfo().getStartLine() >= mappingBefore.getFragment1().getLocationInfo().getStartLine() &&
+													leafX1.getLocationInfo().getStartLine() <= mappingAfter.getFragment1().getLocationInfo().getStartLine()) {
+												inBetween++;
+											}
 										}
 									}
-									if(minStatementMapping != null) {
-										addMapping(minStatementMapping);
-										processAnonymousClassDeclarationsInIdenticalStatements(minStatementMapping);
-										leaves2.remove(minStatementMapping.getFragment2());
+									if(inBetween == 0) {
+										continue;
+									}
+								}
+							}
+							if(!alreadyMatched2(leaf2)) {
+								String argumentizedString1 = preprocessInput1(leaf1, leaf2);
+								String argumentizedString2 = preprocessInput2(leaf1, leaf2);
+								if((leaf1.getString().equals(leaf2.getString()) || match(argumentizedString1, argumentizedString2))) {
+									LeafMapping mapping = createLeafMapping(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+									mappingSet.add(mapping);
+								}
+							}
+						}
+						if(equalNumberOfAssertions && leaf1.isAssertCall() && mappingSet.size() > 0) {
+							LeafMapping minStatementMapping = mappingSet.first();
+							int index1 = leaves1.indexOf(minStatementMapping.getFragment1());
+							int index2 = leaves2.indexOf(minStatementMapping.getFragment2());
+							if(index1 != index2) {
+								continue;
+							}
+						}
+						if(postponeTies && mappingSet.size() > 1) {
+							continue;
+						}
+						if(!mappingSet.isEmpty()) {
+							boolean codeUnderIfMovedUnderElse = false;
+							if(!leaf1.isKeyword()) {
+								codeUnderIfMovedUnderElse = codeUnderIfMovedUnderElse(mappingSet);
+							}
+							boolean identicalPreviousAndNextStatement = mappingSet.first().hasDistinguishingSurroundingStatements();
+							if(mappingSet.size() > 1 && (parentMapper != null || codeUnderIfMovedUnderElse) && mappings.size() > 1 && !identicalPreviousAndNextStatement) {
+								LeafMapping bestMapping = parentMapper != null ? mappingSet.first() :
+									mappingWithMinLineDistance(mappingSet, false);
+								addMapping(bestMapping);
+								processAnonymousClassDeclarationsInIdenticalStatements(bestMapping);
+								leaves2.remove(bestMapping.getFragment2());
+								leafIterator1.remove();
+							}
+							else {
+								Set<AbstractCodeMapping> movedInIfElseBranch = movedInIfElseIfBranch(mappingSet);
+								if(movedInIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
+									for(AbstractCodeMapping mapping : movedInIfElseBranch) {
+										addToMappings((LeafMapping) mapping, mappingSet);
+										leaves2.remove(mapping.getFragment2());
+									}
+									leafIterator1.remove();
+									checkForMatchingSplitVariableDeclaration(leaf1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+								}
+								else {
+									Pair<CompositeStatementObject, CompositeStatementObject> switchParentEntry = null;
+									if((switchParentEntry = multipleMappingsUnderTheSameSwitch(mappingSet)) != null) {
+										LeafMapping bestMapping = findBestMappingBasedOnMappedSwitchCases(switchParentEntry, mappingSet);
+										addToMappings(bestMapping, mappingSet);
+										leaves2.remove(bestMapping.getFragment2());
 										leafIterator1.remove();
+									}
+									else {
+										//the candidate is taken first by another unmatched identical leaf, if each is the best match of the other
+										LeafMapping minStatementMapping = mappingSet.first();
+										LeafMapping mutualMapping;
+										while((mutualMapping = mutuallyBestIdenticalLeafMapping(minStatementMapping, leaves1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) != null) {
+											addMapping(mutualMapping);
+											processAnonymousClassDeclarationsInIdenticalStatements(mutualMapping);
+											leaves2.remove(mutualMapping.getFragment2());
+											mutuallyMatchedLeaves1.add(mutualMapping.getFragment1());
+											AbstractCodeFragment taken2 = mutualMapping.getFragment2();
+											mappingSet.removeIf(m -> m.getFragment2() == taken2);
+											minStatementMapping = mappingSet.isEmpty() ? null : mappingSet.first();
+											if(minStatementMapping == null) {
+												break;
+											}
+										}
+										if(minStatementMapping != null) {
+											addMapping(minStatementMapping);
+											processAnonymousClassDeclarationsInIdenticalStatements(minStatementMapping);
+											leaves2.remove(minStatementMapping.getFragment2());
+											leafIterator1.remove();
+										}
 									}
 								}
 							}
@@ -9154,201 +9163,179 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				parentMapping = findParentMappingContainingOperationInvocation();
 			}
 			//exact string matching - leaf nodes - finds moves to another level
-			for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {
-				AbstractCodeFragment leaf2 = leafIterator2.next();
-				if(!alreadyMatched2(leaf2)) {
-					List<AbstractCodeFragment> matchingLeaves1 = new ArrayList<>();
-					Set<AbstractCodeFragment> parents1 = new HashSet<>();
-					for(AbstractCodeFragment l1 : leaves1) {
-						if(l1.getString().equals(leaf2.getString())) {
-							matchingLeaves1.add(l1);
-							parents1.add(l1.getParent());
-						}
-					}
-					List<AbstractCodeFragment> matchingLeaves2 = new ArrayList<>();
-					Set<AbstractCodeFragment> parents2 = new HashSet<>();
-					for(AbstractCodeFragment l2 : leaves2) {
-						if(l2.getString().equals(leaf2.getString())) {
-							matchingLeaves2.add(l2);
-							parents2.add(l2.getParent());
-						}
-					}
-					boolean allMatchingLeaves1InMethodScope = parents1.size() == 1 && parents1.iterator().next() != null && parents1.iterator().next().getParent() == null;
-					boolean allMatchingLeaves2InMethodScope = parents2.size() == 1 && parents2.iterator().next() != null && parents2.iterator().next().getParent() == null;
-					if(matchingLeaves2.size() > matchingLeaves1.size() && matchingLeaves1.size() > 0 && !allMatchingLeaves1InMethodScope && !allMatchingLeaves2InMethodScope) {
-						processLeaves(matchingLeaves1, matchingLeaves2, parameterToArgumentMap, isomorphic);
-						boolean alreadyRemoved = false;
-						for(AbstractCodeMapping mapping : this.mappings) {
-							leaves1.remove(mapping.getFragment1());
-							if(mapping.getFragment2().equals(leaf2) && !alreadyRemoved) {
-								leafIterator2.remove();
-								alreadyRemoved = true;
+			//in extracted or inlined code, the statements with a single candidate are mapped first, to be used for selecting among multiple candidates
+			for(boolean postponeTies : parentMapper != null ? new boolean[] {true, false} : new boolean[] {false}) {
+				for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {
+					AbstractCodeFragment leaf2 = leafIterator2.next();
+					if(!alreadyMatched2(leaf2)) {
+						List<AbstractCodeFragment> matchingLeaves1 = new ArrayList<>();
+						Set<AbstractCodeFragment> parents1 = new HashSet<>();
+						for(AbstractCodeFragment l1 : leaves1) {
+							if(l1.getString().equals(leaf2.getString())) {
+								matchingLeaves1.add(l1);
+								parents1.add(l1.getParent());
 							}
 						}
-						continue;
-					}
-					if(matchingLeaves1.size() > 1 && skipCurrentIteration(matchingLeaves1)) {
-						continue;
-					}
-					TreeSet<LeafMapping> mappingSet = initializeMappingSetForExtractScenario(parentMapping);
-					for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
-						AbstractCodeFragment leaf1 = leafIterator1.next();
-						boolean foundInExtractedStatements = false;
-						for(Set<AbstractCodeFragment> set : extractedStatements.values()) {
-							if(set.contains(leaf1)) {
-								foundInExtractedStatements = true;
-								break;
+						List<AbstractCodeFragment> matchingLeaves2 = new ArrayList<>();
+						Set<AbstractCodeFragment> parents2 = new HashSet<>();
+						for(AbstractCodeFragment l2 : leaves2) {
+							if(l2.getString().equals(leaf2.getString())) {
+								matchingLeaves2.add(l2);
+								parents2.add(l2.getParent());
 							}
 						}
-						if(foundInExtractedStatements && !leaf1.isKeyword()) {
+						boolean allMatchingLeaves1InMethodScope = parents1.size() == 1 && parents1.iterator().next() != null && parents1.iterator().next().getParent() == null;
+						boolean allMatchingLeaves2InMethodScope = parents2.size() == 1 && parents2.iterator().next() != null && parents2.iterator().next().getParent() == null;
+						if(matchingLeaves2.size() > matchingLeaves1.size() && matchingLeaves1.size() > 0 && !allMatchingLeaves1InMethodScope && !allMatchingLeaves2InMethodScope) {
+							if(postponeTies) {
+								continue;
+							}
+							processLeaves(matchingLeaves1, matchingLeaves2, parameterToArgumentMap, isomorphic);
+							boolean alreadyRemoved = false;
+							for(AbstractCodeMapping mapping : this.mappings) {
+								leaves1.remove(mapping.getFragment1());
+								if(mapping.getFragment2().equals(leaf2) && !alreadyRemoved) {
+									leafIterator2.remove();
+									alreadyRemoved = true;
+								}
+							}
 							continue;
 						}
-						if(!alreadyMatched1(leaf1)) {
-							String argumentizedString1 = preprocessInput1(leaf1, leaf2);
-							String argumentizedString2 = preprocessInput2(leaf1, leaf2);
-							if((leaf1.getString().equals(leaf2.getString()) || match(argumentizedString1, argumentizedString2))) {
-								LeafMapping mapping = createLeafMapping(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
-								mappingSet.add(mapping);
-							}
+						if(matchingLeaves1.size() > 1 && skipCurrentIteration(matchingLeaves1)) {
+							continue;
 						}
-					}
-					if(!mappingSet.isEmpty()) {
-						boolean identicalDepthAndIndex = false;
-						for(AbstractCodeMapping m : mappingSet) {
-							int index1 = m.getFragment1().getIndex();
-							int index2 = m.getFragment2().getIndex();
-							if(index1 != index2) {
-								//check if parent includes try-catch and adjust the index
-								int catchFinallyBlockCount1 = 0;
-								if(m.getFragment1().getParent() != null) {
-									for(AbstractStatement parentStatement : m.getFragment1().getParent().getStatements()) {
-										if(parentStatement.equals(m.getFragment1())) {
-											break;
-										}
-										if(parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) ||
-												parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK)) {
-											catchFinallyBlockCount1++;
-										}
-									}
-								}
-								index1 = index1 - catchFinallyBlockCount1;
-								int catchFinallyBlockCount2 = 0;
-								if(m.getFragment2().getParent() != null) {
-									for(AbstractStatement parentStatement : m.getFragment2().getParent().getStatements()) {
-										if(parentStatement.equals(m.getFragment2())) {
-											break;
-										}
-										if(parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) ||
-												parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK)) {
-											catchFinallyBlockCount2++;
-										}
-									}
-								}
-								index2 = index2 - catchFinallyBlockCount2;
-							}
-							if(m.getFragment1().getDepth() == m.getFragment2().getDepth() && index1 == index2) {
-								identicalDepthAndIndex = true;
-								break;
-							}
-						}
-						boolean identicalPreviousAndNextStatement = parentMapper == null && mappingSet.first().hasDistinguishingSurroundingStatements();
-						if(mappingSet.size() > 1 && (parentMapper != null || (!identicalDepthAndIndex && !leaf2.isKeyword() && !leaf2.isLogCall())) && mappings.size() > 0 && !allMappingsAreKeywords() && !identicalPreviousAndNextStatement) {
-							TreeMap<Integer, LeafMapping> lineDistanceMap = new TreeMap<>();
-							TreeMap<Double, LeafMapping> levelParentEditDistanceSum = new TreeMap<>();
-							for(LeafMapping mapping : candidatesWithoutBetterMatch(mappingSet, leaf2, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) {
-								int lineDistance = lineDistanceFromExistingMappings1(mapping).getMiddle();
-								double parentEditDistanceSum = mapping.levelParentEditDistanceSum();
-								if(!levelParentEditDistanceSum.containsKey(parentEditDistanceSum)) {
-									levelParentEditDistanceSum.put(parentEditDistanceSum, mapping);
-								}
-								if(!lineDistanceMap.containsKey(lineDistance)) {
-									lineDistanceMap.put(lineDistance, mapping);
+						TreeSet<LeafMapping> mappingSet = initializeMappingSetForExtractScenario(parentMapping);
+						for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
+							AbstractCodeFragment leaf1 = leafIterator1.next();
+							boolean foundInExtractedStatements = false;
+							for(Set<AbstractCodeFragment> set : extractedStatements.values()) {
+								if(set.contains(leaf1)) {
+									foundInExtractedStatements = true;
+									break;
 								}
 							}
-							LeafMapping minLineDistanceStatementMapping = null;
-							if(!levelParentEditDistanceSum.firstEntry().getValue().equals(lineDistanceMap.firstEntry().getValue())) {
-								int lineDistance1 = 0, lineDistance2 = 0;
-								for(Map.Entry<Integer,LeafMapping> entry : lineDistanceMap.entrySet()) {
-									if(entry.getValue().equals(levelParentEditDistanceSum.firstEntry().getValue())) {
-										lineDistance1 = entry.getKey();
-									}
-									if(entry.getValue().equals(lineDistanceMap.firstEntry().getValue())) {
-										lineDistance2 = entry.getKey();
-									}
-								}
-								if(levelParentEditDistanceSum.size() > 1 && Math.abs(lineDistance1 - lineDistance2) <= Math.min(lineDistance1, lineDistance2)) {
-									minLineDistanceStatementMapping = levelParentEditDistanceSum.firstEntry().getValue();
-								}
-								else {
-									minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
-								}
+							if(foundInExtractedStatements && !leaf1.isKeyword()) {
+								continue;
 							}
-							else {
-								minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
-							}
-							Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
-							if(movedOutOfIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
-								for(AbstractCodeMapping mapping : movedOutOfIfElseBranch) {
-									addMapping(mapping);
-									processAnonymousClassDeclarationsInIdenticalStatements((LeafMapping) mapping);
-									leaves1.remove(mapping.getFragment1());
-								}
-								leafIterator2.remove();
-							}
-							else {
-								if(!duplicateMappingInParentMapper(mappingSet)) {
-									addMapping(minLineDistanceStatementMapping);
-									processAnonymousClassDeclarationsInIdenticalStatements(minLineDistanceStatementMapping);
-									leaves1.remove(minLineDistanceStatementMapping.getFragment1());
-									leafIterator2.remove();
+							if(!alreadyMatched1(leaf1)) {
+								String argumentizedString1 = preprocessInput1(leaf1, leaf2);
+								String argumentizedString2 = preprocessInput2(leaf1, leaf2);
+								if((leaf1.getString().equals(leaf2.getString()) || match(argumentizedString1, argumentizedString2))) {
+									LeafMapping mapping = createLeafMapping(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+									mappingSet.add(mapping);
 								}
 							}
 						}
-						else {
-							Pair<CompositeStatementObject, CompositeStatementObject> switchParentEntry = null;
-							if((switchParentEntry = multipleMappingsUnderTheSameSwitch(mappingSet)) != null) {
-								LeafMapping bestMapping = findBestMappingBasedOnMappedSwitchCases(switchParentEntry, mappingSet);
-								addToMappings(bestMapping, mappingSet);
-								leaves1.remove(bestMapping.getFragment1());
-								leafIterator2.remove();
-							}
-							else {
-								if(parentMapping != null && parentOrSiblingMapperContainsMapping(mappingSet) != null) {
-									TreeSet<LeafMapping> scopedMappingSet = initializeMappingSetForExtractScenario(parentMapping);
-									for(LeafMapping mapping : mappingSet) {
-										if(parentMapping.getFragment1().getLocationInfo().subsumes(mappingSet.first().getFragment1().getLocationInfo()) &&
-												parentMapping.getFragment2().getLocationInfo().subsumes(mappingSet.first().getFragment2().getLocationInfo())) {
-											scopedMappingSet.add(mapping);
-										}
-									}
-									if(!scopedMappingSet.isEmpty()) {
-										if(allUnderTheSameParent(scopedMappingSet)) {
-											LeafMapping minStatementMapping = scopedMappingSet.first();
-											if(canBeAdded(minStatementMapping, parameterToArgumentMap)) {
-												addToMappings(minStatementMapping, scopedMappingSet);
-												leaves1.remove(minStatementMapping.getFragment1());
-												leafIterator2.remove();
+						if(postponeTies && mappingSet.size() > 1) {
+							continue;
+						}
+						if(!mappingSet.isEmpty()) {
+							boolean identicalDepthAndIndex = false;
+							for(AbstractCodeMapping m : mappingSet) {
+								int index1 = m.getFragment1().getIndex();
+								int index2 = m.getFragment2().getIndex();
+								if(index1 != index2) {
+									//check if parent includes try-catch and adjust the index
+									int catchFinallyBlockCount1 = 0;
+									if(m.getFragment1().getParent() != null) {
+										for(AbstractStatement parentStatement : m.getFragment1().getParent().getStatements()) {
+											if(parentStatement.equals(m.getFragment1())) {
+												break;
+											}
+											if(parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) ||
+													parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK)) {
+												catchFinallyBlockCount1++;
 											}
 										}
 									}
+									index1 = index1 - catchFinallyBlockCount1;
+									int catchFinallyBlockCount2 = 0;
+									if(m.getFragment2().getParent() != null) {
+										for(AbstractStatement parentStatement : m.getFragment2().getParent().getStatements()) {
+											if(parentStatement.equals(m.getFragment2())) {
+												break;
+											}
+											if(parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) ||
+													parentStatement.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK)) {
+												catchFinallyBlockCount2++;
+											}
+										}
+									}
+									index2 = index2 - catchFinallyBlockCount2;
+								}
+								if(m.getFragment1().getDepth() == m.getFragment2().getDepth() && index1 == index2) {
+									identicalDepthAndIndex = true;
+									break;
+								}
+							}
+							boolean identicalPreviousAndNextStatement = parentMapper == null && mappingSet.first().hasDistinguishingSurroundingStatements();
+							if(mappingSet.size() > 1 && (parentMapper != null || (!identicalDepthAndIndex && !leaf2.isKeyword() && !leaf2.isLogCall())) && mappings.size() > 0 && !allMappingsAreKeywords() && !identicalPreviousAndNextStatement) {
+								LeafMapping bestMapping = parentMapper != null ? mappingSet.first() :
+									mappingWithMinLineDistance(candidatesWithoutBetterMatch(mappingSet, leaf2, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic), true);
+								Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
+								if(movedOutOfIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
+									for(AbstractCodeMapping mapping : movedOutOfIfElseBranch) {
+										addMapping(mapping);
+										processAnonymousClassDeclarationsInIdenticalStatements((LeafMapping) mapping);
+										leaves1.remove(mapping.getFragment1());
+									}
+									leafIterator2.remove();
 								}
 								else {
-									Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
-									if(movedOutOfIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
-										for(AbstractCodeMapping mapping : movedOutOfIfElseBranch) {
-											addMapping(mapping);
-											processAnonymousClassDeclarationsInIdenticalStatements((LeafMapping) mapping);
-											leaves1.remove(mapping.getFragment1());
-										}
+									if(!duplicateMappingInParentMapper(mappingSet)) {
+										addMapping(bestMapping);
+										processAnonymousClassDeclarationsInIdenticalStatements(bestMapping);
+										leaves1.remove(bestMapping.getFragment1());
 										leafIterator2.remove();
 									}
+								}
+							}
+							else {
+								Pair<CompositeStatementObject, CompositeStatementObject> switchParentEntry = null;
+								if((switchParentEntry = multipleMappingsUnderTheSameSwitch(mappingSet)) != null) {
+									LeafMapping bestMapping = findBestMappingBasedOnMappedSwitchCases(switchParentEntry, mappingSet);
+									addToMappings(bestMapping, mappingSet);
+									leaves1.remove(bestMapping.getFragment1());
+									leafIterator2.remove();
+								}
+								else {
+									if(parentMapping != null && parentOrSiblingMapperContainsMapping(mappingSet) != null) {
+										TreeSet<LeafMapping> scopedMappingSet = initializeMappingSetForExtractScenario(parentMapping);
+										for(LeafMapping mapping : mappingSet) {
+											if(parentMapping.getFragment1().getLocationInfo().subsumes(mappingSet.first().getFragment1().getLocationInfo()) &&
+													parentMapping.getFragment2().getLocationInfo().subsumes(mappingSet.first().getFragment2().getLocationInfo())) {
+												scopedMappingSet.add(mapping);
+											}
+										}
+										if(!scopedMappingSet.isEmpty()) {
+											if(allUnderTheSameParent(scopedMappingSet)) {
+												LeafMapping minStatementMapping = scopedMappingSet.first();
+												if(canBeAdded(minStatementMapping, parameterToArgumentMap)) {
+													addToMappings(minStatementMapping, scopedMappingSet);
+													leaves1.remove(minStatementMapping.getFragment1());
+													leafIterator2.remove();
+												}
+											}
+										}
+									}
 									else {
-										if(!duplicateMappingInParentMapper(mappingSet)) {
-											LeafMapping minStatementMapping = mappingSet.first();
-											addMapping(minStatementMapping);
-											processAnonymousClassDeclarationsInIdenticalStatements(minStatementMapping);
-											leaves1.remove(minStatementMapping.getFragment1());
+										Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
+										if(movedOutOfIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
+											for(AbstractCodeMapping mapping : movedOutOfIfElseBranch) {
+												addMapping(mapping);
+												processAnonymousClassDeclarationsInIdenticalStatements((LeafMapping) mapping);
+												leaves1.remove(mapping.getFragment1());
+											}
 											leafIterator2.remove();
+										}
+										else {
+											if(!duplicateMappingInParentMapper(mappingSet)) {
+												LeafMapping minStatementMapping = mappingSet.first();
+												addMapping(minStatementMapping);
+												processAnonymousClassDeclarationsInIdenticalStatements(minStatementMapping);
+												leaves1.remove(minStatementMapping.getFragment1());
+												leafIterator2.remove();
+											}
 										}
 									}
 								}
@@ -12377,6 +12364,43 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return true;
 	}
 
+	private LeafMapping mappingWithMinLineDistance(Collection<LeafMapping> candidates, boolean oldStatements) {
+		TreeMap<Integer, LeafMapping> lineDistanceMap = new TreeMap<>();
+		TreeMap<Double, LeafMapping> levelParentEditDistanceSum = new TreeMap<>();
+		for(LeafMapping mapping : candidates) {
+			int lineDistance = (oldStatements ? lineDistanceFromExistingMappings1(mapping) : lineDistanceFromExistingMappings2(mapping)).getMiddle();
+			double parentEditDistanceSum = mapping.levelParentEditDistanceSum();
+			if(!levelParentEditDistanceSum.containsKey(parentEditDistanceSum)) {
+				levelParentEditDistanceSum.put(parentEditDistanceSum, mapping);
+			}
+			if(!lineDistanceMap.containsKey(lineDistance)) {
+				lineDistanceMap.put(lineDistance, mapping);
+			}
+		}
+		LeafMapping minLineDistanceStatementMapping = null;
+		if(!levelParentEditDistanceSum.firstEntry().getValue().equals(lineDistanceMap.firstEntry().getValue())) {
+			int lineDistance1 = 0, lineDistance2 = 0;
+			for(Map.Entry<Integer,LeafMapping> entry : lineDistanceMap.entrySet()) {
+				if(entry.getValue().equals(levelParentEditDistanceSum.firstEntry().getValue())) {
+					lineDistance1 = entry.getKey();
+				}
+				if(entry.getValue().equals(lineDistanceMap.firstEntry().getValue())) {
+					lineDistance2 = entry.getKey();
+				}
+			}
+			if(levelParentEditDistanceSum.size() > 1 && Math.abs(lineDistance1 - lineDistance2) <= Math.min(lineDistance1, lineDistance2)) {
+				minLineDistanceStatementMapping = levelParentEditDistanceSum.firstEntry().getValue();
+			}
+			else {
+				minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
+			}
+		}
+		else {
+			minLineDistanceStatementMapping = lineDistanceMap.firstEntry().getValue();
+		}
+		return minLineDistanceStatementMapping;
+	}
+
 	private Triple<Integer, Integer, Integer> lineDistanceFromExistingMappings1(AbstractCodeMapping mapping) {
 		int lineDistanceBefore = 0;
 		int lineDistanceAfter = 0;
@@ -13440,6 +13464,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		LeafMapping mapping = new LeafMapping(leaf1, leaf2, container1, container2);
 		mapping.setMappings(mappings);
 		mapping.setRenamedParameters(renamedParameters());
+		mapping.setExtractedOrInlinedCode(parentMapper != null);
 		mapping.setArgumentization(argumentization);
 		mapping.setEqualNumberOfAssertions(equalNumberOfAssertions);
 		mapping.setIsomorphic(isomorphic);

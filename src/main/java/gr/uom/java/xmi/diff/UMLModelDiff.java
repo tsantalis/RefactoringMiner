@@ -8236,33 +8236,38 @@ public class UMLModelDiff {
 		}
 	}
 
-	//whether the source operation of a mapper calls the operation
-	private boolean indirectCall(UMLOperation operation, List<UMLOperationBodyMapper> mappers, Map<UMLOperation, Boolean> indirectCalls) {
-		Boolean indirectCall = indirectCalls.get(operation);
-		if(indirectCall == null) {
-			indirectCall = false;
-			for(UMLOperationBodyMapper mapper : mappers) {
-				for(AbstractCall inv : mapper.getInvocationsInSourceOperationAfterExtraction()) {
-					if(inv.matchesOperation(operation, mapper.getContainer2(), mapper.getClassDiff(), this)) {
-						indirectCall = true;
-						break;
-					}
-				}
-				if(indirectCall) {
-					break;
+	//the added operations called by the source operation of a mapper
+	private List<UMLOperation> operationsCalledByMappers(List<UMLOperation> addedOperations, List<UMLOperationBodyMapper> mappers) {
+		List<UMLOperation> calledOperations = new ArrayList<UMLOperation>();
+		for(UMLOperation operation : addedOperations) {
+			if(calledByMapper(operation, mappers)) {
+				calledOperations.add(operation);
+			}
+		}
+		return calledOperations;
+	}
+
+	private boolean calledByMapper(UMLOperation operation, List<UMLOperationBodyMapper> mappers) {
+		for(UMLOperationBodyMapper mapper : mappers) {
+			for(AbstractCall invocation : mapper.getInvocationsInSourceOperationAfterExtraction()) {
+				if(invocation.matchesOperation(operation, mapper.getContainer2(), mapper.getClassDiff(), this)) {
+					return true;
 				}
 			}
-			indirectCalls.put(operation, indirectCall);
 		}
-		return indirectCall;
+		return false;
 	}
 
 	private void checkForExtractedAndMovedLambdas(List<UMLOperationBodyMapper> mappers, List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
-		//the calls and creations of each added operation, and whether a mapper calls it, collected once instead of for each added operation,
+		//without mappers there is no lambda to extract from (javaparser 37f93be6, issue #1277)
+		if(mappers.isEmpty()) {
+			return;
+		}
+		//the calls and creations of each added operation, and the added operations called by a mapper, collected once instead of for each added operation,
 		//which is quadratic in the number of added operations (hapifhir/hapi-fhir be5c5ebe, issue #641)
 		Map<UMLOperation, List<AbstractCall>> operationInvocations = new IdentityHashMap<>();
 		Map<UMLOperation, List<AbstractCall>> operationCreations = new IdentityHashMap<>();
-		Map<UMLOperation, Boolean> indirectCalls = new IdentityHashMap<>();
+		List<UMLOperation> calledOperations = null;
 		for(Iterator<UMLOperation> addedOperationIterator = addedOperations.iterator(); addedOperationIterator.hasNext();) {
 			UMLOperation addedOperation = addedOperationIterator.next();
 			List<AbstractCall> addedOperationInvocations = new ArrayList<AbstractCall>();
@@ -8274,14 +8279,17 @@ public class UMLModelDiff {
 				}
 			}
 			if(addedOperationInvocations.isEmpty()) {
-				for(UMLOperation operation : addedOperations) {
+				if(calledOperations == null) {
+					calledOperations = operationsCalledByMappers(addedOperations, mappers);
+				}
+				for(UMLOperation operation : calledOperations) {
 					for(AbstractCall invocation : operationInvocations.computeIfAbsent(operation, UMLOperation::getAllOperationInvocations)) {
-						if(invocation.matchesOperation(addedOperation, operation, null, this) && indirectCall(operation, mappers, indirectCalls)) {
+						if(invocation.matchesOperation(addedOperation, operation, null, this)) {
 							addedOperationInvocations.add(invocation);
 						}
 					}
 					for(AbstractCall creation : operationCreations.computeIfAbsent(operation, UMLOperation::getAllCreations)) {
-						if(addedOperation.getClassName().endsWith("." + creation.getName()) && indirectCall(operation, mappers, indirectCalls)) {
+						if(addedOperation.getClassName().endsWith("." + creation.getName())) {
 							addedOperationInvocations.add(creation);
 						}
 					}

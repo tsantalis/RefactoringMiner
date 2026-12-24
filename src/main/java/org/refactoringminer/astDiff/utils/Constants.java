@@ -902,6 +902,10 @@ public class Constants {
     public final String PREPROC_ELSE = "preproc_else";
     public final String PREPROC_DEFINED = "preproc_defined";
     public final String PREPROC_CALL = "preproc_call";
+    public final String PREPROC_DEF = "preproc_def";
+    public final String PREPROC_FUNCTION_DEF = "preproc_function_def";
+    public final String PREPROC_PARAMS = "preproc_params";
+    public final String PREPROC_ARG = "preproc_arg";
     private static final String PREPROC_PREFIX = "preproc_";
     public final String CHAR_LITERAL = "char_literal";
     public final String RAW_STRING_LITERAL = "raw_string_literal";

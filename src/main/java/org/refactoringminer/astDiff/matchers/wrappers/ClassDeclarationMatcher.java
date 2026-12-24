@@ -531,8 +531,12 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                     else
                         matchRenamedConditionOperand(srcStatement.getChild(1), dstStatement.getChild(1), mappingStore);
                 }
-                else if(!mappingStore.isSrcMapped(srcStatement) && !mappingStore.isDstMapped(dstStatement))
-                    mappingStore.addMappingRecursively(srcStatement, dstStatement);
+                else if(!mappingStore.isSrcMapped(srcStatement) && !mappingStore.isDstMapped(dstStatement)) {
+                    if(macroDefinition(srcStatement, LANG1) && macroDefinition(dstStatement, LANG2))
+                        matchMacroDefinition(srcStatement, dstStatement, mappingStore);
+                    else
+                        mappingStore.addMappingRecursively(srcStatement, dstStatement);
+                }
             }
         }
         if(classDiff.getForwardDeclarationListDiff().isPresent()) {
@@ -970,6 +974,31 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 }
             }
         }
+    }
+
+    private boolean macroDefinition(Tree tree, Constants LANG) {
+        return tree != null && (tree.getType().name.equals(LANG.PREPROC_DEF) || tree.getType().name.equals(LANG.PREPROC_FUNCTION_DEF));
+    }
+
+    //the parts of a changed macro definition by their types, as the definitions may have different parts, i.e., a comment after the body or added parameters
+    private void matchMacroDefinition(Tree srcDefinition, Tree dstDefinition, ExtendedMultiMappingStore mappingStore) {
+        if(srcDefinition.getType().equals(dstDefinition.getType()))
+            mappingStore.addMapping(srcDefinition, dstDefinition);
+        //the #define and the name of the macro
+        for(int i = 0; i < 2 && i < srcDefinition.getChildren().size() && i < dstDefinition.getChildren().size(); i++)
+            mappingStore.addMapping(srcDefinition.getChild(i), dstDefinition.getChild(i));
+        Pair<Tree, Tree> parameters = findPairOfType(srcDefinition, dstDefinition, LANG1.PREPROC_PARAMS, LANG2.PREPROC_PARAMS);
+        if(parameters != null) {
+            if(parameters.first.isIsoStructuralTo(parameters.second))
+                mappingStore.addMappingRecursively(parameters.first, parameters.second);
+            else {
+                mappingStore.addMapping(parameters.first, parameters.second);
+                new LeafMatcher(LANG1, LANG2).match(parameters.first, parameters.second, mappingStore);
+            }
+        }
+        Pair<Tree, Tree> bodies = findPairOfType(srcDefinition, dstDefinition, LANG1.PREPROC_ARG, LANG2.PREPROC_ARG);
+        if(bodies != null)
+            mappingStore.addMapping(bodies.first, bodies.second);
     }
 
     private boolean conditionalBranch(Tree tree, Constants LANG) {

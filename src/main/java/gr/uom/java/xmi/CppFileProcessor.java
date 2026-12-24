@@ -545,8 +545,8 @@ public class CppFileProcessor {
 		}
 	}
 
-	//CDT gives only the conditional directives of the branches that are not taken, i.e., #ifdef __GNUC__ #pragma GCC diagnostic push #endif without __GNUC__,
-	//so the other directives in these branches are found in the source text
+	//CDT gives only the conditional directives of some branches that are not taken, i.e., #ifdef __GNUC__ #pragma GCC diagnostic push #endif without __GNUC__,
+	//so the other directives in these branches are found in the source text, except those that CDT gives
 	private List<UMLPreprocessorStatement> inactiveDirectives(String sourceFolder, IASTPreprocessorStatement[] statements) {
 		List<int[]> spans = new ArrayList<>();
 		Deque<int[]> open = new ArrayDeque<>();
@@ -575,6 +575,11 @@ public class CppFileProcessor {
 		}
 		List<UMLPreprocessorStatement> directives = new ArrayList<>();
 		Set<Integer> found = new HashSet<>();
+		for(IASTPreprocessorStatement statement : statements) {
+			if(isPartOfFile(statement) && statement.getFileLocation() != null) {
+				found.add(statement.getFileLocation().getNodeOffset());
+			}
+		}
 		for(int[] span : spans) {
 			boolean inBlockComment = false;
 			int lineStart = span[0];
@@ -586,7 +591,7 @@ public class CppFileProcessor {
 				String line = fileContent.substring(lineStart, lineEnd);
 				String trimmed = line.strip();
 				if(!inBlockComment && trimmed.startsWith("#") && found.add(lineStart + line.indexOf('#'))) {
-					UMLPreprocessorStatement directive = inactiveDirective(sourceFolder, lineStart + line.indexOf('#'), trimmed.substring(1).strip());
+					UMLPreprocessorStatement directive = inactiveDirective(sourceFolder, lineStart + line.indexOf('#'));
 					if(directive != null) {
 						directives.add(directive);
 						lineEnd = Math.max(lineEnd, directive.getLocationInfo().getEndOffset() - 1);
@@ -621,8 +626,10 @@ public class CppFileProcessor {
 	}
 
 	//a #pragma, #define, #undef, #include or #error of a branch that is not taken, with the values CDT gives for an active one
-	private UMLPreprocessorStatement inactiveDirective(String sourceFolder, int start, String text) {
+	private UMLPreprocessorStatement inactiveDirective(String sourceFolder, int start) {
 		int end = directiveLineEnd(start);
+		//the lines of a directive continued with a backslash are joined, i.e., the body of a macro
+		String text = fileContent.substring(start + 1, end).replaceAll("\\s*\\\\\\r?\\n\\s*", " ").strip();
 		LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, start, end - start, end, CodeElementType.PREPROCESSOR_DIRECTIVE, fileContent);
 		String keyword = text.split("[\\s(<\"]", 2)[0];
 		String rest = text.substring(keyword.length()).strip();

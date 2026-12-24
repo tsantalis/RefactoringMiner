@@ -1998,6 +1998,34 @@ class CppFileProcessorTest {
 				.toList());
 	}
 
+	@Test
+	void modelsDirectivesOfInactiveBranchesOnceWithTheirWholeValue() {
+		UMLClass before = findClass(processCppModel("src/sample.c", inactiveMacro("while (row < last_row)")).getClassList(), "sample");
+		UMLClass after = findClass(processCppModel("src/sample.c", inactiveMacro("for (row = 1; row < height; ++row)")).getClassList(), "sample");
+
+		assertEquals(List.of(Directive.IF, Directive.INCLUDE, Directive.DEFINE, Directive.UNDEF, Directive.ENDIF), before.getPreprocessorStatements().stream()
+				.map(UMLPreprocessorStatement::getType)
+				.toList());
+		UMLPreprocessorStatementListDiff diff = new UMLPreprocessorStatementListDiff(before.getPreprocessorStatements(), after.getPreprocessorStatements());
+		assertEquals(List.of("FILTER_LINE"), diff.getChangedStatements().stream()
+				.map(pair -> pair.getLeft().getName().get())
+				.toList());
+		assertTrue(diff.getCommonStatements().stream().noneMatch(pair -> pair.getLeft().getType() == Directive.DEFINE));
+	}
+
+	private static String inactiveMacro(String loop) {
+		return String.join("\n",
+				"#if defined(USE_DSP)",
+				"#include <assert.h>",
+				"#define FILTER_LINE(PREDS) do { \\",
+				"    " + loop + " { \\",
+				"      filter(PREDS); \\",
+				"    } \\",
+				"  } while (0)",
+				"#undef FILTER_LINE",
+				"#endif") + "\n";
+	}
+
 	private static void assertContainsLocation(List<LocationInfo> locations, int startOffset, int length) {
 		assertTrue(locations.stream().anyMatch(location ->
 				location.getStartOffset() == startOffset && location.getLength() == length),

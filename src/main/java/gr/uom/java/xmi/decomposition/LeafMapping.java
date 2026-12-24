@@ -921,6 +921,15 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				int depthDiff1 = Math.abs(this.getFragment1().getDepth() - this.getFragment2().getDepth());
 				int depthDiff2 = Math.abs(o.getFragment1().getDepth() - o.getFragment2().getDepth());
 				if(depthDiff1 != depthDiff2) {
+					//the same call before identical statements distinguishes them better than their depth, i.e., yield break;
+					//after uploadStatus.currentRequest.Dispose(); -> uploadStatus.request.Dispose(); in a deleted loop (Vivista 7a40ab17)
+					if(this.getReplacements().isEmpty() && o.getReplacements().isEmpty()) {
+						boolean sameCallInPreviousStatement1 = this.sameCallInPreviousStatement();
+						boolean sameCallInPreviousStatement2 = o.sameCallInPreviousStatement();
+						if(sameCallInPreviousStatement1 != sameCallInPreviousStatement2) {
+							return sameCallInPreviousStatement1 ? -1 : 1;
+						}
+					}
 					return Integer.valueOf(depthDiff1).compareTo(Integer.valueOf(depthDiff2));
 				}
 				else {
@@ -1675,6 +1684,15 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			}
 		}
 		return false;
+	}
+
+	//the previous statements call the same method with identical arguments, but possibly on a different object
+	private boolean sameCallInPreviousStatement() {
+		AbstractCodeFragment previous1 = neighbour(getFragment1(), -1);
+		AbstractCodeFragment previous2 = neighbour(getFragment2(), -1);
+		AbstractCall call1 = previous1 != null ? callStatement(previous1) : null;
+		AbstractCall call2 = previous2 != null ? callStatement(previous2) : null;
+		return call1 != null && call2 != null && call1.identicalName(call2) && call1.arguments().equals(call2.arguments());
 	}
 
 	private static AbstractCall callStatement(AbstractCodeFragment fragment) {

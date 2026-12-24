@@ -316,6 +316,28 @@ public class TestStatementMappings {
 	}
 
 	@Test
+	public void testIdenticalStatementWithBetterMatch() throws Exception {
+		final List<String> actual = new ArrayList<>();
+		String path = "io/netty/channel/uring/AbstractIoUringChannel.java";
+		Map<String, String> fileContentsBefore = new LinkedHashMap<String, String>();
+		Map<String, String> fileContentsCurrent = new LinkedHashMap<String, String>();
+		fileContentsBefore.put(path, FileUtils.readFileToString(new File(EXPECTED_PATH + "AbstractIoUringChannel-v1.txt")));
+		fileContentsCurrent.put(path, FileUtils.readFileToString(new File(EXPECTED_PATH + "AbstractIoUringChannel-v2.txt")));
+		UMLModel parentUMLModel = GitHistoryRefactoringMinerImpl.createModel(fileContentsBefore, new LinkedHashSet<String>());
+		UMLModel currentUMLModel = GitHistoryRefactoringMinerImpl.createModel(fileContentsCurrent, new LinkedHashSet<String>());
+		UMLModelDiff modelDiff = parentUMLModel.diff(currentUMLModel);
+		for(UMLClassDiff classDiff : modelDiff.getCommonClassDiffList()) {
+			for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
+				if(mapper.getContainer1().getName().equals("readComplete") && mapper.getContainer2().getName().equals("readComplete")) {
+					mapperInfo(mapper, actual);
+				}
+			}
+		}
+		List<String> expected = IOUtils.readLines(new FileReader(EXPECTED_PATH + "netty-issue-1197.txt"));
+		Assertions.assertTrue(expected.size() == actual.size() && expected.containsAll(actual) && actual.containsAll(expected));
+	}
+
+	@Test
 	public void testDuplicatedExtractMethodStatementMappings() throws Exception {
 		GitHistoryRefactoringMinerImpl miner = new GitHistoryRefactoringMinerImpl();
 		final List<String> actual = new ArrayList<>();

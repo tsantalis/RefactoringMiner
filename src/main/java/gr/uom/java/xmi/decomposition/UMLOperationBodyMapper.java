@@ -12340,19 +12340,19 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return mappings.size() > 1 && mappings.equals(commonParentMappings);
 	}
 
-	//the candidates for leaf2 whose fragment1 has no strictly better match, in both parent edit distance and line distance, to another unmatched identical statement,
-	//i.e., the last statement of an unchanged block is not matched to its identical statement added elsewhere
+	//a statement is not a candidate for leaf2, when it matches better another identical statement, which is not matched yet and has no better match itself,
+	//i.e., ioState &= ~READ_SCHEDULED; in the unchanged else if (--numOutstandingReads == 0) and not in the added if ((flags & Native.IORING_CQE_F_MORE) == 0) (netty #1197)
 	private List<LeafMapping> candidatesWithoutBetterMatch(TreeSet<LeafMapping> mappingSet, AbstractCodeFragment leaf2, List<? extends AbstractCodeFragment> leaves2,
 			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) {
 		List<LeafMapping> candidates = new ArrayList<>();
 		for(LeafMapping mapping : mappingSet) {
 			double parentEditDistanceSum = mapping.levelParentEditDistanceSum();
-			int lineDistance = lineDistanceFromExistingMappings1(mapping).getMiddle();
 			boolean betterMatch = false;
 			for(AbstractCodeFragment other2 : leaves2) {
 				if(!other2.equals(leaf2) && !alreadyMatched2(other2) && other2.getString().equals(leaf2.getString())) {
 					LeafMapping alternative = createLeafMapping(mapping.getFragment1(), other2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
-					if(alternative.levelParentEditDistanceSum() < parentEditDistanceSum && lineDistanceFromExistingMappings1(alternative).getMiddle() < lineDistance) {
+					if(alternative.levelParentEditDistanceSum() < parentEditDistanceSum &&
+							isBestMatchOfFragment2(alternative, mappingSet, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) {
 						betterMatch = true;
 						break;
 					}
@@ -12363,6 +12363,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 		}
 		return candidates.isEmpty() ? new ArrayList<>(mappingSet) : candidates;
+	}
+
+	private boolean isBestMatchOfFragment2(LeafMapping mapping, TreeSet<LeafMapping> mappingSet,
+			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) {
+		for(LeafMapping candidate : mappingSet) {
+			AbstractCodeFragment fragment1 = candidate.getFragment1();
+			if(!fragment1.equals(mapping.getFragment1()) &&
+					createLeafMapping(fragment1, mapping.getFragment2(), parameterToArgumentMap, equalNumberOfAssertions, isomorphic).compareTo(mapping) < 0) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private Triple<Integer, Integer, Integer> lineDistanceFromExistingMappings1(AbstractCodeMapping mapping) {

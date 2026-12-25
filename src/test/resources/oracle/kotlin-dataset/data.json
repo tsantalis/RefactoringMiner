@@ -1260,12 +1260,19 @@
         "type": "Rename Variable",
         "description": "Rename Variable task1SecondTime : Inferred to initial : Inferred in method public getTask_repositoryCachesAfterFirstApiCall() from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepositoryTest",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable task2SecondTime : Inferred to second : Inferred in method public getTask_repositoryCachesAfterFirstApiCall() from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepositoryTest",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable task1SecondTime : Inferred to second : Inferred in method public getTask_repositoryCachesAfterFirstApiCall() from class com.example.android.architecture.blueprints.todoapp.data.source.DefaultTasksRepositoryTest",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

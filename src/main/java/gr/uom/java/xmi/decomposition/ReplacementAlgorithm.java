@@ -2708,12 +2708,14 @@ public class ReplacementAlgorithm {
 					}
 				}
 			}
+			//i.e., selectionToolButton.activeTool = currentToolIsSelect; and selectionToolButton.activeTool = false; (EditorXR 88be3bab)
+			boolean sameAssignedVariable = LeafMapping.sameAssignedVariable(statement1, statement2);
 			if((statement2.getString().endsWith("true;\n") && statement1.getString().endsWith("Boolean.TRUE;\n")) ||
-					(statement2.getString().endsWith("false;\n") && statement1.getString().endsWith("Boolean.FALSE;\n"))) {
+					(statement2.getString().endsWith("false;\n") && statement1.getString().endsWith("Boolean.FALSE;\n")) || sameAssignedVariable) {
 				findReplacements(variables1, booleanLiterals2, replacementInfo, ReplacementType.BOOLEAN_REPLACED_WITH_VARIABLE, container1, container2, classDiff);
 			}
 			if((statement1.getString().endsWith("true;\n") && statement2.getString().endsWith("Boolean.TRUE;\n")) ||
-					(statement1.getString().endsWith("false;\n") && statement2.getString().endsWith("Boolean.FALSE;\n"))) {
+					(statement1.getString().endsWith("false;\n") && statement2.getString().endsWith("Boolean.FALSE;\n")) || sameAssignedVariable) {
 				findReplacements(booleanLiterals1, variables2, replacementInfo, ReplacementType.BOOLEAN_REPLACED_WITH_VARIABLE, container1, container2, classDiff);
 			}
 			if((statement1.getString().endsWith("true;\n") && statement2.getString().endsWith("false;\n")) ||

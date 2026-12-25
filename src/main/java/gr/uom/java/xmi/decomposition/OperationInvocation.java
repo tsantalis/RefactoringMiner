@@ -105,6 +105,7 @@ import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstExpr;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstMemberProp;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstSuperProp;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstTsType;
+import com.caoccao.javet.swc4j.ast.miscs.Swc4jAstOptCall;
 import com.caoccao.javet.swc4j.ast.module.Swc4jAstImport;
 import com.caoccao.javet.swc4j.ast.ts.Swc4jAstTsTypeParamInstantiation;
 
@@ -1561,7 +1562,16 @@ public class OperationInvocation extends AbstractCall {
 
 	public OperationInvocation(String sourceFolder, String filePath, Swc4jAstCallExpr invocation, VariableDeclarationContainer container, String fileContent) {
 		super(sourceFolder, filePath, invocation, CodeElementType.METHOD_INVOCATION, container, fileContent);
-		ISwc4jAstCallee callee = invocation.getCallee();
+		processCall(sourceFolder, filePath, invocation.getCallee(), invocation.getArgs(), invocation.getTypeArgs(), fileContent);
+	}
+
+	//the call of an optional chain, i.e., foo?.(args), foo?.bar(args) and foo.bar?.(args)
+	public OperationInvocation(String sourceFolder, String filePath, Swc4jAstOptChainExpr optChain, Swc4jAstOptCall invocation, VariableDeclarationContainer container, String fileContent) {
+		super(sourceFolder, filePath, optChain, CodeElementType.METHOD_INVOCATION, container, fileContent);
+		processCall(sourceFolder, filePath, invocation.getCallee(), invocation.getArgs(), invocation.getTypeArgs(), fileContent);
+	}
+
+	private void processCall(String sourceFolder, String filePath, ISwc4jAstCallee callee, List<Swc4jAstExprOrSpread> args, Optional<Swc4jAstTsTypeParamInstantiation> typeArgs, String fileContent) {
 		if(callee instanceof Swc4jAstCallExpr callExpr) {
 			callee = callExpr.getCallee();
 		}
@@ -1569,7 +1579,6 @@ public class OperationInvocation extends AbstractCall {
 		//i.e., opts.exit.call(this, node, parent, ourScope) -> exit(node, parent, scope, this, state) (babel f9480b52),
 		//and Function.prototype.apply passes the elements of its second argument, so f.apply(thisArg, [a, b]) is f(a, b) and f.apply(thisArg, args) is f(...args),
 		//except a method named call or apply with a primitive literal as first argument, which is no thisArg, i.e., Hooks.call("hotbarDrop", ...) (pf2e d95fafc9)
-		List<Swc4jAstExprOrSpread> args = invocation.getArgs();
 		String spreadArgument = null;
 		if(callee instanceof Swc4jAstMemberExpr memberExpr && memberExpr.getProp() instanceof Swc4jAstIdentName ident &&
 				!args.isEmpty() && args.get(0).getSpread().isEmpty() && !primitiveLiteral(args.get(0).getExpr())) {
@@ -1674,7 +1683,6 @@ public class OperationInvocation extends AbstractCall {
 			this.arguments.add(spreadArgument);
 		}
 		this.numberOfArguments = this.arguments.size();
-		Optional<Swc4jAstTsTypeParamInstantiation> typeArgs = invocation.getTypeArgs();
 		if(typeArgs.isPresent()) {
 			List<ISwc4jAstTsType> typeArguments = typeArgs.get().getParams();
 			for(ISwc4jAstTsType typeArgument : typeArguments) {

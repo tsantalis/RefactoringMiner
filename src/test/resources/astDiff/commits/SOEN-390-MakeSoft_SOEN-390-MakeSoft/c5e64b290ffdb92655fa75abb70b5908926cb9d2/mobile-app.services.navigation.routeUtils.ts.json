@@ -908,20 +908,9 @@
   "firstParentType" : "statement_block",
   "secondParentType" : "statement_block",
   "firstPos" : 243,
-  "secondPos" : 839,
+  "secondPos" : 1143,
   "firstEndPos" : 257,
-  "secondEndPos" : 854
-}, {
-  "firstType" : "let",
-  "secondType" : "let",
-  "firstLabel" : "let",
-  "secondLabel" : "let",
-  "firstParentType" : "lexical_declaration",
-  "secondParentType" : "lexical_declaration",
-  "firstPos" : 243,
-  "secondPos" : 839,
-  "firstEndPos" : 246,
-  "secondEndPos" : 842
+  "secondEndPos" : 1171
 }, {
   "firstType" : "variable_declarator",
   "secondType" : "variable_declarator",
@@ -930,20 +919,20 @@
   "firstParentType" : "lexical_declaration",
   "secondParentType" : "lexical_declaration",
   "firstPos" : 247,
-  "secondPos" : 843,
+  "secondPos" : 1149,
   "firstEndPos" : 256,
-  "secondEndPos" : 853
+  "secondEndPos" : 1170
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "index",
-  "secondLabel" : "result",
+  "secondLabel" : "cursor",
   "firstParentType" : "variable_declarator",
   "secondParentType" : "variable_declarator",
   "firstPos" : 247,
-  "secondPos" : 843,
+  "secondPos" : 1149,
   "firstEndPos" : 252,
-  "secondEndPos" : 849
+  "secondEndPos" : 1155
 }, {
   "firstType" : "=",
   "secondType" : "=",
@@ -952,20 +941,20 @@
   "firstParentType" : "variable_declarator",
   "secondParentType" : "variable_declarator",
   "firstPos" : 253,
-  "secondPos" : 850,
+  "secondPos" : 1156,
   "firstEndPos" : 254,
-  "secondEndPos" : 851
+  "secondEndPos" : 1157
 }, {
   "firstType" : "number",
   "secondType" : "number",
   "firstLabel" : "0",
   "secondLabel" : "0",
   "firstParentType" : "variable_declarator",
-  "secondParentType" : "variable_declarator",
+  "secondParentType" : "pair",
   "firstPos" : 255,
-  "secondPos" : 852,
+  "secondPos" : 1167,
   "firstEndPos" : 256,
-  "secondEndPos" : 853
+  "secondEndPos" : 1168
 }, {
   "firstType" : ";",
   "secondType" : ";",
@@ -974,9 +963,9 @@
   "firstParentType" : "lexical_declaration",
   "secondParentType" : "lexical_declaration",
   "firstPos" : 256,
-  "secondPos" : 853,
+  "secondPos" : 1170,
   "firstEndPos" : 257,
-  "secondEndPos" : 854
+  "secondEndPos" : 1171
 }, {
   "firstType" : "lexical_declaration",
   "secondType" : "lexical_declaration",
@@ -1494,17 +1483,6 @@
   "secondPos" : 850,
   "firstEndPos" : 378,
   "secondEndPos" : 851
-}, {
-  "firstType" : "number",
-  "secondType" : "number",
-  "firstLabel" : "0",
-  "secondLabel" : "0",
-  "firstParentType" : "variable_declarator",
-  "secondParentType" : "variable_declarator",
-  "firstPos" : 379,
-  "secondPos" : 852,
-  "firstEndPos" : 380,
-  "secondEndPos" : 853
 }, {
   "firstType" : ";",
   "secondType" : ";",
@@ -2209,6 +2187,50 @@
   "secondPos" : 835,
   "firstEndPos" : 592,
   "secondEndPos" : 836
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "result",
+  "secondLabel" : "result",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 597,
+  "secondPos" : 843,
+  "firstEndPos" : 603,
+  "secondEndPos" : 849
+}, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 604,
+  "secondPos" : 850,
+  "firstEndPos" : 605,
+  "secondEndPos" : 851
+}, {
+  "firstType" : "number",
+  "secondType" : "number",
+  "firstLabel" : "0",
+  "secondLabel" : "0",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 606,
+  "secondPos" : 852,
+  "firstEndPos" : 607,
+  "secondEndPos" : 853
+}, {
+  "firstType" : ";",
+  "secondType" : ";",
+  "firstLabel" : ";",
+  "secondLabel" : ";",
+  "firstParentType" : "expression_statement",
+  "secondParentType" : "lexical_declaration",
+  "firstPos" : 607,
+  "secondPos" : 853,
+  "firstEndPos" : 608,
+  "secondEndPos" : 854
 }, {
   "firstType" : "do_statement",
   "secondType" : "do_statement",

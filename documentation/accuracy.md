@@ -14,7 +14,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|12752  | 13  | 209  | 0.999  | 0.984|
+|**Total**|12751  | 13  | 209  | 0.999  | 0.984|
 |Extract Method|1021  |  1  | 20  | 0.999  | 0.981|
 |Rename Class|56  |  0  |  2  | 1.000  | 0.966|
 |Move Attribute|260  |  0  |  8  | 1.000  | 0.970|
@@ -44,7 +44,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Extract Attribute|32  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|147  |  0  |  0  | 1.000  | 1.000|
 |Inline Attribute| 9  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|348  |  2  | 11  | 0.994  | 0.969|
+|Rename Variable|349  |  2  | 11  | 0.994  | 0.969|
 |Rename Parameter|513  |  2  | 24  | 0.996  | 0.955|
 |Rename Attribute|149  |  0  |  7  | 1.000  | 0.955|
 |Merge Variable| 6  |  0  |  0  | 1.000  | 1.000|
@@ -90,7 +90,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Remove Attribute Modifier|142  |  0  |  0  | 1.000  | 1.000|
 |Add Variable Modifier|135  |  0  |  0  | 1.000  | 1.000|
 |Add Parameter Modifier|134  |  0  |  0  | 1.000  | 1.000|
-|Remove Variable Modifier|70  |  0  |  0  | 1.000  | 1.000|
+|Remove Variable Modifier|69  |  0  |  0  | 1.000  | 1.000|
 |Remove Parameter Modifier|41  |  0  |  0  | 1.000  | 1.000|
 |Change Class Access Modifier|78  |  0  |  0  | 1.000  | 1.000|
 |Add Class Modifier|37  |  0  |  0  | 1.000  | 1.000|
@@ -110,7 +110,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Merge Catch| 2  |  0  |  0  | 1.000  | 1.000|
 |Merge Method| 3  |  0  |  0  | 1.000  | 1.000|
 |Split Method| 6  |  0  |  0  | 1.000  | 1.000|
-|Move Code|28  |  0  |  0  | 1.000  | 1.000|
+|Move Code|27  |  0  |  0  | 1.000  | 1.000|
 |Assert Throws|14  |  0  |  0  | 1.000  | 1.000|
 |Try With Resources| 4  |  0  |  0  | 1.000  | 1.000|
 |Replace Generic With Diamond|77  |  0  |  0  | 1.000  | 1.000|
@@ -317,7 +317,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2206  |  2  |  0  | 0.999  | 1.000|
+|**Total**|2205  |  2  |  0  | 0.999  | 1.000|
 |Extract Method|11  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|43  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute|55  |  0  |  0  | 1.000  | 1.000|
@@ -344,7 +344,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Extract Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|19  |  0  |  0  | 1.000  | 1.000|
 |Inline Attribute| 3  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|84  |  0  |  0  | 1.000  | 1.000|
+|Rename Variable|83  |  0  |  0  | 1.000  | 1.000|
 |Rename Parameter|76  |  0  |  0  | 1.000  | 1.000|
 |Rename Attribute|80  |  1  |  0  | 0.988  | 1.000|
 |Merge Parameter| 1  |  0  |  0  | 1.000  | 1.000|

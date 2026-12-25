@@ -1409,9 +1409,10 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
 
     //the statement contains members (operations and attributes) of anonymous classes, which the model pairs through the anonymous class diffs,
     //so its leaves are not mapped across members, i.e., start: message => `${message.author}, ` is not mapped to retry: (message: Message) => `${message.author}, `
+    //unless the statement itself is mapped across members, i.e., extracted from run() to writeResponseToConnection() of the same anonymous class (voltdb 669e0722)
     private void matchLeavesWithinCorrespondingMembers(Tree srcTree, Tree dstTree, Tree srcStatementNode, Tree dstStatementNode, ExtendedMultiMappingStore mappingStore) {
         AnonymousClassMembers members = anonymousClassMembers();
-        if (members.isEmpty()) {
+        if (members.isEmpty() || members.crossMember(srcStatementNode, dstStatementNode)) {
             new IgnoringCommentsLeafMatcher(LANG1, LANG2).match(srcStatementNode, dstStatementNode, mappingStore);
             return;
         }

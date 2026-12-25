@@ -4203,6 +4203,13 @@ public class StringBasedHeuristics {
 					return true;
 				}
 			}
+			//the type is written only in one of the declarations, and thus it cannot support the match of declarations having everything replaced,
+			//i.e., var shiftHeld = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift); and bool shouldDragNotes = (timeline.selectedNotes.Count > 0) || iconUnderMouse; (NotReaper 086df417)
+			//but not when a JavaScript declaration, which cannot have a type, is migrated to TypeScript, i.e., const disallowed_values = self[not_name]; and const disallowedValues: string[] = this.filterJson[notName]; (matrix-js-sdk 17dc1bda)
+			if(type1.isInferred() != type2.isInferred() && PathFileUtils.isJavaScriptFile(v1.getLocationInfo().getFilePath()) == PathFileUtils.isJavaScriptFile(v2.getLocationInfo().getFilePath()) && variableRename && initializer1 != null && initializer2 != null &&
+					!LeafMapping.commonNames(initializer1, initializer2)) {
+				return true;
+			}
 			//a scalar and an array of the same class type are different types, i.e., String sha512 = Util.getSHA512(x) -> String[] parts = IdentityMemo.get(x, Block::statementParts)
 			if(typeReplacement && (!type1.compatibleTypes(type2) || type1.getArrayDimension() != type2.getArrayDimension()) && variableRename && (initializerReplacement || nullInitializer || zeroArgumentClassInstantiation || classInstantiationArgumentReplacement)) {
 				return true;

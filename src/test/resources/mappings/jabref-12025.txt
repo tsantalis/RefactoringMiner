@@ -9,7 +9,7 @@ line range:85-85==line range:86-86
 line range:83-86==line range:84-87
 public fetchAndMerge(entry BibEntry, fields List<Field>) : void -> private handleFetchException(exception Exception, fetcher WebFetcher) : void
 line range:91-91==line range:99-99
-line range:93-93==line range:100-103
+line range:97-97==line range:100-103
 public fetchAndMerge(entry BibEntry, fields List<Field>) : void -> private notifyNoInfo(entry BibEntry) : void
 line range:87-87==line range:93-95
 public fetchAndMerge(entry BibEntry, fields List<Field>) : void -> private fetchAndMergeEntry(entry BibEntry, field Field) : void

@@ -30,6 +30,7 @@ import com.caoccao.javet.swc4j.ast.expr.Swc4jAstIdent;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstClassExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstMemberExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstNewExpr;
+import com.caoccao.javet.swc4j.ast.expr.Swc4jAstOptChainExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstParenExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstThisExpr;
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstTpl;
@@ -46,6 +47,7 @@ import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstRegex;
 import com.caoccao.javet.swc4j.ast.expr.lit.Swc4jAstStr;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAst;
 import com.caoccao.javet.swc4j.ast.interfaces.ISwc4jAstExpr;
+import com.caoccao.javet.swc4j.ast.miscs.Swc4jAstOptCall;
 import com.caoccao.javet.swc4j.ast.miscs.Swc4jAstTplElement;
 import com.caoccao.javet.swc4j.ast.pat.Swc4jAstBindingIdent;
 import com.caoccao.javet.swc4j.ast.stmt.Swc4jAstBlockStmt;
@@ -200,13 +202,28 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 
 	public Swc4jAstVisitorResponse visitThisExpr(Swc4jAstThisExpr node) {
 		//the callee of a call is not a variable, i.e., this.getLastError in this.getLastError(), like in Java
-		boolean callee = node.getParent() instanceof Swc4jAstMemberExpr memberExpr &&
-				memberExpr.getParent() instanceof Swc4jAstCallExpr call && call.getCallee() == memberExpr;
+		boolean callee = node.getParent() instanceof Swc4jAstMemberExpr memberExpr && calledMember(memberExpr);
 		if(node.getParent() instanceof Swc4jAstMemberExpr && !callee) {
 			LeafExpression varDeclarator = new LeafExpression(sourceFolder, filePath, node.getParent(), CodeElementType.SIMPLE_NAME, container, fileContent);
 			addVariable(varDeclarator);
 		}
 		return super.visitThisExpr(node);
+	}
+
+	//the member expression is the callee of a call, i.e., foo.bar in foo.bar(), foo?.bar() and foo.bar?.()
+	private static boolean calledMember(Swc4jAstMemberExpr member) {
+		return member.getParent() instanceof Swc4jAstOptChainExpr optChain ? callee(optChain.getParent()) == member : callee(member.getParent()) == member;
+	}
+
+	//the function called by a regular or optional call, i.e., foo in foo() and foo?.(), and foo.bar in foo?.bar()
+	private static ISwc4jAst callee(ISwc4jAst call) {
+		if(call instanceof Swc4jAstCallExpr callExpr) {
+			return callExpr.getCallee();
+		}
+		if(call instanceof Swc4jAstOptCall optCall) {
+			return optCall.getCallee() instanceof Swc4jAstOptChainExpr optChain && optChain.getBase() instanceof Swc4jAstMemberExpr member ? member : optCall.getCallee();
+		}
+		return null;
 	}
 
 	//a member expression inside another member expression is already added by visitMemberExpr, i.e., this.field in this.field.bar()
@@ -222,7 +239,7 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 		if(parent instanceof Swc4jAstNewExpr newExpr && newExpr.getCallee() == node) {
 			return false;
 		}
-		if(parent instanceof Swc4jAstCallExpr call && call.getCallee() == node) {
+		if(callee(parent) == node) {
 			return false;
 		}
 		return !(parent instanceof com.caoccao.javet.swc4j.ast.stmt.Swc4jAstClassDecl) && !(parent instanceof Swc4jAstClassExpr);
@@ -255,7 +272,7 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 	//the member expression of a receiver is a variable, like for a declared receiver, unless it is the callee of a call,
 	//i.e., DeviceVerification.BLOCKED replaced by DeviceVerification.Blocked (matrix-js-sdk 17dc1bda deviceinfo.ts)
 	private void addMemberExpressionOfReceiver(Swc4jAstIdent node) {
-		if(node.getParent() instanceof Swc4jAstMemberExpr receiver && receiver.getObj() == node && !(receiver.getParent() instanceof Swc4jAstCallExpr)) {
+		if(node.getParent() instanceof Swc4jAstMemberExpr receiver && receiver.getObj() == node && !calledMember(receiver)) {
 			LeafExpression memberExpr = new LeafExpression(sourceFolder, filePath, receiver, CodeElementType.SIMPLE_NAME, container, fileContent);
 			addVariable(memberExpr);
 		}
@@ -268,7 +285,7 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 		if(activeVariableDeclarations.containsKey(identifier) && !typeLiteralKey) {
 			LeafExpression name = new LeafExpression(sourceFolder, filePath, node, CodeElementType.SIMPLE_NAME, container, fileContent);
 			variables.add(name);
-			if(node.getParent() instanceof Swc4jAstMemberExpr && !(node.getParent().getParent() instanceof Swc4jAstCallExpr)) {
+			if(node.getParent() instanceof Swc4jAstMemberExpr member && !calledMember(member)) {
 				LeafExpression memberExpr = new LeafExpression(sourceFolder, filePath, node.getParent(), CodeElementType.SIMPLE_NAME, container, fileContent);
 				addVariable(memberExpr);
 				//the name of the property of a variable declared with a type reference, like the name of a field access in Java, i.e., isColumnstore in return action.isColumnstore
@@ -292,9 +309,9 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 			variables.add(name);
 			addMemberExpressionOfReceiver(node);
 		}
-		else if(node.getParent() instanceof Swc4jAstExprOrSpread expr && expr.getParent() instanceof Swc4jAstCallExpr call && call.getArgs().contains(expr)) {
+		else if(node.getParent() instanceof Swc4jAstExprOrSpread expr && callee(expr.getParent()) != null) {
 			//identifier is argument of call
-			if(call.getCallee() instanceof Swc4jAstMemberExpr memberExpr) {
+			if(callee(expr.getParent()) instanceof Swc4jAstMemberExpr memberExpr) {
 				String propName = memberExpr.getProp().toString();
 				if(propName.equals("flatMap") || propName.equals("map") || propName.equals("filter") || propName.equals("collect") || propName.equals("reduce")) {
 					// the identifier is a function name
@@ -303,7 +320,7 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 					methodInvocations.add(invocation);
 				}
 			}
-			else if(call.getCallee() instanceof Swc4jAstIdent ident) {
+			else if(callee(expr.getParent()) instanceof Swc4jAstIdent ident) {
 				String name = ident.getSym();
 				if(container instanceof ModuleContainer module) {
 					for(UMLImport imp : module.getNestedImports()) {
@@ -398,6 +415,15 @@ public class TypeScriptVisitor extends Swc4jAstVisitor implements ExpressionElem
 		OperationInvocation invocation = new OperationInvocation(sourceFolder, filePath, node, container, fileContent);
 		methodInvocations.add(invocation);
 		return super.visitCallExpr(node);
+	}
+
+	//an optional call is a method invocation, i.e., callRouter?.(calledName, captureMap['call']) (GitNexus 7999b6ba) and foo?.bar()
+	public Swc4jAstVisitorResponse visitOptChainExpr(Swc4jAstOptChainExpr node) {
+		if(node.getBase() instanceof Swc4jAstOptCall optCall) {
+			OperationInvocation invocation = new OperationInvocation(sourceFolder, filePath, node, optCall, container, fileContent);
+			methodInvocations.add(invocation);
+		}
+		return super.visitOptChainExpr(node);
 	}
 
 	public Swc4jAstVisitorResponse visitBinExpr(Swc4jAstBinExpr node) {

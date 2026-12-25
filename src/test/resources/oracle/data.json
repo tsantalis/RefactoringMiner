@@ -4737,6 +4737,13 @@
         "type": "Move Code",
         "description": "Move Code from public processFinishedCompilerWork(result AsyncCompilerResult) : ListenableFutureTask<?> to package createAdHocTransaction(plannedStmtBatch AdHocPlannedStmtBatch, c Connection) : void in class org.voltdb.ClientInterface",
         "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable buffer : ByteBuffer to buf : ByteBuffer in method private writeResponseToConnection(response ClientResponseImpl) : void from class org.voltdb.ClientInterface.processFinishedCompilerWork.ft.create.new Runnable",
+        "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
@@ -97033,7 +97040,7 @@
         "type": "Remove Variable Modifier",
         "description": "Remove Variable Modifier final in variable conn : Connection in method public searchForOtherClusters() : void from class com.hazelcast.cluster.impl.TcpIpJoiner",
         "comment": "<p>This is due to refactoring Extract And Move Method package sendSplitBrainJoinMessage(target Address) : JoinMessage extracted from public searchForOtherClusters() : void in class com.hazelcast.cluster.impl.TcpIpJoiner &amp; moved to class com.hazelcast.cluster.impl.AbstractJoiner<br />Connection conn is moved to the extracted method.</p>",
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
     }, {

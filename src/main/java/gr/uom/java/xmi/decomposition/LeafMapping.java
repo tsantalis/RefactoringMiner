@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.function.BiPredicate;
 
@@ -172,13 +173,17 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			return null;
 		}
 		List<AbstractStatement> statements = parent.getStatements();
-		//the index of the statement in its block, unless the block changed after the statement was added
+		int index = position(fragment, statements) + offset;
+		return index >= 0 && index < statements.size() ? statements.get(index) : null;
+	}
+
+	//the index of the statement in its block, unless the block changed after the statement was added
+	private static int position(AbstractCodeFragment fragment, List<AbstractStatement> statements) {
 		int position = fragment.getIndex();
 		if(position < 0 || position >= statements.size() || statements.get(position) != fragment) {
 			position = statements.indexOf(fragment);
 		}
-		int index = position + offset;
-		return index >= 0 && index < statements.size() ? statements.get(index) : null;
+		return position;
 	}
 
 	//the fragments, or the statements enclosing them, if both fragments are the only statements of their blocks,
@@ -403,6 +408,17 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 
 	@Override
 	public int compareTo(LeafMapping o) {
+		if(extractedOrInlinedCode) {
+			int calls = this.compareCalls(o);
+			if(calls != 0) {
+				return calls;
+			}
+			//the already mapped statements surrounding the fragments determine first the copy of extracted or inlined code
+			int mappedSurroundingStatements = this.compareMappedSurroundingStatements(o);
+			if(mappedSurroundingStatements != 0) {
+				return mappedSurroundingStatements;
+			}
+		}
 		CompositeReplacement compositeReplacement1 = this.containsCompositeReplacement();
 		CompositeReplacement compositeReplacement2 = o.containsCompositeReplacement();
 		if(compositeReplacement1 != null || compositeReplacement2 != null) {
@@ -441,24 +457,6 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			if(renamedVariablesWithIdenticalInitializers1 >= 0 && renamedVariablesWithIdenticalInitializers2 >= 0 &&
 					renamedVariablesWithIdenticalInitializers1 != renamedVariablesWithIdenticalInitializers2) {
 				return -Integer.compare(renamedVariablesWithIdenticalInitializers1, renamedVariablesWithIdenticalInitializers2);
-			}
-			int identicalArguments1 = this.identicalArgumentsOfSameCall();
-			int identicalArguments2 = o.identicalArgumentsOfSameCall();
-			//the calls to the same method with as many identical arguments are distinguished by the statements before them, which assign one of the arguments and are already mapped to each other,
-			//i.e., ExportTextureTransform(...) after pbr.MetallicRoughnessTexture = ExportTextureInfo(...) (cvr-sdk-unity f0a0c3a1)
-			if(identicalArguments1 > 0 && identicalArguments1 == identicalArguments2) {
-				//the when entries of the calls, i.e., listener.onHprofRecord(recordPosition, record) -> listener.onHprofRecord(recordPosition, reusedClassSkipContentRecord)
-				//in readClassSkipContentRecord -> { ... } (leakcanary 297fa598)
-				boolean callInIdenticalWhenEntry1 = this.identicalWhenEntry();
-				boolean callInIdenticalWhenEntry2 = o.identicalWhenEntry();
-				if(callInIdenticalWhenEntry1 != callInIdenticalWhenEntry2) {
-					return callInIdenticalWhenEntry1 ? -1 : 1;
-				}
-				boolean previousAssignmentsOfArgumentMapped1 = this.previousAssignmentsOfArgumentMapped();
-				boolean previousAssignmentsOfArgumentMapped2 = o.previousAssignmentsOfArgumentMapped();
-				if(previousAssignmentsOfArgumentMapped1 != previousAssignmentsOfArgumentMapped2) {
-					return previousAssignmentsOfArgumentMapped1 ? -1 : 1;
-				}
 			}
 			double distance1 = this.editDistance();
 			double distance2 = o.editDistance();
@@ -808,27 +806,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				if(identicalWhenEntry1 != identicalWhenEntry2) {
 					return identicalWhenEntry1 ? -1 : 1;
 				}
-				//the statements of reordered or inserted switch cases follow their cases, i.e., break; of case SettingsFrame.ENABLE_PUSH (jetty 420ec7cc)
-				int identicalSwitchCases1 = extractedOrInlinedCode ? this.identicalSwitchCases() : 0;
-				int identicalSwitchCases2 = extractedOrInlinedCode ? o.identicalSwitchCases() : 0;
-				if(identicalSwitchCases1 != identicalSwitchCases2) {
-					return Integer.compare(identicalSwitchCases2, identicalSwitchCases1);
-				}
-				//identical statements in extracted or inlined code belong to the copy with the already mapped statements,
-				//i.e., return false; in the loop before the mapped testIndex++; in DataStructuresTiming (java-algorithms-implementation ab98bcac)
-				if(extractedOrInlinedCode && this.getReplacements().isEmpty() && o.getReplacements().isEmpty()) {
-					int mappedSurroundingStatements = this.compareMappedSurroundingStatements(o);
-					if(mappedSurroundingStatements != 0) {
-						return mappedSurroundingStatements;
-					}
-					//an if within a for is closer to an if within an if within a for, than to an if within an if (tensorflow c55f79bc)
-					int commonEnclosingTypes1 = this.commonEnclosingStatementTypes();
-					int commonEnclosingTypes2 = o.commonEnclosingStatementTypes();
-					if(commonEnclosingTypes1 != commonEnclosingTypes2) {
-						return Integer.compare(commonEnclosingTypes2, commonEnclosingTypes1);
-					}
-				}
-				if(!extractedOrInlinedCode && this.identicalFragments() && o.identicalFragments()) {
+				if(this.identicalFragments() && o.identicalFragments()) {
 					int surroundingCode = this.compareSurroundingCode(o);
 					if(surroundingCode != 0) {
 						return surroundingCode;
@@ -954,15 +932,6 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				int depthDiff1 = Math.abs(this.getFragment1().getDepth() - this.getFragment2().getDepth());
 				int depthDiff2 = Math.abs(o.getFragment1().getDepth() - o.getFragment2().getDepth());
 				if(depthDiff1 != depthDiff2) {
-					//the same call before identical statements distinguishes them better than their depth, i.e., yield break;
-					//after uploadStatus.currentRequest.Dispose(); -> uploadStatus.request.Dispose(); in a deleted loop (Vivista 7a40ab17)
-					if(this.getReplacements().isEmpty() && o.getReplacements().isEmpty()) {
-						boolean sameCallInPreviousStatement1 = this.sameCallInPreviousStatement();
-						boolean sameCallInPreviousStatement2 = o.sameCallInPreviousStatement();
-						if(sameCallInPreviousStatement1 != sameCallInPreviousStatement2) {
-							return sameCallInPreviousStatement1 ? -1 : 1;
-						}
-					}
 					return Integer.valueOf(depthDiff1).compareTo(Integer.valueOf(depthDiff2));
 				}
 				else {
@@ -1217,17 +1186,40 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return null;
 	}
 
-	//the comments in the innermost blocks enclosing the fragments determine the better mapping, and then the already mapped statements:
+	//the statement calling the same method with the same number of arguments is better than a statement calling a different method,
+	//i.e., getOrConnect(possibleAddress, true); -> Connection conn = getOrConnect(target, true); and not Connection conn = getConnection(possibleAddress); (hazelcast 204bf49c)
+	int compareCalls(LeafMapping o) {
+		if(this.sameCall() && o.differentCall()) {
+			return -1;
+		}
+		if(o.sameCall() && this.differentCall()) {
+			return 1;
+		}
+		//i.e., buffer.append(getSpecificObjCType(type)); -> buffer.append(getSpecificObjCType(returnType)); and not buffer.append(getFullLambdaName(binding)); (j2objc d05d92de)
+		if(this.sameCall() && o.sameCall()) {
+			return Boolean.compare(o.sameArgumentCalls(), this.sameArgumentCalls());
+		}
+		return 0;
+	}
+
+	//the code surrounding the identical statements determines the better mapping, and then the already mapped statements:
 	//starting from the fragments, the first enclosing statements that differ in their mapped neighbours, or in the agreement of the mapped statements
 	//in their parents, determine the better mapping
 	int compareMappedSurroundingStatements(LeafMapping o) {
-		if(!extractedOrInlinedCode || !this.identicalFragments() || !o.identicalFragments()) {
+		if(!extractedOrInlinedCode || this.identicalFragments() != o.identicalFragments() ||
+				!copies(this.getFragment1(), o.getFragment1()) || !copies(this.getFragment2(), o.getFragment2())) {
 			return 0;
 		}
-		//i.e., listener.result(result); in the blocks with // RECORD and // ANY OTHER (INCLUDING LITERALS) (orientdb b40adc25)
-		int identicalComments = Boolean.compare(o.identicalCommentsInBlock(), this.identicalCommentsInBlock());
-		if(identicalComments != 0) {
-			return identicalComments;
+		//the identical arguments of the same call are stronger evidence than the surrounding statements,
+		//i.e., bareProjects.add(proj); -> l.add(proj); and not ret.add(p); (jgit 6658f367)
+		int identicalArguments = Integer.compare(o.identicalReceiverAndArgumentsOfSameCall(), this.identicalReceiverAndArgumentsOfSameCall());
+		if(identicalArguments != 0) {
+			return identicalArguments;
+		}
+		//i.e., listener.result(result); under if(result instanceof OIdentifiable) (orientdb b40adc25)
+		int surroundingCode = this.identicalFragments() ? this.compareSurroundingCode(o) : 0;
+		if(surroundingCode != 0) {
+			return surroundingCode;
 		}
 		AbstractCodeFragment statement1 = getFragment1(), statement2 = getFragment2();
 		AbstractCodeFragment otherStatement1 = o.getFragment1(), otherStatement2 = o.getFragment2();
@@ -1264,7 +1256,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 
 	//the first difference in the code surrounding the identical statements determines the better mapping
 	private int compareSurroundingCode(LeafMapping o) {
-		//i.e., ::SetFocus(MainHWND()); of case WM_LBUTTONDOWN (notepad-plus-plus e85c3541)
+		//i.e., ::SetFocus(MainHWND()); of case WM_LBUTTONDOWN (notepad-plus-plus e85c3541), and break; of case SettingsFrame.ENABLE_PUSH (jetty 420ec7cc)
 		int switchCase = Integer.compare(o.identicalSwitchCases(), this.identicalSwitchCases());
 		if(switchCase != 0) {
 			return switchCase;
@@ -1280,12 +1272,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			return mappedNeighbours;
 		}
 		//i.e., return ::DefWindowProc(hWnd, iMessage, wParam, lParam); under if(sciThis == nullptr) (notepad-plus-plus 5c181318)
-		int commonConditions = Integer.compare(o.commonEnclosingConditions(), this.commonEnclosingConditions());
-		if(commonConditions != 0) {
-			return commonConditions;
-		}
-		//i.e., int status = httpOperation.getStatusCode(); with identical previous and next statements (hadoop dbe2d612)
-		return Boolean.compare(o.identicalPreviousAndNextStatements(), this.identicalPreviousAndNextStatements());
+		return Integer.compare(o.commonEnclosingConditions(), this.commonEnclosingConditions());
 	}
 
 	//the statements enclosing the first fragment, whose condition encloses also the second fragment.
@@ -1346,18 +1333,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				parent1.getString().equals(parent2.getString());
 	}
 
-	private boolean identicalPreviousAndNextStatements() {
-		CompositeStatementObject parent1 = getFragment1().getParent();
-		CompositeStatementObject parent2 = getFragment2().getParent();
-		int index1 = getFragment1().getIndex();
-		int index2 = getFragment2().getIndex();
-		return parent1 != null && parent2 != null && index1 > 0 && index2 > 0 &&
-				index1 < parent1.getStatements().size()-1 && index2 < parent2.getStatements().size()-1 &&
-				parent1.getStatements().get(index1-1).getString().equals(parent2.getStatements().get(index2-1).getString()) &&
-				parent1.getStatements().get(index1+1).getString().equals(parent2.getStatements().get(index2+1).getString());
-	}
-
-	private boolean identicalFragments() {
+	boolean identicalFragments() {
 		return getReplacements().isEmpty() && getFragment1().getString().equals(getFragment2().getString());
 	}
 
@@ -1370,11 +1346,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return parent;
 	}
 
-	//the length of the longest common subsequence of the types of the statements enclosing the fragments
-	private int commonEnclosingStatementTypes() {
-		return longestCommonSubsequence(enclosingStatementTypes(getFragment1()), enclosingStatementTypes(getFragment2()), CodeElementType::equals);
-	}
-
+	//the length of the longest common subsequence of the lists
 	private static <T> int longestCommonSubsequence(List<T> list1, List<T> list2, BiPredicate<T, T> match) {
 		int[][] length = new int[list1.size() + 1][list2.size() + 1];
 		for(int i = 1; i <= list1.size(); i++) {
@@ -1383,17 +1355,6 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			}
 		}
 		return length[list1.size()][list2.size()];
-	}
-
-	private static List<CodeElementType> enclosingStatementTypes(AbstractCodeFragment fragment) {
-		List<CodeElementType> types = new ArrayList<>();
-		for(CompositeStatementObject parent = fragment.getParent(); parent != null && parent.getParent() != null; parent = parent.getParent()) {
-			CodeElementType type = parent.getLocationInfo().getCodeElementType();
-			if(!type.equals(CodeElementType.BLOCK)) {
-				types.add(type);
-			}
-		}
-		return types;
 	}
 
 	//the number of previous and next statements that are mapped to each other, or contain statements mapped to each other
@@ -1410,6 +1371,9 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	}
 
 	private boolean containMappedStatements(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		if(mappings instanceof MappingSet mappingSet) {
+			return mappingSet.containsMappingWithin(statement1, statement2);
+		}
 		for(AbstractCodeMapping mapping : mappings) {
 			if(statement1.getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
 					statement2.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
@@ -1454,22 +1418,15 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		AbstractCodeFragment child = fragment;
 		for(CompositeStatementObject parent = fragment.getParent(); parent != null; parent = parent.getParent()) {
 			List<String> switchCases = new ArrayList<>();
-			boolean previousIsSwitchCase = false;
-			for(AbstractStatement statement : parent.getStatements()) {
-				boolean isSwitchCase = statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE);
-				if(statement == child && !isSwitchCase) {
-					break;
-				}
-				if(isSwitchCase) {
-					if(!previousIsSwitchCase) {
-						switchCases.clear();
-					}
+			List<AbstractStatement> statements = parent.getStatements();
+			for(int i = position(child, statements); i >= 0; i--) {
+				AbstractStatement statement = statements.get(i);
+				if(statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE)) {
 					switchCases.add(statement.getString());
 				}
-				if(statement == child) {
+				else if(!switchCases.isEmpty()) {
 					break;
 				}
-				previousIsSwitchCase = isSwitchCase;
 			}
 			if(!switchCases.isEmpty()) {
 				enclosingSwitchCases.add(switchCases);
@@ -1960,6 +1917,16 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return identicalArgumentsOfSameCall(getFragment1(), getFragment2());
 	}
 
+	//an identical receiver counts as an identical argument,
+	//i.e., expect(findAllByText(id)).toHaveLength(2); -> expect(findAllByText(id)).toHaveLength(3); and not expect(openButtons).toHaveLength(2); (NikolAI pull/271)
+	private int identicalReceiverAndArgumentsOfSameCall() {
+		AbstractCall call1 = callStatement(getFragment1());
+		AbstractCall call2 = callStatement(getFragment2());
+		boolean identicalReceiver = call1 != null && call2 != null && call1.identicalName(call2) && call1.arguments().size() == call2.arguments().size() &&
+				call1.getExpression() != null && call1.getExpression().equals(call2.getExpression());
+		return identicalArgumentsOfSameCall() + (identicalReceiver ? 1 : 0);
+	}
+
 	static int identicalArgumentsOfSameCall(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
 		AbstractCall call1 = callStatement(fragment1);
 		AbstractCall call2 = callStatement(fragment2);
@@ -1969,35 +1936,141 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return 0;
 	}
 
-	private boolean previousAssignmentsOfArgumentMapped() {
-		AbstractCodeFragment previous1 = neighbour(getFragment1(), -1);
-		AbstractCodeFragment previous2 = neighbour(getFragment2(), -1);
-		if(previous1 != null && previous2 != null && assignsArgument(previous1, getFragment1()) && assignsArgument(previous2, getFragment2())) {
-			for(AbstractCodeMapping mapping : mappings) {
-				if(mapping.getFragment1().equals(previous1) && mapping.getFragment2().equals(previous2)) {
-					return true;
+	//the statements are copies of the same statement, when they have the same text, call the same method or constructor, or assign the same variable,
+	//i.e., diff = (aQuick - bQuick) / 1000000d / 1000d; and diff = (aRadix - bRadix) / 1000000d / 1000d; (java-algorithms-implementation ab98bcac)
+	private static boolean copies(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		return statement1 == statement2 || statement1.getString().equals(statement2.getString()) ||
+				(sameCallOrTarget(statement1, statement2) && !consecutive(statement1, statement2));
+	}
+
+	//the statements in a series of calls to the same method have the same surrounding statements,
+	//i.e., sb.append("operations.remote.size="); sb.append("operations.running.size="); (hazelcast 30c4ae09)
+	private static boolean consecutive(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		return followedBy(statement1, statement2) || followedBy(statement2, statement1);
+	}
+
+	private static boolean followedBy(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		AbstractCodeFragment next = neighbour(statement1, 1);
+		while(next != null && next != statement2 && sameCallOrTarget(statement1, next)) {
+			next = neighbour(next, 1);
+		}
+		return next == statement2;
+	}
+
+	//the statements have the same text, or at least one variable, field or method name in common,
+	//i.e., unlike furthestLeftIndex = i; and furthestLimits.r = hLimits.end; (Chart.js 7e5e29e3)
+	static boolean commonNames(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		return statement1.getString().equals(statement2.getString()) || !Collections.disjoint(names(statement1), names(statement2));
+	}
+
+	//i.e., deviceData, previousToolButton and activeTool for deviceData.previousToolButton.activeTool
+	private static Set<String> names(AbstractCodeFragment statement) {
+		Set<String> names = new LinkedHashSet<>();
+		for(LeafExpression variable : statement.getVariables()) {
+			names.addAll(Arrays.asList(variable.getString().split("\\.")));
+		}
+		for(AbstractCall call : statement.getMethodInvocations()) {
+			names.add(call.getName());
+		}
+		for(AbstractCall creation : statement.getCreations()) {
+			names.add(creation.getName());
+		}
+		return names;
+	}
+
+	private static boolean sameCallOrTarget(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		AbstractCall call1 = mainCall(statement1);
+		AbstractCall call2 = mainCall(statement2);
+		if(call1 != null && call2 != null) {
+			return call1.getName() != null && call1.getName().equals(call2.getName());
+		}
+		return sameAssignedVariable(statement1, statement2);
+	}
+
+	static boolean sameAssignedVariable(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		String variable1 = assignedVariable(statement1);
+		return variable1 != null && variable1.equals(assignedVariable(statement2));
+	}
+
+	private static String assignedVariable(AbstractCodeFragment statement) {
+		List<VariableDeclaration> variableDeclarations = statement.getVariableDeclarations();
+		if(variableDeclarations.size() == 1) {
+			return variableDeclarations.get(0).getVariableName();
+		}
+		String[] assignment = assignment(statement);
+		return assignment != null ? assignment[0] : null;
+	}
+
+	//the statements within a lambda are stronger evidence than the called method, i.e., clearCache() moved from beforeEach(() => {...}) to afterEach(() => {...}) (compass 63036d30)
+	private boolean sameCall() {
+		AbstractCall call1 = mainCall(getFragment1());
+		AbstractCall call2 = mainCall(getFragment2());
+		return getFragment1().getLambdas().isEmpty() && call1 != null && call2 != null && call1.getName() != null && call1.getName().equals(call2.getName()) && call1.arguments().size() == call2.arguments().size();
+	}
+
+	//all arguments of the main calls are calls to the same methods
+	private boolean sameArgumentCalls() {
+		List<String> argumentCalls1 = argumentCalls(getFragment1());
+		return !argumentCalls1.isEmpty() && argumentCalls1.size() == mainCall(getFragment1()).arguments().size() && argumentCalls1.equals(argumentCalls(getFragment2()));
+	}
+
+	private static List<String> argumentCalls(AbstractCodeFragment fragment) {
+		List<String> arguments = mainCall(fragment).arguments();
+		return fragment.getMethodInvocations().stream().filter(call -> arguments.contains(call.actualString())).map(AbstractCall::getName).collect(Collectors.toList());
+	}
+
+	static boolean directlyWithinMethodBody(AbstractCodeFragment statement) {
+		return statement.getParent() != null && statement.getParent().getParent() == null;
+	}
+
+	//the statement is in a block nested in the scope of the call, which is already mapped to another block in the scope of the call, and thus the block remains in the calling method
+	static boolean nestedInMappedBlock(AbstractCodeFragment statement, AbstractCodeMapping scope, Set<AbstractCodeMapping> callerMappings, Function<AbstractCodeMapping, AbstractCodeFragment> side) {
+		for(CompositeStatementObject parent = statement.getParent(); parent != null && parent != side.apply(scope); parent = parent.getParent()) {
+			if(!parent.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+				for(AbstractCodeMapping mapping : callerMappings) {
+					if(side.apply(mapping) == parent && scope.getFragment1().getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
+							scope.getFragment2().getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+						return true;
+					}
 				}
 			}
 		}
 		return false;
 	}
 
-	//the previous statements call the same method with identical arguments, but possibly on a different object
-	private boolean sameCallInPreviousStatement() {
-		AbstractCodeFragment previous1 = neighbour(getFragment1(), -1);
-		AbstractCodeFragment previous2 = neighbour(getFragment2(), -1);
-		AbstractCall call1 = previous1 != null ? callStatement(previous1) : null;
-		AbstractCall call2 = previous2 != null ? callStatement(previous2) : null;
-		return call1 != null && call2 != null && call1.identicalName(call2) && call1.arguments().equals(call2.arguments());
+	//the one statement does not make the call of the other statement, not even in a chain,
+	//i.e., unlike req.builder().addHeaderValue(ACCEPT_ENCODING, header).build(); and builder.addHeaderValue(ACCEPT_ENCODING, header); (rest.li 54fa890a)
+	private boolean differentCall() {
+		AbstractCall call1 = mainCall(getFragment1());
+		AbstractCall call2 = mainCall(getFragment2());
+		return call1 != null && call2 != null && call1.getName() != null && !call1.getName().equals(call2.getName()) &&
+				!chainContainsCall(call1, call2.getName()) && !chainContainsCall(call2, call1.getName());
+	}
+
+	private static boolean chainContainsCall(AbstractCall call, String name) {
+		return call.getExpression() != null && call.getExpression().contains(name + "(");
+	}
+
+	private static AbstractCall mainCall(AbstractCodeFragment fragment) {
+		AbstractCall call = fragment.invocationCoveringEntireFragment();
+		if(call == null) {
+			call = fragment.creationCoveringEntireFragment();
+		}
+		if(call == null) {
+			call = fragment.assignmentInvocationCoveringEntireStatement();
+		}
+		if(call == null) {
+			call = fragment.assignmentCreationCoveringEntireStatement();
+		}
+		//i.e., absl::StatusOr<std::vector<autotuner::AutotuneEntry>> entries = Read(target_key); (tensorflow a2393f49)
+		if(call == null && fragment.getVariableDeclarations().size() == 1 && fragment.getVariableDeclarations().get(0).getInitializer() != null) {
+			call = fragment.getVariableDeclarations().get(0).getInitializer().invocationCoveringEntireFragment();
+		}
+		return call;
 	}
 
 	private static AbstractCall callStatement(AbstractCodeFragment fragment) {
 		return fragment.getVariableDeclarations().isEmpty() && assignment(fragment) == null ? fragment.invocationCoveringEntireFragment() : null;
-	}
-
-	private static boolean assignsArgument(AbstractCodeFragment statement, AbstractCodeFragment call) {
-		String[] assignment = assignment(statement);
-		return assignment != null && call.invocationCoveringEntireFragment().arguments().contains(assignment[0]);
 	}
 
 	private boolean conditionalAssignedToIdenticalTarget() {
@@ -2409,44 +2482,6 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			return commentsWithinStatement1.size() > 0 && commentsWithinStatement1.equals(commentsWithinStatement2);
 		}
 		return false;
-	}
-
-	private boolean identicalCommentsInBlock() {
-		List<String> comments1 = commentsInBlock(getFragment1(), getOperation1());
-		List<String> comments2 = commentsInBlock(getFragment2(), getOperation2());
-		return comments1.size() > 0 && comments1.equals(comments2);
-	}
-
-	//the comments in the innermost block enclosing the fragment, which is not its parent in if(c) statement; or only those of its case in a switch
-	private static List<String> commentsInBlock(AbstractCodeFragment fragment, VariableDeclarationContainer container) {
-		List<String> comments = new ArrayList<>();
-		AbstractCodeFragment child = fragment;
-		CompositeStatementObject block = fragment.getParent();
-		while(block != null && block.getParent() != null && !block.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) &&
-				!block.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_STATEMENT)) {
-			child = block;
-			block = block.getParent();
-		}
-		if(block == null) {
-			return comments;
-		}
-		int startOffset = block.getLocationInfo().getStartOffset();
-		int endOffset = block.getLocationInfo().getEndOffset();
-		for(AbstractStatement statement : block.getStatements()) {
-			if(statement.getLocationInfo().getCodeElementType().equals(CodeElementType.SWITCH_CASE)) {
-				if(statement.getLocationInfo().getStartOffset() > child.getLocationInfo().getStartOffset()) {
-					endOffset = statement.getLocationInfo().getStartOffset();
-					break;
-				}
-				startOffset = statement.getLocationInfo().getStartOffset();
-			}
-		}
-		for(UMLComment comment : container.getComments()) {
-			if(comment.getLocationInfo().getStartOffset() >= startOffset && comment.getLocationInfo().getEndOffset() <= endOffset) {
-				comments.add(comment.getFullText());
-			}
-		}
-		return comments;
 	}
 
 	public Set<String> callChainIntersection() {

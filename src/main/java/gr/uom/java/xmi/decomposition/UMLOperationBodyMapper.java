@@ -7958,47 +7958,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
-	//the mapping of another unmatched identical leaf with identical parents to the candidate of the mapping, if the candidate is its best match and it is the best match of the candidate
-	private LeafMapping mutuallyBestIdenticalLeafMapping(LeafMapping mapping, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
-			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) {
-		AbstractCodeFragment leaf1 = mapping.getFragment1();
-		AbstractCodeFragment leaf2 = mapping.getFragment2();
-		//only an identical statement with identical parents at all levels takes the candidate from a statement with different parents,
-		//so the candidates are ranked only when the parents of the mapping differ and another identical statement has identical parents
-		if(!leaf1.getString().equals(leaf2.getString()) || mapping.levelParentEditDistanceSum() == 0) {
-			return null;
-		}
-		List<LeafMapping> others = new ArrayList<>();
-		boolean otherWithIdenticalParents = false;
-		for(AbstractCodeFragment other1 : leaves1) {
-			if(other1 != leaf1 && !alreadyMatched1(other1) && other1.getString().equals(leaf1.getString())) {
-				LeafMapping other = createLeafMapping(other1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
-				others.add(other);
-				if(other.levelParentEditDistanceSum() == 0) {
-					otherWithIdenticalParents = true;
-				}
-			}
-		}
-		if(!otherWithIdenticalParents) {
-			return null;
-		}
-		TreeSet<LeafMapping> candidates1 = new TreeSet<>();
-		candidates1.add(mapping);
-		candidates1.addAll(others);
-		LeafMapping best = candidates1.first();
-		if(best.getFragment1() == leaf1 || best.levelParentEditDistanceSum() > 0) {
-			return null;
-		}
-		TreeSet<LeafMapping> candidates2 = new TreeSet<>();
-		candidates2.add(best);
-		for(AbstractCodeFragment other2 : leaves2) {
-			if(other2 != leaf2 && !alreadyMatched2(other2) && other2.getString().equals(leaf1.getString())) {
-				candidates2.add(createLeafMapping(best.getFragment1(), other2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic));
-			}
-		}
-		return candidates2.first().getFragment2() == leaf2 ? best : null;
-	}
-
 	//the mapping of another unmatched identical leaf at the same depth to the candidate of the mapping with the strongest surrounding statements, if they are stronger than those of the mapping
 	private LeafMapping strongerIdenticalLeafMapping(LeafMapping mapping, List<? extends AbstractCodeFragment> leaves1,
 			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) {
@@ -8641,7 +8600,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				parentMapping = findParentMappingContainingOperationInvocation();
 			}
 			//exact string matching - leaf nodes - finds moves to another level
-			Set<AbstractCodeFragment> mutuallyMatchedLeaves1 = new LinkedHashSet<>();
 			for(AbstractCodeFragment leaf1 : statementsInMatchingOrder(leaves1, leaves2)) {
 				if(!alreadyMatched1(leaf1)) {
 					List<AbstractCodeFragment> matchingLeaves1 = new ArrayList<>();
@@ -8740,11 +8698,13 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						}
 						boolean identicalPreviousAndNextStatement = mappingSet.first().hasDistinguishingSurroundingStatements();
 						if(mappingSet.size() > 1 && (parentMapper != null || codeUnderIfMovedUnderElse) && mappings.size() > 1 && !identicalPreviousAndNextStatement) {
-							LeafMapping bestMapping = mappingSet.first();
-							addMapping(bestMapping);
-							processAnonymousClassDeclarationsInIdenticalStatements(bestMapping);
-							leaves2.remove(bestMapping.getFragment2());
-							leaves1.remove(leaf1);
+							LeafMapping bestMapping = parentMapper != null ? mappingSet.first() : firstWithoutBetterIdenticalMatch(mappingSet, true, leaves1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+							if(bestMapping != null) {
+								addMapping(bestMapping);
+								processAnonymousClassDeclarationsInIdenticalStatements(bestMapping);
+								leaves2.remove(bestMapping.getFragment2());
+								leaves1.remove(leaf1);
+							}
 						}
 						else {
 							Set<AbstractCodeMapping> movedInIfElseBranch = movedInIfElseIfBranch(mappingSet);
@@ -8765,21 +8725,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									leaves1.remove(leaf1);
 								}
 								else {
-									//the candidate is taken first by another unmatched identical leaf, if each is the best match of the other
-									LeafMapping minStatementMapping = mappingSet.first();
-									LeafMapping mutualMapping;
-									while((mutualMapping = mutuallyBestIdenticalLeafMapping(minStatementMapping, leaves1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) != null) {
-										addMapping(mutualMapping);
-										processAnonymousClassDeclarationsInIdenticalStatements(mutualMapping);
-										leaves2.remove(mutualMapping.getFragment2());
-										mutuallyMatchedLeaves1.add(mutualMapping.getFragment1());
-										AbstractCodeFragment taken2 = mutualMapping.getFragment2();
-										mappingSet.removeIf(m -> m.getFragment2() == taken2);
-										minStatementMapping = mappingSet.isEmpty() ? null : mappingSet.first();
-										if(minStatementMapping == null) {
-											break;
-										}
-									}
+									LeafMapping minStatementMapping = firstWithoutBetterIdenticalMatch(mappingSet, true, leaves1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 									if(minStatementMapping != null) {
 										addMapping(minStatementMapping);
 										processAnonymousClassDeclarationsInIdenticalStatements(minStatementMapping);
@@ -8792,7 +8738,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 				}
 			}
-			leaves1.removeAll(mutuallyMatchedLeaves1);
 			
 			boolean allIdenticalStatementsHaveSameIndex = false;
 			boolean swappedVariableDeclarations = false;
@@ -8983,7 +8928,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									}
 								}
 								if(!scopedMappingSet.isEmpty()) {
-									LeafMapping minStatementMapping = firstWithoutBetterMatch(scopedMappingSet, true, leaves1, leaves2, mapping -> isWithinScope(startMapping0, endMapping0, parentMapping0, mapping, referencedVariableDeclarations1, referencedVariableDeclarations2), parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+									LeafMapping minStatementMapping = firstWithoutBetterMatch(scopedMappingSet, true, false, leaves1, leaves2,
+											(l1, l2) -> candidateMapping(l1, l2, leaves1, leaves2, mapping -> isWithinScope(startMapping0, endMapping0, parentMapping0, mapping, referencedVariableDeclarations1, referencedVariableDeclarations2), parameterToArgumentMap, equalNumberOfAssertions, isomorphic));
 									if(minStatementMapping != null && canBeAdded(minStatementMapping, parameterToArgumentMap)) {
 										addToMappings(minStatementMapping, scopedMappingSet);
 										leaves2.remove(minStatementMapping.getFragment2());
@@ -9036,7 +8982,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								}
 								else {
 									LeafMapping minStatementMapping = parentMapper != null && mappingSet.size() > 1 ?
-											firstWithoutBetterMatch(mappingSet, true, leaves1, leaves2, mapping -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic) : mappingSet.first();
+											firstWithoutBetterMatch(mappingSet, true, false, leaves1, leaves2,
+											(l1, l2) -> candidateMapping(l1, l2, leaves1, leaves2, mapping -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) : mappingSet.first();
 									if(minStatementMapping != null && canBeAdded(minStatementMapping, parameterToArgumentMap)) {
 										addToMappings(minStatementMapping, mappingSet);
 										processAnonymousClassDeclarationsInStaticCallArgument(minStatementMapping);
@@ -9242,8 +9189,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						}
 						boolean identicalPreviousAndNextStatement = parentMapper == null && mappingSet.first().hasDistinguishingSurroundingStatements();
 						if(mappingSet.size() > 1 && (parentMapper != null || (!identicalDepthAndIndex && !leaf2.isKeyword() && !leaf2.isLogCall())) && mappings.size() > 0 && !allMappingsAreKeywords() && !identicalPreviousAndNextStatement) {
-							LeafMapping bestMapping = parentMapper != null ? mappingSet.first() :
-								Collections.min(candidatesWithoutBetterMatch(mappingSet, leaf2, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic));
+							LeafMapping bestMapping = parentMapper != null ? mappingSet.first() : firstWithoutBetterIdenticalMatch(mappingSet, false, leaves1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 							Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
 							if(movedOutOfIfElseBranch.size() > 1 && multiMappingCondition(matchingLeaves1, matchingLeaves2)) {
 								for(AbstractCodeMapping mapping : movedOutOfIfElseBranch) {
@@ -9254,7 +9200,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								leaves2.remove(leaf2);
 							}
 							else {
-								if(!duplicateMappingInParentMapper(mappingSet)) {
+								if(bestMapping != null && !duplicateMappingInParentMapper(mappingSet)) {
 									addMapping(bestMapping);
 									processAnonymousClassDeclarationsInIdenticalStatements(bestMapping);
 									leaves1.remove(bestMapping.getFragment1());
@@ -9477,7 +9423,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									}
 								}
 								if(!scopedMappingSet.isEmpty()) {
-									LeafMapping minStatementMapping = firstWithoutBetterMatch(scopedMappingSet, false, leaves1, leaves2, mapping -> isWithinScope(startMapping0, endMapping0, parentMapping0, mapping, referencedVariableDeclarations1, referencedVariableDeclarations2), parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+									LeafMapping minStatementMapping = firstWithoutBetterMatch(scopedMappingSet, false, false, leaves1, leaves2,
+											(l1, l2) -> candidateMapping(l1, l2, leaves1, leaves2, mapping -> isWithinScope(startMapping0, endMapping0, parentMapping0, mapping, referencedVariableDeclarations1, referencedVariableDeclarations2), parameterToArgumentMap, equalNumberOfAssertions, isomorphic));
 									if(minStatementMapping != null && canBeAdded(minStatementMapping, parameterToArgumentMap)) {
 										addToMappings(minStatementMapping, scopedMappingSet);
 										leaves1.remove(minStatementMapping.getFragment1());
@@ -9537,7 +9484,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 											checkForOtherPossibleMatchesForFragment1(leaves1, leaves2, leaf2, mappingSet, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 											//i.e., ExportTextureTransform(pbr.MetallicRoughnessTexture, material, "_SpecGlossMap"); does not match the call for material.NormalTexture (cvr-sdk-unity f0a0c3a1)
 											LeafMapping minStatementMapping = parentMapper != null && mappingSet.size() > 1 ?
-													firstWithoutBetterMatch(mappingSet, false, leaves1, leaves2, mapping -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic) : mappingSet.first();
+													firstWithoutBetterMatch(mappingSet, false, false, leaves1, leaves2,
+											(l1, l2) -> candidateMapping(l1, l2, leaves1, leaves2, mapping -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) : mappingSet.first();
 											if(minStatementMapping != null && canBeAdded(minStatementMapping, parameterToArgumentMap)) {
 												boolean split = checkForSplitVariableDeclaration(minStatementMapping.getFragment1(), leaves1, leaves2, minStatementMapping, parameterToArgumentMap, equalNumberOfAssertions, isomorphic, leaves2ToBeRemoved);
 												if(split) {
@@ -11965,25 +11913,44 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return mappings.size() > 1 && mappings.equals(commonParentMappings);
 	}
 
+	private interface CandidateMapper {
+		//null, when the statements do not match
+		LeafMapping map(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2) throws RefactoringMinerTimedOutException;
+	}
+
+	//the parents of a better match are closer, i.e., ioState &= ~READ_SCHEDULED; belongs to the unchanged else if (--numOutstandingReads == 0) and not to the added if ((flags & Native.IORING_CQE_F_MORE) == 0) (netty #1197),
+	//and they are identical at all levels, when another old statement takes the new statement,
+	//i.e., throw ue; remains in the first catch block, although throw ue; within the if of the second catch block has closer parents (jetty 9c168866)
+	private static boolean closerParents(LeafMapping alternative, LeafMapping mapping, boolean sameFragment1) {
+		return alternative.levelParentEditDistanceSum() < mapping.levelParentEditDistanceSum() && (!sameFragment1 || alternative.levelParentEditDistanceSum() == 0);
+	}
+
+	//the best mapping of identical statements, which is not reserved for another identical statement
+	private LeafMapping firstWithoutBetterIdenticalMatch(TreeSet<LeafMapping> mappingSet, boolean sameFragment1, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
+			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) throws RefactoringMinerTimedOutException {
+		return firstWithoutBetterMatch(mappingSet, sameFragment1, true, leaves1, leaves2,
+				(l1, l2) -> l1.getString().equals(l2.getString()) ? createLeafMapping(l1, l2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic) : null);
+	}
+
 	//the best mapping, whose repeated statement does not match better another statement, which is not matched yet and has no better match itself,
 	//i.e., System.err.println("AVL Tree failed."); matches System.err.println(testable.getName() + " failed."); and not the added System.err.println(testable.getInput()); (java-algorithms-implementation ab98bcac)
-	private LeafMapping firstWithoutBetterMatch(TreeSet<LeafMapping> mappingSet, boolean sameFragment1, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
-			Predicate<LeafMapping> withinScope, Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) throws RefactoringMinerTimedOutException {
+	private LeafMapping firstWithoutBetterMatch(TreeSet<LeafMapping> mappingSet, boolean sameFragment1, boolean identicalStatements, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
+			CandidateMapper candidateMapper) throws RefactoringMinerTimedOutException {
 		if(allUnderTheSameParent(mappingSet)) {
 			return mappingSet.first();
 		}
 		for(LeafMapping mapping : mappingSet) {
-			if(!hasBetterMatch(mapping, mappingSet, sameFragment1, leaves1, leaves2, withinScope, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) {
+			if(!hasBetterMatch(mapping, mappingSet, sameFragment1, identicalStatements, sameFragment1 ? leaves1 : leaves2, candidateMapper)) {
 				return mapping;
 			}
 		}
 		return null;
 	}
 
-	private boolean hasBetterMatch(LeafMapping mapping, TreeSet<LeafMapping> mappingSet, boolean sameFragment1, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
-			Predicate<LeafMapping> withinScope, Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) throws RefactoringMinerTimedOutException {
+	private boolean hasBetterMatch(LeafMapping mapping, TreeSet<LeafMapping> mappingSet, boolean sameFragment1, boolean identicalStatements, List<? extends AbstractCodeFragment> leaves,
+			CandidateMapper candidateMapper) throws RefactoringMinerTimedOutException {
 		Comparator<? super LeafMapping> comparator = mappingSet.comparator() != null ? mappingSet.comparator() : Comparator.<LeafMapping>naturalOrder();
-		for(AbstractCodeFragment other : sameFragment1 ? leaves1 : leaves2) {
+		for(AbstractCodeFragment other : leaves) {
 			if(other.equals(sameFragment1 ? mapping.getFragment1() : mapping.getFragment2()) || (sameFragment1 ? alreadyMatched1(other) : alreadyMatched2(other))) {
 				continue;
 			}
@@ -11991,14 +11958,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(!(sameFragment1 ? LeafMapping.commonNames(other, mapping.getFragment2()) : LeafMapping.commonNames(mapping.getFragment1(), other))) {
 				continue;
 			}
-			LeafMapping alternative = sameFragment1 ? candidateMapping(other, mapping.getFragment2(), leaves1, leaves2, withinScope, parameterToArgumentMap, equalNumberOfAssertions, isomorphic) :
-				candidateMapping(mapping.getFragment1(), other, leaves1, leaves2, withinScope, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
-			if(alternative != null && comparator.compare(alternative, mapping) < 0) {
+			LeafMapping alternative = sameFragment1 ? candidateMapper.map(other, mapping.getFragment2()) : candidateMapper.map(mapping.getFragment1(), other);
+			if(alternative != null && (!identicalStatements || closerParents(alternative, mapping, sameFragment1)) && comparator.compare(alternative, mapping) < 0) {
 				boolean best = true;
 				for(LeafMapping candidate : mappingSet) {
 					if(candidate != mapping) {
-						LeafMapping competitor = sameFragment1 ? candidateMapping(other, candidate.getFragment2(), leaves1, leaves2, withinScope, parameterToArgumentMap, equalNumberOfAssertions, isomorphic) :
-							candidateMapping(candidate.getFragment1(), other, leaves1, leaves2, withinScope, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+						LeafMapping competitor = sameFragment1 ? candidateMapper.map(other, candidate.getFragment2()) : candidateMapper.map(candidate.getFragment1(), other);
 						if(competitor != null && comparator.compare(competitor, alternative) < 0) {
 							best = false;
 							break;
@@ -12043,43 +12008,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		mapping.addLambdaMappers(replacementInfo.getLambdaMappers());
 		mapping.addSubExpressionMappings(replacementInfo.getSubExpressionMappings());
 		return withinScope.test(mapping) ? mapping : null;
-	}
-
-	//a statement is not a candidate for leaf2, when it matches better another identical statement, which is not matched yet and has no better match itself,
-	//i.e., ioState &= ~READ_SCHEDULED; in the unchanged else if (--numOutstandingReads == 0) and not in the added if ((flags & Native.IORING_CQE_F_MORE) == 0) (netty #1197)
-	private List<LeafMapping> candidatesWithoutBetterMatch(TreeSet<LeafMapping> mappingSet, AbstractCodeFragment leaf2, List<? extends AbstractCodeFragment> leaves2,
-			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) {
-		List<LeafMapping> candidates = new ArrayList<>();
-		for(LeafMapping mapping : mappingSet) {
-			double parentEditDistanceSum = mapping.levelParentEditDistanceSum();
-			boolean betterMatch = false;
-			for(AbstractCodeFragment other2 : leaves2) {
-				if(!other2.equals(leaf2) && !alreadyMatched2(other2) && other2.getString().equals(leaf2.getString())) {
-					LeafMapping alternative = createLeafMapping(mapping.getFragment1(), other2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
-					if(alternative.levelParentEditDistanceSum() < parentEditDistanceSum &&
-							isBestMatchOfFragment2(alternative, mappingSet, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) {
-						betterMatch = true;
-						break;
-					}
-				}
-			}
-			if(!betterMatch) {
-				candidates.add(mapping);
-			}
-		}
-		return candidates.isEmpty() ? new ArrayList<>(mappingSet) : candidates;
-	}
-
-	private boolean isBestMatchOfFragment2(LeafMapping mapping, TreeSet<LeafMapping> mappingSet,
-			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) {
-		for(LeafMapping candidate : mappingSet) {
-			AbstractCodeFragment fragment1 = candidate.getFragment1();
-			if(!fragment1.equals(mapping.getFragment1()) &&
-					createLeafMapping(fragment1, mapping.getFragment2(), parameterToArgumentMap, equalNumberOfAssertions, isomorphic).compareTo(mapping) < 0) {
-				return false;
-			}
-		}
-		return true;
 	}
 
 	//in extracted or inlined code, the statements with unique text are matched first, and are then used for selecting among the candidates of the repeated ones

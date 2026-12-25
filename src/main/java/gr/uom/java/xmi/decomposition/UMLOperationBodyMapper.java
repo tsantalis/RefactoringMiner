@@ -9820,8 +9820,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			//the scope of the call restricts the statements of the calling method, which are on the side of fragment1 for an extracted method, and on the side of fragment2 for an inlined method,
 			//i.e., KnnByteVectorQuery query = new KnnByteVectorQuery(..., filter == null ? null : filter.toQuery(context)); belongs to the call prepareFilter(context) in if (vector instanceof byte[]) (hibernate-search a2024e11)
 			boolean inlineScenario = callSiteOperation == parentMapper.container1;
-			return new TreeSet<LeafMapping>(inlineScenario ? new ScopedLeafMappingComparatorForInline(parentMapping, parentMapper.getMappings()) :
-				new ScopedLeafMappingComparatorForExtract(parentMapping, parentMapper.getMappings()));
+			return new TreeSet<LeafMapping>(new ScopedLeafMappingComparator(parentMapping, parentMapper.getMappings(), inlineScenario));
 		}
 		return new TreeSet<LeafMapping>();
 	}

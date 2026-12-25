@@ -15,7 +15,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.function.BiPredicate;
 
@@ -2021,21 +2020,6 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 
 	static boolean directlyWithinMethodBody(AbstractCodeFragment statement) {
 		return statement.getParent() != null && statement.getParent().getParent() == null;
-	}
-
-	//the statement is in a block nested in the scope of the call, which is already mapped to another block in the scope of the call, and thus the block remains in the calling method
-	static boolean nestedInMappedBlock(AbstractCodeFragment statement, AbstractCodeMapping scope, Set<AbstractCodeMapping> callerMappings, Function<AbstractCodeMapping, AbstractCodeFragment> side) {
-		for(CompositeStatementObject parent = statement.getParent(); parent != null && parent != side.apply(scope); parent = parent.getParent()) {
-			if(!parent.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
-				for(AbstractCodeMapping mapping : callerMappings) {
-					if(side.apply(mapping) == parent && scope.getFragment1().getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
-							scope.getFragment2().getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
-						return true;
-					}
-				}
-			}
-		}
-		return false;
 	}
 
 	//the one statement does not make the call of the other statement, not even in a chain,

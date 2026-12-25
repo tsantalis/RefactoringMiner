@@ -176,6 +176,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private UMLCommentListDiff commentListDiff;
 	private Set<Pair<AbstractCodeFragment, UMLComment>> commentedCode = new LinkedHashSet<>();
 	private Set<Pair<UMLComment, AbstractCodeFragment>> unCommentedCode = new LinkedHashSet<>();
+	//the comments existing only in container1 and only in container2, computed when they are first needed
+	private List<UMLComment> commentsOnlyIn1;
+	private List<UMLComment> commentsOnlyIn2;
 	private UMLImportListDiff importListDiff;
 	public final Constants LANG1;
 	public final Constants LANG2;
@@ -7879,6 +7882,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return LITERAL.matcher(composite.getString()).replaceAll("#").equals(LITERAL.matcher(other.getString()).replaceAll("#"));
 	}
 
+	private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 	private static final Pattern LITERAL = Pattern.compile("\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b0[xX][0-9a-fA-F]+[uUlL]*\\b|\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?[uUlLfFdD]*\\b");
 
 	//the closest composite of the type enclosing the fragment, if it is not the composite and does not enclose it
@@ -8012,14 +8016,48 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return entry.getExpressions().stream().filter(e -> e.getLocationInfo().getCodeElementType().equals(type)).map(AbstractExpression::getString).collect(Collectors.joining(", "));
 	}
 
+	private List<UMLComment> getCommentsOnlyIn1() {
+		if(commentsOnlyIn1 == null) {
+			commentsOnlyIn1 = commentsWithoutSameText(container1.getComments(), container2.getComments());
+		}
+		return commentsOnlyIn1;
+	}
+
+	private List<UMLComment> getCommentsOnlyIn2() {
+		if(commentsOnlyIn2 == null) {
+			commentsOnlyIn2 = commentsWithoutSameText(container2.getComments(), container1.getComments());
+		}
+		return commentsOnlyIn2;
+	}
+
+	//the statement is commented out within the body of the other composite, thus it is not the counterpart of the other composite, i.e., if(comingFromRemoved) in
+	//if(nodeTextEl.isWhiteSpaceOrComment()) { //if (comingFromRemoved) { ... } (javaparser 88279006), unlike //if (a) { commented out before if(a && b) {
+	private static boolean commentedOutWithin(CompositeStatementObject statement, CompositeStatementObject other, List<UMLComment> commentsOnlyInOther) {
+		if(commentsOnlyInOther.isEmpty() || statement.getExpressions().isEmpty() || !statement.getString().endsWith(")")) {
+			return false;
+		}
+		String header = WHITESPACE.matcher(statement.getString()).replaceAll("");
+		//the header without parentheses, i.e., if x: in Python or if x { in Rust
+		int openingParenthesis = header.indexOf('(');
+		String headerWithoutParentheses = header.substring(0, openingParenthesis) + header.substring(openingParenthesis + 1, header.length() - 1);
+		for(UMLComment comment : commentsOnlyInOther) {
+			boolean containsHeader = other.getLocationInfo().subsumes(comment.getLocationInfo()) && comment.getText().lines().map(line -> WHITESPACE.matcher(line).replaceAll(""))
+					.anyMatch(line -> line.contains(header) || (!line.isEmpty() && line.substring(0, line.length() - 1).endsWith(headerWithoutParentheses)));
+			if(containsHeader) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	//the composites match by their replacements, or by their bodies when the body of statement1 did not move into a composite added in the counterpart of statement1
 	private boolean replacementsOrBodyMatch(Set<Replacement> replacements, CompositeStatementObject statement1, CompositeStatementObject statement2, Map<String, String> parameterToArgumentMap,
 			List<AbstractCodeFragment> allUnmatchedNodes1, List<AbstractCodeFragment> allUnmatchedNodes2, boolean isomorphic) throws RefactoringMinerTimedOutException {
-		if(replacements != null) {
-			return parentMapper == null || !allOperandsReplaced(statement1, statement2, replacements) || identicalLeafWithinBody(statement1, statement2);
-		}
-		return (identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2)) &&
+		boolean match = replacements != null ?
+				parentMapper == null || !allOperandsReplaced(statement1, statement2, replacements) || identicalLeafWithinBody(statement1, statement2) :
+				(identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2)) &&
 				!enclosingStatement2MatchesCondition(statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic);
+		return match && !commentedOutWithin(statement1, statement2, getCommentsOnlyIn2()) && !commentedOutWithin(statement2, statement1, getCommentsOnlyIn1());
 	}
 
 	//statement2 has the body of statement1, but not its condition, which matches the condition of the unmatched composite enclosing statement2,
@@ -11920,7 +11958,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	//the parents of a better match are closer, i.e., ioState &= ~READ_SCHEDULED; belongs to the unchanged else if (--numOutstandingReads == 0) and not to the added if ((flags & Native.IORING_CQE_F_MORE) == 0) (netty #1197),
 	//and they are identical at all levels, when another old statement takes the new statement,
-	//i.e., throw ue; remains in the first catch block, although throw ue; within the if of the second catch block has closer parents (jetty 9c168866)
+	//i.e., throw ue; remains in the first catch block, although throw ue; within the if of the second catch block has closer parents (jetty 9c168866),
+	//unless the best mapping of the old statement is already reserved for another statement, i.e., nodeTextIndex++; does not fall back to the counterpart of another nodeTextIndex++; (javaparser 88279006)
 	private static boolean closerParents(LeafMapping alternative, LeafMapping mapping, boolean sameFragment1) {
 		return alternative.levelParentEditDistanceSum() < mapping.levelParentEditDistanceSum() && (!sameFragment1 || alternative.levelParentEditDistanceSum() == 0);
 	}
@@ -11959,7 +11998,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				continue;
 			}
 			LeafMapping alternative = sameFragment1 ? candidateMapper.map(other, mapping.getFragment2()) : candidateMapper.map(mapping.getFragment1(), other);
-			if(alternative != null && (!identicalStatements || closerParents(alternative, mapping, sameFragment1)) && comparator.compare(alternative, mapping) < 0) {
+			if(alternative != null && (!identicalStatements || closerParents(alternative, mapping, sameFragment1 && mapping == mappingSet.first())) && comparator.compare(alternative, mapping) < 0) {
 				boolean best = true;
 				for(LeafMapping candidate : mappingSet) {
 					if(candidate != mapping) {

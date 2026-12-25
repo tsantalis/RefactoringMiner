@@ -48,7 +48,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	private Map<UMLOperation, Set<AbstractCodeFragment>> extractedStatements;
 	private boolean previousCodeExtracted;
 	private Set<AbstractCodeMapping> mappings = Collections.emptySet();
-	private boolean extractedOrInlinedCode;
+	private boolean hasParentMapper;
 	private Map<String, String> renamedParameters = Collections.emptyMap();
 	private Boolean mutuallyMostSimilarParents;
 	private Boolean identicalCompositeChildrenStructure;
@@ -110,11 +110,12 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		this.mappings = mappings;
 	}
 
-	//the parameters renamed with very high confidence according to the signatures, i.e., alphabet -> sample_space
-	public void setExtractedOrInlinedCode(boolean extractedOrInlinedCode) {
-		this.extractedOrInlinedCode = extractedOrInlinedCode;
+	//the statements are in extracted or inlined code, or in a lambda or suite, which is compared by a nested mapper
+	public void setHasParentMapper(boolean hasParentMapper) {
+		this.hasParentMapper = hasParentMapper;
 	}
 
+	//the parameters renamed with very high confidence according to the signatures, i.e., alphabet -> sample_space
 	public void setRenamedParameters(Map<String, String> renamedParameters) {
 		this.renamedParameters = renamedParameters;
 	}
@@ -407,7 +408,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 
 	@Override
 	public int compareTo(LeafMapping o) {
-		if(extractedOrInlinedCode) {
+		if(hasParentMapper) {
 			int calls = this.compareCalls(o);
 			if(calls != 0) {
 				return calls;
@@ -1205,7 +1206,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	//starting from the fragments, the first enclosing statements that differ in their mapped neighbours, or in the agreement of the mapped statements
 	//in their parents, determine the better mapping
 	int compareMappedSurroundingStatements(LeafMapping o) {
-		if(!extractedOrInlinedCode || this.identicalFragments() != o.identicalFragments() ||
+		if(!hasParentMapper || this.identicalFragments() != o.identicalFragments() ||
 				!copies(this.getFragment1(), o.getFragment1()) || !copies(this.getFragment2(), o.getFragment2())) {
 			return 0;
 		}

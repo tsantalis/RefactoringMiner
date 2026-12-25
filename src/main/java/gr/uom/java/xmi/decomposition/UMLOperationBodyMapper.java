@@ -13049,7 +13049,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		LeafMapping mapping = new LeafMapping(leaf1, leaf2, container1, container2);
 		mapping.setMappings(mappings);
 		mapping.setRenamedParameters(renamedParameters());
-		mapping.setExtractedOrInlinedCode(parentMapper != null);
+		mapping.setHasParentMapper(parentMapper != null);
 		mapping.setArgumentization(argumentization);
 		mapping.setEqualNumberOfAssertions(equalNumberOfAssertions);
 		mapping.setIsomorphic(isomorphic);

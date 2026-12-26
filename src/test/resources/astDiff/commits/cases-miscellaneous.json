@@ -84,4 +84,10 @@
 }, {
   "repo" : "https://github.com/pmd/pmd.git",
   "commit" : "8cb053b7b71ea52421be43d2d9d9dcb688ce9ced"
+}, {
+  "repo" : "https://github.com/VoltDB/voltdb.git",
+  "commit" : "669e0722324965e3c99f29685517ac24d4ff2848",
+  "src_files" : [
+    "src/frontend/org/voltdb/ClientInterface.java"
+  ]
 } ]

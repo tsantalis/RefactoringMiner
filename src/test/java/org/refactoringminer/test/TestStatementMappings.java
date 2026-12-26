@@ -168,7 +168,9 @@ public class TestStatementMappings {
 	@CsvSource({
 		"https://github.com/tsantalis/RefactoringMiner.git, fbd80e76c68558ba58b62311aa1c34fb38baf53a, processLeaves, miner-fbd80e76c68558ba58b62311aa1c34fb38baf53a.txt",
 		"https://github.com/javaparser/javaparser.git, f4ce6ce924ffbd03518c64cea9b830d04f75b849, apply, javaparser-f4ce6ce924ffbd03518c64cea9b830d04f75b849.txt",
-		"https://github.com/apache/commons-lang.git, 50c1fdecb4ed33ec1bb0d449f294c299d5369701, createNumber, commons-lang-50c1fdecb4ed33ec1bb0d449f294c299d5369701.txt"
+		"https://github.com/apache/commons-lang.git, 50c1fdecb4ed33ec1bb0d449f294c299d5369701, createNumber, commons-lang-50c1fdecb4ed33ec1bb0d449f294c299d5369701.txt",
+		"https://github.com/hibernate/hibernate-orm.git, 15a2d5cb8b0d55c599a5fe9e7c8dbc96d66b2638, validatedQueryReturnType, hibernate-orm-15a2d5cb8b0d55c599a5fe9e7c8dbc96d66b2638.txt",
+		"https://github.com/hibernate/hibernate-orm.git, 3315135d90efdd4a037686f3f0106c5acf01cc51, getTypeArgument, hibernate-orm-3315135d90efdd4a037686f3f0106c5acf01cc51.txt"
 	})
 	public void testCopiedStatementMappings(String url, String commitId, String containerName, String testResultFileName) throws Exception {
 		GitHistoryRefactoringMinerImpl miner = new GitHistoryRefactoringMinerImpl();
@@ -604,6 +606,30 @@ public class TestStatementMappings {
             }
             for(UMLOperationBodyMapper parentMapper : parentMappers) {
                 mapperInfo(parentMapper, actual);
+            }
+        });
+
+		List<String> expected = IOUtils.readLines(new FileReader(EXPECTED_PATH + testResultFileName));
+		Assertions.assertTrue(expected.size() == actual.size() && expected.containsAll(actual) && actual.containsAll(expected));
+	}
+
+	@ParameterizedTest
+	@CsvSource({
+		"https://github.com/hazelcast/hazelcast.git, 204bf49cba03fe5d581a35ff82dd22587a681f46, sendSplitBrainJoinMessage, hazelcast-204bf49cba03fe5d581a35ff82dd22587a681f46.txt",
+		"https://github.com/linkedin/rest.li.git, 54fa890a6af4ccf564fb481d3e1b6ad4d084de9e, addResponseCompressionHeaders, rest.li-54fa890a6af4ccf564fb481d3e1b6ad4d084de9e.txt",
+		"https://github.com/orientechnologies/orientdb.git, b40adc25008b6f608ee3eb3422c8884fff987337, serializeValue, orientdb-b40adc25008b6f608ee3eb3422c8884fff987337.txt"
+	})
+	public void testStatementMappingsOfExtractedMethod(String url, String commit, String extractedMethodName, String testResultFileName) throws Exception {
+		GitHistoryRefactoringMinerImpl miner = new GitHistoryRefactoringMinerImpl();
+		final List<String> actual = new ArrayList<>();
+		miner.detectAtCommitWithGitHubAPI(url, commit, new File(REPOS), (commitId, refactorings) -> {
+            for (Refactoring ref : refactorings) {
+                if(ref instanceof ExtractOperationRefactoring) {
+                    ExtractOperationRefactoring ex = (ExtractOperationRefactoring)ref;
+                    if(ex.getExtractedOperation().getName().equals(extractedMethodName)) {
+                        mapperInfo(ex.getBodyMapper(), actual);
+                    }
+                }
             }
         });
 

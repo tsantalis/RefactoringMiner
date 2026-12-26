@@ -7862,10 +7862,6 @@ public class UMLModelDiff {
 		return false;
 	}
 
-	//like includesReplacementInvolvingAddedMethod, a non-exact mapping of a statement calling the removed method, which returns a single expression found in place of the call,
-	//i.e., if(range.isStartMin()) -> if(range.start == Character.MIN_VALUE) in the inner class CharRange.CharacterIterator, where isStartMin() of CharRange returns
-	//start == Character.MIN_VALUE (commons-lang 13e38e1f), and not return counter.count(cache.get(key)) -> return cache.get(key) for count(item) counting before return item
-	//(neo4j a26b6120), nor if(!graph.isJavaString(record)) -> if(className != "java.lang.String") (leakcanary 9e84be45)
 	//the replacements involving method invocations and the non-exact mappings of a mapper, which are the same for all the added or removed operations checked for the mapper
 	private static class ChangedCalls {
 		private final UMLOperationBodyMapper mapper;
@@ -7902,6 +7898,10 @@ public class UMLModelDiff {
 		return includesReplacementInvolvingRemovedMethod(new ChangedCalls(mapper), removedOperation, caller, classDiff);
 	}
 
+	//like includesReplacementInvolvingAddedMethod, a non-exact mapping of a statement calling the removed method, which returns a single expression found in place of the call,
+	//i.e., if(range.isStartMin()) -> if(range.start == Character.MIN_VALUE) in the inner class CharRange.CharacterIterator, where isStartMin() of CharRange returns
+	//start == Character.MIN_VALUE (commons-lang 13e38e1f), and not return counter.count(cache.get(key)) -> return cache.get(key) for count(item) counting before return item
+	//(neo4j a26b6120), nor if(!graph.isJavaString(record)) -> if(className != "java.lang.String") (leakcanary 9e84be45)
 	private boolean includesReplacementInvolvingRemovedMethod(ChangedCalls changedCalls, UMLOperation removedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
 		if(includesReplacementInvolvingRemovedMethod(changedCalls.replacements(), removedOperation, caller, classDiff)) {
 			return true;

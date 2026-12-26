@@ -3642,7 +3642,14 @@ public class StringBasedHeuristics {
 					map.put(mapper.getContainer1().getTypeParameters().get(i).toString(), mapper.getContainer2().getTypeParameters().get(i).toString());
 				}
 			}
+			//in extracted or inlined code the replacements contain the arguments instead of the parameters, i.e., measureLabelSize(this.ctx, ...) instead of
+			//textSize = measureLabelSize(scale.ctx, ...); when fitWithPointLabels(scale) is called with this (Chart.js 7e5e29e3),
+			//unlike this.speed = speed; whose value is the argument of the call ghosts[i].SetSpeed(ghosts[i].GetMovingSpeed()) (vr-pacman 5ec895d3)
+			String argumentizedAssignment1 = mapper.getParameterNameList1().contains(assignment1) ? null : rightHandSide(mapper.getArgumentizedString(statement1), LANG1);
+			String argumentizedAssignment2 = mapper.getParameterNameList2().contains(assignment2) ? null : rightHandSide(mapper.getArgumentizedString(statement2), LANG2);
 			for(Replacement replacement : replacementInfo.getReplacements()) {
+				boolean rightHandSideReplaced = (assignment1.equals(replacement.getBefore()) || replacement.getBefore().equals(argumentizedAssignment1)) &&
+						(assignment2.equals(replacement.getAfter()) || replacement.getAfter().equals(argumentizedAssignment2));
 				if(replacement.getType().equals(ReplacementType.TYPE)) {
 					typeReplacement = true;
 					if(string1.contains("new " + replacement.getBefore() + "(") && string2.contains("new " + replacement.getAfter() + "("))
@@ -3659,74 +3666,62 @@ public class StringBasedHeuristics {
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) && differentFieldsOfTheSameObject(variableName1, variableName2, replacement, mapper))
 					variableRename = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) &&
-						assignment1.equals(replacement.getBefore()) && assignment2.equals(replacement.getAfter()) &&
+						rightHandSideReplaced &&
 						!mapper.getContainer1().isConstructor() && !mapper.getContainer2().isConstructor() && !mapper.getContainer1().getName().equals(mapper.getContainer2().getName()) &&
 						zeroCallsToExtractedMethodsOrParentMapperWithNonIdenticalSignature(mapper))
 					rightHandSideReplacement = true;
 				//an assignment to a variable and a store into the element of another array are not two renames, i.e., defaultInters = NULL_INTERCEPTOR_ARRAY; and result[index++] = inter;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) &&
-						assignment1.equals(replacement.getBefore()) && assignment2.equals(replacement.getAfter()) &&
+						rightHandSideReplaced &&
 						variableReplacedWithElementOfAnotherArray(variableName1, variableName2, replacementInfo))
 					rightHandSideReplacement = true;
 				//an assignment and the declaration of another variable with another right-hand side, i.e., roundedStart = me.firstTick; and var dataMin = me.dataMin;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) &&
 						statement1.getVariableDeclarations().size() != statement2.getVariableDeclarations().size() &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_NULL_LITERAL) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				//a field and a local variable assigned the opposite boolean literal, i.e., this.waitForOwnResult = false; and synchronouslyEmitted = true;
 				//two local variables can be renamed with the opposite meaning, i.e., boolean useDt = false; and boolean anchorPresent = true;
 				else if(replacement.getType().equals(ReplacementType.BOOLEAN_LITERAL) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()) &&
+						rightHandSideReplaced &&
 						variableName1.strip().startsWith(LANG1.THIS_DOT) != variableName2.strip().startsWith(LANG2.THIS_DOT))
 					rightHandSideReplacement = true;
 				//an assignment of a boolean literal and the declaration of another variable, i.e., major = true; and var options = me.options;
 				//two assignments or two declarations can migrate a flag to an enum, i.e., params.use_mmap = false; and params.load_mode = LLAMA_LOAD_MODE_NONE;
 				else if(replacement.getType().equals(ReplacementType.BOOLEAN_REPLACED_WITH_VARIABLE) &&
 						statement1.getVariableDeclarations().size() != statement2.getVariableDeclarations().size() &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_STRING_LITERAL) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()) &&
+						rightHandSideReplaced &&
 						!literalReplacedWithConstant(assignment1, assignment2, mapper.getClassDiff()))
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_PARENTHESIZED_EXPRESSION) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.INFIX_EXPRESSION) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_CAST_EXPRESSION) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_ARRAY_ACCESS) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_CLASS_INSTANCE_CREATION) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()) &&
+						rightHandSideReplaced &&
 						!referencedParameterForClassInstanceCreationReplacement(replacement, mapper.getContainer1(), mapper.getContainer2()))
 					rightHandSideReplacement = true;
 				else if(replacement instanceof VariableReplacementWithMethodInvocation &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()) &&
+						rightHandSideReplaced &&
 						!assignment1.startsWith(assignment2) && !assignment2.startsWith(assignment1) &&
 						!referencedParameter((VariableReplacementWithMethodInvocation)replacement, mapper.getContainer1(), mapper.getContainer2()))
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.CLASS_INSTANCE_CREATION) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					classInstanceCreationReplacement = true;
 				else if(replacement instanceof MethodInvocationReplacement) {
 					AbstractCall invocationBefore = ((MethodInvocationReplacement)replacement).getInvokedOperationBefore();
@@ -3746,8 +3741,7 @@ public class StringBasedHeuristics {
 					}
 				}
 				else if(replacementInfo.containsReplacement(ReplacementType.CONDITIONAL) &&
-						assignment1.equals(replacement.getBefore()) &&
-						assignment2.equals(replacement.getAfter()))
+						rightHandSideReplaced)
 					rightHandSideReplacement = true;
 				else if(replacement.getType().equals(ReplacementType.VARIABLE_NAME) && map.containsKey(replacement.getBefore()) && map.get(replacement.getBefore()).equals(replacement.getAfter())) {
 					typeParameterRename = true;
@@ -3883,6 +3877,12 @@ public class StringBasedHeuristics {
 		}
 		return false;
 	}
+	private static String rightHandSide(String assignment, Constants LANG) {
+		int start = assignment.indexOf(LANG.ASSIGNMENT);
+		int end = assignment.lastIndexOf(LANG.STATEMENT_TERMINATION);
+		return start != -1 && end > start ? assignment.substring(start + LANG.ASSIGNMENT.length(), end) : null;
+	}
+
 
 	//the declared variable has no written type, as in JavaScript/TypeScript, Kotlin and Python, or Java var
 	private static boolean untypedDeclaration(AbstractCodeFragment statement) {
@@ -5018,7 +5018,7 @@ public class StringBasedHeuristics {
 						subConditionsAsList1, subConditionsAsList2, subConditionMap1, subConditionMap2);
 				Set<String> intersection = subConditionIntersection(subConditionsAsList1, subConditionsAsList2, info, LANG1, LANG2);
 				Set<String> intersection2 = null;
-				int matches = matchCount(intersection, info, statement1, statement2, LANG1, LANG2);
+				int matches = conditionOnlyFromReplacements(s1, statement1, subConditionsAsList2, LANG1) ? 0 : matchCount(intersection, info, statement1, statement2, LANG1, LANG2);
 				boolean pass = pass(subConditionsAsList1, subConditionsAsList2, intersection, matches, LANG1, LANG2);
 				int invertedConditionals = 0;
 				boolean booleanReturn = statement1.isLastStatementWithBooleanReturn() || statement2.isLastStatementWithBooleanReturn();
@@ -5538,6 +5538,15 @@ public class StringBasedHeuristics {
 			}
 		}
 		return false;
+	}
+
+	//statement1 has no logical operators and none of the sub-conditions of statement2, thus their common sub-conditions exist only in an expression of statement2 replacing a variable or
+	//an argument of statement1, i.e., if(equal(this.variables, variables)) -> if(!useDisposableObservable && (fromLink || !this.linkSubscription)), when variables is replaced with
+	//(fromLink || !this.linkSubscription) (apollo-client 6aa6fd31 ObservableQuery.ts), unlike onBattery = plugType == NONE; -> onBattery = plugType == NONE && (...); (android 910397f2)
+	private static boolean conditionOnlyFromReplacements(String s1, AbstractCodeFragment statement1, List<String> subConditionsAsList2, Constants LANG1) {
+		String original = statement1.getString();
+		return (s1.contains(LANG1.OR) || s1.contains(LANG1.AND)) && !original.contains(LANG1.OR) && !original.contains(LANG1.AND) &&
+				subConditionsAsList2.stream().noneMatch(original::contains);
 	}
 
 	//the sub-conditions of the two statements, split at the logical and ternary operators, and the expressions of each statement matching them;

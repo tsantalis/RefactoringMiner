@@ -20,7 +20,8 @@
   "repo" : "https://github.com/abhigyanpatwari/GitNexus.git",
   "commit" : "7999b6ba7bfc586752551b7ff4e67c3e63079aa9",
   "src_files" : [
-    "gitnexus/src/core/ingestion/pipeline.ts"
+    "gitnexus/src/core/ingestion/pipeline.ts",
+    "gitnexus/src/core/ingestion/workers/parse-worker.ts"
   ]
 }, {
   "repo" : "https://github.com/ChromeDevTools/chrome-devtools-mcp.git",
@@ -212,7 +213,8 @@
     "src/link/error/index.ts",
     "src/link/persisted-queries/__tests__/persisted-queries.test.ts",
     "src/link/retry/__tests__/retryLink.ts",
-    "src/react/hooks/__tests__/useSuspenseQuery.test.tsx"
+    "src/react/hooks/__tests__/useSuspenseQuery.test.tsx",
+    "src/core/ObservableQuery.ts"
   ]
 }, {
   "repo" : "https://github.com/apollographql/apollo-client.git",

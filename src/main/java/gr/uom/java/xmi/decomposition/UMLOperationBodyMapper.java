@@ -14202,13 +14202,13 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	//a statement already mapped by the mapper of another extracted operation loses to an identical candidate no other extracted operation maps,
 	//i.e., this.maybeReplace(result, obj, key, node) of the enter part, extracted to enterNode, and the same statement of the exit part, extracted to exitNode (babel f9480b52)
-	private LeafMapping statementExtractedInSiblingMapper(Set<LeafMapping> mappings) {
-		for(LeafMapping mapping : mappings) {
-			if(extractedInSiblingMapper(mapping.getFragment1())) {
-				for(LeafMapping other : mappings) {
-					if(identicalCandidateNotExtracted(other, mapping)) {
-						return mapping;
-					}
+	//only the best candidate is checked, i.e., the extracted me.displayFormat = ...; is not the best candidate of var unitDefinition = interval[unit]; (Chart.js 35dcfe00)
+	private LeafMapping statementExtractedInSiblingMapper(TreeSet<LeafMapping> mappings) {
+		LeafMapping best = mappings.first();
+		if(extractedInSiblingMapper(best.getFragment1())) {
+			for(LeafMapping other : mappings) {
+				if(identicalCandidateNotExtracted(other, best)) {
+					return best;
 				}
 			}
 		}

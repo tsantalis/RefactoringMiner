@@ -30,7 +30,26 @@ public class PythonFileProcessor {
 		this.umlModel = umlModel;
 	}
 
+	//a file whose parse tree is incomplete after a syntax error, i.e., for i in :, is skipped with a logged error,
+	//so that the other files of the commit are still processed (Issue #1281)
 	public void processPythonFile(String filePath, String fileContent, boolean astDiff) {
+		//a separate model, so that a skipped file leaves no part of it in the model of the commit
+		UMLModel fileModel = new UMLModel(Set.of());
+		try {
+			processPythonFile(fileModel, filePath, fileContent, astDiff);
+		}
+		catch(RuntimeException e) {
+			System.err.println("Skipped " + filePath + " because of an error while processing it");
+			e.printStackTrace();
+			return;
+		}
+		this.umlModel.getCommentMap().putAll(fileModel.getCommentMap());
+		this.umlModel.getTreeContextMap().putAll(fileModel.getTreeContextMap());
+		fileModel.getClassList().forEach(this.umlModel::addClass);
+		fileModel.getGeneralizationList().forEach(this.umlModel::addGeneralization);
+	}
+
+	private static void processPythonFile(UMLModel fileModel, String filePath, String fileContent, boolean astDiff) {
 		//a single parse for the model and the AST diff tree
 		ParseResult result = parse(fileContent);
 		if(!result.errors.isEmpty()) {
@@ -39,12 +58,12 @@ public class PythonFileProcessor {
 		CommonTokenStream tokens = result.tokens;
 		PythonParser.File_inputContext parseTree = result.parseTree;
 		LangASTNode ast = new PyASTBuilder().build(parseTree);
-		this.umlModel.getCommentMap().put(filePath, comments(filePath, fileContent, result.content, tokens));
+		fileModel.getCommentMap().put(filePath, comments(filePath, fileContent, result.content, tokens));
 		if (astDiff) {
 			TreeContext treeContext = PythonTreeGenerator.generate(result.content, tokens, parseTree);
-			this.umlModel.getTreeContextMap().put(filePath, treeContext);
+			fileModel.getTreeContextMap().put(filePath, treeContext);
 		}
-		UMLModelAdapter.extractUMLEntities(ast, umlModel, filePath, fileContent);
+		UMLModelAdapter.extractUMLEntities(ast, fileModel, filePath, fileContent);
 	}
 
 	//the comments and type comments of the token stream, so that the refactoring detection has them without the AST diff tree

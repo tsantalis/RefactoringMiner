@@ -138,17 +138,7 @@ public class StringBasedHeuristics {
 			if(message2.startsWith("\"") && message2.endsWith("\"") && s1.startsWith(prefix1) && s1.endsWith(suffix1) && s1.contains("(")) {
 				//s1 includes the variable replacements, i.e., renamed variables in the message
 				String message1 = s1.substring(s1.indexOf("(") + 1, s1.length() - suffix1.length());
-				StringBuilder template = new StringBuilder("\"");
-				for(String token : SPLIT_CONCAT_STRING_PATTERN.split(message1)) {
-					if(token.startsWith("\"") && token.endsWith("\"") && token.length() > 1) {
-						template.append(token.substring(1, token.length()-1));
-					}
-					else {
-						template.append("${" + token + "}");
-					}
-				}
-				template.append("\"");
-				String template1 = template.toString();
+				String template1 = concatenationToTemplate(message1);
 				String template2 = message2.replaceAll("\\$(\\w+)", "\\${$1}");
 				if(template1.equals(template2)) {
 					return true;
@@ -224,6 +214,94 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	private static boolean sameVariableAndInitializerInKotlin(VariableDeclaration declaration1, VariableDeclaration declaration2) {
+		return declaration1.getInitializer() != null && declaration2.getInitializer() != null &&
+				declaration1.getVariableName().equals(declaration2.getVariableName()) &&
+				withoutSpaceAfterComma(javaBitwiseOperatorsToKotlin(declaration1.getInitializer().getString(), declaration2.getInitializer().getString(), declaration1.getInitializer()))
+					.equals(withoutSpaceAfterComma(withoutKotlinLongSuffix(declaration2.getInitializer(), declaration1.getInitializer().getString())));
+	}
+
+	//the Java arguments have no space after the comma, i.e., formatFlags(type,flags) and formatFlags(type, flags)
+	private static String withoutSpaceAfterComma(String s) {
+		return s.replaceAll(",\\s*", ",");
+	}
+
+	//the statements have the same text, or are the same statement in the syntax of the two languages, i.e., sink.write(CRLF); and sink.write(CRLF) in Java to Kotlin
+	protected static boolean identicalText(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		return statement1.getString().equals(statement2.getString()) || sameStatementInKotlin(statement1, statement2) != null;
+	}
+
+	//the replacements of the Java concatenations with Kotlin templates, if the statements are otherwise the same, or null if they are different statements,
+	//i.e., logger.log("--> END " + request.method()); and logger.log("--> END ${request.method()}")
+	protected static Set<Replacement> sameStatementInKotlin(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		Constants LANG1 = statement1.getLANG();
+		Constants LANG2 = statement2.getLANG();
+		if(!LANG1.equals(Constants.JAVA) || !LANG2.equals(Constants.KOTLIN)) {
+			return null;
+		}
+		if(statement1.getVariableDeclarations().size() == 1 && statement2.getVariableDeclarations().size() == 1) {
+			return sameVariableAndInitializerInKotlin(statement1.getVariableDeclarations().get(0), statement2.getVariableDeclarations().get(0)) ? new LinkedHashSet<>() : null;
+		}
+		Set<Replacement> replacements = new LinkedHashSet<>();
+		//a Kotlin assignment is not an expression, i.e., return selected = protocol; is split into selected = protocol and return selected
+		String assignment1 = statement1.getString().strip();
+		String assignment2 = statement2.getString().strip();
+		if(assignment1.startsWith(LANG1.RETURN_SPACE)) {
+			assignment1 = assignment1.substring(LANG1.RETURN_SPACE.length());
+		}
+		int index1 = assignment1.indexOf(LANG1.ASSIGNMENT);
+		int index2 = assignment2.indexOf(LANG2.ASSIGNMENT);
+		if(index1 > 0 && index2 > 0 && assignment1.endsWith(LANG1.STATEMENT_TERMINATION.strip()) && assignment1.substring(0, index1).equals(assignment2.substring(0, index2)) &&
+				sameExpressionInKotlin(assignment1.substring(index1 + LANG1.ASSIGNMENT.length(), assignment1.length() - LANG1.STATEMENT_TERMINATION.strip().length()),
+						assignment2.substring(index2 + LANG2.ASSIGNMENT.length()), LANG1, replacements)) {
+			return replacements;
+		}
+		AbstractCall call1 = statement1.invocationCoveringEntireFragment();
+		AbstractCall call2 = statement2.invocationCoveringEntireFragment();
+		if(call1 == null || call2 == null || !call1.identicalName(call2) || call1.arguments().size() != call2.arguments().size() ||
+				!Objects.equals(call1.getExpression(), withoutNonNullAssertion(call2.getExpression()))) {
+			return null;
+		}
+		for(int i=0; i<call1.arguments().size(); i++) {
+			if(!sameExpressionInKotlin(call1.arguments().get(i), call2.arguments().get(i), LANG1, replacements)) {
+				return null;
+			}
+		}
+		return replacements;
+	}
+
+	//i.e., sink!! -> sink
+	private static String withoutNonNullAssertion(String expression) {
+		return expression != null ? expression.replace("!!", "") : null;
+	}
+
+	private static boolean sameExpressionInKotlin(String expression1, String expression2, Constants LANG1, Set<Replacement> replacements) {
+		String s1 = withoutSpaceAfterComma(expression1);
+		String s2 = withoutSpaceAfterComma(withoutNonNullAssertion(expression2));
+		if(s1.equals(s2)) {
+			return true;
+		}
+		if(s1.contains(LANG1.STRING_CONCATENATION) && concatenationToTemplate(s1).equals(s2.replaceAll("\\$(\\w+)", "\\${$1}"))) {
+			replacements.add(new Replacement(expression1, expression2, ReplacementType.CONCATENATION));
+			return true;
+		}
+		return false;
+	}
+
+	//i.e., "a" + b.c() -> "a${b.c()}"
+	private static String concatenationToTemplate(String concatenation) {
+		StringBuilder template = new StringBuilder("\"");
+		for(String token : SPLIT_CONCAT_STRING_PATTERN.split(concatenation)) {
+			if(token.startsWith("\"") && token.endsWith("\"") && token.length() > 1) {
+				template.append(token.substring(1, token.length()-1));
+			}
+			else {
+				template.append("${" + token + "}");
+			}
+		}
+		return template.append("\"").toString();
+	}
+
 	protected static boolean javaToKotlin(String s1, String s2, AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			ReplacementInfo info, Constants LANG1, Constants LANG2) {
 		if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN)) {
@@ -248,10 +326,7 @@ public class StringBasedHeuristics {
 					return true;
 				}
 				//Java variable declaration replaced with Kotlin variable declaration with the same initializer, i.e., int b1 = 0; -> var b1 = 0, long delta = 0; -> var delta = 0L, boolean b = (x & 0x80) == 0x80; -> val b = x and 0x80 == 0x80
-				if(declaration1.getInitializer() != null && declaration2.getInitializer() != null &&
-						declaration1.getVariableName().equals(declaration2.getVariableName()) &&
-						javaBitwiseOperatorsToKotlin(declaration1.getInitializer().getString(), declaration2.getInitializer().getString(), declaration1.getInitializer())
-							.equals(withoutKotlinLongSuffix(declaration2.getInitializer(), declaration1.getInitializer().getString()))) {
+				if(sameVariableAndInitializerInKotlin(declaration1, declaration2)) {
 					return true;
 				}
 			}

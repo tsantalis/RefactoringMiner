@@ -8584,6 +8584,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								else if(LANG1.equals(Constants.TYPESCRIPT) && LANG2.equals(Constants.TYPESCRIPT)) {
 									matchCount = handleTypeScript(leaf1, leaf2, mappingSet, parameterToArgumentMap, equalNumberOfAssertions, isomorphic, matchCount);
 								}
+								else {
+									LeafMapping mapping = sameStatementInKotlin(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+									if(mapping != null) {
+										matchCount++;
+										if(leaf1.getDepth() == leaf2.getDepth() && compatibleCatchClauses(leaf1, leaf2)) {
+											mappingSet.add(mapping);
+										}
+									}
+								}
 							}
 						}
 						if(parentMapper != null && !this.lambdaBodyMapper && matchCount > 1) {
@@ -8726,6 +8735,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							if((leaf1.getString().equals(leaf2.getString()) || match(argumentizedString1, argumentizedString2)) && !withinScopeOfLaterCall(leaf1, leaf2, parentMapping)) {
 								LeafMapping mapping = createLeafMapping(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 								mappingSet.add(mapping);
+							}
+							else {
+								LeafMapping mapping = sameStatementInKotlin(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+								if(mapping != null && !withinScopeOfLaterCall(leaf1, leaf2, parentMapping)) {
+									mappingSet.add(mapping);
+								}
 							}
 						}
 					}
@@ -8990,6 +9005,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								Set<AbstractCodeMapping> movedInIfElseBranch = movedInIfElseIfBranch(mappingSet);
 								Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
 								Set<AbstractCodeMapping> splitToMultipleAssignments = splitToMultipleAssignments(mappingSet);
+								if(movedInIfElseBranch.size() > 1) {
+									//a statement of a branch, which another statement matches better, is not a copy of leaf1,
+									//i.e., width = dpiManager.scaleX(16); matches width = DPIManagerV2::scale(16, dpi); and not int width = dpiManager.scaleX(3); (notepad-plus-plus c6aa7f9e)
+									Set<AbstractCodeMapping> copies = new LinkedHashSet<>();
+									for(AbstractCodeMapping mapping : movedInIfElseBranch) {
+										if(!hasBetterMatch((LeafMapping) mapping, mappingSet, true, false, leaves1,
+												(l1, l2) -> candidateMapping(l1, l2, leaves1, leaves2, m -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic))) {
+											copies.add(mapping);
+										}
+									}
+									movedInIfElseBranch = copies;
+								}
 								if(movedInIfElseBranch.size() > 1 && !mappingSet.first().hasDistinguishingSurroundingStatements()) {
 									for(AbstractCodeMapping mapping : movedInIfElseBranch) {
 										addToMappings((LeafMapping) mapping, mappingSet);
@@ -9099,6 +9126,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								else if(LANG1.equals(Constants.TYPESCRIPT) && LANG2.equals(Constants.TYPESCRIPT)) {
 									matchCount = handleTypeScript(leaf1, leaf2, mappingSet, parameterToArgumentMap, equalNumberOfAssertions, isomorphic, matchCount);
 								}
+								else {
+									LeafMapping mapping = sameStatementInKotlin(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+									if(mapping != null) {
+										matchCount++;
+										if(leaf1.getDepth() == leaf2.getDepth() && compatibleCatchClauses(leaf1, leaf2)) {
+											mappingSet.add(mapping);
+										}
+									}
+								}
 							}
 						}
 						if(parentMapper != null && !this.lambdaBodyMapper && matchCount > 1) {
@@ -9189,6 +9225,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							if((leaf1.getString().equals(leaf2.getString()) || match(argumentizedString1, argumentizedString2)) && !withinScopeOfLaterCall(leaf1, leaf2, parentMapping)) {
 								LeafMapping mapping = createLeafMapping(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 								mappingSet.add(mapping);
+							}
+							else {
+								LeafMapping mapping = sameStatementInKotlin(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+								if(mapping != null && !withinScopeOfLaterCall(leaf1, leaf2, parentMapping)) {
+									mappingSet.add(mapping);
+								}
 							}
 						}
 					}
@@ -9598,6 +9640,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 		}
+	}
+
+	//the mapping of the same statement in the syntax of the two languages, or null if the statements are different,
+	//i.e., String formattedFlags = formatFlags(type, flags); and val formattedFlags = formatFlags(type, flags)
+	private LeafMapping sameStatementInKotlin(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2, Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) {
+		Set<Replacement> replacements = StringBasedHeuristics.sameStatementInKotlin(leaf1, leaf2);
+		if(replacements == null) {
+			return null;
+		}
+		LeafMapping mapping = createLeafMapping(leaf1, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+		mapping.addReplacements(replacements);
+		return mapping;
 	}
 
 	private int handleTypeScript(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2,
@@ -10721,6 +10775,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						boolean equalName = declaration1.getVariableName().equals(declaration2.getVariableName()) &&
 								(mapping.getFragment2().getString().startsWith(declaration1.getVariableName() + LANG2.ASSIGNMENT) ||
 										mapping.getFragment2().getString().startsWith(declaration1.getVariableName() + ".addAll("));
+						//the renamed variable is assigned or passed to the same call, i.e., g = initShortcutsGraph(createGraph()); -> initShortcutsGraph(lg); (graphhopper 7f80425b),
+						//unlike isDisabled in ::FillRect(hdc, &rcInner, isDisabled ? ...); (notepad-plus-plus df74c192)
+						AbstractCall initializer = declaration1.getInitializer() != null ? declaration1.getInitializer().invocationCoveringEntireFragment() : null;
+						AbstractCall call = mapping.getFragment2().invocationCoveringEntireFragment();
+						variableRenamed = variableRenamed && ((initializer != null && call != null && initializer.identicalName(call)) || mapping.getFragment2().getString().startsWith(declaration2.getVariableName() + LANG2.ASSIGNMENT) ||
+								mapping.getFragment2().getString().startsWith(declaration2.getVariableName() + ".addAll("));
 						if((equalName || variableRenamed) && compatibleDeclarationTypes(declaration1, declaration2)) {
 							matchingVariableDeclarations2.add(leaf2);
 						}
@@ -12012,7 +12072,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private LeafMapping firstWithoutBetterIdenticalMatch(TreeSet<LeafMapping> mappingSet, boolean sameFragment1, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
 			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) throws RefactoringMinerTimedOutException {
 		return firstWithoutBetterMatch(mappingSet, sameFragment1, true, leaves1, leaves2,
-				(l1, l2) -> l1.getString().equals(l2.getString()) ? createLeafMapping(l1, l2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic) : null);
+				(l1, l2) -> l1.getString().equals(l2.getString()) ? createLeafMapping(l1, l2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic) :
+					sameStatementInKotlin(l1, l2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic));
 	}
 
 	//the best mapping, whose repeated statement does not match better another statement, which is not matched yet and has no better match itself,

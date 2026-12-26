@@ -1,6 +1,7 @@
 package gr.uom.java.xmi.decomposition;
 
 import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.SPLIT_CONDITIONAL_PATTERN_JAVA;
+import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.identicalText;
 import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.SPLIT_CONDITIONAL_PATTERN_PYTHON;
 import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.subConditionIntersection;
 import static gr.uom.java.xmi.decomposition.StringBasedHeuristics.hasElseBranch;
@@ -329,7 +330,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		if(fragment1 == null || fragment2 == null) {
 			return fragment1 == null && fragment2 == null;
 		}
-		return fragment1.getString().equals(fragment2.getString()) && identicalCaughtExceptionTypes(fragment1, fragment2);
+		return identicalText(fragment1, fragment2) && identicalCaughtExceptionTypes(fragment1, fragment2);
 	}
 
 	//the string of a catch clause does not contain the type of its exception, i.e., catch(e) for catch(NoClassDefFoundError e) and catch(ClassFormatError e)
@@ -1527,11 +1528,11 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			AbstractCodeFragment oPrevious2 = oComp2.getStatements().get(o.getFragment2().getIndex()-1);
 			AbstractCodeFragment oNext2 = oComp2.getStatements().get(o.getFragment2().getIndex()+1);
 			
-			boolean thisEqualPrevious = thisPrevious1.getString().equals(thisPrevious2.getString());
-			boolean thisEqualNext = thisNext1.getString().equals(thisNext2.getString());
+			boolean thisEqualPrevious = identicalText(thisPrevious1, thisPrevious2);
+			boolean thisEqualNext = identicalText(thisNext1, thisNext2);
 			boolean thisEqualPreviousAndNext = thisEqualPrevious && thisEqualNext;
-			boolean oEqualPrevious = oPrevious1.getString().equals(oPrevious2.getString());
-			boolean oEqualNext = oNext1.getString().equals(oNext2.getString());
+			boolean oEqualPrevious = identicalText(oPrevious1, oPrevious2);
+			boolean oEqualNext = identicalText(oNext1, oNext2);
 			boolean oEqualPreviousAndNext = oEqualPrevious && oEqualNext;
 			boolean thisVariableDeclarationsWithSameName = false;
 			if(this.getFragment1().getVariableDeclarations().size() > 0 && this.getFragment2().getVariableDeclarations().size() > 0) {
@@ -1566,11 +1567,11 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			AbstractCodeFragment oPrevious1 = oComp1.getStatements().get(o.getFragment1().getIndex()-1);
 			AbstractCodeFragment oPrevious2 = oComp2.getStatements().get(o.getFragment2().getIndex()-1);
 			
-			boolean thisEqualPrevious = thisPrevious1.getString().equals(thisPrevious2.getString());
+			boolean thisEqualPrevious = identicalText(thisPrevious1, thisPrevious2);
 			if(thisEqualPrevious) {
 				this.identicalPreviousAndNextStatement = true;
 			}
-			boolean oEqualPrevious = oPrevious1.getString().equals(oPrevious2.getString());
+			boolean oEqualPrevious = identicalText(oPrevious1, oPrevious2);
 			if(oEqualPrevious) {
 				o.identicalPreviousAndNextStatement = true;
 			}
@@ -1600,7 +1601,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			
 			AbstractCodeFragment oPrevious1 = oComp1.getStatements().get(o.getFragment1().getIndex()-1);
 			AbstractCodeFragment oPrevious2 = oComp2.getStatements().get(o.getFragment2().getIndex()-1);
-			boolean thisEqualPrevious = thisPrevious1.getString().equals(thisPrevious2.getString());
+			boolean thisEqualPrevious = identicalText(thisPrevious1, thisPrevious2);
 			if(thisEqualPrevious) {
 				if(!isFieldAssignment(thisPrevious1, LANG1) && !isFieldAssignment(thisPrevious2, LANG2)) {
 					this.identicalPreviousStatement = true;
@@ -1609,7 +1610,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			else if(sameCall(thisPrevious1, thisPrevious2)) {
 				this.identicalPreviousStatement = true;
 			}
-			boolean oEqualPrevious = oPrevious1.getString().equals(oPrevious2.getString());
+			boolean oEqualPrevious = identicalText(oPrevious1, oPrevious2);
 			if(oEqualPrevious) {
 				if(!isFieldAssignment(oPrevious1, LANG1) && !isFieldAssignment(oPrevious2, LANG2)) {
 					o.identicalPreviousStatement = true;
@@ -1627,7 +1628,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			
 			AbstractCodeFragment oPrevious1 = oComp1.getStatements().get(o.getFragment1().getIndex()-1);
 			AbstractCodeFragment oPrevious2 = oComp2.getStatements().get(o.getFragment2().getIndex()-1);
-			boolean thisEqualPrevious = thisPrevious1.getString().equals(thisPrevious2.getString());
+			boolean thisEqualPrevious = identicalText(thisPrevious1, thisPrevious2);
 			if(thisEqualPrevious) {
 				if(!isFieldAssignment(thisPrevious1, LANG1) && !isFieldAssignment(thisPrevious2, LANG2)) {
 					this.identicalPreviousStatement = true;
@@ -1636,7 +1637,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			else if(sameCall(thisPrevious1, thisPrevious2)) {
 				this.identicalPreviousStatement = true;
 			}
-			boolean oEqualPrevious = oPrevious1.getString().equals(oPrevious2.getString());
+			boolean oEqualPrevious = identicalText(oPrevious1, oPrevious2);
 			if(oEqualPrevious) {
 				if(!isFieldAssignment(oPrevious1, LANG1) && !isFieldAssignment(oPrevious2, LANG2)) {
 					o.identicalPreviousStatement = true;
@@ -1656,8 +1657,8 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			AbstractCodeFragment oNext1 = oComp1.getStatements().get(o.getFragment1().getIndex()+1);
 			AbstractCodeFragment oNext2 = oComp2.getStatements().get(o.getFragment2().getIndex()+1);
 			
-			boolean thisEqualNext = thisNext1.getString().equals(thisNext2.getString());
-			boolean oEqualNext = oNext1.getString().equals(oNext2.getString());
+			boolean thisEqualNext = identicalText(thisNext1, thisNext2);
+			boolean oEqualNext = identicalText(oNext1, oNext2);
 			if(thisEqualNext)
 				this.identicalNextStatement = true;
 			if(oEqualNext)

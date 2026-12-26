@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.antlr.v4.runtime.Token;
 import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.ASTParser;
 import org.jetbrains.kotlin.cli.CompilerConfigurationCreationKt;
@@ -21,6 +22,9 @@ import org.jetbrains.kotlin.config.CompilerConfiguration;
 import org.refactoringminer.util.PathFileUtils;
 
 import com.caoccao.javet.swc4j.Swc4j;
+
+import extension.base.Utf16CharStream;
+import extension.base.lang.python.PythonLexer;
 
 public class UMLModelASTReader {
 	private static final Pattern FIXTURE_MARKUP = Pattern.compile(
@@ -81,14 +85,28 @@ public class UMLModelASTReader {
 		resolveIncludedModules();
 	}
 
+	//the markup is in the code of the file, i.e., yield <warning descr="Expected yield type 'str'">42</warning>, and not in a string, i.e., "<info>--tree</info>" (poetry af8f92a3)
+	private static boolean isTestFixture(String fileContent) {
+		Matcher matcher = FIXTURE_MARKUP.matcher(fileContent);
+		if(matcher.find()) {
+			PythonLexer lexer = new PythonLexer(new Utf16CharStream(fileContent));
+			lexer.removeErrorListeners();
+			for(Token token : lexer.getAllTokens()) {
+				if(token.getType() == PythonLexer.LESS && matcher.region(token.getStartIndex(), fileContent.length()).lookingAt()) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	private static void processFile(UMLModel fileModel, String filePath, String fileContent, boolean astDiff, ASTParser parser, PsiFileFactoryImpl factory, Swc4j swc4j) throws Exception {
 		if(PathFileUtils.isJavaFile(filePath)) {
 			JavaFileProcessor processor = new JavaFileProcessor(fileModel);
 			processor.processJavaFile(filePath, fileContent, astDiff, parser);
 		}
 		else if(PathFileUtils.isPythonFile(filePath)) {
-			Matcher matcher = FIXTURE_MARKUP.matcher(fileContent);
-			if(matcher.find()) {
+			if(isTestFixture(fileContent)) {
 				return;
 			}
 			PythonFileProcessor processor = new PythonFileProcessor(fileModel);

@@ -149,7 +149,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3622  | 26  | 50  | 0.993  | 0.986|
+|**Total**|3621  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|375  |  1  |  4  | 0.997  | 0.989|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -171,7 +171,7 @@ As of **December 23, 2026** the precision and recall of RefactoringMiner on this
 |Extract And Move Method|144  |  0  |  3  | 1.000  | 0.980|
 |Move And Inline Method|29  |  1  |  6  | 0.967  | 0.829|
 |Replace Anonymous With Class| 5  |  0  |  0  | 1.000  | 1.000|
-|Extract Variable|296  |  0  |  3  | 1.000  | 0.990|
+|Extract Variable|295  |  0  |  3  | 1.000  | 0.990|
 |Extract Attribute| 7  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|126  |  0  |  8  | 1.000  | 0.940|
 |Rename Variable|310  |  4  |  5  | 0.987  | 0.984|
@@ -467,12 +467,12 @@ every refactoring reported by RefactoringMiner is validated against the source c
 and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
 The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
 
-As of **December 23, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 26, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2593  | 170  | 191  | 0.938  | 0.931|
-|Extract Method|94  |  6  |  8  | 0.940  | 0.922|
+|**Total**|2593  | 166  | 191  | 0.940  | 0.931|
+|Extract Method|94  |  2  |  8  | 0.979  | 0.922|
 |Rename Class|30  |  6  |  3  | 0.833  | 0.909|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
 |Move And Rename Attribute|17  |  3  |  8  | 0.850  | 0.680|

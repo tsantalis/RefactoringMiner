@@ -314,7 +314,7 @@
         {
           "type": "EXTRACT_VARIABLE",
           "description": "Extract Variable\thasGoodSuggestions : boolean in method package suggest(word String, wordCase WordCase) : boolean from class org.apache.lucene.analysis.hunspell.ModifyingSuggester",
-          "validation": true
+          "validation": false
         },
         {
           "type": "RENAME_VARIABLE",

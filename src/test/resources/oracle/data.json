@@ -23413,7 +23413,7 @@
         "type": "Inline Variable",
         "description": "Inline Variable succeed : boolean in method public start() : boolean from class com.jfinal.plugin.activerecord.ActiveRecordPlugin",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
@@ -103742,6 +103742,13 @@
     }, {
         "type": "Rename Variable",
         "description": "Rename Variable length1 : int to len1 : int in method public compare(o1 CharSequence, o2 CharSequence) : int from class io.netty.util.AsciiString.CHARSEQUENCE_CASE_INSENSITIVE_ORDER.new Comparator<CharSequence>",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Inline Variable",
+        "description": "Inline Variable length2 : int in method public compare(o1 CharSequence, o2 CharSequence) : int from class io.netty.util.AsciiString.CHARSEQUENCE_CASE_INSENSITIVE_ORDER.new Comparator<CharSequence>",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

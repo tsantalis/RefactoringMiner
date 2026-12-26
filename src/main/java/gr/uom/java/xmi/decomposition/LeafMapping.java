@@ -1319,8 +1319,12 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 
 	//both statements are directly in the body of the method, or in the same branch of the same statement with an expression, i.e., if(condition), unlike try
 	private boolean identicalEnclosingStatement() {
-		CompositeStatementObject parent1 = enclosingStatement(getFragment1());
-		CompositeStatementObject parent2 = enclosingStatement(getFragment2());
+		return identicalEnclosingStatement(getFragment1(), getFragment2());
+	}
+
+	static boolean identicalEnclosingStatement(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		CompositeStatementObject parent1 = enclosingStatement(fragment1);
+		CompositeStatementObject parent2 = enclosingStatement(fragment2);
 		if(parent1 == null || parent2 == null) {
 			return false;
 		}
@@ -1328,7 +1332,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			return parent1.getParent() == null && parent2.getParent() == null;
 		}
 		return parent1.getExpressions().size() > 0 &&
-				isUnderElseBranch(getFragment1()) == isUnderElseBranch(getFragment2()) &&
+				isUnderElseBranch(fragment1) == isUnderElseBranch(fragment2) &&
 				parent1.getLocationInfo().getCodeElementType().equals(parent2.getLocationInfo().getCodeElementType()) &&
 				parent1.getString().equals(parent2.getString());
 	}
@@ -1436,7 +1440,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return enclosingSwitchCases;
 	}
 
-	private boolean isUnderElseBranch(AbstractCodeFragment fragment) {
+	private static boolean isUnderElseBranch(AbstractCodeFragment fragment) {
 		return ifWithElseBranch(fragment) != null;
 	}
 

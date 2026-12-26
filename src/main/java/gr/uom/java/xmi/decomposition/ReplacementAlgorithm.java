@@ -614,6 +614,9 @@ public class ReplacementAlgorithm {
 
 	private static Set<Replacement> exactMatchingReplacements(AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			Map<String, String> parameterToArgumentMap, ReplacementInfo replacementInfo, boolean equalNumberOfAssertions, UMLOperationBodyMapper operationBodyMapper, boolean isomorphic) throws RefactoringMinerTimedOutException {
+		if(nothingInCommon(statement1, statement2, replacementInfo)) {
+			return null;
+		}
 		return new ExactMatching(statement1, statement2, parameterToArgumentMap, replacementInfo, equalNumberOfAssertions, operationBodyMapper, isomorphic).match();
 	}
 

@@ -25481,9 +25481,9 @@
   "secondLabel" : "",
   "firstParentType" : "expression_statement",
   "secondParentType" : "expression_statement",
-  "firstPos" : 15145,
+  "firstPos" : 15309,
   "secondPos" : 15534,
-  "firstEndPos" : 15304,
+  "firstEndPos" : 15393,
   "secondEndPos" : 15624
 }, {
   "firstType" : "expression_statement",
@@ -25492,9 +25492,9 @@
   "secondLabel" : "",
   "firstParentType" : "block",
   "secondParentType" : "block",
-  "firstPos" : 15145,
+  "firstPos" : 15309,
   "secondPos" : 15534,
-  "firstEndPos" : 15304,
+  "firstEndPos" : 15393,
   "secondEndPos" : 15624
 }, {
   "firstType" : "attribute",
@@ -25503,9 +25503,9 @@
   "secondLabel" : "",
   "firstParentType" : "attribute",
   "secondParentType" : "assignment",
-  "firstPos" : 15145,
+  "firstPos" : 15309,
   "secondPos" : 15534,
-  "firstEndPos" : 15183,
+  "firstEndPos" : 15348,
   "secondEndPos" : 15573
 }, {
   "firstType" : "attribute",
@@ -25514,9 +25514,9 @@
   "secondLabel" : "",
   "firstParentType" : "attribute",
   "secondParentType" : "attribute",
-  "firstPos" : 15145,
+  "firstPos" : 15309,
   "secondPos" : 15534,
-  "firstEndPos" : 15163,
+  "firstEndPos" : 15327,
   "secondEndPos" : 15552
 }, {
   "firstType" : "attribute",
@@ -25525,9 +25525,9 @@
   "secondLabel" : "",
   "firstParentType" : "attribute",
   "secondParentType" : "attribute",
-  "firstPos" : 15145,
+  "firstPos" : 15309,
   "secondPos" : 15534,
-  "firstEndPos" : 15156,
+  "firstEndPos" : 15320,
   "secondEndPos" : 15545
 }, {
   "firstType" : "identifier",
@@ -25536,9 +25536,9 @@
   "secondLabel" : "github",
   "firstParentType" : "attribute",
   "secondParentType" : "attribute",
-  "firstPos" : 15145,
+  "firstPos" : 15309,
   "secondPos" : 15534,
-  "firstEndPos" : 15151,
+  "firstEndPos" : 15315,
   "secondEndPos" : 15540
 }, {
   "firstType" : "identifier",
@@ -25547,9 +25547,9 @@
   "secondLabel" : "rest",
   "firstParentType" : "attribute",
   "secondParentType" : "attribute",
-  "firstPos" : 15152,
+  "firstPos" : 15316,
   "secondPos" : 15541,
-  "firstEndPos" : 15156,
+  "firstEndPos" : 15320,
   "secondEndPos" : 15545
 }, {
   "firstType" : "identifier",
@@ -25558,20 +25558,20 @@
   "secondLabel" : "issues",
   "firstParentType" : "attribute",
   "secondParentType" : "attribute",
-  "firstPos" : 15157,
+  "firstPos" : 15321,
   "secondPos" : 15546,
-  "firstEndPos" : 15163,
+  "firstEndPos" : 15327,
   "secondEndPos" : 15552
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
-  "firstLabel" : "async_list_comments",
+  "firstLabel" : "async_create_comment",
   "secondLabel" : "async_update_comment",
   "firstParentType" : "attribute",
   "secondParentType" : "attribute",
-  "firstPos" : 15164,
+  "firstPos" : 15328,
   "secondPos" : 15553,
-  "firstEndPos" : 15183,
+  "firstEndPos" : 15348,
   "secondEndPos" : 15573
 }, {
   "firstType" : "assignment_operator_literal",
@@ -25580,21 +25580,32 @@
   "secondLabel" : "=",
   "firstParentType" : "assignment",
   "secondParentType" : "assignment",
-  "firstPos" : 15209,
+  "firstPos" : 15361,
   "secondPos" : 15574,
-  "firstEndPos" : 15210,
+  "firstEndPos" : 15362,
   "secondEndPos" : 15575
 }, {
-  "firstType" : "assignment_operator_literal",
-  "secondType" : "assignment_operator_literal",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "keyword_argument",
+  "firstType" : "call",
+  "secondType" : "call",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "assignment",
   "secondParentType" : "keyword_argument",
-  "firstPos" : 15239,
-  "secondPos" : 15597,
-  "firstEndPos" : 15240,
-  "secondEndPos" : 15598
+  "firstPos" : 15363,
+  "secondPos" : 15598,
+  "firstEndPos" : 15393,
+  "secondEndPos" : 15623
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "GitHubException",
+  "secondLabel" : "GitHubException",
+  "firstParentType" : "call",
+  "secondParentType" : "call",
+  "firstPos" : 15363,
+  "secondPos" : 15598,
+  "firstEndPos" : 15378,
+  "secondEndPos" : 15613
 }, {
   "firstType" : "await",
   "secondType" : "await",

@@ -1,5 +1,6 @@
 package gr.uom.java.xmi;
 
+import java.util.Set;
 import java.util.regex.Pattern;
 
 public enum Constants {
@@ -224,6 +225,33 @@ public enum Constants {
 					case NEXT: return name.equals("next");
 					default: return false;
 				}
+		}
+	}
+
+	private static final Set<String> JAVA_KEYWORDS = Set.of("return", "if", "else", "for", "while", "break", "continue", "new", "this", "do", "switch", "case",
+			"try", "catch", "finally", "throw", "final", "static", "var", "instanceof", "synchronized", "assert", "default");
+	private static final Set<String> KOTLIN_KEYWORDS = Set.of("return", "if", "else", "for", "while", "break", "continue", "this", "do", "when",
+			"try", "throw", "val", "var", "fun", "in", "is", "as", "object");
+	private static final Set<String> PYTHON_KEYWORDS = Set.of("return", "if", "elif", "else", "for", "while", "break", "continue", "self",
+			"try", "except", "finally", "raise", "in", "is", "not", "and", "or", "as", "await", "async", "yield", "lambda", "with", "del", "assert", "pass");
+	private static final Set<String> TYPESCRIPT_KEYWORDS = Set.of("return", "if", "else", "for", "while", "break", "continue", "new", "this", "do", "switch", "case",
+			"try", "catch", "finally", "throw", "var", "let", "const", "instanceof", "typeof", "await", "yield", "in", "function", "delete", "void", "default");
+	private static final Set<String> CSHARP_KEYWORDS = Set.of("return", "if", "else", "for", "foreach", "while", "break", "continue", "new", "this", "do", "switch", "case",
+			"try", "catch", "finally", "throw", "var", "const", "static", "readonly", "is", "as", "in", "out", "ref", "await", "using", "lock", "default");
+	private static final Set<String> RUST_KEYWORDS = Set.of("return", "if", "else", "for", "while", "break", "continue", "self", "let", "mut", "match", "loop",
+			"in", "as", "await", "ref", "fn", "move");
+
+	/** Whether the word is a keyword of the statements of this language, which is neither a name nor a literal. */
+	public boolean isKeyword(String word) {
+		switch(this) {
+			case JAVA: return JAVA_KEYWORDS.contains(word);
+			case KOTLIN: return KOTLIN_KEYWORDS.contains(word);
+			case PYTHON: return PYTHON_KEYWORDS.contains(word);
+			case TYPESCRIPT: return TYPESCRIPT_KEYWORDS.contains(word);
+			case CPP: return CppFileProcessor.KEYWORDS.contains(word) && !word.equals(NULL) && !word.equals(TRUE) && !word.equals(FALSE);
+			case CSHARP: return CSHARP_KEYWORDS.contains(word);
+			case RUST: return RUST_KEYWORDS.contains(word);
+			default: return false;
 		}
 	}
 

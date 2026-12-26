@@ -8984,10 +8984,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								}
 							}
 							else {
-								boolean isTestMethod = (container1.hasTestAnnotation() || container2.hasTestAnnotation() || container1.getName().startsWith("test") || container2.getName().startsWith("test"))
-										&& !container2.hasParameterizedTestAnnotation() && leaves2.size() < 2*leaves1.size();
 								boolean mappingWithNestedLambdaMapper = mappingSet.first().getLambdaMappers().size() > 0/* && mappingSet.first().nestedLambdaMappers().size() > 0*/;
-								if(!isTestMethod && !allIdenticalStatementsHaveSameIndex && !mappingWithNestedLambdaMapper)
+								if(!allIdenticalStatementsHaveSameIndex && !mappingWithNestedLambdaMapper)
 									checkForOtherPossibleMatchesForFragment2(leaves1, leaves2, leaf1, mappingSet, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 								Set<AbstractCodeMapping> movedInIfElseBranch = movedInIfElseIfBranch(mappingSet);
 								Set<AbstractCodeMapping> movedOutOfIfElseBranch = movedOutOfIfElseIfBranch(mappingSet);
@@ -10248,6 +10246,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 	}
 */
+	private static boolean declareVariableWithIdenticalInitializer(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2) {
+		if(leaf1.getVariableDeclarations().size() != 1 || leaf2.getVariableDeclarations().size() != 1) {
+			return false;
+		}
+		AbstractExpression initializer1 = leaf1.getVariableDeclarations().get(0).getInitializer();
+		AbstractExpression initializer2 = leaf2.getVariableDeclarations().get(0).getInitializer();
+		return initializer1 != null && initializer2 != null && initializer1.getString().equals(initializer2.getString());
+	}
+
 	//the replacements refining a replacement of the other set, paired regardless of their order in the sets, each with at most one replacement of the other set
 	private static int matchingReplacements(Set<Replacement> replacements1, Set<Replacement> replacements2) {
 		int matchingReplacements = 0;
@@ -10352,12 +10359,22 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					//the alternative creates the same type with a C++ function template the best mapping creates another type with, i.e., std::make_unique<TieredCache>(x)
 					boolean sameTemplateArguments = LeafMapping.templateArgumentAgreement(replacements) > 0 && LeafMapping.templateArgumentAgreement(first.getReplacements()) < 0;
 					boolean bothReplaceJsxElements = bothReplaceJsxElements(replacements, first.getReplacements());
-					if(matchingMappings == mappingSet.size() || matchWithLessReplacements || differentVariableDeclarationNumber || ownedByLambdaWithMultipleCallsToExtractedMethod || sameTemplateArguments || bothReplaceJsxElements) {
-						LeafMapping mapping = createLeafMapping(leaf, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+					//the alternative declares a renamed variable with the same initializer, and the best mapping a variable with another initializer (elasticsearch 31c05e95)
+					boolean identicalInitializer = declareVariableWithIdenticalInitializer(leaf, leaf2) && !declareVariableWithIdenticalInitializer(first.getFragment1(), leaf2);
+					LeafMapping mapping = null;
+					if(matchingMappings == mappingSet.size() || matchWithLessReplacements || differentVariableDeclarationNumber || ownedByLambdaWithMultipleCallsToExtractedMethod || sameTemplateArguments || bothReplaceJsxElements || identicalInitializer) {
+						mapping = createLeafMapping(leaf, leaf2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 						mapping.addReplacements(replacements);
 						mapping.addLambdaMappers(replacementInfo.getLambdaMappers());
 						mapping.addSubExpressionMappings(replacementInfo.getSubExpressionMappings());
 						extractInlineVariableAnalysis(leaves1, leaves2, leaf, leaf2, mapping, replacementInfo);
+						//the alternative does not take leaf2 from leaf1, when it matches better a different statement,
+						//i.e., EXPECT_EQ(steps[1].dimensions, {8, 3}); matches EXPECT_EQ(steps[2].dimensions, {8, 3}); and not EXPECT_EQ(steps[0].dimensions, {6, 4}); (tensorflow 539757cb)
+						if(mapping.compareTo(mappingSet.first()) < 0 && matchesBetterAnotherStatement(mapping, leaf1, leaves1, leaves2, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) {
+							mapping = null;
+						}
+					}
+					if(mapping != null) {
 						mappingSet.add(mapping);
 					}
 					else {
@@ -10388,6 +10405,25 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 		}
+	}
+
+	private boolean matchesBetterAnotherStatement(LeafMapping mapping, AbstractCodeFragment leaf1, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
+			Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) throws RefactoringMinerTimedOutException {
+		//an equal number of repeated statements match in the order they appear (commons-lang 5111ae7d)
+		if(!alreadyMatched1(mapping.getFragment1()) && mapping.getFragment1().getString().equals(leaf1.getString()) &&
+				leaves1.stream().filter(leaf -> !alreadyMatched1(leaf) && leaf.getString().equals(leaf1.getString())).count() ==
+				leaves2.stream().filter(leaf -> !alreadyMatched2(leaf) && leaf.getString().equals(mapping.getFragment2().getString())).count()) {
+			return true;
+		}
+		for(AbstractCodeFragment other : leaves2) {
+			if(!other.equals(mapping.getFragment2()) && !alreadyMatched2(other)) {
+				LeafMapping alternative = candidateMapping(mapping.getFragment1(), other, leaves1, leaves2, m -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
+				if(alternative != null && alternative.compareTo(mapping) < 0) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	private void checkForOtherPossibleMatchesForFragment1(List<? extends AbstractCodeFragment> leaves1,

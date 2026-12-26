@@ -830,6 +830,62 @@ public class StringBasedHeuristics {
 	//the language ordinal is used, because Enum.hashCode() is an identity hash code and computing it shifts the identity hash codes of other objects
 	private record StringAndLanguage(String s, int language) {}
 
+	//the names and the literals of a statement
+	private static final Pattern NAME_OR_LITERAL = Pattern.compile("[A-Za-z_$][A-Za-z0-9_$]*|\\d[\\w.]*|\"\"|''");
+	//the words of a name without its underscores and digits, i.e., child and initializer in childInitializer2 and CHILD_INITIALIZER
+	private static final Pattern WORD_OF_NAME = Pattern.compile("[A-Z]+(?![a-z])|[A-Z]?[a-z]+");
+	private static final BoundedCache<StringAndLanguage, Set<String>> WORDS_CACHE = new BoundedCache<>();
+
+	//the words of the names and the literals in the code of a statement
+	private static Set<String> words(String s, Constants LANG) {
+		StringAndLanguage key = new StringAndLanguage(s, LANG.ordinal());
+		Set<String> cached = WORDS_CACHE.get(key);
+		if(cached != null) {
+			return cached;
+		}
+		Set<String> words = new HashSet<>();
+		Matcher matcher = NAME_OR_LITERAL.matcher(s);
+		while(matcher.find()) {
+			String token = matcher.group();
+			if(LANG.isKeyword(token)) {
+				continue;
+			}
+			Matcher wordMatcher = WORD_OF_NAME.matcher(token);
+			boolean name = !Character.isDigit(token.charAt(0)) && wordMatcher.find();
+			if(!name) {
+				words.add(token);
+				continue;
+			}
+			do {
+				words.add(wordMatcher.group().toLowerCase());
+			} while(wordMatcher.find());
+		}
+		WORDS_CACHE.put(key, words, 2L * s.length());
+		return words;
+	}
+
+	private static boolean isLoop(AbstractCodeFragment statement) {
+		return statement instanceof CompositeStatementObject composite && composite.isLoop();
+	}
+
+	//statements of different types without a common word in their names and without a common literal cannot be matched with replacements,
+	//i.e., return result; and listener.close();, while loops of different types can, and break; has no name or literal to have in common
+	protected static boolean nothingInCommon(AbstractCodeFragment statement1, AbstractCodeFragment statement2, ReplacementInfo info) {
+		if(statement1.getLocationInfo().getCodeElementType().equals(statement2.getLocationInfo().getCodeElementType()) || (isLoop(statement1) && isLoop(statement2))) {
+			return false;
+		}
+		Set<String> words1 = words(statement1.getString(), statement1.getLANG());
+		Set<String> words2 = words(statement2.getString(), statement2.getLANG());
+		if(words1.isEmpty() || words2.isEmpty() || !Collections.disjoint(words1, words2)) {
+			return false;
+		}
+		//the parameters are replaced with the arguments of the call in the code of an extracted or inlined operation
+		Set<String> argumentizedWords1 = words(info.getArgumentizedString1(), statement1.getLANG());
+		Set<String> argumentizedWords2 = words(info.getArgumentizedString2(), statement2.getLANG());
+		return Collections.disjoint(words1, argumentizedWords2) && Collections.disjoint(argumentizedWords1, words2) &&
+				Collections.disjoint(argumentizedWords1, argumentizedWords2);
+	}
+
 	protected static boolean containsMethodSignatureOfAnonymousClass(String s, Constants LANG) {
 		StringAndLanguage key = new StringAndLanguage(s, LANG.ordinal());
 		Boolean cached = ANONYMOUS_CLASS_SIGNATURE_CACHE.get(key);
@@ -3546,10 +3602,13 @@ public class StringBasedHeuristics {
 	}
 
 	//the names in the variables and field accesses of the statement, i.e., me, chart and data for me.chart.data
+	//the name of a called C++ function is also a variable, i.e., _mm_and_si128
 	private static Set<String> variableNames(AbstractCodeFragment statement) {
 		Set<String> names = new LinkedHashSet<>();
 		for(LeafExpression variable : statement.getVariables()) {
-			names.addAll(Arrays.asList(variable.getString().split("\\.")));
+			if(statement.getMethodInvocations().stream().noneMatch(call -> call.getName().equals(variable.getString()))) {
+				names.addAll(Arrays.asList(variable.getString().split("\\.")));
+			}
 		}
 		return names;
 	}
@@ -3771,6 +3830,17 @@ public class StringBasedHeuristics {
 			//an assignment and the declaration of another variable
 			if(statement1.getVariableDeclarations().size() != statement2.getVariableDeclarations().size() && variableRename &&
 					propertiesOfDifferentObjects(statement1, statement2, assignment1, assignment2)) {
+				rightHandSideReplacement = true;
+			}
+			//an assignment and the declaration of another variable calling the same function without any variable in common,
+			//i.e., const __m128i b1_lo = _mm_and_si128(b0_lo, rgb_mask); and all_alphas16 = _mm_and_si128(all_alphas16, a0); (opencv 3eb143cc),
+			//unlike int nodeIndex = allHtml.indexOf(startText); and index = nodes.indexOf(startTable.getTableNode()); under if(startTable != null) (fitnesse 62c8fe4f)
+			if(statement1.getVariableDeclarations().size() != statement2.getVariableDeclarations().size() && variableRename &&
+					inv1 instanceof OperationInvocation && inv2 instanceof OperationInvocation && inv1.arguments().size() > 0 && inv2.arguments().size() > 0 &&
+					inv1.argumentIntersection(inv2).isEmpty() && (inv1.getExpression() == null || !inv1.getExpression().equals(inv2.getExpression())) &&
+					!(inv1.arguments().contains(variableName1) && inv2.arguments().contains(variableName2)) &&
+					Collections.disjoint(variableNames(statement1), variableNames(statement2)) &&
+					!LeafMapping.identicalEnclosingStatement(statement1, statement2)) {
 				rightHandSideReplacement = true;
 			}
 			if(typeReplacement && !compatibleTypes && variableRename && classInstanceCreationReplacement && !equalArguments) {

@@ -586,3 +586,55 @@ As of **December 6, 2026** the precision and recall of RefactoringMiner on this 
 |Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
 
 **Python** (30 commits, 50 files): no file has a labelled refactoring, and RefactoringMiner reports no refactoring of the labelled types in these files (0 FP).
+
+## sem-jiff Benchmark
+**Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
+
+**Properties**: 290 commits (99 Java, 88 Python, 103 C#) from 21 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly); 542 true refactoring instances
+
+**File**: [semjiff-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/semjiff-dataset/data.json)
+
+**Scope**: sem-jiff labels extracted and inlined methods within a file, and its labels were made by AI agents.
+The refactorings reported by RefactoringMiner in these commits, also between files, were validated by Claude against the source code, which corrected some of the labels.
+The false negatives are the labelled methods that RefactoringMiner does not report, one instance per method, so the recall is relative to these labels.
+The TypeScript and Rust commits of sem-jiff, and the commits without an extracted or inlined method, are not included.
+
+As of **December 26, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|477  | 92  | 65  | 0.838  | 0.880|
+|Extract Method|385  | 42  | 42  | 0.902  | 0.902|
+|Extract And Move Method|42  | 37  | 10  | 0.532  | 0.808|
+|Inline Method|40  | 10  |  9  | 0.800  | 0.816|
+|Move And Inline Method|10  |  3  |  4  | 0.769  | 0.714|
+
+**Java** (99 commits):
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|223  | 54  | 23  | 0.805  | 0.907|
+|Extract Method|172  | 22  | 16  | 0.887  | 0.915|
+|Extract And Move Method|23  | 26  |  1  | 0.469  | 0.958|
+|Inline Method|22  |  6  |  4  | 0.786  | 0.846|
+|Move And Inline Method| 6  |  0  |  2  | 1.000  | 0.750|
+
+**Python** (88 commits):
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|99  | 10  | 15  | 0.908  | 0.868|
+|Extract Method|80  |  8  |  9  | 0.909  | 0.899|
+|Extract And Move Method|11  |  1  |  4  | 0.917  | 0.733|
+|Inline Method| 8  |  0  |  1  | 1.000  | 0.889|
+|Move And Inline Method| 0  |  1  |  1  | 0.000  | 0.000|
+
+**C#** (103 commits):
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|155  | 28  | 27  | 0.847  | 0.852|
+|Extract Method|133  | 12  | 17  | 0.917  | 0.887|
+|Extract And Move Method| 8  | 10  |  5  | 0.444  | 0.615|
+|Inline Method|10  |  4  |  4  | 0.714  | 0.714|
+|Move And Inline Method| 4  |  2  |  1  | 0.667  | 0.800|

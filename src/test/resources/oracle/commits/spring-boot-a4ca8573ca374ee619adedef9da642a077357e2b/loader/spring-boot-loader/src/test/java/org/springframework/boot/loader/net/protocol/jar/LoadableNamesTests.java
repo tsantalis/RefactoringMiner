@@ -1,0 +1,75 @@
+/*
+ * Copyright 2012-present the original author or authors.
+ */
+
+package org.springframework.boot.loader.net.protocol.jar;
+
+import org.assertj.core.api.AbstractBooleanAssert;
+import org.junit.jupiter.api.Test;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/**
+ * Tests for {@link LoadableNames}.
+ *
+ * @author Phillip Webb
+ */
+class LoadableNamesTests {
+
+	@Test
+	void isValidClassNameWhenValid() {
+		assertThatIsValidClassName("$").isTrue();
+		assertThatIsValidClassName("MyClass").isTrue();
+		assertThatIsValidClassName("com.example.MyClass").isTrue();
+		assertThatIsValidClassName("com.example.MyClass$Nested").isTrue();
+		assertThatIsValidClassName("com.example.MyClass$Nested$More").isTrue();
+		assertThatIsValidClassName("com$$MyClass").isTrue();
+		assertThatIsValidClassName("com/example/MyClass").isTrue();
+		assertThatIsValidClassName("com/example/MyClass$3").isTrue();
+	}
+
+	@Test
+	void isValidClassNameWhenNotJavaIdentifier() {
+		assertThatIsValidClassName("com.example.package-info").isTrue();
+		assertThatIsValidClassName("com.example.-MyClass").isTrue();
+		assertThatIsValidClassName("com.example.MyClass$my-function$1").isTrue();
+		assertThatIsValidClassName("com.example.my-package.MyClass").isTrue();
+		assertThatIsValidClassName("1Bad").isTrue();
+		assertThatIsValidClassName("com.1Bad").isTrue();
+		assertThatIsValidClassName("My Class").isTrue();
+		assertThatIsValidClassName("my!class").isTrue();
+		assertThatIsValidClassName("my:class").isTrue();
+	}
+
+	@Test
+	void isValidClassNameWhenInvalid() {
+		assertThatIsValidClassName("").isFalse();
+		assertThatIsValidClassName(".").isFalse();
+		assertThatIsValidClassName("com..MyClass").isFalse();
+		assertThatIsValidClassName("com.example.My;Class").isFalse();
+		assertThatIsValidClassName("[Lcom.example.MyClass;").isFalse();
+		assertThatIsValidClassName("com.example.MyClass[]").isFalse();
+	}
+
+	@Test
+	void isValidResourceNameWhenValid() {
+		assertThatIsValidResourceName("resource.txt").isTrue();
+		assertThatIsValidResourceName("/some/resource.txt").isTrue();
+		assertThatIsValidResourceName("some/resource.txt").isTrue();
+	}
+
+	@Test
+	void isValidResourceNameWhenInvalid() {
+		assertThatIsValidResourceName("").isFalse();
+		assertThatIsValidResourceName("test:test").isFalse();
+	}
+
+	private AbstractBooleanAssert<?> assertThatIsValidClassName(String n) {
+		return assertThat(LoadableNames.isValidClassName(n));
+	}
+
+	private AbstractBooleanAssert<?> assertThatIsValidResourceName(String n) {
+		return assertThat(LoadableNames.isValidResourceName(n));
+	}
+
+}

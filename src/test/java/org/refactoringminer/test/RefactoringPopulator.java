@@ -214,6 +214,16 @@ public class RefactoringPopulator {
 		}
 	}
 
+	public static void prepareSemJiffRefactorings(TestBuilder test, BigInteger flag)
+			throws IOException {
+		List<Root> roots = getSemJiffRefactorings(flag);
+		
+		for (Root root : roots) {
+			test.project(root.repository, "master").atCommit(root.sha1)
+					.containsOnly(extractRefactorings(root.refactorings));
+		}
+	}
+
 	public static void prepareJavaScriptRefactorings(TestBuilder test, BigInteger flag)
 			throws IOException {
 		List<Root> roots = getJavaScriptRefactorings(flag);
@@ -330,6 +340,10 @@ public class RefactoringPopulator {
 
 	public static List<Root> getCSharpRefactorings(BigInteger flag) throws IOException {
 		return getRefactorings(flag, "csharp-dataset/data.json");
+	}
+
+	public static List<Root> getSemJiffRefactorings(BigInteger flag) throws IOException {
+		return getRefactorings(flag, "semjiff-dataset/data.json");
 	}
 
 	public static List<Root> getKotlinRefactorings(BigInteger flag) throws IOException {

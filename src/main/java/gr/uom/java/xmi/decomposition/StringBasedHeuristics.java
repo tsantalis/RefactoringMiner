@@ -3504,6 +3504,39 @@ public class StringBasedHeuristics {
 		return !qualifier1.isEmpty() && qualifier1.equals(qualifier2) && !renamedField(replacement, mapper.getModelDiff());
 	}
 
+	//this.x = x; and this.y = y; in two constructors have the same shape for every field, so when more than one field is removed or added,
+	//a pair with another type needs more evidence than the shape, i.e., most tokens of the field names in common
+	private static boolean differentFieldsInitializedWithParameters(String variableName1, String variableName2, String assignment1, String assignment2, UMLOperationBodyMapper mapper) {
+		String name1 = variableName1.startsWith(mapper.LANG1.THIS_DOT) ? variableName1.substring(mapper.LANG1.THIS_DOT.length()) : variableName1;
+		String name2 = variableName2.startsWith(mapper.LANG2.THIS_DOT) ? variableName2.substring(mapper.LANG2.THIS_DOT.length()) : variableName2;
+		List<String> parameters1 = mapper.getParameterNameList1();
+		List<String> parameters2 = mapper.getParameterNameList2();
+		if(!parameters1.contains(assignment1) || !parameters2.contains(assignment2)) {
+			return false;
+		}
+		UMLAbstractClassDiff classDiff = mapper.getClassDiff();
+		if(classDiff == null) {
+			return false;
+		}
+		UMLAttribute attribute1 = classDiff.findAttributeInOriginalClass(name1);
+		UMLAttribute attribute2 = classDiff.findAttributeInNextClass(name2);
+		if(attribute1 == null || attribute2 == null || attribute1.getType() == null || attribute2.getType() == null ||
+				attribute1.getType().equalClassType(attribute2.getType())) {
+			return false;
+		}
+		long removed = classDiff.getOriginalClass().getAttributes().stream().map(UMLAttribute::getName)
+				.filter(n -> parameters1.contains(n) && classDiff.findAttributeInNextClass(n) == null).count();
+		long added = classDiff.getNextClass().getAttributes().stream().map(UMLAttribute::getName)
+				.filter(n -> parameters2.contains(n) && classDiff.findAttributeInOriginalClass(n) == null).count();
+		if(removed <= 1 && added <= 1) {
+			return false;
+		}
+		List<String> tokens1 = Arrays.asList(LeafType.splitCamelCase(name1));
+		List<String> tokens2 = Arrays.asList(LeafType.splitCamelCase(name2));
+		long commonTokens = tokens1.stream().filter(tokens2::contains).count();
+		return commonTokens <= Math.max(tokens1.size(), tokens2.size()) / 2.0;
+	}
+
 	//a class diff removes the field before and adds the field after
 	private static boolean renamedField(Replacement replacement, UMLModelDiff modelDiff) {
 		if(modelDiff == null)
@@ -3843,6 +3876,10 @@ public class StringBasedHeuristics {
 				return true;
 			}
 			if(variableRename && fieldInitializationWithParemeter1 != fieldInitializationWithParemeter2 && inv2 == null) {
+				return true;
+			}
+			if(variableRename && fieldInitializationWithParemeter1 && fieldInitializationWithParemeter2 &&
+					differentFieldsInitializedWithParameters(variableName1, variableName2, assignment1, assignment2, mapper)) {
 				return true;
 			}
 			//the attribute assigned by the first constructor is declared by a parameter property of the second constructor, which is its counterpart,

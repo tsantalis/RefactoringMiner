@@ -919,7 +919,26 @@ public class ExtractOperationDetection {
 		return count;
 	}
 
+	//only a returned parameter is mapped, thus the entire expression remains in the call site as an argument and nothing is extracted,
+	//i.e., mSites = sites; -> mSites = filteredSitesByTextIfInSearchMode(sites); with return sites; in the new method (WordPress-Android 3b95d109)
+	static boolean onlyReturnedParameterExtracted(UMLOperationBodyMapper operationBodyMapper) {
+		boolean returnedParameter = false;
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			if(UMLModelDiff.returnsVariable(mapping.getFragment2(), operationBodyMapper.LANG2) &&
+					operationBodyMapper.getContainer2().getParameterNameList().contains(mapping.getFragment2().getVariables().get(0).getString())) {
+				returnedParameter = true;
+			}
+			else if(!mapping.getFragment2().getString().equals(operationBodyMapper.LANG2.OPEN_BLOCK)) {
+				return false;
+			}
+		}
+		return returnedParameter;
+	}
+
 	private boolean extractMatchCondition(UMLOperationBodyMapper operationBodyMapper, List<AbstractCodeMapping> additionalExactMatches, boolean forNestedMapper) {
+		if(onlyReturnedParameterExtracted(operationBodyMapper)) {
+			return false;
+		}
 		if(operationBodyMapper.getMappings().size() == 1) {
 			AbstractCodeMapping mapping = operationBodyMapper.getMappings().iterator().next();
 			if(mapping.getFragment1() instanceof AbstractExpression) {

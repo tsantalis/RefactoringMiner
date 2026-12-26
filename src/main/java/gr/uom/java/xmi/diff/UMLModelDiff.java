@@ -9356,7 +9356,7 @@ public class UMLModelDiff {
 	}
 
 	//a return statement of a single variable, i.e., return added; or return this.attributes;
-	private static boolean returnsVariable(AbstractCodeFragment fragment, Constants LANG) {
+	static boolean returnsVariable(AbstractCodeFragment fragment, Constants LANG) {
 		return fragment.getVariables().size() == 1 &&
 				fragment.getString().equals(LANG.RETURN_SPACE + fragment.getVariables().get(0).getString() + LANG.STATEMENT_TERMINATION);
 	}
@@ -9384,7 +9384,8 @@ public class UMLModelDiff {
 		Constants LANG1 = operationBodyMapper.LANG1;
 		Constants LANG2 = operationBodyMapper.LANG2;
 		List<AbstractCodeMapping> mappingList = new ArrayList<AbstractCodeMapping>(operationBodyMapper.getMappings());
-		if(operationBodyMapper.containsOnlySystemCalls() || ExtractOperationDetection.systemCallReplacedWithDelegation(operationBodyMapper)) {
+		if(operationBodyMapper.containsOnlySystemCalls() || ExtractOperationDetection.systemCallReplacedWithDelegation(operationBodyMapper) ||
+				ExtractOperationDetection.onlyReturnedParameterExtracted(operationBodyMapper)) {
 			return false;
 		}
 		//a constructor, which only stores its parameters in fields, initializes the instance of an extracted class, and extracts no code,

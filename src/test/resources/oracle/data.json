@@ -31727,7 +31727,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method private filteredSitesByTextIfInSearchMode(sites SiteList) : SiteList extracted from protected onPostExecute(sites SiteList) : void in class org.wordpress.android.ui.main.SitePickerAdapter.LoadSitesTask & moved to class org.wordpress.android.ui.main.SitePickerAdapter",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }],

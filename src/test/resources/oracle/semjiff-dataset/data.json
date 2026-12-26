@@ -2535,7 +2535,7 @@
         "type": "Extract Method",
         "description": "Extract Method package urls() : URL[] extracted from private definePackage(className String, packageName String) : void in class org.springframework.boot.loader.net.protocol.jar.JarUrlClassLoader",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -2543,7 +2543,7 @@
         "type": "Extract Method",
         "description": "Extract Method package urls() : URL[] extracted from public clearCache() : void in class org.springframework.boot.loader.net.protocol.jar.JarUrlClassLoader",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -4044,7 +4044,15 @@
         "description": "Extract Method protected _required_locked_packages(root, locked_packages) extracted from protected _display_packages_information(locked_repository, root) in class poetry.console.commands.show.ShowCommand",
         "comment": null,
         "validation": "TP",
-        "detectionTools": "sem-jiff",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method protected _required_locked_packages(root, locked_packages) extracted from protected _display_single_package_information(package, locked_repository) in class poetry.console.commands.show.ShowCommand",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       }
     ]

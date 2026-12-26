@@ -8307,12 +8307,11 @@ public class ReplacementAlgorithm {
 				UMLClass moduleClass2 = modelDiff.getChildModuleClass(classDiff.getNextClass().getSourceFile());
 				if(moduleClass1 != null && moduleClass2 != null) {
 					for(UMLOperation removedOperation : modelDiff.getRemovedOperationsInFile(classDiff.getOriginalClass().getSourceFile())) {
-						boolean removedModuleFunction = moduleClass1.getOperations().contains(removedOperation);
 						if(call1.matchesOperation(removedOperation, container1, classDiff, modelDiff)) {
+							boolean removedModuleFunction = moduleClass1.getOperations().contains(removedOperation);
 							for(UMLOperation addedOperation : modelDiff.getAddedOperationsInFile(classDiff.getNextClass().getSourceFile())) {
-								boolean addedModuleFunction = moduleClass2.getOperations().contains(addedOperation);
-								if(removedModuleFunction != addedModuleFunction && call2.matchesOperation(addedOperation, container2, classDiff, modelDiff) &&
-										equivalentBodies(removedOperation, addedOperation)) {
+								if(call2.matchesOperation(addedOperation, container2, classDiff, modelDiff) &&
+										removedModuleFunction != moduleClass2.getOperations().contains(addedOperation) && equivalentBodies(removedOperation, addedOperation)) {
 									return true;
 								}
 							}

@@ -153,6 +153,10 @@ public class UMLComment extends UMLAbstractDocumentation {
 		if(code.isEmpty()) {
 			return Optional.empty();
 		}
+		//a statement ends with ; or }, unlike the text of most comments, which is not parsed
+		if(!code.endsWith(";") && !code.endsWith("}")) {
+			return Optional.empty();
+		}
 		return singleStatement(CppFileProcessor.parseOperations(filePath, "void __commented_code__() {\n" + code + "\n}\n"));
 	}
 

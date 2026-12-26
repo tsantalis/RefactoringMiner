@@ -184,25 +184,30 @@ public class PythonFileProcessor {
 			return null;
 		}
 		Token start = null;
+		//a comma is the start of an argument only within brackets, unlike the comma of for start, end in edges: before a Python 2 print statement (Issue #1281)
+		boolean insideBrackets = false;
 		int depth = 0;
-		for(int i=errorIndex-1; i>=0 && start == null; i--) {
+		for(int i=errorIndex-1; i>=0 && !insideBrackets; i--) {
 			int type = tokens.get(i).getType();
 			if(type == PythonLexer.RPAR || type == PythonLexer.RSQB || type == PythonLexer.RBRACE) {
 				depth++;
 			}
 			else if(type == PythonLexer.LPAR || type == PythonLexer.LSQB || type == PythonLexer.LBRACE) {
 				if(depth == 0) {
-					start = tokens.get(i);
+					insideBrackets = true;
+					if(start == null) {
+						start = tokens.get(i);
+					}
 				}
 				else {
 					depth--;
 				}
 			}
-			else if(type == PythonLexer.COMMA && depth == 0) {
+			else if(type == PythonLexer.COMMA && depth == 0 && start == null) {
 				start = tokens.get(i);
 			}
 		}
-		if(start == null) {
+		if(!insideBrackets) {
 			return null;
 		}
 		Token end = null;

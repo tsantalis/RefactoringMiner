@@ -870,13 +870,14 @@ public abstract class AbstractCall extends LeafExpression {
 				}
 			}
 		}
-		return ((getExpression() != null && call.getExpression() != null) || matchPairOfRemovedAddedOperationsWithIdenticalBody.getAsBoolean()) &&
-				(identicalExpression(call, replacementInfo, parameterToArgumentMap) || (matchPairOfRemovedAddedOperationsWithIdenticalBody.getAsBoolean() && thisReceiverDropped(call))) &&
-				!identicalName(call) &&
+		//the search of the operations with identical bodies is the most expensive condition, so it is evaluated last
+		return !identicalName(call) &&
 				(equalArguments(call) || reorderedArguments(call) || (allArgumentsReplaced && compatibleName(call, distance)) || (identicalOrReplacedArguments && !allArgumentsReplaced) || argumentsWithVariableDeclarationMapping ||
 				(nameMatch && argumentIntersection(call).size() > 0) ||
 				//an argument needs several replacements, i.e., this._updateSyncState(this._failedSyncCount >= T ? "ERROR" : "RECONNECTING", {...}) -> this.updateSyncState(this.failedSyncCount >= T ? SyncState.Error : SyncState.Reconnecting, {...}) (matrix-js-sdk 17dc1bda)
-				(!allArgumentsReplaced && equalArgumentsAfterReplacements(call, replacements)));
+				(!allArgumentsReplaced && equalArgumentsAfterReplacements(call, replacements))) &&
+				(identicalExpression(call, replacementInfo, parameterToArgumentMap) || (thisReceiverDropped(call) && matchPairOfRemovedAddedOperationsWithIdenticalBody.getAsBoolean())) &&
+				((getExpression() != null && call.getExpression() != null) || matchPairOfRemovedAddedOperationsWithIdenticalBody.getAsBoolean());
 	}
 
 	//a method called on this replaced by a function called without a receiver, or the reverse, i.e., this.maybeReplace(...) -> replaceNode(...) (babel f9480b52)

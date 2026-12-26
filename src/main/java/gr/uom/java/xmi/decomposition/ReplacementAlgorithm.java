@@ -4074,8 +4074,8 @@ public class ReplacementAlgorithm {
 					((invocationCoveringTheEntireStatement1 != null && invocationCoveringTheEntireStatement1.getCoverage().equals(StatementCoverageType.ONLY_CALL) && invocationCoveringTheEntireStatement2 == null) ||
 					(invocationCoveringTheEntireStatement2 != null && invocationCoveringTheEntireStatement2.getCoverage().equals(StatementCoverageType.ONLY_CALL) && invocationCoveringTheEntireStatement1 == null)) &&
 					variableDeclarations1.isEmpty() && variableDeclarations2.isEmpty() &&
-					matchPairOfRemovedAddedOperationsWithIdenticalBody(assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, operationBodyMapper) &&
-					assignmentInvocationCoveringTheEntireStatement1.renamedWithIdenticalExpressionAndArguments(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, () -> true, false)) {
+					assignmentInvocationCoveringTheEntireStatement1.renamedWithIdenticalExpressionAndArguments(assignmentInvocationCoveringTheEntireStatement2, replacementInfo, parameterToArgumentMap, UMLClassBaseDiff.MAX_OPERATION_NAME_DISTANCE, () -> true, false) &&
+					matchPairOfRemovedAddedOperationsWithIdenticalBody(assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, operationBodyMapper)) {
 				Replacement replacement = new MethodInvocationReplacement(assignmentInvocationCoveringTheEntireStatement1.getName(),
 						assignmentInvocationCoveringTheEntireStatement2.getName(), assignmentInvocationCoveringTheEntireStatement1, assignmentInvocationCoveringTheEntireStatement2, ReplacementType.METHOD_INVOCATION_NAME);
 				replacementInfo.addReplacement(replacement);

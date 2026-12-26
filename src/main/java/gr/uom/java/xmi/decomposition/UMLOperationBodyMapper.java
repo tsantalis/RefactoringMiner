@@ -2086,6 +2086,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				AbstractExpression initializer = declaration.getInitializer();
 				if(initializer != null && (initializer.getMethodInvocations().size() > 0 || initializer.getCreations().size() > 0 || initializer.getTypeLiterals().size() > 0 ||
 						initializer.getStringLiterals().size() > 0 || initializer.getCastExpressions().size() > 0 || initializer.getLambdas().size() > 0 || initializer.getInstanceofExpressions().size() > 0 || (initializer.getNumberLiterals().size() > 0 && !isDefaultValue(initializer.getString(), LANG1)))) {
+					List<Pair<AbstractCodeMapping, Replacement>> renames = variableRenamesInInitializer(initializer);
 					for(AbstractCodeFragment nonMappedLeaf2 : nonMappedLeavesT2) {
 						boolean matchingVariableDeclaration = false;
 						List<VariableDeclaration> declarations2 = nonMappedLeaf2.getVariableDeclarations();
@@ -2099,7 +2100,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						String matchingString = null;
 						if(!matchingVariableDeclaration && !containsAnonymousClass(nonMappedLeaf2.getString()) &&
 								!nonMappedLeaf2.getString().endsWith(LANG2.ASSIGNMENT + initializer + LANG2.STATEMENT_TERMINATION) && !nonMappedLeaf2.getString().contains(LANG2.ASSIGNMENT + initializer + ".") &&
-								((matchingString = matchingString(initializer, nonMappedLeaf2, LANG1)) != null || (initializerAfterRename = matchesWithOverlappingRenameVariable(initializer, nonMappedLeaf2)) != null) &&
+								((matchingString = matchingString(initializer, nonMappedLeaf2, LANG1)) != null || (initializerAfterRename = matchesWithOverlappingRenameVariable(initializer, renames, nonMappedLeaf2)) != null) &&
 								existsMappingSubsumingBoth(statement, nonMappedLeaf2)) {
 							UMLOperation extractedOperation = callToExtractedMethod(nonMappedLeaf2);
 							boolean matchingExtractedOperationLeaf = false;
@@ -2167,7 +2168,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								String matchingString = null;
 								if(!matchingVariableDeclaration &&
 										!nonMappedLeaf2.getString().endsWith(LANG2.ASSIGNMENT + initializer + LANG2.STATEMENT_TERMINATION) &&
-										((matchingString = matchingString(initializer, nonMappedLeaf2, LANG1)) != null || (initializerAfterRename = matchesWithOverlappingRenameVariable(initializer, nonMappedLeaf2)) != null) &&
+										((matchingString = matchingString(initializer, nonMappedLeaf2, LANG1)) != null || (initializerAfterRename = matchesWithOverlappingRenameVariable(initializer, renames, nonMappedLeaf2)) != null) &&
 										existsMappingSubsumingBoth(statement, nonMappedLeaf2)) {
 									boolean anotherInlineVariableWithSameInitializer = false;
 									for(Refactoring r2 : refactorings) {
@@ -2566,18 +2567,25 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
-	private String matchesWithOverlappingRenameVariable(AbstractExpression initializer, AbstractCodeFragment nonMappedLeaf2) {
+	//the variable renames of the mappings, whose original name appears in the initializer
+	private List<Pair<AbstractCodeMapping, Replacement>> variableRenamesInInitializer(AbstractExpression initializer) {
+		List<Pair<AbstractCodeMapping, Replacement>> renames = new ArrayList<>();
 		for(AbstractCodeMapping mapping : getMappings()) {
-			if(mapping.getFragment2().getLocationInfo().subsumes(nonMappedLeaf2.getLocationInfo())) {
-				Set<Replacement> replacements = mapping.getReplacements();
-				for(Replacement r : replacements) {
-					if(r.getType().equals(ReplacementType.VARIABLE_NAME) && initializer.getString().contains(r.getBefore())) {
-						String temp = initializer.getString();
-						temp = ReplacementUtil.performReplacement(temp, r.getBefore(), r.getAfter());
-						if(nonMappedLeaf2.getString().contains(temp)) {
-							return temp;
-						}
-					}
+			for(Replacement r : mapping.getReplacements()) {
+				if(r.getType().equals(ReplacementType.VARIABLE_NAME) && initializer.getString().contains(r.getBefore())) {
+					renames.add(Pair.of(mapping, r));
+				}
+			}
+		}
+		return renames;
+	}
+
+	private String matchesWithOverlappingRenameVariable(AbstractExpression initializer, List<Pair<AbstractCodeMapping, Replacement>> renames, AbstractCodeFragment nonMappedLeaf2) {
+		for(Pair<AbstractCodeMapping, Replacement> rename : renames) {
+			if(rename.getLeft().getFragment2().getLocationInfo().subsumes(nonMappedLeaf2.getLocationInfo())) {
+				String temp = ReplacementUtil.performReplacement(initializer.getString(), rename.getRight().getBefore(), rename.getRight().getAfter());
+				if(nonMappedLeaf2.getString().contains(temp)) {
+					return temp;
 				}
 			}
 		}
@@ -13820,15 +13828,17 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		int mappedChildrenSize = 0;
 		for(AbstractCodeMapping mapping : mappings) {
-			if(compStatements1.contains(mapping.getFragment1()) && compStatements2.contains(mapping.getFragment2())) {
+			boolean child1 = compStatements1.contains(mapping.getFragment1());
+			boolean child2 = compStatements2.contains(mapping.getFragment2());
+			if(child1 && child2) {
 				mappedChildrenSize++;
 			}
-			else if(!compStatements1.contains(mapping.getFragment1()) && compStatements2.contains(mapping.getFragment2())) {
+			else if(child2) {
 				if(findFragmentInLambdas(compStatements1, mapping.getFragment1())) {
 					mappedChildrenSize++;
 				}
 			}
-			else if(compStatements1.contains(mapping.getFragment1()) && !compStatements2.contains(mapping.getFragment2())) {
+			else if(child1) {
 				if(findFragmentInLambdas(compStatements2, mapping.getFragment2())) {
 					mappedChildrenSize++;
 				}
@@ -13905,8 +13915,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					(comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK) || comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE)) &&
 					(comp2.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK) || comp2.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE)) &&
 					containsMapping(comp1.getTryContainer().get(), comp2.getTryContainer().get());
+			Set<AbstractCodeFragment> leafSet1 = new HashSet<>(leaves1);
+			Set<AbstractCodeFragment> leafSet2 = new HashSet<>(leaves2);
 			for(AbstractCodeMapping mapping : mappings) {
-				if(leaves1.contains(mapping.getFragment1()) && leaves2.contains(mapping.getFragment2())) {
+				if(leafSet1.contains(mapping.getFragment1()) && leafSet2.contains(mapping.getFragment2())) {
 					boolean mappingNestedAtSameLevel = false;
 					CompositeStatementObject parent1 = mapping.getFragment1().getParent();
 					CompositeStatementObject parent2 = mapping.getFragment2().getParent();

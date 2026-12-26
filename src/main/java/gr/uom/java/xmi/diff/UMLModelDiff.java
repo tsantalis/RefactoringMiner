@@ -2937,10 +2937,22 @@ public class UMLModelDiff {
 		return checkForAttributeMoves(addedAttributes, removedAttributes, renameMap, refactorings);
 	}
 
+	private static Set<String> sourceFoldersOfEqualAttributes(UMLAttribute attribute, List<UMLAttribute> attributes) {
+		Set<String> sourceFolders = new HashSet<>();
+		for(UMLAttribute attr : attributes) {
+			if(attribute.equals(attr)) {
+				sourceFolders.add(attr.getLocationInfo().getSourceFolder());
+			}
+		}
+		return sourceFolders;
+	}
+
 	private List<MoveAttributeRefactoring> checkForAttributeMoves(List<UMLAttribute> addedAttributes, List<UMLAttribute> removedAttributes,
 			Map<Replacement, Set<CandidateAttributeRefactoring>> renameMap, Set<Refactoring> pastRefactorings) throws RefactoringMinerTimedOutException {
 		List<MoveAttributeRefactoring> refactorings = new ArrayList<MoveAttributeRefactoring>();
 		List<List<MoveAttributeRefactoring>> ambiguousCandidates = new ArrayList<>();
+		//the source folders having an attribute equal to each attribute, computed once for all the attributes compared with it
+		Map<UMLAttribute, Set<String>> sourceFolders = new IdentityHashMap<>();
 		if(addedAttributes.size() <= removedAttributes.size()) {
 			for(UMLAttribute addedAttribute : addedAttributes) {
 				List<MoveAttributeRefactoring> candidates = new ArrayList<MoveAttributeRefactoring>();
@@ -2948,12 +2960,7 @@ public class UMLModelDiff {
 					//if they don't belong to the same source folder, check if there is another removed attribute from the same source folder
 					boolean skip = false;
 					if(!removedAttribute.getLocationInfo().getSourceFolder().equals(addedAttribute.getLocationInfo().getSourceFolder())) {
-						for(UMLAttribute attr : removedAttributes) {
-							if(removedAttribute.equals(attr) && attr.getLocationInfo().getSourceFolder().equals(addedAttribute.getLocationInfo().getSourceFolder())) {
-								skip = true;
-								break;
-							}
-						}
+						skip = sourceFolders.computeIfAbsent(removedAttribute, attribute -> sourceFoldersOfEqualAttributes(attribute, removedAttributes)).contains(addedAttribute.getLocationInfo().getSourceFolder());
 					}
 					if(skip) {
 						continue;
@@ -2975,12 +2982,7 @@ public class UMLModelDiff {
 					//if they don't belong to the same source folder, check if there is another added attribute from the same source folder
 					boolean skip = false;
 					if(!removedAttribute.getLocationInfo().getSourceFolder().equals(addedAttribute.getLocationInfo().getSourceFolder())) {
-						for(UMLAttribute attr : addedAttributes) {
-							if(addedAttribute.equals(attr) && removedAttribute.getLocationInfo().getSourceFolder().equals(attr.getLocationInfo().getSourceFolder())) {
-								skip = true;
-								break;
-							}
-						}
+						skip = sourceFolders.computeIfAbsent(addedAttribute, attribute -> sourceFoldersOfEqualAttributes(attribute, addedAttributes)).contains(removedAttribute.getLocationInfo().getSourceFolder());
 					}
 					if(skip) {
 						continue;
@@ -7544,6 +7546,8 @@ public class UMLModelDiff {
 		//the inference is repeated for a class diff only when the refactorings or the mappers of the class diff changed since it was last made,
 		//as it compares all the removed and added operations of the class diff, i.e., once instead of once per removed operation of document.d.ts Document (pf2e 4a785a63)
 		Map<UMLClassBaseDiff, Pair<Integer, Integer>> inferredClassDiffs = new IdentityHashMap<UMLClassBaseDiff, Pair<Integer, Integer>>();
+		//the changed calls of each mapper, computed once per mapper until the inference is made or a candidate mapper is built (they may change the mappers)
+		Map<UMLOperationBodyMapper, ChangedCalls> changedCalls = new IdentityHashMap<>();
 		for(Iterator<UMLOperation> removedOperationIterator = removedOperations.iterator(); removedOperationIterator.hasNext();) {
 			UMLOperation removedOperation = removedOperationIterator.next();
 			UMLClassBaseDiff removedOperationClassDiff = getUMLClassDiffOfRemovedOperation(removedOperation);
@@ -7554,6 +7558,7 @@ public class UMLModelDiff {
 				Pair<Integer, Integer> state = Pair.of(refactorings.size(), removedOperationClassDiff.getOperationBodyMapperList().size());
 				if(!state.equals(inferredClassDiffs.get(removedOperationClassDiff))) {
 					inferMethodSignatureRelatedRefactorings(removedOperationClassDiff, refactorings, new LinkedHashMap<Pair<UMLOperation, UMLOperation>, Set<MethodInvocationReplacement>>());
+					changedCalls.clear();
 					inferredClassDiffs.put(removedOperationClassDiff, Pair.of(refactorings.size(), removedOperationClassDiff.getOperationBodyMapperList().size()));
 				}
 				if(alreadyMatchedRemovedOperation(removedOperation, removedOperationClassDiff)) {
@@ -7567,7 +7572,7 @@ public class UMLModelDiff {
 				if(localFunction && !mapper.getContainer1().getLocationInfo().getFilePath().equals(removedOperation.getLocationInfo().getFilePath())) {
 					continue;
 				}
-				if((mapper.nonMappedElementsT2() > 0 || includesReplacementInvolvingRemovedMethod(mapper, removedOperation, mapper.getContainer1(), mapper.getClassDiff())) && !mapper.containsInlineOperationRefactoring(removedOperation)) {
+				if((mapper.nonMappedElementsT2() > 0 || includesReplacementInvolvingRemovedMethod(changedCalls.computeIfAbsent(mapper, ChangedCalls::new), removedOperation, mapper.getContainer1(), mapper.getClassDiff())) && !mapper.containsInlineOperationRefactoring(removedOperation)) {
 					List<AbstractCall> operationInvocations = mapper.getContainer1().getAllOperationInvocations();
 					List<AbstractCall> removedOperationInvocations = new ArrayList<AbstractCall>();
 					for(AbstractCall invocation : operationInvocations) {
@@ -7654,6 +7659,7 @@ public class UMLModelDiff {
 									parameterToArgumentMap2.put(expression + ".", "");
 									parameterToArgumentMap1.put(LANG1.THIS_DOT, "");
 								}
+								changedCalls.clear();
 								UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap1, parameterToArgumentMap2, getUMLClassDiffOfRemovedOperation(removedOperation), removedOperationInvocation, false);
 								if(moveAndInlineMatchCondition(operationBodyMapper, mapper)) {
 									InlineOperationRefactoring inlineOperationRefactoring =	new InlineOperationRefactoring(operationBodyMapper, mapper.getContainer1(), removedOperationInvocations);
@@ -7742,6 +7748,7 @@ public class UMLModelDiff {
 									parameterToArgumentMap2.put(expression + ".", "");
 									parameterToArgumentMap1.put(LANG1.THIS_DOT, "");
 								}
+								changedCalls.clear();
 								UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap1, parameterToArgumentMap2, getUMLClassDiffOfRemovedOperation(removedOperation), removedCreation, false);
 								if(moveAndInlineMatchCondition(operationBodyMapper, mapper)) {
 									InlineOperationRefactoring inlineOperationRefactoring =	new InlineOperationRefactoring(operationBodyMapper, mapper.getContainer1(), removedOperationInvocations);
@@ -7859,28 +7866,62 @@ public class UMLModelDiff {
 	//i.e., if(range.isStartMin()) -> if(range.start == Character.MIN_VALUE) in the inner class CharRange.CharacterIterator, where isStartMin() of CharRange returns
 	//start == Character.MIN_VALUE (commons-lang 13e38e1f), and not return counter.count(cache.get(key)) -> return cache.get(key) for count(item) counting before return item
 	//(neo4j a26b6120), nor if(!graph.isJavaString(record)) -> if(className != "java.lang.String") (leakcanary 9e84be45)
+	//the replacements involving method invocations and the non-exact mappings of a mapper, which are the same for all the added or removed operations checked for the mapper
+	private static class ChangedCalls {
+		private final UMLOperationBodyMapper mapper;
+		private Set<Replacement> replacements;
+		private List<AbstractCodeMapping> nonExactMappings;
+		//the existing methods, whose calls replaced non-mapped statements in their place
+		private List<UMLOperation> calledInPlace;
+
+		private ChangedCalls(UMLOperationBodyMapper mapper) {
+			this.mapper = mapper;
+		}
+
+		private Set<Replacement> replacements() {
+			if(replacements == null) {
+				replacements = mapper.getReplacementsInvolvingMethodInvocation();
+			}
+			return replacements;
+		}
+
+		private List<AbstractCodeMapping> nonExactMappings() {
+			if(nonExactMappings == null) {
+				nonExactMappings = new ArrayList<AbstractCodeMapping>();
+				for(AbstractCodeMapping mapping : mapper.getMappings()) {
+					if(!mapping.isExact()) {
+						nonExactMappings.add(mapping);
+					}
+				}
+			}
+			return nonExactMappings;
+		}
+	}
+
 	private boolean includesReplacementInvolvingRemovedMethod(UMLOperationBodyMapper mapper, UMLOperation removedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
-		if(includesReplacementInvolvingRemovedMethod(mapper.getReplacementsInvolvingMethodInvocation(), removedOperation, caller, classDiff)) {
+		return includesReplacementInvolvingRemovedMethod(new ChangedCalls(mapper), removedOperation, caller, classDiff);
+	}
+
+	private boolean includesReplacementInvolvingRemovedMethod(ChangedCalls changedCalls, UMLOperation removedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
+		if(includesReplacementInvolvingRemovedMethod(changedCalls.replacements(), removedOperation, caller, classDiff)) {
 			return true;
 		}
 		StatementObject returnStatement = removedOperation.singleReturnStatement();
 		if(returnStatement == null) {
 			return false;
 		}
-		Constants LANG = mapper.LANG1;
+		Constants LANG = changedCalls.mapper.LANG1;
 		String statement = returnStatement.getString();
 		if(!statement.endsWith(LANG.STATEMENT_TERMINATION)) {
 			return false;
 		}
 		String returnedExpression = statement.substring(LANG.RETURN_SPACE.length(), statement.length() - LANG.STATEMENT_TERMINATION.length());
-		for(AbstractCodeMapping mapping : mapper.getMappings()) {
-			if(!mapping.isExact()) {
-				for(AbstractCall call : mapping.getFragment1().getMethodInvocations()) {
-					if(call.matchesOperation(removedOperation, caller, classDiff, this)) {
-						String expressionAtCallSite = ExtractOperationRefactoring.expressionAtCallSite(returnedExpression, returnStatement, removedOperation, call, LANG);
-						if(expressionAtCallSite != null && !mapping.getFragment2().findExpression(expressionAtCallSite).isEmpty()) {
-							return true;
-						}
+		for(AbstractCodeMapping mapping : changedCalls.nonExactMappings()) {
+			for(AbstractCall call : mapping.getFragment1().getMethodInvocations()) {
+				if(call.matchesOperation(removedOperation, caller, classDiff, this)) {
+					String expressionAtCallSite = ExtractOperationRefactoring.expressionAtCallSite(returnedExpression, returnStatement, removedOperation, call, LANG);
+					if(expressionAtCallSite != null && !mapping.getFragment2().findExpression(expressionAtCallSite).isEmpty()) {
+						return true;
 					}
 				}
 			}
@@ -8156,11 +8197,11 @@ public class UMLModelDiff {
 	}
 
 	private boolean includesReplacementInvolvingAddedMethod(UMLOperationBodyMapper mapper, UMLOperation addedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
-		return includesReplacementInvolvingAddedMethod(mapper, mapper.getReplacementsInvolvingMethodInvocation(), addedOperation, caller, classDiff);
+		return includesReplacementInvolvingAddedMethod(new ChangedCalls(mapper), addedOperation, caller, classDiff);
 	}
 
-	private boolean includesReplacementInvolvingAddedMethod(UMLOperationBodyMapper mapper, Set<Replacement> replacements, UMLOperation addedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
-		for(Replacement replacement : replacements) {
+	private boolean includesReplacementInvolvingAddedMethod(ChangedCalls changedCalls, UMLOperation addedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
+		for(Replacement replacement : changedCalls.replacements()) {
 			if(replacement instanceof ClassInstanceCreationWithMethodInvocationReplacement) {
 				ClassInstanceCreationWithMethodInvocationReplacement r = (ClassInstanceCreationWithMethodInvocationReplacement)replacement;
 				if(r.getInvokedOperationAfter().matchesOperation(addedOperation, caller, classDiff, this)) {
@@ -8202,13 +8243,10 @@ public class UMLModelDiff {
 				return true;
 			}
 		}
-		for(AbstractCodeMapping mapping : mapper.getMappings()) {
-			if(!mapping.isExact()) {
-				List<AbstractCall> calls = mapping.getFragment2().getMethodInvocations();
-				for(AbstractCall call : calls) {
-					if(call.matchesOperation(addedOperation, caller, classDiff, this)) {
-						return true;
-					}
+		for(AbstractCodeMapping mapping : changedCalls.nonExactMappings()) {
+			for(AbstractCall call : mapping.getFragment2().getMethodInvocations()) {
+				if(call.matchesOperation(addedOperation, caller, classDiff, this)) {
+					return true;
 				}
 			}
 		}
@@ -8533,8 +8571,8 @@ public class UMLModelDiff {
 	}
 
 	private void checkForExtractedAndMovedOperations(List<UMLOperationBodyMapper> mappers, List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
-		//the replacements involving method invocations of each mapper, computed once per mapper until a candidate mapper is built (it may change the mappers)
-		Map<UMLOperationBodyMapper, Set<Replacement>> replacementsInvolvingMethodInvocation = new IdentityHashMap<>();
+		//the changed calls of each mapper, computed once per mapper until a candidate mapper is built (it may change the mappers)
+		Map<UMLOperationBodyMapper, ChangedCalls> changedCalls = new IdentityHashMap<>();
 		for(Iterator<UMLOperation> addedOperationIterator = addedOperations.iterator(); addedOperationIterator.hasNext();) {
 			UMLOperation addedOperation = addedOperationIterator.next();
 			AbstractCall delegateCall = addedOperation.isDelegate();
@@ -8562,7 +8600,7 @@ public class UMLModelDiff {
 							continue;
 						}
 					}
-					if((!className.equals(addedOperation.getClassName()) || inAnotherPartOfPartialClass(mapper.getContainer2(), addedOperation)) && (mapper.nonMappedElementsT1() > 0 || includesReplacementInvolvingAddedMethod(mapper, replacementsInvolvingMethodInvocation.computeIfAbsent(mapper, UMLOperationBodyMapper::getReplacementsInvolvingMethodInvocation), addedOperation, mapper.getContainer2(), mapper.getClassDiff())) && !mapper.containsExtractOperationRefactoring(addedOperation) && !processedOperationPairs.contains(pair)) {
+					if((!className.equals(addedOperation.getClassName()) || inAnotherPartOfPartialClass(mapper.getContainer2(), addedOperation)) && (mapper.nonMappedElementsT1() > 0 || includesReplacementInvolvingAddedMethod(changedCalls.computeIfAbsent(mapper, ChangedCalls::new), addedOperation, mapper.getContainer2(), mapper.getClassDiff())) && !mapper.containsExtractOperationRefactoring(addedOperation) && !processedOperationPairs.contains(pair)) {
 						processedOperationPairs.add(pair);
 						List<AbstractCall> operationInvocations = mapper.getInvocationsInSourceOperationAfterExtraction();
 						List<AbstractCall> addedOperationInvocations = new ArrayList<AbstractCall>();
@@ -8619,17 +8657,27 @@ public class UMLModelDiff {
 						}
 						boolean reachedThroughReplacingCall = false;
 						if(addedOperationInvocations.isEmpty()) {
-							addedOperationInvocations.addAll(invocationsReachedThroughReplacingCall(mapper, addedOperation, addedOperations, childCallerClass));
+							addedOperationInvocations.addAll(invocationsReachedThroughReplacingCall(mapper, changedCalls.computeIfAbsent(mapper, ChangedCalls::new), addedOperation, addedOperations, childCallerClass));
 							reachedThroughReplacingCall = !addedOperationInvocations.isEmpty();
 						}
 						if(!addedOperationInvocations.isEmpty()) {
-							replacementsInvolvingMethodInvocation.clear();
+							changedCalls.clear();
 						}
+						//the arguments of the calls, for which no statement of the added operation is matched
+						Set<Pair<String, Map<String, String>>> argumentsWithoutMatches = new HashSet<>();
 						for(AbstractCall addedOperationInvocation : addedOperationInvocations) {
+							Pair<String, Map<String, String>> arguments = Pair.of(addedOperationInvocation.getExpression(), addedOperationInvocation.parameterToArgumentMap(addedOperation.getParametersWithoutReturnType()));
+							if(argumentsWithoutMatches.contains(arguments)) {
+								continue;
+							}
 							if(!anotherAddedMethodExistsWithBetterMatchingInvocationExpression(addedOperationInvocation, addedOperation, addedOperations) &&
 									!conflictingExpression(addedOperationInvocation, addedOperation, variableDeclarationMap, childFieldDeclarationMap)) {
+								int refactoringsBefore = refactorings.size();
 								UMLOperationBodyMapper operationBodyMapper = createMapperForExtractAndMove(addedOperation,
 										mapper, className, addedOperationInvocation, Optional.empty(), addedOperations, false);
+								if(delegateCall == null && operationBodyMapper.getMappings().isEmpty() && operationBodyMapper.getChildMappers().isEmpty() && refactorings.size() == refactoringsBefore) {
+									argumentsWithoutMatches.add(arguments);
+								}
 								//code reached through another method's call moved only from the statements the method no longer has
 								if(reachedThroughReplacingCall && !mapsOnlyNonMappedStatements(operationBodyMapper, mapper)) {
 									continue;
@@ -8705,11 +8753,37 @@ public class UMLModelDiff {
 	//the calls of the added operation reached through an existing method, whose call replaced unmapped statements in their place,
 	//i.e., the try body of OnSongLoaderLoadedSongs() replaced with UpdateSongList(), which calls _model.UpdateSongLists(true), which calls UpdateSongInfos(),
 	//the method the try body moved to: the existing method's calls, and the calls of the added operations it calls
-	private List<AbstractCall> invocationsReachedThroughReplacingCall(UMLOperationBodyMapper mapper, UMLOperation addedOperation, List<UMLOperation> addedOperations, UMLAbstractClass childCallerClass) {
+	private List<AbstractCall> invocationsReachedThroughReplacingCall(UMLOperationBodyMapper mapper, ChangedCalls changedCalls, UMLOperation addedOperation, List<UMLOperation> addedOperations, UMLAbstractClass childCallerClass) {
 		List<AbstractCall> reached = new ArrayList<AbstractCall>();
 		if(childCallerClass == null || mapper.getNonMappedLeavesT1().isEmpty()) {
 			return reached;
 		}
+		if(changedCalls.calledInPlace == null) {
+			changedCalls.calledInPlace = calledInPlaceOfNonMappedStatements(mapper, addedOperations, childCallerClass);
+		}
+		for(UMLOperation called : changedCalls.calledInPlace) {
+			for(AbstractCall invocation : called.getAllOperationInvocations()) {
+				if(invocation.matchesOperation(addedOperation, called, null, this)) {
+					reached.add(invocation);
+					continue;
+				}
+				for(UMLOperation intermediate : addedOperations) {
+					if(!intermediate.equals(addedOperation) && invocation.matchesOperation(intermediate, called, null, this)) {
+						for(AbstractCall nested : intermediate.getAllOperationInvocations()) {
+							if(nested.matchesOperation(addedOperation, intermediate, null, this)) {
+								reached.add(nested);
+							}
+						}
+					}
+				}
+			}
+		}
+		return reached;
+	}
+
+	//the existing methods of the class, whose calls replaced non-mapped statements in their place
+	private List<UMLOperation> calledInPlaceOfNonMappedStatements(UMLOperationBodyMapper mapper, List<UMLOperation> addedOperations, UMLAbstractClass childCallerClass) {
+		List<UMLOperation> calledInPlace = new ArrayList<UMLOperation>();
 		//the replacing call may be mapped to a call of the method it calls, i.e., sortedSongList = ProcessSongList(); -> UpdateSongList(); for ProcessSongList renamed to UpdateSongList
 		List<AbstractCodeFragment> leaves2 = new ArrayList<AbstractCodeFragment>(mapper.getNonMappedLeavesT2());
 		for(AbstractCodeMapping mapping : mapper.getMappings()) {
@@ -8723,28 +8797,13 @@ public class UMLModelDiff {
 			}
 			for(AbstractCall call : leaf2.getMethodInvocations()) {
 				for(UMLOperation called : childCallerClass.getOperations()) {
-					if(called.equals(mapper.getContainer2()) || addedOperations.contains(called) || !call.matchesOperation(called, mapper.getContainer2(), mapper.getClassDiff(), this)) {
-						continue;
-					}
-					for(AbstractCall invocation : called.getAllOperationInvocations()) {
-						if(invocation.matchesOperation(addedOperation, called, null, this)) {
-							reached.add(invocation);
-							continue;
-						}
-						for(UMLOperation intermediate : addedOperations) {
-							if(!intermediate.equals(addedOperation) && invocation.matchesOperation(intermediate, called, null, this)) {
-								for(AbstractCall nested : intermediate.getAllOperationInvocations()) {
-									if(nested.matchesOperation(addedOperation, intermediate, null, this)) {
-										reached.add(nested);
-									}
-								}
-							}
-						}
+					if(!called.equals(mapper.getContainer2()) && !addedOperations.contains(called) && call.matchesOperation(called, mapper.getContainer2(), mapper.getClassDiff(), this)) {
+						calledInPlace.add(called);
 					}
 				}
 			}
 		}
-		return reached;
+		return calledInPlace;
 	}
 
 	private static boolean mapsOnlyNonMappedStatements(UMLOperationBodyMapper operationBodyMapper, UMLOperationBodyMapper parentMapper) {

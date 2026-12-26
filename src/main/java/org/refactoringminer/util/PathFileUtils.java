@@ -60,13 +60,11 @@ public class PathFileUtils {
     }
 
     private static boolean hasExtension(String path, List<String> extensions){
-        String lowerCasePath = path.toLowerCase();
-        for(String extension : extensions) {
-            boolean caseSensitive = extension.equals(".C") || extension.equals(".H");
-            if(caseSensitive ? path.endsWith(extension) : lowerCasePath.endsWith(extension))
-                return true;
-        }
-        return false;
+        int index = path.lastIndexOf('.');
+        if(index == -1)
+            return false;
+        String extension = path.substring(index);
+        return extensions.contains(extension) || extensions.contains(extension.toLowerCase());
     }
 
     public static boolean isLangSupportedFile(String path){

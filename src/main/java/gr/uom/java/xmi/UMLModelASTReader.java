@@ -65,45 +65,59 @@ public class UMLModelASTReader {
 				.anyMatch(PathFileUtils::isTypeScriptFile);
 		Swc4j swc4j = hasTSFiles ? new Swc4j() : null;
 		for(String filePath : fileContents.keySet()) {
-			String fileContent = fileContents.get(filePath);
-			if(PathFileUtils.isJavaFile(filePath)) {
-				JavaFileProcessor processor = new JavaFileProcessor(umlModel);
-				processor.processJavaFile(filePath, fileContent, astDiff, parser);
+			//a separate model, so that a skipped file leaves no part of it in the model of the commit
+			UMLModel fileModel = new UMLModel(Set.of());
+			try {
+				processFile(fileModel, filePath, fileContents.get(filePath), astDiff, parser, factory, swc4j);
 			}
-			else if(PathFileUtils.isPythonFile(filePath)) {
-				Matcher matcher = FIXTURE_MARKUP.matcher(fileContent);
-				if(matcher.find()) {
-					continue;
-				}
-				PythonFileProcessor processor = new PythonFileProcessor(umlModel);
-				processor.processPythonFile(filePath, fileContent, astDiff);
+			catch(Exception e) {
+				//the other files of the commit are still processed (Issue #1281)
+				System.err.println("Skipped " + filePath + " because of an error while processing it");
+				e.printStackTrace();
+				continue;
 			}
-			else if(PathFileUtils.isKotlinFile(filePath)) {
-				KotlinFileProcessor processor = new KotlinFileProcessor(umlModel);
-				processor.processKotlinFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff, factory);
-			}
-			else if(PathFileUtils.isTypeScriptFile(filePath)) {
-				//skip minified, generated and vendored JavaScript files
-				if(TypeScriptFileProcessor.isGeneratedOrVendored(filePath, fileContent)) {
-					continue;
-				}
-				TypeScriptFileProcessor processor = new TypeScriptFileProcessor(umlModel);
-				processor.processTypeScriptFile(filePath, fileContent, astDiff, swc4j);
-			}
-			else if(PathFileUtils.isCppFile(filePath) || PathFileUtils.isCFile(filePath)) {
-				CppFileProcessor processor = new CppFileProcessor(umlModel);
-				processor.processCppFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
-			}
-			else if(PathFileUtils.isCSharpFile(filePath)) {
-				CSharpFileProcessor processor = new CSharpFileProcessor(umlModel);
-				processor.processCSharpFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
-			}
-			else if(PathFileUtils.isRustFile(filePath)) {
-				RustFileProcessor processor = new RustFileProcessor(umlModel);
-				processor.processRustFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
-			}
+			umlModel.addFileModel(fileModel);
 		}
 		resolveIncludedModules();
+	}
+
+	private static void processFile(UMLModel fileModel, String filePath, String fileContent, boolean astDiff, ASTParser parser, PsiFileFactoryImpl factory, Swc4j swc4j) throws Exception {
+		if(PathFileUtils.isJavaFile(filePath)) {
+			JavaFileProcessor processor = new JavaFileProcessor(fileModel);
+			processor.processJavaFile(filePath, fileContent, astDiff, parser);
+		}
+		else if(PathFileUtils.isPythonFile(filePath)) {
+			Matcher matcher = FIXTURE_MARKUP.matcher(fileContent);
+			if(matcher.find()) {
+				return;
+			}
+			PythonFileProcessor processor = new PythonFileProcessor(fileModel);
+			processor.processPythonFile(filePath, fileContent, astDiff);
+		}
+		else if(PathFileUtils.isKotlinFile(filePath)) {
+			KotlinFileProcessor processor = new KotlinFileProcessor(fileModel);
+			processor.processKotlinFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff, factory);
+		}
+		else if(PathFileUtils.isTypeScriptFile(filePath)) {
+			//skip minified, generated and vendored JavaScript files
+			if(TypeScriptFileProcessor.isGeneratedOrVendored(filePath, fileContent)) {
+				return;
+			}
+			TypeScriptFileProcessor processor = new TypeScriptFileProcessor(fileModel);
+			processor.processTypeScriptFile(filePath, fileContent, astDiff, swc4j);
+		}
+		else if(PathFileUtils.isCppFile(filePath) || PathFileUtils.isCFile(filePath)) {
+			CppFileProcessor processor = new CppFileProcessor(fileModel);
+			processor.processCppFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
+		}
+		else if(PathFileUtils.isCSharpFile(filePath)) {
+			CSharpFileProcessor processor = new CSharpFileProcessor(fileModel);
+			processor.processCSharpFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
+		}
+		else if(PathFileUtils.isRustFile(filePath)) {
+			RustFileProcessor processor = new RustFileProcessor(fileModel);
+			processor.processRustFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
+		}
 	}
 
 	//the C/C++ files of the model included by each C/C++ file, i.e., hal_rvv_1p0/sincos.hpp included by hal/riscv-rvv/hal_rvv_1p0/polar_to_cart.hpp

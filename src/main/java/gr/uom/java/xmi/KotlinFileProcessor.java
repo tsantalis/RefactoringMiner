@@ -190,14 +190,9 @@ public class KotlinFileProcessor {
 		PsiFile psiFile = factory.createFileFromText(filePath, KotlinLanguage.INSTANCE, fileContent);
 		KtFile ktFile = (KtFile)psiFile;
 		if (astDiff) {
-			try {
-				//the tree is generated from the PSI tree used for the RefactoringMiner model
-				TreeContext treeContext = KotlinPsiTreeGenerator.generate(ktFile);
-				this.umlModel.getTreeContextMap().put(filePath, treeContext);
-			}
-			catch(Exception e) {
-
-			}
+			//the tree is generated from the PSI tree used for the RefactoringMiner model
+			TreeContext treeContext = KotlinPsiTreeGenerator.generate(ktFile);
+			this.umlModel.getTreeContextMap().put(filePath, treeContext);
 		}
 		
 		String packageName = "";

@@ -121,44 +121,39 @@ public class JavaFileProcessor {
 			return;
 		}
 		char[] charArray = javaFileContent.toCharArray();
-		try {
-			CompilationUnit compilationUnit = getCompilationUnit(DEFAULT_JAVA_CORE_VERSION, parser, charArray, filePath);
-			String maxRecommendedVersionFromProblems = getMaxRecommendedVersionFromProblems(compilationUnit);
-			if (maxRecommendedVersionFromProblems != null) {
-				compilationUnit = getCompilationUnit(maxRecommendedVersionFromProblems, parser, charArray, filePath);
-				//the features with their own keywords, i.e., sealed interfaces (17) and records (16), are syntax errors without a recommended version,
-				//so a file using them with an older feature, i.e., text blocks (15), still has syntax errors at the recommended version
-				if (compilationUnit.getProblems().length > 0 && !maxRecommendedVersionFromProblems.equals(LATEST_JAVA_CORE_VERSION)) {
-					CompilationUnit latest = getCompilationUnit(LATEST_JAVA_CORE_VERSION, parser, charArray, filePath);
-					if (latest.getProblems().length < compilationUnit.getProblems().length) {
-						compilationUnit = latest;
-						maxRecommendedVersionFromProblems = LATEST_JAVA_CORE_VERSION;
-					}
+		CompilationUnit compilationUnit = getCompilationUnit(DEFAULT_JAVA_CORE_VERSION, parser, charArray, filePath);
+		String maxRecommendedVersionFromProblems = getMaxRecommendedVersionFromProblems(compilationUnit);
+		if (maxRecommendedVersionFromProblems != null) {
+			compilationUnit = getCompilationUnit(maxRecommendedVersionFromProblems, parser, charArray, filePath);
+			//the features with their own keywords, i.e., sealed interfaces (17) and records (16), are syntax errors without a recommended version,
+			//so a file using them with an older feature, i.e., text blocks (15), still has syntax errors at the recommended version
+			if (compilationUnit.getProblems().length > 0 && !maxRecommendedVersionFromProblems.equals(LATEST_JAVA_CORE_VERSION)) {
+				CompilationUnit latest = getCompilationUnit(LATEST_JAVA_CORE_VERSION, parser, charArray, filePath);
+				if (latest.getProblems().length < compilationUnit.getProblems().length) {
+					compilationUnit = latest;
+					maxRecommendedVersionFromProblems = LATEST_JAVA_CORE_VERSION;
 				}
-			}
-			//below Java 16, a member record with an empty body is a valid method returning the type record, so it is parsed without problems
-			if ((maxRecommendedVersionFromProblems == null || Double.parseDouble(maxRecommendedVersionFromProblems) < 16) &&
-					javaFileContent.contains("record") && declaresMethodReturningRecord(compilationUnit)) {
-				CompilationUnit records = getCompilationUnit(VERSION_16, parser, charArray, filePath);
-				if (records.getProblems().length <= compilationUnit.getProblems().length) {
-					compilationUnit = records;
-					maxRecommendedVersionFromProblems = VERSION_16;
-				}
-			}
-			processCompilationUnit(filePath, compilationUnit, javaFileContent);
-			if(astDiff) {
-				IScanner scanner = ToolFactory.createScanner(true, false, false, (maxRecommendedVersionFromProblems == null) ? DEFAULT_JAVA_CORE_VERSION : maxRecommendedVersionFromProblems );
-				scanner.setSource(charArray);
-				AbstractJdtVisitor visitor = (VISIT_JDT_COMMENTS) ?
-						new JdtWithCommentsVisitor(scanner) :
-							new JdtVisitor(scanner);
-				compilationUnit.accept(visitor);
-				TreeContext treeContext = visitor.getTreeContext();
-				this.umlModel.getTreeContextMap().put(filePath, treeContext);
 			}
 		}
-		catch(Exception e) {
-			//e.printStackTrace();
+		//below Java 16, a member record with an empty body is a valid method returning the type record, so it is parsed without problems
+		if ((maxRecommendedVersionFromProblems == null || Double.parseDouble(maxRecommendedVersionFromProblems) < 16) &&
+				javaFileContent.contains("record") && declaresMethodReturningRecord(compilationUnit)) {
+			CompilationUnit records = getCompilationUnit(VERSION_16, parser, charArray, filePath);
+			if (records.getProblems().length <= compilationUnit.getProblems().length) {
+				compilationUnit = records;
+				maxRecommendedVersionFromProblems = VERSION_16;
+			}
+		}
+		processCompilationUnit(filePath, compilationUnit, javaFileContent);
+		if(astDiff) {
+			IScanner scanner = ToolFactory.createScanner(true, false, false, (maxRecommendedVersionFromProblems == null) ? DEFAULT_JAVA_CORE_VERSION : maxRecommendedVersionFromProblems );
+			scanner.setSource(charArray);
+			AbstractJdtVisitor visitor = (VISIT_JDT_COMMENTS) ?
+					new JdtWithCommentsVisitor(scanner) :
+						new JdtVisitor(scanner);
+			compilationUnit.accept(visitor);
+			TreeContext treeContext = visitor.getTreeContext();
+			this.umlModel.getTreeContextMap().put(filePath, treeContext);
 		}
 	}
 

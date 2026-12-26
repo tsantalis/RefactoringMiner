@@ -57,6 +57,17 @@ public class UMLModel {
 		this.partial = partial;
 	}
 
+    //the parts, trees and comments of the model of a file
+    public void addFileModel(UMLModel fileModel) {
+        moduleList.addAll(fileModel.moduleList);
+        packageInfoList.addAll(fileModel.packageInfoList);
+        classList.addAll(fileModel.classList);
+        generalizationList.addAll(fileModel.generalizationList);
+        realizationList.addAll(fileModel.realizationList);
+        treeContextMap.putAll(fileModel.treeContextMap);
+        commentMap.putAll(fileModel.commentMap);
+    }
+
     public void addClass(UMLClass umlClass) {
         classList.add(umlClass);
     }

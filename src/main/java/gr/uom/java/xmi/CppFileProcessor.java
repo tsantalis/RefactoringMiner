@@ -225,7 +225,7 @@ public class CppFileProcessor {
 			}
 		}
 		catch(CoreException e) {
-
+			throw new IllegalStateException(e);
 		}
 	}
 

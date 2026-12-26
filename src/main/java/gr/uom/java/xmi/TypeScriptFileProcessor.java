@@ -188,7 +188,12 @@ public class TypeScriptFileProcessor {
 	//the operations of a code snippet, as the model represents them, i.e., the function wrapping a commented statement
 	public static List<UMLOperation> parseOperations(String filePath, String code) {
 		UMLModel model = new UMLModel(Set.of());
-		new TypeScriptFileProcessor(model).processTypeScriptFile(filePath, code, false, new Swc4j());
+		try {
+			new TypeScriptFileProcessor(model).processTypeScriptFile(filePath, code, false, new Swc4j());
+		}
+		catch(IOException | Swc4jCoreException e) {
+			//the snippet is not valid code, so it has no operations
+		}
 		List<UMLOperation> operations = new ArrayList<UMLOperation>();
 		for(UMLClass umlClass : model.getClassList()) {
 			operations.addAll(umlClass.getOperations());
@@ -196,74 +201,69 @@ public class TypeScriptFileProcessor {
 		return operations;
 	}
 
-	public void processTypeScriptFile(String filePath, String fileContent, boolean astDiff, Swc4j swc4j) {
-		try {
-			Swc4jMediaType mediaType = mediaType(filePath);
-			URL specifier = Path.of(filePath).toUri().toURL();
-			Swc4jParseOptions options = new Swc4jParseOptions()
-					.setSpecifier(specifier)
-					.setMediaType(mediaType)
-					.setCaptureAst(true)
-					.setCaptureComments(true)
-					.setParseMode(Swc4jParseMode.Module);
-			// Parse the code.
-			Swc4jParseOutput output = swc4j.parse(utf16Source(fileContent), options);
-			Swc4jComments comments = output.getComments();
-			//System.out.println(output.getProgram().toDebugString());
-			if (astDiff) {
-				TreeContext treeContext = TypeScriptTreeGenerator.generate(filePath, fileContent, output.getProgram(), comments);
-				this.umlModel.getTreeContextMap().put(filePath, treeContext);
-			}
-			if(output.getProgram() instanceof Swc4jAstModule module) {
-				List<ISwc4jAstModuleItem> list = module.getBody();
-				List<UMLImport> imports = new ArrayList<>();
-				String sourceFolder = UMLAdapterUtil.extractFileFolder(filePath);
-				int extensionLength = filePath.endsWith(".tsx") || filePath.endsWith(".jsx") ? 4 : 3;
-				String moduleName = filePath.contains("/") ? filePath.substring(filePath.lastIndexOf("/") + 1, filePath.length() - extensionLength) : filePath.substring(0, filePath.length() - extensionLength);
-				LocationInfo location = new LocationInfo(sourceFolder, filePath, module, CodeElementType.TYPE_DECLARATION, fileContent);
-				List<UMLComment> commentList = extractComments(comments, sourceFolder, filePath, fileContent);
-				UMLClass moduleClass = new UMLClass(moduleName, "__module__", location, true, imports);
-				moduleClass.setModule(true);
-				ModuleContainer moduleContainer = new ModuleContainer(location, moduleName);
-				moduleContainer.addComments(commentList);
-				OperationBody opBody = new TypeScriptOperationBody(
-						module,
-						sourceFolder,
-						filePath,
-						list,
-						moduleContainer,
-						fileContent
-						);
-				moduleContainer.addStatements(opBody.getCompositeStatement().getStatements());
-				if(moduleContainer.hasNestedClassesDeclaredInCallbacks()) {
-					Map<String, Integer> typeDeclarations = new HashMap<>();
-					countTypeDeclarations(module, typeDeclarations);
-					moduleContainer.addNestedClassesDeclaredInCallbacks(typeDeclarations);
-				}
-				moduleClass.setContainer(moduleContainer);
-				moduleClass.setVisibility(Visibility.PUBLIC);
-				moduleClass.operations.addAll(moduleContainer.getNestedOperations());
-				moduleClass.attributes.addAll(moduleContainer.getNestedAttributes());
-				moduleClass.getImportedTypes().addAll(moduleContainer.getNestedImports());
-				for(UMLTypeAlias typeAlias : moduleContainer.getTypeAliases()) {
-					String namespaces = typeAlias.getPackageName();
-					moduleClass.addTypeAlias(typeAlias);
-					if(!namespaces.isEmpty()) {
-						typeAlias.setPackageName(typeAlias.getPackageName() + "." + namespaces);
-					}
-				}
-				if(PathFileUtils.isJavaScriptFile(filePath)) {
-					conventionallyPrivateMembers(moduleContainer.getNestedClasses());
-				}
-				umlModel.getClassList().addAll(moduleContainer.getNestedClasses());
-				umlModel.addClass(moduleClass);
-			}
-			else if(output.getProgram() instanceof Swc4jAstScript script) {
-				List<ISwc4jAstStmt> list = script.getBody();
-			}
+	public void processTypeScriptFile(String filePath, String fileContent, boolean astDiff, Swc4j swc4j) throws IOException, Swc4jCoreException {
+		Swc4jMediaType mediaType = mediaType(filePath);
+		URL specifier = Path.of(filePath).toUri().toURL();
+		Swc4jParseOptions options = new Swc4jParseOptions()
+				.setSpecifier(specifier)
+				.setMediaType(mediaType)
+				.setCaptureAst(true)
+				.setCaptureComments(true)
+				.setParseMode(Swc4jParseMode.Module);
+		// Parse the code.
+		Swc4jParseOutput output = swc4j.parse(utf16Source(fileContent), options);
+		Swc4jComments comments = output.getComments();
+		//System.out.println(output.getProgram().toDebugString());
+		if (astDiff) {
+			TreeContext treeContext = TypeScriptTreeGenerator.generate(filePath, fileContent, output.getProgram(), comments);
+			this.umlModel.getTreeContextMap().put(filePath, treeContext);
 		}
-		catch(IOException | Swc4jCoreException e) {
-			
+		if(output.getProgram() instanceof Swc4jAstModule module) {
+			List<ISwc4jAstModuleItem> list = module.getBody();
+			List<UMLImport> imports = new ArrayList<>();
+			String sourceFolder = UMLAdapterUtil.extractFileFolder(filePath);
+			int extensionLength = filePath.endsWith(".tsx") || filePath.endsWith(".jsx") ? 4 : 3;
+			String moduleName = filePath.contains("/") ? filePath.substring(filePath.lastIndexOf("/") + 1, filePath.length() - extensionLength) : filePath.substring(0, filePath.length() - extensionLength);
+			LocationInfo location = new LocationInfo(sourceFolder, filePath, module, CodeElementType.TYPE_DECLARATION, fileContent);
+			List<UMLComment> commentList = extractComments(comments, sourceFolder, filePath, fileContent);
+			UMLClass moduleClass = new UMLClass(moduleName, "__module__", location, true, imports);
+			moduleClass.setModule(true);
+			ModuleContainer moduleContainer = new ModuleContainer(location, moduleName);
+			moduleContainer.addComments(commentList);
+			OperationBody opBody = new TypeScriptOperationBody(
+					module,
+					sourceFolder,
+					filePath,
+					list,
+					moduleContainer,
+					fileContent
+					);
+			moduleContainer.addStatements(opBody.getCompositeStatement().getStatements());
+			if(moduleContainer.hasNestedClassesDeclaredInCallbacks()) {
+				Map<String, Integer> typeDeclarations = new HashMap<>();
+				countTypeDeclarations(module, typeDeclarations);
+				moduleContainer.addNestedClassesDeclaredInCallbacks(typeDeclarations);
+			}
+			moduleClass.setContainer(moduleContainer);
+			moduleClass.setVisibility(Visibility.PUBLIC);
+			moduleClass.operations.addAll(moduleContainer.getNestedOperations());
+			moduleClass.attributes.addAll(moduleContainer.getNestedAttributes());
+			moduleClass.getImportedTypes().addAll(moduleContainer.getNestedImports());
+			for(UMLTypeAlias typeAlias : moduleContainer.getTypeAliases()) {
+				String namespaces = typeAlias.getPackageName();
+				moduleClass.addTypeAlias(typeAlias);
+				if(!namespaces.isEmpty()) {
+					typeAlias.setPackageName(typeAlias.getPackageName() + "." + namespaces);
+				}
+			}
+			if(PathFileUtils.isJavaScriptFile(filePath)) {
+				conventionallyPrivateMembers(moduleContainer.getNestedClasses());
+			}
+			umlModel.getClassList().addAll(moduleContainer.getNestedClasses());
+			umlModel.addClass(moduleClass);
+		}
+		else if(output.getProgram() instanceof Swc4jAstScript script) {
+			List<ISwc4jAstStmt> list = script.getBody();
 		}
 	}
 

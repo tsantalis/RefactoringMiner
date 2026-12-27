@@ -955,11 +955,14 @@ public class MappingOptimizer {
 	private boolean atLeastOneMappingCallsExtractedOrInlinedMethodWithVariableDeclarationOrThrow(List<AbstractCodeMapping> mappings, List<UMLOperationBodyMapper> mappers) {
 		Set<AbstractCall> operationInvocations = new LinkedHashSet<>();
 		for(UMLOperationBodyMapper mapper : mappers) {
-			if(mapper.getOperationInvocation() != null) {
+			//the call of a method, which is the caller of another method in the mappers, is not in the mapped statements,
+			//i.e., FillProperties(...) for ExportPBRMetallicRoughness(materialObj) inlined to the extracted FillProperties (cvr-sdk-unity f0a0c3a1)
+			if(mapper.getOperationInvocation() != null && mappers.stream().noneMatch(m -> m.getParentMapper() == mapper)) {
 				operationInvocations.add(mapper.getOperationInvocation());
 			}
 		}
-		int matches = 0;
+		//a call is counted once, as the text of the call may be also in the statement of the called method, i.e., handle = queue.peek(); and return queue.peek(); in peek() (drools 1bf2875e)
+		Set<AbstractCall> matchedInvocations = new LinkedHashSet<>();
 		boolean identicalMapping = false;
 		for(int i=0; i<mappings.size(); i++) {
 			AbstractCodeMapping mapping = mappings.get(i);
@@ -973,11 +976,11 @@ public class MappingOptimizer {
 			}
 			for(AbstractCall operationInvocation : operationInvocations) {
 				if(callsExtractedOrInlinedMethodWithVariableDeclarationOrThrow(mapping, operationInvocation)) {
-					matches++;
+					matchedInvocations.add(operationInvocation);
 				}
 			}
 		}
-		if(matches == operationInvocations.size() && matches > 0 && !identicalMapping) {
+		if(matchedInvocations.size() == operationInvocations.size() && matchedInvocations.size() > 0 && !identicalMapping) {
 			return true;
 		}
 		return false;
@@ -999,6 +1002,10 @@ public class MappingOptimizer {
 		AbstractCall invocation = callFragment.invocationCoveringEntireFragment();
 		if(invocation == null) {
 			invocation = callFragment.fieldAssignmentInvocationCoveringEntireStatement(classDiff);
+			//the assigned variable is not a field of the class, i.e., manager.HorizonGroundColor = Utils.GetColorFromTexture(rend, hit.textureCoord); (CEASAR d3a1e212)
+			if(invocation == null) {
+				invocation = callFragment.assignmentInvocationCoveringEntireStatement();
+			}
 			if(invocation != null && invocation.actualString().equals(operationInvocation.actualString())) {
 				return true;
 			}

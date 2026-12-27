@@ -41821,6 +41821,17 @@
   "firstEndPos" : 26967,
   "secondEndPos" : 26980
 }, {
+  "firstType" : "VariableDeclarationStatement",
+  "secondType" : "VariableDeclarationStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 26939,
+  "secondPos" : 31402,
+  "firstEndPos" : 26967,
+  "secondEndPos" : 31425
+}, {
   "firstType" : "PrimitiveType",
   "secondType" : "PrimitiveType",
   "firstLabel" : "int",
@@ -41832,6 +41843,17 @@
   "firstEndPos" : 26942,
   "secondEndPos" : 26942
 }, {
+  "firstType" : "PrimitiveType",
+  "secondType" : "PrimitiveType",
+  "firstLabel" : "int",
+  "secondLabel" : "int",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "VariableDeclarationStatement",
+  "firstPos" : 26939,
+  "secondPos" : 31402,
+  "firstEndPos" : 26942,
+  "secondEndPos" : 31405
+}, {
   "firstType" : "VariableDeclarationFragment",
   "secondType" : "VariableDeclarationFragment",
   "firstLabel" : "",
@@ -41842,6 +41864,17 @@
   "secondPos" : 26943,
   "firstEndPos" : 26966,
   "secondEndPos" : 26979
+}, {
+  "firstType" : "VariableDeclarationFragment",
+  "secondType" : "VariableDeclarationFragment",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "VariableDeclarationStatement",
+  "firstPos" : 26943,
+  "secondPos" : 31406,
+  "firstEndPos" : 26966,
+  "secondEndPos" : 31424
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -41856,6 +41889,39 @@
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
+  "firstLabel" : "lhType",
+  "secondLabel" : "type",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 26943,
+  "secondPos" : 31406,
+  "firstEndPos" : 26949,
+  "secondEndPos" : 31410
+}, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 26952,
+  "secondPos" : 31413,
+  "firstEndPos" : 26966,
+  "secondEndPos" : 31424
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 26952,
+  "secondPos" : 31413,
+  "firstEndPos" : 26956,
+  "secondEndPos" : 31414
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
   "firstLabel" : "left",
   "secondLabel" : "left",
   "firstParentType" : "METHOD_INVOCATION_RECEIVER",
@@ -41864,6 +41930,17 @@
   "secondPos" : 26974,
   "firstEndPos" : 26956,
   "secondEndPos" : 26978
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "getType",
+  "secondLabel" : "getType",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 26957,
+  "secondPos" : 31415,
+  "firstEndPos" : 26964,
+  "secondEndPos" : 31422
 }, {
   "firstType" : "VariableDeclarationStatement",
   "secondType" : "VariableDeclarationStatement",
@@ -41876,6 +41953,17 @@
   "firstEndPos" : 27001,
   "secondEndPos" : 27027
 }, {
+  "firstType" : "VariableDeclarationStatement",
+  "secondType" : "VariableDeclarationStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 26972,
+  "secondPos" : 31402,
+  "firstEndPos" : 27001,
+  "secondEndPos" : 31425
+}, {
   "firstType" : "PrimitiveType",
   "secondType" : "PrimitiveType",
   "firstLabel" : "int",
@@ -41887,6 +41975,17 @@
   "firstEndPos" : 26975,
   "secondEndPos" : 26988
 }, {
+  "firstType" : "PrimitiveType",
+  "secondType" : "PrimitiveType",
+  "firstLabel" : "int",
+  "secondLabel" : "int",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "VariableDeclarationStatement",
+  "firstPos" : 26972,
+  "secondPos" : 31402,
+  "firstEndPos" : 26975,
+  "secondEndPos" : 31405
+}, {
   "firstType" : "VariableDeclarationFragment",
   "secondType" : "VariableDeclarationFragment",
   "firstLabel" : "",
@@ -41897,6 +41996,17 @@
   "secondPos" : 26989,
   "firstEndPos" : 27000,
   "secondEndPos" : 27026
+}, {
+  "firstType" : "VariableDeclarationFragment",
+  "secondType" : "VariableDeclarationFragment",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationStatement",
+  "secondParentType" : "VariableDeclarationStatement",
+  "firstPos" : 26976,
+  "secondPos" : 31406,
+  "firstEndPos" : 27000,
+  "secondEndPos" : 31424
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -41911,6 +42021,39 @@
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
+  "firstLabel" : "rhType",
+  "secondLabel" : "type",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 26976,
+  "secondPos" : 31406,
+  "firstEndPos" : 26982,
+  "secondEndPos" : 31410
+}, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "VariableDeclarationFragment",
+  "secondParentType" : "VariableDeclarationFragment",
+  "firstPos" : 26985,
+  "secondPos" : 31413,
+  "firstEndPos" : 27000,
+  "secondEndPos" : 31424
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 26985,
+  "secondPos" : 31413,
+  "firstEndPos" : 26990,
+  "secondEndPos" : 31414
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
   "firstLabel" : "right",
   "secondLabel" : "right",
   "firstParentType" : "METHOD_INVOCATION_RECEIVER",
@@ -41919,6 +42062,17 @@
   "secondPos" : 27020,
   "firstEndPos" : 26990,
   "secondEndPos" : 27025
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "getType",
+  "secondLabel" : "getType",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 26991,
+  "secondPos" : 31415,
+  "firstEndPos" : 26998,
+  "secondEndPos" : 31422
 }, {
   "firstType" : "SwitchStatement",
   "secondType" : "SwitchStatement",

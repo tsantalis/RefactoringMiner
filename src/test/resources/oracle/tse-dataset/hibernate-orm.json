@@ -404,12 +404,12 @@
         {
           "type": "RENAME_VARIABLE",
           "description": "Rename Variable\tvalue : Object to name : AnnotationValue in method private entityName(resultType DeclaredType, annotation AnnotationMirror) : String from class org.hibernate.processor.annotation.AnnotationMetaEntity",
-          "validation": false
+          "validation": true
         },
         {
           "type": "CHANGE_VARIABLE_TYPE",
           "description": "Change Variable Type\tvalue : Object to name : AnnotationValue in method private entityName(resultType DeclaredType, annotation AnnotationMirror) : String from class org.hibernate.processor.annotation.AnnotationMetaEntity",
-          "validation": false
+          "validation": true
         },
         {
           "type": "EXTRACT_VARIABLE",
@@ -426,6 +426,11 @@
         {
           "type": "EXTRACT_VARIABLE",
           "description": "Extract Variable\tpropertyName : String in method private validateAssociation(memberOfClass Element, annotation AnnotationMirror, typeMirror TypeMirror) : void from class org.hibernate.processor.annotation.AnnotationMetaEntity",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_OPERATION",
+          "description": "Extract Method\tprivate entityName(resultType DeclaredType, annotation AnnotationMirror) : String extracted from private checkReturnedEntity(model EntityDomainType<?>, returnType TypeMirror) : boolean in class org.hibernate.processor.annotation.AnnotationMetaEntity",
           "validation": true
         }
       ]
@@ -808,6 +813,16 @@
         {
           "type": "EXTRACT_OPERATION",
           "description": "Extract Method\tprivate typeName(parameterType TypeMirror) : String extracted from private checkParameters(method ExecutableElement, returnType TypeMirror, paramNames List<String>, paramTypes List<String>, mirror AnnotationMirror, value AnnotationValue, hql String) : void in class org.hibernate.processor.annotation.AnnotationMetaEntity",
+          "validation": true
+        },
+        {
+          "type": "RENAME_VARIABLE",
+          "description": "Rename Variable\tentity : String to result : String in method private typeAsString(type TypeMirror) : String from class org.hibernate.processor.annotation.AnnotationMetaEntity",
+          "validation": true
+        },
+        {
+          "type": "EXTRACT_OPERATION",
+          "description": "Extract Method\tprivate typeAsString(type TypeMirror) : String extracted from private addLifecycleMethod(method ExecutableElement) : void in class org.hibernate.processor.annotation.AnnotationMetaEntity",
           "validation": true
         }
       ]

@@ -14706,6 +14706,17 @@
   "firstEndPos" : 15016,
   "secondEndPos" : 7274
 }, {
+  "firstType" : "ExpressionStatement",
+  "secondType" : "ExpressionStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 14914,
+  "secondPos" : 15338,
+  "firstEndPos" : 15016,
+  "secondEndPos" : 15381
+}, {
   "firstType" : "Assignment",
   "secondType" : "Assignment",
   "firstLabel" : "",
@@ -14716,6 +14727,17 @@
   "secondPos" : 7180,
   "firstEndPos" : 15015,
   "secondEndPos" : 7273
+}, {
+  "firstType" : "Assignment",
+  "secondType" : "Assignment",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "ExpressionStatement",
+  "firstPos" : 14914,
+  "secondPos" : 15338,
+  "firstEndPos" : 15015,
+  "secondEndPos" : 15380
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -14738,6 +14760,17 @@
   "secondPos" : 7190,
   "firstEndPos" : 14933,
   "secondEndPos" : 7191
+}, {
+  "firstType" : "ASSIGNMENT_OPERATOR",
+  "secondType" : "ASSIGNMENT_OPERATOR",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "Assignment",
+  "secondParentType" : "Assignment",
+  "firstPos" : 14932,
+  "secondPos" : 15356,
+  "firstEndPos" : 14933,
+  "secondEndPos" : 15357
 }, {
   "firstType" : "MethodInvocation",
   "secondType" : "MethodInvocation",

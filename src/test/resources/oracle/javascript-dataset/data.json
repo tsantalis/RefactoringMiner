@@ -1238,6 +1238,55 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawBackground(pt, vm, ctx, tooltipSize, opacity) in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawCaret(tooltipPoint, size, opacity) in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawFooter(pt, vm, ctx, opacity) in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Extract Method",
+        "description": "Extract Method public mergeOpacity(colorString, opacity) extracted from public drawTitle(pt, vm, ctx, opacity) in class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable bgColor : Inferred to color : Inferred in method public mergeOpacity(colorString, opacity) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable footerFontColor : Inferred to color : Inferred in method public mergeOpacity(colorString, opacity) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
+    }, {
+        "type": "Rename Variable",
+        "description": "Rename Variable titleFontColor : Inferred to color : Inferred in method public mergeOpacity(colorString, opacity) from class core.tooltip",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {

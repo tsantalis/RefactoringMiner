@@ -11891,6 +11891,13 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return callsToExtractedMethod > 1 || callsToInlinedMethod > 1;
 	}
 
+	//the extracted or inlined method returns the initializer of the variable replaced with, or replacing the call of the method,
+	//i.e., Add(clothing1); -> Add(CreateSkirtsButton()); with return new ButtonViewModel { ... }; (3D-Virtual-Fitting-Room bda70cc8)
+	private static boolean initializerReturned(AbstractCodeFragment declaration, String variableName, AbstractCodeFragment returnStatement, Constants LANG) {
+		return declaration.getVariableDeclarations().size() == 1 && declaration.getVariableDeclarations().get(0).getVariableName().equals(variableName) &&
+				returnStatement.getString().startsWith(LANG.RETURN_SPACE);
+	}
+
 	private boolean isWithinScope(AbstractCodeMapping startMapping, AbstractCodeMapping endMapping, AbstractCodeMapping parentMapping, AbstractCodeMapping mappingToCheck,
 			Set<VariableDeclaration> referencedVariableDeclarations1, Set<VariableDeclaration> referencedVariableDeclarations2) {
 		if(parentMapper != null && (multipleCallsToExtractedOrInlinedMethod() || nested || competesWithChildMapperOfParent())) {
@@ -11902,6 +11909,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					return true;
 				}
 				if(startMapping.equals(endMapping)) {
+					if(startMapping.getReplacements().stream().anyMatch(replacement ->
+							initializerReturned(mappingToCheck.getFragment1(), replacement.getBefore(), mappingToCheck.getFragment2(), LANG2) ||
+							initializerReturned(mappingToCheck.getFragment2(), replacement.getAfter(), mappingToCheck.getFragment1(), LANG1))) {
+						return true;
+					}
 					if(callsToExtractedMethod > 0) {
 						boolean isNextStatement = mappingToCheck.getFragment1().getLocationInfo().getStartLine() == startMapping.getFragment1().getLocationInfo().getEndLine() + 1 &&
 								mappingToCheck.getFragment2().getLocationInfo().getStartLine() == startMapping.getFragment2().getLocationInfo().getEndLine() + 1;

@@ -160,6 +160,18 @@ public class ExtractOperationDetection {
 		return false;
 	}
 
+	//the call replaces a part of a statement, which is not a method invocation, i.e., return isEnabled() ? cAccentDark : cAccentLight; -> return getAccentColor(isEnabled());
+	private boolean changedStatementContainsCall(UMLOperation addedOperation) {
+		for(AbstractCall invocation : matchingInvocations(addedOperation, operationInvocations, mapper.getContainer2())) {
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				if(!mapping.getReplacements().isEmpty() && containsCall(mapping.getFragment2(), invocation)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	public List<ExtractOperationRefactoring> check(UMLOperation addedOperation) throws RefactoringMinerTimedOutException {
 		List<ExtractOperationRefactoring> refactorings = new ArrayList<ExtractOperationRefactoring>();
 		if(modelDiff != null && modelDiff.refactoringListContainsAnotherMoveRefactoringWithTheSameAddedOperation(addedOperation)) {
@@ -170,7 +182,7 @@ public class ExtractOperationDetection {
 		}
 		if(!mapper.getNonMappedLeavesT1().isEmpty() || !mapper.getNonMappedInnerNodesT1().isEmpty() ||
 			!mapper.getReplacementsInvolvingMethodInvocation().isEmpty() || mapper.containsCompositeMappingWithoutReplacements() || mapper.containsLambdaMapper() ||
-			lambdaReplacedWithFunctionReference(mapper, addedOperation)) {
+			lambdaReplacedWithFunctionReference(mapper, addedOperation) || changedStatementContainsCall(addedOperation)) {
 			List<AbstractCall> addedOperationInvocations = callCountMap != null ? callCountMap.get(addedOperation) : matchingInvocations(addedOperation, operationInvocations, mapper.getContainer2());
 			if(addedOperationInvocations.size() > 0 && !invocationMatchesWithOperationHavingDefaultParameterValues(addedOperationInvocations.get(0), mapper.getContainer1().getAllOperationInvocations())) {
 				int otherAddedMethodsCalled = 0;
@@ -373,6 +385,9 @@ public class ExtractOperationDetection {
 				}
 			}
 		}
+		if(operationBodyMapper != null && operationBodyMapper.getMappings().isEmpty()) {
+			mapReturnedExpressionReplacedWithCall(operationBodyMapper, addedOperation, addedOperationInvocation);
+		}
 		if(operationBodyMapper != null) {
 			removeUnrelatedCallsCopiedToOtherAddedOperation(operationBodyMapper, addedOperation);
 		}
@@ -422,6 +437,70 @@ public class ExtractOperationDetection {
 				}
 			}
 		}
+	}
+
+	//the call replaces a part of a statement, which the added operation returns, i.e., Math.min(channel.size(), end) -> Math.min(fileSize(position), end)
+	//with return channel.size(); in fileSize(position)
+	private void mapReturnedExpressionReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
+		if(addedOperation.getBody() == null) {
+			return;
+		}
+		for(AbstractCodeFragment leaf2 : addedOperation.getBody().getCompositeStatement().getLeaves()) {
+			String s = leaf2.getString();
+			if(!s.startsWith(LANG2.RETURN_SPACE) || !s.endsWith(LANG2.STATEMENT_TERMINATION) || constant(leaf2)) {
+				continue;
+			}
+			String returnedExpression = s.substring(LANG2.RETURN_SPACE.length(), s.length()-LANG2.STATEMENT_TERMINATION.length());
+			List<LeafExpression> expressions2 = leaf2.findExpression(returnedExpression);
+			if(expressions2.isEmpty()) {
+				continue;
+			}
+			String expression = returnedExpression;
+			if(operationBodyMapper.getParameterToArgumentMap2().isPresent()) {
+				for(Map.Entry<String, String> entry : operationBodyMapper.getParameterToArgumentMap2().get().entrySet()) {
+					if(!entry.getKey().equals(entry.getValue())) {
+						expression = ReplacementUtil.performReplacement(expression, entry.getKey(), entry.getValue());
+					}
+				}
+			}
+			for(AbstractCodeMapping mapping : mapper.getMappings()) {
+				if(containsCall(mapping.getFragment2(), addedOperationInvocation)) {
+					List<LeafExpression> expressions1 = findExpression(mapping.getFragment1(), expression);
+					if(expressions1.size() > findExpression(mapping.getFragment2(), expression).size()) {
+						operationBodyMapper.addMapping(new LeafMapping(expressions1.get(0), expressions2.get(0), mapper.getContainer1(), addedOperation));
+						return;
+					}
+				}
+			}
+		}
+	}
+
+	private static boolean constant(AbstractCodeFragment fragment) {
+		return fragment.getVariables().isEmpty() && fragment.getMethodInvocations().isEmpty() && fragment.getCreations().isEmpty();
+	}
+
+	//the statement contains the call, but not in the body of a composite statement
+	private static boolean containsCall(AbstractCodeFragment fragment, AbstractCall call) {
+		if(fragment instanceof CompositeStatementObject composite) {
+			for(AbstractExpression expression : composite.getExpressions()) {
+				if(expression.getLocationInfo().subsumes(call.getLocationInfo())) {
+					return true;
+				}
+			}
+			return false;
+		}
+		return fragment.getLocationInfo().subsumes(call.getLocationInfo());
+	}
+
+	private static List<LeafExpression> findExpression(AbstractCodeFragment fragment, String s) {
+		if(fragment instanceof CompositeStatementObject composite) {
+			List<LeafExpression> expressions = new ArrayList<LeafExpression>();
+			for(AbstractExpression expression : composite.getExpressions()) {
+				expressions.addAll(expression.findExpression(s));
+			}
+			return expressions;
+		}
+		return fragment.findExpression(s);
 	}
 
 	private static boolean mappedByParent(UMLOperationBodyMapper mapper, AbstractCodeFragment fragment1) {
@@ -1100,7 +1179,7 @@ public class ExtractOperationDetection {
 					mapping.getFragment2().getString().startsWith(LANG2.RETURN_SPACE) && mapping.getFragment2().getString().endsWith(LANG2.THIS_STATEMENT_TERMINATION)) {
 				mappings++;
 			}
-			if(beforeAfterContains == mapping.getReplacements().size()) {
+			if(beforeAfterContains == mapping.getReplacements().size() || identicalInitializers(mapping)) {
 				exactMatches++;
 			}
 		}
@@ -1117,6 +1196,18 @@ public class ExtractOperationDetection {
 				(mappings == 1 && mappings > operationBodyMapper.nonMappedLeafElementsT2()) ||
 				(mappings >= 1 && mappingOwnedByLambda && mappings >= operationBodyMapper.nonMappedLeafElementsT2())) ||
 				argumentExtractedWithDefaultReturnAdded(operationBodyMapper);
+	}
+
+	//the declared variables have the same initializer, i.e., int idx = decodePrefixedInteger(in, 6) -> int i = decodePrefixedInteger(in, prefixLength) (netty e5263452)
+	private boolean identicalInitializers(AbstractCodeMapping mapping) {
+		if(mapping.getFragment1().getVariableDeclarations().size() != 1 || mapping.getFragment2().getVariableDeclarations().size() != 1 || constant(mapping.getFragment1())) {
+			return false;
+		}
+		String s1 = mapping.getArgumentizedString1();
+		String s2 = mapping.getArgumentizedString2();
+		int index1 = s1.indexOf(LANG1.ASSIGNMENT);
+		int index2 = s2.indexOf(LANG2.ASSIGNMENT);
+		return index1 != -1 && index2 != -1 && s1.substring(index1 + LANG1.ASSIGNMENT.length()).equals(s2.substring(index2 + LANG2.ASSIGNMENT.length()));
 	}
 
 	//the text contains the part at the start of a name, i.e., x in this.x, w in word, or channel in channels[channelIndex], but not vm in stack_vm_area

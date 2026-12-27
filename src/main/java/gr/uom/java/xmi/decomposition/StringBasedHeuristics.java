@@ -2075,54 +2075,32 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	//the returned expression is the assigned expression, i.e., TypeMap typeMap = resolve(request); -> return resolve(request);
 	protected static boolean oneIsVariableDeclarationTheOtherIsReturnStatement(String s1, String s2, List<VariableDeclaration> variableDeclarations1, List<VariableDeclaration> variableDeclarations2, ReplacementInfo replacementInfo, Constants LANG1, Constants LANG2) {
-		String trimmedS1 = s1;
-		String trimmedS2 = s2;
-		boolean noPrettyPrint = (LANG1.equals(Constants.TYPESCRIPT) && LANG2.equals(Constants.TYPESCRIPT)) || (LANG1.equals(Constants.KOTLIN) && LANG2.equals(Constants.KOTLIN)) || (LANG1.equals(Constants.CPP) && LANG2.equals(Constants.CPP));
-		if(noPrettyPrint) {
-			trimmedS1 = trimmedS1.replace("\s", "");
-			trimmedS2 = trimmedS2.replace("\s", "");
+		boolean return1 = s1.startsWith(LANG1.RETURN_SPACE);
+		boolean return2 = s2.startsWith(LANG2.RETURN_SPACE);
+		if(return1 == return2) {
+			return false;
 		}
-		String commonSuffix = PrefixSuffixUtils.longestCommonSuffix(trimmedS1, trimmedS2);
+		String expression1 = return1 ? s1.substring(LANG1.RETURN_SPACE.length()) : assignedExpression(s1, LANG1);
+		String expression2 = return2 ? s2.substring(LANG2.RETURN_SPACE.length()) : assignedExpression(s2, LANG2);
+		if(expression1 == null || !expression1.equals(expression2)) {
+			return false;
+		}
 		for(Replacement replacement : replacementInfo.getReplacements()) {
-			if(commonSuffix.equals(replacement.getAfter() + LANG2.STATEMENT_TERMINATION)) {
-				return false;
-			}
-			if(commonSuffix.equals(replacement.getAfter().replace("\s", "") + LANG2.STATEMENT_TERMINATION)) {
+			if(expression2.equals(replacement.getAfter() + LANG2.STATEMENT_TERMINATION)) {
 				return false;
 			}
 		}
-		if(!commonSuffix.equals("null;\n") && !commonSuffix.equals("true;\n") && !commonSuffix.equals("false;\n") && !commonSuffix.equals("0;\n")) {
-			if(s1.startsWith(LANG1.RETURN_SPACE) && s1.substring(LANG1.RETURN_SPACE.length(), s1.length()).equals(commonSuffix) &&
-					s2.contains(LANG2.ASSIGNMENT) && s2.substring(s2.indexOf(LANG2.ASSIGNMENT)+LANG2.ASSIGNMENT.length(), s2.length()).equals(commonSuffix)) {
-				return true;
-			}
-			if(noPrettyPrint &&
-					s1.startsWith(LANG1.RETURN_SPACE) && s1.substring(LANG1.RETURN_SPACE.length(), s1.length()).replace("\s", "").equals(commonSuffix) &&
-					s2.contains(LANG2.ASSIGNMENT) && s2.substring(s2.indexOf(LANG2.ASSIGNMENT)+LANG2.ASSIGNMENT.length(), s2.length()).replace("\s", "").equals(commonSuffix)) {
-				return true;
-			}
-			if(s2.startsWith(LANG2.RETURN_SPACE) && s2.substring(LANG2.RETURN_SPACE.length(), s2.length()).equals(commonSuffix) &&
-					s1.contains(LANG1.ASSIGNMENT) && s1.substring(s1.indexOf(LANG1.ASSIGNMENT)+LANG1.ASSIGNMENT.length(), s1.length()).equals(commonSuffix)) {
-				return true;
-			}
-			if(noPrettyPrint &&
-					s2.startsWith(LANG2.RETURN_SPACE) && s2.substring(LANG2.RETURN_SPACE.length(), s2.length()).replace("\s", "").equals(commonSuffix) &&
-					s1.contains(LANG1.ASSIGNMENT) && s1.substring(s1.indexOf(LANG1.ASSIGNMENT)+LANG1.ASSIGNMENT.length(), s1.length()).replace("\s", "").equals(commonSuffix)) {
-				return true;
-			}
+		if(expression2.equals("0;\n")) {
+			return variableDeclarations1.size() == 0 && variableDeclarations2.size() == 0;
 		}
-		if(variableDeclarations1.size() == 0 && variableDeclarations2.size() == 0 && commonSuffix.equals("0;\n")) {
-			if(s1.startsWith(LANG1.RETURN_SPACE) && s1.substring(LANG1.RETURN_SPACE.length(), s1.length()).equals(commonSuffix) &&
-					s2.contains(LANG2.ASSIGNMENT) && s2.substring(s2.indexOf(LANG2.ASSIGNMENT)+LANG2.ASSIGNMENT.length(), s2.length()).equals(commonSuffix)) {
-				return true;
-			}
-			if(s2.startsWith(LANG2.RETURN_SPACE) && s2.substring(LANG2.RETURN_SPACE.length(), s2.length()).equals(commonSuffix) &&
-					s1.contains(LANG1.ASSIGNMENT) && s1.substring(s1.indexOf(LANG1.ASSIGNMENT)+LANG1.ASSIGNMENT.length(), s1.length()).equals(commonSuffix)) {
-				return true;
-			}
-		}
-		return false;
+		return !expression2.equals("null;\n") && !expression2.equals("true;\n") && !expression2.equals("false;\n");
+	}
+
+	private static String assignedExpression(String s, Constants LANG) {
+		int index = s.indexOf(LANG.ASSIGNMENT);
+		return index != -1 ? s.substring(index + LANG.ASSIGNMENT.length()) : null;
 	}
 
 	//the strings differ only in the last elements of a braced initializer list, which one of them has more of, i.e., {a, b, c, 0}) and {a, b}),

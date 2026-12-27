@@ -2296,6 +2296,46 @@
         "validation": "TP",
         "detectionTools": "sem-jiff",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private decodePrefixedIntOrThrow(in ByteBuf, prefixLength int) : int extracted from package decodeBase(buf ByteBuf, requiredInsertCount int) : int in class io.netty.handler.codec.http3.QpackDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private decodePrefixedIntOrThrow(in ByteBuf, prefixLength int) : int extracted from private decodeHuffmanEncodedLiteral(in ByteBuf, prefix int) : CharSequence in class io.netty.handler.codec.http3.QpackDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private decodePrefixedIntOrThrow(in ByteBuf, prefixLength int) : int extracted from private decodeIndexedWithPostBase(in ByteBuf, sink BiConsumer<CharSequence,CharSequence>, base int) : void in class io.netty.handler.codec.http3.QpackDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private decodePrefixedIntOrThrow(in ByteBuf, prefixLength int) : int extracted from private decodeLiteralWithNameRef(in ByteBuf, sink BiConsumer<CharSequence,CharSequence>, base int) : void in class io.netty.handler.codec.http3.QpackDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private decodePrefixedIntOrThrow(in ByteBuf, prefixLength int) : int extracted from private decodeLiteralWithPostBaseNameRef(in ByteBuf, sink BiConsumer<CharSequence,CharSequence>, base int) : void in class io.netty.handler.codec.http3.QpackDecoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -6068,6 +6108,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private CreateTextLayoutCore() : TextLayout extracted from public get_TextLayout() : TextLayout in class Avalonia.Controls.TextBlock",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -7006,6 +7054,14 @@
       {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public SetEpisodeCount(counts ItemCounts, episodeCount int) : void extracted from private BuildItemCountsByCleanName(context JellyfinDbContext, filter InternalItemsQuery, itemValueTypes IReadOnlyList<ItemValueType>, cleanNames IReadOnlyList<string>) : Dictionary<string,ItemCounts> in class Jellyfin.Server.Implementations.Item.BaseItemRepository & moved to class Jellyfin.Server.Implementations.Item.ItemCountBuilder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private RollsUpEpisodes(kind BaseItemKind, relatedItemKinds BaseItemKind[]) : bool extracted from public GetItemCountsForNameItems(kind BaseItemKind, ids IReadOnlyList<Guid>, relatedItemKinds BaseItemKind[], accessFilter InternalItemsQuery) : Dictionary<Guid,ItemCounts> in class Jellyfin.Server.Implementations.Item.ItemCountService",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

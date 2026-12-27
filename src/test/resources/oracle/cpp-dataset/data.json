@@ -990,6 +990,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public getAccentColor(useDark bool) : COLORREF extracted from public getAccentColor() : COLORREF in class NppDarkMode.NppDarkMode",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -2628,6 +2636,14 @@
       {
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public Painter(hWnd_ HWND) extracted from public ScintillaWin::WndPaint() : sptr_t in class ScintillaWin & moved to class PlatWin.Scintilla.Internal.Painter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public IsSurrogate(uch wchar_t) : bool extracted from public UTF16CharLength(uch wchar_t) : unsigned int in class UniConversion.Scintilla.Internal",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

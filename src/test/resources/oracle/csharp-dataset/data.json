@@ -6733,7 +6733,7 @@
       },
       {
         "type": "Extract Method",
-        "description": "Extract Method private CreateSkirtsClothingCategoryButton() : ClothingCategoryButtonViewModel extracted from private InitializeClothingCategories() in class KinectFittingRoom.ViewModel.KinectViewModel",
+        "description": "Extract Method private CreateSkirtsClothingCategoryButton() : ClothingCategoryButtonViewModel extracted from private InitializeClothingCategories() : void in class KinectFittingRoom.ViewModel.KinectViewModel",
         "comment": "same shape as R4 [ISSUE-28]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -6741,7 +6741,7 @@
       },
       {
         "type": "Extract Method",
-        "description": "Extract Method private CreateGlassesClothingCategoryButton() : ClothingCategoryButtonViewModel extracted from private InitializeClothingCategories() in class KinectFittingRoom.ViewModel.KinectViewModel",
+        "description": "Extract Method private CreateGlassesClothingCategoryButton() : ClothingCategoryButtonViewModel extracted from private InitializeClothingCategories() : void in class KinectFittingRoom.ViewModel.KinectViewModel",
         "comment": "same shape as R4 [ISSUE-28]",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -9171,7 +9171,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method protected OnTextChange(e ValueChangedEvent<string>) renamed to protected OnTextWrite(e ValueChangedEvent<string>) : object in class VRCOSC.Game.Graphics.Containers.Screens.ModuleEditing.Attributes.Text.TextAttributeCard",
+        "description": "Rename Method protected OnTextChange(e ValueChangedEvent<string>) : void renamed to protected OnTextWrite(e ValueChangedEvent<string>) : object in class VRCOSC.Game.Graphics.Containers.Screens.ModuleEditing.Attributes.Text.TextAttributeCard",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",
@@ -9187,7 +9187,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method protected OnTextChange(e ValueChangedEvent<string>) renamed to protected OnTextWrite(e ValueChangedEvent<string>) : object in class VRCOSC.Game.Graphics.Containers.Screens.ModuleEditing.Attributes.Text.IntTextAttributeCard",
+        "description": "Rename Method protected OnTextChange(e ValueChangedEvent<string>) : void renamed to protected OnTextWrite(e ValueChangedEvent<string>) : object in class VRCOSC.Game.Graphics.Containers.Screens.ModuleEditing.Attributes.Text.IntTextAttributeCard",
         "comment": null,
         "validation": "TP",
         "detectionTools": "Manual",

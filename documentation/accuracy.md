@@ -547,46 +547,6 @@ As of **December 26, 2026** the precision and recall of RefactoringMiner on this
 |Extract Partial Class| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Method With Property| 6  |  0  |  0  | 1.000  | 1.000|
 
-## SMART Diff Benchmark
-**Source**: SMART Diff, an IntelliJ plugin for structure-aware diffs, [real-commit relationship labels](https://github.com/agadek/smart-diff/tree/main/src/test/testData) (`src/test/testData/<language>/relationships/commits`)
-
-**Properties**: 90 commits (30 Java, 30 Kotlin, 30 Python) from 8 open-source projects (commons-lang, guava, spring-petclinic, moshi, okhttp, Exposed, flask, attrs); 110 labelled files (30 Java, 30 Kotlin, 50 Python), 25 labelled refactorings (22 Java, 3 Kotlin, 0 Python), 97 files labelled with no refactoring
-
-**Commit dates**: between March 11th, 2013 and October 30th, 2026 (most commits from 2025-2026)
-
-**Scope**: SMART Diff labels are per file, so only refactorings whose old and new code are both in the labelled file are counted.
-The commits are recent commits of each project, not commits selected for containing refactorings.
-SMART Diff labels a move of code into a new method as an extraction, so `Extract Method`, `Extract And Move Method` and `Move Code` reported by RefactoringMiner are all counted as `Extract Method`.
-
-As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
-
-| Refactoring Type | TP | FP | FN | Precision | Recall |
-|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|22  |  0  |  3  | 1.000  | 0.880|
-|Extract Method|18  |  0  |  2  | 1.000  | 0.900|
-|Rename Method| 2  |  0  |  1  | 1.000  | 0.667|
-|Rename Attribute| 2  |  0  |  0  | 1.000  | 1.000|
-
-**Java** (30 commits, 30 files):
-
-| Refactoring Type | TP | FP | FN | Precision | Recall |
-|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|20  |  0  |  2  | 1.000  | 0.909|
-|Extract Method|17  |  0  |  2  | 1.000  | 0.895|
-|Rename Method| 2  |  0  |  0  | 1.000  | 1.000|
-|Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-
-**Kotlin** (30 commits, 30 files):
-
-| Refactoring Type | TP | FP | FN | Precision | Recall |
-|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**| 2  |  0  |  1  | 1.000  | 0.667|
-|Extract Method| 1  |  0  |  0  | 1.000  | 1.000|
-|Rename Method| 0  |  0  |  1  | -  | 0.000|
-|Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-
-**Python** (30 commits, 50 files): no file has a labelled refactoring, and RefactoringMiner reports no refactoring of the labelled types in these files (0 FP).
-
 ## sem-jiff Benchmark
 **Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
 
@@ -638,3 +598,43 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 |Extract And Move Method| 8  |  3  |  5  | 0.727  | 0.615|
 |Inline Method|10  |  4  |  4  | 0.714  | 0.714|
 |Move And Inline Method| 4  |  2  |  1  | 0.667  | 0.800|
+
+## SMART Diff Benchmark
+**Source**: SMART Diff, an IntelliJ plugin for structure-aware diffs, [real-commit relationship labels](https://github.com/agadek/smart-diff/tree/main/src/test/testData) (`src/test/testData/<language>/relationships/commits`)
+
+**Properties**: 90 commits (30 Java, 30 Kotlin, 30 Python) from 8 open-source projects (commons-lang, guava, spring-petclinic, moshi, okhttp, Exposed, flask, attrs); 110 labelled files (30 Java, 30 Kotlin, 50 Python), 25 labelled refactorings (22 Java, 3 Kotlin, 0 Python), 97 files labelled with no refactoring
+
+**Commit dates**: between March 11th, 2013 and October 30th, 2026 (most commits from 2025-2026)
+
+**Scope**: SMART Diff labels are per file, so only refactorings whose old and new code are both in the labelled file are counted.
+The commits are recent commits of each project, not commits selected for containing refactorings.
+SMART Diff labels a move of code into a new method as an extraction, so `Extract Method`, `Extract And Move Method` and `Move Code` reported by RefactoringMiner are all counted as `Extract Method`.
+
+As of **December 6, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|22  |  0  |  3  | 1.000  | 0.880|
+|Extract Method|18  |  0  |  2  | 1.000  | 0.900|
+|Rename Method| 2  |  0  |  1  | 1.000  | 0.667|
+|Rename Attribute| 2  |  0  |  0  | 1.000  | 1.000|
+
+**Java** (30 commits, 30 files):
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|20  |  0  |  2  | 1.000  | 0.909|
+|Extract Method|17  |  0  |  2  | 1.000  | 0.895|
+|Rename Method| 2  |  0  |  0  | 1.000  | 1.000|
+|Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
+
+**Kotlin** (30 commits, 30 files):
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**| 2  |  0  |  1  | 1.000  | 0.667|
+|Extract Method| 1  |  0  |  0  | 1.000  | 1.000|
+|Rename Method| 0  |  0  |  1  | -  | 0.000|
+|Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
+
+**Python** (30 commits, 50 files): no file has a labelled refactoring, and RefactoringMiner reports no refactoring of the labelled types in these files (0 FP).

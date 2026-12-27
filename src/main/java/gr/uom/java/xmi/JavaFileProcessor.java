@@ -111,15 +111,18 @@ public class JavaFileProcessor {
 		this.umlModel = umlModel;
 	}
 
+	//the files with the marker of a code generator, which can be after the package declaration, i.e., in the comment of the class,
+	//except for the code of the generator itself, which has the marker as a string
+	public static boolean isGenerated(String fileContent) {
+		return (fileContent.contains(FREE_MARKER_GENERATED) || fileContent.contains(FREE_MARKER_GENERATED_2) || fileContent.contains(ANTLR_GENERATED) ||
+				fileContent.contains(XTEXT_GENERATED) || fileContent.contains(LWJGL_GENERATED) || fileContent.contains(TEST_GENERATOR_GENERATED) ||
+				fileContent.contains(THRIFT_GENERATED) || fileContent.contains(AUTOREST_GENERATED) || fileContent.contains(FHIR_GENERATED) ||
+				fileContent.contains(CAMEL_GENERATED)) &&
+				!fileContent.contains("\"" + CAMEL_GENERATED + "\"") &&
+				!fileContent.contains("private static final String FREE_MARKER_GENERATED = \"generated using freemarker\";");
+	}
+
 	public void processJavaFile(String filePath, String javaFileContent, boolean astDiff, ASTParser parser) {
-		if((javaFileContent.contains(FREE_MARKER_GENERATED) || javaFileContent.contains(FREE_MARKER_GENERATED_2) || javaFileContent.contains(ANTLR_GENERATED) ||
-				javaFileContent.contains(XTEXT_GENERATED) || javaFileContent.contains(LWJGL_GENERATED) || javaFileContent.contains(TEST_GENERATOR_GENERATED) ||
-				javaFileContent.contains(THRIFT_GENERATED) || javaFileContent.contains(AUTOREST_GENERATED) || javaFileContent.contains(FHIR_GENERATED) ||
-				javaFileContent.contains(CAMEL_GENERATED)) &&
-				!javaFileContent.contains("\"" + CAMEL_GENERATED + "\"") &&
-				!javaFileContent.contains("private static final String FREE_MARKER_GENERATED = \"generated using freemarker\";")) {
-			return;
-		}
 		char[] charArray = javaFileContent.toCharArray();
 		CompilationUnit compilationUnit = getCompilationUnit(DEFAULT_JAVA_CORE_VERSION, parser, charArray, filePath);
 		String maxRecommendedVersionFromProblems = getMaxRecommendedVersionFromProblems(compilationUnit);

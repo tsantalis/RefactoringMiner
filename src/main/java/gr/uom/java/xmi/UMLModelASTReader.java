@@ -102,6 +102,9 @@ public class UMLModelASTReader {
 
 	private static void processFile(UMLModel fileModel, String filePath, String fileContent, boolean astDiff, ASTParser parser, PsiFileFactoryImpl factory, Swc4j swc4j) throws Exception {
 		if(PathFileUtils.isJavaFile(filePath)) {
+			if(JavaFileProcessor.isGenerated(fileContent)) {
+				return;
+			}
 			JavaFileProcessor processor = new JavaFileProcessor(fileModel);
 			processor.processJavaFile(filePath, fileContent, astDiff, parser);
 		}

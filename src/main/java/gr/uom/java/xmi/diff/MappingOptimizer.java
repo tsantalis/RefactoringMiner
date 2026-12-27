@@ -169,6 +169,25 @@ public class MappingOptimizer {
 		return false;
 	}
 
+	//the mapper of an extracted or inlined method keeps only one of the same calls to it, and the statement is another one, i.e., decoder.push(0); -> push(0); in case OK of status(),
+	//while the mapper of the extracted push(length) keeps the call push(0) in case NEEDS_MORE_INPUT (netty 07153e95)
+	private static boolean repeatsCall(AbstractCodeMapping mapping, UMLOperationBodyMapper mapper, List<UMLOperationBodyMapper> mappers) {
+		for(UMLOperationBodyMapper childMapper : mappers) {
+			AbstractCall call = childMapper.getOperationInvocation();
+			if(childMapper.getParentMapper() == mapper && call != null) {
+				AbstractCodeFragment caller = inlineMapper(childMapper) ? mapping.getFragment1() : mapping.getFragment2();
+				AbstractCall repeated = caller.invocationCoveringEntireFragment();
+				if(repeated == null) {
+					repeated = caller.assignmentInvocationCoveringEntireStatement();
+				}
+				if(repeated != null && repeated.actualString().equals(call.actualString())) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	private static boolean childMappingMakesCall(AbstractCodeFragment fragment1, UMLOperationBodyMapper childMapper, String name) {
 		for(AbstractCodeMapping childMapping : childMapper.getMappings()) {
 			if(childMapping.getFragment1() == fragment1) {
@@ -552,7 +571,8 @@ public class MappingOptimizer {
 				}
 				nestedLeafMappings.add(nestedLeafMappings(mapping, mapper));
 				returnObjectLiteral.add(mapping.isReturnWithObjectLiteralCoveringEntireBody());
-				callsExtractedInlinedMethod.add(mapper.containsExtractedOrInlinedOperationInvocation(mapping) && !callExistedBeforeExtraction(mapping, mapper, mappers));
+				callsExtractedInlinedMethod.add((mapper.containsExtractedOrInlinedOperationInvocation(mapping) || repeatsCall(mapping, mapper, mappers)) &&
+						!callExistedBeforeExtraction(mapping, mapper, mappers));
 				parentMappingFound.add(mapper.containsParentMapping(mapping));
 				parentIsContainerBody.add(mapper.parentIsContainerBody(mapping));
 				nestedMapper.add(mapper.isNested());

@@ -21,6 +21,7 @@ import gr.uom.java.xmi.UMLParameter;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.UMLAbstractClass;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.decomposition.AbstractCall;
@@ -573,7 +574,7 @@ public class ExtractOperationDetection {
 			}
 		}
 		for(AbstractCodeMapping mapping : mapper.getMappings()) {
-			if(exactlyMappedInvocations(mapping)) {
+			if(exactlyMappedInvocations(mapping) || onlyAttributeRenamed(mapping, mapper.getClassDiff())) {
 				for(AbstractCall invocation : mapping.getFragment2().getMethodInvocations()) {
 					for(ListIterator<AbstractCall> iterator = operationInvocations.listIterator(); iterator.hasNext();) {
 						AbstractCall matchingInvocation = iterator.next();
@@ -681,6 +682,30 @@ public class ExtractOperationDetection {
 		java.util.regex.Matcher matcher = ASSIGNMENT.matcher(s);
 		if(matcher.matches() && (value == null || matcher.group(2).equals(value))) {
 			return matcher.group(1);
+		}
+		return null;
+	}
+
+	//the statement calls the same operations on a renamed attribute, i.e., _impl.LineTo(point, isStroked) -> _context.LineTo(point, isStroked) (Avalonia fd6f6fff)
+	private static boolean onlyAttributeRenamed(AbstractCodeMapping mapping, UMLAbstractClassDiff classDiff) {
+		if(classDiff == null || mapping.getReplacements().size() != 1) {
+			return false;
+		}
+		Replacement replacement = mapping.getReplacements().iterator().next();
+		if(!replacement.getType().equals(ReplacementType.VARIABLE_NAME)) {
+			return false;
+		}
+		UMLAttribute before = attribute(classDiff.getOriginalClass(), replacement.getBefore());
+		UMLAttribute after = attribute(classDiff.getNextClass(), replacement.getAfter());
+		return before != null && after != null && before.getType() != null && before.getType().equals(after.getType()) &&
+				attribute(classDiff.getNextClass(), replacement.getBefore()) == null && attribute(classDiff.getOriginalClass(), replacement.getAfter()) == null;
+	}
+
+	private static UMLAttribute attribute(UMLAbstractClass umlClass, String name) {
+		for(UMLAttribute attribute : umlClass.getAttributes()) {
+			if(attribute.getName().equals(name)) {
+				return attribute;
+			}
 		}
 		return null;
 	}

@@ -1555,6 +1555,14 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method private push(length int) : void extracted from public status() : Status in class io.netty.handler.codec.compression.BrotliDecompressor & moved to class io.netty.handler.codec.compression.BrotliDecoder",
         "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private push(length int) : void extracted from public status() : Status in class io.netty.handler.codec.compression.BrotliDecompressor",
+        "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"

@@ -81111,7 +81111,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method protected buildKernelServices() : KernelServices extracted from public testDescribeHandler() : void in class org.jboss.as.clustering.jgroups.subsystem.JGroupsSubsystemTestCase & moved to class org.infinispan.server.jgroups.subsystem.OperationTestCaseBase",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {

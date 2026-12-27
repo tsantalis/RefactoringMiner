@@ -8395,6 +8395,7 @@ public class UMLModelDiff {
 											mapper, className, addedOperationInvocation, Optional.of(subList), addedOperations, false);
 									if(!anotherAddedMethodExistsWithBetterMatchingInvocationExpression(addedOperationInvocation, addedOperation, addedOperations) &&
 											!conflictingExpression(addedOperationInvocation, addedOperation, variableDeclarationMap, childFieldDeclarationMap) &&
+											!callsOperationOfCallerClass(addedOperationInvocation, addedOperation, mapper.getContainer2(), mapper.getClassDiff()) &&
 											operationBodyMapper.getMappings().size() >= lambdaStatementCount - castingStatements &&
 											extractAndMoveMatchCondition(operationBodyMapper, mapper, addedOperationInvocation)) {
 										createExtractAndMoveMethodRefactoring(addedOperation, mapper, addedOperationInvocations, operationBodyMapper, false);
@@ -8434,6 +8435,7 @@ public class UMLModelDiff {
 												mapper, className, addedOperationInvocation, Optional.of(subList), addedOperations, false);
 										if(!anotherAddedMethodExistsWithBetterMatchingInvocationExpression(addedOperationInvocation, addedOperation, addedOperations) &&
 												!conflictingExpression(addedOperationInvocation, addedOperation, variableDeclarationMap, childFieldDeclarationMap) &&
+												!callsOperationOfCallerClass(addedOperationInvocation, addedOperation, mapper.getContainer2(), mapper.getClassDiff()) &&
 												operationBodyMapper.getMappings().size() >= lambdaStatementCount - castingStatements - possiblyInlinedOperations.size() &&
 												extractAndMoveMatchCondition(operationBodyMapper, mapper, addedOperationInvocation)) {
 											createExtractAndMoveMethodRefactoring(addedOperation, mapper, addedOperationInvocations, operationBodyMapper, false);
@@ -8671,7 +8673,8 @@ public class UMLModelDiff {
 								continue;
 							}
 							if(!anotherAddedMethodExistsWithBetterMatchingInvocationExpression(addedOperationInvocation, addedOperation, addedOperations) &&
-									!conflictingExpression(addedOperationInvocation, addedOperation, variableDeclarationMap, childFieldDeclarationMap)) {
+									!conflictingExpression(addedOperationInvocation, addedOperation, variableDeclarationMap, childFieldDeclarationMap) &&
+									!callsOperationOfCallerClass(addedOperationInvocation, addedOperation, mapper.getContainer2(), mapper.getClassDiff())) {
 								int refactoringsBefore = refactorings.size();
 								UMLOperationBodyMapper operationBodyMapper = createMapperForExtractAndMove(addedOperation,
 										mapper, className, addedOperationInvocation, Optional.empty(), addedOperations, false);
@@ -9227,6 +9230,42 @@ public class UMLModelDiff {
 			return receiverType;
 		}
 		return elementTypes.size() == 1 ? elementTypes.get(0) : null;
+	}
+
+	//a call without a receiver calls the operation declared in the class of the caller or its ancestors, i.e., Iterators.clear(internalEntryIterator()) in TreeMultiset
+	//calls TreeMultiset.internalEntryIterator(), and not internalEntryIterator() of ForwardingNavigableMap.StandardDescendingMap (guava 2a11c2a3)
+	private boolean callsOperationOfCallerClass(AbstractCall invocation, UMLOperation addedOperation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
+		//the call may only pass an object of the class of the added operation as an argument
+		if(!invocation.expressionIsNullOrThis() || !invocation.getName().equals(addedOperation.getName())) {
+			return false;
+		}
+		for(UMLAnonymousClass anonymousClass : caller.getAnonymousClassList()) {
+			if(anonymousClass.getLocationInfo().subsumes(invocation.getLocationInfo()) && declaresCalledOperation(anonymousClass, invocation, caller, classDiff)) {
+				return !anonymousClass.getOperations().contains(addedOperation);
+			}
+		}
+		UMLAbstractClass umlClass = findClassInChildModel(caller.getClassName());
+		Set<UMLAbstractClass> visited = new HashSet<UMLAbstractClass>();
+		while(umlClass != null && visited.add(umlClass)) {
+			if(umlClass.getName().equals(addedOperation.getClassName())) {
+				return false;
+			}
+			if(declaresCalledOperation(umlClass, invocation, caller, classDiff)) {
+				//the added operation may override the called one
+				return !isSubclassOf(addedOperation.getClassName(), umlClass.getName());
+			}
+			umlClass = umlClass instanceof UMLClass subclass && subclass.getSuperclass() != null ? findClassInChildModel(subclass.getSuperclass().getClassType()) : null;
+		}
+		return false;
+	}
+
+	private boolean declaresCalledOperation(UMLAbstractClass umlClass, AbstractCall invocation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
+		for(UMLOperation operation : umlClass.getOperations()) {
+			if(operation.getName().equals(invocation.getName()) && invocation.matchesOperation(operation, caller, classDiff, this)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private boolean conflictingExpression(AbstractCall invocation, UMLOperation addedOperation, Map<String, Set<VariableDeclaration>> variableDeclarationMap, Map<String, VariableDeclaration> childFieldDeclarationMap) {

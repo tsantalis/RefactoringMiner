@@ -50,7 +50,6 @@ import extension.base.lang.rust.RustSyntaxNode;
 import extension.base.lang.rust.SyntaxKind;
 import extension.base.lang.rust.ast.RustAst;
 import extension.ast.node.declaration.LangSingleVariableDeclaration;
-import extension.ast.node.expression.LangExpression;
 import extension.ast.node.expression.LangLambdaExpression;
 import extension.ast.node.statement.LangBlock;
 import extension.ast.node.unit.LangCompilationUnit;
@@ -103,7 +102,8 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 		if(lambda.getBody() instanceof LangBlock) {
 			this.body = new LangOperationBody(cu, sourceFolder, filePath, (LangBlock)lambda.getBody(), this, activeVariableDeclarations, fileContent);
 		}
-		else if(lambda.getBody() instanceof LangExpression) {
+		//an expression, which is also a literal, i.e., x => true and lambda x: {"id": x}
+		else if(lambda.getBody() != null) {
 			for(VariableDeclaration v : parameters) {
 				if(activeVariableDeclarations.containsKey(v.getVariableName())) {
 					activeVariableDeclarations.get(v.getVariableName()).add(v);
@@ -114,7 +114,7 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 					activeVariableDeclarations.put(v.getVariableName(), set);
 				}
 			}
-			this.expression = new AbstractExpression(cu, sourceFolder, filePath, (LangExpression)lambda.getBody(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, activeVariableDeclarations, fileContent);
+			this.expression = new AbstractExpression(cu, sourceFolder, filePath, lambda.getBody(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, activeVariableDeclarations, fileContent);
 			this.expression.setLambdaOwner(this);
 			for(VariableDeclaration parameter : parameters) {
 				parameter.addStatementInScope(expression, false);

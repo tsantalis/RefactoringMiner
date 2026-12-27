@@ -1,9 +1,17 @@
 package gr.uom.java.xmi;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.StreamSupport;
+
 import org.junit.jupiter.api.Test;
+
+import com.github.gumtreediff.tree.Tree;
 
 public class TypeScriptFileProcessorTest {
 
@@ -99,5 +107,23 @@ public class TypeScriptFileProcessorTest {
 		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("lib/a.js", "//# sourceMappingURL=a.js.map\nvar x = 1;\nvar y = 2;\n"));
 		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("src/a.ts", "var x = 1;\n//# sourceMappingURL=a.js.map\n"));
 		assertFalse(TypeScriptFileProcessor.isGeneratedOrVendored("lib/a.js", "var x = 1;\n"));
+	}
+
+	//the parser skips the byte order mark without counting it, so every position was one character before its code
+	@Test
+	public void testByteOrderMarkKeepsThePositions() {
+		String code = "import { x } from './x';\nclass Tool {\n  use() { x(); }\n}\n";
+		for(String path : List.of("src/Tool.ts", "src/Tool.js")) {
+			String content = "\uFEFF" + code;
+			UMLModel model = new UMLModelASTReader(Map.of(path, content), Set.of(), true).getUmlModel();
+			UMLClass tool = model.getClassList().stream().filter(c -> c.getName().endsWith("Tool") && !c.isModule()).findFirst().orElseThrow();
+			assertEquals(content.indexOf("class Tool"), tool.getLocationInfo().getStartOffset());
+			assertEquals(leaves(new UMLModelASTReader(Map.of(path, code), Set.of(), true).getUmlModel(), path, code), leaves(model, path, content));
+		}
+	}
+
+	private static List<String> leaves(UMLModel model, String path, String content) {
+		return StreamSupport.stream(model.getTreeContextMap().get(path).getRoot().preOrder().spliterator(), false)
+				.filter(Tree::isLeaf).map(leaf -> leaf.getType() + " " + content.substring(leaf.getPos(), leaf.getEndPos())).toList();
 	}
 }

@@ -42,7 +42,8 @@ public class UMLModelASTReader {
 
 	//the byte order mark at the start of a file is replaced with a space, which keeps the offsets, as the parsers of these languages do not skip it
 	//before a directive or declaration that must start its line: #if of C# (EditorXR f72cd0bb TransformTool.cs) and #include or #ifdef of C/C++,
-	//whose code is dropped, and package of Kotlin, whose classes lose their package; the parsers of Java, Python and TypeScript skip it themselves
+	//whose code is dropped, and package of Kotlin, whose classes lose their package; the parser of TypeScript skips it without counting it in its positions,
+	//while the parsers of Java and Python skip it and count it
 	private static String byteOrderMarkAsSpace(String fileContent) {
 		return fileContent != null && fileContent.startsWith("\uFEFF") ? " " + fileContent.substring(1) : fileContent;
 	}
@@ -125,7 +126,7 @@ public class UMLModelASTReader {
 				return;
 			}
 			TypeScriptFileProcessor processor = new TypeScriptFileProcessor(fileModel);
-			processor.processTypeScriptFile(filePath, fileContent, astDiff, swc4j);
+			processor.processTypeScriptFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff, swc4j);
 		}
 		else if(PathFileUtils.isCppFile(filePath) || PathFileUtils.isCFile(filePath)) {
 			CppFileProcessor processor = new CppFileProcessor(fileModel);

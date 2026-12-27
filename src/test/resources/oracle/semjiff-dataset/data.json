@@ -4262,6 +4262,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private count_digits(num_digits u64, exponent i64) : (u64, u64) extracted from private extract_decimal_digits_info(decimal &Bound<'_, PyAny>, normalized bool) : ValResult<(u64, u64)> in class pydantic_core.validators.decimal.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -8036,6 +8044,3016 @@
       {
         "type": "Extract Method",
         "description": "Extract Method public EnableReloadsWithMonitor(monitor IOptionsMonitor<TOptions>, name string?) : void extracted from public EnableReloads(name string?) : void in class Polly.DependencyInjection.AddResiliencePipelineContext",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 291,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "1a047d44c32b95dd86e4444508b72e7846d6a2eb",
+    "url": "https://github.com/alacritty/alacritty/commit/1a047d44c32b95dd86e4444508b72e7846d6a2eb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private gl_get_string(string_id gl.types.GLenum, description &str) : Result<Cow<'static, str>, Error> extracted from public new(context &PossiblyCurrentContext, renderer_preference Option<RendererPreference>) : Result<Self, Error> in class alacritty.renderer.Renderer & moved to class alacritty.renderer.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 292,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "2f097dac5c78a01bdb020c982a09867b3213a69b",
+    "url": "https://github.com/alacritty/alacritty/commit/2f097dac5c78a01bdb020c982a09867b3213a69b",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public override_config(config &mut UiConfig) extracted from public override_config(config &mut UiConfig) in class alacritty.cli.Options & moved to class alacritty.cli.ParsedOptions",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public override_config(config &mut UiConfig) extracted from public update_config(new_config Rc<UiConfig>) in class alacritty.window_context.WindowContext & moved to class alacritty.cli.ParsedOptions",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public override_config_rc(config Rc<UiConfig>) : Rc<UiConfig> extracted from public update_config(new_config Rc<UiConfig>) in class alacritty.window_context.WindowContext & moved to class alacritty.cli.ParsedOptions",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 293,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "3db09595f31bd9f2f211d43d96f0acb887a68991",
+    "url": "https://github.com/alacritty/alacritty/commit/3db09595f31bd9f2f211d43d96f0acb887a68991",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public normalize_import(base_config_path &Path, import_path impl Into<PathBuf>) : PathBuf extracted from public imports(config &Value, base_path &Path, recursion_limit usize) : StdResult<Vec<StdResult<PathBuf, String>>, String> in class alacritty.config.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private write_results(options &MigrateOptions, path P, toml &str) : Result<(), String> extracted from private migrate_config(options &MigrateOptions, path &Path, recursion_limit usize) : Result<String, String> in class alacritty.migrate.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 294,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "40160c5da1fafeab3ccedc52efe2c135f1eab843",
+    "url": "https://github.com/alacritty/alacritty/commit/40160c5da1fafeab3ccedc52efe2c135f1eab843",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private update_damage(terminal &mut MutexGuard<'_, Term<T>>, selection_range Option<SelectionRange>, search_state &SearchState) inlined to public draw(terminal MutexGuard<'_, Term<T>>, scheduler &mut Scheduler, message_buffer &MessageBuffer, config &UiConfig, search_state &mut SearchState) in class alacritty.display.Display",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 295,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "41d2f1df4509148a6f1ffb3de59c2389a3a93283",
+    "url": "https://github.com/alacritty/alacritty/commit/41d2f1df4509148a6f1ffb3de59c2389a3a93283",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private make_pty(size Winsize) : Result<(OwnedFd, OwnedFd)> inlined to public new(config &Options, window_size WindowSize, window_id u64) : Result<Pty> in class alacritty_terminal.tty.unix.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 296,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "683b5a2cb47579560ed272dc1a4818507dbd30c7",
+    "url": "https://github.com/alacritty/alacritty/commit/683b5a2cb47579560ed272dc1a4818507dbd30c7",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method public options_as_value(options &[String]) : Value moved from class alacritty.cli.__module__ to class alacritty.cli.Options & inlined to public new() : Self",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 297,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "d716fe4e835369b4d4d98e768b309b5e4088f1af",
+    "url": "https://github.com/alacritty/alacritty/commit/d716fe4e835369b4d4d98e768b309b5e4088f1af",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private load_font_metrics(rasterizer &mut Rasterizer, font &Font, key FontKey) : Result<Metrics, crossfont.Error> extracted from public new(rasterizer Rasterizer, font &Font) : Result<GlyphCache, crossfont.Error> in class alacritty.renderer.text.glyph_cache.GlyphCache",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 298,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "ed3fac8a033acf10293712339185920849d45a0a",
+    "url": "https://github.com/alacritty/alacritty/commit/ed3fac8a033acf10293712339185920849d45a0a",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public from_fd(config &Options, window_id u64, master OwnedFd, slave OwnedFd) : Result<Pty> extracted from public new(config &Options, window_size WindowSize, window_id u64) : Result<Pty> in class alacritty_terminal.tty.unix.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 299,
+    "repository": "https://github.com/alacritty/alacritty.git",
+    "sha1": "f8d9f5f6ef2a4252778eff41c3549f17f2cec484",
+    "url": "https://github.com/alacritty/alacritty/commit/f8d9f5f6ef2a4252778eff41c3549f17f2cec484",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private calculate_stroke_size(cell_width usize) : usize extracted from private box_drawing(character char, metrics &Metrics, offset &Delta<i8>) : RasterizedGlyph in class alacritty.renderer.text.builtin_font.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private calculate_stroke_size(cell_width usize) : usize extracted from private powerline_drawing(character char, metrics &Metrics, offset &Delta<i8>) : RasterizedGlyph in class alacritty.renderer.text.builtin_font.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 300,
+    "repository": "https://github.com/anomalyco/opencode.git",
+    "sha1": "9b860751956244afd7acf53fc3529a2f209c0712",
+    "url": "https://github.com/anomalyco/opencode/commit/9b860751956244afd7acf53fc3529a2f209c0712",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private round_trip(value serde_json.Value) : T extracted from private read_rows_accepts_optional_height_and_u16_counts() in class process_daemon.protocol.tests.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private round_trip(value serde_json.Value) : T extracted from private additive_fields_default_when_absent() in class process_daemon.protocol.tests.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private test_actor_in(mode ProcessMode) : (TerminalHandle, Receiver<WriterMessage>) extracted from private test_actor() : (TerminalHandle, Receiver<WriterMessage>) in class process_daemon.service.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private start(service &TerminalService, script &str) : (ProcessInfo, TempPath) extracted from private terminate_does_not_wait_for_a_descendant_that_left_the_group() in class process_daemon.tests.pipe.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private start(service &TerminalService, script &str) : (ProcessInfo, TempPath) extracted from private terminate_kills_the_process_group() in class process_daemon.tests.pipe.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private refreshed_info() : Result<ProcessInfo> extracted from public list_mode(mode ProcessMode) : Result<Vec<TerminalInfo>> in class process_daemon.service.TerminalService & moved to class process_daemon.service.TerminalHandle",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 301,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "00c97356501aafa781b287d38feffe17f0dfa71f",
+    "url": "https://github.com/astral-sh/uv/commit/00c97356501aafa781b287d38feffe17f0dfa71f",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private retryable_on_request_failure_inner(err &(dyn Error + 'static), method Option<&Method>) : Option<Retryable> extracted from public retryable_on_request_failure(err &(dyn Error + 'static)) : Option<Retryable> in class uv_client.retry.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 302,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "01959f80655290a8808f6dd5a816ad2e876e979c",
+    "url": "https://github.com/astral-sh/uv/commit/01959f80655290a8808f6dd5a816ad2e876e979c",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private pyproject_project_scripts(package &PackageName, executable_name &str, target &str) : String inlined to private init_project_kind(project_kind InitProjectKind, name &PackageName, path &Path, requires_python &RequiresPython, description Option<&str>, no_description bool, bare bool, vcs Option<VersionControlSystem>, build_backend Option<ProjectBuildBackend>, author_from Option<AuthorFrom>, no_readme bool) : Result<()> in class uv_project_commands.init.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 303,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "063712bc3a1390ddec8079bf3b0add6978d792d6",
+    "url": "https://github.com/astral-sh/uv/commit/063712bc3a1390ddec8079bf3b0add6978d792d6",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private record_unavailable_metadata(name &PackageName, version &Version, reason &MetadataUnavailable) : UnavailableVersion extracted from private get_dependencies(id Id<PubGrubPackage>, package &PubGrubPackage, version &Version, pins &FilePins, env &ResolverEnvironment, python_requirement &PythonRequirement, pubgrub &State<UvDependencyProvider>) : Result<Dependencies, ResolveError> in class uv_resolver.resolver.ResolverState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private classify_metadata_error(error uv_client.Error, index Option<&IndexUrl>) : Result<MetadataUnavailable, uv_client.Error> extracted from public ResolverProvider::get_or_build_wheel_metadata(dist &'io Dist) : WheelMetadataResult in class uv_resolver.resolver.provider.DefaultResolverProvider",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private verify_metadata_hashes(url &SafeUrl, bytes &[u8], hashes &HashDigests) : Result<(), Error> extracted from private wheel_metadata_registry(wheel &RegistryBuiltWheel, url &SafeUrl, capabilities &IndexCapabilities) : Result<ResolutionMetadata, Error> in class uv_client.registry_client.RegistryClient & moved to class uv_client.registry_client.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 304,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "0ad881d2ee3c0cce8f3ced758b63f68864d704fb",
+    "url": "https://github.com/astral-sh/uv/commit/0ad881d2ee3c0cce8f3ced758b63f68864d704fb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public from_toml(toml &str) : Result<Self, toml.de.Error> extracted from private serves_artifact_upload_times() : Result<()> in class uv_test.packse.server.tests.__module__ & moved to class uv_test.packse.server.PackseServer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 305,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "1cd91fde6a8065068dcc56484264c1c9c12378eb",
+    "url": "https://github.com/astral-sh/uv/commit/1cd91fde6a8065068dcc56484264c1c9c12378eb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private read_dist_info_file_async_stream(filename &WheelFilename, entry_name &str, reader R) : Result<Vec<u8>, Error> inlined to public read_metadata_async_stream(filename &WheelFilename, debug_path &str, reader R) : Result<ResolutionMetadata, Error> in class uv_metadata.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal from_tag_priority(filename &WheelFilename, hash HashComparison, priority Option<TagPriority>) : Self extracted from private wheel_compatibility(filename &WheelFilename, hashes &[HashDigest], tags Option<&Tags>, hasher &HashStrategy, build_options &BuildOptions) : WheelCompatibility in class uv_resolver.flat_index.FlatDistributions & moved to class uv_resolver.prioritized_distribution.WheelCompatibility",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal from_tag_priority(filename &WheelFilename, hash HashComparison, priority Option<TagPriority>) : Self extracted from private wheel_compatibility(filename &WheelFilename, name &PackageName, version &Version, hashes &[HashDigest], yanked Option<&Yanked>, excluded bool, upload_time Option<i64>) : WheelCompatibility in class uv_resolver.version_map.VersionMapLazy & moved to class uv_resolver.prioritized_distribution.WheelCompatibility",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 306,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "21c46b276dabbd90e788c3702b42221bd0e29ac8",
+    "url": "https://github.com/astral-sh/uv/commit/21c46b276dabbd90e788c3702b42221bd0e29ac8",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public TryFrom<String>::try_from(label String) : Result<Self, Self.Error> extracted from public FromStr::from_str(label &str) : Result<Self, Self.Err> in class uv_distribution_filename.variant_label.VariantLabel",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 307,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "384d963326b8bdf09cb2a6372a3c9b656f70a424",
+    "url": "https://github.com/astral-sh/uv/commit/384d963326b8bdf09cb2a6372a3c9b656f70a424",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private apply_dependency_source(dependency &PubGrubDependency, env &ResolverEnvironment, fork_urls &mut ForkUrls, fork_indexes &mut ForkIndexes, urls &Urls, indexes &Indexes, git &GitResolver) : Result<bool, ResolveError> extracted from private visit_package_version_dependencies(for_package Id<PubGrubPackage>, for_version &Version, urls &Urls, indexes &Indexes, dependencies &[PubGrubDependency], git &GitResolver, workspace_members &BTreeSet<PackageName>, resolution_strategy &ResolutionStrategy) : Result<(), ResolveError> in class uv_resolver.resolver.ForkState & moved to class uv_resolver.resolver.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 308,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "536f217c2d7c5d35912383174922f86af8b5eace",
+    "url": "https://github.com/astral-sh/uv/commit/536f217c2d7c5d35912383174922f86af8b5eace",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private restrict_by_cached(i NodeId, f &impl Fn(&Variable) -> Option<bool>, cache &mut Option<FxHashMap<NodeId, NodeId>>) : NodeId extracted from internal restrict_by(i NodeId, f &impl Fn(&Variable) -> Option<bool>) : NodeId in class uv_pep508.marker.algebra.InternerGuard",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 309,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "588a741d1a6e4efbd4f9cd88421f3b72eb1f5bed",
+    "url": "https://github.com/astral-sh/uv/commit/588a741d1a6e4efbd4f9cd88421f3b72eb1f5bed",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private fetch_wheel_metadata(filename &WheelFilename, url &SafeUrl, index Option<&IndexUrl>, cache_entry CacheEntry, capabilities &IndexCapabilities, cache_metadata impl Fn(ResolutionMetadata, Option<Box<VariantsJsonContent>>) -> Result<T, uv_metadata.Error>) : Result<T, Error> extracted from private wheel_metadata_no_pep658(filename &'data WheelFilename, url &'data SafeUrl, index Option<&'data IndexUrl>, cache_shard WheelCache<'data>, capabilities &'data IndexCapabilities) : Result<ResolutionMetadata, Error> in class uv_client.registry_client.RegistryClient",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private gpu_variant() : Value extracted from private install_local_variant_wheel() : Result<()> in class uv.tests.pip_install.wheel_variant_compatibility.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal read_extracted_wheel_variant(filename &WheelFilename, archive &Path, label &VariantLabel) : Result<VariantsJsonContent, Error> extracted from public check_wheel_variant_compatibility(filename &WheelFilename, archive &Path, target &Platform) : Result<(), Error> in class uv_distribution.download.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package classify_wheel_metadata_error(error uv_metadata.Error) : MetadataUnavailable extracted from private process_request(request Request, provider &Provider) : Result<Option<Response>, ResolveError> in class uv_resolver.resolver.ResolverState & moved to class uv_resolver.resolver.provider.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package classify_metadata_error(error uv_client.Error) : Result<MetadataUnavailable, uv_client.Error> extracted from private classify_metadata_error(error uv_client.Error, index Option<&IndexUrl>) : Result<MetadataUnavailable, uv_client.Error> in class uv_resolver.resolver.provider.DefaultResolverProvider & moved to class uv_resolver.resolver.provider.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 310,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "70ef902c450f6135b11e25e18c8666e57e9995a9",
+    "url": "https://github.com/astral-sh/uv/commit/70ef902c450f6135b11e25e18c8666e57e9995a9",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package print_removal_summary(summary &Removal, empty &str, printer Printer) : fmt.Result extracted from internal cache_clean(packages &[PackageName], force bool, cache Cache, printer Printer, preview Preview) : Result<ExitStatus> in class uv.commands.cache_clean.__module__ & moved to class uv.commands.reporters.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package print_removal_summary(summary &Removal, empty &str, printer Printer) : fmt.Result extracted from internal cache_prune(ci bool, force bool, cache Cache, printer Printer, preview Preview) : Result<ExitStatus> in class uv.commands.cache_prune.__module__ & moved to class uv.commands.reporters.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private mark_incomplete() extracted from private add_file(path &Path, metadata &Metadata) in class uv_cache.removal.Removal & moved to class uv_cache.removal.PhysicalBytes",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 311,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "7685f5331bb62fe47fb03a73b0d6422ca211cce9",
+    "url": "https://github.com/astral-sh/uv/commit/7685f5331bb62fe47fb03a73b0d6422ca211cce9",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private parse_declared_hashes(hashes &[String], fragment_hashes Result<Option<Hashes>, HashError>, requirement impl Display, mode HashCheckingMode) : Result<(Vec<HashDigest>, Option<HashAlgorithm>), HashStrategyError> extracted from public from_requirements(requirements impl Iterator<Item = (&'a UnresolvedRequirement, &'a [String])>, constraints impl Iterator<Item = (&'a Requirement, &'a [String])>, marker_env Option<&ResolverMarkerEnvironment>, mode HashCheckingMode) : Result<Self, HashStrategyError> in class uv_types.hash.HashStrategy & moved to class uv_types.hash.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 312,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "8daf303b5986cb11f407933e80b217e49cac9dd7",
+    "url": "https://github.com/astral-sh/uv/commit/8daf303b5986cb11f407933e80b217e49cac9dd7",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private is_venv_marker(file_name &OsStr) : bool extracted from internal error_on_venv(file_name &OsStr, path &Path) : Result<(), Error> in class uv_build_backend.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 313,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "a43f5fd51c69b628576dce2eacb10567f0c25908",
+    "url": "https://github.com/astral-sh/uv/commit/a43f5fd51c69b628576dce2eacb10567f0c25908",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method public From<&'a Url>::from(url &'a Url) : Self inlined to public From<&'a SafeUrl>::from(url &'a SafeUrl) : Self in class uv_auth.realm.RealmRef",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method public From<&Url>::from(url &Url) : Self inlined to public From<&SafeUrl>::from(url &SafeUrl) : Self in class uv_auth.realm.Realm",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 314,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "c0e0f76babc6522d0e559133e6c623f5453e47a6",
+    "url": "https://github.com/astral-sh/uv/commit/c0e0f76babc6522d0e559133e6c623f5453e47a6",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private matches_index_and_build_policy(index &IndexUrl, no_build bool, no_binary bool) : bool inlined to private matches_wheel(index &IndexUrl, filename &WheelFilename, no_build bool, no_binary bool) : bool in class uv_distribution.index.registry_wheel_index.IndexEntry",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 315,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "d058ed8886ffb33085ce4254b0c2c51782862dae",
+    "url": "https://github.com/astral-sh/uv/commit/d058ed8886ffb33085ce4254b0c2c51782862dae",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public parse_relaxed(input &str) : Result<Self, url.ParseError> extracted from public FromStr::from_str(s &str) : Result<Self, Self.Err> in class uv_configuration.proxy_url.ProxyUrl & moved to class uv_redacted.SafeUrl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 316,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "db0000929ec7ff92d3c1ba1ea419158b47f316fc",
+    "url": "https://github.com/astral-sh/uv/commit/db0000929ec7ff92d3c1ba1ea419158b47f316fc",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public from_components(major u8, minor u8, patch u8, prerelease Option<Prerelease>, variant PythonVariant) : Self extracted from public FromStr::from_str(s &str) : Result<Self, Self.Err> in class uv_python_types.request.VersionRequest",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 317,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "deba0cbdc329d0a6cd118d5e1d58a203df08c0d3",
+    "url": "https://github.com/astral-sh/uv/commit/deba0cbdc329d0a6cd118d5e1d58a203df08c0d3",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private register_file(package_name PackageName, file IndexFile, data FileData) extracted from private build_server_index(scenario &Scenario) : ServerIndex in class uv_test.packse.server.ServerIndex",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private register_generated(package_name &PackageName, (filename, bytes) (String, Vec<u8>), (package, artifact) (&PackageMetadata, &ArtifactMetadata)) extracted from private build_server_index(scenario &Scenario) : ServerIndex in class uv_test.packse.server.ServerIndex",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private wheel_tags(tags &[WheelTag]) : impl Iterator<Item = &str> extracted from private build_server_index(scenario &Scenario) : ServerIndex in class uv_test.packse.server.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 318,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "df6bce60c1c0154151a89367d215b1b63167d62b",
+    "url": "https://github.com/astral-sh/uv/commit/df6bce60c1c0154151a89367d215b1b63167d62b",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private map_ranges(edges &SmallVec<(Ranges<T>, NodeId)>, parent NodeId, map impl FnMut(NodeId) -> NodeId) : SmallVec<(Ranges<T>, NodeId)> extracted from private map(parent NodeId, f impl FnMut(NodeId) -> NodeId) : Self in class uv_pep508.marker.algebra.Edges",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 319,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "ec8b029ee193f5e22be464e9eeff72e24890c279",
+    "url": "https://github.com/astral-sh/uv/commit/ec8b029ee193f5e22be464e9eeff72e24890c279",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private fetch_git_wheel(wheel &GitPathBuiltDist) : Result<Fetch, Error> extracted from private get_wheel(dist &BuiltDist, hashes ArchiveHashPolicy<'_>) : Result<LocalWheel, Error> in class uv_distribution.distribution_database.DistributionDatabase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 320,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "f158ef25a3cf2fb9bc089ca38cc06f659066f566",
+    "url": "https://github.com/astral-sh/uv/commit/f158ef25a3cf2fb9bc089ca38cc06f659066f566",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private scalar(callback &str, ty &TokenStream, deserializer &str, decode &TokenStream) : TokenStream inlined to private visitor_methods(shape &Ident, decode &TokenStream) : syn.Result<(&'static str, TokenStream)> in class uv_macros.deserialize_untagged.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 321,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "f7df02e220283f211d42769132721b22dfe95a44",
+    "url": "https://github.com/astral-sh/uv/commit/f7df02e220283f211d42769132721b22dfe95a44",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public tag_compatibility(compatible_tags &Tags) : TagCompatibility extracted from public compatibility(compatible_tags &Tags) : TagCompatibility in class uv_distribution_filename.wheel.WheelFilename",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 322,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "f80822fb6c0f8d6ef15beb152e6ddef1973188c7",
+    "url": "https://github.com/astral-sh/uv/commit/f80822fb6c0f8d6ef15beb152e6ddef1973188c7",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private score_feature(supported_features &[(VariantFeature, Vec<VariantValue>)], feature &VariantFeature, values &[VariantValue]) : Option<(usize, usize)> extracted from public score_variant(label &VariantLabel, supported_properties &SupportedVariantProperties) : Option<VariantScore> in class uv_distribution_types.variants_json.VariantsJsonContent & moved to class uv_distribution_types.variants_json.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 323,
+    "repository": "https://github.com/astral-sh/uv.git",
+    "sha1": "fcfdb19703b0423aabe6841c6ff1ef44c3e11d92",
+    "url": "https://github.com/astral-sh/uv/commit/fcfdb19703b0423aabe6841c6ff1ef44c3e11d92",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private as_str() : &'static str extracted from public Display::fmt(f &mut std.fmt.Formatter<'_>) : std.fmt.Result in class uv_pypi_types.direct_url.VcsKind",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 324,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "14f4957b3d605f14ad58bc67e54197a3084fef5a",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/14f4957b3d605f14ad58bc67e54197a3084fef5a",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private strip_if_is_prefix(prefix &'a P, path &'a Path) : &'a Path extracted from private matched_ignore(path &Path, is_dir bool) : Match<IgnoreMatch<'a>> in class ignore.dir.Ignore & moved to class ignore.dir.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 325,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "66aa4a63bb52468aa789cfa00c0643111ff03239",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/66aa4a63bb52468aa789cfa00c0643111ff03239",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public name() : &str extracted from public Display::fmt(f &mut std.fmt.Formatter<'_>) : std.fmt.Result in class printer.hyperlink.HyperlinkFormatError & moved to class printer.hyperlink.HyperlinkAlias",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private format() : &'static str extracted from public FromStr::from_str(s &str) : Result<HyperlinkFormat, HyperlinkFormatError> in class printer.hyperlink.HyperlinkFormat & moved to class printer.hyperlink.HyperlinkAlias",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 326,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "68b3c9e0d95950cfc835fb07924457919a4ec07d",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/68b3c9e0d95950cfc835fb07924457919a4ec07d",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private add_child_path_with_found_ignore_files(dir &Path, ignore_files_list Option<&IgnoreFilesFound>) : (IgnoreInner, Option<Error>) extracted from private add_child_path(dir &Path) : (IgnoreInner, Option<Error>) in class ignore.dir.Ignore",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 327,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "6e527e9202f85a39ab2c4698636710204eb096e0",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/6e527e9202f85a39ab2c4698636710204eb096e0",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private imp(path &Path) : bool extracted from private imp(dent &DirEntry) : bool in class ignore.pathutil.__module__.is_hidden_entry & moved to class ignore.pathutil.__module__.is_hidden_path_only",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private is_hidden_path_only(path &Path) : bool extracted from private imp(dent &DirEntry) : bool in class ignore.pathutil.__module__.is_hidden_entry & moved to class ignore.pathutil.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 328,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "79f5a5a66e68aa50ef9f63ded777e640d345df5e",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/79f5a5a66e68aa50ef9f63ded777e640d345df5e",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private from_cow(path Cow<'a, [u8]>) : Candidate<'a> extracted from public new(path &'a P) : Candidate<'a> in class globset.Candidate",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 329,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "a6e0be3c909c5c09e5fb402c907f3beb88cfb4c4",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/a6e0be3c909c5c09e5fb402c907f3beb88cfb4c4",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private shortest_match(slice &[u8]) : Result<Option<usize>, S.Error> extracted from private match_by_line_slow(buf &[u8]) : Result<bool, S.Error> in class searcher.searcher.core.Core",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private is_match(line &[u8]) : Result<bool, S.Error> extracted from private find_by_line_fast(buf &[u8]) : Result<Option<Range>, S.Error> in class searcher.searcher.core.Core",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal find(slice &[u8]) : Result<Option<Range>, S.Error> extracted from private find() : Result<Option<Range>, S.Error> in class searcher.searcher.glue.MultiLine & moved to class searcher.searcher.core.Core",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 330,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "b610d1cb1506feab33459c5853e4c0d0cb16a6e2",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/b610d1cb1506feab33459c5853e4c0d0cb16a6e2",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal build_with_cwd(cwd Option<PathBuf>) : Ignore extracted from internal build() : Ignore in class ignore.dir.IgnoreBuilder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 331,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "b621e65b4fc8a50b55576b07526f21c5d051ad71",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/b621e65b4fc8a50b55576b07526f21c5d051ad71",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private build_ignore() : Ignore extracted from public build() : Walk in class ignore.walk.WalkBuilder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private build_ignore() : Ignore extracted from public build_parallel() : WalkParallel in class ignore.walk.WalkBuilder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 332,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "c55818fd32d68cf742aea67bce86529f198bc985",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/c55818fd32d68cf742aea67bce86529f198bc985",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private imp(path &Path) : bool inlined to private is_hidden_path_only(path &Path) : bool in class ignore.pathutil.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 333,
+    "repository": "https://github.com/BurntSushi/ripgrep.git",
+    "sha1": "f55548ba9f24dda192880d4a3da2b52e90f6e194",
+    "url": "https://github.com/BurntSushi/ripgrep/commit/f55548ba9f24dda192880d4a3da2b52e90f6e194",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private build_glob_set(globs &[&str]) : GlobSet extracted from private set_works() in class globset.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private find_matches(candidate &Candidate<'_>) : PoolGuard<'_, PatternSet, PatternSetPoolFn> extracted from private matches_into(candidate &Candidate<'_>, matches &mut Vec<usize>) in class globset.RegexSetStrategy",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 334,
+    "repository": "https://github.com/dmmulroy/overseer.git",
+    "sha1": "2f05cec0f7fe9b2cfe4097482b5038d20f76b80e",
+    "url": "https://github.com/dmmulroy/overseer/commit/2f05cec0f7fe9b2cfe4097482b5038d20f76b80e",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private build_all_trees(conn &Connection) : Result<Vec<TaskTree>> extracted from private build_tree(conn &Connection, root_id Option<&TaskId>) : Result<TaskTree> in class overseer.commands.task.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private calculate_progress(conn &Connection, root_id Option<&TaskId>) : Result<TaskProgressResult> extracted from private build_tree(conn &Connection, root_id Option<&TaskId>) : Result<TaskTree> in class overseer.commands.task.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 335,
+    "repository": "https://github.com/dmmulroy/overseer.git",
+    "sha1": "4ee843d6aaa57a9130fdde287b683ce54471df98",
+    "url": "https://github.com/dmmulroy/overseer/commit/4ee843d6aaa57a9130fdde287b683ce54471df98",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public handle_with_vcs(conn &Connection, cmd TaskCommand, vcs Option<Box<dyn VcsBackend>>) : Result<TaskResult> extracted from public handle(conn &Connection, cmd TaskCommand) : Result<TaskResult> in class overseer.commands.task.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 336,
+    "repository": "https://github.com/dmmulroy/overseer.git",
+    "sha1": "737704a9bb28ae94ec848321057305884f0aa840",
+    "url": "https://github.com/dmmulroy/overseer/commit/737704a9bb28ae94ec848321057305884f0aa840",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public complete_with_learnings(id &TaskId, result Option<&str>, learnings &[String]) : Result<Task> extracted from public complete(id &TaskId, result Option<&str>) : Result<Task> in class overseer.core.task_service.TaskService",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public complete_with_learnings(id &TaskId, result Option<&str>, learnings &[String]) : Result<Task> extracted from public complete(id &TaskId, result Option<&str>) : Result<Task> in class overseer.core.workflow_service.TaskWorkflowService",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public complete_milestone_with_learnings(id &TaskId, result Option<&str>, learnings &[String]) : Result<Task> extracted from public complete_milestone(id &TaskId, result Option<&str>) : Result<Task> in class overseer.core.workflow_service.TaskWorkflowService",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 337,
+    "repository": "https://github.com/dmmulroy/overseer.git",
+    "sha1": "eada56e982c1f4cd305030e128dc59732001499a",
+    "url": "https://github.com/dmmulroy/overseer/commit/eada56e982c1f4cd305030e128dc59732001499a",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method public handle_with_vcs(conn &Connection, cmd TaskCommand, vcs Option<Box<dyn VcsBackend>>) : Result<TaskResult> inlined to public handle(conn &Connection, cmd TaskCommand) : Result<TaskResult> in class overseer.commands.task.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 338,
+    "repository": "https://github.com/helix-editor/helix.git",
+    "sha1": "416a0e09834dbb4eae0069123d75e51bfa5d9254",
+    "url": "https://github.com/helix-editor/helix/commit/416a0e09834dbb4eae0069123d75e51bfa5d9254",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private continued_line_comment_token(doc &'a Document, loader &'a Loader, text RopeSlice, line_num usize, byte_pos usize) : Option<&'a str> extracted from private open(cx &mut Context, open Open, comment_continuation CommentContinuation) in class helix_term.commands.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 339,
+    "repository": "https://github.com/helix-editor/helix.git",
+    "sha1": "57e80dcf4796e12de55cd9e6c64adfabbefe8fdb",
+    "url": "https://github.com/helix-editor/helix/commit/57e80dcf4796e12de55cd9e6c64adfabbefe8fdb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private file_operation_uri(path &Path, is_dir bool) : Option<String> extracted from public will_rename(old_path &Path, new_path &Path, is_dir bool) : Option<impl Future<Output = Result<Option<lsp.WorkspaceEdit>>>> in class helix_lsp.client.Client",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private file_operation_uri(path &Path, is_dir bool) : Option<String> extracted from public did_rename(old_path &Path, new_path &Path, is_dir bool) : Option<()> in class helix_lsp.client.Client",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public create_path(path &Path, is_dir bool) : io.Result<()> extracted from private apply_document_resource_op(op &lsp.ResourceOp) : Result<(), ApplyEditErrorKind> in class helix_view.Editor & moved to class helix_view.editor.Editor",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 340,
+    "repository": "https://github.com/helix-editor/helix.git",
+    "sha1": "821a9127ee347404dfdae4a8d535b6280b9ce8a9",
+    "url": "https://github.com/helix-editor/helix/commit/821a9127ee347404dfdae4a8d535b6280b9ce8a9",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method public set_string_truncated_at_end(x u16, y u16, string &str, width usize, style Style) : (u16, u16) inlined to public set_stringn(x u16, y u16, string &str, width usize, style Style) : (u16, u16) in class helix_tui.buffer.Buffer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 341,
+    "repository": "https://github.com/helix-editor/helix.git",
+    "sha1": "b7a9801baf4db3e332ab5d69cb416d77b8e252e5",
+    "url": "https://github.com/helix-editor/helix/commit/b7a9801baf4db3e332ab5d69cb416d77b8e252e5",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private opaque_hit(start u32, end u32, byte_pos u32, text RopeSlice) : bool extracted from public is_opaque_interior(query &IndentQuery, syntax &Syntax, text RopeSlice, byte_pos u32) : bool in class helix_core.indent.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 342,
+    "repository": "https://github.com/helix-editor/helix.git",
+    "sha1": "e42c1e7db5bdd249feb653cc27502db18bf1f3e7",
+    "url": "https://github.com/helix-editor/helix/commit/e42c1e7db5bdd249feb653cc27502db18bf1f3e7",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private code_actions_for_range(doc &Document, range helix_core.Range, only Option<Vec<CodeActionKind>>) : Vec<(impl Future<Output = Result<Option<Vec<CodeActionOrCommand>>, helix_lsp.Error>>, LanguageServerId)> extracted from public code_action(cx &mut Context) in class helix_term.commands.lsp.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public resolve_code_action_blocking(code_action &CodeAction, language_server &Client) : Option<CodeAction> extracted from public code_action(cx &mut Context) in class helix_term.commands.lsp.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 343,
+    "repository": "https://github.com/helix-editor/helix.git",
+    "sha1": "fe3b771df410632f12b5cad00758da4690c8c642",
+    "url": "https://github.com/helix-editor/helix/commit/fe3b771df410632f12b5cad00758da4690c8c642",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private stylize(path Option<&'a Path>, line Option<usize>) : Cell<'a> extracted from private global_search(cx &mut Context) in class helix_term.commands.__module__ & moved to class helix_term.commands.PathStyleConfig",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private stylize(path Option<&'a Path>, line Option<usize>) : Cell<'a> extracted from private jumplist_picker(cx &mut Context) in class helix_term.commands.__module__ & moved to class helix_term.commands.PathStyleConfig",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 344,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "02d39b88e9c26847ed8b21dbe725efbe36b2f2a5",
+    "url": "https://github.com/nushell/nushell/commit/02d39b88e9c26847ed8b21dbe725efbe36b2f2a5",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private decl_name_span(working_set &StateWorkingSet, rest_spans &[Span]) : Option<Span> extracted from private parse_def_inner(working_set &mut StateWorkingSet, attributes Vec<(String, Value)>, lite_command &LiteCommand, module_name Option<&[u8]>) : (Expression, Option<(Vec<u8>, DeclId)>) in class nu_parser.parse_def.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 345,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "164c9f2e75f9c28dd30764add243c3c9d67cf114",
+    "url": "https://github.com/nushell/nushell/commit/164c9f2e75f9c28dd30764add243c3c9d67cf114",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private apply_width_skipping_nested_tables(recs &mut NuRecords, cfg &mut ColoredConfig, col usize, count_rows usize, nested_cells &HashSet<(usize, usize)>, opt O) extracted from private width_ctrl_truncate(ctrl DimensionCtrl, recs &mut NuRecords, cfg &mut ColoredConfig, dims &mut CompleteDimension) in class nu_table.table.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private insert_expanded_cell(table &mut NuTable, pos (usize, usize), cell CellOutput, total_rows &mut usize) extracted from private expand_list(input &[Value], cfg Cfg<'_>) : TableResult in class nu_table.types.expanded.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 346,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "16e5c2c7c966956c85fa8b19495239d06cf1d121",
+    "url": "https://github.com/nushell/nushell/commit/16e5c2c7c966956c85fa8b19495239d06cf1d121",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private check_exit() : Result<(), ShellError> extracted from public into_bytes() : Result<Vec<u8>, ShellError> in class nu_protocol.process.child.ChildProcess",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private check_exit() : Result<(), ShellError> extracted from public wait() : Result<(), ShellError> in class nu_protocol.process.child.ChildProcess",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public buffer_pipes() : Result<(), ShellError> extracted from public buffer_output() : Result<(), ShellError> in class nu_protocol.process.child.ChildProcess",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private check_exit() : Result<(), ShellError> extracted from public buffer_output() : Result<(), ShellError> in class nu_protocol.process.child.ChildProcess",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 347,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "246cd631a3545aca3068f058d2b0d7b4eece3c60",
+    "url": "https://github.com/nushell/nushell/commit/246cd631a3545aca3068f058d2b0d7b4eece3c60",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private into_record_key() : Option<String> extracted from private into_record(head Span) : Value in class nu_command.filters.group_by.Grouped & moved to class nu_command.filters.group_by.GroupKey",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 348,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "356e7bc02ff05b127b192af4a8c8b34efac21699",
+    "url": "https://github.com/nushell/nushell/commit/356e7bc02ff05b127b192af4a8c8b34efac21699",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public kill_all_jobs(jobs &Mutex<Jobs>) extracted from public cleanup(tag T, engine_state &EngineState) : Option<T> in class nu_engine.exit.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private handle_interrupt(interrupt &AtomicBool, signal_handlers &Handlers, jobs &Mutex<Jobs>, is_repl bool) extracted from internal ctrlc_protection(engine_state &mut EngineState) in class signals.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public kill_jobs_and_exit(engine_state &EngineState, exit_code i32) : ! extracted from public evaluate_file(path String, args &[String], engine_state &mut EngineState, stack &mut Stack, input PipelineData) : Result<(), ShellError> in class nu_cli.eval_file.__module__ & moved to class nu_engine.exit.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 349,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "4089cf963a7e48689e494ee54c6cde35a88bbcf9",
+    "url": "https://github.com/nushell/nushell/commit/4089cf963a7e48689e494ee54c6cde35a88bbcf9",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private binary_input_error(span Span) : ShellError extracted from private action(input &Value, args &Arguments, span Span) : Value in class nu_command.conversions.into.string.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 350,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "47ad8aad5995e8c35fd6c871c1f7c9af60d7221a",
+    "url": "https://github.com/nushell/nushell/commit/47ad8aad5995e8c35fd6c871c1f7c9af60d7221a",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public key_code() : Result<KeyCodeSpec, ShellError> extracted from private add_parsed_keybinding(keybindings &mut Keybindings, keybinding &ParsedKeybinding, config &Config) : Result<(), ShellError> in class nu_protocol.config.ParsedKeybinding",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private table_mut(mode EditModeName) : &mut Keybindings extracted from private add_keybinding(mode &Value, keybinding &ParsedKeybinding, config &Config, tables &mut KeybindingTables) : Result<(), ShellError> in class nu_cli.reedline_config.__module__ & moved to class nu_cli.reedline_config.KeybindingTables",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 351,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "4d5e8cb41b4a5098a23e4ab756cca70f7a8e576f",
+    "url": "https://github.com/nushell/nushell/commit/4d5e8cb41b4a5098a23e4ab756cca70f7a8e576f",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public compile_with_options(pattern &Pattern, case_insensitive bool) : anyhow.Result<Program> extracted from public compile(pattern &Pattern) : anyhow.Result<Program> in class nu_glob.dc_glob.compiler.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public glob_with(relative_to impl AsRef<Path>, pattern impl AsRef<str>, options &GlobWalkOptions) : anyhow.Result<Box<dyn Iterator<Item = anyhow.Result<PathBuf>> + Send>> extracted from public glob_from(relative_to impl AsRef<Path>, pattern impl AsRef<str>) : anyhow.Result<Box<dyn Iterator<Item = anyhow.Result<PathBuf>> + Send>> in class nu_glob.dc_glob.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private push_literal(out &mut Vec<AstNode>, bytes &[u8]) extracted from public next_node(string &'a [u8], out &mut Vec<AstNode>) : &'a [u8] in class nu_glob.dc_glob.parser.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private push_literal(out &mut Vec<AstNode>, bytes &[u8]) extracted from private node_literal_string((string, out) NodeInput<'a, 'b>) : NodeResult<'a, 'b> in class nu_glob.dc_glob.parser.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 352,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "53d17a0483145cdfc13009b7bb41cf8cc5fb9b5f",
+    "url": "https://github.com/nushell/nushell/commit/53d17a0483145cdfc13009b7bb41cf8cc5fb9b5f",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private last_helper(rows_val Option<Value>, strict_mode bool, signals &Signals, head Span, input PipelineData) : Result<PipelineData, ShellError> extracted from public Command::run(engine_state &EngineState, stack &mut Stack, call &Call, input PipelineData) : Result<PipelineData, ShellError> in class nu_command.filters.last.Last & moved to class nu_command.filters.last.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 353,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "60c9ed747139f95b427c22a1ab49c973d38ccf99",
+    "url": "https://github.com/nushell/nushell/commit/60c9ed747139f95b427c22a1ab49c973d38ccf99",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private push_unique(record &mut Record, name String, val Value) : Result<(), Value> extracted from private flat_value(columns &[CellPath], item Value, all bool) : Vec<Value> in class nu_command.filters.flatten.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 354,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "6112446c3c409933c9a7338cd7d00258991b3be3",
+    "url": "https://github.com/nushell/nushell/commit/6112446c3c409933c9a7338cd7d00258991b3be3",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private alias_expansion(alias &Alias, engine_state &'a EngineState) : Cow<'a, str> extracted from private get_alias_documentation(long_desc &mut String, command &dyn Command, help_style &HelpStyle, engine_state &EngineState, stack &mut Stack, head Span) in class nu_engine.documentation.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private alias_expansion(alias &Alias, engine_state &'a EngineState) : Cow<'a, str> extracted from private get_command_documentation(long_desc &mut String, command &dyn Command, sig &Signature, nu_config &Config, help_style &HelpStyle, engine_state &EngineState, stack &mut Stack, head Span) in class nu_engine.documentation.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 355,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "62c483dc89dd1c8c0371c7a06491890c7bc58c11",
+    "url": "https://github.com/nushell/nushell/commit/62c483dc89dd1c8c0371c7a06491890c7bc58c11",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private parse_with_dtparse(input &str, span Span) : Result<DateTime<FixedOffset>, Value> extracted from internal parse_date_from_string(input &str, span Span) : Result<DateTime<FixedOffset>, Value> in class nu_command.date.utils.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 356,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "6771d581274077dd106a863a14429317cfd98f3f",
+    "url": "https://github.com/nushell/nushell/commit/6771d581274077dd106a863a14429317cfd98f3f",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private parse_list_expression_lexed(working_set &mut StateWorkingSet, span Span, element_shape &SyntaxShape, tokens Option<Vec<Token>>) : Expression extracted from public parse_list_expression(working_set &mut StateWorkingSet, span Span, element_shape &SyntaxShape) : Expression in class nu_parser.parse_expressions.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private decode_int(token &[u8]) : IntLiteral extracted from public parse_int(working_set &mut StateWorkingSet, span Span) : Expression in class nu_parser.parse_literals.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private read_int(token &[u8]) : IntLiteral extracted from public parse_int(working_set &mut StateWorkingSet, span Span) : Expression in class nu_parser.parse_literals.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal lex_n_tokens_with(state &mut LexState, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool, max_tokens usize, brackets B) : isize extracted from public lex_n_tokens(state &mut LexState, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool, max_tokens usize) : isize in class nu_parser.lex.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal lex_with(input &[u8], span_offset usize, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool, brackets B) : (Vec<Token>, Option<ParseError>) extracted from public lex(input &[u8], span_offset usize, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool) : (Vec<Token>, Option<ParseError>) in class nu_parser.lex.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private lex_item_scan(input &[u8], curr_offset &mut usize, span_offset usize, additional_whitespace &[u8], special_tokens &[u8], in_signature bool, brackets B) : (Token, Option<ParseError>) extracted from public lex_item(input &[u8], curr_offset &mut usize, span_offset usize, additional_whitespace &[u8], special_tokens &[u8], in_signature bool) : (Token, Option<ParseError>) in class nu_parser.lex.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private finish_engine_setup(engine_state EngineState) : EngineState extracted from private setup_engine() : EngineState in class benches.benchmarks.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal lex_span(working_set &StateWorkingSet, span Span, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool) : (Vec<Token>, Option<ParseError>) extracted from public parse_let(working_set &mut StateWorkingSet, spans &[Span], input_type Option<&Type>) : Pipeline in class nu_parser.parse_bindings.__module__ & moved to class nu_parser.lex_once.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal lex_span(working_set &StateWorkingSet, span Span, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool) : (Vec<Token>, Option<ParseError>) extracted from public parse_const(working_set &mut StateWorkingSet, spans &[Span]) : (Pipeline, Option<Span>) in class nu_parser.parse_bindings.__module__ & moved to class nu_parser.lex_once.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal lex_span(working_set &StateWorkingSet, span Span, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool) : (Vec<Token>, Option<ParseError>) extracted from public parse_mut(working_set &mut StateWorkingSet, spans &[Span]) : Pipeline in class nu_parser.parse_bindings.__module__ & moved to class nu_parser.lex_once.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal lex_span(working_set &StateWorkingSet, span Span, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool) : (Vec<Token>, Option<ParseError>) extracted from public parse_assignment_expression(working_set &mut StateWorkingSet, spans &[Span], input_type Option<&Type>) : Expression in class nu_parser.parse_expressions.__module__ & moved to class nu_parser.lex_once.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package contents(files &'a [CachedFile], span Span) : Option<&'a [u8]> extracted from public try_get_file_contents(span Span) : Option<&[u8]> in class nu_protocol.engine.engine_state.EngineState & moved to class nu_protocol.engine.engine_state.FileHint",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package lock(map &Mutex<T>) : MutexGuard<'_, T> extracted from public get_signature_shared(decl_id DeclId) : Arc<Signature> in class nu_protocol.engine.state_working_set.StateWorkingSet & moved to class nu_protocol.engine.signature_cache.SignatureCache",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package lock(map &Mutex<T>) : MutexGuard<'_, T> extracted from public get_decl_signature_shared(decl_id DeclId) : Arc<Signature> in class nu_protocol.engine.state_working_set.StateWorkingSet & moved to class nu_protocol.engine.signature_cache.SignatureCache",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private lex_list_inner(working_set &StateWorkingSet, inner_span Span) : (Vec<Token>, Option<ParseError>) extracted from internal parse_table_expression(working_set &mut StateWorkingSet, span Span, list_element_shape &SyntaxShape) : Expression in class nu_parser.parse_expressions.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 357,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "67edfb6eca0ac5b4c69d614d8e290b7134213b38",
+    "url": "https://github.com/nushell/nushell/commit/67edfb6eca0ac5b4c69d614d8e290b7134213b38",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private reset_arguments() extracted from public run(engine_state &EngineState, block &Block, input PipelineData) : Result<PipelineData, ShellError> in class nu_engine.eval.CallEval",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private reset_arguments() extracted from public run_prebound(engine_state &EngineState, block &Block, input PipelineData) : Result<PipelineData, ShellError> in class nu_engine.eval.CallEval",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 358,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "6bb2c173f08ce5e4fbe1b4f05971c68f060cce69",
+    "url": "https://github.com/nushell/nushell/commit/6bb2c173f08ce5e4fbe1b4f05971c68f060cce69",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private parse_string_duration(s &str, span Span) : Result<Value, ShellError> extracted from private action(input &Value, args &Arguments, head Span) : Value in class nu_command.conversions.into.duration.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 359,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "701dc77c9e83f93a4c2b3e6981146675ccc62aa3",
+    "url": "https://github.com/nushell/nushell/commit/701dc77c9e83f93a4c2b3e6981146675ccc62aa3",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private parse_cli_args_with_command_line(args Vec<OsString>, raw_command_line Option<&str>) : Result<ParsedCli, CliError> extracted from internal parse_cli_args(args Vec<OsString>) : Result<ParsedCli, CliError> in class command.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 360,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "7219843497ae7408c5e269cd308cebed77bd8c71",
+    "url": "https://github.com/nushell/nushell/commit/7219843497ae7408c5e269cd308cebed77bd8c71",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal is_incomplete(errors &[ParseError]) : bool extracted from public Validator::validate(line &str) : ValidationResult in class nu_cli.validation.NuValidator & moved to class nu_cli.validation.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal parsed(engine_state &EngineState, line &str) : ParsedHighlight extracted from private parsed_line(line &str) : ParsedHighlight in class nu_cli.syntax_highlight.NuHighlighter & moved to class nu_cli.syntax_highlight.LineParseCache",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 361,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "776da6de477f7b50cf34cf0b90fd932790eb6fd0",
+    "url": "https://github.com/nushell/nushell/commit/776da6de477f7b50cf34cf0b90fd932790eb6fd0",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method private build_metadata_record_value(arg &Value, metadata Option<&PipelineMetadata>, head Span) : Value moved from class nu_command.debug.metadata.__module__ to class nu_command.debug.metadata.Metadata & inlined to public Command::run(engine_state &EngineState, stack &mut Stack, call &Call, input PipelineData) : Result<PipelineData, ShellError>",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 362,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "7b893cbad550d214c65c6457a6a15f5d1e5df1e5",
+    "url": "https://github.com/nushell/nushell/commit/7b893cbad550d214c65c6457a6a15f5d1e5df1e5",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public env_var_eq(a &str, b &str) : bool extracted from public PartialEq<Self>::eq(other &Self) : bool in class nu_protocol.engine.env_name.EnvName & moved to class nu_protocol.engine.env_name.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 363,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "7ea33f2510a2b0fb393a6aace644d29d34e6fba6",
+    "url": "https://github.com/nushell/nushell/commit/7ea33f2510a2b0fb393a6aace644d29d34e6fba6",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private render_def(engine_state &EngineState, name &str, decl_id DeclId) : Option<(String, Span)> extracted from public Command::run(engine_state &EngineState, stack &mut Stack, call &Call, _input PipelineData) : Result<PipelineData, ShellError> in class nu_command.debug.view_source.ViewSource & moved to class nu_command.debug.view_source.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 364,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "85aae22da8e8c010e782d011b07c46bc7d703fb8",
+    "url": "https://github.com/nushell/nushell/commit/85aae22da8e8c010e782d011b07c46bc7d703fb8",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public read_pipeline_data_with_cancellation(header PipelineDataHeader, signals &Signals) : Result<(PipelineData, Option<StreamReaderSignal>), ShellError> extracted from public read_pipeline_data(header PipelineDataHeader, signals &Signals) : Result<PipelineData, ShellError> in class nu_plugin_core.interface.InterfaceManager",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 365,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "85fba6f2d1173bda607506b0127f5f9d1448a4eb",
+    "url": "https://github.com/nushell/nushell/commit/85fba6f2d1173bda607506b0127f5f9d1448a4eb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private eval_call_frame(engine_state &EngineState, caller_stack &mut Stack, decl_id DeclId, head Span, args_base usize, args_len usize, input PipelineData) : Result<PipelineData, ShellError> extracted from private eval_call(ctx &mut EvalContext<'_>, decl_id DeclId, head Span, input PipelineData) : Result<PipelineData, ShellError> in class nu_engine.eval_ir.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 366,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "9149ea5ede28cd618886ebd0e767ba90694515ca",
+    "url": "https://github.com/nushell/nushell/commit/9149ea5ede28cd618886ebd0e767ba90694515ca",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private split_list_values(values Vec<String>) : Vec<String> extracted from private parse_log_filters(values Vec<String>) : Vec<String> in class command.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 367,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "973c5909186f0f8f25dc3776723b28f3e0ecad4f",
+    "url": "https://github.com/nushell/nushell/commit/973c5909186f0f8f25dc3776723b28f3e0ecad4f",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private lex_span_in_mode(working_set &StateWorkingSet, span Span, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool, mode LexMode) : (Vec<Token>, Option<ParseError>) extracted from internal lex_span(working_set &StateWorkingSet, span Span, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool) : (Vec<Token>, Option<ParseError>) in class nu_parser.lex_once.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal lex_in_mode(input &[u8], span_offset usize, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool, mode LexMode, brackets B) : (Vec<Token>, Option<ParseError>) extracted from internal lex_with(input &[u8], span_offset usize, additional_whitespace &[u8], special_tokens &[u8], skip_comment bool, brackets B) : (Vec<Token>, Option<ParseError>) in class nu_parser.lex.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal report_parse_warnings(stack Option<&Stack>, working_set &StateWorkingSet) extracted from internal evaluate_source(engine_state &mut EngineState, stack &mut Stack, source &[u8], fname &str, input PipelineData, allow_return bool) : Result<bool, ShellError> in class nu_cli.util.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal report_parse_warnings(stack Option<&Stack>, working_set &StateWorkingSet) extracted from public evaluate_file(path String, args &[String], engine_state &mut EngineState, stack &mut Stack, input PipelineData) : Result<(), ShellError> in class nu_cli.eval_file.__module__ & moved to class nu_cli.util.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal report_parse_warnings(stack Option<&Stack>, working_set &StateWorkingSet) extracted from public evaluate_commands(commands &Spanned<String>, engine_state &mut EngineState, stack &mut Stack, input PipelineData, args Vec<String>, opts EvaluateCommandsOpts) : Result<(), ShellError> in class nu_cli.eval_cmds.__module__ & moved to class nu_cli.util.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private operator_from_bytes(bytes &[u8]) : Option<Operator> extracted from public parse_operator(working_set &mut StateWorkingSet, span Span) : Expression in class nu_parser.parse_expressions.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal is_unmatched_paren(error &ParseError) : bool extracted from public parse_paren_expr(working_set &mut StateWorkingSet, span Span, shape &SyntaxShape) : Expression in class nu_parser.parse_literals.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 368,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "99705528485da55059f4b32d010226ed64a9c97a",
+    "url": "https://github.com/nushell/nushell/commit/99705528485da55059f4b32d010226ed64a9c97a",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private osc7_sequence(hostname Option<&str>, path &Path) : Option<String> extracted from private run_shell_integration_osc7(hostname Option<&str>, engine_state &EngineState, stack &mut Stack, use_color bool) in class nu_cli.repl.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 369,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "ac000bbbae917f562a8b7c8602d9853f9d1094e0",
+    "url": "https://github.com/nushell/nushell/commit/ac000bbbae917f562a8b7c8602d9853f9d1094e0",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private call(call &nu_protocol.ast.Call) : Vec<String> extracted from private of(context &Context) : Self in class nu_cli.completions.custom_completions.input.PlaceCommand & moved to class nu_cli.completions.custom_completions.input.Words",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private external(head &nu_protocol.ast.Expression, args &[nu_protocol.ast.ExternalArgument]) : Vec<String> extracted from private of(context &Context) : Self in class nu_cli.completions.custom_completions.input.PlaceCommand & moved to class nu_cli.completions.custom_completions.input.Words",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 370,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "b1a32d194f6aa57caf9ac98dbd311a7c67e2b970",
+    "url": "https://github.com/nushell/nushell/commit/b1a32d194f6aa57caf9ac98dbd311a7c67e2b970",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private prepare_prompt(config &Config, engine_state &mut EngineState, stack &Arc<Stack>) : Box<dyn reedline.Prompt> extracted from private loop_iteration(ctx LoopContext) : (bool, Stack, Reedline) in class nu_cli.repl.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 371,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "b2637148787bc6ccac82182263322b66d2350565",
+    "url": "https://github.com/nushell/nushell/commit/b2637148787bc6ccac82182263322b66d2350565",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private custom_completion_helper(custom_completion Completion, input &str, context &Context, pos usize) : Fetched inlined to private complete_argument_value(custom Option<Completion>, arg_value ArgValueCompletion, context &Context, signature &Signature) : Fetched in class nu_cli.completions.completer.CompletionEngine",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private with_shorter_head_reading(site &CompletionSite, working_set &StateWorkingSet, buffer Buffer, contents &str, f impl FnOnce(&Self, &CompletionSite, &StateWorkingSet) -> T) : Option<T> extracted from private complete_multiword_head_as_argument(site &CompletionSite, working_set &StateWorkingSet, offset usize, contents &str) : Dispatched in class nu_cli.completions.completer.CompletionEngine",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private argument_touching(site CallSite<'a>, absolute_position usize, working_set &StateWorkingSet) : Option<CompletionSite<'a>> extracted from private resolve_call_site(call &'a Call, expression &'a Expression, absolute_position usize, working_set &'a StateWorkingSet) : CompletionSite<'a> in class nu_cli.completions.completer.CompletionEngine",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private trailing_slot(site CallSite<'a>, working_set &StateWorkingSet, absolute_position usize) : CompletionSite<'a> extracted from private resolve_call_site(call &'a Call, expression &'a Expression, absolute_position usize, working_set &'a StateWorkingSet) : CompletionSite<'a> in class nu_cli.completions.completer.CompletionEngine",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private run_external_completion_at_within_pwd(completer &str, input &str, cursor usize, pwd AbsolutePathBuf) : Suggestions extracted from private run_external_completion_within_pwd(completer &str, input &str, pwd AbsolutePathBuf) : Suggestions in class nu_cli.tests.completions.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal retain(f impl FnMut(&SemanticSuggestion) -> bool) extracted from private complete_multiword_head_as_argument(site &CompletionSite, working_set &StateWorkingSet, offset usize, contents &str) : Dispatched in class nu_cli.completions.completer.CompletionEngine & moved to class nu_cli.completions.base.Fetched",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal absorb(attempt Fetched) : bool extracted from private complete_argument_value(custom Option<Completion>, arg_value ArgValueCompletion, context &Context, signature &Signature, element_expression &Expression, cursor usize) : Dispatched in class nu_cli.completions.completer.CompletionEngine & moved to class nu_cli.completions.base.Fetched",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method private reference_span() : Option<reedline.Span> moved from class nu_cli.completions.completer.CacheEntry to class nu_cli.completions.completer.NarrowingCache & inlined to internal narrowed_fallback(query &CompletionQuery, environment CacheEnv, options &CompletionOptions) : Suggestions",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private menu_with_source(menu M, source &Closure, span Span, stack &Stack, engine_state Arc<EngineState>, input_mode InputMode) : ReedlineMenu extracted from internal add_columnar_menu(line_editor Reedline, menu &ParsedMenu, engine_state Arc<EngineState>, stack &Stack, config &Config) : Result<Reedline, ShellError> in class nu_cli.reedline_config.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 372,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "b6671f5cdc19cead8bff054f86f01f97c121aabb",
+    "url": "https://github.com/nushell/nushell/commit/b6671f5cdc19cead8bff054f86f01f97c121aabb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private read_status(proc &Process) : ProcResult<Status> extracted from public collect_proc(interval Duration, _with_thread bool) : Vec<ProcessInfo> in class nu_system.linux.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private all_kinfo() : HashMap<i32, KinfoProc> extracted from public collect_proc(interval Duration, _with_thread bool) : Vec<ProcessInfo> in class nu_system.macos.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private process_snapshot() : Vec<ProcessInfo> extracted from public collect_proc(interval Duration, _with_thread bool) : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private get_io(handle HANDLE) : Option<(u64, u64)> inlined to private process_snapshot() : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private get_pids() : Vec<i32> inlined to private process_snapshot() : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private get_ppid_threads() : (HashMap<i32, i32>, HashMap<i32, i32>) inlined to private process_snapshot() : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private get_memory_info(handle HANDLE) : Option<MemoryInfo> inlined to private process_snapshot() : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private get_sid(psid PSID) : Vec<u64> inlined to private process_snapshot() : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private get_groups(handle HANDLE) : Option<Vec<SidName>> inlined to private process_snapshot() : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private get_priority(handle HANDLE) : u32 inlined to private process_snapshot() : Vec<ProcessInfo> in class nu_system.windows.__module__",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private get_threads(pid i32, task &TaskAllInfo) : Vec<ThreadInfo> extracted from public collect_proc(interval Duration, _with_thread bool) : Vec<ProcessInfo> in class nu_system.macos.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 373,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "b862a8121bb681527cb70bbc94d16bf7b800b31a",
+    "url": "https://github.com/nushell/nushell/commit/b862a8121bb681527cb70bbc94d16bf7b800b31a",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private frames_of_overlay(name &'b [u8]) : impl Iterator<Item = &'b OverlayFrame> extracted from public decls_of_overlay(name &[u8]) : HashMap<Vec<u8>, DeclId> in class nu_protocol.engine.state_working_set.StateWorkingSet",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 374,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "c302d6f4ed08b51d34bdfbdbd83ff8e435890cd6",
+    "url": "https://github.com/nushell/nushell/commit/c302d6f4ed08b51d34bdfbdbd83ff8e435890cd6",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal is_literal_like(working_set &mut StateWorkingSet, span Span) : bool extracted from public is_math_expression_like(working_set &mut StateWorkingSet, span Span) : bool in class nu_parser.parse_expressions.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 375,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "c77c34bc935a8990242b9350fb46fdfb4e9e91c4",
+    "url": "https://github.com/nushell/nushell/commit/c77c34bc935a8990242b9350fb46fdfb4e9e91c4",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal discover_closure_captures(working_set &StateWorkingSet, block &Block, seen_blocks &mut HashMap<BlockId, Vec<(VarId, Span)>>) : Result<Vec<(VarId, Span)>, ParseError> extracted from public discover_captures_in_expr(working_set &StateWorkingSet, expr &Expression, seen &mut SeenVars, seen_blocks &mut HashMap<BlockId, Vec<(VarId, Span)>>, output &mut Vec<(VarId, Span)>) : Result<(), ParseError> in class nu_parser.parse_captures_compile.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 376,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "cfeea823ea175900fcdb2109c05eacfa354625bd",
+    "url": "https://github.com/nushell/nushell/commit/cfeea823ea175900fcdb2109c05eacfa354625bd",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private with_block(engine_state &'a EngineState, block &'a Block, callee_stack Stack, caller_stack Option<&'a mut Stack>) : Self extracted from public new(engine_state &'a EngineState, stack &Stack, closure Closure) : Self in class nu_engine.closure_eval.ClosureEvalOnce",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private with_block(engine_state &'a EngineState, block &'a Block, callee_stack Stack, caller_stack Option<&'a mut Stack>) : Self extracted from public new_preserve_out_dest(engine_state &'a EngineState, stack &Stack, closure Closure) : Self in class nu_engine.closure_eval.ClosureEvalOnce",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private with_block(engine_state &'a EngineState, block &'a Block, callee_stack Stack, caller_stack Option<&'a mut Stack>) : Self extracted from public new_env_preserve_out_dest(engine_state &'a EngineState, stack &'a mut Stack, closure Closure) : Self in class nu_engine.closure_eval.ClosureEvalOnce",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private block_arity(block &nu_protocol.ast.Block) : usize extracted from public closure_arity(engine_state &EngineState, closure &Closure) : usize in class nu_tui.hooks.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 377,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "d7cb4e589ea53bd1a0bb29dd78d63b76fcb59862",
+    "url": "https://github.com/nushell/nushell/commit/d7cb4e589ea53bd1a0bb29dd78d63b76fcb59862",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private menu_in(mode SourceMode, source &str) : NuMenuCompleter extracted from private menu(source &str) : NuMenuCompleter in class nu_cli.menus.menu_completions.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private menu_on_in(mode SourceMode, source &str, line &str) : NuMenuCompleter extracted from private menu_on(source &str, line &str) : NuMenuCompleter in class nu_cli.menus.menu_completions.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal buffer(line &MenuLine, handed &str, pos usize, replacing_start usize) : (String, usize) extracted from public Completer::complete(line &str, pos usize) : CompletionResult in class nu_cli.menus.menu_completions.NuMenuCompleter & moved to class nu_cli.menus.sourced_menu.SourceMode",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 378,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "d88d4fe0e174b1ef32fc37a6acb5939ad6754611",
+    "url": "https://github.com/nushell/nushell/commit/d88d4fe0e174b1ef32fc37a6acb5939ad6754611",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public next_id() : JobId extracted from public add_job(job Job) : JobId in class nu_protocol.engine.jobs.Jobs",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private modify_contents(action impl FnOnce(&mut PromptContents) -> ReturnType) : ReturnType inlined to public set_contents(new_contents PromptContents) in class nu_protocol.engine.prompt_state.PromptState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private modify_contents(action impl FnOnce(&mut PromptContents) -> ReturnType) : ReturnType inlined to public apply(pushed PromptContents, root_job JobId) in class nu_protocol.engine.prompt_state.PromptState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 379,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "de4d33d410b3c5af6071485ed8b8e517af956c6a",
+    "url": "https://github.com/nushell/nushell/commit/de4d33d410b3c5af6071485ed8b8e517af956c6a",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public list_spread_without_rest_error(spread_span Span) : ShellError extracted from public normalize_engine_arguments(signature &Signature, args Vec<Argument>) : Result<Vec<Argument>, ShellError> in class nu_protocol.engine.named_flags.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public add_spread(signature &Signature, value Value, spread_span Span) : Result<&mut Self, ShellError> extracted from public eval_call(engine_state &EngineState, caller_stack &mut Stack, call &Call, input PipelineData) : Result<PipelineData, ShellError> in class nu_engine.eval.__module__ & moved to class nu_engine.eval.CallEval",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method public run_prebound(engine_state &EngineState, block &Block, input PipelineData) : Result<PipelineData, ShellError> moved from class nu_engine.eval.CallEval to class nu_command.misc.run.Run & inlined to public Command::run(engine_state &EngineState, stack &mut Stack, call &Call, input PipelineData) : Result<PipelineData, ShellError>",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 380,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "e56aca9da6c068b6c6d33bbb70bd1da82b7fd483",
+    "url": "https://github.com/nushell/nushell/commit/e56aca9da6c068b6c6d33bbb70bd1da82b7fd483",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal reset_style(pos (usize, usize)) extracted from public pop_column(count usize) in class nu_table.table.NuTable",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private refit_nested_tables_once(out &mut TableOutput, input &[Value], headers &[String], cfg &Cfg<'_>, no_progress &mut HashSet<(usize, usize, usize)>) : Result<bool, ShellError> extracted from private refit_nested_tables(out &mut TableOutput, input &[Value], cfg Cfg<'_>) : Result<(), ShellError> in class nu_table.types.expanded.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal reset_style(pos (usize, usize)) extracted from private table_truncate(t &mut NuTable, termwidth usize) : Option<WidthEstimation> in class nu_table.table.__module__ & moved to class nu_table.table.NuTable",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private table_recalculate_heights(t &mut NuTable) extracted from internal recalculate_dimensions() in class nu_table.table.NuTable & moved to class nu_table.table.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 381,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "f196eaf8a757d005647f582ccc735b0bed7058e5",
+    "url": "https://github.com/nushell/nushell/commit/f196eaf8a757d005647f582ccc735b0bed7058e5",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal configure_table_with_theme(out &mut TableOutput, config &Config, comp &StyleComputer, mode TableMode, theme impl Into<Arc<TableTheme>>) extracted from public configure_table(out &mut TableOutput, config &Config, comp &StyleComputer, mode TableMode) in class nu_table.common.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private truncate_table(table &mut Table, cfg &TableConfig, width WidthEstimation, termwidth usize, heights Vec<usize>, nested_cells HashSet<(usize, usize)>) inlined to private draw_table(t NuTable, width WidthEstimation, current Vec<usize>, head Option<HeadInfo>) : Option<String> in class nu_table.table.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private visible() : usize extracted from private width_ctrl_truncate(ctrl DimensionCtrl, recs &mut NuRecords, cfg &mut ColoredConfig, dims &mut CompleteDimension) in class nu_table.table.__module__ & moved to class nu_table.table.WidthEstimation",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 382,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "f3cc93329cb1e1723229eddfbb426bad4b105beb",
+    "url": "https://github.com/nushell/nushell/commit/f3cc93329cb1e1723229eddfbb426bad4b105beb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private try_collect(pipe PipelineExecutionData, fallback_span Span) : Result<PipelineData, ShellError> extracted from private eval_instruction(ctx &mut EvalContext<'_>, instruction &Instruction, span &Span, ast &Option<IrAstRef>, need_backtrace bool) : Result<InstructionResult, ShellError> in class nu_engine.eval_ir.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private collect_pipes(stdout Option<ChildPipe>, stderr Option<ChildPipe>, span Span) : Result<PipeOutput, ShellError> extracted from public wait_with_output() : Result<ProcessOutput, ShellError> in class nu_protocol.process.child.ChildProcess & moved to class nu_protocol.process.child.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 383,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "f48edc35d9dc92bfd2b84ad92a09a965293caaeb",
+    "url": "https://github.com/nushell/nushell/commit/f48edc35d9dc92bfd2b84ad92a09a965293caaeb",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private ints(from usize, to usize) : Vec<Value> extracted from private trimming_a_live_stream_keeps_the_highlight_on_its_row() in class nu_tui.session.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private shift_rows(owner Option<&str>, dropped usize) extracted from public append_values(values Vec<Value>) in class nu_tui.session.Session",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private append_capped(data &mut Value, values Vec<Value>, cap usize) : usize extracted from public append_values(values Vec<Value>) in class nu_tui.session.Session & moved to class nu_tui.session.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private spawn_values(values impl Iterator<Item = Value> + Send + 'static) : Receiver<StreamMsg> inlined to private spawn_reader(index usize, source Source, feed Feed, cap usize, tx SyncSender<(usize, StreamMsg)>) : bool in class nu_tui.stream.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 384,
+    "repository": "https://github.com/nushell/nushell.git",
+    "sha1": "f5affecddc93241fc5055765713145d25f815689",
+    "url": "https://github.com/nushell/nushell/commit/f5affecddc93241fc5055765713145d25f815689",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private walk(working_set &StateWorkingSet, module_id ModuleId, seen &mut HashSet<ModuleId>) : bool extracted from private module_needs_reloading(working_set &StateWorkingSet, module_id ModuleId) : bool in class nu_parser.parse_module.__module__ & moved to class nu_parser.parse_module.__module__.module_needs_reloading",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 385,
+    "repository": "https://github.com/pydantic/pydantic.git",
+    "sha1": "06092def0aa8662b8bb7594d0bddb1b51c9d6e87",
+    "url": "https://github.com/pydantic/pydantic/commit/06092def0aa8662b8bb7594d0bddb1b51c9d6e87",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private infer_serialize_known_unguarded(ob_type ObType, value &Bound<'py, PyAny>, serializer S, state &mut SerializationState<'py>) : Result<S.Ok, S.Error> extracted from internal infer_serialize_known(ob_type ObType, value &Bound<'py, PyAny>, serializer S, state &mut SerializationState<'py>) : Result<S.Ok, S.Error> in class pydantic_core.serializers.infer.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private depth_exceeded_error() : PyErr extracted from public recursion_guard(value &Bound<'_, PyAny>, def_ref_id usize) : PyResult<RecursionGuard<'_, Self>> in class pydantic_core.serializers.extra.SerializationState & moved to class pydantic_core.serializers.extra.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 386,
+    "repository": "https://github.com/pydantic/pydantic.git",
+    "sha1": "359598f48a183e5cab2cd9348acf3f38521a00a2",
+    "url": "https://github.com/pydantic/pydantic/commit/359598f48a183e5cab2cd9348acf3f38521a00a2",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private validate_inner_fields(py Python<'py>, input &(impl Input<'py> + ?Sized), state &mut ValidationState<'_, 'py>) : ValResult<(Bound<'py, PyAny>, Bound<'py, PyAny>, Bound<'py, PyAny>)> extracted from private validate_init(py Python<'py>, self_instance &Bound<'py, PyAny>, input &(impl Input<'py> + ?Sized), state &mut ValidationState<'_, 'py>) : ValResult<Py<PyAny>> in class pydantic_core.validators.model.ModelValidator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private validate_inner_fields(py Python<'py>, input &(impl Input<'py> + ?Sized), state &mut ValidationState<'_, 'py>) : ValResult<(Bound<'py, PyAny>, Bound<'py, PyAny>, Bound<'py, PyAny>)> extracted from private validate_construct(py Python<'py>, input &(impl Input<'py> + ?Sized), existing_fields_set Option<&Bound<'_, PyAny>>, state &mut ValidationState<'_, 'py>) : ValResult<Py<PyAny>> in class pydantic_core.validators.model.ModelValidator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public validate_fields(py Python<'py>, input &(impl Input<'py> + ?Sized), state &mut ValidationState<'_, 'py>) : ValResult<ValidatedModelFields<'py>> extracted from public Validator::validate(py Python<'py>, input &(impl Input<'py> + ?Sized), state &mut ValidationState<'_, 'py>) : ValResult<Py<PyAny>> in class pydantic_core.validators.model_fields.ModelFieldsValidator",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 387,
+    "repository": "https://github.com/pydantic/pydantic.git",
+    "sha1": "4c65dbda9970a488e2ff21c8693fc6f6d70a3358",
+    "url": "https://github.com/pydantic/pydantic/commit/4c65dbda9970a488e2ff21c8693fc6f6d70a3358",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private for_each_path(fields &[T], get_field_collection impl Fn(&T) -> &LookupPathCollection, f impl FnMut(&LookupPath, LookupFieldInfo)) extracted from public from_fields(fields &[T], get_field_collection impl Fn(&T) -> &LookupPathCollection) : Self in class pydantic_core.validators.shared.lookup_tree.LookupTree & moved to class pydantic_core.validators.shared.lookup_tree.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private validate_field(py Python<'py>, full_input &(impl Input<'py> + ?Sized), field &Field, field_input Option<(&LookupPath, impl BorrowInput<'py>)>) : ValResult<()> extracted from private validate_by_get_item(py Python<'py>, input &(impl Input<'py> + ?Sized), dict impl ValidatedDict<'py>, state &mut ValidationState<'_, 'py>) : ValResult<ValidatedModelFields<'py>> in class pydantic_core.validators.model_fields.ModelFieldsValidator & moved to class pydantic_core.validators.model_fields.ModelFieldsValidationState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private validate_field(py Python<'py>, full_input &(impl Input<'py> + ?Sized), field &Field, field_input Option<(&LookupPath, impl BorrowInput<'py>)>) : ValResult<()> extracted from private validate_json_by_iteration(py Python<'py>, json_input &JsonValue<'_>, json_object &JsonObject<'_>, state &mut ValidationState<'_, 'py>) : ValResult<ValidatedModelFields<'py>> in class pydantic_core.validators.model_fields.ModelFieldsValidator & moved to class pydantic_core.validators.model_fields.ModelFieldsValidationState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private validate_extra_key_value(py Python<'py>, key &EitherString<'_, 'py>, key_input &(impl Input<'py> + ?Sized), value Value) : ValResult<()> extracted from private validate_json_by_iteration(py Python<'py>, json_input &JsonValue<'_>, json_object &JsonObject<'_>, state &mut ValidationState<'_, 'py>) : ValResult<ValidatedModelFields<'py>> in class pydantic_core.validators.model_fields.ModelFieldsValidator & moved to class pydantic_core.validators.model_fields.ModelFieldsValidationState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method private add_path_to_map(map &mut AHashMap<PathItemString, LookupTreeNode>, path &LookupPath, info LookupFieldInfo) moved from class pydantic_core.validators.shared.lookup_tree.__module__ to class pydantic_core.validators.shared.lookup_tree.LookupTree & inlined to public from_fields(fields &[T], get_field_collection impl Fn(&T) -> &LookupPathCollection) : Self",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 388,
+    "repository": "https://github.com/pydantic/pydantic.git",
+    "sha1": "8d975e607ca3225699f81ce3c91ee689a71d3ea4",
+    "url": "https://github.com/pydantic/pydantic/commit/8d975e607ca3225699f81ce3c91ee689a71d3ea4",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private has_empty_path() : bool extracted from private serialized(py Python<'_>) : &str in class pydantic_core.url.PyUrl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 389,
+    "repository": "https://github.com/pydantic/pydantic.git",
+    "sha1": "ee4c062be800adb418b7f34ce3e06bc9aad93d74",
+    "url": "https://github.com/pydantic/pydantic/commit/ee4c062be800adb418b7f34ce3e06bc9aad93d74",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public timedelta_from_config(config Option<&Bound<'_, PyDict>>) : PyResult<Self> extracted from public from_config(config Option<&Bound<'_, PyDict>>) : PyResult<Self> in class pydantic_core.serializers.config.SerializationConfig & moved to class pydantic_core.serializers.config.TemporalMode",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public timedelta_from_config(config Option<&Bound<'_, PyDict>>) : PyResult<Self> extracted from public BuildSerializer::build(_schema &Bound<'_, PyDict>, config Option<&Bound<'_, PyDict>>, _definitions &mut DefinitionsBuilder<Arc<CombinedSerializer>>) : PyResult<Arc<CombinedSerializer>> in class pydantic_core.serializers.type_serializers.timedelta.TimeDeltaSerializer & moved to class pydantic_core.serializers.config.TemporalMode",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 390,
+    "repository": "https://github.com/pydantic/pydantic.git",
+    "sha1": "ee9008ea4d3fcea255ad4206336d926173b541df",
+    "url": "https://github.com/pydantic/pydantic/commit/ee9008ea4d3fcea255ad4206336d926173b541df",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public resolved() : PyResult<&IncludeExclude<'py>> extracted from public index_filter(index usize, state &SerializationState<'py>, len Option<usize>) : PyResult<NextFilters<'py>> in class pydantic_core.serializers.filter.SchemaFilter & moved to class pydantic_core.serializers.filter.SequenceFilter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 391,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "108d6d3dc038332af2af83957748333091e35b3f",
+    "url": "https://github.com/tokio-rs/tokio/commit/108d6d3dc038332af2af83957748333091e35b3f",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private spawn_task(task Task, metrics &SpawnerMetrics, on_no_idle F) : Result<(), SpawnError> extracted from private spawn_task(task Task, rt &Handle) : Result<(), SpawnError> in class tokio.runtime.blocking.pool.Spawner & moved to class tokio.runtime.blocking.pool.LockedImpl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private begin_shutdown() : Option<ShutdownHandles> extracted from internal shutdown(timeout Option<Duration>) in class tokio.runtime.blocking.pool.BlockingPool & moved to class tokio.runtime.blocking.pool.LockedImpl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private run_worker(metrics &SpawnerMetrics, keep_alive Duration, worker_thread_id usize) : Option<thread.JoinHandle<()>> extracted from private run(worker_thread_id usize) in class tokio.runtime.blocking.pool.Inner & moved to class tokio.runtime.blocking.pool.LockedImpl",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 392,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "2598543b8a68ecf687be896406f5fb506923de96",
+    "url": "https://github.com/tokio-rs/tokio/commit/2598543b8a68ecf687be896406f5fb506923de96",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public register(inner T) : Result<Self, AsyncFdRegisterError<T>> extracted from public new(inner T) : io.Result<Self> in class tokio.io.async_fd.AsyncFd",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method public register(inner T) : Result<Self, AsyncFdRegisterError<T>> extracted from public try_new(inner T) : Result<Self, AsyncFdTryNewError<T>> in class tokio.io.async_fd.AsyncFd",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 393,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "57108460ac60427e9b6948ef7df56ba6e03316d8",
+    "url": "https://github.com/tokio-rs/tokio/commit/57108460ac60427e9b6948ef7df56ba6e03316d8",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private join_next_inner() : Option<(K, Result<V, JoinError>)> extracted from public join_next() : Option<(K, Result<V, JoinError>)> in class tokio_util.task.join_map.JoinMap",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 394,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "5946c3f03bb8552192c964884a66f85034c0e0f0",
+    "url": "https://github.com/tokio-rs/tokio/commit/5946c3f03bb8552192c964884a66f85034c0e0f0",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public TryFrom<StdChildStdin>::try_from(io StdChildStdin) : io.Result<Self> extracted from package stdio(io T) : io.Result<ChildStdio> in class tokio.process.unix.__module__ & moved to class tokio.process.unix.ChildStdin",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 395,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "6b3c90cc5898a0ac10f06b8e09593a00a09ce7be",
+    "url": "https://github.com/tokio-rs/tokio/commit/6b3c90cc5898a0ac10f06b8e09593a00a09ce7be",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal push_batch(iter I) extracted from private push_batch_and_pop() in class tokio.runtime.tests.inject.__module__ & moved to class tokio.runtime.scheduler.inject.Inject",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal push_batch(iter I) extracted from private pop_n_drains_on_drop() in class tokio.runtime.tests.inject.__module__ & moved to class tokio.runtime.scheduler.inject.Inject",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal push_batch(iter I) extracted from public Overflow<Arc<Handle>>::push_batch(iter I) in class tokio.runtime.scheduler.multi_thread.Handle & moved to class tokio.runtime.scheduler.inject.Inject",
+        "comment": null,
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 396,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "7f86b2ace52b737db68513edbe94e3086ff06224",
+    "url": "https://github.com/tokio-rs/tokio/commit/7f86b2ace52b737db68513edbe94e3086ff06224",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private max_length_field_value() : u64 extracted from private adjust_max_frame_len() in class tokio_util.codec.length_delimited.Builder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private max_allowed_frame_len() : usize extracted from private adjust_max_frame_len() in class tokio_util.codec.length_delimited.Builder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 397,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "8513291fda51999116a200f178f59e843d858637",
+    "url": "https://github.com/tokio-rs/tokio/commit/8513291fda51999116a200f178f59e843d858637",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method internal channel_from_index(start_index usize) : (Tx<T>, Rx<T>) extracted from internal channel() : (Tx<T>, Rx<T>) in class tokio.sync.mpsc.list.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private channel_from_list(tx list.Tx<T>, rx list.Rx<T>, semaphore S) : (Tx<T, S>, Rx<T, S>) extracted from internal channel(semaphore S) : (Tx<T, S>, Rx<T, S>) in class tokio.sync.mpsc.chan.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 398,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "8b13642a1f7346814f189937b2d6e1e80b210db1",
+    "url": "https://github.com/tokio-rs/tokio/commit/8b13642a1f7346814f189937b2d6e1e80b210db1",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package begin_shutdown() : Option<ShutdownHandles> extracted from private begin_shutdown() : Option<ShutdownHandles> in class tokio.runtime.blocking.pool.LockedImpl & moved to class tokio.runtime.blocking.pool.ThreadManagementState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package worker_timed_out(worker_thread_id usize) : Option<thread.JoinHandle<()>> extracted from private run_worker(metrics &SpawnerMetrics, keep_alive Duration, worker_thread_id usize) : Option<thread.JoinHandle<()>> in class tokio.runtime.blocking.pool.LockedImpl & moved to class tokio.runtime.blocking.pool.ThreadManagementState",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 399,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "916ef20c63eed09b6088ea6dbf2dd2cba304c149",
+    "url": "https://github.com/tokio-rs/tokio/commit/916ef20c63eed09b6088ea6dbf2dd2cba304c149",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method package dispatch_event(token mio.Token, ready Ready) extracted from private turn(handle &Handle, max_wait Option<Duration>) in class tokio.runtime.io.driver.Driver & moved to class tokio.runtime.io.driver.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 400,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "91d3b4c0bccf2234fc3ed19e605e2cd402f19437",
+    "url": "https://github.com/tokio-rs/tokio/commit/91d3b4c0bccf2234fc3ed19e605e2cd402f19437",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private new_handle_with_deadline(deadline u64) : (EntryHandle, AwokenCount) extracted from private new_handle() : (EntryHandle, AwokenCount) in class tokio.runtime.time_alt.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 401,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "930ca7436b265b511c6146d93e618b280c315a72",
+    "url": "https://github.com/tokio-rs/tokio/commit/930ca7436b265b511c6146d93e618b280c315a72",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Inline Method",
+        "description": "Inline Method private global_init() : io.Result<()> inlined to private new(signal SignalKind) : io.Result<RxFuture> in class tokio.signal.windows.sys.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Move And Inline Method",
+        "description": "Move And Inline Method private event_info(signum u32) : Option<&EventInfo> moved from class tokio.signal.windows.sys.Registry to class tokio.signal.windows.sys.__module__ & inlined to private handler(ty u32) : BOOL",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 402,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "c637f6e73d06f36d933cc3edaf45111c06b79c18",
+    "url": "https://github.com/tokio-rs/tokio/commit/c637f6e73d06f36d933cc3edaf45111c06b79c18",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private rename_blocking(from &Path, to &Path) : io.Result<()> extracted from public rename(from impl AsRef<Path>, to impl AsRef<Path>) : io.Result<()> in class tokio.fs.rename.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "sem-jiff",
+        "validators": "Claude"
+      }
+    ]
+  },
+  {
+    "id": 403,
+    "repository": "https://github.com/tokio-rs/tokio.git",
+    "sha1": "dc48a0513260b2f68a1b97060e3aa8d430d7556d",
+    "url": "https://github.com/tokio-rs/tokio/commit/dc48a0513260b2f68a1b97060e3aa8d430d7556d",
+    "author": null,
+    "time": null,
+    "refactorings": [
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private maybe_move_runtime() : Result<(bool, bool), &'static str> extracted from internal block_in_place(f F) : R in class tokio.runtime.scheduler.multi_thread.worker.__module__",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

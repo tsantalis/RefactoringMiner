@@ -1131,7 +1131,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method private acknowledgeTypeFor(record ConsumerRecord<byte[],byte[]>) : Optional<AcknowledgeType> extracted from public call() : Void in class org.apache.kafka.trogdor.workload.ShareConsumeBenchWorker.ConsumeMessages & moved to class org.apache.kafka.trogdor.workload.ShareConsumeBenchWorker",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -2617,7 +2617,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method package determineUsername(fallbackUsername String) : String extracted from public getUsername() : String in class org.springframework.boot.amqp.rabbitmq.autoconfigure.PropertiesAmqpRabbitConnectionDetails & moved to class org.springframework.boot.amqp.rabbitmq.autoconfigure.RabbitUri",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -2625,7 +2625,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method package determinePassword(fallbackPassword String) : String extracted from public getPassword() : String in class org.springframework.boot.amqp.rabbitmq.autoconfigure.PropertiesAmqpRabbitConnectionDetails & moved to class org.springframework.boot.amqp.rabbitmq.autoconfigure.RabbitUri",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -2633,7 +2633,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method package determinePort(fallbackPort Integer) : Integer extracted from public getAddress() : Address in class org.springframework.boot.amqp.rabbitmq.autoconfigure.PropertiesAmqpRabbitConnectionDetails & moved to class org.springframework.boot.amqp.rabbitmq.autoconfigure.RabbitUri",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -2641,7 +2641,7 @@
         "type": "Extract And Move Method",
         "description": "Extract And Move Method public determineVirtualHost(fallbackVirtualHost String) : String extracted from public getVirtualHost() : String in class org.springframework.boot.amqp.rabbitmq.autoconfigure.PropertiesAmqpRabbitConnectionDetails & moved to class org.springframework.boot.amqp.rabbitmq.autoconfigure.RabbitUri",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -4835,7 +4835,7 @@
         "type": "Extract Method",
         "description": "Extract Method protected _rough_size(request) extracted from protected _count_rough_size(request) in class core.downloader.middleware.DownloaderMiddlewareManager",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       }
@@ -7787,7 +7787,7 @@
         "type": "Extract Method",
         "description": "Extract Method private GetCanExpand() : bool extracted from internal TryInvokeServerLoadFunc() : Task in class MudBlazor.MudTreeViewItem",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },
@@ -7795,7 +7795,7 @@
         "type": "Extract Method",
         "description": "Extract Method private GetCanExpand() : bool extracted from private UpdateSelectionStateCoreAsync(selectedValues HashSet<T>, forceRender bool) : Task<(bool SelectedBecameTrue,bool Changed)> in class MudBlazor.MudTreeViewItem",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       },

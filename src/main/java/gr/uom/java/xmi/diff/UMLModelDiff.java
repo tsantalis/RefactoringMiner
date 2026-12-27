@@ -8016,7 +8016,7 @@ public class UMLModelDiff {
 			//a block has no content of its own, so it moved only when its statements moved
 			boolean block = innerNode1.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK);
 			if((!block && calledStatements.contains(innerNode1.getString())) ||
-					(!innerNode1.getStatements().isEmpty() && moved.containsAll(innerNode1.getStatements()))) {
+					(!innerNode1.getChildren().isEmpty() && moved.containsAll(innerNode1.getChildren()))) {
 				moved.add(innerNode1);
 			}
 		}

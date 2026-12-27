@@ -101,6 +101,7 @@ import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.lang3.tuple.Pair;
@@ -4141,7 +4142,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	//the try statement of the original method having a statement mapped into the given try statement, when the caller mapper already mapped it to another try statement
 	private TryStatementObject splitTryStatement(UMLOperationBodyMapper callerMapper, TryStatementObject try2) {
 		for(AbstractCodeMapping mapping : mappings) {
-			if(try2.getStatements().contains(mapping.getFragment2()) && mapping.getFragment1().getParent() instanceof TryStatementObject try1 &&
+			if(try2.getChildren().contains(mapping.getFragment2()) && mapping.getFragment1().getParent() instanceof TryStatementObject try1 &&
 					!alreadyMatched1(try1) && callerMapper.alreadyMatched1(try1)) {
 				return try1;
 			}
@@ -4149,15 +4150,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return null;
 	}
 
-	//the share of the statements directly nested in the two composites that are mapped to each other
+	//the share of the children directly nested in the two composites that are mapped to each other
 	private double mappedChildrenRatio(CompositeStatementObject composite1, CompositeStatementObject composite2) {
 		int mapped = 0;
 		for(AbstractCodeMapping mapping : mappings) {
-			if(composite1.getStatements().contains(mapping.getFragment1()) && composite2.getStatements().contains(mapping.getFragment2())) {
+			if(composite1.getChildren().contains(mapping.getFragment1()) && composite2.getChildren().contains(mapping.getFragment2())) {
 				mapped++;
 			}
 		}
-		return (double)mapped / Math.max(1, Math.max(composite1.getStatements().size(), composite2.getStatements().size()));
+		return (double)mapped / Math.max(1, Math.max(composite1.getChildren().size(), composite2.getChildren().size()));
 	}
 
 	//whether at least two operations existing before call the added operation; counted only when the javadoc of the added operation needs it,
@@ -6496,12 +6497,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					if(compStatement.getParent().isLoop() && forEach2) {
 						skip = true;
 					}
-					if(compStatement.getStatements().isEmpty()) {
+					if(compStatement.getChildren().isEmpty()) {
 						skip = true;
 					}
 					if(!skip && parentMapper != null) {
 						for(AbstractCodeMapping mapping : parentMapper.mappings) {
-							if(mapping.isExact() && compStatement.getStatements().contains(mapping.getFragment1())) {
+							if(mapping.isExact() && compStatement.getChildren().contains(mapping.getFragment1())) {
 								skip = true;
 								break;
 							}
@@ -6509,7 +6510,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					if(!skip) {
 						for(AbstractCodeMapping mapping : this.mappings) {
-							if(compStatement.getStatements().contains(mapping.getFragment1())) {
+							if(compStatement.getChildren().contains(mapping.getFragment1())) {
 								skip = true;
 								break;
 							}
@@ -6530,10 +6531,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					if(compStatement.getParent().isLoop() && forEach1) {
 						skip = true;
 					}
-					if(compStatement.getStatements().isEmpty()) {
+					if(compStatement.getChildren().isEmpty()) {
 						skip = true;
 					}
-					for(AbstractStatement nestedStatement : compStatement.getStatements()) {
+					for(AbstractCodeFragment nestedStatement : compStatement.getChildren()) {
 						AbstractCall call = nestedStatement.invocationCoveringEntireFragment();
 						if(call == null) {
 							call = nestedStatement.assignmentInvocationCoveringEntireStatement();
@@ -6545,7 +6546,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					if(!skip && parentMapper != null) {
 						for(AbstractCodeMapping mapping : parentMapper.mappings) {
-							if(mapping.isExact() && compStatement.getStatements().contains(mapping.getFragment2())) {
+							if(mapping.isExact() && compStatement.getChildren().contains(mapping.getFragment2())) {
 								skip = true;
 								break;
 							}
@@ -6553,7 +6554,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					if(!skip) {
 						for(AbstractCodeMapping mapping : this.mappings) {
-							if(compStatement.getStatements().contains(mapping.getFragment2())) {
+							if(compStatement.getChildren().contains(mapping.getFragment2())) {
 								skip = true;
 								break;
 							}
@@ -6765,7 +6766,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							if(statement1.getString().equals(statement2.getString()) || getArgumentizedString(statement1).equals(getArgumentizedString(statement2)) || differOnlyInThis(statement1.getString(), statement2.getString(), LANG1, LANG2)) {
 								ReplacementInfo replacementInfo = initializeReplacementInfo(statement1, statement2, matchingInnerNodes1, matchingInnerNodes2);
 								double score = computeScore(statement1, statement2, Optional.of(replacementInfo), removedOperations, addedOperations, tryWithResourceMigration);
-								if(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0) {
+								if(score > 0 || statement1.getChildren().isEmpty() && statement2.getChildren().isEmpty()) {
 									CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 									mappingSet.add(mapping);
 								}
@@ -6784,7 +6785,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								ReplacementInfo replacementInfo = initializeReplacementInfo(statement1, statement2, allUnmatchedNodes1, allUnmatchedNodes2);
 								findReplacementsWithExactMatching(statement1, statement2, parameterToArgumentMap, replacementInfo, false, this, isomorphic);
 								double score = computeScore(statement1, statement2, Optional.of(replacementInfo), removedOperations, addedOperations, tryWithResourceMigration);
-								if(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0) {
+								if(score > 0 || statement1.getChildren().isEmpty() && statement2.getChildren().isEmpty()) {
 									CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 									mappingSet.add(mapping);
 								}
@@ -6974,7 +6975,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								}
 							}
 							if(replacementsOrBodyMatch(replacements, statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic) &&
-									(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0)) {
+									(score > 0 || statement1.getChildren().isEmpty() && statement2.getChildren().isEmpty())) {
 								CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 								if(replacements == null && statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
 										statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT)) {
@@ -7156,7 +7157,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							if(statement1.getString().equals(statement2.getString()) || getArgumentizedString(statement1).equals(getArgumentizedString(statement2)) || differOnlyInThis(statement1.getString(), statement2.getString(), LANG1, LANG2)) {
 								ReplacementInfo replacementInfo = initializeReplacementInfo(statement1, statement2, matchingInnerNodes1, matchingInnerNodes2);
 								double score = computeScore(statement1, statement2, Optional.of(replacementInfo), removedOperations, addedOperations, tryWithResourceMigration);
-								if(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0) {
+								if(score > 0 || statement1.getChildren().isEmpty() && statement2.getChildren().isEmpty()) {
 									CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 									mappingSet.add(mapping);
 								}
@@ -7175,7 +7176,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								ReplacementInfo replacementInfo = initializeReplacementInfo(statement1, statement2, allUnmatchedNodes1, allUnmatchedNodes2);
 								findReplacementsWithExactMatching(statement1, statement2, parameterToArgumentMap, replacementInfo, false, this, isomorphic);
 								double score = computeScore(statement1, statement2, Optional.of(replacementInfo), removedOperations, addedOperations, tryWithResourceMigration);
-								if(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0) {
+								if(score > 0 || statement1.getChildren().isEmpty() && statement2.getChildren().isEmpty()) {
 									CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 									mappingSet.add(mapping);
 								}
@@ -7381,7 +7382,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								}
 							}
 							if(replacementsOrBodyMatch(replacements, statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic) &&
-									(score > 0 || Math.max(statement1.getStatements().size(), statement2.getStatements().size()) == 0)) {
+									(score > 0 || statement1.getChildren().isEmpty() && statement2.getChildren().isEmpty())) {
 								CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
 								mapping.addReplacements(replacements);
 								mapping.addLambdaMappers(replacementInfo.getLambdaMappers());
@@ -8266,7 +8267,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	}
 
 	public boolean alreadyMatched1(AbstractCodeFragment fragment) {
-		if(fragment instanceof AbstractExpression) {
+		if(fragment instanceof AbstractExpression && !fragment.isBlockTailExpression()) {
 			for(AbstractCodeMapping mapping : mappings) {
 				if(!(mapping instanceof CompositeStatementObjectMapping) &&
 						!mapping.getFragment1().getLambdas().contains(((AbstractExpression) fragment).getLambdaOwner()) &&
@@ -8290,7 +8291,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	}
 
 	public boolean alreadyMatched2(AbstractCodeFragment fragment) {
-		if(fragment instanceof AbstractExpression) {
+		if(fragment instanceof AbstractExpression && !fragment.isBlockTailExpression()) {
 			for(AbstractCodeMapping mapping : mappings) {
 				if(!(mapping instanceof CompositeStatementObjectMapping) &&
 						!mapping.getFragment2().getLambdas().contains(((AbstractExpression) fragment).getLambdaOwner()) &&
@@ -12889,11 +12890,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		if(parent == null) {
 			return null;
 		}
-		int index = parent.getStatements().indexOf(statement) + offset;
-		if(index < 0 || index >= parent.getStatements().size() || parent.getStatements().indexOf(statement) < 0) {
+		List<? extends AbstractCodeFragment> children = parent.getChildren();
+		int index = children.indexOf(statement) + offset;
+		if(index < 0 || index >= children.size() || children.indexOf(statement) < 0) {
 			return null;
 		}
-		return parent.getStatements().get(index);
+		return children.get(index);
 	}
 
 	private ReplacementInfo initializeReplacementInfo(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2,
@@ -13885,9 +13887,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
-	private List<CompositeStatementObject> getNestedTryCatch(List<AbstractStatement> compStatements) {
+	private List<CompositeStatementObject> getNestedTryCatch(List<? extends AbstractCodeFragment> compStatements) {
 		List<CompositeStatementObject> nestedTryCatch = new ArrayList<CompositeStatementObject>();
-		for(AbstractStatement statement : compStatements) {
+		for(AbstractCodeFragment statement : compStatements) {
 			if(statement.getLocationInfo().getCodeElementType().equals(CodeElementType.TRY_STATEMENT) ||
 					statement.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE)) {
 				nestedTryCatch.add((CompositeStatementObject)statement);
@@ -13896,8 +13898,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return nestedTryCatch;
 	}
 
-	private boolean findFragmentInLambdas(List<AbstractStatement> compStatements, AbstractCodeFragment fragment) {
-		for(AbstractStatement statement : compStatements) {
+	private boolean findFragmentInLambdas(List<? extends AbstractCodeFragment> compStatements, AbstractCodeFragment fragment) {
+		for(AbstractCodeFragment statement : compStatements) {
 			if(statement.equals(fragment))
 				return true;
 			for(LambdaExpressionObject lambda : statement.getLambdas()) {
@@ -13910,7 +13912,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			if(statement instanceof TryStatementObject tryStatement && tryStatement.getParent() != null &&
 					tryStatement.getParent().getOwner().isPresent() && tryStatement.getParent().getOwner().get() instanceof LambdaExpressionObject) {
-				boolean result = findFragmentInLambdas(tryStatement.getStatements(), fragment);
+				boolean result = findFragmentInLambdas(tryStatement.getChildren(), fragment);
 				if(result) {
 					return true;
 				}
@@ -13924,8 +13926,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
 		AbstractStatement ifBranch1 = ifBranchComparedWithWhenEntry(comp1, comp2);
 		AbstractStatement ifBranch2 = ifBranchComparedWithWhenEntry(comp2, comp1);
-		List<AbstractStatement> compStatements1 = ifBranch1 != null ? List.of(ifBranch1) : comp1.getStatements();
-		List<AbstractStatement> compStatements2 = ifBranch2 != null ? List.of(ifBranch2) : comp2.getStatements();
+		List<? extends AbstractCodeFragment> compStatements1 = ifBranch1 != null ? List.of(ifBranch1) : comp1.getChildren();
+		List<? extends AbstractCodeFragment> compStatements2 = ifBranch2 != null ? List.of(ifBranch2) : comp2.getChildren();
 		int childrenSize1 = compStatements1.size();
 		int childrenSize2 = compStatements2.size();
 		List<CompositeStatementObject> nestedTryCatch1 = getNestedTryCatch(compStatements1);
@@ -13937,13 +13939,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				childrenSize1 == 1 && childrenSize2 == 1 && !comp1.getString().equals(LANG1.OPEN_BLOCK) && !comp2.getString().equals(LANG2.OPEN_BLOCK)) {
 			if(compStatements1.get(0).getString().equals(LANG1.OPEN_BLOCK) && !compStatements2.get(0).getString().equals(LANG2.OPEN_BLOCK)) {
 				CompositeStatementObject block = (CompositeStatementObject)compStatements1.get(0);
-				compStatements1 = new ArrayList<>(comp1.getStatements());
-				compStatements1.addAll(block.getStatements());
+				compStatements1 = Stream.concat(comp1.getStatements().stream(), block.getChildren().stream()).toList();
 			}
 			if(!compStatements1.get(0).getString().equals(LANG1.OPEN_BLOCK) && compStatements2.get(0).getString().equals(LANG2.OPEN_BLOCK)) {
 				CompositeStatementObject block = (CompositeStatementObject)compStatements2.get(0);
-				compStatements2 = new ArrayList<>(comp2.getStatements());
-				compStatements2.addAll(block.getStatements());
+				compStatements2 = Stream.concat(comp2.getStatements().stream(), block.getChildren().stream()).toList();
 			}
 		}
 		int mappedChildrenSize = 0;
@@ -13966,8 +13966,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			else if(compStatements1.size() == compStatements2.size() && !comp1.hasLeaves() && !comp2.hasLeaves()) {
 				for(int i=0; i<compStatements1.size(); i++) {
 					if(compStatements1.get(i).getString().equals(LANG1.OPEN_BLOCK) && compStatements2.get(i).getString().equals(LANG2.OPEN_BLOCK) &&
-							((CompositeStatementObject)compStatements1.get(i)).getStatements().contains(mapping.getFragment1()) &&
-							((CompositeStatementObject)compStatements2.get(i)).getStatements().contains(mapping.getFragment2())) {
+							((CompositeStatementObject)compStatements1.get(i)).getChildren().contains(mapping.getFragment1()) &&
+							((CompositeStatementObject)compStatements2.get(i)).getChildren().contains(mapping.getFragment2())) {
 						mappedChildrenSize++;
 						break;
 					}
@@ -14071,7 +14071,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					boolean mappingUnderNestedTryCatch = false;
 					if(nestedTryCatch1.isEmpty() && !nestedTryCatch2.isEmpty() && !blocksWithMappedTryContainer) {
 						for(CompositeStatementObject statement : nestedTryCatch2) {
-							List<AbstractStatement> directlyNestedStatements = statement.getStatements();
+							List<? extends AbstractCodeFragment> directlyNestedStatements = statement.getChildren();
 							if(directlyNestedStatements.contains(mapping.getFragment2())) {
 								mappingUnderNestedTryCatch = true;
 								break;
@@ -14085,7 +14085,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					else if(!nestedTryCatch1.isEmpty() && nestedTryCatch2.isEmpty() && !blocksWithMappedTryContainer) {
 						for(CompositeStatementObject statement : nestedTryCatch1) {
-							List<AbstractStatement> directlyNestedStatements = statement.getStatements();
+							List<? extends AbstractCodeFragment> directlyNestedStatements = statement.getChildren();
 							if(directlyNestedStatements.contains(mapping.getFragment1())) {
 								mappingUnderNestedTryCatch = true;
 								break;

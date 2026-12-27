@@ -439,7 +439,7 @@ public class MappingOptimizer {
 			}
 			boolean childMapped = false;
 			for(AbstractCodeMapping mapping : mappers.get(i).getMappings()) {
-				if((try1.getStatements().contains(mapping.getFragment1()) && try2.getStatements().contains(mapping.getFragment2())) ||
+				if((try1.getChildren().contains(mapping.getFragment1()) && try2.getChildren().contains(mapping.getFragment2())) ||
 						(try1.getCatchClauses().contains(mapping.getFragment1()) && try2.getCatchClauses().contains(mapping.getFragment2()))) {
 					if(!backingChildren.add(mapping.getFragment1())) {
 						return false;

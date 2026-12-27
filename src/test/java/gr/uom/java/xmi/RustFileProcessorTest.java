@@ -786,6 +786,47 @@ public class RustFileProcessorTest {
 				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("item", "entry").replace("twice", "double"))));
 	}
 
+	//the tail of a block is part of its content, like a statement: two blocks are mapped when their tails are, and not as empty blocks (helix e42c1e7d write_impl),
+	//and the tail of a block inside a mapped statement is matched, i.e., the else block of let ... else { ... }
+	@Test
+	public void tailsAreContentOfTheirBlocks() throws Exception {
+		String before = """
+				fn save(doc: &Doc, config: &Config) -> bool {
+				    let Some(name) = doc.name() else {
+				        unreachable!("no name")
+				    };
+				    let format = if config.auto_format {
+				        doc.auto_format(name)
+				    } else {
+				        None
+				    };
+				    format.is_none()
+				}
+				""";
+		String after = """
+				fn save(doc: &Doc, config: &Config) -> bool {
+				    let Some(name) = doc.name() else {
+				        unreachable!("no name")
+				    };
+				    log(name);
+				    let job = if config.actions {
+				        code_actions(name, 1)
+				    } else {
+				        tail
+				    };
+				    job.send()
+				}
+				""";
+		var diff = model(Map.of(FILE, before)).diff(model(Map.of(FILE, after)));
+		List<String> mappings = diff.getCommonClassDiffList().get(0).getOperationBodyMapperList().get(0).getMappings().stream()
+				.map(mapping -> mapping.getFragment1().getLocationInfo().getStartLine() + " " + mapping.getFragment1().getString().strip() + " -> " +
+						mapping.getFragment2().getLocationInfo().getStartLine() + " " + mapping.getFragment2().getString().strip()).toList();
+		assertTrue(mappings.contains("3 unreachable!(\"no name\") -> 3 unreachable!(\"no name\")"), mappings.toString());
+		assertTrue(mappings.contains("2 { -> 2 {"), mappings.toString());
+		assertFalse(mappings.contains("7 { -> 8 {"), mappings.toString());
+		assertFalse(mappings.contains("8 None -> 9 tail"), mappings.toString());
+	}
+
 	//every type inside a type has its own location, and the operators applied on a type are in its list of operators
 	@Test
 	public void typesAreBuiltFromTheirNodes() throws Exception {

@@ -563,11 +563,11 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|688  | 71  | 89  | 0.906  | 0.885|
+|**Total**|688  | 70  | 89  | 0.908  | 0.885|
 |Extract Method|514  | 37  | 52  | 0.933  | 0.908|
 |Extract And Move Method|109  | 13  | 17  | 0.893  | 0.865|
 |Inline Method|52  | 17  | 14  | 0.754  | 0.788|
-|Move And Inline Method|13  |  4  |  6  | 0.765  | 0.684|
+|Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
 **Java** (99 commits):
 
@@ -603,11 +603,11 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|187  | 18  | 31  | 0.912  | 0.858|
+|**Total**|187  | 17  | 31  | 0.917  | 0.858|
 |Extract Method|110  |  6  | 16  | 0.948  | 0.873|
 |Extract And Move Method|62  |  4  |  8  | 0.939  | 0.886|
 |Inline Method|12  |  7  |  5  | 0.632  | 0.706|
-|Move And Inline Method| 3  |  1  |  2  | 0.750  | 0.600|
+|Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 
 ## SMART Diff Benchmark
 **Source**: SMART Diff, an IntelliJ plugin for structure-aware diffs, [real-commit relationship labels](https://github.com/agadek/smart-diff/tree/main/src/test/testData) (`src/test/testData/<language>/relationships/commits`)

@@ -242,6 +242,16 @@ public class CompositeStatementObject extends AbstractStatement {
 		return tailExpression;
 	}
 
+	//the statements of the composite followed by its tail expression, i.e., the content of a block
+	public List<? extends AbstractCodeFragment> getChildren() {
+		if(tailExpression == null) {
+			return statementList;
+		}
+		List<AbstractCodeFragment> children = new ArrayList<>(statementList);
+		children.add(tailExpression);
+		return children;
+	}
+
 	public void addVariableDeclaration(VariableDeclaration declaration) {
 		this.variableDeclarations.add(declaration);
 		declaration.getScope().setParentSignature(this.getSignature());

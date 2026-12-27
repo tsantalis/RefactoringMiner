@@ -961,6 +961,11 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 		return false;
 	}
 
+	//the last expression of a block, which is the value of the block and part of its content like a statement, i.e., doubled of { let doubled = x * 2; doubled }
+	public boolean isBlockTailExpression() {
+		return getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK_TAIL_EXPRESSION);
+	}
+
 	public boolean commonReturnStatement() {
 		return getString().equals(LANG.RETURN_STATEMENT) ||
 				getString().equals(LANG.RETURN_TRUE) ||

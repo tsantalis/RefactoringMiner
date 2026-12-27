@@ -108,11 +108,13 @@ public class ObjectCreation extends AbstractCall {
 		}
 		this.isArray = creation.isArray();
 		List<LangASTNode> args = creation.isArray() ? creation.getDimensions() : creation.getArguments();
-		this.numberOfArguments = args.size();
 		this.arguments = new ArrayList<String>();
 		for(LangASTNode argument : args) {
 			this.arguments.add(LangVisitor.stringify(argument));
 		}
+		//the members set by the object initializer are arguments like the fields of a Rust struct expression, i.e., A = 1 in new T { A = 1 }
+		this.arguments.addAll(creation.getMemberInitializers());
+		this.numberOfArguments = this.arguments.size();
 	}
 
 	public ObjectCreation(CompilationUnit cu, String sourceFolder, String filePath, ClassInstanceCreation creation, VariableDeclarationContainer container, String javaFileContent) {

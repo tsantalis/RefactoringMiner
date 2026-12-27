@@ -223,6 +223,7 @@ Steps:
     | 2026-12-26 | an assignment and the declaration of another variable calling the same function without any variable in common do not match (commit 206: 4 false Extract Method `TryGet...`) | 2,593 | 166 | 191 | 0.940 | 0.931 |
     | 2026-12-26 | a new method that only returns its parameter is not extracted (commit 213: false Extract And Move Method `GetNewSetValue`) | 2,593 | 165 | 191 | 0.940 | 0.931 |
     | 2026-12-27 | an expression moved to a new method and replaced with its call is matched with the returned expression (commit 56: Extract Method `CreateSkirtsClothingCategoryButton` and `CreateGlassesClothingCategoryButton`, commit 91: Rename Method and Change Return Type `OnTextWrite`, commit 150: Extract And Move Method `GetRelativeBeatTime`; the omitted `: void` of four labels is added) | 2,598 | 165 | 186 | 0.940 | 0.933 |
+    | 2026-12-27 | the members of an object initializer are arguments of the creation (EditorXR 29eff1b5: false Extract Variable `iVec`) | 2,598 | 164 | 186 | 0.941 | 0.933 |
   - fixes from the benchmark:
     - [f9a7f0630d](https://github.com/tsantalis/RefactoringMiner/commit/f9a7f0630d): a file starting with a byte order mark loses its first `#if`/`using` line (C#, C/C++, Kotlin), and code starting with `??` threw an exception.
     - [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68): the module class of a file was paired with a class named after the file (ISSUE-1).

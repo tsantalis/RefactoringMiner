@@ -20,6 +20,8 @@ public class LangObjectCreation extends LangExpression {
     private final List<LangASTNode> arguments = new ArrayList<>();
     //the argument names and passing modes in argument order, like those of a call
     private final List<String> argumentPrefixes = new ArrayList<>();
+    //the text of the members set by the object initializer, i.e., A = 1 in new T { A = 1 }
+    private final List<String> memberInitializers = new ArrayList<>();
     //the sizes of an array creation, i.e., n in new int[n]
     private final List<LangASTNode> dimensions = new ArrayList<>();
     //the text after the type and arguments, i.e., [] or [,] of an array type
@@ -68,6 +70,10 @@ public class LangObjectCreation extends LangExpression {
 
     public List<String> getArgumentPrefixes() {
         return argumentPrefixes;
+    }
+
+    public List<String> getMemberInitializers() {
+        return memberInitializers;
     }
 
     public List<LangASTNode> getDimensions() {

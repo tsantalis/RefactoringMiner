@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.refactoringminer.api.Refactoring;
 
+import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
@@ -254,6 +255,33 @@ public class CSharpFileProcessorTest {
 		AbstractCodeFragment throwStatement = total.getBody().getCompositeStatement().getLeaves().get(1);
 		assertEquals("nameof(id)", throwStatement.getMethodInvocations().get(0).getString());
 		assertEquals("new ArgumentException(nameof(id))", throwStatement.getCreations().get(0).getString());
+	}
+
+	private static final String OBJECT_INITIALIZERS = """
+			namespace Shop;
+
+			public class Pipes
+			{
+			    public void Create(string script)
+			    {
+			        var a = new Pipe { Program = "/bin/sh",
+			            Args = new[] { "-c", script } };
+			        var b = new Pipe(1) { Program = script };
+			        Pipe c = new() { ["key"] = script };
+			        var d = new List<string> { script };
+			    }
+			}
+			""";
+
+	//the members set by an object initializer are arguments of the creation, unlike the elements of a collection initializer
+	@Test
+	public void objectInitializerMembersAreArguments() {
+		List<AbstractCodeFragment> leaves = classNamed(model(OBJECT_INITIALIZERS), "Shop.Pipes").getOperations().get(0).getBody().getCompositeStatement().getLeaves();
+		List<List<String>> arguments = leaves.stream().map(leaf -> leaf.creationCoveringEntireFragment() != null ? leaf.creationCoveringEntireFragment() : leaf.getCreations().get(0)).map(AbstractCall::arguments).toList();
+		assertEquals(List.of("Program = \"/bin/sh\"", "Args = new[] { \"-c\", script }"), arguments.get(0));
+		assertEquals(List.of("1", "Program = script"), arguments.get(1));
+		assertEquals(List.of("[\"key\"] = script"), arguments.get(2));
+		assertEquals(List.of(), arguments.get(3));
 	}
 
 	private static final String KEYWORD_BLOCKS = """

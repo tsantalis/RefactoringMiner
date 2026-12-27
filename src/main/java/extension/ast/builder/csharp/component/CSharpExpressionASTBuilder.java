@@ -439,7 +439,7 @@ public class CSharpExpressionASTBuilder {
         if (ctx.object_or_collection_initializer() != null) {
             //new T { A = 1 }
             LangObjectCreation creation = new LangObjectCreation(position, type, typeName, false, "");
-            creation.setInitializer(objectOrCollectionInitializer(ctx.object_or_collection_initializer()));
+            addInitializer(creation, ctx.object_or_collection_initializer());
             return creation;
         }
         //new T[n], new T[n][], new T[] { ... }
@@ -469,7 +469,16 @@ public class CSharpExpressionASTBuilder {
         }
         creation.getArgumentPrefixes().addAll(call.getArgumentPrefixes());
         if (ctx.object_or_collection_initializer() != null) {
-            creation.setInitializer(objectOrCollectionInitializer(ctx.object_or_collection_initializer()));
+            addInitializer(creation, ctx.object_or_collection_initializer());
+        }
+    }
+
+    private void addInitializer(LangObjectCreation creation, CSharpParser.Object_or_collection_initializerContext ctx) {
+        creation.setInitializer(objectOrCollectionInitializer(ctx));
+        if (ctx.object_initializer() != null && ctx.object_initializer().member_initializer_list() != null) {
+            for (CSharpParser.Member_initializerContext member : ctx.object_initializer().member_initializer_list().member_initializer()) {
+                creation.getMemberInitializers().add(tokenText(member));
+            }
         }
     }
 

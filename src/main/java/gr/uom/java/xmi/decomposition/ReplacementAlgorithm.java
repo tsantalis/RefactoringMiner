@@ -5444,7 +5444,8 @@ public class ReplacementAlgorithm {
 			if(creationCoveringTheEntireStatement1 != null && creationCoveringTheEntireStatement2 != null &&
 					(
 					(creationCoveringTheEntireStatement1.arguments().size() > 0 && creationCoveringTheEntireStatement1.equalArguments(creationCoveringTheEntireStatement2)) ||
-					(creationCoveringTheEntireStatement1.arguments().size() == 0 && creationCoveringTheEntireStatement2.arguments().size() == 0 && sameTypeChangeInUnmatchedStatements(creationCoveringTheEntireStatement1, creationCoveringTheEntireStatement2, replacementInfo))
+					(creationCoveringTheEntireStatement1.arguments().size() == 0 && creationCoveringTheEntireStatement2.arguments().size() == 0 && sameTypeChangeInUnmatchedStatements(creationCoveringTheEntireStatement1, creationCoveringTheEntireStatement2, replacementInfo)) ||
+					(createChangedReturnType(container1, container2, creationCoveringTheEntireStatement1, creationCoveringTheEntireStatement2) && creationCoveringTheEntireStatement1.argumentIntersection(creationCoveringTheEntireStatement2).size() > 0)
 					)) {
 				Replacement replacement = new ObjectCreationReplacement(creationCoveringTheEntireStatement1.getName(),
 						creationCoveringTheEntireStatement2.getName(), creationCoveringTheEntireStatement1, creationCoveringTheEntireStatement2, ReplacementType.CLASS_INSTANCE_CREATION);
@@ -6789,6 +6790,20 @@ public class ReplacementAlgorithm {
 			}
 		}
 		return match1 && match2;
+	}
+
+	//the return type of the function changed, and the created type changed with it, i.e.,
+	//fn pipe(script: &str) -> CreateTerminal { CreateTerminal { .. } } changed to fn pipe(script: &str, output: &Path) -> CreatePipe { CreatePipe { .. } }
+	//but not in anonymous classes, as many of them override the same method with their own return type, i.e., StoreSinglePropertyCursor create() and StoreSingleRelationshipCursor create() (neo4j 021d17c8)
+	private static boolean createChangedReturnType(VariableDeclarationContainer container1, VariableDeclarationContainer container2, ObjectCreation creation1, ObjectCreation creation2) {
+		if(container1 instanceof UMLOperation operation1 && container2 instanceof UMLOperation operation2 && operation1.getName().equals(operation2.getName()) &&
+				operation1.getAnonymousClassContainer().isEmpty() && operation2.getAnonymousClassContainer().isEmpty()) {
+			UMLParameter returnParameter1 = operation1.getReturnParameter();
+			UMLParameter returnParameter2 = operation2.getReturnParameter();
+			return returnParameter1 != null && returnParameter2 != null && !returnParameter1.getType().equals(returnParameter2.getType()) &&
+					returnParameter1.getType().equals(creation1.getType()) && returnParameter2.getType().equals(creation2.getType());
+		}
+		return false;
 	}
 
 	private static boolean compatibleExceptionType(ObjectCreation creationCoveringTheEntireStatement1, ObjectCreation creationCoveringTheEntireStatement2) {

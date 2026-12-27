@@ -35,6 +35,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.eclipse.cdt.core.dom.ast.IASTExpression;
 import org.eclipse.cdt.core.dom.ast.IASTFieldReference;
@@ -128,6 +129,11 @@ public class OperationInvocation extends AbstractCall {
     private static Map<String, List<String>> PRIMITIVE_TYPE_WIDENING_MAP;
     private static Map<String, List<String>> PRIMITIVE_TYPE_NARROWING_MAP;
     private static List<String> PRIMITIVE_TYPE_LIST;
+    private static final Set<String> RUST_INTEGER_TYPES = Set.of("i8", "i16", "i32", "i64", "i128", "isize", "u8", "u16", "u32", "u64", "u128", "usize", "c_int");
+    //the type of a Rust slice literal, whose element type is not inferred
+    private static final String RUST_SLICE_LITERAL_TYPE = "&[_]";
+    //the lifetimes of a Rust type with their separators, i.e., 'a in &'a str, <'a> in Node<'a> and 'py, in Input<'py, T>
+    private static final Pattern RUST_LIFETIME_PATTERN = Pattern.compile("<'\\w+(, '\\w+)*>|'\\w+,? ");
 
     static {
     	PRIMITIVE_TYPE_LIST = new ArrayList<>(Arrays.asList("byte", "short", "int", "long", "float", "double", "char", "boolean"));
@@ -508,6 +514,10 @@ public class OperationInvocation extends AbstractCall {
     			else {
     				inferredArgumentTypes.add(UMLType.syntheticType("String", LANG));
     			}
+    		}
+    		//a Rust slice literal with elements of unknown type, i.e., &[] in lex_file(contents, &[], &[], false)
+    		else if(LANG.equals(Constants.RUST) && arg.startsWith("&[") && arg.endsWith("]")) {
+    			inferredArgumentTypes.add(UMLType.syntheticType(RUST_SLICE_LITERAL_TYPE, LANG));
     		}
     		else if(StringDistance.isNumeric(arg)) {
     			inferredArgumentTypes.add(UMLType.syntheticType("int", LANG));
@@ -924,6 +934,9 @@ public class OperationInvocation extends AbstractCall {
     	if(type1.replaceAll("\\b(const|volatile)\\b|\\s", "").equals("void*") && type2.endsWith("*")) {
     		return true;
     	}
+    	if(type.getLANG() == Constants.RUST && compatibleRustTypes(type1, type2)) {
+    		return true;
+    	}
     	if(collectionMatch(parameterType, type))
     		return true;
     	if(type1.equals("Throwable") && type2.endsWith("Exception"))
@@ -1040,6 +1053,35 @@ public class OperationInvocation extends AbstractCall {
 			}
     	}
     	return false;
+	}
+
+	//the argument types, which Rust converts implicitly to the type of the parameter; the literals have the types String, int, float, double and boolean
+	private static boolean compatibleRustTypes(String parameterType, String type) {
+		String type1 = RUST_LIFETIME_PATTERN.matcher(parameterType).replaceAll("");
+		String type2 = RUST_LIFETIME_PATTERN.matcher(type).replaceAll("");
+		//a reference to a vector or a string converts to a slice, i.e., &mut Vec<VarId> passed to &mut [VarId], and &String passed to &str
+		String slice = type2.replaceFirst("^(&(?:mut )?)Vec<(.*)>$", "$1[$2]").replaceFirst("^(&(?:mut )?)String$", "$1str");
+		//the same type with other lifetimes, i.e., &'a StateWorkingSet passed to &StateWorkingSet, or CompletionSite<'a> passed to CompletionSite
+		if(type1.equals(type2) || type1.equals(slice)) {
+			return true;
+		}
+		//a mutable reference converts to a shared one, but not the reverse, i.e., &mut Stack passed to &Stack
+		if(type1.equals(type2.replaceFirst("^&mut ", "&")) || type1.equals(slice.replaceFirst("^&mut ", "&"))) {
+			return true;
+		}
+		//an impl Trait parameter is an anonymous type parameter, i.e., "text" passed to impl Into<String>
+		if(type1.replaceFirst("^&(mut )?\\(?", "").startsWith("impl ")) {
+			return true;
+		}
+		return switch(type2) {
+			case "String" -> type1.equals("&str");
+			case "boolean" -> type1.equals("bool");
+			//i.e., &[] passed to additional_whitespace: &[u8]
+			case RUST_SLICE_LITERAL_TYPE -> type1.startsWith("&[");
+			case "int", "long" -> RUST_INTEGER_TYPES.contains(type1);
+			case "float", "double" -> type1.equals("f32") || type1.equals("f64");
+			default -> false;
+		};
 	}
 
 	private static boolean collectionMatch(UMLType parameterType, UMLType type) {

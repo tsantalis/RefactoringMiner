@@ -1475,13 +1475,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					expandLambda(lambda, leaves2, innerNodes2, new LinkedHashSet<>(), new LinkedHashSet<>(), codeFragmentOperationMap2, operation2, true);
 				}
 			}
+			//the statements of an expanded lambda replace the expression holding it
+			boolean expandedLambdas1 = leaves1.size() > 1 || !innerNodes1.isEmpty();
+			boolean expandedLambdas2 = leaves2.size() > 1 || !innerNodes2.isEmpty();
 			boolean isomorphic = isomorphicCompositeStructure(innerNodes1, innerNodes2);
 			processLeaves(leaves1, leaves2, new LinkedHashMap<String, String>(), isomorphic);
 			boolean containsCallToExtractedMethod = containsCallToExtractedMethod(leaves2);
 			processInnerNodes(innerNodes1, innerNodes2, leaves1, leaves2, new LinkedHashMap<String, String>(), containsCallToExtractedMethod, isomorphic);
-			leaves1.remove(defaultExpression1);
+			if(expandedLambdas1)
+				leaves1.remove(defaultExpression1);
 			updateNonMappedLeavesT1(leaves1);
-			leaves2.remove(defaultExpression2);
+			if(expandedLambdas2)
+				leaves2.remove(defaultExpression2);
 			updateNonMappedLeavesT2(leaves2);
 			nonMappedInnerNodesT1.addAll(innerNodes1);
 			nonMappedInnerNodesT2.addAll(innerNodes2);
@@ -1506,12 +1511,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			for(LambdaExpressionObject lambda : lambdas2) {
 				expandLambda(lambda, leaves2, innerNodes2, new LinkedHashSet<>(), new LinkedHashSet<>(), codeFragmentOperationMap2, operation2, true);
 			}
+			//the statements of an expanded lambda replace the expression holding it
+			boolean expandedLambdas1 = leaves1.size() > 1 || !innerNodes1.isEmpty();
 			boolean isomorphic = isomorphicCompositeStructure(innerNodes1, innerNodes2);
 			processLeaves(leaves1, leaves2, new LinkedHashMap<String, String>(), isomorphic);
 			boolean containsCallToExtractedMethod = containsCallToExtractedMethod(leaves2);
 			processInnerNodes(innerNodes1, innerNodes2, leaves1, leaves2, new LinkedHashMap<String, String>(), containsCallToExtractedMethod, isomorphic);
 			
-			leaves1.remove(defaultExpression1);
+			if(expandedLambdas1)
+				leaves1.remove(defaultExpression1);
 			updateNonMappedLeavesT1(leaves1);
 			updateNonMappedLeavesT2(leaves2);
 			nonMappedInnerNodesT1.addAll(innerNodes1);
@@ -1535,13 +1543,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			for(LambdaExpressionObject lambda : lambdas2) {
 				expandLambda(lambda, leaves2, innerNodes2, new LinkedHashSet<>(), new LinkedHashSet<>(), codeFragmentOperationMap2, operation2, true);
 			}
+			//the statements of an expanded lambda replace the expression holding it
+			boolean expandedLambdas2 = leaves2.size() > 1 || !innerNodes2.isEmpty();
 			boolean isomorphic = isomorphicCompositeStructure(innerNodes1, innerNodes2);
 			processLeaves(leaves1, leaves2, new LinkedHashMap<String, String>(), isomorphic);
 			boolean containsCallToExtractedMethod = containsCallToExtractedMethod(leaves2);
 			processInnerNodes(innerNodes1, innerNodes2, leaves1, leaves2, new LinkedHashMap<String, String>(), containsCallToExtractedMethod, isomorphic);
 			
 			updateNonMappedLeavesT1(leaves1);
-			leaves2.remove(defaultExpression2);
+			if(expandedLambdas2)
+				leaves2.remove(defaultExpression2);
 			updateNonMappedLeavesT2(leaves2);
 			nonMappedInnerNodesT1.addAll(innerNodes1);
 			nonMappedInnerNodesT2.addAll(innerNodes2);
@@ -4538,7 +4549,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					for(AbstractCodeFragment leaf1 : leaves1) {
 						if(mapping.getFragment2().getString().equals(leaf1.getString())) {
 							CompositeStatementObject parent2 = mapping.getFragment2().getParent();
-							if(parent2.getParent() != null && (!operationBodyMapper.alreadyMatched2(parent2) || (parent2.isBlock() && !operationBodyMapper.alreadyMatched2(parent2.getParent())))) {
+							if(parent2 != null && parent2.getParent() != null && (!operationBodyMapper.alreadyMatched2(parent2) || (parent2.isBlock() && !operationBodyMapper.alreadyMatched2(parent2.getParent())))) {
 								AbstractCodeFragment fragment = mapping.getFragment2();
 								expandAnonymousAndLambdas(fragment, leaves2, innerNodes2, addedLeaves2, addedInnerNodes2, operationBodyMapper.anonymousClassList2(), codeFragmentOperationMap2, container2, false);
 								break;
@@ -6907,7 +6918,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									score = 0.99;
 								}
 								else if(statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) && statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
-										statement1.getVariableDeclarations().toString().equals(statement2.getVariableDeclarations().toString())) {
+										!loopWithSiblingsMappedInAnotherBlock(statement1, statement2) && statement1.getVariableDeclarations().toString().equals(statement2.getVariableDeclarations().toString())) {
 									score = 0.99;
 								}
 								else if(statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT) && statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT)) {
@@ -7314,7 +7325,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									score = 0.99;
 								}
 								else if(statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) && statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT) &&
-										statement1.getVariableDeclarations().toString().equals(statement2.getVariableDeclarations().toString())) {
+										!loopWithSiblingsMappedInAnotherBlock(statement1, statement2) && statement1.getVariableDeclarations().toString().equals(statement2.getVariableDeclarations().toString())) {
 									score = 0.99;
 								}
 								else if(statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT) && statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.ENHANCED_FOR_STATEMENT)) {
@@ -14183,7 +14194,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						!comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.TRY_STATEMENT) &&
 						!comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE) &&
 						!logGuard(comp1) && !nullCheck(comp1, comp2, replacementInfo) &&
-						!parentMapperContainsExactMapping(comp1) && !equalIfElseIfChain && !childrenMappedInAnotherComposite(comp1, comp2)) {
+						!parentMapperContainsExactMapping(comp1) && !equalIfElseIfChain && !childrenMappedInAnotherComposite(comp1, comp2) && !loopWithSiblingsMappedInAnotherBlock(comp1, comp2)) {
 					return 0.01;
 				}
 			}
@@ -14194,6 +14205,27 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			return 0;
 		else
 			return (double)mappedChildrenSize/(double)max;
+	}
+
+	//the same header is no evidence that a loop moved to an extracted method, when no statement of its body is mapped, and the statements next to it are mapped to statements of another block,
+	//i.e., state.has_field_error = true; before for err in line_errors { self.errors.push(lookup_path.apply_error_loc(...)); } in validate_field is not mapped next to
+	//for err in line_errors { errors.push(err.with_outer_location(key)); } moved to validate_extra_key_value (pydantic 4c65dbda)
+	private boolean loopWithSiblingsMappedInAnotherBlock(CompositeStatementObject comp1, CompositeStatementObject comp2) {
+		if(parentMapper == null || !comp1.isLoop() || !comp2.isLoop()) {
+			return false;
+		}
+		boolean siblingMappedInAnotherBlock = false;
+		for(AbstractCodeMapping mapping : mappings) {
+			boolean sibling1 = mapping.getFragment1().getParent() == comp1.getParent();
+			boolean sibling2 = mapping.getFragment2().getParent() == comp2.getParent();
+			if(sibling1 && sibling2) {
+				return false;
+			}
+			if(sibling1 || sibling2) {
+				siblingMappedInAnotherBlock = true;
+			}
+		}
+		return siblingMappedInAnotherBlock;
 	}
 
 	//a when entry corresponds to a single branch of an if-else-if chain, so the else branch nested under the if is excluded

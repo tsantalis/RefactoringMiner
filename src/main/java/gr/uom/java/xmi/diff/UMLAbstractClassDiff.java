@@ -5558,7 +5558,7 @@ public abstract class UMLAbstractClassDiff {
 			//i.e., the empty Load() of GestureRecognizer -> Load(string filename) loading the neural network that LineCapture.Start() created (VR-Infinite-Gesture bb0bfdbf)
 			else if(!removedOperation.isConstructor() && !addedOperation.isConstructor() &&
 					removedOperation.getName().equals(addedOperation.getName()) && uniqueOperationName(removedOperation, addedOperation) &&
-					removedOperation.getBody().getCompositeStatement().getStatements().isEmpty() &&
+					removedOperation.hasEmptyBody() &&
 					sameDeclaredReturnType(removedOperation, addedOperation) &&
 					!removedOperation.hasTestAnnotation() && !addedOperation.hasTestAnnotation()) {
 				mapperSet.add(operationBodyMapper);
@@ -5828,10 +5828,21 @@ public abstract class UMLAbstractClassDiff {
 	//a function of a TypeScript or JavaScript module is identified by its name, as the name is unique in the module,
 	//i.e., ConnectStringInput({ connectionString, setConnectionStringError, setConnectionStringUrl }) -> ConnectStringInput({ connectionString, enableEditingConnectionString, ... })
 	//with its useReducer state replaced by useState, leaving fewer mapped than non-mapped statements (compass 199d4255)
+	//a function of a Rust module should also keep the parameters of the one version in the other, as the function may have moved to another module, while a new one took its name,
+	//i.e., extract_decimal_digits_info(decimal, normalized) -> extract_decimal_digits_info(decimal) with most of its body extracted to count_digits (pydantic 5283870c),
+	//but not migrate_imports(options, config, base_path, recursion_limit) -> migrate_imports(options, path, document, recursion_limit), as the former moved to yaml.rs (alacritty 3db09595)
 	private boolean uniqueModuleFunctionName(UMLOperation removedOperation, UMLOperation addedOperation) {
 		return originalClass instanceof UMLClass class1 && class1.isModule() && nextClass instanceof UMLClass class2 && class2.isModule() &&
-				PathFileUtils.isTypeScriptFile(class1.getSourceFile()) && PathFileUtils.isTypeScriptFile(class2.getSourceFile()) &&
-				uniqueOperationName(removedOperation, addedOperation);
+				uniqueOperationName(removedOperation, addedOperation) &&
+				((PathFileUtils.isTypeScriptFile(class1.getSourceFile()) && PathFileUtils.isTypeScriptFile(class2.getSourceFile())) ||
+				(PathFileUtils.getLang(class1.getSourceFile()).equals(Constants.RUST) && PathFileUtils.getLang(class2.getSourceFile()).equals(Constants.RUST) &&
+				(keptParameters(removedOperation, addedOperation) || keptParameters(addedOperation, removedOperation))));
+	}
+
+	private static boolean keptParameters(UMLOperation operation, UMLOperation otherOperation) {
+		List<UMLParameter> parameters = operation.getParametersWithoutReturnType();
+		List<UMLParameter> otherParameters = otherOperation.getParametersWithoutReturnType();
+		return !parameters.isEmpty() && parameters.stream().allMatch(p -> otherParameters.stream().anyMatch(p::equalsIncludingName));
 	}
 
 	private boolean uniqueOperationName(UMLOperation removedOperation, UMLOperation addedOperation) {

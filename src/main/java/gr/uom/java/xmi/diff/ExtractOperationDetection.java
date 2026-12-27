@@ -442,15 +442,17 @@ public class ExtractOperationDetection {
 	//the call replaces a part of a statement, which the added operation returns, i.e., Math.min(channel.size(), end) -> Math.min(fileSize(position), end)
 	//with return channel.size(); in fileSize(position)
 	private void mapReturnedExpressionReplacedWithCall(UMLOperationBodyMapper operationBodyMapper, UMLOperation addedOperation, AbstractCall addedOperationInvocation) {
-		if(addedOperation.getBody() == null) {
-			return;
-		}
-		for(AbstractCodeFragment leaf2 : addedOperation.getBody().getCompositeStatement().getLeaves()) {
+		AbstractExpression defaultExpression = addedOperation.getDefaultExpression();
+		List<AbstractCodeFragment> leaves2 = addedOperation.getBody() != null ? addedOperation.getLeaves() :
+			defaultExpression != null ? List.of(defaultExpression) : List.of();
+		for(AbstractCodeFragment leaf2 : leaves2) {
 			String s = leaf2.getString();
-			if(!s.startsWith(LANG2.RETURN_SPACE) || !s.endsWith(LANG2.STATEMENT_TERMINATION) || constant(leaf2)) {
+			boolean returnStatement = s.startsWith(LANG2.RETURN_SPACE) && s.endsWith(LANG2.STATEMENT_TERMINATION);
+			//the default expression is returned without a return statement
+			if((!returnStatement && leaf2 != defaultExpression) || constant(leaf2)) {
 				continue;
 			}
-			String returnedExpression = s.substring(LANG2.RETURN_SPACE.length(), s.length()-LANG2.STATEMENT_TERMINATION.length());
+			String returnedExpression = returnStatement ? s.substring(LANG2.RETURN_SPACE.length(), s.length()-LANG2.STATEMENT_TERMINATION.length()) : s;
 			List<LeafExpression> expressions2 = leaf2.findExpression(returnedExpression);
 			if(expressions2.isEmpty()) {
 				continue;

@@ -161,6 +161,10 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		this.LANG = LANG;
 	}
 
+	public Constants getLANG() {
+		return LANG;
+	}
+
 	public LocationInfo getLocationInfo() {
 		return locationInfo;
 	}

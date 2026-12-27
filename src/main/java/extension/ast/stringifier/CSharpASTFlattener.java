@@ -437,7 +437,7 @@ public class CSharpASTFlattener implements LangASTFlattener {
         }
     }
 
-    //new T(a), new T[n], new T[] { 1 }, new() { X = 1 }, new { A = 1 }
+    //new T(a), new T[n], new T[] { 1 }, new() { X = 1 }
     @Override
     public void visit(LangObjectCreation creation) {
         builder.append("new");
@@ -458,8 +458,8 @@ public class CSharpASTFlattener implements LangASTFlattener {
                 builder.append(first >= 0 ? ranks.substring(first + 1) : "");
             }
         }
-        else if (creation.getTypeName() != null && creation.getInitializer() == null || !creation.getArguments().isEmpty() ||
-                creation.getTypeName() == null && creation.getInitializer() == null) {
+        //a target-typed new() { X = 1 } keeps its parentheses, unlike new T() { X = 1 }, as new { X = 1 } is an anonymous object
+        else if (creation.getTypeName() == null || creation.getInitializer() == null || !creation.getArguments().isEmpty()) {
             builder.append("(");
             arguments(creation.getArguments(), creation.getArgumentPrefixes());
             builder.append(")");
@@ -601,6 +601,19 @@ public class CSharpASTFlattener implements LangASTFlattener {
 
     @Override
     public void visit(LangDictionaryLiteral literal) {
+        //an anonymous object, i.e., new { A = 1, b.C }, where the name of the member b.C is implied by its value
+        builder.append("new {");
+        String separator = " ";
+        for (LangDictionaryLiteral.Entry entry : literal.getEntries()) {
+            builder.append(separator);
+            if (entry.getStartChar() != entry.getValue().getStartChar()) {
+                entry.getKey().accept(this);
+                builder.append(" = ");
+            }
+            entry.getValue().accept(this);
+            separator = ", ";
+        }
+        builder.append(" }");
     }
 
     @Override

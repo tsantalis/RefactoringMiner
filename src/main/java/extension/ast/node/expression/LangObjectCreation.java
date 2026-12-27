@@ -10,10 +10,10 @@ import extension.ast.node.PositionInfo;
 import extension.ast.visitor.LangASTVisitor;
 
 /**
- * A C# creation: new T(args) { init }, target-typed new(args), new T[n], new T[] { ... }, new[] { ... } or an anonymous new { A = 1 }
+ * A C# creation: new T(args) { init }, target-typed new(args), new T[n], new T[] { ... } or new[] { ... }; an anonymous new { A = 1 } is a LangDictionaryLiteral
  */
 public class LangObjectCreation extends LangExpression {
-    //the written type, which a target-typed new(), an implicitly typed new[] and an anonymous object do not have
+    //the written type, which a target-typed new() and an implicitly typed new[] do not have
     private final String typeName;
     private final LangType type;
     private final boolean array;

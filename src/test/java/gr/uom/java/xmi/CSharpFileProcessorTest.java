@@ -18,6 +18,7 @@ import org.refactoringminer.api.Refactoring;
 
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
+import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
@@ -269,6 +270,9 @@ public class CSharpFileProcessorTest {
 			        var b = new Pipe(1) { Program = script };
 			        Pipe c = new() { ["key"] = script };
 			        var d = new List<string> { script };
+			        var e = new { Program = script, a.Args };
+			        var f = d.Select(x => new { Name = x });
+			        var g = d.Where(x => true);
 			    }
 			}
 			""";
@@ -277,11 +281,20 @@ public class CSharpFileProcessorTest {
 	@Test
 	public void objectInitializerMembersAreArguments() {
 		List<AbstractCodeFragment> leaves = classNamed(model(OBJECT_INITIALIZERS), "Shop.Pipes").getOperations().get(0).getBody().getCompositeStatement().getLeaves();
-		List<List<String>> arguments = leaves.stream().map(leaf -> leaf.creationCoveringEntireFragment() != null ? leaf.creationCoveringEntireFragment() : leaf.getCreations().get(0)).map(AbstractCall::arguments).toList();
+		List<List<String>> arguments = leaves.subList(0, 4).stream().map(leaf -> leaf.creationCoveringEntireFragment() != null ? leaf.creationCoveringEntireFragment() : leaf.getCreations().get(0)).map(AbstractCall::arguments).toList();
 		assertEquals(List.of("Program = \"/bin/sh\"", "Args = new[] { \"-c\", script }"), arguments.get(0));
 		assertEquals(List.of("1", "Program = script"), arguments.get(1));
 		assertEquals(List.of("[\"key\"] = script"), arguments.get(2));
 		assertEquals(List.of(), arguments.get(3));
+		//a target-typed creation keeps its parentheses, unlike an anonymous object
+		assertEquals("Pipe c = new() { [\"key\"] = script };\n", leaves.get(2).getString());
+		assertEquals("var e = new { Program = script, a.Args };\n", leaves.get(4).getString());
+		assertEquals(List.of(), leaves.get(4).getCreations());
+		assertEquals(List.of("e", "script", "a.Args", "a"), leaves.get(4).getVariables().stream().map(LeafExpression::getString).toList());
+		assertEquals(List.of("Program", "Args"), leaves.get(4).getAnonymousClassDeclarations().get(0).getAnonymousClass().getAttributes().stream().map(UMLAttribute::getName).toList());
+		//an anonymous object and a literal are the expressions of their lambdas
+		assertEquals("new { Name = x }", leaves.get(5).getLambdas().get(0).getExpression().getString());
+		assertEquals("true", leaves.get(6).getLambdas().get(0).getExpression().getString());
 	}
 
 	private static final String KEYWORD_BLOCKS = """

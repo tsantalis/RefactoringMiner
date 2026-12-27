@@ -25,6 +25,7 @@ import extension.ast.node.expression.LangMethodInvocation;
 import extension.ast.node.expression.LangObjectCreation;
 import extension.ast.node.expression.LangSimpleName;
 import extension.ast.node.expression.LangTokenExpression;
+import extension.ast.node.literal.LangDictionaryLiteral;
 import extension.ast.node.literal.LangListLiteral;
 import extension.ast.node.literal.LangTupleLiteral;
 import extension.base.lang.csharp.CSharpLexer;
@@ -407,16 +408,7 @@ public class CSharpExpressionASTBuilder {
         PositionInfo position = PositionUtils.getPositionInfo(ctx);
         if (ctx.type_() == null) {
             if (ctx.anonymous_object_initializer() != null) {
-                //new { A = 1, b.C }
-                LangObjectCreation creation = new LangObjectCreation(position, null, null, false, "");
-                LangTokenExpression initializer = new LangTokenExpression(PositionUtils.getPositionInfo(ctx.anonymous_object_initializer()), tokenText(ctx.anonymous_object_initializer()));
-                if (ctx.anonymous_object_initializer().member_declarator_list() != null) {
-                    for (CSharpParser.Member_declaratorContext member : ctx.anonymous_object_initializer().member_declarator_list().member_declarator()) {
-                        initializer.addExpression(member.expression() != null ? expression(member.expression()) : primary(member.primary_expression()));
-                    }
-                }
-                creation.setInitializer(initializer);
-                return creation;
+                return anonymousObject(ctx.anonymous_object_initializer(), position);
             }
             if (!ctx.rank_specifier().isEmpty()) {
                 //new[] { 1, 2 }
@@ -457,6 +449,19 @@ public class CSharpExpressionASTBuilder {
             creation.setInitializer(initializer(ctx.array_initializer()));
         }
         return creation;
+    }
+
+    //new { A = 1, b.C }, an object literal like a Python dictionary, whose member b.C is named C
+    private LangASTNode anonymousObject(CSharpParser.Anonymous_object_initializerContext ctx, PositionInfo position) {
+        LangDictionaryLiteral object = new LangDictionaryLiteral(position);
+        if (ctx.member_declarator_list() != null) {
+            for (CSharpParser.Member_declaratorContext member : ctx.member_declarator_list().member_declarator()) {
+                LangASTNode value = member.expression() != null ? expression(member.expression()) : primary(member.primary_expression());
+                Token name = member.identifier() != null ? member.identifier().getStop() : member.getStop();
+                object.addEntry(new LangSimpleName(name.getText(), PositionUtils.getPositionInfo(name)), value, PositionUtils.getPositionInfo(member));
+            }
+        }
+        return object;
     }
 
     private void addCreationArguments(LangObjectCreation creation, CSharpParser.Object_creation_expressionContext ctx) {

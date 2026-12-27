@@ -386,13 +386,17 @@ public abstract class LangVisitor implements LangASTVisitor {
         for (LangDictionaryLiteral.Entry entry : langDictionaryLiteral.getEntries()) {
             // Visit the key
             if (entry.getKey() != null) {
-                entry.getKey().accept(this);
+                visitDictionaryKey(entry.getKey());
             }
             // Visit the value
             if (entry.getValue() != null) {
                 entry.getValue().accept(this);
             }
         }
+    }
+
+    protected void visitDictionaryKey(LangASTNode key) {
+        key.accept(this);
     }
 
     private UMLAnonymousClass createAnonymousClass(LangDictionaryLiteral dictionary) {

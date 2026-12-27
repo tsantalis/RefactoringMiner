@@ -951,6 +951,9 @@ public class StringBasedHeuristics {
 		}
 		Set<String> words1 = words(statement1.getString(), statement1.getLANG());
 		Set<String> words2 = words(statement2.getString(), statement2.getLANG());
+		if(onlyReceiverInCommon(statement1, statement2, words1, words2)) {
+			return true;
+		}
 		if(words1.isEmpty() || words2.isEmpty() || !Collections.disjoint(words1, words2)) {
 			return false;
 		}
@@ -959,6 +962,21 @@ public class StringBasedHeuristics {
 		Set<String> argumentizedWords2 = words(info.getArgumentizedString2(), statement2.getLANG());
 		return Collections.disjoint(words1, argumentizedWords2) && Collections.disjoint(argumentizedWords1, words2) &&
 				Collections.disjoint(argumentizedWords1, argumentizedWords2);
+	}
+
+	//different calls on the same object, i.e., throwIt.remove(); and final ExceptionInfo ei = (ExceptionInfo)throwIt.next(); (checkstyle 4e1f8ef9)
+	private static boolean onlyReceiverInCommon(AbstractCodeFragment statement1, AbstractCodeFragment statement2, Set<String> words1, Set<String> words2) {
+		if(statement1.getMethodInvocations().size() != 1 || statement2.getMethodInvocations().size() != 1) {
+			return false;
+		}
+		AbstractCall call1 = statement1.getMethodInvocations().get(0);
+		AbstractCall call2 = statement2.getMethodInvocations().get(0);
+		if(call1.getExpression() == null || !call1.getExpression().equals(call2.getExpression()) || call1.identicalName(call2)) {
+			return false;
+		}
+		Set<String> common = new HashSet<>(words1);
+		common.retainAll(words2);
+		return words(call1.getExpression(), statement1.getLANG()).containsAll(common);
 	}
 
 	protected static boolean containsMethodSignatureOfAnonymousClass(String s, Constants LANG) {

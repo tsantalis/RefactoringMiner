@@ -6057,10 +6057,14 @@ public class ReplacementAlgorithm {
 			}
 			if(variableDeclarations1.size() > 0  && variableDeclarations2.size() > 0 && variableDeclarations1.toString().equals(variableDeclarations2.toString()) &&
 					invocationCoveringTheEntireStatement1 != null && invocationCoveringTheEntireStatement2 != null && (parentMapper == null || operationBodyMapper.isTestCallbackMapper())) {
+				//the same call initializes both declarations, thus only a declaration with the same type can be the counterpart of one of them,
+				//i.e., HttpClientRequest r1 = client.get(...) with a changed callback, and not Async async = context.async(); (enmasse 5e0e6835)
+				boolean sameCall = invocationCoveringTheEntireStatement1.identicalName(invocationCoveringTheEntireStatement2) &&
+						invocationCoveringTheEntireStatement1.getExpression() != null && invocationCoveringTheEntireStatement1.getExpression().equals(invocationCoveringTheEntireStatement2.getExpression());
 				int variableDeclarationsInOtherStatements1 = 0;
 				for(AbstractCodeFragment fragment1 : replacementInfo.getStatements1()) {
 					for(VariableDeclaration variableDeclaration : fragment1.getVariableDeclarations()) {
-						if(variableDeclarations1.get(0).getScope().overlaps(variableDeclaration.getScope())) {
+						if(variableDeclarations1.get(0).getScope().overlaps(variableDeclaration.getScope()) && (!sameCall || variableDeclarations1.get(0).equalType(variableDeclaration))) {
 							variableDeclarationsInOtherStatements1++;
 						}
 					}
@@ -6068,7 +6072,7 @@ public class ReplacementAlgorithm {
 				int variableDeclarationsInOtherStatements2 = 0;
 				for(AbstractCodeFragment fragment2 : replacementInfo.getStatements2()) {
 					for(VariableDeclaration variableDeclaration : fragment2.getVariableDeclarations()) {
-						if(variableDeclarations2.get(0).getScope().overlaps(variableDeclaration.getScope())) {
+						if(variableDeclarations2.get(0).getScope().overlaps(variableDeclaration.getScope()) && (!sameCall || variableDeclarations2.get(0).equalType(variableDeclaration))) {
 							variableDeclarationsInOtherStatements2++;
 						}
 					}

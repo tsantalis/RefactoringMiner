@@ -129,8 +129,12 @@ public class UMLModelASTReader {
 			processor.processCppFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
 		}
 		else if(PathFileUtils.isCSharpFile(filePath)) {
+			String content = byteOrderMarkAsSpace(fileContent);
+			if(CSharpFileProcessor.isGenerated(content)) {
+				return;
+			}
 			CSharpFileProcessor processor = new CSharpFileProcessor(fileModel);
-			processor.processCSharpFile(filePath, byteOrderMarkAsSpace(fileContent), astDiff);
+			processor.processCSharpFile(filePath, content, astDiff);
 		}
 		else if(PathFileUtils.isRustFile(filePath)) {
 			RustFileProcessor processor = new RustFileProcessor(fileModel);

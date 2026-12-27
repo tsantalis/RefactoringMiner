@@ -22,6 +22,7 @@ import extension.ast.visitor.LangVisitor;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.UMLClass;
 
 public class AbstractExpression extends AbstractCodeFragment {
@@ -169,7 +170,9 @@ public class AbstractExpression extends AbstractCodeFragment {
 		this.ternaryOperatorExpressions = compact(visitor.getTernaryOperatorExpressions());
 		this.lambdas = compact(visitor.getLambdas());
 		this.comprehensions = compact(visitor.getComprehensions());
-		this.expression = KotlinFlattener.flatten(expression);
+		//the tail expression of a Kotlin block is written like any other statement of the block, and has the text of a statement, unlike a Rust tail expression, which has no semicolon
+		String text = KotlinFlattener.flatten(expression);
+		this.expression = codeElementType.equals(CodeElementType.BLOCK_TAIL_EXPRESSION) && !text.endsWith(Constants.KOTLIN.STATEMENT_TERMINATION) ? text + Constants.KOTLIN.STATEMENT_TERMINATION : text;
 		this.owner = null;
 		this.lambdaOwner = null;
 	}

@@ -274,8 +274,8 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 				matchingExpressions.addAll(expression.getExpression().findExpression(s));
 			}
 			if(expression.getBody() != null) {
-				List<AbstractStatement> statements = expression.getBody().getCompositeStatement().getAllStatements();
-				for(AbstractStatement statement : statements) {
+				List<AbstractCodeFragment> statements = expression.getBody().getCompositeStatement().getAllChildren();
+				for(AbstractCodeFragment statement : statements) {
 					matchingExpressions.addAll(statement.findExpression(s));
 				}
 			}
@@ -944,7 +944,7 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 
 	public boolean isLastStatementInParentBlock() {
 		if(this instanceof AbstractExpression) {
-			return false;
+			return isBlockTailExpression();
 		}
 		CompositeStatementObject parent = getParent();
 		if(parent != null /*&& parent.getParent() != null*/) {

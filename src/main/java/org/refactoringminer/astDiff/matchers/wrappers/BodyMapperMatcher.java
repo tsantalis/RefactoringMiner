@@ -1754,7 +1754,9 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         }
         matchParentStatements(srcStatementNode, dstStatementNode, abstractCodeMapping, bodyMapper, mappingStore);
         matchEqualOperatorsOfInitializers(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
-        boolean _abstractExp = abstractCodeMapping.getFragment1() instanceof AbstractExpression || abstractCodeMapping.getFragment2() instanceof AbstractExpression;
+        //the tail expression of a block is matched like a statement, i.e., return null; -> null of if (...) { null } else { ... }
+        boolean _abstractExp = (abstractCodeMapping.getFragment1() instanceof AbstractExpression && !abstractCodeMapping.getFragment1().isBlockTailExpression()) ||
+                (abstractCodeMapping.getFragment2() instanceof AbstractExpression && !abstractCodeMapping.getFragment2().isBlockTailExpression());
         boolean _leafExp = abstractCodeMapping.getFragment1() instanceof LeafExpression || abstractCodeMapping.getFragment2() instanceof LeafExpression;
         boolean _abstractExpWithNonCompositeOwner = _abstractExp;
         if (_abstractExp){

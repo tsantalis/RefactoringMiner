@@ -229,7 +229,7 @@ public class CompositeStatementObject extends AbstractStatement {
 		return expressionList;
 	}
 
-	//the tail expression of a Rust block, its value, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }, which follows the statements of the block,
+	//the tail expression of a Rust or Kotlin block, its value, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }, which follows the statements of the block,
 	//like the default expression of a function with its body; it is not one of the expressions of the composite, which are checked or iterated by it
 	public void setTailExpression(AbstractExpression tailExpression) {
 		tailExpression.setDepth(this.getDepth() + 1);
@@ -250,6 +250,18 @@ public class CompositeStatementObject extends AbstractStatement {
 		List<AbstractCodeFragment> children = new ArrayList<>(statementList);
 		children.add(tailExpression);
 		return children;
+	}
+
+	//the statements nested in the composite at any depth, and the tail expressions of its blocks
+	public List<AbstractCodeFragment> getAllChildren() {
+		List<AbstractCodeFragment> allChildren = new ArrayList<>();
+		for(AbstractCodeFragment child : getChildren()) {
+			allChildren.add(child);
+			if(child instanceof CompositeStatementObject composite) {
+				allChildren.addAll(composite.getAllChildren());
+			}
+		}
+		return allChildren;
 	}
 
 	public void addVariableDeclaration(VariableDeclaration declaration) {

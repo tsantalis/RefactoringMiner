@@ -492,7 +492,7 @@ public class UMLModelDiff {
 		for(UMLClass umlClass : umlModel.getClassList()) {
 			for(UMLOperation operation : umlClass.getOperations()) {
 				if(operation.getBody() != null) {
-					for(AbstractStatement statement : operation.getBody().getCompositeStatement().getAllStatements()) {
+					for(AbstractCodeFragment statement : operation.getBody().getCompositeStatement().getAllChildren()) {
 						for(LeafExpression expr : statement.getVariables()) {
 							if(expr.getString().contains("." + attribute.getName())) {
 								String prefix = expr.getString().substring(0, expr.getString().lastIndexOf("." + attribute.getName()));

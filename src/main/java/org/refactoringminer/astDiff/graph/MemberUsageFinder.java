@@ -561,7 +561,7 @@ public class MemberUsageFinder {
           continue;
         }
         if (container.getBody() != null) {
-          for (AbstractStatement statement : container.getBody().getCompositeStatement().getAllStatements()) {
+          for (AbstractCodeFragment statement : container.getBody().getCompositeStatement().getAllChildren()) {
             if (statement instanceof CompositeStatementObject composite) {
               fragments.addAll(composite.getExpressions());
             } else {

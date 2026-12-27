@@ -220,7 +220,7 @@ public class KotlinOperationBody extends OperationBody {
 		this.activeVariableDeclarations = null;
 	}
 
-	private void processStatement(KtFile ktFile, String sourceFolder, String filePath, CompositeStatementObject parent, KtExpression statement, String fileContent) {
+	private void assignComments(CompositeStatementObject parent) {
 		for(UMLComment comment : comments) {
 			if(comment.getParent() != null && comment.getParent().equals(parent))
 				continue;
@@ -235,6 +235,10 @@ public class KotlinOperationBody extends OperationBody {
 				}
 			}
 		}
+	}
+
+	private void processStatement(KtFile ktFile, String sourceFolder, String filePath, CompositeStatementObject parent, KtExpression statement, String fileContent) {
+		assignComments(parent);
 		if(statement instanceof KtBlockExpression block) {
 			CompositeStatementObject child = new CompositeStatementObject(ktFile, sourceFolder, filePath, block, parent.getDepth()+1, CodeElementType.BLOCK, fileContent);
 			parent.addStatement(child);
@@ -437,15 +441,21 @@ public class KotlinOperationBody extends OperationBody {
 		}
 	}
 
-	//the statements of a block, whose last statement is marked as its tail expression, when the block is a branch of an if, when or try used as a value,
+	//the statements of a block, and its tail expression when the block is a branch of an if, when or try used as a value, as for a Rust block,
 	//i.e., builder of titleView.text = when { position < count - 1 -> { val builder = ...; builder } } (leakcanary 50b3d175)
 	private void processBlockStatements(KtFile ktFile, String sourceFolder, String filePath, CompositeStatementObject parent, KtBlockExpression block, String fileContent) {
 		List<KtExpression> statements = block.getStatements();
+		KtExpression tail = isBranchUsedAsValue(block) ? tail(statements) : null;
 		for(KtExpression statement : statements) {
-			processStatement(ktFile, sourceFolder, filePath, parent, statement, fileContent);
+			if(statement != tail) {
+				processStatement(ktFile, sourceFolder, filePath, parent, statement, fileContent);
+			}
 		}
-		if(tail(statements) != null && isBranchUsedAsValue(block) && parent.getStatements().get(parent.getStatements().size()-1) instanceof StatementObject last) {
-			last.setTailExpression(true);
+		if(tail != null) {
+			assignComments(parent);
+			AbstractExpression tailExpression = new AbstractExpression(ktFile, sourceFolder, filePath, tail, CodeElementType.BLOCK_TAIL_EXPRESSION, container, activeVariableDeclarations, fileContent);
+			parent.setTailExpression(tailExpression);
+			addStatementInVariableScopes(tailExpression);
 		}
 	}
 

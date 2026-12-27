@@ -4819,7 +4819,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	//the tail expressions of two bodies, the default expressions of operations or the expressions of closures with a body, are the values of their containers,
 	//and the tail expressions of two mapped blocks the values of the blocks: they are mapped to each other when the statement matching left them unmapped,
-	//whatever their texts, i.e., doubled -> result of a variable renamed in a Rust function
+	//i.e., doubled -> result of a variable renamed in a Rust function. A container has a single value, while a block can be mapped to one of many blocks,
+	//so the tail expressions of blocks should have something in common
 	private void mapTailExpressions(VariableDeclarationContainer container1, VariableDeclarationContainer container2, boolean isomorphic) {
 		AbstractExpression tail1 = container1.getBody() != null ? container1.getDefaultExpression() : null;
 		AbstractExpression tail2 = container2.getBody() != null ? container2.getDefaultExpression() : null;
@@ -4828,7 +4829,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		for(AbstractCodeMapping mapping : new ArrayList<>(mappings)) {
 			if(mapping instanceof CompositeStatementObjectMapping && mapping.getFragment1() instanceof CompositeStatementObject block1 &&
 					mapping.getFragment2() instanceof CompositeStatementObject block2) {
-				mapTailExpressions(block1.getTailExpression(), block2.getTailExpression(), isomorphic);
+				AbstractExpression blockTail1 = block1.getTailExpression();
+				AbstractExpression blockTail2 = block2.getTailExpression();
+				if(blockTail1 != null && blockTail2 != null && StringBasedHeuristics.somethingInCommon(blockTail1, blockTail2, mappings)) {
+					mapTailExpressions(blockTail1, blockTail2, isomorphic);
+				}
 			}
 		}
 	}
@@ -13346,7 +13351,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	private String preprocessInput(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2) {
 		String argumentizedString = new String(getArgumentizedString(leaf1));
-		if (leaf1 instanceof StatementObject && leaf2 instanceof AbstractExpression) {
+		if (leaf1 instanceof StatementObject && leaf2 instanceof AbstractExpression && !leaf2.isBlockTailExpression()) {
 			if (argumentizedString.startsWith(LANG1.RETURN_SPACE) && argumentizedString.endsWith(LANG1.STATEMENT_TERMINATION)) {
 				argumentizedString = argumentizedString.substring(LANG1.RETURN_SPACE.length(),
 						argumentizedString.lastIndexOf(LANG1.STATEMENT_TERMINATION));

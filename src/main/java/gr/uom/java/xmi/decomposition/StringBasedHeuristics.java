@@ -497,7 +497,7 @@ public class StringBasedHeuristics {
 			}
 			if(temp.endsWith(LANG1.STATEMENT_TERMINATION) && (s2.endsWith(LANG2.STATEMENT_TERMINATION) || statement2 instanceof AbstractExpression)) {
 				String ss1 = temp.substring(0, temp.length()-LANG1.STATEMENT_TERMINATION.length());
-				String ss2 = statement2 instanceof AbstractExpression ? s2 : s2.substring(0, s2.length()-LANG2.STATEMENT_TERMINATION.length());
+				String ss2 = s2.endsWith(LANG2.STATEMENT_TERMINATION) ? s2.substring(0, s2.length()-LANG2.STATEMENT_TERMINATION.length()) : s2;
 				//the Kotlin code is entirely the result of a replacement, i.e., return headerList; -> "$key: $value" with headerList -> "$key: $value"
 				boolean replacedKotlinCode = info.getReplacements().stream().map(Replacement::getAfter).anyMatch(ss2::equals);
 				for(Replacement r : info.getReplacements()) {
@@ -962,6 +962,32 @@ public class StringBasedHeuristics {
 		Set<String> argumentizedWords2 = words(info.getArgumentizedString2(), statement2.getLANG());
 		return Collections.disjoint(words1, argumentizedWords2) && Collections.disjoint(argumentizedWords1, words2) &&
 				Collections.disjoint(argumentizedWords1, argumentizedWords2);
+	}
+
+	//two tail expressions with the same text, a common word in their names, a common literal, or a renamed variable, whose declarations are mapped,
+	//unlike "" and "\n│$referenceLine" (leakcanary 50b3d175), or GetPriorityClass(handle) and Ok(()) of two unsafe blocks (nushell b6671f5c)
+	protected static boolean somethingInCommon(AbstractExpression tail1, AbstractExpression tail2, Set<AbstractCodeMapping> mappings) {
+		if(tail1.getString().equals(tail2.getString()) || !Collections.disjoint(words(tail1.getString(), tail1.getLANG()), words(tail2.getString(), tail2.getLANG()))) {
+			return true;
+		}
+		for(AbstractCodeMapping mapping : mappings) {
+			if(usesVariableDeclaredIn(tail1, mapping.getFragment1()) && usesVariableDeclaredIn(tail2, mapping.getFragment2())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//the variables declared in the body of a composite statement are not declared by the composite statement itself
+	private static boolean usesVariableDeclaredIn(AbstractExpression tail, AbstractCodeFragment statement) {
+		for(VariableDeclaration declaration : statement.getVariableDeclarations()) {
+			for(LeafExpression variable : tail.getVariables()) {
+				if(variable.getString().equals(declaration.getVariableName())) {
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 
 	//different calls on the same object, i.e., throwIt.remove(); and final ExceptionInfo ei = (ExceptionInfo)throwIt.next(); (checkstyle 4e1f8ef9)
@@ -5942,7 +5968,7 @@ public class StringBasedHeuristics {
 		if(mergeConditional) {
 			List<Replacement> compositeReplacements = info.getReplacements(ReplacementType.COMPOSITE);
 			Set<AbstractCodeFragment> mergedConditionals = new LinkedHashSet<>();
-			if(statement1 instanceof AbstractExpression) {
+			if(statement1 instanceof AbstractExpression && !statement1.isBlockTailExpression()) {
 				CompositeStatementObject owner = ((AbstractExpression)statement1).getOwner();
 				if(owner != null)
 					mergedConditionals.add(owner);
@@ -6155,7 +6181,7 @@ public class StringBasedHeuristics {
 		}
 		boolean leafConditional1 = false;
 		for(AbstractCodeFragment mergedConditional : mergedConditionals) {
-			if(mergedConditional instanceof StatementObject) {
+			if(mergedConditional instanceof StatementObject || mergedConditional.isBlockTailExpression()) {
 				leafConditional1 = true;
 				break;
 			}
@@ -6478,9 +6504,9 @@ public class StringBasedHeuristics {
 		}
 		//the returned try is a composite placed before the return statement
 		for(AbstractStatement sibling : statementWithTry.getParent().getStatements()) {
-			if(sibling instanceof TryStatementObject tryStatement && statementWithTry.getLocationInfo().subsumes(tryStatement.getLocationInfo()) && !tryStatement.getStatements().isEmpty()) {
+			if(sibling instanceof TryStatementObject tryStatement && statementWithTry.getLocationInfo().subsumes(tryStatement.getLocationInfo()) && !tryStatement.getChildren().isEmpty()) {
 				int start = statementWithTry.getString().indexOf("try");
-				AbstractStatement lastStatement = tryStatement.getStatements().get(tryStatement.getStatements().size()-1);
+				AbstractCodeFragment lastStatement = tryStatement.getChildren().get(tryStatement.getChildren().size()-1);
 				if(start == -1 || !statement.getString().startsWith(statementWithTry.getString().substring(0, start))) {
 					return false;
 				}
@@ -6502,7 +6528,7 @@ public class StringBasedHeuristics {
 			return false;
 		}
 		//a returned variable corresponds to the variable with the same name, only if their declarations correspond to each other
-		AbstractCodeFragment tail = isTailExpression(statement1) ? statement1 : statement2;
+		AbstractCodeFragment tail = statement1.isBlockTailExpression() ? statement1 : statement2;
 		String value = tail.getString().strip();
 		if(tail.getVariables().size() == 1 && tail.getVariables().get(0).getString().equals(value)) {
 			for(AbstractCodeMapping mapping : mapper.getMappings()) {
@@ -6515,14 +6541,10 @@ public class StringBasedHeuristics {
 		return true;
 	}
 
-	private static boolean isTailExpression(AbstractCodeFragment fragment) {
-		return fragment instanceof StatementObject statement && statement.isTailExpression();
-	}
-
 	//one of the statements returns the value of the other one, which is the tail expression of a branch, i.e., return builder and builder
 	public static boolean returnedTailExpression(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
-		boolean tail1 = isTailExpression(statement1);
-		if(tail1 == isTailExpression(statement2)) {
+		boolean tail1 = statement1.isBlockTailExpression();
+		if(tail1 == statement2.isBlockTailExpression()) {
 			return false;
 		}
 		AbstractCodeFragment returned = tail1 ? statement2 : statement1;

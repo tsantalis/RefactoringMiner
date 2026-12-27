@@ -166,15 +166,22 @@ public class TestStatementMappings {
 
 	@ParameterizedTest
 	@CsvSource({
+		//copied statements: leafIterator1.remove() and the statements around it are copied into the new if blocks (issue #275)
 		"https://github.com/tsantalis/RefactoringMiner.git, fbd80e76c68558ba58b62311aa1c34fb38baf53a, processLeaves, miner-fbd80e76c68558ba58b62311aa1c34fb38baf53a.txt",
+		//copied statements: nodeTextIndex++ and diffIndex++ are copied into the new else if block
 		"https://github.com/javaparser/javaparser.git, f4ce6ce924ffbd03518c64cea9b830d04f75b849, apply, javaparser-f4ce6ce924ffbd03518c64cea9b830d04f75b849.txt",
+		//copied statements: throw new NumberFormatException(str + " is not a valid number.") is copied into a new if (CodeTracker issue #32)
 		"https://github.com/apache/commons-lang.git, 50c1fdecb4ed33ec1bb0d449f294c299d5369701, createNumber, commons-lang-50c1fdecb4ed33ec1bb0d449f294c299d5369701.txt",
+		//repeated statements: the same statements are in many cases of a switch, and are matched by all the labels of their case
 		"https://github.com/hibernate/hibernate-orm.git, 15a2d5cb8b0d55c599a5fe9e7c8dbc96d66b2638, validatedQueryReturnType, hibernate-orm-15a2d5cb8b0d55c599a5fe9e7c8dbc96d66b2638.txt",
+		//repeated statements: return null is in the cases of nested switches, and an if/else if becomes a switch between two others
 		"https://github.com/hibernate/hibernate-orm.git, 3315135d90efdd4a037686f3f0106c5acf01cc51, getTypeArgument, hibernate-orm-3315135d90efdd4a037686f3f0106c5acf01cc51.txt",
+		//deleted statement: throwIt.remove() has no match, although other statements call throwIt.next() (issue #1282)
 		"https://github.com/checkstyle/checkstyle.git, 4e1f8ef98e9e43d6101a00bdecd040377472f852, checkThrowsTags, checkstyle-4e1f8ef98e9e43d6101a00bdecd040377472f852.txt",
+		//declarations matched with the assignment having the same call: Link link= new BeforeAndAfter(next) and link= new BeforeAndAfter(link) (issue #1282)
 		"https://github.com/junit-team/junit4.git, 57302f0df76fba83ba72a676bd660efeb5881af6, chain, junit4-57302f0df76fba83ba72a676bd660efeb5881af6.txt"
 	})
-	public void testCopiedStatementMappings(String url, String commitId, String containerName, String testResultFileName) throws Exception {
+	public void testStatementMappingsOfMethod(String url, String commitId, String containerName, String testResultFileName) throws Exception {
 		GitHistoryRefactoringMinerImpl miner = new GitHistoryRefactoringMinerImpl();
 		final List<String> actual = new ArrayList<>();
 		UMLModelDiff modelDiff = miner.detectAtCommitWithGitHubAPI(url, commitId, new File(REPOS));

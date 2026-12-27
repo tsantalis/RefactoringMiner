@@ -61,7 +61,7 @@ Steps:
 - [x] 4. Statements, expressions, patterns + `LangVisitor` + `CSharpASTFlattener` (milestone: method-body refactorings). Done 2026-12-14 in [e40d93db25](https://github.com/tsantalis/RefactoringMiner/commit/e40d93db25).
   - `CSharpExpressionASTBuilder` and `CSharpStatementASTBuilder` are rewritten for the v15 rules, and `BUILD_CODE` is gone: bodies, initializers, default values and attribute arguments are built.
     - The grammar's flat postfix chains (`a.b(c)[d]?.e`) become nested field accesses, calls and index accesses, as in the Java AST. Calls keep their type arguments and their argument names and modes (`name:`, `ref`, `out`). `?.` and `?[` are marked null-conditional. `out var x` declares `x`.
-    - New nodes: `LangVariableDeclarationStatement` (`int a = 1, b;`, `const`, `using var`), `LangDoStatement`, `LangLockStatement`, `LangLabeledStatement`, `LangGotoStatement`, `LangObjectCreation` (`new T(a)`, target-typed `new()`, arrays, object and collection initializers, anonymous objects), `LangCastExpression` (casts and `as`) and `LangIsExpression` (type and declaration patterns, `is null`, relational patterns).
+    - New nodes: `LangVariableDeclarationStatement` (`int a = 1, b;`, `const`, `using var`), `LangDoStatement`, `LangLockStatement`, `LangLabeledStatement`, `LangGotoStatement`, `LangObjectCreation` (`new T(a)`, target-typed `new()`, arrays, object and collection initializers; anonymous objects became `LangDictionaryLiteral` on 2026-12-27, see "object creations" below), `LangCastExpression` (casts and `as`) and `LangIsExpression` (type and declaration patterns, `is null`, relational patterns).
     - `LangTokenExpression` holds what has no node of its own (LINQ queries, `switch` and `with` expressions, interpolated strings, `typeof`, `default`, `checked`, throw expressions, open ranges): it prints its tokens with a canonical spacing, and its inner expressions and declared variables are its children.
     - Shared nodes gain C# fields that Python never sets: the `enhanced` flag and initializer expressions of `for`, the section statements of `switch`, the filter of `catch`, the body of `with` as any node.
   - The statements follow the Java model: `foreach` is an enhanced for, `lock` is a synchronized statement, `using` and `fixed` are with statements, a `switch` holds its labels and statements in order (`case 1:`, `case int n when n > 0:`, `default:`), local functions are nested operations, and `checked`/`unchecked`/`unsafe` blocks are composites of their own kind (`CHECKED_STATEMENT` `checked {`, `UNCHECKED_STATEMENT` `unchecked {`, `UNSAFE_STATEMENT` `unsafe {`), whose statements are their children; their `checked_statement`/`unsafe_statement` tree nodes hold the keyword, the braces and the statements, without a `block` node.
@@ -223,7 +223,7 @@ Steps:
     | 2026-12-26 | an assignment and the declaration of another variable calling the same function without any variable in common do not match (commit 206: 4 false Extract Method `TryGet...`) | 2,593 | 166 | 191 | 0.940 | 0.931 |
     | 2026-12-26 | a new method that only returns its parameter is not extracted (commit 213: false Extract And Move Method `GetNewSetValue`) | 2,593 | 165 | 191 | 0.940 | 0.931 |
     | 2026-12-27 | an expression moved to a new method and replaced with its call is matched with the returned expression (commit 56: Extract Method `CreateSkirtsClothingCategoryButton` and `CreateGlassesClothingCategoryButton`, commit 91: Rename Method and Change Return Type `OnTextWrite`, commit 150: Extract And Move Method `GetRelativeBeatTime`; the omitted `: void` of four labels is added) | 2,598 | 165 | 186 | 0.940 | 0.933 |
-    | 2026-12-27 | the members of an object initializer are arguments of the creation (EditorXR 29eff1b5: false Extract Variable `iVec`) | 2,598 | 164 | 186 | 0.941 | 0.933 |
+    | 2026-12-27 | [bcab8e9a7b](https://github.com/tsantalis/RefactoringMiner/commit/bcab8e9a7b): the members of an object initializer are arguments of the creation (EditorXR 29eff1b5: false Extract Variable `iVec`) | 2,598 | 164 | 186 | 0.941 | 0.933 |
   - fixes from the benchmark:
     - [f9a7f0630d](https://github.com/tsantalis/RefactoringMiner/commit/f9a7f0630d): a file starting with a byte order mark loses its first `#if`/`using` line (C#, C/C++, Kotlin), and code starting with `??` threw an exception.
     - [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68): the module class of a file was paired with a class named after the file (ISSUE-1).
@@ -275,6 +275,20 @@ Steps:
   - Replace Method With Property / Replace Property With Method (ISSUE-40, done 2026-12-17 in [db00f238e7](https://github.com/tsantalis/RefactoringMiner/commit/db00f238e7)): new refactoring types for C# and Kotlin (and Java-to-Kotlin migrations, which reported Move Code before), one per method, in both directions. A removed method is paired with the getter or setter a property gained (and a property accessor with an added method) when the signatures fit the accessor (getter: no parameters and the property type; setter: one parameter of the property type, void) and the bodies match, also when a helper was extracted from them: such an extract counts only if the expressions it turns into parameters are the arguments of its call. The refactoring extends `MoveCodeRefactoring`, so the AST diff maps the statements of the method and the accessor. `UMLClassBaseDiff.checkForMethodsReplacedWithProperties` runs before the method renames.
     - fixed with it: C# literals get the C# types `bool` and `string` (`OperationInvocation`), so `GetBooleanConfigValue(Keys.X, false)` matches `bool defaultValue`; and when another added method has as many call sites, one call site stands for all only if all call sites pass the same arguments, otherwise each call site is checked (`ExtractOperationDetection`, all languages; SmartCodesignVR 348c0edf extracted the loop instances of `SetIOStatementFieldColor(i, LIGHT_BEIGE)` only before the literal fix).
     - results: VRRefMiner commit 79 reports the 6 methods that became properties and the extracted `Get/SetBooleanConfigValue`; the literal fix recovers 17 FNs (commits 59, 109) and changes 100, 132, 135, 148, 154 and 200. The user reviewed the changed rows (ternary initializers holding the old argument are Extract Variable; commit 132 extracts TP; commit 135 Move Code `Update()` -> `ClearGrabbers` FP, an accidental match; two missed Extract Variable `destinationPosition` in commit 148; commit 132 is a Rename Method `ProcessSongList` -> `UpdateSongList` plus Extract And Move, as the call sites show, so ISSUE-55 is closed). Kotlin dataset: 7 new TPs (leakcanary 41c69a5d, 9e84be45, i.e., `fun classSequence()` -> `val classes`); TSE dataset: 6 new TPs (hadoop 87fb9777, ba7faf90, Change Variable Type at the other call sites of `assertRangeListSize`); J2K okhttp: `return http2Connection != null;` maps to the expression body of the `isMultiplexed` getter.
+  - object creations (done 2026-12-27). A creation with a written or implied type is an `ObjectCreation`; an object without a type is an anonymous class:
+
+    | C# | Model | Same as |
+    |--|--|--|
+    | `new T(a)`, target-typed `new(a)` | `ObjectCreation` with the argument `a`; the type of `new(a)` is not written, so it is an `InferredType` | Java |
+    | `new T { A = 1, [k] = v }`, `new(a) { A = 1 }` | `ObjectCreation` whose arguments are those in the parentheses followed by the text of each member, i.e., `A = 1` and `[k] = v` | the fields of a Rust `T { a: 1 }` |
+    | `new List<T> { x, y }` | `ObjectCreation`; the elements are expressions of the statement, but not arguments | |
+    | `new { A = 1, b.C }` | `UMLAnonymousClass` with the attributes `A` and `C` (the name of `b.C` is implied by its value), linked to the statement through its `AnonymousClassDeclarationObject`; there is no `ObjectCreation` | Python dictionaries, TypeScript object literals |
+
+    - [bcab8e9a7b](https://github.com/tsantalis/RefactoringMiner/commit/bcab8e9a7b): two creations can be compared by the members they set. EditorXR 29eff1b5 matches `IntVector3 iVec = new IntVector3 { … }` with `Vector4i iVec = new Vector4i { … }` in the moved method `SnapToGrid`, and no longer reports a false Extract Variable `iVec`.
+    - [f7316155c9](https://github.com/tsantalis/RefactoringMiner/commit/f7316155c9): an anonymous object is built as a `LangDictionaryLiteral`, so it uses the code of the Python dictionaries (`LangVisitor.createAnonymousClass`). A member name is not a variable of the statement, while a Python key is an expression (`CSharpLangVisitor.visitDictionaryKey`). The text of a target-typed `new() { A = 1 }` keeps its parentheses; it was the same as the text of an anonymous object.
+    - [383bbb148b](https://github.com/tsantalis/RefactoringMiner/commit/383bbb148b) (Python and C#): the body of an expression lambda is kept also when it is a literal, a collection or an anonymous object, i.e., `x => true`, `_ => 0`, `b => (b.Min, b.Max)`, `x => new { Name = x }`. Such lambdas had no expression, so their bodies were never matched.
+    - results: the last two change no refactoring in the 246 dataset commits and the 140 C# commits of sem-jiff, and no expected AST diff; they add statement matches of lambda bodies. In jellyfin 2644163f, `new { g.Key.CleanValue, … }` matches `new { g.Key.Year, … }` in the extracted method `CountByProductionYear`.
+    - tests: `CSharpFileProcessorTest.objectInitializerMembersAreArguments`, `TestPythonAttributeLambda.testLambdaReturningLiteral`.
 
 Open items found along the way:
 - the license header comments before a `#if` that wraps a whole file (Newtonsoft.Json, i.e., `ExpressionValueProvider.cs`) are unmapped in the AST diff, also at HEAD (step 7). The comments outside the types now belong to the top-level types, which maps the license headers of `DynamicUtils.cs` and `DefaultContractResolver.cs`; `ExpressionValueProvider.cs` is not rechecked.
@@ -401,7 +415,7 @@ Mostly yes. The table maps C# constructs to the existing model and names the pre
 | top-level statements | module class + module-level statements | Python modules |
 | local functions | nested operations | Python, Kotlin, TS |
 | lambdas, anonymous methods `delegate (...) {}` | `LambdaExpressionObject` | Java |
-| anonymous types `new { A = 1 }` | object literal | TS |
+| anonymous types `new { A = 1 }` | `UMLAnonymousClass` with an attribute per member (done, see "object creations" in Progress) | TS object literals, Python dictionaries |
 | LINQ query syntax | comprehension (`COMPREHENSION_*`) | Python |
 | `switch` expression, patterns (`is T x`, recursive, list, relational, `and/or/not`) | `WHEN_*` code elements; pattern variables as `VariableDeclaration` | Kotlin `when`, Python `match`, Java 16 `instanceof` patterns |
 | `using` statement / declaration, `await using` | `TRY_STATEMENT_RESOURCE` | Java try-with-resources |
@@ -428,7 +442,7 @@ Mostly yes. The table maps C# constructs to the existing model and names the pre
    - field-like `event EventHandler E;` maps to an attribute with an `event` modifier;
    - `add`/`remove` accessors map to accessor operations, like properties.
 4. **Parameter kinds** `ref`/`out`/`in`/`ref readonly`/`scoped`. `UMLParameter.kind` is "in"/"return" today. A change of kind is a signature change, but RM has no refactoring type for it.
-5. **Object and collection initializers** `new X { A = 1, B = { 2, 3 } }` and **`with` expressions** `r with { A = 1 }`. Model them as `CLASS_INSTANCE_CREATION` with initializer assignments as nested expressions; the TS object-literal handling is the closest precedent.
+5. **Object and collection initializers** `new X { A = 1, B = { 2, 3 } }` and **`with` expressions** `r with { A = 1 }`. Model them as `CLASS_INSTANCE_CREATION` with initializer assignments as nested expressions; the TS object-literal handling is the closest precedent. Done for object initializers: their members are also arguments of the creation, like the fields of a Rust struct expression (see "object creations" in Progress).
 6. **Exception filters** `catch (E e) when (cond)`: the catch clause needs a condition expression.
 7. ~~**`checked`/`unchecked`/`unsafe`/`fixed` blocks**: composite statements like `synchronized` (new `CodeElementType`s, or reuse with a keyword string).~~ Done: `fixed` is a with statement; `checked`, `unchecked` and `unsafe` blocks are `CHECKED_STATEMENT`, `UNCHECKED_STATEMENT` and `UNSAFE_STATEMENT` composites. A block whose keyword changes (`checked` → `unchecked`) or is removed (`unsafe { … }` → `{ … }`) is mapped when its statements match, and `checked` → `unchecked` is an update of the keyword in the AST diff.
 8. **Visibility combos** `protected internal` and `private protected`: `Visibility` has `INTERNAL` (from Kotlin) but no combined values. Mapping both to `PROTECTED` makes a *Change Visibility* between them invisible.
@@ -493,7 +507,7 @@ Extended:
 New:
 - `LangObjectCreation` (type, arguments, initializer; target-typed `new()`);
 - `LangArrayCreation` (rank, sizes, initializer; implicit `new[]`);
-- `LangAnonymousObjectCreation`;
+- ~~`LangAnonymousObjectCreation`~~ (an anonymous object is a `LangDictionaryLiteral`);
 - `LangCastExpression`;
 - `LangIsExpression` (pattern), `LangAsExpression`;
 - `LangSwitchExpression` + arms;
@@ -579,7 +593,7 @@ Plan: a `CSharpTreeGenerator` in `astDiff/utils`, built like `PythonTreeGenerato
 - canonical Java-like spacing (`a + b`, `f(a, b)`, `x = y;\n`);
 - keep explicit parentheses (`LangParenthesizedExpression`);
 - drop trailing commas in initializers and collection expressions;
-- print `new()` and `new T()` distinctly;
+- print `new()` and `new T()` distinctly, and keep the `()` of a target-typed `new() { A = 1 }`, as `new { A = 1 }` is an anonymous object;
 - keep verbatim and raw string text as written;
 - interpolated strings as source text;
 - normalize `this.` exactly as Java does;

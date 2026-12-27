@@ -961,7 +961,7 @@ public class ExtractOperationDetection {
 	}
 
 	private boolean extractMatchCondition(UMLOperationBodyMapper operationBodyMapper, List<AbstractCodeMapping> additionalExactMatches, boolean forNestedMapper) {
-		if(onlyReturnedParameterExtracted(operationBodyMapper)) {
+		if(onlyReturnedParameterExtracted(operationBodyMapper) || (modelDiff != null && modelDiff.switchedToAddedOverload(operationBodyMapper))) {
 			return false;
 		}
 		if(operationBodyMapper.getMappings().size() == 1) {

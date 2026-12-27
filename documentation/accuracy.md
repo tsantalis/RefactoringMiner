@@ -599,13 +599,13 @@ The refactorings reported by RefactoringMiner in these commits, also between fil
 The false negatives are the labelled methods that RefactoringMiner does not report, one instance per method, so the recall is relative to these labels.
 The TypeScript and Rust commits of sem-jiff, and the commits without an extracted or inlined method, are not included.
 
-As of **December 26, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 27, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|480  | 70  | 64  | 0.873  | 0.882|
-|Extract Method|389  | 37  | 41  | 0.913  | 0.905|
-|Extract And Move Method|41  | 20  | 10  | 0.672  | 0.804|
+|**Total**|480  | 61  | 64  | 0.887  | 0.882|
+|Extract Method|389  | 34  | 41  | 0.920  | 0.905|
+|Extract And Move Method|41  | 14  | 10  | 0.745  | 0.804|
 |Inline Method|40  | 10  |  9  | 0.800  | 0.816|
 |Move And Inline Method|10  |  3  |  4  | 0.769  | 0.714|
 
@@ -613,9 +613,9 @@ As of **December 26, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|225  | 41  | 23  | 0.846  | 0.907|
-|Extract Method|175  | 19  | 16  | 0.902  | 0.916|
-|Extract And Move Method|22  | 16  |  1  | 0.579  | 0.957|
+|**Total**|225  | 32  | 23  | 0.875  | 0.907|
+|Extract Method|175  | 16  | 16  | 0.916  | 0.916|
+|Extract And Move Method|22  | 10  |  1  | 0.688  | 0.957|
 |Inline Method|22  |  6  |  4  | 0.786  | 0.846|
 |Move And Inline Method| 6  |  0  |  2  | 1.000  | 0.750|
 

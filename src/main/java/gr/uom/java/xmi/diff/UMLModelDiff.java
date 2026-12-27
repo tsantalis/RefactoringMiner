@@ -33,6 +33,7 @@ import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfoProvider;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.AbstractCall;
+import gr.uom.java.xmi.decomposition.ReplacementUtil;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
@@ -9259,6 +9260,56 @@ public class UMLModelDiff {
 		return false;
 	}
 
+	//the caller already called an overload, which is still declared, and now calls the added overload, thus nothing is extracted from the caller,
+	//i.e., buildLogReadResult(List.of(tp0)) -> buildLogReadResult(Map.of(tp0, new LogOffsetMetadata(0, 1, 0))) (kafka ea6afaa4)
+	boolean switchedToAddedOverload(UMLOperationBodyMapper operationBodyMapper) {
+		if(!(operationBodyMapper.getContainer2() instanceof UMLOperation addedOperation)) {
+			return false;
+		}
+		UMLAbstractClass parentClass = findClassInParentModel(addedOperation.getClassName());
+		UMLAbstractClass childClass = findClassInChildModel(addedOperation.getClassName());
+		if(parentClass == null || childClass == null) {
+			return false;
+		}
+		boolean switched = false;
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			AbstractCall call1 = mapping.getFragment1().invocationCoveringEntireFragment();
+			AbstractCall call2 = mapping.getFragment2().invocationCoveringEntireFragment();
+			if(call1 == null || call2 == null || !call1.getName().equals(addedOperation.getName()) || !call2.getName().equals(addedOperation.getName()) ||
+					shareArgument(call1, call2) || shareArgument(call1, operationBodyMapper.getOperationInvocation())) {
+				return false;
+			}
+			boolean stillDeclared = false;
+			for(UMLOperation operation : parentClass.getOperations()) {
+				if(operation.getName().equals(call1.getName()) && childClass.containsOperationWithTheSameSignature(operation) &&
+						call1.matchesOperation(operation, operationBodyMapper.getContainer1(), operationBodyMapper.getClassDiff(), this)) {
+					stillDeclared = true;
+					break;
+				}
+			}
+			if(!stillDeclared) {
+				return false;
+			}
+			switched = true;
+		}
+		return switched;
+	}
+
+	//an argument of a call is passed, or used within an argument of the other call, i.e., print(checkNotNull(s).toString().toCharArray()) and print(s, getCursorPosition())
+	private static boolean shareArgument(AbstractCall call1, AbstractCall call2) {
+		if(call1.arguments().isEmpty() || call2 == null) {
+			return true;
+		}
+		for(String argument1 : call1.arguments()) {
+			for(String argument2 : call2.arguments()) {
+				if(argument1.equals(argument2) || ReplacementUtil.contains(argument1, argument2) || ReplacementUtil.contains(argument2, argument1)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	private boolean declaresCalledOperation(UMLAbstractClass umlClass, AbstractCall invocation, VariableDeclarationContainer caller, UMLAbstractClassDiff classDiff) {
 		for(UMLOperation operation : umlClass.getOperations()) {
 			if(operation.getName().equals(invocation.getName()) && invocation.matchesOperation(operation, caller, classDiff, this)) {
@@ -9424,7 +9475,7 @@ public class UMLModelDiff {
 		Constants LANG2 = operationBodyMapper.LANG2;
 		List<AbstractCodeMapping> mappingList = new ArrayList<AbstractCodeMapping>(operationBodyMapper.getMappings());
 		if(operationBodyMapper.containsOnlySystemCalls() || ExtractOperationDetection.systemCallReplacedWithDelegation(operationBodyMapper) ||
-				ExtractOperationDetection.onlyReturnedParameterExtracted(operationBodyMapper)) {
+				ExtractOperationDetection.onlyReturnedParameterExtracted(operationBodyMapper) || switchedToAddedOverload(operationBodyMapper)) {
 			return false;
 		}
 		//a constructor, which only stores its parameters in fields, initializes the instance of an extracted class, and extracts no code,

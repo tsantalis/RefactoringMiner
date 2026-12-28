@@ -160,6 +160,15 @@ public class TreeUtilFunctions {
 		return children;
 	}
 
+	//the tag of an opening or closing element, i.e., Draggable in <Draggable ...>, or null for a fragment, i.e., <>
+	public static Tree findJsxTag(Tree parent, Constants LANG) {
+		for (Tree child : parent.getChildren()) {
+			if (!child.isLeaf() || !child.getLabel().equals(child.getType().name))
+				return child.getType().name.equals(LANG.JSX_ATTRIBUTE) ? null : child;
+		}
+		return null;
+	}
+
 	public static Tree findChildByTypeAndLabel(Tree tree, String type, String label, Constants LANG) {
 		if (!tree.getChildren().isEmpty())
 		{

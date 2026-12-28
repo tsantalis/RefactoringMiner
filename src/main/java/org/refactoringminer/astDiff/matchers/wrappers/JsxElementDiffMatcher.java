@@ -107,22 +107,14 @@ public class JsxElementDiffMatcher {
 
 	//the tag of an opening or closing element, i.e., Draggable in <Draggable ...>
 	private void matchTag(Tree tag1Parent, Tree tag2Parent) {
-		Tree tag1 = tag(tag1Parent, LANG1);
-		Tree tag2 = tag(tag2Parent, LANG2);
+		Tree tag1 = TreeUtilFunctions.findJsxTag(tag1Parent, LANG1);
+		Tree tag2 = TreeUtilFunctions.findJsxTag(tag2Parent, LANG2);
 		if(tag1 == null || tag2 == null)
 			return;
 		if(tag1.isIsomorphicTo(tag2))
 			mappingStore.addMappingRecursively(tag1, tag2);
 		else if(tag1.getType().name.equals(tag2.getType().name))
 			new LeafMatcher(LANG1, LANG2).match(tag1, tag2, mappingStore);
-	}
-
-	private static Tree tag(Tree parent, Constants LANG) {
-		for(Tree child : parent.getChildren()) {
-			if(!child.isLeaf() || !child.getLabel().equals(child.getType().name))
-				return child.getType().name.equals(LANG.JSX_ATTRIBUTE) ? null : child;
-		}
-		return null;
 	}
 
 	//an attribute with a changed value keeps its name, i.e., onStop={handleStop} -> onStop={(e, data) => handleStop(e, data)}

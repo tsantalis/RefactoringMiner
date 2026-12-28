@@ -72,8 +72,46 @@ public class CustomBottomUpMatcher implements Matcher {
 					&& mappings.hasUnmappedDstChildren(mappings.getDstForSrc(t)))
 				lastChanceMatch(mappings, t, mappings.getDstForSrc(t));
 		}
+		//after the matching of the enclosing nodes, as the tags alone do not make them similar
+		for (Tree t : src.postOrder())
+			if (t.getType().name.equals(LANG1.JSX_ELEMENT) && !mappings.isSrcMapped(t))
+				matchElementOfMappedTag(mappings, t);
 		separatorMatching(mappings, src);
 		return mappings;
+	}
+
+	//the opening and the closing tag of a JSX element change together, so an element, whose one tag is mapped, is mapped along with its other tag,
+	//i.e., <PreferencesProvider value={preferencesAccess}> to <PluginWithMocks>, when </PreferencesProvider> is mapped to </PluginWithMocks> (compass 00209272 index.spec.tsx),
+	//but not the attributes and the children, which have their own counterparts
+	private void matchElementOfMappedTag(MappingStore mappings, Tree element1) {
+		Tree opening1 = TreeUtilFunctions.findChildByType(element1, LANG1.JSX_OPENING_ELEMENT);
+		Tree closing1 = TreeUtilFunctions.findChildByType(element1, LANG1.JSX_CLOSING_ELEMENT);
+		if (opening1 == null || closing1 == null)
+			return;
+		Tree mappedTag = mappings.isSrcMapped(closing1) ? mappings.getDstForSrc(closing1) : mappings.getDstForSrc(opening1);
+		Tree element2 = mappedTag != null ? mappedTag.getParent() : null;
+		if (element2 == null || !element2.getType().name.equals(LANG2.JSX_ELEMENT) || mappings.isDstMapped(element2))
+			return;
+		Tree opening2 = TreeUtilFunctions.findChildByType(element2, LANG2.JSX_OPENING_ELEMENT);
+		Tree closing2 = TreeUtilFunctions.findChildByType(element2, LANG2.JSX_CLOSING_ELEMENT);
+		if (!mappedOrUnmappedTogether(mappings, opening1, opening2) || !mappedOrUnmappedTogether(mappings, closing1, closing2))
+			return;
+		mappings.addMapping(element1, element2);
+		matchTag(mappings, opening1, opening2);
+		matchTag(mappings, closing1, closing2);
+	}
+
+	private void matchTag(MappingStore mappings, Tree tag1, Tree tag2) {
+		if (!mappings.isSrcMapped(tag1))
+			mappings.addMapping(tag1, tag2);
+		Tree name1 = TreeUtilFunctions.findJsxTag(tag1, LANG1);
+		Tree name2 = TreeUtilFunctions.findJsxTag(tag2, LANG2);
+		if (name1 != null && name2 != null && !mappings.isSrcMapped(name1) && !mappings.isDstMapped(name2) && name1.isIsoStructuralTo(name2))
+			mappings.addMappingRecursively(name1, name2);
+	}
+
+	private static boolean mappedOrUnmappedTogether(MappingStore mappings, Tree tag1, Tree tag2) {
+		return tag2 != null && (mappings.getDstForSrc(tag1) == tag2 || (!mappings.isSrcMapped(tag1) && !mappings.isDstMapped(tag2)));
 	}
 
 	//the mapped children of the candidate are all mapped with nodes outside the node, so the candidate corresponds to an enclosing node,

@@ -122,6 +122,35 @@ public abstract class AbstractCall extends LeafExpression {
 		return getName().startsWith("assume");
 	}
 
+	//the calls in the operation, which are the same as this call, but pass the parameters of the operation in the same order,
+	//i.e., Block.of((StatementObject)statement, operation, version) in blockOf(statement, operation, version) for Block.of(fragment, container, currentVersion) (code-tracker 6969d61a)
+	public List<AbstractCall> sameCallsPassingParametersOf(VariableDeclarationContainer operation) {
+		List<AbstractCall> calls = new ArrayList<>();
+		List<String> parameterNames = operation.getParameterNameList();
+		if(!parameterNames.isEmpty() && getExpression() != null) {
+			for(AbstractCall call : operation.getAllOperationInvocations()) {
+				if(call.identicalName(this) && getExpression().equals(call.getExpression()) && call.passesParameters(parameterNames)) {
+					calls.add(call);
+				}
+			}
+		}
+		return calls;
+	}
+
+	//a parameter might be cast to another type
+	private boolean passesParameters(List<String> parameterNames) {
+		if(arguments().size() != parameterNames.size()) {
+			return false;
+		}
+		for(int i=0; i<parameterNames.size(); i++) {
+			String argument = arguments().get(i);
+			if(!argument.equals(parameterNames.get(i)) && !(argument.startsWith("(") && argument.endsWith(")" + parameterNames.get(i)))) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public LeafExpression asLeafExpression() {
 		return new LeafExpression(getString(), getLocationInfo());
 	}

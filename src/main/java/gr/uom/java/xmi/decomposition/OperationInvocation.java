@@ -1037,7 +1037,7 @@ public class OperationInvocation extends AbstractCall {
     		return true;
     	}
     	//two types imported from the same package might be related, although their hierarchy is not in the model, i.e., isAddedInAnonymousClass(AbstractCodeFragment newStatement, ...)
-    	//called with CompositeStatementObject composite, both imported from gr.uom.java.xmi.decomposition (code-tracker 6969d61a)
+    	//called with CompositeStatementObject composite, both imported from gr.uom.java.xmi.decomposition (code-tracker 6969d61a), or in the partial models created by CodeTracker
     	if(classDiff != null) {
     		List<UMLImport> imports = classDiff.getNextClass().getImportedTypes();
 			String qualifiedType1Prefix = null;

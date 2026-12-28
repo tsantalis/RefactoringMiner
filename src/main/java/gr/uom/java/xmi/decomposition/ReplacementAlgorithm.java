@@ -6295,22 +6295,7 @@ public class ReplacementAlgorithm {
 				return false;
 			}
 			UMLOperation addedOperation = classDiff.matchesOperation(invocationCoveringTheEntireStatement2, classDiff.getAddedOperations(), container2);
-			return addedOperation != null && addedOperation.getAllOperationInvocations().stream().anyMatch(call -> call.identicalName(invocationCoveringTheEntireStatement1) &&
-					call.getExpression() != null && call.getExpression().equals(invocationCoveringTheEntireStatement1.getExpression()) && passesParameters(call, addedOperation.getParameterNameList()));
-		}
-
-		//the arguments of the call are the parameters in the same order, and might be cast to another type
-		private static boolean passesParameters(AbstractCall call, List<String> parameterNames) {
-			if(parameterNames.isEmpty() || call.arguments().size() != parameterNames.size()) {
-				return false;
-			}
-			for(int i=0; i<parameterNames.size(); i++) {
-				String argument = call.arguments().get(i);
-				if(!argument.equals(parameterNames.get(i)) && !(argument.startsWith("(") && argument.endsWith(")" + parameterNames.get(i)))) {
-					return false;
-				}
-			}
-			return true;
+			return addedOperation != null && !invocationCoveringTheEntireStatement1.sameCallsPassingParametersOf(addedOperation).isEmpty();
 		}
 
 		private Set<Replacement> matchReturnStatements() throws RefactoringMinerTimedOutException {

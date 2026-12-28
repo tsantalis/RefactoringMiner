@@ -560,10 +560,7 @@ public class ExtractOperationDetection {
 		if(nestedMapper != null && !containsRefactoringWithIdenticalMappings(refactorings, nestedMapper)) {
 			additionalExactMatches.addAll(nestedMapper.getExactMatches());
 			if(extractMatchCondition(nestedMapper, new ArrayList<AbstractCodeMapping>(), true) && (extractMatchCondition(operationBodyMapper, additionalExactMatches, true) || node.getOriginalOperation().delegatesTo(node.getInvokedOperation(), classDiff, modelDiff) != null)) {
-				List<AbstractCall> nestedMatchingInvocations = matchingInvocations(node.getInvokedOperation(), node.getOriginalOperation().getAllOperationInvocations(), node.getOriginalOperation());
-				ExtractOperationRefactoring nestedRefactoring = new ExtractOperationRefactoring(nestedMapper, mapper.getContainer2(), nestedMatchingInvocations);
-				refactorings.add(nestedRefactoring);
-				operationBodyMapper.addChildMapper(nestedMapper);
+				addNestedRefactoring(nestedMapper, mapper, operationBodyMapper, refactorings, node);
 				//each call of the extracted operation replaces another copy of the code, i.e., the second call of isAddedInAnonymousClass does not extract the first copy to addIfEqual again (code-tracker 6969d61a)
 				if(severalCalls) {
 					for(AbstractCodeMapping mapping : nestedMapper.getMappings()) {
@@ -590,8 +587,79 @@ public class ExtractOperationDetection {
 						}
 					}
 				}
+				extractReplacedCall(nestedMapper, mapper, operationBodyMapper, refactorings, node);
 			}
 		}
+	}
+
+	private ExtractOperationRefactoring addNestedRefactoring(UMLOperationBodyMapper nestedMapper, UMLOperationBodyMapper mapper, UMLOperationBodyMapper operationBodyMapper,
+			List<ExtractOperationRefactoring> refactorings, CallTreeNode node) throws RefactoringMinerTimedOutException {
+		List<AbstractCall> nestedMatchingInvocations = matchingInvocations(node.getInvokedOperation(), node.getOriginalOperation().getAllOperationInvocations(), node.getOriginalOperation());
+		ExtractOperationRefactoring nestedRefactoring = new ExtractOperationRefactoring(nestedMapper, mapper.getContainer2(), nestedMatchingInvocations);
+		refactorings.add(nestedRefactoring);
+		operationBodyMapper.addChildMapper(nestedMapper);
+		return nestedRefactoring;
+	}
+
+	//the call in an extracted statement is replaced with the nested call, whose operation makes the replaced call,
+	//i.e., Block.of(fragment, container, currentVersion) in the statement extracted to addIfEqual is replaced with blockOf(statement, container, currentVersion),
+	//which returns Block.of((CompositeStatementObject) statement, container, version) (code-tracker 6969d61a)
+	private void extractReplacedCall(UMLOperationBodyMapper nestedMapper, UMLOperationBodyMapper mapper, UMLOperationBodyMapper operationBodyMapper,
+			List<ExtractOperationRefactoring> refactorings, CallTreeNode node) throws RefactoringMinerTimedOutException {
+		List<UMLOperationBodyMapper> callerMappers = new ArrayList<>(operationBodyMapper.getChildMappers());
+		callerMappers.add(operationBodyMapper);
+		for(UMLOperationBodyMapper callerMapper : callerMappers) {
+			if(!callerMapper.getContainer2().equals(node.getOriginalOperation())) {
+				continue;
+			}
+			for(AbstractCodeMapping mapping : callerMapper.getMappings()) {
+				for(Replacement r : mapping.getReplacements()) {
+					if(r instanceof MethodInvocationReplacement replacement && replacement.getInvokedOperationAfter().getLocationInfo().equals(node.getInvocation().getLocationInfo())) {
+						AbstractCall replacedCall = replacement.getInvokedOperationBefore();
+						List<AbstractCall> movedCalls = replacedCall.sameCallsPassingParametersOf(node.getInvokedOperation());
+						//each call is for another type of the argument, i.e., Block.of((CompositeStatementObject) statement, ...) and Block.of((StatementObject) statement, ...)
+						if(movedCalls.size() > 1) {
+							movedCalls.removeIf(call -> !sameArgumentTypes(replacedCall, mapper.getContainer1(), call, node.getInvokedOperation()));
+						}
+						if(movedCalls.size() == 1) {
+							AbstractCall movedCall = movedCalls.get(0);
+							for(AbstractCodeMapping nestedMapping : new ArrayList<>(nestedMapper.getMappings())) {
+								nestedMapper.removeMapping(nestedMapping);
+							}
+							nestedMapper.addMapping(new LeafMapping(replacedCall.asLeafExpression(), movedCall.asLeafExpression(), mapper.getContainer1(), node.getInvokedOperation()));
+							addNestedRefactoring(nestedMapper, mapper, operationBodyMapper, refactorings, node).mapArgumentsOfReplacedCall(mapping, replacedCall, node.getInvocation(), movedCall);
+							return;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	private static boolean sameArgumentTypes(AbstractCall call1, VariableDeclarationContainer container1, AbstractCall call2, VariableDeclarationContainer container2) {
+		for(int i=0; i<call1.arguments().size(); i++) {
+			String type1 = argumentType(call1, i, container1);
+			String type2 = argumentType(call2, i, container2);
+			if(type1 != null && type2 != null && !type1.equals(type2)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	//the type to which the argument is cast, or the type of the variable passed as argument
+	private static String argumentType(AbstractCall call, int index, VariableDeclarationContainer container) {
+		String argument = call.arguments().get(index);
+		String castType = ExtractOperationRefactoring.castType(argument);
+		if(castType != null) {
+			return castType;
+		}
+		for(VariableDeclaration declaration : container.variableDeclarationMap().getOrDefault(argument, Set.of())) {
+			if(declaration.getType() != null && declaration.getScope().subsumes(call.getLocationInfo())) {
+				return declaration.getType().toString();
+			}
+		}
+		return null;
 	}
 
 	//the call of the added overload resolved to an operation with default parameter values, i.e., fun start(port: Int = 0) -> start()

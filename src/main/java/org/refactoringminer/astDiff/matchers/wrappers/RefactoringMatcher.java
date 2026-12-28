@@ -157,6 +157,8 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                 }
                 if(!ambiguousArgumentMappings(refactoringList, refactoring))
                     new ArgumentMappingsMatcher(optimizationData, extractOperationRefactoring.getArgumentMappings()).match(srcTree, dstTree, mappingStore);
+                //never ambiguous, as the arguments are paired by their position, i.e., both copies of the code extracted to addIfEqual() call blockOf(statement, ...) (code-tracker 6969d61a)
+                new ArgumentMappingsMatcher(optimizationData, extractOperationRefactoring.getReplacedCallArgumentMappings()).match(srcTree, dstTree, mappingStore);
             } else if (refactoring instanceof InlineOperationRefactoring) {
                 InlineOperationRefactoring inlineOperationRefactoring = (InlineOperationRefactoring) refactoring;
                 UMLOperationBodyMapper bodyMapper = inlineOperationRefactoring.getBodyMapper();

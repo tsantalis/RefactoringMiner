@@ -31,7 +31,11 @@ public class ArgumentMappingsMatcher extends OptimizationAwareMatcher {
             Constants LANG2 = new Constants(expressionMapping.getFragment2().getLocationInfo().getFilePath());
             Tree t1 = TreeUtilFunctions.findByLocationInfo(srcTree,expressionMapping.getFragment1().getLocationInfo(),LANG1);
             Tree t2 = TreeUtilFunctions.findByLocationInfo(dstTree,expressionMapping.getFragment2().getLocationInfo(),LANG2);
-            new LeafMatcher(LANG1, LANG2).match(t1,t2,optimizationData.getSubtreeMappings());
+            //the leaf matcher does not match a renamed variable, i.e., the argument fragment replaced with the argument statement (code-tracker 6969d61a)
+            if(t1 != null && t2 != null && t1.isLeaf() && t2.isLeaf() && t1.getType().name.equals(t2.getType().name))
+                optimizationData.getSubtreeMappings().addMapping(t1, t2);
+            else
+                new LeafMatcher(LANG1, LANG2).match(t1,t2,optimizationData.getSubtreeMappings());
         }
     }
 }

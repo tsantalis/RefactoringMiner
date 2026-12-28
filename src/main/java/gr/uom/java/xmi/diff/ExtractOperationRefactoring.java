@@ -49,6 +49,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 	private UMLOperationBodyMapper bodyMapper;
 	private Map<String, String> parameterToArgumentMap;
 	private List<AbstractCodeMapping> argumentMappings;
+	private final List<AbstractCodeMapping> replacedCallArgumentMappings = new ArrayList<AbstractCodeMapping>();
 	private final Constants LANG1;
 	private final Constants LANG2;
 
@@ -365,6 +366,41 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 				}
 			}
 		}
+	}
+
+	//the arguments of a call moved to the extracted operation are mapped with the arguments of the call replacing it, i.e., fragment and currentVersion in
+	//Block.of(fragment, container, currentVersion) with statement and currentVersion in blockOf(statement, container, currentVersion) (code-tracker 6969d61a),
+	//unless they are cast to the same type in the moved call, i.e., (StatementObject)fragment is mapped with (StatementObject)statement
+	void mapArgumentsOfReplacedCall(AbstractCodeMapping callSite, AbstractCall replacedCall, AbstractCall invocation, AbstractCall movedCall) {
+		for(int i=0; i<replacedCall.arguments().size() && i<invocation.arguments().size(); i++) {
+			String castType = castType(replacedCall.arguments().get(i));
+			if(castType != null && castType.equals(castType(movedCall.arguments().get(i)))) {
+				continue;
+			}
+			LeafExpression argument1 = argument(callSite.getFragment1(), replacedCall, i);
+			LeafExpression argument2 = argument(callSite.getFragment2(), invocation, i);
+			if(argument1 != null && argument2 != null) {
+				replacedCallArgumentMappings.add(new LeafMapping(argument1, argument2, callSite.getOperation1(), callSite.getOperation2()));
+			}
+		}
+	}
+
+	public List<AbstractCodeMapping> getReplacedCallArgumentMappings() {
+		return replacedCallArgumentMappings;
+	}
+
+	private static LeafExpression argument(AbstractCodeFragment fragment, AbstractCall call, int index) {
+		for(LeafExpression expression : fragment.findExpression(call.arguments().get(index))) {
+			if(call.getLocationInfo().subsumes(expression.getLocationInfo())) {
+				return expression;
+			}
+		}
+		return null;
+	}
+
+	//the type to which the argument of a call is cast, i.e., StatementObject in (StatementObject)fragment
+	static String castType(String argument) {
+		return argument.startsWith("(") && argument.contains(")") ? argument.substring(1, argument.indexOf(")")) : null;
 	}
 
 	//an argument passed to the extracted operation by the operation calling it, which is extracted too, is mapped at the call of the outer operation,

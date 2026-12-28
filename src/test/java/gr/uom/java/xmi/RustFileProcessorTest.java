@@ -14,7 +14,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.diff.UMLClassDiff;
+import gr.uom.java.xmi.diff.UMLPreprocessorStatementListDiff;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
@@ -1132,6 +1134,46 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("#[cfg(unix)]", "#[cfg(windows)]"), variants.stream().map(UMLClass::getPreprocessorBranch).toList());
 		assertEquals(List.of(1, 0), variants.stream().map(umlClass -> umlClass.getOperations().size()).toList());
 		assertEquals(null, classNamed(model(Map.of(FILE, unix)), "geo.shapes.__module__").getOperations().get(0).getPreprocessorBranch());
+	}
+
+	//the #[cfg] of the statements, blocks, match arms and arguments in a body are the preprocessor statements of the class, and not in the text of the statements,
+	//so that a changed condition does not change the statement (D9); those of the items declared in the body are annotations
+	@Test
+	public void cfgOfStatementsAreDirectives() throws Exception {
+		String source = """
+				fn run(p: u32) {
+				    #[cfg(unix)]
+				    let size = 10;
+				    #[cfg(unix)]
+				    log(p, size);
+				    #[cfg(windows)]
+				    {
+				        close(size);
+				    }
+				    match p {
+				        #[cfg(any(unix, loom))]
+				        1 => one(),
+				        _ => call(p, #[cfg(loom)] size),
+				    }
+				    with_settings!({ a => b }, {
+				        #[cfg(not(unix))]
+				        inner(p);
+				    });
+				    #[cfg(test)]
+				    fn helper() {}
+				}
+				""";
+		UMLClass module = classNamed(model(Map.of(FILE, source)), "geo.shapes.__module__");
+		assertEquals(List.of("2 unix", "4 unix", "6 windows", "11 any(unix, loom)", "13 loom", "16 not(unix)"), module.getPreprocessorStatements().stream()
+				.map(statement -> statement.getLocationInfo().getStartLine() + " " + statement.getValue().get()).toList());
+		String after = source.replace("#[cfg(unix)]\n    log", "#[cfg(windows)]\n    log");
+		UMLClassDiff classDiff = model(Map.of(FILE, source)).diff(model(Map.of(FILE, after))).getCommonClassDiffList().get(0);
+		UMLPreprocessorStatementListDiff directives = classDiff.getPreprocessorStatementListDiff().get();
+		assertEquals(List.of("#[cfg] unix -> #[cfg] windows"), directives.getChangedStatements().stream().map(pair -> pair.getLeft() + " -> " + pair.getRight()).toList());
+		assertEquals(List.of(5, 0, 0), List.of(directives.getCommonStatements().size(), directives.getAddedStatements().size(), directives.getRemovedStatements().size()));
+		AbstractCodeMapping log = classDiff.getOperationBodyMapperList().get(0).getMappings().stream().filter(mapping -> mapping.getFragment1().getString().startsWith("log")).findFirst().get();
+		assertEquals(List.of("log(p, size);\n", "log(p, size);\n"), List.of(log.getFragment1().getString(), log.getFragment2().getString()));
+		assertEquals(List.of(5, 5), List.of(log.getFragment1().getLocationInfo().getStartLine(), log.getFragment2().getLocationInfo().getStartLine()));
 	}
 
 	//the paired functions with their lines, and the lines of the added ones

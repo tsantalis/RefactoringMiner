@@ -38,6 +38,7 @@ import extension.umladapter.UMLAdapterUtil;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.RustMacroArguments;
+import gr.uom.java.xmi.decomposition.RustMacroArm;
 import gr.uom.java.xmi.decomposition.RustOperationBody;
 import gr.uom.java.xmi.decomposition.RustVisitor;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
@@ -58,6 +59,8 @@ public class RustFileProcessor {
 	private final List<PendingImpl> impls = new ArrayList<>();
 	//the code of the file compiled under a condition
 	private final List<Condition> conditions = new ArrayList<>();
+	//the #[cfg] of the statements in the functions of the file
+	private final List<UMLPreprocessorStatement> preprocessorStatements = new ArrayList<>();
 
 	//a module of the file: the file itself or an inline module, with its package, module class and imports
 	private record Module(String packageName, UMLClass moduleClass, List<UMLImport> imports) {}
@@ -95,8 +98,54 @@ public class RustFileProcessor {
 		for(UMLClass part : partsOfFile.values()) {
 			umlModel.addClass(part);
 		}
+		List<UMLClass> classes = umlModel.getClassList().subList(classesBefore, umlModel.getClassList().size());
 		if(!conditions.isEmpty()) {
-			identifyVariants(umlModel.getClassList().subList(classesBefore, umlModel.getClassList().size()));
+			identifyVariants(classes);
+		}
+		distributePreprocessorStatements(classes);
+	}
+
+	//the #[cfg] of a statement belongs to the class of the function having it in its body
+	private void distributePreprocessorStatements(List<UMLClass> classes) {
+		preprocessorStatements.sort(Comparator.comparingInt(statement -> statement.getLocationInfo().getStartOffset()));
+		for(UMLPreprocessorStatement statement : preprocessorStatements) {
+			for(UMLClass umlClass : classes) {
+				for(UMLOperation operation : umlClass.getOperations()) {
+					if(operation.getLocationInfo().subsumes(statement.getLocationInfo())) {
+						statement.setEnclosingFunction(operation);
+						umlClass.addPreprocessorStatement(statement);
+					}
+				}
+			}
+		}
+	}
+
+	//the #[cfg] in the body of a function, i.e., of a let, block, match arm or argument, with the code that is conditional as its block;
+	//those of the items declared in it are annotations
+	private void addPreprocessorStatements(RustSyntaxNode node) {
+		for(RustSyntaxNode child : node.children()) {
+			if(child.isToken()) {
+				continue;
+			}
+			AstNode ast = RustAst.cast(child);
+			if(ast instanceof Attr attr) {
+				if(attr.meta() instanceof RustAst.CfgMeta cfg && cfg.cfgPredicate() != null) {
+					UMLPreprocessorStatement statement = new UMLPreprocessorStatement(location(attr, CodeElementType.PREPROCESSOR_DIRECTIVE), UMLPreprocessorStatement.Directive.CFG,
+							canonicalText(cfg.cfgPredicate().syntax()));
+					statement.setBlockText(fileContent.substring(child.start(), node.end()));
+					preprocessorStatements.add(statement);
+				}
+			}
+			else if(!(ast instanceof Item) || ast instanceof RustAst.MacroCall || ast instanceof RustAst.Use || ast instanceof RustAst.Const || ast instanceof RustAst.Static) {
+				addPreprocessorStatements(child);
+			}
+		}
+		if(node.kind() == SyntaxKind.MACRO_CALL) {
+			RustMacroArguments arguments = RustMacroArguments.of(node, fileContent);
+			if(arguments != null) {
+				arguments.arguments().forEach(this::addPreprocessorStatements);
+			}
+			RustMacroArm.of(node, fileContent).forEach(arm -> addPreprocessorStatements(arm.body()));
 		}
 	}
 
@@ -637,6 +686,10 @@ public class RustFileProcessor {
 			}
 		}
 		if(fn.body() != null) {
+			int cfg = fileContent.indexOf("cfg(", locationInfo.getStartOffset());
+			if(cfg != -1 && cfg < locationInfo.getEndOffset()) {
+				addPreprocessorStatements(fn.body().syntax());
+			}
 			RustAst.Expr expression = bodyExpression(fn.body());
 			if(expression != null) {
 				Map<String, Set<VariableDeclaration>> activeParameters = new HashMap<>();

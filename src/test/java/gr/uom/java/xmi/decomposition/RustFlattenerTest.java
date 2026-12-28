@@ -75,9 +75,19 @@ public class RustFlattenerTest {
 		assertCanonical("v.iter().find(|&&S { a, .. }| a > 0);");
 	}
 
+	//the attributes of a statement are not in its text, and neither is a #[cfg] in it, which is a preprocessor statement
+	@Test
+	public void attributesOfStatements() {
+		assertEquals("log(p);", flatten("#[cfg(unix)]\n    log(p);"));
+		assertEquals("a.b().c();", flatten("#[expect(deprecated)]\n    a.b().c();"));
+		assertEquals("return f(a, c);", flatten("#[cfg(unix)]\n    return f(a, #[cfg(loom)] c);"));
+		assertEquals("let x = match y { A => 1, _ => 2 };", flatten("let x = match y { #[cfg(unix)] A => 1, _ => 2 };"));
+		assertCanonical("f(#[expect(deprecated)] a);");
+	}
+
 	@Test
 	public void itemsInBodies() {
-		assertCanonical("struct T { #[cfg(unix)] #[serde(skip)] a: u8 }");
+		assertCanonical("struct T { #[serde(skip)] a: u8 }");
 		assertCanonical("struct S { pub(crate) a: L }");
 		assertCanonical("macro_rules! m { () => {} }");
 		assertCanonical("use std::{fmt, io::Read};");

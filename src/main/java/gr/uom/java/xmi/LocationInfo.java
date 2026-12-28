@@ -205,13 +205,7 @@ public class LocationInfo {
 		this.sourceFolder = sourceFolder;
 		this.filePath = filePath;
 		this.codeElementType = codeElementType;
-		RustSyntaxNode first = null;
-		for(RustSyntaxNode child : node.isToken() ? List.of(node) : node.children()) {
-			if(child.isToken() ? !child.kind().isTrivia() : child.kind() != SyntaxKind.DOC_COMMENT && child.kind() != SyntaxKind.ATTR) {
-				first = child.isToken() ? child : child.firstToken();
-				break;
-			}
-		}
+		RustSyntaxNode first = firstTokenAfterAttributes(node);
 		while(first != null && first.start() < node.end() && first.kind().isTrivia()) {
 			first = first.nextToken();
 		}
@@ -228,6 +222,19 @@ public class LocationInfo {
 		this.startColumn = computeColumn(fileContent, startOffset);
 		this.endColumn = computeColumn(fileContent, Math.max(startOffset, endOffset - 1));
 		this.compilationUnitLength = computeCompilationUnitLength(fileContent);
+	}
+
+	//the first token after the attributes and doc comments of the node, also when they belong to the expression it starts with, i.e., log of #[cfg(unix)] log(p);
+	private static RustSyntaxNode firstTokenAfterAttributes(RustSyntaxNode node) {
+		if(node.isToken()) {
+			return node;
+		}
+		for(RustSyntaxNode child : node.children()) {
+			if(child.isToken() ? !child.kind().isTrivia() : child.kind() != SyntaxKind.DOC_COMMENT && child.kind() != SyntaxKind.ATTR) {
+				return firstTokenAfterAttributes(child);
+			}
+		}
+		return null;
 	}
 
 	public LocationInfo(String sourceFolder, String filePath, ISwc4jAst node, CodeElementType codeElementType, String fileContent) {

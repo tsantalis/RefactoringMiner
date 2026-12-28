@@ -37,7 +37,8 @@ public class RustFlattener {
 	private static final Set<SyntaxKind> NO_SPACE_BEFORE = EnumSet.of(SyntaxKind.R_PAREN, SyntaxKind.R_BRACK, SyntaxKind.L_PAREN, SyntaxKind.L_BRACK,
 			SyntaxKind.DOT, SyntaxKind.COLON2, SyntaxKind.QUESTION, SyntaxKind.COMMA, SyntaxKind.SEMICOLON, SyntaxKind.COLON, SyntaxKind.DOT2, SyntaxKind.DOT2EQ);
 
-	//the node without the attributes and doc comments at its start, which are nodes before it in the trees of the AST diff
+	//the node without the attributes and doc comments at its start, which are nodes before it in the trees of the AST diff, also when they belong to the expression
+	//it starts with, i.e., #[cfg(unix)] log(p); and without the #[cfg] in it, i.e., of a match arm, which are the preprocessor statements of the class (D9)
 	private void print(RustSyntaxNode node, boolean top) {
 		if(node.isToken()) {
 			token(node);
@@ -51,12 +52,16 @@ public class RustFlattener {
 			if(start && !child.isToken() && (child.kind() == SyntaxKind.ATTR || child.kind() == SyntaxKind.DOC_COMMENT)) {
 				continue;
 			}
-			if(child.isToken() && child.kind().isTrivia()) {
+			if((child.isToken() && child.kind().isTrivia()) || isCfg(child)) {
 				continue;
 			}
+			print(child, start);
 			start = false;
-			print(child, false);
 		}
+	}
+
+	private static boolean isCfg(RustSyntaxNode node) {
+		return node.kind() == SyntaxKind.ATTR && node.children().stream().anyMatch(child -> child.kind() == SyntaxKind.CFG_META);
 	}
 
 	//a macro call whose arguments parse as expressions, printed with the arguments as expressions, i.e., vec![1, 2] and println!("{}", x)

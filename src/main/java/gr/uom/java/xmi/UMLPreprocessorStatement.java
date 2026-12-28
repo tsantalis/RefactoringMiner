@@ -26,7 +26,9 @@ public class UMLPreprocessorStatement implements LocationInfoProvider {
 		ENDREGION("#endregion"),
 		WARNING("#warning"),
 		NULLABLE("#nullable"),
-		LINE("#line");
+		LINE("#line"),
+		//the Rust attribute that makes a statement conditional, i.e., #[cfg(unix)] of #[cfg(unix)] log(p);
+		CFG("#[cfg]");
 
 		private String name;
 
@@ -127,11 +129,11 @@ public class UMLPreprocessorStatement implements LocationInfoProvider {
 	}
 
 	public boolean isOpeningConditional() {
-		return type == Directive.IF || type == Directive.IFDEF || type == Directive.IFNDEF;
+		return type == Directive.IF || type == Directive.IFDEF || type == Directive.IFNDEF || type == Directive.CFG;
 	}
 
 	public boolean isConditional() {
-		return type == Directive.IF || type == Directive.IFDEF || type == Directive.IFNDEF || type == Directive.ELIF || type == Directive.ELSE;
+		return isOpeningConditional() || type == Directive.ELIF || type == Directive.ELSE;
 	}
 
 	public String toString() {

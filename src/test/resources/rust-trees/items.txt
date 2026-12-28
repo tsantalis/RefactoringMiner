@@ -308,11 +308,7 @@
 7 raw 678 681 raw
 7 const 682 687 const
 7 identifier 688 689 y
-1 line_comment 694 708
-2 // 694 696 //
-2 outer_doc_comment_marker 696 697
-3 / 696 697 /
-2 doc_comment 697 708  outer doc\n
+1 line_comment 694 707 /// outer doc
 1 attribute_item 708 731
 2 # 708 709 #
 2 attribute 710 730
@@ -354,8 +350,7 @@
 6 < 792 793 <
 6 primitive_type 793 795 u8
 6 > 795 796 >
-1 line_comment 799 807
-2 // 799 801 //
+1 line_comment 799 807 // plain
 1 impl_item 808 966
 2 impl 808 812 impl
 2 type_parameters 812 815

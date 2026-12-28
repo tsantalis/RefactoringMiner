@@ -26,7 +26,7 @@ import extension.base.lang.rust.SyntaxKind;
 public class RustTreeGenerator {
 	//the anonymous tokens removed by the gumtree rules
 	private static final Set<String> IGNORED = Set.of(";", ".", ",", "(", ")", "{", "}", "[", "]", "::", ":", "fn", "->");
-	private static final Set<String> FLATTENED = Set.of("string_literal", "scoped_identifier", "visibility_modifier");
+	private static final Set<String> FLATTENED = Set.of("string_literal", "scoped_identifier", "visibility_modifier", "line_comment", "block_comment");
 	private static final Set<String> PRIMITIVE_TYPES = Set.of("u8", "i8", "u16", "i16", "u32", "i32", "u64", "i64", "u128", "i128",
 			"isize", "usize", "f32", "f64", "bool", "str", "char");
 	//the keywords of the token trees of tree-sitter-rust, the other words are identifiers
@@ -2414,43 +2414,10 @@ public class RustTreeGenerator {
 		return ancestors.get(ancestors.size() - 1);
 	}
 
-	//a line comment or a block comment, with the doc comment markers and contents of tree-sitter
+	//a line comment or a block comment, a leaf with its text as in the trees of the other languages; the range of a /// or //! comment does not include
+	//the newline, which it includes in tree-sitter-rust, so that it is the range of the comment in the model
 	private Node comment(RustSyntaxNode token) {
-		String text = text(token);
-		int start = token.start();
-		int end = token.end();
-		if(text.startsWith("//")) {
-			Node comment = new Node("line_comment").add(leaf("//", start, start + 2));
-			boolean outer = text.startsWith("///") && !text.startsWith("////");
-			boolean inner = text.startsWith("//!");
-			if(outer || inner) {
-				//the doc comment of tree-sitter includes the newline
-				int docEnd = end;
-				if(content.startsWith("\r\n", end)) {
-					docEnd += 2;
-				}
-				else if(content.startsWith("\n", end)) {
-					docEnd++;
-				}
-				comment.add(new Node(outer ? "outer_doc_comment_marker" : "inner_doc_comment_marker").add(leaf(outer ? "/" : "!", start + 2, start + 3)));
-				comment.add(leaf("doc_comment", start + 3, docEnd));
-				return fixed(comment, start, docEnd);
-			}
-			return fixed(comment, start, end);
-		}
-		Node comment = new Node("block_comment").add(leaf("/*", start, start + 2));
-		boolean outer = text.startsWith("/**") && !text.startsWith("/***") && !text.equals("/**/");
-		boolean inner = text.startsWith("/*!");
-		if(outer || inner) {
-			comment.add(leaf(outer ? "outer_doc_comment_marker" : "inner_doc_comment_marker", start + 2, start + 3));
-			if(end - 2 > start + 3) {
-				comment.add(leaf("doc_comment", start + 3, end - 2));
-			}
-		}
-		if(text.endsWith("*/") && text.length() >= 4) {
-			comment.add(leaf("*/", end - 2, end));
-		}
-		return fixed(comment, start, end);
+		return leaf(text(token).startsWith("//") ? "line_comment" : "block_comment", token.start(), token.end());
 	}
 
 	private Tree toTree(Node node, TreeContext context) {

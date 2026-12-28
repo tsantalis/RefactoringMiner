@@ -332,6 +332,10 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 return;
             if (srcStatementNode.getType().name.equals(dstStatementNode.getType().name)) {
                 mappingStore.addMapping(srcStatementNode,dstStatementNode);
+                //the statements of two Rust expressions without a ;, i.e., if x { ... } and match x { ... }
+                if(LANG1.isRust() && LANG2.isRust() && srcStatementNode.getParent().getType().name.equals(LANG1.EXPRESSION_STATEMENT) && dstStatementNode.getParent().getType().name.equals(LANG2.EXPRESSION_STATEMENT)) {
+                    mappingStore.addMapping(srcStatementNode.getParent(), dstStatementNode.getParent());
+                }
                 if(isStatementBlock(srcStatementNode, LANG1) && isStatementBlock(dstStatementNode, LANG2)) {
                     matchBraces(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2);
                 }

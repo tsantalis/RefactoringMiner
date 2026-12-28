@@ -118,6 +118,17 @@ public class Helpers {
     }
     //the C# attribute list holding a mapped attribute, with its brackets, i.e., [ and ] of [Obsolete("old")], when both attributes are in attribute lists
     public static void matchAttributeLists(Tree srcAttribute, Tree dstAttribute, Constants LANG1, Constants LANG2, ExtendedMultiMappingStore mappingStore) {
+        //the Rust attribute inside its #[ ], and its arguments, i.e., cfg(unix) of #[cfg(unix)] -> cfg(not(windows)) of #[cfg(not(windows))]
+        if (LANG1.isRust() && LANG2.isRust()) {
+            Pair<Tree, Tree> attributes = findPairOfType(srcAttribute, dstAttribute, LANG1.RUST_ATTRIBUTE, LANG2.RUST_ATTRIBUTE);
+            if (attributes != null) {
+                mappingStore.addMapping(attributes.first, attributes.second);
+                Pair<Tree, Tree> arguments = findPairOfType(attributes.first, attributes.second, LANG1.TOKEN_TREE, LANG2.TOKEN_TREE);
+                if (arguments != null)
+                    mappingStore.addMapping(arguments.first, arguments.second);
+            }
+            return;
+        }
         Tree srcList = srcAttribute.getParent();
         Tree dstList = dstAttribute.getParent();
         if (srcList == null || dstList == null || !srcList.getType().name.equals(LANG1.ATTRIBUTE_LIST) || !dstList.getType().name.equals(LANG2.ATTRIBUTE_LIST) ||

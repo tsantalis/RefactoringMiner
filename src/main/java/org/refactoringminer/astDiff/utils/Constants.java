@@ -17,6 +17,14 @@ public class Constants {
             "indexer_declaration");
     private static final java.util.Set<String> CSHARP_DECLARATIONS = java.util.Set.of("property_declaration", "indexer_declaration",
             "event_declaration", "event_field_declaration", "enum_member_declaration");
+    //the Rust node types below are recognized only in Rust files
+    private final boolean rust;
+    private static final java.util.Set<String> RUST_TYPES = java.util.Set.of("union_item", "trait_item", "impl_item", "mod_item");
+    private static final java.util.Set<String> RUST_DECLARATIONS = java.util.Set.of("enum_variant", "const_item", "static_item", "type_item", "associated_type", "macro_definition");
+
+    public boolean isRust() {
+        return rust;
+    }
 
 	public static boolean isCrossLanguage(Constants LANG1, Constants LANG2) {
 		return !LANG1.TYPE_DECLARATION.equals(LANG2.TYPE_DECLARATION);
@@ -55,14 +63,14 @@ public class Constants {
 		return treeType.equals(TYPE_DECLARATION) || treeType.equals(ENUM_DECLARATION) || treeType.equals(RECORD_DECLARATION) ||
 				treeType.equals(ANNOTATION_TYPE_DECLARATION) || treeType.equals(INTERFACE_DECLARATION) || treeType.equals(CLASS_DECLARATION) ||
 				treeType.equals(OBJECT_DECLARATION) || treeType.equals(STRUCT_SPECIFIER) || treeType.equals(TYPE_ALIAS_DECLARATION) || treeType.equals(NAMESPACE) ||
-				csharp && CSHARP_TYPES.contains(treeType);
+				csharp && CSHARP_TYPES.contains(treeType) || rust && RUST_TYPES.contains(treeType);
 	}
 
     //the declarations, whose leading comments are matched by the JavaDocMatcher and CommentMatcher, i.e., /** doc */ val x = 1
     public boolean isDeclaration(String treeType) {
         return isType(treeType) || isMethod(treeType) || treeType.equals(FIELD_DECLARATION) || treeType.equals(INITIALIZER) || treeType.equals(ENUM_ENTRY) ||
                 treeType.equals(CLASS_PARAMETER) || treeType.equals(PARAMETER) || treeType.equals(COMPANION_OBJECT) || treeType.equals(TYPE_ALIAS) ||
-                csharp && CSHARP_DECLARATIONS.contains(treeType);
+                csharp && CSHARP_DECLARATIONS.contains(treeType) || rust && RUST_DECLARATIONS.contains(treeType);
     }
 
     //a C# checked { ... }, unchecked { ... } or unsafe { ... }, which holds the braces and statements of its block
@@ -101,7 +109,7 @@ public class Constants {
         return treeType.equals(METHOD_DECLARATION) || treeType.equals(DECORATED_METHOD) || treeType.equals(ANNOTATION_TYPE_MEMBER_DECLARATION) ||
                 treeType.equals(GETTER) || treeType.equals(SETTER) || treeType.equals(METHOD_DEFINITION) || treeType.equals(GENERATOR_FUNCTION_DECLARATION) ||
                 treeType.equals(FUNCTION_DECLARATOR) || treeType.equals(REFERENCE_DECLARATOR) ||
-                csharp && CSHARP_NAMED_METHODS.contains(treeType);
+                csharp && CSHARP_NAMED_METHODS.contains(treeType) || rust && treeType.equals(RUST_FUNCTION_SIGNATURE);
     }
 
     private boolean isEmpty(String treeType) {
@@ -124,6 +132,7 @@ public class Constants {
 	public Constants(String filePath) {
         path = filePath;
         csharp = PathFileUtils.isCSharpFile(filePath);
+        rust = PathFileUtils.isRustFile(filePath);
 
 		if(PathFileUtils.isPythonFile(filePath)) {
 			CLASS_BLOCK = "block";
@@ -357,6 +366,53 @@ public class Constants {
 			THIS_EXPRESSION = "this";
 			PARENTHESIZED_EXPRESSION = "parenthesized_expression";
 		}
+		else if(PathFileUtils.isRustFile(filePath)) {
+			//the node types of tree-sitter-rust, built by RustTreeGenerator
+			CLASS_BLOCK = "declaration_list";
+			METHOD_DECLARATION = "function_item";
+			SIMPLE_NAME = "identifier";
+			IMPORT_DECLARATION = "use_declaration";
+			TYPE_DECLARATION = "struct_item";
+			TYPE_DECLARATION_KIND = "struct";
+			BLOCK_COMMENT = "block_comment";
+			LINE_COMMENT = "line_comment";
+			EXPRESSION_STATEMENT = "expression_statement";
+			TRY_STATEMENT = "try_block";
+			CATCH_CLAUSE = "";
+			IF_STATEMENT = "if_expression";
+			WHILE_STATEMENT = "while_expression";
+			DO_STATEMENT = "";
+			FOR_STATEMENT = "for_expression";
+			RETURN_STATEMENT = "return_expression";
+			ENHANCED_FOR_STATEMENT = "for_expression";
+			PACKAGE_DECLARATION = "";
+			NAMESPACE_DEFINITION = "mod_item";
+			FIELD_DECLARATION = "field_declaration";
+			MODIFIER = "visibility_modifier";
+			INITIALIZER = "";
+			CONSTRUCTOR_INVOCATION = "";
+			ENUM_DECLARATION = "enum_item";
+			ANNOTATION_TYPE_DECLARATION = "";
+			RECORD_DECLARATION = "";
+			PREFIX_EXPRESSION = "unary_expression";
+			METHOD_INVOCATION_ARGUMENTS = "arguments";
+			STRING_LITERAL = "string_literal";
+			CHARACTER_LITERAL = "char_literal";
+			BOOLEAN_LITERAL = "boolean_literal";
+			NULL_LITERAL = "";
+			METHOD_INVOCATION = "call_expression";
+			SWITCH_STATEMENT = "match_expression";
+			SWITCH_CASE = "match_arm";
+			ASSIGNMENT = "assignment_expression";
+			THROW_STATEMENT = "";
+			EMPTY_STATEMENT = "empty_statement";
+			PRIMITIVE_TYPE = "primitive_type";
+			CONDITIONAL_EXPRESSION = "";
+			NUMBER_LITERAL = "integer_literal";
+			LAMBDA_EXPRESSION = "closure_expression";
+			THIS_EXPRESSION = "self";
+			PARENTHESIZED_EXPRESSION = "parenthesized_expression";
+		}
 		else {
 			// Java values as default
 			CLASS_BLOCK = "";
@@ -405,7 +461,7 @@ public class Constants {
 			PARENTHESIZED_EXPRESSION = "ParenthesizedExpression";
 		}
 		//the block of statements, i.e., the { ... } of a method body or an if statement
-		STATEMENT_BLOCK = csharp ? "block" : "statement_block";
+		STATEMENT_BLOCK = csharp || rust ? "block" : "statement_block";
 	}
 
     // AST node type labels
@@ -424,6 +480,9 @@ public class Constants {
     //a namespace holding its declarations, i.e., namespace a { ... } in C++ and C#
     public final String NAMESPACE_DEFINITION;
     public final String CSHARP_COMPILATION_UNIT = "compilation_unit";
+    public final String RUST_FUNCTION_SIGNATURE = "function_signature_item";
+    public final String RUST_ATTRIBUTE = "attribute";
+    public final String TOKEN_TREE = "token_tree";
     public final String MODULE_DECLARATION = "ModuleDeclaration";
     public final String ANONYMOUS_CLASS_DECLARATION = "AnonymousClassDeclaration";
     public final String LABELED_STATEMENT = "LabeledStatement";

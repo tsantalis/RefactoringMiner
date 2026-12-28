@@ -68,6 +68,12 @@ public class RustFileProcessor {
 
 	private record PendingImpl(RustAst.Impl impl, Module module) {}
 
+	//the declarations of the file that have comments
+	private final List<CommentOwner> commentOwners = new ArrayList<>();
+
+	//the [start, end) of a declaration with the comments and attributes before it, i.e., of /// docs #[inline] fn f() { … }, and the list of its comments
+	private record CommentOwner(int start, int end, boolean function, List<UMLComment> comments) {}
+
 	//the [start, end) of the item with an attribute #[cfg(unix)], or of the macro call holding items, i.e., #[cfg_rt!] for cfg_rt! { … }
 	private record Condition(int start, int end, String branch) {}
 
@@ -99,11 +105,43 @@ public class RustFileProcessor {
 		for(UMLClass part : partsOfFile.values()) {
 			umlModel.addClass(part);
 		}
+		distributeComments();
 		List<UMLClass> classes = umlModel.getClassList().subList(classesBefore, umlModel.getClassList().size());
 		if(!conditions.isEmpty()) {
 			identifyVariants(classes);
 		}
 		distributePreprocessorStatements(classes);
+	}
+
+	private void addCommentOwner(RustSyntaxNode declaration, List<UMLComment> comments) {
+		commentOwners.add(new CommentOwner(declaration.start(), declaration.end(), declaration.kind() == SyntaxKind.FN, comments));
+	}
+
+	//a comment belongs to the smallest declaration having it, before it, in it or after it on the same line, i.e., // bytes of size: usize, // bytes;
+	//a function has all the comments of its body, also those of the functions declared in it
+	private void distributeComments() {
+		for(UMLComment comment : fileComments) {
+			int start = comment.getLocationInfo().getStartOffset();
+			int end = comment.getLocationInfo().getEndOffset();
+			CommentOwner smallest = null;
+			for(CommentOwner owner : commentOwners) {
+				if(owner.start() <= start && (end <= owner.end() || endsLine(owner, start))) {
+					if(owner.function()) {
+						owner.comments().add(comment);
+					}
+					if(smallest == null || owner.end() - owner.start() < smallest.end() - smallest.start()) {
+						smallest = owner;
+					}
+				}
+			}
+			if(smallest != null && !smallest.function()) {
+				smallest.comments().add(comment);
+			}
+		}
+	}
+
+	private boolean endsLine(CommentOwner owner, int commentStart) {
+		return owner.end() <= commentStart && fileContent.substring(owner.end(), commentStart).matches(",?[ \\t]*");
 	}
 
 	//the #[cfg] of a statement belongs to the class of the function having it in its body
@@ -235,6 +273,7 @@ public class RustFileProcessor {
 		moduleClass.setVisibility(Visibility.PUBLIC);
 		moduleClass.setActualSignature(moduleName);
 		Module module = new Module(packageName, moduleClass, imports);
+		addCommentOwner(inlineModule != null ? inlineModule.syntax() : ((RustAst.Node)owner).syntax(), moduleClass.getComments());
 		//the inner attributes and doc comments of the module, i.e., #![allow(dead_code)] and //! docs at the top of a file
 		HasAttrs attrs = (HasAttrs)owner;
 		if(inlineModule != null) {
@@ -373,6 +412,7 @@ public class RustFileProcessor {
 		String name = name(((RustAst.HasName)item).name());
 		UMLClass umlClass = new UMLClass(module.packageName(), name, location(item, codeElementType), topLevel, module.imports());
 		umlClass.setVisibility(visibility((HasVisibility)item));
+		addCommentOwner(item.syntax(), umlClass.getComments());
 		umlClass.setActualSignature(name);
 		for(UMLAnnotation annotation : annotations(attrs, false)) {
 			umlClass.addAnnotation(annotation);
@@ -426,6 +466,7 @@ public class RustFileProcessor {
 		UMLType umlType = type(type);
 		UMLAttribute attribute = new UMLAttribute(name, umlType, locationInfo, umlClass.getName());
 		attribute.setVisibility(visibility);
+		addCommentOwner(field.syntax(), attribute.getComments());
 		List<UMLAnnotation> annotations = annotations((HasAttrs)field, false);
 		UMLJavadoc javadoc = javadoc((HasAttrs)field, false);
 		if(javadoc != null) {
@@ -447,6 +488,7 @@ public class RustFileProcessor {
 		UMLType umlType = type(type);
 		UMLAttribute attribute = new UMLAttribute(name, umlType, locationInfo, umlClass.getName());
 		attribute.setVisibility(visibility);
+		addCommentOwner(item.syntax(), attribute.getComments());
 		attribute.setStatic(true);
 		attribute.setFinal(isFinal);
 		UMLJavadoc javadoc = javadoc((HasAttrs)item, false);
@@ -484,6 +526,7 @@ public class RustFileProcessor {
 				UMLClass variantClass = new UMLClass(module.packageName(), umlClass.getNonQualifiedName() + "." + name, location(variant, CodeElementType.TYPE_DECLARATION), false, module.imports());
 				variantClass.setStruct(true);
 				variantClass.setVisibility(umlClass.getVisibility());
+				addCommentOwner(variant.syntax(), variantClass.getComments());
 				variantClass.setActualSignature(name);
 				for(UMLAnnotation annotation : annotations(variant, false)) {
 					variantClass.addAnnotation(annotation);
@@ -505,6 +548,7 @@ public class RustFileProcessor {
 			UMLType enumType = UMLType.syntheticType(umlClass.getNonQualifiedName(), Constants.RUST);
 			UMLEnumConstant constant = new UMLEnumConstant(name, enumType, locationInfo, umlClass.getName());
 			constant.setVisibility(Visibility.PUBLIC);
+			addCommentOwner(variant.syntax(), constant.getComments());
 			constant.setStatic(true);
 			constant.setFinal(true);
 			if(variant.fieldList() instanceof RustAst.TupleFieldList tupleFields) {
@@ -586,6 +630,7 @@ public class RustFileProcessor {
 				owner.addImplementedInterface(type(traitType));
 			}
 			String qualifier = traitType != null ? lastSegmentText(traitType) : null;
+			addCommentOwner(impl.syntax(), owner.getComments());
 			processAssocItems(impl.assocItemList(), owner, qualifier, defaultVisibility, owner.getName(), module);
 		}
 		else {
@@ -689,11 +734,7 @@ public class RustFileProcessor {
 			operation.addParameter(new UMLParameter("return", type(fn.retType().ty()), "return", false));
 		}
 		operation.setStatic(!hasSelf);
-		for(UMLComment comment : fileComments) {
-			if(locationInfo.subsumes(comment.getLocationInfo())) {
-				operation.getComments().add(comment);
-			}
-		}
+		addCommentOwner(fn.syntax(), operation.getComments());
 		if(fn.body() != null) {
 			int cfg = fileContent.indexOf("cfg(", locationInfo.getStartOffset());
 			if(cfg != -1 && cfg < locationInfo.getEndOffset()) {
@@ -830,6 +871,7 @@ public class RustFileProcessor {
 			typeAlias.typeBoundList() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, typeAlias.typeBoundList()) : UMLType.syntheticType("", Constants.RUST);
 		UMLTypeAlias umlTypeAlias = new UMLTypeAlias(name, rightType, location(typeAlias, CodeElementType.TYPE_ALIAS));
 		umlTypeAlias.setPackageName(packageName);
+		addCommentOwner(typeAlias.syntax(), umlTypeAlias.getComments());
 		umlTypeAlias.setVisibility(visibility);
 		for(UMLTypeParameter typeParameter : typeParameters(typeAlias)) {
 			umlTypeAlias.addTypeParameter(typeParameter);

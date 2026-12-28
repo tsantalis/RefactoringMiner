@@ -39,6 +39,11 @@ public class TreeUtilFunctions {
 		int end_offset = locationInfo.getEndOffset();
 		Tree treeBetweenPositions = getTreeBetweenPositions(tree, start_offset, end_offset);
 		if (treeBetweenPositions == null) return null;
+		//a Rust expression that is a statement without a ; has the range of the statement, i.e., if x { ... } and match x { ... }
+		if (LANG.isRust() && isFromType(treeBetweenPositions, LANG.EXPRESSION_STATEMENT)) {
+			Tree child = childWithSameRange(treeBetweenPositions);
+			if (child != null) treeBetweenPositions = child;
+		}
 		//a wrapper with a single child has the range of the child, so it is located only for a block of the model,
 		//i.e., the block of if x: return y, the statements of a Kotlin statement, the arguments of f(x), or the parameters of the Kotlin lambda { x -> ... }
 		if (!locationInfo.getCodeElementType().equals(LocationInfo.CodeElementType.BLOCK)) {
@@ -184,6 +189,11 @@ public class TreeUtilFunctions {
 			}
 		}
 		return null;
+	}
+
+	//the visibility of a declaration; the scope of a Rust one is not in the model, i.e., pub(crate) is internal, and a declaration has a single one
+	public static Tree findVisibility(Tree tree, String visibility, Constants LANG) {
+		return LANG.isRust() ? findChildByType(tree, LANG.MODIFIER) : findChildByTypeAndLabel(tree, LANG.MODIFIER, visibility, LANG);
 	}
 
 	public static Tree deepCopyWithMapPruning(Tree tree, Map<Tree,Tree> cpyMap, Constants LANG) {

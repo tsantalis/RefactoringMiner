@@ -580,11 +580,11 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
     private void matchModifiersForField(Tree srcFieldDeclaration, Tree dstFieldDeclaration, String srcModifier, String dstModifier, ExtendedMultiMappingStore mappingStore) {
         Tree srcModifierTree = findAttributeModifierByLabel(srcFieldDeclaration, srcModifier, LANG1);
         if(srcModifierTree == null) {
-            srcModifierTree = TreeUtilFunctions.findChildByTypeAndLabel(srcFieldDeclaration, LANG1.MODIFIER, srcModifier, LANG1);
+            srcModifierTree = TreeUtilFunctions.findVisibility(srcFieldDeclaration, srcModifier, LANG1);
         }
         Tree dstModifierTree = findAttributeModifierByLabel(dstFieldDeclaration, dstModifier, LANG2);
         if(dstModifierTree == null) {
-            dstModifierTree = TreeUtilFunctions.findChildByTypeAndLabel(dstFieldDeclaration, LANG2.MODIFIER, dstModifier, LANG2);
+            dstModifierTree = TreeUtilFunctions.findVisibility(dstFieldDeclaration, dstModifier, LANG2);
         }
         if (srcModifierTree != null && dstModifierTree != null) {
             if(Constants.isCrossLanguage(LANG1, LANG2)) {

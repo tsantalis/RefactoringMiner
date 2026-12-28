@@ -241,8 +241,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
 
         String v1 = classDiff.getOriginalClass().getVisibility().toString();
         String v2 = classDiff.getNextClass().getVisibility().toString();
-        Tree tree1 = TreeUtilFunctions.findChildByTypeAndLabel(srcTypeDeclaration, LANG1.MODIFIER, v1, LANG1);
-        Tree tree2 = TreeUtilFunctions.findChildByTypeAndLabel(dstTypeDeclaration, LANG2.MODIFIER, v2, LANG2);
+        Tree tree1 = TreeUtilFunctions.findVisibility(srcTypeDeclaration, v1, LANG1);
+        Tree tree2 = TreeUtilFunctions.findVisibility(dstTypeDeclaration, v2, LANG2);
         if (tree1 != null && tree2 != null)
             mappingStore.addMappingRecursively(tree1,tree2);
 

@@ -6,7 +6,7 @@ import java.util.List;
 
 public class PathFileUtils {
     public static boolean isSupportedFile(String path){
-        return isJavaFile(path) || isPythonFile(path) || isKotlinFile(path) || isTypeScriptFile(path) || isCFile(path) || isCppFile(path) || isCSharpFile(path);
+        return isJavaFile(path) || isPythonFile(path) || isKotlinFile(path) || isTypeScriptFile(path) || isCFile(path) || isCppFile(path) || isCSharpFile(path) || isRustFile(path);
     }
 
     public static boolean isJavaFile(String path){

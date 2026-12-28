@@ -1627,8 +1627,8 @@ public class MethodMatcher extends BodyMapperMatcher{
             new SameModifierMatcher(LANG1, LANG2, LANG1.VIRTUAL_KEYWORD).match(srcOperationNode,dstOperationNode,mappingStore);
             String v1 = umlOperationBodyMapper.getOperation1().getVisibility().toString();
             String v2 = umlOperationBodyMapper.getOperation2().getVisibility().toString();
-            Tree tree1 = TreeUtilFunctions.findChildByTypeAndLabel(srcOperationNode, LANG1.MODIFIER, v1, LANG1);
-            Tree tree2 = TreeUtilFunctions.findChildByTypeAndLabel(dstOperationNode, LANG2.MODIFIER, v2, LANG2);
+            Tree tree1 = TreeUtilFunctions.findVisibility(srcOperationNode, v1, LANG1);
+            Tree tree2 = TreeUtilFunctions.findVisibility(dstOperationNode, v2, LANG2);
             if (tree1 != null && tree2 != null) {
                 if(Constants.isCrossLanguage(LANG1, LANG2)) {
                     JavaToKotlinMigration.handleModifierMapping(mappingStore, tree1, tree2, LANG1, LANG2);

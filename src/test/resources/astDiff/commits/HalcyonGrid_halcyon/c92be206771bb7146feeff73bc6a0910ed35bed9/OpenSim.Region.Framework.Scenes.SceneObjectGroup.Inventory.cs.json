@@ -1365,12 +1365,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Force all task inventories of prims in the scene object to persist\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Force all task inventories of prims in the scene object to persist\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2035,
   "secondPos" : 2035,
+  "firstEndPos" : 2048,
+  "secondEndPos" : 2048
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Force all task inventories of prims in the scene object to persist",
+  "secondLabel" : "/// Force all task inventories of prims in the scene object to persist",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2057,
+  "secondPos" : 2057,
+  "firstEndPos" : 2127,
+  "secondEndPos" : 2127
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2136,
+  "secondPos" : 2136,
   "firstEndPos" : 2150,
   "secondEndPos" : 2150
 }, {
@@ -1739,12 +1761,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Start the scripts contained in all the prims in this group.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Start the scripts contained in all the prims in this group.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2448,
   "secondPos" : 2367,
+  "firstEndPos" : 2461,
+  "secondEndPos" : 2380
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Start the scripts contained in all the prims in this group.",
+  "secondLabel" : "/// Start the scripts contained in all the prims in this group.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2470,
+  "secondPos" : 2389,
+  "firstEndPos" : 2533,
+  "secondEndPos" : 2452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2542,
+  "secondPos" : 2461,
   "firstEndPos" : 2556,
   "secondEndPos" : 2475
 }, {
@@ -2718,12 +2762,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Stop the scripts contained in all the prims in this group\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Stop the scripts contained in all the prims in this group\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3134,
   "secondPos" : 3039,
+  "firstEndPos" : 3147,
+  "secondEndPos" : 3052
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stop the scripts contained in all the prims in this group",
+  "secondLabel" : "/// Stop the scripts contained in all the prims in this group",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3156,
+  "secondPos" : 3061,
+  "firstEndPos" : 3217,
+  "secondEndPos" : 3122
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3226,
+  "secondPos" : 3131,
   "firstEndPos" : 3240,
   "secondEndPos" : 3145
 }, {
@@ -3081,12 +3147,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resets all the scripts and item attributes in all prims in this group (when itemId == UUID.Zero).\n        /// If itemId is specified, only that specified script is reset.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resets all the scripts and item attributes in all prims in this group (when itemId == UUID.Zero).\n        /// If itemId is specified, only that specified script is reset.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3519,
   "secondPos" : 3354,
+  "firstEndPos" : 3532,
+  "secondEndPos" : 3367
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resets all the scripts and item attributes in all prims in this group (when itemId == UUID.Zero).",
+  "secondLabel" : "/// Resets all the scripts and item attributes in all prims in this group (when itemId == UUID.Zero).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3541,
+  "secondPos" : 3376,
+  "firstEndPos" : 3642,
+  "secondEndPos" : 3477
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If itemId is specified, only that specified script is reset.",
+  "secondLabel" : "/// If itemId is specified, only that specified script is reset.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3651,
+  "secondPos" : 3486,
+  "firstEndPos" : 3715,
+  "secondEndPos" : 3550
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3724,
+  "secondPos" : 3559,
   "firstEndPos" : 3738,
   "secondEndPos" : 3573
 }, {
@@ -3664,12 +3763,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Return serialized inventory metadata for the given constituent prim\n        /// </summary>\n        /// <param name=\"localID\"></param>\n        /// <param name=\"xferManager\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Return serialized inventory metadata for the given constituent prim\n        /// </summary>\n        /// <param name=\"localID\"></param>\n        /// <param name=\"xferManager\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4093,
   "secondPos" : 3847,
+  "firstEndPos" : 4106,
+  "secondEndPos" : 3860
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Return serialized inventory metadata for the given constituent prim",
+  "secondLabel" : "/// Return serialized inventory metadata for the given constituent prim",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4115,
+  "secondPos" : 3869,
+  "firstEndPos" : 4186,
+  "secondEndPos" : 3940
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4195,
+  "secondPos" : 3949,
+  "firstEndPos" : 4209,
+  "secondEndPos" : 3963
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"localID\"></param>",
+  "secondLabel" : "/// <param name=\"localID\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4218,
+  "secondPos" : 3972,
+  "firstEndPos" : 4252,
+  "secondEndPos" : 4006
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"xferManager\"></param>",
+  "secondLabel" : "/// <param name=\"xferManager\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4261,
+  "secondPos" : 4015,
   "firstEndPos" : 4299,
   "secondEndPos" : 4053
 }, {
@@ -4764,12 +4907,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add an inventory item to a prim in this group.\n        /// </summary>\n        /// <param name=\"remoteClient\"></param>\n        /// <param name=\"localID\"></param>\n        /// <param name=\"item\"></param>\n        /// <param name=\"copyItemID\">The item UUID that should be used by the new item.</param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Add an inventory item to a prim in this group.\n        /// </summary>\n        /// <param name=\"remoteClient\"></param>\n        /// <param name=\"localID\"></param>\n        /// <param name=\"item\"></param>\n        /// <param name=\"copyItemID\">The item UUID that should be used by the new item.</param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5430,
   "secondPos" : 5184,
+  "firstEndPos" : 5443,
+  "secondEndPos" : 5197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add an inventory item to a prim in this group.",
+  "secondLabel" : "/// Add an inventory item to a prim in this group.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5452,
+  "secondPos" : 5206,
+  "firstEndPos" : 5502,
+  "secondEndPos" : 5256
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5511,
+  "secondPos" : 5265,
+  "firstEndPos" : 5525,
+  "secondEndPos" : 5279
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"remoteClient\"></param>",
+  "secondLabel" : "/// <param name=\"remoteClient\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5534,
+  "secondPos" : 5288,
+  "firstEndPos" : 5573,
+  "secondEndPos" : 5327
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"localID\"></param>",
+  "secondLabel" : "/// <param name=\"localID\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5582,
+  "secondPos" : 5336,
+  "firstEndPos" : 5616,
+  "secondEndPos" : 5370
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"item\"></param>",
+  "secondLabel" : "/// <param name=\"item\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5625,
+  "secondPos" : 5379,
+  "firstEndPos" : 5656,
+  "secondEndPos" : 5410
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"copyItemID\">The item UUID that should be used by the new item.</param>",
+  "secondLabel" : "/// <param name=\"copyItemID\">The item UUID that should be used by the new item.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5665,
+  "secondPos" : 5419,
+  "firstEndPos" : 5752,
+  "secondEndPos" : 5506
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5761,
+  "secondPos" : 5515,
   "firstEndPos" : 5784,
   "secondEndPos" : 5538
 }, {
@@ -10297,12 +10517,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns an existing inventory item.  Returns the original, so any changes will be live.\n        /// </summary>\n        /// <param name=\"primID\"></param>\n        /// <param name=\"itemID\"></param>\n        /// <returns>null if the item does not exist</returns>",
-  "secondLabel" : "/// <summary>\n        /// Returns an existing inventory item.  Returns the original, so any changes will be live.\n        /// </summary>\n        /// <param name=\"primID\"></param>\n        /// <param name=\"itemID\"></param>\n        /// <returns>null if the item does not exist</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8755,
   "secondPos" : 8509,
+  "firstEndPos" : 8768,
+  "secondEndPos" : 8522
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns an existing inventory item.  Returns the original, so any changes will be live.",
+  "secondLabel" : "/// Returns an existing inventory item.  Returns the original, so any changes will be live.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8777,
+  "secondPos" : 8531,
+  "firstEndPos" : 8868,
+  "secondEndPos" : 8622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8877,
+  "secondPos" : 8631,
+  "firstEndPos" : 8891,
+  "secondEndPos" : 8645
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"primID\"></param>",
+  "secondLabel" : "/// <param name=\"primID\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8900,
+  "secondPos" : 8654,
+  "firstEndPos" : 8933,
+  "secondEndPos" : 8687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"itemID\"></param>",
+  "secondLabel" : "/// <param name=\"itemID\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8942,
+  "secondPos" : 8696,
+  "firstEndPos" : 8975,
+  "secondEndPos" : 8729
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>null if the item does not exist</returns>",
+  "secondLabel" : "/// <returns>null if the item does not exist</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8984,
+  "secondPos" : 8738,
   "firstEndPos" : 9038,
   "secondEndPos" : 8792
 }, {
@@ -11474,12 +11749,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update an existing inventory item with a new asset (ID).\n        /// </summary>\n        /// <param name=\"ParentPartID\">The UUID of the prim containing the task inventory item.</param>\n        /// <param name=\"ItemID\">The item to update. An item with the same id must already exist\n        /// in the inventory of the prim specified by ParentPartID.</param>\n        /// <param name=\"AssetID\">The ID of the new asset to replace in the item above.</param>\n        /// <returns>false if the item did not exist or a null ID was passed, true if the update occurred successfully</returns>",
-  "secondLabel" : "/// <summary>\n        /// Update an existing inventory item with a new asset (ID).\n        /// </summary>\n        /// <param name=\"ParentPartID\">The UUID of the prim containing the task inventory item.</param>\n        /// <param name=\"ItemID\">The item to update. An item with the same id must already exist\n        /// in the inventory of the prim specified by ParentPartID.</param>\n        /// <param name=\"AssetID\">The ID of the new asset to replace in the item above.</param>\n        /// <returns>false if the item did not exist or a null ID was passed, true if the update occurred successfully</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9632,
   "secondPos" : 9386,
+  "firstEndPos" : 9645,
+  "secondEndPos" : 9399
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update an existing inventory item with a new asset (ID).",
+  "secondLabel" : "/// Update an existing inventory item with a new asset (ID).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9654,
+  "secondPos" : 9408,
+  "firstEndPos" : 9714,
+  "secondEndPos" : 9468
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9723,
+  "secondPos" : 9477,
+  "firstEndPos" : 9737,
+  "secondEndPos" : 9491
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"ParentPartID\">The UUID of the prim containing the task inventory item.</param>",
+  "secondLabel" : "/// <param name=\"ParentPartID\">The UUID of the prim containing the task inventory item.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9746,
+  "secondPos" : 9500,
+  "firstEndPos" : 9841,
+  "secondEndPos" : 9595
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"ItemID\">The item to update. An item with the same id must already exist",
+  "secondLabel" : "/// <param name=\"ItemID\">The item to update. An item with the same id must already exist",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9850,
+  "secondPos" : 9604,
+  "firstEndPos" : 9938,
+  "secondEndPos" : 9692
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// in the inventory of the prim specified by ParentPartID.</param>",
+  "secondLabel" : "/// in the inventory of the prim specified by ParentPartID.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9947,
+  "secondPos" : 9701,
+  "firstEndPos" : 10014,
+  "secondEndPos" : 9768
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"AssetID\">The ID of the new asset to replace in the item above.</param>",
+  "secondLabel" : "/// <param name=\"AssetID\">The ID of the new asset to replace in the item above.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10023,
+  "secondPos" : 9777,
+  "firstEndPos" : 10110,
+  "secondEndPos" : 9864
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>false if the item did not exist or a null ID was passed, true if the update occurred successfully</returns>",
+  "secondLabel" : "/// <returns>false if the item did not exist or a null ID was passed, true if the update occurred successfully</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10119,
+  "secondPos" : 9873,
   "firstEndPos" : 10239,
   "secondEndPos" : 9993
 }, {
@@ -12750,12 +13102,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update an existing inventory item.\n        /// </summary>\n        /// <param name=\"item\">The updated item.  An item with the same id must already exist\n        /// in the inventory of the prim specified by item.ParentPartID.</param>\n        /// <returns>false if the item did not exist, true if the update occurred successfully</returns>",
-  "secondLabel" : "/// <summary>\n        /// Update an existing inventory item.\n        /// </summary>\n        /// <param name=\"item\">The updated item.  An item with the same id must already exist\n        /// in the inventory of the prim specified by item.ParentPartID.</param>\n        /// <returns>false if the item did not exist, true if the update occurred successfully</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10883,
   "secondPos" : 10637,
+  "firstEndPos" : 10896,
+  "secondEndPos" : 10650
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update an existing inventory item.",
+  "secondLabel" : "/// Update an existing inventory item.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10905,
+  "secondPos" : 10659,
+  "firstEndPos" : 10943,
+  "secondEndPos" : 10697
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10952,
+  "secondPos" : 10706,
+  "firstEndPos" : 10966,
+  "secondEndPos" : 10720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"item\">The updated item.  An item with the same id must already exist",
+  "secondLabel" : "/// <param name=\"item\">The updated item.  An item with the same id must already exist",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10975,
+  "secondPos" : 10729,
+  "firstEndPos" : 11060,
+  "secondEndPos" : 10814
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// in the inventory of the prim specified by item.ParentPartID.</param>",
+  "secondLabel" : "/// in the inventory of the prim specified by item.ParentPartID.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11069,
+  "secondPos" : 10823,
+  "firstEndPos" : 11141,
+  "secondEndPos" : 10895
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>false if the item did not exist, true if the update occurred successfully</returns>",
+  "secondLabel" : "/// <returns>false if the item did not exist, true if the update occurred successfully</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11150,
+  "secondPos" : 10904,
   "firstEndPos" : 11246,
   "secondEndPos" : 11000
 }, {

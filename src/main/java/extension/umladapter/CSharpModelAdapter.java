@@ -338,6 +338,7 @@ public class CSharpModelAdapter {
     }
 
     //the documentation comments before a declaration are its Javadoc, i.e., the /// <summary> lines, which are one Javadoc from the first line to the last, as in Java
+    //the /// lines are also comments of the declaration, as in Rust, so that the AST diff matches them line by line
     private static UMLJavadoc javadoc(List<UMLComment> comments, LocationInfo declaration, String sourceFolder, String filename, String fileContent) {
         List<UMLComment> documentation = new ArrayList<>();
         for (UMLComment comment : comments) {
@@ -351,7 +352,7 @@ public class CSharpModelAdapter {
         if (documentation.isEmpty()) {
             return null;
         }
-        comments.removeAll(documentation);
+        comments.removeAll(documentation.stream().filter(comment -> !comment.getLocationInfo().getCodeElementType().equals(CodeElementType.LINE_COMMENT)).toList());
         int start = documentation.get(0).getLocationInfo().getStartOffset();
         int end = documentation.get(documentation.size() - 1).getLocationInfo().getEndOffset();
         LocationInfo location = new LocationInfo(sourceFolder, filename, start, end - start, end, CodeElementType.JAVADOC, fileContent);

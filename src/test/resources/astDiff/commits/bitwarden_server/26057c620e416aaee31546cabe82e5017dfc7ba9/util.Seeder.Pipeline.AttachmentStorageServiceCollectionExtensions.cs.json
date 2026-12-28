@@ -848,12 +848,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Shared attachment-storage backend selection for the seeder entry points, mirroring the main app's\n/// selection in <c>SharedWeb</c>: Azure when a connection string is configured, local disk when a base\n/// directory is configured, otherwise a no-op.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Shared attachment-storage backend selection for the seeder entry points, mirroring the main app's\n/// selection in <c>SharedWeb</c>: Azure when a connection string is configured, local disk when a base\n/// directory is configured, otherwise a no-op.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 248,
   "secondPos" : 248,
+  "firstEndPos" : 261,
+  "secondEndPos" : 261
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Shared attachment-storage backend selection for the seeder entry points, mirroring the main app's",
+  "secondLabel" : "/// Shared attachment-storage backend selection for the seeder entry points, mirroring the main app's",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 262,
+  "secondPos" : 262,
+  "firstEndPos" : 363,
+  "secondEndPos" : 363
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// selection in <c>SharedWeb</c>: Azure when a connection string is configured, local disk when a base",
+  "secondLabel" : "/// selection in <c>SharedWeb</c>: Azure when a connection string is configured, local disk when a base",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 364,
+  "secondPos" : 364,
+  "firstEndPos" : 467,
+  "secondEndPos" : 467
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// directory is configured, otherwise a no-op.",
+  "secondLabel" : "/// directory is configured, otherwise a no-op.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 468,
+  "secondPos" : 468,
+  "firstEndPos" : 515,
+  "secondEndPos" : 515
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 516,
+  "secondPos" : 516,
   "firstEndPos" : 530,
   "secondEndPos" : 530
 }, {

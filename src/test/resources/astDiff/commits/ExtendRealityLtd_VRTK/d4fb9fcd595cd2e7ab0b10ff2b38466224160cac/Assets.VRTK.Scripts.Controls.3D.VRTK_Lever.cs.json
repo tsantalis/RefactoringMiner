@@ -122,12 +122,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Attaching the script to a game object will allow the user to interact with it as if it were a lever. The direction can be freely set.\n    /// </summary>\n    /// <remarks>\n    /// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/025_Controls_Overview` has a couple of levers that can be grabbed and moved. One lever is horizontal and the other is vertical.\n    /// </example>",
-  "secondLabel" : "/// <summary>\n    /// Attaching the script to a game object will allow the user to interact with it as if it were a lever. The direction can be freely set.\n    /// </summary>\n    /// <remarks>\n    /// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/025_Controls_Overview` has a couple of levers that can be grabbed and moved. One lever is horizontal and the other is vertical.\n    /// </example>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 73,
   "secondPos" : 73,
+  "firstEndPos" : 86,
+  "secondEndPos" : 86
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Attaching the script to a game object will allow the user to interact with it as if it were a lever. The direction can be freely set.",
+  "secondLabel" : "/// Attaching the script to a game object will allow the user to interact with it as if it were a lever. The direction can be freely set.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 91,
+  "secondPos" : 91,
+  "firstEndPos" : 228,
+  "secondEndPos" : 228
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 233,
+  "secondPos" : 233,
+  "firstEndPos" : 247,
+  "secondEndPos" : 247
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 252,
+  "secondPos" : 252,
+  "firstEndPos" : 265,
+  "secondEndPos" : 265
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.",
+  "secondLabel" : "/// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 270,
+  "secondPos" : 270,
+  "firstEndPos" : 609,
+  "secondEndPos" : 609
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 614,
+  "secondPos" : 614,
+  "firstEndPos" : 628,
+  "secondEndPos" : 628
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <example>",
+  "secondLabel" : "/// <example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 633,
+  "secondPos" : 633,
+  "firstEndPos" : 646,
+  "secondEndPos" : 646
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// `VRTK/Examples/025_Controls_Overview` has a couple of levers that can be grabbed and moved. One lever is horizontal and the other is vertical.",
+  "secondLabel" : "/// `VRTK/Examples/025_Controls_Overview` has a couple of levers that can be grabbed and moved. One lever is horizontal and the other is vertical.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 651,
+  "secondPos" : 651,
+  "firstEndPos" : 797,
+  "secondEndPos" : 797
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </example>",
+  "secondLabel" : "/// </example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 802,
+  "secondPos" : 802,
   "firstEndPos" : 816,
   "secondEndPos" : 816
 }, {

@@ -452,12 +452,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Creates the seeded organization's Stripe customer and subscription.\n/// </summary>\n/// <remarks>\n/// Deferred until after the bulk commit (<see cref=\"IPostCommitStep\"/>) because the billing services persist\n/// their changes with <c>IOrganizationRepository.ReplaceAsync</c> — the organization row has to exist first.\n/// Registered only by <c>RecipeBuilderExtensions.WithStripeOrganizationBilling</c>, never appended\n/// automatically, so a default seed makes no Stripe calls.\n/// </remarks>",
-  "secondLabel" : "/// <summary>\n/// Creates the seeded organization's Stripe customer and subscription.\n/// </summary>\n/// <remarks>\n/// Deferred until after the bulk commit (<see cref=\"IPostCommitStep\"/>) because the billing services persist\n/// their changes with <c>IOrganizationRepository.ReplaceAsync</c> — the organization row has to exist first.\n/// Registered only by <c>RecipeBuilderOrganizationExtensions.WithStripeOrganizationBilling</c>, never appended\n/// automatically, so a default seed makes no Stripe calls.\n/// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 111,
   "secondPos" : 111,
+  "firstEndPos" : 124,
+  "secondEndPos" : 124
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates the seeded organization's Stripe customer and subscription.",
+  "secondLabel" : "/// Creates the seeded organization's Stripe customer and subscription.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 125,
+  "secondPos" : 125,
+  "firstEndPos" : 196,
+  "secondEndPos" : 196
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 197,
+  "secondPos" : 197,
+  "firstEndPos" : 211,
+  "secondEndPos" : 211
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 212,
+  "secondPos" : 212,
+  "firstEndPos" : 225,
+  "secondEndPos" : 225
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Deferred until after the bulk commit (<see cref=\"IPostCommitStep\"/>) because the billing services persist",
+  "secondLabel" : "/// Deferred until after the bulk commit (<see cref=\"IPostCommitStep\"/>) because the billing services persist",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 226,
+  "secondPos" : 226,
+  "firstEndPos" : 335,
+  "secondEndPos" : 335
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// their changes with <c>IOrganizationRepository.ReplaceAsync</c> — the organization row has to exist first.",
+  "secondLabel" : "/// their changes with <c>IOrganizationRepository.ReplaceAsync</c> — the organization row has to exist first.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 336,
+  "secondPos" : 336,
+  "firstEndPos" : 445,
+  "secondEndPos" : 445
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Registered only by <c>RecipeBuilderExtensions.WithStripeOrganizationBilling</c>, never appended",
+  "secondLabel" : "/// Registered only by <c>RecipeBuilderOrganizationExtensions.WithStripeOrganizationBilling</c>, never appended",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 446,
+  "secondPos" : 446,
+  "firstEndPos" : 545,
+  "secondEndPos" : 557
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// automatically, so a default seed makes no Stripe calls.",
+  "secondLabel" : "/// automatically, so a default seed makes no Stripe calls.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 546,
+  "secondPos" : 558,
+  "firstEndPos" : 605,
+  "secondEndPos" : 617
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 606,
+  "secondPos" : 618,
   "firstEndPos" : 620,
   "secondEndPos" : 632
 }, {

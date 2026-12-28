@@ -584,12 +584,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// For use with value types\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// For use with value types\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 285,
   "secondPos" : 285,
+  "firstEndPos" : 298,
+  "secondEndPos" : 298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// For use with value types",
+  "secondLabel" : "/// For use with value types",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 299,
+  "secondPos" : 299,
+  "firstEndPos" : 327,
+  "secondEndPos" : 327
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 328,
+  "secondPos" : 328,
   "firstEndPos" : 342,
   "secondEndPos" : 342
 }, {
@@ -12783,12 +12805,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Serialises the time directly in UTC and converts to a local timezone's DateTimeOffset on deserialise\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Serialises the time directly in UTC and converts to a local timezone's DateTimeOffset on deserialise\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 7370,
   "secondPos" : 6195,
+  "firstEndPos" : 7383,
+  "secondEndPos" : 6208
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Serialises the time directly in UTC and converts to a local timezone's DateTimeOffset on deserialise",
+  "secondLabel" : "/// Serialises the time directly in UTC and converts to a local timezone's DateTimeOffset on deserialise",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 7384,
+  "secondPos" : 6209,
+  "firstEndPos" : 7488,
+  "secondEndPos" : 6313
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 7489,
+  "secondPos" : 6314,
   "firstEndPos" : 7503,
   "secondEndPos" : 6328
 }, {

@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.tuple.Pair;
@@ -27,6 +28,7 @@ import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.StatementObject;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
+import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLAttribute;
@@ -36,6 +38,9 @@ import gr.uom.java.xmi.UMLOperation;
 public class UMLCommentListDiff {
 	private static final Pattern LEAD_TRAIL_QUOTE = Pattern.compile("^\"|\"$");
 	private static final Set<String> TASK_TAGS = Set.of("TODO", "FIXME", "XXX");
+	private static final Set<String> DOC_TAGS = Set.of("summary", "param", "typeparam", "name", "returns", "value", "remarks", "exception");
+	//the documentation of a parameter, i.e., /// <param name="scene">The loaded scene</param>
+	private static final Pattern DOC_PARAMETER = Pattern.compile("^\\W*<param name=\"([^\"]+)\"");
 	private List<Pair<UMLComment, UMLComment>> commonComments;
 	private List<UMLComment> deletedComments;
 	private List<UMLComment> addedComments;
@@ -1054,6 +1059,7 @@ public class UMLCommentListDiff {
 	private void processModifiedComments(UMLCommentGroup groupBefore, UMLCommentGroup groupAfter) {
 		List<UMLComment> deletedComments = groupBefore.getGroup();
 		List<UMLComment> addedComments = groupAfter.getGroup();
+		matchDocumentationOfRenamedParameters(deletedComments, addedComments);
 		//match comments differing only in opening/closing quotes
 		if(deletedComments.size() <= addedComments.size()) {
 			for(UMLComment deletedComment : new ArrayList<>(deletedComments)) {
@@ -1281,6 +1287,32 @@ public class UMLCommentListDiff {
 		}
 	}
 
+	//i.e., /// <param name="scene"></param> -> /// <param name="loadingScene"></param> when the parameter scene is renamed to loadingScene
+	private void matchDocumentationOfRenamedParameters(List<UMLComment> deletedComments, List<UMLComment> addedComments) {
+		if(operationBodyMapper == null || operationBodyMapper.getOperationSignatureDiff().isEmpty()) {
+			return;
+		}
+		for(UMLParameterDiff parameterDiff : operationBodyMapper.getOperationSignatureDiff().get().getParameterDiffList()) {
+			UMLComment deletedComment = documentationOfParameter(deletedComments, parameterDiff.getRemovedParameter());
+			UMLComment addedComment = documentationOfParameter(addedComments, parameterDiff.getAddedParameter());
+			if(deletedComment != null && addedComment != null) {
+				commonComments.add(Pair.of(deletedComment, addedComment));
+				deletedComments.remove(deletedComment);
+				addedComments.remove(addedComment);
+			}
+		}
+	}
+
+	private static UMLComment documentationOfParameter(List<UMLComment> comments, VariableDeclaration parameter) {
+		for(UMLComment comment : comments) {
+			Matcher matcher = DOC_PARAMETER.matcher(comment.getText());
+			if(matcher.find() && matcher.group(1).equals(parameter.getVariableName())) {
+				return comment;
+			}
+		}
+		return null;
+	}
+
 	private boolean subListInQuotes(List<String> tokenSequence, List<String> subList) {
 		int indexOfSubList = Collections.indexOfSubList(tokenSequence, subList);
 		if(indexOfSubList != -1 && indexOfSubList > 0 && indexOfSubList + subList.size() < tokenSequence.size()) {
@@ -1311,6 +1343,18 @@ public class UMLCommentListDiff {
 			}
 		}
 		return count;
+	}
+
+	//the tags are the same in all documentation comments, i.e., <param name=" shared by <param name="node">The node ...</param> and <param name="objects">The objects ...</param>,
+	//while the quoted name of a parameter is content
+	private static boolean onlyDocTags(List<String> tokens) {
+		for(int i=0; i<tokens.size(); i++) {
+			boolean docTag = DOC_TAGS.contains(tokens.get(i)) && (i == 0 || !tokens.get(i-1).equals("\""));
+			if(!docTag && !onlyPunctuation(List.of(tokens.get(i)))) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	private boolean alreadyMatchedComment(UMLComment deletedComment, UMLComment addedComment) {
@@ -1355,6 +1399,9 @@ public class UMLCommentListDiff {
 			int length = matchLengths[i];
 			if(length > 2 || (length == 2 && subListInQuotes(target, source.subList(i, i+2)))) {
 				List<String> subList = source.subList(i, i+length);
+				if(onlyDocTags(subList)) {
+					continue;
+				}
 				if(longestSubSequence == null) {
 					longestSubSequence = subList;
 					longestSubSequenceTokens = new HashSet<String>(subList);

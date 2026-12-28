@@ -958,12 +958,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// A snapshot in time of the current state of a SceneObjectGroup that is \n    /// also protobuf serializable\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// A snapshot in time of the current state of a SceneObjectGroup that is \n    /// also protobuf serializable\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1867,
   "secondPos" : 1867,
+  "firstEndPos" : 1880,
+  "secondEndPos" : 1880
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A snapshot in time of the current state of a SceneObjectGroup that is ",
+  "secondLabel" : "/// A snapshot in time of the current state of a SceneObjectGroup that is ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1885,
+  "secondPos" : 1885,
+  "firstEndPos" : 1959,
+  "secondEndPos" : 1959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// also protobuf serializable",
+  "secondLabel" : "/// also protobuf serializable",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1964,
+  "secondPos" : 1964,
+  "firstEndPos" : 1994,
+  "secondEndPos" : 1994
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1999,
+  "secondPos" : 1999,
   "firstEndPos" : 2013,
   "secondEndPos" : 2013
 }, {
@@ -1541,12 +1574,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Whether or not this attachment needs to be stored. Serialized so that we\n        /// can send it around between regions. That way we remember to save the\n        /// attachment when the user finally logs out from a region they didnt make\n        /// the edits from\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Whether or not this attachment needs to be stored. Serialized so that we\n        /// can send it around between regions. That way we remember to save the\n        /// attachment when the user finally logs out from a region they didnt make\n        /// the edits from\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2244,
   "secondPos" : 2244,
+  "firstEndPos" : 2257,
+  "secondEndPos" : 2257
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Whether or not this attachment needs to be stored. Serialized so that we",
+  "secondLabel" : "/// Whether or not this attachment needs to be stored. Serialized so that we",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2266,
+  "secondPos" : 2266,
+  "firstEndPos" : 2342,
+  "secondEndPos" : 2342
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// can send it around between regions. That way we remember to save the",
+  "secondLabel" : "/// can send it around between regions. That way we remember to save the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2351,
+  "secondPos" : 2351,
+  "firstEndPos" : 2423,
+  "secondEndPos" : 2423
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// attachment when the user finally logs out from a region they didnt make",
+  "secondLabel" : "/// attachment when the user finally logs out from a region they didnt make",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2432,
+  "secondPos" : 2432,
+  "firstEndPos" : 2507,
+  "secondEndPos" : 2507
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the edits from",
+  "secondLabel" : "/// the edits from",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2516,
+  "secondPos" : 2516,
+  "firstEndPos" : 2534,
+  "secondEndPos" : 2534
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2543,
+  "secondPos" : 2543,
   "firstEndPos" : 2557,
   "secondEndPos" : 2557
 }, {
@@ -1750,12 +1838,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Whether or not this is a temporary attachment that should not be saved\n        /// back to inventory\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Whether or not this is a temporary attachment that should not be saved\n        /// back to inventory\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2631,
   "secondPos" : 2631,
+  "firstEndPos" : 2644,
+  "secondEndPos" : 2644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Whether or not this is a temporary attachment that should not be saved",
+  "secondLabel" : "/// Whether or not this is a temporary attachment that should not be saved",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2653,
+  "secondPos" : 2653,
+  "firstEndPos" : 2727,
+  "secondEndPos" : 2727
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// back to inventory",
+  "secondLabel" : "/// back to inventory",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2736,
+  "secondPos" : 2736,
+  "firstEndPos" : 2757,
+  "secondEndPos" : 2757
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2766,
+  "secondPos" : 2766,
   "firstEndPos" : 2780,
   "secondEndPos" : 2780
 }, {
@@ -2267,12 +2388,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates a new snapshot from the given group\n        /// </summary>\n        /// <param name=\"sog\"></param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates a new snapshot from the given group\n        /// </summary>\n        /// <param name=\"sog\"></param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2994,
   "secondPos" : 2994,
+  "firstEndPos" : 3007,
+  "secondEndPos" : 3007
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new snapshot from the given group",
+  "secondLabel" : "/// Creates a new snapshot from the given group",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3016,
+  "secondPos" : 3016,
+  "firstEndPos" : 3063,
+  "secondEndPos" : 3063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3072,
+  "secondPos" : 3072,
+  "firstEndPos" : 3086,
+  "secondEndPos" : 3086
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sog\"></param>",
+  "secondLabel" : "/// <param name=\"sog\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3095,
+  "secondPos" : 3095,
+  "firstEndPos" : 3125,
+  "secondEndPos" : 3125
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3134,
+  "secondPos" : 3134,
   "firstEndPos" : 3157,
   "secondEndPos" : 3157
 }, {

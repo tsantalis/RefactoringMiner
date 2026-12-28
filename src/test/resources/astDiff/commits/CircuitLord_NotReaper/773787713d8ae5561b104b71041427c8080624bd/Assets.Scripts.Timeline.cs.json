@@ -7712,12 +7712,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The position on the X axis of the current point in the timeline unity units (I think)\n\t\t/// </summary>\n\t\t/// <value></value>",
-  "secondLabel" : "/// <summary>\n\t\t/// The position on the X axis of the current point in the timeline unity units (I think)\n\t\t/// </summary>\n\t\t/// <value></value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2533,
   "secondPos" : 2533,
+  "firstEndPos" : 2546,
+  "secondEndPos" : 2546
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The position on the X axis of the current point in the timeline unity units (I think)",
+  "secondLabel" : "/// The position on the X axis of the current point in the timeline unity units (I think)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2549,
+  "secondPos" : 2549,
+  "firstEndPos" : 2638,
+  "secondEndPos" : 2638
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2641,
+  "secondPos" : 2641,
+  "firstEndPos" : 2655,
+  "secondEndPos" : 2655
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value></value>",
+  "secondLabel" : "/// <value></value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2658,
+  "secondPos" : 2658,
   "firstEndPos" : 2677,
   "secondEndPos" : 2677
 }, {
@@ -8779,12 +8812,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// If the timeline is currently being moved by an animation.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// If the timeline is currently being moved by an animation.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2958,
   "secondPos" : 2958,
+  "firstEndPos" : 2971,
+  "secondEndPos" : 2971
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If the timeline is currently being moved by an animation.",
+  "secondLabel" : "/// If the timeline is currently being moved by an animation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2974,
+  "secondPos" : 2974,
+  "firstEndPos" : 3035,
+  "secondEndPos" : 3035
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3038,
+  "secondPos" : 3038,
   "firstEndPos" : 3052,
   "secondEndPos" : 3052
 }, {
@@ -33694,12 +33749,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Updates a sustain length from the buttons next to sustains.\n\t\t/// </summary>\n\t\t/// <param name=\"target\">The target to affect</param>\n\t\t/// <param name=\"increase\">If true, increase by one beat snap, if false, the opposite.</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Updates a sustain length from the buttons next to sustains.\n\t\t/// </summary>\n\t\t/// <param name=\"target\">The target to affect</param>\n\t\t/// <param name=\"increase\">If true, increase by one beat snap, if false, the opposite.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11986,
   "secondPos" : 11407,
+  "firstEndPos" : 11999,
+  "secondEndPos" : 11420
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Updates a sustain length from the buttons next to sustains.",
+  "secondLabel" : "/// Updates a sustain length from the buttons next to sustains.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12002,
+  "secondPos" : 11423,
+  "firstEndPos" : 12065,
+  "secondEndPos" : 11486
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12068,
+  "secondPos" : 11489,
+  "firstEndPos" : 12082,
+  "secondEndPos" : 11503
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"target\">The target to affect</param>",
+  "secondLabel" : "/// <param name=\"target\">The target to affect</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12085,
+  "secondPos" : 11506,
+  "firstEndPos" : 12138,
+  "secondEndPos" : 11559
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"increase\">If true, increase by one beat snap, if false, the opposite.</param>",
+  "secondLabel" : "/// <param name=\"increase\">If true, increase by one beat snap, if false, the opposite.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12141,
+  "secondPos" : 11562,
   "firstEndPos" : 12235,
   "secondEndPos" : 11656
 }, {

@@ -254,12 +254,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Provides methods and delegates used to directly select and grab scene objects\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Provides methods and delegates used to directly select and grab scene objects\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 127,
   "secondPos" : 99,
+  "firstEndPos" : 140,
+  "secondEndPos" : 112
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Provides methods and delegates used to directly select and grab scene objects",
+  "secondLabel" : "/// Provides methods and delegates used to directly select and grab scene objects",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 142,
+  "secondPos" : 114,
+  "firstEndPos" : 223,
+  "secondEndPos" : 195
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 225,
+  "secondPos" : 197,
   "firstEndPos" : 239,
   "secondEndPos" : 211
 }, {
@@ -375,13 +397,35 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Adds the given objects to the held objects for the given node and rayOrigin\n\t\t/// </summary>\n\t\t/// <param name=\"node\">The node associated with the rayOrigin</param>\n\t\t/// <param name=\"rayOrigin\">The rayOrigin to attach the object to</param>\n\t\t/// <param name=\"input\">The input used to control selection</param>\n\t\t/// <param name=\"objects\">The objects being grabbed</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Resume acting on objects held with a given nod\n\t\t/// </summary>\n\t\t/// <param name=\"node\">The node that was holding the objects</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 293,
   "secondPos" : 1112,
-  "firstEndPos" : 685,
+  "firstEndPos" : 306,
+  "secondEndPos" : 1125
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 391,
+  "secondPos" : 1181,
+  "firstEndPos" : 405,
+  "secondEndPos" : 1195
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"node\">The node associated with the rayOrigin</param>",
+  "secondLabel" : "/// <param name=\"node\">The node that was holding the objects</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 408,
+  "secondPos" : 1198,
+  "firstEndPos" : 477,
   "secondEndPos" : 1266
 }, {
   "firstType" : "method_declaration",
@@ -496,12 +540,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Transfer a held object between rayOrigins (i.e. dragging into the MiniWorld)\n\t\t/// </summary>\n\t\t/// <param name=\"rayOrigin\">rayOrigin of current held object</param>\n\t\t/// <param name=\"destRayOrigin\">Destination rayOrigin</param>\n\t\t/// <param name=\"deltaOffset\">Change in position offset (added to GrabData.positionOffset)</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Transfer a held object between rayOrigins (i.e. dragging into the MiniWorld)\n\t\t/// </summary>\n\t\t/// <param name=\"rayOrigin\">rayOrigin of current held object</param>\n\t\t/// <param name=\"destRayOrigin\">Destination rayOrigin</param>\n\t\t/// <param name=\"deltaOffset\">Change in position offset (added to GrabData.positionOffset)</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1002,
   "secondPos" : 265,
+  "firstEndPos" : 1015,
+  "secondEndPos" : 278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Transfer a held object between rayOrigins (i.e. dragging into the MiniWorld)",
+  "secondLabel" : "/// Transfer a held object between rayOrigins (i.e. dragging into the MiniWorld)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1018,
+  "secondPos" : 281,
+  "firstEndPos" : 1098,
+  "secondEndPos" : 361
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1101,
+  "secondPos" : 364,
+  "firstEndPos" : 1115,
+  "secondEndPos" : 378
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rayOrigin\">rayOrigin of current held object</param>",
+  "secondLabel" : "/// <param name=\"rayOrigin\">rayOrigin of current held object</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1118,
+  "secondPos" : 381,
+  "firstEndPos" : 1186,
+  "secondEndPos" : 449
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"destRayOrigin\">Destination rayOrigin</param>",
+  "secondLabel" : "/// <param name=\"destRayOrigin\">Destination rayOrigin</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1189,
+  "secondPos" : 452,
+  "firstEndPos" : 1250,
+  "secondEndPos" : 513
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"deltaOffset\">Change in position offset (added to GrabData.positionOffset)</param>",
+  "secondLabel" : "/// <param name=\"deltaOffset\">Change in position offset (added to GrabData.positionOffset)</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1253,
+  "secondPos" : 516,
   "firstEndPos" : 1351,
   "secondEndPos" : 614
 }, {
@@ -705,25 +804,58 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Drop a currently held object, getting its current offset\n\t\t/// </summary>\n\t\t/// <param name=\"rayOrigin\">The rayOrigin that was holding the objects</param>\n\t\t/// <param name=\"positionOffset\">The position offset between the rayOrigin and the object</param>\n\t\t/// <param name=\"rotationOffset\">The rotation offset between the rayOrigin and the object</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Stop acting on objects held with a given node\n\t\t/// </summary>\n\t\t/// <param name=\"node\">The node that was holding the objects</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1450,
+  "secondPos" : 732,
+  "firstEndPos" : 1463,
+  "secondEndPos" : 745
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1450,
   "secondPos" : 914,
-  "firstEndPos" : 1824,
-  "secondEndPos" : 1067
+  "firstEndPos" : 1463,
+  "secondEndPos" : 927
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Drop a currently held object, getting its current offset\n\t\t/// </summary>\n\t\t/// <param name=\"rayOrigin\">The rayOrigin that was holding the objects</param>\n\t\t/// <param name=\"positionOffset\">The position offset between the rayOrigin and the object</param>\n\t\t/// <param name=\"rotationOffset\">The rotation offset between the rayOrigin and the object</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Resume acting on objects held with a given nod\n\t\t/// </summary>\n\t\t/// <param name=\"node\">The node that was holding the objects</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1450,
   "secondPos" : 1112,
-  "firstEndPos" : 1824,
-  "secondEndPos" : 1266
+  "firstEndPos" : 1463,
+  "secondEndPos" : 1125
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1529,
+  "secondPos" : 982,
+  "firstEndPos" : 1543,
+  "secondEndPos" : 996
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1529,
+  "secondPos" : 1181,
+  "firstEndPos" : 1543,
+  "secondEndPos" : 1195
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
@@ -881,12 +1013,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Must be called by the implementer when an object has been grabbed\n\t\t/// Params: the grabbed object\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Must be called by the implementer when an object has been grabbed\n\t\t/// Params: the grabbed object\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1936,
   "secondPos" : 1310,
+  "firstEndPos" : 1949,
+  "secondEndPos" : 1323
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Must be called by the implementer when an object has been grabbed",
+  "secondLabel" : "/// Must be called by the implementer when an object has been grabbed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1952,
+  "secondPos" : 1326,
+  "firstEndPos" : 2021,
+  "secondEndPos" : 1395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Params: the grabbed object",
+  "secondLabel" : "/// Params: the grabbed object",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2024,
+  "secondPos" : 1398,
+  "firstEndPos" : 2054,
+  "secondEndPos" : 1428
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2057,
+  "secondPos" : 1431,
   "firstEndPos" : 2071,
   "secondEndPos" : 1445
 }, {
@@ -1024,12 +1189,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Must be called by the implementer when objects have been dropped\n\t\t/// Params: the selected objects, the rayOrigin\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Must be called by the implementer when objects have been dropped\n\t\t/// Params: the rayOrigin, the selected objects\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2117,
   "secondPos" : 1501,
+  "firstEndPos" : 2130,
+  "secondEndPos" : 1514
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Must be called by the implementer when objects have been dropped",
+  "secondLabel" : "/// Must be called by the implementer when objects have been dropped",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2133,
+  "secondPos" : 1517,
+  "firstEndPos" : 2201,
+  "secondEndPos" : 1585
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Params: the selected objects, the rayOrigin",
+  "secondLabel" : "/// Params: the rayOrigin, the selected objects",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2204,
+  "secondPos" : 1588,
+  "firstEndPos" : 2251,
+  "secondEndPos" : 1635
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2254,
+  "secondPos" : 1638,
   "firstEndPos" : 2268,
   "secondEndPos" : 1652
 }, {

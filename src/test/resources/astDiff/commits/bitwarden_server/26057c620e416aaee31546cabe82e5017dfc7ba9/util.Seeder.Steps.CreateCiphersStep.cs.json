@@ -991,12 +991,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Loads cipher items from a fixture and creates encrypted cipher entities.\n/// Supports both organization ciphers (encrypted with org key, assigned to collections)\n/// and personal ciphers (encrypted with user key, no collections).\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Loads cipher items from a fixture and creates encrypted cipher entities.\n/// Supports both organization ciphers (encrypted with org key, assigned to collections)\n/// and personal ciphers (encrypted with user key, no collections).\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 232,
   "secondPos" : 232,
+  "firstEndPos" : 245,
+  "secondEndPos" : 245
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Loads cipher items from a fixture and creates encrypted cipher entities.",
+  "secondLabel" : "/// Loads cipher items from a fixture and creates encrypted cipher entities.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 246,
+  "secondPos" : 246,
+  "firstEndPos" : 322,
+  "secondEndPos" : 322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Supports both organization ciphers (encrypted with org key, assigned to collections)",
+  "secondLabel" : "/// Supports both organization ciphers (encrypted with org key, assigned to collections)",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 323,
+  "secondPos" : 323,
+  "firstEndPos" : 411,
+  "secondEndPos" : 411
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and personal ciphers (encrypted with user key, no collections).",
+  "secondLabel" : "/// and personal ciphers (encrypted with user key, no collections).",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 412,
+  "secondPos" : 412,
+  "firstEndPos" : 479,
+  "secondEndPos" : 479
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 480,
+  "secondPos" : 480,
   "firstEndPos" : 494,
   "secondEndPos" : 494
 }, {
@@ -14488,12 +14532,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Maps each item's <c>archived</c>/<c>deleted</c> flags onto the index sets\n    /// <see cref=\"CipherComposer.AssignArchiveOrDeleteState\"/> consumes. <c>Both</c> is the subset that is\n    /// both archived and deleted; <c>DeletedOnly</c> is deleted but not archived.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Maps each item's <c>archived</c>/<c>deleted</c> flags onto the index sets\n    /// <see cref=\"CipherComposer.AssignArchiveOrDeleteState\"/> consumes. <c>Both</c> is the subset that is\n    /// both archived and deleted; <c>DeletedOnly</c> is deleted but not archived.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6541,
   "secondPos" : 6531,
+  "firstEndPos" : 6554,
+  "secondEndPos" : 6544
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Maps each item's <c>archived</c>/<c>deleted</c> flags onto the index sets",
+  "secondLabel" : "/// Maps each item's <c>archived</c>/<c>deleted</c> flags onto the index sets",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6559,
+  "secondPos" : 6549,
+  "firstEndPos" : 6636,
+  "secondEndPos" : 6626
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <see cref=\"CipherComposer.AssignArchiveOrDeleteState\"/> consumes. <c>Both</c> is the subset that is",
+  "secondLabel" : "/// <see cref=\"CipherComposer.AssignArchiveOrDeleteState\"/> consumes. <c>Both</c> is the subset that is",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6641,
+  "secondPos" : 6631,
+  "firstEndPos" : 6744,
+  "secondEndPos" : 6734
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// both archived and deleted; <c>DeletedOnly</c> is deleted but not archived.",
+  "secondLabel" : "/// both archived and deleted; <c>DeletedOnly</c> is deleted but not archived.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6749,
+  "secondPos" : 6739,
+  "firstEndPos" : 6827,
+  "secondEndPos" : 6817
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6832,
+  "secondPos" : 6822,
   "firstEndPos" : 6846,
   "secondEndPos" : 6836
 }, {

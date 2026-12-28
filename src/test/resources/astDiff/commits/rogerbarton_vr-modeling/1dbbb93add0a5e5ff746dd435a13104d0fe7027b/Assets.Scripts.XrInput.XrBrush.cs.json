@@ -3422,12 +3422,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Will set the active mesh as the first hovered, if we are not hovering over the active mesh.\n        /// Hovering is detected and visualized by the bounding boxes.\n        /// </summary>\n        /// <returns>True if the active mesh has been set</returns>",
-  "secondLabel" : "/// <summary>\n        /// Will set the active mesh as the first hovered, if we are not hovering over the active mesh.\n        /// Hovering is detected and visualized by the bounding boxes.\n        /// </summary>\n        /// <returns>True if the active mesh has been set</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1488,
   "secondPos" : 1720,
+  "firstEndPos" : 1501,
+  "secondEndPos" : 1733
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Will set the active mesh as the first hovered, if we are not hovering over the active mesh.",
+  "secondLabel" : "/// Will set the active mesh as the first hovered, if we are not hovering over the active mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1510,
+  "secondPos" : 1742,
+  "firstEndPos" : 1605,
+  "secondEndPos" : 1837
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Hovering is detected and visualized by the bounding boxes.",
+  "secondLabel" : "/// Hovering is detected and visualized by the bounding boxes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1614,
+  "secondPos" : 1846,
+  "firstEndPos" : 1676,
+  "secondEndPos" : 1908
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1685,
+  "secondPos" : 1917,
+  "firstEndPos" : 1699,
+  "secondEndPos" : 1931
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if the active mesh has been set</returns>",
+  "secondLabel" : "/// <returns>True if the active mesh has been set</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1708,
+  "secondPos" : 1940,
   "firstEndPos" : 1767,
   "secondEndPos" : 1999
 }, {
@@ -4027,12 +4071,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when the brush bubble enters a trigger collider. Standard Unity callback.\n        /// We use this to set the hovering status of the individual meshes.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called when the brush bubble enters a trigger collider. Standard Unity callback.\n        /// We use this to set the hovering status of the individual meshes.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2018,
   "secondPos" : 2250,
+  "firstEndPos" : 2031,
+  "secondEndPos" : 2263
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when the brush bubble enters a trigger collider. Standard Unity callback.",
+  "secondLabel" : "/// Called when the brush bubble enters a trigger collider. Standard Unity callback.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2040,
+  "secondPos" : 2272,
+  "firstEndPos" : 2124,
+  "secondEndPos" : 2356
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// We use this to set the hovering status of the individual meshes.",
+  "secondLabel" : "/// We use this to set the hovering status of the individual meshes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2133,
+  "secondPos" : 2365,
+  "firstEndPos" : 2201,
+  "secondEndPos" : 2433
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2210,
+  "secondPos" : 2442,
   "firstEndPos" : 2224,
   "secondEndPos" : 2456
 }, {
@@ -5864,12 +5941,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when the mesh leaves the trigger and updates the hovering status of a mesh.\n        /// Implementation note: split into separate function so when deactivating we leave all triggers.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called when the mesh leaves the trigger and updates the hovering status of a mesh.\n        /// Implementation note: split into separate function so when deactivating we leave all triggers.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3017,
   "secondPos" : 3249,
+  "firstEndPos" : 3030,
+  "secondEndPos" : 3262
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when the mesh leaves the trigger and updates the hovering status of a mesh.",
+  "secondLabel" : "/// Called when the mesh leaves the trigger and updates the hovering status of a mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3039,
+  "secondPos" : 3271,
+  "firstEndPos" : 3125,
+  "secondEndPos" : 3357
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Implementation note: split into separate function so when deactivating we leave all triggers.",
+  "secondLabel" : "/// Implementation note: split into separate function so when deactivating we leave all triggers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3134,
+  "secondPos" : 3366,
+  "firstEndPos" : 3231,
+  "secondEndPos" : 3463
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3240,
+  "secondPos" : 3472,
   "firstEndPos" : 3254,
   "secondEndPos" : 3486
 }, {
@@ -7745,12 +7855,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Repaint bounding boxes based on the hovering status.\n        /// Bounds are hidden if we are hovering over the active mesh.\n        /// The first hovered mesh is set as the primary one.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Repaint bounding boxes based on the hovering status.\n        /// Bounds are hidden if we are hovering over the active mesh.\n        /// The first hovered mesh is set as the primary one.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4053,
   "secondPos" : 4285,
+  "firstEndPos" : 4066,
+  "secondEndPos" : 4298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Repaint bounding boxes based on the hovering status.",
+  "secondLabel" : "/// Repaint bounding boxes based on the hovering status.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4075,
+  "secondPos" : 4307,
+  "firstEndPos" : 4131,
+  "secondEndPos" : 4363
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Bounds are hidden if we are hovering over the active mesh.",
+  "secondLabel" : "/// Bounds are hidden if we are hovering over the active mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4140,
+  "secondPos" : 4372,
+  "firstEndPos" : 4202,
+  "secondEndPos" : 4434
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The first hovered mesh is set as the primary one.",
+  "secondLabel" : "/// The first hovered mesh is set as the primary one.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4211,
+  "secondPos" : 4443,
+  "firstEndPos" : 4264,
+  "secondEndPos" : 4496
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4273,
+  "secondPos" : 4505,
   "firstEndPos" : 4287,
   "secondEndPos" : 4519
 }, {

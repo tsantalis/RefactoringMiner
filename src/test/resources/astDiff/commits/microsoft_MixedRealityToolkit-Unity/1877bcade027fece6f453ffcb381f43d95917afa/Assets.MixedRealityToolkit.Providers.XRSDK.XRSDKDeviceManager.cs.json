@@ -760,12 +760,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Manages Open VR Devices using unity's input system.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Manages Open VR Devices using unity's input system.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 414,
   "secondPos" : 318,
+  "firstEndPos" : 427,
+  "secondEndPos" : 331
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Manages Open VR Devices using unity's input system.",
+  "secondLabel" : "/// Manages Open VR Devices using unity's input system.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 432,
+  "secondPos" : 336,
+  "firstEndPos" : 487,
+  "secondEndPos" : 391
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 492,
+  "secondPos" : 396,
   "firstEndPos" : 506,
   "secondEndPos" : 410
 }, {
@@ -1387,12 +1409,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"inputSystem\">The <see cref=\"Microsoft.MixedReality.Toolkit.Input.IMixedRealityInputSystem\"/> instance that receives data from this provider.</param>\n        /// <param name=\"name\">Friendly name of the service.</param>\n        /// <param name=\"priority\">Service priority. Used to determine order of instantiation.</param>\n        /// <param name=\"profile\">The service's configuration profile.</param>",
-  "secondLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"inputSystem\">The <see cref=\"Microsoft.MixedReality.Toolkit.Input.IMixedRealityInputSystem\"/> instance that receives data from this provider.</param>\n        /// <param name=\"name\">Friendly name of the service.</param>\n        /// <param name=\"priority\">Service priority. Used to determine order of instantiation.</param>\n        /// <param name=\"profile\">The service's configuration profile.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 874,
   "secondPos" : 778,
+  "firstEndPos" : 887,
+  "secondEndPos" : 791
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor.",
+  "secondLabel" : "/// Constructor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 896,
+  "secondPos" : 800,
+  "firstEndPos" : 912,
+  "secondEndPos" : 816
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 921,
+  "secondPos" : 825,
+  "firstEndPos" : 935,
+  "secondEndPos" : 839
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"inputSystem\">The <see cref=\"Microsoft.MixedReality.Toolkit.Input.IMixedRealityInputSystem\"/> instance that receives data from this provider.</param>",
+  "secondLabel" : "/// <param name=\"inputSystem\">The <see cref=\"Microsoft.MixedReality.Toolkit.Input.IMixedRealityInputSystem\"/> instance that receives data from this provider.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 944,
+  "secondPos" : 848,
+  "firstEndPos" : 1109,
+  "secondEndPos" : 1013
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"name\">Friendly name of the service.</param>",
+  "secondLabel" : "/// <param name=\"name\">Friendly name of the service.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1118,
+  "secondPos" : 1022,
+  "firstEndPos" : 1178,
+  "secondEndPos" : 1082
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"priority\">Service priority. Used to determine order of instantiation.</param>",
+  "secondLabel" : "/// <param name=\"priority\">Service priority. Used to determine order of instantiation.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1187,
+  "secondPos" : 1091,
+  "firstEndPos" : 1281,
+  "secondEndPos" : 1185
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"profile\">The service's configuration profile.</param>",
+  "secondLabel" : "/// <param name=\"profile\">The service's configuration profile.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1290,
+  "secondPos" : 1194,
   "firstEndPos" : 1360,
   "secondEndPos" : 1264
 }, {
@@ -8152,12 +8240,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or adds a controller using the joystick name provided.\n        /// </summary>\n        /// <param name=\"joystickName\">The name of the joystick from Unity's <see href=\"https://docs.unity3d.com/ScriptReference/Input.GetJoystickNames.html\">Input.GetJoystickNames</see></param>\n        /// <returns>The controller reference.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets or adds a controller using the joystick name provided.\n        /// </summary>\n        /// <param name=\"joystickName\">The name of the joystick from Unity's <see href=\"https://docs.unity3d.com/ScriptReference/Input.GetJoystickNames.html\">Input.GetJoystickNames</see></param>\n        /// <returns>The controller reference.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5009,
   "secondPos" : 4921,
+  "firstEndPos" : 5022,
+  "secondEndPos" : 4934
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or adds a controller using the joystick name provided.",
+  "secondLabel" : "/// Gets or adds a controller using the joystick name provided.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5031,
+  "secondPos" : 4943,
+  "firstEndPos" : 5094,
+  "secondEndPos" : 5006
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5103,
+  "secondPos" : 5015,
+  "firstEndPos" : 5117,
+  "secondEndPos" : 5029
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"joystickName\">The name of the joystick from Unity's <see href=\"https://docs.unity3d.com/ScriptReference/Input.GetJoystickNames.html\">Input.GetJoystickNames</see></param>",
+  "secondLabel" : "/// <param name=\"joystickName\">The name of the joystick from Unity's <see href=\"https://docs.unity3d.com/ScriptReference/Input.GetJoystickNames.html\">Input.GetJoystickNames</see></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5126,
+  "secondPos" : 5038,
+  "firstEndPos" : 5312,
+  "secondEndPos" : 5224
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The controller reference.</returns>",
+  "secondLabel" : "/// <returns>The controller reference.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5321,
+  "secondPos" : 5233,
   "firstEndPos" : 5369,
   "secondEndPos" : 5281
 }, {

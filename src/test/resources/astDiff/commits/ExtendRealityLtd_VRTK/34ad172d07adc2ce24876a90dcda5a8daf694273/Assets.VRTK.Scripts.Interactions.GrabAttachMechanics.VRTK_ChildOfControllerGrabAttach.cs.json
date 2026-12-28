@@ -155,12 +155,122 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The Child Of Controller Grab Attach script is used to make the grabbed object a child of the grabbing object upon grab.\n    /// </summary>\n    /// <remarks>\n    /// The object upon grab will naturally track the position and rotation of the grabbing object as it is a child of the grabbing game object.\n    ///\n    /// The rigidbody of the object will be set to kinematic upon grab and returned to it's original state on release.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/023_Controller_ChildOfControllerOnGrab` uses this grab attach mechanic for the bow and the arrow.\n    /// </example>",
-  "secondLabel" : "/// <summary>\n    /// The Child Of Controller Grab Attach script is used to make the grabbed object a child of the grabbing object upon grab.\n    /// </summary>\n    /// <remarks>\n    /// The object upon grab will naturally track the position and rotation of the grabbing object as it is a child of the grabbing game object.\n    ///\n    /// The rigidbody of the object will be set to kinematic upon grab and returned to it's original state on release.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/023_Controller_ChildOfControllerOnGrab` uses this grab attach mechanic for the bow and the arrow.\n    /// </example>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 127,
   "secondPos" : 127,
+  "firstEndPos" : 140,
+  "secondEndPos" : 140
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Child Of Controller Grab Attach script is used to make the grabbed object a child of the grabbing object upon grab.",
+  "secondLabel" : "/// The Child Of Controller Grab Attach script is used to make the grabbed object a child of the grabbing object upon grab.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 145,
+  "secondPos" : 145,
+  "firstEndPos" : 268,
+  "secondEndPos" : 268
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 273,
+  "secondPos" : 273,
+  "firstEndPos" : 287,
+  "secondEndPos" : 287
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 292,
+  "secondPos" : 292,
+  "firstEndPos" : 305,
+  "secondEndPos" : 305
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The object upon grab will naturally track the position and rotation of the grabbing object as it is a child of the grabbing game object.",
+  "secondLabel" : "/// The object upon grab will naturally track the position and rotation of the grabbing object as it is a child of the grabbing game object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 310,
+  "secondPos" : 310,
+  "firstEndPos" : 450,
+  "secondEndPos" : 450
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 455,
+  "secondPos" : 455,
+  "firstEndPos" : 458,
+  "secondEndPos" : 458
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The rigidbody of the object will be set to kinematic upon grab and returned to it's original state on release.",
+  "secondLabel" : "/// The rigidbody of the object will be set to kinematic upon grab and returned to it's original state on release.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 463,
+  "secondPos" : 463,
+  "firstEndPos" : 577,
+  "secondEndPos" : 577
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 582,
+  "secondPos" : 582,
+  "firstEndPos" : 596,
+  "secondEndPos" : 596
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <example>",
+  "secondLabel" : "/// <example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 601,
+  "secondPos" : 601,
+  "firstEndPos" : 614,
+  "secondEndPos" : 614
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// `VRTK/Examples/023_Controller_ChildOfControllerOnGrab` uses this grab attach mechanic for the bow and the arrow.",
+  "secondLabel" : "/// `VRTK/Examples/023_Controller_ChildOfControllerOnGrab` uses this grab attach mechanic for the bow and the arrow.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 619,
+  "secondPos" : 619,
+  "firstEndPos" : 735,
+  "secondEndPos" : 735
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </example>",
+  "secondLabel" : "/// </example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 740,
+  "secondPos" : 740,
   "firstEndPos" : 754,
   "secondEndPos" : 754
 }, {
@@ -276,12 +386,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The StartGrab method sets up the grab attach mechanic as soon as an object is grabbed. It is also responsible for creating the joint on the grabbed object.\n        /// </summary>\n        /// <param name=\"grabbingObject\">The object that is doing the grabbing.</param>\n        /// <param name=\"givenGrabbedObject\">The object that is being grabbed.</param>\n        /// <param name=\"givenControllerAttachPoint\">The point on the grabbing object that the grabbed object should be attached to after grab occurs.</param>\n        /// <returns>Is true if the grab is successful, false if the grab is unsuccessful.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The StartGrab method sets up the grab attach mechanic as soon as an object is grabbed. It is also responsible for creating the joint on the grabbed object.\n        /// </summary>\n        /// <param name=\"grabbingObject\">The object that is doing the grabbing.</param>\n        /// <param name=\"givenGrabbedObject\">The object that is being grabbed.</param>\n        /// <param name=\"givenControllerAttachPoint\">The point on the grabbing object that the grabbed object should be attached to after grab occurs.</param>\n        /// <returns>Is true if the grab is successful, false if the grab is unsuccessful.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 841,
   "secondPos" : 841,
+  "firstEndPos" : 854,
+  "secondEndPos" : 854
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The StartGrab method sets up the grab attach mechanic as soon as an object is grabbed. It is also responsible for creating the joint on the grabbed object.",
+  "secondLabel" : "/// The StartGrab method sets up the grab attach mechanic as soon as an object is grabbed. It is also responsible for creating the joint on the grabbed object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 863,
+  "secondPos" : 863,
+  "firstEndPos" : 1022,
+  "secondEndPos" : 1022
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1031,
+  "secondPos" : 1031,
+  "firstEndPos" : 1045,
+  "secondEndPos" : 1045
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"grabbingObject\">The object that is doing the grabbing.</param>",
+  "secondLabel" : "/// <param name=\"grabbingObject\">The object that is doing the grabbing.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1054,
+  "secondPos" : 1054,
+  "firstEndPos" : 1133,
+  "secondEndPos" : 1133
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"givenGrabbedObject\">The object that is being grabbed.</param>",
+  "secondLabel" : "/// <param name=\"givenGrabbedObject\">The object that is being grabbed.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1142,
+  "secondPos" : 1142,
+  "firstEndPos" : 1220,
+  "secondEndPos" : 1220
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"givenControllerAttachPoint\">The point on the grabbing object that the grabbed object should be attached to after grab occurs.</param>",
+  "secondLabel" : "/// <param name=\"givenControllerAttachPoint\">The point on the grabbing object that the grabbed object should be attached to after grab occurs.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1229,
+  "secondPos" : 1229,
+  "firstEndPos" : 1379,
+  "secondEndPos" : 1379
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Is true if the grab is successful, false if the grab is unsuccessful.</returns>",
+  "secondLabel" : "/// <returns>Is true if the grab is successful, false if the grab is unsuccessful.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1388,
+  "secondPos" : 1388,
   "firstEndPos" : 1480,
   "secondEndPos" : 1480
 }, {
@@ -1123,12 +1299,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The StopGrab method ends the grab of the current object and cleans up the state.\n        /// </summary>\n        /// <param name=\"applyGrabbingObjectVelocity\">If true will apply the current velocity of the grabbing object to the grabbed object on release.</param>",
-  "secondLabel" : "/// <summary>\n        /// The StopGrab method ends the grab of the current object and cleans up the state.\n        /// </summary>\n        /// <param name=\"applyGrabbingObjectVelocity\">If true will apply the current velocity of the grabbing object to the grabbed object on release.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1946,
   "secondPos" : 1946,
+  "firstEndPos" : 1959,
+  "secondEndPos" : 1959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The StopGrab method ends the grab of the current object and cleans up the state.",
+  "secondLabel" : "/// The StopGrab method ends the grab of the current object and cleans up the state.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1968,
+  "secondPos" : 1968,
+  "firstEndPos" : 2052,
+  "secondEndPos" : 2052
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2061,
+  "secondPos" : 2061,
+  "firstEndPos" : 2075,
+  "secondEndPos" : 2075
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"applyGrabbingObjectVelocity\">If true will apply the current velocity of the grabbing object to the grabbed object on release.</param>",
+  "secondLabel" : "/// <param name=\"applyGrabbingObjectVelocity\">If true will apply the current velocity of the grabbing object to the grabbed object on release.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2084,
+  "secondPos" : 2084,
   "firstEndPos" : 2234,
   "secondEndPos" : 2234
 }, {

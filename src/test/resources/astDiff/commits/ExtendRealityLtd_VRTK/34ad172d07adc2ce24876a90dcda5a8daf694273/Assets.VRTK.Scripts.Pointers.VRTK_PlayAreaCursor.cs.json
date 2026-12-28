@@ -122,12 +122,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The Play Area Cursor is used in conjunction with a Pointer script and displays a representation of the play area where the pointer cursor hits.\n    /// </summary>\n    /// <example>\n    /// `VRTK/Examples/012_Controller_PointerWithAreaCollision` shows how a Bezier Pointer with the Play Area Cursor and Collision Detection enabled can be used to traverse a game area but not allow teleporting into areas where the walls or other objects would fall into the play area space enabling the user to enter walls.\n    /// </example>",
-  "secondLabel" : "/// <summary>\n    /// The Play Area Cursor is used in conjunction with a Pointer script and displays a representation of the play area where the pointer cursor hits.\n    /// </summary>\n    /// <example>\n    /// `VRTK/Examples/012_Controller_PointerWithAreaCollision` shows how a Bezier Pointer with the Play Area Cursor and Collision Detection enabled can be used to traverse a game area but not allow teleporting into areas where the walls or other objects would fall into the play area space enabling the user to enter walls.\n    /// </example>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 81,
   "secondPos" : 81,
+  "firstEndPos" : 94,
+  "secondEndPos" : 94
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Play Area Cursor is used in conjunction with a Pointer script and displays a representation of the play area where the pointer cursor hits.",
+  "secondLabel" : "/// The Play Area Cursor is used in conjunction with a Pointer script and displays a representation of the play area where the pointer cursor hits.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 99,
+  "secondPos" : 99,
+  "firstEndPos" : 246,
+  "secondEndPos" : 246
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 251,
+  "secondPos" : 251,
+  "firstEndPos" : 265,
+  "secondEndPos" : 265
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <example>",
+  "secondLabel" : "/// <example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 270,
+  "secondPos" : 270,
+  "firstEndPos" : 283,
+  "secondEndPos" : 283
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// `VRTK/Examples/012_Controller_PointerWithAreaCollision` shows how a Bezier Pointer with the Play Area Cursor and Collision Detection enabled can be used to traverse a game area but not allow teleporting into areas where the walls or other objects would fall into the play area space enabling the user to enter walls.",
+  "secondLabel" : "/// `VRTK/Examples/012_Controller_PointerWithAreaCollision` shows how a Bezier Pointer with the Play Area Cursor and Collision Detection enabled can be used to traverse a game area but not allow teleporting into areas where the walls or other objects would fall into the play area space enabling the user to enter walls.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 288,
+  "secondPos" : 288,
+  "firstEndPos" : 608,
+  "secondEndPos" : 608
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </example>",
+  "secondLabel" : "/// </example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 613,
+  "secondPos" : 613,
   "firstEndPos" : 627,
   "secondEndPos" : 627
 }, {
@@ -4258,12 +4313,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The HasCollided method returns the state of whether the play area cursor has currently collided with another valid object.\n        /// </summary>\n        /// <returns>A bool to determine the state of collision. `true` if the play area is colliding with a valid object and `false` if not.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The HasCollided method returns the state of whether the play area cursor has currently collided with another valid object.\n        /// </summary>\n        /// <returns>A bool to determine the state of collision. `true` if the play area is colliding with a valid object and `false` if not.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3219,
   "secondPos" : 3219,
+  "firstEndPos" : 3232,
+  "secondEndPos" : 3232
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The HasCollided method returns the state of whether the play area cursor has currently collided with another valid object.",
+  "secondLabel" : "/// The HasCollided method returns the state of whether the play area cursor has currently collided with another valid object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3241,
+  "secondPos" : 3241,
+  "firstEndPos" : 3367,
+  "secondEndPos" : 3367
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3376,
+  "secondPos" : 3376,
+  "firstEndPos" : 3390,
+  "secondEndPos" : 3390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A bool to determine the state of collision. `true` if the play area is colliding with a valid object and `false` if not.</returns>",
+  "secondLabel" : "/// <returns>A bool to determine the state of collision. `true` if the play area is colliding with a valid object and `false` if not.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3399,
+  "secondPos" : 3399,
   "firstEndPos" : 3542,
   "secondEndPos" : 3542
 }, {
@@ -4522,12 +4610,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The SetHeadsetPositionCompensation method determines whether the offset position of the headset from the centre of the play area should be taken into consideration when setting the destination marker. If `true` then it will take the offset position into consideration.\n        /// </summary>\n        /// <param name=\"state\">The state of whether to take the position of the headset within the play area into account when setting the destination marker.</param>",
-  "secondLabel" : "/// <summary>\n        /// The SetHeadsetPositionCompensation method determines whether the offset position of the headset from the centre of the play area should be taken into consideration when setting the destination marker. If `true` then it will take the offset position into consideration.\n        /// </summary>\n        /// <param name=\"state\">The state of whether to take the position of the headset within the play area into account when setting the destination marker.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3681,
   "secondPos" : 3681,
+  "firstEndPos" : 3694,
+  "secondEndPos" : 3694
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SetHeadsetPositionCompensation method determines whether the offset position of the headset from the centre of the play area should be taken into consideration when setting the destination marker. If `true` then it will take the offset position into consideration.",
+  "secondLabel" : "/// The SetHeadsetPositionCompensation method determines whether the offset position of the headset from the centre of the play area should be taken into consideration when setting the destination marker. If `true` then it will take the offset position into consideration.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3703,
+  "secondPos" : 3703,
+  "firstEndPos" : 3975,
+  "secondEndPos" : 3975
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3984,
+  "secondPos" : 3984,
+  "firstEndPos" : 3998,
+  "secondEndPos" : 3998
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"state\">The state of whether to take the position of the headset within the play area into account when setting the destination marker.</param>",
+  "secondLabel" : "/// <param name=\"state\">The state of whether to take the position of the headset within the play area into account when setting the destination marker.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4007,
+  "secondPos" : 4007,
   "firstEndPos" : 4166,
   "secondEndPos" : 4166
 }, {
@@ -4775,12 +4896,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The SetPlayAreaCursorCollision method determines whether play area collisions should be taken into consideration with the play area cursor.\n        /// </summary>\n        /// <param name=\"state\">The state of whether to check for play area collisions.</param>",
-  "secondLabel" : "/// <summary>\n        /// The SetPlayAreaCursorCollision method determines whether play area collisions should be taken into consideration with the play area cursor.\n        /// </summary>\n        /// <param name=\"state\">The state of whether to check for play area collisions.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4316,
   "secondPos" : 4316,
+  "firstEndPos" : 4329,
+  "secondEndPos" : 4329
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SetPlayAreaCursorCollision method determines whether play area collisions should be taken into consideration with the play area cursor.",
+  "secondLabel" : "/// The SetPlayAreaCursorCollision method determines whether play area collisions should be taken into consideration with the play area cursor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4338,
+  "secondPos" : 4338,
+  "firstEndPos" : 4481,
+  "secondEndPos" : 4481
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4490,
+  "secondPos" : 4490,
+  "firstEndPos" : 4504,
+  "secondEndPos" : 4504
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"state\">The state of whether to check for play area collisions.</param>",
+  "secondLabel" : "/// <param name=\"state\">The state of whether to check for play area collisions.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4513,
+  "secondPos" : 4513,
   "firstEndPos" : 4600,
   "secondEndPos" : 4600
 }, {
@@ -5314,12 +5468,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The SetMaterialColor method sets the current material colour on the play area cursor.\n        /// </summary>\n        /// <param name=\"color\">The colour to update the play area cursor material to.</param>",
-  "secondLabel" : "/// <summary>\n        /// The SetMaterialColor method sets the current material colour on the play area cursor.\n        /// </summary>\n        /// <param name=\"color\">The colour to update the play area cursor material to.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4886,
   "secondPos" : 4886,
+  "firstEndPos" : 4899,
+  "secondEndPos" : 4899
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SetMaterialColor method sets the current material colour on the play area cursor.",
+  "secondLabel" : "/// The SetMaterialColor method sets the current material colour on the play area cursor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4908,
+  "secondPos" : 4908,
+  "firstEndPos" : 4997,
+  "secondEndPos" : 4997
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5006,
+  "secondPos" : 5006,
+  "firstEndPos" : 5020,
+  "secondEndPos" : 5020
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"color\">The colour to update the play area cursor material to.</param>",
+  "secondLabel" : "/// <param name=\"color\">The colour to update the play area cursor material to.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5029,
+  "secondPos" : 5029,
   "firstEndPos" : 5115,
   "secondEndPos" : 5115
 }, {
@@ -6568,12 +6755,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The SetPlayAreaCursorTransform method is used to update the position of the play area cursor in world space to the given location.\n        /// </summary>\n        /// <param name=\"location\">The location where to draw the play area cursor.</param>",
-  "secondLabel" : "/// <summary>\n        /// The SetPlayAreaCursorTransform method is used to update the position of the play area cursor in world space to the given location.\n        /// </summary>\n        /// <param name=\"location\">The location where to draw the play area cursor.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5791,
   "secondPos" : 5791,
+  "firstEndPos" : 5804,
+  "secondEndPos" : 5804
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SetPlayAreaCursorTransform method is used to update the position of the play area cursor in world space to the given location.",
+  "secondLabel" : "/// The SetPlayAreaCursorTransform method is used to update the position of the play area cursor in world space to the given location.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5813,
+  "secondPos" : 5813,
+  "firstEndPos" : 5947,
+  "secondEndPos" : 5947
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5956,
+  "secondPos" : 5956,
+  "firstEndPos" : 5970,
+  "secondEndPos" : 5970
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"location\">The location where to draw the play area cursor.</param>",
+  "secondLabel" : "/// <param name=\"location\">The location where to draw the play area cursor.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5979,
+  "secondPos" : 5979,
   "firstEndPos" : 6062,
   "secondEndPos" : 6062
 }, {
@@ -9406,12 +9626,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The ToggleState method enables or disables the visibility of the play area cursor.\n        /// </summary>\n        /// <param name=\"state\">The state of whether to show or hide the play area cursor.</param>",
-  "secondLabel" : "/// <summary>\n        /// The ToggleState method enables or disables the visibility of the play area cursor.\n        /// </summary>\n        /// <param name=\"state\">The state of whether to show or hide the play area cursor.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7279,
   "secondPos" : 7279,
+  "firstEndPos" : 7292,
+  "secondEndPos" : 7292
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The ToggleState method enables or disables the visibility of the play area cursor.",
+  "secondLabel" : "/// The ToggleState method enables or disables the visibility of the play area cursor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7301,
+  "secondPos" : 7301,
+  "firstEndPos" : 7387,
+  "secondEndPos" : 7387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7396,
+  "secondPos" : 7396,
+  "firstEndPos" : 7410,
+  "secondEndPos" : 7410
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"state\">The state of whether to show or hide the play area cursor.</param>",
+  "secondLabel" : "/// <param name=\"state\">The state of whether to show or hide the play area cursor.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7419,
+  "secondPos" : 7419,
   "firstEndPos" : 7509,
   "secondEndPos" : 7509
 }, {
@@ -10033,12 +10286,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The IsActive method returns whether the play area cursor game object is active or not.\n        /// </summary>\n        /// <returns>Returns true if the play area cursor GameObject is active.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The IsActive method returns whether the play area cursor game object is active or not.\n        /// </summary>\n        /// <returns>Returns true if the play area cursor GameObject is active.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7756,
   "secondPos" : 7756,
+  "firstEndPos" : 7769,
+  "secondEndPos" : 7769
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The IsActive method returns whether the play area cursor game object is active or not.",
+  "secondLabel" : "/// The IsActive method returns whether the play area cursor game object is active or not.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7778,
+  "secondPos" : 7778,
+  "firstEndPos" : 7868,
+  "secondEndPos" : 7868
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7877,
+  "secondPos" : 7877,
+  "firstEndPos" : 7891,
+  "secondEndPos" : 7891
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Returns true if the play area cursor GameObject is active.</returns>",
+  "secondLabel" : "/// <returns>Returns true if the play area cursor GameObject is active.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7900,
+  "secondPos" : 7900,
   "firstEndPos" : 7981,
   "secondEndPos" : 7981
 }, {
@@ -10396,12 +10682,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetPlayAreaContainer method returns the created game object that holds the play area cursor representation.\n        /// </summary>\n        /// <returns>The GameObject that is the container of the play area cursor.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetPlayAreaContainer method returns the created game object that holds the play area cursor representation.\n        /// </summary>\n        /// <returns>The GameObject that is the container of the play area cursor.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8138,
   "secondPos" : 8138,
+  "firstEndPos" : 8151,
+  "secondEndPos" : 8151
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetPlayAreaContainer method returns the created game object that holds the play area cursor representation.",
+  "secondLabel" : "/// The GetPlayAreaContainer method returns the created game object that holds the play area cursor representation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8160,
+  "secondPos" : 8160,
+  "firstEndPos" : 8275,
+  "secondEndPos" : 8275
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8284,
+  "secondPos" : 8284,
+  "firstEndPos" : 8298,
+  "secondEndPos" : 8298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The GameObject that is the container of the play area cursor.</returns>",
+  "secondLabel" : "/// <returns>The GameObject that is the container of the play area cursor.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8307,
+  "secondPos" : 8307,
   "firstEndPos" : 8391,
   "secondEndPos" : 8391
 }, {
@@ -10594,12 +10913,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The ToggleVisibility method enables or disables the play area cursor renderers to allow the cursor to be seen or hidden.\n        /// </summary>\n        /// <param name=\"state\">The state of the cursor visibility. True will show the renderers and false will hide the renderers.</param>",
-  "secondLabel" : "/// <summary>\n        /// The ToggleVisibility method enables or disables the play area cursor renderers to allow the cursor to be seen or hidden.\n        /// </summary>\n        /// <param name=\"state\">The state of the cursor visibility. True will show the renderers and false will hide the renderers.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8513,
   "secondPos" : 8513,
+  "firstEndPos" : 8526,
+  "secondEndPos" : 8526
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The ToggleVisibility method enables or disables the play area cursor renderers to allow the cursor to be seen or hidden.",
+  "secondLabel" : "/// The ToggleVisibility method enables or disables the play area cursor renderers to allow the cursor to be seen or hidden.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8535,
+  "secondPos" : 8535,
+  "firstEndPos" : 8659,
+  "secondEndPos" : 8659
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8668,
+  "secondPos" : 8668,
+  "firstEndPos" : 8682,
+  "secondEndPos" : 8682
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"state\">The state of the cursor visibility. True will show the renderers and false will hide the renderers.</param>",
+  "secondLabel" : "/// <param name=\"state\">The state of the cursor visibility. True will show the renderers and false will hide the renderers.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8691,
+  "secondPos" : 8691,
   "firstEndPos" : 8822,
   "secondEndPos" : 8822
 }, {

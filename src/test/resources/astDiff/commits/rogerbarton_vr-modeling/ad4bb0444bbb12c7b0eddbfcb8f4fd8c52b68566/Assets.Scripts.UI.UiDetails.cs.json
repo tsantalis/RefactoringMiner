@@ -507,12 +507,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Contains all functionality related to the mesh UI panel.\n    /// There is one of these per LibiglMesh.\n    /// Contains most UI generation.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Contains all functionality related to the mesh UI panel.\n    /// There is one of these per LibiglMesh.\n    /// Contains most UI generation.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 159,
   "secondPos" : 158,
+  "firstEndPos" : 172,
+  "secondEndPos" : 171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Contains all functionality related to the mesh UI panel.",
+  "secondLabel" : "/// Contains all functionality related to the mesh UI panel.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 177,
+  "secondPos" : 176,
+  "firstEndPos" : 237,
+  "secondEndPos" : 236
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// There is one of these per LibiglMesh.",
+  "secondLabel" : "/// There is one of these per LibiglMesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242,
+  "secondPos" : 241,
+  "firstEndPos" : 283,
+  "secondEndPos" : 282
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Contains most UI generation.",
+  "secondLabel" : "/// Contains most UI generation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 288,
+  "secondPos" : 287,
+  "firstEndPos" : 320,
+  "secondEndPos" : 319
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 325,
+  "secondPos" : 324,
   "firstEndPos" : 339,
   "secondEndPos" : 338
 }, {
@@ -2696,12 +2740,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Main function where UI is generated.\n        /// </summary>\n        /// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
-  "secondLabel" : "/// <summary>\n        /// Main function where UI is generated.\n        /// </summary>\n        /// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1278,
   "secondPos" : 1375,
+  "firstEndPos" : 1291,
+  "secondEndPos" : 1388
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Main function where UI is generated.",
+  "secondLabel" : "/// Main function where UI is generated.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1300,
+  "secondPos" : 1397,
+  "firstEndPos" : 1340,
+  "secondEndPos" : 1437
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1349,
+  "secondPos" : 1446,
+  "firstEndPos" : 1363,
+  "secondEndPos" : 1460
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
+  "secondLabel" : "/// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1372,
+  "secondPos" : 1469,
   "firstEndPos" : 1457,
   "secondEndPos" : 1554
 }, {
@@ -24894,12 +24971,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called in PreExecute just before the input is consumed\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called in PreExecute just before the input is consumed\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9600,
   "secondPos" : 9327,
+  "firstEndPos" : 9613,
+  "secondEndPos" : 9340
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called in PreExecute just before the input is consumed",
+  "secondLabel" : "/// Called in PreExecute just before the input is consumed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9622,
+  "secondPos" : 9349,
+  "firstEndPos" : 9680,
+  "secondEndPos" : 9407
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9689,
+  "secondPos" : 9416,
   "firstEndPos" : 9703,
   "secondEndPos" : 9430
 }, {
@@ -27292,12 +27391,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update the UI Details panel after executing\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Update the UI Details panel after executing\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11057,
   "secondPos" : 10784,
+  "firstEndPos" : 11070,
+  "secondEndPos" : 10797
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update the UI Details panel after executing",
+  "secondLabel" : "/// Update the UI Details panel after executing",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11079,
+  "secondPos" : 10806,
+  "firstEndPos" : 11126,
+  "secondEndPos" : 10853
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11135,
+  "secondPos" : 10862,
   "firstEndPos" : 11149,
   "secondEndPos" : 10876
 }, {
@@ -28524,12 +28645,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when the active mesh changes\n        /// </summary>\n        /// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Repaint based on which mesh is active. Should be called when <see cref=\"MeshManager.OnActiveMeshChanged\"/>\n        /// </summary>\n        /// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11656,
   "secondPos" : 11383,
+  "firstEndPos" : 11669,
+  "secondEndPos" : 11396
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11726,
+  "secondPos" : 11524,
+  "firstEndPos" : 11740,
+  "secondEndPos" : 11538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
+  "secondLabel" : "/// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11749,
+  "secondPos" : 11547,
   "firstEndPos" : 11852,
   "secondEndPos" : 11650
 }, {

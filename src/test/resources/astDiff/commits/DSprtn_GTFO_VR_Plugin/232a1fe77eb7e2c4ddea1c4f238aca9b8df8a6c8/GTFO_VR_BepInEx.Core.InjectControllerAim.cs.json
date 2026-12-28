@@ -914,12 +914,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Makes the first person items follow the right controller of the player\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Makes the first person items follow the right controller of the player\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 185,
   "secondPos" : 185,
+  "firstEndPos" : 198,
+  "secondEndPos" : 198
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Makes the first person items follow the right controller of the player",
+  "secondLabel" : "/// Makes the first person items follow the right controller of the player",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 203,
+  "secondPos" : 203,
+  "firstEndPos" : 277,
+  "secondEndPos" : 277
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 282,
+  "secondPos" : 282,
   "firstEndPos" : 296,
   "secondEndPos" : 296
 }, {
@@ -2176,6 +2198,50 @@
   "secondPos" : 975,
   "firstEndPos" : 981,
   "secondEndPos" : 976
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 987,
+  "secondPos" : 982,
+  "firstEndPos" : 1000,
+  "secondEndPos" : 995
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Changes all interactions (placing, firing, throwing) to follow the controller forward instead of camera forward",
+  "secondLabel" : "/// Changes all interactions (placing, firing, throwing) to follow the controller forward instead of camera forward",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1005,
+  "secondPos" : 1000,
+  "firstEndPos" : 1120,
+  "secondEndPos" : 1115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1125,
+  "secondPos" : 1120,
+  "firstEndPos" : 1139,
+  "secondEndPos" : 1134
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1144,
+  "secondPos" : 1139,
+  "firstEndPos" : 1148,
+  "secondEndPos" : 1143
 }, {
   "firstType" : "class_declaration",
   "secondType" : "class_declaration",
@@ -5116,12 +5182,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Makes the weapons render normally instead of in the 2D UI camera\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Makes most items render normally instead of in the 2D UI camera\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2615,
   "secondPos" : 157,
+  "firstEndPos" : 2628,
+  "secondEndPos" : 170
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Makes the weapons render normally instead of in the 2D UI camera",
+  "secondLabel" : "/// Makes most items render normally instead of in the 2D UI camera",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2633,
+  "secondPos" : 175,
+  "firstEndPos" : 2701,
+  "secondEndPos" : 242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2706,
+  "secondPos" : 247,
   "firstEndPos" : 2720,
   "secondEndPos" : 261
 }, {
@@ -5652,6 +5740,39 @@
   "secondPos" : 477,
   "firstEndPos" : 2975,
   "secondEndPos" : 478
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2981,
+  "secondPos" : 983,
+  "firstEndPos" : 2994,
+  "secondEndPos" : 996
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disables FPS arms rendering, it's really wonky in VR so it's better to not see it at all",
+  "secondLabel" : "/// Disables FPS arms rendering, it's really wonky in VR so it's better to not see it at all",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2999,
+  "secondPos" : 1001,
+  "firstEndPos" : 3091,
+  "secondEndPos" : 1093
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3096,
+  "secondPos" : 1098,
+  "firstEndPos" : 3110,
+  "secondEndPos" : 1112
 }, {
   "firstType" : "class_declaration",
   "secondType" : "class_declaration",

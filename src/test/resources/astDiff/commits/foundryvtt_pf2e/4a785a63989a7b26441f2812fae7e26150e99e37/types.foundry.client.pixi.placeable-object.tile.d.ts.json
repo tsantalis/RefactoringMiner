@@ -3123,6 +3123,17 @@
   "firstEndPos" : 2432,
   "secondEndPos" : 2280
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n         * @param [refreshPerception=false]  Also refresh the perception layer.\n         */",
+  "secondLabel" : "/** @param [options.refreshPerception=false]  Also refresh the perception layer. */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 2442,
+  "secondPos" : 2290,
+  "firstEndPos" : 2537,
+  "secondEndPos" : 2373
+}, {
   "firstType" : "method_signature",
   "secondType" : "method_signature",
   "firstLabel" : "",

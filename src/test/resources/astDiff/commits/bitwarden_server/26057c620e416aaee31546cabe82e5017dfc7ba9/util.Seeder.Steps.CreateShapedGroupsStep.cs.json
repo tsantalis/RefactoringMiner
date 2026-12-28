@@ -738,12 +738,166 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Creates groups with overlapping membership: an optional \"everyone\" group, fixed-size hot groups,\n/// and long-tailed remaining groups. Members get a Pareto affinity so a few belong to many groups\n/// (up to <see cref=\"SeedPresetShapeGroups.MaxGroupsPerUser\"/>) while most belong to one or two.\n/// </summary>\n/// <remarks>\n/// Replaces <see cref=\"CreateGroupsStep\"/> when a preset has an <c>accessShape</c> block. Real large orgs\n/// put members in 2–17 groups; the overlap is what produces duplicate sync rows and most report rows.\n/// With <see cref=\"SeedPresetShapeDepartments\"/>, each member and group gets a home department and groups\n/// draw mostly from their own department.\n/// <para>\n/// Presets are calibrated against the exact <see cref=\"Random\"/> stream, so every draw must stay in its\n/// current order: sizes, affinity, member departments, everyone group, hot groups, regular groups.\n/// </para>\n/// </remarks>",
-  "secondLabel" : "/// <summary>\n/// Creates groups with overlapping membership: an optional \"everyone\" group, fixed-size hot groups,\n/// and long-tailed remaining groups. Members get a Pareto affinity so a few belong to many groups\n/// (up to <see cref=\"SeedPresetShapeGroups.MaxGroupsPerUser\"/>) while most belong to one or two.\n/// </summary>\n/// <remarks>\n/// Replaces <see cref=\"CreateGroupsStep\"/> when a preset has an <c>accessShape</c> block. Real large orgs\n/// put members in 2–17 groups; the overlap is what produces duplicate sync rows and most report rows.\n/// With <see cref=\"SeedPresetShapeDepartments\"/>, each member and group gets a home department and groups\n/// draw mostly from their own department.\n/// <para>\n/// Presets are calibrated against the exact <see cref=\"Random\"/> stream, so every draw must stay in its\n/// current order: sizes, affinity, member departments, everyone group, hot groups, regular groups.\n/// </para>\n/// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 186,
   "secondPos" : 186,
+  "firstEndPos" : 199,
+  "secondEndPos" : 199
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates groups with overlapping membership: an optional \"everyone\" group, fixed-size hot groups,",
+  "secondLabel" : "/// Creates groups with overlapping membership: an optional \"everyone\" group, fixed-size hot groups,",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 200,
+  "secondPos" : 200,
+  "firstEndPos" : 300,
+  "secondEndPos" : 300
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and long-tailed remaining groups. Members get a Pareto affinity so a few belong to many groups",
+  "secondLabel" : "/// and long-tailed remaining groups. Members get a Pareto affinity so a few belong to many groups",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 301,
+  "secondPos" : 301,
+  "firstEndPos" : 399,
+  "secondEndPos" : 399
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (up to <see cref=\"SeedPresetShapeGroups.MaxGroupsPerUser\"/>) while most belong to one or two.",
+  "secondLabel" : "/// (up to <see cref=\"SeedPresetShapeGroups.MaxGroupsPerUser\"/>) while most belong to one or two.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 400,
+  "secondPos" : 400,
+  "firstEndPos" : 497,
+  "secondEndPos" : 497
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 498,
+  "secondPos" : 498,
+  "firstEndPos" : 512,
+  "secondEndPos" : 512
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 513,
+  "secondPos" : 513,
+  "firstEndPos" : 526,
+  "secondEndPos" : 526
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Replaces <see cref=\"CreateGroupsStep\"/> when a preset has an <c>accessShape</c> block. Real large orgs",
+  "secondLabel" : "/// Replaces <see cref=\"CreateGroupsStep\"/> when a preset has an <c>accessShape</c> block. Real large orgs",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 527,
+  "secondPos" : 527,
+  "firstEndPos" : 633,
+  "secondEndPos" : 633
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// put members in 2–17 groups; the overlap is what produces duplicate sync rows and most report rows.",
+  "secondLabel" : "/// put members in 2–17 groups; the overlap is what produces duplicate sync rows and most report rows.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 634,
+  "secondPos" : 634,
+  "firstEndPos" : 736,
+  "secondEndPos" : 736
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// With <see cref=\"SeedPresetShapeDepartments\"/>, each member and group gets a home department and groups",
+  "secondLabel" : "/// With <see cref=\"SeedPresetShapeDepartments\"/>, each member and group gets a home department and groups",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 737,
+  "secondPos" : 737,
+  "firstEndPos" : 843,
+  "secondEndPos" : 843
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// draw mostly from their own department.",
+  "secondLabel" : "/// draw mostly from their own department.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 844,
+  "secondPos" : 844,
+  "firstEndPos" : 886,
+  "secondEndPos" : 886
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>",
+  "secondLabel" : "/// <para>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 887,
+  "secondPos" : 887,
+  "firstEndPos" : 897,
+  "secondEndPos" : 897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Presets are calibrated against the exact <see cref=\"Random\"/> stream, so every draw must stay in its",
+  "secondLabel" : "/// Presets are calibrated against the exact <see cref=\"Random\"/> stream, so every draw must stay in its",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 898,
+  "secondPos" : 898,
+  "firstEndPos" : 1002,
+  "secondEndPos" : 1002
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// current order: sizes, affinity, member departments, everyone group, hot groups, regular groups.",
+  "secondLabel" : "/// current order: sizes, affinity, member departments, everyone group, hot groups, regular groups.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1003,
+  "secondPos" : 1003,
+  "firstEndPos" : 1102,
+  "secondEndPos" : 1102
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </para>",
+  "secondLabel" : "/// </para>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1103,
+  "secondPos" : 1103,
+  "firstEndPos" : 1114,
+  "secondEndPos" : 1114
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1115,
+  "secondPos" : 1115,
   "firstEndPos" : 1129,
   "secondEndPos" : 1129
 }, {
@@ -4819,12 +4973,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Weight of an out-of-department member relative to an in-department one, chosen so a group's expected\n    /// in-department share equals <paramref name=\"locality\"/> when affinities are equal:\n    /// 1 / (1 + (departmentCount - 1) × weight) = locality. Locality 0 means no locality (weight 1).\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Weight of an out-of-department member relative to an in-department one, chosen so a group's expected\n    /// in-department share equals <paramref name=\"locality\"/> when affinities are equal:\n    /// 1 / (1 + (departmentCount - 1) × weight) = locality. Locality 0 means no locality (weight 1).\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2407,
   "secondPos" : 2402,
+  "firstEndPos" : 2420,
+  "secondEndPos" : 2415
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Weight of an out-of-department member relative to an in-department one, chosen so a group's expected",
+  "secondLabel" : "/// Weight of an out-of-department member relative to an in-department one, chosen so a group's expected",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2425,
+  "secondPos" : 2420,
+  "firstEndPos" : 2529,
+  "secondEndPos" : 2524
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// in-department share equals <paramref name=\"locality\"/> when affinities are equal:",
+  "secondLabel" : "/// in-department share equals <paramref name=\"locality\"/> when affinities are equal:",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2534,
+  "secondPos" : 2529,
+  "firstEndPos" : 2619,
+  "secondEndPos" : 2614
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// 1 / (1 + (departmentCount - 1) × weight) = locality. Locality 0 means no locality (weight 1).",
+  "secondLabel" : "/// 1 / (1 + (departmentCount - 1) × weight) = locality. Locality 0 means no locality (weight 1).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2624,
+  "secondPos" : 2619,
+  "firstEndPos" : 2721,
+  "secondEndPos" : 2716
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2726,
+  "secondPos" : 2721,
   "firstEndPos" : 2740,
   "secondEndPos" : 2735
 }, {
@@ -5380,12 +5578,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Parent hot group index for hot group <paramref name=\"index\"/>: the configured entry when there is one,\n    /// otherwise -1 for the first hot group and 0 (the first hot group) for every later one.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Parent hot group index for hot group <paramref name=\"index\"/>: the configured entry when there is one,\n    /// otherwise -1 for the first hot group and 0 (the first hot group) for every later one.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2918,
   "secondPos" : 2913,
+  "firstEndPos" : 2931,
+  "secondEndPos" : 2926
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Parent hot group index for hot group <paramref name=\"index\"/>: the configured entry when there is one,",
+  "secondLabel" : "/// Parent hot group index for hot group <paramref name=\"index\"/>: the configured entry when there is one,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2936,
+  "secondPos" : 2931,
+  "firstEndPos" : 3042,
+  "secondEndPos" : 3037
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// otherwise -1 for the first hot group and 0 (the first hot group) for every later one.",
+  "secondLabel" : "/// otherwise -1 for the first hot group and 0 (the first hot group) for every later one.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3047,
+  "secondPos" : 3042,
+  "firstEndPos" : 3136,
+  "secondEndPos" : 3131
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3141,
+  "secondPos" : 3136,
   "firstEndPos" : 3155,
   "secondEndPos" : 3150
 }, {
@@ -8218,12 +8449,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Mutable state for one <see cref=\"Execute\"/> run: per-member group counts, the groups and memberships\n    /// built so far, and the member affinities and departments every group draws from.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Mutable state for one <see cref=\"Execute\"/> run: per-member group counts, the groups and memberships\n    /// built so far, and the member affinities and departments every group draws from.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4001,
   "secondPos" : 3996,
+  "firstEndPos" : 4014,
+  "secondEndPos" : 4009
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Mutable state for one <see cref=\"Execute\"/> run: per-member group counts, the groups and memberships",
+  "secondLabel" : "/// Mutable state for one <see cref=\"Execute\"/> run: per-member group counts, the groups and memberships",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4019,
+  "secondPos" : 4014,
+  "firstEndPos" : 4123,
+  "secondEndPos" : 4118
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// built so far, and the member affinities and departments every group draws from.",
+  "secondLabel" : "/// built so far, and the member affinities and departments every group draws from.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4128,
+  "secondPos" : 4123,
+  "firstEndPos" : 4211,
+  "secondEndPos" : 4206
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4216,
+  "secondPos" : 4211,
   "firstEndPos" : 4230,
   "secondEndPos" : 4225
 }, {
@@ -26115,12 +26379,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates one group with <paramref name=\"seedMembers\"/> (up to <paramref name=\"size\"/>) plus a weighted\n        /// draw of the rest from members not already in it and still under the per-member cap.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Creates one group with <paramref name=\"seedMembers\"/> (up to <paramref name=\"size\"/>) plus a weighted\n        /// draw of the rest from members not already in it and still under the per-member cap.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9928,
   "secondPos" : 9923,
+  "firstEndPos" : 9941,
+  "secondEndPos" : 9936
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates one group with <paramref name=\"seedMembers\"/> (up to <paramref name=\"size\"/>) plus a weighted",
+  "secondLabel" : "/// Creates one group with <paramref name=\"seedMembers\"/> (up to <paramref name=\"size\"/>) plus a weighted",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9950,
+  "secondPos" : 9945,
+  "firstEndPos" : 10055,
+  "secondEndPos" : 10050
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// draw of the rest from members not already in it and still under the per-member cap.",
+  "secondLabel" : "/// draw of the rest from members not already in it and still under the per-member cap.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10064,
+  "secondPos" : 10059,
+  "firstEndPos" : 10151,
+  "secondEndPos" : 10146
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10160,
+  "secondPos" : 10155,
   "firstEndPos" : 10174,
   "secondEndPos" : 10169
 }, {
@@ -29767,12 +30064,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// A created group, its department (-1 for the everyone group) and its member indices.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// A created group, its department (-1 for the everyone group) and its member indices.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11160,
   "secondPos" : 11155,
+  "firstEndPos" : 11173,
+  "secondEndPos" : 11168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A created group, its department (-1 for the everyone group) and its member indices.",
+  "secondLabel" : "/// A created group, its department (-1 for the everyone group) and its member indices.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11178,
+  "secondPos" : 11173,
+  "firstEndPos" : 11265,
+  "secondEndPos" : 11260
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11270,
+  "secondPos" : 11265,
   "firstEndPos" : 11284,
   "secondEndPos" : 11279
 }, {

@@ -529,12 +529,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     The maximum number of models that this controller can manage,\n    ///     excluding the default planet model. Once the number of models\n    ///     reaches this maximum, the oldest model will have to be deleted\n    ///     when a new one is created.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     The maximum number of models that this controller can manage,\n    ///     excluding the default planet model. Once the number of models\n    ///     reaches this maximum, the oldest model will have to be deleted\n    ///     when a new one is created.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 189,
   "secondPos" : 189,
+  "firstEndPos" : 202,
+  "secondEndPos" : 202
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The maximum number of models that this controller can manage,",
+  "secondLabel" : "///     The maximum number of models that this controller can manage,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 207,
+  "secondPos" : 207,
+  "firstEndPos" : 276,
+  "secondEndPos" : 276
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     excluding the default planet model. Once the number of models",
+  "secondLabel" : "///     excluding the default planet model. Once the number of models",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 281,
+  "secondPos" : 281,
+  "firstEndPos" : 350,
+  "secondEndPos" : 350
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     reaches this maximum, the oldest model will have to be deleted",
+  "secondLabel" : "///     reaches this maximum, the oldest model will have to be deleted",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 355,
+  "secondPos" : 355,
+  "firstEndPos" : 425,
+  "secondEndPos" : 425
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     when a new one is created.",
+  "secondLabel" : "///     when a new one is created.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 430,
+  "secondPos" : 430,
+  "firstEndPos" : 464,
+  "secondEndPos" : 464
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 469,
+  "secondPos" : 469,
   "firstEndPos" : 483,
   "secondEndPos" : 483
 }, {
@@ -672,12 +727,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     The instance of the TerrainModelService that is present in the scene.\n    ///     There should only be one TerrainModelService in the entire scene.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     The instance of the TerrainModelManager that is present in the scene.\n    ///     There should only be one TerrainModelManager in the entire scene.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 526,
   "secondPos" : 526,
+  "firstEndPos" : 539,
+  "secondEndPos" : 539
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The instance of the TerrainModelService that is present in the scene.",
+  "secondLabel" : "///     The instance of the TerrainModelManager that is present in the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 544,
+  "secondPos" : 544,
+  "firstEndPos" : 621,
+  "secondEndPos" : 621
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 704,
+  "secondPos" : 704,
   "firstEndPos" : 718,
   "secondEndPos" : 718
 }, {
@@ -1167,12 +1244,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     The default material that is used as a base for new terrain models.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     The default material that is used as a base for new terrain models.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 939,
   "secondPos" : 939,
+  "firstEndPos" : 952,
+  "secondEndPos" : 952
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The default material that is used as a base for new terrain models.",
+  "secondLabel" : "///     The default material that is used as a base for new terrain models.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 957,
+  "secondPos" : 957,
+  "firstEndPos" : 1032,
+  "secondEndPos" : 1032
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1037,
+  "secondPos" : 1037,
   "firstEndPos" : 1051,
   "secondEndPos" : 1051
 }, {
@@ -9164,12 +9263,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     Whether the default planet model is currently visible as per this controller.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     Whether the default planet model is currently visible as per this controller.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4907,
   "secondPos" : 4907,
+  "firstEndPos" : 4920,
+  "secondEndPos" : 4920
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Whether the default planet model is currently visible as per this controller.",
+  "secondLabel" : "///     Whether the default planet model is currently visible as per this controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4925,
+  "secondPos" : 4925,
+  "firstEndPos" : 5010,
+  "secondEndPos" : 5010
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5015,
+  "secondPos" : 5015,
   "firstEndPos" : 5029,
   "secondEndPos" : 5029
 }, {
@@ -9373,12 +9494,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     Shows the default planet model and hides the other TerrainModelBase objects\n    ///     that are managed by this controller.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     Shows the default planet model and hides the other TerrainModelBase objects\n    ///     that are managed by this controller.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5133,
   "secondPos" : 5133,
+  "firstEndPos" : 5146,
+  "secondEndPos" : 5146
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Shows the default planet model and hides the other TerrainModelBase objects",
+  "secondLabel" : "///     Shows the default planet model and hides the other TerrainModelBase objects",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5151,
+  "secondPos" : 5151,
+  "firstEndPos" : 5234,
+  "secondEndPos" : 5234
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     that are managed by this controller.",
+  "secondLabel" : "///     that are managed by this controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5239,
+  "secondPos" : 5239,
+  "firstEndPos" : 5283,
+  "secondEndPos" : 5283
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5288,
+  "secondPos" : 5288,
   "firstEndPos" : 5302,
   "secondEndPos" : 5302
 }, {
@@ -9857,12 +10011,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     Set the TerrainModelBase object to be visible by setting its GameObject to active.\n    ///     Does not have any effect if the TerrainModelBase's GameObject was already active,\n    ///     or if the TerrainModelBase is not managed by this controller.\n    /// </summary>\n    /// <returns>\n    ///     True if the visiblity of the TerrainModel objects in this\n    ///     controller was changed. Otherwise, returns false.\n    /// </returns>",
-  "secondLabel" : "/// <summary>\n    ///     Set the TerrainModelBase object to be visible by setting its GameObject to active.\n    ///     Does not have any effect if the TerrainModelBase's GameObject was already active,\n    ///     or if the TerrainModelBase is not managed by this controller.\n    /// </summary>\n    /// <returns>\n    ///     True if the visiblity of the TerrainModel objects in this\n    ///     controller was changed. Otherwise, returns false.\n    /// </returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5457,
   "secondPos" : 5457,
+  "firstEndPos" : 5470,
+  "secondEndPos" : 5470
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Set the TerrainModelBase object to be visible by setting its GameObject to active.",
+  "secondLabel" : "///     Set the TerrainModelBase object to be visible by setting its GameObject to active.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5475,
+  "secondPos" : 5475,
+  "firstEndPos" : 5565,
+  "secondEndPos" : 5565
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Does not have any effect if the TerrainModelBase's GameObject was already active,",
+  "secondLabel" : "///     Does not have any effect if the TerrainModelBase's GameObject was already active,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5570,
+  "secondPos" : 5570,
+  "firstEndPos" : 5659,
+  "secondEndPos" : 5659
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     or if the TerrainModelBase is not managed by this controller.",
+  "secondLabel" : "///     or if the TerrainModelBase is not managed by this controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5664,
+  "secondPos" : 5664,
+  "firstEndPos" : 5733,
+  "secondEndPos" : 5733
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5738,
+  "secondPos" : 5738,
+  "firstEndPos" : 5752,
+  "secondEndPos" : 5752
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>",
+  "secondLabel" : "/// <returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5757,
+  "secondPos" : 5757,
+  "firstEndPos" : 5770,
+  "secondEndPos" : 5770
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     True if the visiblity of the TerrainModel objects in this",
+  "secondLabel" : "///     True if the visiblity of the TerrainModel objects in this",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5775,
+  "secondPos" : 5775,
+  "firstEndPos" : 5840,
+  "secondEndPos" : 5840
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     controller was changed. Otherwise, returns false.",
+  "secondLabel" : "///     controller was changed. Otherwise, returns false.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5845,
+  "secondPos" : 5845,
+  "firstEndPos" : 5902,
+  "secondEndPos" : 5902
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </returns>",
+  "secondLabel" : "/// </returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5907,
+  "secondPos" : 5907,
   "firstEndPos" : 5921,
   "secondEndPos" : 5921
 }, {
@@ -10891,12 +11133,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     Hides all the TerrainModelBase objects managed by this controller by setting their\n    ///     GameObjects to inactive. Includes the default planet model.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     Hides all the TerrainModelBase objects managed by this controller by setting their\n    ///     GameObjects to inactive. Includes the default planet model.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6440,
   "secondPos" : 6440,
+  "firstEndPos" : 6453,
+  "secondEndPos" : 6453
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Hides all the TerrainModelBase objects managed by this controller by setting their",
+  "secondLabel" : "///     Hides all the TerrainModelBase objects managed by this controller by setting their",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6458,
+  "secondPos" : 6458,
+  "firstEndPos" : 6548,
+  "secondEndPos" : 6548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     GameObjects to inactive. Includes the default planet model.",
+  "secondLabel" : "///     GameObjects to inactive. Includes the default planet model.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6553,
+  "secondPos" : 6553,
+  "firstEndPos" : 6620,
+  "secondEndPos" : 6620
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6625,
+  "secondPos" : 6625,
   "firstEndPos" : 6639,
   "secondEndPos" : 6639
 }, {

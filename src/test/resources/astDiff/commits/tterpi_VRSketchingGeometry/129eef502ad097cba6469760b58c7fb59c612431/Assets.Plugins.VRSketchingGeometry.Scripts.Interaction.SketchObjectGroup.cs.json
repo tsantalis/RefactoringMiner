@@ -408,12 +408,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Represents a group of objects that implement IGroupable.\n    /// SketchObjectGroups can contain SketchObjects and other SketchObjectGroups.\n    /// </summary>\n    /// <remarks>Original author: tterpi</remarks>",
-  "secondLabel" : "/// <summary>\n    /// Represents a group of objects that implement IGroupable.\n    /// SketchObjectGroups can contain SketchObjects and other SketchObjectGroups.\n    /// </summary>\n    /// <remarks>Original author: tterpi</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 181,
   "secondPos" : 181,
+  "firstEndPos" : 194,
+  "secondEndPos" : 194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Represents a group of objects that implement IGroupable.",
+  "secondLabel" : "/// Represents a group of objects that implement IGroupable.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 199,
+  "secondPos" : 199,
+  "firstEndPos" : 259,
+  "secondEndPos" : 259
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// SketchObjectGroups can contain SketchObjects and other SketchObjectGroups.",
+  "secondLabel" : "/// SketchObjectGroups can contain SketchObjects and other SketchObjectGroups.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 264,
+  "secondPos" : 264,
+  "firstEndPos" : 342,
+  "secondEndPos" : 342
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 347,
+  "secondPos" : 347,
+  "firstEndPos" : 361,
+  "secondEndPos" : 361
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Original author: tterpi</remarks>",
+  "secondLabel" : "/// <remarks>Original author: tterpi</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 366,
+  "secondPos" : 366,
   "firstEndPos" : 412,
   "secondEndPos" : 412
 }, {
@@ -1123,12 +1167,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add a groupable object to the group.\n        /// </summary>\n        /// <param name=\"groupableComponent\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Add a groupable object to the group.\n        /// </summary>\n        /// <param name=\"groupableComponent\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 747,
   "secondPos" : 747,
+  "firstEndPos" : 760,
+  "secondEndPos" : 760
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add a groupable object to the group.",
+  "secondLabel" : "/// Add a groupable object to the group.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 769,
+  "secondPos" : 769,
+  "firstEndPos" : 809,
+  "secondEndPos" : 809
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 818,
+  "secondPos" : 818,
+  "firstEndPos" : 832,
+  "secondEndPos" : 832
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"groupableComponent\"></param>",
+  "secondLabel" : "/// <param name=\"groupableComponent\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 841,
+  "secondPos" : 841,
   "firstEndPos" : 886,
   "secondEndPos" : 886
 }, {
@@ -1497,12 +1574,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add all groupable objects of the selection to the group.\n        /// </summary>\n        /// <param name=\"sketchObjectSelection\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Add all groupable objects of the selection to the group.\n        /// </summary>\n        /// <param name=\"sketchObjectSelection\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1076,
   "secondPos" : 1076,
+  "firstEndPos" : 1089,
+  "secondEndPos" : 1089
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add all groupable objects of the selection to the group.",
+  "secondLabel" : "/// Add all groupable objects of the selection to the group.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1098,
+  "secondPos" : 1098,
+  "firstEndPos" : 1158,
+  "secondEndPos" : 1158
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1167,
+  "secondPos" : 1167,
+  "firstEndPos" : 1181,
+  "secondEndPos" : 1181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sketchObjectSelection\"></param>",
+  "secondLabel" : "/// <param name=\"sketchObjectSelection\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1190,
+  "secondPos" : 1190,
   "firstEndPos" : 1238,
   "secondEndPos" : 1238
 }, {
@@ -2179,12 +2289,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove a groupable object from any group.\n        /// This will put the object as first level child of the active sketch world if present.\n        /// Otherwise it is put on the root level of the scene.\n        /// </summary>\n        /// <param name=\"groupedObject\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Remove a groupable object from any group.\n        /// This will put the object as first level child of the active sketch world if present.\n        /// Otherwise it is put on the root level of the scene.\n        /// </summary>\n        /// <param name=\"groupedObject\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1552,
   "secondPos" : 1552,
+  "firstEndPos" : 1565,
+  "secondEndPos" : 1565
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove a groupable object from any group.",
+  "secondLabel" : "/// Remove a groupable object from any group.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1574,
+  "secondPos" : 1574,
+  "firstEndPos" : 1619,
+  "secondEndPos" : 1619
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This will put the object as first level child of the active sketch world if present.",
+  "secondLabel" : "/// This will put the object as first level child of the active sketch world if present.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1628,
+  "secondPos" : 1628,
+  "firstEndPos" : 1716,
+  "secondEndPos" : 1716
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Otherwise it is put on the root level of the scene.",
+  "secondLabel" : "/// Otherwise it is put on the root level of the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1725,
+  "secondPos" : 1725,
+  "firstEndPos" : 1780,
+  "secondEndPos" : 1780
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1789,
+  "secondPos" : 1789,
+  "firstEndPos" : 1803,
+  "secondEndPos" : 1803
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"groupedObject\"></param>",
+  "secondLabel" : "/// <param name=\"groupedObject\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1812,
+  "secondPos" : 1812,
   "firstEndPos" : 1852,
   "secondEndPos" : 1852
 }, {
@@ -8592,12 +8757,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Recreate the children of this group according to the data object.\n        /// This will recursively recreate child groups.\n        /// </summary>\n        /// <param name=\"data\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Recreate the children of this group according to the data object.\n        /// This will recursively recreate child groups.\n        /// </summary>\n        /// <param name=\"data\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7251,
   "secondPos" : 4997,
+  "firstEndPos" : 7264,
+  "secondEndPos" : 5010
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Recreate the children of this group according to the data object.",
+  "secondLabel" : "/// Recreate the children of this group according to the data object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7273,
+  "secondPos" : 5019,
+  "firstEndPos" : 7342,
+  "secondEndPos" : 5088
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This will recursively recreate child groups.",
+  "secondLabel" : "/// This will recursively recreate child groups.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7351,
+  "secondPos" : 5097,
+  "firstEndPos" : 7399,
+  "secondEndPos" : 5145
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7408,
+  "secondPos" : 5154,
+  "firstEndPos" : 7422,
+  "secondEndPos" : 5168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\"></param>",
+  "secondLabel" : "/// <param name=\"data\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7431,
+  "secondPos" : 5177,
   "firstEndPos" : 7462,
   "secondEndPos" : 5208
 }, {

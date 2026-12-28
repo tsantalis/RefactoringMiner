@@ -12288,12 +12288,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t\t/// Spawn a tool on a tool stack for a specific device (e.g. right hand).\n\t\t\t/// </summary>\n\t\t\t/// <param name=\"toolType\">The tool to spawn</param>\n\t\t\t/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>\n\t\t\t/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not\n\t\t\t/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>\n\t\t\t/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
-  "secondLabel" : "/// <summary>\n\t\t\t/// Spawn a tool on a tool stack for a specific device (e.g. right hand).\n\t\t\t/// </summary>\n\t\t\t/// <param name=\"toolType\">The tool to spawn</param>\n\t\t\t/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>\n\t\t\t/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not\n\t\t\t/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>\n\t\t\t/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4621,
   "secondPos" : 4352,
+  "firstEndPos" : 4634,
+  "secondEndPos" : 4365
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Spawn a tool on a tool stack for a specific device (e.g. right hand).",
+  "secondLabel" : "/// Spawn a tool on a tool stack for a specific device (e.g. right hand).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4638,
+  "secondPos" : 4369,
+  "firstEndPos" : 4711,
+  "secondEndPos" : 4442
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4715,
+  "secondPos" : 4446,
+  "firstEndPos" : 4729,
+  "secondEndPos" : 4460
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"toolType\">The tool to spawn</param>",
+  "secondLabel" : "/// <param name=\"toolType\">The tool to spawn</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4733,
+  "secondPos" : 4464,
+  "firstEndPos" : 4785,
+  "secondEndPos" : 4516
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>",
+  "secondLabel" : "/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4789,
+  "secondPos" : 4520,
+  "firstEndPos" : 4880,
+  "secondEndPos" : 4611
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not",
+  "secondLabel" : "/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4884,
+  "secondPos" : 4615,
+  "firstEndPos" : 4991,
+  "secondEndPos" : 4722
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>",
+  "secondLabel" : "/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4995,
+  "secondPos" : 4726,
+  "firstEndPos" : 5103,
+  "secondEndPos" : 4834
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
+  "secondLabel" : "/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5107,
+  "secondPos" : 4838,
   "firstEndPos" : 5189,
   "secondEndPos" : 4920
 }, {

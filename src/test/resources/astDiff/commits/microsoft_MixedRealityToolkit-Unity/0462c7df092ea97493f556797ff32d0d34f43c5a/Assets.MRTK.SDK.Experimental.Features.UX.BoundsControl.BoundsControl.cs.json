@@ -1299,12 +1299,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Bounds Control allows to transform objects (rotate and scale) and draws a cube around the object to visualize \n    /// the possibility of user triggered transform manipulation. \n    /// Bounds Control provides scale and rotation handles that can be used for far and near interaction manipulation\n    /// of the object. It further provides a proximity effect for scale and rotation handles that alters scaling and material. \n    /// Todo: replace doc link - point to BoundsControl docs\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Bounds Control allows to transform objects (rotate and scale) and draws a cube around the object to visualize \n    /// the possibility of user triggered transform manipulation. \n    /// Bounds Control provides scale and rotation handles that can be used for far and near interaction manipulation\n    /// of the object. It further provides a proximity effect for scale and rotation handles that alters scaling and material. \n    /// Todo: replace doc link - point to BoundsControl docs\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 593,
   "secondPos" : 593,
+  "firstEndPos" : 606,
+  "secondEndPos" : 606
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Bounds Control allows to transform objects (rotate and scale) and draws a cube around the object to visualize ",
+  "secondLabel" : "/// Bounds Control allows to transform objects (rotate and scale) and draws a cube around the object to visualize ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 611,
+  "secondPos" : 611,
+  "firstEndPos" : 725,
+  "secondEndPos" : 725
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the possibility of user triggered transform manipulation. ",
+  "secondLabel" : "/// the possibility of user triggered transform manipulation. ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 730,
+  "secondPos" : 730,
+  "firstEndPos" : 792,
+  "secondEndPos" : 792
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Bounds Control provides scale and rotation handles that can be used for far and near interaction manipulation",
+  "secondLabel" : "/// Bounds Control provides scale and rotation handles that can be used for far and near interaction manipulation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 797,
+  "secondPos" : 797,
+  "firstEndPos" : 910,
+  "secondEndPos" : 910
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// of the object. It further provides a proximity effect for scale and rotation handles that alters scaling and material. ",
+  "secondLabel" : "/// of the object. It further provides a proximity effect for scale and rotation handles that alters scaling and material. ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 915,
+  "secondPos" : 915,
+  "firstEndPos" : 1038,
+  "secondEndPos" : 1038
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Todo: replace doc link - point to BoundsControl docs",
+  "secondLabel" : "/// Todo: replace doc link - point to BoundsControl docs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1043,
+  "secondPos" : 1043,
+  "firstEndPos" : 1099,
+  "secondEndPos" : 1099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1104,
+  "secondPos" : 1104,
   "firstEndPos" : 1118,
   "secondEndPos" : 1118
 }, {
@@ -1970,12 +2036,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The object that the bounds control rig will be modifying.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The object that the bounds control rig will be modifying.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1632,
   "secondPos" : 1632,
+  "firstEndPos" : 1645,
+  "secondEndPos" : 1645
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The object that the bounds control rig will be modifying.",
+  "secondLabel" : "/// The object that the bounds control rig will be modifying.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1654,
+  "secondPos" : 1654,
+  "firstEndPos" : 1715,
+  "secondEndPos" : 1715
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1724,
+  "secondPos" : 1724,
   "firstEndPos" : 1738,
   "secondEndPos" : 1738
 }, {
@@ -2982,12 +3070,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// For complex objects, automatic bounds calculation may not behave as expected. Use an existing Box Collider (even on a child object) to manually determine bounds of bounds control.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// For complex objects, automatic bounds calculation may not behave as expected. Use an existing Box Collider (even on a child object) to manually determine bounds of bounds control.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2485,
   "secondPos" : 2656,
+  "firstEndPos" : 2498,
+  "secondEndPos" : 2669
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// For complex objects, automatic bounds calculation may not behave as expected. Use an existing Box Collider (even on a child object) to manually determine bounds of bounds control.",
+  "secondLabel" : "/// For complex objects, automatic bounds calculation may not behave as expected. Use an existing Box Collider (even on a child object) to manually determine bounds of bounds control.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2507,
+  "secondPos" : 2678,
+  "firstEndPos" : 2690,
+  "secondEndPos" : 2861
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2699,
+  "secondPos" : 2870,
   "firstEndPos" : 2713,
   "secondEndPos" : 2884
 }, {
@@ -4082,12 +4192,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Defines the volume type and the priority for the bounds calculation\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Defines the volume type and the priority for the bounds calculation\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3409,
   "secondPos" : 3668,
+  "firstEndPos" : 3422,
+  "secondEndPos" : 3681
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Defines the volume type and the priority for the bounds calculation",
+  "secondLabel" : "/// Defines the volume type and the priority for the bounds calculation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3431,
+  "secondPos" : 3690,
+  "firstEndPos" : 3502,
+  "secondEndPos" : 3761
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3511,
+  "secondPos" : 3770,
   "firstEndPos" : 3525,
   "secondEndPos" : 3784
 }, {
@@ -5083,12 +5215,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Type of activation method for showing/hiding bounds control handles and controls\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Type of activation method for showing/hiding bounds control handles and controls\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4143,
   "secondPos" : 4490,
+  "firstEndPos" : 4156,
+  "secondEndPos" : 4503
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Type of activation method for showing/hiding bounds control handles and controls",
+  "secondLabel" : "/// Type of activation method for showing/hiding bounds control handles and controls",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4165,
+  "secondPos" : 4512,
+  "firstEndPos" : 4249,
+  "secondEndPos" : 4596
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4258,
+  "secondPos" : 4605,
   "firstEndPos" : 4272,
   "secondEndPos" : 4619
 }, {
@@ -6062,12 +6216,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Check to draw a tether point from the handles to the hand when manipulating.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Check to draw a tether point from the handles to the hand when manipulating.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4814,
   "secondPos" : 5161,
+  "firstEndPos" : 4827,
+  "secondEndPos" : 5174
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Check to draw a tether point from the handles to the hand when manipulating.",
+  "secondLabel" : "/// Check to draw a tether point from the handles to the hand when manipulating.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4836,
+  "secondPos" : 5183,
+  "firstEndPos" : 4916,
+  "secondEndPos" : 5263
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4925,
+  "secondPos" : 5272,
   "firstEndPos" : 4939,
   "secondEndPos" : 5286
 }, {
@@ -6634,12 +6810,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add a Collider here if you do not want the handle colliders to interact with another object's collider.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Add a Collider here if you do not want the handle colliders to interact with another object's collider.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5324,
   "secondPos" : 5671,
+  "firstEndPos" : 5337,
+  "secondEndPos" : 5684
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add a Collider here if you do not want the handle colliders to interact with another object's collider.",
+  "secondLabel" : "/// Add a Collider here if you do not want the handle colliders to interact with another object's collider.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5346,
+  "secondPos" : 5693,
+  "firstEndPos" : 5453,
+  "secondEndPos" : 5800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5462,
+  "secondPos" : 5809,
   "firstEndPos" : 5476,
   "secondEndPos" : 5823
 }, {
@@ -7239,12 +7437,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Flatten bounds in the specified axis or flatten the smallest one if 'auto' is selected\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Flatten bounds in the specified axis or flatten the smallest one if 'auto' is selected\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5854,
   "secondPos" : 6201,
+  "firstEndPos" : 5867,
+  "secondEndPos" : 6214
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Flatten bounds in the specified axis or flatten the smallest one if 'auto' is selected",
+  "secondLabel" : "/// Flatten bounds in the specified axis or flatten the smallest one if 'auto' is selected",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5876,
+  "secondPos" : 6223,
+  "firstEndPos" : 5966,
+  "secondEndPos" : 6313
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5975,
+  "secondPos" : 6322,
   "firstEndPos" : 5989,
   "secondEndPos" : 6336
 }, {
@@ -9835,12 +10055,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Extra padding added to the actual Target bounds\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Extra padding added to the actual Target bounds\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7202,
   "secondPos" : 7549,
+  "firstEndPos" : 7215,
+  "secondEndPos" : 7562
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Extra padding added to the actual Target bounds",
+  "secondLabel" : "/// Extra padding added to the actual Target bounds",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7224,
+  "secondPos" : 7571,
+  "firstEndPos" : 7275,
+  "secondEndPos" : 7622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7284,
+  "secondPos" : 7631,
   "firstEndPos" : 7298,
   "secondEndPos" : 7645
 }, {
@@ -10803,12 +11045,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Bounds control box display configuration section.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Bounds control box display configuration section.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7788,
   "secondPos" : 8223,
+  "firstEndPos" : 7801,
+  "secondEndPos" : 8236
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Bounds control box display configuration section.",
+  "secondLabel" : "/// Bounds control box display configuration section.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7810,
+  "secondPos" : 8245,
+  "firstEndPos" : 7863,
+  "secondEndPos" : 8298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7872,
+  "secondPos" : 8307,
   "firstEndPos" : 7886,
   "secondEndPos" : 8321
 }, {
@@ -11353,12 +11617,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// This section defines the links / lines that are drawn between the corners of the control.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// This section defines the links / lines that are drawn between the corners of the control.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8266,
   "secondPos" : 8701,
+  "firstEndPos" : 8279,
+  "secondEndPos" : 8714
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This section defines the links / lines that are drawn between the corners of the control.",
+  "secondLabel" : "/// This section defines the links / lines that are drawn between the corners of the control.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8288,
+  "secondPos" : 8723,
+  "firstEndPos" : 8381,
+  "secondEndPos" : 8816
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8390,
+  "secondPos" : 8825,
   "firstEndPos" : 8404,
   "secondEndPos" : 8839
 }, {
@@ -11903,12 +12189,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Configuration of the scale handles.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Configuration of the scale handles.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8724,
   "secondPos" : 9159,
+  "firstEndPos" : 8737,
+  "secondEndPos" : 9172
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Configuration of the scale handles.",
+  "secondLabel" : "/// Configuration of the scale handles.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8746,
+  "secondPos" : 9181,
+  "firstEndPos" : 8785,
+  "secondEndPos" : 9220
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8794,
+  "secondPos" : 9229,
   "firstEndPos" : 8808,
   "secondEndPos" : 9243
 }, {
@@ -12453,12 +12761,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Configuration of the rotation handles.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Configuration of the rotation handles.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9165,
   "secondPos" : 9600,
+  "firstEndPos" : 9178,
+  "secondEndPos" : 9613
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Configuration of the rotation handles.",
+  "secondLabel" : "/// Configuration of the rotation handles.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9187,
+  "secondPos" : 9622,
+  "firstEndPos" : 9229,
+  "secondEndPos" : 9664
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9238,
+  "secondPos" : 9673,
   "firstEndPos" : 9252,
   "secondEndPos" : 9687
 }, {
@@ -13003,12 +13333,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Configuration for Proximity Effect to scale handles or change materials on proximity.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Configuration for Proximity Effect to scale handles or change materials on proximity.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9661,
   "secondPos" : 10096,
+  "firstEndPos" : 9674,
+  "secondEndPos" : 10109
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Configuration for Proximity Effect to scale handles or change materials on proximity.",
+  "secondLabel" : "/// Configuration for Proximity Effect to scale handles or change materials on proximity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9683,
+  "secondPos" : 10118,
+  "firstEndPos" : 9772,
+  "secondEndPos" : 10207
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9781,
+  "secondPos" : 10216,
   "firstEndPos" : 9795,
   "secondEndPos" : 10230
 }, {
@@ -13641,12 +13993,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Component used to display debug messages.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Component used to display debug messages.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10159,
   "secondPos" : 10594,
+  "firstEndPos" : 10172,
+  "secondEndPos" : 10607
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Component used to display debug messages.",
+  "secondLabel" : "/// Component used to display debug messages.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10181,
+  "secondPos" : 10616,
+  "firstEndPos" : 10226,
+  "secondEndPos" : 10661
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10235,
+  "secondPos" : 10670,
   "firstEndPos" : 10249,
   "secondEndPos" : 10684
 }, {
@@ -14224,12 +14598,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Determines whether to hide GameObjects (i.e handles, links etc) created and managed by this component in the editor\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Determines whether to hide GameObjects (i.e handles, links etc) created and managed by this component in the editor\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10597,
   "secondPos" : 11032,
+  "firstEndPos" : 10610,
+  "secondEndPos" : 11045
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Determines whether to hide GameObjects (i.e handles, links etc) created and managed by this component in the editor",
+  "secondLabel" : "/// Determines whether to hide GameObjects (i.e handles, links etc) created and managed by this component in the editor",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10619,
+  "secondPos" : 11054,
+  "firstEndPos" : 10738,
+  "secondEndPos" : 11173
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10747,
+  "secondPos" : 11182,
   "firstEndPos" : 10761,
   "secondEndPos" : 11196
 }, {
@@ -15247,12 +15643,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a rotation handle starts.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a rotation handle starts.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11332,
   "secondPos" : 11767,
+  "firstEndPos" : 11345,
+  "secondEndPos" : 11780
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Event that gets fired when interaction with a rotation handle starts.",
+  "secondLabel" : "/// Event that gets fired when interaction with a rotation handle starts.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11354,
+  "secondPos" : 11789,
+  "firstEndPos" : 11427,
+  "secondEndPos" : 11862
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11436,
+  "secondPos" : 11871,
   "firstEndPos" : 11450,
   "secondEndPos" : 11885
 }, {
@@ -15874,12 +16292,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a rotation handle stops.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a rotation handle stops.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11772,
   "secondPos" : 12207,
+  "firstEndPos" : 11785,
+  "secondEndPos" : 12220
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Event that gets fired when interaction with a rotation handle stops.",
+  "secondLabel" : "/// Event that gets fired when interaction with a rotation handle stops.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11794,
+  "secondPos" : 12229,
+  "firstEndPos" : 11866,
+  "secondEndPos" : 12301
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11875,
+  "secondPos" : 12310,
   "firstEndPos" : 11889,
   "secondEndPos" : 12324
 }, {
@@ -16501,12 +16941,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a scale handle starts.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a scale handle starts.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12208,
   "secondPos" : 12643,
+  "firstEndPos" : 12221,
+  "secondEndPos" : 12656
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Event that gets fired when interaction with a scale handle starts.",
+  "secondLabel" : "/// Event that gets fired when interaction with a scale handle starts.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12230,
+  "secondPos" : 12665,
+  "firstEndPos" : 12300,
+  "secondEndPos" : 12735
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12309,
+  "secondPos" : 12744,
   "firstEndPos" : 12323,
   "secondEndPos" : 12758
 }, {
@@ -17128,12 +17590,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a scale handle stops.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Event that gets fired when interaction with a scale handle stops.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12638,
   "secondPos" : 13073,
+  "firstEndPos" : 12651,
+  "secondEndPos" : 13086
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Event that gets fired when interaction with a scale handle stops.",
+  "secondLabel" : "/// Event that gets fired when interaction with a scale handle stops.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12660,
+  "secondPos" : 13095,
+  "firstEndPos" : 12729,
+  "secondEndPos" : 13164
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12738,
+  "secondPos" : 13173,
   "firstEndPos" : 12752,
   "secondEndPos" : 13187
 }, {
@@ -21066,12 +21550,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The collider reference tracking the bounds utilized by this component during runtime\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The collider reference tracking the bounds utilized by this component during runtime\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15733,
   "secondPos" : 16168,
+  "firstEndPos" : 15746,
+  "secondEndPos" : 16181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The collider reference tracking the bounds utilized by this component during runtime",
+  "secondLabel" : "/// The collider reference tracking the bounds utilized by this component during runtime",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15755,
+  "secondPos" : 16190,
+  "firstEndPos" : 15843,
+  "secondEndPos" : 16278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15852,
+  "secondPos" : 16287,
   "firstEndPos" : 15866,
   "secondEndPos" : 16301
 }, {
@@ -22881,12 +23387,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Allows to manually enable wire (edge) highlighting (edges) of the bounds control.\n        /// This is useful if connected to the Manipulation events of a\n        /// <see cref=\"Microsoft.MixedReality.Toolkit.UI.ObjectManipulator\"/> \n        /// when used in conjunction with this MonoBehavior.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Allows to manually enable wire (edge) highlighting (edges) of the bounds control.\n        /// This is useful if connected to the Manipulation events of a\n        /// <see cref=\"Microsoft.MixedReality.Toolkit.UI.ObjectManipulator\"/> \n        /// when used in conjunction with this MonoBehavior.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17017,
   "secondPos" : 17452,
+  "firstEndPos" : 17030,
+  "secondEndPos" : 17465
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Allows to manually enable wire (edge) highlighting (edges) of the bounds control.",
+  "secondLabel" : "/// Allows to manually enable wire (edge) highlighting (edges) of the bounds control.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17039,
+  "secondPos" : 17474,
+  "firstEndPos" : 17124,
+  "secondEndPos" : 17559
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is useful if connected to the Manipulation events of a",
+  "secondLabel" : "/// This is useful if connected to the Manipulation events of a",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17133,
+  "secondPos" : 17568,
+  "firstEndPos" : 17196,
+  "secondEndPos" : 17631
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <see cref=\"Microsoft.MixedReality.Toolkit.UI.ObjectManipulator\"/> ",
+  "secondLabel" : "/// <see cref=\"Microsoft.MixedReality.Toolkit.UI.ObjectManipulator\"/> ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17205,
+  "secondPos" : 17640,
+  "firstEndPos" : 17275,
+  "secondEndPos" : 17710
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// when used in conjunction with this MonoBehavior.",
+  "secondLabel" : "/// when used in conjunction with this MonoBehavior.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17284,
+  "secondPos" : 17719,
+  "firstEndPos" : 17336,
+  "secondEndPos" : 17771
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17345,
+  "secondPos" : 17780,
   "firstEndPos" : 17359,
   "secondEndPos" : 17794
 }, {
@@ -23310,12 +23871,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Destroys and re-creates the rig around the bounds control\n        /// TODO: this shouldn't be called every time we change a param - be more specific with what we recreate\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Destroys and re-creates the rig around the bounds control\n        /// TODO: this shouldn't be called every time we change a param - be more specific with what we recreate\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17548,
   "secondPos" : 17983,
+  "firstEndPos" : 17561,
+  "secondEndPos" : 17996
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Destroys and re-creates the rig around the bounds control",
+  "secondLabel" : "/// Destroys and re-creates the rig around the bounds control",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17570,
+  "secondPos" : 18005,
+  "firstEndPos" : 17631,
+  "secondEndPos" : 18066
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// TODO: this shouldn't be called every time we change a param - be more specific with what we recreate",
+  "secondLabel" : "/// TODO: this shouldn't be called every time we change a param - be more specific with what we recreate",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17640,
+  "secondPos" : 18075,
+  "firstEndPos" : 17744,
+  "secondEndPos" : 18179
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17753,
+  "secondPos" : 18188,
   "firstEndPos" : 17767,
   "secondEndPos" : 18202
 }, {
@@ -24366,12 +24960,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Register a transform scale handler to bounding box to limit the scaling range\n        /// This is useful for adding/switching your scale handler during runtime\n        /// </summary>\n        /// <param name=\"transformScaleHandler\">scale handler you want to switch to - can be null if scaling shouldn't be constrained</param>",
-  "secondLabel" : "/// <summary>\n        /// Register a transform scale handler to bounding box to limit the scaling range\n        /// This is useful for adding/switching your scale handler during runtime\n        /// </summary>\n        /// <param name=\"transformScaleHandler\">scale handler you want to switch to - can be null if scaling shouldn't be constrained</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 18235,
   "secondPos" : 18670,
+  "firstEndPos" : 18248,
+  "secondEndPos" : 18683
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Register a transform scale handler to bounding box to limit the scaling range",
+  "secondLabel" : "/// Register a transform scale handler to bounding box to limit the scaling range",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18257,
+  "secondPos" : 18692,
+  "firstEndPos" : 18338,
+  "secondEndPos" : 18773
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is useful for adding/switching your scale handler during runtime",
+  "secondLabel" : "/// This is useful for adding/switching your scale handler during runtime",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18347,
+  "secondPos" : 18782,
+  "firstEndPos" : 18420,
+  "secondEndPos" : 18855
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18429,
+  "secondPos" : 18864,
+  "firstEndPos" : 18443,
+  "secondEndPos" : 18878
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"transformScaleHandler\">scale handler you want to switch to - can be null if scaling shouldn't be constrained</param>",
+  "secondLabel" : "/// <param name=\"transformScaleHandler\">scale handler you want to switch to - can be null if scaling shouldn't be constrained</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18452,
+  "secondPos" : 18887,
   "firstEndPos" : 18585,
   "secondEndPos" : 19020
 }, {
@@ -30845,12 +31483,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Assumes that boundsOverride is not null\n        /// Returns true if the size / location of boundsOverride has changed.\n        /// If boundsOverride gets set to null, rig is re-created in BoundsOverride\n        /// property setter.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Assumes that boundsOverride is not null\n        /// Returns true if the size / location of boundsOverride has changed.\n        /// If boundsOverride gets set to null, rig is re-created in BoundsOverride\n        /// property setter.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23396,
   "secondPos" : 22870,
+  "firstEndPos" : 23409,
+  "secondEndPos" : 22883
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Assumes that boundsOverride is not null",
+  "secondLabel" : "/// Assumes that boundsOverride is not null",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23418,
+  "secondPos" : 22892,
+  "firstEndPos" : 23461,
+  "secondEndPos" : 22935
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns true if the size / location of boundsOverride has changed.",
+  "secondLabel" : "/// Returns true if the size / location of boundsOverride has changed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23470,
+  "secondPos" : 22944,
+  "firstEndPos" : 23540,
+  "secondEndPos" : 23014
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If boundsOverride gets set to null, rig is re-created in BoundsOverride",
+  "secondLabel" : "/// If boundsOverride gets set to null, rig is re-created in BoundsOverride",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23549,
+  "secondPos" : 23023,
+  "firstEndPos" : 23624,
+  "secondEndPos" : 23098
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// property setter.",
+  "secondLabel" : "/// property setter.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23633,
+  "secondPos" : 23107,
+  "firstEndPos" : 23653,
+  "secondEndPos" : 23127
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23662,
+  "secondPos" : 23136,
   "firstEndPos" : 23676,
   "secondEndPos" : 23150
 }, {

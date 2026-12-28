@@ -210,12 +210,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Order in which Request Filters are executed.\n        /// &lt;0 Executed before global request filters\n        /// &gt;0 Executed after global request filters\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Order in which Request Filters are executed.\n        /// &lt;0 Executed before global request filters\n        /// &gt;0 Executed after global request filters\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 93,
   "secondPos" : 127,
+  "firstEndPos" : 106,
+  "secondEndPos" : 140
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Order in which Request Filters are executed.",
+  "secondLabel" : "/// Order in which Request Filters are executed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 115,
+  "secondPos" : 149,
+  "firstEndPos" : 163,
+  "secondEndPos" : 197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// &lt;0 Executed before global request filters",
+  "secondLabel" : "/// &lt;0 Executed before global request filters",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 172,
+  "secondPos" : 206,
+  "firstEndPos" : 220,
+  "secondEndPos" : 254
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// &gt;0 Executed after global request filters",
+  "secondLabel" : "/// &gt;0 Executed after global request filters",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 229,
+  "secondPos" : 263,
+  "firstEndPos" : 276,
+  "secondEndPos" : 310
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 285,
+  "secondPos" : 319,
   "firstEndPos" : 299,
   "secondEndPos" : 333
 }, {
@@ -320,12 +364,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The request filter is executed before the service.\n        /// </summary>\n        /// <param name=\"req\">The http request wrapper</param>\n        /// <param name=\"res\">The http response wrapper</param>\n        /// <param name=\"requestDto\">The request DTO</param>",
-  "secondLabel" : "/// <summary>\n        /// The request filter is executed before the service.\n        /// </summary>\n        /// <param name=\"req\">The http request wrapper</param>\n        /// <param name=\"res\">The http response wrapper</param>\n        /// <param name=\"requestDto\">The request DTO</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 339,
   "secondPos" : 373,
+  "firstEndPos" : 352,
+  "secondEndPos" : 386
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The request filter is executed before the service.",
+  "secondLabel" : "/// The request filter is executed before the service.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 361,
+  "secondPos" : 395,
+  "firstEndPos" : 415,
+  "secondEndPos" : 449
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 424,
+  "secondPos" : 458,
+  "firstEndPos" : 438,
+  "secondEndPos" : 472
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"req\">The http request wrapper</param>",
+  "secondLabel" : "/// <param name=\"req\">The http request wrapper</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 447,
+  "secondPos" : 481,
+  "firstEndPos" : 501,
+  "secondEndPos" : 535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"res\">The http response wrapper</param>",
+  "secondLabel" : "/// <param name=\"res\">The http response wrapper</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 510,
+  "secondPos" : 544,
+  "firstEndPos" : 565,
+  "secondEndPos" : 599
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"requestDto\">The request DTO</param>",
+  "secondLabel" : "/// <param name=\"requestDto\">The request DTO</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 574,
+  "secondPos" : 608,
   "firstEndPos" : 626,
   "secondEndPos" : 660
 }, {

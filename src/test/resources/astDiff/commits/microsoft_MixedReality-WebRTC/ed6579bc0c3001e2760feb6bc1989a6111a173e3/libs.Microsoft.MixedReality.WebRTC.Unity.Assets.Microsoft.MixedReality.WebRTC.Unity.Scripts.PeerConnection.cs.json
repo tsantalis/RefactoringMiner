@@ -1431,12 +1431,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Different Ice server types\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Different Ice server types\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 436,
   "secondPos" : 436,
+  "firstEndPos" : 449,
+  "secondEndPos" : 449
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Different Ice server types",
+  "secondLabel" : "/// Different Ice server types",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 454,
+  "secondPos" : 454,
+  "firstEndPos" : 484,
+  "secondEndPos" : 484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 489,
+  "secondPos" : 489,
   "firstEndPos" : 503,
   "secondEndPos" : 503
 }, {
@@ -1517,6 +1539,72 @@
   "firstEndPos" : 533,
   "secondEndPos" : 533
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 542,
+  "secondPos" : 542,
+  "firstEndPos" : 555,
+  "secondEndPos" : 555
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Indicates there is no Ice information",
+  "secondLabel" : "/// Indicates there is no Ice information",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 564,
+  "secondPos" : 564,
+  "firstEndPos" : 605,
+  "secondEndPos" : 605
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 614,
+  "secondPos" : 614,
+  "firstEndPos" : 628,
+  "secondEndPos" : 628
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 637,
+  "secondPos" : 637,
+  "firstEndPos" : 650,
+  "secondEndPos" : 650
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Under normal use, this should not be used",
+  "secondLabel" : "/// Under normal use, this should not be used",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 659,
+  "secondPos" : 659,
+  "firstEndPos" : 704,
+  "secondEndPos" : 704
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 713,
+  "secondPos" : 713,
+  "firstEndPos" : 727,
+  "secondEndPos" : 727
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -1572,6 +1660,72 @@
   "firstEndPos" : 745,
   "secondEndPos" : 745
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 755,
+  "secondPos" : 755,
+  "firstEndPos" : 768,
+  "secondEndPos" : 768
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Indicates Ice information is of type STUN",
+  "secondLabel" : "/// Indicates Ice information is of type STUN",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 777,
+  "secondPos" : 777,
+  "firstEndPos" : 822,
+  "secondEndPos" : 822
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 831,
+  "secondPos" : 831,
+  "firstEndPos" : 845,
+  "secondEndPos" : 845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 854,
+  "secondPos" : 854,
+  "firstEndPos" : 867,
+  "secondEndPos" : 867
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// https://en.wikipedia.org/wiki/STUN",
+  "secondLabel" : "/// https://en.wikipedia.org/wiki/STUN",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 876,
+  "secondPos" : 876,
+  "firstEndPos" : 914,
+  "secondEndPos" : 914
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 923,
+  "secondPos" : 923,
+  "firstEndPos" : 937,
+  "secondEndPos" : 937
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -1604,6 +1758,72 @@
   "secondPos" : 950,
   "firstEndPos" : 951,
   "secondEndPos" : 951
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 961,
+  "secondPos" : 961,
+  "firstEndPos" : 974,
+  "secondEndPos" : 974
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Indicates Ice information is of type TURN",
+  "secondLabel" : "/// Indicates Ice information is of type TURN",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 983,
+  "secondPos" : 983,
+  "firstEndPos" : 1028,
+  "secondEndPos" : 1028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1037,
+  "secondPos" : 1037,
+  "firstEndPos" : 1051,
+  "secondEndPos" : 1051
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1060,
+  "secondPos" : 1060,
+  "firstEndPos" : 1073,
+  "secondEndPos" : 1073
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT",
+  "secondLabel" : "/// https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1082,
+  "secondPos" : 1082,
+  "firstEndPos" : 1149,
+  "secondEndPos" : 1149
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1158,
+  "secondPos" : 1158,
+  "firstEndPos" : 1172,
+  "secondEndPos" : 1172
 }, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
@@ -1640,12 +1860,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Represents an Ice server in a simple way that allows configuration from the unity inspector\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Represents an Ice server in a simple way that allows configuration from the unity inspector\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1197,
   "secondPos" : 1197,
+  "firstEndPos" : 1210,
+  "secondEndPos" : 1210
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Represents an Ice server in a simple way that allows configuration from the unity inspector",
+  "secondLabel" : "/// Represents an Ice server in a simple way that allows configuration from the unity inspector",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1215,
+  "secondPos" : 1215,
+  "firstEndPos" : 1310,
+  "secondEndPos" : 1310
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1315,
+  "secondPos" : 1315,
   "firstEndPos" : 1329,
   "secondEndPos" : 1329
 }, {
@@ -1783,12 +2025,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The type of the server\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The type of the server\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1403,
   "secondPos" : 1403,
+  "firstEndPos" : 1416,
+  "secondEndPos" : 1416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The type of the server",
+  "secondLabel" : "/// The type of the server",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1425,
+  "secondPos" : 1425,
+  "firstEndPos" : 1451,
+  "secondEndPos" : 1451
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1460,
+  "secondPos" : 1460,
   "firstEndPos" : 1474,
   "secondEndPos" : 1474
 }, {
@@ -2025,12 +2289,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The unqualified uri of the server\n        /// </summary>\n        /// <remarks>\n        /// You should not prefix this with \"stun:\" or \"turn:\"\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// The unqualified uri of the server\n        /// </summary>\n        /// <remarks>\n        /// You should not prefix this with \"stun:\" or \"turn:\"\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1553,
   "secondPos" : 1553,
+  "firstEndPos" : 1566,
+  "secondEndPos" : 1566
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The unqualified uri of the server",
+  "secondLabel" : "/// The unqualified uri of the server",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1575,
+  "secondPos" : 1575,
+  "firstEndPos" : 1612,
+  "secondEndPos" : 1612
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1621,
+  "secondPos" : 1621,
+  "firstEndPos" : 1635,
+  "secondEndPos" : 1635
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1644,
+  "secondPos" : 1644,
+  "firstEndPos" : 1657,
+  "secondEndPos" : 1657
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// You should not prefix this with \"stun:\" or \"turn:\"",
+  "secondLabel" : "/// You should not prefix this with \"stun:\" or \"turn:\"",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1666,
+  "secondPos" : 1666,
+  "firstEndPos" : 1720,
+  "secondEndPos" : 1720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1729,
+  "secondPos" : 1729,
   "firstEndPos" : 1743,
   "secondEndPos" : 1743
 }, {
@@ -2267,12 +2586,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Convert the server to the representation the underlying libraries use\n        /// </summary>\n        /// <returns>stringified server information</returns>",
-  "secondLabel" : "/// <summary>\n        /// Convert the server to the representation the underlying libraries use\n        /// </summary>\n        /// <returns>stringified server information</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1852,
   "secondPos" : 1852,
+  "firstEndPos" : 1865,
+  "secondEndPos" : 1865
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Convert the server to the representation the underlying libraries use",
+  "secondLabel" : "/// Convert the server to the representation the underlying libraries use",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1874,
+  "secondPos" : 1874,
+  "firstEndPos" : 1947,
+  "secondEndPos" : 1947
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1956,
+  "secondPos" : 1956,
+  "firstEndPos" : 1970,
+  "secondEndPos" : 1970
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>stringified server information</returns>",
+  "secondLabel" : "/// <returns>stringified server information</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1979,
+  "secondPos" : 1979,
   "firstEndPos" : 2032,
   "secondEndPos" : 2032
 }, {
@@ -2828,12 +3180,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// A <see cref=\"UnityEvent\"/> that represents a WebRTC error event.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// A <see cref=\"UnityEvent\"/> that represents a WebRTC error event.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2184,
   "secondPos" : 2184,
+  "firstEndPos" : 2197,
+  "secondEndPos" : 2197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A <see cref=\"UnityEvent\"/> that represents a WebRTC error event.",
+  "secondLabel" : "/// A <see cref=\"UnityEvent\"/> that represents a WebRTC error event.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2202,
+  "secondPos" : 2202,
+  "firstEndPos" : 2270,
+  "secondEndPos" : 2270
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2275,
+  "secondPos" : 2275,
   "firstEndPos" : 2289,
   "secondEndPos" : 2289
 }, {
@@ -3070,12 +3444,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// High-level wrapper for Unity WebRTC functionalities.\n    /// This is the API entry point for establishing a connection with a remote peer.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// High-level wrapper for Unity WebRTC functionalities.\n    /// This is the API entry point for establishing a connection with a remote peer.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2381,
   "secondPos" : 2381,
+  "firstEndPos" : 2394,
+  "secondEndPos" : 2394
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// High-level wrapper for Unity WebRTC functionalities.",
+  "secondLabel" : "/// High-level wrapper for Unity WebRTC functionalities.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2399,
+  "secondPos" : 2399,
+  "firstEndPos" : 2455,
+  "secondEndPos" : 2455
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is the API entry point for establishing a connection with a remote peer.",
+  "secondLabel" : "/// This is the API entry point for establishing a connection with a remote peer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2460,
+  "secondPos" : 2460,
+  "firstEndPos" : 2541,
+  "secondEndPos" : 2541
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2546,
+  "secondPos" : 2546,
   "firstEndPos" : 2560,
   "secondEndPos" : 2560
 }, {
@@ -3191,12 +3598,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieves the underlying peer connection object.\n        /// </summary>\n        /// <remarks>\n        /// If <see cref=\"OnInitialized\"/> has not fired, this will be <c>null</c>.\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Retrieves the underlying peer connection object.\n        /// </summary>\n        /// <remarks>\n        /// If <see cref=\"OnInitialized\"/> has not fired, this will be <c>null</c>.\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2623,
   "secondPos" : 2623,
+  "firstEndPos" : 2636,
+  "secondEndPos" : 2636
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieves the underlying peer connection object.",
+  "secondLabel" : "/// Retrieves the underlying peer connection object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2645,
+  "secondPos" : 2645,
+  "firstEndPos" : 2697,
+  "secondEndPos" : 2697
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2706,
+  "secondPos" : 2706,
+  "firstEndPos" : 2720,
+  "secondEndPos" : 2720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2729,
+  "secondPos" : 2729,
+  "firstEndPos" : 2742,
+  "secondEndPos" : 2742
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If <see cref=\"OnInitialized\"/> has not fired, this will be <c>null</c>.",
+  "secondLabel" : "/// If <see cref=\"OnInitialized\"/> has not fired, this will be <c>null</c>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2751,
+  "secondPos" : 2751,
+  "firstEndPos" : 2826,
+  "secondEndPos" : 2826
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2835,
+  "secondPos" : 2835,
   "firstEndPos" : 2849,
   "secondEndPos" : 2849
 }, {
@@ -3587,12 +4049,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Flag to initialize the peer connection on <see cref=\"Start\"/>.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Flag to initialize the peer connection on <see cref=\"Start\"/>.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3115,
   "secondPos" : 3401,
+  "firstEndPos" : 3128,
+  "secondEndPos" : 3414
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Flag to initialize the peer connection on <see cref=\"Start\"/>.",
+  "secondLabel" : "/// Flag to initialize the peer connection on <see cref=\"Start\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3137,
+  "secondPos" : 3423,
+  "firstEndPos" : 3203,
+  "secondEndPos" : 3489
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3212,
+  "secondPos" : 3498,
   "firstEndPos" : 3226,
   "secondEndPos" : 3512
 }, {
@@ -4005,12 +4489,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Flag to log all errors to the Unity console automatically.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Flag to log all errors to the Unity console automatically.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3401,
   "secondPos" : 3687,
+  "firstEndPos" : 3414,
+  "secondEndPos" : 3700
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Flag to log all errors to the Unity console automatically.",
+  "secondLabel" : "/// Flag to log all errors to the Unity console automatically.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3423,
+  "secondPos" : 3709,
+  "firstEndPos" : 3485,
+  "secondEndPos" : 3771
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3494,
+  "secondPos" : 3780,
   "firstEndPos" : 3508,
   "secondEndPos" : 3794
 }, {
@@ -4313,12 +4819,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Set of ICE servers the WebRTC library will use to try to establish a connection.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Set of ICE servers the WebRTC library will use to try to establish a connection.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3708,
   "secondPos" : 4014,
+  "firstEndPos" : 3721,
+  "secondEndPos" : 4027
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set of ICE servers the WebRTC library will use to try to establish a connection.",
+  "secondLabel" : "/// Set of ICE servers the WebRTC library will use to try to establish a connection.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3730,
+  "secondPos" : 4036,
+  "firstEndPos" : 3814,
+  "secondEndPos" : 4120
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3823,
+  "secondPos" : 4129,
   "firstEndPos" : 3837,
   "secondEndPos" : 4143
 }, {
@@ -5182,12 +5710,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Optional username for the ICE servers.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Optional username for the ICE servers.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4211,
   "secondPos" : 4517,
+  "firstEndPos" : 4224,
+  "secondEndPos" : 4530
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Optional username for the ICE servers.",
+  "secondLabel" : "/// Optional username for the ICE servers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4233,
+  "secondPos" : 4539,
+  "firstEndPos" : 4275,
+  "secondEndPos" : 4581
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4284,
+  "secondPos" : 4590,
   "firstEndPos" : 4298,
   "secondEndPos" : 4604
 }, {
@@ -5424,12 +5974,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Optional credential for the ICE servers.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Optional credential for the ICE servers.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4402,
   "secondPos" : 4708,
+  "firstEndPos" : 4415,
+  "secondEndPos" : 4721
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Optional credential for the ICE servers.",
+  "secondLabel" : "/// Optional credential for the ICE servers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4424,
+  "secondPos" : 4730,
+  "firstEndPos" : 4468,
+  "secondEndPos" : 4774
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4477,
+  "secondPos" : 4783,
   "firstEndPos" : 4491,
   "secondEndPos" : 4797
 }, {
@@ -5721,12 +6293,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Event fired after the peer connection is initialized and ready for use.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Event fired after the peer connection is initialized and ready for use.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4644,
   "secondPos" : 4950,
+  "firstEndPos" : 4657,
+  "secondEndPos" : 4963
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Event fired after the peer connection is initialized and ready for use.",
+  "secondLabel" : "/// Event fired after the peer connection is initialized and ready for use.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4666,
+  "secondPos" : 4972,
+  "firstEndPos" : 4741,
+  "secondEndPos" : 5047
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4750,
+  "secondPos" : 5056,
   "firstEndPos" : 4764,
   "secondEndPos" : 5070
 }, {
@@ -6183,12 +6777,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Event fired after the peer connection is shut down and cannot be used anymore.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Event fired after the peer connection is shut down and cannot be used anymore.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4969,
   "secondPos" : 5275,
+  "firstEndPos" : 4982,
+  "secondEndPos" : 5288
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Event fired after the peer connection is shut down and cannot be used anymore.",
+  "secondLabel" : "/// Event fired after the peer connection is shut down and cannot be used anymore.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4991,
+  "secondPos" : 5297,
+  "firstEndPos" : 5073,
+  "secondEndPos" : 5379
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5082,
+  "secondPos" : 5388,
   "firstEndPos" : 5096,
   "secondEndPos" : 5402
 }, {
@@ -6502,12 +7118,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Event that occurs when a WebRTC error occurs\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Event that occurs when a WebRTC error occurs\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5262,
   "secondPos" : 5568,
+  "firstEndPos" : 5275,
+  "secondEndPos" : 5581
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Event that occurs when a WebRTC error occurs",
+  "secondLabel" : "/// Event that occurs when a WebRTC error occurs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5284,
+  "secondPos" : 5590,
+  "firstEndPos" : 5332,
+  "secondEndPos" : 5638
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5341,
+  "secondPos" : 5647,
   "firstEndPos" : 5355,
   "secondEndPos" : 5661
 }, {
@@ -6876,12 +7514,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal queue used to marshal work back to the main unity thread\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal queue used to marshal work back to the main unity thread\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5553,
   "secondPos" : 5859,
+  "firstEndPos" : 5566,
+  "secondEndPos" : 5872
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal queue used to marshal work back to the main unity thread",
+  "secondLabel" : "/// Internal queue used to marshal work back to the main unity thread",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5575,
+  "secondPos" : 5881,
+  "firstEndPos" : 5644,
+  "secondEndPos" : 5950
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5653,
+  "secondPos" : 5959,
   "firstEndPos" : 5667,
   "secondEndPos" : 5973
 }, {
@@ -7162,12 +7822,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Underlying native peer connection wrapper.\n        /// </summary>\n        /// <remarks>\n        /// Unlike the public <see cref=\"Peer\"/> property, this is never <c>NULL</c>,\n        /// but can be an uninitialized peer.\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Underlying native peer connection wrapper.\n        /// </summary>\n        /// <remarks>\n        /// Unlike the public <see cref=\"Peer\"/> property, this is never <c>NULL</c>,\n        /// but can be an uninitialized peer.\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5771,
   "secondPos" : 6077,
+  "firstEndPos" : 5784,
+  "secondEndPos" : 6090
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Underlying native peer connection wrapper.",
+  "secondLabel" : "/// Underlying native peer connection wrapper.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5793,
+  "secondPos" : 6099,
+  "firstEndPos" : 5839,
+  "secondEndPos" : 6145
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5848,
+  "secondPos" : 6154,
+  "firstEndPos" : 5862,
+  "secondEndPos" : 6168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5871,
+  "secondPos" : 6177,
+  "firstEndPos" : 5884,
+  "secondEndPos" : 6190
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unlike the public <see cref=\"Peer\"/> property, this is never <c>NULL</c>,",
+  "secondLabel" : "/// Unlike the public <see cref=\"Peer\"/> property, this is never <c>NULL</c>,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5893,
+  "secondPos" : 6199,
+  "firstEndPos" : 5970,
+  "secondEndPos" : 6276
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// but can be an uninitialized peer.",
+  "secondLabel" : "/// but can be an uninitialized peer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5979,
+  "secondPos" : 6285,
+  "firstEndPos" : 6016,
+  "secondEndPos" : 6322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6025,
+  "secondPos" : 6331,
   "firstEndPos" : 6039,
   "secondEndPos" : 6345
 }, {
@@ -7459,12 +8185,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Enumerate the video capture devices available as a WebRTC local video feed source.\n        /// </summary>\n        /// <returns>The list of local video capture devices available to WebRTC.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Enumerate the video capture devices available as a WebRTC local video feed source.\n        /// </summary>\n        /// <returns>The list of local video capture devices available to WebRTC.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6183,
   "secondPos" : 6489,
+  "firstEndPos" : 6196,
+  "secondEndPos" : 6502
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enumerate the video capture devices available as a WebRTC local video feed source.",
+  "secondLabel" : "/// Enumerate the video capture devices available as a WebRTC local video feed source.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6205,
+  "secondPos" : 6511,
+  "firstEndPos" : 6291,
+  "secondEndPos" : 6597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6300,
+  "secondPos" : 6606,
+  "firstEndPos" : 6314,
+  "secondEndPos" : 6620
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The list of local video capture devices available to WebRTC.</returns>",
+  "secondLabel" : "/// <returns>The list of local video capture devices available to WebRTC.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6323,
+  "secondPos" : 6629,
   "firstEndPos" : 6406,
   "secondEndPos" : 6712
 }, {
@@ -7943,12 +8702,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Initialize the underlying WebRTC libraries\n        /// </summary>\n        /// <remarks>\n        /// This function is asynchronous, to monitor it's status bind a handler to OnInitialized and OnError\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Initialize the underlying WebRTC libraries\n        /// </summary>\n        /// <remarks>\n        /// This function is asynchronous, to monitor it's status bind a handler to OnInitialized and OnError\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6613,
   "secondPos" : 6919,
+  "firstEndPos" : 6626,
+  "secondEndPos" : 6932
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initialize the underlying WebRTC libraries",
+  "secondLabel" : "/// Initialize the underlying WebRTC libraries",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6635,
+  "secondPos" : 6941,
+  "firstEndPos" : 6681,
+  "secondEndPos" : 6987
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6690,
+  "secondPos" : 6996,
+  "firstEndPos" : 6704,
+  "secondEndPos" : 7010
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6713,
+  "secondPos" : 7019,
+  "firstEndPos" : 6726,
+  "secondEndPos" : 7032
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This function is asynchronous, to monitor it's status bind a handler to OnInitialized and OnError",
+  "secondLabel" : "/// This function is asynchronous, to monitor it's status bind a handler to OnInitialized and OnError",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6735,
+  "secondPos" : 7041,
+  "firstEndPos" : 6836,
+  "secondEndPos" : 7142
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6845,
+  "secondPos" : 7151,
   "firstEndPos" : 6859,
   "secondEndPos" : 7165
 }, {
@@ -11661,12 +12475,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Uninitialize the underlying WebRTC library, effectively cleaning up the allocated peer connection.\n        /// </summary>\n        /// <remarks>\n        /// <see cref=\"Peer\"/> will be <c>null</c> afterward.\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Uninitialize the underlying WebRTC library, effectively cleaning up the allocated peer connection.\n        /// </summary>\n        /// <remarks>\n        /// <see cref=\"Peer\"/> will be <c>null</c> afterward.\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9263,
   "secondPos" : 9569,
+  "firstEndPos" : 9276,
+  "secondEndPos" : 9582
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Uninitialize the underlying WebRTC library, effectively cleaning up the allocated peer connection.",
+  "secondLabel" : "/// Uninitialize the underlying WebRTC library, effectively cleaning up the allocated peer connection.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9285,
+  "secondPos" : 9591,
+  "firstEndPos" : 9387,
+  "secondEndPos" : 9693
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9396,
+  "secondPos" : 9702,
+  "firstEndPos" : 9410,
+  "secondEndPos" : 9716
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9419,
+  "secondPos" : 9725,
+  "firstEndPos" : 9432,
+  "secondEndPos" : 9738
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <see cref=\"Peer\"/> will be <c>null</c> afterward.",
+  "secondLabel" : "/// <see cref=\"Peer\"/> will be <c>null</c> afterward.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9441,
+  "secondPos" : 9747,
+  "firstEndPos" : 9494,
+  "secondEndPos" : 9800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9503,
+  "secondPos" : 9809,
   "firstEndPos" : 9517,
   "secondEndPos" : 9823
 }, {
@@ -12200,12 +13069,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unity Engine Start() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Unity Engine Start() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9859,
   "secondPos" : 10219,
+  "firstEndPos" : 9872,
+  "secondEndPos" : 10232
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity Engine Start() hook",
+  "secondLabel" : "/// Unity Engine Start() hook",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9881,
+  "secondPos" : 10241,
+  "firstEndPos" : 9910,
+  "secondEndPos" : 10270
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9919,
+  "secondPos" : 10279,
+  "firstEndPos" : 9933,
+  "secondEndPos" : 10293
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9942,
+  "secondPos" : 10302,
+  "firstEndPos" : 9955,
+  "secondEndPos" : 10315
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html",
+  "secondLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9964,
+  "secondPos" : 10324,
+  "firstEndPos" : 10033,
+  "secondEndPos" : 10393
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10042,
+  "secondPos" : 10402,
   "firstEndPos" : 10056,
   "secondEndPos" : 10416
 }, {
@@ -13817,12 +14741,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unity Engine Update() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Unity Engine Update() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10770,
   "secondPos" : 11130,
+  "firstEndPos" : 10783,
+  "secondEndPos" : 11143
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity Engine Update() hook",
+  "secondLabel" : "/// Unity Engine Update() hook",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10792,
+  "secondPos" : 11152,
+  "firstEndPos" : 10822,
+  "secondEndPos" : 11182
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10831,
+  "secondPos" : 11191,
+  "firstEndPos" : 10845,
+  "secondEndPos" : 11205
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10854,
+  "secondPos" : 11214,
+  "firstEndPos" : 10867,
+  "secondEndPos" : 11227
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html",
+  "secondLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10876,
+  "secondPos" : 11236,
+  "firstEndPos" : 10946,
+  "secondEndPos" : 11306
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10955,
+  "secondPos" : 11315,
   "firstEndPos" : 10969,
   "secondEndPos" : 11329
 }, {
@@ -14257,12 +15236,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unity Engine OnDestroy() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.OnDestroy.html\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Unity Engine OnDestroy() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.OnDestroy.html\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11227,
   "secondPos" : 11587,
+  "firstEndPos" : 11240,
+  "secondEndPos" : 11600
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity Engine OnDestroy() hook",
+  "secondLabel" : "/// Unity Engine OnDestroy() hook",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11249,
+  "secondPos" : 11609,
+  "firstEndPos" : 11282,
+  "secondEndPos" : 11642
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11291,
+  "secondPos" : 11651,
+  "firstEndPos" : 11305,
+  "secondEndPos" : 11665
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11314,
+  "secondPos" : 11674,
+  "firstEndPos" : 11327,
+  "secondEndPos" : 11687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.OnDestroy.html",
+  "secondLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.OnDestroy.html",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11336,
+  "secondPos" : 11696,
+  "firstEndPos" : 11409,
+  "secondEndPos" : 11769
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11418,
+  "secondPos" : 11778,
   "firstEndPos" : 11432,
   "secondEndPos" : 11792
 }, {
@@ -14653,12 +15687,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal helper to ensure device access and continue initialization.\n        /// </summary>\n        /// <remarks>\n        /// On UWP this must be called from the main UI thread.\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Internal helper to ensure device access and continue initialization.\n        /// </summary>\n        /// <remarks>\n        /// On UWP this must be called from the main UI thread.\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11638,
   "secondPos" : 11998,
+  "firstEndPos" : 11651,
+  "secondEndPos" : 12011
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal helper to ensure device access and continue initialization.",
+  "secondLabel" : "/// Internal helper to ensure device access and continue initialization.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11660,
+  "secondPos" : 12020,
+  "firstEndPos" : 11732,
+  "secondEndPos" : 12092
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11741,
+  "secondPos" : 12101,
+  "firstEndPos" : 11755,
+  "secondEndPos" : 12115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11764,
+  "secondPos" : 12124,
+  "firstEndPos" : 11777,
+  "secondEndPos" : 12137
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// On UWP this must be called from the main UI thread.",
+  "secondLabel" : "/// On UWP this must be called from the main UI thread.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11786,
+  "secondPos" : 12146,
+  "firstEndPos" : 11841,
+  "secondEndPos" : 12201
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11850,
+  "secondPos" : 12210,
   "firstEndPos" : 11864,
   "secondEndPos" : 12224
 }, {
@@ -17304,12 +18393,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal handler to actually initialize the \n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal handler to actually initialize the \n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13086,
   "secondPos" : 13446,
+  "firstEndPos" : 13099,
+  "secondEndPos" : 13459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal handler to actually initialize the ",
+  "secondLabel" : "/// Internal handler to actually initialize the ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13108,
+  "secondPos" : 13468,
+  "firstEndPos" : 13156,
+  "secondEndPos" : 13516
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13165,
+  "secondPos" : 13525,
   "firstEndPos" : 13179,
   "secondEndPos" : 13539
 }, {
@@ -19867,12 +20978,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal handler for on-error, if <see cref=\"AutoLogErrorsToUnityConsole\"/> is <c>true</c>\n        /// </summary>\n        /// <param name=\"error\">The error message</param>",
-  "secondLabel" : "/// <summary>\n        /// Internal handler for on-error, if <see cref=\"AutoLogErrorsToUnityConsole\"/> is <c>true</c>\n        /// </summary>\n        /// <param name=\"error\">The error message</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14174,
   "secondPos" : 14588,
+  "firstEndPos" : 14187,
+  "secondEndPos" : 14601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal handler for on-error, if <see cref=\"AutoLogErrorsToUnityConsole\"/> is <c>true</c>",
+  "secondLabel" : "/// Internal handler for on-error, if <see cref=\"AutoLogErrorsToUnityConsole\"/> is <c>true</c>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14196,
+  "secondPos" : 14610,
+  "firstEndPos" : 14290,
+  "secondEndPos" : 14704
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14299,
+  "secondPos" : 14713,
+  "firstEndPos" : 14313,
+  "secondEndPos" : 14727
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"error\">The error message</param>",
+  "secondLabel" : "/// <param name=\"error\">The error message</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14322,
+  "secondPos" : 14736,
   "firstEndPos" : 14371,
   "secondEndPos" : 14785
 }, {

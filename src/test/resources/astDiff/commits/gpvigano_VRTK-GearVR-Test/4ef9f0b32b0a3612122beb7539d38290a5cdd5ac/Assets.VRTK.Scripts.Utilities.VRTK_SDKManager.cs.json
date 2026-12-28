@@ -122,12 +122,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The SDK Manager script provides configuration of supported SDKs\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The SDK Manager script provides configuration of supported SDKs\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 77,
   "secondPos" : 115,
+  "firstEndPos" : 90,
+  "secondEndPos" : 128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SDK Manager script provides configuration of supported SDKs",
+  "secondLabel" : "/// The SDK Manager script provides configuration of supported SDKs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 95,
+  "secondPos" : 133,
+  "firstEndPos" : 162,
+  "secondEndPos" : 200
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 167,
+  "secondPos" : 205,
   "firstEndPos" : 181,
   "secondEndPos" : 219
 }, {
@@ -298,12 +320,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The supported SDKs\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The supported SDKs\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 269,
   "secondPos" : 307,
+  "firstEndPos" : 282,
+  "secondEndPos" : 320
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The supported SDKs",
+  "secondLabel" : "/// The supported SDKs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 291,
+  "secondPos" : 329,
+  "firstEndPos" : 313,
+  "secondEndPos" : 351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 322,
+  "secondPos" : 360,
   "firstEndPos" : 336,
   "secondEndPos" : 374
 }, {
@@ -518,12 +562,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The singleton instance to access the SDK Manager variables from.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The singleton instance to access the SDK Manager variables from.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 483,
   "secondPos" : 1049,
+  "firstEndPos" : 496,
+  "secondEndPos" : 1062
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The singleton instance to access the SDK Manager variables from.",
+  "secondLabel" : "/// The singleton instance to access the SDK Manager variables from.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 505,
+  "secondPos" : 1071,
+  "firstEndPos" : 573,
+  "secondEndPos" : 1139
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 582,
+  "secondPos" : 1148,
   "firstEndPos" : 596,
   "secondEndPos" : 1162
 }, {
@@ -4346,12 +4412,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetSystemSDK method returns the selected system SDK\n        /// </summary>\n        /// <returns>The currently selected System SDK</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetSystemSDK method returns the selected system SDK\n        /// </summary>\n        /// <returns>The currently selected System SDK</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2733,
   "secondPos" : 3299,
+  "firstEndPos" : 2746,
+  "secondEndPos" : 3312
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetSystemSDK method returns the selected system SDK",
+  "secondLabel" : "/// The GetSystemSDK method returns the selected system SDK",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2755,
+  "secondPos" : 3321,
+  "firstEndPos" : 2814,
+  "secondEndPos" : 3380
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2823,
+  "secondPos" : 3389,
+  "firstEndPos" : 2837,
+  "secondEndPos" : 3403
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The currently selected System SDK</returns>",
+  "secondLabel" : "/// <returns>The currently selected System SDK</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2846,
+  "secondPos" : 3412,
   "firstEndPos" : 2902,
   "secondEndPos" : 3468
 }, {
@@ -5919,12 +6018,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetHeadsetSDK method returns the selected headset SDK\n        /// </summary>\n        /// <returns>The currently selected Headset SDK</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetHeadsetSDK method returns the selected headset SDK\n        /// </summary>\n        /// <returns>The currently selected Headset SDK</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3721,
   "secondPos" : 4538,
+  "firstEndPos" : 3734,
+  "secondEndPos" : 4551
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetHeadsetSDK method returns the selected headset SDK",
+  "secondLabel" : "/// The GetHeadsetSDK method returns the selected headset SDK",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3743,
+  "secondPos" : 4560,
+  "firstEndPos" : 3804,
+  "secondEndPos" : 4621
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3813,
+  "secondPos" : 4630,
+  "firstEndPos" : 3827,
+  "secondEndPos" : 4644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The currently selected Headset SDK</returns>",
+  "secondLabel" : "/// <returns>The currently selected Headset SDK</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3836,
+  "secondPos" : 4653,
   "firstEndPos" : 3893,
   "secondEndPos" : 4710
 }, {
@@ -7492,12 +7624,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetControllerSDK method returns the selected controller SDK\n        /// </summary>\n        /// <returns>The currently selected Controller SDK</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetControllerSDK method returns the selected controller SDK\n        /// </summary>\n        /// <returns>The currently selected Controller SDK</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4720,
   "secondPos" : 5790,
+  "firstEndPos" : 4733,
+  "secondEndPos" : 5803
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetControllerSDK method returns the selected controller SDK",
+  "secondLabel" : "/// The GetControllerSDK method returns the selected controller SDK",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4742,
+  "secondPos" : 5812,
+  "firstEndPos" : 4809,
+  "secondEndPos" : 5879
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4818,
+  "secondPos" : 5888,
+  "firstEndPos" : 4832,
+  "secondEndPos" : 5902
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The currently selected Controller SDK</returns>",
+  "secondLabel" : "/// <returns>The currently selected Controller SDK</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4841,
+  "secondPos" : 5911,
   "firstEndPos" : 4901,
   "secondEndPos" : 5971
 }, {
@@ -9065,12 +9230,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetBoundariesSDK method returns the selected boundaries SDK\n        /// </summary>\n        /// <returns>The currently selected Boundaries SDK</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetBoundariesSDK method returns the selected boundaries SDK\n        /// </summary>\n        /// <returns>The currently selected Boundaries SDK</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5752,
   "secondPos" : 7081,
+  "firstEndPos" : 5765,
+  "secondEndPos" : 7094
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetBoundariesSDK method returns the selected boundaries SDK",
+  "secondLabel" : "/// The GetBoundariesSDK method returns the selected boundaries SDK",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5774,
+  "secondPos" : 7103,
+  "firstEndPos" : 5841,
+  "secondEndPos" : 7170
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5850,
+  "secondPos" : 7179,
+  "firstEndPos" : 5864,
+  "secondEndPos" : 7193
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The currently selected Boundaries SDK</returns>",
+  "secondLabel" : "/// <returns>The currently selected Boundaries SDK</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5873,
+  "secondPos" : 7202,
   "firstEndPos" : 5933,
   "secondEndPos" : 7262
 }, {

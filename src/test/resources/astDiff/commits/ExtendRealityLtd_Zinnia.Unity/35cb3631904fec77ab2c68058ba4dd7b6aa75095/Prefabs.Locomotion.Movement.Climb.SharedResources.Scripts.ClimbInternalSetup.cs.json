@@ -1277,12 +1277,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Sets up the Climb prefab based on the provided user settings.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Sets up the Climb prefab based on the provided user settings.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 373,
   "secondPos" : 410,
+  "firstEndPos" : 386,
+  "secondEndPos" : 423
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets up the Climb prefab based on the provided user settings.",
+  "secondLabel" : "/// Sets up the Climb prefab based on the provided user settings.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 392,
+  "secondPos" : 429,
+  "firstEndPos" : 457,
+  "secondEndPos" : 494
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 463,
+  "secondPos" : 500,
   "firstEndPos" : 477,
   "secondEndPos" : 514
 }, {
@@ -1431,12 +1453,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The public interface facade.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The public interface facade.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 580,
   "secondPos" : 617,
+  "firstEndPos" : 593,
+  "secondEndPos" : 630
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The public interface facade.",
+  "secondLabel" : "/// The public interface facade.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 603,
+  "secondPos" : 640,
+  "firstEndPos" : 635,
+  "secondEndPos" : 672
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 645,
+  "secondPos" : 682,
   "firstEndPos" : 659,
   "secondEndPos" : 696
 }, {
@@ -1572,6 +1616,39 @@
   "firstEndPos" : 832,
   "secondEndPos" : 905
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 841,
+  "secondPos" : 1102,
+  "firstEndPos" : 854,
+  "secondEndPos" : 1115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The objects defining the sources of movement.",
+  "secondLabel" : "/// The objects defining the sources of movement.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 864,
+  "secondPos" : 1125,
+  "firstEndPos" : 913,
+  "secondEndPos" : 1174
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 923,
+  "secondPos" : 1184,
+  "firstEndPos" : 937,
+  "secondEndPos" : 1198
+}, {
   "firstType" : "field_declaration",
   "secondType" : "field_declaration",
   "firstLabel" : "",
@@ -1648,6 +1725,39 @@
   "secondPos" : 1091,
   "firstEndPos" : 1089,
   "secondEndPos" : 1092
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1099,
+  "secondPos" : 1439,
+  "firstEndPos" : 1112,
+  "secondEndPos" : 1452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The objects defining the offsets of movement.",
+  "secondLabel" : "/// The objects defining the offsets of movement.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1122,
+  "secondPos" : 1462,
+  "firstEndPos" : 1171,
+  "secondEndPos" : 1511
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1181,
+  "secondPos" : 1521,
+  "firstEndPos" : 1195,
+  "secondEndPos" : 1535
 }, {
   "firstType" : "field_declaration",
   "secondType" : "field_declaration",
@@ -1728,12 +1838,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The <see cref=\"ObjectDistanceComparator\"/> component for the source.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The <see cref=\"ObjectDistanceComparator\"/> component for the source.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1329,
   "secondPos" : 2397,
+  "firstEndPos" : 1342,
+  "secondEndPos" : 2410
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The <see cref=\"ObjectDistanceComparator\"/> component for the source.",
+  "secondLabel" : "/// The <see cref=\"ObjectDistanceComparator\"/> component for the source.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1352,
+  "secondPos" : 2420,
+  "firstEndPos" : 1424,
+  "secondEndPos" : 2492
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1434,
+  "secondPos" : 2502,
   "firstEndPos" : 1448,
   "secondEndPos" : 2516
 }, {
@@ -1816,12 +1948,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The <see cref=\"ObjectDistanceComparator\"/> component for the offset.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The <see cref=\"ObjectDistanceComparator\"/> component for the offset.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1602,
   "secondPos" : 2706,
+  "firstEndPos" : 1615,
+  "secondEndPos" : 2719
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The <see cref=\"ObjectDistanceComparator\"/> component for the offset.",
+  "secondLabel" : "/// The <see cref=\"ObjectDistanceComparator\"/> component for the offset.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1625,
+  "secondPos" : 2729,
+  "firstEndPos" : 1697,
+  "secondEndPos" : 2801
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1707,
+  "secondPos" : 2811,
   "firstEndPos" : 1721,
   "secondEndPos" : 2825
 }, {
@@ -1904,12 +2058,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The <see cref=\"TransformPositionMutator\"/> component for the offset.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The <see cref=\"TransformPositionMutator\"/> component for the offset.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1875,
   "secondPos" : 3015,
+  "firstEndPos" : 1888,
+  "secondEndPos" : 3028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The <see cref=\"TransformPositionMutator\"/> component for the offset.",
+  "secondLabel" : "/// The <see cref=\"TransformPositionMutator\"/> component for the offset.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1898,
+  "secondPos" : 3038,
+  "firstEndPos" : 1970,
+  "secondEndPos" : 3110
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1980,
+  "secondPos" : 3120,
   "firstEndPos" : 1994,
   "secondEndPos" : 3134
 }, {
@@ -1990,6 +2166,39 @@
   "firstEndPos" : 2136,
   "secondEndPos" : 3312
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2146,
+  "secondPos" : 1796,
+  "firstEndPos" : 2159,
+  "secondEndPos" : 1809
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The <see cref=\"ComponentTrackerProxy\"/> component for obtaining velocity data.",
+  "secondLabel" : "/// The <see cref=\"ComponentTrackerProxy\"/> component for obtaining velocity data.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2169,
+  "secondPos" : 1819,
+  "firstEndPos" : 2251,
+  "secondEndPos" : 1901
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2261,
+  "secondPos" : 1911,
+  "firstEndPos" : 2275,
+  "secondEndPos" : 1925
+}, {
   "firstType" : "field_declaration",
   "secondType" : "field_declaration",
   "firstLabel" : "",
@@ -2069,12 +2278,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The <see cref=\"VelocityEmitter\"/> component for emitting velocity data.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The <see cref=\"VelocityEmitter\"/> component for emitting velocity data.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2425,
   "secondPos" : 3322,
+  "firstEndPos" : 2438,
+  "secondEndPos" : 3335
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The <see cref=\"VelocityEmitter\"/> component for emitting velocity data.",
+  "secondLabel" : "/// The <see cref=\"VelocityEmitter\"/> component for emitting velocity data.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2448,
+  "secondPos" : 3345,
+  "firstEndPos" : 2523,
+  "secondEndPos" : 3420
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2533,
+  "secondPos" : 3430,
   "firstEndPos" : 2547,
   "secondEndPos" : 3444
 }, {
@@ -2154,6 +2385,39 @@
   "secondPos" : 3608,
   "firstEndPos" : 2676,
   "secondEndPos" : 3609
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2686,
+  "secondPos" : 2182,
+  "firstEndPos" : 2699,
+  "secondEndPos" : 2195
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The <see cref=\"Vector3Multiplier\"/> component for multiplying velocity data.",
+  "secondLabel" : "/// The <see cref=\"Vector3Multiplier\"/> component for multiplying velocity data.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2709,
+  "secondPos" : 2205,
+  "firstEndPos" : 2789,
+  "secondEndPos" : 2285
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2799,
+  "secondPos" : 2295,
+  "firstEndPos" : 2813,
+  "secondEndPos" : 2309
 }, {
   "firstType" : "field_declaration",
   "secondType" : "field_declaration",
@@ -2256,12 +2520,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Applies velocity to the <see cref=\"BodyRepresentation\"/>.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Applies velocity to the <see cref=\"BodyRepresentation\"/>.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2984,
   "secondPos" : 3641,
+  "firstEndPos" : 2997,
+  "secondEndPos" : 3654
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Applies velocity to the <see cref=\"BodyRepresentation\"/>.",
+  "secondLabel" : "/// Applies velocity to the <see cref=\"BodyRepresentation\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3007,
+  "secondPos" : 3664,
+  "firstEndPos" : 3068,
+  "secondEndPos" : 3725
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3078,
+  "secondPos" : 3735,
   "firstEndPos" : 3092,
   "secondEndPos" : 3749
 }, {

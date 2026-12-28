@@ -463,12 +463,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// A collection of extensions that extend the System List class to add new functionality\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// A collection of extensions that extend the System List class to add new functionality\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 147,
   "secondPos" : 147,
+  "firstEndPos" : 160,
+  "secondEndPos" : 160
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A collection of extensions that extend the System List class to add new functionality",
+  "secondLabel" : "/// A collection of extensions that extend the System List class to add new functionality",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 161,
+  "secondPos" : 161,
+  "firstEndPos" : 250,
+  "secondEndPos" : 250
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 251,
+  "secondPos" : 251,
   "firstEndPos" : 265,
   "secondEndPos" : 265
 }, {
@@ -738,12 +760,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Returns a random item from the list ManuallySelected than the specified item.\n    /// </summary>\n    /// <typeparam name=\"T\"> The type stored in the list.</typeparam>\n    /// <param name=\"list\"> The list.</param>\n    /// <param name=\"listMember\">The list item to exclude.</param>\n    /// <exception cref=\"System.ArgumentOutOfRangeException\">if list is too short to execute</exception>\n    /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n    /// Returns a random item from the list ManuallySelected than the specified item.\n    /// </summary>\n    /// <typeparam name=\"T\"> The types stored in the list.</typeparam>\n    /// <param name=\"list\"> The list.</param>\n    /// <param name=\"listMember\">The list item to exclude.</param>\n    /// <exception cref=\"System.ArgumentOutOfRangeException\">if list is too short to execute</exception>\n    /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 368,
   "secondPos" : 368,
+  "firstEndPos" : 381,
+  "secondEndPos" : 381
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns a random item from the list ManuallySelected than the specified item.",
+  "secondLabel" : "/// Returns a random item from the list ManuallySelected than the specified item.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 386,
+  "secondPos" : 386,
+  "firstEndPos" : 467,
+  "secondEndPos" : 467
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 472,
+  "secondPos" : 472,
+  "firstEndPos" : 486,
+  "secondEndPos" : 486
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"> The type stored in the list.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"> The types stored in the list.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 491,
+  "secondPos" : 491,
+  "firstEndPos" : 556,
+  "secondEndPos" : 557
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"list\"> The list.</param>",
+  "secondLabel" : "/// <param name=\"list\"> The list.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 561,
+  "secondPos" : 562,
+  "firstEndPos" : 602,
+  "secondEndPos" : 603
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"listMember\">The list item to exclude.</param>",
+  "secondLabel" : "/// <param name=\"listMember\">The list item to exclude.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 607,
+  "secondPos" : 608,
+  "firstEndPos" : 669,
+  "secondEndPos" : 670
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <exception cref=\"System.ArgumentOutOfRangeException\">if list is too short to execute</exception>",
+  "secondLabel" : "/// <exception cref=\"System.ArgumentOutOfRangeException\">if list is too short to execute</exception>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 674,
+  "secondPos" : 675,
+  "firstEndPos" : 774,
+  "secondEndPos" : 775
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 779,
+  "secondPos" : 780,
   "firstEndPos" : 802,
   "secondEndPos" : 803
 }, {
@@ -2003,12 +2102,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Returns a random item from the list.\n    /// </summary>\n    /// <typeparam name=\"T\">The type stored in the list.</typeparam>\n    /// <param name=\"list\">The list.</param>\n    /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n    /// Returns a random item from the list.\n    /// </summary>\n    /// <typeparam name=\"T\">The types stored in the list.</typeparam>\n    /// <param name=\"list\">The list.</param>\n    /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1143,
   "secondPos" : 1144,
+  "firstEndPos" : 1156,
+  "secondEndPos" : 1157
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns a random item from the list.",
+  "secondLabel" : "/// Returns a random item from the list.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1161,
+  "secondPos" : 1162,
+  "firstEndPos" : 1201,
+  "secondEndPos" : 1202
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1206,
+  "secondPos" : 1207,
+  "firstEndPos" : 1220,
+  "secondEndPos" : 1221
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The type stored in the list.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The types stored in the list.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1225,
+  "secondPos" : 1226,
+  "firstEndPos" : 1289,
+  "secondEndPos" : 1291
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"list\">The list.</param>",
+  "secondLabel" : "/// <param name=\"list\">The list.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1294,
+  "secondPos" : 1296,
+  "firstEndPos" : 1334,
+  "secondEndPos" : 1336
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1339,
+  "secondPos" : 1341,
   "firstEndPos" : 1362,
   "secondEndPos" : 1364
 }, {
@@ -2861,12 +3015,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a new list with items that are cloned from the original list\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>\n    /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a new list with items that are cloned from the original list\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>\n    /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1562,
   "secondPos" : 1564,
+  "firstEndPos" : 1575,
+  "secondEndPos" : 1577
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new list with items that are cloned from the original list",
+  "secondLabel" : "/// Creates a new list with items that are cloned from the original list",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1580,
+  "secondPos" : 1582,
+  "firstEndPos" : 1652,
+  "secondEndPos" : 1654
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1657,
+  "secondPos" : 1659,
+  "firstEndPos" : 1671,
+  "secondEndPos" : 1673
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1676,
+  "secondPos" : 1678,
+  "firstEndPos" : 1712,
+  "secondEndPos" : 1714
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"list\"></param>",
+  "secondLabel" : "/// <param name=\"list\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1717,
+  "secondPos" : 1719,
+  "firstEndPos" : 1748,
+  "secondEndPos" : 1750
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1753,
+  "secondPos" : 1755,
   "firstEndPos" : 1776,
   "secondEndPos" : 1778
 }, {
@@ -3598,12 +3807,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Randomly shuffles the item order of this list\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>",
-  "secondLabel" : "/// <summary>\n    /// Randomly shuffles the item order of this list\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1917,
   "secondPos" : 1919,
+  "firstEndPos" : 1930,
+  "secondEndPos" : 1932
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Randomly shuffles the item order of this list",
+  "secondLabel" : "/// Randomly shuffles the item order of this list",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1935,
+  "secondPos" : 1937,
+  "firstEndPos" : 1984,
+  "secondEndPos" : 1986
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1989,
+  "secondPos" : 1991,
+  "firstEndPos" : 2003,
+  "secondEndPos" : 2005
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2008,
+  "secondPos" : 2010,
+  "firstEndPos" : 2044,
+  "secondEndPos" : 2046
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"list\"></param>",
+  "secondLabel" : "/// <param name=\"list\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2049,
+  "secondPos" : 2051,
   "firstEndPos" : 2080,
   "secondEndPos" : 2082
 }, {
@@ -4940,12 +5193,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Returns a copy of the list that has its items' order shuffled.\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>\n    /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n    /// Returns a copy of the list that has its items' order shuffled.\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>\n    /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2298,
   "secondPos" : 2300,
+  "firstEndPos" : 2311,
+  "secondEndPos" : 2313
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns a copy of the list that has its items' order shuffled.",
+  "secondLabel" : "/// Returns a copy of the list that has its items' order shuffled.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2316,
+  "secondPos" : 2318,
+  "firstEndPos" : 2382,
+  "secondEndPos" : 2384
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2387,
+  "secondPos" : 2389,
+  "firstEndPos" : 2401,
+  "secondEndPos" : 2403
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2406,
+  "secondPos" : 2408,
+  "firstEndPos" : 2442,
+  "secondEndPos" : 2444
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"list\"></param>",
+  "secondLabel" : "/// <param name=\"list\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2447,
+  "secondPos" : 2449,
+  "firstEndPos" : 2478,
+  "secondEndPos" : 2480
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2483,
+  "secondPos" : 2485,
   "firstEndPos" : 2506,
   "secondEndPos" : 2508
 }, {
@@ -5842,12 +6150,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Returns a random index from the list\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>\n    /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n    /// Returns a random index from the list\n    /// </summary>\n    /// <typeparam name=\"T\"></typeparam>\n    /// <param name=\"list\"></param>\n    /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2680,
   "secondPos" : 2682,
+  "firstEndPos" : 2693,
+  "secondEndPos" : 2695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns a random index from the list",
+  "secondLabel" : "/// Returns a random index from the list",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2698,
+  "secondPos" : 2700,
+  "firstEndPos" : 2738,
+  "secondEndPos" : 2740
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2743,
+  "secondPos" : 2745,
+  "firstEndPos" : 2757,
+  "secondEndPos" : 2759
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2762,
+  "secondPos" : 2764,
+  "firstEndPos" : 2798,
+  "secondEndPos" : 2800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"list\"></param>",
+  "secondLabel" : "/// <param name=\"list\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2803,
+  "secondPos" : 2805,
+  "firstEndPos" : 2834,
+  "secondEndPos" : 2836
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2839,
+  "secondPos" : 2841,
   "firstEndPos" : 2862,
   "secondEndPos" : 2864
 }, {

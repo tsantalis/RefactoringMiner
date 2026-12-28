@@ -1684,12 +1684,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Dictionary to capture all active controllers detected\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Dictionary to capture all active controllers detected\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 706,
   "secondPos" : 707,
+  "firstEndPos" : 719,
+  "secondEndPos" : 720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Dictionary to capture all active controllers detected",
+  "secondLabel" : "/// Dictionary to capture all active controllers detected",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 728,
+  "secondPos" : 729,
+  "firstEndPos" : 785,
+  "secondEndPos" : 786
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 794,
+  "secondPos" : 795,
   "firstEndPos" : 808,
   "secondEndPos" : 809
 }, {
@@ -2036,12 +2058,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tracking states returned from the InputTracking state tracking manager\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Tracking states returned from the InputTracking state tracking manager\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 958,
   "secondPos" : 959,
+  "firstEndPos" : 971,
+  "secondEndPos" : 972
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tracking states returned from the InputTracking state tracking manager",
+  "secondLabel" : "/// Tracking states returned from the InputTracking state tracking manager",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 980,
+  "secondPos" : 981,
+  "firstEndPos" : 1054,
+  "secondEndPos" : 1055
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1063,
+  "secondPos" : 1064,
   "firstEndPos" : 1077,
   "secondEndPos" : 1078
 }, {
@@ -8977,12 +9021,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Function to guess which type of controller is attached from the Joystick array\n        /// </summary>\n        /// <remarks>Note, Unity now caches the array between runs, so if you have more than one controller attached, this will fail\n        /// TODO: Find a better way?</remarks>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Function to guess which type of controller is attached from the Joystick array\n        /// </summary>\n        /// <remarks>Note, Unity now caches the array between runs, so if you have more than one controller attached, this will fail\n        /// TODO: Find a better way?</remarks>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4283,
   "secondPos" : 4643,
+  "firstEndPos" : 4296,
+  "secondEndPos" : 4656
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Function to guess which type of controller is attached from the Joystick array",
+  "secondLabel" : "/// Function to guess which type of controller is attached from the Joystick array",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4305,
+  "secondPos" : 4665,
+  "firstEndPos" : 4387,
+  "secondEndPos" : 4747
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4396,
+  "secondPos" : 4756,
+  "firstEndPos" : 4410,
+  "secondEndPos" : 4770
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Note, Unity now caches the array between runs, so if you have more than one controller attached, this will fail",
+  "secondLabel" : "/// <remarks>Note, Unity now caches the array between runs, so if you have more than one controller attached, this will fail",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4419,
+  "secondPos" : 4779,
+  "firstEndPos" : 4543,
+  "secondEndPos" : 4903
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// TODO: Find a better way?</remarks>",
+  "secondLabel" : "/// TODO: Find a better way?</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4552,
+  "secondPos" : 4912,
+  "firstEndPos" : 4590,
+  "secondEndPos" : 4950
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4599,
+  "secondPos" : 4959,
   "firstEndPos" : 4622,
   "secondEndPos" : 4982
 }, {
@@ -12112,12 +12211,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve the source controller from the Active Store, or create a new device and register it\n        /// </summary>\n        /// <param name=\"xrNodeState\">OpenVR Node State provided by the SDK</param>\n        /// <returns>New or Existing Controller Input Source</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve the source controller from the Active Store, or create a new device and register it\n        /// </summary>\n        /// <param name=\"xrNodeState\">OpenVR Node State provided by the SDK</param>\n        /// <returns>New or Existing Controller Input Source</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6183,
   "secondPos" : 6581,
+  "firstEndPos" : 6196,
+  "secondEndPos" : 6594
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve the source controller from the Active Store, or create a new device and register it",
+  "secondLabel" : "/// Retrieve the source controller from the Active Store, or create a new device and register it",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6205,
+  "secondPos" : 6603,
+  "firstEndPos" : 6301,
+  "secondEndPos" : 6699
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6310,
+  "secondPos" : 6708,
+  "firstEndPos" : 6324,
+  "secondEndPos" : 6722
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"xrNodeState\">OpenVR Node State provided by the SDK</param>",
+  "secondLabel" : "/// <param name=\"xrNodeState\">OpenVR Node State provided by the SDK</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6333,
+  "secondPos" : 6731,
+  "firstEndPos" : 6408,
+  "secondEndPos" : 6806
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>New or Existing Controller Input Source</returns>",
+  "secondLabel" : "/// <returns>New or Existing Controller Input Source</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6417,
+  "secondPos" : 6815,
   "firstEndPos" : 6479,
   "secondEndPos" : 6877
 }, {

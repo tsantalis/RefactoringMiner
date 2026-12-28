@@ -12079,12 +12079,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Register a bunch of CAPS http service handlers\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Register a bunch of CAPS http service handlers\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6739,
   "secondPos" : 6758,
+  "firstEndPos" : 6752,
+  "secondEndPos" : 6771
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Register a bunch of CAPS http service handlers",
+  "secondLabel" : "/// Register a bunch of CAPS http service handlers",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6765,
+  "secondPos" : 6784,
+  "firstEndPos" : 6815,
+  "secondEndPos" : 6834
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6828,
+  "secondPos" : 6847,
   "firstEndPos" : 6842,
   "secondEndPos" : 6861
 }, {
@@ -18349,12 +18371,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Called when new asset data for an agent inventory item update has been uploaded.\n            /// </summary>\n            /// <param name=\"itemID\">Item to update</param>\n            /// <param name=\"data\">New asset data</param>\n            /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n            /// Called when new asset data for an agent inventory item update has been uploaded.\n            /// </summary>\n            /// <param name=\"itemID\">Item to update</param>\n            /// <param name=\"data\">New asset data</param>\n            /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9905,
   "secondPos" : 9924,
+  "firstEndPos" : 9918,
+  "secondEndPos" : 9937
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when new asset data for an agent inventory item update has been uploaded.",
+  "secondLabel" : "/// Called when new asset data for an agent inventory item update has been uploaded.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9931,
+  "secondPos" : 9950,
+  "firstEndPos" : 10015,
+  "secondEndPos" : 10034
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10028,
+  "secondPos" : 10047,
+  "firstEndPos" : 10042,
+  "secondEndPos" : 10061
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"itemID\">Item to update</param>",
+  "secondLabel" : "/// <param name=\"itemID\">Item to update</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10055,
+  "secondPos" : 10074,
+  "firstEndPos" : 10102,
+  "secondEndPos" : 10121
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\">New asset data</param>",
+  "secondLabel" : "/// <param name=\"data\">New asset data</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10115,
+  "secondPos" : 10134,
+  "firstEndPos" : 10160,
+  "secondEndPos" : 10179
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10173,
+  "secondPos" : 10192,
   "firstEndPos" : 10196,
   "secondEndPos" : 10215
 }, {
@@ -18877,12 +18954,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Handle a request from the client for a Uri to upload a baked texture.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <param name=\"httpRequest\"></param>\n            /// <param name=\"httpResponse\"></param>\n            /// <returns>The upload response if the request is successful, null otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n            /// Handle a request from the client for a Uri to upload a baked texture.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <param name=\"httpRequest\"></param>\n            /// <param name=\"httpResponse\"></param>\n            /// <returns>The upload response if the request is successful, null otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10408,
   "secondPos" : 10427,
+  "firstEndPos" : 10421,
+  "secondEndPos" : 10440
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handle a request from the client for a Uri to upload a baked texture.",
+  "secondLabel" : "/// Handle a request from the client for a Uri to upload a baked texture.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10434,
+  "secondPos" : 10453,
+  "firstEndPos" : 10507,
+  "secondEndPos" : 10526
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10520,
+  "secondPos" : 10539,
+  "firstEndPos" : 10534,
+  "secondEndPos" : 10553
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"request\"></param>",
+  "secondLabel" : "/// <param name=\"request\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10547,
+  "secondPos" : 10566,
+  "firstEndPos" : 10581,
+  "secondEndPos" : 10600
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\"></param>",
+  "secondLabel" : "/// <param name=\"path\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10594,
+  "secondPos" : 10613,
+  "firstEndPos" : 10625,
+  "secondEndPos" : 10644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"param\"></param>",
+  "secondLabel" : "/// <param name=\"param\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10638,
+  "secondPos" : 10657,
+  "firstEndPos" : 10670,
+  "secondEndPos" : 10689
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"httpRequest\"></param>",
+  "secondLabel" : "/// <param name=\"httpRequest\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10683,
+  "secondPos" : 10702,
+  "firstEndPos" : 10721,
+  "secondEndPos" : 10740
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"httpResponse\"></param>",
+  "secondLabel" : "/// <param name=\"httpResponse\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10734,
+  "secondPos" : 10753,
+  "firstEndPos" : 10773,
+  "secondEndPos" : 10792
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The upload response if the request is successful, null otherwise.</returns>",
+  "secondLabel" : "/// <returns>The upload response if the request is successful, null otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10786,
+  "secondPos" : 10805,
   "firstEndPos" : 10874,
   "secondEndPos" : 10893
 }, {
@@ -22705,12 +22870,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Called when new asset data for an agent inventory item update has been uploaded.\n            /// </summary>\n            /// <param name=\"itemID\">Item to update</param>\n            /// <param name=\"primID\">Prim containing item to update</param>\n            /// <param name=\"isScriptRunning\">Signals whether the script to update is currently running</param>\n            /// <param name=\"data\">New asset data</param>",
-  "secondLabel" : "/// <summary>\n            /// Called when new asset data for an agent inventory item update has been uploaded.\n            /// </summary>\n            /// <param name=\"itemID\">Item to update</param>\n            /// <param name=\"primID\">Prim containing item to update</param>\n            /// <param name=\"isScriptRunning\">Signals whether the script to update is currently running</param>\n            /// <param name=\"data\">New asset data</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13050,
   "secondPos" : 13069,
+  "firstEndPos" : 13063,
+  "secondEndPos" : 13082
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when new asset data for an agent inventory item update has been uploaded.",
+  "secondLabel" : "/// Called when new asset data for an agent inventory item update has been uploaded.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13076,
+  "secondPos" : 13095,
+  "firstEndPos" : 13160,
+  "secondEndPos" : 13179
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13173,
+  "secondPos" : 13192,
+  "firstEndPos" : 13187,
+  "secondEndPos" : 13206
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"itemID\">Item to update</param>",
+  "secondLabel" : "/// <param name=\"itemID\">Item to update</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13200,
+  "secondPos" : 13219,
+  "firstEndPos" : 13247,
+  "secondEndPos" : 13266
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"primID\">Prim containing item to update</param>",
+  "secondLabel" : "/// <param name=\"primID\">Prim containing item to update</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13260,
+  "secondPos" : 13279,
+  "firstEndPos" : 13323,
+  "secondEndPos" : 13342
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"isScriptRunning\">Signals whether the script to update is currently running</param>",
+  "secondLabel" : "/// <param name=\"isScriptRunning\">Signals whether the script to update is currently running</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13336,
+  "secondPos" : 13355,
+  "firstEndPos" : 13435,
+  "secondEndPos" : 13454
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\">New asset data</param>",
+  "secondLabel" : "/// <param name=\"data\">New asset data</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13448,
+  "secondPos" : 13467,
   "firstEndPos" : 13493,
   "secondEndPos" : 13512
 }, {
@@ -23354,12 +23585,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Called by the notecard update handler.  Provides a URL to which the client can upload a new asset.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n            /// Called by the notecard update handler.  Provides a URL to which the client can upload a new asset.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13771,
   "secondPos" : 13790,
+  "firstEndPos" : 13784,
+  "secondEndPos" : 13803
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by the notecard update handler.  Provides a URL to which the client can upload a new asset.",
+  "secondLabel" : "/// Called by the notecard update handler.  Provides a URL to which the client can upload a new asset.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13797,
+  "secondPos" : 13816,
+  "firstEndPos" : 13899,
+  "secondEndPos" : 13918
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13912,
+  "secondPos" : 13931,
+  "firstEndPos" : 13926,
+  "secondEndPos" : 13945
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"request\"></param>",
+  "secondLabel" : "/// <param name=\"request\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13939,
+  "secondPos" : 13958,
+  "firstEndPos" : 13973,
+  "secondEndPos" : 13992
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\"></param>",
+  "secondLabel" : "/// <param name=\"path\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13986,
+  "secondPos" : 14005,
+  "firstEndPos" : 14017,
+  "secondEndPos" : 14036
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"param\"></param>",
+  "secondLabel" : "/// <param name=\"param\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14030,
+  "secondPos" : 14049,
+  "firstEndPos" : 14062,
+  "secondEndPos" : 14081
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14075,
+  "secondPos" : 14094,
   "firstEndPos" : 14098,
   "secondEndPos" : 14117
 }, {
@@ -26390,12 +26687,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Calculate (possibly variable priced) charges.\n            /// </summary>\n            /// <param name=\"asset_type\"></param>\n            /// <param name=\"map\"></param>\n            /// <param name=\"charge\"></param>\n            /// <param name=\"resourceCost\"></param>\n            /// <returns>upload charge to user</returns>",
-  "secondLabel" : "/// <summary>\n            /// Calculate (possibly variable priced) charges.\n            /// </summary>\n            /// <param name=\"asset_type\"></param>\n            /// <param name=\"map\"></param>\n            /// <param name=\"charge\"></param>\n            /// <param name=\"resourceCost\"></param>\n            /// <returns>upload charge to user</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16015,
   "secondPos" : 16034,
+  "firstEndPos" : 16028,
+  "secondEndPos" : 16047
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculate (possibly variable priced) charges.",
+  "secondLabel" : "/// Calculate (possibly variable priced) charges.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16041,
+  "secondPos" : 16060,
+  "firstEndPos" : 16090,
+  "secondEndPos" : 16109
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16103,
+  "secondPos" : 16122,
+  "firstEndPos" : 16117,
+  "secondEndPos" : 16136
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"asset_type\"></param>",
+  "secondLabel" : "/// <param name=\"asset_type\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16130,
+  "secondPos" : 16149,
+  "firstEndPos" : 16167,
+  "secondEndPos" : 16186
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"map\"></param>",
+  "secondLabel" : "/// <param name=\"map\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16180,
+  "secondPos" : 16199,
+  "firstEndPos" : 16210,
+  "secondEndPos" : 16229
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"charge\"></param>",
+  "secondLabel" : "/// <param name=\"charge\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16223,
+  "secondPos" : 16242,
+  "firstEndPos" : 16256,
+  "secondEndPos" : 16275
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"resourceCost\"></param>",
+  "secondLabel" : "/// <param name=\"resourceCost\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16269,
+  "secondPos" : 16288,
+  "firstEndPos" : 16308,
+  "secondEndPos" : 16327
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>upload charge to user</returns>",
+  "secondLabel" : "/// <returns>upload charge to user</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16321,
+  "secondPos" : 16340,
   "firstEndPos" : 16365,
   "secondEndPos" : 16384
 }, {
@@ -30317,12 +30691,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Handle the NewAgentInventory Upload request.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <param name=\"httpRequest\"></param>\n            /// <param name=\"httpResponse\"></param>\n            /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n            /// Handle the NewAgentInventory Upload request.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <param name=\"httpRequest\"></param>\n            /// <param name=\"httpResponse\"></param>\n            /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 18238,
   "secondPos" : 18257,
+  "firstEndPos" : 18251,
+  "secondEndPos" : 18270
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handle the NewAgentInventory Upload request.",
+  "secondLabel" : "/// Handle the NewAgentInventory Upload request.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18264,
+  "secondPos" : 18283,
+  "firstEndPos" : 18312,
+  "secondEndPos" : 18331
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18325,
+  "secondPos" : 18344,
+  "firstEndPos" : 18339,
+  "secondEndPos" : 18358
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"request\"></param>",
+  "secondLabel" : "/// <param name=\"request\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18352,
+  "secondPos" : 18371,
+  "firstEndPos" : 18386,
+  "secondEndPos" : 18405
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\"></param>",
+  "secondLabel" : "/// <param name=\"path\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18399,
+  "secondPos" : 18418,
+  "firstEndPos" : 18430,
+  "secondEndPos" : 18449
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"param\"></param>",
+  "secondLabel" : "/// <param name=\"param\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18443,
+  "secondPos" : 18462,
+  "firstEndPos" : 18475,
+  "secondEndPos" : 18494
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"httpRequest\"></param>",
+  "secondLabel" : "/// <param name=\"httpRequest\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18488,
+  "secondPos" : 18507,
+  "firstEndPos" : 18526,
+  "secondEndPos" : 18545
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"httpResponse\"></param>",
+  "secondLabel" : "/// <param name=\"httpResponse\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18539,
+  "secondPos" : 18558,
+  "firstEndPos" : 18578,
+  "secondEndPos" : 18597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18591,
+  "secondPos" : 18610,
   "firstEndPos" : 18614,
   "secondEndPos" : 18633
 }, {
@@ -44133,12 +44595,122 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Upload Complete CAP handler. Instantiated from the upload request above.\n            /// </summary>\n            /// <param name=\"assetName\"></param>\n            /// <param name=\"assetDescription\"></param>\n            /// <param name=\"assetID\"></param>\n            /// <param name=\"inventoryItem\"></param>\n            /// <param name=\"parentFolder\"></param>\n            /// <param name=\"data\"></param>\n            /// <param name=\"inventoryType\"></param>\n            /// <param name=\"assetType\"></param>",
-  "secondLabel" : "/// <summary>\n            /// Upload Complete CAP handler. Instantiated from the upload request above.\n            /// </summary>\n            /// <param name=\"assetName\"></param>\n            /// <param name=\"assetDescription\"></param>\n            /// <param name=\"assetID\"></param>\n            /// <param name=\"inventoryItem\"></param>\n            /// <param name=\"parentFolder\"></param>\n            /// <param name=\"data\"></param>\n            /// <param name=\"inventoryType\"></param>\n            /// <param name=\"assetType\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 24235,
   "secondPos" : 24254,
+  "firstEndPos" : 24248,
+  "secondEndPos" : 24267
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Upload Complete CAP handler. Instantiated from the upload request above.",
+  "secondLabel" : "/// Upload Complete CAP handler. Instantiated from the upload request above.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24261,
+  "secondPos" : 24280,
+  "firstEndPos" : 24337,
+  "secondEndPos" : 24356
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24350,
+  "secondPos" : 24369,
+  "firstEndPos" : 24364,
+  "secondEndPos" : 24383
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"assetName\"></param>",
+  "secondLabel" : "/// <param name=\"assetName\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24377,
+  "secondPos" : 24396,
+  "firstEndPos" : 24413,
+  "secondEndPos" : 24432
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"assetDescription\"></param>",
+  "secondLabel" : "/// <param name=\"assetDescription\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24426,
+  "secondPos" : 24445,
+  "firstEndPos" : 24469,
+  "secondEndPos" : 24488
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"assetID\"></param>",
+  "secondLabel" : "/// <param name=\"assetID\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24482,
+  "secondPos" : 24501,
+  "firstEndPos" : 24516,
+  "secondEndPos" : 24535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"inventoryItem\"></param>",
+  "secondLabel" : "/// <param name=\"inventoryItem\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24529,
+  "secondPos" : 24548,
+  "firstEndPos" : 24569,
+  "secondEndPos" : 24588
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"parentFolder\"></param>",
+  "secondLabel" : "/// <param name=\"parentFolder\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24582,
+  "secondPos" : 24601,
+  "firstEndPos" : 24621,
+  "secondEndPos" : 24640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\"></param>",
+  "secondLabel" : "/// <param name=\"data\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24634,
+  "secondPos" : 24653,
+  "firstEndPos" : 24665,
+  "secondEndPos" : 24684
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"inventoryType\"></param>",
+  "secondLabel" : "/// <param name=\"inventoryType\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24678,
+  "secondPos" : 24697,
+  "firstEndPos" : 24718,
+  "secondEndPos" : 24737
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"assetType\"></param>",
+  "secondLabel" : "/// <param name=\"assetType\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24731,
+  "secondPos" : 24750,
   "firstEndPos" : 24767,
   "secondEndPos" : 24786
 }, {
@@ -82831,12 +83403,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Stores a list of folders we've blacklisted with a fail count and timestamp\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Stores a list of folders we've blacklisted with a fail count and timestamp\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 41288,
   "secondPos" : 41317,
+  "firstEndPos" : 41301,
+  "secondEndPos" : 41330
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stores a list of folders we've blacklisted with a fail count and timestamp",
+  "secondLabel" : "/// Stores a list of folders we've blacklisted with a fail count and timestamp",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41314,
+  "secondPos" : 41343,
+  "firstEndPos" : 41392,
+  "secondEndPos" : 41421
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41405,
+  "secondPos" : 41434,
   "firstEndPos" : 41419,
   "secondEndPos" : 41448
 }, {
@@ -98726,12 +99320,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Stores a list of items we've blacklisted with a fail count and timestamp\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Stores a list of items we've blacklisted with a fail count and timestamp\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 51855,
   "secondPos" : 51884,
+  "firstEndPos" : 51868,
+  "secondEndPos" : 51897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stores a list of items we've blacklisted with a fail count and timestamp",
+  "secondLabel" : "/// Stores a list of items we've blacklisted with a fail count and timestamp",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51881,
+  "secondPos" : 51910,
+  "firstEndPos" : 51957,
+  "secondEndPos" : 51986
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51970,
+  "secondPos" : 51999,
   "firstEndPos" : 51984,
   "secondEndPos" : 52013
 }, {
@@ -99474,12 +100090,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Tracks that there was an error fetching an item\n            /// </summary>\n            /// <param name=\"itemId\"></param>",
-  "secondLabel" : "/// <summary>\n            /// Tracks that there was an error fetching an item\n            /// </summary>\n            /// <param name=\"itemId\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 52255,
   "secondPos" : 52284,
+  "firstEndPos" : 52268,
+  "secondEndPos" : 52297
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tracks that there was an error fetching an item",
+  "secondLabel" : "/// Tracks that there was an error fetching an item",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 52281,
+  "secondPos" : 52310,
+  "firstEndPos" : 52332,
+  "secondEndPos" : 52361
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 52345,
+  "secondPos" : 52374,
+  "firstEndPos" : 52359,
+  "secondEndPos" : 52388
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"itemId\"></param>",
+  "secondLabel" : "/// <param name=\"itemId\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 52372,
+  "secondPos" : 52401,
   "firstEndPos" : 52405,
   "secondEndPos" : 52434
 }, {
@@ -109297,12 +109946,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Called by the CopyInventoryFromNotecard caps handler.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>",
-  "secondLabel" : "/// <summary>\n            /// Called by the CopyInventoryFromNotecard caps handler.\n            /// </summary>\n            /// <param name=\"request\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 58202,
   "secondPos" : 58231,
+  "firstEndPos" : 58215,
+  "secondEndPos" : 58244
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by the CopyInventoryFromNotecard caps handler.",
+  "secondLabel" : "/// Called by the CopyInventoryFromNotecard caps handler.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58228,
+  "secondPos" : 58257,
+  "firstEndPos" : 58285,
+  "secondEndPos" : 58314
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58298,
+  "secondPos" : 58327,
+  "firstEndPos" : 58312,
+  "secondEndPos" : 58341
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"request\"></param>",
+  "secondLabel" : "/// <param name=\"request\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58325,
+  "secondPos" : 58354,
+  "firstEndPos" : 58359,
+  "secondEndPos" : 58388
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\"></param>",
+  "secondLabel" : "/// <param name=\"path\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58372,
+  "secondPos" : 58401,
+  "firstEndPos" : 58403,
+  "secondEndPos" : 58432
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"param\"></param>",
+  "secondLabel" : "/// <param name=\"param\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58416,
+  "secondPos" : 58445,
   "firstEndPos" : 58448,
   "secondEndPos" : 58477
 }, {
@@ -125049,12 +125753,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Convert an internal inventory item object into an LLSD object.\n            /// </summary>\n            /// <param name=\"invItem\"></param>\n            /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n            /// Convert an internal inventory item object into an LLSD object.\n            /// </summary>\n            /// <param name=\"invItem\"></param>\n            /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 65929,
   "secondPos" : 65958,
+  "firstEndPos" : 65942,
+  "secondEndPos" : 65971
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Convert an internal inventory item object into an LLSD object.",
+  "secondLabel" : "/// Convert an internal inventory item object into an LLSD object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65955,
+  "secondPos" : 65984,
+  "firstEndPos" : 66021,
+  "secondEndPos" : 66050
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 66034,
+  "secondPos" : 66063,
+  "firstEndPos" : 66048,
+  "secondEndPos" : 66077
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"invItem\"></param>",
+  "secondLabel" : "/// <param name=\"invItem\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 66061,
+  "secondPos" : 66090,
+  "firstEndPos" : 66095,
+  "secondEndPos" : 66124
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 66108,
+  "secondPos" : 66137,
   "firstEndPos" : 66131,
   "secondEndPos" : 66160
 }, {
@@ -131429,12 +132177,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n                ///\n                /// </summary>\n                /// <param name=\"data\"></param>\n                /// <param name=\"path\"></param>\n                /// <param name=\"param\"></param>\n                /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n                ///\n                /// </summary>\n                /// <param name=\"data\"></param>\n                /// <param name=\"path\"></param>\n                /// <param name=\"param\"></param>\n                /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 69149,
   "secondPos" : 69178,
+  "firstEndPos" : 69162,
+  "secondEndPos" : 69191
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69179,
+  "secondPos" : 69208,
+  "firstEndPos" : 69182,
+  "secondEndPos" : 69211
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69199,
+  "secondPos" : 69228,
+  "firstEndPos" : 69213,
+  "secondEndPos" : 69242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\"></param>",
+  "secondLabel" : "/// <param name=\"data\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69230,
+  "secondPos" : 69259,
+  "firstEndPos" : 69261,
+  "secondEndPos" : 69290
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\"></param>",
+  "secondLabel" : "/// <param name=\"path\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69278,
+  "secondPos" : 69307,
+  "firstEndPos" : 69309,
+  "secondEndPos" : 69338
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"param\"></param>",
+  "secondLabel" : "/// <param name=\"param\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69326,
+  "secondPos" : 69355,
+  "firstEndPos" : 69358,
+  "secondEndPos" : 69387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69375,
+  "secondPos" : 69404,
   "firstEndPos" : 69398,
   "secondEndPos" : 69427
 }, {
@@ -133431,12 +134245,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// This class is a callback invoked when a client sends asset data to\n            /// an agent inventory notecard update url\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// This class is a callback invoked when a client sends asset data to\n            /// an agent inventory notecard update url\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 70366,
   "secondPos" : 70395,
+  "firstEndPos" : 70379,
+  "secondEndPos" : 70408
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This class is a callback invoked when a client sends asset data to",
+  "secondLabel" : "/// This class is a callback invoked when a client sends asset data to",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70392,
+  "secondPos" : 70421,
+  "firstEndPos" : 70462,
+  "secondEndPos" : 70491
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// an agent inventory notecard update url",
+  "secondLabel" : "/// an agent inventory notecard update url",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70475,
+  "secondPos" : 70504,
+  "firstEndPos" : 70517,
+  "secondEndPos" : 70546
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70530,
+  "secondPos" : 70559,
   "firstEndPos" : 70544,
   "secondEndPos" : 70573
 }, {
@@ -134476,12 +135323,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n                ///\n                /// </summary>\n                /// <param name=\"data\"></param>\n                /// <param name=\"path\"></param>\n                /// <param name=\"param\"></param>\n                /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n                ///\n                /// </summary>\n                /// <param name=\"data\"></param>\n                /// <param name=\"path\"></param>\n                /// <param name=\"param\"></param>\n                /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 71152,
   "secondPos" : 71181,
+  "firstEndPos" : 71165,
+  "secondEndPos" : 71194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71182,
+  "secondPos" : 71211,
+  "firstEndPos" : 71185,
+  "secondEndPos" : 71214
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71202,
+  "secondPos" : 71231,
+  "firstEndPos" : 71216,
+  "secondEndPos" : 71245
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\"></param>",
+  "secondLabel" : "/// <param name=\"data\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71233,
+  "secondPos" : 71262,
+  "firstEndPos" : 71264,
+  "secondEndPos" : 71293
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\"></param>",
+  "secondLabel" : "/// <param name=\"path\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71281,
+  "secondPos" : 71310,
+  "firstEndPos" : 71312,
+  "secondEndPos" : 71341
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"param\"></param>",
+  "secondLabel" : "/// <param name=\"param\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71329,
+  "secondPos" : 71358,
+  "firstEndPos" : 71361,
+  "secondEndPos" : 71390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71378,
+  "secondPos" : 71407,
   "firstEndPos" : 71401,
   "secondEndPos" : 71430
 }, {
@@ -138909,12 +139822,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// This class is a callback invoked when a client sends asset data to\n        /// a task inventory script update url\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// This class is a callback invoked when a client sends asset data to\n        /// a task inventory script update url\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 73776,
   "secondPos" : 73805,
+  "firstEndPos" : 73789,
+  "secondEndPos" : 73818
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This class is a callback invoked when a client sends asset data to",
+  "secondLabel" : "/// This class is a callback invoked when a client sends asset data to",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 73798,
+  "secondPos" : 73827,
+  "firstEndPos" : 73868,
+  "secondEndPos" : 73897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// a task inventory script update url",
+  "secondLabel" : "/// a task inventory script update url",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 73877,
+  "secondPos" : 73906,
+  "firstEndPos" : 73915,
+  "secondEndPos" : 73944
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 73924,
+  "secondPos" : 73953,
   "firstEndPos" : 73938,
   "secondEndPos" : 73967
 }, {
@@ -140603,12 +141549,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            ///\n            /// </summary>\n            /// <param name=\"data\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n            ///\n            /// </summary>\n            /// <param name=\"data\"></param>\n            /// <param name=\"path\"></param>\n            /// <param name=\"param\"></param>\n            /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 74934,
   "secondPos" : 74963,
+  "firstEndPos" : 74947,
+  "secondEndPos" : 74976
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74960,
+  "secondPos" : 74989,
+  "firstEndPos" : 74963,
+  "secondEndPos" : 74992
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74976,
+  "secondPos" : 75005,
+  "firstEndPos" : 74990,
+  "secondEndPos" : 75019
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\"></param>",
+  "secondLabel" : "/// <param name=\"data\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 75003,
+  "secondPos" : 75032,
+  "firstEndPos" : 75034,
+  "secondEndPos" : 75063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\"></param>",
+  "secondLabel" : "/// <param name=\"path\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 75047,
+  "secondPos" : 75076,
+  "firstEndPos" : 75078,
+  "secondEndPos" : 75107
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"param\"></param>",
+  "secondLabel" : "/// <param name=\"param\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 75091,
+  "secondPos" : 75120,
+  "firstEndPos" : 75123,
+  "secondEndPos" : 75152
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 75136,
+  "secondPos" : 75165,
   "firstEndPos" : 75159,
   "secondEndPos" : 75188
 }, {

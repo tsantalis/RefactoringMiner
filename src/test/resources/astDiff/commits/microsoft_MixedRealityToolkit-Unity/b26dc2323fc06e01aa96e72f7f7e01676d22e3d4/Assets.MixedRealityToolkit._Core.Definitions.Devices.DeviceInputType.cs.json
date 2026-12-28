@@ -45,12 +45,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The InputType defines the types of input exposed by a controller.\n    /// Denoting the available buttons / interactions that a controller supports.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The InputType defines the types of input exposed by a controller.\n    /// Denoting the available buttons / interactions that a controller supports.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 339,
   "secondPos" : 339,
+  "firstEndPos" : 352,
+  "secondEndPos" : 352
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The InputType defines the types of input exposed by a controller.",
+  "secondLabel" : "/// The InputType defines the types of input exposed by a controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 357,
+  "secondPos" : 357,
+  "firstEndPos" : 426,
+  "secondEndPos" : 426
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Denoting the available buttons / interactions that a controller supports.",
+  "secondLabel" : "/// Denoting the available buttons / interactions that a controller supports.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 431,
+  "secondPos" : 431,
+  "firstEndPos" : 508,
+  "secondEndPos" : 508
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 513,
+  "secondPos" : 513,
   "firstEndPos" : 527,
   "secondEndPos" : 527
 }, {
@@ -252,6 +285,39 @@
   "firstEndPos" : 678,
   "secondEndPos" : 612
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 687,
+  "secondPos" : 621,
+  "firstEndPos" : 700,
+  "secondEndPos" : 634
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// 6 Dof Pointer with position and rotation.",
+  "secondLabel" : "/// 6 Dof Pointer with position and rotation.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 709,
+  "secondPos" : 643,
+  "firstEndPos" : 754,
+  "secondEndPos" : 688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 763,
+  "secondPos" : 697,
+  "firstEndPos" : 777,
+  "secondEndPos" : 711
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -285,6 +351,39 @@
   "firstEndPos" : 801,
   "secondEndPos" : 735
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 845,
+  "secondPos" : 744,
+  "firstEndPos" : 858,
+  "secondEndPos" : 757
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// 3 Dof Pointer with only position.",
+  "secondLabel" : "/// 3 Dof Pointer with only position.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 867,
+  "secondPos" : 766,
+  "firstEndPos" : 904,
+  "secondEndPos" : 803
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 913,
+  "secondPos" : 812,
+  "firstEndPos" : 927,
+  "secondEndPos" : 826
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -317,6 +416,39 @@
   "secondPos" : 850,
   "firstEndPos" : 952,
   "secondEndPos" : 851
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1005,
+  "secondPos" : 860,
+  "firstEndPos" : 1018,
+  "secondEndPos" : 873
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// 3 Dof Pointer with only rotation.",
+  "secondLabel" : "/// 3 Dof Pointer with only rotation.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1027,
+  "secondPos" : 882,
+  "firstEndPos" : 1064,
+  "secondEndPos" : 919
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1073,
+  "secondPos" : 928,
+  "firstEndPos" : 1087,
+  "secondEndPos" : 942
 }, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
@@ -615,6 +747,39 @@
   "firstEndPos" : 1567,
   "secondEndPos" : 1167
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1609,
+  "secondPos" : 1176,
+  "firstEndPos" : 1622,
+  "secondEndPos" : 1189
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// 6 DoF Grip with position and rotation.",
+  "secondLabel" : "/// 6 DoF Grip with position and rotation.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1631,
+  "secondPos" : 1198,
+  "firstEndPos" : 1673,
+  "secondEndPos" : 1240
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1682,
+  "secondPos" : 1249,
+  "firstEndPos" : 1696,
+  "secondEndPos" : 1263
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -648,6 +813,39 @@
   "firstEndPos" : 1717,
   "secondEndPos" : 1284
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1764,
+  "secondPos" : 1293,
+  "firstEndPos" : 1777,
+  "secondEndPos" : 1306
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// 3 DoF Grip with only position.",
+  "secondLabel" : "/// 3 DoF Grip with only position.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1786,
+  "secondPos" : 1315,
+  "firstEndPos" : 1820,
+  "secondEndPos" : 1349
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1829,
+  "secondPos" : 1358,
+  "firstEndPos" : 1843,
+  "secondEndPos" : 1372
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -680,6 +878,39 @@
   "secondPos" : 1393,
   "firstEndPos" : 1865,
   "secondEndPos" : 1394
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1921,
+  "secondPos" : 1403,
+  "firstEndPos" : 1934,
+  "secondEndPos" : 1416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// 3 Dof Grip with only rotation.",
+  "secondLabel" : "/// 3 Dof Grip with only rotation.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1943,
+  "secondPos" : 1425,
+  "firstEndPos" : 1977,
+  "secondEndPos" : 1459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 1986,
+  "secondPos" : 1468,
+  "firstEndPos" : 2000,
+  "secondEndPos" : 1482
 }, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",

@@ -7349,14 +7349,14 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.\n\t\t/// Selects a path that is currently not being used by another ghost.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.\n\t\t/// Selects a path that is currently not being used by another ghost.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2576,
   "secondPos" : 2994,
-  "firstEndPos" : 2770,
-  "secondEndPos" : 3188
+  "firstEndPos" : 2589,
+  "secondEndPos" : 3007
 }, {
   "firstType" : "argument_list",
   "secondType" : "argument_list",
@@ -7401,6 +7401,39 @@
   "secondPos" : 2911,
   "firstEndPos" : 2587,
   "secondEndPos" : 2912
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.",
+  "secondLabel" : "/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2592,
+  "secondPos" : 3010,
+  "firstEndPos" : 2681,
+  "secondEndPos" : 3099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Selects a path that is currently not being used by another ghost.",
+  "secondLabel" : "/// Selects a path that is currently not being used by another ghost.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2684,
+  "secondPos" : 3102,
+  "firstEndPos" : 2753,
+  "secondEndPos" : 3171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2756,
+  "secondPos" : 3174,
+  "firstEndPos" : 2770,
+  "secondEndPos" : 3188
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
@@ -9494,12 +9527,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Custom method for printing to the console with specified transform name colour.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Custom method for printing to the console with specified transform name colour.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3259,
   "secondPos" : 3678,
+  "firstEndPos" : 3272,
+  "secondEndPos" : 3691
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Custom method for printing to the console with specified transform name colour.",
+  "secondLabel" : "/// Custom method for printing to the console with specified transform name colour.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3275,
+  "secondPos" : 3694,
+  "firstEndPos" : 3358,
+  "secondEndPos" : 3777
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3361,
+  "secondPos" : 3780,
   "firstEndPos" : 3375,
   "secondEndPos" : 3794
 }, {

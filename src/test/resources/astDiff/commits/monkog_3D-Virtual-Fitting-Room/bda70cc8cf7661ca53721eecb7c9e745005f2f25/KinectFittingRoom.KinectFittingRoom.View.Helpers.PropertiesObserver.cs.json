@@ -210,12 +210,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Enables binding to the readonly properties\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Enables binding to the readonly properties\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 71,
   "secondPos" : 71,
+  "firstEndPos" : 84,
+  "secondEndPos" : 84
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enables binding to the readonly properties",
+  "secondLabel" : "/// Enables binding to the readonly properties",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 89,
+  "secondPos" : 89,
+  "firstEndPos" : 135,
+  "secondEndPos" : 135
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 140,
+  "secondPos" : 140,
   "firstEndPos" : 154,
   "secondEndPos" : 154
 }, {
@@ -353,12 +375,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The observe property\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The observe property\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 250,
   "secondPos" : 290,
+  "firstEndPos" : 263,
+  "secondEndPos" : 303
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The observe property",
+  "secondLabel" : "/// The observe property",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 272,
+  "secondPos" : 312,
+  "firstEndPos" : 296,
+  "secondEndPos" : 336
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 305,
+  "secondPos" : 345,
   "firstEndPos" : 319,
   "secondEndPos" : 359
 }, {
@@ -914,12 +958,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The observed width property\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The observed width property\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 548,
   "secondPos" : 588,
+  "firstEndPos" : 561,
+  "secondEndPos" : 601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The observed width property",
+  "secondLabel" : "/// The observed width property",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 570,
+  "secondPos" : 610,
+  "firstEndPos" : 601,
+  "secondEndPos" : 641
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 610,
+  "secondPos" : 650,
   "firstEndPos" : 624,
   "secondEndPos" : 664
 }, {
@@ -1365,12 +1431,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The observed height property\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The observed height property\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 818,
   "secondPos" : 858,
+  "firstEndPos" : 831,
+  "secondEndPos" : 871
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The observed height property",
+  "secondLabel" : "/// The observed height property",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 840,
+  "secondPos" : 880,
+  "firstEndPos" : 872,
+  "secondEndPos" : 912
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 881,
+  "secondPos" : 921,
   "firstEndPos" : 895,
   "secondEndPos" : 935
 }, {
@@ -1882,12 +1970,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the observe property value.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <returns>Observe property value</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the observe property value.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <returns>Observe property value</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1170,
   "secondPos" : 1210,
+  "firstEndPos" : 1183,
+  "secondEndPos" : 1223
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the observe property value.",
+  "secondLabel" : "/// Gets the observe property value.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1192,
+  "secondPos" : 1232,
+  "firstEndPos" : 1228,
+  "secondEndPos" : 1268
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1237,
+  "secondPos" : 1277,
+  "firstEndPos" : 1251,
+  "secondEndPos" : 1291
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "secondLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1260,
+  "secondPos" : 1300,
+  "firstEndPos" : 1325,
+  "secondEndPos" : 1365
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Observe property value</returns>",
+  "secondLabel" : "/// <returns>Observe property value</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1334,
+  "secondPos" : 1374,
   "firstEndPos" : 1379,
   "secondEndPos" : 1419
 }, {
@@ -2256,12 +2388,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the observe property value.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <param name=\"observe\">if set to <c>true</c> [observe].</param>",
-  "secondLabel" : "/// <summary>\n        /// Sets the observe property value.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <param name=\"observe\">if set to <c>true</c> [observe].</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1550,
   "secondPos" : 1590,
+  "firstEndPos" : 1563,
+  "secondEndPos" : 1603
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the observe property value.",
+  "secondLabel" : "/// Sets the observe property value.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1572,
+  "secondPos" : 1612,
+  "firstEndPos" : 1608,
+  "secondEndPos" : 1648
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1617,
+  "secondPos" : 1657,
+  "firstEndPos" : 1631,
+  "secondEndPos" : 1671
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "secondLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1640,
+  "secondPos" : 1680,
+  "firstEndPos" : 1705,
+  "secondEndPos" : 1745
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"observe\">if set to <c>true</c> [observe].</param>",
+  "secondLabel" : "/// <param name=\"observe\">if set to <c>true</c> [observe].</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1714,
+  "secondPos" : 1754,
   "firstEndPos" : 1780,
   "secondEndPos" : 1820
 }, {
@@ -2652,12 +2828,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the width of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <returns>Width of the framework element</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the width of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <returns>Width of the framework element</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1961,
   "secondPos" : 2001,
+  "firstEndPos" : 1974,
+  "secondEndPos" : 2014
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the width of the observed framework element.",
+  "secondLabel" : "/// Gets the width of the observed framework element.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1983,
+  "secondPos" : 2023,
+  "firstEndPos" : 2036,
+  "secondEndPos" : 2076
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2045,
+  "secondPos" : 2085,
+  "firstEndPos" : 2059,
+  "secondEndPos" : 2099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "secondLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2068,
+  "secondPos" : 2108,
+  "firstEndPos" : 2133,
+  "secondEndPos" : 2173
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Width of the framework element</returns>",
+  "secondLabel" : "/// <returns>Width of the framework element</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2142,
+  "secondPos" : 2182,
   "firstEndPos" : 2195,
   "secondEndPos" : 2235
 }, {
@@ -3026,12 +3246,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the width of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <param name=\"observedWidth\">Width of the observed framework element.</param>",
-  "secondLabel" : "/// <summary>\n        /// Sets the width of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <param name=\"observedWidth\">Width of the observed framework element.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2382,
   "secondPos" : 2422,
+  "firstEndPos" : 2395,
+  "secondEndPos" : 2435
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the width of the observed framework element.",
+  "secondLabel" : "/// Sets the width of the observed framework element.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2404,
+  "secondPos" : 2444,
+  "firstEndPos" : 2457,
+  "secondEndPos" : 2497
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2466,
+  "secondPos" : 2506,
+  "firstEndPos" : 2480,
+  "secondEndPos" : 2520
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "secondLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2489,
+  "secondPos" : 2529,
+  "firstEndPos" : 2554,
+  "secondEndPos" : 2594
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"observedWidth\">Width of the observed framework element.</param>",
+  "secondLabel" : "/// <param name=\"observedWidth\">Width of the observed framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2563,
+  "secondPos" : 2603,
   "firstEndPos" : 2643,
   "secondEndPos" : 2683
 }, {
@@ -3422,12 +3686,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the height of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <returns>Height of the framework element</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the height of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <returns>Height of the framework element</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2850,
   "secondPos" : 2890,
+  "firstEndPos" : 2863,
+  "secondEndPos" : 2903
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the height of the observed framework element.",
+  "secondLabel" : "/// Gets the height of the observed framework element.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2872,
+  "secondPos" : 2912,
+  "firstEndPos" : 2926,
+  "secondEndPos" : 2966
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2935,
+  "secondPos" : 2975,
+  "firstEndPos" : 2949,
+  "secondEndPos" : 2989
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "secondLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2958,
+  "secondPos" : 2998,
+  "firstEndPos" : 3023,
+  "secondEndPos" : 3063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Height of the framework element</returns>",
+  "secondLabel" : "/// <returns>Height of the framework element</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3032,
+  "secondPos" : 3072,
   "firstEndPos" : 3086,
   "secondEndPos" : 3126
 }, {
@@ -3796,12 +4104,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the height of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <param name=\"observedHeight\">Height of the observed framework element.</param>",
-  "secondLabel" : "/// <summary>\n        /// Sets the height of the observed framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>\n        /// <param name=\"observedHeight\">Height of the observed framework element.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3275,
   "secondPos" : 3315,
+  "firstEndPos" : 3288,
+  "secondEndPos" : 3328
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the height of the observed framework element.",
+  "secondLabel" : "/// Sets the height of the observed framework element.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3297,
+  "secondPos" : 3337,
+  "firstEndPos" : 3351,
+  "secondEndPos" : 3391
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3360,
+  "secondPos" : 3400,
+  "firstEndPos" : 3374,
+  "secondEndPos" : 3414
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "secondLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3383,
+  "secondPos" : 3423,
+  "firstEndPos" : 3448,
+  "secondEndPos" : 3488
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"observedHeight\">Height of the observed framework element.</param>",
+  "secondLabel" : "/// <param name=\"observedHeight\">Height of the observed framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3457,
+  "secondPos" : 3497,
   "firstEndPos" : 3539,
   "secondEndPos" : 3579
 }, {
@@ -4258,12 +4610,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when [observe changed].\n        /// </summary>\n        /// <param name=\"dependencyObject\">The dependency object.</param>\n        /// <param name=\"e\">The <see cref=\"DependencyPropertyChangedEventArgs\"/> instance containing the event data.</param>",
-  "secondLabel" : "/// <summary>\n        /// Called when [observe changed].\n        /// </summary>\n        /// <param name=\"dependencyObject\">The dependency object.</param>\n        /// <param name=\"e\">The <see cref=\"DependencyPropertyChangedEventArgs\"/> instance containing the event data.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3830,
   "secondPos" : 3870,
+  "firstEndPos" : 3843,
+  "secondEndPos" : 3883
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when [observe changed].",
+  "secondLabel" : "/// Called when [observe changed].",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3852,
+  "secondPos" : 3892,
+  "firstEndPos" : 3886,
+  "secondEndPos" : 3926
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3895,
+  "secondPos" : 3935,
+  "firstEndPos" : 3909,
+  "secondEndPos" : 3949
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"dependencyObject\">The dependency object.</param>",
+  "secondLabel" : "/// <param name=\"dependencyObject\">The dependency object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3918,
+  "secondPos" : 3958,
+  "firstEndPos" : 3983,
+  "secondEndPos" : 4023
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"e\">The <see cref=\"DependencyPropertyChangedEventArgs\"/> instance containing the event data.</param>",
+  "secondLabel" : "/// <param name=\"e\">The <see cref=\"DependencyPropertyChangedEventArgs\"/> instance containing the event data.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3992,
+  "secondPos" : 4032,
   "firstEndPos" : 4108,
   "secondEndPos" : 4148
 }, {
@@ -5105,12 +5501,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when [framework element size changed].\n        /// </summary>\n        /// <param name=\"sender\">The sender.</param>\n        /// <param name=\"e\">The <see cref=\"SizeChangedEventArgs\"/> instance containing the event data.</param>",
-  "secondLabel" : "/// <summary>\n        /// Called when [framework element size changed].\n        /// </summary>\n        /// <param name=\"sender\">The sender.</param>\n        /// <param name=\"e\">The <see cref=\"SizeChangedEventArgs\"/> instance containing the event data.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4638,
   "secondPos" : 4678,
+  "firstEndPos" : 4651,
+  "secondEndPos" : 4691
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when [framework element size changed].",
+  "secondLabel" : "/// Called when [framework element size changed].",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4660,
+  "secondPos" : 4700,
+  "firstEndPos" : 4709,
+  "secondEndPos" : 4749
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4718,
+  "secondPos" : 4758,
+  "firstEndPos" : 4732,
+  "secondEndPos" : 4772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sender\">The sender.</param>",
+  "secondLabel" : "/// <param name=\"sender\">The sender.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4741,
+  "secondPos" : 4781,
+  "firstEndPos" : 4785,
+  "secondEndPos" : 4825
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"e\">The <see cref=\"SizeChangedEventArgs\"/> instance containing the event data.</param>",
+  "secondLabel" : "/// <param name=\"e\">The <see cref=\"SizeChangedEventArgs\"/> instance containing the event data.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4794,
+  "secondPos" : 4834,
   "firstEndPos" : 4896,
   "secondEndPos" : 4936
 }, {
@@ -5479,12 +5919,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Updates the observed sizes for framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>",
-  "secondLabel" : "/// <summary>\n        /// Updates the observed sizes for framework element.\n        /// </summary>\n        /// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5100,
   "secondPos" : 5140,
+  "firstEndPos" : 5113,
+  "secondEndPos" : 5153
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Updates the observed sizes for framework element.",
+  "secondLabel" : "/// Updates the observed sizes for framework element.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5122,
+  "secondPos" : 5162,
+  "firstEndPos" : 5175,
+  "secondEndPos" : 5215
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5184,
+  "secondPos" : 5224,
+  "firstEndPos" : 5198,
+  "secondEndPos" : 5238
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "secondLabel" : "/// <param name=\"frameworkElement\">The framework element.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5207,
+  "secondPos" : 5247,
   "firstEndPos" : 5272,
   "secondEndPos" : 5312
 }, {

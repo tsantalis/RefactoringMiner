@@ -562,12 +562,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Properties of the extent in which a damped\n    /// harmonic oscillator is free to move.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Properties of the extent in which a damped\n    /// harmonic oscillator is free to move.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 340,
   "secondPos" : 465,
+  "firstEndPos" : 353,
+  "secondEndPos" : 478
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Properties of the extent in which a damped",
+  "secondLabel" : "/// Properties of the extent in which a damped",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 358,
+  "secondPos" : 483,
+  "firstEndPos" : 404,
+  "secondEndPos" : 529
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// harmonic oscillator is free to move.",
+  "secondLabel" : "/// harmonic oscillator is free to move.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 409,
+  "secondPos" : 534,
+  "firstEndPos" : 449,
+  "secondEndPos" : 574
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 454,
+  "secondPos" : 579,
   "firstEndPos" : 468,
   "secondEndPos" : 593
 }, {
@@ -760,12 +793,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Represents the lower bound of the extent,\n        /// specified as the norm of the n-dimensional extent\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Represents the lower bound of the extent,\n        /// specified as the norm of the n-dimensional extent\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 547,
   "secondPos" : 672,
+  "firstEndPos" : 558,
+  "secondEndPos" : 683
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Represents the lower bound of the extent,",
+  "secondLabel" : "/// Represents the lower bound of the extent,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 567,
+  "secondPos" : 692,
+  "firstEndPos" : 612,
+  "secondEndPos" : 737
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// specified as the norm of the n-dimensional extent",
+  "secondLabel" : "/// specified as the norm of the n-dimensional extent",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 621,
+  "secondPos" : 746,
+  "firstEndPos" : 674,
+  "secondEndPos" : 799
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 683,
+  "secondPos" : 808,
   "firstEndPos" : 695,
   "secondEndPos" : 820
 }, {
@@ -914,12 +980,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Represents the upper bound of the extent,\n        /// specified as the norm of the n-dimensional extent\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Represents the upper bound of the extent,\n        /// specified as the norm of the n-dimensional extent\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 763,
   "secondPos" : 888,
+  "firstEndPos" : 774,
+  "secondEndPos" : 899
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Represents the upper bound of the extent,",
+  "secondLabel" : "/// Represents the upper bound of the extent,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 783,
+  "secondPos" : 908,
+  "firstEndPos" : 828,
+  "secondEndPos" : 953
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// specified as the norm of the n-dimensional extent",
+  "secondLabel" : "/// specified as the norm of the n-dimensional extent",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 837,
+  "secondPos" : 962,
+  "firstEndPos" : 890,
+  "secondEndPos" : 1015
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 899,
+  "secondPos" : 1024,
   "firstEndPos" : 911,
   "secondEndPos" : 1036
 }, {
@@ -1068,12 +1167,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Whether the system, when approaching the upper bound,\n        /// will treat the end limits like snap points and magnetize to them.\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Whether the system, when approaching the upper bound,\n        /// will treat the end limits like snap points and magnetize to them.\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 979,
   "secondPos" : 1104,
+  "firstEndPos" : 990,
+  "secondEndPos" : 1115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Whether the system, when approaching the upper bound,",
+  "secondLabel" : "/// Whether the system, when approaching the upper bound,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 999,
+  "secondPos" : 1124,
+  "firstEndPos" : 1056,
+  "secondEndPos" : 1181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// will treat the end limits like snap points and magnetize to them.",
+  "secondLabel" : "/// will treat the end limits like snap points and magnetize to them.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1065,
+  "secondPos" : 1190,
+  "firstEndPos" : 1134,
+  "secondEndPos" : 1259
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1143,
+  "secondPos" : 1268,
   "firstEndPos" : 1155,
   "secondEndPos" : 1280
 }, {
@@ -1222,12 +1354,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Points inside the extent to which the system will snap.\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Points inside the extent to which the system will snap.\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1221,
   "secondPos" : 1346,
+  "firstEndPos" : 1232,
+  "secondEndPos" : 1357
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Points inside the extent to which the system will snap.",
+  "secondLabel" : "/// Points inside the extent to which the system will snap.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1241,
+  "secondPos" : 1366,
+  "firstEndPos" : 1300,
+  "secondEndPos" : 1425
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1309,
+  "secondPos" : 1434,
   "firstEndPos" : 1321,
   "secondEndPos" : 1446
 }, {
@@ -1431,12 +1585,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Properties of the damped harmonic oscillator differential system.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Properties of the damped harmonic oscillator differential system.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1389,
   "secondPos" : 1514,
+  "firstEndPos" : 1402,
+  "secondEndPos" : 1527
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Properties of the damped harmonic oscillator differential system.",
+  "secondLabel" : "/// Properties of the damped harmonic oscillator differential system.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1407,
+  "secondPos" : 1532,
+  "firstEndPos" : 1476,
+  "secondEndPos" : 1601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1481,
+  "secondPos" : 1606,
   "firstEndPos" : 1495,
   "secondEndPos" : 1620
 }, {
@@ -1574,12 +1750,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Mass of the simulated oscillator element\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Mass of the simulated oscillator element\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1565,
   "secondPos" : 1690,
+  "firstEndPos" : 1576,
+  "secondEndPos" : 1701
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Mass of the simulated oscillator element",
+  "secondLabel" : "/// Mass of the simulated oscillator element",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1585,
+  "secondPos" : 1710,
+  "firstEndPos" : 1629,
+  "secondEndPos" : 1754
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1638,
+  "secondPos" : 1763,
   "firstEndPos" : 1650,
   "secondEndPos" : 1775
 }, {
@@ -1728,12 +1926,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Hand spring constant\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Hand spring constant\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1711,
   "secondPos" : 1836,
+  "firstEndPos" : 1722,
+  "secondEndPos" : 1847
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Hand spring constant",
+  "secondLabel" : "/// Hand spring constant",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1731,
+  "secondPos" : 1856,
+  "firstEndPos" : 1755,
+  "secondEndPos" : 1880
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1764,
+  "secondPos" : 1889,
   "firstEndPos" : 1776,
   "secondEndPos" : 1901
 }, {
@@ -1882,12 +2102,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// End cap spring constant\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// End cap spring constant\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1838,
   "secondPos" : 1963,
+  "firstEndPos" : 1849,
+  "secondEndPos" : 1974
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// End cap spring constant",
+  "secondLabel" : "/// End cap spring constant",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1858,
+  "secondPos" : 1983,
+  "firstEndPos" : 1885,
+  "secondEndPos" : 2010
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1894,
+  "secondPos" : 2019,
   "firstEndPos" : 1906,
   "secondEndPos" : 2031
 }, {
@@ -2036,12 +2278,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Snap point spring constant\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Snap point spring constant\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1967,
   "secondPos" : 2092,
+  "firstEndPos" : 1978,
+  "secondEndPos" : 2103
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Snap point spring constant",
+  "secondLabel" : "/// Snap point spring constant",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1987,
+  "secondPos" : 2112,
+  "firstEndPos" : 2017,
+  "secondEndPos" : 2142
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2026,
+  "secondPos" : 2151,
   "firstEndPos" : 2038,
   "secondEndPos" : 2163
 }, {
@@ -2190,12 +2454,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Extent at which snap points begin forcing the spring.\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Extent at which snap points begin forcing the spring.\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2100,
   "secondPos" : 2225,
+  "firstEndPos" : 2111,
+  "secondEndPos" : 2236
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Extent at which snap points begin forcing the spring.",
+  "secondLabel" : "/// Extent at which snap points begin forcing the spring.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2120,
+  "secondPos" : 2245,
+  "firstEndPos" : 2177,
+  "secondEndPos" : 2302
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2186,
+  "secondPos" : 2311,
   "firstEndPos" : 2198,
   "secondEndPos" : 2323
 }, {
@@ -2344,12 +2630,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <value>\n        /// Drag/damper factor, proportional to velocity.\n        /// </value>",
-  "secondLabel" : "/// <value>\n        /// Drag/damper factor, proportional to velocity.\n        /// </value>",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2265,
   "secondPos" : 2390,
+  "firstEndPos" : 2276,
+  "secondEndPos" : 2401
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Drag/damper factor, proportional to velocity.",
+  "secondLabel" : "/// Drag/damper factor, proportional to velocity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2285,
+  "secondPos" : 2410,
+  "firstEndPos" : 2334,
+  "secondEndPos" : 2459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2343,
+  "secondPos" : 2468,
   "firstEndPos" : 2355,
   "secondEndPos" : 2480
 }, {
@@ -2509,12 +2817,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Represents a damped harmonic oscillator over an\n    /// N-dimensional vector space, specified by generic type T.\n    /// \n    /// This extensibility allows not just for 1, 2, and 3-D springs, but\n    /// allows for 4-dimensional quaternion springs.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Represents a damped harmonic oscillator over an\n    /// N-dimensional vector space, specified by generic type T.\n    /// \n    /// This extensibility allows not just for 1, 2, and 3-D springs, but\n    /// allows for 4-dimensional quaternion springs.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2419,
   "secondPos" : 2544,
+  "firstEndPos" : 2432,
+  "secondEndPos" : 2557
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Represents a damped harmonic oscillator over an",
+  "secondLabel" : "/// Represents a damped harmonic oscillator over an",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2437,
+  "secondPos" : 2562,
+  "firstEndPos" : 2488,
+  "secondEndPos" : 2613
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// N-dimensional vector space, specified by generic type T.",
+  "secondLabel" : "/// N-dimensional vector space, specified by generic type T.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2493,
+  "secondPos" : 2618,
+  "firstEndPos" : 2553,
+  "secondEndPos" : 2678
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2558,
+  "secondPos" : 2683,
+  "firstEndPos" : 2562,
+  "secondEndPos" : 2687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This extensibility allows not just for 1, 2, and 3-D springs, but",
+  "secondLabel" : "/// This extensibility allows not just for 1, 2, and 3-D springs, but",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2567,
+  "secondPos" : 2692,
+  "firstEndPos" : 2636,
+  "secondEndPos" : 2761
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// allows for 4-dimensional quaternion springs.",
+  "secondLabel" : "/// allows for 4-dimensional quaternion springs.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2641,
+  "secondPos" : 2766,
+  "firstEndPos" : 2689,
+  "secondEndPos" : 2814
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2694,
+  "secondPos" : 2819,
   "firstEndPos" : 2708,
   "secondEndPos" : 2833
 }, {
@@ -3741,12 +4115,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update the internal state of the damped harmonic oscillator,\n        /// given the forcing/desired value, returning the new value.\n        /// </summary>\n        /// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>\n        /// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>\n        /// <returns>The new value of the system.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Update the internal state of the damped harmonic oscillator,\n        /// given the forcing/desired value, returning the new value.\n        /// </summary>\n        /// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>\n        /// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>\n        /// <returns>The new value of the system.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3332,
   "secondPos" : 3483,
+  "firstEndPos" : 3345,
+  "secondEndPos" : 3496
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update the internal state of the damped harmonic oscillator,",
+  "secondLabel" : "/// Update the internal state of the damped harmonic oscillator,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3354,
+  "secondPos" : 3505,
+  "firstEndPos" : 3418,
+  "secondEndPos" : 3569
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// given the forcing/desired value, returning the new value.",
+  "secondLabel" : "/// given the forcing/desired value, returning the new value.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3427,
+  "secondPos" : 3578,
+  "firstEndPos" : 3488,
+  "secondEndPos" : 3639
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3497,
+  "secondPos" : 3648,
+  "firstEndPos" : 3511,
+  "secondEndPos" : 3662
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>",
+  "secondLabel" : "/// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3520,
+  "secondPos" : 3671,
+  "firstEndPos" : 3617,
+  "secondEndPos" : 3768
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>",
+  "secondLabel" : "/// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3626,
+  "secondPos" : 3777,
+  "firstEndPos" : 3715,
+  "secondEndPos" : 3866
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The new value of the system.</returns>",
+  "secondLabel" : "/// <returns>The new value of the system.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3724,
+  "secondPos" : 3875,
   "firstEndPos" : 3775,
   "secondEndPos" : 3926
 }, {
@@ -3950,12 +4390,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Query the elastic system for the current instantaneous value\n        /// </summary>\n        /// <returns>Current value of the elastic system</returns>",
-  "secondLabel" : "/// <summary>\n        /// Query the elastic system for the current instantaneous value\n        /// </summary>\n        /// <returns>Current value of the elastic system</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3862,
   "secondPos" : 4013,
+  "firstEndPos" : 3875,
+  "secondEndPos" : 4026
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Query the elastic system for the current instantaneous value",
+  "secondLabel" : "/// Query the elastic system for the current instantaneous value",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3884,
+  "secondPos" : 4035,
+  "firstEndPos" : 3948,
+  "secondEndPos" : 4099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3957,
+  "secondPos" : 4108,
+  "firstEndPos" : 3971,
+  "secondEndPos" : 4122
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Current value of the elastic system</returns>",
+  "secondLabel" : "/// <returns>Current value of the elastic system</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3980,
+  "secondPos" : 4131,
   "firstEndPos" : 4038,
   "secondEndPos" : 4189
 }, {
@@ -4093,12 +4566,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Query the elastic system for the current instantaneous velocity\n        /// </summary>\n        /// <returns>Current value of the elastic system</returns>",
-  "secondLabel" : "/// <summary>\n        /// Query the elastic system for the current instantaneous velocity\n        /// </summary>\n        /// <returns>Current value of the elastic system</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4100,
   "secondPos" : 4251,
+  "firstEndPos" : 4113,
+  "secondEndPos" : 4264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Query the elastic system for the current instantaneous velocity",
+  "secondLabel" : "/// Query the elastic system for the current instantaneous velocity",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4122,
+  "secondPos" : 4273,
+  "firstEndPos" : 4189,
+  "secondEndPos" : 4340
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4198,
+  "secondPos" : 4349,
+  "firstEndPos" : 4212,
+  "secondEndPos" : 4363
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Current value of the elastic system</returns>",
+  "secondLabel" : "/// <returns>Current value of the elastic system</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4221,
+  "secondPos" : 4372,
   "firstEndPos" : 4279,
   "secondEndPos" : 4430
 }, {
@@ -4929,12 +5435,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update the internal state of the damped harmonic oscillator, given the forcing/desired value.\n        /// </summary>\n        /// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>\n        /// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>",
-  "secondLabel" : "/// <summary>\n        /// Update the internal state of the damped harmonic oscillator, given the forcing/desired value.\n        /// </summary>\n        /// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>\n        /// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4800,
   "secondPos" : 4951,
+  "firstEndPos" : 4813,
+  "secondEndPos" : 4964
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update the internal state of the damped harmonic oscillator, given the forcing/desired value.",
+  "secondLabel" : "/// Update the internal state of the damped harmonic oscillator, given the forcing/desired value.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4822,
+  "secondPos" : 4973,
+  "firstEndPos" : 4919,
+  "secondEndPos" : 5070
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4928,
+  "secondPos" : 5079,
+  "firstEndPos" : 4942,
+  "secondEndPos" : 5093
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>",
+  "secondLabel" : "/// <param name=\"forcingValue\">Input value, for example, a desired manipulation position.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4951,
+  "secondPos" : 5102,
+  "firstEndPos" : 5048,
+  "secondEndPos" : 5199
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>",
+  "secondLabel" : "/// <param name=\"deltaTime\">Amount of time that has passed since the last update.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5057,
+  "secondPos" : 5208,
   "firstEndPos" : 5146,
   "secondEndPos" : 5297
 }, {

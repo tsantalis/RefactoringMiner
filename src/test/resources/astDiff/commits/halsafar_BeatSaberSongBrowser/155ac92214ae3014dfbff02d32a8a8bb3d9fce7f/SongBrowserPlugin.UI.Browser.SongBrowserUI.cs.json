@@ -1266,12 +1266,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Hijack the flow coordinator.  Have access to all StandardLevel easily.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Hijack the flow coordinator.  Have access to all StandardLevel easily.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 453,
   "secondPos" : 453,
+  "firstEndPos" : 466,
+  "secondEndPos" : 466
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Hijack the flow coordinator.  Have access to all StandardLevel easily.",
+  "secondLabel" : "/// Hijack the flow coordinator.  Have access to all StandardLevel easily.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 471,
+  "secondPos" : 471,
+  "firstEndPos" : 545,
+  "secondEndPos" : 545
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 550,
+  "secondPos" : 550,
   "firstEndPos" : 564,
   "secondEndPos" : 564
 }, {
@@ -4236,12 +4258,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Builds the UI for this plugin.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Builds the UI for this plugin.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2141,
   "secondPos" : 2141,
+  "firstEndPos" : 2154,
+  "secondEndPos" : 2154
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Builds the UI for this plugin.",
+  "secondLabel" : "/// Builds the UI for this plugin.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2163,
+  "secondPos" : 2163,
+  "firstEndPos" : 2197,
+  "secondEndPos" : 2197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2206,
+  "secondPos" : 2206,
   "firstEndPos" : 2220,
   "secondEndPos" : 2220
 }, {
@@ -9054,12 +9098,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Create the outer ui.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Create the outer ui.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4585,
   "secondPos" : 4583,
+  "firstEndPos" : 4598,
+  "secondEndPos" : 4596
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create the outer ui.",
+  "secondLabel" : "/// Create the outer ui.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4607,
+  "secondPos" : 4605,
+  "firstEndPos" : 4631,
+  "secondEndPos" : 4629
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4640,
+  "secondPos" : 4638,
   "firstEndPos" : 4654,
   "secondEndPos" : 4652
 }, {
@@ -18745,12 +18811,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Create the back button\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Create the back button\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8462,
   "secondPos" : 8460,
+  "firstEndPos" : 8475,
+  "secondEndPos" : 8473
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create the back button",
+  "secondLabel" : "/// Create the back button",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8484,
+  "secondPos" : 8482,
+  "firstEndPos" : 8510,
+  "secondEndPos" : 8508
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8519,
+  "secondPos" : 8517,
+  "firstEndPos" : 8533,
+  "secondEndPos" : 8531
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8542,
+  "secondPos" : 8540,
   "firstEndPos" : 8565,
   "secondEndPos" : 8563
 }, {
@@ -21462,12 +21561,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Create the sort button ribbon\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Create the sort button ribbon\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9340,
   "secondPos" : 9338,
+  "firstEndPos" : 9353,
+  "secondEndPos" : 9351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create the sort button ribbon",
+  "secondLabel" : "/// Create the sort button ribbon",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9362,
+  "secondPos" : 9360,
+  "firstEndPos" : 9395,
+  "secondEndPos" : 9393
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9404,
+  "secondPos" : 9402,
   "firstEndPos" : 9418,
   "secondEndPos" : 9416
 }, {
@@ -27468,12 +27589,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Create the filter by buttons\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Create the filter by buttons\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11554,
   "secondPos" : 11552,
+  "firstEndPos" : 11567,
+  "secondEndPos" : 11565
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create the filter by buttons",
+  "secondLabel" : "/// Create the filter by buttons",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11576,
+  "secondPos" : 11574,
+  "firstEndPos" : 11608,
+  "secondEndPos" : 11606
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11617,
+  "secondPos" : 11615,
   "firstEndPos" : 11631,
   "secondEndPos" : 11629
 }, {
@@ -32737,12 +32880,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Create the fast page up and down buttons\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Create the fast page up and down buttons\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13645,
   "secondPos" : 13643,
+  "firstEndPos" : 13658,
+  "secondEndPos" : 13656
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create the fast page up and down buttons",
+  "secondLabel" : "/// Create the fast page up and down buttons",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13667,
+  "secondPos" : 13665,
+  "firstEndPos" : 13711,
+  "secondEndPos" : 13709
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13720,
+  "secondPos" : 13718,
   "firstEndPos" : 13734,
   "secondEndPos" : 13732
 }, {
@@ -39216,12 +39381,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Create the delete button in the play button container\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Create the delete button in the play button container\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15752,
   "secondPos" : 15747,
+  "firstEndPos" : 15765,
+  "secondEndPos" : 15760
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create the delete button in the play button container",
+  "secondLabel" : "/// Create the delete button in the play button container",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15774,
+  "secondPos" : 15769,
+  "firstEndPos" : 15831,
+  "secondEndPos" : 15826
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15840,
+  "secondPos" : 15835,
   "firstEndPos" : 15854,
   "secondEndPos" : 15849
 }, {
@@ -40173,12 +40360,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resize the stats panel to fit more stats.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resize the stats panel to fit more stats.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16267,
   "secondPos" : 16346,
+  "firstEndPos" : 16280,
+  "secondEndPos" : 16359
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resize the stats panel to fit more stats.",
+  "secondLabel" : "/// Resize the stats panel to fit more stats.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16289,
+  "secondPos" : 16368,
+  "firstEndPos" : 16334,
+  "secondEndPos" : 16413
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16343,
+  "secondPos" : 16422,
   "firstEndPos" : 16357,
   "secondEndPos" : 16436
 }, {
@@ -46564,12 +46773,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resize some of the song table elements.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resize some of the song table elements.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 18850,
   "secondPos" : 18929,
+  "firstEndPos" : 18863,
+  "secondEndPos" : 18942
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resize some of the song table elements.",
+  "secondLabel" : "/// Resize some of the song table elements.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18872,
+  "secondPos" : 18951,
+  "firstEndPos" : 18915,
+  "secondEndPos" : 18994
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18924,
+  "secondPos" : 19003,
   "firstEndPos" : 18938,
   "secondEndPos" : 19017
 }, {
@@ -49633,12 +49864,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add our handlers into BeatSaber.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Add our handlers into BeatSaber.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20209,
   "secondPos" : 20288,
+  "firstEndPos" : 20222,
+  "secondEndPos" : 20301
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add our handlers into BeatSaber.",
+  "secondLabel" : "/// Add our handlers into BeatSaber.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20231,
+  "secondPos" : 20310,
+  "firstEndPos" : 20267,
+  "secondEndPos" : 20346
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20276,
+  "secondPos" : 20355,
   "firstEndPos" : 20290,
   "secondEndPos" : 20369
 }, {
@@ -52581,12 +52834,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper to reduce code duplication...\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Helper to reduce code duplication...\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 22888,
   "secondPos" : 22660,
+  "firstEndPos" : 22901,
+  "secondEndPos" : 22673
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper to reduce code duplication...",
+  "secondLabel" : "/// Helper to reduce code duplication...",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22910,
+  "secondPos" : 22682,
+  "firstEndPos" : 22950,
+  "secondEndPos" : 22722
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22959,
+  "secondPos" : 22731,
   "firstEndPos" : 22973,
   "secondEndPos" : 22745
 }, {
@@ -53472,12 +53747,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// External helper.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// External helper.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23404,
   "secondPos" : 23176,
+  "firstEndPos" : 23417,
+  "secondEndPos" : 23189
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// External helper.",
+  "secondLabel" : "/// External helper.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23426,
+  "secondPos" : 23198,
+  "firstEndPos" : 23446,
+  "secondEndPos" : 23218
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23455,
+  "secondPos" : 23227,
   "firstEndPos" : 23469,
   "secondEndPos" : 23241
 }, {
@@ -54143,12 +54440,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper for common filter cancellation logic.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Helper for common filter cancellation logic.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23798,
   "secondPos" : 23570,
+  "firstEndPos" : 23811,
+  "secondEndPos" : 23583
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper for common filter cancellation logic.",
+  "secondLabel" : "/// Helper for common filter cancellation logic.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23820,
+  "secondPos" : 23592,
+  "firstEndPos" : 23868,
+  "secondEndPos" : 23640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23877,
+  "secondPos" : 23649,
   "firstEndPos" : 23891,
   "secondEndPos" : 23663
 }, {
@@ -55958,12 +56277,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handler for level pack selection.\n        /// </summary>\n        /// <param name=\"arg1\"></param>\n        /// <param name=\"arg2\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Handler for level pack selection.\n        /// </summary>\n        /// <param name=\"arg1\"></param>\n        /// <param name=\"arg2\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 25572,
   "secondPos" : 24364,
+  "firstEndPos" : 25585,
+  "secondEndPos" : 24377
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handler for level pack selection.",
+  "secondLabel" : "/// Handler for level pack selection.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25594,
+  "secondPos" : 24386,
+  "firstEndPos" : 25631,
+  "secondEndPos" : 24423
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25640,
+  "secondPos" : 24432,
+  "firstEndPos" : 25654,
+  "secondEndPos" : 24446
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg1\"></param>",
+  "secondLabel" : "/// <param name=\"arg1\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25663,
+  "secondPos" : 24455,
+  "firstEndPos" : 25694,
+  "secondEndPos" : 24486
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg2\"></param>",
+  "secondLabel" : "/// <param name=\"arg2\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25703,
+  "secondPos" : 24495,
   "firstEndPos" : 25734,
   "secondEndPos" : 24526
 }, {
@@ -56882,12 +57245,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handler for level pack selection, controller.\n        /// Sets the current level pack into the model and updates.\n        /// </summary>\n        /// <param name=\"arg1\"></param>\n        /// <param name=\"arg2\"></param>\n        /// <param name=\"arg3\"></param>\n        /// <param name=\"arg4\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Handler for level pack selection, controller.\n        /// Sets the current level pack into the model and updates.\n        /// </summary>\n        /// <param name=\"arg1\"></param>\n        /// <param name=\"arg2\"></param>\n        /// <param name=\"arg3\"></param>\n        /// <param name=\"arg4\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 26230,
   "secondPos" : 25022,
+  "firstEndPos" : 26243,
+  "secondEndPos" : 25035
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handler for level pack selection, controller.",
+  "secondLabel" : "/// Handler for level pack selection, controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26252,
+  "secondPos" : 25044,
+  "firstEndPos" : 26301,
+  "secondEndPos" : 25093
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the current level pack into the model and updates.",
+  "secondLabel" : "/// Sets the current level pack into the model and updates.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26310,
+  "secondPos" : 25102,
+  "firstEndPos" : 26369,
+  "secondEndPos" : 25161
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26378,
+  "secondPos" : 25170,
+  "firstEndPos" : 26392,
+  "secondEndPos" : 25184
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg1\"></param>",
+  "secondLabel" : "/// <param name=\"arg1\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26401,
+  "secondPos" : 25193,
+  "firstEndPos" : 26432,
+  "secondEndPos" : 25224
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg2\"></param>",
+  "secondLabel" : "/// <param name=\"arg2\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26441,
+  "secondPos" : 25233,
+  "firstEndPos" : 26472,
+  "secondEndPos" : 25264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg3\"></param>",
+  "secondLabel" : "/// <param name=\"arg3\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26481,
+  "secondPos" : 25273,
+  "firstEndPos" : 26512,
+  "secondEndPos" : 25304
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg4\"></param>",
+  "secondLabel" : "/// <param name=\"arg4\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26521,
+  "secondPos" : 25313,
   "firstEndPos" : 26552,
   "secondEndPos" : 25344
 }, {
@@ -58279,12 +58719,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Dummy method for now.\n        /// </summary>\n        /// <param name=\"arg1\"></param>\n        /// <param name=\"arg2\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Dummy method for now.\n        /// </summary>\n        /// <param name=\"arg1\"></param>\n        /// <param name=\"arg2\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 27443,
   "secondPos" : 26235,
+  "firstEndPos" : 27456,
+  "secondEndPos" : 26248
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Dummy method for now.",
+  "secondLabel" : "/// Dummy method for now.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27465,
+  "secondPos" : 26257,
+  "firstEndPos" : 27490,
+  "secondEndPos" : 26282
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27499,
+  "secondPos" : 26291,
+  "firstEndPos" : 27513,
+  "secondEndPos" : 26305
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg1\"></param>",
+  "secondLabel" : "/// <param name=\"arg1\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27522,
+  "secondPos" : 26314,
+  "firstEndPos" : 27553,
+  "secondEndPos" : 26345
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg2\"></param>",
+  "secondLabel" : "/// <param name=\"arg2\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27562,
+  "secondPos" : 26354,
   "firstEndPos" : 27593,
   "secondEndPos" : 26385
 }, {
@@ -58697,12 +59181,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Logic for selecting a level pack.\n        /// </summary>\n        /// <param name=\"levelPack\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Logic for selecting a level pack.\n        /// </summary>\n        /// <param name=\"levelPack\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 27922,
   "secondPos" : 26714,
+  "firstEndPos" : 27935,
+  "secondEndPos" : 26727
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Logic for selecting a level pack.",
+  "secondLabel" : "/// Logic for selecting a level pack.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27944,
+  "secondPos" : 26736,
+  "firstEndPos" : 27981,
+  "secondEndPos" : 26773
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27990,
+  "secondPos" : 26782,
+  "firstEndPos" : 28004,
+  "secondEndPos" : 26796
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"levelPack\"></param>",
+  "secondLabel" : "/// <param name=\"levelPack\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28013,
+  "secondPos" : 26805,
   "firstEndPos" : 28049,
   "secondEndPos" : 26841
 }, {
@@ -60743,12 +61260,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// End of frame update the song list, the game seems to stomp on us sometimes otherwise\n        /// TODO - Might not be nice to other plugins\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// End of frame update the song list, the game seems to stomp on us sometimes otherwise\n        /// TODO - Might not be nice to other plugins\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 29141,
   "secondPos" : 27933,
+  "firstEndPos" : 29154,
+  "secondEndPos" : 27946
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// End of frame update the song list, the game seems to stomp on us sometimes otherwise",
+  "secondLabel" : "/// End of frame update the song list, the game seems to stomp on us sometimes otherwise",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29163,
+  "secondPos" : 27955,
+  "firstEndPos" : 29251,
+  "secondEndPos" : 28043
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// TODO - Might not be nice to other plugins",
+  "secondLabel" : "/// TODO - Might not be nice to other plugins",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29260,
+  "secondPos" : 28052,
+  "firstEndPos" : 29305,
+  "secondEndPos" : 28097
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29314,
+  "secondPos" : 28106,
+  "firstEndPos" : 29328,
+  "secondEndPos" : 28120
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29337,
+  "secondPos" : 28129,
   "firstEndPos" : 29360,
   "secondEndPos" : 28152
 }, {
@@ -61139,12 +61700,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove all filters, update song list, save.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Remove all filters, update song list, save.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 29556,
   "secondPos" : 28348,
+  "firstEndPos" : 29569,
+  "secondEndPos" : 28361
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove all filters, update song list, save.",
+  "secondLabel" : "/// Remove all filters, update song list, save.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29578,
+  "secondPos" : 28370,
+  "firstEndPos" : 29625,
+  "secondEndPos" : 28417
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29634,
+  "secondPos" : 28426,
   "firstEndPos" : 29648,
   "secondEndPos" : 28440
 }, {
@@ -62283,12 +62866,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sort button clicked.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Sort button clicked.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 30091,
   "secondPos" : 28883,
+  "firstEndPos" : 30104,
+  "secondEndPos" : 28896
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sort button clicked.",
+  "secondLabel" : "/// Sort button clicked.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30113,
+  "secondPos" : 28905,
+  "firstEndPos" : 30137,
+  "secondEndPos" : 28929
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30146,
+  "secondPos" : 28938,
   "firstEndPos" : 30160,
   "secondEndPos" : 28952
 }, {
@@ -65011,12 +65616,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handle filter button logic.  Some filters have sub menus that need special logic.\n        /// </summary>\n        /// <param name=\"mode\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Handle filter button logic.  Some filters have sub menus that need special logic.\n        /// </summary>\n        /// <param name=\"mode\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 31272,
   "secondPos" : 30064,
+  "firstEndPos" : 31285,
+  "secondEndPos" : 30077
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handle filter button logic.  Some filters have sub menus that need special logic.",
+  "secondLabel" : "/// Handle filter button logic.  Some filters have sub menus that need special logic.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31294,
+  "secondPos" : 30086,
+  "firstEndPos" : 31379,
+  "secondEndPos" : 30171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31388,
+  "secondPos" : 30180,
+  "firstEndPos" : 31402,
+  "secondEndPos" : 30194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"mode\"></param>",
+  "secondLabel" : "/// <param name=\"mode\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31411,
+  "secondPos" : 30203,
   "firstEndPos" : 31442,
   "secondEndPos" : 30234
 }, {
@@ -68729,12 +69367,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Display the keyboard.\n        /// </summary>\n        /// <param name=\"sortMode\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Display the keyboard.\n        /// </summary>\n        /// <param name=\"sortMode\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 33223,
   "secondPos" : 32015,
+  "firstEndPos" : 33236,
+  "secondEndPos" : 32028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Display the keyboard.",
+  "secondLabel" : "/// Display the keyboard.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33245,
+  "secondPos" : 32037,
+  "firstEndPos" : 33270,
+  "secondEndPos" : 32062
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33279,
+  "secondPos" : 32071,
+  "firstEndPos" : 33293,
+  "secondEndPos" : 32085
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sortMode\"></param>",
+  "secondLabel" : "/// <param name=\"sortMode\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33302,
+  "secondPos" : 32094,
   "firstEndPos" : 33337,
   "secondEndPos" : 32129
 }, {
@@ -69279,12 +69950,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adjust UI based on level selected.\n        /// Various ways of detecting if a level is not properly selected.  Seems most hit the first one.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adjust UI based on level selected.\n        /// Various ways of detecting if a level is not properly selected.  Seems most hit the first one.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 33549,
   "secondPos" : 32341,
+  "firstEndPos" : 33562,
+  "secondEndPos" : 32354
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adjust UI based on level selected.",
+  "secondLabel" : "/// Adjust UI based on level selected.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33571,
+  "secondPos" : 32363,
+  "firstEndPos" : 33609,
+  "secondEndPos" : 32401
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Various ways of detecting if a level is not properly selected.  Seems most hit the first one.",
+  "secondLabel" : "/// Various ways of detecting if a level is not properly selected.  Seems most hit the first one.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33618,
+  "secondPos" : 32410,
+  "firstEndPos" : 33715,
+  "secondEndPos" : 32507
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33724,
+  "secondPos" : 32516,
   "firstEndPos" : 33738,
   "secondEndPos" : 32530
 }, {
@@ -70918,12 +71622,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Switching one-saber modes for example.\n        /// </summary>\n        /// <param name=\"view\"></param>\n        /// <param name=\"bc\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Switching one-saber modes for example.\n        /// </summary>\n        /// <param name=\"view\"></param>\n        /// <param name=\"bc\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 34546,
   "secondPos" : 33338,
+  "firstEndPos" : 34559,
+  "secondEndPos" : 33351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Switching one-saber modes for example.",
+  "secondLabel" : "/// Switching one-saber modes for example.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 34568,
+  "secondPos" : 33360,
+  "firstEndPos" : 34610,
+  "secondEndPos" : 33402
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 34619,
+  "secondPos" : 33411,
+  "firstEndPos" : 34633,
+  "secondEndPos" : 33425
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"view\"></param>",
+  "secondLabel" : "/// <param name=\"view\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 34642,
+  "secondPos" : 33434,
+  "firstEndPos" : 34673,
+  "secondEndPos" : 33465
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"bc\"></param>",
+  "secondLabel" : "/// <param name=\"bc\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 34682,
+  "secondPos" : 33474,
   "firstEndPos" : 34711,
   "secondEndPos" : 33503
 }, {
@@ -72304,12 +73052,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handle difficulty level selection.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Handle difficulty level selection.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 35490,
   "secondPos" : 34282,
+  "firstEndPos" : 35503,
+  "secondEndPos" : 34295
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handle difficulty level selection.",
+  "secondLabel" : "/// Handle difficulty level selection.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35512,
+  "secondPos" : 34304,
+  "firstEndPos" : 35550,
+  "secondEndPos" : 34342
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35559,
+  "secondPos" : 34351,
   "firstEndPos" : 35573,
   "secondEndPos" : 34365
 }, {
@@ -73195,12 +73965,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// BeatSaber finished loading content.  This is when the difficulty is finally updated.\n        /// </summary>\n        /// <param name=\"view\"></param>\n        /// <param name=\"type\"></param>",
-  "secondLabel" : "/// <summary>\n        /// BeatSaber finished loading content.  This is when the difficulty is finally updated.\n        /// </summary>\n        /// <param name=\"view\"></param>\n        /// <param name=\"type\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 36131,
   "secondPos" : 34921,
+  "firstEndPos" : 36144,
+  "secondEndPos" : 34934
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// BeatSaber finished loading content.  This is when the difficulty is finally updated.",
+  "secondLabel" : "/// BeatSaber finished loading content.  This is when the difficulty is finally updated.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36153,
+  "secondPos" : 34943,
+  "firstEndPos" : 36241,
+  "secondEndPos" : 35031
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36250,
+  "secondPos" : 35040,
+  "firstEndPos" : 36264,
+  "secondEndPos" : 35054
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"view\"></param>",
+  "secondLabel" : "/// <param name=\"view\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36273,
+  "secondPos" : 35063,
+  "firstEndPos" : 36304,
+  "secondEndPos" : 35094
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\"></param>",
+  "secondLabel" : "/// <param name=\"type\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36313,
+  "secondPos" : 35103,
   "firstEndPos" : 36344,
   "secondEndPos" : 35134
 }, {
@@ -74130,12 +74944,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Refresh stats panel.\n        /// </summary>\n        /// <param name=\"level\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Refresh stats panel.\n        /// </summary>\n        /// <param name=\"level\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 36962,
   "secondPos" : 35750,
+  "firstEndPos" : 36975,
+  "secondEndPos" : 35763
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Refresh stats panel.",
+  "secondLabel" : "/// Refresh stats panel.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36984,
+  "secondPos" : 35772,
+  "firstEndPos" : 37008,
+  "secondEndPos" : 35796
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37017,
+  "secondPos" : 35805,
+  "firstEndPos" : 37031,
+  "secondEndPos" : 35819
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"level\"></param>",
+  "secondLabel" : "/// <param name=\"level\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37040,
+  "secondPos" : 35828,
   "firstEndPos" : 37072,
   "secondEndPos" : 35860
 }, {
@@ -74570,12 +75417,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Pop up a delete dialog.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Pop up a delete dialog.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 37356,
   "secondPos" : 36142,
+  "firstEndPos" : 37369,
+  "secondEndPos" : 36155
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Pop up a delete dialog.",
+  "secondLabel" : "/// Pop up a delete dialog.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37378,
+  "secondPos" : 36164,
+  "firstEndPos" : 37405,
+  "secondEndPos" : 36191
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37414,
+  "secondPos" : 36200,
   "firstEndPos" : 37428,
   "secondEndPos" : 36214
 }, {
@@ -74702,12 +75571,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Display the search keyboard\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Display the search keyboard\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 40517,
   "secondPos" : 39430,
+  "firstEndPos" : 40530,
+  "secondEndPos" : 39443
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Display the search keyboard",
+  "secondLabel" : "/// Display the search keyboard",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40539,
+  "secondPos" : 39452,
+  "firstEndPos" : 40570,
+  "secondEndPos" : 39483
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40579,
+  "secondPos" : 39492,
   "firstEndPos" : 40593,
   "secondEndPos" : 39506
 }, {
@@ -75945,12 +76836,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handle back button event from search keyboard.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Handle back button event from search keyboard.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 41274,
   "secondPos" : 40187,
+  "firstEndPos" : 41287,
+  "secondEndPos" : 40200
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handle back button event from search keyboard.",
+  "secondLabel" : "/// Handle back button event from search keyboard.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41296,
+  "secondPos" : 40209,
+  "firstEndPos" : 41346,
+  "secondEndPos" : 40259
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41355,
+  "secondPos" : 40268,
   "firstEndPos" : 41369,
   "secondEndPos" : 40282
 }, {
@@ -76924,12 +77837,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handle search.\n        /// </summary>\n        /// <param name=\"searchFor\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Handle search.\n        /// </summary>\n        /// <param name=\"searchFor\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 41748,
   "secondPos" : 40661,
+  "firstEndPos" : 41761,
+  "secondEndPos" : 40674
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handle search.",
+  "secondLabel" : "/// Handle search.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41770,
+  "secondPos" : 40683,
+  "firstEndPos" : 41788,
+  "secondEndPos" : 40701
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41797,
+  "secondPos" : 40710,
+  "firstEndPos" : 41811,
+  "secondEndPos" : 40724
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"searchFor\"></param>",
+  "secondLabel" : "/// <param name=\"searchFor\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41820,
+  "secondPos" : 40733,
   "firstEndPos" : 41856,
   "secondEndPos" : 40769
 }, {
@@ -78519,12 +79465,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Make big jumps in the song list.\n        /// </summary>\n        /// <param name=\"numJumps\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Make big jumps in the song list.\n        /// </summary>\n        /// <param name=\"numJumps\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 42452,
   "secondPos" : 41365,
+  "firstEndPos" : 42465,
+  "secondEndPos" : 41378
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Make big jumps in the song list.",
+  "secondLabel" : "/// Make big jumps in the song list.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42474,
+  "secondPos" : 41387,
+  "firstEndPos" : 42510,
+  "secondEndPos" : 41423
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42519,
+  "secondPos" : 41432,
+  "firstEndPos" : 42533,
+  "secondEndPos" : 41446
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"numJumps\"></param>",
+  "secondLabel" : "/// <param name=\"numJumps\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42542,
+  "secondPos" : 41455,
   "firstEndPos" : 42577,
   "secondEndPos" : 41490
 }, {
@@ -81599,12 +82578,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update GUI elements that show score saber data.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Update GUI elements that show score saber data.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 43880,
   "secondPos" : 42793,
+  "firstEndPos" : 43893,
+  "secondEndPos" : 42806
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update GUI elements that show score saber data.",
+  "secondLabel" : "/// Update GUI elements that show score saber data.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43902,
+  "secondPos" : 42815,
+  "firstEndPos" : 43953,
+  "secondEndPos" : 42866
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43962,
+  "secondPos" : 42875,
   "firstEndPos" : 43976,
   "secondEndPos" : 42889
 }, {
@@ -87044,12 +88045,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper to refresh the NJS widget.\n        /// </summary>\n        /// <param name=\"beatmap\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Helper to refresh the NJS widget.\n        /// </summary>\n        /// <param name=\"beatmap\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 46222,
   "secondPos" : 45135,
+  "firstEndPos" : 46235,
+  "secondEndPos" : 45148
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper to refresh the NJS widget.",
+  "secondLabel" : "/// Helper to refresh the NJS widget.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 46244,
+  "secondPos" : 45157,
+  "firstEndPos" : 46281,
+  "secondEndPos" : 45194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 46290,
+  "secondPos" : 45203,
+  "firstEndPos" : 46304,
+  "secondEndPos" : 45217
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"beatmap\"></param>",
+  "secondLabel" : "/// <param name=\"beatmap\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 46313,
+  "secondPos" : 45226,
   "firstEndPos" : 46347,
   "secondEndPos" : 45260
 }, {
@@ -87616,12 +88650,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update interactive state of the quick scroll buttons.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Update interactive state of the quick scroll buttons.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 46560,
   "secondPos" : 45473,
+  "firstEndPos" : 46573,
+  "secondEndPos" : 45486
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update interactive state of the quick scroll buttons.",
+  "secondLabel" : "/// Update interactive state of the quick scroll buttons.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 46582,
+  "secondPos" : 45495,
+  "firstEndPos" : 46639,
+  "secondEndPos" : 45552
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 46648,
+  "secondPos" : 45561,
   "firstEndPos" : 46662,
   "secondEndPos" : 45575
 }, {
@@ -88771,12 +89827,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// TODO - evaluate this sillyness...\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// TODO - evaluate this sillyness...\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47206,
   "secondPos" : 46119,
+  "firstEndPos" : 47219,
+  "secondEndPos" : 46132
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// TODO - evaluate this sillyness...",
+  "secondLabel" : "/// TODO - evaluate this sillyness...",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47228,
+  "secondPos" : 46141,
+  "firstEndPos" : 47265,
+  "secondEndPos" : 46178
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47274,
+  "secondPos" : 46187,
+  "firstEndPos" : 47288,
+  "secondEndPos" : 46201
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47297,
+  "secondPos" : 46210,
   "firstEndPos" : 47320,
   "secondEndPos" : 46233
 }, {
@@ -89090,12 +90179,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Show the UI.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Show the UI.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47502,
   "secondPos" : 46415,
+  "firstEndPos" : 47515,
+  "secondEndPos" : 46428
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Show the UI.",
+  "secondLabel" : "/// Show the UI.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47524,
+  "secondPos" : 46437,
+  "firstEndPos" : 47540,
+  "secondEndPos" : 46453
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47549,
+  "secondPos" : 46462,
   "firstEndPos" : 47563,
   "secondEndPos" : 46476
 }, {
@@ -89530,12 +90641,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Hide the UI.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Hide the UI.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47709,
   "secondPos" : 46622,
+  "firstEndPos" : 47722,
+  "secondEndPos" : 46635
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Hide the UI.",
+  "secondLabel" : "/// Hide the UI.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47731,
+  "secondPos" : 46644,
+  "firstEndPos" : 47747,
+  "secondEndPos" : 46660
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47756,
+  "secondPos" : 46669,
   "firstEndPos" : 47770,
   "secondEndPos" : 46683
 }, {
@@ -89970,12 +91103,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handle showing or hiding UI logic.\n        /// </summary>\n        /// <param name=\"visible\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Handle showing or hiding UI logic.\n        /// </summary>\n        /// <param name=\"visible\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47917,
   "secondPos" : 46830,
+  "firstEndPos" : 47930,
+  "secondEndPos" : 46843
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handle showing or hiding UI logic.",
+  "secondLabel" : "/// Handle showing or hiding UI logic.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47939,
+  "secondPos" : 46852,
+  "firstEndPos" : 47977,
+  "secondEndPos" : 46890
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47986,
+  "secondPos" : 46899,
+  "firstEndPos" : 48000,
+  "secondEndPos" : 46913
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"visible\"></param>",
+  "secondLabel" : "/// <param name=\"visible\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48009,
+  "secondPos" : 46922,
   "firstEndPos" : 48043,
   "secondEndPos" : 46956
 }, {
@@ -91378,12 +92544,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update the top UI state.\n        /// Hides the outer ui, sort, and filter buttons depending on the state.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Update the top UI state.\n        /// Hides the outer ui, sort, and filter buttons depending on the state.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 48706,
   "secondPos" : 47617,
+  "firstEndPos" : 48719,
+  "secondEndPos" : 47630
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update the top UI state.",
+  "secondLabel" : "/// Update the top UI state.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48728,
+  "secondPos" : 47639,
+  "firstEndPos" : 48756,
+  "secondEndPos" : 47667
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Hides the outer ui, sort, and filter buttons depending on the state.",
+  "secondLabel" : "/// Hides the outer ui, sort, and filter buttons depending on the state.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48765,
+  "secondPos" : 47676,
+  "firstEndPos" : 48837,
+  "secondEndPos" : 47748
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48846,
+  "secondPos" : 47757,
   "firstEndPos" : 48860,
   "secondEndPos" : 47771
 }, {
@@ -94568,12 +95767,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adjust the text field of the sort by and filter by displays.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adjust the text field of the sort by and filter by displays.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 50160,
   "secondPos" : 49071,
+  "firstEndPos" : 50173,
+  "secondEndPos" : 49084
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adjust the text field of the sort by and filter by displays.",
+  "secondLabel" : "/// Adjust the text field of the sort by and filter by displays.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 50182,
+  "secondPos" : 49093,
+  "firstEndPos" : 50246,
+  "secondEndPos" : 49157
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 50255,
+  "secondPos" : 49166,
   "firstEndPos" : 50269,
   "secondEndPos" : 49180
 }, {
@@ -95998,12 +97219,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adjust the UI colors.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adjust the UI colors.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 51005,
   "secondPos" : 49916,
+  "firstEndPos" : 51018,
+  "secondEndPos" : 49929
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adjust the UI colors.",
+  "secondLabel" : "/// Adjust the UI colors.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51027,
+  "secondPos" : 49938,
+  "firstEndPos" : 51052,
+  "secondEndPos" : 49963
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51061,
+  "secondPos" : 49972,
   "firstEndPos" : 51075,
   "secondEndPos" : 49986
 }, {
@@ -100992,12 +102235,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// \n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// \n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 53435,
   "secondPos" : 52346,
+  "firstEndPos" : 53448,
+  "secondEndPos" : 52359
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 53457,
+  "secondPos" : 52368,
+  "firstEndPos" : 53461,
+  "secondEndPos" : 52372
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 53470,
+  "secondPos" : 52381,
   "firstEndPos" : 53484,
   "secondEndPos" : 52395
 }, {
@@ -101432,12 +102697,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper for updating the model (which updates the song list)\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Helper for updating the model (which updates the song list)\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 53699,
   "secondPos" : 52610,
+  "firstEndPos" : 53712,
+  "secondEndPos" : 52623
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper for updating the model (which updates the song list)",
+  "secondLabel" : "/// Helper for updating the model (which updates the song list)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 53721,
+  "secondPos" : 52632,
+  "firstEndPos" : 53784,
+  "secondEndPos" : 52695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 53793,
+  "secondPos" : 52704,
   "firstEndPos" : 53807,
   "secondEndPos" : 52718
 }, {
@@ -102719,12 +104006,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Logic for fixing BeatSaber's level pack selection bugs.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Logic for fixing BeatSaber's level pack selection bugs.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 54558,
   "secondPos" : 53469,
+  "firstEndPos" : 54571,
+  "secondEndPos" : 53482
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Logic for fixing BeatSaber's level pack selection bugs.",
+  "secondLabel" : "/// Logic for fixing BeatSaber's level pack selection bugs.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 54580,
+  "secondPos" : 53491,
+  "firstEndPos" : 54639,
+  "secondEndPos" : 53550
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 54648,
+  "secondPos" : 53559,
   "firstEndPos" : 54662,
   "secondEndPos" : 53573
 }, {

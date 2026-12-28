@@ -529,12 +529,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Initializes Cognitive3D Analytics. Add components to track additional events\n/// Persists between scenes\n/// init components\n/// update ticks + events\n/// level change events\n/// quit and destroy events\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Initializes Cognitive3D Analytics. Add components to track additional events\n/// Persists between scenes\n/// init components\n/// update ticks + events\n/// level change events\n/// quit and destroy events\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 273,
   "secondPos" : 273,
+  "firstEndPos" : 286,
+  "secondEndPos" : 286
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes Cognitive3D Analytics. Add components to track additional events",
+  "secondLabel" : "/// Initializes Cognitive3D Analytics. Add components to track additional events",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 287,
+  "secondPos" : 287,
+  "firstEndPos" : 367,
+  "secondEndPos" : 367
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Persists between scenes",
+  "secondLabel" : "/// Persists between scenes",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 368,
+  "secondPos" : 368,
+  "firstEndPos" : 395,
+  "secondEndPos" : 395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// init components",
+  "secondLabel" : "/// init components",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 396,
+  "secondPos" : 396,
+  "firstEndPos" : 415,
+  "secondEndPos" : 415
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// update ticks + events",
+  "secondLabel" : "/// update ticks + events",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 416,
+  "secondPos" : 416,
+  "firstEndPos" : 441,
+  "secondEndPos" : 441
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// level change events",
+  "secondLabel" : "/// level change events",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 442,
+  "secondPos" : 442,
+  "firstEndPos" : 465,
+  "secondEndPos" : 465
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// quit and destroy events",
+  "secondLabel" : "/// quit and destroy events",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 466,
+  "secondPos" : 466,
+  "firstEndPos" : 493,
+  "secondEndPos" : 493
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 494,
+  "secondPos" : 494,
   "firstEndPos" : 508,
   "secondEndPos" : 508
 }, {
@@ -3576,12 +3653,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// sets instance of Cognitive3D_Manager\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// sets instance of Cognitive3D_Manager\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2168,
   "secondPos" : 2343,
+  "firstEndPos" : 2181,
+  "secondEndPos" : 2356
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// sets instance of Cognitive3D_Manager",
+  "secondLabel" : "/// sets instance of Cognitive3D_Manager",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2190,
+  "secondPos" : 2365,
+  "firstEndPos" : 2230,
+  "secondEndPos" : 2405
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2239,
+  "secondPos" : 2414,
   "firstEndPos" : 2253,
   "secondEndPos" : 2428
 }, {
@@ -6700,12 +6799,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Start recording a session. Sets SceneId, records basic hardware information, starts coroutines to record other data points on intervals\n        /// </summary>\n        /// <param name=\"participantName\">friendly name for identifying participant</param>\n        /// <param name=\"participantId\">unique id for identifying participant</param>",
-  "secondLabel" : "/// <summary>\n        /// Start recording a session. Sets SceneId, records basic hardware information, starts coroutines to record other data points on intervals\n        /// </summary>\n        /// <param name=\"participantName\">friendly name for identifying participant</param>\n        /// <param name=\"participantId\">unique id for identifying participant</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3670,
   "secondPos" : 3845,
+  "firstEndPos" : 3683,
+  "secondEndPos" : 3858
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Start recording a session. Sets SceneId, records basic hardware information, starts coroutines to record other data points on intervals",
+  "secondLabel" : "/// Start recording a session. Sets SceneId, records basic hardware information, starts coroutines to record other data points on intervals",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3692,
+  "secondPos" : 3867,
+  "firstEndPos" : 3831,
+  "secondEndPos" : 4006
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3840,
+  "secondPos" : 4015,
+  "firstEndPos" : 3854,
+  "secondEndPos" : 4029
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"participantName\">friendly name for identifying participant</param>",
+  "secondLabel" : "/// <param name=\"participantName\">friendly name for identifying participant</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3863,
+  "secondPos" : 4038,
+  "firstEndPos" : 3946,
+  "secondEndPos" : 4121
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"participantId\">unique id for identifying participant</param>",
+  "secondLabel" : "/// <param name=\"participantId\">unique id for identifying participant</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3955,
+  "secondPos" : 4130,
   "firstEndPos" : 4032,
   "secondEndPos" : 4207
 }, {
@@ -20549,12 +20692,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// sets automatic session properties from scripting define symbols, device ids, etc\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// sets automatic session properties from scripting define symbols, device ids, etc\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11468,
   "secondPos" : 11891,
+  "firstEndPos" : 11481,
+  "secondEndPos" : 11904
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// sets automatic session properties from scripting define symbols, device ids, etc",
+  "secondLabel" : "/// sets automatic session properties from scripting define symbols, device ids, etc",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11490,
+  "secondPos" : 11913,
+  "firstEndPos" : 11574,
+  "secondEndPos" : 11997
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11583,
+  "secondPos" : 12006,
   "firstEndPos" : 11597,
   "secondEndPos" : 12020
 }, {
@@ -36026,12 +36191,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// registered to unity's OnSceneLoaded callback. sends outstanding data, then sets correct tracking scene id and refreshes dynamic object session manifest\n        /// </summary>\n        /// <param name=\"scene\"></param>\n        /// <param name=\"mode\"></param>",
-  "secondLabel" : "/// <summary>\n        /// registered to unity's OnSceneLoaded callback. sends outstanding data, then sets correct tracking scene id and refreshes dynamic object session manifest\n        /// </summary>\n        /// <param name=\"loadingScene\"></param>\n        /// <param name=\"mode\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17733,
   "secondPos" : 18156,
+  "firstEndPos" : 17746,
+  "secondEndPos" : 18169
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// registered to unity's OnSceneLoaded callback. sends outstanding data, then sets correct tracking scene id and refreshes dynamic object session manifest",
+  "secondLabel" : "/// registered to unity's OnSceneLoaded callback. sends outstanding data, then sets correct tracking scene id and refreshes dynamic object session manifest",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17755,
+  "secondPos" : 18178,
+  "firstEndPos" : 17910,
+  "secondEndPos" : 18333
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17919,
+  "secondPos" : 18342,
+  "firstEndPos" : 17933,
+  "secondEndPos" : 18356
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"scene\"></param>",
+  "secondLabel" : "/// <param name=\"loadingScene\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17942,
+  "secondPos" : 18365,
+  "firstEndPos" : 17974,
+  "secondEndPos" : 18404
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"mode\"></param>",
+  "secondLabel" : "/// <param name=\"mode\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17983,
+  "secondPos" : 18413,
   "firstEndPos" : 18014,
   "secondEndPos" : 18444
 }, {
@@ -39029,12 +39238,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Updates current tracking space to next valid tracking space if exists any\n        /// </summary>\n        /// <param name=\"newTrackingSpace\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Updates current tracking space to next valid tracking space if exists any\n        /// </summary>\n        /// <param name=\"newTrackingSpace\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20319,
   "secondPos" : 24675,
+  "firstEndPos" : 20332,
+  "secondEndPos" : 24688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Updates current tracking space to next valid tracking space if exists any",
+  "secondLabel" : "/// Updates current tracking space to next valid tracking space if exists any",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20341,
+  "secondPos" : 24697,
+  "firstEndPos" : 20418,
+  "secondEndPos" : 24774
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20427,
+  "secondPos" : 24783,
+  "firstEndPos" : 20441,
+  "secondEndPos" : 24797
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"newTrackingSpace\"></param>",
+  "secondLabel" : "/// <param name=\"newTrackingSpace\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20450,
+  "secondPos" : 24806,
   "firstEndPos" : 20493,
   "secondEndPos" : 24849
 }, {
@@ -40921,12 +41163,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calls the Tick event on a 0.1 second interval while the session is active. Started in BeginSession\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Calls the Tick event on a 0.1 second interval while the session is active. Started in BeginSession\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 21933,
   "secondPos" : 26289,
+  "firstEndPos" : 21946,
+  "secondEndPos" : 26302
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calls the Tick event on a 0.1 second interval while the session is active. Started in BeginSession",
+  "secondLabel" : "/// Calls the Tick event on a 0.1 second interval while the session is active. Started in BeginSession",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21955,
+  "secondPos" : 26311,
+  "firstEndPos" : 22057,
+  "secondEndPos" : 26413
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22066,
+  "secondPos" : 26422,
   "firstEndPos" : 22080,
   "secondEndPos" : 26436
 }, {
@@ -41251,12 +41515,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calls a global 'send data' event on a set interval\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Calls a global 'send data' event on a set interval\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 22287,
   "secondPos" : 26643,
+  "firstEndPos" : 22300,
+  "secondEndPos" : 26656
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calls a global 'send data' event on a set interval",
+  "secondLabel" : "/// Calls a global 'send data' event on a set interval",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22309,
+  "secondPos" : 26665,
+  "firstEndPos" : 22363,
+  "secondEndPos" : 26719
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22372,
+  "secondPos" : 26728,
+  "firstEndPos" : 22386,
+  "secondEndPos" : 26742
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22395,
+  "secondPos" : 26751,
   "firstEndPos" : 22418,
   "secondEndPos" : 26774
 }, {
@@ -41856,12 +42153,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calls update while session is initialized\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Calls update while session is initialized\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 22746,
   "secondPos" : 27102,
+  "firstEndPos" : 22759,
+  "secondEndPos" : 27115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calls update while session is initialized",
+  "secondLabel" : "/// Calls update while session is initialized",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22768,
+  "secondPos" : 27124,
+  "firstEndPos" : 22813,
+  "secondEndPos" : 27169
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22822,
+  "secondPos" : 27178,
   "firstEndPos" : 22836,
   "secondEndPos" : 27192
 }, {
@@ -42296,12 +42615,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// End the Cognitive3D session. sends any outstanding data to dashboard and sceneexplorer\n        /// requires calling BeginSession to begin recording analytics again with a new session id\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// End the Cognitive3D session. sends any outstanding data to dashboard and sceneexplorer\n        /// requires calling BeginSession to begin recording analytics again with a new session id\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23099,
   "secondPos" : 27455,
+  "firstEndPos" : 23112,
+  "secondEndPos" : 27468
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// End the Cognitive3D session. sends any outstanding data to dashboard and sceneexplorer",
+  "secondLabel" : "/// End the Cognitive3D session. sends any outstanding data to dashboard and sceneexplorer",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23121,
+  "secondPos" : 27477,
+  "firstEndPos" : 23211,
+  "secondEndPos" : 27567
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// requires calling BeginSession to begin recording analytics again with a new session id",
+  "secondLabel" : "/// requires calling BeginSession to begin recording analytics again with a new session id",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23220,
+  "secondPos" : 27576,
+  "firstEndPos" : 23310,
+  "secondEndPos" : 27666
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23319,
+  "secondPos" : 27675,
   "firstEndPos" : 23333,
   "secondEndPos" : 27689
 }, {
@@ -48071,12 +48423,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// call this to immediately send all outstanding data to the dashboard\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// call this to immediately send all outstanding data to the dashboard\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 25510,
   "secondPos" : 29866,
+  "firstEndPos" : 25523,
+  "secondEndPos" : 29879
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// call this to immediately send all outstanding data to the dashboard",
+  "secondLabel" : "/// call this to immediately send all outstanding data to the dashboard",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25532,
+  "secondPos" : 29888,
+  "firstEndPos" : 25603,
+  "secondEndPos" : 29959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25612,
+  "secondPos" : 29968,
   "firstEndPos" : 25626,
   "secondEndPos" : 29982
 }, {
@@ -48841,12 +49215,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called just after a session has begun\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called just after a session has begun\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 25891,
   "secondPos" : 30247,
+  "firstEndPos" : 25904,
+  "secondEndPos" : 30260
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called just after a session has begun",
+  "secondLabel" : "/// Called just after a session has begun",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25913,
+  "secondPos" : 30269,
+  "firstEndPos" : 25954,
+  "secondEndPos" : 30310
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25963,
+  "secondPos" : 30319,
   "firstEndPos" : 25977,
   "secondEndPos" : 30333
 }, {
@@ -49457,12 +49853,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called just before the session ends. Send any last data at this point\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called just before the session ends. Send any last data at this point\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 26206,
   "secondPos" : 30562,
+  "firstEndPos" : 26219,
+  "secondEndPos" : 30575
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called just before the session ends. Send any last data at this point",
+  "secondLabel" : "/// Called just before the session ends. Send any last data at this point",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26228,
+  "secondPos" : 30584,
+  "firstEndPos" : 26301,
+  "secondEndPos" : 30657
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26310,
+  "secondPos" : 30666,
   "firstEndPos" : 26324,
   "secondEndPos" : 30680
 }, {
@@ -49963,12 +50381,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called just after the session ends. Clean up any callbacks or internal states at this point\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called just after the session ends. Clean up any callbacks or internal states at this point\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 26507,
   "secondPos" : 30863,
+  "firstEndPos" : 26520,
+  "secondEndPos" : 30876
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called just after the session ends. Clean up any callbacks or internal states at this point",
+  "secondLabel" : "/// Called just after the session ends. Clean up any callbacks or internal states at this point",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26529,
+  "secondPos" : 30885,
+  "firstEndPos" : 26624,
+  "secondEndPos" : 30980
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26633,
+  "secondPos" : 30989,
   "firstEndPos" : 26647,
   "secondEndPos" : 31003
 }, {
@@ -50612,12 +51052,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update that only runs when a Cognitive3D session is active\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Update that only runs when a Cognitive3D session is active\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 26893,
   "secondPos" : 31249,
+  "firstEndPos" : 26906,
+  "secondEndPos" : 31262
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update that only runs when a Cognitive3D session is active",
+  "secondLabel" : "/// Update that only runs when a Cognitive3D session is active",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26915,
+  "secondPos" : 31271,
+  "firstEndPos" : 26977,
+  "secondEndPos" : 31333
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26986,
+  "secondPos" : 31342,
   "firstEndPos" : 27000,
   "secondEndPos" : 31356
 }, {
@@ -51250,12 +51712,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called on a 0.1 second interval\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called on a 0.1 second interval\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 27210,
   "secondPos" : 31566,
+  "firstEndPos" : 27223,
+  "secondEndPos" : 31579
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called on a 0.1 second interval",
+  "secondLabel" : "/// Called on a 0.1 second interval",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27232,
+  "secondPos" : 31588,
+  "firstEndPos" : 27267,
+  "secondEndPos" : 31623
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27276,
+  "secondPos" : 31632,
   "firstEndPos" : 27290,
   "secondEndPos" : 31646
 }, {
@@ -51954,12 +52438,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// From Unity's SceneManager.SceneLoaded event. Happens after the Manager sends outstanding data and has updated the new SceneId\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// From Unity's SceneManager.SceneLoaded event. Happens after the Manager sends outstanding data and has updated the new SceneId\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 27521,
   "secondPos" : 31877,
+  "firstEndPos" : 27534,
+  "secondEndPos" : 31890
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// From Unity's SceneManager.SceneLoaded event. Happens after the Manager sends outstanding data and has updated the new SceneId",
+  "secondLabel" : "/// From Unity's SceneManager.SceneLoaded event. Happens after the Manager sends outstanding data and has updated the new SceneId",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27543,
+  "secondPos" : 31899,
+  "firstEndPos" : 27672,
+  "secondEndPos" : 32028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27681,
+  "secondPos" : 32037,
   "firstEndPos" : 27695,
   "secondEndPos" : 32051
 }, {
@@ -57289,14 +57795,25 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Set the SceneId for recorded data by string\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Sets the C3D scene to record session data to, searched by scene name string\n        /// </summary>\n        /// <param name=\"scene\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 30266,
   "secondPos" : 35108,
+  "firstEndPos" : 30279,
+  "secondEndPos" : 35121
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30344,
+  "secondPos" : 35218,
   "firstEndPos" : 30358,
-  "secondEndPos" : 35273
+  "secondEndPos" : 35232
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
@@ -57748,6 +58265,61 @@
   "secondPos" : 35097,
   "firstEndPos" : 30708,
   "secondEndPos" : 35098
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30718,
+  "secondPos" : 19607,
+  "firstEndPos" : 30731,
+  "secondEndPos" : 19620
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30718,
+  "secondPos" : 24068,
+  "firstEndPos" : 30731,
+  "secondEndPos" : 24081
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30799,
+  "secondPos" : 19756,
+  "firstEndPos" : 30813,
+  "secondEndPos" : 19770
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30799,
+  "secondPos" : 24169,
+  "firstEndPos" : 30813,
+  "secondEndPos" : 24183
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"scene\"></param>",
+  "secondLabel" : "/// <param name=\"scene\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30822,
+  "secondPos" : 35241,
+  "firstEndPos" : 30854,
+  "secondEndPos" : 35273
 }, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",
@@ -61150,12 +61722,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Has the Cognitive3D session started?\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Has the Cognitive3D session started?\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 33284,
   "secondPos" : 36862,
+  "firstEndPos" : 33297,
+  "secondEndPos" : 36875
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Has the Cognitive3D session started?",
+  "secondLabel" : "/// Has the Cognitive3D session started?",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33306,
+  "secondPos" : 36884,
+  "firstEndPos" : 33346,
+  "secondEndPos" : 36924
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33355,
+  "secondPos" : 36933,
   "firstEndPos" : 33369,
   "secondEndPos" : 36947
 }, {
@@ -61359,12 +61953,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Reset all of the static vars to their default values. Calls delegates for cleaning up the session\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Reset all of the static vars to their default values. Calls delegates for cleaning up the session\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 33441,
   "secondPos" : 37019,
+  "firstEndPos" : 33454,
+  "secondEndPos" : 37032
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Reset all of the static vars to their default values. Calls delegates for cleaning up the session",
+  "secondLabel" : "/// Reset all of the static vars to their default values. Calls delegates for cleaning up the session",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33463,
+  "secondPos" : 37041,
+  "firstEndPos" : 33564,
+  "secondEndPos" : 37142
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33573,
+  "secondPos" : 37151,
   "firstEndPos" : 33587,
   "secondEndPos" : 37165
 }, {
@@ -65770,12 +66386,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// writes a value into the session properties if the key has not already been added\n        /// for easy use of 'addon' sdks\n        /// </summary>\n        /// <param name=\"key\"></param>\n        /// <param name=\"value\"></param>",
-  "secondLabel" : "/// <summary>\n        /// writes a value into the session properties if the key has not already been added\n        /// for easy use of 'addon' sdks\n        /// </summary>\n        /// <param name=\"key\"></param>\n        /// <param name=\"value\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 35381,
   "secondPos" : 38959,
+  "firstEndPos" : 35394,
+  "secondEndPos" : 38972
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// writes a value into the session properties if the key has not already been added",
+  "secondLabel" : "/// writes a value into the session properties if the key has not already been added",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35403,
+  "secondPos" : 38981,
+  "firstEndPos" : 35487,
+  "secondEndPos" : 39065
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// for easy use of 'addon' sdks",
+  "secondLabel" : "/// for easy use of 'addon' sdks",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35496,
+  "secondPos" : 39074,
+  "firstEndPos" : 35528,
+  "secondEndPos" : 39106
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35537,
+  "secondPos" : 39115,
+  "firstEndPos" : 35551,
+  "secondEndPos" : 39129
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"key\"></param>",
+  "secondLabel" : "/// <param name=\"key\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35560,
+  "secondPos" : 39138,
+  "firstEndPos" : 35590,
+  "secondEndPos" : 39168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"value\"></param>",
+  "secondLabel" : "/// <param name=\"value\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35599,
+  "secondPos" : 39177,
   "firstEndPos" : 35631,
   "secondEndPos" : 39209
 }, {
@@ -66320,12 +66991,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// sets a property about the participant in the current session\n        /// should first call SetParticipantFullName() and SetParticipantId()\n        /// </summary>\n        /// <param name=\"key\"></param>\n        /// <param name=\"value\"></param>",
-  "secondLabel" : "/// <summary>\n        /// sets a property about the participant in the current session\n        /// should first call SetParticipantFullName() and SetParticipantId()\n        /// </summary>\n        /// <param name=\"key\"></param>\n        /// <param name=\"value\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 35850,
   "secondPos" : 39428,
+  "firstEndPos" : 35863,
+  "secondEndPos" : 39441
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// sets a property about the participant in the current session",
+  "secondLabel" : "/// sets a property about the participant in the current session",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35872,
+  "secondPos" : 39450,
+  "firstEndPos" : 35936,
+  "secondEndPos" : 39514
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// should first call SetParticipantFullName() and SetParticipantId()",
+  "secondLabel" : "/// should first call SetParticipantFullName() and SetParticipantId()",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35945,
+  "secondPos" : 39523,
+  "firstEndPos" : 36014,
+  "secondEndPos" : 39592
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36023,
+  "secondPos" : 39601,
+  "firstEndPos" : 36037,
+  "secondEndPos" : 39615
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"key\"></param>",
+  "secondLabel" : "/// <param name=\"key\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36046,
+  "secondPos" : 39624,
+  "firstEndPos" : 36076,
+  "secondEndPos" : 39654
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"value\"></param>",
+  "secondLabel" : "/// <param name=\"value\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36085,
+  "secondPos" : 39663,
   "firstEndPos" : 36117,
   "secondEndPos" : 39695
 }, {
@@ -66749,12 +67475,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// sets a tag to a session for filtering on the dashboard\n        /// MUST contain 12 or fewer characters\n        /// </summary>\n        /// <param name=\"tag\"></param>",
-  "secondLabel" : "/// <summary>\n        /// sets a tag to a session for filtering on the dashboard\n        /// MUST contain 12 or fewer characters\n        /// </summary>\n        /// <param name=\"tag\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 36288,
   "secondPos" : 39866,
+  "firstEndPos" : 36301,
+  "secondEndPos" : 39879
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// sets a tag to a session for filtering on the dashboard",
+  "secondLabel" : "/// sets a tag to a session for filtering on the dashboard",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36310,
+  "secondPos" : 39888,
+  "firstEndPos" : 36368,
+  "secondEndPos" : 39946
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// MUST contain 12 or fewer characters",
+  "secondLabel" : "/// MUST contain 12 or fewer characters",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36377,
+  "secondPos" : 39955,
+  "firstEndPos" : 36416,
+  "secondEndPos" : 39994
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36425,
+  "secondPos" : 40003,
+  "firstEndPos" : 36439,
+  "secondEndPos" : 40017
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"tag\"></param>",
+  "secondLabel" : "/// <param name=\"tag\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36448,
+  "secondPos" : 40026,
   "firstEndPos" : 36478,
   "secondEndPos" : 40056
 }, {
@@ -68278,12 +69048,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// returns a formatted string to append to a web request\n        /// this can be used to identify an event outside of unity\n        /// requires javascript to parse this key. see the documentation for details\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// returns a formatted string to append to a web request\n        /// this can be used to identify an event outside of unity\n        /// requires javascript to parse this key. see the documentation for details\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 37152,
   "secondPos" : 40730,
+  "firstEndPos" : 37165,
+  "secondEndPos" : 40743
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// returns a formatted string to append to a web request",
+  "secondLabel" : "/// returns a formatted string to append to a web request",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37174,
+  "secondPos" : 40752,
+  "firstEndPos" : 37231,
+  "secondEndPos" : 40809
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// this can be used to identify an event outside of unity",
+  "secondLabel" : "/// this can be used to identify an event outside of unity",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37240,
+  "secondPos" : 40818,
+  "firstEndPos" : 37298,
+  "secondEndPos" : 40876
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// requires javascript to parse this key. see the documentation for details",
+  "secondLabel" : "/// requires javascript to parse this key. see the documentation for details",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37307,
+  "secondPos" : 40885,
+  "firstEndPos" : 37383,
+  "secondEndPos" : 40961
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37392,
+  "secondPos" : 40970,
   "firstEndPos" : 37406,
   "secondEndPos" : 40984
 }, {
@@ -69609,12 +70423,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets a name for the session to be displayed on the dashboard. If not set, an autogenerated name will be used\n        /// </summary>\n        /// <param name=\"sessionName\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Sets a name for the session to be displayed on the dashboard. If not set, an autogenerated name will be used\n        /// </summary>\n        /// <param name=\"sessionName\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 37887,
   "secondPos" : 41465,
+  "firstEndPos" : 37900,
+  "secondEndPos" : 41478
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets a name for the session to be displayed on the dashboard. If not set, an autogenerated name will be used",
+  "secondLabel" : "/// Sets a name for the session to be displayed on the dashboard. If not set, an autogenerated name will be used",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37909,
+  "secondPos" : 41487,
+  "firstEndPos" : 38021,
+  "secondEndPos" : 41599
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38030,
+  "secondPos" : 41608,
+  "firstEndPos" : 38044,
+  "secondEndPos" : 41622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sessionName\"></param>",
+  "secondLabel" : "/// <param name=\"sessionName\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38053,
+  "secondPos" : 41631,
   "firstEndPos" : 38091,
   "secondEndPos" : 41669
 }, {

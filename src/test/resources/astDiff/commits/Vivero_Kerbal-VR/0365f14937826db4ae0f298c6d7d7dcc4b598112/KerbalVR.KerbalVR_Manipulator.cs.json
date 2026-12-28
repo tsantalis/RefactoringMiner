@@ -342,12 +342,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Manipulator is a GameObject component that represents your VR \"hands\",\n    /// and serves as a storage container for the latest controller device\n    /// button state, tracking position, and rendering.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Manipulator is a GameObject component that represents your VR \"hands\",\n    /// and serves as a storage container for the latest controller device\n    /// button state, tracking position, and rendering.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 110,
   "secondPos" : 110,
+  "firstEndPos" : 123,
+  "secondEndPos" : 123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Manipulator is a GameObject component that represents your VR \"hands\",",
+  "secondLabel" : "/// Manipulator is a GameObject component that represents your VR \"hands\",",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 128,
+  "secondPos" : 128,
+  "firstEndPos" : 202,
+  "secondEndPos" : 202
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and serves as a storage container for the latest controller device",
+  "secondLabel" : "/// and serves as a storage container for the latest controller device",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 207,
+  "secondPos" : 207,
+  "firstEndPos" : 277,
+  "secondEndPos" : 277
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// button state, tracking position, and rendering.",
+  "secondLabel" : "/// button state, tracking position, and rendering.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 282,
+  "secondPos" : 282,
+  "firstEndPos" : 333,
+  "secondEndPos" : 333
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 338,
+  "secondPos" : 338,
   "firstEndPos" : 352,
   "secondEndPos" : 352
 }, {
@@ -14433,12 +14477,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the size of each \"VR hand\".\n        /// </summary>\n        /// <param name=\"size\">Size of the hand, in meters.</param>",
-  "secondLabel" : "/// <summary>\n        /// Sets the size of each \"VR hand\".\n        /// </summary>\n        /// <param name=\"size\">Size of the hand, in meters.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6918,
   "secondPos" : 7293,
+  "firstEndPos" : 6931,
+  "secondEndPos" : 7306
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the size of each \"VR hand\".",
+  "secondLabel" : "/// Sets the size of each \"VR hand\".",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6940,
+  "secondPos" : 7315,
+  "firstEndPos" : 6976,
+  "secondEndPos" : 7351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6985,
+  "secondPos" : 7360,
+  "firstEndPos" : 6999,
+  "secondEndPos" : 7374
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"size\">Size of the hand, in meters.</param>",
+  "secondLabel" : "/// <param name=\"size\">Size of the hand, in meters.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7008,
+  "secondPos" : 7383,
   "firstEndPos" : 7067,
   "secondEndPos" : 7442
 }, {
@@ -14917,12 +14994,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Stores the latest transform and button state information.\n        /// </summary>\n        /// <param name=\"pose\">Updated pose data</param>\n        /// <param name=\"state\">Updated state data</param>",
-  "secondLabel" : "/// <summary>\n        /// Stores the latest transform and button state information.\n        /// </summary>\n        /// <param name=\"pose\">Updated pose data</param>\n        /// <param name=\"state\">Updated state data</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7286,
   "secondPos" : 7661,
+  "firstEndPos" : 7299,
+  "secondEndPos" : 7674
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stores the latest transform and button state information.",
+  "secondLabel" : "/// Stores the latest transform and button state information.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7308,
+  "secondPos" : 7683,
+  "firstEndPos" : 7369,
+  "secondEndPos" : 7744
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7378,
+  "secondPos" : 7753,
+  "firstEndPos" : 7392,
+  "secondEndPos" : 7767
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pose\">Updated pose data</param>",
+  "secondLabel" : "/// <param name=\"pose\">Updated pose data</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7401,
+  "secondPos" : 7776,
+  "firstEndPos" : 7449,
+  "secondEndPos" : 7824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"state\">Updated state data</param>",
+  "secondLabel" : "/// <param name=\"state\">Updated state data</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7458,
+  "secondPos" : 7833,
   "firstEndPos" : 7508,
   "secondEndPos" : 7883
 }, {

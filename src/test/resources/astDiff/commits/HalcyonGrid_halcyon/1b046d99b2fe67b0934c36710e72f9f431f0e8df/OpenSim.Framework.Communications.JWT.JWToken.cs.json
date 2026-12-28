@@ -133,12 +133,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Simplified access to and from a JWT token and the data contained therein.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Simplified access to and from a JWT token and the data contained therein.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 68,
   "secondPos" : 44,
+  "firstEndPos" : 81,
+  "secondEndPos" : 57
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Simplified access to and from a JWT token and the data contained therein.",
+  "secondLabel" : "/// Simplified access to and from a JWT token and the data contained therein.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 86,
+  "secondPos" : 62,
+  "firstEndPos" : 163,
+  "secondEndPos" : 139
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 168,
+  "secondPos" : 144,
   "firstEndPos" : 182,
   "secondEndPos" : 158
 }, {
@@ -3961,12 +3983,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the JWT string as needed for JWT clients.\n        /// </summary>\n        /// <returns>A <see cref=\"T:System.String\"/> that represents the current <see cref=\"T:OpenSim.Framework.Communications.JWT.JWToken\"/>.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Returns the JWT string as needed for JWT clients.\n        /// </summary>\n        /// <returns>A <see cref=\"T:System.String\"/> that represents the current <see cref=\"T:OpenSim.Framework.Communications.JWT.JWToken\"/>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1470,
   "secondPos" : 1446,
+  "firstEndPos" : 1483,
+  "secondEndPos" : 1459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the JWT string as needed for JWT clients.",
+  "secondLabel" : "/// Returns the JWT string as needed for JWT clients.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1492,
+  "secondPos" : 1468,
+  "firstEndPos" : 1545,
+  "secondEndPos" : 1521
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1554,
+  "secondPos" : 1530,
+  "firstEndPos" : 1568,
+  "secondEndPos" : 1544
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"T:System.String\"/> that represents the current <see cref=\"T:OpenSim.Framework.Communications.JWT.JWToken\"/>.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"T:System.String\"/> that represents the current <see cref=\"T:OpenSim.Framework.Communications.JWT.JWToken\"/>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1577,
+  "secondPos" : 1553,
   "firstEndPos" : 1721,
   "secondEndPos" : 1697
 }, {

@@ -1244,12 +1244,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The renderer receives a texture that it will use but not manage\n\t\t/// Should not be disposed.\n\t\t/// </summary>\n\t\t/// <param name=\"textureL\">Texture that should be used with the left eye or common view</param>\n\t\t/// <param name=\"textureR\">Texture that should be used with the right eye, can be null</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// The renderer receives a texture that it will use but not manage\n\t\t/// Should not be disposed.\n\t\t/// </summary>\n\t\t/// <param name=\"textureL\">Texture that should be used with the left eye or common view</param>\n\t\t/// <param name=\"textureR\">Texture that should be used with the right eye, can be null</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 543,
   "secondPos" : 412,
+  "firstEndPos" : 556,
+  "secondEndPos" : 425
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The renderer receives a texture that it will use but not manage",
+  "secondLabel" : "/// The renderer receives a texture that it will use but not manage",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 559,
+  "secondPos" : 428,
+  "firstEndPos" : 626,
+  "secondEndPos" : 495
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Should not be disposed.",
+  "secondLabel" : "/// Should not be disposed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 629,
+  "secondPos" : 498,
+  "firstEndPos" : 656,
+  "secondEndPos" : 525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 659,
+  "secondPos" : 528,
+  "firstEndPos" : 673,
+  "secondEndPos" : 542
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"textureL\">Texture that should be used with the left eye or common view</param>",
+  "secondLabel" : "/// <param name=\"textureL\">Texture that should be used with the left eye or common view</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 676,
+  "secondPos" : 545,
+  "firstEndPos" : 771,
+  "secondEndPos" : 640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"textureR\">Texture that should be used with the right eye, can be null</param>",
+  "secondLabel" : "/// <param name=\"textureR\">Texture that should be used with the right eye, can be null</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 774,
+  "secondPos" : 643,
   "firstEndPos" : 868,
   "secondEndPos" : 737
 }, {
@@ -1409,12 +1464,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The renderer receives a source bitmap and coordinates for viewports in \n\t\t/// </summary>\n\t\t/// <param name=\"bitmap\">Source bitmap with the complete video frame</param>\n\t\t/// <param name=\"coordsL\">Coordinates of the bitmap that should be used with the left eye or common view</param>\n\t\t/// <param name=\"coordsR\">Coordinates of the bitmap that should be used with the right eye, can be null</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// The renderer receives a source bitmap and coordinates for viewports in \n\t\t/// </summary>\n\t\t/// <param name=\"bitmap\">Source bitmap with the complete video frame</param>\n\t\t/// <param name=\"coordsL\">Coordinates of the bitmap that should be used with the left eye or common view</param>\n\t\t/// <param name=\"coordsR\">Coordinates of the bitmap that should be used with the right eye, can be null</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 937,
   "secondPos" : 806,
+  "firstEndPos" : 950,
+  "secondEndPos" : 819
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The renderer receives a source bitmap and coordinates for viewports in ",
+  "secondLabel" : "/// The renderer receives a source bitmap and coordinates for viewports in ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 953,
+  "secondPos" : 822,
+  "firstEndPos" : 1028,
+  "secondEndPos" : 897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1031,
+  "secondPos" : 900,
+  "firstEndPos" : 1045,
+  "secondEndPos" : 914
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"bitmap\">Source bitmap with the complete video frame</param>",
+  "secondLabel" : "/// <param name=\"bitmap\">Source bitmap with the complete video frame</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1048,
+  "secondPos" : 917,
+  "firstEndPos" : 1124,
+  "secondEndPos" : 993
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"coordsL\">Coordinates of the bitmap that should be used with the left eye or common view</param>",
+  "secondLabel" : "/// <param name=\"coordsL\">Coordinates of the bitmap that should be used with the left eye or common view</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1127,
+  "secondPos" : 996,
+  "firstEndPos" : 1239,
+  "secondEndPos" : 1108
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"coordsR\">Coordinates of the bitmap that should be used with the right eye, can be null</param>",
+  "secondLabel" : "/// <param name=\"coordsR\">Coordinates of the bitmap that should be used with the right eye, can be null</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1242,
+  "secondPos" : 1111,
   "firstEndPos" : 1353,
   "secondEndPos" : 1222
 }, {
@@ -1684,12 +1794,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The renderer is instructed that the content previously sent is no more valid and should be discarded.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// The renderer is instructed that the content previously sent is no more valid and should be discarded.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1461,
   "secondPos" : 1330,
+  "firstEndPos" : 1474,
+  "secondEndPos" : 1343
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The renderer is instructed that the content previously sent is no more valid and should be discarded.",
+  "secondLabel" : "/// The renderer is instructed that the content previously sent is no more valid and should be discarded.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1477,
+  "secondPos" : 1346,
+  "firstEndPos" : 1582,
+  "secondEndPos" : 1451
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1585,
+  "secondPos" : 1454,
   "firstEndPos" : 1599,
   "secondEndPos" : 1468
 }, {
@@ -38413,12 +38545,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Texture used with DataRects\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Texture used with DataRects\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13640,
   "secondPos" : 13340,
+  "firstEndPos" : 13653,
+  "secondEndPos" : 13353
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Texture used with DataRects",
+  "secondLabel" : "/// Texture used with DataRects",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13656,
+  "secondPos" : 13356,
+  "firstEndPos" : 13687,
+  "secondEndPos" : 13387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13690,
+  "secondPos" : 13390,
   "firstEndPos" : 13704,
   "secondEndPos" : 13404
 }, {

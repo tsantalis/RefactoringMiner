@@ -2256,12 +2256,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Verifies that BOTH <see cref=\"RecipeOrchestrator\"/> <c>ExecuteAsync</c> overloads\n/// (preset path + options path) actually invoke <c>EnsureOwnerEmailUnique</c>\n/// against the real database. Regression protection against a future change that\n/// silently removes the guard call from one overload.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Verifies that BOTH <see cref=\"RecipeOrchestrator\"/> <c>ExecuteAsync</c> overloads\n/// (preset path + options path) actually invoke <c>EnsureOwnerEmailUnique</c>\n/// against the real database. Regression protection against a future change that\n/// silently removes the guard call from one overload.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 664,
   "secondPos" : 664,
+  "firstEndPos" : 677,
+  "secondEndPos" : 677
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Verifies that BOTH <see cref=\"RecipeOrchestrator\"/> <c>ExecuteAsync</c> overloads",
+  "secondLabel" : "/// Verifies that BOTH <see cref=\"RecipeOrchestrator\"/> <c>ExecuteAsync</c> overloads",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 678,
+  "secondPos" : 678,
+  "firstEndPos" : 763,
+  "secondEndPos" : 763
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (preset path + options path) actually invoke <c>EnsureOwnerEmailUnique</c>",
+  "secondLabel" : "/// (preset path + options path) actually invoke <c>EnsureOwnerEmailUnique</c>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 764,
+  "secondPos" : 764,
+  "firstEndPos" : 842,
+  "secondEndPos" : 842
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// against the real database. Regression protection against a future change that",
+  "secondLabel" : "/// against the real database. Regression protection against a future change that",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 843,
+  "secondPos" : 843,
+  "firstEndPos" : 924,
+  "secondEndPos" : 924
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// silently removes the guard call from one overload.",
+  "secondLabel" : "/// silently removes the guard call from one overload.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 925,
+  "secondPos" : 925,
+  "firstEndPos" : 979,
+  "secondEndPos" : 979
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 980,
+  "secondPos" : 980,
   "firstEndPos" : 994,
   "secondEndPos" : 994
 }, {
@@ -42648,12 +42703,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// An orchestrator whose individual path can run through the commit: the individual overload registers\n    /// the attachment service and license signer as instances, so they cannot be null there.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// An orchestrator whose individual path can run through the commit: the individual overload registers\n    /// the attachment service and license signer as instances, so they cannot be null there.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 19274,
   "secondPos" : 19286,
+  "firstEndPos" : 19287,
+  "secondEndPos" : 19299
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// An orchestrator whose individual path can run through the commit: the individual overload registers",
+  "secondLabel" : "/// An orchestrator whose individual path can run through the commit: the individual overload registers",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19292,
+  "secondPos" : 19304,
+  "firstEndPos" : 19395,
+  "secondEndPos" : 19407
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the attachment service and license signer as instances, so they cannot be null there.",
+  "secondLabel" : "/// the attachment service and license signer as instances, so they cannot be null there.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19400,
+  "secondPos" : 19412,
+  "firstEndPos" : 19489,
+  "secondEndPos" : 19501
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19494,
+  "secondPos" : 19506,
   "firstEndPos" : 19508,
   "secondEndPos" : 19520
 }, {
@@ -44199,12 +44287,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Disables EF's model cache — see the comment where this is wired into <c>AddDbContext</c> above.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Disables EF's model cache — see the comment where this is wired into <c>AddDbContext</c> above.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20207,
   "secondPos" : 20219,
+  "firstEndPos" : 20220,
+  "secondEndPos" : 20232
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disables EF's model cache — see the comment where this is wired into <c>AddDbContext</c> above.",
+  "secondLabel" : "/// Disables EF's model cache — see the comment where this is wired into <c>AddDbContext</c> above.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20225,
+  "secondPos" : 20237,
+  "firstEndPos" : 20324,
+  "secondEndPos" : 20336
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20329,
+  "secondPos" : 20341,
   "firstEndPos" : 20343,
   "secondEndPos" : 20355
 }, {
@@ -44617,12 +44727,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Records the plan types handed to <see cref=\"IOrganizationStripeBillingService.ValidateConfiguration\"/> and,\n    /// when asked, rejects them — standing in for a host whose Stripe configuration is unusable. When\n    /// validation is not rejected, <see cref=\"CreateSubscriptionAsync\"/> records the organization it\n    /// was handed and stamps gateway IDs onto it, standing in for successful Stripe subscription creation.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Records the plan types handed to <see cref=\"IOrganizationStripeBillingService.ValidateConfiguration\"/> and,\n    /// when asked, rejects them — standing in for a host whose Stripe configuration is unusable. When\n    /// validation is not rejected, <see cref=\"CreateSubscriptionAsync\"/> records the organization it\n    /// was handed and stamps gateway IDs onto it, standing in for successful Stripe subscription creation.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20523,
   "secondPos" : 20535,
+  "firstEndPos" : 20536,
+  "secondEndPos" : 20548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Records the plan types handed to <see cref=\"IOrganizationStripeBillingService.ValidateConfiguration\"/> and,",
+  "secondLabel" : "/// Records the plan types handed to <see cref=\"IOrganizationStripeBillingService.ValidateConfiguration\"/> and,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20541,
+  "secondPos" : 20553,
+  "firstEndPos" : 20652,
+  "secondEndPos" : 20664
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// when asked, rejects them — standing in for a host whose Stripe configuration is unusable. When",
+  "secondLabel" : "/// when asked, rejects them — standing in for a host whose Stripe configuration is unusable. When",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20657,
+  "secondPos" : 20669,
+  "firstEndPos" : 20755,
+  "secondEndPos" : 20767
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// validation is not rejected, <see cref=\"CreateSubscriptionAsync\"/> records the organization it",
+  "secondLabel" : "/// validation is not rejected, <see cref=\"CreateSubscriptionAsync\"/> records the organization it",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20760,
+  "secondPos" : 20772,
+  "firstEndPos" : 20857,
+  "secondEndPos" : 20869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// was handed and stamps gateway IDs onto it, standing in for successful Stripe subscription creation.",
+  "secondLabel" : "/// was handed and stamps gateway IDs onto it, standing in for successful Stripe subscription creation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20862,
+  "secondPos" : 20874,
+  "firstEndPos" : 20965,
+  "secondEndPos" : 20977
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20970,
+  "secondPos" : 20982,
   "firstEndPos" : 20984,
   "secondEndPos" : 20996
 }, {
@@ -46399,12 +46564,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Counts <see cref=\"IUserStripeBillingService.ValidateConfiguration\"/> calls and records the users and\n    /// profiles handed to <see cref=\"IUserStripeBillingService.CreateSubscriptionAsync\"/>, stamping gateway IDs\n    /// onto each user — standing in for successful Stripe subscription creation. Throws from either member when\n    /// asked.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Counts <see cref=\"IUserStripeBillingService.ValidateConfiguration\"/> calls and records the users and\n    /// profiles handed to <see cref=\"IUserStripeBillingService.CreateSubscriptionAsync\"/>, stamping gateway IDs\n    /// onto each user — standing in for successful Stripe subscription creation. Throws from either member when\n    /// asked.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 21879,
   "secondPos" : 21891,
+  "firstEndPos" : 21892,
+  "secondEndPos" : 21904
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Counts <see cref=\"IUserStripeBillingService.ValidateConfiguration\"/> calls and records the users and",
+  "secondLabel" : "/// Counts <see cref=\"IUserStripeBillingService.ValidateConfiguration\"/> calls and records the users and",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21897,
+  "secondPos" : 21909,
+  "firstEndPos" : 22001,
+  "secondEndPos" : 22013
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// profiles handed to <see cref=\"IUserStripeBillingService.CreateSubscriptionAsync\"/>, stamping gateway IDs",
+  "secondLabel" : "/// profiles handed to <see cref=\"IUserStripeBillingService.CreateSubscriptionAsync\"/>, stamping gateway IDs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22006,
+  "secondPos" : 22018,
+  "firstEndPos" : 22114,
+  "secondEndPos" : 22126
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// onto each user — standing in for successful Stripe subscription creation. Throws from either member when",
+  "secondLabel" : "/// onto each user — standing in for successful Stripe subscription creation. Throws from either member when",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22119,
+  "secondPos" : 22131,
+  "firstEndPos" : 22227,
+  "secondEndPos" : 22239
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// asked.",
+  "secondLabel" : "/// asked.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22232,
+  "secondPos" : 22244,
+  "firstEndPos" : 22242,
+  "secondEndPos" : 22254
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22247,
+  "secondPos" : 22259,
   "firstEndPos" : 22261,
   "secondEndPos" : 22273
 }, {

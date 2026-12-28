@@ -2135,12 +2135,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The Mixed Reality manager is responsible for coordinating the operation of the Mixed Reality Toolkit.\n    /// It provides a service registry for all active managers that are used within a project as well as providing the active configuration profile for the project.\n    /// The Profile can be swapped out at any time to meet the needs of your project.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The Mixed Reality manager is responsible for coordinating the operation of the Mixed Reality Toolkit.\n    /// It provides a service registry for all active managers that are used within a project as well as providing the active configuration profile for the project.\n    /// The Profile can be swapped out at any time to meet the needs of your project.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 854,
   "secondPos" : 920,
+  "firstEndPos" : 867,
+  "secondEndPos" : 933
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Mixed Reality manager is responsible for coordinating the operation of the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The Mixed Reality manager is responsible for coordinating the operation of the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 872,
+  "secondPos" : 938,
+  "firstEndPos" : 977,
+  "secondEndPos" : 1043
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// It provides a service registry for all active managers that are used within a project as well as providing the active configuration profile for the project.",
+  "secondLabel" : "/// It provides a service registry for all active managers that are used within a project as well as providing the active configuration profile for the project.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 982,
+  "secondPos" : 1048,
+  "firstEndPos" : 1142,
+  "secondEndPos" : 1208
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Profile can be swapped out at any time to meet the needs of your project.",
+  "secondLabel" : "/// The Profile can be swapped out at any time to meet the needs of your project.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1147,
+  "secondPos" : 1213,
+  "firstEndPos" : 1228,
+  "secondEndPos" : 1294
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1233,
+  "secondPos" : 1299,
   "firstEndPos" : 1247,
   "secondEndPos" : 1313
 }, {
@@ -2410,12 +2454,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks if there is a valid instance of the MixedRealityManager, then checks if there\n        /// is there a valid Active Profile on this manager.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks if there is a valid instance of the MixedRealityManager, then checks if there\n        /// is there a valid Active Profile on this manager.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1441,
   "secondPos" : 1507,
+  "firstEndPos" : 1454,
+  "secondEndPos" : 1520
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks if there is a valid instance of the MixedRealityManager, then checks if there",
+  "secondLabel" : "/// Checks if there is a valid instance of the MixedRealityManager, then checks if there",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1463,
+  "secondPos" : 1529,
+  "firstEndPos" : 1551,
+  "secondEndPos" : 1617
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// is there a valid Active Profile on this manager.",
+  "secondLabel" : "/// is there a valid Active Profile on this manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1560,
+  "secondPos" : 1626,
+  "firstEndPos" : 1612,
+  "secondEndPos" : 1678
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1621,
+  "secondPos" : 1687,
   "firstEndPos" : 1635,
   "secondEndPos" : 1701
 }, {
@@ -3070,12 +3147,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The active profile of the Mixed Reality Manager which controls which components are active and their initial configuration.\n        /// *Note configuration is used on project initialization or replacement, changes to properties while it is running has no effect.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The active profile of the Mixed Reality Manager which controls which components are active and their initial configuration.\n        /// *Note configuration is used on project initialization or replacement, changes to properties while it is running has no effect.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2029,
   "secondPos" : 2095,
+  "firstEndPos" : 2042,
+  "secondEndPos" : 2108
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The active profile of the Mixed Reality Manager which controls which components are active and their initial configuration.",
+  "secondLabel" : "/// The active profile of the Mixed Reality Manager which controls which components are active and their initial configuration.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2051,
+  "secondPos" : 2117,
+  "firstEndPos" : 2178,
+  "secondEndPos" : 2244
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// *Note configuration is used on project initialization or replacement, changes to properties while it is running has no effect.",
+  "secondLabel" : "/// *Note configuration is used on project initialization or replacement, changes to properties while it is running has no effect.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2187,
+  "secondPos" : 2253,
+  "firstEndPos" : 2317,
+  "secondEndPos" : 2383
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2326,
+  "secondPos" : 2392,
   "firstEndPos" : 2340,
   "secondEndPos" : 2406
 }, {
@@ -3389,12 +3499,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The public property of the Active Profile, ensuring events are raised on the change of the configuration\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The public property of the Active Profile, ensuring events are raised on the change of the configuration\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2530,
   "secondPos" : 2596,
+  "firstEndPos" : 2543,
+  "secondEndPos" : 2609
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The public property of the Active Profile, ensuring events are raised on the change of the configuration",
+  "secondLabel" : "/// The public property of the Active Profile, ensuring events are raised on the change of the configuration",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2552,
+  "secondPos" : 2618,
+  "firstEndPos" : 2660,
+  "secondEndPos" : 2726
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2669,
+  "secondPos" : 2735,
   "firstEndPos" : 2683,
   "secondEndPos" : 2749
 }, {
@@ -4302,12 +4434,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// When a configuration Profile is replaced with a new configuration, force all managers to reset and read the new values\n        /// </summary>\n        /// <param name=\"profile\"></param>",
-  "secondLabel" : "/// <summary>\n        /// When a configuration Profile is replaced with a new configuration, force all managers to reset and read the new values\n        /// </summary>\n        /// <param name=\"profile\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3227,
   "secondPos" : 3293,
+  "firstEndPos" : 3240,
+  "secondEndPos" : 3306
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When a configuration Profile is replaced with a new configuration, force all managers to reset and read the new values",
+  "secondLabel" : "/// When a configuration Profile is replaced with a new configuration, force all managers to reset and read the new values",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3249,
+  "secondPos" : 3315,
+  "firstEndPos" : 3371,
+  "secondEndPos" : 3437
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3380,
+  "secondPos" : 3446,
+  "firstEndPos" : 3394,
+  "secondEndPos" : 3460
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"profile\"></param>",
+  "secondLabel" : "/// <param name=\"profile\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3403,
+  "secondPos" : 3469,
   "firstEndPos" : 3437,
   "secondEndPos" : 3503
 }, {
@@ -5226,12 +5391,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Local component registry for the Mixed Reality Manager, to allow runtime use of the Manager.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Local component registry for the Mixed Reality Manager, to allow runtime use of the Manager.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4016,
   "secondPos" : 4082,
+  "firstEndPos" : 4029,
+  "secondEndPos" : 4095
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Local component registry for the Mixed Reality Manager, to allow runtime use of the Manager.",
+  "secondLabel" : "/// Local component registry for the Mixed Reality Manager, to allow runtime use of the Manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4038,
+  "secondPos" : 4104,
+  "firstEndPos" : 4134,
+  "secondEndPos" : 4200
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4143,
+  "secondPos" : 4209,
   "firstEndPos" : 4157,
   "secondEndPos" : 4223
 }, {
@@ -5853,12 +6040,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Function called when the instance is assigned.\n        /// Once all managers are registered and properties updated, the Mixed Reality Manager will initialize all active managers.\n        /// This ensures all managers can reference each other once started.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Function called when the instance is assigned.\n        /// Once all managers are registered and properties updated, the Mixed Reality Manager will initialize all active managers.\n        /// This ensures all managers can reference each other once started.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4418,
   "secondPos" : 4484,
+  "firstEndPos" : 4431,
+  "secondEndPos" : 4497
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Function called when the instance is assigned.",
+  "secondLabel" : "/// Function called when the instance is assigned.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4440,
+  "secondPos" : 4506,
+  "firstEndPos" : 4490,
+  "secondEndPos" : 4556
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Once all managers are registered and properties updated, the Mixed Reality Manager will initialize all active managers.",
+  "secondLabel" : "/// Once all managers are registered and properties updated, the Mixed Reality Manager will initialize all active managers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4499,
+  "secondPos" : 4565,
+  "firstEndPos" : 4622,
+  "secondEndPos" : 4688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This ensures all managers can reference each other once started.",
+  "secondLabel" : "/// This ensures all managers can reference each other once started.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4631,
+  "secondPos" : 4697,
+  "firstEndPos" : 4699,
+  "secondEndPos" : 4765
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4708,
+  "secondPos" : 4774,
   "firstEndPos" : 4722,
   "secondEndPos" : 4788
 }, {
@@ -11166,12 +11397,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the Singleton instance of the classes type.\n        /// If no instance is found, then we search for an instance in the scene.\n        /// If more than one instance is found, we throw an error and no instance is returned.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns the Singleton instance of the classes type.\n        /// If no instance is found, then we search for an instance in the scene.\n        /// If more than one instance is found, we throw an error and no instance is returned.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8488,
   "secondPos" : 8554,
+  "firstEndPos" : 8501,
+  "secondEndPos" : 8567
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the Singleton instance of the classes type.",
+  "secondLabel" : "/// Returns the Singleton instance of the classes type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8510,
+  "secondPos" : 8576,
+  "firstEndPos" : 8565,
+  "secondEndPos" : 8631
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If no instance is found, then we search for an instance in the scene.",
+  "secondLabel" : "/// If no instance is found, then we search for an instance in the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8574,
+  "secondPos" : 8640,
+  "firstEndPos" : 8647,
+  "secondEndPos" : 8713
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If more than one instance is found, we throw an error and no instance is returned.",
+  "secondLabel" : "/// If more than one instance is found, we throw an error and no instance is returned.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8656,
+  "secondPos" : 8722,
+  "firstEndPos" : 8742,
+  "secondEndPos" : 8808
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8751,
+  "secondPos" : 8817,
   "firstEndPos" : 8765,
   "secondEndPos" : 8831
 }, {
@@ -13388,12 +13663,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Flag to search for instance the first time Instance property is called.\n        /// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Flag to search for instance the first time Instance property is called.\n        /// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9893,
   "secondPos" : 9959,
+  "firstEndPos" : 9906,
+  "secondEndPos" : 9972
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Flag to search for instance the first time Instance property is called.",
+  "secondLabel" : "/// Flag to search for instance the first time Instance property is called.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9915,
+  "secondPos" : 9981,
+  "firstEndPos" : 9990,
+  "secondEndPos" : 10056
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.",
+  "secondLabel" : "/// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9999,
+  "secondPos" : 10065,
+  "firstEndPos" : 10096,
+  "secondEndPos" : 10162
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10105,
+  "secondPos" : 10171,
   "firstEndPos" : 10119,
   "secondEndPos" : 10185
 }, {
@@ -13553,12 +13861,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Expose an assertion whether the MixedRealityManager class is initialized.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Expose an assertion whether the MixedRealityManager class is initialized.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10243,
   "secondPos" : 10309,
+  "firstEndPos" : 10256,
+  "secondEndPos" : 10322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Expose an assertion whether the MixedRealityManager class is initialized.",
+  "secondLabel" : "/// Expose an assertion whether the MixedRealityManager class is initialized.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10265,
+  "secondPos" : 10331,
+  "firstEndPos" : 10342,
+  "secondEndPos" : 10408
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10351,
+  "secondPos" : 10417,
   "firstEndPos" : 10365,
   "secondEndPos" : 10431
 }, {
@@ -13905,12 +14235,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns whether the instance has been initialized or not.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns whether the instance has been initialized or not.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10538,
   "secondPos" : 10604,
+  "firstEndPos" : 10551,
+  "secondEndPos" : 10617
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns whether the instance has been initialized or not.",
+  "secondLabel" : "/// Returns whether the instance has been initialized or not.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10560,
+  "secondPos" : 10626,
+  "firstEndPos" : 10621,
+  "secondEndPos" : 10687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10630,
+  "secondPos" : 10696,
   "firstEndPos" : 10644,
   "secondEndPos" : 10710
 }, {
@@ -14070,12 +14422,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Static function to determine if the MixedRealityManager class has been initialized or not.\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Static function to determine if the MixedRealityManager class has been initialized or not.\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10716,
   "secondPos" : 10782,
+  "firstEndPos" : 10729,
+  "secondEndPos" : 10795
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Static function to determine if the MixedRealityManager class has been initialized or not.",
+  "secondLabel" : "/// Static function to determine if the MixedRealityManager class has been initialized or not.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10738,
+  "secondPos" : 10804,
+  "firstEndPos" : 10832,
+  "secondEndPos" : 10898
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10841,
+  "secondPos" : 10907,
+  "firstEndPos" : 10855,
+  "secondEndPos" : 10921
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10864,
+  "secondPos" : 10930,
   "firstEndPos" : 10887,
   "secondEndPos" : 10953
 }, {
@@ -14378,12 +14763,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Lock property for the Mixed Reality Manager to prevent reinitialization\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Lock property for the Mixed Reality Manager to prevent reinitialization\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11171,
   "secondPos" : 11237,
+  "firstEndPos" : 11184,
+  "secondEndPos" : 11250
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Lock property for the Mixed Reality Manager to prevent reinitialization",
+  "secondLabel" : "/// Lock property for the Mixed Reality Manager to prevent reinitialization",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11193,
+  "secondPos" : 11259,
+  "firstEndPos" : 11268,
+  "secondEndPos" : 11334
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11277,
+  "secondPos" : 11343,
   "firstEndPos" : 11291,
   "secondEndPos" : 11357
 }, {
@@ -16633,12 +17040,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Base Awake method that sets the Singleton's unique instance.\n        /// Called by Unity when initializing a MonoBehaviour.\n        /// Scripts that extend Singleton should be sure to call base.Awake() unless they want\n        /// lazy initialization\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Base Awake method that sets the Singleton's unique instance.\n        /// Called by Unity when initializing a MonoBehaviour.\n        /// Scripts that extend Singleton should be sure to call base.Awake() unless they want\n        /// lazy initialization\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12488,
   "secondPos" : 12554,
+  "firstEndPos" : 12501,
+  "secondEndPos" : 12567
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Base Awake method that sets the Singleton's unique instance.",
+  "secondLabel" : "/// Base Awake method that sets the Singleton's unique instance.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12510,
+  "secondPos" : 12576,
+  "firstEndPos" : 12574,
+  "secondEndPos" : 12640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by Unity when initializing a MonoBehaviour.",
+  "secondLabel" : "/// Called by Unity when initializing a MonoBehaviour.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12583,
+  "secondPos" : 12649,
+  "firstEndPos" : 12637,
+  "secondEndPos" : 12703
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Scripts that extend Singleton should be sure to call base.Awake() unless they want",
+  "secondLabel" : "/// Scripts that extend Singleton should be sure to call base.Awake() unless they want",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12646,
+  "secondPos" : 12712,
+  "firstEndPos" : 12732,
+  "secondEndPos" : 12798
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// lazy initialization",
+  "secondLabel" : "/// lazy initialization",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12741,
+  "secondPos" : 12807,
+  "firstEndPos" : 12764,
+  "secondEndPos" : 12830
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12773,
+  "secondPos" : 12839,
   "firstEndPos" : 12787,
   "secondEndPos" : 12853
 }, {
@@ -17722,12 +18184,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The MonoBehaviour OnEnable event, which is then circulated to all active managers\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The MonoBehaviour OnEnable event, which is then circulated to all active managers\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13427,
   "secondPos" : 13493,
+  "firstEndPos" : 13440,
+  "secondEndPos" : 13506
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The MonoBehaviour OnEnable event, which is then circulated to all active managers",
+  "secondLabel" : "/// The MonoBehaviour OnEnable event, which is then circulated to all active managers",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13449,
+  "secondPos" : 13515,
+  "firstEndPos" : 13534,
+  "secondEndPos" : 13600
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13543,
+  "secondPos" : 13609,
   "firstEndPos" : 13557,
   "secondEndPos" : 13623
 }, {
@@ -17931,12 +18415,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The MonoBehaviour Update event, which is then circulated to all active managers\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The MonoBehaviour Update event, which is then circulated to all active managers\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13652,
   "secondPos" : 13718,
+  "firstEndPos" : 13665,
+  "secondEndPos" : 13731
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The MonoBehaviour Update event, which is then circulated to all active managers",
+  "secondLabel" : "/// The MonoBehaviour Update event, which is then circulated to all active managers",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13674,
+  "secondPos" : 13740,
+  "firstEndPos" : 13757,
+  "secondEndPos" : 13823
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13766,
+  "secondPos" : 13832,
   "firstEndPos" : 13780,
   "secondEndPos" : 13846
 }, {
@@ -18140,12 +18646,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The MonoBehaviour OnDisable event, which is then circulated to all active managers\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The MonoBehaviour OnDisable event, which is then circulated to all active managers\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13873,
   "secondPos" : 13939,
+  "firstEndPos" : 13886,
+  "secondEndPos" : 13952
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The MonoBehaviour OnDisable event, which is then circulated to all active managers",
+  "secondLabel" : "/// The MonoBehaviour OnDisable event, which is then circulated to all active managers",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13895,
+  "secondPos" : 13961,
+  "firstEndPos" : 13981,
+  "secondEndPos" : 14047
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13990,
+  "secondPos" : 14056,
   "firstEndPos" : 14004,
   "secondEndPos" : 14070
 }, {
@@ -18349,12 +18877,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The MonoBehaviour Destroy event, which is then circulated to all active managers prior to the Mixed Reality Manager being destroyed\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The MonoBehaviour Destroy event, which is then circulated to all active managers prior to the Mixed Reality Manager being destroyed\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14101,
   "secondPos" : 14167,
+  "firstEndPos" : 14114,
+  "secondEndPos" : 14180
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The MonoBehaviour Destroy event, which is then circulated to all active managers prior to the Mixed Reality Manager being destroyed",
+  "secondLabel" : "/// The MonoBehaviour Destroy event, which is then circulated to all active managers prior to the Mixed Reality Manager being destroyed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14123,
+  "secondPos" : 14189,
+  "firstEndPos" : 14258,
+  "secondEndPos" : 14324
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14267,
+  "secondPos" : 14333,
   "firstEndPos" : 14281,
   "secondEndPos" : 14347
 }, {
@@ -18921,12 +19471,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add a new manager to the Mixed Reality Manager active Manager registry.\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be managed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"manager\">The Instance of the manager class to register</param>",
-  "secondLabel" : "/// <summary>\n        /// Add a new manager to the Mixed Reality Manager active Manager registry.\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be managed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"manager\">The Instance of the manager class to register</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14658,
   "secondPos" : 14724,
+  "firstEndPos" : 14671,
+  "secondEndPos" : 14737
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add a new manager to the Mixed Reality Manager active Manager registry.",
+  "secondLabel" : "/// Add a new manager to the Mixed Reality Manager active Manager registry.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14680,
+  "secondPos" : 14746,
+  "firstEndPos" : 14755,
+  "secondEndPos" : 14821
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14764,
+  "secondPos" : 14830,
+  "firstEndPos" : 14778,
+  "secondEndPos" : 14844
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be managed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be managed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14787,
+  "secondPos" : 14853,
+  "firstEndPos" : 14900,
+  "secondEndPos" : 14966
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"manager\">The Instance of the manager class to register</param>",
+  "secondLabel" : "/// <param name=\"manager\">The Instance of the manager class to register</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14909,
+  "secondPos" : 14975,
   "firstEndPos" : 14988,
   "secondEndPos" : 15054
 }, {
@@ -22331,12 +22925,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic function used to retrieve a manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <returns>The instance of the manager class that is registered with the selected Interface</returns>",
-  "secondLabel" : "/// <summary>\n        /// Generic function used to retrieve a manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <returns>The instance of the manager class that is registered with the selected Interface</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16474,
   "secondPos" : 16540,
+  "firstEndPos" : 16487,
+  "secondEndPos" : 16553
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic function used to retrieve a manager from the Mixed Reality Manager active manager registry",
+  "secondLabel" : "/// Generic function used to retrieve a manager from the Mixed Reality Manager active manager registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16496,
+  "secondPos" : 16562,
+  "firstEndPos" : 16598,
+  "secondEndPos" : 16664
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16607,
+  "secondPos" : 16673,
+  "firstEndPos" : 16621,
+  "secondEndPos" : 16687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16630,
+  "secondPos" : 16696,
+  "firstEndPos" : 16739,
+  "secondEndPos" : 16805
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "secondLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16748,
+  "secondPos" : 16814,
+  "firstEndPos" : 16853,
+  "secondEndPos" : 16919
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The instance of the manager class that is registered with the selected Interface</returns>",
+  "secondLabel" : "/// <returns>The instance of the manager class that is registered with the selected Interface</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16862,
+  "secondPos" : 16928,
   "firstEndPos" : 16965,
   "secondEndPos" : 17031
 }, {
@@ -22716,12 +23365,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve a manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <returns>The Mixed Reality manager of the specified type</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve a manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <returns>The Mixed Reality manager of the specified type</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17104,
   "secondPos" : 17170,
+  "firstEndPos" : 17117,
+  "secondEndPos" : 17183
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve a manager from the Mixed Reality Manager active manager registry",
+  "secondLabel" : "/// Retrieve a manager from the Mixed Reality Manager active manager registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17126,
+  "secondPos" : 17192,
+  "firstEndPos" : 17203,
+  "secondEndPos" : 17269
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17212,
+  "secondPos" : 17278,
+  "firstEndPos" : 17226,
+  "secondEndPos" : 17292
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17235,
+  "secondPos" : 17301,
+  "firstEndPos" : 17350,
+  "secondEndPos" : 17416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The Mixed Reality manager of the specified type</returns>",
+  "secondLabel" : "/// <returns>The Mixed Reality manager of the specified type</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17359,
+  "secondPos" : 17425,
   "firstEndPos" : 17429,
   "secondEndPos" : 17495
 }, {
@@ -24718,12 +25411,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve a manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>\n        /// <returns>The Mixed Reality manager of the specified type</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve a manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>\n        /// <returns>The Mixed Reality manager of the specified type</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 18270,
   "secondPos" : 18336,
+  "firstEndPos" : 18283,
+  "secondEndPos" : 18349
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve a manager from the Mixed Reality Manager active manager registry",
+  "secondLabel" : "/// Retrieve a manager from the Mixed Reality Manager active manager registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18292,
+  "secondPos" : 18358,
+  "firstEndPos" : 18369,
+  "secondEndPos" : 18435
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18378,
+  "secondPos" : 18444,
+  "firstEndPos" : 18392,
+  "secondEndPos" : 18458
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18401,
+  "secondPos" : 18467,
+  "firstEndPos" : 18516,
+  "secondEndPos" : 18582
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "secondLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18525,
+  "secondPos" : 18591,
+  "firstEndPos" : 18591,
+  "secondEndPos" : 18657
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The Mixed Reality manager of the specified type</returns>",
+  "secondLabel" : "/// <returns>The Mixed Reality manager of the specified type</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18600,
+  "secondPos" : 18666,
   "firstEndPos" : 18670,
   "secondEndPos" : 18736
 }, {
@@ -27050,12 +27798,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove all managers from the Mixed Reality Manager active manager registry for a given type\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
-  "secondLabel" : "/// <summary>\n        /// Remove all managers from the Mixed Reality Manager active manager registry for a given type\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 19668,
   "secondPos" : 19734,
+  "firstEndPos" : 19681,
+  "secondEndPos" : 19747
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove all managers from the Mixed Reality Manager active manager registry for a given type",
+  "secondLabel" : "/// Remove all managers from the Mixed Reality Manager active manager registry for a given type",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19690,
+  "secondPos" : 19756,
+  "firstEndPos" : 19785,
+  "secondEndPos" : 19851
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19794,
+  "secondPos" : 19860,
+  "firstEndPos" : 19808,
+  "secondEndPos" : 19874
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19817,
+  "secondPos" : 19883,
   "firstEndPos" : 19930,
   "secondEndPos" : 19996
 }, {
@@ -28667,12 +29448,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove managers from the Mixed Reality Manager active manager registry for a given type and name\n        /// Name is only supported for Mixed Reality runtime components\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">The name of the manager to be removed. (Only for runtime components) </param>",
-  "secondLabel" : "/// <summary>\n        /// Remove managers from the Mixed Reality Manager active manager registry for a given type and name\n        /// Name is only supported for Mixed Reality runtime components\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">The name of the manager to be removed. (Only for runtime components) </param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20562,
   "secondPos" : 20628,
+  "firstEndPos" : 20575,
+  "secondEndPos" : 20641
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove managers from the Mixed Reality Manager active manager registry for a given type and name",
+  "secondLabel" : "/// Remove managers from the Mixed Reality Manager active manager registry for a given type and name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20584,
+  "secondPos" : 20650,
+  "firstEndPos" : 20684,
+  "secondEndPos" : 20750
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Name is only supported for Mixed Reality runtime components",
+  "secondLabel" : "/// Name is only supported for Mixed Reality runtime components",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20693,
+  "secondPos" : 20759,
+  "firstEndPos" : 20756,
+  "secondEndPos" : 20822
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20765,
+  "secondPos" : 20831,
+  "firstEndPos" : 20779,
+  "secondEndPos" : 20845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20788,
+  "secondPos" : 20854,
+  "firstEndPos" : 20901,
+  "secondEndPos" : 20967
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"managerName\">The name of the manager to be removed. (Only for runtime components) </param>",
+  "secondLabel" : "/// <param name=\"managerName\">The name of the manager to be removed. (Only for runtime components) </param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20910,
+  "secondPos" : 20976,
   "firstEndPos" : 21017,
   "secondEndPos" : 21083
 }, {
@@ -30834,12 +31670,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Disable all managers in the Mixed Reality Manager active manager registry for a given type\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
-  "secondLabel" : "/// <summary>\n        /// Disable all managers in the Mixed Reality Manager active manager registry for a given type\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 21813,
   "secondPos" : 21879,
+  "firstEndPos" : 21826,
+  "secondEndPos" : 21892
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disable all managers in the Mixed Reality Manager active manager registry for a given type",
+  "secondLabel" : "/// Disable all managers in the Mixed Reality Manager active manager registry for a given type",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21835,
+  "secondPos" : 21901,
+  "firstEndPos" : 21929,
+  "secondEndPos" : 21995
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21938,
+  "secondPos" : 22004,
+  "firstEndPos" : 21952,
+  "secondEndPos" : 22018
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21961,
+  "secondPos" : 22027,
   "firstEndPos" : 22074,
   "secondEndPos" : 22140
 }, {
@@ -32055,12 +32924,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Disable a specific manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>",
-  "secondLabel" : "/// <summary>\n        /// Disable a specific manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 22524,
   "secondPos" : 22590,
+  "firstEndPos" : 22537,
+  "secondEndPos" : 22603
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disable a specific manager from the Mixed Reality Manager active manager registry",
+  "secondLabel" : "/// Disable a specific manager from the Mixed Reality Manager active manager registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22546,
+  "secondPos" : 22612,
+  "firstEndPos" : 22631,
+  "secondEndPos" : 22697
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22640,
+  "secondPos" : 22706,
+  "firstEndPos" : 22654,
+  "secondEndPos" : 22720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22663,
+  "secondPos" : 22729,
+  "firstEndPos" : 22776,
+  "secondEndPos" : 22842
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "secondLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22785,
+  "secondPos" : 22851,
   "firstEndPos" : 22851,
   "secondEndPos" : 22917
 }, {
@@ -33727,12 +34640,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Enable all managers in the Mixed Reality Manager active manager registry for a given type\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
-  "secondLabel" : "/// <summary>\n        /// Enable all managers in the Mixed Reality Manager active manager registry for a given type\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23443,
   "secondPos" : 23509,
+  "firstEndPos" : 23456,
+  "secondEndPos" : 23522
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enable all managers in the Mixed Reality Manager active manager registry for a given type",
+  "secondLabel" : "/// Enable all managers in the Mixed Reality Manager active manager registry for a given type",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23465,
+  "secondPos" : 23531,
+  "firstEndPos" : 23558,
+  "secondEndPos" : 23624
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23567,
+  "secondPos" : 23633,
+  "firstEndPos" : 23581,
+  "secondEndPos" : 23647
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23590,
+  "secondPos" : 23656,
   "firstEndPos" : 23703,
   "secondEndPos" : 23769
 }, {
@@ -34948,12 +35894,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Enable a specific manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>",
-  "secondLabel" : "/// <summary>\n        /// Enable a specific manager from the Mixed Reality Manager active manager registry\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 24150,
   "secondPos" : 24216,
+  "firstEndPos" : 24163,
+  "secondEndPos" : 24229
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enable a specific manager from the Mixed Reality Manager active manager registry",
+  "secondLabel" : "/// Enable a specific manager from the Mixed Reality Manager active manager registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24172,
+  "secondPos" : 24238,
+  "firstEndPos" : 24256,
+  "secondEndPos" : 24322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24265,
+  "secondPos" : 24331,
+  "firstEndPos" : 24279,
+  "secondEndPos" : 24345
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24288,
+  "secondPos" : 24354,
+  "firstEndPos" : 24401,
+  "secondEndPos" : 24467
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "secondLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24410,
+  "secondPos" : 24476,
   "firstEndPos" : 24476,
   "secondEndPos" : 24542
 }, {
@@ -36686,12 +37676,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <returns>An array of Managers that meet the search criteria</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <returns>An array of Managers that meet the search criteria</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 25161,
   "secondPos" : 25227,
+  "firstEndPos" : 25174,
+  "secondEndPos" : 25240
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name",
+  "secondLabel" : "/// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25183,
+  "secondPos" : 25249,
+  "firstEndPos" : 25301,
+  "secondEndPos" : 25367
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25310,
+  "secondPos" : 25376,
+  "firstEndPos" : 25324,
+  "secondEndPos" : 25390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25333,
+  "secondPos" : 25399,
+  "firstEndPos" : 25448,
+  "secondEndPos" : 25514
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>An array of Managers that meet the search criteria</returns>",
+  "secondLabel" : "/// <returns>An array of Managers that meet the search criteria</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25457,
+  "secondPos" : 25523,
   "firstEndPos" : 25530,
   "secondEndPos" : 25596
 }, {
@@ -37434,12 +38468,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>\n        /// <returns>An array of Managers that meet the search criteria</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name\n        /// </summary>\n        /// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>\n        /// <returns>An array of Managers that meet the search criteria</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 25766,
   "secondPos" : 25832,
+  "firstEndPos" : 25779,
+  "secondEndPos" : 25845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name",
+  "secondLabel" : "/// Retrieve all managers from the Mixed Reality Manager active manager registry for a given type and an optional name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25788,
+  "secondPos" : 25854,
+  "firstEndPos" : 25906,
+  "secondEndPos" : 25972
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25915,
+  "secondPos" : 25981,
+  "firstEndPos" : 25929,
+  "secondEndPos" : 25995
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"type\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25938,
+  "secondPos" : 26004,
+  "firstEndPos" : 26053,
+  "secondEndPos" : 26119
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "secondLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26062,
+  "secondPos" : 26128,
+  "firstEndPos" : 26128,
+  "secondEndPos" : 26194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>An array of Managers that meet the search criteria</returns>",
+  "secondLabel" : "/// <returns>An array of Managers that meet the search criteria</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26137,
+  "secondPos" : 26203,
   "firstEndPos" : 26210,
   "secondEndPos" : 26276
 }, {
@@ -47125,12 +48214,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic function used to interrogate the Mixed Reality Manager active manager registry for the existence of a manager\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <returns>True, there is a manager registered with the selected interface, False, no manager found for that interface</returns>",
-  "secondLabel" : "/// <summary>\n        /// Generic function used to interrogate the Mixed Reality Manager active manager registry for the existence of a manager\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <returns>True, there is a manager registered with the selected interface, False, no manager found for that interface</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 31559,
   "secondPos" : 31625,
+  "firstEndPos" : 31572,
+  "secondEndPos" : 31638
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic function used to interrogate the Mixed Reality Manager active manager registry for the existence of a manager",
+  "secondLabel" : "/// Generic function used to interrogate the Mixed Reality Manager active manager registry for the existence of a manager",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31581,
+  "secondPos" : 31647,
+  "firstEndPos" : 31702,
+  "secondEndPos" : 31768
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31711,
+  "secondPos" : 31777,
+  "firstEndPos" : 31725,
+  "secondEndPos" : 31791
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31734,
+  "secondPos" : 31800,
+  "firstEndPos" : 31843,
+  "secondEndPos" : 31909
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "secondLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31852,
+  "secondPos" : 31918,
+  "firstEndPos" : 31957,
+  "secondEndPos" : 32023
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, there is a manager registered with the selected interface, False, no manager found for that interface</returns>",
+  "secondLabel" : "/// <returns>True, there is a manager registered with the selected interface, False, no manager found for that interface</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31966,
+  "secondPos" : 32032,
   "firstEndPos" : 32096,
   "secondEndPos" : 32162
 }, {
@@ -48456,12 +49600,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve the first component from the registry that meets the selected type\n        /// </summary>\n        /// <param name=\"type\">Interface type of the component being requested</param>\n        /// <param name=\"manager\">return parameter of the function</param>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve the first component from the registry that meets the selected type\n        /// </summary>\n        /// <param name=\"type\">Interface type of the component being requested</param>\n        /// <param name=\"manager\">return parameter of the function</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 32617,
   "secondPos" : 32683,
+  "firstEndPos" : 32630,
+  "secondEndPos" : 32696
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve the first component from the registry that meets the selected type",
+  "secondLabel" : "/// Retrieve the first component from the registry that meets the selected type",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32639,
+  "secondPos" : 32705,
+  "firstEndPos" : 32718,
+  "secondEndPos" : 32784
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32727,
+  "secondPos" : 32793,
+  "firstEndPos" : 32741,
+  "secondEndPos" : 32807
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">Interface type of the component being requested</param>",
+  "secondLabel" : "/// <param name=\"type\">Interface type of the component being requested</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32750,
+  "secondPos" : 32816,
+  "firstEndPos" : 32828,
+  "secondEndPos" : 32894
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"manager\">return parameter of the function</param>",
+  "secondLabel" : "/// <param name=\"manager\">return parameter of the function</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32837,
+  "secondPos" : 32903,
   "firstEndPos" : 32903,
   "secondEndPos" : 32969
 }, {
@@ -50524,12 +51712,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve the first component from the registry that meets the selected type and name\n        /// </summary>\n        /// <param name=\"type\">Interface type of the component being requested</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>\n        /// <param name=\"manager\">return parameter of the function</param>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve the first component from the registry that meets the selected type and name\n        /// </summary>\n        /// <param name=\"type\">Interface type of the component being requested</param>\n        /// <param name=\"managerName\">Name of the specific manager</param>\n        /// <param name=\"manager\">return parameter of the function</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 33635,
   "secondPos" : 33701,
+  "firstEndPos" : 33648,
+  "secondEndPos" : 33714
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve the first component from the registry that meets the selected type and name",
+  "secondLabel" : "/// Retrieve the first component from the registry that meets the selected type and name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33657,
+  "secondPos" : 33723,
+  "firstEndPos" : 33745,
+  "secondEndPos" : 33811
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33754,
+  "secondPos" : 33820,
+  "firstEndPos" : 33768,
+  "secondEndPos" : 33834
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">Interface type of the component being requested</param>",
+  "secondLabel" : "/// <param name=\"type\">Interface type of the component being requested</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33777,
+  "secondPos" : 33843,
+  "firstEndPos" : 33855,
+  "secondEndPos" : 33921
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "secondLabel" : "/// <param name=\"managerName\">Name of the specific manager</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33864,
+  "secondPos" : 33930,
+  "firstEndPos" : 33930,
+  "secondEndPos" : 33996
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"manager\">return parameter of the function</param>",
+  "secondLabel" : "/// <param name=\"manager\">return parameter of the function</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33939,
+  "secondPos" : 34005,
   "firstEndPos" : 34005,
   "secondEndPos" : 34071
 }, {

@@ -430,12 +430,111 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// SpeechInputSource allows you to specify keywords and methods in the Unity\n    /// Inspector, instead of registering them explicitly in code.\n    /// This also includes a setting to either automatically start the\n    /// keyword recognizer or allow your code to start it.\n    ///\n    /// IMPORTANT: Please make sure to add the microphone capability in your app, in Unity under\n    /// Edit -> Project Settings -> Player -> Settings for Windows Store -> Publishing Settings -> Capabilities\n    /// or in your Visual Studio Package.appxmanifest capabilities.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// SpeechInputSource allows you to specify keywords and methods in the Unity\n    /// Inspector, instead of registering them explicitly in code.\n    /// This also includes a setting to either automatically start the\n    /// keyword recognizer or allow your code to start it.\n    ///\n    /// IMPORTANT: Please make sure to add the microphone capability in your app, in Unity under\n    /// Edit -> Project Settings -> Player -> Settings for Windows Store -> Publishing Settings -> Capabilities\n    /// or in your Visual Studio Package.appxmanifest capabilities.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 376,
   "secondPos" : 315,
+  "firstEndPos" : 389,
+  "secondEndPos" : 328
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// SpeechInputSource allows you to specify keywords and methods in the Unity",
+  "secondLabel" : "/// SpeechInputSource allows you to specify keywords and methods in the Unity",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 394,
+  "secondPos" : 333,
+  "firstEndPos" : 471,
+  "secondEndPos" : 410
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Inspector, instead of registering them explicitly in code.",
+  "secondLabel" : "/// Inspector, instead of registering them explicitly in code.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 476,
+  "secondPos" : 415,
+  "firstEndPos" : 538,
+  "secondEndPos" : 477
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This also includes a setting to either automatically start the",
+  "secondLabel" : "/// This also includes a setting to either automatically start the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 543,
+  "secondPos" : 482,
+  "firstEndPos" : 609,
+  "secondEndPos" : 548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// keyword recognizer or allow your code to start it.",
+  "secondLabel" : "/// keyword recognizer or allow your code to start it.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 614,
+  "secondPos" : 553,
+  "firstEndPos" : 668,
+  "secondEndPos" : 607
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 673,
+  "secondPos" : 612,
+  "firstEndPos" : 676,
+  "secondEndPos" : 615
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// IMPORTANT: Please make sure to add the microphone capability in your app, in Unity under",
+  "secondLabel" : "/// IMPORTANT: Please make sure to add the microphone capability in your app, in Unity under",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 681,
+  "secondPos" : 620,
+  "firstEndPos" : 773,
+  "secondEndPos" : 712
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Edit -> Project Settings -> Player -> Settings for Windows Store -> Publishing Settings -> Capabilities",
+  "secondLabel" : "/// Edit -> Project Settings -> Player -> Settings for Windows Store -> Publishing Settings -> Capabilities",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 778,
+  "secondPos" : 717,
+  "firstEndPos" : 885,
+  "secondEndPos" : 824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// or in your Visual Studio Package.appxmanifest capabilities.",
+  "secondLabel" : "/// or in your Visual Studio Package.appxmanifest capabilities.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 890,
+  "secondPos" : 829,
+  "firstEndPos" : 953,
+  "secondEndPos" : 892
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 958,
+  "secondPos" : 897,
   "firstEndPos" : 972,
   "secondEndPos" : 911
 }, {
@@ -1178,12 +1277,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Keywords are persistent across all scenes.  This Speech Input Source instance will not be destroyed when loading a new scene.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Keywords are persistent across all scenes.  This Speech Input Source instance will not be destroyed when loading a new scene.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1305,
   "secondPos" : 987,
+  "firstEndPos" : 1318,
+  "secondEndPos" : 1000
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Keywords are persistent across all scenes.  This Speech Input Source instance will not be destroyed when loading a new scene.",
+  "secondLabel" : "/// Keywords are persistent across all scenes.  This Speech Input Source instance will not be destroyed when loading a new scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1327,
+  "secondPos" : 1009,
+  "firstEndPos" : 1456,
+  "secondEndPos" : 1138
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1465,
+  "secondPos" : 1147,
   "firstEndPos" : 1479,
   "secondEndPos" : 1161
 }, {
@@ -6843,12 +6964,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Make sure the keyword recognizer is off, then start it.\n        /// Otherwise, leave it alone because it's already in the desired state.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Make sure the keyword recognizer is off, then start it.\n        /// Otherwise, leave it alone because it's already in the desired state.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 4998,
   "secondPos" : 4677,
+  "firstEndPos" : 5011,
+  "secondEndPos" : 4690
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Make sure the keyword recognizer is off, then start it.",
+  "secondLabel" : "/// Make sure the keyword recognizer is off, then start it.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5020,
+  "secondPos" : 4699,
+  "firstEndPos" : 5079,
+  "secondEndPos" : 4758
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Otherwise, leave it alone because it's already in the desired state.",
+  "secondLabel" : "/// Otherwise, leave it alone because it's already in the desired state.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5088,
+  "secondPos" : 4767,
+  "firstEndPos" : 5160,
+  "secondEndPos" : 4839
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5169,
+  "secondPos" : 4848,
   "firstEndPos" : 5183,
   "secondEndPos" : 4862
 }, {
@@ -8361,12 +8515,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Make sure the keyword recognizer is on, then stop it.\n        /// Otherwise, leave it alone because it's already in the desired state.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Make sure the keyword recognizer is on, then stop it.\n        /// Otherwise, leave it alone because it's already in the desired state.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 5783,
   "secondPos" : 5462,
+  "firstEndPos" : 5796,
+  "secondEndPos" : 5475
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Make sure the keyword recognizer is on, then stop it.",
+  "secondLabel" : "/// Make sure the keyword recognizer is on, then stop it.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5805,
+  "secondPos" : 5484,
+  "firstEndPos" : 5862,
+  "secondEndPos" : 5541
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Otherwise, leave it alone because it's already in the desired state.",
+  "secondLabel" : "/// Otherwise, leave it alone because it's already in the desired state.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5871,
+  "secondPos" : 5550,
+  "firstEndPos" : 5943,
+  "secondEndPos" : 5622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5952,
+  "secondPos" : 5631,
   "firstEndPos" : 5966,
   "secondEndPos" : 5645
 }, {

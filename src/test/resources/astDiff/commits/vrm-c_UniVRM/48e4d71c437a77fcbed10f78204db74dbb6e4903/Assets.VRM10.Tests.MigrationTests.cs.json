@@ -20043,12 +20043,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// migration で x が反転することを確認\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// migration で x が反転することを確認\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6481,
   "secondPos" : 6474,
+  "firstEndPos" : 6494,
+  "secondEndPos" : 6487
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// migration で x が反転することを確認",
+  "secondLabel" : "/// migration で x が反転することを確認",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6503,
+  "secondPos" : 6496,
+  "firstEndPos" : 6531,
+  "secondEndPos" : 6524
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6540,
+  "secondPos" : 6533,
   "firstEndPos" : 6554,
   "secondEndPos" : 6547
 }, {

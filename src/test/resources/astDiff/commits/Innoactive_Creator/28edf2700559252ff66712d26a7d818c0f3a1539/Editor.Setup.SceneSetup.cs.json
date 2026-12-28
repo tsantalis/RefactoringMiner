@@ -551,12 +551,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// This base class is supposed to be implemented by classes which will be called to setup the scene.\n    /// Can be used to e.g. setup training classes or interaction frameworks.\n    /// </summary>\n    /// <remarks>\n    /// See <see cref=\"TrainingConfigurationSetup\"/> as a reference.\n    /// </remarks>",
-  "secondLabel" : "/// <summary>\n    /// This base class is supposed to be implemented by classes which will be called to setup the scene.\n    /// Can be used to e.g. setup training classes or interaction frameworks.\n    /// </summary>\n    /// <remarks>\n    /// See <see cref=\"TrainingConfigurationSetup\"/> as a reference.\n    /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 190,
   "secondPos" : 190,
+  "firstEndPos" : 203,
+  "secondEndPos" : 203
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This base class is supposed to be implemented by classes which will be called to setup the scene.",
+  "secondLabel" : "/// This base class is supposed to be implemented by classes which will be called to setup the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 208,
+  "secondPos" : 208,
+  "firstEndPos" : 309,
+  "secondEndPos" : 309
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Can be used to e.g. setup training classes or interaction frameworks.",
+  "secondLabel" : "/// Can be used to e.g. setup training classes or interaction frameworks.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 314,
+  "secondPos" : 314,
+  "firstEndPos" : 387,
+  "secondEndPos" : 387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 392,
+  "secondPos" : 392,
+  "firstEndPos" : 406,
+  "secondEndPos" : 406
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 411,
+  "secondPos" : 411,
+  "firstEndPos" : 424,
+  "secondEndPos" : 424
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See <see cref=\"TrainingConfigurationSetup\"/> as a reference.",
+  "secondLabel" : "/// See <see cref=\"TrainingConfigurationSetup\"/> as a reference.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 429,
+  "secondPos" : 429,
+  "firstEndPos" : 493,
+  "secondEndPos" : 493
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 498,
+  "secondPos" : 498,
   "firstEndPos" : 512,
   "secondEndPos" : 512
 }, {
@@ -661,12 +727,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Identifier key for specific scene setup types,\n        /// e.g. for every interaction framework.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Identifier key for specific scene setup types,\n        /// e.g. for every interaction framework.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 564,
   "secondPos" : 564,
+  "firstEndPos" : 577,
+  "secondEndPos" : 577
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Identifier key for specific scene setup types,",
+  "secondLabel" : "/// Identifier key for specific scene setup types,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 586,
+  "secondPos" : 586,
+  "firstEndPos" : 636,
+  "secondEndPos" : 636
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// e.g. for every interaction framework.",
+  "secondLabel" : "/// e.g. for every interaction framework.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 645,
+  "secondPos" : 645,
+  "firstEndPos" : 686,
+  "secondEndPos" : 686
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 695,
+  "secondPos" : 695,
   "firstEndPos" : 709,
   "secondEndPos" : 709
 }, {
@@ -848,12 +947,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Priority lets you tweak in which order different <see cref=\"SceneSetup\"/>s will be performed.\n        /// The priority is considered from lowest to highest.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Priority lets you tweak in which order different <see cref=\"SceneSetup\"/>s will be performed.\n        /// The priority is considered from lowest to highest.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 770,
   "secondPos" : 770,
+  "firstEndPos" : 783,
+  "secondEndPos" : 783
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Priority lets you tweak in which order different <see cref=\"SceneSetup\"/>s will be performed.",
+  "secondLabel" : "/// Priority lets you tweak in which order different <see cref=\"SceneSetup\"/>s will be performed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 792,
+  "secondPos" : 792,
+  "firstEndPos" : 889,
+  "secondEndPos" : 889
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The priority is considered from lowest to highest.",
+  "secondLabel" : "/// The priority is considered from lowest to highest.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 898,
+  "secondPos" : 898,
+  "firstEndPos" : 952,
+  "secondEndPos" : 952
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 961,
+  "secondPos" : 961,
   "firstEndPos" : 975,
   "secondEndPos" : 975
 }, {
@@ -1035,12 +1167,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Setup the scene with necessary objects and/or logic.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Setup the scene with necessary objects and/or logic.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1035,
   "secondPos" : 1035,
+  "firstEndPos" : 1048,
+  "secondEndPos" : 1048
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Setup the scene with necessary objects and/or logic.",
+  "secondLabel" : "/// Setup the scene with necessary objects and/or logic.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1057,
+  "secondPos" : 1057,
+  "firstEndPos" : 1113,
+  "secondEndPos" : 1113
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1122,
+  "secondPos" : 1122,
   "firstEndPos" : 1136,
   "secondEndPos" : 1136
 }, {
@@ -1167,12 +1321,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets up given <paramref name=\"prefab\"/> in current scene.\n        /// </summary>\n        /// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>\n        /// <param name=\"prefab\">Name or path to the target resource to setup.</param>\n        /// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
-  "secondLabel" : "/// <summary>\n        /// Sets up given <paramref name=\"prefab\"/> in current scene.\n        /// </summary>\n        /// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>\n        /// <param name=\"prefab\">Name or path to the target resource to setup.</param>\n        /// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1184,
   "secondPos" : 1184,
+  "firstEndPos" : 1197,
+  "secondEndPos" : 1197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets up given <paramref name=\"prefab\"/> in current scene.",
+  "secondLabel" : "/// Sets up given <paramref name=\"prefab\"/> in current scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1206,
+  "secondPos" : 1206,
+  "firstEndPos" : 1267,
+  "secondEndPos" : 1267
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1276,
+  "secondPos" : 1276,
+  "firstEndPos" : 1290,
+  "secondEndPos" : 1290
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>",
+  "secondLabel" : "/// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1299,
+  "secondPos" : 1299,
+  "firstEndPos" : 1444,
+  "secondEndPos" : 1444
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"prefab\">Name or path to the target resource to setup.</param>",
+  "secondLabel" : "/// <param name=\"prefab\">Name or path to the target resource to setup.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1453,
+  "secondPos" : 1453,
+  "firstEndPos" : 1531,
+  "secondEndPos" : 1531
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
+  "secondLabel" : "/// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1540,
+  "secondPos" : 1540,
   "firstEndPos" : 1687,
   "secondEndPos" : 1687
 }, {
@@ -2157,12 +2366,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Finds and returns a prefab\n        /// </summary>\n        /// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>\n        /// <param name=\"prefab\">Name or path to the target resource to setup.</param>\n        /// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
-  "secondLabel" : "/// <summary>\n        /// Finds and returns a prefab\n        /// </summary>\n        /// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>\n        /// <param name=\"prefab\">Name or path to the target resource to setup.</param>\n        /// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2019,
   "secondPos" : 2084,
+  "firstEndPos" : 2032,
+  "secondEndPos" : 2097
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Finds and returns a prefab",
+  "secondLabel" : "/// Finds and returns a prefab",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2041,
+  "secondPos" : 2106,
+  "firstEndPos" : 2071,
+  "secondEndPos" : 2136
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2080,
+  "secondPos" : 2145,
+  "firstEndPos" : 2094,
+  "secondEndPos" : 2159
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>",
+  "secondLabel" : "/// <remarks>Extensions must be omitted. All asset names and paths in Unity use forward slashes, paths using backslashes will not work.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2103,
+  "secondPos" : 2168,
+  "firstEndPos" : 2248,
+  "secondEndPos" : 2313
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"prefab\">Name or path to the target resource to setup.</param>",
+  "secondLabel" : "/// <param name=\"prefab\">Name or path to the target resource to setup.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2257,
+  "secondPos" : 2322,
+  "firstEndPos" : 2335,
+  "secondEndPos" : 2400
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
+  "secondLabel" : "/// <exception cref=\"FileNotFoundException\">Exception thrown if no prefab can be found in project with given <paramref name=\"prefab\"/>.</exception>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2344,
+  "secondPos" : 2409,
   "firstEndPos" : 2491,
   "secondEndPos" : 2556
 }, {
@@ -4390,12 +4654,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns true if given <paramref name=\"prefabName\"/> is missing in current scene.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns true if given <paramref name=\"prefabName\"/> is missing in current scene.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3200,
   "secondPos" : 3265,
+  "firstEndPos" : 3213,
+  "secondEndPos" : 3278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns true if given <paramref name=\"prefabName\"/> is missing in current scene.",
+  "secondLabel" : "/// Returns true if given <paramref name=\"prefabName\"/> is missing in current scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3222,
+  "secondPos" : 3287,
+  "firstEndPos" : 3306,
+  "secondEndPos" : 3371
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3315,
+  "secondPos" : 3380,
   "firstEndPos" : 3329,
   "secondEndPos" : 3394
 }, {

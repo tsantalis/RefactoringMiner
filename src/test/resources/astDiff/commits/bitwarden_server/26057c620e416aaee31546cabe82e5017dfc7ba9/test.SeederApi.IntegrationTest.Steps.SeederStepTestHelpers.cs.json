@@ -1035,12 +1035,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Shared harness for step-level tests under <c>Steps/</c>. Provides a minimal in-memory\n/// <see cref=\"SeederContext\"/> wired with the services every step needs, plus a stub\n/// <see cref=\"ISeedReader\"/> for tests that load fixtures by name.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Shared harness for step-level tests under <c>Steps/</c>. Provides a minimal in-memory\n/// <see cref=\"SeederContext\"/> wired with the services every step needs, plus a stub\n/// <see cref=\"ISeedReader\"/> for tests that load fixtures by name.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 268,
   "secondPos" : 268,
+  "firstEndPos" : 281,
+  "secondEndPos" : 281
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Shared harness for step-level tests under <c>Steps/</c>. Provides a minimal in-memory",
+  "secondLabel" : "/// Shared harness for step-level tests under <c>Steps/</c>. Provides a minimal in-memory",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 282,
+  "secondPos" : 282,
+  "firstEndPos" : 371,
+  "secondEndPos" : 371
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <see cref=\"SeederContext\"/> wired with the services every step needs, plus a stub",
+  "secondLabel" : "/// <see cref=\"SeederContext\"/> wired with the services every step needs, plus a stub",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 372,
+  "secondPos" : 372,
+  "firstEndPos" : 457,
+  "secondEndPos" : 457
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <see cref=\"ISeedReader\"/> for tests that load fixtures by name.",
+  "secondLabel" : "/// <see cref=\"ISeedReader\"/> for tests that load fixtures by name.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 458,
+  "secondPos" : 458,
+  "firstEndPos" : 525,
+  "secondEndPos" : 525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 526,
+  "secondPos" : 526,
   "firstEndPos" : 540,
   "secondEndPos" : 540
 }, {

@@ -507,12 +507,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Remove unneccessary crosshair from gameview\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Remove unneccessary crosshairs from gameview\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 173,
   "secondPos" : 173,
+  "firstEndPos" : 186,
+  "secondEndPos" : 186
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 243,
+  "secondPos" : 244,
   "firstEndPos" : 257,
   "secondEndPos" : 258
 }, {

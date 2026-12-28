@@ -7635,12 +7635,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Applies the request filters. Returns whether or not the request has been handled\n        /// and no more processing should be done.\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Applies the request filters. Returns whether or not the request has been handled\n        /// and no more processing should be done.\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3364,
   "secondPos" : 3432,
+  "firstEndPos" : 3377,
+  "secondEndPos" : 3445
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Applies the request filters. Returns whether or not the request has been handled",
+  "secondLabel" : "/// Applies the request filters. Returns whether or not the request has been handled",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3386,
+  "secondPos" : 3454,
+  "firstEndPos" : 3470,
+  "secondEndPos" : 3538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and no more processing should be done.",
+  "secondLabel" : "/// and no more processing should be done.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3479,
+  "secondPos" : 3547,
+  "firstEndPos" : 3521,
+  "secondEndPos" : 3589
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3530,
+  "secondPos" : 3598,
+  "firstEndPos" : 3544,
+  "secondEndPos" : 3612
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3553,
+  "secondPos" : 3621,
   "firstEndPos" : 3576,
   "secondEndPos" : 3644
 }, {
@@ -20032,12 +20076,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Shut down the Web Service\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Shut down the Web Service\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9107,
   "secondPos" : 9169,
+  "firstEndPos" : 9120,
+  "secondEndPos" : 9182
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Shut down the Web Service",
+  "secondLabel" : "/// Shut down the Web Service",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9129,
+  "secondPos" : 9191,
+  "firstEndPos" : 9158,
+  "secondEndPos" : 9220
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9167,
+  "secondPos" : 9229,
   "firstEndPos" : 9181,
   "secondEndPos" : 9243
 }, {
@@ -30977,12 +31043,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Overridable method that can be used to implement a custom hnandler\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Overridable method that can be used to implement a custom hnandler\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13980,
   "secondPos" : 14042,
+  "firstEndPos" : 13993,
+  "secondEndPos" : 14055
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Overridable method that can be used to implement a custom hnandler",
+  "secondLabel" : "/// Overridable method that can be used to implement a custom hnandler",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14002,
+  "secondPos" : 14064,
+  "firstEndPos" : 14072,
+  "secondEndPos" : 14134
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14081,
+  "secondPos" : 14143,
   "firstEndPos" : 14095,
   "secondEndPos" : 14157
 }, {
@@ -51844,12 +51932,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adds the rest handlers.\n        /// </summary>\n        /// <param name=\"services\">The services.</param>\n        /// <param name=\"listeners\"></param>\n        /// <param name=\"urlPrefixes\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Adds the rest handlers.\n        /// </summary>\n        /// <param name=\"services\">The services.</param>\n        /// <param name=\"listeners\"></param>\n        /// <param name=\"urlPrefixes\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 24468,
   "secondPos" : 23671,
+  "firstEndPos" : 24481,
+  "secondEndPos" : 23684
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adds the rest handlers.",
+  "secondLabel" : "/// Adds the rest handlers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24490,
+  "secondPos" : 23693,
+  "firstEndPos" : 24517,
+  "secondEndPos" : 23720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24526,
+  "secondPos" : 23729,
+  "firstEndPos" : 24540,
+  "secondEndPos" : 23743
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"services\">The services.</param>",
+  "secondLabel" : "/// <param name=\"services\">The services.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24549,
+  "secondPos" : 23752,
+  "firstEndPos" : 24597,
+  "secondEndPos" : 23800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"listeners\"></param>",
+  "secondLabel" : "/// <param name=\"listeners\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24606,
+  "secondPos" : 23809,
+  "firstEndPos" : 24642,
+  "secondEndPos" : 23845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"urlPrefixes\"></param>",
+  "secondLabel" : "/// <param name=\"urlPrefixes\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24651,
+  "secondPos" : 23854,
   "firstEndPos" : 24689,
   "secondEndPos" : 23892
 }, {
@@ -61579,12 +61722,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Processes the web socket message received.\n        /// </summary>\n        /// <param name=\"result\">The result.</param>",
-  "secondLabel" : "/// <summary>\n        /// Processes the web socket message received.\n        /// </summary>\n        /// <param name=\"result\">The result.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 28772,
   "secondPos" : 27909,
+  "firstEndPos" : 28785,
+  "secondEndPos" : 27922
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Processes the web socket message received.",
+  "secondLabel" : "/// Processes the web socket message received.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28794,
+  "secondPos" : 27931,
+  "firstEndPos" : 28840,
+  "secondEndPos" : 27977
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28849,
+  "secondPos" : 27986,
+  "firstEndPos" : 28863,
+  "secondEndPos" : 28000
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"result\">The result.</param>",
+  "secondLabel" : "/// <param name=\"result\">The result.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28872,
+  "secondPos" : 28009,
   "firstEndPos" : 28916,
   "secondEndPos" : 28053
 }, {

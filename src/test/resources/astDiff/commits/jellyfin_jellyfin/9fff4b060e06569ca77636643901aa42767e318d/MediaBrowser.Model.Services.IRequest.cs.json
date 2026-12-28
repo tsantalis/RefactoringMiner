@@ -947,12 +947,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The name of the service being called (e.g. Request DTO Name)\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The name of the service being called (e.g. Request DTO Name)\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 303,
   "secondPos" : 306,
+  "firstEndPos" : 316,
+  "secondEndPos" : 319
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The name of the service being called (e.g. Request DTO Name)",
+  "secondLabel" : "/// The name of the service being called (e.g. Request DTO Name)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 325,
+  "secondPos" : 328,
+  "firstEndPos" : 389,
+  "secondEndPos" : 392
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 398,
+  "secondPos" : 401,
   "firstEndPos" : 412,
   "secondEndPos" : 415
 }, {
@@ -1090,12 +1112,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The Verb / HttpMethod or Action for this request\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The Verb / HttpMethod or Action for this request\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 465,
   "secondPos" : 468,
+  "firstEndPos" : 478,
+  "secondEndPos" : 481
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Verb / HttpMethod or Action for this request",
+  "secondLabel" : "/// The Verb / HttpMethod or Action for this request",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 487,
+  "secondPos" : 490,
+  "firstEndPos" : 539,
+  "secondEndPos" : 542
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 548,
+  "secondPos" : 551,
   "firstEndPos" : 562,
   "secondEndPos" : 565
 }, {
@@ -1200,12 +1244,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The request ContentType\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The request ContentType\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 741,
   "secondPos" : 604,
+  "firstEndPos" : 754,
+  "secondEndPos" : 617
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The request ContentType",
+  "secondLabel" : "/// The request ContentType",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 763,
+  "secondPos" : 626,
+  "firstEndPos" : 790,
+  "secondEndPos" : 653
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 799,
+  "secondPos" : 662,
   "firstEndPos" : 813,
   "secondEndPos" : 676
 }, {
@@ -1508,12 +1574,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The expected Response ContentType for this request\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The expected Response ContentType for this request\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 925,
   "secondPos" : 788,
+  "firstEndPos" : 938,
+  "secondEndPos" : 801
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The expected Response ContentType for this request",
+  "secondLabel" : "/// The expected Response ContentType for this request",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 947,
+  "secondPos" : 810,
+  "firstEndPos" : 1001,
+  "secondEndPos" : 864
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1010,
+  "secondPos" : 873,
   "firstEndPos" : 1024,
   "secondEndPos" : 887
 }, {
@@ -1651,12 +1739,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Attach any data to this request that all filters and services can access.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Attach any data to this request that all filters and services can access.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1083,
   "secondPos" : 946,
+  "firstEndPos" : 1096,
+  "secondEndPos" : 959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Attach any data to this request that all filters and services can access.",
+  "secondLabel" : "/// Attach any data to this request that all filters and services can access.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1105,
+  "secondPos" : 968,
+  "firstEndPos" : 1182,
+  "secondEndPos" : 1045
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1191,
+  "secondPos" : 1054,
   "firstEndPos" : 1205,
   "secondEndPos" : 1068
 }, {
@@ -2234,12 +2344,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The Remote Ip as reported by X-Forwarded-For, X-Real-IP or Request.UserHostAddress\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The Remote Ip as reported by X-Forwarded-For, X-Real-IP or Request.UserHostAddress\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1476,
   "secondPos" : 1288,
+  "firstEndPos" : 1489,
+  "secondEndPos" : 1301
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Remote Ip as reported by X-Forwarded-For, X-Real-IP or Request.UserHostAddress",
+  "secondLabel" : "/// The Remote Ip as reported by X-Forwarded-For, X-Real-IP or Request.UserHostAddress",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1498,
+  "secondPos" : 1310,
+  "firstEndPos" : 1584,
+  "secondEndPos" : 1396
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1593,
+  "secondPos" : 1405,
   "firstEndPos" : 1607,
   "secondEndPos" : 1419
 }, {
@@ -2344,12 +2476,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The value of the Authorization Header used to send the Api Key, null if not available\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The value of the Authorization Header used to send the Api Key, null if not available\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1650,
   "secondPos" : 1462,
+  "firstEndPos" : 1663,
+  "secondEndPos" : 1475
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The value of the Authorization Header used to send the Api Key, null if not available",
+  "secondLabel" : "/// The value of the Authorization Header used to send the Api Key, null if not available",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1672,
+  "secondPos" : 1484,
+  "firstEndPos" : 1761,
+  "secondEndPos" : 1573
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1770,
+  "secondPos" : 1582,
   "firstEndPos" : 1784,
   "secondEndPos" : 1596
 }, {
@@ -2894,12 +3048,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Access to the multi-part/formdata files posted on this request\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Access to the multi-part/formdata files posted on this request\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1979,
   "secondPos" : 1791,
+  "firstEndPos" : 1992,
+  "secondEndPos" : 1804
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Access to the multi-part/formdata files posted on this request",
+  "secondLabel" : "/// Access to the multi-part/formdata files posted on this request",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2001,
+  "secondPos" : 1813,
+  "firstEndPos" : 2067,
+  "secondEndPos" : 1879
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2076,
+  "secondPos" : 1888,
   "firstEndPos" : 2090,
   "secondEndPos" : 1902
 }, {
@@ -3048,12 +3224,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The value of the Referrer, null if not available\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The value of the Referrer, null if not available\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2135,
   "secondPos" : 1947,
+  "firstEndPos" : 2148,
+  "secondEndPos" : 1960
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The value of the Referrer, null if not available",
+  "secondLabel" : "/// The value of the Referrer, null if not available",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2157,
+  "secondPos" : 1969,
+  "firstEndPos" : 2209,
+  "secondEndPos" : 2021
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2218,
+  "secondPos" : 2030,
   "firstEndPos" : 2232,
   "secondEndPos" : 2044
 }, {

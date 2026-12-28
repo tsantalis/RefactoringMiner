@@ -51019,12 +51019,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Shows a messagebox async to prevent calling thread from being paused.\n        /// </summary>\n        /// <param name=\"msg\">The message of the messagebox.</param>\n        /// <param name=\"caption\">The caption of the messagebox.</param>\n        /// <returns>The button that the user clicked as System.Windows.Forms.DialogResult.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Shows a messagebox async to prevent calling thread from being paused.\n        /// </summary>\n        /// <param name=\"msg\">The message of the messagebox.</param>\n        /// <param name=\"caption\">The caption of the messagebox.</param>\n        /// <returns>The button that the user clicked as System.Windows.Forms.DialogResult.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 22748,
   "secondPos" : 22865,
+  "firstEndPos" : 22761,
+  "secondEndPos" : 22878
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Shows a messagebox async to prevent calling thread from being paused.",
+  "secondLabel" : "/// Shows a messagebox async to prevent calling thread from being paused.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22770,
+  "secondPos" : 22887,
+  "firstEndPos" : 22843,
+  "secondEndPos" : 22960
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22852,
+  "secondPos" : 22969,
+  "firstEndPos" : 22866,
+  "secondEndPos" : 22983
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"msg\">The message of the messagebox.</param>",
+  "secondLabel" : "/// <param name=\"msg\">The message of the messagebox.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22875,
+  "secondPos" : 22992,
+  "firstEndPos" : 22935,
+  "secondEndPos" : 23052
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"caption\">The caption of the messagebox.</param>",
+  "secondLabel" : "/// <param name=\"caption\">The caption of the messagebox.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22944,
+  "secondPos" : 23061,
+  "firstEndPos" : 23008,
+  "secondEndPos" : 23125
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The button that the user clicked as System.Windows.Forms.DialogResult.</returns>",
+  "secondLabel" : "/// <returns>The button that the user clicked as System.Windows.Forms.DialogResult.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23017,
+  "secondPos" : 23134,
   "firstEndPos" : 23110,
   "secondEndPos" : 23227
 }, {

@@ -1662,12 +1662,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// This class is responsible for coordinating the operation of the Mixed Reality Toolkit. It is the only Singleton in the entire project.\n    /// It provides a service registry for all active services that are used within a project as well as providing the active profile for the project.\n    /// The <see cref=\"ActiveProfile\"/> can be swapped out at any time to meet the needs of your project.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// This class is responsible for coordinating the operation of the Mixed Reality Toolkit. It is the only Singleton in the entire project.\n    /// It provides a service registry for all active services that are used within a project as well as providing the active profile for the project.\n    /// The <see cref=\"ActiveProfile\"/> can be swapped out at any time to meet the needs of your project.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 686,
   "secondPos" : 686,
+  "firstEndPos" : 699,
+  "secondEndPos" : 699
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This class is responsible for coordinating the operation of the Mixed Reality Toolkit. It is the only Singleton in the entire project.",
+  "secondLabel" : "/// This class is responsible for coordinating the operation of the Mixed Reality Toolkit. It is the only Singleton in the entire project.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 704,
+  "secondPos" : 704,
+  "firstEndPos" : 842,
+  "secondEndPos" : 842
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// It provides a service registry for all active services that are used within a project as well as providing the active profile for the project.",
+  "secondLabel" : "/// It provides a service registry for all active services that are used within a project as well as providing the active profile for the project.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 847,
+  "secondPos" : 847,
+  "firstEndPos" : 993,
+  "secondEndPos" : 993
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The <see cref=\"ActiveProfile\"/> can be swapped out at any time to meet the needs of your project.",
+  "secondLabel" : "/// The <see cref=\"ActiveProfile\"/> can be swapped out at any time to meet the needs of your project.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 998,
+  "secondPos" : 998,
+  "firstEndPos" : 1099,
+  "secondEndPos" : 1099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1104,
+  "secondPos" : 1104,
   "firstEndPos" : 1118,
   "secondEndPos" : 1118
 }, {
@@ -1970,12 +2014,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks if there is a valid instance of the MixedRealityToolkit, then checks if there is there a valid Active Profile.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks if there is a valid instance of the MixedRealityToolkit, then checks if there is there a valid Active Profile.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1320,
   "secondPos" : 1320,
+  "firstEndPos" : 1333,
+  "secondEndPos" : 1333
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks if there is a valid instance of the MixedRealityToolkit, then checks if there is there a valid Active Profile.",
+  "secondLabel" : "/// Checks if there is a valid instance of the MixedRealityToolkit, then checks if there is there a valid Active Profile.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1342,
+  "secondPos" : 1342,
+  "firstEndPos" : 1463,
+  "secondEndPos" : 1463
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1472,
+  "secondPos" : 1472,
   "firstEndPos" : 1486,
   "secondEndPos" : 1486
 }, {
@@ -2630,12 +2696,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The active profile of the Mixed Reality Toolkit which controls which services are active and their initial settings.\n        /// *Note a profile is used on project initialization or replacement, changes to properties while it is running has no effect.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The active profile of the Mixed Reality Toolkit which controls which services are active and their initial settings.\n        /// *Note a profile is used on project initialization or replacement, changes to properties while it is running has no effect.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1880,
   "secondPos" : 1880,
+  "firstEndPos" : 1893,
+  "secondEndPos" : 1893
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The active profile of the Mixed Reality Toolkit which controls which services are active and their initial settings.",
+  "secondLabel" : "/// The active profile of the Mixed Reality Toolkit which controls which services are active and their initial settings.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1902,
+  "secondPos" : 1902,
+  "firstEndPos" : 2022,
+  "secondEndPos" : 2022
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// *Note a profile is used on project initialization or replacement, changes to properties while it is running has no effect.",
+  "secondLabel" : "/// *Note a profile is used on project initialization or replacement, changes to properties while it is running has no effect.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2031,
+  "secondPos" : 2031,
+  "firstEndPos" : 2157,
+  "secondEndPos" : 2157
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2166,
+  "secondPos" : 2166,
   "firstEndPos" : 2180,
   "secondEndPos" : 2180
 }, {
@@ -2949,12 +3048,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The public property of the Active Profile, ensuring events are raised on the change of the reference\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The public property of the Active Profile, ensuring events are raised on the change of the reference\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2363,
   "secondPos" : 2363,
+  "firstEndPos" : 2376,
+  "secondEndPos" : 2376
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The public property of the Active Profile, ensuring events are raised on the change of the reference",
+  "secondLabel" : "/// The public property of the Active Profile, ensuring events are raised on the change of the reference",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2385,
+  "secondPos" : 2385,
+  "firstEndPos" : 2489,
+  "secondEndPos" : 2489
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2498,
+  "secondPos" : 2498,
   "firstEndPos" : 2512,
   "secondEndPos" : 2512
 }, {
@@ -4016,12 +4137,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// When a profile is replaced with a new one, force all services to reset and read the new values\n        /// </summary>\n        /// <param name=\"profile\"></param>",
-  "secondLabel" : "/// <summary>\n        /// When a profile is replaced with a new one, force all services to reset and read the new values\n        /// </summary>\n        /// <param name=\"profile\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3121,
   "secondPos" : 3121,
+  "firstEndPos" : 3134,
+  "secondEndPos" : 3134
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When a profile is replaced with a new one, force all services to reset and read the new values",
+  "secondLabel" : "/// When a profile is replaced with a new one, force all services to reset and read the new values",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3143,
+  "secondPos" : 3143,
+  "firstEndPos" : 3241,
+  "secondEndPos" : 3241
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3250,
+  "secondPos" : 3250,
+  "firstEndPos" : 3264,
+  "secondEndPos" : 3264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"profile\"></param>",
+  "secondLabel" : "/// <param name=\"profile\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3273,
+  "secondPos" : 3273,
   "firstEndPos" : 3307,
   "secondEndPos" : 3307
 }, {
@@ -6139,12 +6293,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4512,
   "secondPos" : 4512,
+  "firstEndPos" : 4525,
+  "secondEndPos" : 4525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.",
+  "secondLabel" : "/// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4534,
+  "secondPos" : 4534,
+  "firstEndPos" : 4617,
+  "secondEndPos" : 4617
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4626,
+  "secondPos" : 4626,
   "firstEndPos" : 4640,
   "secondEndPos" : 4640
 }, {
@@ -6656,12 +6832,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4918,
   "secondPos" : 4918,
+  "firstEndPos" : 4931,
+  "secondEndPos" : 4931
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.",
+  "secondLabel" : "/// The list of active platforms detected by the <see cref=\"MixedRealityToolkit\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4940,
+  "secondPos" : 4940,
+  "firstEndPos" : 5023,
+  "secondEndPos" : 5023
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5032,
+  "secondPos" : 5032,
   "firstEndPos" : 5046,
   "secondEndPos" : 5046
 }, {
@@ -7217,12 +7415,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Current active systems registered with the MixedRealityToolkit.\n        /// </summary>\n        /// <remarks>\n        /// Systems can only be registered once by <see cref=\"Type\"/> and are executed in a specific priority order.\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Current active systems registered with the MixedRealityToolkit.\n        /// </summary>\n        /// <remarks>\n        /// Systems can only be registered once by <see cref=\"Type\"/> and are executed in a specific priority order.\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5338,
   "secondPos" : 5338,
+  "firstEndPos" : 5351,
+  "secondEndPos" : 5351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Current active systems registered with the MixedRealityToolkit.",
+  "secondLabel" : "/// Current active systems registered with the MixedRealityToolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5360,
+  "secondPos" : 5360,
+  "firstEndPos" : 5427,
+  "secondEndPos" : 5427
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5436,
+  "secondPos" : 5436,
+  "firstEndPos" : 5450,
+  "secondEndPos" : 5450
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5459,
+  "secondPos" : 5459,
+  "firstEndPos" : 5472,
+  "secondEndPos" : 5472
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Systems can only be registered once by <see cref=\"Type\"/> and are executed in a specific priority order.",
+  "secondLabel" : "/// Systems can only be registered once by <see cref=\"Type\"/> and are executed in a specific priority order.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5481,
+  "secondPos" : 5481,
+  "firstEndPos" : 5589,
+  "secondEndPos" : 5589
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5598,
+  "secondPos" : 5598,
   "firstEndPos" : 5612,
   "secondEndPos" : 5612
 }, {
@@ -7910,12 +8163,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Local service registry for the Mixed Reality Toolkit, to allow runtime use of the <see cref=\"IMixedRealityService\"/>.\n        /// </summary>\n        /// <remarks>\n        /// Services can have one or more instances registered and can be executed simultaneously. Best to get them out by name or guid.\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Local service registry for the Mixed Reality Toolkit, to allow runtime use of the <see cref=\"IMixedRealityService\"/>.\n        /// </summary>\n        /// <remarks>\n        /// Services can have one or more instances registered and can be executed simultaneously. Best to get them out by name or guid.\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5930,
   "secondPos" : 5930,
+  "firstEndPos" : 5943,
+  "secondEndPos" : 5943
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Local service registry for the Mixed Reality Toolkit, to allow runtime use of the <see cref=\"IMixedRealityService\"/>.",
+  "secondLabel" : "/// Local service registry for the Mixed Reality Toolkit, to allow runtime use of the <see cref=\"IMixedRealityService\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5952,
+  "secondPos" : 5952,
+  "firstEndPos" : 6073,
+  "secondEndPos" : 6073
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6082,
+  "secondPos" : 6082,
+  "firstEndPos" : 6096,
+  "secondEndPos" : 6096
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6105,
+  "secondPos" : 6105,
+  "firstEndPos" : 6118,
+  "secondEndPos" : 6118
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Services can have one or more instances registered and can be executed simultaneously. Best to get them out by name or guid.",
+  "secondLabel" : "/// Services can have one or more instances registered and can be executed simultaneously. Best to get them out by name or guid.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6127,
+  "secondPos" : 6127,
+  "firstEndPos" : 6255,
+  "secondEndPos" : 6255
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6264,
+  "secondPos" : 6264,
   "firstEndPos" : 6278,
   "secondEndPos" : 6278
 }, {
@@ -8383,12 +8691,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the Singleton instance of the classes type.\n        /// If no instance is found, then we search for an instance in the scene.\n        /// If more than one instance is found, we log an error and no instance is returned.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns the Singleton instance of the classes type.\n        /// If no instance is found, then we search for an instance in the scene.\n        /// If more than one instance is found, we log an error and no instance is returned.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6577,
   "secondPos" : 6577,
+  "firstEndPos" : 6590,
+  "secondEndPos" : 6590
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the Singleton instance of the classes type.",
+  "secondLabel" : "/// Returns the Singleton instance of the classes type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6599,
+  "secondPos" : 6599,
+  "firstEndPos" : 6654,
+  "secondEndPos" : 6654
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If no instance is found, then we search for an instance in the scene.",
+  "secondLabel" : "/// If no instance is found, then we search for an instance in the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6663,
+  "secondPos" : 6663,
+  "firstEndPos" : 6736,
+  "secondEndPos" : 6736
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If more than one instance is found, we log an error and no instance is returned.",
+  "secondLabel" : "/// If more than one instance is found, we log an error and no instance is returned.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6745,
+  "secondPos" : 6745,
+  "firstEndPos" : 6829,
+  "secondEndPos" : 6829
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6838,
+  "secondPos" : 6838,
   "firstEndPos" : 6852,
   "secondEndPos" : 6852
 }, {
@@ -12101,12 +12453,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Lock property for the Mixed Reality Toolkit to prevent reinitialization\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Lock property for the Mixed Reality Toolkit to prevent reinitialization\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9031,
   "secondPos" : 9031,
+  "firstEndPos" : 9044,
+  "secondEndPos" : 9044
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Lock property for the Mixed Reality Toolkit to prevent reinitialization",
+  "secondLabel" : "/// Lock property for the Mixed Reality Toolkit to prevent reinitialization",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9053,
+  "secondPos" : 9053,
+  "firstEndPos" : 9128,
+  "secondEndPos" : 9128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9137,
+  "secondPos" : 9137,
   "firstEndPos" : 9151,
   "secondEndPos" : 9151
 }, {
@@ -15973,12 +16347,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Flag to search for instance the first time Instance property is called.\n        /// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Flag to search for instance the first time Instance property is called.\n        /// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11398,
   "secondPos" : 11398,
+  "firstEndPos" : 11411,
+  "secondEndPos" : 11411
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Flag to search for instance the first time Instance property is called.",
+  "secondLabel" : "/// Flag to search for instance the first time Instance property is called.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11420,
+  "secondPos" : 11420,
+  "firstEndPos" : 11495,
+  "secondEndPos" : 11495
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.",
+  "secondLabel" : "/// Subsequent attempts will generally switch this flag false, unless the instance was destroyed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11504,
+  "secondPos" : 11504,
+  "firstEndPos" : 11601,
+  "secondEndPos" : 11601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11610,
+  "secondPos" : 11610,
   "firstEndPos" : 11624,
   "secondEndPos" : 11624
 }, {
@@ -16270,12 +16677,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Flag stating if the application is currently attempting to quit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Flag stating if the application is currently attempting to quit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11741,
   "secondPos" : 11741,
+  "firstEndPos" : 11754,
+  "secondEndPos" : 11754
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Flag stating if the application is currently attempting to quit.",
+  "secondLabel" : "/// Flag stating if the application is currently attempting to quit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11763,
+  "secondPos" : 11763,
+  "firstEndPos" : 11831,
+  "secondEndPos" : 11831
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11840,
+  "secondPos" : 11840,
   "firstEndPos" : 11854,
   "secondEndPos" : 11854
 }, {
@@ -16523,12 +16952,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Expose an assertion whether the MixedRealityToolkit class is initialized.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Expose an assertion whether the MixedRealityToolkit class is initialized.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11944,
   "secondPos" : 11944,
+  "firstEndPos" : 11957,
+  "secondEndPos" : 11957
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Expose an assertion whether the MixedRealityToolkit class is initialized.",
+  "secondLabel" : "/// Expose an assertion whether the MixedRealityToolkit class is initialized.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11966,
+  "secondPos" : 11966,
+  "firstEndPos" : 12043,
+  "secondEndPos" : 12043
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12052,
+  "secondPos" : 12052,
   "firstEndPos" : 12066,
   "secondEndPos" : 12066
 }, {
@@ -16875,12 +17326,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns whether the instance has been initialized or not.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns whether the instance has been initialized or not.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12239,
   "secondPos" : 12239,
+  "firstEndPos" : 12252,
+  "secondEndPos" : 12252
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns whether the instance has been initialized or not.",
+  "secondLabel" : "/// Returns whether the instance has been initialized or not.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12261,
+  "secondPos" : 12261,
+  "firstEndPos" : 12322,
+  "secondEndPos" : 12322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12331,
+  "secondPos" : 12331,
   "firstEndPos" : 12345,
   "secondEndPos" : 12345
 }, {
@@ -17040,12 +17513,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Static function to determine if the <see cref=\"MixedRealityToolkit\"/> class has been initialized or not.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Static function to determine if the <see cref=\"MixedRealityToolkit\"/> class has been initialized or not.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12417,
   "secondPos" : 12417,
+  "firstEndPos" : 12430,
+  "secondEndPos" : 12430
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Static function to determine if the <see cref=\"MixedRealityToolkit\"/> class has been initialized or not.",
+  "secondLabel" : "/// Static function to determine if the <see cref=\"MixedRealityToolkit\"/> class has been initialized or not.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12439,
+  "secondPos" : 12439,
+  "firstEndPos" : 12547,
+  "secondEndPos" : 12547
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12556,
+  "secondPos" : 12556,
   "firstEndPos" : 12570,
   "secondEndPos" : 12570
 }, {
@@ -17634,12 +18129,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Once all services are registered and properties updated, the Mixed Reality Toolkit will initialize all active services.\n        /// This ensures all services can reference each other once started.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Once all services are registered and properties updated, the Mixed Reality Toolkit will initialize all active services.\n        /// This ensures all services can reference each other once started.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12821,
   "secondPos" : 12821,
+  "firstEndPos" : 12834,
+  "secondEndPos" : 12834
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Once all services are registered and properties updated, the Mixed Reality Toolkit will initialize all active services.",
+  "secondLabel" : "/// Once all services are registered and properties updated, the Mixed Reality Toolkit will initialize all active services.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12843,
+  "secondPos" : 12843,
+  "firstEndPos" : 12966,
+  "secondEndPos" : 12966
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This ensures all services can reference each other once started.",
+  "secondLabel" : "/// This ensures all services can reference each other once started.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12975,
+  "secondPos" : 12975,
+  "firstEndPos" : 13043,
+  "secondEndPos" : 13043
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13052,
+  "secondPos" : 13052,
   "firstEndPos" : 13066,
   "secondEndPos" : 13066
 }, {
@@ -43099,12 +43627,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Registers all the services defined in the provided configuration collection.\n        /// </summary>\n        /// <typeparam name=\"T\"></typeparam>\n        /// <param name=\"configurations\"></param>\n        /// <returns>True, if all configurations successfully created and registered their services.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Registers all the services defined in the provided configuration collection.\n        /// </summary>\n        /// <typeparam name=\"T\"></typeparam>\n        /// <param name=\"configurations\">The list of <see cref=\"MixedRealityServiceConfiguration\"/>s</param>\n        /// <returns>True, if all configurations successfully created and registered their services.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 27591,
   "secondPos" : 27654,
+  "firstEndPos" : 27604,
+  "secondEndPos" : 27667
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Registers all the services defined in the provided configuration collection.",
+  "secondLabel" : "/// Registers all the services defined in the provided configuration collection.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27613,
+  "secondPos" : 27676,
+  "firstEndPos" : 27693,
+  "secondEndPos" : 27756
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27702,
+  "secondPos" : 27765,
+  "firstEndPos" : 27716,
+  "secondEndPos" : 27779
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27725,
+  "secondPos" : 27788,
+  "firstEndPos" : 27761,
+  "secondEndPos" : 27824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"configurations\"></param>",
+  "secondLabel" : "/// <param name=\"configurations\">The list of <see cref=\"MixedRealityServiceConfiguration\"/>s</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27770,
+  "secondPos" : 27833,
+  "firstEndPos" : 27811,
+  "secondEndPos" : 27933
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if all configurations successfully created and registered their services.</returns>",
+  "secondLabel" : "/// <returns>True, if all configurations successfully created and registered their services.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27820,
+  "secondPos" : 27942,
   "firstEndPos" : 27922,
   "secondEndPos" : 28044
 }, {
@@ -45310,12 +45893,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add a service instance to the Mixed Reality Toolkit active service registry.\n        /// </summary>\n        /// <typeparam name=\"T\"></typeparam>\n        /// <param name=\"serviceInstance\"></param>\n        /// <returns>True, if the service was successfully registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Add a service instance to the Mixed Reality Toolkit active service registry.\n        /// </summary>\n        /// <typeparam name=\"T\"></typeparam>\n        /// <param name=\"serviceInstance\"></param>\n        /// <returns>True, if the service was successfully registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 28816,
   "secondPos" : 28938,
+  "firstEndPos" : 28829,
+  "secondEndPos" : 28951
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add a service instance to the Mixed Reality Toolkit active service registry.",
+  "secondLabel" : "/// Add a service instance to the Mixed Reality Toolkit active service registry.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28838,
+  "secondPos" : 28960,
+  "firstEndPos" : 28918,
+  "secondEndPos" : 29040
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28927,
+  "secondPos" : 29049,
+  "firstEndPos" : 28941,
+  "secondEndPos" : 29063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28950,
+  "secondPos" : 29072,
+  "firstEndPos" : 28986,
+  "secondEndPos" : 29108
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceInstance\"></param>",
+  "secondLabel" : "/// <param name=\"serviceInstance\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28995,
+  "secondPos" : 29117,
+  "firstEndPos" : 29037,
+  "secondEndPos" : 29159
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the service was successfully registered.</returns>",
+  "secondLabel" : "/// <returns>True, if the service was successfully registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29046,
+  "secondPos" : 29168,
   "firstEndPos" : 29118,
   "secondEndPos" : 29240
 }, {
@@ -45739,12 +46377,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add a service instance to the Mixed Reality Toolkit active service registry.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be registered.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceInstance\">The Instance of the service class to register</param>\n        /// <returns>True, if the service was successfully registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Add a service instance to the Mixed Reality Toolkit active service registry.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be registered.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceInstance\">The Instance of the service class to register</param>\n        /// <returns>True, if the service was successfully registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 29335,
   "secondPos" : 29457,
+  "firstEndPos" : 29348,
+  "secondEndPos" : 29470
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add a service instance to the Mixed Reality Toolkit active service registry.",
+  "secondLabel" : "/// Add a service instance to the Mixed Reality Toolkit active service registry.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29357,
+  "secondPos" : 29479,
+  "firstEndPos" : 29437,
+  "secondEndPos" : 29559
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29446,
+  "secondPos" : 29568,
+  "firstEndPos" : 29460,
+  "secondEndPos" : 29582
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be registered.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be registered.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29469,
+  "secondPos" : 29591,
+  "firstEndPos" : 29594,
+  "secondEndPos" : 29716
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceInstance\">The Instance of the service class to register</param>",
+  "secondLabel" : "/// <param name=\"serviceInstance\">The Instance of the service class to register</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29603,
+  "secondPos" : 29725,
+  "firstEndPos" : 29690,
+  "secondEndPos" : 29812
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the service was successfully registered.</returns>",
+  "secondLabel" : "/// <returns>True, if the service was successfully registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29699,
+  "secondPos" : 29821,
   "firstEndPos" : 29771,
   "secondEndPos" : 29893
 }, {
@@ -46113,12 +46806,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.\n        /// </summary>\n        /// <typeparam name=\"T\"></typeparam>\n        /// <param name=\"configuration\"></param>\n        /// <returns>True, if the service was successfully created and registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.\n        /// </summary>\n        /// <typeparam name=\"T\"></typeparam>\n        /// <param name=\"configuration\"></param>\n        /// <returns>True, if the service was successfully created and registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 29979,
   "secondPos" : 30101,
+  "firstEndPos" : 29992,
+  "secondEndPos" : 30114
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.",
+  "secondLabel" : "/// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30001,
+  "secondPos" : 30123,
+  "firstEndPos" : 30131,
+  "secondEndPos" : 30253
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30140,
+  "secondPos" : 30262,
+  "firstEndPos" : 30154,
+  "secondEndPos" : 30276
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\"></typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30163,
+  "secondPos" : 30285,
+  "firstEndPos" : 30199,
+  "secondEndPos" : 30321
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"configuration\"></param>",
+  "secondLabel" : "/// <param name=\"configuration\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30208,
+  "secondPos" : 30330,
+  "firstEndPos" : 30248,
+  "secondEndPos" : 30370
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the service was successfully created and registered.</returns>",
+  "secondLabel" : "/// <returns>True, if the service was successfully created and registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30257,
+  "secondPos" : 30379,
   "firstEndPos" : 30341,
   "secondEndPos" : 30463
 }, {
@@ -46872,12 +47620,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>\n        /// <param name=\"concreteType\">The concrete type to instantiate.</param>\n        /// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>\n        /// <returns>True, if the service was successfully created and registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>\n        /// <param name=\"concreteType\">The concrete type to instantiate.</param>\n        /// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>\n        /// <returns>True, if the service was successfully created and registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 30766,
   "secondPos" : 30888,
+  "firstEndPos" : 30779,
+  "secondEndPos" : 30901
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.",
+  "secondLabel" : "/// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30788,
+  "secondPos" : 30910,
+  "firstEndPos" : 30918,
+  "secondEndPos" : 31040
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30927,
+  "secondPos" : 31049,
+  "firstEndPos" : 30941,
+  "secondEndPos" : 31063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 30950,
+  "secondPos" : 31072,
+  "firstEndPos" : 31037,
+  "secondEndPos" : 31159
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"concreteType\">The concrete type to instantiate.</param>",
+  "secondLabel" : "/// <param name=\"concreteType\">The concrete type to instantiate.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31046,
+  "secondPos" : 31168,
+  "firstEndPos" : 31118,
+  "secondEndPos" : 31240
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>",
+  "secondLabel" : "/// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31127,
+  "secondPos" : 31249,
+  "firstEndPos" : 31219,
+  "secondEndPos" : 31341
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the service was successfully created and registered.</returns>",
+  "secondLabel" : "/// <returns>True, if the service was successfully created and registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31228,
+  "secondPos" : 31350,
   "firstEndPos" : 31312,
   "secondEndPos" : 31434
 }, {
@@ -47730,12 +48544,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>\n        /// <param name=\"concreteType\">The concrete type to instantiate.</param>\n        /// <param name=\"runtimePlatforms\">The runtime platform to check against when registering.</param>\n        /// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>\n        /// <returns>True, if the service was successfully created and registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>\n        /// <param name=\"concreteType\">The concrete type to instantiate.</param>\n        /// <param name=\"runtimePlatforms\">The runtime platform to check against when registering.</param>\n        /// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>\n        /// <returns>True, if the service was successfully created and registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 31647,
   "secondPos" : 31769,
+  "firstEndPos" : 31660,
+  "secondEndPos" : 31782
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.",
+  "secondLabel" : "/// Creates a new instance of a service and registers it to the Mixed Reality Toolkit service registry for the specified platform.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31669,
+  "secondPos" : 31791,
+  "firstEndPos" : 31799,
+  "secondEndPos" : 31921
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31808,
+  "secondPos" : 31930,
+  "firstEndPos" : 31822,
+  "secondEndPos" : 31944
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be registered.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31831,
+  "secondPos" : 31953,
+  "firstEndPos" : 31918,
+  "secondEndPos" : 32040
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"concreteType\">The concrete type to instantiate.</param>",
+  "secondLabel" : "/// <param name=\"concreteType\">The concrete type to instantiate.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31927,
+  "secondPos" : 32049,
+  "firstEndPos" : 31999,
+  "secondEndPos" : 32121
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"runtimePlatforms\">The runtime platform to check against when registering.</param>",
+  "secondLabel" : "/// <param name=\"runtimePlatforms\">The runtime platform to check against when registering.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32008,
+  "secondPos" : 32130,
+  "firstEndPos" : 32106,
+  "secondEndPos" : 32228
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>",
+  "secondLabel" : "/// <param name=\"args\">Optional arguments used when instantiating the concrete type.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32115,
+  "secondPos" : 32237,
+  "firstEndPos" : 32207,
+  "secondEndPos" : 32329
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the service was successfully created and registered.</returns>",
+  "secondLabel" : "/// <returns>True, if the service was successfully created and registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32216,
+  "secondPos" : 32338,
   "firstEndPos" : 32300,
   "secondEndPos" : 32422
 }, {
@@ -49721,17 +50612,6 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "// We return true so we don't raise en error.",
-  "secondLabel" : "// We return true so we don't raise en error.",
-  "firstParentType" : "block",
-  "secondParentType" : "block",
-  "firstPos" : 33258,
-  "secondPos" : 34460,
-  "firstEndPos" : 33303,
-  "secondEndPos" : 34505
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
   "firstLabel" : "// Even though we did not register the service,",
   "secondLabel" : "// Even though we did not register the service,",
   "firstParentType" : "block",
@@ -49743,17 +50623,6 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "// Even though we did not register the service,",
-  "secondLabel" : "// Even though we did not register the service,",
-  "firstParentType" : "block",
-  "secondParentType" : "block",
-  "firstPos" : 33320,
-  "secondPos" : 34522,
-  "firstEndPos" : 33367,
-  "secondEndPos" : 34569
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
   "firstLabel" : "// it's expected that this is the intended behavior",
   "secondLabel" : "// it's expected that this is the intended behavior",
   "firstParentType" : "block",
@@ -49762,17 +50631,6 @@
   "secondPos" : 33976,
   "firstEndPos" : 33435,
   "secondEndPos" : 34027
-}, {
-  "firstType" : "comment",
-  "secondType" : "comment",
-  "firstLabel" : "// it's expected that this is the intended behavior",
-  "secondLabel" : "// it's expected that this is the intended behavior",
-  "firstParentType" : "block",
-  "secondParentType" : "block",
-  "firstPos" : 33384,
-  "secondPos" : 34586,
-  "firstEndPos" : 33435,
-  "secondEndPos" : 34637
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
@@ -54187,12 +55045,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal service registration.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be registered.</param>\n        /// <param name=\"serviceInstance\">Instance of the service.</param>\n        /// <returns>True if registration is successful, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Internal service registration.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be registered.</param>\n        /// <param name=\"serviceInstance\">Instance of the service.</param>\n        /// <returns>True if registration is successful, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 35296,
   "secondPos" : 36059,
+  "firstEndPos" : 35309,
+  "secondEndPos" : 36072
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal service registration.",
+  "secondLabel" : "/// Internal service registration.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35318,
+  "secondPos" : 36081,
+  "firstEndPos" : 35352,
+  "secondEndPos" : 36115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35361,
+  "secondPos" : 36124,
+  "firstEndPos" : 35375,
+  "secondEndPos" : 36138
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be registered.</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be registered.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35384,
+  "secondPos" : 36147,
+  "firstEndPos" : 35475,
+  "secondEndPos" : 36238
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceInstance\">Instance of the service.</param>",
+  "secondLabel" : "/// <param name=\"serviceInstance\">Instance of the service.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35484,
+  "secondPos" : 36247,
+  "firstEndPos" : 35550,
+  "secondEndPos" : 36313
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if registration is successful, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if registration is successful, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35559,
+  "secondPos" : 36322,
   "firstEndPos" : 35634,
   "secondEndPos" : 36397
 }, {
@@ -58092,12 +59005,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove all services from the Mixed Reality Toolkit active service registry for a given type\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Remove all services from the Mixed Reality Toolkit active service registry for a given type\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 37347,
   "secondPos" : 38110,
+  "firstEndPos" : 37360,
+  "secondEndPos" : 38123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove all services from the Mixed Reality Toolkit active service registry for a given type",
+  "secondLabel" : "/// Remove all services from the Mixed Reality Toolkit active service registry for a given type",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37369,
+  "secondPos" : 38132,
+  "firstEndPos" : 37464,
+  "secondEndPos" : 38227
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37473,
+  "secondPos" : 38236,
   "firstEndPos" : 37487,
   "secondEndPos" : 38250
 }, {
@@ -58521,12 +59456,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Removes a specific service with the provided name.\n        /// </summary>\n        /// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
-  "secondLabel" : "/// <summary>\n        /// Removes a specific service with the provided name.\n        /// </summary>\n        /// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 37676,
   "secondPos" : 38439,
+  "firstEndPos" : 37689,
+  "secondEndPos" : 38452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Removes a specific service with the provided name.",
+  "secondLabel" : "/// Removes a specific service with the provided name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37698,
+  "secondPos" : 38461,
+  "firstEndPos" : 37752,
+  "secondEndPos" : 38515
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37761,
+  "secondPos" : 38524,
+  "firstEndPos" : 37775,
+  "secondEndPos" : 38538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
+  "secondLabel" : "/// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37784,
+  "secondPos" : 38547,
   "firstEndPos" : 37889,
   "secondEndPos" : 38652
 }, {
@@ -58950,12 +59918,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove services from the Mixed Reality Toolkit active service registry for a given type and name\n        /// Name is only supported for Mixed Reality runtime services\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
-  "secondLabel" : "/// <summary>\n        /// Remove services from the Mixed Reality Toolkit active service registry for a given type and name\n        /// Name is only supported for Mixed Reality runtime services\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 38088,
   "secondPos" : 38851,
+  "firstEndPos" : 38101,
+  "secondEndPos" : 38864
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove services from the Mixed Reality Toolkit active service registry for a given type and name",
+  "secondLabel" : "/// Remove services from the Mixed Reality Toolkit active service registry for a given type and name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38110,
+  "secondPos" : 38873,
+  "firstEndPos" : 38210,
+  "secondEndPos" : 38973
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Name is only supported for Mixed Reality runtime services",
+  "secondLabel" : "/// Name is only supported for Mixed Reality runtime services",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38219,
+  "secondPos" : 38982,
+  "firstEndPos" : 38280,
+  "secondEndPos" : 39043
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38289,
+  "secondPos" : 39052,
+  "firstEndPos" : 38303,
+  "secondEndPos" : 39066
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be removed.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38312,
+  "secondPos" : 39075,
+  "firstEndPos" : 38434,
+  "secondEndPos" : 39197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
+  "secondLabel" : "/// <param name=\"serviceName\">The name of the service to be removed. (Only for runtime services) </param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38443,
+  "secondPos" : 39206,
   "firstEndPos" : 38548,
   "secondEndPos" : 39311
 }, {
@@ -62932,12 +63955,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Enable all services in the Mixed Reality Toolkit active service registry for a given type\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
-  "secondLabel" : "/// <summary>\n        /// Enable all services in the Mixed Reality Toolkit active service registry for a given type\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 40336,
   "secondPos" : 41099,
+  "firstEndPos" : 40349,
+  "secondEndPos" : 41112
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enable all services in the Mixed Reality Toolkit active service registry for a given type",
+  "secondLabel" : "/// Enable all services in the Mixed Reality Toolkit active service registry for a given type",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40358,
+  "secondPos" : 41121,
+  "firstEndPos" : 40451,
+  "secondEndPos" : 41214
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40460,
+  "secondPos" : 41223,
+  "firstEndPos" : 40474,
+  "secondEndPos" : 41237
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40483,
+  "secondPos" : 41246,
   "firstEndPos" : 40601,
   "secondEndPos" : 41364
 }, {
@@ -63350,12 +64406,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Enables a single service by name.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>\n        /// <param name=\"serviceName\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Enables a single service by name.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>\n        /// <param name=\"serviceName\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 40787,
   "secondPos" : 41550,
+  "firstEndPos" : 40800,
+  "secondEndPos" : 41563
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enables a single service by name.",
+  "secondLabel" : "/// Enables a single service by name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40809,
+  "secondPos" : 41572,
+  "firstEndPos" : 40846,
+  "secondEndPos" : 41609
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40855,
+  "secondPos" : 41618,
+  "firstEndPos" : 40869,
+  "secondEndPos" : 41632
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40878,
+  "secondPos" : 41641,
+  "firstEndPos" : 40996,
+  "secondEndPos" : 41759
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\"></param>",
+  "secondLabel" : "/// <param name=\"serviceName\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41005,
+  "secondPos" : 41768,
   "firstEndPos" : 41043,
   "secondEndPos" : 41806
 }, {
@@ -63768,12 +64868,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Enable all services in the Mixed Reality Toolkit active service registry for a given type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>",
-  "secondLabel" : "/// <summary>\n        /// Enable all services in the Mixed Reality Toolkit active service registry for a given type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 41236,
   "secondPos" : 41999,
+  "firstEndPos" : 41249,
+  "secondEndPos" : 42012
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enable all services in the Mixed Reality Toolkit active service registry for a given type and name",
+  "secondLabel" : "/// Enable all services in the Mixed Reality Toolkit active service registry for a given type and name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41258,
+  "secondPos" : 42021,
+  "firstEndPos" : 41360,
+  "secondEndPos" : 42123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41369,
+  "secondPos" : 42132,
+  "firstEndPos" : 41383,
+  "secondEndPos" : 42146
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41392,
+  "secondPos" : 42155,
+  "firstEndPos" : 41514,
+  "secondEndPos" : 42277
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41523,
+  "secondPos" : 42286,
   "firstEndPos" : 41589,
   "secondEndPos" : 42352
 }, {
@@ -65671,12 +66815,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Disable all services in the Mixed Reality Toolkit active service registry for a given type\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
-  "secondLabel" : "/// <summary>\n        /// Disable all services in the Mixed Reality Toolkit active service registry for a given type\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 42347,
   "secondPos" : 43110,
+  "firstEndPos" : 42360,
+  "secondEndPos" : 43123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disable all services in the Mixed Reality Toolkit active service registry for a given type",
+  "secondLabel" : "/// Disable all services in the Mixed Reality Toolkit active service registry for a given type",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42369,
+  "secondPos" : 43132,
+  "firstEndPos" : 42463,
+  "secondEndPos" : 43226
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42472,
+  "secondPos" : 43235,
+  "firstEndPos" : 42486,
+  "secondEndPos" : 43249
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42495,
+  "secondPos" : 43258,
   "firstEndPos" : 42613,
   "secondEndPos" : 43376
 }, {
@@ -66089,12 +67266,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Disable a single service by name.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>\n        /// <param name=\"serviceName\">Name of the specific service</param>",
-  "secondLabel" : "/// <summary>\n        /// Disable a single service by name.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>\n        /// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 42800,
   "secondPos" : 43563,
+  "firstEndPos" : 42813,
+  "secondEndPos" : 43576
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disable a single service by name.",
+  "secondLabel" : "/// Disable a single service by name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42822,
+  "secondPos" : 43585,
+  "firstEndPos" : 42859,
+  "secondEndPos" : 43622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42868,
+  "secondPos" : 43631,
+  "firstEndPos" : 42882,
+  "secondEndPos" : 43645
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be enabled.  E.G. InputSystem, BoundarySystem</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 42891,
+  "secondPos" : 43654,
+  "firstEndPos" : 43009,
+  "secondEndPos" : 43772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43018,
+  "secondPos" : 43781,
   "firstEndPos" : 43084,
   "secondEndPos" : 43847
 }, {
@@ -66507,12 +67728,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Disable all services in the Mixed Reality Toolkit active service registry for a given type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be disabled.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>",
-  "secondLabel" : "/// <summary>\n        /// Disable all services in the Mixed Reality Toolkit active service registry for a given type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be disabled.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 43279,
   "secondPos" : 44042,
+  "firstEndPos" : 43292,
+  "secondEndPos" : 44055
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disable all services in the Mixed Reality Toolkit active service registry for a given type and name",
+  "secondLabel" : "/// Disable all services in the Mixed Reality Toolkit active service registry for a given type and name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43301,
+  "secondPos" : 44064,
+  "firstEndPos" : 43404,
+  "secondEndPos" : 44167
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43413,
+  "secondPos" : 44176,
+  "firstEndPos" : 43427,
+  "secondEndPos" : 44190
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be disabled.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be disabled.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43436,
+  "secondPos" : 44199,
+  "firstEndPos" : 43559,
+  "secondEndPos" : 44322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43568,
+  "secondPos" : 44331,
   "firstEndPos" : 43634,
   "secondEndPos" : 44397
 }, {
@@ -68410,12 +69675,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>\n        /// <returns>An array of services that meet the search criteria</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>\n        /// <returns>An array of services that meet the search criteria</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 44395,
   "secondPos" : 45158,
+  "firstEndPos" : 44408,
+  "secondEndPos" : 45171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name",
+  "secondLabel" : "/// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44417,
+  "secondPos" : 45180,
+  "firstEndPos" : 44535,
+  "secondEndPos" : 45298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44544,
+  "secondPos" : 45307,
+  "firstEndPos" : 44558,
+  "secondEndPos" : 45321
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44567,
+  "secondPos" : 45330,
+  "firstEndPos" : 44688,
+  "secondEndPos" : 45451
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>An array of services that meet the search criteria</returns>",
+  "secondLabel" : "/// <returns>An array of services that meet the search criteria</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44697,
+  "secondPos" : 45460,
   "firstEndPos" : 44770,
   "secondEndPos" : 45533
 }, {
@@ -68828,12 +70137,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <returns>An array of services that meet the search criteria</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <returns>An array of services that meet the search criteria</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 44952,
   "secondPos" : 45715,
+  "firstEndPos" : 44965,
+  "secondEndPos" : 45728
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name",
+  "secondLabel" : "/// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and an optional name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44974,
+  "secondPos" : 45737,
+  "firstEndPos" : 45092,
+  "secondEndPos" : 45855
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45101,
+  "secondPos" : 45864,
+  "firstEndPos" : 45115,
+  "secondEndPos" : 45878
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45124,
+  "secondPos" : 45887,
+  "firstEndPos" : 45248,
+  "secondEndPos" : 46011
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>An array of services that meet the search criteria</returns>",
+  "secondLabel" : "/// <returns>An array of services that meet the search criteria</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45257,
+  "secondPos" : 46020,
   "firstEndPos" : 45330,
   "secondEndPos" : 46093
 }, {
@@ -69246,12 +70599,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>\n        /// <returns>An array of services that meet the search criteria</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>\n        /// <returns>An array of services that meet the search criteria</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 45515,
   "secondPos" : 46278,
+  "firstEndPos" : 45528,
+  "secondEndPos" : 46291
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and name",
+  "secondLabel" : "/// Retrieve all services from the Mixed Reality Toolkit active service registry for a given type and name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45537,
+  "secondPos" : 46300,
+  "firstEndPos" : 45643,
+  "secondEndPos" : 46406
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45652,
+  "secondPos" : 46415,
+  "firstEndPos" : 45666,
+  "secondEndPos" : 46429
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45675,
+  "secondPos" : 46438,
+  "firstEndPos" : 45799,
+  "secondEndPos" : 46562
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45808,
+  "secondPos" : 46571,
+  "firstEndPos" : 45874,
+  "secondEndPos" : 46637
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>An array of services that meet the search criteria</returns>",
+  "secondLabel" : "/// <returns>An array of services that meet the search criteria</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45883,
+  "secondPos" : 46646,
   "firstEndPos" : 45956,
   "secondEndPos" : 46719
 }, {
@@ -88782,12 +90190,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic function used to interrogate the Mixed Reality Toolkit registered services registry for the existence of a service.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the service to be retrieved.</typeparam>\n        /// <remarks>\n        /// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.\n        /// </remarks>\n        /// <returns>True, there is a service registered with the selected interface, False, no service found for that interface</returns>",
-  "secondLabel" : "/// <summary>\n        /// Generic function used to interrogate the Mixed Reality Toolkit registered services registry for the existence of a service.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the service to be retrieved.</typeparam>\n        /// <remarks>\n        /// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.\n        /// </remarks>\n        /// <returns>True, there is a service registered with the selected interface, False, no service found for that interface</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 55731,
   "secondPos" : 56494,
+  "firstEndPos" : 55744,
+  "secondEndPos" : 56507
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic function used to interrogate the Mixed Reality Toolkit registered services registry for the existence of a service.",
+  "secondLabel" : "/// Generic function used to interrogate the Mixed Reality Toolkit registered services registry for the existence of a service.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 55753,
+  "secondPos" : 56516,
+  "firstEndPos" : 55880,
+  "secondEndPos" : 56643
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 55889,
+  "secondPos" : 56652,
+  "firstEndPos" : 55903,
+  "secondEndPos" : 56666
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the service to be retrieved.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the service to be retrieved.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 55912,
+  "secondPos" : 56675,
+  "firstEndPos" : 55999,
+  "secondEndPos" : 56762
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56008,
+  "secondPos" : 56771,
+  "firstEndPos" : 56021,
+  "secondEndPos" : 56784
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.",
+  "secondLabel" : "/// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56030,
+  "secondPos" : 56793,
+  "firstEndPos" : 56133,
+  "secondEndPos" : 56896
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56142,
+  "secondPos" : 56905,
+  "firstEndPos" : 56156,
+  "secondEndPos" : 56919
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, there is a service registered with the selected interface, False, no service found for that interface</returns>",
+  "secondLabel" : "/// <returns>True, there is a service registered with the selected interface, False, no service found for that interface</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56165,
+  "secondPos" : 56928,
   "firstEndPos" : 56295,
   "secondEndPos" : 57058
 }, {
@@ -89178,12 +90663,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic function used to interrogate the Mixed Reality Toolkit active system registry for the existence of a core system.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>\n        /// <remarks>\n        /// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.\n        /// </remarks>\n        /// <returns>True, there is a system registered with the selected interface, False, no system found for that interface.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Generic function used to interrogate the Mixed Reality Toolkit active system registry for the existence of a core system.\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>\n        /// <remarks>\n        /// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.\n        /// </remarks>\n        /// <returns>True, there is a system registered with the selected interface, False, no system found for that interface.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 56458,
   "secondPos" : 57221,
+  "firstEndPos" : 56471,
+  "secondEndPos" : 57234
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic function used to interrogate the Mixed Reality Toolkit active system registry for the existence of a core system.",
+  "secondLabel" : "/// Generic function used to interrogate the Mixed Reality Toolkit active system registry for the existence of a core system.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56480,
+  "secondPos" : 57243,
+  "firstEndPos" : 56605,
+  "secondEndPos" : 57368
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56614,
+  "secondPos" : 57377,
+  "firstEndPos" : 56628,
+  "secondEndPos" : 57391
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56637,
+  "secondPos" : 57400,
+  "firstEndPos" : 56758,
+  "secondEndPos" : 57521
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56767,
+  "secondPos" : 57530,
+  "firstEndPos" : 56780,
+  "secondEndPos" : 57543
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.",
+  "secondLabel" : "/// Note: type should be the Interface of the system to be retrieved and not the concrete class itself.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56789,
+  "secondPos" : 57552,
+  "firstEndPos" : 56892,
+  "secondEndPos" : 57655
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56901,
+  "secondPos" : 57664,
+  "firstEndPos" : 56915,
+  "secondEndPos" : 57678
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, there is a system registered with the selected interface, False, no system found for that interface.</returns>",
+  "secondLabel" : "/// <returns>True, there is a system registered with the selected interface, False, no system found for that interface.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 56924,
+  "secondPos" : 57687,
   "firstEndPos" : 57053,
   "secondEndPos" : 57816
 }, {
@@ -92302,12 +93864,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <returns>The instance of the service class that is registered with the selected Interface</returns>",
-  "secondLabel" : "/// <summary>\n        /// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <returns>The instance of the service class that is registered with the selected Interface</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 58615,
   "secondPos" : 59378,
+  "firstEndPos" : 58628,
+  "secondEndPos" : 59391
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry",
+  "secondLabel" : "/// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58637,
+  "secondPos" : 59400,
+  "firstEndPos" : 58739,
+  "secondEndPos" : 59502
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58748,
+  "secondPos" : 59511,
+  "firstEndPos" : 58762,
+  "secondEndPos" : 59525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "secondLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58771,
+  "secondPos" : 59534,
+  "firstEndPos" : 58857,
+  "secondEndPos" : 59620
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58866,
+  "secondPos" : 59629,
+  "firstEndPos" : 58975,
+  "secondEndPos" : 59738
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "secondLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 58984,
+  "secondPos" : 59747,
+  "firstEndPos" : 59089,
+  "secondEndPos" : 59852
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The instance of the service class that is registered with the selected Interface</returns>",
+  "secondLabel" : "/// <returns>The instance of the service class that is registered with the selected Interface</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59098,
+  "secondPos" : 59861,
   "firstEndPos" : 59201,
   "secondEndPos" : 59964
 }, {
@@ -92808,12 +94436,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>Returns true if the service was found</returns>",
-  "secondLabel" : "/// <summary>\n        /// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>Returns true if the service was found</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 59377,
   "secondPos" : 60140,
+  "firstEndPos" : 59390,
+  "secondEndPos" : 60153
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry",
+  "secondLabel" : "/// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59399,
+  "secondPos" : 60162,
+  "firstEndPos" : 59501,
+  "secondEndPos" : 60264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59510,
+  "secondPos" : 60273,
+  "firstEndPos" : 59524,
+  "secondEndPos" : 60287
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59533,
+  "secondPos" : 60296,
+  "firstEndPos" : 59642,
+  "secondEndPos" : 60405
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "secondLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59651,
+  "secondPos" : 60414,
+  "firstEndPos" : 59756,
+  "secondEndPos" : 60519
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>",
+  "secondLabel" : "/// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59765,
+  "secondPos" : 60528,
+  "firstEndPos" : 59879,
+  "secondEndPos" : 60642
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "secondLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59888,
+  "secondPos" : 60651,
+  "firstEndPos" : 59974,
+  "secondEndPos" : 60737
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Returns true if the service was found</returns>",
+  "secondLabel" : "/// <returns>Returns true if the service was found</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 59983,
+  "secondPos" : 60746,
   "firstEndPos" : 60043,
   "secondEndPos" : 60806
 }, {
@@ -93402,12 +95107,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"serviceName\">Name of the specific service to search for</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>The Mixed Reality Toolkit of the specified type</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"serviceName\">Name of the specific service to search for</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 60268,
   "secondPos" : 61031,
+  "firstEndPos" : 60281,
+  "secondEndPos" : 61044
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve a service from the Mixed Reality Toolkit active service registry",
+  "secondLabel" : "/// Retrieve a service from the Mixed Reality Toolkit active service registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60290,
+  "secondPos" : 61053,
+  "firstEndPos" : 60367,
+  "secondEndPos" : 61130
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60376,
+  "secondPos" : 61139,
+  "firstEndPos" : 60390,
+  "secondEndPos" : 61153
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service to search for</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service to search for</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60399,
+  "secondPos" : 61162,
+  "firstEndPos" : 60479,
+  "secondEndPos" : 61242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "secondLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60488,
+  "secondPos" : 61251,
+  "firstEndPos" : 60574,
+  "secondEndPos" : 61337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "secondLabel" : "/// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60583,
+  "secondPos" : 61346,
   "firstEndPos" : 60653,
   "secondEndPos" : 61416
 }, {
@@ -93985,12 +95745,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <param name=\"serviceName\">Name of the specific service to search for</param>\n        /// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>Returns true if the service was found</returns>",
-  "secondLabel" : "/// <summary>\n        /// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.\n        /// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>\n        /// <param name=\"serviceName\">Name of the specific service to search for</param>\n        /// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>Returns true if the service was found</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 60862,
   "secondPos" : 61625,
+  "firstEndPos" : 60875,
+  "secondEndPos" : 61638
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry",
+  "secondLabel" : "/// Generic function used to retrieve a service from the Mixed Reality Toolkit active service registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60884,
+  "secondPos" : 61647,
+  "firstEndPos" : 60986,
+  "secondEndPos" : 61749
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60995,
+  "secondPos" : 61758,
+  "firstEndPos" : 61009,
+  "secondEndPos" : 61772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "secondLabel" : "/// <typeparam name=\"T\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61018,
+  "secondPos" : 61781,
+  "firstEndPos" : 61127,
+  "secondEndPos" : 61890
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "secondLabel" : "/// *Note type should be the Interface of the system to be retrieved and not the class itself</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61136,
+  "secondPos" : 61899,
+  "firstEndPos" : 61241,
+  "secondEndPos" : 62004
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service to search for</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service to search for</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61250,
+  "secondPos" : 62013,
+  "firstEndPos" : 61330,
+  "secondEndPos" : 62093
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>",
+  "secondLabel" : "/// <param name=\"service\">The instance of the service class that is registered with the selected Interface</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61339,
+  "secondPos" : 62102,
+  "firstEndPos" : 61453,
+  "secondEndPos" : 62216
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "secondLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61462,
+  "secondPos" : 62225,
+  "firstEndPos" : 61548,
+  "secondEndPos" : 62311
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Returns true if the service was found</returns>",
+  "secondLabel" : "/// <returns>Returns true if the service was found</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61557,
+  "secondPos" : 62320,
   "firstEndPos" : 61617,
   "secondEndPos" : 62380
 }, {
@@ -94722,12 +96570,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>The Mixed Reality Toolkit of the specified type</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 61886,
   "secondPos" : 62649,
+  "firstEndPos" : 61899,
+  "secondEndPos" : 62662
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve a service from the Mixed Reality Toolkit active service registry",
+  "secondLabel" : "/// Retrieve a service from the Mixed Reality Toolkit active service registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61908,
+  "secondPos" : 62671,
+  "firstEndPos" : 61985,
+  "secondEndPos" : 62748
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 61994,
+  "secondPos" : 62757,
+  "firstEndPos" : 62008,
+  "secondEndPos" : 62771
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62017,
+  "secondPos" : 62780,
+  "firstEndPos" : 62141,
+  "secondEndPos" : 62904
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "secondLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62150,
+  "secondPos" : 62913,
+  "firstEndPos" : 62236,
+  "secondEndPos" : 62999
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "secondLabel" : "/// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62245,
+  "secondPos" : 63008,
   "firstEndPos" : 62315,
   "secondEndPos" : 63078
 }, {
@@ -95195,12 +97098,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>The Mixed Reality Toolkit of the specified type</returns>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve a service from the Mixed Reality Toolkit active service registry\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>\n        /// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>\n        /// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 62512,
   "secondPos" : 63275,
+  "firstEndPos" : 62525,
+  "secondEndPos" : 63288
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve a service from the Mixed Reality Toolkit active service registry",
+  "secondLabel" : "/// Retrieve a service from the Mixed Reality Toolkit active service registry",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62534,
+  "secondPos" : 63297,
+  "firstEndPos" : 62611,
+  "secondEndPos" : 63374
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62620,
+  "secondPos" : 63383,
+  "firstEndPos" : 62634,
+  "secondEndPos" : 63397
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type for the system to be retrieved.  E.G. InputSystem, BoundarySystem</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62643,
+  "secondPos" : 63406,
+  "firstEndPos" : 62767,
+  "secondEndPos" : 63530
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62776,
+  "secondPos" : 63539,
+  "firstEndPos" : 62842,
+  "secondEndPos" : 63605
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "secondLabel" : "/// <param name=\"showLogs\">Should the logs show when services cannot be found?</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62851,
+  "secondPos" : 63614,
+  "firstEndPos" : 62937,
+  "secondEndPos" : 63700
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "secondLabel" : "/// <returns>The Mixed Reality Toolkit of the specified type</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 62946,
+  "secondPos" : 63709,
   "firstEndPos" : 63016,
   "secondEndPos" : 63779
 }, {
@@ -96317,12 +98286,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Retrieve the first service from the registry that meets the selected type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">Interface type of the service being requested</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>\n        /// <param name=\"serviceInstance\">return parameter of the function</param>",
-  "secondLabel" : "/// <summary>\n        /// Retrieve the first service from the registry that meets the selected type and name\n        /// </summary>\n        /// <param name=\"interfaceType\">Interface type of the service being requested</param>\n        /// <param name=\"serviceName\">Name of the specific service</param>\n        /// <param name=\"serviceInstance\">return parameter of the function</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 63474,
   "secondPos" : 64237,
+  "firstEndPos" : 63487,
+  "secondEndPos" : 64250
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Retrieve the first service from the registry that meets the selected type and name",
+  "secondLabel" : "/// Retrieve the first service from the registry that meets the selected type and name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 63496,
+  "secondPos" : 64259,
+  "firstEndPos" : 63582,
+  "secondEndPos" : 64345
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 63591,
+  "secondPos" : 64354,
+  "firstEndPos" : 63605,
+  "secondEndPos" : 64368
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">Interface type of the service being requested</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">Interface type of the service being requested</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 63614,
+  "secondPos" : 64377,
+  "firstEndPos" : 63699,
+  "secondEndPos" : 64462
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">Name of the specific service</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 63708,
+  "secondPos" : 64471,
+  "firstEndPos" : 63774,
+  "secondEndPos" : 64537
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceInstance\">return parameter of the function</param>",
+  "secondLabel" : "/// <param name=\"serviceInstance\">return parameter of the function</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 63783,
+  "secondPos" : 64546,
   "firstEndPos" : 63857,
   "secondEndPos" : 64620
 }, {
@@ -98814,12 +100838,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets all services by type.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type to search for.</param>\n        /// <param name=\"services\">Memory reference value of the service list to update.</param>",
-  "secondLabel" : "/// <summary>\n        /// Gets all services by type.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type to search for.</param>\n        /// <param name=\"services\">Memory reference value of the service list to update.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 65227,
   "secondPos" : 65990,
+  "firstEndPos" : 65240,
+  "secondEndPos" : 66003
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets all services by type.",
+  "secondLabel" : "/// Gets all services by type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65249,
+  "secondPos" : 66012,
+  "firstEndPos" : 65279,
+  "secondEndPos" : 66042
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65288,
+  "secondPos" : 66051,
+  "firstEndPos" : 65302,
+  "secondEndPos" : 66065
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type to search for.</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type to search for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65311,
+  "secondPos" : 66074,
+  "firstEndPos" : 65384,
+  "secondEndPos" : 66147
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"services\">Memory reference value of the service list to update.</param>",
+  "secondLabel" : "/// <param name=\"services\">Memory reference value of the service list to update.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65393,
+  "secondPos" : 66156,
   "firstEndPos" : 65481,
   "secondEndPos" : 66244
 }, {
@@ -99320,12 +101388,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets all services by type and name.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type to search for.</param>\n        /// <param name=\"serviceName\">The name of the service to search for. If the string is empty than any matching <see cref=\"interfaceType\"/> will be added to the <see cref=\"services\"/> list.</param>\n        /// <param name=\"services\">Memory reference value of the service list to update.</param>",
-  "secondLabel" : "/// <summary>\n        /// Gets all services by type and name.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type to search for.</param>\n        /// <param name=\"serviceName\">The name of the service to search for. If the string is empty than any matching <see cref=\"interfaceType\"/> will be added to the <see cref=\"services\"/> list.</param>\n        /// <param name=\"services\">Memory reference value of the service list to update.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 65708,
   "secondPos" : 66471,
+  "firstEndPos" : 65721,
+  "secondEndPos" : 66484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets all services by type and name.",
+  "secondLabel" : "/// Gets all services by type and name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65730,
+  "secondPos" : 66493,
+  "firstEndPos" : 65769,
+  "secondEndPos" : 66532
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65778,
+  "secondPos" : 66541,
+  "firstEndPos" : 65792,
+  "secondEndPos" : 66555
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type to search for.</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type to search for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65801,
+  "secondPos" : 66564,
+  "firstEndPos" : 65874,
+  "secondEndPos" : 66637
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">The name of the service to search for. If the string is empty than any matching <see cref=\"interfaceType\"/> will be added to the <see cref=\"services\"/> list.</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">The name of the service to search for. If the string is empty than any matching <see cref=\"interfaceType\"/> will be added to the <see cref=\"services\"/> list.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65883,
+  "secondPos" : 66646,
+  "firstEndPos" : 66078,
+  "secondEndPos" : 66841
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"services\">Memory reference value of the service list to update.</param>",
+  "secondLabel" : "/// <param name=\"services\">Memory reference value of the service list to update.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 66087,
+  "secondPos" : 66850,
   "firstEndPos" : 66175,
   "secondEndPos" : 66938
 }, {
@@ -101652,12 +103775,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Check if the interface type and name matches the registered interface type and service instance found.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type of the service to check.</param>\n        /// <param name=\"serviceName\">The name of the service to check.</param>\n        /// <param name=\"registeredInterfaceType\">The registered interface type.</param>\n        /// <param name=\"serviceInstance\">The instance of the registered service.</param>\n        /// <returns>True, if the registered service contains the interface type and name.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Check if the interface type and name matches the registered interface type and service instance found.\n        /// </summary>\n        /// <param name=\"interfaceType\">The interface type of the service to check.</param>\n        /// <param name=\"serviceName\">The name of the service to check.</param>\n        /// <param name=\"registeredInterfaceType\">The registered interface type.</param>\n        /// <param name=\"serviceInstance\">The instance of the registered service.</param>\n        /// <returns>True, if the registered service contains the interface type and name.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 67212,
   "secondPos" : 67975,
+  "firstEndPos" : 67225,
+  "secondEndPos" : 67988
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Check if the interface type and name matches the registered interface type and service instance found.",
+  "secondLabel" : "/// Check if the interface type and name matches the registered interface type and service instance found.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67234,
+  "secondPos" : 67997,
+  "firstEndPos" : 67340,
+  "secondEndPos" : 68103
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67349,
+  "secondPos" : 68112,
+  "firstEndPos" : 67363,
+  "secondEndPos" : 68126
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\">The interface type of the service to check.</param>",
+  "secondLabel" : "/// <param name=\"interfaceType\">The interface type of the service to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67372,
+  "secondPos" : 68135,
+  "firstEndPos" : 67455,
+  "secondEndPos" : 68218
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\">The name of the service to check.</param>",
+  "secondLabel" : "/// <param name=\"serviceName\">The name of the service to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67464,
+  "secondPos" : 68227,
+  "firstEndPos" : 67535,
+  "secondEndPos" : 68298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"registeredInterfaceType\">The registered interface type.</param>",
+  "secondLabel" : "/// <param name=\"registeredInterfaceType\">The registered interface type.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67544,
+  "secondPos" : 68307,
+  "firstEndPos" : 67624,
+  "secondEndPos" : 68387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceInstance\">The instance of the registered service.</param>",
+  "secondLabel" : "/// <param name=\"serviceInstance\">The instance of the registered service.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67633,
+  "secondPos" : 68396,
+  "firstEndPos" : 67714,
+  "secondEndPos" : 68477
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the registered service contains the interface type and name.</returns>",
+  "secondLabel" : "/// <returns>True, if the registered service contains the interface type and name.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67723,
+  "secondPos" : 68486,
   "firstEndPos" : 67815,
   "secondEndPos" : 68578
 }, {
@@ -103720,12 +105920,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks if the system is ready to get a service.\n        /// </summary>\n        /// <param name=\"interfaceType\"></param>\n        /// <param name=\"serviceName\"></param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks if the system is ready to get a service.\n        /// </summary>\n        /// <param name=\"interfaceType\"></param>\n        /// <param name=\"serviceName\"></param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 68623,
   "secondPos" : 69386,
+  "firstEndPos" : 68636,
+  "secondEndPos" : 69399
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks if the system is ready to get a service.",
+  "secondLabel" : "/// Checks if the system is ready to get a service.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68645,
+  "secondPos" : 69408,
+  "firstEndPos" : 68696,
+  "secondEndPos" : 69459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68705,
+  "secondPos" : 69468,
+  "firstEndPos" : 68719,
+  "secondEndPos" : 69482
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"interfaceType\"></param>",
+  "secondLabel" : "/// <param name=\"interfaceType\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68728,
+  "secondPos" : 69491,
+  "firstEndPos" : 68768,
+  "secondEndPos" : 69531
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serviceName\"></param>",
+  "secondLabel" : "/// <param name=\"serviceName\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68777,
+  "secondPos" : 69540,
+  "firstEndPos" : 68815,
+  "secondEndPos" : 69578
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68824,
+  "secondPos" : 69587,
   "firstEndPos" : 68847,
   "secondEndPos" : 69610
 }, {
@@ -105469,12 +107724,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current Camera System registered with the Mixed Reality Toolkit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current Camera System registered with the Mixed Reality Toolkit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 69702,
   "secondPos" : 70465,
+  "firstEndPos" : 69715,
+  "secondEndPos" : 70478
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current Camera System registered with the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The current Camera System registered with the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69724,
+  "secondPos" : 70487,
+  "firstEndPos" : 69796,
+  "secondEndPos" : 70559
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 69805,
+  "secondPos" : 70568,
   "firstEndPos" : 69819,
   "secondEndPos" : 70582
 }, {
@@ -106965,12 +109242,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current Input System registered with the Mixed Reality Toolkit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current Input System registered with the Mixed Reality Toolkit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 70916,
   "secondPos" : 71679,
+  "firstEndPos" : 70929,
+  "secondEndPos" : 71692
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current Input System registered with the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The current Input System registered with the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70938,
+  "secondPos" : 71701,
+  "firstEndPos" : 71009,
+  "secondEndPos" : 71772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71018,
+  "secondPos" : 71781,
   "firstEndPos" : 71032,
   "secondEndPos" : 71795
 }, {
@@ -108461,12 +110760,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current Boundary System registered with the Mixed Reality Toolkit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current Boundary System registered with the Mixed Reality Toolkit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 72123,
   "secondPos" : 72886,
+  "firstEndPos" : 72136,
+  "secondEndPos" : 72899
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current Boundary System registered with the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The current Boundary System registered with the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 72145,
+  "secondPos" : 72908,
+  "firstEndPos" : 72219,
+  "secondEndPos" : 72982
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 72228,
+  "secondPos" : 72991,
   "firstEndPos" : 72242,
   "secondEndPos" : 73005
 }, {
@@ -109957,12 +112278,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current Spatial Awareness System registered with the Mixed Reality Toolkit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current Spatial Awareness System registered with the Mixed Reality Toolkit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 73385,
   "secondPos" : 74148,
+  "firstEndPos" : 73398,
+  "secondEndPos" : 74161
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current Spatial Awareness System registered with the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The current Spatial Awareness System registered with the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 73407,
+  "secondPos" : 74170,
+  "firstEndPos" : 73490,
+  "secondEndPos" : 74253
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 73499,
+  "secondPos" : 74262,
   "firstEndPos" : 73513,
   "secondEndPos" : 74276
 }, {
@@ -111453,12 +113796,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current Teleport System registered with the Mixed Reality Toolkit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current Teleport System registered with the Mixed Reality Toolkit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 74736,
   "secondPos" : 75499,
+  "firstEndPos" : 74749,
+  "secondEndPos" : 75512
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current Teleport System registered with the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The current Teleport System registered with the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74758,
+  "secondPos" : 75521,
+  "firstEndPos" : 74832,
+  "secondEndPos" : 75595
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74841,
+  "secondPos" : 75604,
   "firstEndPos" : 74855,
   "secondEndPos" : 75618
 }, {
@@ -112949,12 +115314,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current Networking System registered with the Mixed Reality Toolkit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current Networking System registered with the Mixed Reality Toolkit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 75986,
   "secondPos" : 76749,
+  "firstEndPos" : 75999,
+  "secondEndPos" : 76762
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current Networking System registered with the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The current Networking System registered with the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 76008,
+  "secondPos" : 76771,
+  "firstEndPos" : 76084,
+  "secondEndPos" : 76847
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 76093,
+  "secondPos" : 76856,
   "firstEndPos" : 76107,
   "secondEndPos" : 76870
 }, {
@@ -114445,12 +116832,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current Diagnostics System registered with the Mixed Reality Toolkit.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current Diagnostics System registered with the Mixed Reality Toolkit.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 77264,
   "secondPos" : 78027,
+  "firstEndPos" : 77277,
+  "secondEndPos" : 78040
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current Diagnostics System registered with the Mixed Reality Toolkit.",
+  "secondLabel" : "/// The current Diagnostics System registered with the Mixed Reality Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 77286,
+  "secondPos" : 78049,
+  "firstEndPos" : 77363,
+  "secondEndPos" : 78126
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 77372,
+  "secondPos" : 78135,
   "firstEndPos" : 77386,
   "secondEndPos" : 78149
 }, {
@@ -116161,12 +118570,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Dispose the <see cref=\"MixedRealityToolkit\"/> object.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Dispose the <see cref=\"MixedRealityToolkit\"/> object.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 78673,
   "secondPos" : 79436,
+  "firstEndPos" : 78686,
+  "secondEndPos" : 79449
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Dispose the <see cref=\"MixedRealityToolkit\"/> object.",
+  "secondLabel" : "/// Dispose the <see cref=\"MixedRealityToolkit\"/> object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 78695,
+  "secondPos" : 79458,
+  "firstEndPos" : 78752,
+  "secondEndPos" : 79515
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 78761,
+  "secondPos" : 79524,
   "firstEndPos" : 78775,
   "secondEndPos" : 79538
 }, {

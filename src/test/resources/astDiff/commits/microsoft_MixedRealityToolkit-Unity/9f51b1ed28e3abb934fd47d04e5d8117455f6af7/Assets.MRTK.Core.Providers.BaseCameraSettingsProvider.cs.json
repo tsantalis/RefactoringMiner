@@ -584,12 +584,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>\n        /// <param name=\"name\">Friendly name of the provider.</param>\n        /// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>\n        /// <param name=\"profile\">The provider's configuration profile.</param>",
-  "secondLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>\n        /// <param name=\"name\">Friendly name of the provider.</param>\n        /// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>\n        /// <param name=\"profile\">The provider's configuration profile.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 351,
   "secondPos" : 351,
+  "firstEndPos" : 364,
+  "secondEndPos" : 364
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor.",
+  "secondLabel" : "/// Constructor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 373,
+  "secondPos" : 373,
+  "firstEndPos" : 389,
+  "secondEndPos" : 389
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 398,
+  "secondPos" : 398,
+  "firstEndPos" : 412,
+  "secondEndPos" : 412
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>",
+  "secondLabel" : "/// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 421,
+  "secondPos" : 421,
+  "firstEndPos" : 526,
+  "secondEndPos" : 526
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"name\">Friendly name of the provider.</param>",
+  "secondLabel" : "/// <param name=\"name\">Friendly name of the provider.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 535,
+  "secondPos" : 535,
+  "firstEndPos" : 596,
+  "secondEndPos" : 596
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>",
+  "secondLabel" : "/// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 605,
+  "secondPos" : 605,
+  "firstEndPos" : 700,
+  "secondEndPos" : 700
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"profile\">The provider's configuration profile.</param>",
+  "secondLabel" : "/// <param name=\"profile\">The provider's configuration profile.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 709,
+  "secondPos" : 709,
   "firstEndPos" : 780,
   "secondEndPos" : 780
 }, {

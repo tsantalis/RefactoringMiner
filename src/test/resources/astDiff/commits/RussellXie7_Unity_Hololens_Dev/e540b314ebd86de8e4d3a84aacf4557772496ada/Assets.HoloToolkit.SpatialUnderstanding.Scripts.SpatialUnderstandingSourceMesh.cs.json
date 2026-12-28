@@ -430,12 +430,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Provides the input meshes to the spatial understanding dll.\n    /// The component relies on the spatial mapping module. It maintains\n    /// a mesh list in the required dll format which is updated from \n    /// the spatial mapping's SurfaceObject list.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Provides the input meshes to the spatial understanding dll.\n    /// The component relies on the spatial mapping module. It maintains\n    /// a mesh list in the required dll format which is updated from \n    /// the spatial mapping's SurfaceObject list.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 323,
   "secondPos" : 297,
+  "firstEndPos" : 336,
+  "secondEndPos" : 310
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Provides the input meshes to the spatial understanding dll.",
+  "secondLabel" : "/// Provides the input meshes to the spatial understanding dll.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 341,
+  "secondPos" : 315,
+  "firstEndPos" : 404,
+  "secondEndPos" : 378
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The component relies on the spatial mapping module. It maintains",
+  "secondLabel" : "/// The component relies on the spatial mapping module. It maintains",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 409,
+  "secondPos" : 383,
+  "firstEndPos" : 477,
+  "secondEndPos" : 451
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// a mesh list in the required dll format which is updated from ",
+  "secondLabel" : "/// a mesh list in the required dll format which is updated from ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 482,
+  "secondPos" : 456,
+  "firstEndPos" : 547,
+  "secondEndPos" : 521
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the spatial mapping's SurfaceObject list.",
+  "secondLabel" : "/// the spatial mapping's SurfaceObject list.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 552,
+  "secondPos" : 526,
+  "firstEndPos" : 597,
+  "secondEndPos" : 571
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 602,
+  "secondPos" : 576,
   "firstEndPos" : 616,
   "secondEndPos" : 590
 }, {
@@ -562,12 +617,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal list of meshes that is passed to the dll. This is\n        /// kept up to date with spatial mapping's SurfaceObject list.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal list of meshes that is passed to the dll. This is\n        /// kept up to date with spatial mapping's SurfaceObject list.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 715,
   "secondPos" : 689,
+  "firstEndPos" : 728,
+  "secondEndPos" : 702
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal list of meshes that is passed to the dll. This is",
+  "secondLabel" : "/// Internal list of meshes that is passed to the dll. This is",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 737,
+  "secondPos" : 711,
+  "firstEndPos" : 799,
+  "secondEndPos" : 773
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// kept up to date with spatial mapping's SurfaceObject list.",
+  "secondLabel" : "/// kept up to date with spatial mapping's SurfaceObject list.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 808,
+  "secondPos" : 782,
+  "firstEndPos" : 870,
+  "secondEndPos" : 844
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 879,
+  "secondPos" : 853,
   "firstEndPos" : 893,
   "secondEndPos" : 867
 }, {
@@ -3510,12 +3598,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update the internal mesh list and provides an array pointer in\n        /// the form the dll will accept.\n        /// </summary>\n        /// <param name=\"meshCount\">Number of meshes contains in the return mesh list</param>\n        /// <param name=\"meshList\">Marshalled mesh list pointer. Valid only with the caller's function context</param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Update the internal mesh list and provides an array pointer in\n        /// the form the dll will accept.\n        /// </summary>\n        /// <param name=\"meshCount\">Number of meshes contains in the return mesh list</param>\n        /// <param name=\"meshList\">Marshalled mesh list pointer. Valid only with the caller's function context</param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5608,
   "secondPos" : 5527,
+  "firstEndPos" : 5621,
+  "secondEndPos" : 5540
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update the internal mesh list and provides an array pointer in",
+  "secondLabel" : "/// Update the internal mesh list and provides an array pointer in",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5630,
+  "secondPos" : 5549,
+  "firstEndPos" : 5696,
+  "secondEndPos" : 5615
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the form the dll will accept.",
+  "secondLabel" : "/// the form the dll will accept.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5705,
+  "secondPos" : 5624,
+  "firstEndPos" : 5738,
+  "secondEndPos" : 5657
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5747,
+  "secondPos" : 5666,
+  "firstEndPos" : 5761,
+  "secondEndPos" : 5680
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"meshCount\">Number of meshes contains in the return mesh list</param>",
+  "secondLabel" : "/// <param name=\"meshCount\">Number of meshes contains in the return mesh list</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5770,
+  "secondPos" : 5689,
+  "firstEndPos" : 5855,
+  "secondEndPos" : 5774
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"meshList\">Marshalled mesh list pointer. Valid only with the caller's function context</param>",
+  "secondLabel" : "/// <param name=\"meshList\">Marshalled mesh list pointer. Valid only with the caller's function context</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5864,
+  "secondPos" : 5783,
+  "firstEndPos" : 5974,
+  "secondEndPos" : 5893
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5983,
+  "secondPos" : 5902,
   "firstEndPos" : 6006,
   "secondEndPos" : 5925
 }, {

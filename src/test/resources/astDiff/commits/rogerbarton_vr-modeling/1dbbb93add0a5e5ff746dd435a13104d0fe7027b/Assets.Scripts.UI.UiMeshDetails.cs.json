@@ -507,12 +507,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Contains all functionality related to the mesh UI panel.\n    /// There is one of these per LibiglMesh.\n    /// Contains most UI generation.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Contains all functionality related to the mesh UI panel.\n    /// There is one of these per LibiglMesh.\n    /// Contains most UI generation.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 158,
   "secondPos" : 174,
+  "firstEndPos" : 171,
+  "secondEndPos" : 187
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Contains all functionality related to the mesh UI panel.",
+  "secondLabel" : "/// Contains all functionality related to the mesh UI panel.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 176,
+  "secondPos" : 192,
+  "firstEndPos" : 236,
+  "secondEndPos" : 252
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// There is one of these per LibiglMesh.",
+  "secondLabel" : "/// There is one of these per LibiglMesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 241,
+  "secondPos" : 257,
+  "firstEndPos" : 282,
+  "secondEndPos" : 298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Contains most UI generation.",
+  "secondLabel" : "/// Contains most UI generation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 287,
+  "secondPos" : 303,
+  "firstEndPos" : 319,
+  "secondEndPos" : 335
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 324,
+  "secondPos" : 340,
   "firstEndPos" : 338,
   "secondEndPos" : 354
 }, {
@@ -2300,12 +2344,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The active selection displayed in the UI\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The active selection displayed in the UI\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1095,
   "secondPos" : 1115,
+  "firstEndPos" : 1108,
+  "secondEndPos" : 1128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The active selection displayed in the UI",
+  "secondLabel" : "/// The active selection displayed in the UI",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1117,
+  "secondPos" : 1137,
+  "firstEndPos" : 1161,
+  "secondEndPos" : 1181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1170,
+  "secondPos" : 1190,
   "firstEndPos" : 1184,
   "secondEndPos" : 1204
 }, {
@@ -2707,12 +2773,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Main function where UI is generated.\n        /// </summary>\n        /// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
-  "secondLabel" : "/// <summary>\n        /// Main function where UI is generated.\n        /// </summary>\n        /// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1375,
   "secondPos" : 1395,
+  "firstEndPos" : 1388,
+  "secondEndPos" : 1408
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Main function where UI is generated.",
+  "secondLabel" : "/// Main function where UI is generated.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1397,
+  "secondPos" : 1417,
+  "firstEndPos" : 1437,
+  "secondEndPos" : 1457
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1446,
+  "secondPos" : 1466,
+  "firstEndPos" : 1460,
+  "secondEndPos" : 1480
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
+  "secondLabel" : "/// <param name=\"behaviour\">The behaviour we are generating the UI panel for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1469,
+  "secondPos" : 1489,
   "firstEndPos" : 1554,
   "secondEndPos" : 1574
 }, {
@@ -24135,12 +24234,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called in PreExecute just before the input is consumed\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called in PreExecute just before the input is consumed\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9327,
   "secondPos" : 9347,
+  "firstEndPos" : 9340,
+  "secondEndPos" : 9360
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called in PreExecute just before the input is consumed",
+  "secondLabel" : "/// Called in PreExecute just before the input is consumed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9349,
+  "secondPos" : 9369,
+  "firstEndPos" : 9407,
+  "secondEndPos" : 9427
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9416,
+  "secondPos" : 9436,
   "firstEndPos" : 9430,
   "secondEndPos" : 9450
 }, {
@@ -26533,12 +26654,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update the UI Details panel after executing\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Update the UI Details panel after executing\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10784,
   "secondPos" : 10804,
+  "firstEndPos" : 10797,
+  "secondEndPos" : 10817
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update the UI Details panel after executing",
+  "secondLabel" : "/// Update the UI Details panel after executing",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10806,
+  "secondPos" : 10826,
+  "firstEndPos" : 10853,
+  "secondEndPos" : 10873
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10862,
+  "secondPos" : 10882,
   "firstEndPos" : 10876,
   "secondEndPos" : 10896
 }, {
@@ -27765,12 +27908,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Repaint based on which mesh is active. Should be called when <see cref=\"MeshManager.OnActiveMeshChanged\"/>\n        /// </summary>\n        /// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Repaint based on which mesh is active. Should be called when <see cref=\"MeshManager.OnActiveMeshChanged\"/>\n        /// </summary>\n        /// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11383,
   "secondPos" : 11403,
+  "firstEndPos" : 11396,
+  "secondEndPos" : 11416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Repaint based on which mesh is active. Should be called when <see cref=\"MeshManager.OnActiveMeshChanged\"/>",
+  "secondLabel" : "/// Repaint based on which mesh is active. Should be called when <see cref=\"MeshManager.OnActiveMeshChanged\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11405,
+  "secondPos" : 11425,
+  "firstEndPos" : 11515,
+  "secondEndPos" : 11535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11524,
+  "secondPos" : 11544,
+  "firstEndPos" : 11538,
+  "secondEndPos" : 11558
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
+  "secondLabel" : "/// <remarks>Also called when the object is created as this happens just after a mesh was set</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11547,
+  "secondPos" : 11567,
   "firstEndPos" : 11650,
   "secondEndPos" : 11670
 }, {
@@ -28414,12 +28590,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Repaint the active selection. Should be called when <see cref=\"LibiglBehaviour.OnActiveSelectionChanged\"/>.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Repaint the active selection. Should be called when <see cref=\"LibiglBehaviour.OnActiveSelectionChanged\"/>.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11948,
   "secondPos" : 11968,
+  "firstEndPos" : 11961,
+  "secondEndPos" : 11981
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Repaint the active selection. Should be called when <see cref=\"LibiglBehaviour.OnActiveSelectionChanged\"/>.",
+  "secondLabel" : "/// Repaint the active selection. Should be called when <see cref=\"LibiglBehaviour.OnActiveSelectionChanged\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11970,
+  "secondPos" : 11990,
+  "firstEndPos" : 12081,
+  "secondEndPos" : 12101
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12090,
+  "secondPos" : 12110,
   "firstEndPos" : 12104,
   "secondEndPos" : 12124
 }, {

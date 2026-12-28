@@ -694,12 +694,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// RemoteMeshTarget will listen for meshes being sent from a remote system (HoloLens).\n    /// It is intended to run in the Unity Editor with exactly one\n    /// HoloLens device sending data.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// RemoteMeshTarget will listen for meshes being sent from a remote system (HoloLens).\n    /// It is intended to run in the Unity Editor with exactly one\n    /// HoloLens device sending data.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 406,
   "secondPos" : 377,
+  "firstEndPos" : 419,
+  "secondEndPos" : 390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// RemoteMeshTarget will listen for meshes being sent from a remote system (HoloLens).",
+  "secondLabel" : "/// RemoteMeshTarget will listen for meshes being sent from a remote system (HoloLens).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 424,
+  "secondPos" : 395,
+  "firstEndPos" : 511,
+  "secondEndPos" : 482
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// It is intended to run in the Unity Editor with exactly one",
+  "secondLabel" : "/// It is intended to run in the Unity Editor with exactly one",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 516,
+  "secondPos" : 487,
+  "firstEndPos" : 578,
+  "secondEndPos" : 549
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// HoloLens device sending data.",
+  "secondLabel" : "/// HoloLens device sending data.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 583,
+  "secondPos" : 554,
+  "firstEndPos" : 616,
+  "secondEndPos" : 587
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 621,
+  "secondPos" : 592,
   "firstEndPos" : 635,
   "secondEndPos" : 606
 }, {
@@ -1365,12 +1409,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Listens for network connections over TCP.\n        /// </summary> ",
-  "secondLabel" : "/// <summary>\n        /// Listens for network connections over TCP.\n        /// </summary> ",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 964,
   "secondPos" : 935,
+  "firstEndPos" : 977,
+  "secondEndPos" : 948
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Listens for network connections over TCP.",
+  "secondLabel" : "/// Listens for network connections over TCP.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 986,
+  "secondPos" : 957,
+  "firstEndPos" : 1031,
+  "secondEndPos" : 1002
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary> ",
+  "secondLabel" : "/// </summary> ",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 1040,
+  "secondPos" : 1011,
   "firstEndPos" : 1055,
   "secondEndPos" : 1026
 }, {
@@ -1464,12 +1530,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Keeps client information when a connection happens.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Keeps client information when a connection happens.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 1110,
   "secondPos" : 1081,
+  "firstEndPos" : 1123,
+  "secondEndPos" : 1094
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Keeps client information when a connection happens.",
+  "secondLabel" : "/// Keeps client information when a connection happens.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 1132,
+  "secondPos" : 1103,
+  "firstEndPos" : 1187,
+  "secondEndPos" : 1158
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 1196,
+  "secondPos" : 1167,
   "firstEndPos" : 1210,
   "secondEndPos" : 1181
 }, {
@@ -1563,12 +1651,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tracks if a client is connected.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Tracks if a client is connected.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 1261,
   "secondPos" : 1232,
+  "firstEndPos" : 1274,
+  "secondEndPos" : 1245
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tracks if a client is connected.",
+  "secondLabel" : "/// Tracks if a client is connected.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 1283,
+  "secondPos" : 1254,
+  "firstEndPos" : 1319,
+  "secondEndPos" : 1290
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 1328,
+  "secondPos" : 1299,
   "firstEndPos" : 1342,
   "secondEndPos" : 1313
 }, {
@@ -5963,12 +6073,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Reads an int from the next 4 bytes of the supplied stream.\n        /// </summary>\n        /// <param name=\"stream\">The stream to read the bytes from.</param>\n        /// <returns>An integer representing the bytes.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Reads an int from the next 4 bytes of the supplied stream.\n        /// </summary>\n        /// <param name=\"stream\">The stream to read the bytes from.</param>\n        /// <returns>An integer representing the bytes.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 4546,
   "secondPos" : 4329,
+  "firstEndPos" : 4559,
+  "secondEndPos" : 4342
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Reads an int from the next 4 bytes of the supplied stream.",
+  "secondLabel" : "/// Reads an int from the next 4 bytes of the supplied stream.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 4568,
+  "secondPos" : 4351,
+  "firstEndPos" : 4630,
+  "secondEndPos" : 4413
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 4639,
+  "secondPos" : 4422,
+  "firstEndPos" : 4653,
+  "secondEndPos" : 4436
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"stream\">The stream to read the bytes from.</param>",
+  "secondLabel" : "/// <param name=\"stream\">The stream to read the bytes from.</param>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 4662,
+  "secondPos" : 4445,
+  "firstEndPos" : 4729,
+  "secondEndPos" : 4512
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>An integer representing the bytes.</returns>",
+  "secondLabel" : "/// <returns>An integer representing the bytes.</returns>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 4738,
+  "secondPos" : 4521,
   "firstEndPos" : 4795,
   "secondEndPos" : 4578
 }, {
@@ -7679,12 +7833,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when a client connects.\n        /// </summary>\n        /// <param name=\"result\">The result of the connection.</param>",
-  "secondLabel" : "/// <summary>\n        /// Called when a client connects.\n        /// </summary>\n        /// <param name=\"result\">The result of the connection.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 5293,
   "secondPos" : 5076,
+  "firstEndPos" : 5306,
+  "secondEndPos" : 5089
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when a client connects.",
+  "secondLabel" : "/// Called when a client connects.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5315,
+  "secondPos" : 5098,
+  "firstEndPos" : 5349,
+  "secondEndPos" : 5132
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5358,
+  "secondPos" : 5141,
+  "firstEndPos" : 5372,
+  "secondEndPos" : 5155
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"result\">The result of the connection.</param>",
+  "secondLabel" : "/// <param name=\"result\">The result of the connection.</param>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5381,
+  "secondPos" : 5164,
   "firstEndPos" : 5443,
   "secondEndPos" : 5226
 }, {

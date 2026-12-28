@@ -562,12 +562,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Implements the Focus Provider for handling focus of pointers.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Implements the Focus Provider for handling focus of pointers.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 324,
   "secondPos" : 324,
+  "firstEndPos" : 337,
+  "secondEndPos" : 337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Implements the Focus Provider for handling focus of pointers.",
+  "secondLabel" : "/// Implements the Focus Provider for handling focus of pointers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 342,
+  "secondPos" : 342,
+  "firstEndPos" : 407,
+  "secondEndPos" : 407
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 412,
+  "secondPos" : 412,
   "firstEndPos" : 426,
   "secondEndPos" : 426
 }, {
@@ -705,12 +727,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Maximum distance at which all pointers can collide with a <see cref=\"GameObject\"/>, unless it has an override extent.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Maximum distance at which all pointers can collide with a <see cref=\"GameObject\"/>, unless it has an override extent.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 550,
   "secondPos" : 550,
+  "firstEndPos" : 563,
+  "secondEndPos" : 563
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Maximum distance at which all pointers can collide with a <see cref=\"GameObject\"/>, unless it has an override extent.",
+  "secondLabel" : "/// Maximum distance at which all pointers can collide with a <see cref=\"GameObject\"/>, unless it has an override extent.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 572,
+  "secondPos" : 572,
+  "firstEndPos" : 693,
+  "secondEndPos" : 693
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 702,
+  "secondPos" : 702,
   "firstEndPos" : 716,
   "secondEndPos" : 716
 }, {
@@ -815,12 +859,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The layer masks for the focus pointers to raycast against.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The layer masks for the focus pointers to raycast against.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 770,
   "secondPos" : 770,
+  "firstEndPos" : 783,
+  "secondEndPos" : 783
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The layer masks for the focus pointers to raycast against.",
+  "secondLabel" : "/// The layer masks for the focus pointers to raycast against.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 792,
+  "secondPos" : 792,
+  "firstEndPos" : 854,
+  "secondEndPos" : 854
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 863,
+  "secondPos" : 863,
   "firstEndPos" : 877,
   "secondEndPos" : 877
 }, {
@@ -969,12 +1035,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The Camera the <see cref=\"UnityEngine.EventSystems.EventSystem\"/> uses to raycast against.\n        /// </summary>\n        /// <remarks>Every uGUI <see cref=\"Canvas\"/> in your scene should use this camera as its event camera.</remarks>",
-  "secondLabel" : "/// <summary>\n        /// The Camera the <see cref=\"UnityEngine.EventSystems.EventSystem\"/> uses to raycast against.\n        /// </summary>\n        /// <remarks>Every uGUI <see cref=\"Canvas\"/> in your scene should use this camera as its event camera.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 932,
   "secondPos" : 932,
+  "firstEndPos" : 945,
+  "secondEndPos" : 945
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Camera the <see cref=\"UnityEngine.EventSystems.EventSystem\"/> uses to raycast against.",
+  "secondLabel" : "/// The Camera the <see cref=\"UnityEngine.EventSystems.EventSystem\"/> uses to raycast against.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 954,
+  "secondPos" : 954,
+  "firstEndPos" : 1048,
+  "secondEndPos" : 1048
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1057,
+  "secondPos" : 1057,
+  "firstEndPos" : 1071,
+  "secondEndPos" : 1071
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Every uGUI <see cref=\"Canvas\"/> in your scene should use this camera as its event camera.</remarks>",
+  "secondLabel" : "/// <remarks>Every uGUI <see cref=\"Canvas\"/> in your scene should use this camera as its event camera.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1080,
+  "secondPos" : 1080,
   "firstEndPos" : 1192,
   "secondEndPos" : 1192
 }, {
@@ -1079,12 +1178,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the currently focused object for the pointing source.\n        /// </summary>\n        /// <remarks>If the pointing source is not registered, then the Gaze's Focused <see cref=\"GameObject\"/> is returned.</remarks>\n        /// <param name=\"pointingSource\"></param>\n        /// <returns>Currently Focused Object.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the currently focused object for the pointing source.\n        /// </summary>\n        /// <remarks>If the pointing source is not registered, then the Gaze's Focused <see cref=\"GameObject\"/> is returned.</remarks>\n        /// <param name=\"pointingSource\"></param>\n        /// <returns>Currently Focused Object.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1242,
   "secondPos" : 1242,
+  "firstEndPos" : 1255,
+  "secondEndPos" : 1255
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the currently focused object for the pointing source.",
+  "secondLabel" : "/// Gets the currently focused object for the pointing source.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1264,
+  "secondPos" : 1264,
+  "firstEndPos" : 1326,
+  "secondEndPos" : 1326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1335,
+  "secondPos" : 1335,
+  "firstEndPos" : 1349,
+  "secondEndPos" : 1349
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>If the pointing source is not registered, then the Gaze's Focused <see cref=\"GameObject\"/> is returned.</remarks>",
+  "secondLabel" : "/// <remarks>If the pointing source is not registered, then the Gaze's Focused <see cref=\"GameObject\"/> is returned.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1358,
+  "secondPos" : 1358,
+  "firstEndPos" : 1484,
+  "secondEndPos" : 1484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointingSource\"></param>",
+  "secondLabel" : "/// <param name=\"pointingSource\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1493,
+  "secondPos" : 1493,
+  "firstEndPos" : 1534,
+  "secondEndPos" : 1534
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Currently Focused Object.</returns>",
+  "secondLabel" : "/// <returns>Currently Focused Object.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1543,
+  "secondPos" : 1543,
   "firstEndPos" : 1591,
   "secondEndPos" : 1591
 }, {
@@ -1200,12 +1354,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the currently focused object for the pointing source.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <param name=\"focusDetails\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Gets the currently focused object for the pointing source.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <param name=\"focusDetails\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1675,
   "secondPos" : 1675,
+  "firstEndPos" : 1688,
+  "secondEndPos" : 1688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the currently focused object for the pointing source.",
+  "secondLabel" : "/// Gets the currently focused object for the pointing source.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1697,
+  "secondPos" : 1697,
+  "firstEndPos" : 1759,
+  "secondEndPos" : 1759
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1768,
+  "secondPos" : 1768,
+  "firstEndPos" : 1782,
+  "secondEndPos" : 1782
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\"></param>",
+  "secondLabel" : "/// <param name=\"pointer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1791,
+  "secondPos" : 1791,
+  "firstEndPos" : 1825,
+  "secondEndPos" : 1825
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"focusDetails\"></param>",
+  "secondLabel" : "/// <param name=\"focusDetails\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1834,
+  "secondPos" : 1834,
   "firstEndPos" : 1873,
   "secondEndPos" : 1873
 }, {
@@ -1376,12 +1574,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Get the Graphic Event Data for the specified pointing source.\n        /// </summary>\n        /// <param name=\"pointer\">The pointer who's graphic event data we're looking for.</param>\n        /// <param name=\"graphicInputEventData\">The graphic event data for the specified pointer</param>\n        /// <returns>True, if graphic event data exists.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Get the Graphic Event Data for the specified pointing source.\n        /// </summary>\n        /// <param name=\"pointer\">The pointer who's graphic event data we're looking for.</param>\n        /// <param name=\"graphicInputEventData\">The graphic event data for the specified pointer</param>\n        /// <returns>True, if graphic event data exists.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1977,
   "secondPos" : 1979,
+  "firstEndPos" : 1990,
+  "secondEndPos" : 1992
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Get the Graphic Event Data for the specified pointing source.",
+  "secondLabel" : "/// Get the Graphic Event Data for the specified pointing source.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1999,
+  "secondPos" : 2001,
+  "firstEndPos" : 2064,
+  "secondEndPos" : 2066
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2073,
+  "secondPos" : 2075,
+  "firstEndPos" : 2087,
+  "secondEndPos" : 2089
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\">The pointer who's graphic event data we're looking for.</param>",
+  "secondLabel" : "/// <param name=\"pointer\">The pointer who's graphic event data we're looking for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2096,
+  "secondPos" : 2098,
+  "firstEndPos" : 2185,
+  "secondEndPos" : 2187
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"graphicInputEventData\">The graphic event data for the specified pointer</param>",
+  "secondLabel" : "/// <param name=\"graphicInputEventData\">The graphic event data for the specified pointer</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2194,
+  "secondPos" : 2196,
+  "firstEndPos" : 2290,
+  "secondEndPos" : 2292
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if graphic event data exists.</returns>",
+  "secondLabel" : "/// <returns>True, if graphic event data exists.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2299,
+  "secondPos" : 2301,
   "firstEndPos" : 2357,
   "secondEndPos" : 2359
 }, {
@@ -1552,12 +1805,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generate a new unique pointer id.\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Generate a new unique pointer id.\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2498,
   "secondPos" : 2500,
+  "firstEndPos" : 2511,
+  "secondEndPos" : 2513
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generate a new unique pointer id.",
+  "secondLabel" : "/// Generate a new unique pointer id.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2520,
+  "secondPos" : 2522,
+  "firstEndPos" : 2557,
+  "secondEndPos" : 2559
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2566,
+  "secondPos" : 2568,
+  "firstEndPos" : 2580,
+  "secondEndPos" : 2582
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2589,
+  "secondPos" : 2591,
   "firstEndPos" : 2612,
   "secondEndPos" : 2614
 }, {
@@ -1640,12 +1926,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks if the pointer is registered with the Focus Manager.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <returns>True, if registered, otherwise false.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks if the pointer is registered with the Focus Manager.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <returns>True, if registered, otherwise false.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2659,
   "secondPos" : 2661,
+  "firstEndPos" : 2672,
+  "secondEndPos" : 2674
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks if the pointer is registered with the Focus Manager.",
+  "secondLabel" : "/// Checks if the pointer is registered with the Focus Manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2681,
+  "secondPos" : 2683,
+  "firstEndPos" : 2744,
+  "secondEndPos" : 2746
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2753,
+  "secondPos" : 2755,
+  "firstEndPos" : 2767,
+  "secondEndPos" : 2769
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\"></param>",
+  "secondLabel" : "/// <param name=\"pointer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2776,
+  "secondPos" : 2778,
+  "firstEndPos" : 2810,
+  "secondEndPos" : 2812
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if registered, otherwise false.</returns>",
+  "secondLabel" : "/// <returns>True, if registered, otherwise false.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2819,
+  "secondPos" : 2821,
   "firstEndPos" : 2879,
   "secondEndPos" : 2881
 }, {
@@ -1761,12 +2091,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Registers the pointer with the Focus Manager.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <returns>True, if the pointer was registered, false if the pointer was previously registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Registers the pointer with the Focus Manager.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <returns>True, if the pointer was registered, false if the pointer was previously registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2953,
   "secondPos" : 2955,
+  "firstEndPos" : 2966,
+  "secondEndPos" : 2968
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Registers the pointer with the Focus Manager.",
+  "secondLabel" : "/// Registers the pointer with the Focus Manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2975,
+  "secondPos" : 2977,
+  "firstEndPos" : 3024,
+  "secondEndPos" : 3026
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3033,
+  "secondPos" : 3035,
+  "firstEndPos" : 3047,
+  "secondEndPos" : 3049
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\"></param>",
+  "secondLabel" : "/// <param name=\"pointer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3056,
+  "secondPos" : 3058,
+  "firstEndPos" : 3090,
+  "secondEndPos" : 3092
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the pointer was registered, false if the pointer was previously registered.</returns>",
+  "secondLabel" : "/// <returns>True, if the pointer was registered, false if the pointer was previously registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3099,
+  "secondPos" : 3101,
   "firstEndPos" : 3206,
   "secondEndPos" : 3208
 }, {
@@ -1882,12 +2256,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unregisters the pointer with the Focus Manager.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <returns>True, if the pointer was unregistered, false if the pointer was not registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Unregisters the pointer with the Focus Manager.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <returns>True, if the pointer was unregistered, false if the pointer was not registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3276,
   "secondPos" : 3278,
+  "firstEndPos" : 3289,
+  "secondEndPos" : 3291
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unregisters the pointer with the Focus Manager.",
+  "secondLabel" : "/// Unregisters the pointer with the Focus Manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3298,
+  "secondPos" : 3300,
+  "firstEndPos" : 3349,
+  "secondEndPos" : 3351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3358,
+  "secondPos" : 3360,
+  "firstEndPos" : 3372,
+  "secondEndPos" : 3374
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\"></param>",
+  "secondLabel" : "/// <param name=\"pointer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3381,
+  "secondPos" : 3383,
+  "firstEndPos" : 3415,
+  "secondEndPos" : 3417
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the pointer was unregistered, false if the pointer was not registered.</returns>",
+  "secondLabel" : "/// <returns>True, if the pointer was unregistered, false if the pointer was not registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3424,
+  "secondPos" : 3426,
   "firstEndPos" : 3526,
   "secondEndPos" : 3528
 }, {

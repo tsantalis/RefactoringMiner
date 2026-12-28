@@ -287,12 +287,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Helper class that tracks an object's shaking velocity over a period of time\n    /// This is calculated by distance traveled vs. total range of motion\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Helper class that tracks an object's shaking velocity over a period of time\n    /// This is calculated by distance traveled vs. total range of motion\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 110,
   "secondPos" : 110,
+  "firstEndPos" : 123,
+  "secondEndPos" : 123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper class that tracks an object's shaking velocity over a period of time",
+  "secondLabel" : "/// Helper class that tracks an object's shaking velocity over a period of time",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 128,
+  "secondPos" : 128,
+  "firstEndPos" : 207,
+  "secondEndPos" : 207
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is calculated by distance traveled vs. total range of motion",
+  "secondLabel" : "/// This is calculated by distance traveled vs. total range of motion",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 212,
+  "secondPos" : 212,
+  "firstEndPos" : 281,
+  "secondEndPos" : 281
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 286,
+  "secondPos" : 286,
   "firstEndPos" : 300,
   "secondEndPos" : 300
 }, {
@@ -2410,12 +2443,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// How powerful of a shake an object is experiencing this frame\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// How powerful of a shake an object is experiencing this frame\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1103,
   "secondPos" : 1103,
+  "firstEndPos" : 1116,
+  "secondEndPos" : 1116
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// How powerful of a shake an object is experiencing this frame",
+  "secondLabel" : "/// How powerful of a shake an object is experiencing this frame",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1125,
+  "secondPos" : 1125,
+  "firstEndPos" : 1189,
+  "secondEndPos" : 1189
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1198,
+  "secondPos" : 1198,
   "firstEndPos" : 1212,
   "secondEndPos" : 1212
 }, {
@@ -2597,12 +2652,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Float representing the temporal median strength of the velocity projected upon the median temporal directional vector\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Float representing the temporal median strength of the velocity projected upon the median temporal directional vector\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1279,
   "secondPos" : 1285,
+  "firstEndPos" : 1292,
+  "secondEndPos" : 1298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Float representing the temporal median strength of the velocity projected upon the median temporal directional vector",
+  "secondLabel" : "/// Float representing the temporal median strength of the velocity projected upon the median temporal directional vector",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1301,
+  "secondPos" : 1307,
+  "firstEndPos" : 1422,
+  "secondEndPos" : 1428
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1431,
+  "secondPos" : 1437,
   "firstEndPos" : 1445,
   "secondEndPos" : 1451
 }, {
@@ -2784,12 +2861,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Initializes the shake tracker's history storage and stabilizes it at its current position\n        /// </summary>\n        /// <param name=\"startPoint\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Initializes the shake tracker's history storage and stabilizes it at its current position\n        /// </summary>\n        /// <param name=\"startPoint\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1520,
   "secondPos" : 1526,
+  "firstEndPos" : 1533,
+  "secondEndPos" : 1539
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes the shake tracker's history storage and stabilizes it at its current position",
+  "secondLabel" : "/// Initializes the shake tracker's history storage and stabilizes it at its current position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1542,
+  "secondPos" : 1548,
+  "firstEndPos" : 1635,
+  "secondEndPos" : 1641
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1644,
+  "secondPos" : 1650,
+  "firstEndPos" : 1658,
+  "secondEndPos" : 1664
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"startPoint\"></param>",
+  "secondLabel" : "/// <param name=\"startPoint\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1667,
+  "secondPos" : 1673,
   "firstEndPos" : 1704,
   "secondEndPos" : 1710
 }, {
@@ -4203,12 +4313,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Based on new position data, calculates how much shake this object is currently experiencing\n        /// </summary>\n        /// <param name=\"newPosition\">The new position of this shaken object</param>\n        /// <param name=\"timeSlice\">How much time has passed to get to this new position</param>",
-  "secondLabel" : "/// <summary>\n        /// Based on new position data, calculates how much shake this object is currently experiencing\n        /// </summary>\n        /// <param name=\"newPosition\">The new position of this shaken object</param>\n        /// <param name=\"timeSlice\">How much time has passed to get to this new position</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2340,
   "secondPos" : 2346,
+  "firstEndPos" : 2353,
+  "secondEndPos" : 2359
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Based on new position data, calculates how much shake this object is currently experiencing",
+  "secondLabel" : "/// Based on new position data, calculates how much shake this object is currently experiencing",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2362,
+  "secondPos" : 2368,
+  "firstEndPos" : 2457,
+  "secondEndPos" : 2463
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2466,
+  "secondPos" : 2472,
+  "firstEndPos" : 2480,
+  "secondEndPos" : 2486
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"newPosition\">The new position of this shaken object</param>",
+  "secondLabel" : "/// <param name=\"newPosition\">The new position of this shaken object</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2489,
+  "secondPos" : 2495,
+  "firstEndPos" : 2565,
+  "secondEndPos" : 2571
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"timeSlice\">How much time has passed to get to this new position</param>",
+  "secondLabel" : "/// <param name=\"timeSlice\">How much time has passed to get to this new position</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2574,
+  "secondPos" : 2580,
   "firstEndPos" : 2662,
   "secondEndPos" : 2668
 }, {
@@ -9956,12 +10110,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clear the buffer and set a new position\n        /// </summary>\n        /// <param name=\"newPosition\">The new position</param>",
-  "secondLabel" : "/// <summary>\n        /// Clear the buffer and set a new position\n        /// </summary>\n        /// <param name=\"newPosition\">The new position</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5388,
   "secondPos" : 5602,
+  "firstEndPos" : 5401,
+  "secondEndPos" : 5615
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clear the buffer and set a new position",
+  "secondLabel" : "/// Clear the buffer and set a new position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5410,
+  "secondPos" : 5624,
+  "firstEndPos" : 5453,
+  "secondEndPos" : 5667
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5462,
+  "secondPos" : 5676,
+  "firstEndPos" : 5476,
+  "secondEndPos" : 5690
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"newPosition\">The new position</param>",
+  "secondLabel" : "/// <param name=\"newPosition\">The new position</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5485,
+  "secondPos" : 5699,
   "firstEndPos" : 5539,
   "secondEndPos" : 5753
 }, {

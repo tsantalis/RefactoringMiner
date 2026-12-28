@@ -122,12 +122,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Transforms a game object into a chest with a lid. The direction can be auto-detected with very high reliability or set manually.\n    /// </summary>\n    /// <remarks>\n    /// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. It will expect three distinct game objects: a body, a lid and a handle. These should be independent and not children of each other.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/025_Controls_Overview` shows a chest that can be open and closed, it also displays the current opening angle of the chest.\n    /// </example>",
-  "secondLabel" : "/// <summary>\n    /// Transforms a game object into a chest with a lid. The direction can be auto-detected with very high reliability or set manually.\n    /// </summary>\n    /// <remarks>\n    /// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. It will expect three distinct game objects: a body, a lid and a handle. These should be independent and not children of each other.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/025_Controls_Overview` shows a chest that can be open and closed, it also displays the current opening angle of the chest.\n    /// </example>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 73,
   "secondPos" : 73,
+  "firstEndPos" : 86,
+  "secondEndPos" : 86
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Transforms a game object into a chest with a lid. The direction can be auto-detected with very high reliability or set manually.",
+  "secondLabel" : "/// Transforms a game object into a chest with a lid. The direction can be auto-detected with very high reliability or set manually.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 91,
+  "secondPos" : 91,
+  "firstEndPos" : 223,
+  "secondEndPos" : 223
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 228,
+  "secondPos" : 228,
+  "firstEndPos" : 242,
+  "secondEndPos" : 242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 247,
+  "secondPos" : 247,
+  "firstEndPos" : 260,
+  "secondEndPos" : 260
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. It will expect three distinct game objects: a body, a lid and a handle. These should be independent and not children of each other.",
+  "secondLabel" : "/// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. It will expect three distinct game objects: a body, a lid and a handle. These should be independent and not children of each other.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 265,
+  "secondPos" : 265,
+  "firstEndPos" : 536,
+  "secondEndPos" : 536
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 541,
+  "secondPos" : 541,
+  "firstEndPos" : 555,
+  "secondEndPos" : 555
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <example>",
+  "secondLabel" : "/// <example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 560,
+  "secondPos" : 560,
+  "firstEndPos" : 573,
+  "secondEndPos" : 573
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// `VRTK/Examples/025_Controls_Overview` shows a chest that can be open and closed, it also displays the current opening angle of the chest.",
+  "secondLabel" : "/// `VRTK/Examples/025_Controls_Overview` shows a chest that can be open and closed, it also displays the current opening angle of the chest.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 578,
+  "secondPos" : 578,
+  "firstEndPos" : 719,
+  "secondEndPos" : 719
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </example>",
+  "secondLabel" : "/// </example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 724,
+  "secondPos" : 724,
   "firstEndPos" : 738,
   "secondEndPos" : 738
 }, {

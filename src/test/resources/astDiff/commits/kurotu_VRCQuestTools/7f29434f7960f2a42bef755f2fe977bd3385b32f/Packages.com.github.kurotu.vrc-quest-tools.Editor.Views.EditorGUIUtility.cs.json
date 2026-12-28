@@ -947,12 +947,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Utility class for Editor GUI.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Utility class for Editor GUI.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 294,
   "secondPos" : 294,
+  "firstEndPos" : 307,
+  "secondEndPos" : 307
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Utility class for Editor GUI.",
+  "secondLabel" : "/// Utility class for Editor GUI.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 313,
+  "secondPos" : 313,
+  "firstEndPos" : 346,
+  "secondEndPos" : 346
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 352,
+  "secondPos" : 352,
   "firstEndPos" : 366,
   "secondEndPos" : 366
 }, {
@@ -1057,12 +1079,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Delegate for GUI function.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Delegate for GUI function.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 427,
   "secondPos" : 427,
+  "firstEndPos" : 440,
+  "secondEndPos" : 440
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Delegate for GUI function.",
+  "secondLabel" : "/// Delegate for GUI function.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 450,
+  "secondPos" : 450,
+  "firstEndPos" : 480,
+  "secondEndPos" : 480
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 490,
+  "secondPos" : 490,
   "firstEndPos" : 504,
   "secondEndPos" : 504
 }, {
@@ -1178,12 +1222,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Show performance rating panel.\r\n        /// </summary>\r\n        /// <param name=\"rating\">Performance rating.</param>\r\n        /// <param name=\"label\">Primary label text.</param>\r\n        /// <param name=\"subLabel\">Secondary label text.</param>",
-  "secondLabel" : "/// <summary>\r\n        /// Show performance rating panel.\r\n        /// </summary>\r\n        /// <param name=\"rating\">Performance rating.</param>\r\n        /// <param name=\"label\">Primary label text.</param>\r\n        /// <param name=\"subLabel\">Secondary label text.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 563,
   "secondPos" : 563,
+  "firstEndPos" : 576,
+  "secondEndPos" : 576
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Show performance rating panel.",
+  "secondLabel" : "/// Show performance rating panel.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 586,
+  "secondPos" : 586,
+  "firstEndPos" : 620,
+  "secondEndPos" : 620
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 630,
+  "secondPos" : 630,
+  "firstEndPos" : 644,
+  "secondEndPos" : 644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rating\">Performance rating.</param>",
+  "secondLabel" : "/// <param name=\"rating\">Performance rating.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 654,
+  "secondPos" : 654,
+  "firstEndPos" : 706,
+  "secondEndPos" : 706
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"label\">Primary label text.</param>",
+  "secondLabel" : "/// <param name=\"label\">Primary label text.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 716,
+  "secondPos" : 716,
+  "firstEndPos" : 767,
+  "secondEndPos" : 767
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"subLabel\">Secondary label text.</param>",
+  "secondLabel" : "/// <param name=\"subLabel\">Secondary label text.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 777,
+  "secondPos" : 777,
   "firstEndPos" : 833,
   "secondEndPos" : 833
 }, {
@@ -4247,12 +4346,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Show performance rating panel for calculated stats.\r\n        /// </summary>\r\n        /// <param name=\"stats\">Calculated stats.</param>\r\n        /// <param name=\"statsLevelSet\">Stats level set.</param>\r\n        /// <param name=\"category\">Stats category.</param>\r\n        /// <param name=\"i18n\">I18n resource.</param>",
-  "secondLabel" : "/// <summary>\r\n        /// Show performance rating panel for calculated stats.\r\n        /// </summary>\r\n        /// <param name=\"stats\">Calculated stats.</param>\r\n        /// <param name=\"statsLevelSet\">Stats level set.</param>\r\n        /// <param name=\"category\">Stats category.</param>\r\n        /// <param name=\"i18n\">I18n resource.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1944,
   "secondPos" : 1944,
+  "firstEndPos" : 1957,
+  "secondEndPos" : 1957
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Show performance rating panel for calculated stats.",
+  "secondLabel" : "/// Show performance rating panel for calculated stats.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1967,
+  "secondPos" : 1967,
+  "firstEndPos" : 2022,
+  "secondEndPos" : 2022
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2032,
+  "secondPos" : 2032,
+  "firstEndPos" : 2046,
+  "secondEndPos" : 2046
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"stats\">Calculated stats.</param>",
+  "secondLabel" : "/// <param name=\"stats\">Calculated stats.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2056,
+  "secondPos" : 2056,
+  "firstEndPos" : 2105,
+  "secondEndPos" : 2105
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"statsLevelSet\">Stats level set.</param>",
+  "secondLabel" : "/// <param name=\"statsLevelSet\">Stats level set.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2115,
+  "secondPos" : 2115,
+  "firstEndPos" : 2171,
+  "secondEndPos" : 2171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"category\">Stats category.</param>",
+  "secondLabel" : "/// <param name=\"category\">Stats category.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2181,
+  "secondPos" : 2181,
+  "firstEndPos" : 2231,
+  "secondEndPos" : 2231
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"i18n\">I18n resource.</param>",
+  "secondLabel" : "/// <param name=\"i18n\">I18n resource.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2241,
+  "secondPos" : 2241,
   "firstEndPos" : 2286,
   "secondEndPos" : 2286
 }, {
@@ -10066,12 +10231,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Draw Editor GUI with help box style.\r\n        /// </summary>\r\n        /// <param name=\"type\">Message type to show icon.</param>\r\n        /// <param name=\"gui\">GUI function to show as contents.</param>",
-  "secondLabel" : "/// <summary>\r\n        /// Draw Editor GUI with help box style.\r\n        /// </summary>\r\n        /// <param name=\"type\">Message type to show icon.</param>\r\n        /// <param name=\"gui\">GUI function to show as contents.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8099,
   "secondPos" : 5057,
+  "firstEndPos" : 8112,
+  "secondEndPos" : 5070
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Draw Editor GUI with help box style.",
+  "secondLabel" : "/// Draw Editor GUI with help box style.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8122,
+  "secondPos" : 5080,
+  "firstEndPos" : 8162,
+  "secondEndPos" : 5120
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8172,
+  "secondPos" : 5130,
+  "firstEndPos" : 8186,
+  "secondEndPos" : 5144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">Message type to show icon.</param>",
+  "secondLabel" : "/// <param name=\"type\">Message type to show icon.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8196,
+  "secondPos" : 5154,
+  "firstEndPos" : 8253,
+  "secondEndPos" : 5211
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"gui\">GUI function to show as contents.</param>",
+  "secondLabel" : "/// <param name=\"gui\">GUI function to show as contents.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8263,
+  "secondPos" : 5221,
   "firstEndPos" : 8326,
   "secondEndPos" : 5284
 }, {
@@ -12079,12 +12288,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// List to select objects.\r\n        /// </summary>\r\n        /// <typeparam name=\"T\">Component type.</typeparam>\r\n        /// <param name=\"objects\">All objects.</param>\r\n        /// <param name=\"selectedObjects\">Selected objects.</param>\r\n        /// <returns>New array of selected objects.</returns>",
-  "secondLabel" : "/// <summary>\r\n        /// List to select objects.\r\n        /// </summary>\r\n        /// <typeparam name=\"T\">Component type.</typeparam>\r\n        /// <param name=\"objects\">All objects.</param>\r\n        /// <param name=\"selectedObjects\">Selected objects.</param>\r\n        /// <returns>New array of selected objects.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9100,
   "secondPos" : 6058,
+  "firstEndPos" : 9113,
+  "secondEndPos" : 6071
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// List to select objects.",
+  "secondLabel" : "/// List to select objects.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9123,
+  "secondPos" : 6081,
+  "firstEndPos" : 9150,
+  "secondEndPos" : 6108
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9160,
+  "secondPos" : 6118,
+  "firstEndPos" : 9174,
+  "secondEndPos" : 6132
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">Component type.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">Component type.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9184,
+  "secondPos" : 6142,
+  "firstEndPos" : 9235,
+  "secondEndPos" : 6193
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objects\">All objects.</param>",
+  "secondLabel" : "/// <param name=\"objects\">All objects.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9245,
+  "secondPos" : 6203,
+  "firstEndPos" : 9291,
+  "secondEndPos" : 6249
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"selectedObjects\">Selected objects.</param>",
+  "secondLabel" : "/// <param name=\"selectedObjects\">Selected objects.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9301,
+  "secondPos" : 6259,
+  "firstEndPos" : 9360,
+  "secondEndPos" : 6318
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>New array of selected objects.</returns>",
+  "secondLabel" : "/// <returns>New array of selected objects.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9370,
+  "secondPos" : 6328,
   "firstEndPos" : 9423,
   "secondEndPos" : 6381
 }, {
@@ -14235,12 +14510,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Show horizontal divider.\r\n        /// </summary>\r\n        /// <param name=\"lineHeight\">Line height.</param>",
-  "secondLabel" : "/// <summary>\r\n        /// Show horizontal divider.\r\n        /// </summary>\r\n        /// <param name=\"lineHeight\">Line height.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10226,
   "secondPos" : 7184,
+  "firstEndPos" : 10239,
+  "secondEndPos" : 7197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Show horizontal divider.",
+  "secondLabel" : "/// Show horizontal divider.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10249,
+  "secondPos" : 7207,
+  "firstEndPos" : 10277,
+  "secondEndPos" : 7235
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10287,
+  "secondPos" : 7245,
+  "firstEndPos" : 10301,
+  "secondEndPos" : 7259
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"lineHeight\">Line height.</param>",
+  "secondLabel" : "/// <param name=\"lineHeight\">Line height.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10311,
+  "secondPos" : 7269,
   "firstEndPos" : 10360,
   "secondEndPos" : 7318
 }, {
@@ -15082,12 +15390,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Show boxed foldout.\r\n        /// </summary>\r\n        /// <param name=\"title\">Title to show.</param>\r\n        /// <param name=\"display\">Whether to show.</param>\r\n        /// <returns>Foldout result.</returns>",
-  "secondLabel" : "/// <summary>\r\n        /// Show boxed foldout.\r\n        /// </summary>\r\n        /// <param name=\"title\">Title to show.</param>\r\n        /// <param name=\"display\">Whether to show.</param>\r\n        /// <returns>Foldout result.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10637,
   "secondPos" : 7595,
+  "firstEndPos" : 10650,
+  "secondEndPos" : 7608
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Show boxed foldout.",
+  "secondLabel" : "/// Show boxed foldout.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10660,
+  "secondPos" : 7618,
+  "firstEndPos" : 10683,
+  "secondEndPos" : 7641
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10693,
+  "secondPos" : 7651,
+  "firstEndPos" : 10707,
+  "secondEndPos" : 7665
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"title\">Title to show.</param>",
+  "secondLabel" : "/// <param name=\"title\">Title to show.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10717,
+  "secondPos" : 7675,
+  "firstEndPos" : 10763,
+  "secondEndPos" : 7721
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"display\">Whether to show.</param>",
+  "secondLabel" : "/// <param name=\"display\">Whether to show.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10773,
+  "secondPos" : 7731,
+  "firstEndPos" : 10823,
+  "secondEndPos" : 7781
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Foldout result.</returns>",
+  "secondLabel" : "/// <returns>Foldout result.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10833,
+  "secondPos" : 7791,
   "firstEndPos" : 10871,
   "secondEndPos" : 7829
 }, {
@@ -20109,12 +20472,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Disposable scope for <see cref=\"EditorGUILayout.BeginFoldoutHeaderGroup(bool, string)\"/>.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Disposable scope for <see cref=\"EditorGUILayout.BeginFoldoutHeaderGroup(bool, string)\"/>.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12563,
   "secondPos" : 9521,
+  "firstEndPos" : 12576,
+  "secondEndPos" : 9534
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Disposable scope for <see cref=\"EditorGUILayout.BeginFoldoutHeaderGroup(bool, string)\"/>.",
+  "secondLabel" : "/// Disposable scope for <see cref=\"EditorGUILayout.BeginFoldoutHeaderGroup(bool, string)\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12586,
+  "secondPos" : 9544,
+  "firstEndPos" : 12679,
+  "secondEndPos" : 9637
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12689,
+  "secondPos" : 9647,
   "firstEndPos" : 12703,
   "secondEndPos" : 9661
 }, {
@@ -20263,12 +20648,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n            /// Gets foldout value.\r\n            /// </summary>",
-  "secondLabel" : "/// <summary>\r\n            /// Gets foldout value.\r\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12797,
   "secondPos" : 9755,
+  "firstEndPos" : 12810,
+  "secondEndPos" : 9768
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets foldout value.",
+  "secondLabel" : "/// Gets foldout value.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12824,
+  "secondPos" : 9782,
+  "firstEndPos" : 12847,
+  "secondEndPos" : 9805
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12861,
+  "secondPos" : 9819,
   "firstEndPos" : 12875,
   "secondEndPos" : 9833
 }, {
@@ -20384,12 +20791,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n            /// Initializes a new instance of the <see cref=\"FoldoutHeaderGroupScope\"/> class.\r\n            /// </summary>\r\n            /// <param name=\"foldout\">Is foldout opened.</param>\r\n            /// <param name=\"label\">Label string to show.</param>",
-  "secondLabel" : "/// <summary>\r\n            /// Initializes a new instance of the <see cref=\"FoldoutHeaderGroupScope\"/> class.\r\n            /// </summary>\r\n            /// <param name=\"foldout\">Is foldout opened.</param>\r\n            /// <param name=\"label\">Label string to show.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12936,
   "secondPos" : 9894,
+  "firstEndPos" : 12949,
+  "secondEndPos" : 9907
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes a new instance of the <see cref=\"FoldoutHeaderGroupScope\"/> class.",
+  "secondLabel" : "/// Initializes a new instance of the <see cref=\"FoldoutHeaderGroupScope\"/> class.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12963,
+  "secondPos" : 9921,
+  "firstEndPos" : 13045,
+  "secondEndPos" : 10003
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13059,
+  "secondPos" : 10017,
+  "firstEndPos" : 13073,
+  "secondEndPos" : 10031
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"foldout\">Is foldout opened.</param>",
+  "secondLabel" : "/// <param name=\"foldout\">Is foldout opened.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13087,
+  "secondPos" : 10045,
+  "firstEndPos" : 13139,
+  "secondEndPos" : 10097
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"label\">Label string to show.</param>",
+  "secondLabel" : "/// <param name=\"label\">Label string to show.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13153,
+  "secondPos" : 10111,
   "firstEndPos" : 13206,
   "secondEndPos" : 10164
 }, {
@@ -20813,12 +21264,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n            /// Call <see cref=\"EditorGUILayout.EndFoldoutHeaderGroup\"/> to end foldout header group.\r\n            /// </summary>",
-  "secondLabel" : "/// <summary>\r\n            /// Call <see cref=\"EditorGUILayout.EndFoldoutHeaderGroup\"/> to end foldout header group.\r\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13415,
   "secondPos" : 10373,
+  "firstEndPos" : 13428,
+  "secondEndPos" : 10386
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Call <see cref=\"EditorGUILayout.EndFoldoutHeaderGroup\"/> to end foldout header group.",
+  "secondLabel" : "/// Call <see cref=\"EditorGUILayout.EndFoldoutHeaderGroup\"/> to end foldout header group.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13442,
+  "secondPos" : 10400,
+  "firstEndPos" : 13531,
+  "secondEndPos" : 10489
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13545,
+  "secondPos" : 10503,
   "firstEndPos" : 13559,
   "secondEndPos" : 10517
 }, {

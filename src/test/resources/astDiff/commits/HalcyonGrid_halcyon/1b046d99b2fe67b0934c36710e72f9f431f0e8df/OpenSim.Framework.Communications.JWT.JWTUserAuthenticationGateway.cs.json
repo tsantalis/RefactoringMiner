@@ -221,12 +221,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Provides access to JWT tokens that are granted by authenticating a user\n    /// against the halcyon user table\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Provides access to JWT tokens that are granted by authenticating a user\n    /// against the halcyon user table\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1665,
   "secondPos" : 1685,
+  "firstEndPos" : 1678,
+  "secondEndPos" : 1698
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Provides access to JWT tokens that are granted by authenticating a user",
+  "secondLabel" : "/// Provides access to JWT tokens that are granted by authenticating a user",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1683,
+  "secondPos" : 1703,
+  "firstEndPos" : 1758,
+  "secondEndPos" : 1778
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// against the halcyon user table",
+  "secondLabel" : "/// against the halcyon user table",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1763,
+  "secondPos" : 1783,
+  "firstEndPos" : 1797,
+  "secondEndPos" : 1817
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1802,
+  "secondPos" : 1822,
   "firstEndPos" : 1816,
   "secondEndPos" : 1836
 }, {
@@ -1024,12 +1057,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Authenticates a user and returns a JWT token serialized as JSON\n        /// </summary>\n        /// <param name=\"firstname\">The first part of the username to authenticate</param>\n        /// <param name=\"lastname\">The last part of the username to authenticate</param>\n        /// <param name=\"password\">The user's password</param>\n        /// <param name=\"minLevel\">The minimum godlevel this user must be at to generate a token</param>\n        /// <param name=\"payloadOptions\">Options for the generated payload</param>\n        /// <returns>JWT token string</returns>",
-  "secondLabel" : "/// <summary>\n        /// Authenticates a user and returns a JWT token serialized as JSON\n        /// </summary>\n        /// <param name=\"firstname\">The first part of the username to authenticate</param>\n        /// <param name=\"lastname\">The last part of the username to authenticate</param>\n        /// <param name=\"password\">The user's password</param>\n        /// <param name=\"minLevel\">The minimum godlevel this user must be at to generate a token</param>\n        /// <param name=\"payloadOptions\">Options for the generated payload</param>\n        /// <returns>JWT token string</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2223,
   "secondPos" : 2243,
+  "firstEndPos" : 2236,
+  "secondEndPos" : 2256
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Authenticates a user and returns a JWT token serialized as JSON",
+  "secondLabel" : "/// Authenticates a user and returns a JWT token serialized as JSON",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2245,
+  "secondPos" : 2265,
+  "firstEndPos" : 2312,
+  "secondEndPos" : 2332
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2321,
+  "secondPos" : 2341,
+  "firstEndPos" : 2335,
+  "secondEndPos" : 2355
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"firstname\">The first part of the username to authenticate</param>",
+  "secondLabel" : "/// <param name=\"firstname\">The first part of the username to authenticate</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2344,
+  "secondPos" : 2364,
+  "firstEndPos" : 2426,
+  "secondEndPos" : 2446
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"lastname\">The last part of the username to authenticate</param>",
+  "secondLabel" : "/// <param name=\"lastname\">The last part of the username to authenticate</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2435,
+  "secondPos" : 2455,
+  "firstEndPos" : 2515,
+  "secondEndPos" : 2535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"password\">The user's password</param>",
+  "secondLabel" : "/// <param name=\"password\">The user's password</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2524,
+  "secondPos" : 2544,
+  "firstEndPos" : 2578,
+  "secondEndPos" : 2598
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"minLevel\">The minimum godlevel this user must be at to generate a token</param>",
+  "secondLabel" : "/// <param name=\"minLevel\">The minimum godlevel this user must be at to generate a token</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2587,
+  "secondPos" : 2607,
+  "firstEndPos" : 2683,
+  "secondEndPos" : 2703
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"payloadOptions\">Options for the generated payload</param>",
+  "secondLabel" : "/// <param name=\"payloadOptions\">Options for the generated payload</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2692,
+  "secondPos" : 2712,
+  "firstEndPos" : 2766,
+  "secondEndPos" : 2786
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>JWT token string</returns>",
+  "secondLabel" : "/// <returns>JWT token string</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2775,
+  "secondPos" : 2795,
   "firstEndPos" : 2814,
   "secondEndPos" : 2834
 }, {

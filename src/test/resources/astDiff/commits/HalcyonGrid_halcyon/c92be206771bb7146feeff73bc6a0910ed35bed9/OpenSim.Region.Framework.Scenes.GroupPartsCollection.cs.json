@@ -551,12 +551,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// A collection that stores SceneObjectParts for a group and provides\n    /// the most efficient access for different data types\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// A collection that stores SceneObjectParts for a group and provides\n    /// the most efficient access for different data types\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 181,
   "secondPos" : 181,
+  "firstEndPos" : 194,
+  "secondEndPos" : 194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A collection that stores SceneObjectParts for a group and provides",
+  "secondLabel" : "/// A collection that stores SceneObjectParts for a group and provides",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 199,
+  "secondPos" : 199,
+  "firstEndPos" : 269,
+  "secondEndPos" : 269
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the most efficient access for different data types",
+  "secondLabel" : "/// the most efficient access for different data types",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 274,
+  "secondPos" : 274,
+  "firstEndPos" : 328,
+  "secondEndPos" : 328
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 333,
+  "secondPos" : 333,
   "firstEndPos" : 347,
   "secondEndPos" : 347
 }, {
@@ -639,12 +672,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Provides a better interface to the collection of parts\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Provides a better interface to the collection of parts when returned to the caller\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 402,
   "secondPos" : 402,
+  "firstEndPos" : 415,
+  "secondEndPos" : 415
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Provides a better interface to the collection of parts",
+  "secondLabel" : "/// Provides a better interface to the collection of parts when returned to the caller",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 424,
+  "secondPos" : 424,
+  "firstEndPos" : 482,
+  "secondEndPos" : 510
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 491,
+  "secondPos" : 519,
   "firstEndPos" : 505,
   "secondEndPos" : 533
 }, {
@@ -2113,12 +2168,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Lock held for mutations only\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Lock held for mutations only\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1322,
   "secondPos" : 1350,
+  "firstEndPos" : 1335,
+  "secondEndPos" : 1363
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Lock held for mutations only",
+  "secondLabel" : "/// Lock held for mutations only",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1344,
+  "secondPos" : 1372,
+  "firstEndPos" : 1376,
+  "secondEndPos" : 1404
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1385,
+  "secondPos" : 1413,
   "firstEndPos" : 1399,
   "secondEndPos" : 1427
 }, {
@@ -2289,12 +2366,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Stores a collection of all parts by their globally unique UUIDs\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Stores a collection of all parts by their globally unique UUIDs\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1463,
   "secondPos" : 1491,
+  "firstEndPos" : 1476,
+  "secondEndPos" : 1504
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stores a collection of all parts by their globally unique UUIDs",
+  "secondLabel" : "/// Stores a collection of all parts by their globally unique UUIDs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1485,
+  "secondPos" : 1513,
+  "firstEndPos" : 1552,
+  "secondEndPos" : 1580
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1561,
+  "secondPos" : 1589,
   "firstEndPos" : 1575,
   "secondEndPos" : 1603
 }, {
@@ -2641,12 +2740,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Stores a collection of all parts by their locally unique UUIDs\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Stores a collection of all parts by their locally unique UUIDs\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1725,
   "secondPos" : 1753,
+  "firstEndPos" : 1738,
+  "secondEndPos" : 1766
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stores a collection of all parts by their locally unique UUIDs",
+  "secondLabel" : "/// Stores a collection of all parts by their locally unique UUIDs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1747,
+  "secondPos" : 1775,
+  "firstEndPos" : 1813,
+  "secondEndPos" : 1841
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1822,
+  "secondPos" : 1850,
   "firstEndPos" : 1836,
   "secondEndPos" : 1864
 }, {
@@ -3103,12 +3224,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the number of parts in this collection\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns the number of parts in this collection\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2027,
   "secondPos" : 2055,
+  "firstEndPos" : 2040,
+  "secondEndPos" : 2068
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the number of parts in this collection",
+  "secondLabel" : "/// Returns the number of parts in this collection",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2049,
+  "secondPos" : 2077,
+  "firstEndPos" : 2099,
+  "secondEndPos" : 2127
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2108,
+  "secondPos" : 2136,
   "firstEndPos" : 2122,
   "secondEndPos" : 2150
 }, {
@@ -3334,12 +3477,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adds the given part to this collection\n        /// </summary>\n        /// <param name=\"sop\">The part to add</param>",
-  "secondLabel" : "/// <summary>\n        /// Adds the given part to this collection\n        /// </summary>\n        /// <param name=\"sop\">The part to add</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2265,
   "secondPos" : 2293,
+  "firstEndPos" : 2278,
+  "secondEndPos" : 2306
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adds the given part to this collection",
+  "secondLabel" : "/// Adds the given part to this collection",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2287,
+  "secondPos" : 2315,
+  "firstEndPos" : 2329,
+  "secondEndPos" : 2357
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2338,
+  "secondPos" : 2366,
+  "firstEndPos" : 2352,
+  "secondEndPos" : 2380
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sop\">The part to add</param>",
+  "secondLabel" : "/// <param name=\"sop\">The part to add</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2361,
+  "secondPos" : 2389,
   "firstEndPos" : 2406,
   "secondEndPos" : 2434
 }, {
@@ -4170,12 +4346,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns all parts in this collection\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns all parts in this collection\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2737,
   "secondPos" : 3561,
+  "firstEndPos" : 2750,
+  "secondEndPos" : 3574
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns all parts in this collection",
+  "secondLabel" : "/// Returns all parts in this collection",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2759,
+  "secondPos" : 3583,
+  "firstEndPos" : 2799,
+  "secondEndPos" : 3623
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2808,
+  "secondPos" : 3632,
   "firstEndPos" : 2822,
   "secondEndPos" : 3646
 }, {
@@ -4478,12 +4676,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calls the given function on each part we know about\n        /// </summary>\n        /// <param name=\"action\">The function to call</param>",
-  "secondLabel" : "/// <summary>\n        /// Calls the given function on each part we know about\n        /// </summary>\n        /// <param name=\"action\">The function to call</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2981,
   "secondPos" : 3805,
+  "firstEndPos" : 2994,
+  "secondEndPos" : 3818
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calls the given function on each part we know about",
+  "secondLabel" : "/// Calls the given function on each part we know about",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3003,
+  "secondPos" : 3827,
+  "firstEndPos" : 3058,
+  "secondEndPos" : 3882
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3067,
+  "secondPos" : 3891,
+  "firstEndPos" : 3081,
+  "secondEndPos" : 3905
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"action\">The function to call</param>",
+  "secondLabel" : "/// <param name=\"action\">The function to call</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3090,
+  "secondPos" : 3914,
   "firstEndPos" : 3143,
   "secondEndPos" : 3967
 }, {

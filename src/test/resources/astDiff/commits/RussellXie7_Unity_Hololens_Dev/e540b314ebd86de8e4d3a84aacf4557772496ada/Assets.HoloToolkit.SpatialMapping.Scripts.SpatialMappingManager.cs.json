@@ -309,12 +309,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The SpatialMappingManager class allows applications to use a SurfaceObserver or a stored \n    /// Spatial Mapping mesh (loaded from a file).\n    /// When an application loads a mesh file, the SurfaceObserver is stopped.\n    /// Calling StartObserver() clears the stored mesh and enables real-time SpatialMapping updates.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The SpatialMappingManager class allows applications to use a SurfaceObserver or a stored \n    /// Spatial Mapping mesh (loaded from a file).\n    /// When an application loads a mesh file, the SurfaceObserver is stopped.\n    /// Calling StartObserver() clears the stored mesh and enables real-time SpatialMapping updates.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 258,
   "secondPos" : 310,
+  "firstEndPos" : 271,
+  "secondEndPos" : 323
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SpatialMappingManager class allows applications to use a SurfaceObserver or a stored ",
+  "secondLabel" : "/// The SpatialMappingManager class allows applications to use a SurfaceObserver or a stored ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 276,
+  "secondPos" : 328,
+  "firstEndPos" : 369,
+  "secondEndPos" : 421
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Spatial Mapping mesh (loaded from a file).",
+  "secondLabel" : "/// Spatial Mapping mesh (loaded from a file).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 374,
+  "secondPos" : 426,
+  "firstEndPos" : 420,
+  "secondEndPos" : 472
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When an application loads a mesh file, the SurfaceObserver is stopped.",
+  "secondLabel" : "/// When an application loads a mesh file, the SurfaceObserver is stopped.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 425,
+  "secondPos" : 477,
+  "firstEndPos" : 499,
+  "secondEndPos" : 551
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calling StartObserver() clears the stored mesh and enables real-time SpatialMapping updates.",
+  "secondLabel" : "/// Calling StartObserver() clears the stored mesh and enables real-time SpatialMapping updates.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 504,
+  "secondPos" : 556,
+  "firstEndPos" : 600,
+  "secondEndPos" : 652
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 605,
+  "secondPos" : 657,
   "firstEndPos" : 619,
   "secondEndPos" : 671
 }, {
@@ -2157,12 +2212,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Used for gathering real-time Spatial Mapping data on the HoloLens.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Used for gathering real-time Spatial Mapping data on the HoloLens.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1488,
   "secondPos" : 1540,
+  "firstEndPos" : 1501,
+  "secondEndPos" : 1553
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Used for gathering real-time Spatial Mapping data on the HoloLens.",
+  "secondLabel" : "/// Used for gathering real-time Spatial Mapping data on the HoloLens.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1510,
+  "secondPos" : 1562,
+  "firstEndPos" : 1580,
+  "secondEndPos" : 1632
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1589,
+  "secondPos" : 1641,
   "firstEndPos" : 1603,
   "secondEndPos" : 1655
 }, {
@@ -2256,12 +2333,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Time when StartObserver() was called.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Time when StartObserver() was called.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1669,
   "secondPos" : 1721,
+  "firstEndPos" : 1682,
+  "secondEndPos" : 1734
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Time when StartObserver() was called.",
+  "secondLabel" : "/// Time when StartObserver() was called.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1691,
+  "secondPos" : 1743,
+  "firstEndPos" : 1732,
+  "secondEndPos" : 1784
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1741,
+  "secondPos" : 1793,
   "firstEndPos" : 1755,
   "secondEndPos" : 1807
 }, {
@@ -2498,12 +2597,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current source of spatial mapping data.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current source of spatial mapping data.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1844,
   "secondPos" : 1896,
+  "firstEndPos" : 1857,
+  "secondEndPos" : 1909
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current source of spatial mapping data.",
+  "secondLabel" : "/// The current source of spatial mapping data.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1866,
+  "secondPos" : 1918,
+  "firstEndPos" : 1913,
+  "secondEndPos" : 1965
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1922,
+  "secondPos" : 1974,
   "firstEndPos" : 1936,
   "secondEndPos" : 1988
 }, {
@@ -3466,12 +3587,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the layer as a bit mask.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns the layer as a bit mask.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2455,
   "secondPos" : 3337,
+  "firstEndPos" : 2468,
+  "secondEndPos" : 3350
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the layer as a bit mask.",
+  "secondLabel" : "/// Returns the layer as a bit mask.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2477,
+  "secondPos" : 3359,
+  "firstEndPos" : 2513,
+  "secondEndPos" : 3395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2522,
+  "secondPos" : 3404,
   "firstEndPos" : 2536,
   "secondEndPos" : 3418
 }, {
@@ -3730,12 +3873,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The material to use when rendering surfaces.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The material to use when rendering surfaces.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2643,
   "secondPos" : 3525,
+  "firstEndPos" : 2656,
+  "secondEndPos" : 3538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The material to use when rendering surfaces.",
+  "secondLabel" : "/// The material to use when rendering surfaces.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2665,
+  "secondPos" : 3547,
+  "firstEndPos" : 2713,
+  "secondEndPos" : 3595
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2722,
+  "secondPos" : 3604,
   "firstEndPos" : 2736,
   "secondEndPos" : 3618
 }, {
@@ -4269,12 +4434,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Specifies whether or not the SpatialMapping meshes are to be rendered.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Specifies whether or not the SpatialMapping meshes are to be rendered.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3118,
   "secondPos" : 4000,
+  "firstEndPos" : 3131,
+  "secondEndPos" : 4013
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Specifies whether or not the SpatialMapping meshes are to be rendered.",
+  "secondLabel" : "/// Specifies whether or not the SpatialMapping meshes are to be rendered.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3140,
+  "secondPos" : 4022,
+  "firstEndPos" : 3214,
+  "secondEndPos" : 4096
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3223,
+  "secondPos" : 4105,
   "firstEndPos" : 3237,
   "secondEndPos" : 4119
 }, {
@@ -4808,12 +4995,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Specifies whether or not the SpatialMapping meshes can cast shadows.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Specifies whether or not the SpatialMapping meshes can cast shadows.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3617,
   "secondPos" : 4499,
+  "firstEndPos" : 3630,
+  "secondEndPos" : 4512
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Specifies whether or not the SpatialMapping meshes can cast shadows.",
+  "secondLabel" : "/// Specifies whether or not the SpatialMapping meshes can cast shadows.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3639,
+  "secondPos" : 4521,
+  "firstEndPos" : 3711,
+  "secondEndPos" : 4593
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3720,
+  "secondPos" : 4602,
   "firstEndPos" : 3734,
   "secondEndPos" : 4616
 }, {
@@ -5347,12 +5556,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the source of surface information.\n        /// </summary>\n        /// <param name=\"mappingSource\">The source to switch to. Null means return to the live stream if possible.</param>",
-  "secondLabel" : "/// <summary>\n        /// Sets the source of surface information.\n        /// </summary>\n        /// <param name=\"mappingSource\">The source to switch to. Null means return to the live stream if possible.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4090,
   "secondPos" : 4972,
+  "firstEndPos" : 4103,
+  "secondEndPos" : 4985
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the source of surface information.",
+  "secondLabel" : "/// Sets the source of surface information.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4112,
+  "secondPos" : 4994,
+  "firstEndPos" : 4155,
+  "secondEndPos" : 5037
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4164,
+  "secondPos" : 5046,
+  "firstEndPos" : 4178,
+  "secondEndPos" : 5060
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"mappingSource\">The source to switch to. Null means return to the live stream if possible.</param>",
+  "secondLabel" : "/// <param name=\"mappingSource\">The source to switch to. Null means return to the live stream if possible.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4187,
+  "secondPos" : 5069,
   "firstEndPos" : 4301,
   "secondEndPos" : 5183
 }, {
@@ -5721,12 +5963,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the material used by all Spatial Mapping meshes.\n        /// </summary>\n        /// <param name=\"setSurfaceMaterial\">New material to apply.</param>",
-  "secondLabel" : "/// <summary>\n        /// Sets the material used by all Spatial Mapping meshes.\n        /// </summary>\n        /// <param name=\"setSurfaceMaterial\">New material to apply.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4690,
   "secondPos" : 5350,
+  "firstEndPos" : 4703,
+  "secondEndPos" : 5363
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the material used by all Spatial Mapping meshes.",
+  "secondLabel" : "/// Sets the material used by all Spatial Mapping meshes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4712,
+  "secondPos" : 5372,
+  "firstEndPos" : 4769,
+  "secondEndPos" : 5429
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4778,
+  "secondPos" : 5438,
+  "firstEndPos" : 4792,
+  "secondEndPos" : 5452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"setSurfaceMaterial\">New material to apply.</param>",
+  "secondLabel" : "/// <param name=\"setSurfaceMaterial\">New material to apply.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4801,
+  "secondPos" : 5461,
   "firstEndPos" : 4868,
   "secondEndPos" : 5528
 }, {
@@ -6458,12 +6733,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks to see if the SurfaceObserver is currently running.\n        /// </summary>\n        /// <returns>True, if the observer state is running.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks to see if the SurfaceObserver is currently running.\n        /// </summary>\n        /// <returns>True, if the observer state is running.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5365,
   "secondPos" : 6025,
+  "firstEndPos" : 5378,
+  "secondEndPos" : 6038
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks to see if the SurfaceObserver is currently running.",
+  "secondLabel" : "/// Checks to see if the SurfaceObserver is currently running.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5387,
+  "secondPos" : 6047,
+  "firstEndPos" : 5449,
+  "secondEndPos" : 6109
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5458,
+  "secondPos" : 6118,
+  "firstEndPos" : 5472,
+  "secondEndPos" : 6132
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True, if the observer state is running.</returns>",
+  "secondLabel" : "/// <returns>True, if the observer state is running.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5481,
+  "secondPos" : 6141,
   "firstEndPos" : 5543,
   "secondEndPos" : 6203
 }, {
@@ -6733,12 +7041,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Instructs the SurfaceObserver to start updating the SpatialMapping mesh.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Instructs the SurfaceObserver to start updating the SpatialMapping mesh.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5689,
   "secondPos" : 6349,
+  "firstEndPos" : 5702,
+  "secondEndPos" : 6362
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Instructs the SurfaceObserver to start updating the SpatialMapping mesh.",
+  "secondLabel" : "/// Instructs the SurfaceObserver to start updating the SpatialMapping mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5711,
+  "secondPos" : 6371,
+  "firstEndPos" : 5787,
+  "secondEndPos" : 6447
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5796,
+  "secondPos" : 6456,
   "firstEndPos" : 5810,
   "secondEndPos" : 6470
 }, {
@@ -7492,12 +7822,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Instructs the SurfaceObserver to stop updating the SpatialMapping mesh.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Instructs the SurfaceObserver to stop updating the SpatialMapping mesh.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6194,
   "secondPos" : 6854,
+  "firstEndPos" : 6207,
+  "secondEndPos" : 6867
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Instructs the SurfaceObserver to stop updating the SpatialMapping mesh.",
+  "secondLabel" : "/// Instructs the SurfaceObserver to stop updating the SpatialMapping mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6216,
+  "secondPos" : 6876,
+  "firstEndPos" : 6291,
+  "secondEndPos" : 6951
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6300,
+  "secondPos" : 6960,
   "firstEndPos" : 6314,
   "secondEndPos" : 6974
 }, {
@@ -8130,12 +8482,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Instructs the SurfaceObserver to stop and cleanup all meshes.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Instructs the SurfaceObserver to stop and cleanup all meshes.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6656,
   "secondPos" : 7316,
+  "firstEndPos" : 6669,
+  "secondEndPos" : 7329
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Instructs the SurfaceObserver to stop and cleanup all meshes.",
+  "secondLabel" : "/// Instructs the SurfaceObserver to stop and cleanup all meshes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6678,
+  "secondPos" : 7338,
+  "firstEndPos" : 6743,
+  "secondEndPos" : 7403
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6752,
+  "secondPos" : 7412,
   "firstEndPos" : 6766,
   "secondEndPos" : 7426
 }, {
@@ -8372,12 +8746,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets all meshes that are associated with the SpatialMapping mesh.\n        /// </summary>\n        /// <returns>\n        /// Collection of Mesh objects representing the SpatialMapping mesh.\n        /// </returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets all meshes that are associated with the SpatialMapping mesh.\n        /// </summary>\n        /// <returns>\n        /// Collection of Mesh objects representing the SpatialMapping mesh.\n        /// </returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6881,
   "secondPos" : 7541,
+  "firstEndPos" : 6894,
+  "secondEndPos" : 7554
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets all meshes that are associated with the SpatialMapping mesh.",
+  "secondLabel" : "/// Gets all meshes that are associated with the SpatialMapping mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6903,
+  "secondPos" : 7563,
+  "firstEndPos" : 6972,
+  "secondEndPos" : 7632
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6981,
+  "secondPos" : 7641,
+  "firstEndPos" : 6995,
+  "secondEndPos" : 7655
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>",
+  "secondLabel" : "/// <returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7004,
+  "secondPos" : 7664,
+  "firstEndPos" : 7017,
+  "secondEndPos" : 7677
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Collection of Mesh objects representing the SpatialMapping mesh.",
+  "secondLabel" : "/// Collection of Mesh objects representing the SpatialMapping mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7026,
+  "secondPos" : 7686,
+  "firstEndPos" : 7094,
+  "secondEndPos" : 7754
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </returns>",
+  "secondLabel" : "/// </returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7103,
+  "secondPos" : 7763,
   "firstEndPos" : 7117,
   "secondEndPos" : 7777
 }, {
@@ -9571,12 +10000,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets all the surface objects associated with the Spatial Mapping mesh.\n        /// </summary>\n        /// <returns>Collection of SurfaceObjects.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets all the surface objects associated with the Spatial Mapping mesh.\n        /// </summary>\n        /// <returns>Collection of SurfaceObjects.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7624,
   "secondPos" : 8284,
+  "firstEndPos" : 7637,
+  "secondEndPos" : 8297
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets all the surface objects associated with the Spatial Mapping mesh.",
+  "secondLabel" : "/// Gets all the surface objects associated with the Spatial Mapping mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7646,
+  "secondPos" : 8306,
+  "firstEndPos" : 7720,
+  "secondEndPos" : 8380
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7729,
+  "secondPos" : 8389,
+  "firstEndPos" : 7743,
+  "secondEndPos" : 8403
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Collection of SurfaceObjects.</returns>",
+  "secondLabel" : "/// <returns>Collection of SurfaceObjects.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7752,
+  "secondPos" : 8412,
   "firstEndPos" : 7804,
   "secondEndPos" : 8464
 }, {
@@ -9868,12 +10330,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets all Mesh Filter objects associated with the Spatial Mapping mesh.\n        /// </summary>\n        /// <returns>Collection of Mesh Filter objects.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets all Mesh Filter objects associated with the Spatial Mapping mesh.\n        /// </summary>\n        /// <returns>Collection of Mesh Filter objects.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7952,
   "secondPos" : 8626,
+  "firstEndPos" : 7965,
+  "secondEndPos" : 8639
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets all Mesh Filter objects associated with the Spatial Mapping mesh.",
+  "secondLabel" : "/// Gets all Mesh Filter objects associated with the Spatial Mapping mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7974,
+  "secondPos" : 8648,
+  "firstEndPos" : 8048,
+  "secondEndPos" : 8722
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8057,
+  "secondPos" : 8731,
+  "firstEndPos" : 8071,
+  "secondEndPos" : 8745
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Collection of Mesh Filter objects.</returns>",
+  "secondLabel" : "/// <returns>Collection of Mesh Filter objects.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8080,
+  "secondPos" : 8754,
   "firstEndPos" : 8137,
   "secondEndPos" : 8811
 }, {
@@ -10176,12 +10671,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the Cast Shadows property for each Spatial Mapping mesh renderer.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Sets the Cast Shadows property for each Spatial Mapping mesh renderer.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8260,
   "secondPos" : 8934,
+  "firstEndPos" : 8273,
+  "secondEndPos" : 8947
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the Cast Shadows property for each Spatial Mapping mesh renderer.",
+  "secondLabel" : "/// Sets the Cast Shadows property for each Spatial Mapping mesh renderer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8282,
+  "secondPos" : 8956,
+  "firstEndPos" : 8356,
+  "secondEndPos" : 9030
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8365,
+  "secondPos" : 9039,
   "firstEndPos" : 8379,
   "secondEndPos" : 9053
 }, {
@@ -11254,12 +11771,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Updates the rendering state on the currently enabled surfaces.\n        /// Updates the material and shadow casting mode for each renderer.\n        /// </summary>\n        /// <param name=\"enable\">True, if meshes should be rendered.</param>",
-  "secondLabel" : "/// <summary>\n        /// Updates the rendering state on the currently enabled surfaces.\n        /// Updates the material and shadow casting mode for each renderer.\n        /// </summary>\n        /// <param name=\"enable\">True, if meshes should be rendered.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9057,
   "secondPos" : 9731,
+  "firstEndPos" : 9070,
+  "secondEndPos" : 9744
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Updates the rendering state on the currently enabled surfaces.",
+  "secondLabel" : "/// Updates the rendering state on the currently enabled surfaces.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9079,
+  "secondPos" : 9753,
+  "firstEndPos" : 9145,
+  "secondEndPos" : 9819
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Updates the material and shadow casting mode for each renderer.",
+  "secondLabel" : "/// Updates the material and shadow casting mode for each renderer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9154,
+  "secondPos" : 9828,
+  "firstEndPos" : 9221,
+  "secondEndPos" : 9895
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9230,
+  "secondPos" : 9904,
+  "firstEndPos" : 9244,
+  "secondEndPos" : 9918
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"enable\">True, if meshes should be rendered.</param>",
+  "secondLabel" : "/// <param name=\"enable\">True, if meshes should be rendered.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9253,
+  "secondPos" : 9927,
   "firstEndPos" : 9321,
   "secondEndPos" : 9995
 }, {

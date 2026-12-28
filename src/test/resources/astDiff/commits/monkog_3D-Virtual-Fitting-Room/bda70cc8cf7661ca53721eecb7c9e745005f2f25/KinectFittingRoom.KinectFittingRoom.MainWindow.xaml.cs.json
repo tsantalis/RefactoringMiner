@@ -551,12 +551,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Kinect Fitting Room main window\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Kinect Fitting Room main window\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 198,
   "secondPos" : 224,
+  "firstEndPos" : 211,
+  "secondEndPos" : 237
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Kinect Fitting Room main window",
+  "secondLabel" : "/// Kinect Fitting Room main window",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 216,
+  "secondPos" : 242,
+  "firstEndPos" : 251,
+  "secondEndPos" : 277
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 256,
+  "secondPos" : 282,
   "firstEndPos" : 270,
   "secondEndPos" : 296
 }, {
@@ -1024,12 +1046,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Subscribes for hand position changes.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Subscribes for hand position changes.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 530,
   "secondPos" : 556,
+  "firstEndPos" : 543,
+  "secondEndPos" : 569
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Subscribes for hand position changes.",
+  "secondLabel" : "/// Subscribes for hand position changes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 552,
+  "secondPos" : 578,
+  "firstEndPos" : 593,
+  "secondEndPos" : 619
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 602,
+  "secondPos" : 628,
   "firstEndPos" : 616,
   "secondEndPos" : 642
 }, {
@@ -1453,12 +1497,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handles the PropertyChanged event of the Hand control.\n        /// </summary>\n        /// <param name=\"sender\">The source of the event.</param>\n        /// <param name=\"e\">The <see cref=\"PropertyChangedEventArgs\"/> instance containing the event data.</param>",
-  "secondLabel" : "/// <summary>\n        /// Handles the PropertyChanged event of the Hand control.\n        /// </summary>\n        /// <param name=\"sender\">The source of the event.</param>\n        /// <param name=\"e\">The <see cref=\"PropertyChangedEventArgs\"/> instance containing the event data.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 846,
   "secondPos" : 942,
+  "firstEndPos" : 859,
+  "secondEndPos" : 955
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handles the PropertyChanged event of the Hand control.",
+  "secondLabel" : "/// Handles the PropertyChanged event of the Hand control.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 868,
+  "secondPos" : 964,
+  "firstEndPos" : 926,
+  "secondEndPos" : 1022
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 935,
+  "secondPos" : 1031,
+  "firstEndPos" : 949,
+  "secondEndPos" : 1045
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sender\">The source of the event.</param>",
+  "secondLabel" : "/// <param name=\"sender\">The source of the event.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 958,
+  "secondPos" : 1054,
+  "firstEndPos" : 1015,
+  "secondEndPos" : 1111
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"e\">The <see cref=\"PropertyChangedEventArgs\"/> instance containing the event data.</param>",
+  "secondLabel" : "/// <param name=\"e\">The <see cref=\"PropertyChangedEventArgs\"/> instance containing the event data.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1024,
+  "secondPos" : 1120,
   "firstEndPos" : 1130,
   "secondEndPos" : 1226
 }, {
@@ -2432,12 +2520,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handles the hand moved event.\n        /// </summary>\n        /// <param name=\"leftHand\">The left hand position.</param>\n        /// <param name=\"rightHand\">The right hand position.</param>",
-  "secondLabel" : "/// <summary>\n        /// Handles the hand moved event.\n        /// </summary>\n        /// <param name=\"leftHand\">The left hand position.</param>\n        /// <param name=\"rightHand\">The right hand position.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1600,
   "secondPos" : 1774,
+  "firstEndPos" : 1613,
+  "secondEndPos" : 1787
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handles the hand moved event.",
+  "secondLabel" : "/// Handles the hand moved event.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1622,
+  "secondPos" : 1796,
+  "firstEndPos" : 1655,
+  "secondEndPos" : 1829
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1664,
+  "secondPos" : 1838,
+  "firstEndPos" : 1678,
+  "secondEndPos" : 1852
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"leftHand\">The left hand position.</param>",
+  "secondLabel" : "/// <param name=\"leftHand\">The left hand position.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1687,
+  "secondPos" : 1861,
+  "firstEndPos" : 1745,
+  "secondEndPos" : 1919
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rightHand\">The right hand position.</param>",
+  "secondLabel" : "/// <param name=\"rightHand\">The right hand position.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1754,
+  "secondPos" : 1928,
   "firstEndPos" : 1814,
   "secondEndPos" : 1988
 }, {

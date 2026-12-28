@@ -9120,12 +9120,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Decrements water, or displays debug log if the can is empty\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Decrements water, or displays debug log if the can is empty\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3667,
   "secondPos" : 3694,
+  "firstEndPos" : 3680,
+  "secondEndPos" : 3707
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Decrements water, or displays debug log if the can is empty",
+  "secondLabel" : "/// Decrements water, or displays debug log if the can is empty",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3682,
+  "secondPos" : 3709,
+  "firstEndPos" : 3745,
+  "secondEndPos" : 3772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3747,
+  "secondPos" : 3774,
   "firstEndPos" : 3761,
   "secondEndPos" : 3788
 }, {
@@ -9802,12 +9824,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Converts to signed angle range of 0..360 to the range -180..180.\n\t/// </summary>\n\t/// <returns>The to signed angle range.</returns>\n\t/// <param name=\"angle\">Angle.</param>",
-  "secondLabel" : "/// <summary>\n\t/// Converts to signed angle range of 0..360 to the range -180..180.\n\t/// </summary>\n\t/// <returns>The to signed angle range.</returns>\n\t/// <param name=\"angle\">Angle.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4079,
   "secondPos" : 4131,
+  "firstEndPos" : 4092,
+  "secondEndPos" : 4144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Converts to signed angle range of 0..360 to the range -180..180.",
+  "secondLabel" : "/// Converts to signed angle range of 0..360 to the range -180..180.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4094,
+  "secondPos" : 4146,
+  "firstEndPos" : 4162,
+  "secondEndPos" : 4214
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4164,
+  "secondPos" : 4216,
+  "firstEndPos" : 4178,
+  "secondEndPos" : 4230
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The to signed angle range.</returns>",
+  "secondLabel" : "/// <returns>The to signed angle range.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4180,
+  "secondPos" : 4232,
+  "firstEndPos" : 4229,
+  "secondEndPos" : 4281
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"angle\">Angle.</param>",
+  "secondLabel" : "/// <param name=\"angle\">Angle.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4231,
+  "secondPos" : 4283,
   "firstEndPos" : 4269,
   "secondEndPos" : 4321
 }, {
@@ -10176,12 +10242,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Determines whether this instance can is pouring.\n    /// </summary>\n    /// <returns><c>true</c> if this instance can is pouring; otherwise, <c>false</c>.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Determines whether this instance can is pouring.\n    /// </summary>\n    /// <returns><c>true</c> if this instance can is pouring; otherwise, <c>false</c>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4427,
   "secondPos" : 4479,
+  "firstEndPos" : 4440,
+  "secondEndPos" : 4492
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Determines whether this instance can is pouring.",
+  "secondLabel" : "/// Determines whether this instance can is pouring.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4445,
+  "secondPos" : 4497,
+  "firstEndPos" : 4497,
+  "secondEndPos" : 4549
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4502,
+  "secondPos" : 4554,
+  "firstEndPos" : 4516,
+  "secondEndPos" : 4568
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns><c>true</c> if this instance can is pouring; otherwise, <c>false</c>.</returns>",
+  "secondLabel" : "/// <returns><c>true</c> if this instance can is pouring; otherwise, <c>false</c>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4521,
+  "secondPos" : 4573,
   "firstEndPos" : 4613,
   "secondEndPos" : 4665
 }, {
@@ -11606,12 +11705,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Determines whether this instance can is spilling.\n\t/// </summary>\n\t/// <returns><c>true</c> if this instance can is spilling; otherwise, <c>false</c>.</returns>",
-  "secondLabel" : "/// <summary>\n\t/// Determines whether this instance can is spilling.\n\t/// </summary>\n\t/// <returns><c>true</c> if this instance can is spilling; otherwise, <c>false</c>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5239,
   "secondPos" : 5291,
+  "firstEndPos" : 5252,
+  "secondEndPos" : 5304
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Determines whether this instance can is spilling.",
+  "secondLabel" : "/// Determines whether this instance can is spilling.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5254,
+  "secondPos" : 5306,
+  "firstEndPos" : 5307,
+  "secondEndPos" : 5359
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5309,
+  "secondPos" : 5361,
+  "firstEndPos" : 5323,
+  "secondEndPos" : 5375
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns><c>true</c> if this instance can is spilling; otherwise, <c>false</c>.</returns>",
+  "secondLabel" : "/// <returns><c>true</c> if this instance can is spilling; otherwise, <c>false</c>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5325,
+  "secondPos" : 5377,
   "firstEndPos" : 5418,
   "secondEndPos" : 5470
 }, {
@@ -12717,12 +12849,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Adds a volume of water to the can.\n\t/// </summary>\n\t/// <param name=\"volume\">Volume.</param>",
-  "secondLabel" : "/// <summary>\n\t/// Adds a volume of water to the can.\n\t/// </summary>\n\t/// <param name=\"volume\">Volume.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5805,
   "secondPos" : 5857,
+  "firstEndPos" : 5818,
+  "secondEndPos" : 5870
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adds a volume of water to the can.",
+  "secondLabel" : "/// Adds a volume of water to the can.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5820,
+  "secondPos" : 5872,
+  "firstEndPos" : 5858,
+  "secondEndPos" : 5910
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5860,
+  "secondPos" : 5912,
+  "firstEndPos" : 5874,
+  "secondEndPos" : 5926
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"volume\">Volume.</param>",
+  "secondLabel" : "/// <param name=\"volume\">Volume.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5876,
+  "secondPos" : 5928,
   "firstEndPos" : 5916,
   "secondEndPos" : 5968
 }, {
@@ -13179,12 +13344,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Sets the water level to a new level directly - clamped to avoid overflow.\n\t/// </summary>\n\t/// <param name=\"newLevel\">New level.</param>",
-  "secondLabel" : "/// <summary>\n\t/// Sets the water level to a new level directly - clamped to avoid overflow.\n\t/// </summary>\n\t/// <param name=\"newLevel\">New level.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6068,
   "secondPos" : 6120,
+  "firstEndPos" : 6081,
+  "secondEndPos" : 6133
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the water level to a new level directly - clamped to avoid overflow.",
+  "secondLabel" : "/// Sets the water level to a new level directly - clamped to avoid overflow.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6083,
+  "secondPos" : 6135,
+  "firstEndPos" : 6160,
+  "secondEndPos" : 6212
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6162,
+  "secondPos" : 6214,
+  "firstEndPos" : 6176,
+  "secondEndPos" : 6228
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"newLevel\">New level.</param>",
+  "secondLabel" : "/// <param name=\"newLevel\">New level.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6178,
+  "secondPos" : 6230,
   "firstEndPos" : 6223,
   "secondEndPos" : 6275
 }, {
@@ -13641,12 +13839,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Counts down the time interval amount. When the amount is under 0 then reset the time interval.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Counts down the time interval amount. When the amount is under 0 then reset the time interval.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6383,
   "secondPos" : 6435,
+  "firstEndPos" : 6396,
+  "secondEndPos" : 6448
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Counts down the time interval amount. When the amount is under 0 then reset the time interval.",
+  "secondLabel" : "/// Counts down the time interval amount. When the amount is under 0 then reset the time interval.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6398,
+  "secondPos" : 6450,
+  "firstEndPos" : 6496,
+  "secondEndPos" : 6548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6498,
+  "secondPos" : 6550,
   "firstEndPos" : 6512,
   "secondEndPos" : 6564
 }, {
@@ -14994,12 +15214,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary> \n\t/// Set visual water level inside the can. Is automatically scaled to the maximum water level \n\t/// </summary>",
-  "secondLabel" : "/// <summary> \n\t/// Set visual water level inside the can. Is automatically scaled to the maximum water level \n\t/// </summary>",
+  "firstLabel" : "/// <summary> ",
+  "secondLabel" : "/// <summary> ",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7124,
   "secondPos" : 7176,
+  "firstEndPos" : 7138,
+  "secondEndPos" : 7190
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set visual water level inside the can. Is automatically scaled to the maximum water level ",
+  "secondLabel" : "/// Set visual water level inside the can. Is automatically scaled to the maximum water level ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7140,
+  "secondPos" : 7192,
+  "firstEndPos" : 7234,
+  "secondEndPos" : 7286
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7236,
+  "secondPos" : 7288,
   "firstEndPos" : 7250,
   "secondEndPos" : 7302
 }, {
@@ -15918,12 +16160,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary> \n\t/// Returns true if waterlevel variable is 0 \n\t/// </summary>",
-  "secondLabel" : "/// <summary> \n\t/// Returns true if waterlevel variable is 0 \n\t/// </summary>",
+  "firstLabel" : "/// <summary> ",
+  "secondLabel" : "/// <summary> ",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7520,
   "secondPos" : 7572,
+  "firstEndPos" : 7534,
+  "secondEndPos" : 7586
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns true if waterlevel variable is 0 ",
+  "secondLabel" : "/// Returns true if waterlevel variable is 0 ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7536,
+  "secondPos" : 7588,
+  "firstEndPos" : 7581,
+  "secondEndPos" : 7633
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7583,
+  "secondPos" : 7635,
   "firstEndPos" : 7597,
   "secondEndPos" : 7649
 }, {
@@ -16127,12 +16391,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Toggle water particle system.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Toggle water particle system.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7658,
   "secondPos" : 7778,
+  "firstEndPos" : 7671,
+  "secondEndPos" : 7791
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Toggle water particle system.",
+  "secondLabel" : "/// Toggle water particle system.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7673,
+  "secondPos" : 7793,
+  "firstEndPos" : 7706,
+  "secondEndPos" : 7826
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7708,
+  "secondPos" : 7828,
   "firstEndPos" : 7722,
   "secondEndPos" : 7842
 }, {
@@ -16710,12 +16996,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Turns the particles to a specific state.\n\t/// </summary>\n\t/// <param name=\"on\">If set to <c>true</c> on.</param>",
-  "secondLabel" : "/// <summary>\n\t/// Turns the particles to a specific state.\n\t/// </summary>\n\t/// <param name=\"on\">If set to <c>true</c> on.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7871,
   "secondPos" : 7991,
+  "firstEndPos" : 7884,
+  "secondEndPos" : 8004
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Turns the particles to a specific state.",
+  "secondLabel" : "/// Turns the particles to a specific state.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7886,
+  "secondPos" : 8006,
+  "firstEndPos" : 7930,
+  "secondEndPos" : 8050
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7932,
+  "secondPos" : 8052,
+  "firstEndPos" : 7946,
+  "secondEndPos" : 8066
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"on\">If set to <c>true</c> on.</param>",
+  "secondLabel" : "/// <param name=\"on\">If set to <c>true</c> on.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7948,
+  "secondPos" : 8068,
   "firstEndPos" : 8002,
   "secondEndPos" : 8122
 }, {

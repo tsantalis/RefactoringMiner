@@ -408,12 +408,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Interaction logic for OpenUrlView.xaml\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Interaction logic for OpenUrlView.xaml\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 121,
   "secondPos" : 121,
+  "firstEndPos" : 134,
+  "secondEndPos" : 134
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Interaction logic for OpenUrlView.xaml",
+  "secondLabel" : "/// Interaction logic for OpenUrlView.xaml",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 136,
+  "secondPos" : 136,
+  "firstEndPos" : 178,
+  "secondEndPos" : 178
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180,
+  "secondPos" : 180,
   "firstEndPos" : 194,
   "secondEndPos" : 194
 }, {
@@ -3180,12 +3202,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Processes an URI and returns a ServiceResult or null on failure\n\t\t/// Displays notifications on errors.\n\t\t/// </summary>\n\t\t/// <param name=\"uri\"></param>\n\t\t/// <returns>ServiceResult with parsed streaming information or null</returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Processes an URI and returns a ServiceResult or null on failure\n\t\t/// Displays notifications on errors.\n\t\t/// </summary>\n\t\t/// <param name=\"uri\"></param>\n\t\t/// <returns>ServiceResult with parsed streaming information or null</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1105,
   "secondPos" : 1110,
+  "firstEndPos" : 1118,
+  "secondEndPos" : 1123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Processes an URI and returns a ServiceResult or null on failure",
+  "secondLabel" : "/// Processes an URI and returns a ServiceResult or null on failure",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1121,
+  "secondPos" : 1126,
+  "firstEndPos" : 1188,
+  "secondEndPos" : 1193
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Displays notifications on errors.",
+  "secondLabel" : "/// Displays notifications on errors.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1191,
+  "secondPos" : 1196,
+  "firstEndPos" : 1228,
+  "secondEndPos" : 1233
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1231,
+  "secondPos" : 1236,
+  "firstEndPos" : 1245,
+  "secondEndPos" : 1250
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"uri\"></param>",
+  "secondLabel" : "/// <param name=\"uri\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1248,
+  "secondPos" : 1253,
+  "firstEndPos" : 1278,
+  "secondEndPos" : 1283
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>ServiceResult with parsed streaming information or null</returns>",
+  "secondLabel" : "/// <returns>ServiceResult with parsed streaming information or null</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1281,
+  "secondPos" : 1286,
   "firstEndPos" : 1359,
   "secondEndPos" : 1364
 }, {

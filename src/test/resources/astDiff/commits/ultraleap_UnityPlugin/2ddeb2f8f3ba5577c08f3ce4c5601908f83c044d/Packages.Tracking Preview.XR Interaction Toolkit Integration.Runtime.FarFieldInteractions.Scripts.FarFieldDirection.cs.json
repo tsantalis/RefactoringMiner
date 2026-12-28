@@ -430,12 +430,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// a FarFieldHandDirection holds data about the hand and the corresponding ray.\n    /// Including the ray's origin, aim position and direction.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// a FarFieldHandDirection holds data about the hand and the corresponding ray.\n    /// Including the ray's origin, aim position and direction.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 716,
   "secondPos" : 716,
+  "firstEndPos" : 729,
+  "secondEndPos" : 729
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// a FarFieldHandDirection holds data about the hand and the corresponding ray.",
+  "secondLabel" : "/// a FarFieldHandDirection holds data about the hand and the corresponding ray.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 734,
+  "secondPos" : 734,
+  "firstEndPos" : 814,
+  "secondEndPos" : 814
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Including the ray's origin, aim position and direction.",
+  "secondLabel" : "/// Including the ray's origin, aim position and direction.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 819,
+  "secondPos" : 819,
+  "firstEndPos" : 878,
+  "secondEndPos" : 878
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 883,
+  "secondPos" : 883,
   "firstEndPos" : 897,
   "secondEndPos" : 897
 }, {
@@ -969,12 +1002,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Provides Ray directions for far field interactions. \n    /// Different parameters can be specified such as where the ray should originate \n    /// or how much its direction is influenced by the wrist orientation vs it's relative \n    /// position to the shoulder.\n    /// It requires a 'InferredBodyPosition' component on the same script.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Provides Ray directions for far field interactions. \n    /// Different parameters can be specified such as where the ray should originate \n    /// or how much its direction is influenced by the wrist orientation vs it's relative \n    /// position to the shoulder.\n    /// It requires a 'InferredBodyPosition' component on the same script.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1280,
   "secondPos" : 1127,
+  "firstEndPos" : 1293,
+  "secondEndPos" : 1140
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Provides Ray directions for far field interactions. ",
+  "secondLabel" : "/// Provides Ray directions for far field interactions. ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1298,
+  "secondPos" : 1145,
+  "firstEndPos" : 1354,
+  "secondEndPos" : 1201
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Different parameters can be specified such as where the ray should originate ",
+  "secondLabel" : "/// Different parameters can be specified such as where the ray should originate ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1359,
+  "secondPos" : 1206,
+  "firstEndPos" : 1440,
+  "secondEndPos" : 1287
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// or how much its direction is influenced by the wrist orientation vs it's relative ",
+  "secondLabel" : "/// or how much its direction is influenced by the wrist orientation vs it's relative ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1445,
+  "secondPos" : 1292,
+  "firstEndPos" : 1531,
+  "secondEndPos" : 1378
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// position to the shoulder.",
+  "secondLabel" : "/// position to the shoulder.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1536,
+  "secondPos" : 1383,
+  "firstEndPos" : 1565,
+  "secondEndPos" : 1412
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// It requires a 'InferredBodyPosition' component on the same script.",
+  "secondLabel" : "/// It requires a 'InferredBodyPosition' component on the same script.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1570,
+  "secondPos" : 1417,
+  "firstEndPos" : 1640,
+  "secondEndPos" : 1487
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1645,
+  "secondPos" : 1492,
   "firstEndPos" : 1659,
   "secondEndPos" : 1506
 }, {
@@ -1244,12 +1343,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// a struct holding a hand and a shoulder position\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// a struct holding a hand and a shoulder position\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2205,
   "secondPos" : 1633,
+  "firstEndPos" : 2218,
+  "secondEndPos" : 1646
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// a struct holding a hand and a shoulder position",
+  "secondLabel" : "/// a struct holding a hand and a shoulder position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2227,
+  "secondPos" : 1655,
+  "firstEndPos" : 2278,
+  "secondEndPos" : 1706
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2287,
+  "secondPos" : 1715,
   "firstEndPos" : 2301,
   "secondEndPos" : 1729
 }, {
@@ -1519,12 +1640,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// event that is called after new rays directions have been calculated. Subscribe to it to cast rays with the far field hand directions it provides.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// event that is called after new rays directions have been calculated. Subscribe to it to cast rays with the far field hand directions it provides.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2441,
   "secondPos" : 2064,
+  "firstEndPos" : 2454,
+  "secondEndPos" : 2077
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// event that is called after new rays directions have been calculated. Subscribe to it to cast rays with the far field hand directions it provides.",
+  "secondLabel" : "/// event that is called after new rays directions have been calculated. Subscribe to it to cast rays with the far field hand directions it provides.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2463,
+  "secondPos" : 2086,
+  "firstEndPos" : 2612,
+  "secondEndPos" : 2235
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2621,
+  "secondPos" : 2244,
   "firstEndPos" : 2635,
   "secondEndPos" : 2258
 }, {
@@ -1761,12 +1904,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// the wrist offset is only used when the rayOrigin is the wrist or wristShoulderLerp and \n        /// specifies a position offset\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// This local-space offset from the wrist is used to better align the ray to the pinch position\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "field_declaration",
   "secondParentType" : "declaration_list",
   "firstPos" : 3352,
   "secondPos" : 2358,
+  "firstEndPos" : 3365,
+  "secondEndPos" : 2371
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "field_declaration",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3514,
+  "secondPos" : 2485,
   "firstEndPos" : 3528,
   "secondEndPos" : 2499
 }, {
@@ -2003,12 +2157,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// the wrist shoulder lerp amount is only used when the rayOrigin is wristShoulderLerp. \n        /// It specifies how much the wrist vs the shoulder is used as a ray origin.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The wrist shoulder lerp amount is only used when the rayOrigin is wristShoulderLerp. \n        /// It specifies how much the wrist vs the shoulder is used as a ray origin.\n        /// At 0, only the wrist position and rotation are taken into account.\n        /// At 1, only the shoulder position and rotation are taken into account.\n        /// For a more responsive far field ray, blend towards the wrist. For a more stable far field ray,\n        /// blend towards the shoulder. Keep the value central for a blend between the two.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3611,
   "secondPos" : 2584,
+  "firstEndPos" : 3624,
+  "secondEndPos" : 2597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the wrist shoulder lerp amount is only used when the rayOrigin is wristShoulderLerp. ",
+  "secondLabel" : "/// The wrist shoulder lerp amount is only used when the rayOrigin is wristShoulderLerp. ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3633,
+  "secondPos" : 2606,
+  "firstEndPos" : 3722,
+  "secondEndPos" : 2695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// It specifies how much the wrist vs the shoulder is used as a ray origin.",
+  "secondLabel" : "/// It specifies how much the wrist vs the shoulder is used as a ray origin.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3731,
+  "secondPos" : 2704,
+  "firstEndPos" : 3807,
+  "secondEndPos" : 2780
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3816,
+  "secondPos" : 3149,
   "firstEndPos" : 3830,
   "secondEndPos" : 3163
 }, {
@@ -2245,12 +2432,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// an array holding the left hand and shoulder and the right hand and shoulder\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// an array holding the left hand and shoulder and the right hand and shoulder\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3904,
   "secondPos" : 3844,
+  "firstEndPos" : 3917,
+  "secondEndPos" : 3857
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// an array holding the left hand and shoulder and the right hand and shoulder",
+  "secondLabel" : "/// an array holding the left hand and shoulder and the right hand and shoulder",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3926,
+  "secondPos" : 3866,
+  "firstEndPos" : 4005,
+  "secondEndPos" : 3945
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4014,
+  "secondPos" : 3954,
   "firstEndPos" : 4028,
   "secondEndPos" : 3968
 }, {
@@ -2542,12 +2751,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// an array holding left and right ray directions\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// an array holding left and right ray directions\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4122,
   "secondPos" : 4062,
+  "firstEndPos" : 4135,
+  "secondEndPos" : 4075
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// an array holding left and right ray directions",
+  "secondLabel" : "/// an array holding left and right ray directions",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4144,
+  "secondPos" : 4084,
+  "firstEndPos" : 4194,
+  "secondEndPos" : 4134
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4203,
+  "secondPos" : 4143,
   "firstEndPos" : 4217,
   "secondEndPos" : 4157
 }, {
@@ -3389,12 +3620,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// parameter beta for the one euro filter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Beta param for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// If you're experiencing high speed lag, increase beta\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4808,
   "secondPos" : 4505,
+  "firstEndPos" : 4821,
+  "secondEndPos" : 4518
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// parameter beta for the one euro filter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "secondLabel" : "/// Beta param for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4830,
+  "secondPos" : 4527,
+  "firstEndPos" : 4923,
+  "secondEndPos" : 4610
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4932,
+  "secondPos" : 4684,
   "firstEndPos" : 4946,
   "secondEndPos" : 4698
 }, {
@@ -3510,12 +3763,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// parameter minCutoff for the one euro filter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// MinCutoff for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// If you're experiencing slow speed jitter, decrease MinCutoff\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4996,
   "secondPos" : 4748,
+  "firstEndPos" : 5009,
+  "secondEndPos" : 4761
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// parameter minCutoff for the one euro filter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "secondLabel" : "/// MinCutoff for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5018,
+  "secondPos" : 4770,
+  "firstEndPos" : 5116,
+  "secondEndPos" : 4852
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5125,
+  "secondPos" : 4934,
   "firstEndPos" : 5139,
   "secondEndPos" : 4948
 }, {

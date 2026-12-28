@@ -155,12 +155,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// The GameObject for the hand's model renderer.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// The GameObject for the hand's model renderer.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 82,
   "secondPos" : 53,
+  "firstEndPos" : 95,
+  "secondEndPos" : 66
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GameObject for the hand's model renderer.",
+  "secondLabel" : "/// The GameObject for the hand's model renderer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 97,
+  "secondPos" : 68,
+  "firstEndPos" : 146,
+  "secondEndPos" : 117
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 148,
+  "secondPos" : 119,
   "firstEndPos" : 162,
   "secondEndPos" : 133
 }, {
@@ -496,12 +518,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// The current held object\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// The current held object\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 244,
   "secondPos" : 215,
+  "firstEndPos" : 257,
+  "secondEndPos" : 228
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current held object",
+  "secondLabel" : "/// The current held object",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 259,
+  "secondPos" : 230,
+  "firstEndPos" : 286,
+  "secondEndPos" : 257
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 288,
+  "secondPos" : 259,
   "firstEndPos" : 302,
   "secondEndPos" : 273
 }, {
@@ -683,12 +727,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Are we holding an object right now?\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Are we holding an object right now?\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 362,
   "secondPos" : 333,
+  "firstEndPos" : 375,
+  "secondEndPos" : 346
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Are we holding an object right now?",
+  "secondLabel" : "/// Are we holding an object right now?",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 377,
+  "secondPos" : 348,
+  "firstEndPos" : 416,
+  "secondEndPos" : 387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 418,
+  "secondPos" : 389,
   "firstEndPos" : 432,
   "secondEndPos" : 403
 }, {
@@ -870,12 +936,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Maintains a list of objects that our hand is hovered over, since it can be multiple.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Maintains a list of objects that our hand is hovered over, since it can be multiple.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 484,
   "secondPos" : 455,
+  "firstEndPos" : 497,
+  "secondEndPos" : 468
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Maintains a list of objects that our hand is hovered over, since it can be multiple.",
+  "secondLabel" : "/// Maintains a list of objects that our hand is hovered over, since it can be multiple.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 499,
+  "secondPos" : 470,
+  "firstEndPos" : 587,
+  "secondEndPos" : 558
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 589,
+  "secondPos" : 560,
   "firstEndPos" : 603,
   "secondEndPos" : 574
 }, {
@@ -1189,12 +1277,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Tries to find the highest priority holdable object.\n\t/// If we're holding something, it'll pick that.\n\t/// After that, we'll check distance to our hand.\n\t/// </summary>\n\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t/// Tries to find the highest priority holdable object.\n\t/// If we're holding something, it'll pick that.\n\t/// After that, we'll check distance to our hand.\n\t/// </summary>\n\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 688,
   "secondPos" : 659,
+  "firstEndPos" : 701,
+  "secondEndPos" : 672
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tries to find the highest priority holdable object.",
+  "secondLabel" : "/// Tries to find the highest priority holdable object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 703,
+  "secondPos" : 674,
+  "firstEndPos" : 758,
+  "secondEndPos" : 729
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If we're holding something, it'll pick that.",
+  "secondLabel" : "/// If we're holding something, it'll pick that.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 760,
+  "secondPos" : 731,
+  "firstEndPos" : 808,
+  "secondEndPos" : 779
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// After that, we'll check distance to our hand.",
+  "secondLabel" : "/// After that, we'll check distance to our hand.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 810,
+  "secondPos" : 781,
+  "firstEndPos" : 859,
+  "secondEndPos" : 830
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 861,
+  "secondPos" : 832,
+  "firstEndPos" : 875,
+  "secondEndPos" : 846
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 877,
+  "secondPos" : 848,
   "firstEndPos" : 900,
   "secondEndPos" : 871
 }, {
@@ -2014,12 +2157,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Start holding an object\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>\n\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t/// Start holding an object\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>\n\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1322,
   "secondPos" : 1220,
+  "firstEndPos" : 1335,
+  "secondEndPos" : 1233
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Start holding an object",
+  "secondLabel" : "/// Start holding an object",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1337,
+  "secondPos" : 1235,
+  "firstEndPos" : 1364,
+  "secondEndPos" : 1262
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1366,
+  "secondPos" : 1264,
+  "firstEndPos" : 1380,
+  "secondEndPos" : 1278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"holdable\"></param>",
+  "secondLabel" : "/// <param name=\"holdable\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1382,
+  "secondPos" : 1280,
+  "firstEndPos" : 1417,
+  "secondEndPos" : 1315
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1419,
+  "secondPos" : 1317,
   "firstEndPos" : 1442,
   "secondEndPos" : 1340
 }, {
@@ -2542,12 +2729,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Stop holding an object\n\t/// </summary>\n\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t/// Stop holding an object\n\t/// </summary>\n\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1609,
   "secondPos" : 1507,
+  "firstEndPos" : 1622,
+  "secondEndPos" : 1520
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stop holding an object",
+  "secondLabel" : "/// Stop holding an object",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1624,
+  "secondPos" : 1522,
+  "firstEndPos" : 1650,
+  "secondEndPos" : 1548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1652,
+  "secondPos" : 1550,
+  "firstEndPos" : 1666,
+  "secondEndPos" : 1564
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1668,
+  "secondPos" : 1566,
   "firstEndPos" : 1691,
   "secondEndPos" : 1589
 }, {
@@ -3224,12 +3444,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Called every <see cref=\"OnUpdate\"/>, responsible for parsing input for holding stuff.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Called every <see cref=\"OnUpdate\"/>, responsible for parsing input for holding stuff.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1877,
   "secondPos" : 740,
+  "firstEndPos" : 1890,
+  "secondEndPos" : 753
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called every <see cref=\"OnUpdate\"/>, responsible for parsing input for holding stuff.",
+  "secondLabel" : "/// Called every <see cref=\"OnUpdate\"/>, responsible for parsing input for holding stuff.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1892,
+  "secondPos" : 755,
+  "firstEndPos" : 1981,
+  "secondEndPos" : 844
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1983,
+  "secondPos" : 846,
   "firstEndPos" : 1997,
   "secondEndPos" : 860
 }, {
@@ -3983,12 +4225,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Should we be automatically detaching this object?\n\t/// </summary>\n\t/// <returns>If we released an object this frame.</returns>",
-  "secondLabel" : "/// <summary>\n\t/// Should we be automatically detaching this object?\n\t/// </summary>\n\t/// <returns>If we released an object this frame.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2441,
   "secondPos" : 1775,
+  "firstEndPos" : 2454,
+  "secondEndPos" : 1788
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Should we be automatically detaching this object?",
+  "secondLabel" : "/// Should we be automatically detaching this object?",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2456,
+  "secondPos" : 1790,
+  "firstEndPos" : 2509,
+  "secondEndPos" : 1843
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2511,
+  "secondPos" : 1845,
+  "firstEndPos" : 2525,
+  "secondEndPos" : 1859
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>If we released an object this frame.</returns>",
+  "secondLabel" : "/// <returns>If we released an object this frame.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2527,
+  "secondPos" : 1861,
   "firstEndPos" : 2586,
   "secondEndPos" : 1920
 }, {
@@ -4962,12 +5237,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Can we hold this object?\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>\n\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t/// Can we hold this object?\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>\n\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2931,
   "secondPos" : 2265,
+  "firstEndPos" : 2944,
+  "secondEndPos" : 2278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Can we hold this object?",
+  "secondLabel" : "/// Can we hold this object?",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2946,
+  "secondPos" : 2280,
+  "firstEndPos" : 2974,
+  "secondEndPos" : 2308
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2976,
+  "secondPos" : 2310,
+  "firstEndPos" : 2990,
+  "secondEndPos" : 2324
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"holdable\"></param>",
+  "secondLabel" : "/// <param name=\"holdable\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2992,
+  "secondPos" : 2326,
+  "firstEndPos" : 3027,
+  "secondEndPos" : 2361
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3029,
+  "secondPos" : 2363,
   "firstEndPos" : 3052,
   "secondEndPos" : 2386
 }, {
@@ -5193,12 +5512,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Can we stop holding this object?\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>\n\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t/// Can we stop holding this object?\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>\n\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3163,
   "secondPos" : 2497,
+  "firstEndPos" : 3176,
+  "secondEndPos" : 2510
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Can we stop holding this object?",
+  "secondLabel" : "/// Can we stop holding this object?",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3178,
+  "secondPos" : 2512,
+  "firstEndPos" : 3214,
+  "secondEndPos" : 2548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3216,
+  "secondPos" : 2550,
+  "firstEndPos" : 3230,
+  "secondEndPos" : 2564
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"holdable\"></param>",
+  "secondLabel" : "/// <param name=\"holdable\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3232,
+  "secondPos" : 2566,
+  "firstEndPos" : 3267,
+  "secondEndPos" : 2601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3269,
+  "secondPos" : 2603,
   "firstEndPos" : 3292,
   "secondEndPos" : 2626
 }, {
@@ -5424,12 +5787,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Called by the holdable, when we start holding something.\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>",
-  "secondLabel" : "/// <summary>\n\t/// Called by the holdable, when we start holding something.\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3415,
   "secondPos" : 2749,
+  "firstEndPos" : 3428,
+  "secondEndPos" : 2762
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by the holdable, when we start holding something.",
+  "secondLabel" : "/// Called by the holdable, when we start holding something.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3430,
+  "secondPos" : 2764,
+  "firstEndPos" : 3490,
+  "secondEndPos" : 2824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3492,
+  "secondPos" : 2826,
+  "firstEndPos" : 3506,
+  "secondEndPos" : 2840
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"holdable\"></param>",
+  "secondLabel" : "/// <param name=\"holdable\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3508,
+  "secondPos" : 2842,
   "firstEndPos" : 3543,
   "secondEndPos" : 2877
 }, {
@@ -5787,12 +6183,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Called by the holdable, when we stop holding something.\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>",
-  "secondLabel" : "/// <summary>\n\t/// Called by the holdable, when we stop holding something.\n\t/// </summary>\n\t/// <param name=\"holdable\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3678,
   "secondPos" : 3012,
+  "firstEndPos" : 3691,
+  "secondEndPos" : 3025
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by the holdable, when we stop holding something.",
+  "secondLabel" : "/// Called by the holdable, when we stop holding something.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3693,
+  "secondPos" : 3027,
+  "firstEndPos" : 3752,
+  "secondEndPos" : 3086
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3754,
+  "secondPos" : 3088,
+  "firstEndPos" : 3768,
+  "secondEndPos" : 3102
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"holdable\"></param>",
+  "secondLabel" : "/// <param name=\"holdable\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3770,
+  "secondPos" : 3104,
   "firstEndPos" : 3805,
   "secondEndPos" : 3139
 }, {
@@ -6095,12 +6524,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Attaches the hand model to a grab point.\n\t/// </summary>\n\t/// <param name=\"gameObject\"></param>",
-  "secondLabel" : "/// <summary>\n\t/// Attaches the hand model to a grab point.\n\t/// </summary>\n\t/// <param name=\"gameObject\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3912,
   "secondPos" : 3246,
+  "firstEndPos" : 3925,
+  "secondEndPos" : 3259
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Attaches the hand model to a grab point.",
+  "secondLabel" : "/// Attaches the hand model to a grab point.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3927,
+  "secondPos" : 3261,
+  "firstEndPos" : 3971,
+  "secondEndPos" : 3305
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3973,
+  "secondPos" : 3307,
+  "firstEndPos" : 3987,
+  "secondEndPos" : 3321
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"gameObject\"></param>",
+  "secondLabel" : "/// <param name=\"gameObject\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3989,
+  "secondPos" : 3323,
   "firstEndPos" : 4026,
   "secondEndPos" : 3360
 }, {
@@ -6436,12 +6898,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Detaches the hand model from the grab point, puts it back on our hand.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Detaches the hand model from the grab point, puts it back on our hand.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4137,
   "secondPos" : 3471,
+  "firstEndPos" : 4150,
+  "secondEndPos" : 3484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Detaches the hand model from the grab point, puts it back on our hand.",
+  "secondLabel" : "/// Detaches the hand model from the grab point, puts it back on our hand.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4152,
+  "secondPos" : 3486,
+  "firstEndPos" : 4226,
+  "secondEndPos" : 3560
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4228,
+  "secondPos" : 3562,
   "firstEndPos" : 4242,
   "secondEndPos" : 3576
 }, {
@@ -6744,12 +7228,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Called when we overlap with another trigger in the world.\n\t/// </summary>\n\t/// <param name=\"other\"></param>",
-  "secondLabel" : "/// <summary>\n\t/// Called when we overlap with another trigger in the world.\n\t/// </summary>\n\t/// <param name=\"other\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4328,
   "secondPos" : 3662,
+  "firstEndPos" : 4341,
+  "secondEndPos" : 3675
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when we overlap with another trigger in the world.",
+  "secondLabel" : "/// Called when we overlap with another trigger in the world.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4343,
+  "secondPos" : 3677,
+  "firstEndPos" : 4404,
+  "secondEndPos" : 3738
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4406,
+  "secondPos" : 3740,
+  "firstEndPos" : 4420,
+  "secondEndPos" : 3754
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"other\"></param>",
+  "secondLabel" : "/// <param name=\"other\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4422,
+  "secondPos" : 3756,
   "firstEndPos" : 4454,
   "secondEndPos" : 3788
 }, {
@@ -7437,12 +7954,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Called when we stop overlapping with another trigger.\n\t/// </summary>\n\t/// <param name=\"other\"></param>",
-  "secondLabel" : "/// <summary>\n\t/// Called when we stop overlapping with another trigger.\n\t/// </summary>\n\t/// <param name=\"other\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4651,
   "secondPos" : 3985,
+  "firstEndPos" : 4664,
+  "secondEndPos" : 3998
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when we stop overlapping with another trigger.",
+  "secondLabel" : "/// Called when we stop overlapping with another trigger.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4666,
+  "secondPos" : 4000,
+  "firstEndPos" : 4723,
+  "secondEndPos" : 4057
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4725,
+  "secondPos" : 4059,
+  "firstEndPos" : 4739,
+  "secondEndPos" : 4073
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"other\"></param>",
+  "secondLabel" : "/// <param name=\"other\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4741,
+  "secondPos" : 4075,
   "firstEndPos" : 4773,
   "secondEndPos" : 4107
 }, {

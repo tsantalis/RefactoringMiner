@@ -4742,12 +4742,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Makes the Ghost able to be eaten by Pacman for a specified amount of time.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Makes the Ghost able to be eaten by Pacman for a specified amount of time.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1524,
   "secondPos" : 1650,
+  "firstEndPos" : 1537,
+  "secondEndPos" : 1663
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Makes the Ghost able to be eaten by Pacman for a specified amount of time.",
+  "secondLabel" : "/// Makes the Ghost able to be eaten by Pacman for a specified amount of time.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1540,
+  "secondPos" : 1666,
+  "firstEndPos" : 1618,
+  "secondEndPos" : 1744
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1621,
+  "secondPos" : 1747,
   "firstEndPos" : 1635,
   "secondEndPos" : 1761
 }, {
@@ -6579,14 +6601,25 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Makes the Ghost flash between two colours for a certain amount of time.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Makes the Ghost flash between two colours for a certain amount of time.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2043,
   "secondPos" : 2181,
-  "firstEndPos" : 2151,
-  "secondEndPos" : 2289
+  "firstEndPos" : 2056,
+  "secondEndPos" : 2194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Makes the Ghost flash between two colours for a certain amount of time.",
+  "secondLabel" : "/// Makes the Ghost flash between two colours for a certain amount of time.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2059,
+  "secondPos" : 2197,
+  "firstEndPos" : 2134,
+  "secondEndPos" : 2272
 }, {
   "firstType" : "=",
   "secondType" : "=",
@@ -6642,6 +6675,17 @@
   "secondPos" : 3207,
   "firstEndPos" : 2132,
   "secondEndPos" : 3208
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2137,
+  "secondPos" : 2275,
+  "firstEndPos" : 2151,
+  "secondEndPos" : 2289
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
@@ -8680,12 +8724,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.\n\t\t/// Selects a path that is currently not being used by another ghost.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.\n\t\t/// Selects a path that is currently not being used by another ghost.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2994,
   "secondPos" : 3509,
+  "firstEndPos" : 3007,
+  "secondEndPos" : 3522
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.",
+  "secondLabel" : "/// Randomly selects a GhostPath to use as the waypoint path from the paths in the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3010,
+  "secondPos" : 3525,
+  "firstEndPos" : 3099,
+  "secondEndPos" : 3614
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Selects a path that is currently not being used by another ghost.",
+  "secondLabel" : "/// Selects a path that is currently not being used by another ghost.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3102,
+  "secondPos" : 3617,
+  "firstEndPos" : 3171,
+  "secondEndPos" : 3686
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3174,
+  "secondPos" : 3689,
   "firstEndPos" : 3188,
   "secondEndPos" : 3703
 }, {
@@ -10781,12 +10858,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Custom method for printing to the console with specified transform name colour.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Custom method for printing to the console with specified transform name colour.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3678,
   "secondPos" : 4193,
+  "firstEndPos" : 3691,
+  "secondEndPos" : 4206
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Custom method for printing to the console with specified transform name colour.",
+  "secondLabel" : "/// Custom method for printing to the console with specified transform name colour.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3694,
+  "secondPos" : 4209,
+  "firstEndPos" : 3777,
+  "secondEndPos" : 4292
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3780,
+  "secondPos" : 4295,
   "firstEndPos" : 3794,
   "secondEndPos" : 4309
 }, {

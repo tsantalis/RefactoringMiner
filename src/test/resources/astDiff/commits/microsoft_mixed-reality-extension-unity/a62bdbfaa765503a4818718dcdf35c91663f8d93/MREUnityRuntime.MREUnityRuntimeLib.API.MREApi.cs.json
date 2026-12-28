@@ -991,12 +991,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Static class that serves as the Mixed Reality Extension SDK API.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Static class that serves as the Mixed Reality Extension SDK API.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 537,
   "secondPos" : 571,
+  "firstEndPos" : 550,
+  "secondEndPos" : 584
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Static class that serves as the Mixed Reality Extension SDK API.",
+  "secondLabel" : "/// Static class that serves as the Mixed Reality Extension SDK API.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 552,
+  "secondPos" : 586,
+  "firstEndPos" : 620,
+  "secondEndPos" : 654
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 622,
+  "secondPos" : 656,
   "firstEndPos" : 636,
   "secondEndPos" : 670
 }, {
@@ -1101,12 +1123,144 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Initializes the Mixed Reality Extension SDK API.\n\t\t/// </summary>\n\t\t/// <param name=\"defaultMaterial\">The material template used for all SDK-spawned meshes.</param>\n\t\t/// <param name=\"behaviorFactory\">The behavior factory to use within the runtime.</param>\n\t\t/// <param name=\"textFactory\">The text factory to use within the runtime.</param>\n\t\t/// <param name=\"primitiveFactory\">The primitive factory to use within the runtime.</param>\n\t\t/// <param name=\"libraryFactory\">The library resource factory to use within the runtime.</param>\n\t\t/// <param name=\"assetCache\">The place for this MRE to cache its meshes, etc.</param>\n\t\t/// <param name=\"gltfImporterFactory\">The glTF loader factory. Uses default GLTFSceneImporter if omitted.</param>\n\t\t/// <param name=\"materialPatcher\">Overrides default material property map (color and mainTexture only).</param>\n\t\t/// <param name=\"userInfoProvider\">Provides appId/sessionId scoped IUserInfo instances.</param>\n\t\t/// <param name=\"engineConstants\">Engine constants supplied by the host app.</param>\n\t\t/// <param name=\"logger\">The logger to be used by the MRE SDK.</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Initializes the Mixed Reality Extension SDK API.\n\t\t/// </summary>\n\t\t/// <param name=\"defaultMaterial\">The material template used for all SDK-spawned meshes.</param>\n\t\t/// <param name=\"layerApplicator\">The class used to apply MRE layers to Unity colliders.</param>\n\t\t/// <param name=\"behaviorFactory\">The behavior factory to use within the runtime.</param>\n\t\t/// <param name=\"textFactory\">The text factory to use within the runtime.</param>\n\t\t/// <param name=\"primitiveFactory\">The primitive factory to use within the runtime.</param>\n\t\t/// <param name=\"libraryFactory\">The library resource factory to use within the runtime.</param>\n\t\t/// <param name=\"assetCache\">The place for this MRE to cache its meshes, etc.</param>\n\t\t/// <param name=\"gltfImporterFactory\">The glTF loader factory. Uses default GLTFSceneImporter if omitted.</param>\n\t\t/// <param name=\"materialPatcher\">Overrides default material property map (color and mainTexture only).</param>\n\t\t/// <param name=\"videoPlayerFactory\"></param>\n\t\t/// <param name=\"userInfoProvider\">Provides appId/sessionId scoped IUserInfo instances.</param>\n\t\t/// <param name=\"dialogFactory\"></param>\n\t\t/// <param name=\"logger\">The logger to be used by the MRE SDK.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 670,
   "secondPos" : 704,
+  "firstEndPos" : 683,
+  "secondEndPos" : 717
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes the Mixed Reality Extension SDK API.",
+  "secondLabel" : "/// Initializes the Mixed Reality Extension SDK API.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 686,
+  "secondPos" : 720,
+  "firstEndPos" : 738,
+  "secondEndPos" : 772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 741,
+  "secondPos" : 775,
+  "firstEndPos" : 755,
+  "secondEndPos" : 789
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"defaultMaterial\">The material template used for all SDK-spawned meshes.</param>",
+  "secondLabel" : "/// <param name=\"defaultMaterial\">The material template used for all SDK-spawned meshes.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 758,
+  "secondPos" : 792,
+  "firstEndPos" : 854,
+  "secondEndPos" : 888
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"behaviorFactory\">The behavior factory to use within the runtime.</param>",
+  "secondLabel" : "/// <param name=\"behaviorFactory\">The behavior factory to use within the runtime.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 857,
+  "secondPos" : 990,
+  "firstEndPos" : 946,
+  "secondEndPos" : 1079
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"textFactory\">The text factory to use within the runtime.</param>",
+  "secondLabel" : "/// <param name=\"textFactory\">The text factory to use within the runtime.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 949,
+  "secondPos" : 1082,
+  "firstEndPos" : 1030,
+  "secondEndPos" : 1163
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"primitiveFactory\">The primitive factory to use within the runtime.</param>",
+  "secondLabel" : "/// <param name=\"primitiveFactory\">The primitive factory to use within the runtime.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1033,
+  "secondPos" : 1166,
+  "firstEndPos" : 1124,
+  "secondEndPos" : 1257
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"libraryFactory\">The library resource factory to use within the runtime.</param>",
+  "secondLabel" : "/// <param name=\"libraryFactory\">The library resource factory to use within the runtime.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1127,
+  "secondPos" : 1260,
+  "firstEndPos" : 1223,
+  "secondEndPos" : 1356
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"assetCache\">The place for this MRE to cache its meshes, etc.</param>",
+  "secondLabel" : "/// <param name=\"assetCache\">The place for this MRE to cache its meshes, etc.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1226,
+  "secondPos" : 1359,
+  "firstEndPos" : 1311,
+  "secondEndPos" : 1444
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"gltfImporterFactory\">The glTF loader factory. Uses default GLTFSceneImporter if omitted.</param>",
+  "secondLabel" : "/// <param name=\"gltfImporterFactory\">The glTF loader factory. Uses default GLTFSceneImporter if omitted.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1314,
+  "secondPos" : 1447,
+  "firstEndPos" : 1427,
+  "secondEndPos" : 1560
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"materialPatcher\">Overrides default material property map (color and mainTexture only).</param>",
+  "secondLabel" : "/// <param name=\"materialPatcher\">Overrides default material property map (color and mainTexture only).</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1430,
+  "secondPos" : 1563,
+  "firstEndPos" : 1541,
+  "secondEndPos" : 1674
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"userInfoProvider\">Provides appId/sessionId scoped IUserInfo instances.</param>",
+  "secondLabel" : "/// <param name=\"userInfoProvider\">Provides appId/sessionId scoped IUserInfo instances.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1544,
+  "secondPos" : 1725,
+  "firstEndPos" : 1639,
+  "secondEndPos" : 1820
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"logger\">The logger to be used by the MRE SDK.</param>",
+  "secondLabel" : "/// <param name=\"logger\">The logger to be used by the MRE SDK.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1729,
+  "secondPos" : 1866,
   "firstEndPos" : 1799,
   "secondEndPos" : 1936
 }, {
@@ -4379,12 +4533,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Gets the apps API for the Mixed Reality Extension SDK.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Gets the apps API for the Mixed Reality Extension SDK.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3292,
   "secondPos" : 3422,
+  "firstEndPos" : 3305,
+  "secondEndPos" : 3435
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the apps API for the Mixed Reality Extension SDK.",
+  "secondLabel" : "/// Gets the apps API for the Mixed Reality Extension SDK.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3308,
+  "secondPos" : 3438,
+  "firstEndPos" : 3366,
+  "secondEndPos" : 3496
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3369,
+  "secondPos" : 3499,
   "firstEndPos" : 3383,
   "secondEndPos" : 3513
 }, {
@@ -4621,12 +4797,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Gets the logger to use within the MRE SDK.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Gets the logger to use within the MRE SDK.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3451,
   "secondPos" : 3581,
+  "firstEndPos" : 3464,
+  "secondEndPos" : 3594
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the logger to use within the MRE SDK.",
+  "secondLabel" : "/// Gets the logger to use within the MRE SDK.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3467,
+  "secondPos" : 3597,
+  "firstEndPos" : 3513,
+  "secondEndPos" : 3643
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3516,
+  "secondPos" : 3646,
   "firstEndPos" : 3530,
   "secondEndPos" : 3660
 }, {
@@ -4863,12 +5061,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Class that contains the mixed reality extension application API.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Class that contains the mixed reality extension application API.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3745,
   "secondPos" : 3875,
+  "firstEndPos" : 3758,
+  "secondEndPos" : 3888
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Class that contains the mixed reality extension application API.",
+  "secondLabel" : "/// Class that contains the mixed reality extension application API.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3760,
+  "secondPos" : 3890,
+  "firstEndPos" : 3828,
+  "secondEndPos" : 3958
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3830,
+  "secondPos" : 3960,
   "firstEndPos" : 3844,
   "secondEndPos" : 3974
 }, {
@@ -5116,12 +5336,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The material template used for all SDK-spawned materials.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// The material template used for all SDK-spawned materials.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3923,
   "secondPos" : 4053,
+  "firstEndPos" : 3936,
+  "secondEndPos" : 4066
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The material template used for all SDK-spawned materials.",
+  "secondLabel" : "/// The material template used for all SDK-spawned materials.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3939,
+  "secondPos" : 4069,
+  "firstEndPos" : 4000,
+  "secondEndPos" : 4130
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4003,
+  "secondPos" : 4133,
   "firstEndPos" : 4017,
   "secondEndPos" : 4147
 }, {
@@ -5336,12 +5578,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The pool of assets available to MREs\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// The pool of assets available to MREs\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4090,
   "secondPos" : 4382,
+  "firstEndPos" : 4103,
+  "secondEndPos" : 4395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The pool of assets available to MREs",
+  "secondLabel" : "/// The pool of assets available to MREs",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4106,
+  "secondPos" : 4398,
+  "firstEndPos" : 4146,
+  "secondEndPos" : 4438
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4149,
+  "secondPos" : 4441,
   "firstEndPos" : 4163,
   "secondEndPos" : 4455
 }, {
@@ -6766,12 +7030,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Provider of app/session scoped IUserInfo interfaces.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Provider of app/session scoped IUserInfo interfaces.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4716,
   "secondPos" : 4949,
+  "firstEndPos" : 4729,
+  "secondEndPos" : 4962
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Provider of app/session scoped IUserInfo interfaces.",
+  "secondLabel" : "/// Provider of app/session scoped IUserInfo interfaces.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4732,
+  "secondPos" : 4965,
+  "firstEndPos" : 4788,
+  "secondEndPos" : 5021
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4791,
+  "secondPos" : 5024,
   "firstEndPos" : 4805,
   "secondEndPos" : 5038
 }, {
@@ -7085,12 +7371,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Creates a new mixed reality extension app and adds it to the MRE runtime.\n\t\t/// </summary>\n\t\t/// <param name=\"globalAppId\">The global app id for the app being instanced.</param>\n\t\t/// <param name=\"ownerScript\">The owner unity script for the app.</param>\n\t\t/// <returns>Returns the newly created mixed reality extension app.</returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Creates a new mixed reality extension app and adds it to the MRE runtime.\n\t\t/// </summary>\n\t\t/// <param name=\"globalAppId\">The global app id for the app being instanced.</param>\n\t\t/// <param name=\"ownerScript\">The owner unity script for the app.</param>\n\t\t/// <returns>Returns the newly created mixed reality extension app.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4922,
   "secondPos" : 5155,
+  "firstEndPos" : 4935,
+  "secondEndPos" : 5168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new mixed reality extension app and adds it to the MRE runtime.",
+  "secondLabel" : "/// Creates a new mixed reality extension app and adds it to the MRE runtime.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4938,
+  "secondPos" : 5171,
+  "firstEndPos" : 5015,
+  "secondEndPos" : 5248
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5018,
+  "secondPos" : 5251,
+  "firstEndPos" : 5032,
+  "secondEndPos" : 5265
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"globalAppId\">The global app id for the app being instanced.</param>",
+  "secondLabel" : "/// <param name=\"globalAppId\">The global app id for the app being instanced.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5035,
+  "secondPos" : 5268,
+  "firstEndPos" : 5119,
+  "secondEndPos" : 5352
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"ownerScript\">The owner unity script for the app.</param>",
+  "secondLabel" : "/// <param name=\"ownerScript\">The owner unity script for the app.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5122,
+  "secondPos" : 5355,
+  "firstEndPos" : 5195,
+  "secondEndPos" : 5428
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Returns the newly created mixed reality extension app.</returns>",
+  "secondLabel" : "/// <returns>Returns the newly created mixed reality extension app.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5198,
+  "secondPos" : 5431,
   "firstEndPos" : 5275,
   "secondEndPos" : 5508
 }, {
@@ -7899,12 +8240,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Removes the app from the runtime.\n\t\t/// </summary>\n\t\t/// <param name=\"app\">The app to remove.</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Removes the app from the runtime.\n\t\t/// </summary>\n\t\t/// <param name=\"app\">The app to remove.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5574,
   "secondPos" : 5807,
+  "firstEndPos" : 5587,
+  "secondEndPos" : 5820
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Removes the app from the runtime.",
+  "secondLabel" : "/// Removes the app from the runtime.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5590,
+  "secondPos" : 5823,
+  "firstEndPos" : 5627,
+  "secondEndPos" : 5860
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5630,
+  "secondPos" : 5863,
+  "firstEndPos" : 5644,
+  "secondEndPos" : 5877
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"app\">The app to remove.</param>",
+  "secondLabel" : "/// <param name=\"app\">The app to remove.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5647,
+  "secondPos" : 5880,
   "firstEndPos" : 5695,
   "secondEndPos" : 5928
 }, {
@@ -8482,12 +8856,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Get the <see cref=\"IMixedRealityExtensionApp\"/> app that has the given app ID.\n\t\t/// </summary>\n\t\t/// <param name=\"id\">The ID of the app to get.</param>\n\t\t/// <returns>The app with the given ID.</returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Get the <see cref=\"IMixedRealityExtensionApp\"/> app that has the given app ID.\n\t\t/// </summary>\n\t\t/// <param name=\"id\">The ID of the app to get.</param>\n\t\t/// <returns>The app with the given ID.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5867,
   "secondPos" : 6100,
+  "firstEndPos" : 5880,
+  "secondEndPos" : 6113
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Get the <see cref=\"IMixedRealityExtensionApp\"/> app that has the given app ID.",
+  "secondLabel" : "/// Get the <see cref=\"IMixedRealityExtensionApp\"/> app that has the given app ID.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5883,
+  "secondPos" : 6116,
+  "firstEndPos" : 5965,
+  "secondEndPos" : 6198
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5968,
+  "secondPos" : 6201,
+  "firstEndPos" : 5982,
+  "secondEndPos" : 6215
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"id\">The ID of the app to get.</param>",
+  "secondLabel" : "/// <param name=\"id\">The ID of the app to get.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5985,
+  "secondPos" : 6218,
+  "firstEndPos" : 6039,
+  "secondEndPos" : 6272
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The app with the given ID.</returns>",
+  "secondLabel" : "/// <returns>The app with the given ID.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6042,
+  "secondPos" : 6275,
   "firstEndPos" : 6091,
   "secondEndPos" : 6324
 }, {

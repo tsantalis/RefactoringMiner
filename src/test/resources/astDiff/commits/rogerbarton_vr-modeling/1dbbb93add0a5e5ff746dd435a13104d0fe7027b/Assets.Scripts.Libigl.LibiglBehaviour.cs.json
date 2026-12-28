@@ -342,12 +342,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// This is where the behaviour that interfaces with libigl is. It follows a Pre/Post/Execute threading pattern.\r\n    /// This is a <c>partial</c> class, meaning it is split between several files.\r\n    /// </summary>\r\n    /// <remarks>See also <see cref=\"Libigl.LibiglMesh\"/> which handles the threading and calls the Pre/Post/Execute callbacks.</remarks>",
-  "secondLabel" : "/// <summary>\r\n    /// This is where the behaviour that interfaces with libigl is. It follows a Pre/Post/Execute threading pattern.\r\n    /// This is a <c>partial</c> class, meaning it is split between several files.\r\n    /// </summary>\r\n    /// <remarks>See also <see cref=\"Libigl.LibiglMesh\"/> which handles the threading and calls the Pre/Post/Execute callbacks.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 125,
   "secondPos" : 125,
+  "firstEndPos" : 138,
+  "secondEndPos" : 138
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is where the behaviour that interfaces with libigl is. It follows a Pre/Post/Execute threading pattern.",
+  "secondLabel" : "/// This is where the behaviour that interfaces with libigl is. It follows a Pre/Post/Execute threading pattern.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 144,
+  "secondPos" : 144,
+  "firstEndPos" : 256,
+  "secondEndPos" : 256
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is a <c>partial</c> class, meaning it is split between several files.",
+  "secondLabel" : "/// This is a <c>partial</c> class, meaning it is split between several files.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 262,
+  "secondPos" : 262,
+  "firstEndPos" : 340,
+  "secondEndPos" : 340
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 346,
+  "secondPos" : 346,
+  "firstEndPos" : 360,
+  "secondEndPos" : 360
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>See also <see cref=\"Libigl.LibiglMesh\"/> which handles the threading and calls the Pre/Post/Execute callbacks.</remarks>",
+  "secondLabel" : "/// <remarks>See also <see cref=\"Libigl.LibiglMesh\"/> which handles the threading and calls the Pre/Post/Execute callbacks.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 366,
+  "secondPos" : 366,
   "firstEndPos" : 499,
   "secondEndPos" : 499
 }, {
@@ -485,12 +529,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// A <b>pointer</b> to the C++ state.\r\n        /// This is allocated and deleted in C++ within <see cref=\"Native.InitializeMesh\"/> and <see cref=\"Native.DisposeMesh\"/>.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// A <b>pointer</b> to the C++ state.\r\n        /// This is allocated and deleted in C++ within <see cref=\"Native.InitializeMesh\"/> and <see cref=\"Native.DisposeMesh\"/>.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 579,
   "secondPos" : 579,
+  "firstEndPos" : 592,
+  "secondEndPos" : 592
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A <b>pointer</b> to the C++ state.",
+  "secondLabel" : "/// A <b>pointer</b> to the C++ state.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 602,
+  "secondPos" : 602,
+  "firstEndPos" : 640,
+  "secondEndPos" : 640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is allocated and deleted in C++ within <see cref=\"Native.InitializeMesh\"/> and <see cref=\"Native.DisposeMesh\"/>.",
+  "secondLabel" : "/// This is allocated and deleted in C++ within <see cref=\"Native.InitializeMesh\"/> and <see cref=\"Native.DisposeMesh\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 650,
+  "secondPos" : 650,
+  "firstEndPos" : 771,
+  "secondEndPos" : 771
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 781,
+  "secondPos" : 781,
   "firstEndPos" : 795,
   "secondEndPos" : 795
 }, {
@@ -606,12 +683,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The input state on the main thread. This is copied to the thread input state <c>State.Input</c> at the end of PreExecute\r\n        /// and is then immediately consumed by <see cref=\"ConsumeInput\"/>.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The input state on the main thread. This is copied to the thread input state <c>State.Input</c> at the end of PreExecute\r\n        /// and is then immediately consumed by <see cref=\"ConsumeInput\"/>.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 843,
   "secondPos" : 843,
+  "firstEndPos" : 856,
+  "secondEndPos" : 856
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The input state on the main thread. This is copied to the thread input state <c>State.Input</c> at the end of PreExecute",
+  "secondLabel" : "/// The input state on the main thread. This is copied to the thread input state <c>State.Input</c> at the end of PreExecute",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 866,
+  "secondPos" : 866,
+  "firstEndPos" : 990,
+  "secondEndPos" : 990
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and is then immediately consumed by <see cref=\"ConsumeInput\"/>.",
+  "secondLabel" : "/// and is then immediately consumed by <see cref=\"ConsumeInput\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1000,
+  "secondPos" : 1000,
+  "firstEndPos" : 1067,
+  "secondEndPos" : 1067
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1077,
+  "secondPos" : 1077,
   "firstEndPos" : 1091,
   "secondEndPos" : 1091
 }, {
@@ -793,12 +903,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Reference to the <see cref=\"Libigl.LibiglMesh\"/> used to apply changes to the <see cref=\"Libigl.LibiglMesh.DataRowMajor\"/> and the Unity <see cref=\"Mesh\"/>\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Reference to the <see cref=\"Libigl.LibiglMesh\"/> used to apply changes to the <see cref=\"Libigl.LibiglMesh.DataRowMajor\"/> and the Unity <see cref=\"Mesh\"/>\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1186,
   "secondPos" : 1186,
+  "firstEndPos" : 1199,
+  "secondEndPos" : 1199
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Reference to the <see cref=\"Libigl.LibiglMesh\"/> used to apply changes to the <see cref=\"Libigl.LibiglMesh.DataRowMajor\"/> and the Unity <see cref=\"Mesh\"/>",
+  "secondLabel" : "/// Reference to the <see cref=\"Libigl.LibiglMesh\"/> used to apply changes to the <see cref=\"Libigl.LibiglMesh.DataRowMajor\"/> and the Unity <see cref=\"Mesh\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1209,
+  "secondPos" : 1209,
+  "firstEndPos" : 1368,
+  "secondEndPos" : 1368
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1378,
+  "secondPos" : 1378,
   "firstEndPos" : 1392,
   "secondEndPos" : 1392
 }, {
@@ -2036,12 +2168,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Called every frame, the normal Unity Update. Use this to update UI, input responsively.\r\n        /// Do not call any expensive libigl methods here, use Execute instead<br/>\r\n        /// Be careful not to modify the shared state if there is a job running <see cref=\"Libigl.LibiglMesh.IsJobRunning\"/>.\r\n        /// Consider making a copy of certain data, using <see cref=\"PreExecute\"/> or using atomics/Interlocked.\r\n        /// Update is called just before <see cref=\"PreExecute\"/>.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Called every frame, the normal Unity Update. Use this to update UI, input responsively.\r\n        /// Do not call any expensive libigl methods here, use Execute instead<br/>\r\n        /// Be careful not to modify the shared state if there is a job running <see cref=\"Libigl.LibiglMesh.IsJobRunning\"/>.\r\n        /// Consider making a copy of certain data, using <see cref=\"PreExecute\"/> or using atomics/Interlocked.\r\n        /// Update is called just before <see cref=\"PreExecute\"/>.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1974,
   "secondPos" : 1978,
+  "firstEndPos" : 1987,
+  "secondEndPos" : 1991
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called every frame, the normal Unity Update. Use this to update UI, input responsively.",
+  "secondLabel" : "/// Called every frame, the normal Unity Update. Use this to update UI, input responsively.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1997,
+  "secondPos" : 2001,
+  "firstEndPos" : 2088,
+  "secondEndPos" : 2092
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Do not call any expensive libigl methods here, use Execute instead<br/>",
+  "secondLabel" : "/// Do not call any expensive libigl methods here, use Execute instead<br/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2098,
+  "secondPos" : 2102,
+  "firstEndPos" : 2173,
+  "secondEndPos" : 2177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Be careful not to modify the shared state if there is a job running <see cref=\"Libigl.LibiglMesh.IsJobRunning\"/>.",
+  "secondLabel" : "/// Be careful not to modify the shared state if there is a job running <see cref=\"Libigl.LibiglMesh.IsJobRunning\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2183,
+  "secondPos" : 2187,
+  "firstEndPos" : 2300,
+  "secondEndPos" : 2304
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Consider making a copy of certain data, using <see cref=\"PreExecute\"/> or using atomics/Interlocked.",
+  "secondLabel" : "/// Consider making a copy of certain data, using <see cref=\"PreExecute\"/> or using atomics/Interlocked.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2310,
+  "secondPos" : 2314,
+  "firstEndPos" : 2414,
+  "secondEndPos" : 2418
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update is called just before <see cref=\"PreExecute\"/>.",
+  "secondLabel" : "/// Update is called just before <see cref=\"PreExecute\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2424,
+  "secondPos" : 2428,
+  "firstEndPos" : 2482,
+  "secondEndPos" : 2486
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2492,
+  "secondPos" : 2496,
   "firstEndPos" : 2506,
   "secondEndPos" : 2510
 }, {
@@ -2509,12 +2707,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Called just before a new thread is started in which <see cref=\"Execute\"/> is called.\r\n        /// Use this to update the input state, set flags and access any Unity API from the main thread.<br/>\r\n        /// Called on the main thread.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Called just before a new thread is started in which <see cref=\"Execute\"/> is called.\r\n        /// Use this to update the input state, set flags and access any Unity API from the main thread.<br/>\r\n        /// Called on the main thread.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2705,
   "secondPos" : 2709,
+  "firstEndPos" : 2718,
+  "secondEndPos" : 2722
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called just before a new thread is started in which <see cref=\"Execute\"/> is called.",
+  "secondLabel" : "/// Called just before a new thread is started in which <see cref=\"Execute\"/> is called.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2728,
+  "secondPos" : 2732,
+  "firstEndPos" : 2816,
+  "secondEndPos" : 2820
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Use this to update the input state, set flags and access any Unity API from the main thread.<br/>",
+  "secondLabel" : "/// Use this to update the input state, set flags and access any Unity API from the main thread.<br/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2826,
+  "secondPos" : 2830,
+  "firstEndPos" : 2927,
+  "secondEndPos" : 2931
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called on the main thread.",
+  "secondLabel" : "/// Called on the main thread.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2937,
+  "secondPos" : 2941,
+  "firstEndPos" : 2967,
+  "secondEndPos" : 2971
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2977,
+  "secondPos" : 2981,
   "firstEndPos" : 2991,
   "secondEndPos" : 2995
 }, {
@@ -3169,12 +3411,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Perform expensive computations here. This is called similarly to Update.<br/>\r\n        /// Called on a worker thread from which any Unity API function, with a few exceptions such as <c>Debug.Log</c>, cannot be called.\r\n        /// <remarks>There is one worker thread per <see cref=\"Libigl.LibiglMesh\"/>.<br/>\r\n        /// You should call <c>_libiglMesh.DataRowMajor.ApplyDirty(_state)</c> here to apply changes to the\r\n        /// RowMajor <see cref=\"UMeshData\"/> outside the main thread.</remarks>\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Perform expensive computations here. This is called similarly to Update.<br/>\r\n        /// Called on a worker thread from which any Unity API function, with a few exceptions such as <c>Debug.Log</c>, cannot be called.\r\n        /// <remarks>There is one worker thread per <see cref=\"Libigl.LibiglMesh\"/>.<br/>\r\n        /// You should call <c>_libiglMesh.DataRowMajor.ApplyDirty(_state)</c> here to apply changes to the\r\n        /// RowMajor <see cref=\"UMeshData\"/> outside the main thread.</remarks>\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3615,
   "secondPos" : 3619,
+  "firstEndPos" : 3628,
+  "secondEndPos" : 3632
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Perform expensive computations here. This is called similarly to Update.<br/>",
+  "secondLabel" : "/// Perform expensive computations here. This is called similarly to Update.<br/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3638,
+  "secondPos" : 3642,
+  "firstEndPos" : 3719,
+  "secondEndPos" : 3723
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called on a worker thread from which any Unity API function, with a few exceptions such as <c>Debug.Log</c>, cannot be called.",
+  "secondLabel" : "/// Called on a worker thread from which any Unity API function, with a few exceptions such as <c>Debug.Log</c>, cannot be called.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3729,
+  "secondPos" : 3733,
+  "firstEndPos" : 3859,
+  "secondEndPos" : 3863
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>There is one worker thread per <see cref=\"Libigl.LibiglMesh\"/>.<br/>",
+  "secondLabel" : "/// <remarks>There is one worker thread per <see cref=\"Libigl.LibiglMesh\"/>.<br/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3869,
+  "secondPos" : 3873,
+  "firstEndPos" : 3950,
+  "secondEndPos" : 3954
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// You should call <c>_libiglMesh.DataRowMajor.ApplyDirty(_state)</c> here to apply changes to the",
+  "secondLabel" : "/// You should call <c>_libiglMesh.DataRowMajor.ApplyDirty(_state)</c> here to apply changes to the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3960,
+  "secondPos" : 3964,
+  "firstEndPos" : 4059,
+  "secondEndPos" : 4063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// RowMajor <see cref=\"UMeshData\"/> outside the main thread.</remarks>",
+  "secondLabel" : "/// RowMajor <see cref=\"UMeshData\"/> outside the main thread.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4069,
+  "secondPos" : 4073,
+  "firstEndPos" : 4140,
+  "secondEndPos" : 4144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4150,
+  "secondPos" : 4154,
   "firstEndPos" : 4164,
   "secondEndPos" : 4168
 }, {
@@ -4456,12 +4764,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Called after <see cref=\"Execute\"/> to apply changes to the mesh.<br/>\r\n        /// Called on the main thread.\r\n        /// <remarks>Use <c>LibiglMesh.DataRowMajor.ApplyDirtyToMesh</c> to apply changes</remarks>\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Called after <see cref=\"Execute\"/> to apply changes to the mesh.<br/>\r\n        /// Called on the main thread.\r\n        /// <remarks>Use <c>LibiglMesh.DataRowMajor.ApplyDirtyToMesh</c> to apply changes</remarks>\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4907,
   "secondPos" : 4911,
+  "firstEndPos" : 4920,
+  "secondEndPos" : 4924
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called after <see cref=\"Execute\"/> to apply changes to the mesh.<br/>",
+  "secondLabel" : "/// Called after <see cref=\"Execute\"/> to apply changes to the mesh.<br/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4930,
+  "secondPos" : 4934,
+  "firstEndPos" : 5003,
+  "secondEndPos" : 5007
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called on the main thread.",
+  "secondLabel" : "/// Called on the main thread.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5013,
+  "secondPos" : 5017,
+  "firstEndPos" : 5043,
+  "secondEndPos" : 5047
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Use <c>LibiglMesh.DataRowMajor.ApplyDirtyToMesh</c> to apply changes</remarks>",
+  "secondLabel" : "/// <remarks>Use <c>LibiglMesh.DataRowMajor.ApplyDirtyToMesh</c> to apply changes</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5053,
+  "secondPos" : 5057,
+  "firstEndPos" : 5144,
+  "secondEndPos" : 5148
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5154,
+  "secondPos" : 5158,
   "firstEndPos" : 5168,
   "secondEndPos" : 5172
 }, {

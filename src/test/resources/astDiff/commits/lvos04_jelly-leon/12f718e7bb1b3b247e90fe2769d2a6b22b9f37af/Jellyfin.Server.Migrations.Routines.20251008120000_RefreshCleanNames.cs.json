@@ -1024,12 +1024,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Migration to refresh CleanName values for all library items.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Migration to refresh CleanName values for all library items and CleanValue values for all item values.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 341,
   "secondPos" : 341,
+  "firstEndPos" : 354,
+  "secondEndPos" : 354
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Migration to refresh CleanName values for all library items.",
+  "secondLabel" : "/// Migration to refresh CleanName values for all library items and CleanValue values for all item values.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 355,
+  "secondPos" : 355,
+  "firstEndPos" : 419,
+  "secondEndPos" : 461
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 420,
+  "secondPos" : 462,
   "firstEndPos" : 434,
   "secondEndPos" : 476
 }, {
@@ -1860,12 +1882,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Initializes a new instance of the <see cref=\"RefreshCleanNames\"/> class.\n    /// </summary>\n    /// <param name=\"logger\">The logger.</param>\n    /// <param name=\"dbProvider\">Instance of the <see cref=\"IDbContextFactory{JellyfinDbContext}\"/> interface.</param>",
-  "secondLabel" : "/// <summary>\n    /// Initializes a new instance of the <see cref=\"RefreshCleanNamesAndValues\"/> class.\n    /// </summary>\n    /// <param name=\"logger\">The logger.</param>\n    /// <param name=\"dbProvider\">Instance of the <see cref=\"IDbContextFactory{JellyfinDbContext}\"/> interface.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 748,
   "secondPos" : 817,
+  "firstEndPos" : 761,
+  "secondEndPos" : 830
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes a new instance of the <see cref=\"RefreshCleanNames\"/> class.",
+  "secondLabel" : "/// Initializes a new instance of the <see cref=\"RefreshCleanNamesAndValues\"/> class.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 766,
+  "secondPos" : 835,
+  "firstEndPos" : 842,
+  "secondEndPos" : 920
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 847,
+  "secondPos" : 925,
+  "firstEndPos" : 861,
+  "secondEndPos" : 939
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"logger\">The logger.</param>",
+  "secondLabel" : "/// <param name=\"logger\">The logger.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 866,
+  "secondPos" : 944,
+  "firstEndPos" : 910,
+  "secondEndPos" : 988
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"dbProvider\">Instance of the <see cref=\"IDbContextFactory{JellyfinDbContext}\"/> interface.</param>",
+  "secondLabel" : "/// <param name=\"dbProvider\">Instance of the <see cref=\"IDbContextFactory{JellyfinDbContext}\"/> interface.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 915,
+  "secondPos" : 993,
   "firstEndPos" : 1029,
   "secondEndPos" : 1107
 }, {

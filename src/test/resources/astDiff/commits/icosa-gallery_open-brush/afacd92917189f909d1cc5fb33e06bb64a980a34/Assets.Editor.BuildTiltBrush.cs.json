@@ -102466,12 +102466,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// Puts CopyRequests in streaming assets, for those platforms that can't\n    /// handle loose files. App.CopySupportFiles() copies them from the .apk to the filesystem\n    /// upon startup.",
-  "secondLabel" : "/// Puts CopyRequests in streaming assets, for those platforms that can't\n    /// handle loose files. App.CopySupportFiles() copies them from the .apk to the filesystem\n    /// upon startup.",
+  "firstLabel" : "/// Puts CopyRequests in streaming assets, for those platforms that can't",
+  "secondLabel" : "/// Puts CopyRequests in streaming assets, for those platforms that can't",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 48025,
   "secondPos" : 48106,
+  "firstEndPos" : 48098,
+  "secondEndPos" : 48179
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// handle loose files. App.CopySupportFiles() copies them from the .apk to the filesystem",
+  "secondLabel" : "/// handle loose files. App.CopySupportFiles() copies them from the .apk to the filesystem",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48103,
+  "secondPos" : 48184,
+  "firstEndPos" : 48193,
+  "secondEndPos" : 48274
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// upon startup.",
+  "secondLabel" : "/// upon startup.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48198,
+  "secondPos" : 48279,
   "firstEndPos" : 48215,
   "secondEndPos" : 48296
 }, {
@@ -154441,12 +154463,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// Copies all the project files to a build directory to allow it to build\n    /// using another instance of Unity.",
-  "secondLabel" : "/// Copies all the project files to a build directory to allow it to build\n    /// using another instance of Unity.",
+  "firstLabel" : "/// Copies all the project files to a build directory to allow it to build",
+  "secondLabel" : "/// Copies all the project files to a build directory to allow it to build",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 73587,
   "secondPos" : 73668,
+  "firstEndPos" : 73661,
+  "secondEndPos" : 73742
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// using another instance of Unity.",
+  "secondLabel" : "/// using another instance of Unity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 73666,
+  "secondPos" : 73747,
   "firstEndPos" : 73702,
   "secondEndPos" : 73783
 }, {
@@ -159743,12 +159776,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// Syncs, then kicks off another build in the background.\n    /// If continuation is passed, it is called with the exit code when the process exits.",
-  "secondLabel" : "/// Syncs, then kicks off another build in the background.\n    /// If continuation is passed, it is called with the exit code when the process exits.",
+  "firstLabel" : "/// Syncs, then kicks off another build in the background.",
+  "secondLabel" : "/// Syncs, then kicks off another build in the background.",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 75476,
   "secondPos" : 75557,
+  "firstEndPos" : 75534,
+  "secondEndPos" : 75615
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If continuation is passed, it is called with the exit code when the process exits.",
+  "secondLabel" : "/// If continuation is passed, it is called with the exit code when the process exits.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 75539,
+  "secondPos" : 75620,
   "firstEndPos" : 75625,
   "secondEndPos" : 75706
 }, {

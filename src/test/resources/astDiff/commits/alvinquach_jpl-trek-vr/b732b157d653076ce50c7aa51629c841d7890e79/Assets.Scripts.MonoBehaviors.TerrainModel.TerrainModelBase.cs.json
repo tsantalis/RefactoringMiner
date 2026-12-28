@@ -3543,12 +3543,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     This should be implemented in a way such that a TerrainMeshGenerator\n    ///     object is always available (not null) while _initTaskStatus is Started\n    ///     or completed, and always null if _initTaskStatus is NotStarted.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     This should be implemented in a way such that a TerrainMeshGenerator\n    ///     object is always available (not null) while _initTaskStatus is Started\n    ///     or completed, and always null if _initTaskStatus is NotStarted.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1403,
   "secondPos" : 1403,
+  "firstEndPos" : 1416,
+  "secondEndPos" : 1416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     This should be implemented in a way such that a TerrainMeshGenerator",
+  "secondLabel" : "///     This should be implemented in a way such that a TerrainMeshGenerator",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1421,
+  "secondPos" : 1421,
+  "firstEndPos" : 1497,
+  "secondEndPos" : 1497
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     object is always available (not null) while _initTaskStatus is Started",
+  "secondLabel" : "///     object is always available (not null) while _initTaskStatus is Started",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1502,
+  "secondPos" : 1502,
+  "firstEndPos" : 1580,
+  "secondEndPos" : 1580
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     or completed, and always null if _initTaskStatus is NotStarted.",
+  "secondLabel" : "///     or completed, and always null if _initTaskStatus is NotStarted.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1585,
+  "secondPos" : 1585,
+  "firstEndPos" : 1656,
+  "secondEndPos" : 1656
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1661,
+  "secondPos" : 1661,
   "firstEndPos" : 1675,
   "secondEndPos" : 1675
 }, {
@@ -3697,12 +3741,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    ///     The last time this terrain was set to visible via the Visible property.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    ///     The last time this terrain was set to visible via the Visible property.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1748,
   "secondPos" : 1748,
+  "firstEndPos" : 1761,
+  "secondEndPos" : 1761
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The last time this terrain was set to visible via the Visible property.",
+  "secondLabel" : "///     The last time this terrain was set to visible via the Visible property.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1766,
+  "secondPos" : 1766,
+  "firstEndPos" : 1845,
+  "secondEndPos" : 1845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1850,
+  "secondPos" : 1850,
   "firstEndPos" : 1864,
   "secondEndPos" : 1864
 }, {

@@ -1506,6 +1506,83 @@
   "firstEndPos" : 2028,
   "secondEndPos" : 2028
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2033,
+  "secondPos" : 2033,
+  "firstEndPos" : 2046,
+  "secondEndPos" : 2046
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A Culling Module for ScenePresences.",
+  "secondLabel" : "/// A Culling Module for ScenePresences.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2051,
+  "secondPos" : 2051,
+  "firstEndPos" : 2091,
+  "secondEndPos" : 2091
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2096,
+  "secondPos" : 2096,
+  "firstEndPos" : 2110,
+  "secondEndPos" : 2110
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2115,
+  "secondPos" : 2115,
+  "firstEndPos" : 2128,
+  "secondEndPos" : 2128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Cull updates for ScenePresences.  This does simple Draw Distance culling but could be expanded to work",
+  "secondLabel" : "/// Cull updates for ScenePresences.  This does simple Draw Distance culling but could be expanded to work",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2133,
+  "secondPos" : 2133,
+  "firstEndPos" : 2239,
+  "secondEndPos" : 2239
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// off of other scene parameters as well;",
+  "secondLabel" : "/// off of other scene parameters as well;",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2244,
+  "secondPos" : 2244,
+  "firstEndPos" : 2286,
+  "secondEndPos" : 2286
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2291,
+  "secondPos" : 2291,
+  "firstEndPos" : 2305,
+  "secondEndPos" : 2305
+}, {
   "firstType" : "class_declaration",
   "secondType" : "class_declaration",
   "firstLabel" : "",
@@ -5127,12 +5204,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Create a scene view for the given presence\n        /// </summary>\n        /// <param name=\"presence\"></param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Create a scene view for the given presence\n        /// </summary>\n        /// <param name=\"presence\"></param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3891,
   "secondPos" : 3891,
+  "firstEndPos" : 3904,
+  "secondEndPos" : 3904
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create a scene view for the given presence",
+  "secondLabel" : "/// Create a scene view for the given presence",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3913,
+  "secondPos" : 3913,
+  "firstEndPos" : 3959,
+  "secondEndPos" : 3959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3968,
+  "secondPos" : 3968,
+  "firstEndPos" : 3982,
+  "secondEndPos" : 3982
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"presence\"></param>",
+  "secondLabel" : "/// <param name=\"presence\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3991,
+  "secondPos" : 3991,
+  "firstEndPos" : 4026,
+  "secondEndPos" : 4026
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4035,
+  "secondPos" : 4035,
   "firstEndPos" : 4058,
   "secondEndPos" : 4058
 }, {
@@ -9043,12 +9164,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks to see whether any prims, avatars, or terrain have come into view since the last culling check\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks to see whether any prims, avatars, or terrain have come into view since the last culling check\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5688,
   "secondPos" : 5688,
+  "firstEndPos" : 5701,
+  "secondEndPos" : 5701
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks to see whether any prims, avatars, or terrain have come into view since the last culling check",
+  "secondLabel" : "/// Checks to see whether any prims, avatars, or terrain have come into view since the last culling check",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5710,
+  "secondPos" : 5710,
+  "firstEndPos" : 5815,
+  "secondEndPos" : 5815
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5824,
+  "secondPos" : 5824,
   "firstEndPos" : 5838,
   "secondEndPos" : 5838
 }, {
@@ -10440,12 +10583,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks to see whether any new avatars have come into view since the last time culling checks were done\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks to see whether any new avatars have come into view since the last time culling checks were done\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6831,
   "secondPos" : 6831,
+  "firstEndPos" : 6844,
+  "secondEndPos" : 6844
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks to see whether any new avatars have come into view since the last time culling checks were done",
+  "secondLabel" : "/// Checks to see whether any new avatars have come into view since the last time culling checks were done",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6853,
+  "secondPos" : 6853,
+  "firstEndPos" : 6959,
+  "secondEndPos" : 6959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6968,
+  "secondPos" : 6968,
   "firstEndPos" : 6982,
   "secondEndPos" : 6982
 }, {
@@ -14422,12 +14587,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tests to see whether the given avatar can be seen by the client at the given position\n        /// </summary>\n        /// <param name=\"clientAbsPosition\">Position to check from</param>\n        /// <param name=\"presence\">The avatar to check</param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Tests to see whether the given avatar can be seen by the client at the given position\n        /// </summary>\n        /// <param name=\"clientAbsPosition\">Position to check from</param>\n        /// <param name=\"presence\">The avatar to check</param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9253,
   "secondPos" : 9253,
+  "firstEndPos" : 9266,
+  "secondEndPos" : 9266
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tests to see whether the given avatar can be seen by the client at the given position",
+  "secondLabel" : "/// Tests to see whether the given avatar can be seen by the client at the given position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9275,
+  "secondPos" : 9275,
+  "firstEndPos" : 9364,
+  "secondEndPos" : 9364
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9373,
+  "secondPos" : 9373,
+  "firstEndPos" : 9387,
+  "secondEndPos" : 9387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"clientAbsPosition\">Position to check from</param>",
+  "secondLabel" : "/// <param name=\"clientAbsPosition\">Position to check from</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9396,
+  "secondPos" : 9396,
+  "firstEndPos" : 9462,
+  "secondEndPos" : 9462
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"presence\">The avatar to check</param>",
+  "secondLabel" : "/// <param name=\"presence\">The avatar to check</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9471,
+  "secondPos" : 9471,
+  "firstEndPos" : 9525,
+  "secondEndPos" : 9525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9534,
+  "secondPos" : 9534,
   "firstEndPos" : 9557,
   "secondEndPos" : 9557
 }, {
@@ -18481,12 +18701,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tell other client about this avatar (The client previously didn't know or had outdated details about this avatar)\n        /// </summary>\n        /// <param name=\"remoteAvatar\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Tell other client about this avatar (The client previously didn't know or had outdated details about this avatar)\n        /// </summary>\n        /// <param name=\"remoteAvatar\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11707,
   "secondPos" : 11707,
+  "firstEndPos" : 11720,
+  "secondEndPos" : 11720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tell other client about this avatar (The client previously didn't know or had outdated details about this avatar)",
+  "secondLabel" : "/// Tell other client about this avatar (The client previously didn't know or had outdated details about this avatar)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11729,
+  "secondPos" : 11729,
+  "firstEndPos" : 11846,
+  "secondEndPos" : 11846
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11855,
+  "secondPos" : 11855,
+  "firstEndPos" : 11869,
+  "secondEndPos" : 11869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"remoteAvatar\"></param>",
+  "secondLabel" : "/// <param name=\"remoteAvatar\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11878,
+  "secondPos" : 11878,
   "firstEndPos" : 11917,
   "secondEndPos" : 11917
 }, {
@@ -19471,12 +19724,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tell *ALL* agents about this agent\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Tell *ALL* agents about this agent\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12545,
   "secondPos" : 12545,
+  "firstEndPos" : 12558,
+  "secondEndPos" : 12558
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tell *ALL* agents about this agent",
+  "secondLabel" : "/// Tell *ALL* agents about this agent",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12567,
+  "secondPos" : 12567,
+  "firstEndPos" : 12605,
+  "secondEndPos" : 12605
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12614,
+  "secondPos" : 12614,
   "firstEndPos" : 12628,
   "secondEndPos" : 12628
 }, {
@@ -21385,12 +21660,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tell our client about other client's avatar (includes appearance and full object update)\n        /// </summary>\n        /// <param name=\"m_presence\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Tell our client about other client's avatar (includes appearance and full object update)\n        /// </summary>\n        /// <param name=\"m_presence\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13811,
   "secondPos" : 13811,
+  "firstEndPos" : 13824,
+  "secondEndPos" : 13824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tell our client about other client's avatar (includes appearance and full object update)",
+  "secondLabel" : "/// Tell our client about other client's avatar (includes appearance and full object update)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13833,
+  "secondPos" : 13833,
+  "firstEndPos" : 13925,
+  "secondEndPos" : 13925
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13934,
+  "secondPos" : 13934,
+  "firstEndPos" : 13948,
+  "secondEndPos" : 13948
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"m_presence\"></param>",
+  "secondLabel" : "/// <param name=\"m_presence\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13957,
+  "secondPos" : 13957,
   "firstEndPos" : 13994,
   "secondEndPos" : 13994
 }, {
@@ -23387,12 +23695,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sends a full update for our client to all clients in the scene\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Sends a full update for our client to all clients in the scene\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15249,
   "secondPos" : 15249,
+  "firstEndPos" : 15262,
+  "secondEndPos" : 15262
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sends a full update for our client to all clients in the scene",
+  "secondLabel" : "/// Sends a full update for our client to all clients in the scene",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15271,
+  "secondPos" : 15271,
+  "firstEndPos" : 15337,
+  "secondEndPos" : 15337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15346,
+  "secondPos" : 15346,
   "firstEndPos" : 15360,
   "secondEndPos" : 15360
 }, {
@@ -25037,12 +25367,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks to see whether any new prims have come into view since the last time culling checks were done\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks to see whether any new prims have come into view since the last time culling checks were done\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16264,
   "secondPos" : 16264,
+  "firstEndPos" : 16277,
+  "secondEndPos" : 16277
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks to see whether any new prims have come into view since the last time culling checks were done",
+  "secondLabel" : "/// Checks to see whether any new prims have come into view since the last time culling checks were done",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16286,
+  "secondPos" : 16286,
+  "firstEndPos" : 16390,
+  "secondEndPos" : 16390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16399,
+  "secondPos" : 16399,
   "firstEndPos" : 16413,
   "secondEndPos" : 16413
 }, {
@@ -35663,12 +36015,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tests to see whether the given group can be seen by the client at the given position\n        /// </summary>\n        /// <param name=\"clientAbsPosition\">Position to check from</param>\n        /// <param name=\"group\">Object to check</param>\n        /// <param name=\"distance\">The distance to the group</param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Tests to see whether the given group can be seen by the client at the given position\n        /// </summary>\n        /// <param name=\"clientAbsPosition\">Position to check from</param>\n        /// <param name=\"group\">Object to check</param>\n        /// <param name=\"distance\">The distance to the group</param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 22628,
   "secondPos" : 22633,
+  "firstEndPos" : 22641,
+  "secondEndPos" : 22646
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tests to see whether the given group can be seen by the client at the given position",
+  "secondLabel" : "/// Tests to see whether the given group can be seen by the client at the given position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22650,
+  "secondPos" : 22655,
+  "firstEndPos" : 22738,
+  "secondEndPos" : 22743
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22747,
+  "secondPos" : 22752,
+  "firstEndPos" : 22761,
+  "secondEndPos" : 22766
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"clientAbsPosition\">Position to check from</param>",
+  "secondLabel" : "/// <param name=\"clientAbsPosition\">Position to check from</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22770,
+  "secondPos" : 22775,
+  "firstEndPos" : 22836,
+  "secondEndPos" : 22841
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"group\">Object to check</param>",
+  "secondLabel" : "/// <param name=\"group\">Object to check</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22845,
+  "secondPos" : 22850,
+  "firstEndPos" : 22892,
+  "secondEndPos" : 22897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"distance\">The distance to the group</param>",
+  "secondLabel" : "/// <param name=\"distance\">The distance to the group</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22901,
+  "secondPos" : 22906,
+  "firstEndPos" : 22961,
+  "secondEndPos" : 22966
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 22970,
+  "secondPos" : 22975,
   "firstEndPos" : 22993,
   "secondEndPos" : 22998
 }, {
@@ -42813,12 +43231,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Send updates to the client about prims which have been placed on the update queue.  We don't\n        /// necessarily send updates for all the parts on the queue, e.g. if an updates with a more recent\n        /// timestamp has already been sent.\n        /// \n        /// SHOULD ONLY BE CALLED WITHIN THE SCENE LOOP\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Send updates to the client about prims which have been placed on the update queue.  We don't\n        /// necessarily send updates for all the parts on the queue, e.g. if an updates with a more recent\n        /// timestamp has already been sent.\n        /// \n        /// SHOULD ONLY BE CALLED WITHIN THE SCENE LOOP\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 26587,
   "secondPos" : 26592,
+  "firstEndPos" : 26600,
+  "secondEndPos" : 26605
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Send updates to the client about prims which have been placed on the update queue.  We don't",
+  "secondLabel" : "/// Send updates to the client about prims which have been placed on the update queue.  We don't",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26609,
+  "secondPos" : 26614,
+  "firstEndPos" : 26705,
+  "secondEndPos" : 26710
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// necessarily send updates for all the parts on the queue, e.g. if an updates with a more recent",
+  "secondLabel" : "/// necessarily send updates for all the parts on the queue, e.g. if an updates with a more recent",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26714,
+  "secondPos" : 26719,
+  "firstEndPos" : 26812,
+  "secondEndPos" : 26817
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// timestamp has already been sent.",
+  "secondLabel" : "/// timestamp has already been sent.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26821,
+  "secondPos" : 26826,
+  "firstEndPos" : 26857,
+  "secondEndPos" : 26862
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26866,
+  "secondPos" : 26871,
+  "firstEndPos" : 26870,
+  "secondEndPos" : 26875
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// SHOULD ONLY BE CALLED WITHIN THE SCENE LOOP",
+  "secondLabel" : "/// SHOULD ONLY BE CALLED WITHIN THE SCENE LOOP",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26879,
+  "secondPos" : 26884,
+  "firstEndPos" : 26926,
+  "secondEndPos" : 26931
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26935,
+  "secondPos" : 26940,
   "firstEndPos" : 26949,
   "secondEndPos" : 26954
 }, {
@@ -60479,12 +60963,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add the part to the queue of parts for which we need to send an update to the client\n        /// \n        /// THIS METHOD SHOULD ONLY BE CALLED FROM WITHIN THE SCENE LOOP!!\n        /// </summary>\n        /// <param name=\"part\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Add the part to the queue of parts for which we need to send an update to the client\n        /// \n        /// THIS METHOD SHOULD ONLY BE CALLED FROM WITHIN THE SCENE LOOP!!\n        /// </summary>\n        /// <param name=\"part\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 38813,
   "secondPos" : 38856,
+  "firstEndPos" : 38826,
+  "secondEndPos" : 38869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add the part to the queue of parts for which we need to send an update to the client",
+  "secondLabel" : "/// Add the part to the queue of parts for which we need to send an update to the client",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38835,
+  "secondPos" : 38878,
+  "firstEndPos" : 38923,
+  "secondEndPos" : 38966
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38932,
+  "secondPos" : 38975,
+  "firstEndPos" : 38936,
+  "secondEndPos" : 38979
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// THIS METHOD SHOULD ONLY BE CALLED FROM WITHIN THE SCENE LOOP!!",
+  "secondLabel" : "/// THIS METHOD SHOULD ONLY BE CALLED FROM WITHIN THE SCENE LOOP!!",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38945,
+  "secondPos" : 38988,
+  "firstEndPos" : 39011,
+  "secondEndPos" : 39054
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39020,
+  "secondPos" : 39063,
+  "firstEndPos" : 39034,
+  "secondEndPos" : 39077
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"part\"></param>",
+  "secondLabel" : "/// <param name=\"part\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39043,
+  "secondPos" : 39086,
   "firstEndPos" : 39074,
   "secondEndPos" : 39117
 }, {
@@ -60985,12 +61524,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clears all data we have about the region\n        /// \n        /// SHOULD ONLY BE CALLED FROM CHILDREN OF THE SCENE LOOP!!\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Clears all data we have about the region\n        /// \n        /// SHOULD ONLY BE CALLED FROM CHILDREN OF THE SCENE LOOP!!\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 39500,
   "secondPos" : 39543,
+  "firstEndPos" : 39513,
+  "secondEndPos" : 39556
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clears all data we have about the region",
+  "secondLabel" : "/// Clears all data we have about the region",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39522,
+  "secondPos" : 39565,
+  "firstEndPos" : 39566,
+  "secondEndPos" : 39609
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39575,
+  "secondPos" : 39618,
+  "firstEndPos" : 39579,
+  "secondEndPos" : 39622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// SHOULD ONLY BE CALLED FROM CHILDREN OF THE SCENE LOOP!!",
+  "secondLabel" : "/// SHOULD ONLY BE CALLED FROM CHILDREN OF THE SCENE LOOP!!",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39588,
+  "secondPos" : 39631,
+  "firstEndPos" : 39647,
+  "secondEndPos" : 39690
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39656,
+  "secondPos" : 39699,
   "firstEndPos" : 39670,
   "secondEndPos" : 39713
 }, {
@@ -62063,12 +62646,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sends kill packets if the given object is within the draw distance of the avatar\n        /// </summary>\n        /// <param name=\"grp\"></param>\n        /// <param name=\"localIds\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Sends kill packets if the given object is within the draw distance of the avatar\n        /// </summary>\n        /// <param name=\"grp\"></param>\n        /// <param name=\"localIds\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 40116,
   "secondPos" : 40159,
+  "firstEndPos" : 40129,
+  "secondEndPos" : 40172
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sends kill packets if the given object is within the draw distance of the avatar",
+  "secondLabel" : "/// Sends kill packets if the given object is within the draw distance of the avatar",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40138,
+  "secondPos" : 40181,
+  "firstEndPos" : 40222,
+  "secondEndPos" : 40265
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40231,
+  "secondPos" : 40274,
+  "firstEndPos" : 40245,
+  "secondEndPos" : 40288
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"grp\"></param>",
+  "secondLabel" : "/// <param name=\"grp\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40254,
+  "secondPos" : 40297,
+  "firstEndPos" : 40284,
+  "secondEndPos" : 40327
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"localIds\"></param>",
+  "secondLabel" : "/// <param name=\"localIds\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40293,
+  "secondPos" : 40336,
   "firstEndPos" : 40328,
   "secondEndPos" : 40371
 }, {
@@ -63042,12 +63669,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Informs the SceneView that the given patch has been modified and must be resent\n        /// </summary>\n        /// <param name=\"serialized\"></param>\n        /// <param name=\"x\"></param>\n        /// <param name=\"y\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Informs the SceneView that the given patch has been modified and must be resent\n        /// </summary>\n        /// <param name=\"serialized\"></param>\n        /// <param name=\"x\"></param>\n        /// <param name=\"y\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 40820,
   "secondPos" : 40863,
+  "firstEndPos" : 40833,
+  "secondEndPos" : 40876
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Informs the SceneView that the given patch has been modified and must be resent",
+  "secondLabel" : "/// Informs the SceneView that the given patch has been modified and must be resent",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40842,
+  "secondPos" : 40885,
+  "firstEndPos" : 40925,
+  "secondEndPos" : 40968
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40934,
+  "secondPos" : 40977,
+  "firstEndPos" : 40948,
+  "secondEndPos" : 40991
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"serialized\"></param>",
+  "secondLabel" : "/// <param name=\"serialized\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 40957,
+  "secondPos" : 41000,
+  "firstEndPos" : 40994,
+  "secondEndPos" : 41037
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"x\"></param>",
+  "secondLabel" : "/// <param name=\"x\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41003,
+  "secondPos" : 41046,
+  "firstEndPos" : 41031,
+  "secondEndPos" : 41074
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"y\"></param>",
+  "secondLabel" : "/// <param name=\"y\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41040,
+  "secondPos" : 41083,
   "firstEndPos" : 41068,
   "secondEndPos" : 41111
 }, {
@@ -64142,12 +64824,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks to see whether any new terrain has come into view since the last time culling checks were done\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks to see whether any new terrain has come into view since the last time culling checks were done\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 41560,
   "secondPos" : 41603,
+  "firstEndPos" : 41573,
+  "secondEndPos" : 41616
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks to see whether any new terrain has come into view since the last time culling checks were done",
+  "secondLabel" : "/// Checks to see whether any new terrain has come into view since the last time culling checks were done",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41582,
+  "secondPos" : 41625,
+  "firstEndPos" : 41687,
+  "secondEndPos" : 41730
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41696,
+  "secondPos" : 41739,
   "firstEndPos" : 41710,
   "secondEndPos" : 41753
 }, {
@@ -70577,12 +71281,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Check to see whether a specific terrain patch is in view\n        /// </summary>\n        /// <param name=\"x\">Terrain patch X</param>\n        /// <param name=\"y\">Terrain patch Y</param>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Check to see whether a specific terrain patch is in view\n        /// </summary>\n        /// <param name=\"x\">Terrain patch X</param>\n        /// <param name=\"y\">Terrain patch Y</param>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 43973,
   "secondPos" : 44016,
+  "firstEndPos" : 43986,
+  "secondEndPos" : 44029
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Check to see whether a specific terrain patch is in view",
+  "secondLabel" : "/// Check to see whether a specific terrain patch is in view",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 43995,
+  "secondPos" : 44038,
+  "firstEndPos" : 44055,
+  "secondEndPos" : 44098
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44064,
+  "secondPos" : 44107,
+  "firstEndPos" : 44078,
+  "secondEndPos" : 44121
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"x\">Terrain patch X</param>",
+  "secondLabel" : "/// <param name=\"x\">Terrain patch X</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44087,
+  "secondPos" : 44130,
+  "firstEndPos" : 44130,
+  "secondEndPos" : 44173
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"y\">Terrain patch Y</param>",
+  "secondLabel" : "/// <param name=\"y\">Terrain patch Y</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44139,
+  "secondPos" : 44182,
+  "firstEndPos" : 44182,
+  "secondEndPos" : 44225
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 44191,
+  "secondPos" : 44234,
   "firstEndPos" : 44214,
   "secondEndPos" : 44257
 }, {

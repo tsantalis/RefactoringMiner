@@ -1805,12 +1805,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// If something goes very wrong some time during init, this can be used to force retry.\n    /// Most modules likely will not like this.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// If something goes very wrong some time during init, this can be used to force retry.\n    /// Most modules likely will not like this.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 991,
   "secondPos" : 839,
+  "firstEndPos" : 1004,
+  "secondEndPos" : 852
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If something goes very wrong some time during init, this can be used to force retry.",
+  "secondLabel" : "/// If something goes very wrong some time during init, this can be used to force retry.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1009,
+  "secondPos" : 857,
+  "firstEndPos" : 1097,
+  "secondEndPos" : 945
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Most modules likely will not like this.",
+  "secondLabel" : "/// Most modules likely will not like this.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1102,
+  "secondPos" : 950,
+  "firstEndPos" : 1145,
+  "secondEndPos" : 993
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1150,
+  "secondPos" : 998,
   "firstEndPos" : 1164,
   "secondEndPos" : 1012
 }, {
@@ -2322,12 +2355,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Worse case, will delete all persistent data stored by VRCFT. The same data is erased upon uninstall too.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Worse case, will delete all persistent data stored by VRCFT. The same data is erased upon uninstall too.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1362,
   "secondPos" : 1210,
+  "firstEndPos" : 1375,
+  "secondEndPos" : 1223
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Worse case, will delete all persistent data stored by VRCFT. The same data is erased upon uninstall too.",
+  "secondLabel" : "/// Worse case, will delete all persistent data stored by VRCFT. The same data is erased upon uninstall too.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1380,
+  "secondPos" : 1228,
+  "firstEndPos" : 1488,
+  "secondEndPos" : 1336
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1493,
+  "secondPos" : 1341,
   "firstEndPos" : 1507,
   "secondEndPos" : 1355
 }, {

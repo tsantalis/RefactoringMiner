@@ -155,12 +155,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Stores input that is shared between meshes as well as the raw input that has not been mapped to actions.\n    /// Raw input has been filtered to prevent conflicts with UI and grabbables.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Stores input that is shared between meshes as well as the raw input that has not been mapped to actions.\n    /// Raw input has been filtered to prevent conflicts with UI and grabbables.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 69,
   "secondPos" : 55,
+  "firstEndPos" : 82,
+  "secondEndPos" : 68
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stores input that is shared between meshes as well as the raw input that has not been mapped to actions.",
+  "secondLabel" : "/// Stores input that is shared between meshes as well as the raw input that has not been mapped to actions.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 87,
+  "secondPos" : 73,
+  "firstEndPos" : 195,
+  "secondEndPos" : 181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Raw input has been filtered to prevent conflicts with UI and grabbables.",
+  "secondLabel" : "/// Raw input has been filtered to prevent conflicts with UI and grabbables.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 200,
+  "secondPos" : 186,
+  "firstEndPos" : 276,
+  "secondEndPos" : 262
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 281,
+  "secondPos" : 267,
   "firstEndPos" : 295,
   "secondEndPos" : 281
 }, {
@@ -243,12 +276,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Which tool are we currently using.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Which tool are we currently using.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 339,
   "secondPos" : 325,
+  "firstEndPos" : 352,
+  "secondEndPos" : 338
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Which tool are we currently using.",
+  "secondLabel" : "/// Which tool are we currently using.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 361,
+  "secondPos" : 347,
+  "firstEndPos" : 399,
+  "secondEndPos" : 385
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 408,
+  "secondPos" : 394,
   "firstEndPos" : 422,
   "secondEndPos" : 408
 }, {
@@ -1706,12 +1761,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The pivot mode for the <see cref=\"ActiveTool\"/>\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The pivot mode for the <see cref=\"ActiveTool\"/>\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1121,
   "secondPos" : 1107,
+  "firstEndPos" : 1134,
+  "secondEndPos" : 1120
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The pivot mode for the <see cref=\"ActiveTool\"/>",
+  "secondLabel" : "/// The pivot mode for the <see cref=\"ActiveTool\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1143,
+  "secondPos" : 1129,
+  "firstEndPos" : 1194,
+  "secondEndPos" : 1180
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1203,
+  "secondPos" : 1189,
   "firstEndPos" : 1217,
   "secondEndPos" : 1203
 }, {
@@ -2982,12 +3059,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Is rotation enabled for transformations.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Is rotation enabled for transformations.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1910,
   "secondPos" : 1896,
+  "firstEndPos" : 1923,
+  "secondEndPos" : 1909
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Is rotation enabled for transformations.",
+  "secondLabel" : "/// Is rotation enabled for transformations.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1932,
+  "secondPos" : 1918,
+  "firstEndPos" : 1976,
+  "secondEndPos" : 1962
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1985,
+  "secondPos" : 1971,
   "firstEndPos" : 1999,
   "secondEndPos" : 1985
 }, {
@@ -3180,12 +3279,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Draw into a new selection with each stroke\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Draw into a new selection with each stroke\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2132,
   "secondPos" : 2118,
+  "firstEndPos" : 2145,
+  "secondEndPos" : 2131
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Draw into a new selection with each stroke",
+  "secondLabel" : "/// Draw into a new selection with each stroke",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2154,
+  "secondPos" : 2140,
+  "firstEndPos" : 2200,
+  "secondEndPos" : 2186
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2209,
+  "secondPos" : 2195,
   "firstEndPos" : 2223,
   "secondEndPos" : 2209
 }, {
@@ -3279,12 +3400,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clear the selection when starting a stroke\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Clear the selection when starting a stroke\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2272,
   "secondPos" : 2258,
+  "firstEndPos" : 2285,
+  "secondEndPos" : 2271
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clear the selection when starting a stroke",
+  "secondLabel" : "/// Clear the selection when starting a stroke",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2294,
+  "secondPos" : 2280,
+  "firstEndPos" : 2340,
+  "secondEndPos" : 2326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2349,
+  "secondPos" : 2335,
   "firstEndPos" : 2363,
   "secondEndPos" : 2349
 }, {
@@ -3389,12 +3532,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Should we show the bounding boxes of the editable meshes\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Should we show the bounding boxes of the editable meshes\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2438,
   "secondPos" : 2424,
+  "firstEndPos" : 2451,
+  "secondEndPos" : 2437
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Should we show the bounding boxes of the editable meshes",
+  "secondLabel" : "/// Should we show the bounding boxes of the editable meshes",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2460,
+  "secondPos" : 2446,
+  "firstEndPos" : 2520,
+  "secondEndPos" : 2506
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2529,
+  "secondPos" : 2515,
   "firstEndPos" : 2543,
   "secondEndPos" : 2529
 }, {
@@ -3499,12 +3664,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The sub-state of the Transform tool\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The sub-state of the Transform tool\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2625,
   "secondPos" : 2611,
+  "firstEndPos" : 2638,
+  "secondEndPos" : 2624
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The sub-state of the Transform tool",
+  "secondLabel" : "/// The sub-state of the Transform tool",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2647,
+  "secondPos" : 2633,
+  "firstEndPos" : 2686,
+  "secondEndPos" : 2672
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2695,
+  "secondPos" : 2681,
   "firstEndPos" : 2709,
   "secondEndPos" : 2695
 }, {
@@ -4137,12 +4324,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The sub-state of the Select tool\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The sub-state of the Select tool\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3100,
   "secondPos" : 3086,
+  "firstEndPos" : 3113,
+  "secondEndPos" : 3099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The sub-state of the Select tool",
+  "secondLabel" : "/// The sub-state of the Select tool",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3122,
+  "secondPos" : 3108,
+  "firstEndPos" : 3158,
+  "secondEndPos" : 3144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3167,
+  "secondPos" : 3153,
   "firstEndPos" : 3181,
   "secondEndPos" : 3167
 }, {
@@ -5556,12 +5765,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Changes the pivot mode depending on the <see cref=\"ActiveTool\"/>\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Changes the pivot mode depending on the <see cref=\"ActiveTool\"/>\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4095,
   "secondPos" : 4081,
+  "firstEndPos" : 4108,
+  "secondEndPos" : 4094
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Changes the pivot mode depending on the <see cref=\"ActiveTool\"/>",
+  "secondLabel" : "/// Changes the pivot mode depending on the <see cref=\"ActiveTool\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4117,
+  "secondPos" : 4103,
+  "firstEndPos" : 4185,
+  "secondEndPos" : 4171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4194,
+  "secondPos" : 4180,
   "firstEndPos" : 4208,
   "secondEndPos" : 4194
 }, {
@@ -6172,12 +6403,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Which tool is being used, <see cref=\"InputState.ActiveTool\"/>.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Which tool is being used, <see cref=\"InputState.ActiveTool\"/>.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4448,
   "secondPos" : 4434,
+  "firstEndPos" : 4461,
+  "secondEndPos" : 4447
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Which tool is being used, <see cref=\"InputState.ActiveTool\"/>.",
+  "secondLabel" : "/// Which tool is being used, <see cref=\"InputState.ActiveTool\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4466,
+  "secondPos" : 4452,
+  "firstEndPos" : 4532,
+  "secondEndPos" : 4518
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4537,
+  "secondPos" : 4523,
   "firstEndPos" : 4551,
   "secondEndPos" : 4537
 }, {
@@ -6326,12 +6579,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The sub-state of the Select tool.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The sub-state of the Select tool.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4628,
   "secondPos" : 4614,
+  "firstEndPos" : 4641,
+  "secondEndPos" : 4627
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The sub-state of the Select tool.",
+  "secondLabel" : "/// The sub-state of the Select tool.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4646,
+  "secondPos" : 4632,
+  "firstEndPos" : 4683,
+  "secondEndPos" : 4669
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4688,
+  "secondPos" : 4674,
   "firstEndPos" : 4702,
   "secondEndPos" : 4688
 }, {
@@ -6579,12 +6854,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The sub-state of the Transform tool.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The sub-state of the Transform tool.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4853,
   "secondPos" : 4839,
+  "firstEndPos" : 4866,
+  "secondEndPos" : 4852
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The sub-state of the Transform tool.",
+  "secondLabel" : "/// The sub-state of the Transform tool.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4871,
+  "secondPos" : 4857,
+  "firstEndPos" : 4911,
+  "secondEndPos" : 4897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4916,
+  "secondPos" : 4902,
   "firstEndPos" : 4930,
   "secondEndPos" : 4916
 }, {
@@ -6810,12 +7107,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// How to modify the selection.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// How to modify the selection.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5066,
   "secondPos" : 5052,
+  "firstEndPos" : 5079,
+  "secondEndPos" : 5065
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// How to modify the selection.",
+  "secondLabel" : "/// How to modify the selection.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5084,
+  "secondPos" : 5070,
+  "firstEndPos" : 5116,
+  "secondEndPos" : 5102
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5121,
+  "secondPos" : 5107,
   "firstEndPos" : 5135,
   "secondEndPos" : 5121
 }, {
@@ -6997,12 +7316,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// How to rotate the mesh/selection.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// How to rotate the mesh/selection.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5229,
   "secondPos" : 5215,
+  "firstEndPos" : 5242,
+  "secondEndPos" : 5228
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// How to rotate the mesh/selection.",
+  "secondLabel" : "/// How to rotate the mesh/selection.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5247,
+  "secondPos" : 5233,
+  "firstEndPos" : 5284,
+  "secondEndPos" : 5270
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5289,
+  "secondPos" : 5275,
   "firstEndPos" : 5303,
   "secondEndPos" : 5289
 }, {

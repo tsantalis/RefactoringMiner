@@ -463,12 +463,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// This component can be attached to any GameObject (_parentObject) to create a \n    /// data visualization. This component takes a JSON specification as input, and\n    /// generates an interactive visualization as output. The JSON specification \n    /// describes the visualization using ONE type of mark and one or more channels.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// This component can be attached to any GameObject (_parentObject) to create a \n    /// data visualization. This component takes a JSON specification as input, and\n    /// generates an interactive visualization as output. The JSON specification \n    /// describes the visualization using ONE type of mark and one or more channels.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 150,
   "secondPos" : 150,
+  "firstEndPos" : 163,
+  "secondEndPos" : 163
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This component can be attached to any GameObject (_parentObject) to create a ",
+  "secondLabel" : "/// This component can be attached to any GameObject (_parentObject) to create a ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 168,
+  "secondPos" : 168,
+  "firstEndPos" : 249,
+  "secondEndPos" : 249
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// data visualization. This component takes a JSON specification as input, and",
+  "secondLabel" : "/// data visualization. This component takes a JSON specification as input, and",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 254,
+  "secondPos" : 254,
+  "firstEndPos" : 333,
+  "secondEndPos" : 333
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// generates an interactive visualization as output. The JSON specification ",
+  "secondLabel" : "/// generates an interactive visualization as output. The JSON specification ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 338,
+  "secondPos" : 338,
+  "firstEndPos" : 415,
+  "secondEndPos" : 415
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// describes the visualization using ONE type of mark and one or more channels.",
+  "secondLabel" : "/// describes the visualization using ONE type of mark and one or more channels.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 420,
+  "secondPos" : 420,
+  "firstEndPos" : 500,
+  "secondEndPos" : 500
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 505,
+  "secondPos" : 505,
   "firstEndPos" : 519,
   "secondEndPos" : 519
 }, {
@@ -7899,12 +7954,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Update the visualization based on the current visSpecs object (whether updated from GUI or text editor).\n        /// Currently, deletes everything and reconstructs everything from scratch.\n        /// TODO: Only reconstruct newly updated properties.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Update the visualization based on the current visSpecs object (whether updated from GUI or text editor).\n        /// Currently, deletes everything and reconstructs everything from scratch.\n        /// TODO: Only reconstruct newly updated properties.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6354,
   "secondPos" : 6354,
+  "firstEndPos" : 6367,
+  "secondEndPos" : 6367
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update the visualization based on the current visSpecs object (whether updated from GUI or text editor).",
+  "secondLabel" : "/// Update the visualization based on the current visSpecs object (whether updated from GUI or text editor).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6376,
+  "secondPos" : 6376,
+  "firstEndPos" : 6484,
+  "secondEndPos" : 6484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Currently, deletes everything and reconstructs everything from scratch.",
+  "secondLabel" : "/// Currently, deletes everything and reconstructs everything from scratch.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6493,
+  "secondPos" : 6493,
+  "firstEndPos" : 6568,
+  "secondEndPos" : 6568
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// TODO: Only reconstruct newly updated properties.",
+  "secondLabel" : "/// TODO: Only reconstruct newly updated properties.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6577,
+  "secondPos" : 6577,
+  "firstEndPos" : 6629,
+  "secondEndPos" : 6629
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6638,
+  "secondPos" : 6638,
   "firstEndPos" : 6652,
   "secondEndPos" : 6652
 }, {

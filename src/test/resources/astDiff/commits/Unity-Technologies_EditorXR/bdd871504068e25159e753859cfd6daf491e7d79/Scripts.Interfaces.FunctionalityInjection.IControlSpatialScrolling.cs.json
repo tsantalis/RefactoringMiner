@@ -397,12 +397,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gives decorated class ability to control/perform spatial-scrolling\n    /// \n    /// Spatially scrolling allows for directional input-device movement to drive changes/progression of UI\n    /// element selection, without the need for additional input beyond the movement of an input-device.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Gives decorated class ability to control/perform spatial-scrolling\n    /// \n    /// Spatially scrolling allows for directional input-device movement to drive changes/progression of UI\n    /// element selection, without the need for additional input beyond the movement of an input-device.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 151,
   "secondPos" : 151,
+  "firstEndPos" : 164,
+  "secondEndPos" : 164
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gives decorated class ability to control/perform spatial-scrolling",
+  "secondLabel" : "/// Gives decorated class ability to control/perform spatial-scrolling",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 169,
+  "secondPos" : 169,
+  "firstEndPos" : 239,
+  "secondEndPos" : 239
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244,
+  "secondPos" : 244,
+  "firstEndPos" : 248,
+  "secondEndPos" : 248
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Spatially scrolling allows for directional input-device movement to drive changes/progression of UI",
+  "secondLabel" : "/// Spatially scrolling allows for directional input-device movement to drive changes/progression of UI",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 253,
+  "secondPos" : 253,
+  "firstEndPos" : 356,
+  "secondEndPos" : 356
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// element selection, without the need for additional input beyond the movement of an input-device.",
+  "secondLabel" : "/// element selection, without the need for additional input beyond the movement of an input-device.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 361,
+  "secondPos" : 361,
+  "firstEndPos" : 461,
+  "secondEndPos" : 461
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 466,
+  "secondPos" : 466,
   "firstEndPos" : 480,
   "secondEndPos" : 480
 }, {
@@ -485,12 +540,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The data defining a spatial scroll operation\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The data defining a spatial scroll operation\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 541,
   "secondPos" : 541,
+  "firstEndPos" : 554,
+  "secondEndPos" : 554
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The data defining a spatial scroll operation",
+  "secondLabel" : "/// The data defining a spatial scroll operation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 563,
+  "secondPos" : 563,
+  "firstEndPos" : 611,
+  "secondEndPos" : 611
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 620,
+  "secondPos" : 620,
   "firstEndPos" : 634,
   "secondEndPos" : 634
 }, {
@@ -1783,12 +1860,133 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Perform a spatial scroll action\n        /// </summary>\n        /// \"obj\" : The object requesting the performance of a spatial scroll action\n        /// <param name=\"node\">The node on which to display & perform the spatial scroll</param>\n        /// <param name=\"startingPosition\">The initial position of the spatial scroll</param>\n        /// <param name=\"currentPosition\">The current/updated position of the spatial scroll</param>\n        /// <param name=\"repeatingScrollLengthRange\">The length at which a scroll action will return a repeating/looping value</param>\n        /// <param name=\"scrollableItemCount\">The number of items being scrolled through with this action</param>\n        /// <param name=\"maxItemCount\">The maximum number of items that can be scrolled through for this action</param>\n        /// <param name=\"centerVisuals\">If true, expand the scroll line visuals outward in both directions from the scroll start position</param>\n        /// <returns>The spatial scroll data for a single scroll action, but an individual caller object</returns>",
-  "secondLabel" : "/// <summary>\n        /// Perform a spatial scroll action\n        /// </summary>\n        /// \"obj\" : The object requesting the performance of a spatial scroll action\n        /// <param name=\"node\">The node on which to display & perform the spatial scroll</param>\n        /// <param name=\"startingPosition\">The initial position of the spatial scroll</param>\n        /// <param name=\"currentPosition\">The current/updated position of the spatial scroll</param>\n        /// <param name=\"repeatingScrollLengthRange\">The length at which a scroll action will return a repeating/looping value</param>\n        /// <param name=\"scrollableItemCount\">The number of items being scrolled through with this action</param>\n        /// <param name=\"maxItemCount\">The maximum number of items that can be scrolled through for this action</param>\n        /// <param name=\"centerVisuals\">If true, expand the scroll line visuals outward in both directions from the scroll start position</param>\n        /// <returns>The spatial scroll data for a single scroll action, but an individual caller object</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2488,
   "secondPos" : 2569,
+  "firstEndPos" : 2501,
+  "secondEndPos" : 2582
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Perform a spatial scroll action",
+  "secondLabel" : "/// Perform a spatial scroll action",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2510,
+  "secondPos" : 2591,
+  "firstEndPos" : 2545,
+  "secondEndPos" : 2626
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2554,
+  "secondPos" : 2635,
+  "firstEndPos" : 2568,
+  "secondEndPos" : 2649
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// \"obj\" : The object requesting the performance of a spatial scroll action",
+  "secondLabel" : "/// \"obj\" : The object requesting the performance of a spatial scroll action",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2577,
+  "secondPos" : 2658,
+  "firstEndPos" : 2653,
+  "secondEndPos" : 2734
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"node\">The node on which to display & perform the spatial scroll</param>",
+  "secondLabel" : "/// <param name=\"node\">The node on which to display & perform the spatial scroll</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2662,
+  "secondPos" : 2743,
+  "firstEndPos" : 2750,
+  "secondEndPos" : 2831
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"startingPosition\">The initial position of the spatial scroll</param>",
+  "secondLabel" : "/// <param name=\"startingPosition\">The initial position of the spatial scroll</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2759,
+  "secondPos" : 2840,
+  "firstEndPos" : 2844,
+  "secondEndPos" : 2925
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"currentPosition\">The current/updated position of the spatial scroll</param>",
+  "secondLabel" : "/// <param name=\"currentPosition\">The current/updated position of the spatial scroll</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2853,
+  "secondPos" : 2934,
+  "firstEndPos" : 2945,
+  "secondEndPos" : 3026
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"repeatingScrollLengthRange\">The length at which a scroll action will return a repeating/looping value</param>",
+  "secondLabel" : "/// <param name=\"repeatingScrollLengthRange\">The length at which a scroll action will return a repeating/looping value</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2954,
+  "secondPos" : 3035,
+  "firstEndPos" : 3080,
+  "secondEndPos" : 3161
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"scrollableItemCount\">The number of items being scrolled through with this action</param>",
+  "secondLabel" : "/// <param name=\"scrollableItemCount\">The number of items being scrolled through with this action</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3089,
+  "secondPos" : 3170,
+  "firstEndPos" : 3194,
+  "secondEndPos" : 3275
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"maxItemCount\">The maximum number of items that can be scrolled through for this action</param>",
+  "secondLabel" : "/// <param name=\"maxItemCount\">The maximum number of items that can be scrolled through for this action</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3203,
+  "secondPos" : 3284,
+  "firstEndPos" : 3314,
+  "secondEndPos" : 3395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"centerVisuals\">If true, expand the scroll line visuals outward in both directions from the scroll start position</param>",
+  "secondLabel" : "/// <param name=\"centerVisuals\">If true, expand the scroll line visuals outward in both directions from the scroll start position</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3323,
+  "secondPos" : 3404,
+  "firstEndPos" : 3460,
+  "secondEndPos" : 3541
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The spatial scroll data for a single scroll action, but an individual caller object</returns>",
+  "secondLabel" : "/// <returns>The spatial scroll data for a single scroll action, but an individual caller object</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3469,
+  "secondPos" : 3550,
   "firstEndPos" : 3575,
   "secondEndPos" : 3656
 }, {
@@ -2740,12 +2938,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// End a spatial scrolling action for a given caller\n        /// </summary>\n        /// \"obj\" : The caller whose spatial scroll action will be ended",
-  "secondLabel" : "/// <summary>\n        /// End a spatial scrolling action for a given caller\n        /// </summary>\n        /// \"obj\" : The caller whose spatial scroll action will be ended",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4069,
   "secondPos" : 4180,
+  "firstEndPos" : 4082,
+  "secondEndPos" : 4193
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// End a spatial scrolling action for a given caller",
+  "secondLabel" : "/// End a spatial scrolling action for a given caller",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4091,
+  "secondPos" : 4202,
+  "firstEndPos" : 4144,
+  "secondEndPos" : 4255
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4153,
+  "secondPos" : 4264,
+  "firstEndPos" : 4167,
+  "secondEndPos" : 4278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// \"obj\" : The caller whose spatial scroll action will be ended",
+  "secondLabel" : "/// \"obj\" : The caller whose spatial scroll action will be ended",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4176,
+  "secondPos" : 4287,
   "firstEndPos" : 4240,
   "secondEndPos" : 4351
 }, {

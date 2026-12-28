@@ -595,12 +595,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Simple signaling solution for debug and testing.\n    /// This is based on https://github.com/bengreenier/node-dss\n    /// and SHOULD NOT BE USED FOR PRODUCTION.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Simple signaling solution for debug and testing.\n    /// This is based on https://github.com/bengreenier/node-dss\n    /// and SHOULD NOT BE USED FOR PRODUCTION.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 201,
   "secondPos" : 201,
+  "firstEndPos" : 214,
+  "secondEndPos" : 214
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Simple signaling solution for debug and testing.",
+  "secondLabel" : "/// Simple signaling solution for debug and testing.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 219,
+  "secondPos" : 219,
+  "firstEndPos" : 271,
+  "secondEndPos" : 271
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is based on https://github.com/bengreenier/node-dss",
+  "secondLabel" : "/// This is based on https://github.com/bengreenier/node-dss",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 276,
+  "secondPos" : 276,
+  "firstEndPos" : 336,
+  "secondEndPos" : 336
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and SHOULD NOT BE USED FOR PRODUCTION.",
+  "secondLabel" : "/// and SHOULD NOT BE USED FOR PRODUCTION.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 341,
+  "secondPos" : 341,
+  "firstEndPos" : 383,
+  "secondEndPos" : 383
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 388,
+  "secondPos" : 388,
   "firstEndPos" : 402,
   "secondEndPos" : 402
 }, {
@@ -716,12 +760,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The id of the <see cref=\"PlayerPrefs\"/> key that we cache the last connected target id under\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The id of the <see cref=\"PlayerPrefs\"/> key that we cache the last connected target id under\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 466,
   "secondPos" : 461,
+  "firstEndPos" : 479,
+  "secondEndPos" : 474
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The id of the <see cref=\"PlayerPrefs\"/> key that we cache the last connected target id under",
+  "secondLabel" : "/// The id of the <see cref=\"PlayerPrefs\"/> key that we cache the last connected target id under",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 488,
+  "secondPos" : 483,
+  "firstEndPos" : 584,
+  "secondEndPos" : 579
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 593,
+  "secondPos" : 588,
   "firstEndPos" : 607,
   "secondEndPos" : 602
 }, {
@@ -892,12 +958,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The peer event frontend instance that we will control\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The underlying peer\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 678,
   "secondPos" : 2181,
+  "firstEndPos" : 691,
+  "secondEndPos" : 2194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 766,
+  "secondPos" : 2235,
   "firstEndPos" : 780,
   "secondEndPos" : 2249
 }, {
@@ -969,12 +1046,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The text field in which we display the device name\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The text field in which we display the device name\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 901,
   "secondPos" : 673,
+  "firstEndPos" : 914,
+  "secondEndPos" : 686
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The text field in which we display the device name",
+  "secondLabel" : "/// The text field in which we display the device name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 923,
+  "secondPos" : 695,
+  "firstEndPos" : 977,
+  "secondEndPos" : 749
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 986,
+  "secondPos" : 758,
   "firstEndPos" : 1000,
   "secondEndPos" : 772
 }, {
@@ -1299,12 +1398,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The text input field in which we accept the target device name\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The text input field in which we accept the target device name\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1161,
   "secondPos" : 933,
+  "firstEndPos" : 1174,
+  "secondEndPos" : 946
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The text input field in which we accept the target device name",
+  "secondLabel" : "/// The text input field in which we accept the target device name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1183,
+  "secondPos" : 955,
+  "firstEndPos" : 1249,
+  "secondEndPos" : 1021
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1258,
+  "secondPos" : 1030,
   "firstEndPos" : 1272,
   "secondEndPos" : 1044
 }, {
@@ -1541,12 +1662,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The button that generates an offer to a given target\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The button that generates an offer to a given target\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1407,
   "secondPos" : 1179,
+  "firstEndPos" : 1420,
+  "secondEndPos" : 1192
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The button that generates an offer to a given target",
+  "secondLabel" : "/// The button that generates an offer to a given target",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1429,
+  "secondPos" : 1201,
+  "firstEndPos" : 1485,
+  "secondEndPos" : 1257
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1494,
+  "secondPos" : 1266,
   "firstEndPos" : 1508,
   "secondEndPos" : 1280
 }, {
@@ -1783,12 +1926,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The https://github.com/bengreenier/node-dss HTTP service address to connect to\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The https://github.com/bengreenier/node-dss HTTP service address to connect to\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1633,
   "secondPos" : 1405,
+  "firstEndPos" : 1646,
+  "secondEndPos" : 1418
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The https://github.com/bengreenier/node-dss HTTP service address to connect to",
+  "secondLabel" : "/// The https://github.com/bengreenier/node-dss HTTP service address to connect to",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1655,
+  "secondPos" : 1427,
+  "firstEndPos" : 1737,
+  "secondEndPos" : 1509
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1746,
+  "secondPos" : 1518,
   "firstEndPos" : 1760,
   "secondEndPos" : 1532
 }, {
@@ -2025,12 +2190,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The interval (in ms) that the server is polled at\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The interval (in ms) that the server is polled at\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1866,
   "secondPos" : 1638,
+  "firstEndPos" : 1879,
+  "secondEndPos" : 1651
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The interval (in ms) that the server is polled at",
+  "secondLabel" : "/// The interval (in ms) that the server is polled at",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1888,
+  "secondPos" : 1660,
+  "firstEndPos" : 1941,
+  "secondEndPos" : 1713
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1950,
+  "secondPos" : 1722,
   "firstEndPos" : 1964,
   "secondEndPos" : 1736
 }, {
@@ -2553,12 +2740,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal timing helper\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal timing helper\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2198,
   "secondPos" : 1970,
+  "firstEndPos" : 2211,
+  "secondEndPos" : 1983
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal timing helper",
+  "secondLabel" : "/// Internal timing helper",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2220,
+  "secondPos" : 1992,
+  "firstEndPos" : 2246,
+  "secondEndPos" : 2018
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2255,
+  "secondPos" : 2027,
   "firstEndPos" : 2269,
   "secondEndPos" : 2041
 }, {
@@ -2674,12 +2883,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal last poll response status flag\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal last poll response status flag\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2329,
   "secondPos" : 2101,
+  "firstEndPos" : 2342,
+  "secondEndPos" : 2114
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal last poll response status flag",
+  "secondLabel" : "/// Internal last poll response status flag",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2351,
+  "secondPos" : 2123,
+  "firstEndPos" : 2394,
+  "secondEndPos" : 2166
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2403,
+  "secondPos" : 2175,
   "firstEndPos" : 2417,
   "secondEndPos" : 2189
 }, {
@@ -2806,12 +3037,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unity Engine Start() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Unity Engine Start() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2472,
   "secondPos" : 2244,
+  "firstEndPos" : 2485,
+  "secondEndPos" : 2257
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity Engine Start() hook",
+  "secondLabel" : "/// Unity Engine Start() hook",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2494,
+  "secondPos" : 2266,
+  "firstEndPos" : 2523,
+  "secondEndPos" : 2295
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2532,
+  "secondPos" : 2304,
+  "firstEndPos" : 2546,
+  "secondEndPos" : 2318
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2555,
+  "secondPos" : 2327,
+  "firstEndPos" : 2568,
+  "secondEndPos" : 2340
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html",
+  "secondLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Start.html",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2577,
+  "secondPos" : 2349,
+  "firstEndPos" : 2646,
+  "secondEndPos" : 2418
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2655,
+  "secondPos" : 2427,
   "firstEndPos" : 2669,
   "secondEndPos" : 2441
 }, {
@@ -6370,12 +6656,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal helper for sending http data to the dss server using POST\n        /// </summary>\n        /// <param name=\"msg\">the message to send</param>",
-  "secondLabel" : "/// <summary>\n        /// Internal helper for sending http data to the dss server using POST\n        /// </summary>\n        /// <param name=\"msg\">the message to send</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6121,
   "secondPos" : 5785,
+  "firstEndPos" : 6134,
+  "secondEndPos" : 5798
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal helper for sending http data to the dss server using POST",
+  "secondLabel" : "/// Internal helper for sending http data to the dss server using POST",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6143,
+  "secondPos" : 5807,
+  "firstEndPos" : 6213,
+  "secondEndPos" : 5877
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6222,
+  "secondPos" : 5886,
+  "firstEndPos" : 6236,
+  "secondEndPos" : 5900
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"msg\">the message to send</param>",
+  "secondLabel" : "/// <param name=\"msg\">the message to send</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6245,
+  "secondPos" : 5909,
   "firstEndPos" : 6294,
   "secondEndPos" : 5958
 }, {
@@ -8097,12 +8416,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal coroutine helper for receiving HTTP data from the DSS server using GET\n        /// and processing it as needed\n        /// </summary>\n        /// <returns>the message</returns>",
-  "secondLabel" : "/// <summary>\n        /// Internal coroutine helper for receiving HTTP data from the DSS server using GET\n        /// and processing it as needed\n        /// </summary>\n        /// <returns>the message</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6873,
   "secondPos" : 6537,
+  "firstEndPos" : 6886,
+  "secondEndPos" : 6550
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal coroutine helper for receiving HTTP data from the DSS server using GET",
+  "secondLabel" : "/// Internal coroutine helper for receiving HTTP data from the DSS server using GET",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6895,
+  "secondPos" : 6559,
+  "firstEndPos" : 6978,
+  "secondEndPos" : 6642
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and processing it as needed",
+  "secondLabel" : "/// and processing it as needed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6987,
+  "secondPos" : 6651,
+  "firstEndPos" : 7018,
+  "secondEndPos" : 6682
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7027,
+  "secondPos" : 6691,
+  "firstEndPos" : 7041,
+  "secondEndPos" : 6705
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>the message</returns>",
+  "secondLabel" : "/// <returns>the message</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7050,
+  "secondPos" : 6714,
   "firstEndPos" : 7084,
   "secondEndPos" : 6748
 }, {
@@ -13652,12 +14015,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unity Engine Update() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Unity Engine Update() hook\n        /// </summary>\n        /// <remarks>\n        /// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10441,
   "secondPos" : 10077,
+  "firstEndPos" : 10454,
+  "secondEndPos" : 10090
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity Engine Update() hook",
+  "secondLabel" : "/// Unity Engine Update() hook",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10463,
+  "secondPos" : 10099,
+  "firstEndPos" : 10493,
+  "secondEndPos" : 10129
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10502,
+  "secondPos" : 10138,
+  "firstEndPos" : 10516,
+  "secondEndPos" : 10152
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10525,
+  "secondPos" : 10161,
+  "firstEndPos" : 10538,
+  "secondEndPos" : 10174
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html",
+  "secondLabel" : "/// https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10547,
+  "secondPos" : 10183,
+  "firstEndPos" : 10617,
+  "secondEndPos" : 10253
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10626,
+  "secondPos" : 10262,
   "firstEndPos" : 10640,
   "secondEndPos" : 10276
 }, {

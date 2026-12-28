@@ -474,12 +474,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Camera settings provider for use with Windows Mixed Reality.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Camera settings provider for use with Windows Mixed Reality.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 244,
   "secondPos" : 244,
+  "firstEndPos" : 257,
+  "secondEndPos" : 257
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Camera settings provider for use with Windows Mixed Reality.",
+  "secondLabel" : "/// Camera settings provider for use with Windows Mixed Reality.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 262,
+  "secondPos" : 262,
+  "firstEndPos" : 326,
+  "secondEndPos" : 326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 331,
+  "secondPos" : 331,
   "firstEndPos" : 345,
   "secondEndPos" : 345
 }, {
@@ -1035,12 +1057,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>\n        /// <param name=\"name\">Friendly name of the provider.</param>\n        /// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>\n        /// <param name=\"profile\">The provider's configuration profile.</param>",
-  "secondLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>\n        /// <param name=\"name\">Friendly name of the provider.</param>\n        /// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>\n        /// <param name=\"profile\">The provider's configuration profile.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 764,
   "secondPos" : 811,
+  "firstEndPos" : 777,
+  "secondEndPos" : 824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor.",
+  "secondLabel" : "/// Constructor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 786,
+  "secondPos" : 833,
+  "firstEndPos" : 802,
+  "secondEndPos" : 849
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 811,
+  "secondPos" : 858,
+  "firstEndPos" : 825,
+  "secondEndPos" : 872
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>",
+  "secondLabel" : "/// <param name=\"cameraSystem\">The instance of the camera system which is managing this provider.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 834,
+  "secondPos" : 881,
+  "firstEndPos" : 939,
+  "secondEndPos" : 986
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"name\">Friendly name of the provider.</param>",
+  "secondLabel" : "/// <param name=\"name\">Friendly name of the provider.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 948,
+  "secondPos" : 995,
+  "firstEndPos" : 1009,
+  "secondEndPos" : 1056
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>",
+  "secondLabel" : "/// <param name=\"priority\">Provider priority. Used to determine order of instantiation.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1018,
+  "secondPos" : 1065,
+  "firstEndPos" : 1113,
+  "secondEndPos" : 1160
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"profile\">The provider's configuration profile.</param>",
+  "secondLabel" : "/// <param name=\"profile\">The provider's configuration profile.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1122,
+  "secondPos" : 1169,
   "firstEndPos" : 1193,
   "secondEndPos" : 1240
 }, {
@@ -4830,12 +4918,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adds and initializes the reprojection updater component.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adds and initializes the reprojection updater component.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3382,
   "secondPos" : 4773,
+  "firstEndPos" : 3395,
+  "secondEndPos" : 4786
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adds and initializes the reprojection updater component.",
+  "secondLabel" : "/// Adds and initializes the reprojection updater component.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3404,
+  "secondPos" : 4795,
+  "firstEndPos" : 3464,
+  "secondEndPos" : 4855
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3473,
+  "secondPos" : 4864,
   "firstEndPos" : 3487,
   "secondEndPos" : 4878
 }, {
@@ -5512,12 +5622,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Uninitializes and removes the reprojection updater component.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Uninitializes and removes the reprojection updater component.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3861,
   "secondPos" : 5252,
+  "firstEndPos" : 3874,
+  "secondEndPos" : 5265
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Uninitializes and removes the reprojection updater component.",
+  "secondLabel" : "/// Uninitializes and removes the reprojection updater component.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3883,
+  "secondPos" : 5274,
+  "firstEndPos" : 3948,
+  "secondEndPos" : 5339
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3957,
+  "secondPos" : 5348,
   "firstEndPos" : 3971,
   "secondEndPos" : 5362
 }, {
@@ -5963,12 +6095,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adds and initializes the ProjectionOverride component.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adds and initializes the ProjectionOverride component.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4247,
   "secondPos" : 5638,
+  "firstEndPos" : 4260,
+  "secondEndPos" : 5651
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adds and initializes the ProjectionOverride component.",
+  "secondLabel" : "/// Adds and initializes the ProjectionOverride component.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4269,
+  "secondPos" : 5660,
+  "firstEndPos" : 4327,
+  "secondEndPos" : 5718
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4336,
+  "secondPos" : 5727,
   "firstEndPos" : 4350,
   "secondEndPos" : 5741
 }, {
@@ -6711,12 +6865,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Uninitializes and removes the ProjectionOverride component.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Uninitializes and removes the ProjectionOverride component.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4731,
   "secondPos" : 6122,
+  "firstEndPos" : 4744,
+  "secondEndPos" : 6135
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Uninitializes and removes the ProjectionOverride component.",
+  "secondLabel" : "/// Uninitializes and removes the ProjectionOverride component.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4753,
+  "secondPos" : 6144,
+  "firstEndPos" : 4816,
+  "secondEndPos" : 6207
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4825,
+  "secondPos" : 6216,
   "firstEndPos" : 4839,
   "secondEndPos" : 6230
 }, {
@@ -7162,12 +7338,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Override the camera's projection matrices for a smaller field of view,\n        /// but rendered content will have more detail. See <see href=\"https://docs.microsoft.com/en-us/hololens/hololens2-display\">Reading Mode</see> documentation.\n        /// While this will work on all Windows Mixed Reality platforms, this\n        /// is primarily useful on HoloLens 2 hardware.\n        /// If holograms are not stable, change the Stereo Rendering Mode from\n        /// \"Single Pass Instanced\" to \"Multi Pass\" to work around a bug in Unity.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Override the camera's projection matrices for a smaller field of view,\n        /// but rendered content will have more detail. See <see href=\"https://docs.microsoft.com/en-us/hololens/hololens2-display\">Reading Mode</see> documentation.\n        /// While this will work on all Windows Mixed Reality platforms, this\n        /// is primarily useful on HoloLens 2 hardware.\n        /// If holograms are not stable, change the Stereo Rendering Mode from\n        /// \"Single Pass Instanced\" to \"Multi Pass\" to work around a bug in Unity.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5112,
   "secondPos" : 3566,
+  "firstEndPos" : 5125,
+  "secondEndPos" : 3579
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Override the camera's projection matrices for a smaller field of view,",
+  "secondLabel" : "/// Override the camera's projection matrices for a smaller field of view,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5134,
+  "secondPos" : 3588,
+  "firstEndPos" : 5208,
+  "secondEndPos" : 3662
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// but rendered content will have more detail. See <see href=\"https://docs.microsoft.com/en-us/hololens/hololens2-display\">Reading Mode</see> documentation.",
+  "secondLabel" : "/// but rendered content will have more detail. See <see href=\"https://docs.microsoft.com/en-us/hololens/hololens2-display\">Reading Mode</see> documentation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5217,
+  "secondPos" : 3671,
+  "firstEndPos" : 5374,
+  "secondEndPos" : 3828
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// While this will work on all Windows Mixed Reality platforms, this",
+  "secondLabel" : "/// While this will work on all Windows Mixed Reality platforms, this",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5383,
+  "secondPos" : 3837,
+  "firstEndPos" : 5452,
+  "secondEndPos" : 3906
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// is primarily useful on HoloLens 2 hardware.",
+  "secondLabel" : "/// is primarily useful on HoloLens 2 hardware.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5461,
+  "secondPos" : 3915,
+  "firstEndPos" : 5508,
+  "secondEndPos" : 3962
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If holograms are not stable, change the Stereo Rendering Mode from",
+  "secondLabel" : "/// If holograms are not stable, change the Stereo Rendering Mode from",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5517,
+  "secondPos" : 3971,
+  "firstEndPos" : 5587,
+  "secondEndPos" : 4041
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// \"Single Pass Instanced\" to \"Multi Pass\" to work around a bug in Unity.",
+  "secondLabel" : "/// \"Single Pass Instanced\" to \"Multi Pass\" to work around a bug in Unity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5596,
+  "secondPos" : 4050,
+  "firstEndPos" : 5670,
+  "secondEndPos" : 4124
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5679,
+  "secondPos" : 4133,
   "firstEndPos" : 5693,
   "secondEndPos" : 4147
 }, {

@@ -760,12 +760,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Helper class providing some static utility functions for <see cref=\"BoundsControl\"/> <see cref=\"BoundsControlHandlesBase\">handles</see>/>\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Helper class providing some static utility functions for <see cref=\"BoundsControl\"/> <see cref=\"BoundsControlHandlesBase\">handles</see>/>\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 403,
   "secondPos" : 403,
+  "firstEndPos" : 416,
+  "secondEndPos" : 416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper class providing some static utility functions for <see cref=\"BoundsControl\"/> <see cref=\"BoundsControlHandlesBase\">handles</see>/>",
+  "secondLabel" : "/// Helper class providing some static utility functions for <see cref=\"BoundsControl\"/> <see cref=\"BoundsControlHandlesBase\">handles</see>/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 421,
+  "secondPos" : 421,
+  "firstEndPos" : 562,
+  "secondEndPos" : 562
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 567,
+  "secondPos" : 567,
   "firstEndPos" : 581,
   "secondEndPos" : 581
 }, {
@@ -4467,12 +4489,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add all common components to a corner or rotate affordance\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Add all common components to a corner or rotate affordance\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2195,
   "secondPos" : 2337,
+  "firstEndPos" : 2208,
+  "secondEndPos" : 2350
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add all common components to a corner or rotate affordance",
+  "secondLabel" : "/// Add all common components to a corner or rotate affordance",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2217,
+  "secondPos" : 2359,
+  "firstEndPos" : 2279,
+  "secondEndPos" : 2421
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2288,
+  "secondPos" : 2430,
   "firstEndPos" : 2302,
   "secondEndPos" : 2444
 }, {
@@ -7415,12 +7459,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates the default material for bounds control handles\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Creates the default material for bounds control handles\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3687,
   "secondPos" : 3784,
+  "firstEndPos" : 3700,
+  "secondEndPos" : 3797
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates the default material for bounds control handles",
+  "secondLabel" : "/// Creates the default material for bounds control handles",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3709,
+  "secondPos" : 3806,
+  "firstEndPos" : 3768,
+  "secondEndPos" : 3865
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3777,
+  "secondPos" : 3874,
   "firstEndPos" : 3791,
   "secondEndPos" : 3888
 }, {
@@ -7800,12 +7866,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calculates an array of corner points out of the given bounds\n        /// </summary>\n        /// <param name=\"bounds\">bounds of the box</param>\n        /// <param name=\"positions\">calculated corner points</param>",
-  "secondLabel" : "/// <summary>\n        /// Calculates an array of corner points out of the given bounds\n        /// </summary>\n        /// <param name=\"bounds\">bounds of the box</param>\n        /// <param name=\"positions\">calculated corner points</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3953,
   "secondPos" : 4050,
+  "firstEndPos" : 3966,
+  "secondEndPos" : 4063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates an array of corner points out of the given bounds",
+  "secondLabel" : "/// Calculates an array of corner points out of the given bounds",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3975,
+  "secondPos" : 4072,
+  "firstEndPos" : 4039,
+  "secondEndPos" : 4136
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4048,
+  "secondPos" : 4145,
+  "firstEndPos" : 4062,
+  "secondEndPos" : 4159
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"bounds\">bounds of the box</param>",
+  "secondLabel" : "/// <param name=\"bounds\">bounds of the box</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4071,
+  "secondPos" : 4168,
+  "firstEndPos" : 4121,
+  "secondEndPos" : 4218
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"positions\">calculated corner points</param>",
+  "secondLabel" : "/// <param name=\"positions\">calculated corner points</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4130,
+  "secondPos" : 4227,
   "firstEndPos" : 4190,
   "secondEndPos" : 4287
 }, {
@@ -10550,12 +10660,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Flattens the given extents according to the passed flattenAxis. The flattenAxis value will be replaced by flattenValue\n        /// </summary>\n        /// <param name=\"extents\">The original extents (unflattened)</param>\n        /// <param name=\"flattenAxis\">The axis to flatten</param>\n        /// <param name=\"flattenValue\">The value to flatten the flattenAxis to</param>\n        /// <returns>new extents with flattened axis</returns>",
-  "secondLabel" : "/// <summary>\n        /// Flattens the given extents according to the passed flattenAxis. The flattenAxis value will be replaced by flattenValue\n        /// </summary>\n        /// <param name=\"extents\">The original extents (unflattened)</param>\n        /// <param name=\"flattenAxis\">The axis to flatten</param>\n        /// <param name=\"flattenValue\">The value to flatten the flattenAxis to</param>\n        /// <returns>new extents with flattened axis</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5040,
   "secondPos" : 5137,
+  "firstEndPos" : 5053,
+  "secondEndPos" : 5150
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Flattens the given extents according to the passed flattenAxis. The flattenAxis value will be replaced by flattenValue",
+  "secondLabel" : "/// Flattens the given extents according to the passed flattenAxis. The flattenAxis value will be replaced by flattenValue",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5062,
+  "secondPos" : 5159,
+  "firstEndPos" : 5184,
+  "secondEndPos" : 5281
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5193,
+  "secondPos" : 5290,
+  "firstEndPos" : 5207,
+  "secondEndPos" : 5304
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"extents\">The original extents (unflattened)</param>",
+  "secondLabel" : "/// <param name=\"extents\">The original extents (unflattened)</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5216,
+  "secondPos" : 5313,
+  "firstEndPos" : 5284,
+  "secondEndPos" : 5381
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"flattenAxis\">The axis to flatten</param>",
+  "secondLabel" : "/// <param name=\"flattenAxis\">The axis to flatten</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5293,
+  "secondPos" : 5390,
+  "firstEndPos" : 5350,
+  "secondEndPos" : 5447
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"flattenValue\">The value to flatten the flattenAxis to</param>",
+  "secondLabel" : "/// <param name=\"flattenValue\">The value to flatten the flattenAxis to</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5359,
+  "secondPos" : 5456,
+  "firstEndPos" : 5437,
+  "secondEndPos" : 5534
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>new extents with flattened axis</returns>",
+  "secondLabel" : "/// <returns>new extents with flattened axis</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5446,
+  "secondPos" : 5543,
   "firstEndPos" : 5500,
   "secondEndPos" : 5597
 }, {
@@ -13003,12 +13179,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Util function for retrieving a position for the given edge index of a box\n        /// This method makes sure all visual components are having the same definition of edges / corners\n        /// </summary>\n        /// <param name=\"linkIndex\">Index of the edge the position is queried for</param>\n        /// <param name=\"cornerPoints\">Corner points array of the box</param>\n        /// <returns>center position of link</returns>",
-  "secondLabel" : "/// <summary>\n        /// Util function for retrieving a position for the given edge index of a box\n        /// This method makes sure all visual components are having the same definition of edges / corners\n        /// </summary>\n        /// <param name=\"linkIndex\">Index of the edge the position is queried for</param>\n        /// <param name=\"cornerPoints\">Corner points array of the box</param>\n        /// <returns>center position of link</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6744,
   "secondPos" : 6841,
+  "firstEndPos" : 6757,
+  "secondEndPos" : 6854
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Util function for retrieving a position for the given edge index of a box",
+  "secondLabel" : "/// Util function for retrieving a position for the given edge index of a box",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6766,
+  "secondPos" : 6863,
+  "firstEndPos" : 6843,
+  "secondEndPos" : 6940
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This method makes sure all visual components are having the same definition of edges / corners",
+  "secondLabel" : "/// This method makes sure all visual components are having the same definition of edges / corners",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6852,
+  "secondPos" : 6949,
+  "firstEndPos" : 6950,
+  "secondEndPos" : 7047
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6959,
+  "secondPos" : 7056,
+  "firstEndPos" : 6973,
+  "secondEndPos" : 7070
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"linkIndex\">Index of the edge the position is queried for</param>",
+  "secondLabel" : "/// <param name=\"linkIndex\">Index of the edge the position is queried for</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6982,
+  "secondPos" : 7079,
+  "firstEndPos" : 7063,
+  "secondEndPos" : 7160
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"cornerPoints\">Corner points array of the box</param>",
+  "secondLabel" : "/// <param name=\"cornerPoints\">Corner points array of the box</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7072,
+  "secondPos" : 7169,
+  "firstEndPos" : 7141,
+  "secondEndPos" : 7238
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>center position of link</returns>",
+  "secondLabel" : "/// <returns>center position of link</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7150,
+  "secondPos" : 7247,
   "firstEndPos" : 7196,
   "secondEndPos" : 7293
 }, {

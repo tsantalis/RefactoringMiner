@@ -342,12 +342,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The AssetLoader plugin should load at the Main Menu,\n    /// when all the asset bundles have been loaded.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The AssetLoader plugin should load Instantly,\n    /// while resources are being loaded.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 110,
   "secondPos" : 110,
+  "firstEndPos" : 123,
+  "secondEndPos" : 123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The AssetLoader plugin should load at the Main Menu,",
+  "secondLabel" : "/// The AssetLoader plugin should load Instantly,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 128,
+  "secondPos" : 128,
+  "firstEndPos" : 184,
+  "secondEndPos" : 177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242,
+  "secondPos" : 224,
   "firstEndPos" : 256,
   "secondEndPos" : 238
 }, {
@@ -716,12 +738,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Full path to the KerbalVR AssetBundle file.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// List of AssetBundle file paths to load.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 390,
   "secondPos" : 372,
+  "firstEndPos" : 403,
+  "secondEndPos" : 385
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 468,
+  "secondPos" : 446,
   "firstEndPos" : 482,
   "secondEndPos" : 460
 }, {

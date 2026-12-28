@@ -79905,12 +79905,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Spawn a tool on a tool stack for a specific device (e.g. right hand).\n\t/// </summary>\n\t/// <param name=\"toolType\">The tool to spawn</param>\n\t/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>\n\t/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not \n\t/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>\n\t/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
-  "secondLabel" : "/// <summary>\n\t/// Spawn a tool on a tool stack for a specific device (e.g. right hand).\n\t/// </summary>\n\t/// <param name=\"toolType\">The tool to spawn</param>\n\t/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>\n\t/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not \n\t/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>\n\t/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 31078,
   "secondPos" : 30263,
+  "firstEndPos" : 31091,
+  "secondEndPos" : 30276
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Spawn a tool on a tool stack for a specific device (e.g. right hand).",
+  "secondLabel" : "/// Spawn a tool on a tool stack for a specific device (e.g. right hand).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31093,
+  "secondPos" : 30278,
+  "firstEndPos" : 31166,
+  "secondEndPos" : 30351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31168,
+  "secondPos" : 30353,
+  "firstEndPos" : 31182,
+  "secondEndPos" : 30367
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"toolType\">The tool to spawn</param>",
+  "secondLabel" : "/// <param name=\"toolType\">The tool to spawn</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31184,
+  "secondPos" : 30369,
+  "firstEndPos" : 31236,
+  "secondEndPos" : 30421
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>",
+  "secondLabel" : "/// <param name=\"usedDevices\">A list of the used devices coming from the action map</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31238,
+  "secondPos" : 30423,
+  "firstEndPos" : 31329,
+  "secondEndPos" : 30514
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not ",
+  "secondLabel" : "/// <param name=\"device\">The input device whose tool stack the tool should be spawned on (optional). If not ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31331,
+  "secondPos" : 30516,
+  "firstEndPos" : 31439,
+  "secondEndPos" : 30624
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>",
+  "secondLabel" : "/// specified, then it uses the action map to determine which devices the tool should be spawned on.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31441,
+  "secondPos" : 30626,
+  "firstEndPos" : 31549,
+  "secondEndPos" : 30734
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
+  "secondLabel" : "/// <returns> Returns tool that was spawned or null if the spawn failed.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31551,
+  "secondPos" : 30736,
   "firstEndPos" : 31633,
   "secondEndPos" : 30818
 }, {
@@ -127194,12 +127271,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Re-use DefaultProxyRay and strip off objects and components not needed for MiniWorldRays\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Re-use DefaultProxyRay and strip off objects and components not needed for MiniWorldRays\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 49520,
   "secondPos" : 48175,
+  "firstEndPos" : 49533,
+  "secondEndPos" : 48188
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Re-use DefaultProxyRay and strip off objects and components not needed for MiniWorldRays",
+  "secondLabel" : "/// Re-use DefaultProxyRay and strip off objects and components not needed for MiniWorldRays",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 49535,
+  "secondPos" : 48190,
+  "firstEndPos" : 49627,
+  "secondEndPos" : 48282
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 49629,
+  "secondPos" : 48284,
   "firstEndPos" : 49643,
   "secondEndPos" : 48298
 }, {

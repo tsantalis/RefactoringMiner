@@ -1563,12 +1563,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The Mixed Reality Toolkit's specific implementation of the <see cref=\"IMixedRealityInputSystem\"/>\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The Mixed Reality Toolkit's specific implementation of the <see cref=\"IMixedRealityInputSystem\"/>\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 637,
   "secondPos" : 637,
+  "firstEndPos" : 650,
+  "secondEndPos" : 650
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Mixed Reality Toolkit's specific implementation of the <see cref=\"IMixedRealityInputSystem\"/>",
+  "secondLabel" : "/// The Mixed Reality Toolkit's specific implementation of the <see cref=\"IMixedRealityInputSystem\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 655,
+  "secondPos" : 655,
+  "firstEndPos" : 756,
+  "secondEndPos" : 756
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 761,
+  "secondPos" : 761,
   "firstEndPos" : 775,
   "secondEndPos" : 775
 }, {
@@ -1706,12 +1728,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"profile\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"profile\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 875,
   "secondPos" : 875,
+  "firstEndPos" : 888,
+  "secondEndPos" : 888
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor.",
+  "secondLabel" : "/// Constructor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 897,
+  "secondPos" : 897,
+  "firstEndPos" : 913,
+  "secondEndPos" : 913
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 922,
+  "secondPos" : 922,
+  "firstEndPos" : 936,
+  "secondEndPos" : 936
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"profile\"></param>",
+  "secondLabel" : "/// <param name=\"profile\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 945,
+  "secondPos" : 945,
   "firstEndPos" : 979,
   "secondEndPos" : 979
 }, {
@@ -7877,12 +7932,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <inheritdoc />\n        /// <remarks>\n        /// Input system is critical, so should be processed before all other managers\n        /// </remarks>",
-  "secondLabel" : "/// <inheritdoc />\n        /// <remarks>\n        /// Input system is critical, so should be processed before all other managers\n        /// </remarks>",
+  "firstLabel" : "/// <inheritdoc />",
+  "secondLabel" : "/// <inheritdoc />",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4175,
   "secondPos" : 4175,
+  "firstEndPos" : 4193,
+  "secondEndPos" : 4193
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4202,
+  "secondPos" : 4202,
+  "firstEndPos" : 4215,
+  "secondEndPos" : 4215
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Input system is critical, so should be processed before all other managers",
+  "secondLabel" : "/// Input system is critical, so should be processed before all other managers",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4224,
+  "secondPos" : 4224,
+  "firstEndPos" : 4302,
+  "secondEndPos" : 4302
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4311,
+  "secondPos" : 4311,
   "firstEndPos" : 4325,
   "secondEndPos" : 4325
 }, {
@@ -22980,12 +23068,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Register a <see cref=\"GameObject\"/> to listen to events that will receive all input events, regardless\n        /// of which other <see cref=\"GameObject\"/>s might have handled the event beforehand.\n        /// </summary>\n        /// <remarks>Useful for listening to events when the <see cref=\"GameObject\"/> is currently not being raycasted against by the <see cref=\"FocusProvider\"/>.</remarks>\n        /// <param name=\"listener\">Listener to add.</param>",
-  "secondLabel" : "/// <summary>\n        /// Register a <see cref=\"GameObject\"/> to listen to events that will receive all input events, regardless\n        /// of which other <see cref=\"GameObject\"/>s might have handled the event beforehand.\n        /// </summary>\n        /// <remarks>Useful for listening to events when the <see cref=\"GameObject\"/> is currently not being raycasted against by the <see cref=\"FocusProvider\"/>.</remarks>\n        /// <param name=\"listener\">Listener to add.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12947,
   "secondPos" : 12947,
+  "firstEndPos" : 12960,
+  "secondEndPos" : 12960
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Register a <see cref=\"GameObject\"/> to listen to events that will receive all input events, regardless",
+  "secondLabel" : "/// Register a <see cref=\"GameObject\"/> to listen to events that will receive all input events, regardless",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12969,
+  "secondPos" : 12969,
+  "firstEndPos" : 13075,
+  "secondEndPos" : 13075
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// of which other <see cref=\"GameObject\"/>s might have handled the event beforehand.",
+  "secondLabel" : "/// of which other <see cref=\"GameObject\"/>s might have handled the event beforehand.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13084,
+  "secondPos" : 13084,
+  "firstEndPos" : 13169,
+  "secondEndPos" : 13169
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13178,
+  "secondPos" : 13178,
+  "firstEndPos" : 13192,
+  "secondEndPos" : 13192
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Useful for listening to events when the <see cref=\"GameObject\"/> is currently not being raycasted against by the <see cref=\"FocusProvider\"/>.</remarks>",
+  "secondLabel" : "/// <remarks>Useful for listening to events when the <see cref=\"GameObject\"/> is currently not being raycasted against by the <see cref=\"FocusProvider\"/>.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13201,
+  "secondPos" : 13201,
+  "firstEndPos" : 13365,
+  "secondEndPos" : 13365
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"listener\">Listener to add.</param>",
+  "secondLabel" : "/// <param name=\"listener\">Listener to add.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13374,
+  "secondPos" : 13374,
   "firstEndPos" : 13425,
   "secondEndPos" : 13425
 }, {
@@ -23299,12 +23442,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unregister a <see cref=\"GameObject\"/> from listening to input events.\n        /// </summary>\n        /// <param name=\"listener\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Unregister a <see cref=\"GameObject\"/> from listening to input events.\n        /// </summary>\n        /// <param name=\"listener\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13551,
   "secondPos" : 13551,
+  "firstEndPos" : 13564,
+  "secondEndPos" : 13564
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unregister a <see cref=\"GameObject\"/> from listening to input events.",
+  "secondLabel" : "/// Unregister a <see cref=\"GameObject\"/> from listening to input events.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13573,
+  "secondPos" : 13573,
+  "firstEndPos" : 13646,
+  "secondEndPos" : 13646
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13655,
+  "secondPos" : 13655,
+  "firstEndPos" : 13669,
+  "secondEndPos" : 13669
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"listener\"></param>",
+  "secondLabel" : "/// <param name=\"listener\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13678,
+  "secondPos" : 13678,
   "firstEndPos" : 13713,
   "secondEndPos" : 13713
 }, {
@@ -23684,12 +23860,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Push a disabled input state onto the input manager.\n        /// While input is disabled no events will be sent out and the cursor displays\n        /// a waiting animation.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Push a disabled input state onto the input manager.\n        /// While input is disabled no events will be sent out and the cursor displays\n        /// a waiting animation.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13938,
   "secondPos" : 13938,
+  "firstEndPos" : 13951,
+  "secondEndPos" : 13951
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Push a disabled input state onto the input manager.",
+  "secondLabel" : "/// Push a disabled input state onto the input manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13960,
+  "secondPos" : 13960,
+  "firstEndPos" : 14015,
+  "secondEndPos" : 14015
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// While input is disabled no events will be sent out and the cursor displays",
+  "secondLabel" : "/// While input is disabled no events will be sent out and the cursor displays",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14024,
+  "secondPos" : 14024,
+  "firstEndPos" : 14102,
+  "secondEndPos" : 14102
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// a waiting animation.",
+  "secondLabel" : "/// a waiting animation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14111,
+  "secondPos" : 14111,
+  "firstEndPos" : 14135,
+  "secondEndPos" : 14135
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14144,
+  "secondPos" : 14144,
   "firstEndPos" : 14158,
   "secondEndPos" : 14158
 }, {
@@ -24355,12 +24575,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Pop disabled input state. When the last disabled state is \n        /// popped off the stack input will be re-enabled.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Pop disabled input state. When the last disabled state is \n        /// popped off the stack input will be re-enabled.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14497,
   "secondPos" : 14497,
+  "firstEndPos" : 14510,
+  "secondEndPos" : 14510
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Pop disabled input state. When the last disabled state is ",
+  "secondLabel" : "/// Pop disabled input state. When the last disabled state is ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14519,
+  "secondPos" : 14519,
+  "firstEndPos" : 14581,
+  "secondEndPos" : 14581
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// popped off the stack input will be re-enabled.",
+  "secondLabel" : "/// popped off the stack input will be re-enabled.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14590,
+  "secondPos" : 14590,
+  "firstEndPos" : 14640,
+  "secondEndPos" : 14640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14649,
+  "secondPos" : 14649,
   "firstEndPos" : 14663,
   "secondEndPos" : 14663
 }, {
@@ -25257,12 +25510,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clear the input disable stack, which will immediately re-enable input.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Clear the input disable stack, which will immediately re-enable input.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15107,
   "secondPos" : 15107,
+  "firstEndPos" : 15120,
+  "secondEndPos" : 15120
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clear the input disable stack, which will immediately re-enable input.",
+  "secondLabel" : "/// Clear the input disable stack, which will immediately re-enable input.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15129,
+  "secondPos" : 15129,
+  "firstEndPos" : 15203,
+  "secondEndPos" : 15203
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15212,
+  "secondPos" : 15212,
   "firstEndPos" : 15226,
   "secondEndPos" : 15226
 }, {
@@ -26093,12 +26368,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Push a game object into the modal input stack. Any input handlers\n        /// on the game object are given priority to input events before any focused objects.\n        /// </summary>\n        /// <param name=\"inputHandler\">The input handler to push</param>",
-  "secondLabel" : "/// <summary>\n        /// Push a game object into the modal input stack. Any input handlers\n        /// on the game object are given priority to input events before any focused objects.\n        /// </summary>\n        /// <param name=\"inputHandler\">The input handler to push</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15704,
   "secondPos" : 15704,
+  "firstEndPos" : 15717,
+  "secondEndPos" : 15717
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Push a game object into the modal input stack. Any input handlers",
+  "secondLabel" : "/// Push a game object into the modal input stack. Any input handlers",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15726,
+  "secondPos" : 15726,
+  "firstEndPos" : 15795,
+  "secondEndPos" : 15795
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// on the game object are given priority to input events before any focused objects.",
+  "secondLabel" : "/// on the game object are given priority to input events before any focused objects.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15804,
+  "secondPos" : 15804,
+  "firstEndPos" : 15889,
+  "secondEndPos" : 15889
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15898,
+  "secondPos" : 15898,
+  "firstEndPos" : 15912,
+  "secondEndPos" : 15912
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"inputHandler\">The input handler to push</param>",
+  "secondLabel" : "/// <param name=\"inputHandler\">The input handler to push</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15921,
+  "secondPos" : 15921,
   "firstEndPos" : 15985,
   "secondEndPos" : 15985
 }, {
@@ -26390,12 +26709,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove the last game object from the modal input stack.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Remove the last game object from the modal input stack.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16130,
   "secondPos" : 16130,
+  "firstEndPos" : 16143,
+  "secondEndPos" : 16143
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove the last game object from the modal input stack.",
+  "secondLabel" : "/// Remove the last game object from the modal input stack.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16152,
+  "secondPos" : 16152,
+  "firstEndPos" : 16211,
+  "secondEndPos" : 16211
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16220,
+  "secondPos" : 16220,
   "firstEndPos" : 16234,
   "secondEndPos" : 16234
 }, {
@@ -26786,12 +27127,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clear all modal input handlers off the stack.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Clear all modal input handlers off the stack.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16418,
   "secondPos" : 16418,
+  "firstEndPos" : 16431,
+  "secondEndPos" : 16431
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clear all modal input handlers off the stack.",
+  "secondLabel" : "/// Clear all modal input handlers off the stack.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16440,
+  "secondPos" : 16440,
+  "firstEndPos" : 16489,
+  "secondEndPos" : 16489
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16498,
+  "secondPos" : 16498,
   "firstEndPos" : 16512,
   "secondEndPos" : 16512
 }, {
@@ -27094,12 +27457,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Push a game object into the fallback input stack. Any input handlers on\n        /// the game object are given input events when no modal or focused objects consume the event.\n        /// </summary>\n        /// <param name=\"inputHandler\">The input handler to push</param>",
-  "secondLabel" : "/// <summary>\n        /// Push a game object into the fallback input stack. Any input handlers on\n        /// the game object are given input events when no modal or focused objects consume the event.\n        /// </summary>\n        /// <param name=\"inputHandler\">The input handler to push</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16710,
   "secondPos" : 16710,
+  "firstEndPos" : 16723,
+  "secondEndPos" : 16723
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Push a game object into the fallback input stack. Any input handlers on",
+  "secondLabel" : "/// Push a game object into the fallback input stack. Any input handlers on",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16732,
+  "secondPos" : 16732,
+  "firstEndPos" : 16807,
+  "secondEndPos" : 16807
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the game object are given input events when no modal or focused objects consume the event.",
+  "secondLabel" : "/// the game object are given input events when no modal or focused objects consume the event.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16816,
+  "secondPos" : 16816,
+  "firstEndPos" : 16910,
+  "secondEndPos" : 16910
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16919,
+  "secondPos" : 16919,
+  "firstEndPos" : 16933,
+  "secondEndPos" : 16933
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"inputHandler\">The input handler to push</param>",
+  "secondLabel" : "/// <param name=\"inputHandler\">The input handler to push</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16942,
+  "secondPos" : 16942,
   "firstEndPos" : 17006,
   "secondEndPos" : 17006
 }, {
@@ -27391,12 +27798,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Remove the last game object from the fallback input stack.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Remove the last game object from the fallback input stack.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17157,
   "secondPos" : 17157,
+  "firstEndPos" : 17170,
+  "secondEndPos" : 17170
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Remove the last game object from the fallback input stack.",
+  "secondLabel" : "/// Remove the last game object from the fallback input stack.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17179,
+  "secondPos" : 17179,
+  "firstEndPos" : 17241,
+  "secondEndPos" : 17241
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17250,
+  "secondPos" : 17250,
   "firstEndPos" : 17264,
   "secondEndPos" : 17264
 }, {
@@ -27633,12 +28062,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clear all fallback input handlers off the stack.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Clear all fallback input handlers off the stack.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17378,
   "secondPos" : 17378,
+  "firstEndPos" : 17391,
+  "secondEndPos" : 17391
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clear all fallback input handlers off the stack.",
+  "secondLabel" : "/// Clear all fallback input handlers off the stack.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17400,
+  "secondPos" : 17400,
+  "firstEndPos" : 17452,
+  "secondEndPos" : 17452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17461,
+  "secondPos" : 17461,
   "firstEndPos" : 17475,
   "secondEndPos" : 17475
 }, {

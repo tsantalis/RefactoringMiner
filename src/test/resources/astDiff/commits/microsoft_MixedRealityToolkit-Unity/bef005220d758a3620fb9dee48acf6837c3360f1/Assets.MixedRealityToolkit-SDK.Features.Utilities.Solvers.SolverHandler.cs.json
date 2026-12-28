@@ -793,12 +793,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// This class handles the solver components that are attached to this <see cref=\"GameObject\"/>\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// This class handles the solver components that are attached to this <see cref=\"GameObject\"/>\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 395,
   "secondPos" : 395,
+  "firstEndPos" : 408,
+  "secondEndPos" : 408
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This class handles the solver components that are attached to this <see cref=\"GameObject\"/>",
+  "secondLabel" : "/// This class handles the solver components that are attached to this <see cref=\"GameObject\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 413,
+  "secondPos" : 413,
+  "firstEndPos" : 508,
+  "secondEndPos" : 508
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 513,
+  "secondPos" : 513,
   "firstEndPos" : 527,
   "secondEndPos" : 527
 }, {
@@ -1255,12 +1277,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Tracked object to calculate position and orientation from. If you want to manually override and use a scene object, use the TransformTarget field.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Tracked object to calculate position and orientation from. If you want to manually override and use a scene object, use the TransformTarget field.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 871,
   "secondPos" : 871,
+  "firstEndPos" : 884,
+  "secondEndPos" : 884
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Tracked object to calculate position and orientation from. If you want to manually override and use a scene object, use the TransformTarget field.",
+  "secondLabel" : "/// Tracked object to calculate position and orientation from. If you want to manually override and use a scene object, use the TransformTarget field.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 893,
+  "secondPos" : 893,
+  "firstEndPos" : 1043,
+  "secondEndPos" : 1043
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1052,
+  "secondPos" : 1052,
   "firstEndPos" : 1066,
   "secondEndPos" : 1066
 }, {
@@ -2058,12 +2102,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add an additional offset of the tracked object to base the solver on. Useful for tracking something like a halo position above your head or off the side of a controller.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Add an additional offset of the tracked object to base the solver on. Useful for tracking something like a halo position above your head or off the side of a controller.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1699,
   "secondPos" : 1699,
+  "firstEndPos" : 1712,
+  "secondEndPos" : 1712
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add an additional offset of the tracked object to base the solver on. Useful for tracking something like a halo position above your head or off the side of a controller.",
+  "secondLabel" : "/// Add an additional offset of the tracked object to base the solver on. Useful for tracking something like a halo position above your head or off the side of a controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1721,
+  "secondPos" : 1721,
+  "firstEndPos" : 1894,
+  "secondEndPos" : 1894
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1903,
+  "secondPos" : 1903,
   "firstEndPos" : 1917,
   "secondEndPos" : 1917
 }, {
@@ -2795,12 +2861,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add an additional rotation on top of the tracked object. Useful for tracking what is essentially the up or right/left vectors.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Add an additional rotation on top of the tracked object. Useful for tracking what is essentially the up or right/left vectors.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2408,
   "secondPos" : 2408,
+  "firstEndPos" : 2421,
+  "secondEndPos" : 2421
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add an additional rotation on top of the tracked object. Useful for tracking what is essentially the up or right/left vectors.",
+  "secondLabel" : "/// Add an additional rotation on top of the tracked object. Useful for tracking what is essentially the up or right/left vectors.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2430,
+  "secondPos" : 2430,
+  "firstEndPos" : 2560,
+  "secondEndPos" : 2560
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2569,
+  "secondPos" : 2569,
   "firstEndPos" : 2583,
   "secondEndPos" : 2583
 }, {
@@ -3532,12 +3620,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The target transform that the solvers will act upon.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The target transform that the solvers will act upon.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3099,
   "secondPos" : 3099,
+  "firstEndPos" : 3112,
+  "secondEndPos" : 3112
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The target transform that the solvers will act upon.",
+  "secondLabel" : "/// The target transform that the solvers will act upon.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3121,
+  "secondPos" : 3121,
+  "firstEndPos" : 3177,
+  "secondEndPos" : 3177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3186,
+  "secondPos" : 3186,
   "firstEndPos" : 3200,
   "secondEndPos" : 3200
 }, {
@@ -4170,12 +4280,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Whether or not this SolverHandler calls SolverUpdate() every frame. Only one SolverHandler should manage SolverUpdate(). This setting does not affect whether the Target Transform of this SolverHandler gets updated or not.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Whether or not this SolverHandler calls SolverUpdate() every frame. Only one SolverHandler should manage SolverUpdate(). This setting does not affect whether the Target Transform of this SolverHandler gets updated or not.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3672,
   "secondPos" : 3672,
+  "firstEndPos" : 3685,
+  "secondEndPos" : 3685
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Whether or not this SolverHandler calls SolverUpdate() every frame. Only one SolverHandler should manage SolverUpdate(). This setting does not affect whether the Target Transform of this SolverHandler gets updated or not.",
+  "secondLabel" : "/// Whether or not this SolverHandler calls SolverUpdate() every frame. Only one SolverHandler should manage SolverUpdate(). This setting does not affect whether the Target Transform of this SolverHandler gets updated or not.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3694,
+  "secondPos" : 3694,
+  "firstEndPos" : 3919,
+  "secondEndPos" : 3919
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3928,
+  "secondPos" : 3928,
   "firstEndPos" : 3942,
   "secondEndPos" : 3942
 }, {
@@ -4489,12 +4621,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The position the solver is trying to move to.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The position the solver is trying to move to.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4091,
   "secondPos" : 4091,
+  "firstEndPos" : 4104,
+  "secondEndPos" : 4104
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The position the solver is trying to move to.",
+  "secondLabel" : "/// The position the solver is trying to move to.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4113,
+  "secondPos" : 4113,
+  "firstEndPos" : 4162,
+  "secondEndPos" : 4162
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4171,
+  "secondPos" : 4171,
   "firstEndPos" : 4185,
   "secondEndPos" : 4185
 }, {
@@ -4654,12 +4808,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The rotation the solver is trying to rotate to.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The rotation the solver is trying to rotate to.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4245,
   "secondPos" : 4245,
+  "firstEndPos" : 4258,
+  "secondEndPos" : 4258
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The rotation the solver is trying to rotate to.",
+  "secondLabel" : "/// The rotation the solver is trying to rotate to.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4267,
+  "secondPos" : 4267,
+  "firstEndPos" : 4318,
+  "secondEndPos" : 4318
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4327,
+  "secondPos" : 4327,
   "firstEndPos" : 4341,
   "secondEndPos" : 4341
 }, {
@@ -4819,12 +4995,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The scale the solver is trying to scale to.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The scale the solver is trying to scale to.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4404,
   "secondPos" : 4404,
+  "firstEndPos" : 4417,
+  "secondEndPos" : 4417
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The scale the solver is trying to scale to.",
+  "secondLabel" : "/// The scale the solver is trying to scale to.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4426,
+  "secondPos" : 4426,
+  "firstEndPos" : 4473,
+  "secondEndPos" : 4473
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4482,
+  "secondPos" : 4482,
   "firstEndPos" : 4496,
   "secondEndPos" : 4496
 }, {
@@ -4984,12 +5182,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Alternate scale.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Alternate scale.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4553,
   "secondPos" : 4553,
+  "firstEndPos" : 4566,
+  "secondEndPos" : 4566
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Alternate scale.",
+  "secondLabel" : "/// Alternate scale.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4575,
+  "secondPos" : 4575,
+  "firstEndPos" : 4595,
+  "secondEndPos" : 4595
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4604,
+  "secondPos" : 4604,
   "firstEndPos" : 4618,
   "secondEndPos" : 4618
 }, {
@@ -5149,12 +5369,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The timestamp the solvers will use to calculate with.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The timestamp the solvers will use to calculate with.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4682,
   "secondPos" : 4682,
+  "firstEndPos" : 4695,
+  "secondEndPos" : 4695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The timestamp the solvers will use to calculate with.",
+  "secondLabel" : "/// The timestamp the solvers will use to calculate with.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4704,
+  "secondPos" : 4704,
+  "firstEndPos" : 4761,
+  "secondEndPos" : 4761
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4770,
+  "secondPos" : 4770,
   "firstEndPos" : 4784,
   "secondEndPos" : 4784
 }, {
@@ -9439,12 +9681,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clears the transform target and attaches to the current <see cref=\"TrackedObjectToReference\"/>.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Clears the transform target and attaches to the current <see cref=\"TrackedObjectToReference\"/>.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6813,
   "secondPos" : 6635,
+  "firstEndPos" : 6826,
+  "secondEndPos" : 6648
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clears the transform target and attaches to the current <see cref=\"TrackedObjectToReference\"/>.",
+  "secondLabel" : "/// Clears the transform target and attaches to the current <see cref=\"TrackedObjectToReference\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6835,
+  "secondPos" : 6657,
+  "firstEndPos" : 6934,
+  "secondEndPos" : 6756
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6943,
+  "secondPos" : 6765,
   "firstEndPos" : 6957,
   "secondEndPos" : 6779
 }, {

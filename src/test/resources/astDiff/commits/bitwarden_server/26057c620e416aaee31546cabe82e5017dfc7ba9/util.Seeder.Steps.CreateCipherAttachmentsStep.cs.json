@@ -705,12 +705,111 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Creates attachments for fixture ciphers that declare an <c>attachments</c> array.\n/// For each attachment this encrypts the bundled sample body,\n/// sets the attachment metadata on the in-memory <see cref=\"Core.Vault.Entities.Cipher\"/> (persisted by\n/// the BulkCommitter via <c>Cipher.Attachments</c>), and writes the encrypted blob to attachment storage.\n/// </summary>\n/// <remarks>\n/// A no-op when the fixture declares no attachments. A v2 (cipher-key-wrapped) attachment requires the host\n/// cipher to have been created with <see cref=\"CipherEncryptionType.CipherKey\"/> so <c>Cipher.Key</c> is populated.\n/// </remarks>",
-  "secondLabel" : "/// <summary>\n/// Creates attachments for fixture ciphers that declare an <c>attachments</c> array.\n/// For each attachment this encrypts the bundled sample body,\n/// sets the attachment metadata on the in-memory <see cref=\"Core.Vault.Entities.Cipher\"/> (persisted by\n/// the BulkCommitter via <c>Cipher.Attachments</c>), and writes the encrypted blob to attachment storage.\n/// </summary>\n/// <remarks>\n/// A no-op when the fixture declares no attachments. A v2 (cipher-key-wrapped) attachment requires the host\n/// cipher to have been created with <see cref=\"CipherEncryptionType.CipherKey\"/> so <c>Cipher.Key</c> is populated.\n/// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 166,
   "secondPos" : 166,
+  "firstEndPos" : 179,
+  "secondEndPos" : 179
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates attachments for fixture ciphers that declare an <c>attachments</c> array.",
+  "secondLabel" : "/// Creates attachments for fixture ciphers that declare an <c>attachments</c> array.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 180,
+  "secondPos" : 180,
+  "firstEndPos" : 265,
+  "secondEndPos" : 265
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// For each attachment this encrypts the bundled sample body,",
+  "secondLabel" : "/// For each attachment this encrypts the bundled sample body,",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 266,
+  "secondPos" : 266,
+  "firstEndPos" : 328,
+  "secondEndPos" : 328
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// sets the attachment metadata on the in-memory <see cref=\"Core.Vault.Entities.Cipher\"/> (persisted by",
+  "secondLabel" : "/// sets the attachment metadata on the in-memory <see cref=\"Core.Vault.Entities.Cipher\"/> (persisted by",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 329,
+  "secondPos" : 329,
+  "firstEndPos" : 433,
+  "secondEndPos" : 433
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the BulkCommitter via <c>Cipher.Attachments</c>), and writes the encrypted blob to attachment storage.",
+  "secondLabel" : "/// the BulkCommitter via <c>Cipher.Attachments</c>), and writes the encrypted blob to attachment storage.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 434,
+  "secondPos" : 434,
+  "firstEndPos" : 540,
+  "secondEndPos" : 540
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 541,
+  "secondPos" : 541,
+  "firstEndPos" : 555,
+  "secondEndPos" : 555
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 556,
+  "secondPos" : 556,
+  "firstEndPos" : 569,
+  "secondEndPos" : 569
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A no-op when the fixture declares no attachments. A v2 (cipher-key-wrapped) attachment requires the host",
+  "secondLabel" : "/// A no-op when the fixture declares no attachments. A v2 (cipher-key-wrapped) attachment requires the host",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 570,
+  "secondPos" : 570,
+  "firstEndPos" : 678,
+  "secondEndPos" : 678
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// cipher to have been created with <see cref=\"CipherEncryptionType.CipherKey\"/> so <c>Cipher.Key</c> is populated.",
+  "secondLabel" : "/// cipher to have been created with <see cref=\"CipherEncryptionType.CipherKey\"/> so <c>Cipher.Key</c> is populated.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 679,
+  "secondPos" : 679,
+  "firstEndPos" : 795,
+  "secondEndPos" : 795
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 796,
+  "secondPos" : 796,
   "firstEndPos" : 810,
   "secondEndPos" : 810
 }, {

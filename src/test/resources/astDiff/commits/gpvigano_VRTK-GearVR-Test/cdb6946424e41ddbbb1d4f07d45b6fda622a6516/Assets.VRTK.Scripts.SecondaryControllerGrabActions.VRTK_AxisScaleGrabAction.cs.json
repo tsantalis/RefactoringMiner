@@ -155,12 +155,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The Axis Scale Grab Action provides a mechanism to scale objects when they are grabbed with a secondary controller.\n    /// </summary>\n    /// <example>\n    /// `VRTK/Examples/043_Controller_SecondaryControllerActions` demonstrates the ability to grab an object with one controller and scale it by grabbing and pulling with the second controller.\n    /// </example>",
-  "secondLabel" : "/// <summary>\n    /// The Axis Scale Grab Action provides a mechanism to scale objects when they are grabbed with a secondary controller.\n    /// </summary>\n    /// <example>\n    /// `VRTK/Examples/043_Controller_SecondaryControllerActions` demonstrates the ability to grab an object with one controller and scale it by grabbing and pulling with the second controller.\n    /// </example>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 139,
   "secondPos" : 139,
+  "firstEndPos" : 152,
+  "secondEndPos" : 152
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Axis Scale Grab Action provides a mechanism to scale objects when they are grabbed with a secondary controller.",
+  "secondLabel" : "/// The Axis Scale Grab Action provides a mechanism to scale objects when they are grabbed with a secondary controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 157,
+  "secondPos" : 157,
+  "firstEndPos" : 276,
+  "secondEndPos" : 276
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 281,
+  "secondPos" : 281,
+  "firstEndPos" : 295,
+  "secondEndPos" : 295
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <example>",
+  "secondLabel" : "/// <example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 300,
+  "secondPos" : 300,
+  "firstEndPos" : 313,
+  "secondEndPos" : 313
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// `VRTK/Examples/043_Controller_SecondaryControllerActions` demonstrates the ability to grab an object with one controller and scale it by grabbing and pulling with the second controller.",
+  "secondLabel" : "/// `VRTK/Examples/043_Controller_SecondaryControllerActions` demonstrates the ability to grab an object with one controller and scale it by grabbing and pulling with the second controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 318,
+  "secondPos" : 318,
+  "firstEndPos" : 507,
+  "secondEndPos" : 507
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </example>",
+  "secondLabel" : "/// </example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 512,
+  "secondPos" : 512,
   "firstEndPos" : 526,
   "secondEndPos" : 526
 }, {
@@ -1156,12 +1211,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The Initalise method is used to set up the state of the secondary action when the object is initially grabbed by a secondary controller.\n        /// </summary>\n        /// <param name=\"currentGrabbdObject\">The Interactable Object script for the object currently being grabbed by the primary controller.</param>\n        /// <param name=\"currentPrimaryGrabbingObject\">The Interact Grab script for the object that is associated with the primary controller.</param>\n        /// <param name=\"currentSecondaryGrabbingObject\">The Interact Grab script for the object that is associated with the secondary controller.</param>\n        /// <param name=\"primaryGrabPoint\">The point on the object where the primary controller initially grabbed the object.</param>\n        /// <param name=\"secondaryGrabPoint\">The point on the object where the secondary controller initially grabbed the object.</param>",
-  "secondLabel" : "/// <summary>\n        /// The Initalise method is used to set up the state of the secondary action when the object is initially grabbed by a secondary controller.\n        /// </summary>\n        /// <param name=\"currentGrabbdObject\">The Interactable Object script for the object currently being grabbed by the primary controller.</param>\n        /// <param name=\"currentPrimaryGrabbingObject\">The Interact Grab script for the object that is associated with the primary controller.</param>\n        /// <param name=\"currentSecondaryGrabbingObject\">The Interact Grab script for the object that is associated with the secondary controller.</param>\n        /// <param name=\"primaryGrabPoint\">The point on the object where the primary controller initially grabbed the object.</param>\n        /// <param name=\"secondaryGrabPoint\">The point on the object where the secondary controller initially grabbed the object.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1005,
   "secondPos" : 1134,
+  "firstEndPos" : 1018,
+  "secondEndPos" : 1147
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The Initalise method is used to set up the state of the secondary action when the object is initially grabbed by a secondary controller.",
+  "secondLabel" : "/// The Initalise method is used to set up the state of the secondary action when the object is initially grabbed by a secondary controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1027,
+  "secondPos" : 1156,
+  "firstEndPos" : 1167,
+  "secondEndPos" : 1296
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1176,
+  "secondPos" : 1305,
+  "firstEndPos" : 1190,
+  "secondEndPos" : 1319
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"currentGrabbdObject\">The Interactable Object script for the object currently being grabbed by the primary controller.</param>",
+  "secondLabel" : "/// <param name=\"currentGrabbdObject\">The Interactable Object script for the object currently being grabbed by the primary controller.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1199,
+  "secondPos" : 1328,
+  "firstEndPos" : 1341,
+  "secondEndPos" : 1470
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"currentPrimaryGrabbingObject\">The Interact Grab script for the object that is associated with the primary controller.</param>",
+  "secondLabel" : "/// <param name=\"currentPrimaryGrabbingObject\">The Interact Grab script for the object that is associated with the primary controller.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1350,
+  "secondPos" : 1479,
+  "firstEndPos" : 1492,
+  "secondEndPos" : 1621
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"currentSecondaryGrabbingObject\">The Interact Grab script for the object that is associated with the secondary controller.</param>",
+  "secondLabel" : "/// <param name=\"currentSecondaryGrabbingObject\">The Interact Grab script for the object that is associated with the secondary controller.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1501,
+  "secondPos" : 1630,
+  "firstEndPos" : 1647,
+  "secondEndPos" : 1776
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"primaryGrabPoint\">The point on the object where the primary controller initially grabbed the object.</param>",
+  "secondLabel" : "/// <param name=\"primaryGrabPoint\">The point on the object where the primary controller initially grabbed the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1656,
+  "secondPos" : 1785,
+  "firstEndPos" : 1781,
+  "secondEndPos" : 1910
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"secondaryGrabPoint\">The point on the object where the secondary controller initially grabbed the object.</param>",
+  "secondLabel" : "/// <param name=\"secondaryGrabPoint\">The point on the object where the secondary controller initially grabbed the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1790,
+  "secondPos" : 1919,
   "firstEndPos" : 1919,
   "secondEndPos" : 2048
 }, {
@@ -1915,12 +2047,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The ProcessFixedUpdate method runs in every FixedUpdate on the Interactable Object whilst it is being grabbed by a secondary controller and performs the scaling action.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The ProcessFixedUpdate method runs in every FixedUpdate on the Interactable Object whilst it is being grabbed by a secondary controller and performs the scaling action.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2409,
   "secondPos" : 2538,
+  "firstEndPos" : 2422,
+  "secondEndPos" : 2551
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The ProcessFixedUpdate method runs in every FixedUpdate on the Interactable Object whilst it is being grabbed by a secondary controller and performs the scaling action.",
+  "secondLabel" : "/// The ProcessFixedUpdate method runs in every FixedUpdate on the Interactable Object whilst it is being grabbed by a secondary controller and performs the scaling action.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2431,
+  "secondPos" : 2560,
+  "firstEndPos" : 2603,
+  "secondEndPos" : 2732
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2612,
+  "secondPos" : 2741,
   "firstEndPos" : 2626,
   "secondEndPos" : 2755
 }, {

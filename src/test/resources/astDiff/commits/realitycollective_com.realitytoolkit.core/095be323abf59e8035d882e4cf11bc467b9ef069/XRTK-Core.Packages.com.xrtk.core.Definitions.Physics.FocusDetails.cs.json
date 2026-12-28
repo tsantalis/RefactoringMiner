@@ -276,12 +276,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Contains information about which game object has the focus currently.\n    /// Also contains information about the normal of that point.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Contains information about which game object has the focus currently.\n    /// Also contains information about the normal of that point.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 248,
   "secondPos" : 248,
+  "firstEndPos" : 261,
+  "secondEndPos" : 261
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Contains information about which game object has the focus currently.",
+  "secondLabel" : "/// Contains information about which game object has the focus currently.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 266,
+  "secondPos" : 266,
+  "firstEndPos" : 339,
+  "secondEndPos" : 339
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Also contains information about the normal of that point.",
+  "secondLabel" : "/// Also contains information about the normal of that point.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 344,
+  "secondPos" : 344,
+  "firstEndPos" : 405,
+  "secondEndPos" : 405
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 410,
+  "secondPos" : 410,
   "firstEndPos" : 424,
   "secondEndPos" : 424
 }, {
@@ -364,12 +397,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Distance along the ray until a hit, or until the end of the ray if no hit\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Distance along the ray until a hit, or until the end of the ray if no hit\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 470,
   "secondPos" : 470,
+  "firstEndPos" : 483,
+  "secondEndPos" : 483
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Distance along the ray until a hit, or until the end of the ray if no hit",
+  "secondLabel" : "/// Distance along the ray until a hit, or until the end of the ray if no hit",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 492,
+  "secondPos" : 492,
+  "firstEndPos" : 569,
+  "secondEndPos" : 569
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 578,
+  "secondPos" : 578,
   "firstEndPos" : 592,
   "secondEndPos" : 592
 }, {
@@ -529,12 +584,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The hit point of the raycast.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The hit point of the raycast.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 649,
   "secondPos" : 649,
+  "firstEndPos" : 662,
+  "secondEndPos" : 662
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The hit point of the raycast.",
+  "secondLabel" : "/// The hit point of the raycast.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 671,
+  "secondPos" : 671,
+  "firstEndPos" : 704,
+  "secondEndPos" : 704
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 713,
+  "secondPos" : 713,
   "firstEndPos" : 727,
   "secondEndPos" : 727
 }, {
@@ -694,12 +771,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The normal of the raycast.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The normal of the raycast.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 780,
+  "secondPos" : 783,
+  "firstEndPos" : 793,
+  "secondEndPos" : 796
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The hit point of the raycast in local space in relation to the focused object.",
+  "secondLabel" : "/// The hit point of the raycast in local space in relation to the focused object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 802,
+  "secondPos" : 805,
+  "firstEndPos" : 884,
+  "secondEndPos" : 887
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 893,
+  "secondPos" : 896,
+  "firstEndPos" : 907,
+  "secondEndPos" : 910
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 970,
   "secondPos" : 976,
+  "firstEndPos" : 983,
+  "secondEndPos" : 989
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The normal of the raycast.",
+  "secondLabel" : "/// The normal of the raycast.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 992,
+  "secondPos" : 998,
+  "firstEndPos" : 1022,
+  "secondEndPos" : 1028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1031,
+  "secondPos" : 1037,
   "firstEndPos" : 1045,
   "secondEndPos" : 1051
 }, {
@@ -859,12 +991,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The normal of the raycast in local space in relation to the focused object.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The normal of the raycast in local space in relation to the focused object.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1099,
   "secondPos" : 1105,
+  "firstEndPos" : 1112,
+  "secondEndPos" : 1118
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The normal of the raycast in local space in relation to the focused object.",
+  "secondLabel" : "/// The normal of the raycast in local space in relation to the focused object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1121,
+  "secondPos" : 1127,
+  "firstEndPos" : 1200,
+  "secondEndPos" : 1206
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1209,
+  "secondPos" : 1215,
   "firstEndPos" : 1223,
   "secondEndPos" : 1229
 }, {
@@ -1024,12 +1178,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The object hit by the last raycast.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The object hit by the last raycast.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1287,
   "secondPos" : 1293,
+  "firstEndPos" : 1300,
+  "secondEndPos" : 1306
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The object hit by the last raycast.",
+  "secondLabel" : "/// The object hit by the last raycast.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1309,
+  "secondPos" : 1315,
+  "firstEndPos" : 1348,
+  "secondEndPos" : 1354
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1357,
+  "secondPos" : 1363,
   "firstEndPos" : 1371,
   "secondEndPos" : 1377
 }, {
@@ -1189,12 +1365,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The last raycast hit info.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The last raycast hit info.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1428,
   "secondPos" : 1434,
+  "firstEndPos" : 1441,
+  "secondEndPos" : 1447
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The last raycast hit info.",
+  "secondLabel" : "/// The last raycast hit info.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1450,
+  "secondPos" : 1456,
+  "firstEndPos" : 1480,
+  "secondEndPos" : 1486
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1489,
+  "secondPos" : 1495,
   "firstEndPos" : 1503,
   "secondEndPos" : 1509
 }, {
@@ -1354,12 +1552,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The last raycast hit info for graphic raycast\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The last raycast hit info for graphic raycast\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1568,
   "secondPos" : 1574,
+  "firstEndPos" : 1581,
+  "secondEndPos" : 1587
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The last raycast hit info for graphic raycast",
+  "secondLabel" : "/// The last raycast hit info for graphic raycast",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1590,
+  "secondPos" : 1596,
+  "firstEndPos" : 1639,
+  "secondEndPos" : 1645
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1648,
+  "secondPos" : 1654,
   "firstEndPos" : 1662,
   "secondEndPos" : 1668
 }, {

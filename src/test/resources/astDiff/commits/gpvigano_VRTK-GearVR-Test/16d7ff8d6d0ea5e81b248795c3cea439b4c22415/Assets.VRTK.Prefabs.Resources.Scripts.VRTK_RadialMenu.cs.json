@@ -683,12 +683,122 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// This adds a UI element into the world space that can be dropped into a Controller object and used to create and use Radial Menus from the touchpad.\n    /// </summary>\n    /// <remarks>\n    /// If the RadialMenu is placed inside a controller, it will automatically find a `VRTK_ControllerEvents` in its parent to use at the input. However, a `VRTK_ControllerEvents` can be defined explicitly by setting the `Events` parameter of the `Radial Menu Controller` script also attached to the prefab.\n    ///\n    /// The RadialMenu can also be placed inside a `VRTK_InteractableObject` for the RadialMenu to be anchored to a world object instead of the controller. The `Events Manager` parameter will automatically be set if the RadialMenu is a child of an InteractableObject, but it can also be set manually in the inspector. Additionally, for the RadialMenu to be anchored in the world, the `RadialMenuController` script in the prefab must be replaced with `VRTK_IndependentRadialMenuController`. See the script information for further details on making the RadialMenu independent of the controllers.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/030_Controls_RadialTouchpadMenu` displays a radial menu for each controller. The left controller uses the `Hide On Release` variable, so it will only be visible if the left touchpad is being touched. It also uses the `Execute On Unclick` variable to delay execution until the touchpad button is unclicked. The example scene also contains a demonstration of anchoring the RadialMenu to an interactable cube instead of a controller.\n    /// </example>",
-  "secondLabel" : "/// <summary>\n    /// This adds a UI element into the world space that can be dropped into a Controller object and used to create and use Radial Menus from the touchpad.\n    /// </summary>\n    /// <remarks>\n    /// If the RadialMenu is placed inside a controller, it will automatically find a `VRTK_ControllerEvents` in its parent to use at the input. However, a `VRTK_ControllerEvents` can be defined explicitly by setting the `Events` parameter of the `Radial Menu Controller` script also attached to the prefab.\n    ///\n    /// The RadialMenu can also be placed inside a `VRTK_InteractableObject` for the RadialMenu to be anchored to a world object instead of the controller. The `Events Manager` parameter will automatically be set if the RadialMenu is a child of an InteractableObject, but it can also be set manually in the inspector. Additionally, for the RadialMenu to be anchored in the world, the `RadialMenuController` script in the prefab must be replaced with `VRTK_IndependentRadialMenuController`. See the script information for further details on making the RadialMenu independent of the controllers.\n    /// </remarks>\n    /// <example>\n    /// `VRTK/Examples/030_Controls_RadialTouchpadMenu` displays a radial menu for each controller. The left controller uses the `Hide On Release` variable, so it will only be visible if the left touchpad is being touched. It also uses the `Execute On Unclick` variable to delay execution until the touchpad button is unclicked. The example scene also contains a demonstration of anchoring the RadialMenu to an interactable cube instead of a controller.\n    /// </example>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 300,
   "secondPos" : 300,
+  "firstEndPos" : 313,
+  "secondEndPos" : 313
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This adds a UI element into the world space that can be dropped into a Controller object and used to create and use Radial Menus from the touchpad.",
+  "secondLabel" : "/// This adds a UI element into the world space that can be dropped into a Controller object and used to create and use Radial Menus from the touchpad.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 318,
+  "secondPos" : 318,
+  "firstEndPos" : 469,
+  "secondEndPos" : 469
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 474,
+  "secondPos" : 474,
+  "firstEndPos" : 488,
+  "secondEndPos" : 488
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 493,
+  "secondPos" : 493,
+  "firstEndPos" : 506,
+  "secondEndPos" : 506
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If the RadialMenu is placed inside a controller, it will automatically find a `VRTK_ControllerEvents` in its parent to use at the input. However, a `VRTK_ControllerEvents` can be defined explicitly by setting the `Events` parameter of the `Radial Menu Controller` script also attached to the prefab.",
+  "secondLabel" : "/// If the RadialMenu is placed inside a controller, it will automatically find a `VRTK_ControllerEvents` in its parent to use at the input. However, a `VRTK_ControllerEvents` can be defined explicitly by setting the `Events` parameter of the `Radial Menu Controller` script also attached to the prefab.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 511,
+  "secondPos" : 511,
+  "firstEndPos" : 814,
+  "secondEndPos" : 814
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 819,
+  "secondPos" : 819,
+  "firstEndPos" : 822,
+  "secondEndPos" : 822
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The RadialMenu can also be placed inside a `VRTK_InteractableObject` for the RadialMenu to be anchored to a world object instead of the controller. The `Events Manager` parameter will automatically be set if the RadialMenu is a child of an InteractableObject, but it can also be set manually in the inspector. Additionally, for the RadialMenu to be anchored in the world, the `RadialMenuController` script in the prefab must be replaced with `VRTK_IndependentRadialMenuController`. See the script information for further details on making the RadialMenu independent of the controllers.",
+  "secondLabel" : "/// The RadialMenu can also be placed inside a `VRTK_InteractableObject` for the RadialMenu to be anchored to a world object instead of the controller. The `Events Manager` parameter will automatically be set if the RadialMenu is a child of an InteractableObject, but it can also be set manually in the inspector. Additionally, for the RadialMenu to be anchored in the world, the `RadialMenuController` script in the prefab must be replaced with `VRTK_IndependentRadialMenuController`. See the script information for further details on making the RadialMenu independent of the controllers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 827,
+  "secondPos" : 827,
+  "firstEndPos" : 1416,
+  "secondEndPos" : 1416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1421,
+  "secondPos" : 1421,
+  "firstEndPos" : 1435,
+  "secondEndPos" : 1435
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <example>",
+  "secondLabel" : "/// <example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1440,
+  "secondPos" : 1440,
+  "firstEndPos" : 1453,
+  "secondEndPos" : 1453
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// `VRTK/Examples/030_Controls_RadialTouchpadMenu` displays a radial menu for each controller. The left controller uses the `Hide On Release` variable, so it will only be visible if the left touchpad is being touched. It also uses the `Execute On Unclick` variable to delay execution until the touchpad button is unclicked. The example scene also contains a demonstration of anchoring the RadialMenu to an interactable cube instead of a controller.",
+  "secondLabel" : "/// `VRTK/Examples/030_Controls_RadialTouchpadMenu` displays a radial menu for each controller. The left controller uses the `Hide On Release` variable, so it will only be visible if the left touchpad is being touched. It also uses the `Execute On Unclick` variable to delay execution until the touchpad button is unclicked. The example scene also contains a demonstration of anchoring the RadialMenu to an interactable cube instead of a controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1458,
+  "secondPos" : 1458,
+  "firstEndPos" : 1907,
+  "secondEndPos" : 1907
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </example>",
+  "secondLabel" : "/// </example>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1912,
+  "secondPos" : 1912,
   "firstEndPos" : 1926,
   "secondEndPos" : 1926
 }, {
@@ -6271,12 +6381,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The HoverButton method is used to set the button hover at a given angle.\n        /// </summary>\n        /// <param name=\"angle\">The angle on the radial menu.</param>",
-  "secondLabel" : "/// <summary>\n        /// The HoverButton method is used to set the button hover at a given angle.\n        /// </summary>\n        /// <param name=\"angle\">The angle on the radial menu.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4800,
   "secondPos" : 4800,
+  "firstEndPos" : 4813,
+  "secondEndPos" : 4813
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The HoverButton method is used to set the button hover at a given angle.",
+  "secondLabel" : "/// The HoverButton method is used to set the button hover at a given angle.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4822,
+  "secondPos" : 4822,
+  "firstEndPos" : 4898,
+  "secondEndPos" : 4898
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4907,
+  "secondPos" : 4907,
+  "firstEndPos" : 4921,
+  "secondEndPos" : 4921
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"angle\">The angle on the radial menu.</param>",
+  "secondLabel" : "/// <param name=\"angle\">The angle on the radial menu.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4930,
+  "secondPos" : 4930,
   "firstEndPos" : 4991,
   "secondEndPos" : 4991
 }, {
@@ -6623,12 +6766,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The ClickButton method is used to set the button click at a given angle.\n        /// </summary>\n        /// <param name=\"angle\">The angle on the radial menu.</param>",
-  "secondLabel" : "/// <summary>\n        /// The ClickButton method is used to set the button click at a given angle.\n        /// </summary>\n        /// <param name=\"angle\">The angle on the radial menu.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5130,
   "secondPos" : 5130,
+  "firstEndPos" : 5143,
+  "secondEndPos" : 5143
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The ClickButton method is used to set the button click at a given angle.",
+  "secondLabel" : "/// The ClickButton method is used to set the button click at a given angle.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5152,
+  "secondPos" : 5152,
+  "firstEndPos" : 5228,
+  "secondEndPos" : 5228
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5237,
+  "secondPos" : 5237,
+  "firstEndPos" : 5251,
+  "secondEndPos" : 5251
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"angle\">The angle on the radial menu.</param>",
+  "secondLabel" : "/// <param name=\"angle\">The angle on the radial menu.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5260,
+  "secondPos" : 5260,
   "firstEndPos" : 5321,
   "secondEndPos" : 5321
 }, {
@@ -6975,12 +7151,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The UnClickButton method is used to set the button unclick at a given angle.\n        /// </summary>\n        /// <param name=\"angle\">The angle on the radial menu.</param>",
-  "secondLabel" : "/// <summary>\n        /// The UnClickButton method is used to set the button unclick at a given angle.\n        /// </summary>\n        /// <param name=\"angle\">The angle on the radial menu.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5458,
   "secondPos" : 5458,
+  "firstEndPos" : 5471,
+  "secondEndPos" : 5471
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The UnClickButton method is used to set the button unclick at a given angle.",
+  "secondLabel" : "/// The UnClickButton method is used to set the button unclick at a given angle.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5480,
+  "secondPos" : 5480,
+  "firstEndPos" : 5560,
+  "secondEndPos" : 5560
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5569,
+  "secondPos" : 5569,
+  "firstEndPos" : 5583,
+  "secondEndPos" : 5583
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"angle\">The angle on the radial menu.</param>",
+  "secondLabel" : "/// <param name=\"angle\">The angle on the radial menu.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5592,
+  "secondPos" : 5592,
   "firstEndPos" : 5653,
   "secondEndPos" : 5653
 }, {
@@ -7327,12 +7536,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The ToggleMenu method is used to show or hide the radial menu.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The ToggleMenu method is used to show or hide the radial menu.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5794,
   "secondPos" : 5794,
+  "firstEndPos" : 5807,
+  "secondEndPos" : 5807
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The ToggleMenu method is used to show or hide the radial menu.",
+  "secondLabel" : "/// The ToggleMenu method is used to show or hide the radial menu.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5816,
+  "secondPos" : 5816,
+  "firstEndPos" : 5882,
+  "secondEndPos" : 5882
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5891,
+  "secondPos" : 5891,
   "firstEndPos" : 5905,
   "secondEndPos" : 5905
 }, {
@@ -7800,12 +8031,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The StopTouching method is used to stop touching the menu.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The StopTouching method is used to stop touching the menu.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6134,
   "secondPos" : 6134,
+  "firstEndPos" : 6147,
+  "secondEndPos" : 6147
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The StopTouching method is used to stop touching the menu.",
+  "secondLabel" : "/// The StopTouching method is used to stop touching the menu.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6156,
+  "secondPos" : 6156,
+  "firstEndPos" : 6218,
+  "secondEndPos" : 6218
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6227,
+  "secondPos" : 6227,
   "firstEndPos" : 6241,
   "secondEndPos" : 6241
 }, {
@@ -8878,12 +9131,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The ShowMenu method is used to show the menu.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The ShowMenu method is used to show the menu.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6655,
   "secondPos" : 6668,
+  "firstEndPos" : 6668,
+  "secondEndPos" : 6681
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The ShowMenu method is used to show the menu.",
+  "secondLabel" : "/// The ShowMenu method is used to show the menu.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6677,
+  "secondPos" : 6690,
+  "firstEndPos" : 6726,
+  "secondEndPos" : 6739
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6735,
+  "secondPos" : 6748,
   "firstEndPos" : 6749,
   "secondEndPos" : 6762
 }, {
@@ -9516,12 +9791,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetButton method is used to get a button from the menu.\n        /// </summary>\n        /// <param name=\"id\">The id of the button to retrieve.</param>\n        /// <returns>The found radial menu button.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetButton method is used to get a button from the menu.\n        /// </summary>\n        /// <param name=\"id\">The id of the button to retrieve.</param>\n        /// <returns>The found radial menu button.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7012,
   "secondPos" : 7025,
+  "firstEndPos" : 7025,
+  "secondEndPos" : 7038
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetButton method is used to get a button from the menu.",
+  "secondLabel" : "/// The GetButton method is used to get a button from the menu.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7034,
+  "secondPos" : 7047,
+  "firstEndPos" : 7097,
+  "secondEndPos" : 7110
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7106,
+  "secondPos" : 7119,
+  "firstEndPos" : 7120,
+  "secondEndPos" : 7133
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"id\">The id of the button to retrieve.</param>",
+  "secondLabel" : "/// <param name=\"id\">The id of the button to retrieve.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7129,
+  "secondPos" : 7142,
+  "firstEndPos" : 7191,
+  "secondEndPos" : 7204
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The found radial menu button.</returns>",
+  "secondLabel" : "/// <returns>The found radial menu button.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7200,
+  "secondPos" : 7213,
   "firstEndPos" : 7252,
   "secondEndPos" : 7265
 }, {
@@ -10011,12 +10330,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The HideMenu method is used to hide the menu.\n        /// </summary>\n        /// <param name=\"force\">If true then the menu is always hidden.</param>",
-  "secondLabel" : "/// <summary>\n        /// The HideMenu method is used to hide the menu.\n        /// </summary>\n        /// <param name=\"force\">If true then the menu is always hidden.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7465,
   "secondPos" : 7478,
+  "firstEndPos" : 7478,
+  "secondEndPos" : 7491
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The HideMenu method is used to hide the menu.",
+  "secondLabel" : "/// The HideMenu method is used to hide the menu.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7487,
+  "secondPos" : 7500,
+  "firstEndPos" : 7536,
+  "secondEndPos" : 7549
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7545,
+  "secondPos" : 7558,
+  "firstEndPos" : 7559,
+  "secondEndPos" : 7572
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"force\">If true then the menu is always hidden.</param>",
+  "secondLabel" : "/// <param name=\"force\">If true then the menu is always hidden.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7568,
+  "secondPos" : 7581,
   "firstEndPos" : 7639,
   "secondEndPos" : 7652
 }, {
@@ -10759,12 +11111,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The RegenerateButtons method creates all the button arcs and populates them with desired icons.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The RegenerateButtons method creates all the button arcs and populates them with desired icons.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7940,
   "secondPos" : 7953,
+  "firstEndPos" : 7953,
+  "secondEndPos" : 7966
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The RegenerateButtons method creates all the button arcs and populates them with desired icons.",
+  "secondLabel" : "/// The RegenerateButtons method creates all the button arcs and populates them with desired icons.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7962,
+  "secondPos" : 7975,
+  "firstEndPos" : 8061,
+  "secondEndPos" : 8074
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8070,
+  "secondPos" : 8083,
   "firstEndPos" : 8084,
   "secondEndPos" : 8097
 }, {
@@ -19801,12 +20175,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The AddButton method is used to add a new button to the menu.\n        /// </summary>\n        /// <param name=\"newButton\">The button to add.</param>",
-  "secondLabel" : "/// <summary>\n        /// The AddButton method is used to add a new button to the menu.\n        /// </summary>\n        /// <param name=\"newButton\">The button to add.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11499,
   "secondPos" : 11512,
+  "firstEndPos" : 11512,
+  "secondEndPos" : 11525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The AddButton method is used to add a new button to the menu.",
+  "secondLabel" : "/// The AddButton method is used to add a new button to the menu.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11521,
+  "secondPos" : 11534,
+  "firstEndPos" : 11586,
+  "secondEndPos" : 11599
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11595,
+  "secondPos" : 11608,
+  "firstEndPos" : 11609,
+  "secondEndPos" : 11622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"newButton\">The button to add.</param>",
+  "secondLabel" : "/// <param name=\"newButton\">The button to add.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11618,
+  "secondPos" : 11631,
   "firstEndPos" : 11672,
   "secondEndPos" : 11685
 }, {

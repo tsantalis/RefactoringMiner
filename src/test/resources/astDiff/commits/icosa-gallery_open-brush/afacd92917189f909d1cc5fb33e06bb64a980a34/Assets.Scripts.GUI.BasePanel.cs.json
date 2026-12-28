@@ -31252,12 +31252,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// This function is used to determine the value to be passed in to the controller pad mesh's\n        /// shader for visualizing swipes and other actions.\n        /// It is called by SketchControls when the panel is in focus.",
-  "secondLabel" : "/// This function is used to determine the value to be passed in to the controller pad mesh's\n        /// shader for visualizing swipes and other actions.\n        /// It is called by SketchControls when the panel is in focus.",
+  "firstLabel" : "/// This function is used to determine the value to be passed in to the controller pad mesh's",
+  "secondLabel" : "/// This function is used to determine the value to be passed in to the controller pad mesh's",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17086,
   "secondPos" : 17086,
+  "firstEndPos" : 17179,
+  "secondEndPos" : 17179
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// shader for visualizing swipes and other actions.",
+  "secondLabel" : "/// shader for visualizing swipes and other actions.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17188,
+  "secondPos" : 17188,
+  "firstEndPos" : 17240,
+  "secondEndPos" : 17240
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// It is called by SketchControls when the panel is in focus.",
+  "secondLabel" : "/// It is called by SketchControls when the panel is in focus.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17249,
+  "secondPos" : 17249,
   "firstEndPos" : 17311,
   "secondEndPos" : 17311
 }, {
@@ -92005,12 +92027,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// Accumulates dpad input, and returns nonzero for a discrete swipe action.\n        /// Return value is 1 for \"backward\" swipe moving a page forward\n        /// and -1 for \"forward\" swipe moving a page backward.",
-  "secondLabel" : "/// Accumulates dpad input, and returns nonzero for a discrete swipe action.\n        /// Return value is 1 for \"backward\" swipe moving a page forward\n        /// and -1 for \"forward\" swipe moving a page backward.",
+  "firstLabel" : "/// Accumulates dpad input, and returns nonzero for a discrete swipe action.",
+  "secondLabel" : "/// Accumulates dpad input, and returns nonzero for a discrete swipe action.",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 51356,
   "secondPos" : 51356,
+  "firstEndPos" : 51432,
+  "secondEndPos" : 51432
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Return value is 1 for \"backward\" swipe moving a page forward",
+  "secondLabel" : "/// Return value is 1 for \"backward\" swipe moving a page forward",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51441,
+  "secondPos" : 51441,
+  "firstEndPos" : 51505,
+  "secondEndPos" : 51505
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and -1 for \"forward\" swipe moving a page backward.",
+  "secondLabel" : "/// and -1 for \"forward\" swipe moving a page backward.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51514,
+  "secondPos" : 51514,
   "firstEndPos" : 51568,
   "secondEndPos" : 51568
 }, {
@@ -115050,12 +115094,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// Update the delayed command parameter that is used when a popup confirmation button is pressed.\n        /// This can be used when something provides more context to the initial command.",
-  "secondLabel" : "/// Update the delayed command parameter that is used when a popup confirmation button is pressed.\n        /// This can be used when something provides more context to the initial command.",
+  "firstLabel" : "/// Update the delayed command parameter that is used when a popup confirmation button is pressed.",
+  "secondLabel" : "/// Update the delayed command parameter that is used when a popup confirmation button is pressed.",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 65453,
   "secondPos" : 65844,
+  "firstEndPos" : 65551,
+  "secondEndPos" : 65942
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This can be used when something provides more context to the initial command.",
+  "secondLabel" : "/// This can be used when something provides more context to the initial command.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 65560,
+  "secondPos" : 65951,
   "firstEndPos" : 65641,
   "secondEndPos" : 66032
 }, {

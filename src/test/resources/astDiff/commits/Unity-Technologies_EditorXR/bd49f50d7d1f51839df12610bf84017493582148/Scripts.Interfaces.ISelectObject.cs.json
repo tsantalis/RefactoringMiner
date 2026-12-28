@@ -56,12 +56,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Gives access to the selection module\n/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Gives access to the selection module\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "declaration_list",
   "firstPos" : 35,
   "secondPos" : 526,
+  "firstEndPos" : 48,
+  "secondEndPos" : 539
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gives access to the selection module",
+  "secondLabel" : "/// Gives access to the selection module",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 49,
+  "secondPos" : 541,
+  "firstEndPos" : 89,
+  "secondEndPos" : 581
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 90,
+  "secondPos" : 583,
   "firstEndPos" : 104,
   "secondEndPos" : 597
 }, {
@@ -144,12 +166,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Given a hovered object, get the object which will be selected by SelectObject\n\t/// GameObject: The hovered object\n\t/// returns null if the selection will fail, the prefab root if there is one, or the original hover object\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Given a hovered object, test whether the selection will succeed\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 139,
   "secondPos" : 635,
+  "firstEndPos" : 152,
+  "secondEndPos" : 648
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Given a hovered object, get the object which will be selected by SelectObject",
+  "secondLabel" : "/// Given a hovered object, test whether the selection will succeed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 154,
+  "secondPos" : 651,
+  "firstEndPos" : 235,
+  "secondEndPos" : 718
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 381,
+  "secondPos" : 721,
   "firstEndPos" : 395,
   "secondEndPos" : 735
 }, {
@@ -243,12 +287,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Select the given object using the given rayOrigin\n\t/// GameObject: the hovered object\n\t/// Transform: the rayOrigin used for selection\n\t/// returns whether the selection succeeded\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Select the given object using the given rayOrigin\n\t\t/// GameObject: the hovered object\n\t\t/// Transform: the rayOrigin used for selection\n\t\t/// returns whether the selection succeeded\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 453,
   "secondPos" : 1075,
+  "firstEndPos" : 466,
+  "secondEndPos" : 1088
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Select the given object using the given rayOrigin",
+  "secondLabel" : "/// Select the given object using the given rayOrigin",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 468,
+  "secondPos" : 1091,
+  "firstEndPos" : 521,
+  "secondEndPos" : 1144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// GameObject: the hovered object",
+  "secondLabel" : "/// GameObject: the hovered object",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 523,
+  "secondPos" : 1147,
+  "firstEndPos" : 557,
+  "secondEndPos" : 1181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Transform: the rayOrigin used for selection",
+  "secondLabel" : "/// Transform: the rayOrigin used for selection",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 559,
+  "secondPos" : 1184,
+  "firstEndPos" : 606,
+  "secondEndPos" : 1231
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// returns whether the selection succeeded",
+  "secondLabel" : "/// returns whether the selection succeeded",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 608,
+  "secondPos" : 1234,
+  "firstEndPos" : 651,
+  "secondEndPos" : 1277
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 653,
+  "secondPos" : 1280,
   "firstEndPos" : 667,
   "secondEndPos" : 1294
 }, {

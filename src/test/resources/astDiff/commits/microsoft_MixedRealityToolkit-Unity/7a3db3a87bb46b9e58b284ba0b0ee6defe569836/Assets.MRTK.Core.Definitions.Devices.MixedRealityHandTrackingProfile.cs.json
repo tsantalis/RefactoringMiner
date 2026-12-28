@@ -1937,12 +1937,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The joint prefab to use.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The joint prefab to use.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1003,
   "secondPos" : 1017,
+  "firstEndPos" : 1016,
+  "secondEndPos" : 1030
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The joint prefab to use.",
+  "secondLabel" : "/// The joint prefab to use.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1025,
+  "secondPos" : 1039,
+  "firstEndPos" : 1053,
+  "secondEndPos" : 1067
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1062,
+  "secondPos" : 1076,
   "firstEndPos" : 1076,
   "secondEndPos" : 1090
 }, {
@@ -2047,12 +2069,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The joint prefab to use for palm\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The joint prefab to use for palm\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1140,
   "secondPos" : 1154,
+  "firstEndPos" : 1153,
+  "secondEndPos" : 1167
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The joint prefab to use for palm",
+  "secondLabel" : "/// The joint prefab to use for palm",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1162,
+  "secondPos" : 1176,
+  "firstEndPos" : 1198,
+  "secondEndPos" : 1212
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1207,
+  "secondPos" : 1221,
   "firstEndPos" : 1221,
   "secondEndPos" : 1235
 }, {
@@ -2157,12 +2201,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The joint prefab to use for finger tip\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The joint prefab to use for finger tip\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1288,
   "secondPos" : 1302,
+  "firstEndPos" : 1301,
+  "secondEndPos" : 1315
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The joint prefab to use for finger tip",
+  "secondLabel" : "/// The joint prefab to use for finger tip",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1310,
+  "secondPos" : 1324,
+  "firstEndPos" : 1352,
+  "secondEndPos" : 1366
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1361,
+  "secondPos" : 1375,
   "firstEndPos" : 1375,
   "secondEndPos" : 1389
 }, {
@@ -2575,12 +2641,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The hand mesh prefab to use to render the hand\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The hand mesh prefab to use to render the hand\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1637,
   "secondPos" : 2339,
+  "firstEndPos" : 1650,
+  "secondEndPos" : 2352
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The hand mesh prefab to use to render the hand",
+  "secondLabel" : "/// The hand mesh prefab to use to render the hand",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1659,
+  "secondPos" : 2361,
+  "firstEndPos" : 1709,
+  "secondEndPos" : 2411
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1718,
+  "secondPos" : 2420,
   "firstEndPos" : 1732,
   "secondEndPos" : 2434
 }, {
@@ -2685,12 +2773,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The hand mesh visualization enable/disable state of the current application mode.\n        /// </summary>\n        /// <remarks>\n        /// <para>If this property is called while in-editor, this will only affect the in-editor settings\n        /// (i.e. the SupportedApplicationModes.Editor flag of HandMeshVisualizationModes).</para>\n        /// <para>If this property is called while in-player, this will only affect the in-player settings\n        /// (i.e. the SupportedApplicationModes.Player flag of HandMeshVisualizationModes).</para>\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// The hand mesh visualization enable/disable state of the current application mode.\n        /// </summary>\n        /// <remarks>\n        /// <para>If this property is called while in-editor, this will only affect the in-editor settings\n        /// (i.e. the SupportedApplicationModes.Editor flag of HandMeshVisualizationModes).</para>\n        /// <para>If this property is called while in-player, this will only affect the in-player settings\n        /// (i.e. the SupportedApplicationModes.Player flag of HandMeshVisualizationModes).</para>\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1802,
   "secondPos" : 2628,
+  "firstEndPos" : 1815,
+  "secondEndPos" : 2641
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The hand mesh visualization enable/disable state of the current application mode.",
+  "secondLabel" : "/// The hand mesh visualization enable/disable state of the current application mode.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1824,
+  "secondPos" : 2650,
+  "firstEndPos" : 1909,
+  "secondEndPos" : 2735
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1918,
+  "secondPos" : 2744,
+  "firstEndPos" : 1932,
+  "secondEndPos" : 2758
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1941,
+  "secondPos" : 2767,
+  "firstEndPos" : 1954,
+  "secondEndPos" : 2780
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>If this property is called while in-editor, this will only affect the in-editor settings",
+  "secondLabel" : "/// <para>If this property is called while in-editor, this will only affect the in-editor settings",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1963,
+  "secondPos" : 2789,
+  "firstEndPos" : 2061,
+  "secondEndPos" : 2887
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (i.e. the SupportedApplicationModes.Editor flag of HandMeshVisualizationModes).</para>",
+  "secondLabel" : "/// (i.e. the SupportedApplicationModes.Editor flag of HandMeshVisualizationModes).</para>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2070,
+  "secondPos" : 2896,
+  "firstEndPos" : 2160,
+  "secondEndPos" : 2986
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>If this property is called while in-player, this will only affect the in-player settings",
+  "secondLabel" : "/// <para>If this property is called while in-player, this will only affect the in-player settings",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2169,
+  "secondPos" : 2995,
+  "firstEndPos" : 2267,
+  "secondEndPos" : 3093
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (i.e. the SupportedApplicationModes.Player flag of HandMeshVisualizationModes).</para>",
+  "secondLabel" : "/// (i.e. the SupportedApplicationModes.Player flag of HandMeshVisualizationModes).</para>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2276,
+  "secondPos" : 3102,
+  "firstEndPos" : 2366,
+  "secondEndPos" : 3192
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2375,
+  "secondPos" : 3201,
   "firstEndPos" : 2389,
   "secondEndPos" : 3215
 }, {
@@ -3114,12 +3290,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The hand joint visualization enable/disable state of the current application mode.\n        /// </summary>\n        /// <remarks>\n        /// <para>If this property is called while in-editor, this will only affect the in-editor settings\n        /// (i.e. the SupportedApplicationModes.Editor flag of HandJointVisualizationModes).</para>\n        /// <para>If this property is called while in-player, this will only affect the in-player settings\n        /// (i.e. the SupportedApplicationModes.Player flag of HandJointVisualizationModes).</para>\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// The hand joint visualization enable/disable state of the current application mode.\n        /// </summary>\n        /// <remarks>\n        /// <para>If this property is called while in-editor, this will only affect the in-editor settings\n        /// (i.e. the SupportedApplicationModes.Editor flag of HandJointVisualizationModes).</para>\n        /// <para>If this property is called while in-player, this will only affect the in-player settings\n        /// (i.e. the SupportedApplicationModes.Player flag of HandJointVisualizationModes).</para>\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2657,
   "secondPos" : 3483,
+  "firstEndPos" : 2670,
+  "secondEndPos" : 3496
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The hand joint visualization enable/disable state of the current application mode.",
+  "secondLabel" : "/// The hand joint visualization enable/disable state of the current application mode.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2679,
+  "secondPos" : 3505,
+  "firstEndPos" : 2765,
+  "secondEndPos" : 3591
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2774,
+  "secondPos" : 3600,
+  "firstEndPos" : 2788,
+  "secondEndPos" : 3614
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2797,
+  "secondPos" : 3623,
+  "firstEndPos" : 2810,
+  "secondEndPos" : 3636
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>If this property is called while in-editor, this will only affect the in-editor settings",
+  "secondLabel" : "/// <para>If this property is called while in-editor, this will only affect the in-editor settings",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2819,
+  "secondPos" : 3645,
+  "firstEndPos" : 2917,
+  "secondEndPos" : 3743
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (i.e. the SupportedApplicationModes.Editor flag of HandJointVisualizationModes).</para>",
+  "secondLabel" : "/// (i.e. the SupportedApplicationModes.Editor flag of HandJointVisualizationModes).</para>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2926,
+  "secondPos" : 3752,
+  "firstEndPos" : 3017,
+  "secondEndPos" : 3843
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>If this property is called while in-player, this will only affect the in-player settings",
+  "secondLabel" : "/// <para>If this property is called while in-player, this will only affect the in-player settings",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3026,
+  "secondPos" : 3852,
+  "firstEndPos" : 3124,
+  "secondEndPos" : 3950
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (i.e. the SupportedApplicationModes.Player flag of HandJointVisualizationModes).</para>",
+  "secondLabel" : "/// (i.e. the SupportedApplicationModes.Player flag of HandJointVisualizationModes).</para>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3133,
+  "secondPos" : 3959,
+  "firstEndPos" : 3224,
+  "secondEndPos" : 4050
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3233,
+  "secondPos" : 4059,
   "firstEndPos" : 3247,
   "secondEndPos" : 4073
 }, {
@@ -4907,12 +5171,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns true if the modes specified by the specified SupportedApplicationModes matches\n        /// the current mode that the code is running in.\n        /// </summary>\n        /// <remarks>\n        /// <para>For example, if the code is currently running in editor mode (for testing in-editor\n        /// simulation), this would return true if modes contained the SupportedApplicationModes.Editor \n        /// bit.</para>\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Returns true if the modes specified by the specified SupportedApplicationModes matches\n        /// the current mode that the code is running in.\n        /// </summary>\n        /// <remarks>\n        /// <para>For example, if the code is currently running in editor mode (for testing in-editor\n        /// simulation), this would return true if modes contained the SupportedApplicationModes.Editor \n        /// bit.</para>\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4546,
   "secondPos" : 5372,
+  "firstEndPos" : 4559,
+  "secondEndPos" : 5385
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns true if the modes specified by the specified SupportedApplicationModes matches",
+  "secondLabel" : "/// Returns true if the modes specified by the specified SupportedApplicationModes matches",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4568,
+  "secondPos" : 5394,
+  "firstEndPos" : 4658,
+  "secondEndPos" : 5484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the current mode that the code is running in.",
+  "secondLabel" : "/// the current mode that the code is running in.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4667,
+  "secondPos" : 5493,
+  "firstEndPos" : 4716,
+  "secondEndPos" : 5542
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4725,
+  "secondPos" : 5551,
+  "firstEndPos" : 4739,
+  "secondEndPos" : 5565
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4748,
+  "secondPos" : 5574,
+  "firstEndPos" : 4761,
+  "secondEndPos" : 5587
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>For example, if the code is currently running in editor mode (for testing in-editor",
+  "secondLabel" : "/// <para>For example, if the code is currently running in editor mode (for testing in-editor",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4770,
+  "secondPos" : 5596,
+  "firstEndPos" : 4863,
+  "secondEndPos" : 5689
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// simulation), this would return true if modes contained the SupportedApplicationModes.Editor ",
+  "secondLabel" : "/// simulation), this would return true if modes contained the SupportedApplicationModes.Editor ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4872,
+  "secondPos" : 5698,
+  "firstEndPos" : 4968,
+  "secondEndPos" : 5794
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// bit.</para>",
+  "secondLabel" : "/// bit.</para>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4977,
+  "secondPos" : 5803,
+  "firstEndPos" : 4992,
+  "secondEndPos" : 5818
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5001,
+  "secondPos" : 5827,
   "firstEndPos" : 5015,
   "secondEndPos" : 5841
 }, {
@@ -5523,12 +5875,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Updates the given SupportedApplicationModes by setting the bit associated with the\n        /// currently active application mode.\n        /// </summary>\n        /// <remarks>\n        /// <para>For example, if the code is currently running in editor mode (for testing in-editor\n        /// simulation), and modes is currently SupportedApplicationModes.Player | SupportedApplicationModes.Editor\n        /// and enabled is 'false', this would return SupportedApplicationModes.Player.</para>\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Updates the given SupportedApplicationModes by setting the bit associated with the\n        /// currently active application mode.\n        /// </summary>\n        /// <remarks>\n        /// <para>For example, if the code is currently running in editor mode (for testing in-editor\n        /// simulation), and modes is currently SupportedApplicationModes.Player | SupportedApplicationModes.Editor\n        /// and enabled is 'false', this would return SupportedApplicationModes.Player.</para>\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5316,
   "secondPos" : 6142,
+  "firstEndPos" : 5329,
+  "secondEndPos" : 6155
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Updates the given SupportedApplicationModes by setting the bit associated with the",
+  "secondLabel" : "/// Updates the given SupportedApplicationModes by setting the bit associated with the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5338,
+  "secondPos" : 6164,
+  "firstEndPos" : 5424,
+  "secondEndPos" : 6250
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// currently active application mode.",
+  "secondLabel" : "/// currently active application mode.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5433,
+  "secondPos" : 6259,
+  "firstEndPos" : 5471,
+  "secondEndPos" : 6297
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5480,
+  "secondPos" : 6306,
+  "firstEndPos" : 5494,
+  "secondEndPos" : 6320
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5503,
+  "secondPos" : 6329,
+  "firstEndPos" : 5516,
+  "secondEndPos" : 6342
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>For example, if the code is currently running in editor mode (for testing in-editor",
+  "secondLabel" : "/// <para>For example, if the code is currently running in editor mode (for testing in-editor",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5525,
+  "secondPos" : 6351,
+  "firstEndPos" : 5618,
+  "secondEndPos" : 6444
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// simulation), and modes is currently SupportedApplicationModes.Player | SupportedApplicationModes.Editor",
+  "secondLabel" : "/// simulation), and modes is currently SupportedApplicationModes.Player | SupportedApplicationModes.Editor",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5627,
+  "secondPos" : 6453,
+  "firstEndPos" : 5734,
+  "secondEndPos" : 6560
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and enabled is 'false', this would return SupportedApplicationModes.Player.</para>",
+  "secondLabel" : "/// and enabled is 'false', this would return SupportedApplicationModes.Player.</para>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5743,
+  "secondPos" : 6569,
+  "firstEndPos" : 5829,
+  "secondEndPos" : 6655
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5838,
+  "secondPos" : 6664,
   "firstEndPos" : 5852,
   "secondEndPos" : 6678
 }, {

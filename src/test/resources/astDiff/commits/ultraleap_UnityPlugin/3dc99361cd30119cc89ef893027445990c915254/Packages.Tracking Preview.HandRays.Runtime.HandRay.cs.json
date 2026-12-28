@@ -265,12 +265,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// a HandRayDirection holds data about the hand and the corresponding ray.\n    /// Including the ray's origin, aim position and direction.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// a HandRayDirection holds data about the hand and the corresponding ray.\n    /// Including the ray's origin, aim position and direction.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 639,
   "secondPos" : 639,
+  "firstEndPos" : 652,
+  "secondEndPos" : 652
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// a HandRayDirection holds data about the hand and the corresponding ray.",
+  "secondLabel" : "/// a HandRayDirection holds data about the hand and the corresponding ray.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 657,
+  "secondPos" : 657,
+  "firstEndPos" : 732,
+  "secondEndPos" : 732
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Including the ray's origin, aim position and direction.",
+  "secondLabel" : "/// Including the ray's origin, aim position and direction.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 737,
+  "secondPos" : 737,
+  "firstEndPos" : 796,
+  "secondEndPos" : 796
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 801,
+  "secondPos" : 801,
   "firstEndPos" : 815,
   "secondEndPos" : 815
 }, {
@@ -936,12 +969,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when a far field ray is calculated.\n        /// Subscribe to it to cast rays with the ray direction it provides\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called when a far field ray is calculated.\n        /// Subscribe to it to cast rays with the ray direction it provides\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1100,
   "secondPos" : 1100,
+  "firstEndPos" : 1113,
+  "secondEndPos" : 1113
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when a far field ray is calculated.",
+  "secondLabel" : "/// Called when a far field ray is calculated.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1122,
+  "secondPos" : 1122,
+  "firstEndPos" : 1168,
+  "secondEndPos" : 1168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Subscribe to it to cast rays with the ray direction it provides",
+  "secondLabel" : "/// Subscribe to it to cast rays with the ray direction it provides",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1177,
+  "secondPos" : 1177,
+  "firstEndPos" : 1244,
+  "secondEndPos" : 1244
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1253,
+  "secondPos" : 1253,
   "firstEndPos" : 1267,
   "secondEndPos" : 1267
 }, {
@@ -1101,12 +1167,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// True if the ray should be enabled, false if it should be disabled\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// True if the ray should be enabled, false if it should be disabled\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1338,
+  "secondPos" : 1338,
+  "firstEndPos" : 1351,
+  "secondEndPos" : 1351
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1659,
   "secondPos" : 1521,
+  "firstEndPos" : 1672,
+  "secondEndPos" : 1534
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// True if the ray should be enabled, false if it should be disabled",
+  "secondLabel" : "/// True if the ray should be enabled, false if it should be disabled",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1681,
+  "secondPos" : 1543,
+  "firstEndPos" : 1750,
+  "secondEndPos" : 1612
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1759,
+  "secondPos" : 1621,
   "firstEndPos" : 1773,
   "secondEndPos" : 1635
 }, {
@@ -1288,12 +1387,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The leap provider provides the hand data from which we calculate the far field ray directions \n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The leap provider provides the hand data from which we calculate the far field ray directions \n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1842,
   "secondPos" : 1704,
+  "firstEndPos" : 1855,
+  "secondEndPos" : 1717
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The leap provider provides the hand data from which we calculate the far field ray directions ",
+  "secondLabel" : "/// The leap provider provides the hand data from which we calculate the far field ray directions ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1864,
+  "secondPos" : 1726,
+  "firstEndPos" : 1962,
+  "secondEndPos" : 1824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1971,
+  "secondPos" : 1833,
   "firstEndPos" : 1985,
   "secondEndPos" : 1847
 }, {
@@ -1387,12 +1508,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The hand this ray is generated for\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The hand this ray is generated for\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2037,
   "secondPos" : 1899,
+  "firstEndPos" : 2050,
+  "secondEndPos" : 1912
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The hand this ray is generated for",
+  "secondLabel" : "/// The hand this ray is generated for",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2059,
+  "secondPos" : 1921,
+  "firstEndPos" : 2097,
+  "secondEndPos" : 1959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2106,
+  "secondPos" : 1968,
   "firstEndPos" : 2120,
   "secondEndPos" : 1982
 }, {
@@ -1486,12 +1629,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The most recently calculated hand ray direction\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The most recently calculated hand ray direction\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2166,
   "secondPos" : 2028,
+  "firstEndPos" : 2179,
+  "secondEndPos" : 2041
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The most recently calculated hand ray direction",
+  "secondLabel" : "/// The most recently calculated hand ray direction",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2188,
+  "secondPos" : 2050,
+  "firstEndPos" : 2239,
+  "secondEndPos" : 2101
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2248,
+  "secondPos" : 2110,
   "firstEndPos" : 2262,
   "secondEndPos" : 2124
 }, {
@@ -3906,12 +4071,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calculates the Ray Direction\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Calculates the Ray Direction\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3805,
   "secondPos" : 3712,
+  "firstEndPos" : 3818,
+  "secondEndPos" : 3725
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates the Ray Direction",
+  "secondLabel" : "/// Calculates the Ray Direction",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3827,
+  "secondPos" : 3734,
+  "firstEndPos" : 3859,
+  "secondEndPos" : 3766
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3868,
+  "secondPos" : 3775,
   "firstEndPos" : 3882,
   "secondEndPos" : 3789
 }, {
@@ -4038,12 +4225,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calculates whether the hand ray should be enabled\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Calculates whether the hand ray should be enabled\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3967,
   "secondPos" : 4472,
+  "firstEndPos" : 3980,
+  "secondEndPos" : 4485
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates whether the hand ray should be enabled",
+  "secondLabel" : "/// Calculates whether the hand ray should be enabled",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3989,
+  "secondPos" : 4494,
+  "firstEndPos" : 4042,
+  "secondEndPos" : 4547
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4051,
+  "secondPos" : 4556,
+  "firstEndPos" : 4065,
+  "secondEndPos" : 4570
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4074,
+  "secondPos" : 4579,
   "firstEndPos" : 4097,
   "secondEndPos" : 4602
 }, {
@@ -4544,14 +4764,14 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calculates the Ray Direction using the wrist and shoulder position aimed through a stable pinch position\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Calculates the Ray Direction\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4315,
   "secondPos" : 3712,
-  "firstEndPos" : 4468,
-  "secondEndPos" : 3789
+  "firstEndPos" : 4328,
+  "secondEndPos" : 3725
 }, {
   "firstType" : "}",
   "secondType" : "}",
@@ -4563,6 +4783,28 @@
   "secondPos" : 4823,
   "firstEndPos" : 4319,
   "secondEndPos" : 4824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates the Ray Direction using the wrist and shoulder position aimed through a stable pinch position",
+  "secondLabel" : "/// Calculates the Ray Direction",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4337,
+  "secondPos" : 3734,
+  "firstEndPos" : 4445,
+  "secondEndPos" : 3766
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4454,
+  "secondPos" : 3775,
+  "firstEndPos" : 4468,
+  "secondEndPos" : 3789
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",

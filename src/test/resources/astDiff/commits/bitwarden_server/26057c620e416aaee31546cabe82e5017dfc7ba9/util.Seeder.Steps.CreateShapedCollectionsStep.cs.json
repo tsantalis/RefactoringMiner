@@ -991,12 +991,210 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Creates shared collections with long-tailed target sizes and grants them to groups and members.\n/// </summary>\n/// <remarks>\n/// <para>Replaces <see cref=\"CreateCollectionsStep\"/> when a preset has an <c>accessShape</c> block.\n/// Report rows come from (group members × collection items) per grant, so this step controls the pairing:</para>\n/// <list type=\"bullet\">\n/// <item><description>Hot pairs: each hot group gets dedicated large collections of exact sizes.</description></item>\n/// <item><description>The everyone group gets a few tiny collections (huge reach, few items).</description></item>\n/// <item><description>Remaining group grants go to random collections, favoring small groups (members^-bias).</description></item>\n/// <item><description>Direct grants favor bigger collections ((items+1)^bias) and heavy-tailed members.</description></item>\n/// </list>\n/// <para>Target sizes are stored in <see cref=\"EntityRegistry.CollectionTargetSizes\"/>; <see cref=\"GenerateCiphersStep\"/> fills them.</para>\n/// <para>\n/// Presets are calibrated against the exact <see cref=\"Random\"/> streams, so every draw must stay in its\n/// current order: sizes, collection departments, everyone group, wide groups, random group grants, group\n/// permissions, direct grants, direct permissions. Inactive member access runs on its own stream.\n/// </para>\n/// </remarks>",
-  "secondLabel" : "/// <summary>\n/// Creates shared collections with long-tailed target sizes and grants them to groups and members.\n/// </summary>\n/// <remarks>\n/// <para>Replaces <see cref=\"CreateCollectionsStep\"/> when a preset has an <c>accessShape</c> block.\n/// Report rows come from (group members × collection items) per grant, so this step controls the pairing:</para>\n/// <list type=\"bullet\">\n/// <item><description>Hot pairs: each hot group gets dedicated large collections of exact sizes.</description></item>\n/// <item><description>The everyone group gets a few tiny collections (huge reach, few items).</description></item>\n/// <item><description>Remaining group grants go to random collections, favoring small groups (members^-bias).</description></item>\n/// <item><description>Direct grants favor bigger collections ((items+1)^bias) and heavy-tailed members.</description></item>\n/// </list>\n/// <para>Target sizes are stored in <see cref=\"EntityRegistry.CollectionTargetSizes\"/>; <see cref=\"GenerateCiphersStep\"/> fills them.</para>\n/// <para>\n/// Presets are calibrated against the exact <see cref=\"Random\"/> streams, so every draw must stay in its\n/// current order: sizes, collection departments, everyone group, wide groups, random group grants, group\n/// permissions, direct grants, direct permissions. Inactive member access runs on its own stream.\n/// </para>\n/// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 240,
   "secondPos" : 240,
+  "firstEndPos" : 253,
+  "secondEndPos" : 253
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates shared collections with long-tailed target sizes and grants them to groups and members.",
+  "secondLabel" : "/// Creates shared collections with long-tailed target sizes and grants them to groups and members.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 254,
+  "secondPos" : 254,
+  "firstEndPos" : 353,
+  "secondEndPos" : 353
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 354,
+  "secondPos" : 354,
+  "firstEndPos" : 368,
+  "secondEndPos" : 368
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 369,
+  "secondPos" : 369,
+  "firstEndPos" : 382,
+  "secondEndPos" : 382
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>Replaces <see cref=\"CreateCollectionsStep\"/> when a preset has an <c>accessShape</c> block.",
+  "secondLabel" : "/// <para>Replaces <see cref=\"CreateCollectionsStep\"/> when a preset has an <c>accessShape</c> block.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 383,
+  "secondPos" : 383,
+  "firstEndPos" : 484,
+  "secondEndPos" : 484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Report rows come from (group members × collection items) per grant, so this step controls the pairing:</para>",
+  "secondLabel" : "/// Report rows come from (group members × collection items) per grant, so this step controls the pairing:</para>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 485,
+  "secondPos" : 485,
+  "firstEndPos" : 598,
+  "secondEndPos" : 598
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <list type=\"bullet\">",
+  "secondLabel" : "/// <list type=\"bullet\">",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 599,
+  "secondPos" : 599,
+  "firstEndPos" : 623,
+  "secondEndPos" : 623
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <item><description>Hot pairs: each hot group gets dedicated large collections of exact sizes.</description></item>",
+  "secondLabel" : "/// <item><description>Hot pairs: each hot group gets dedicated large collections of exact sizes.</description></item>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 624,
+  "secondPos" : 624,
+  "firstEndPos" : 742,
+  "secondEndPos" : 742
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <item><description>The everyone group gets a few tiny collections (huge reach, few items).</description></item>",
+  "secondLabel" : "/// <item><description>The everyone group gets a few tiny collections (huge reach, few items).</description></item>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 743,
+  "secondPos" : 743,
+  "firstEndPos" : 858,
+  "secondEndPos" : 858
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <item><description>Remaining group grants go to random collections, favoring small groups (members^-bias).</description></item>",
+  "secondLabel" : "/// <item><description>Remaining group grants go to random collections, favoring small groups (members^-bias).</description></item>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 859,
+  "secondPos" : 859,
+  "firstEndPos" : 990,
+  "secondEndPos" : 990
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <item><description>Direct grants favor bigger collections ((items+1)^bias) and heavy-tailed members.</description></item>",
+  "secondLabel" : "/// <item><description>Direct grants favor bigger collections ((items+1)^bias) and heavy-tailed members.</description></item>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 991,
+  "secondPos" : 991,
+  "firstEndPos" : 1116,
+  "secondEndPos" : 1116
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </list>",
+  "secondLabel" : "/// </list>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1117,
+  "secondPos" : 1117,
+  "firstEndPos" : 1128,
+  "secondEndPos" : 1128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>Target sizes are stored in <see cref=\"EntityRegistry.CollectionTargetSizes\"/>; <see cref=\"GenerateCiphersStep\"/> fills them.</para>",
+  "secondLabel" : "/// <para>Target sizes are stored in <see cref=\"EntityRegistry.CollectionTargetSizes\"/>; <see cref=\"GenerateCiphersStep\"/> fills them.</para>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1129,
+  "secondPos" : 1129,
+  "firstEndPos" : 1270,
+  "secondEndPos" : 1270
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <para>",
+  "secondLabel" : "/// <para>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1271,
+  "secondPos" : 1271,
+  "firstEndPos" : 1281,
+  "secondEndPos" : 1281
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Presets are calibrated against the exact <see cref=\"Random\"/> streams, so every draw must stay in its",
+  "secondLabel" : "/// Presets are calibrated against the exact <see cref=\"Random\"/> streams, so every draw must stay in its",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1282,
+  "secondPos" : 1282,
+  "firstEndPos" : 1387,
+  "secondEndPos" : 1387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// current order: sizes, collection departments, everyone group, wide groups, random group grants, group",
+  "secondLabel" : "/// current order: sizes, collection departments, everyone group, wide groups, random group grants, group",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1388,
+  "secondPos" : 1388,
+  "firstEndPos" : 1493,
+  "secondEndPos" : 1493
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// permissions, direct grants, direct permissions. Inactive member access runs on its own stream.",
+  "secondLabel" : "/// permissions, direct grants, direct permissions. Inactive member access runs on its own stream.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1494,
+  "secondPos" : 1494,
+  "firstEndPos" : 1592,
+  "secondEndPos" : 1592
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </para>",
+  "secondLabel" : "/// </para>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1593,
+  "secondPos" : 1593,
+  "firstEndPos" : 1604,
+  "secondEndPos" : 1604
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 1605,
+  "secondPos" : 1605,
   "firstEndPos" : 1619,
   "secondEndPos" : 1619
 }, {
@@ -6403,12 +6601,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Hot group index per hot collection: the group of the first hot pair that lists it, or -1 when no pair does.\n    /// A hot collection lives in that group's department.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Hot group index per hot collection: the group of the first hot pair that lists it, or -1 when no pair does.\n    /// A hot collection lives in that group's department.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3492,
   "secondPos" : 3487,
+  "firstEndPos" : 3505,
+  "secondEndPos" : 3500
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Hot group index per hot collection: the group of the first hot pair that lists it, or -1 when no pair does.",
+  "secondLabel" : "/// Hot group index per hot collection: the group of the first hot pair that lists it, or -1 when no pair does.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3510,
+  "secondPos" : 3505,
+  "firstEndPos" : 3621,
+  "secondEndPos" : 3616
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A hot collection lives in that group's department.",
+  "secondLabel" : "/// A hot collection lives in that group's department.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3626,
+  "secondPos" : 3621,
+  "firstEndPos" : 3680,
+  "secondEndPos" : 3675
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3685,
+  "secondPos" : 3680,
   "firstEndPos" : 3699,
   "secondEndPos" : 3694
 }, {
@@ -7459,12 +7690,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Grants for a wide group after the first, for a uniform draw <paramref name=\"u\"/> in [0, 1): log-uniform in\n    /// [MinGrants, MaxGrants), floored, so never below MinGrants and below MaxGrants unless the two are equal.\n    /// MinGrants is raised to at least 1 and MaxGrants to at least MinGrants.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Grants for a wide group after the first, for a uniform draw <paramref name=\"u\"/> in [0, 1): log-uniform in\n    /// [MinGrants, MaxGrants), floored, so never below MinGrants and below MaxGrants unless the two are equal.\n    /// MinGrants is raised to at least 1 and MaxGrants to at least MinGrants.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3993,
   "secondPos" : 3988,
+  "firstEndPos" : 4006,
+  "secondEndPos" : 4001
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Grants for a wide group after the first, for a uniform draw <paramref name=\"u\"/> in [0, 1): log-uniform in",
+  "secondLabel" : "/// Grants for a wide group after the first, for a uniform draw <paramref name=\"u\"/> in [0, 1): log-uniform in",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4011,
+  "secondPos" : 4006,
+  "firstEndPos" : 4121,
+  "secondEndPos" : 4116
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// [MinGrants, MaxGrants), floored, so never below MinGrants and below MaxGrants unless the two are equal.",
+  "secondLabel" : "/// [MinGrants, MaxGrants), floored, so never below MinGrants and below MaxGrants unless the two are equal.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4126,
+  "secondPos" : 4121,
+  "firstEndPos" : 4233,
+  "secondEndPos" : 4228
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// MinGrants is raised to at least 1 and MaxGrants to at least MinGrants.",
+  "secondLabel" : "/// MinGrants is raised to at least 1 and MaxGrants to at least MinGrants.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4238,
+  "secondPos" : 4233,
+  "firstEndPos" : 4312,
+  "secondEndPos" : 4307
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4317,
+  "secondPos" : 4312,
   "firstEndPos" : 4331,
   "secondEndPos" : 4326
 }, {
@@ -9087,12 +9362,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// For each group, the other groups (excluding everyone) that share at least one member.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// For each group, the other groups (excluding everyone) that share at least one member.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4757,
   "secondPos" : 4752,
+  "firstEndPos" : 4770,
+  "secondEndPos" : 4765
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// For each group, the other groups (excluding everyone) that share at least one member.",
+  "secondLabel" : "/// For each group, the other groups (excluding everyone) that share at least one member.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4775,
+  "secondPos" : 4770,
+  "firstEndPos" : 4864,
+  "secondEndPos" : 4859
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4869,
+  "secondPos" : 4864,
   "firstEndPos" : 4883,
   "secondEndPos" : 4878
 }, {
@@ -12255,12 +12552,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Target sizes: the pinned hot collections first, then histogram draws scaled to the rest of\n    /// <see cref=\"SeedPresetShapeCollections.TotalAssignments\"/>.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Target sizes: the pinned hot collections first, then histogram draws scaled to the rest of\n    /// <see cref=\"SeedPresetShapeCollections.TotalAssignments\"/>.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5733,
   "secondPos" : 5728,
+  "firstEndPos" : 5746,
+  "secondEndPos" : 5741
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Target sizes: the pinned hot collections first, then histogram draws scaled to the rest of",
+  "secondLabel" : "/// Target sizes: the pinned hot collections first, then histogram draws scaled to the rest of",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5751,
+  "secondPos" : 5746,
+  "firstEndPos" : 5845,
+  "secondEndPos" : 5840
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <see cref=\"SeedPresetShapeCollections.TotalAssignments\"/>.",
+  "secondLabel" : "/// <see cref=\"SeedPresetShapeCollections.TotalAssignments\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5850,
+  "secondPos" : 5845,
+  "firstEndPos" : 5912,
+  "secondEndPos" : 5907
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5917,
+  "secondPos" : 5912,
   "firstEndPos" : 5931,
   "secondEndPos" : 5926
 }, {
@@ -18701,12 +19031,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Mutable state for one <see cref=\"Execute\"/> run: the collections and their departments, and the\n    /// group grants, direct grants and inactive-member rows built so far.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Mutable state for one <see cref=\"Execute\"/> run: the collections and their departments, and the\n    /// group grants, direct grants and inactive-member rows built so far.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7864,
   "secondPos" : 7859,
+  "firstEndPos" : 7877,
+  "secondEndPos" : 7872
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Mutable state for one <see cref=\"Execute\"/> run: the collections and their departments, and the",
+  "secondLabel" : "/// Mutable state for one <see cref=\"Execute\"/> run: the collections and their departments, and the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7882,
+  "secondPos" : 7877,
+  "firstEndPos" : 7981,
+  "secondEndPos" : 7976
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// group grants, direct grants and inactive-member rows built so far.",
+  "secondLabel" : "/// group grants, direct grants and inactive-member rows built so far.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7986,
+  "secondPos" : 7981,
+  "firstEndPos" : 8056,
+  "secondEndPos" : 8051
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8061,
+  "secondPos" : 8056,
   "firstEndPos" : 8075,
   "secondEndPos" : 8070
 }, {
@@ -28194,12 +28557,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Grants a few tiny groups nested prefixes of one shared block of near-empty collections, and\n        /// remembers them so the random pass never picks them. Echo grants can still reach them.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Grants a few tiny groups nested prefixes of one shared block of near-empty collections, and\n        /// remembers them so the random pass never picks them. Echo grants can still reach them.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11488,
   "secondPos" : 11483,
+  "firstEndPos" : 11501,
+  "secondEndPos" : 11496
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Grants a few tiny groups nested prefixes of one shared block of near-empty collections, and",
+  "secondLabel" : "/// Grants a few tiny groups nested prefixes of one shared block of near-empty collections, and",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11510,
+  "secondPos" : 11505,
+  "firstEndPos" : 11605,
+  "secondEndPos" : 11600
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// remembers them so the random pass never picks them. Echo grants can still reach them.",
+  "secondLabel" : "/// remembers them so the random pass never picks them. Echo grants can still reach them.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11614,
+  "secondPos" : 11609,
+  "firstEndPos" : 11703,
+  "secondEndPos" : 11698
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11712,
+  "secondPos" : 11707,
   "firstEndPos" : 11726,
   "secondEndPos" : 11721
 }, {
@@ -32605,12 +33001,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Fills <see cref=\"SeedPresetShapeGroupGrants.Total\"/> with weighted random grants to the regular groups,\n        /// some of them echoed to a nested or overlapping group so shared members get a second path.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Fills <see cref=\"SeedPresetShapeGroupGrants.Total\"/> with weighted random grants to the regular groups,\n        /// some of them echoed to a nested or overlapping group so shared members get a second path.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13314,
   "secondPos" : 13309,
+  "firstEndPos" : 13327,
+  "secondEndPos" : 13322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Fills <see cref=\"SeedPresetShapeGroupGrants.Total\"/> with weighted random grants to the regular groups,",
+  "secondLabel" : "/// Fills <see cref=\"SeedPresetShapeGroupGrants.Total\"/> with weighted random grants to the regular groups,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13336,
+  "secondPos" : 13331,
+  "firstEndPos" : 13443,
+  "secondEndPos" : 13438
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// some of them echoed to a nested or overlapping group so shared members get a second path.",
+  "secondLabel" : "/// some of them echoed to a nested or overlapping group so shared members get a second path.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13452,
+  "secondPos" : 13447,
+  "firstEndPos" : 13545,
+  "secondEndPos" : 13540
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13554,
+  "secondPos" : 13549,
   "firstEndPos" : 13568,
   "secondEndPos" : 13563
 }, {
@@ -39810,12 +40239,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gives <paramref name=\"rate\"/> of invited, accepted and revoked members the group memberships (except\n        /// the everyone group) and direct grants of a random confirmed member. Real orgs leave revoked members in\n        /// their groups and collections, and Access Intelligence maps them like anyone else.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Gives <paramref name=\"rate\"/> of invited, accepted and revoked members the group memberships (except\n        /// the everyone group) and direct grants of a random confirmed member. Real orgs leave revoked members in\n        /// their groups and collections, and Access Intelligence maps them like anyone else.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16290,
   "secondPos" : 16285,
+  "firstEndPos" : 16303,
+  "secondEndPos" : 16298
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gives <paramref name=\"rate\"/> of invited, accepted and revoked members the group memberships (except",
+  "secondLabel" : "/// Gives <paramref name=\"rate\"/> of invited, accepted and revoked members the group memberships (except",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16312,
+  "secondPos" : 16307,
+  "firstEndPos" : 16416,
+  "secondEndPos" : 16411
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the everyone group) and direct grants of a random confirmed member. Real orgs leave revoked members in",
+  "secondLabel" : "/// the everyone group) and direct grants of a random confirmed member. Real orgs leave revoked members in",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16425,
+  "secondPos" : 16420,
+  "firstEndPos" : 16531,
+  "secondEndPos" : 16526
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// their groups and collections, and Access Intelligence maps them like anyone else.",
+  "secondLabel" : "/// their groups and collections, and Access Intelligence maps them like anyone else.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16540,
+  "secondPos" : 16535,
+  "firstEndPos" : 16625,
+  "secondEndPos" : 16620
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16634,
+  "secondPos" : 16629,
   "firstEndPos" : 16648,
   "secondEndPos" : 16643
 }, {
@@ -58301,12 +58774,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Copies a random earlier random grant to a child of its group, or else to an overlapping peer.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Copies a random earlier random grant to a child of its group, or else to an overlapping peer.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23014,
   "secondPos" : 23009,
+  "firstEndPos" : 23027,
+  "secondEndPos" : 23022
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Copies a random earlier random grant to a child of its group, or else to an overlapping peer.",
+  "secondLabel" : "/// Copies a random earlier random grant to a child of its group, or else to an overlapping peer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23036,
+  "secondPos" : 23031,
+  "firstEndPos" : 23133,
+  "secondEndPos" : 23128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23142,
+  "secondPos" : 23137,
   "firstEndPos" : 23156,
   "secondEndPos" : 23151
 }, {
@@ -60567,12 +61062,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Grants the group one collection, picked in its department with probability\n        /// <see cref=\"EntityRegistry.DepartmentLocality\"/>. Returns the granted collection, or null when both the\n        /// pick and an org-wide retry were already granted.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Grants the group one collection, picked in its department with probability\n        /// <see cref=\"EntityRegistry.DepartmentLocality\"/>. Returns the granted collection, or null when both the\n        /// pick and an org-wide retry were already granted.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23792,
   "secondPos" : 23787,
+  "firstEndPos" : 23805,
+  "secondEndPos" : 23800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Grants the group one collection, picked in its department with probability",
+  "secondLabel" : "/// Grants the group one collection, picked in its department with probability",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23814,
+  "secondPos" : 23809,
+  "firstEndPos" : 23892,
+  "secondEndPos" : 23887
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <see cref=\"EntityRegistry.DepartmentLocality\"/>. Returns the granted collection, or null when both the",
+  "secondLabel" : "/// <see cref=\"EntityRegistry.DepartmentLocality\"/>. Returns the granted collection, or null when both the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23901,
+  "secondPos" : 23896,
+  "firstEndPos" : 24007,
+  "secondEndPos" : 24002
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// pick and an org-wide retry were already granted.",
+  "secondLabel" : "/// pick and an org-wide retry were already granted.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24016,
+  "secondPos" : 24011,
+  "firstEndPos" : 24068,
+  "secondEndPos" : 24063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24077,
+  "secondPos" : 24072,
   "firstEndPos" : 24091,
   "secondEndPos" : 24086
 }, {
@@ -66496,12 +67035,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// O(log n) weighted index picker over a fixed weight vector.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// O(log n) weighted index picker over a fixed weight vector.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 26320,
   "secondPos" : 26315,
+  "firstEndPos" : 26333,
+  "secondEndPos" : 26328
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// O(log n) weighted index picker over a fixed weight vector.",
+  "secondLabel" : "/// O(log n) weighted index picker over a fixed weight vector.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26338,
+  "secondPos" : 26333,
+  "firstEndPos" : 26400,
+  "secondEndPos" : 26395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26405,
+  "secondPos" : 26400,
   "firstEndPos" : 26419,
   "secondEndPos" : 26414
 }, {

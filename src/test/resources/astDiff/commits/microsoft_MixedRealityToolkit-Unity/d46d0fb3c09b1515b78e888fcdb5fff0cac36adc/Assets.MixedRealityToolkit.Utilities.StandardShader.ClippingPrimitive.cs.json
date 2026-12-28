@@ -485,12 +485,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// An abstract primitive component to animate and visualize a clipping primitive that can be \n    /// used to drive per pixel based clipping.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// An abstract primitive component to animate and visualize a clipping primitive that can be \n    /// used to drive per pixel based clipping.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 257,
   "secondPos" : 257,
+  "firstEndPos" : 270,
+  "secondEndPos" : 270
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// An abstract primitive component to animate and visualize a clipping primitive that can be ",
+  "secondLabel" : "/// An abstract primitive component to animate and visualize a clipping primitive that can be ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 275,
+  "secondPos" : 275,
+  "firstEndPos" : 369,
+  "secondEndPos" : 369
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// used to drive per pixel based clipping.",
+  "secondLabel" : "/// used to drive per pixel based clipping.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 374,
+  "secondPos" : 374,
+  "firstEndPos" : 417,
+  "secondEndPos" : 417
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 422,
+  "secondPos" : 422,
   "firstEndPos" : 436,
   "secondEndPos" : 436
 }, {
@@ -1728,12 +1761,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The renderer(s) that should be affected by the primitive.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The renderer(s) that should be affected by the primitive.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 972,
   "secondPos" : 972,
+  "firstEndPos" : 985,
+  "secondEndPos" : 985
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The renderer(s) that should be affected by the primitive.",
+  "secondLabel" : "/// The renderer(s) that should be affected by the primitive.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 994,
+  "secondPos" : 994,
+  "firstEndPos" : 1055,
+  "secondEndPos" : 1055
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1064,
+  "secondPos" : 1064,
   "firstEndPos" : 1078,
   "secondEndPos" : 1078
 }, {
@@ -2223,12 +2278,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Toggles whether the primitive will use the Camera OnPreRender event.\n        /// </summary>\n        /// <remarks>\n        /// This is especially helpful if you're trying to clip dynamically created objects that may be added to the scene after LateUpdate such as OnWillRender \n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Toggles whether the primitive will use the Camera OnPreRender event.\n        /// </summary>\n        /// <remarks>\n        /// This is especially helpful if you're trying to clip dynamically created objects that may be added to the scene after LateUpdate such as OnWillRender \n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1376,
   "secondPos" : 1367,
+  "firstEndPos" : 1389,
+  "secondEndPos" : 1380
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Toggles whether the primitive will use the Camera OnPreRender event.",
+  "secondLabel" : "/// Toggles whether the primitive will use the Camera OnPreRender event.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1398,
+  "secondPos" : 1389,
+  "firstEndPos" : 1470,
+  "secondEndPos" : 1461
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1479,
+  "secondPos" : 1470,
+  "firstEndPos" : 1493,
+  "secondEndPos" : 1484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1502,
+  "secondPos" : 1493,
+  "firstEndPos" : 1515,
+  "secondEndPos" : 1506
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is especially helpful if you're trying to clip dynamically created objects that may be added to the scene after LateUpdate such as OnWillRender ",
+  "secondLabel" : "/// This is especially helpful if you're trying to clip dynamically created objects that may be added to the scene after LateUpdate such as OnWillRender ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1524,
+  "secondPos" : 1515,
+  "firstEndPos" : 1677,
+  "secondEndPos" : 1668
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1686,
+  "secondPos" : 1677,
   "firstEndPos" : 1700,
   "secondEndPos" : 1691
 }, {
@@ -3741,12 +3851,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adds a renderer to the list of objects this clipping primitive clips.\n        /// </summary>\n        /// <param name=\"_renderer\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Adds a renderer to the list of objects this clipping primitive clips.\n        /// </summary>\n        /// <param name=\"_renderer\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2609,
   "secondPos" : 2592,
+  "firstEndPos" : 2622,
+  "secondEndPos" : 2605
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adds a renderer to the list of objects this clipping primitive clips.",
+  "secondLabel" : "/// Adds a renderer to the list of objects this clipping primitive clips.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2631,
+  "secondPos" : 2614,
+  "firstEndPos" : 2704,
+  "secondEndPos" : 2687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2713,
+  "secondPos" : 2696,
+  "firstEndPos" : 2727,
+  "secondEndPos" : 2710
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"_renderer\"></param>",
+  "secondLabel" : "/// <param name=\"_renderer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2736,
+  "secondPos" : 2719,
   "firstEndPos" : 2772,
   "secondEndPos" : 2755
 }, {
@@ -4764,12 +4907,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Removes a renderer to the list of objects this clipping primitive clips.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Removes a renderer to the list of objects this clipping primitive clips.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3191,
   "secondPos" : 3174,
+  "firstEndPos" : 3204,
+  "secondEndPos" : 3187
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Removes a renderer to the list of objects this clipping primitive clips.",
+  "secondLabel" : "/// Removes a renderer to the list of objects this clipping primitive clips.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3213,
+  "secondPos" : 3196,
+  "firstEndPos" : 3289,
+  "secondEndPos" : 3272
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3298,
+  "secondPos" : 3281,
   "firstEndPos" : 3312,
   "secondEndPos" : 3295
 }, {
@@ -5974,12 +6139,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Removes all renderers in the list of objects this clipping primitive clips.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Removes all renderers in the list of objects this clipping primitive clips.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3985,
   "secondPos" : 3968,
+  "firstEndPos" : 3998,
+  "secondEndPos" : 3981
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Removes all renderers in the list of objects this clipping primitive clips.",
+  "secondLabel" : "/// Removes all renderers in the list of objects this clipping primitive clips.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4007,
+  "secondPos" : 3990,
+  "firstEndPos" : 4086,
+  "secondEndPos" : 4069
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4095,
+  "secondPos" : 4078,
   "firstEndPos" : 4109,
   "secondEndPos" : 4092
 }, {
@@ -6491,12 +6678,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns a copy of the current list of renderers.\n        /// </summary>\n        /// <returns>The current list of renderers.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Returns a copy of the current list of renderers.\n        /// </summary>\n        /// <returns>The current list of renderers.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4370,
   "secondPos" : 4446,
+  "firstEndPos" : 4383,
+  "secondEndPos" : 4459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns a copy of the current list of renderers.",
+  "secondLabel" : "/// Returns a copy of the current list of renderers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4392,
+  "secondPos" : 4468,
+  "firstEndPos" : 4444,
+  "secondEndPos" : 4520
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4453,
+  "secondPos" : 4529,
+  "firstEndPos" : 4467,
+  "secondEndPos" : 4543
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The current list of renderers.</returns>",
+  "secondLabel" : "/// <returns>The current list of renderers.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4476,
+  "secondPos" : 4552,
   "firstEndPos" : 4529,
   "secondEndPos" : 4605
 }, {

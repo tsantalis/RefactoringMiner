@@ -650,12 +650,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n  /// ch.unibas.dmi.dbis.vrem.model.Exhibit\r\n  /// </summary>",
-  "secondLabel" : "/// <summary>\n  /// ch.unibas.dmi.dbis.vrem.model.exhibition.Exhibit\n  /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 177,
   "secondPos" : 169,
+  "firstEndPos" : 190,
+  "secondEndPos" : 182
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 239,
+  "secondPos" : 240,
   "firstEndPos" : 253,
   "secondEndPos" : 254
 }, {

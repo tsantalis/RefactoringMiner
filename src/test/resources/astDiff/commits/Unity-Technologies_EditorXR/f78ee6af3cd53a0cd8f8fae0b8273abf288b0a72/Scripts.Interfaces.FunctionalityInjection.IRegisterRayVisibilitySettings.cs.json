@@ -540,12 +540,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Implementors can show & hide the default ray\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Implementors can show & hide the default ray\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 229,
   "secondPos" : 211,
+  "firstEndPos" : 242,
+  "secondEndPos" : 224
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Implementors can show & hide the default ray",
+  "secondLabel" : "/// Implementors can show & hide the default ray",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244,
+  "secondPos" : 226,
+  "firstEndPos" : 292,
+  "secondEndPos" : 274
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 294,
+  "secondPos" : 276,
   "firstEndPos" : 308,
   "secondEndPos" : 290
 }, {
@@ -1200,12 +1222,144 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Unregister visibility settings\n\t\t/// </summary>\n\t\t/// <param name=\"rayOrigin\">The ray to hide or show</param>\n\t\t/// <param name=\"caller\">The object which has locked the ray</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Unregister visibility settings\n\t\t/// </summary>\n\t\t/// <param name=\"rayOrigin\">The ray to hide or show</param>\n\t\t/// <param name=\"caller\">The object which has locked the ray</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 605,
+  "secondPos" : 587,
+  "firstEndPos" : 618,
+  "secondEndPos" : 600
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Register visibility settings to try and show/hide the ray/cone",
+  "secondLabel" : "/// Register visibility settings to try and show/hide the ray/cone",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 621,
+  "secondPos" : 603,
+  "firstEndPos" : 687,
+  "secondEndPos" : 669
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 690,
+  "secondPos" : 672,
+  "firstEndPos" : 704,
+  "secondEndPos" : 686
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rayOrigin\">The ray to hide or show</param>",
+  "secondLabel" : "/// <param name=\"rayOrigin\">The ray to hide or show</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 707,
+  "secondPos" : 689,
+  "firstEndPos" : 766,
+  "secondEndPos" : 748
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"caller\">The object which has locked the ray</param>",
+  "secondLabel" : "/// <param name=\"caller\">The object which has locked the ray</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 769,
+  "secondPos" : 751,
+  "firstEndPos" : 837,
+  "secondEndPos" : 819
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rayVisible\">Show or hide</param>",
+  "secondLabel" : "/// <param name=\"rayVisible\">Show or hide</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 840,
+  "secondPos" : 822,
+  "firstEndPos" : 889,
+  "secondEndPos" : 871
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"coneVisible\">An optional parameter to hide or show only the ray and not the cone</param>",
+  "secondLabel" : "/// <param name=\"coneVisible\">An optional parameter to hide or show only the ray and not the cone</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 892,
+  "secondPos" : 874,
+  "firstEndPos" : 997,
+  "secondEndPos" : 979
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"priority\">The priority level of this request</param>",
+  "secondLabel" : "/// <param name=\"priority\">The priority level of this request</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1000,
+  "secondPos" : 982,
+  "firstEndPos" : 1069,
+  "secondEndPos" : 1051
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1334,
   "secondPos" : 1324,
+  "firstEndPos" : 1347,
+  "secondEndPos" : 1337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unregister visibility settings",
+  "secondLabel" : "/// Unregister visibility settings",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1350,
+  "secondPos" : 1340,
+  "firstEndPos" : 1384,
+  "secondEndPos" : 1374
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1387,
+  "secondPos" : 1377,
+  "firstEndPos" : 1401,
+  "secondEndPos" : 1391
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rayOrigin\">The ray to hide or show</param>",
+  "secondLabel" : "/// <param name=\"rayOrigin\">The ray to hide or show</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1404,
+  "secondPos" : 1394,
+  "firstEndPos" : 1463,
+  "secondEndPos" : 1453
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"caller\">The object which has locked the ray</param>",
+  "secondLabel" : "/// <param name=\"caller\">The object which has locked the ray</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1466,
+  "secondPos" : 1456,
   "firstEndPos" : 1534,
   "secondEndPos" : 1524
 }, {

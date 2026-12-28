@@ -804,12 +804,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Base type for all LoveMachine plugins.\r\n    /// </summary>\r\n    /// <typeparam name=\"G\">The GameAdapter type for this plugin.</typeparam>",
-  "secondLabel" : "/// <summary>\r\n    /// Base type for all LoveMachine plugins.\r\n    /// </summary>\r\n    /// <typeparam name=\"TGame\">The GameAdapter type for this plugin.</typeparam>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 256,
   "secondPos" : 256,
+  "firstEndPos" : 269,
+  "secondEndPos" : 269
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Base type for all LoveMachine plugins.",
+  "secondLabel" : "/// Base type for all LoveMachine plugins.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 275,
+  "secondPos" : 275,
+  "firstEndPos" : 317,
+  "secondEndPos" : 317
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 323,
+  "secondPos" : 323,
+  "firstEndPos" : 337,
+  "secondEndPos" : 337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"G\">The GameAdapter type for this plugin.</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"TGame\">The GameAdapter type for this plugin.</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 343,
+  "secondPos" : 343,
   "firstEndPos" : 416,
   "secondEndPos" : 420
 }, {

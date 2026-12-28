@@ -650,12 +650,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Utility class for Unity's Input Manager Mappings.\n    /// </summary>\n    /// <remarks>\n    /// Note, with any luck this will be temporary.  If it is to remain beyond Alpha, then this needs some refactoring to make a proper component.\n    /// </remarks>",
-  "secondLabel" : "/// <summary>\n    /// Utility class for Unity's Input Manager Mappings.\n    /// </summary>\n    /// <remarks>\n    /// Note, with any luck this will be temporary.  If it is to remain beyond Alpha, then this needs some refactoring to make a proper component.\n    /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 358,
   "secondPos" : 358,
+  "firstEndPos" : 371,
+  "secondEndPos" : 371
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Utility class for Unity's Input Manager Mappings.",
+  "secondLabel" : "/// Utility class for Unity's Input Manager Mappings.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 376,
+  "secondPos" : 376,
+  "firstEndPos" : 429,
+  "secondEndPos" : 429
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 434,
+  "secondPos" : 434,
+  "firstEndPos" : 448,
+  "secondEndPos" : 448
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 453,
+  "secondPos" : 453,
+  "firstEndPos" : 466,
+  "secondEndPos" : 466
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Note, with any luck this will be temporary.  If it is to remain beyond Alpha, then this needs some refactoring to make a proper component.",
+  "secondLabel" : "/// Note, with any luck this will be temporary.  If it is to remain beyond Alpha, then this needs some refactoring to make a proper component.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 471,
+  "secondPos" : 471,
+  "firstEndPos" : 613,
+  "secondEndPos" : 613
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 618,
+  "secondPos" : 618,
   "firstEndPos" : 632,
   "secondEndPos" : 632
 }, {
@@ -793,12 +848,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// This is used to keep a local list of axis names, so we don't have to keep iterating through each SerializedProperty.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// This is used to keep a local list of axis names, so we don't have to keep iterating through each SerializedProperty.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 735,
   "secondPos" : 735,
+  "firstEndPos" : 748,
+  "secondEndPos" : 748
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is used to keep a local list of axis names, so we don't have to keep iterating through each SerializedProperty.",
+  "secondLabel" : "/// This is used to keep a local list of axis names, so we don't have to keep iterating through each SerializedProperty.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 757,
+  "secondPos" : 757,
+  "firstEndPos" : 877,
+  "secondEndPos" : 877
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 886,
+  "secondPos" : 886,
   "firstEndPos" : 900,
   "secondEndPos" : 900
 }, {
@@ -1123,12 +1200,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// This is used to keep a single reference to InputManager.asset, refreshed when necessary.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// This is used to keep a single reference to InputManager.asset, refreshed when necessary.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 987,
   "secondPos" : 987,
+  "firstEndPos" : 1000,
+  "secondEndPos" : 1000
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is used to keep a single reference to InputManager.asset, refreshed when necessary.",
+  "secondLabel" : "/// This is used to keep a single reference to InputManager.asset, refreshed when necessary.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1009,
+  "secondPos" : 1009,
+  "firstEndPos" : 1101,
+  "secondEndPos" : 1101
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1110,
+  "secondPos" : 1110,
   "firstEndPos" : 1124,
   "secondEndPos" : 1124
 }, {
@@ -1310,12 +1409,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Simple static function to check Unity InputManager Axis configuration, and apply if needed.\n        /// </summary>\n        /// <remarks>\n        /// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping\n        /// </remarks>\n        /// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
-  "secondLabel" : "/// <summary>\n        /// Simple static function to check Unity InputManager Axis configuration, and apply if needed.\n        /// </summary>\n        /// <remarks>\n        /// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping\n        /// </remarks>\n        /// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1272,
   "secondPos" : 1272,
+  "firstEndPos" : 1285,
+  "secondEndPos" : 1285
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Simple static function to check Unity InputManager Axis configuration, and apply if needed.",
+  "secondLabel" : "/// Simple static function to check Unity InputManager Axis configuration, and apply if needed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1294,
+  "secondPos" : 1294,
+  "firstEndPos" : 1389,
+  "secondEndPos" : 1389
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1398,
+  "secondPos" : 1398,
+  "firstEndPos" : 1412,
+  "secondEndPos" : 1412
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1421,
+  "secondPos" : 1421,
+  "firstEndPos" : 1434,
+  "secondEndPos" : 1434
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping",
+  "secondLabel" : "/// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1443,
+  "secondPos" : 1443,
+  "firstEndPos" : 1547,
+  "secondEndPos" : 1547
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1556,
+  "secondPos" : 1556,
+  "firstEndPos" : 1570,
+  "secondEndPos" : 1570
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
+  "secondLabel" : "/// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1579,
+  "secondPos" : 1579,
   "firstEndPos" : 1683,
   "secondEndPos" : 1683
 }, {
@@ -2168,12 +2333,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Simple static function to apply Unity InputManager Axis configuration\n        /// </summary>\n        /// <remarks>\n        /// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping\n        /// </remarks>\n        /// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
-  "secondLabel" : "/// <summary>\n        /// Simple static function to apply Unity InputManager Axis configuration\n        /// </summary>\n        /// <remarks>\n        /// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping\n        /// </remarks>\n        /// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2210,
   "secondPos" : 2234,
+  "firstEndPos" : 2223,
+  "secondEndPos" : 2247
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Simple static function to apply Unity InputManager Axis configuration",
+  "secondLabel" : "/// Simple static function to apply Unity InputManager Axis configuration",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2232,
+  "secondPos" : 2256,
+  "firstEndPos" : 2305,
+  "secondEndPos" : 2329
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2314,
+  "secondPos" : 2338,
+  "firstEndPos" : 2328,
+  "secondEndPos" : 2352
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2337,
+  "secondPos" : 2361,
+  "firstEndPos" : 2350,
+  "secondEndPos" : 2374
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping",
+  "secondLabel" : "/// This only exists as the Unity input manager CANNOT map Axis to an id, it has to be through a mapping",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2359,
+  "secondPos" : 2383,
+  "firstEndPos" : 2463,
+  "secondEndPos" : 2487
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2472,
+  "secondPos" : 2496,
+  "firstEndPos" : 2486,
+  "secondEndPos" : 2510
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
+  "secondLabel" : "/// <param name=\"axisMappings\">Optional array of Axis Mappings, to configure your own custom set</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2495,
+  "secondPos" : 2519,
   "firstEndPos" : 2599,
   "secondEndPos" : 2623
 }, {
@@ -9384,12 +9615,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks our local cache of axis names to see if an axis exists. This cache is refreshed if it's empty or if InputManager.asset has been changed.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks our local cache of axis names to see if an axis exists. This cache is refreshed if it's empty or if InputManager.asset has been changed.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6463,
   "secondPos" : 6487,
+  "firstEndPos" : 6476,
+  "secondEndPos" : 6500
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks our local cache of axis names to see if an axis exists. This cache is refreshed if it's empty or if InputManager.asset has been changed.",
+  "secondLabel" : "/// Checks our local cache of axis names to see if an axis exists. This cache is refreshed if it's empty or if InputManager.asset has been changed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6485,
+  "secondPos" : 6509,
+  "firstEndPos" : 6632,
+  "secondEndPos" : 6656
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6641,
+  "secondPos" : 6665,
   "firstEndPos" : 6655,
   "secondEndPos" : 6679
 }, {
@@ -10132,12 +10385,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Clears our local cache, then refills it by iterating through the m_Axes arrays and storing the display names.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Clears our local cache, then refills it by iterating through the m_Axes arrays and storing the display names.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6995,
   "secondPos" : 7019,
+  "firstEndPos" : 7008,
+  "secondEndPos" : 7032
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clears our local cache, then refills it by iterating through the m_Axes arrays and storing the display names.",
+  "secondLabel" : "/// Clears our local cache, then refills it by iterating through the m_Axes arrays and storing the display names.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7017,
+  "secondPos" : 7041,
+  "firstEndPos" : 7130,
+  "secondEndPos" : 7154
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7139,
+  "secondPos" : 7163,
   "firstEndPos" : 7153,
   "secondEndPos" : 7177
 }, {

@@ -1024,12 +1024,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The focus provider handles the focused objects per input source.\n    /// </summary>\n    /// <remarks>There are convenience properties for getting only Gaze Pointer if needed.</remarks>",
-  "secondLabel" : "/// <summary>\n    /// The focus provider handles the focused objects per input source.\n    /// </summary>\n    /// <remarks>There are convenience properties for getting only Gaze Pointer if needed.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 468,
   "secondPos" : 468,
+  "firstEndPos" : 481,
+  "secondEndPos" : 481
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The focus provider handles the focused objects per input source.",
+  "secondLabel" : "/// The focus provider handles the focused objects per input source.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 486,
+  "secondPos" : 486,
+  "firstEndPos" : 554,
+  "secondEndPos" : 554
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 559,
+  "secondPos" : 559,
+  "firstEndPos" : 573,
+  "secondEndPos" : 573
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>There are convenience properties for getting only Gaze Pointer if needed.</remarks>",
+  "secondLabel" : "/// <remarks>There are convenience properties for getting only Gaze Pointer if needed.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 578,
+  "secondPos" : 578,
   "firstEndPos" : 674,
   "secondEndPos" : 674
 }, {
@@ -5897,12 +5930,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks if the <see cref=\"MixedRealityToolkit\"/> is setup correctly to start this service.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Checks if the <see cref=\"MixedRealityToolkit\"/> is setup correctly to start this service.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3382,
   "secondPos" : 3382,
+  "firstEndPos" : 3395,
+  "secondEndPos" : 3395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks if the <see cref=\"MixedRealityToolkit\"/> is setup correctly to start this service.",
+  "secondLabel" : "/// Checks if the <see cref=\"MixedRealityToolkit\"/> is setup correctly to start this service.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3404,
+  "secondPos" : 3404,
+  "firstEndPos" : 3497,
+  "secondEndPos" : 3497
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3506,
+  "secondPos" : 3506,
   "firstEndPos" : 3520,
   "secondEndPos" : 3520
 }, {
@@ -7855,12 +7910,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// GazeProvider is a little special, so we keep track of it even if it's not a registered pointer. For the sake\n        /// of StabilizationPlaneModifier and potentially other components that care where the user's looking, we need\n        /// to do a gaze raycast even if gaze isn't used for focus.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// GazeProvider is a little special, so we keep track of it even if it's not a registered pointer. For the sake\n        /// of StabilizationPlaneModifier and potentially other components that care where the user's looking, we need\n        /// to do a gaze raycast even if gaze isn't used for focus.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4574,
   "secondPos" : 4574,
+  "firstEndPos" : 4587,
+  "secondEndPos" : 4587
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// GazeProvider is a little special, so we keep track of it even if it's not a registered pointer. For the sake",
+  "secondLabel" : "/// GazeProvider is a little special, so we keep track of it even if it's not a registered pointer. For the sake",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4596,
+  "secondPos" : 4596,
+  "firstEndPos" : 4708,
+  "secondEndPos" : 4708
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// of StabilizationPlaneModifier and potentially other components that care where the user's looking, we need",
+  "secondLabel" : "/// of StabilizationPlaneModifier and potentially other components that care where the user's looking, we need",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4717,
+  "secondPos" : 4717,
+  "firstEndPos" : 4827,
+  "secondEndPos" : 4827
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// to do a gaze raycast even if gaze isn't used for focus.",
+  "secondLabel" : "/// to do a gaze raycast even if gaze isn't used for focus.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4836,
+  "secondPos" : 4836,
+  "firstEndPos" : 4895,
+  "secondEndPos" : 4895
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4904,
+  "secondPos" : 4904,
   "firstEndPos" : 4918,
   "secondEndPos" : 4918
 }, {
@@ -7954,12 +8053,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Cached <see cref=\"Vector3\"/> reference to the new raycast position.\n        /// </summary>\n        /// <remarks>Only used to update UI raycast results.</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Cached <see cref=\"Vector3\"/> reference to the new raycast position.\n        /// </summary>\n        /// <remarks>Only used to update UI raycast results.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4982,
   "secondPos" : 4982,
+  "firstEndPos" : 4995,
+  "secondEndPos" : 4995
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Cached <see cref=\"Vector3\"/> reference to the new raycast position.",
+  "secondLabel" : "/// Cached <see cref=\"Vector3\"/> reference to the new raycast position.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5004,
+  "secondPos" : 5004,
+  "firstEndPos" : 5075,
+  "secondEndPos" : 5075
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5084,
+  "secondPos" : 5084,
+  "firstEndPos" : 5098,
+  "secondEndPos" : 5098
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Only used to update UI raycast results.</remarks>",
+  "secondLabel" : "/// <remarks>Only used to update UI raycast results.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5107,
+  "secondPos" : 5107,
   "firstEndPos" : 5169,
   "secondEndPos" : 5169
 }, {
@@ -8645,6 +8777,17 @@
   "firstEndPos" : 5490,
   "secondEndPos" : 5538
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <inheritdoc />",
+  "secondLabel" : "/// <inheritdoc />",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5504,
+  "secondPos" : 5552,
+  "firstEndPos" : 5522,
+  "secondEndPos" : 5570
+}, {
   "firstType" : "field_declaration",
   "secondType" : "field_declaration",
   "firstLabel" : "",
@@ -9285,12 +9428,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// The graphic input event data used for raycasting uGUI elements.\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// The graphic input event data used for raycasting uGUI elements.\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5960,
   "secondPos" : 6790,
+  "firstEndPos" : 5973,
+  "secondEndPos" : 6803
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The graphic input event data used for raycasting uGUI elements.",
+  "secondLabel" : "/// The graphic input event data used for raycasting uGUI elements.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5986,
+  "secondPos" : 6816,
+  "firstEndPos" : 6053,
+  "secondEndPos" : 6883
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6066,
+  "secondPos" : 6896,
   "firstEndPos" : 6080,
   "secondEndPos" : 6910
 }, {
@@ -10143,12 +10308,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Constructor.\n            /// </summary>\n            /// <param name=\"pointer\"></param>",
-  "secondLabel" : "/// <summary>\n            /// Constructor.\n            /// </summary>\n            /// <param name=\"pointer\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6609,
   "secondPos" : 7439,
+  "firstEndPos" : 6622,
+  "secondEndPos" : 7452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor.",
+  "secondLabel" : "/// Constructor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6635,
+  "secondPos" : 7465,
+  "firstEndPos" : 6651,
+  "secondEndPos" : 7481
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6664,
+  "secondPos" : 7494,
+  "firstEndPos" : 6678,
+  "secondEndPos" : 7508
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\"></param>",
+  "secondLabel" : "/// <param name=\"pointer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6691,
+  "secondPos" : 7521,
   "firstEndPos" : 6725,
   "secondEndPos" : 7555
 }, {
@@ -14521,12 +14719,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Update focus information while focus is locked. If the object is moving,\n            /// this updates the hit point to its new world transform.\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Update focus information while focus is locked. If the object is moving,\n            /// this updates the hit point to its new world transform.\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9216,
   "secondPos" : 9834,
+  "firstEndPos" : 9229,
+  "secondEndPos" : 9847
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update focus information while focus is locked. If the object is moving,",
+  "secondLabel" : "/// Update focus information while focus is locked. If the object is moving,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9242,
+  "secondPos" : 9860,
+  "firstEndPos" : 9318,
+  "secondEndPos" : 9936
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// this updates the hit point to its new world transform.",
+  "secondLabel" : "/// this updates the hit point to its new world transform.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9331,
+  "secondPos" : 9949,
+  "firstEndPos" : 9389,
+  "secondEndPos" : 10007
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9402,
+  "secondPos" : 10020,
   "firstEndPos" : 9416,
   "secondEndPos" : 10034
 }, {
@@ -20230,12 +20461,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper class for storing intermediate hit results. Should be applied to the PointerData once all\n        /// possible hits of a pointer have been processed.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Helper class for storing intermediate hit results. Should be applied to the PointerData once all\n        /// possible hits of a pointer have been processed.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12042,
   "secondPos" : 12707,
+  "firstEndPos" : 12055,
+  "secondEndPos" : 12720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper class for storing intermediate hit results. Should be applied to the PointerData once all",
+  "secondLabel" : "/// Helper class for storing intermediate hit results. Should be applied to the PointerData once all",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12064,
+  "secondPos" : 12729,
+  "firstEndPos" : 12164,
+  "secondEndPos" : 12829
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// possible hits of a pointer have been processed.",
+  "secondLabel" : "/// possible hits of a pointer have been processed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12173,
+  "secondPos" : 12838,
+  "firstEndPos" : 12224,
+  "secondEndPos" : 12889
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12233,
+  "secondPos" : 12898,
   "firstEndPos" : 12247,
   "secondEndPos" : 12912
 }, {
@@ -21066,12 +21330,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Clears the pointer result.\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Clears the pointer result.\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12654,
   "secondPos" : 13319,
+  "firstEndPos" : 12667,
+  "secondEndPos" : 13332
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Clears the pointer result.",
+  "secondLabel" : "/// Clears the pointer result.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12680,
+  "secondPos" : 13345,
+  "firstEndPos" : 12710,
+  "secondEndPos" : 13375
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12723,
+  "secondPos" : 13388,
   "firstEndPos" : 12737,
   "secondEndPos" : 13402
 }, {
@@ -21847,12 +22133,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Set hit focus information from a closest-collider-to pointer check.\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Set hit focus information from a closest-collider-to pointer check.\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13135,
   "secondPos" : 13800,
+  "firstEndPos" : 13148,
+  "secondEndPos" : 13813
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set hit focus information from a closest-collider-to pointer check.",
+  "secondLabel" : "/// Set hit focus information from a closest-collider-to pointer check.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13161,
+  "secondPos" : 13826,
+  "firstEndPos" : 13232,
+  "secondEndPos" : 13897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13245,
+  "secondPos" : 13910,
   "firstEndPos" : 13259,
   "secondEndPos" : 13924
 }, {
@@ -22782,12 +23090,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Set hit focus information from a physics raycast.\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Set hit focus information from a physics raycast.\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13805,
   "secondPos" : 14470,
+  "firstEndPos" : 13818,
+  "secondEndPos" : 14483
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set hit focus information from a physics raycast.",
+  "secondLabel" : "/// Set hit focus information from a physics raycast.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13831,
+  "secondPos" : 14496,
+  "firstEndPos" : 13884,
+  "secondEndPos" : 14549
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13897,
+  "secondPos" : 14562,
   "firstEndPos" : 13911,
   "secondEndPos" : 14576
 }, {
@@ -23750,12 +24080,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Set hit information from a canvas raycast.\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Set hit information from a canvas raycast.\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14395,
   "secondPos" : 15060,
+  "firstEndPos" : 14408,
+  "secondEndPos" : 15073
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set hit information from a canvas raycast.",
+  "secondLabel" : "/// Set hit information from a canvas raycast.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14421,
+  "secondPos" : 15086,
+  "firstEndPos" : 14467,
+  "secondEndPos" : 15132
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14480,
+  "secondPos" : 15145,
   "firstEndPos" : 14494,
   "secondEndPos" : 15159
 }, {
@@ -30845,12 +31197,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Utility for validating the UIRaycastCamera.\n        /// </summary>\n        /// <returns>The UIRaycastCamera</returns>",
-  "secondLabel" : "/// <summary>\n        /// Utility for validating the UIRaycastCamera.\n        /// </summary>\n        /// <returns>The UIRaycastCamera</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 18293,
   "secondPos" : 18966,
+  "firstEndPos" : 18306,
+  "secondEndPos" : 18979
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Utility for validating the UIRaycastCamera.",
+  "secondLabel" : "/// Utility for validating the UIRaycastCamera.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18315,
+  "secondPos" : 18988,
+  "firstEndPos" : 18362,
+  "secondEndPos" : 19035
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18371,
+  "secondPos" : 19044,
+  "firstEndPos" : 18385,
+  "secondEndPos" : 19058
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The UIRaycastCamera</returns>",
+  "secondLabel" : "/// <returns>The UIRaycastCamera</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18394,
+  "secondPos" : 19067,
   "firstEndPos" : 18436,
   "secondEndPos" : 19109
 }, {
@@ -33111,12 +33496,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper for assigning world space canvases event cameras.\n        /// </summary>\n        /// <remarks>Warning! Very expensive. Use sparingly at runtime.</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Helper for assigning world space canvases event cameras.\n        /// </summary>\n        /// <remarks>Warning! Very expensive. Use sparingly at runtime.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 19640,
   "secondPos" : 20313,
+  "firstEndPos" : 19653,
+  "secondEndPos" : 20326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper for assigning world space canvases event cameras.",
+  "secondLabel" : "/// Helper for assigning world space canvases event cameras.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19662,
+  "secondPos" : 20335,
+  "firstEndPos" : 19722,
+  "secondEndPos" : 20395
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19731,
+  "secondPos" : 20404,
+  "firstEndPos" : 19745,
+  "secondEndPos" : 20418
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Warning! Very expensive. Use sparingly at runtime.</remarks>",
+  "secondLabel" : "/// <remarks>Warning! Very expensive. Use sparingly at runtime.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19754,
+  "secondPos" : 20427,
   "firstEndPos" : 19827,
   "secondEndPos" : 20500
 }, {
@@ -40118,12 +40536,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the registered PointerData for the provided pointing input source.\n        /// </summary>\n        /// <param name=\"pointer\">the pointer who's data we're looking for</param>\n        /// <param name=\"data\">The data associated to the pointer</param>\n        /// <returns>Pointer Data if the pointing source is registered.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Returns the registered PointerData for the provided pointing input source.\n        /// </summary>\n        /// <param name=\"pointer\">the pointer who's data we're looking for</param>\n        /// <param name=\"data\">The data associated to the pointer</param>\n        /// <returns>Pointer Data if the pointing source is registered.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23298,
   "secondPos" : 23971,
+  "firstEndPos" : 23311,
+  "secondEndPos" : 23984
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the registered PointerData for the provided pointing input source.",
+  "secondLabel" : "/// Returns the registered PointerData for the provided pointing input source.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23320,
+  "secondPos" : 23993,
+  "firstEndPos" : 23398,
+  "secondEndPos" : 24071
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23407,
+  "secondPos" : 24080,
+  "firstEndPos" : 23421,
+  "secondEndPos" : 24094
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\">the pointer who's data we're looking for</param>",
+  "secondLabel" : "/// <param name=\"pointer\">the pointer who's data we're looking for</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23430,
+  "secondPos" : 24103,
+  "firstEndPos" : 23504,
+  "secondEndPos" : 24177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\">The data associated to the pointer</param>",
+  "secondLabel" : "/// <param name=\"data\">The data associated to the pointer</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23513,
+  "secondPos" : 24186,
+  "firstEndPos" : 23578,
+  "secondEndPos" : 24251
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Pointer Data if the pointing source is registered.</returns>",
+  "secondLabel" : "/// <returns>Pointer Data if the pointing source is registered.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23587,
+  "secondPos" : 24260,
   "firstEndPos" : 23660,
   "secondEndPos" : 24333
 }, {
@@ -48731,12 +49204,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Perform a Unity physics Raycast to determine which scene objects with a collider is currently being gazed at, if any.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <param name=\"prioritizedLayerMasks\"></param>\n        /// <param name=\"hitResult\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Perform a Unity physics Raycast to determine which scene objects with a collider is currently being gazed at, if any.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <param name=\"prioritizedLayerMasks\"></param>\n        /// <param name=\"hitResult\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 29600,
   "secondPos" : 30251,
+  "firstEndPos" : 29613,
+  "secondEndPos" : 30264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Perform a Unity physics Raycast to determine which scene objects with a collider is currently being gazed at, if any.",
+  "secondLabel" : "/// Perform a Unity physics Raycast to determine which scene objects with a collider is currently being gazed at, if any.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29622,
+  "secondPos" : 30273,
+  "firstEndPos" : 29743,
+  "secondEndPos" : 30394
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29752,
+  "secondPos" : 30403,
+  "firstEndPos" : 29766,
+  "secondEndPos" : 30417
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\"></param>",
+  "secondLabel" : "/// <param name=\"pointer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29775,
+  "secondPos" : 30426,
+  "firstEndPos" : 29809,
+  "secondEndPos" : 30460
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"prioritizedLayerMasks\"></param>",
+  "secondLabel" : "/// <param name=\"prioritizedLayerMasks\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29818,
+  "secondPos" : 30469,
+  "firstEndPos" : 29866,
+  "secondEndPos" : 30517
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"hitResult\"></param>",
+  "secondLabel" : "/// <param name=\"hitResult\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29875,
+  "secondPos" : 30526,
   "firstEndPos" : 29911,
   "secondEndPos" : 30562
 }, {
@@ -54451,12 +54979,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Perform a Unity Graphics Raycast to determine which uGUI element is currently being gazed at, if any.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <param name=\"graphicEventData\"></param>\n        /// <param name=\"prioritizedLayerMasks\"></param>\n        /// <param name=\"hitResult\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Perform a Unity Graphics Raycast to determine which uGUI element is currently being gazed at, if any.\n        /// </summary>\n        /// <param name=\"pointer\"></param>\n        /// <param name=\"graphicEventData\"></param>\n        /// <param name=\"prioritizedLayerMasks\"></param>\n        /// <param name=\"hitResult\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 32776,
   "secondPos" : 33427,
+  "firstEndPos" : 32789,
+  "secondEndPos" : 33440
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Perform a Unity Graphics Raycast to determine which uGUI element is currently being gazed at, if any.",
+  "secondLabel" : "/// Perform a Unity Graphics Raycast to determine which uGUI element is currently being gazed at, if any.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32798,
+  "secondPos" : 33449,
+  "firstEndPos" : 32903,
+  "secondEndPos" : 33554
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32912,
+  "secondPos" : 33563,
+  "firstEndPos" : 32926,
+  "secondEndPos" : 33577
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointer\"></param>",
+  "secondLabel" : "/// <param name=\"pointer\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32935,
+  "secondPos" : 33586,
+  "firstEndPos" : 32969,
+  "secondEndPos" : 33620
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"graphicEventData\"></param>",
+  "secondLabel" : "/// <param name=\"graphicEventData\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32978,
+  "secondPos" : 33629,
+  "firstEndPos" : 33021,
+  "secondEndPos" : 33672
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"prioritizedLayerMasks\"></param>",
+  "secondLabel" : "/// <param name=\"prioritizedLayerMasks\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33030,
+  "secondPos" : 33681,
+  "firstEndPos" : 33078,
+  "secondEndPos" : 33729
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"hitResult\"></param>",
+  "secondLabel" : "/// <param name=\"hitResult\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33087,
+  "secondPos" : 33738,
   "firstEndPos" : 33123,
   "secondEndPos" : 33774
 }, {
@@ -59324,12 +59918,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Raycasts each graphic <see cref=\"RayStep\"/>\n        /// </summary>\n        /// <param name=\"graphicEventData\"></param>\n        /// <param name=\"step\"></param>\n        /// <param name=\"prioritizedLayerMasks\"></param>\n        /// <param name=\"uiRaycastResult\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Raycasts each graphic <see cref=\"RayStep\"/>\n        /// </summary>\n        /// <param name=\"graphicEventData\"></param>\n        /// <param name=\"step\"></param>\n        /// <param name=\"prioritizedLayerMasks\"></param>\n        /// <param name=\"uiRaycastResult\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 35209,
   "secondPos" : 35860,
+  "firstEndPos" : 35222,
+  "secondEndPos" : 35873
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Raycasts each graphic <see cref=\"RayStep\"/>",
+  "secondLabel" : "/// Raycasts each graphic <see cref=\"RayStep\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35231,
+  "secondPos" : 35882,
+  "firstEndPos" : 35278,
+  "secondEndPos" : 35929
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35287,
+  "secondPos" : 35938,
+  "firstEndPos" : 35301,
+  "secondEndPos" : 35952
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"graphicEventData\"></param>",
+  "secondLabel" : "/// <param name=\"graphicEventData\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35310,
+  "secondPos" : 35961,
+  "firstEndPos" : 35353,
+  "secondEndPos" : 36004
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"step\"></param>",
+  "secondLabel" : "/// <param name=\"step\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35362,
+  "secondPos" : 36013,
+  "firstEndPos" : 35393,
+  "secondEndPos" : 36044
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"prioritizedLayerMasks\"></param>",
+  "secondLabel" : "/// <param name=\"prioritizedLayerMasks\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35402,
+  "secondPos" : 36053,
+  "firstEndPos" : 35450,
+  "secondEndPos" : 36101
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"uiRaycastResult\"></param>",
+  "secondLabel" : "/// <param name=\"uiRaycastResult\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 35459,
+  "secondPos" : 36110,
   "firstEndPos" : 35501,
   "secondEndPos" : 36152
 }, {
@@ -62305,12 +62965,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Raises the Focus Events to the Input Manger if needed.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Raises the Focus Events to the Input Manger if needed.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 37050,
   "secondPos" : 37701,
+  "firstEndPos" : 37063,
+  "secondEndPos" : 37714
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Raises the Focus Events to the Input Manger if needed.",
+  "secondLabel" : "/// Raises the Focus Events to the Input Manger if needed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37072,
+  "secondPos" : 37723,
+  "firstEndPos" : 37130,
+  "secondEndPos" : 37781
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37139,
+  "secondPos" : 37790,
   "firstEndPos" : 37153,
   "secondEndPos" : 37804
 }, {

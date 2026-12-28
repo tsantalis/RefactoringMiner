@@ -38290,6 +38290,17 @@
   "firstEndPos" : 21419,
   "secondEndPos" : 22737
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if this user is verified via any means\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if this user is verified via any means\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 21425,
+  "secondPos" : 22743,
+  "firstEndPos" : 21503,
+  "secondEndPos" : 22824
+}, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",
   "firstLabel" : "",
@@ -38499,6 +38510,17 @@
   "firstEndPos" : 21574,
   "secondEndPos" : 22911
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if this user is verified via cross signing\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if this user is verified via cross signing\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 21580,
+  "secondPos" : 22917,
+  "firstEndPos" : 21662,
+  "secondEndPos" : 23002
+}, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",
   "firstLabel" : "",
@@ -38664,6 +38686,17 @@
   "firstEndPos" : 21742,
   "secondEndPos" : 23097
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if we ever verified this user before (at least for\n     * the history of verifications observed by this device).\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if we ever verified this user before (at least for\n     * the history of verifications observed by this device).\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 21748,
+  "secondPos" : 23103,
+  "firstEndPos" : 21900,
+  "secondEndPos" : 23258
+}, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",
   "firstLabel" : "",
@@ -38828,6 +38861,17 @@
   "secondPos" : 23359,
   "firstEndPos" : 21987,
   "secondEndPos" : 23360
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if this user's key is trusted on first use\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if this user's key is trusted on first use\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 21993,
+  "secondPos" : 23366,
+  "firstEndPos" : 22075,
+  "secondEndPos" : 23451
 }, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",
@@ -39797,6 +39841,17 @@
   "firstEndPos" : 22795,
   "secondEndPos" : 24222
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if this device is verified via any means\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if this device is verified via any means\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 22801,
+  "secondPos" : 24228,
+  "firstEndPos" : 22881,
+  "secondEndPos" : 24311
+}, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",
   "firstLabel" : "",
@@ -40270,6 +40325,17 @@
   "firstEndPos" : 23046,
   "secondEndPos" : 24491
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if this device is verified via cross signing\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if this device is verified via cross signing\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 23052,
+  "secondPos" : 24497,
+  "firstEndPos" : 23136,
+  "secondEndPos" : 24584
+}, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",
   "firstLabel" : "",
@@ -40435,6 +40501,17 @@
   "firstEndPos" : 23216,
   "secondEndPos" : 24679
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if this device is verified locally\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if this device is verified locally\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 23222,
+  "secondPos" : 24685,
+  "firstEndPos" : 23296,
+  "secondEndPos" : 24762
+}, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",
   "firstLabel" : "",
@@ -40599,6 +40676,17 @@
   "secondPos" : 24844,
   "firstEndPos" : 23364,
   "secondEndPos" : 24845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n     * @returns {bool} true if this device is trusted from a user's key\n     * that is trusted on first use\n     */",
+  "secondLabel" : "/**\n     * @returns {boolean} true if this device is trusted from a user's key\n     * that is trusted on first use\n     */",
+  "firstParentType" : "class_body",
+  "secondParentType" : "class_body",
+  "firstPos" : 23370,
+  "secondPos" : 24851,
+  "firstEndPos" : 23489,
+  "secondEndPos" : 24973
 }, {
   "firstType" : "method_definition",
   "secondType" : "method_definition",

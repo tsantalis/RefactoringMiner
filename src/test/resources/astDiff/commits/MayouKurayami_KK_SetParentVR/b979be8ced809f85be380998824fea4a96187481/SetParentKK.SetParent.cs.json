@@ -45385,6 +45385,28 @@
   "firstEndPos" : 16828,
   "secondEndPos" : 17048
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///Use arrays to store the position and rotation of the female pivot object during the last constant number of frames.",
+  "secondLabel" : "///Use arrays to store the position and rotation of the female pivot object during the last constant number of frames.",
+  "firstParentType" : "block",
+  "secondParentType" : "block",
+  "firstPos" : 16832,
+  "secondPos" : 17052,
+  "firstEndPos" : 16950,
+  "secondEndPos" : 17170
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///Fill the arrays with the current position and rotation if we want the female to strictly follow",
+  "secondLabel" : "///Fill the arrays with the current position and rotation if we want the female to strictly follow",
+  "firstParentType" : "block",
+  "secondParentType" : "block",
+  "firstPos" : 16954,
+  "secondPos" : 17174,
+  "firstEndPos" : 17052,
+  "secondEndPos" : 17272
+}, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",
   "firstLabel" : "",
@@ -47895,12 +47917,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Enable SetParent functionality\n\t\t/// </summary>\n\t\t/// <param name=\"_parentIsLeft\">Whether the left controller is the parenting controller</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Enable SetParent functionality\n\t\t/// </summary>\n\t\t/// <param name=\"_parentIsLeft\">Whether the left controller is the parenting controller</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17875,
   "secondPos" : 18095,
+  "firstEndPos" : 17888,
+  "secondEndPos" : 18108
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Enable SetParent functionality",
+  "secondLabel" : "/// Enable SetParent functionality",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17891,
+  "secondPos" : 18111,
+  "firstEndPos" : 17925,
+  "secondEndPos" : 18145
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17928,
+  "secondPos" : 18148,
+  "firstEndPos" : 17942,
+  "secondEndPos" : 18162
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"_parentIsLeft\">Whether the left controller is the parenting controller</param>",
+  "secondLabel" : "/// <param name=\"_parentIsLeft\">Whether the left controller is the parenting controller</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17945,
+  "secondPos" : 18165,
   "firstEndPos" : 18040,
   "secondEndPos" : 18260
 }, {
@@ -53615,12 +53670,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Diable SetParent functionality\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Diable SetParent functionality\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20116,
   "secondPos" : 20336,
+  "firstEndPos" : 20129,
+  "secondEndPos" : 20349
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Diable SetParent functionality",
+  "secondLabel" : "/// Diable SetParent functionality",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20132,
+  "secondPos" : 20352,
+  "firstEndPos" : 20166,
+  "secondEndPos" : 20386
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20169,
+  "secondPos" : 20389,
   "firstEndPos" : 20183,
   "secondEndPos" : 20403
 }, {
@@ -69741,12 +69818,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Initialize and position objects representing male's neck and crotch to be used for rotation calculation\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Initialize and position objects representing male's neck and crotch to be used for rotation calculation\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 24679,
   "secondPos" : 24899,
+  "firstEndPos" : 24692,
+  "secondEndPos" : 24912
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initialize and position objects representing male's neck and crotch to be used for rotation calculation",
+  "secondLabel" : "/// Initialize and position objects representing male's neck and crotch to be used for rotation calculation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24695,
+  "secondPos" : 24915,
+  "firstEndPos" : 24802,
+  "secondEndPos" : 25022
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 24805,
+  "secondPos" : 25025,
   "firstEndPos" : 24819,
   "secondEndPos" : 25039
 }, {
@@ -72403,12 +72502,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Update female position and rotation\n\t\t/// </summary>\n\t\t/// <param name=\"target\">The object to synchronize female body to</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Update female position and rotation\n\t\t/// </summary>\n\t\t/// <param name=\"target\">The object to synchronize female body to</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 25657,
   "secondPos" : 25877,
+  "firstEndPos" : 25670,
+  "secondEndPos" : 25890
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Update female position and rotation",
+  "secondLabel" : "/// Update female position and rotation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25673,
+  "secondPos" : 25893,
+  "firstEndPos" : 25712,
+  "secondEndPos" : 25932
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25715,
+  "secondPos" : 25935,
+  "firstEndPos" : 25729,
+  "secondEndPos" : 25949
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"target\">The object to synchronize female body to</param>",
+  "secondLabel" : "/// <param name=\"target\">The object to synchronize female body to</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 25732,
+  "secondPos" : 25952,
   "firstEndPos" : 25805,
   "secondEndPos" : 26025
 }, {
@@ -88441,12 +88573,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Change state of controller-to-characters relationship based on controller input\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Change state of controller-to-characters relationship based on controller input\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 31050,
   "secondPos" : 31270,
+  "firstEndPos" : 31063,
+  "secondEndPos" : 31283
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Change state of controller-to-characters relationship based on controller input",
+  "secondLabel" : "/// Change state of controller-to-characters relationship based on controller input",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31066,
+  "secondPos" : 31286,
+  "firstEndPos" : 31149,
+  "secondEndPos" : 31369
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31152,
+  "secondPos" : 31372,
   "firstEndPos" : 31166,
   "secondEndPos" : 31386
 }, {
@@ -91455,12 +91609,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Handles transition between controller-to-character parenting states\n\t\t/// </summary>\n\t\t/// <param name=\"fromState\">initial state</param>\n\t\t/// <param name=\"toState\">target state</param>\n\t\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Handles transition between controller-to-character parenting states\n\t\t/// </summary>\n\t\t/// <param name=\"fromState\">initial state</param>\n\t\t/// <param name=\"toState\">target state</param>\n\t\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 33042,
   "secondPos" : 33132,
+  "firstEndPos" : 33055,
+  "secondEndPos" : 33145
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handles transition between controller-to-character parenting states",
+  "secondLabel" : "/// Handles transition between controller-to-character parenting states",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33058,
+  "secondPos" : 33148,
+  "firstEndPos" : 33129,
+  "secondEndPos" : 33219
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33132,
+  "secondPos" : 33222,
+  "firstEndPos" : 33146,
+  "secondEndPos" : 33236
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"fromState\">initial state</param>",
+  "secondLabel" : "/// <param name=\"fromState\">initial state</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33149,
+  "secondPos" : 33239,
+  "firstEndPos" : 33198,
+  "secondEndPos" : 33288
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"toState\">target state</param>",
+  "secondLabel" : "/// <param name=\"toState\">target state</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33201,
+  "secondPos" : 33291,
+  "firstEndPos" : 33247,
+  "secondEndPos" : 33337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 33250,
+  "secondPos" : 33340,
   "firstEndPos" : 33273,
   "secondEndPos" : 33363
 }, {
@@ -99287,12 +99496,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Returns the controller that's acting as parent.\n\t\t/// </summary>\n\t\t/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>\n\t\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Returns the controller that's acting as parent.\n\t\t/// </summary>\n\t\t/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>\n\t\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 36188,
   "secondPos" : 36318,
+  "firstEndPos" : 36201,
+  "secondEndPos" : 36331
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the controller that's acting as parent.",
+  "secondLabel" : "/// Returns the controller that's acting as parent.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36204,
+  "secondPos" : 36334,
+  "firstEndPos" : 36255,
+  "secondEndPos" : 36385
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36258,
+  "secondPos" : 36388,
+  "firstEndPos" : 36272,
+  "secondEndPos" : 36402
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>",
+  "secondLabel" : "/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36275,
+  "secondPos" : 36405,
+  "firstEndPos" : 36363,
+  "secondEndPos" : 36493
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36366,
+  "secondPos" : 36496,
   "firstEndPos" : 36389,
   "secondEndPos" : 36519
 }, {
@@ -99815,12 +100068,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Returns the male hand that's on the same side as the parenting controller.\n\t\t/// </summary>\n\t\t/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>\n\t\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Returns the male hand that's on the same side as the parenting controller.\n\t\t/// </summary>\n\t\t/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>\n\t\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 36548,
   "secondPos" : 36678,
+  "firstEndPos" : 36561,
+  "secondEndPos" : 36691
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the male hand that's on the same side as the parenting controller.",
+  "secondLabel" : "/// Returns the male hand that's on the same side as the parenting controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36564,
+  "secondPos" : 36694,
+  "firstEndPos" : 36642,
+  "secondEndPos" : 36772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36645,
+  "secondPos" : 36775,
+  "firstEndPos" : 36659,
+  "secondEndPos" : 36789
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>",
+  "secondLabel" : "/// <param name=\"oppositeSide\">Whether to return the opposite side of the parent</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36662,
+  "secondPos" : 36792,
+  "firstEndPos" : 36750,
+  "secondEndPos" : 36880
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36753,
+  "secondPos" : 36883,
   "firstEndPos" : 36776,
   "secondEndPos" : 36906
 }, {
@@ -100211,12 +100508,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Describes the parenting relationship between the controller and the female/male character\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Describes the parenting relationship between the controller and the female/male character\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 36932,
   "secondPos" : 37384,
+  "firstEndPos" : 36945,
+  "secondEndPos" : 37397
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Describes the parenting relationship between the controller and the female/male character",
+  "secondLabel" : "/// Describes the parenting relationship between the controller and the female/male character",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36948,
+  "secondPos" : 37400,
+  "firstEndPos" : 37041,
+  "secondEndPos" : 37493
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37044,
+  "secondPos" : 37496,
   "firstEndPos" : 37058,
   "secondEndPos" : 37510
 }, {

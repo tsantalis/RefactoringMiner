@@ -144,12 +144,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Base class for the data of components that implement <see cref=\"VRSketchingGeometry.Serialization.ISerializableComponent\"/>.\n    /// </summary>\n    /// <remarks>Original author: tterpi</remarks>",
-  "secondLabel" : "/// <summary>\n    /// Base class for the data of components that implement <see cref=\"VRSketchingGeometry.Serialization.ISerializableComponent\"/>.\n    /// </summary>\n    /// <remarks>Original author: tterpi</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 71,
   "secondPos" : 71,
+  "firstEndPos" : 84,
+  "secondEndPos" : 84
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Base class for the data of components that implement <see cref=\"VRSketchingGeometry.Serialization.ISerializableComponent\"/>.",
+  "secondLabel" : "/// Base class for the data of components that implement <see cref=\"VRSketchingGeometry.Serialization.ISerializableComponent\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 89,
+  "secondPos" : 89,
+  "firstEndPos" : 217,
+  "secondEndPos" : 217
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 222,
+  "secondPos" : 222,
+  "firstEndPos" : 236,
+  "secondEndPos" : 236
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Original author: tterpi</remarks>",
+  "secondLabel" : "/// <remarks>Original author: tterpi</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 241,
+  "secondPos" : 241,
   "firstEndPos" : 287,
   "secondEndPos" : 287
 }, {
@@ -496,12 +529,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Applies the transform data in the data object to a transform object of a game object.\n        /// </summary>\n        /// <param name=\"data\"></param>\n        /// <param name=\"transform\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Applies the transform data in the data object to a transform object of a game object.\n        /// </summary>\n        /// <param name=\"data\"></param>\n        /// <param name=\"transform\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 445,
   "secondPos" : 1349,
+  "firstEndPos" : 458,
+  "secondEndPos" : 1362
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Applies the transform data in the data object to a transform object of a game object.",
+  "secondLabel" : "/// Applies the transform data in the data object to a transform object of a game object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 467,
+  "secondPos" : 1371,
+  "firstEndPos" : 556,
+  "secondEndPos" : 1460
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 565,
+  "secondPos" : 1469,
+  "firstEndPos" : 579,
+  "secondEndPos" : 1483
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\"></param>",
+  "secondLabel" : "/// <param name=\"data\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 588,
+  "secondPos" : 1492,
+  "firstEndPos" : 619,
+  "secondEndPos" : 1523
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"transform\"></param>",
+  "secondLabel" : "/// <param name=\"transform\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 628,
+  "secondPos" : 1532,
   "firstEndPos" : 664,
   "secondEndPos" : 1568
 }, {
@@ -1057,12 +1134,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Assign the transform values from a transform object to a data object.\n        /// </summary>\n        /// <param name=\"data\"></param>\n        /// <param name=\"transform\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Assign the transform values from a transform object to a data object.\n        /// </summary>\n        /// <param name=\"data\"></param>\n        /// <param name=\"transform\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 891,
   "secondPos" : 1795,
+  "firstEndPos" : 904,
+  "secondEndPos" : 1808
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Assign the transform values from a transform object to a data object.",
+  "secondLabel" : "/// Assign the transform values from a transform object to a data object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 913,
+  "secondPos" : 1817,
+  "firstEndPos" : 986,
+  "secondEndPos" : 1890
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 995,
+  "secondPos" : 1899,
+  "firstEndPos" : 1009,
+  "secondEndPos" : 1913
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"data\"></param>",
+  "secondLabel" : "/// <param name=\"data\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1018,
+  "secondPos" : 1922,
+  "firstEndPos" : 1049,
+  "secondEndPos" : 1953
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"transform\"></param>",
+  "secondLabel" : "/// <param name=\"transform\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1058,
+  "secondPos" : 1962,
   "firstEndPos" : 1094,
   "secondEndPos" : 1998
 }, {

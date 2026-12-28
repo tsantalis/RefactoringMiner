@@ -188,12 +188,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// DeviceManager handles events from the OpenVR dispatcher to handle\n    /// changes and state updates to tracked devices. It keeps convenient\n    /// references to the two controller \"hands\" (the so-named Manipulators).\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// DeviceManager handles events from the OpenVR dispatcher to handle\n    /// changes and state updates to tracked devices. It keeps convenient\n    /// references to the two controller \"hands\" (the so-named Manipulators).\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 61,
   "secondPos" : 61,
+  "firstEndPos" : 74,
+  "secondEndPos" : 74
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// DeviceManager handles events from the OpenVR dispatcher to handle",
+  "secondLabel" : "/// DeviceManager handles events from the OpenVR dispatcher to handle",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 79,
+  "secondPos" : 79,
+  "firstEndPos" : 148,
+  "secondEndPos" : 148
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// changes and state updates to tracked devices. It keeps convenient",
+  "secondLabel" : "/// changes and state updates to tracked devices. It keeps convenient",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 153,
+  "secondPos" : 153,
+  "firstEndPos" : 222,
+  "secondEndPos" : 222
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// references to the two controller \"hands\" (the so-named Manipulators).",
+  "secondLabel" : "/// references to the two controller \"hands\" (the so-named Manipulators).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 227,
+  "secondPos" : 227,
+  "firstEndPos" : 300,
+  "secondEndPos" : 300
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 305,
+  "secondPos" : 305,
   "firstEndPos" : 319,
   "secondEndPos" : 319
 }, {
@@ -3345,12 +3389,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// When this GameObject is enabled, listen to OpenVR events.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// When this GameObject is enabled, listen to OpenVR events.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2177,
   "secondPos" : 2177,
+  "firstEndPos" : 2190,
+  "secondEndPos" : 2190
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When this GameObject is enabled, listen to OpenVR events.",
+  "secondLabel" : "/// When this GameObject is enabled, listen to OpenVR events.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2199,
+  "secondPos" : 2199,
+  "firstEndPos" : 2260,
+  "secondEndPos" : 2260
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2269,
+  "secondPos" : 2269,
   "firstEndPos" : 2283,
   "secondEndPos" : 2283
 }, {
@@ -4335,12 +4401,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// When this GameObject is disabled, stop listening to OpenVR events.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// When this GameObject is disabled, stop listening to OpenVR events.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2704,
   "secondPos" : 2704,
+  "firstEndPos" : 2717,
+  "secondEndPos" : 2717
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When this GameObject is disabled, stop listening to OpenVR events.",
+  "secondLabel" : "/// When this GameObject is disabled, stop listening to OpenVR events.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2726,
+  "secondPos" : 2726,
+  "firstEndPos" : 2796,
+  "secondEndPos" : 2796
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2805,
+  "secondPos" : 2805,
   "firstEndPos" : 2819,
   "secondEndPos" : 2819
 }, {
@@ -5325,12 +5413,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Callback for NewPoses event. Check whether devices have (dis)connected,\n        /// update their state, and manage the Manipulator objects.\n        /// </summary>\n        /// <param name=\"devicePoses\">The data structure containing the current state of all devices.</param>",
-  "secondLabel" : "/// <summary>\n        /// Callback for NewPoses event. Check whether devices have (dis)connected,\n        /// update their state, and manage the Manipulator objects.\n        /// </summary>\n        /// <param name=\"devicePoses\">The data structure containing the current state of all devices.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3240,
   "secondPos" : 3240,
+  "firstEndPos" : 3253,
+  "secondEndPos" : 3253
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Callback for NewPoses event. Check whether devices have (dis)connected,",
+  "secondLabel" : "/// Callback for NewPoses event. Check whether devices have (dis)connected,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3262,
+  "secondPos" : 3262,
+  "firstEndPos" : 3337,
+  "secondEndPos" : 3337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// update their state, and manage the Manipulator objects.",
+  "secondLabel" : "/// update their state, and manage the Manipulator objects.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3346,
+  "secondPos" : 3346,
+  "firstEndPos" : 3405,
+  "secondEndPos" : 3405
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3414,
+  "secondPos" : 3414,
+  "firstEndPos" : 3428,
+  "secondEndPos" : 3428
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"devicePoses\">The data structure containing the current state of all devices.</param>",
+  "secondLabel" : "/// <param name=\"devicePoses\">The data structure containing the current state of all devices.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3437,
+  "secondPos" : 3437,
   "firstEndPos" : 3538,
   "secondEndPos" : 3538
 }, {
@@ -9230,12 +9362,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Callback for the VREvent_TrackedDeviceRoleChanged and \n        /// VREvent_TrackedDeviceUpdated events. Checks whether the \"left\"\n        /// and \"right\" controllers have changed.\n        /// </summary>\n        /// <param name=\"vrEvent\">The OpenVR event data.</param>",
-  "secondLabel" : "/// <summary>\n        /// Callback for the VREvent_TrackedDeviceRoleChanged and \n        /// VREvent_TrackedDeviceUpdated events. Checks whether the \"left\"\n        /// and \"right\" controllers have changed.\n        /// </summary>\n        /// <param name=\"vrEvent\">The OpenVR event data.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5690,
   "secondPos" : 5690,
+  "firstEndPos" : 5703,
+  "secondEndPos" : 5703
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Callback for the VREvent_TrackedDeviceRoleChanged and ",
+  "secondLabel" : "/// Callback for the VREvent_TrackedDeviceRoleChanged and ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5712,
+  "secondPos" : 5712,
+  "firstEndPos" : 5770,
+  "secondEndPos" : 5770
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// VREvent_TrackedDeviceUpdated events. Checks whether the \"left\"",
+  "secondLabel" : "/// VREvent_TrackedDeviceUpdated events. Checks whether the \"left\"",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5779,
+  "secondPos" : 5779,
+  "firstEndPos" : 5845,
+  "secondEndPos" : 5845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and \"right\" controllers have changed.",
+  "secondLabel" : "/// and \"right\" controllers have changed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5854,
+  "secondPos" : 5854,
+  "firstEndPos" : 5895,
+  "secondEndPos" : 5895
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5904,
+  "secondPos" : 5904,
+  "firstEndPos" : 5918,
+  "secondEndPos" : 5918
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"vrEvent\">The OpenVR event data.</param>",
+  "secondLabel" : "/// <param name=\"vrEvent\">The OpenVR event data.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5927,
+  "secondPos" : 5927,
   "firstEndPos" : 5983,
   "secondEndPos" : 5983
 }, {
@@ -10143,12 +10330,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Callback for the DeviceConnected event.\n        /// </summary>\n        /// <param name=\"deviceIndex\">The OpenVR-assigned index of this device.</param>\n        /// <param name=\"isConnected\">True if the device is connected, false otherwise.</param>",
-  "secondLabel" : "/// <summary>\n        /// Callback for the DeviceConnected event.\n        /// </summary>\n        /// <param name=\"deviceIndex\">The OpenVR-assigned index of this device.</param>\n        /// <param name=\"isConnected\">True if the device is connected, false otherwise.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6501,
   "secondPos" : 6501,
+  "firstEndPos" : 6514,
+  "secondEndPos" : 6514
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Callback for the DeviceConnected event.",
+  "secondLabel" : "/// Callback for the DeviceConnected event.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6523,
+  "secondPos" : 6523,
+  "firstEndPos" : 6566,
+  "secondEndPos" : 6566
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6575,
+  "secondPos" : 6575,
+  "firstEndPos" : 6589,
+  "secondEndPos" : 6589
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"deviceIndex\">The OpenVR-assigned index of this device.</param>",
+  "secondLabel" : "/// <param name=\"deviceIndex\">The OpenVR-assigned index of this device.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6598,
+  "secondPos" : 6598,
+  "firstEndPos" : 6677,
+  "secondEndPos" : 6677
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"isConnected\">True if the device is connected, false otherwise.</param>",
+  "secondLabel" : "/// <param name=\"isConnected\">True if the device is connected, false otherwise.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6686,
+  "secondPos" : 6686,
   "firstEndPos" : 6773,
   "secondEndPos" : 6773
 }, {
@@ -11078,12 +11309,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether a given device index is a valid index number.\n        /// </summary>\n        /// <param name=\"deviceIndex\">The OpenVR device index number.</param>\n        /// <returns>True if index is valid, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether a given device index is a valid index number.\n        /// </summary>\n        /// <param name=\"deviceIndex\">The OpenVR device index number.</param>\n        /// <returns>True if index is valid, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7072,
   "secondPos" : 7072,
+  "firstEndPos" : 7085,
+  "secondEndPos" : 7085
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether a given device index is a valid index number.",
+  "secondLabel" : "/// Checks whether a given device index is a valid index number.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7094,
+  "secondPos" : 7094,
+  "firstEndPos" : 7158,
+  "secondEndPos" : 7158
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7167,
+  "secondPos" : 7167,
+  "firstEndPos" : 7181,
+  "secondEndPos" : 7181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"deviceIndex\">The OpenVR device index number.</param>",
+  "secondLabel" : "/// <param name=\"deviceIndex\">The OpenVR device index number.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7190,
+  "secondPos" : 7190,
+  "firstEndPos" : 7259,
+  "secondEndPos" : 7259
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if index is valid, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if index is valid, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7268,
+  "secondPos" : 7268,
   "firstEndPos" : 7331,
   "secondEndPos" : 7331
 }, {
@@ -11375,12 +11650,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates a GameObject that represents the left or right device controllers.\n        /// These are the \"VR hands\".\n        /// </summary>\n        /// <param name=\"role\">The controller device role (left or right).</param>\n        /// <returns>The GameObject for the \"VR hand\".</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates a GameObject that represents the left or right device controllers.\n        /// These are the \"VR hands\".\n        /// </summary>\n        /// <param name=\"role\">The controller device role (left or right).</param>\n        /// <returns>The GameObject for the \"VR hand\".</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7489,
   "secondPos" : 7489,
+  "firstEndPos" : 7502,
+  "secondEndPos" : 7502
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a GameObject that represents the left or right device controllers.",
+  "secondLabel" : "/// Creates a GameObject that represents the left or right device controllers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7511,
+  "secondPos" : 7511,
+  "firstEndPos" : 7589,
+  "secondEndPos" : 7589
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// These are the \"VR hands\".",
+  "secondLabel" : "/// These are the \"VR hands\".",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7598,
+  "secondPos" : 7598,
+  "firstEndPos" : 7627,
+  "secondEndPos" : 7627
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7636,
+  "secondPos" : 7636,
+  "firstEndPos" : 7650,
+  "secondEndPos" : 7650
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"role\">The controller device role (left or right).</param>",
+  "secondLabel" : "/// <param name=\"role\">The controller device role (left or right).</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7659,
+  "secondPos" : 7659,
+  "firstEndPos" : 7733,
+  "secondEndPos" : 7733
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The GameObject for the \"VR hand\".</returns>",
+  "secondLabel" : "/// <returns>The GameObject for the \"VR hand\".</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7742,
+  "secondPos" : 7742,
   "firstEndPos" : 7798,
   "secondEndPos" : 7798
 }, {
@@ -14114,12 +14444,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Collider is the left Manipulator's fingertip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the left Manipulator's fingertip collider, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Collider is the left Manipulator's fingertip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the left Manipulator's fingertip collider, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9151,
   "secondPos" : 9134,
+  "firstEndPos" : 9164,
+  "secondEndPos" : 9147
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Collider is the left Manipulator's fingertip.",
+  "secondLabel" : "/// Checks whether the given Collider is the left Manipulator's fingertip.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9173,
+  "secondPos" : 9156,
+  "firstEndPos" : 9247,
+  "secondEndPos" : 9230
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9256,
+  "secondPos" : 9239,
+  "firstEndPos" : 9270,
+  "secondEndPos" : 9253
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "secondLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9279,
+  "secondPos" : 9262,
+  "firstEndPos" : 9336,
+  "secondEndPos" : 9319
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is the left Manipulator's fingertip collider, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is the left Manipulator's fingertip collider, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9345,
+  "secondPos" : 9328,
   "firstEndPos" : 9443,
   "secondEndPos" : 9426
 }, {
@@ -14543,12 +14917,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Collider is the left Manipulator's grip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the left Manipulator's grip collider, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Collider is the left Manipulator's grip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the left Manipulator's grip collider, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9649,
   "secondPos" : 9632,
+  "firstEndPos" : 9662,
+  "secondEndPos" : 9645
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Collider is the left Manipulator's grip.",
+  "secondLabel" : "/// Checks whether the given Collider is the left Manipulator's grip.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9671,
+  "secondPos" : 9654,
+  "firstEndPos" : 9740,
+  "secondEndPos" : 9723
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9749,
+  "secondPos" : 9732,
+  "firstEndPos" : 9763,
+  "secondEndPos" : 9746
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "secondLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9772,
+  "secondPos" : 9755,
+  "firstEndPos" : 9829,
+  "secondEndPos" : 9812
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is the left Manipulator's grip collider, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is the left Manipulator's grip collider, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9838,
+  "secondPos" : 9821,
   "firstEndPos" : 9931,
   "secondEndPos" : 9914
 }, {
@@ -14972,12 +15390,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Manipulator component is the left Manipulator.\n        /// </summary>\n        /// <param name=\"obj\">The Manipulator component to check.</param>\n        /// <returns>True if this is the left Manipulator, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Manipulator component is the left Manipulator.\n        /// </summary>\n        /// <param name=\"obj\">The Manipulator component to check.</param>\n        /// <returns>True if this is the left Manipulator, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10127,
   "secondPos" : 10110,
+  "firstEndPos" : 10140,
+  "secondEndPos" : 10123
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Manipulator component is the left Manipulator.",
+  "secondLabel" : "/// Checks whether the given Manipulator component is the left Manipulator.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10149,
+  "secondPos" : 10132,
+  "firstEndPos" : 10224,
+  "secondEndPos" : 10207
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10233,
+  "secondPos" : 10216,
+  "firstEndPos" : 10247,
+  "secondEndPos" : 10230
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"obj\">The Manipulator component to check.</param>",
+  "secondLabel" : "/// <param name=\"obj\">The Manipulator component to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10256,
+  "secondPos" : 10239,
+  "firstEndPos" : 10321,
+  "secondEndPos" : 10304
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is the left Manipulator, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is the left Manipulator, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10330,
+  "secondPos" : 10313,
   "firstEndPos" : 10407,
   "secondEndPos" : 10390
 }, {
@@ -15368,12 +15830,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Collider is the right Manipulator's fingertip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the right Manipulator's fingertip collider, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Collider is the right Manipulator's fingertip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the right Manipulator's fingertip collider, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10579,
   "secondPos" : 10562,
+  "firstEndPos" : 10592,
+  "secondEndPos" : 10575
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Collider is the right Manipulator's fingertip.",
+  "secondLabel" : "/// Checks whether the given Collider is the right Manipulator's fingertip.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10601,
+  "secondPos" : 10584,
+  "firstEndPos" : 10676,
+  "secondEndPos" : 10659
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10685,
+  "secondPos" : 10668,
+  "firstEndPos" : 10699,
+  "secondEndPos" : 10682
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "secondLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10708,
+  "secondPos" : 10691,
+  "firstEndPos" : 10765,
+  "secondEndPos" : 10748
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is the right Manipulator's fingertip collider, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is the right Manipulator's fingertip collider, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10774,
+  "secondPos" : 10757,
   "firstEndPos" : 10873,
   "secondEndPos" : 10856
 }, {
@@ -15797,12 +16303,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Collider is the right Manipulator's grip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the right Manipulator's grip collider, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Collider is the right Manipulator's grip.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is the right Manipulator's grip collider, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11082,
   "secondPos" : 11065,
+  "firstEndPos" : 11095,
+  "secondEndPos" : 11078
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Collider is the right Manipulator's grip.",
+  "secondLabel" : "/// Checks whether the given Collider is the right Manipulator's grip.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11104,
+  "secondPos" : 11087,
+  "firstEndPos" : 11174,
+  "secondEndPos" : 11157
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11183,
+  "secondPos" : 11166,
+  "firstEndPos" : 11197,
+  "secondEndPos" : 11180
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "secondLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11206,
+  "secondPos" : 11189,
+  "firstEndPos" : 11263,
+  "secondEndPos" : 11246
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is the right Manipulator's grip collider, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is the right Manipulator's grip collider, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11272,
+  "secondPos" : 11255,
   "firstEndPos" : 11366,
   "secondEndPos" : 11349
 }, {
@@ -16226,12 +16776,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Manipulator component is the right Manipulator.\n        /// </summary>\n        /// <param name=\"obj\">The Manipulator component to check.</param>\n        /// <returns>True if this is the right Manipulator, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Manipulator component is the right Manipulator.\n        /// </summary>\n        /// <param name=\"obj\">The Manipulator component to check.</param>\n        /// <returns>True if this is the right Manipulator, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11565,
   "secondPos" : 11548,
+  "firstEndPos" : 11578,
+  "secondEndPos" : 11561
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Manipulator component is the right Manipulator.",
+  "secondLabel" : "/// Checks whether the given Manipulator component is the right Manipulator.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11587,
+  "secondPos" : 11570,
+  "firstEndPos" : 11663,
+  "secondEndPos" : 11646
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11672,
+  "secondPos" : 11655,
+  "firstEndPos" : 11686,
+  "secondEndPos" : 11669
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"obj\">The Manipulator component to check.</param>",
+  "secondLabel" : "/// <param name=\"obj\">The Manipulator component to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11695,
+  "secondPos" : 11678,
+  "firstEndPos" : 11760,
+  "secondEndPos" : 11743
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is the right Manipulator, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is the right Manipulator, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11769,
+  "secondPos" : 11752,
   "firstEndPos" : 11847,
   "secondEndPos" : 11830
 }, {
@@ -16622,12 +17216,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Collider is a Manipulator fingertip collider.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is a Manipulator fingertip collider, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Collider is a Manipulator fingertip collider.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is a Manipulator fingertip collider, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12022,
   "secondPos" : 12005,
+  "firstEndPos" : 12035,
+  "secondEndPos" : 12018
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Collider is a Manipulator fingertip collider.",
+  "secondLabel" : "/// Checks whether the given Collider is a Manipulator fingertip collider.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12044,
+  "secondPos" : 12027,
+  "firstEndPos" : 12118,
+  "secondEndPos" : 12101
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12127,
+  "secondPos" : 12110,
+  "firstEndPos" : 12141,
+  "secondEndPos" : 12124
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "secondLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12150,
+  "secondPos" : 12133,
+  "firstEndPos" : 12207,
+  "secondEndPos" : 12190
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is a Manipulator fingertip collider, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is a Manipulator fingertip collider, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12216,
+  "secondPos" : 12199,
   "firstEndPos" : 12305,
   "secondEndPos" : 12288
 }, {
@@ -17348,12 +17986,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks whether the given Collider is a Manipulator grip collider.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is a Manipulator grip collider, false otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks whether the given Collider is a Manipulator grip collider.\n        /// </summary>\n        /// <param name=\"collider\">The Collider to check.</param>\n        /// <returns>True if this is a Manipulator grip collider, false otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12623,
   "secondPos" : 12606,
+  "firstEndPos" : 12636,
+  "secondEndPos" : 12619
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks whether the given Collider is a Manipulator grip collider.",
+  "secondLabel" : "/// Checks whether the given Collider is a Manipulator grip collider.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12645,
+  "secondPos" : 12628,
+  "firstEndPos" : 12714,
+  "secondEndPos" : 12697
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12723,
+  "secondPos" : 12706,
+  "firstEndPos" : 12737,
+  "secondEndPos" : 12720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "secondLabel" : "/// <param name=\"collider\">The Collider to check.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12746,
+  "secondPos" : 12729,
+  "firstEndPos" : 12803,
+  "secondEndPos" : 12786
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if this is a Manipulator grip collider, false otherwise.</returns>",
+  "secondLabel" : "/// <returns>True if this is a Manipulator grip collider, false otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12812,
+  "secondPos" : 12795,
   "firstEndPos" : 12896,
   "secondEndPos" : 12879
 }, {

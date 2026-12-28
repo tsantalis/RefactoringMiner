@@ -694,12 +694,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The base type of all XR head mounted displays.  This can help organize shared behaviour accross all HMDs.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The base type of all XR head mounted displays.  This can help organize shared behaviour accross all HMDs.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 210,
   "secondPos" : 210,
+  "firstEndPos" : 223,
+  "secondEndPos" : 223
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The base type of all XR head mounted displays.  This can help organize shared behaviour accross all HMDs.",
+  "secondLabel" : "/// The base type of all XR head mounted displays.  This can help organize shared behaviour accross all HMDs.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 228,
+  "secondPos" : 228,
+  "firstEndPos" : 337,
+  "secondEndPos" : 337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 342,
+  "secondPos" : 342,
   "firstEndPos" : 356,
   "secondEndPos" : 356
 }, {
@@ -870,12 +892,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// A quick accessor to grab the currently used HMD, regardless of type. If no HMD is connected, this can be null.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// A quick accessor to grab the currently used HMD, regardless of type. If no HMD is connected, this can be null.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 433,
   "secondPos" : 433,
+  "firstEndPos" : 446,
+  "secondEndPos" : 446
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A quick accessor to grab the currently used HMD, regardless of type. If no HMD is connected, this can be null.",
+  "secondLabel" : "/// A quick accessor to grab the currently used HMD, regardless of type. If no HMD is connected, this can be null.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 455,
+  "secondPos" : 455,
+  "firstEndPos" : 569,
+  "secondEndPos" : 569
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 578,
+  "secondPos" : 578,
   "firstEndPos" : 592,
   "secondEndPos" : 592
 }, {
@@ -1816,12 +1860,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The base type for all XR handed controllers.  This can help retrieve handed-specific information.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The base type for all XR handed controllers.  This can help retrieve handed-specific information.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 946,
   "secondPos" : 946,
+  "firstEndPos" : 959,
+  "secondEndPos" : 959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The base type for all XR handed controllers.  This can help retrieve handed-specific information.",
+  "secondLabel" : "/// The base type for all XR handed controllers.  This can help retrieve handed-specific information.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 964,
+  "secondPos" : 964,
+  "firstEndPos" : 1065,
+  "secondEndPos" : 1065
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1070,
+  "secondPos" : 1070,
   "firstEndPos" : 1084,
   "secondEndPos" : 1084
 }, {
@@ -2234,12 +2300,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// A quick accessor for the currently active left handed device.  This is also tracked via usages on the device.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// A quick accessor for the currently active left handed device.  This is also tracked via usages on the device.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1218,
   "secondPos" : 1218,
+  "firstEndPos" : 1231,
+  "secondEndPos" : 1231
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A quick accessor for the currently active left handed device.  This is also tracked via usages on the device.",
+  "secondLabel" : "/// A quick accessor for the currently active left handed device.  This is also tracked via usages on the device.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1240,
+  "secondPos" : 1240,
+  "firstEndPos" : 1353,
+  "secondEndPos" : 1353
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1362,
+  "secondPos" : 1362,
   "firstEndPos" : 1376,
   "secondEndPos" : 1376
 }, {
@@ -2454,12 +2542,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// A quick accessor for the currently active right handed device.  This is also tracked via usages on the device.\n        /// </summary>",
-  "secondLabel" : "/// A quick accessor for the currently active right handed device.  This is also tracked via usages on the device.\n        /// </summary>",
+  "firstLabel" : "/// A quick accessor for the currently active right handed device.  This is also tracked via usages on the device.",
+  "secondLabel" : "/// A quick accessor for the currently active right handed device.  This is also tracked via usages on the device.",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1483,
   "secondPos" : 1483,
+  "firstEndPos" : 1597,
+  "secondEndPos" : 1597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1606,
+  "secondPos" : 1606,
   "firstEndPos" : 1620,
   "secondEndPos" : 1620
 }, {
@@ -5468,12 +5567,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Identifies a controller that is capable of rumble or haptics.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Identifies a controller that is capable of rumble or haptics.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3181,
   "secondPos" : 3191,
+  "firstEndPos" : 3194,
+  "secondEndPos" : 3204
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Identifies a controller that is capable of rumble or haptics.",
+  "secondLabel" : "/// Identifies a controller that is capable of rumble or haptics.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3199,
+  "secondPos" : 3209,
+  "firstEndPos" : 3264,
+  "secondEndPos" : 3274
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3269,
+  "secondPos" : 3279,
   "firstEndPos" : 3283,
   "secondEndPos" : 3293
 }, {
@@ -6128,12 +6249,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Set's this device's motor intensity.\n        /// </summary>\n        /// <param name=\"intensity\">The intensity of [0-1] you'd like to set device's haptic rumbling to.</param>",
-  "secondLabel" : "/// <summary>\n        /// Set's this device's motor intensity.\n        /// </summary>\n        /// <param name=\"intensity\">The intensity of [0-1] you'd like to set device's haptic rumbling to.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3578,
   "secondPos" : 3588,
+  "firstEndPos" : 3591,
+  "secondEndPos" : 3601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set's this device's motor intensity.",
+  "secondLabel" : "/// Set's this device's motor intensity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3600,
+  "secondPos" : 3610,
+  "firstEndPos" : 3640,
+  "secondEndPos" : 3650
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3649,
+  "secondPos" : 3659,
+  "firstEndPos" : 3663,
+  "secondEndPos" : 3673
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"intensity\">The intensity of [0-1] you'd like to set device's haptic rumbling to.</param>",
+  "secondLabel" : "/// <param name=\"intensity\">The intensity of [0-1] you'd like to set device's haptic rumbling to.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3672,
+  "secondPos" : 3682,
   "firstEndPos" : 3777,
   "secondEndPos" : 3787
 }, {
@@ -6392,12 +6546,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Used to check if the haptics for this device is currently paused.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Used to check if the haptics for this device is currently paused.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3901,
   "secondPos" : 3911,
+  "firstEndPos" : 3914,
+  "secondEndPos" : 3924
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Used to check if the haptics for this device is currently paused.",
+  "secondLabel" : "/// Used to check if the haptics for this device is currently paused.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3923,
+  "secondPos" : 3933,
+  "firstEndPos" : 3992,
+  "secondEndPos" : 4002
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4001,
+  "secondPos" : 4011,
   "firstEndPos" : 4015,
   "secondEndPos" : 4025
 }, {
@@ -6623,12 +6799,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Pauses haptics so that motorspeed on the device will be 0, regardless of the current intensity level.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Pauses haptics so that motorspeed on the device will be 0, regardless of the current intensity level.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4167,
   "secondPos" : 4177,
+  "firstEndPos" : 4180,
+  "secondEndPos" : 4190
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Pauses haptics so that motorspeed on the device will be 0, regardless of the current intensity level.",
+  "secondLabel" : "/// Pauses haptics so that motorspeed on the device will be 0, regardless of the current intensity level.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4189,
+  "secondPos" : 4199,
+  "firstEndPos" : 4294,
+  "secondEndPos" : 4304
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4303,
+  "secondPos" : 4313,
   "firstEndPos" : 4317,
   "secondEndPos" : 4327
 }, {
@@ -6865,12 +7063,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resumes haptics so that motor intensity is again forwarded onto the actual device.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resumes haptics so that motor intensity is again forwarded onto the actual device.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4420,
   "secondPos" : 4430,
+  "firstEndPos" : 4433,
+  "secondEndPos" : 4443
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resumes haptics so that motor intensity is again forwarded onto the actual device.",
+  "secondLabel" : "/// Resumes haptics so that motor intensity is again forwarded onto the actual device.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4442,
+  "secondPos" : 4452,
+  "firstEndPos" : 4528,
+  "secondEndPos" : 4538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4537,
+  "secondPos" : 4547,
   "firstEndPos" : 4551,
   "secondEndPos" : 4561
 }, {
@@ -7107,12 +7327,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resets the haptics for this device to defaults.  Defaults are an intensity of 0 and unpaused.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resets the haptics for this device to defaults.  Defaults are an intensity of 0 and unpaused.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4656,
   "secondPos" : 4666,
+  "firstEndPos" : 4669,
+  "secondEndPos" : 4679
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resets the haptics for this device to defaults.  Defaults are an intensity of 0 and unpaused.",
+  "secondLabel" : "/// Resets the haptics for this device to defaults.  Defaults are an intensity of 0 and unpaused.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4678,
+  "secondPos" : 4688,
+  "firstEndPos" : 4775,
+  "secondEndPos" : 4785
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4784,
+  "secondPos" : 4794,
   "firstEndPos" : 4798,
   "secondEndPos" : 4808
 }, {

@@ -14180,12 +14180,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// BurstではMathfがエラーを吐くため、内部でMathfを呼ばないNormalizeを自前実装\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// BurstではMathfがエラーを吐くため、内部でMathfを呼ばないNormalizeを自前実装\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6845,
   "secondPos" : 6883,
+  "firstEndPos" : 6858,
+  "secondEndPos" : 6896
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// BurstではMathfがエラーを吐くため、内部でMathfを呼ばないNormalizeを自前実装",
+  "secondLabel" : "/// BurstではMathfがエラーを吐くため、内部でMathfを呼ばないNormalizeを自前実装",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6867,
+  "secondPos" : 6905,
+  "firstEndPos" : 6920,
+  "secondEndPos" : 6958
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6929,
+  "secondPos" : 6967,
   "firstEndPos" : 6943,
   "secondEndPos" : 6981
 }, {

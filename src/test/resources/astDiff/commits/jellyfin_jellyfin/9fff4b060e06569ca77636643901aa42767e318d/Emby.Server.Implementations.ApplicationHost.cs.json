@@ -13201,12 +13201,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Class CompositionRoot\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Class CompositionRoot\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4321,
   "secondPos" : 4321,
+  "firstEndPos" : 4334,
+  "secondEndPos" : 4334
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Class CompositionRoot",
+  "secondLabel" : "/// Class CompositionRoot",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4339,
+  "secondPos" : 4339,
+  "firstEndPos" : 4364,
+  "secondEndPos" : 4364
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4369,
+  "secondPos" : 4369,
   "firstEndPos" : 4383,
   "secondEndPos" : 4383
 }, {
@@ -13366,12 +13388,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets a value indicating whether this instance can self restart.\n        /// </summary>\n        /// <value><c>true</c> if this instance can self restart; otherwise, <c>false</c>.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets a value indicating whether this instance can self restart.\n        /// </summary>\n        /// <value><c>true</c> if this instance can self restart; otherwise, <c>false</c>.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4478,
   "secondPos" : 4478,
+  "firstEndPos" : 4491,
+  "secondEndPos" : 4491
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets a value indicating whether this instance can self restart.",
+  "secondLabel" : "/// Gets a value indicating whether this instance can self restart.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4500,
+  "secondPos" : 4500,
+  "firstEndPos" : 4567,
+  "secondEndPos" : 4567
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4576,
+  "secondPos" : 4576,
+  "firstEndPos" : 4590,
+  "secondEndPos" : 4590
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value><c>true</c> if this instance can self restart; otherwise, <c>false</c>.</value>",
+  "secondLabel" : "/// <value><c>true</c> if this instance can self restart; otherwise, <c>false</c>.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4599,
+  "secondPos" : 4599,
   "firstEndPos" : 4689,
   "secondEndPos" : 4689
 }, {
@@ -14488,12 +14543,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Occurs when [has pending restart changed].\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Occurs when [has pending restart changed].\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5342,
   "secondPos" : 5342,
+  "firstEndPos" : 5355,
+  "secondEndPos" : 5355
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Occurs when [has pending restart changed].",
+  "secondLabel" : "/// Occurs when [has pending restart changed].",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5364,
+  "secondPos" : 5364,
+  "firstEndPos" : 5410,
+  "secondEndPos" : 5410
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5419,
+  "secondPos" : 5419,
   "firstEndPos" : 5433,
   "secondEndPos" : 5433
 }, {
@@ -14598,12 +14675,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets a value indicating whether this instance has changes that require the entire application to restart.\n        /// </summary>\n        /// <value><c>true</c> if this instance has pending application restart; otherwise, <c>false</c>.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets a value indicating whether this instance has changes that require the entire application to restart.\n        /// </summary>\n        /// <value><c>true</c> if this instance has pending application restart; otherwise, <c>false</c>.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5503,
   "secondPos" : 5503,
+  "firstEndPos" : 5516,
+  "secondEndPos" : 5516
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets a value indicating whether this instance has changes that require the entire application to restart.",
+  "secondLabel" : "/// Gets a value indicating whether this instance has changes that require the entire application to restart.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5525,
+  "secondPos" : 5525,
+  "firstEndPos" : 5634,
+  "secondEndPos" : 5634
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5643,
+  "secondPos" : 5643,
+  "firstEndPos" : 5657,
+  "secondEndPos" : 5657
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value><c>true</c> if this instance has pending application restart; otherwise, <c>false</c>.</value>",
+  "secondLabel" : "/// <value><c>true</c> if this instance has pending application restart; otherwise, <c>false</c>.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5666,
+  "secondPos" : 5666,
   "firstEndPos" : 5771,
   "secondEndPos" : 5771
 }, {
@@ -14961,12 +15071,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the logger.\n        /// </summary>\n        /// <value>The logger.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the logger.\n        /// </summary>\n        /// <value>The logger.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5899,
   "secondPos" : 5899,
+  "firstEndPos" : 5912,
+  "secondEndPos" : 5912
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the logger.",
+  "secondLabel" : "/// Gets or sets the logger.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5921,
+  "secondPos" : 5921,
+  "firstEndPos" : 5949,
+  "secondEndPos" : 5949
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5958,
+  "secondPos" : 5958,
+  "firstEndPos" : 5972,
+  "secondEndPos" : 5972
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The logger.</value>",
+  "secondLabel" : "/// <value>The logger.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5981,
+  "secondPos" : 5981,
   "firstEndPos" : 6011,
   "secondEndPos" : 6011
 }, {
@@ -15258,12 +15401,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the plugins.\n        /// </summary>\n        /// <value>The plugins.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets the plugins.\n        /// </summary>\n        /// <value>The plugins.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6105,
   "secondPos" : 6105,
+  "firstEndPos" : 6118,
+  "secondEndPos" : 6118
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the plugins.",
+  "secondLabel" : "/// Gets the plugins.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6127,
+  "secondPos" : 6127,
+  "firstEndPos" : 6148,
+  "secondEndPos" : 6148
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6157,
+  "secondPos" : 6157,
+  "firstEndPos" : 6171,
+  "secondEndPos" : 6171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The plugins.</value>",
+  "secondLabel" : "/// <value>The plugins.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6180,
+  "secondPos" : 6180,
   "firstEndPos" : 6211,
   "secondEndPos" : 6211
 }, {
@@ -15588,12 +15764,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the logger factory.\n        /// </summary>\n        /// <value>The logger factory.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the logger factory.\n        /// </summary>\n        /// <value>The logger factory.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6350,
   "secondPos" : 6350,
+  "firstEndPos" : 6363,
+  "secondEndPos" : 6363
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the logger factory.",
+  "secondLabel" : "/// Gets or sets the logger factory.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6372,
+  "secondPos" : 6372,
+  "firstEndPos" : 6408,
+  "secondEndPos" : 6408
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6417,
+  "secondPos" : 6417,
+  "firstEndPos" : 6431,
+  "secondEndPos" : 6431
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The logger factory.</value>",
+  "secondLabel" : "/// <value>The logger factory.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6440,
+  "secondPos" : 6440,
   "firstEndPos" : 6478,
   "secondEndPos" : 6478
 }, {
@@ -15775,12 +15984,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the application paths.\n        /// </summary>\n        /// <value>The application paths.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the application paths.\n        /// </summary>\n        /// <value>The application paths.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6556,
   "secondPos" : 6556,
+  "firstEndPos" : 6569,
+  "secondEndPos" : 6569
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the application paths.",
+  "secondLabel" : "/// Gets or sets the application paths.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6578,
+  "secondPos" : 6578,
+  "firstEndPos" : 6617,
+  "secondEndPos" : 6617
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6626,
+  "secondPos" : 6626,
+  "firstEndPos" : 6640,
+  "secondEndPos" : 6640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The application paths.</value>",
+  "secondLabel" : "/// <value>The application paths.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6649,
+  "secondPos" : 6649,
   "firstEndPos" : 6690,
   "secondEndPos" : 6690
 }, {
@@ -15940,12 +16182,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets all concrete types.\n        /// </summary>\n        /// <value>All concrete types.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets all concrete types.\n        /// </summary>\n        /// <value>All concrete types.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6772,
   "secondPos" : 6772,
+  "firstEndPos" : 6785,
+  "secondEndPos" : 6785
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets all concrete types.",
+  "secondLabel" : "/// Gets or sets all concrete types.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6794,
+  "secondPos" : 6794,
+  "firstEndPos" : 6830,
+  "secondEndPos" : 6830
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6839,
+  "secondPos" : 6839,
+  "firstEndPos" : 6853,
+  "secondEndPos" : 6853
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>All concrete types.</value>",
+  "secondLabel" : "/// <value>All concrete types.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6862,
+  "secondPos" : 6862,
   "firstEndPos" : 6900,
   "secondEndPos" : 6900
 }, {
@@ -16171,12 +16446,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The disposable parts\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The disposable parts\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6973,
   "secondPos" : 6973,
+  "firstEndPos" : 6986,
+  "secondEndPos" : 6986
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The disposable parts",
+  "secondLabel" : "/// The disposable parts",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6995,
+  "secondPos" : 6995,
+  "firstEndPos" : 7019,
+  "secondEndPos" : 7019
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7028,
+  "secondPos" : 7028,
   "firstEndPos" : 7042,
   "secondEndPos" : 7042
 }, {
@@ -16479,12 +16776,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the configuration manager.\n        /// </summary>\n        /// <value>The configuration manager.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets the configuration manager.\n        /// </summary>\n        /// <value>The configuration manager.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7139,
   "secondPos" : 7139,
+  "firstEndPos" : 7152,
+  "secondEndPos" : 7152
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the configuration manager.",
+  "secondLabel" : "/// Gets the configuration manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7161,
+  "secondPos" : 7161,
+  "firstEndPos" : 7196,
+  "secondEndPos" : 7196
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7205,
+  "secondPos" : 7205,
+  "firstEndPos" : 7219,
+  "secondEndPos" : 7219
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The configuration manager.</value>",
+  "secondLabel" : "/// <value>The configuration manager.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7228,
+  "secondPos" : 7228,
   "firstEndPos" : 7273,
   "secondEndPos" : 7273
 }, {
@@ -17249,12 +17579,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the server configuration manager.\n        /// </summary>\n        /// <value>The server configuration manager.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets the server configuration manager.\n        /// </summary>\n        /// <value>The server configuration manager.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7713,
   "secondPos" : 7713,
+  "firstEndPos" : 7726,
+  "secondEndPos" : 7726
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the server configuration manager.",
+  "secondLabel" : "/// Gets the server configuration manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7735,
+  "secondPos" : 7735,
+  "firstEndPos" : 7777,
+  "secondEndPos" : 7777
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7786,
+  "secondPos" : 7786,
+  "firstEndPos" : 7800,
+  "secondEndPos" : 7800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The server configuration manager.</value>",
+  "secondLabel" : "/// <value>The server configuration manager.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7809,
+  "secondPos" : 7809,
   "firstEndPos" : 7861,
   "secondEndPos" : 7861
 }, {
@@ -17403,12 +17766,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the user manager.\n        /// </summary>\n        /// <value>The user manager.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the user manager.\n        /// </summary>\n        /// <value>The user manager.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7995,
   "secondPos" : 7995,
+  "firstEndPos" : 8008,
+  "secondEndPos" : 8008
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the user manager.",
+  "secondLabel" : "/// Gets or sets the user manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8017,
+  "secondPos" : 8017,
+  "firstEndPos" : 8051,
+  "secondEndPos" : 8051
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8060,
+  "secondPos" : 8060,
+  "firstEndPos" : 8074,
+  "secondEndPos" : 8074
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The user manager.</value>",
+  "secondLabel" : "/// <value>The user manager.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8083,
+  "secondPos" : 8083,
   "firstEndPos" : 8119,
   "secondEndPos" : 8119
 }, {
@@ -17568,12 +17964,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the library manager.\n        /// </summary>\n        /// <value>The library manager.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the library manager.\n        /// </summary>\n        /// <value>The library manager.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8183,
   "secondPos" : 8183,
+  "firstEndPos" : 8196,
+  "secondEndPos" : 8196
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the library manager.",
+  "secondLabel" : "/// Gets or sets the library manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8205,
+  "secondPos" : 8205,
+  "firstEndPos" : 8242,
+  "secondEndPos" : 8242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8251,
+  "secondPos" : 8251,
+  "firstEndPos" : 8265,
+  "secondEndPos" : 8265
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The library manager.</value>",
+  "secondLabel" : "/// <value>The library manager.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8274,
+  "secondPos" : 8274,
   "firstEndPos" : 8313,
   "secondEndPos" : 8313
 }, {
@@ -17733,12 +18162,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the directory watchers.\n        /// </summary>\n        /// <value>The directory watchers.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the directory watchers.\n        /// </summary>\n        /// <value>The directory watchers.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8385,
   "secondPos" : 8385,
+  "firstEndPos" : 8398,
+  "secondEndPos" : 8398
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the directory watchers.",
+  "secondLabel" : "/// Gets or sets the directory watchers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8407,
+  "secondPos" : 8407,
+  "firstEndPos" : 8447,
+  "secondEndPos" : 8447
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8456,
+  "secondPos" : 8456,
+  "firstEndPos" : 8470,
+  "secondEndPos" : 8470
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The directory watchers.</value>",
+  "secondLabel" : "/// <value>The directory watchers.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8479,
+  "secondPos" : 8479,
   "firstEndPos" : 8521,
   "secondEndPos" : 8521
 }, {
@@ -17898,12 +18360,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the provider manager.\n        /// </summary>\n        /// <value>The provider manager.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the provider manager.\n        /// </summary>\n        /// <value>The provider manager.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8592,
   "secondPos" : 8592,
+  "firstEndPos" : 8605,
+  "secondEndPos" : 8605
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the provider manager.",
+  "secondLabel" : "/// Gets or sets the provider manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8614,
+  "secondPos" : 8614,
+  "firstEndPos" : 8652,
+  "secondEndPos" : 8652
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8661,
+  "secondPos" : 8661,
+  "firstEndPos" : 8675,
+  "secondEndPos" : 8675
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The provider manager.</value>",
+  "secondLabel" : "/// <value>The provider manager.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8684,
+  "secondPos" : 8684,
   "firstEndPos" : 8724,
   "secondEndPos" : 8724
 }, {
@@ -18063,12 +18558,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the HTTP server.\n        /// </summary>\n        /// <value>The HTTP server.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the HTTP server.\n        /// </summary>\n        /// <value>The HTTP server.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8797,
   "secondPos" : 8797,
+  "firstEndPos" : 8810,
+  "secondEndPos" : 8810
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the HTTP server.",
+  "secondLabel" : "/// Gets or sets the HTTP server.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8819,
+  "secondPos" : 8819,
+  "firstEndPos" : 8852,
+  "secondEndPos" : 8852
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8861,
+  "secondPos" : 8861,
+  "firstEndPos" : 8875,
+  "secondEndPos" : 8875
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The HTTP server.</value>",
+  "secondLabel" : "/// <value>The HTTP server.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8884,
+  "secondPos" : 8884,
   "firstEndPos" : 8919,
   "secondEndPos" : 8919
 }, {
@@ -18536,12 +19064,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the media encoder.\n        /// </summary>\n        /// <value>The media encoder.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the media encoder.\n        /// </summary>\n        /// <value>The media encoder.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9097,
   "secondPos" : 9097,
+  "firstEndPos" : 9110,
+  "secondEndPos" : 9110
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the media encoder.",
+  "secondLabel" : "/// Gets or sets the media encoder.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9119,
+  "secondPos" : 9119,
+  "firstEndPos" : 9154,
+  "secondEndPos" : 9154
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9163,
+  "secondPos" : 9163,
+  "firstEndPos" : 9177,
+  "secondEndPos" : 9177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The media encoder.</value>",
+  "secondLabel" : "/// <value>The media encoder.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9186,
+  "secondPos" : 9186,
   "firstEndPos" : 9223,
   "secondEndPos" : 9223
 }, {
@@ -19625,12 +20186,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the user data repository.\n        /// </summary>\n        /// <value>The user data repository.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the user data repository.\n        /// </summary>\n        /// <value>The user data repository.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9672,
   "secondPos" : 9672,
+  "firstEndPos" : 9685,
+  "secondEndPos" : 9685
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the user data repository.",
+  "secondLabel" : "/// Gets or sets the user data repository.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9694,
+  "secondPos" : 9694,
+  "firstEndPos" : 9736,
+  "secondEndPos" : 9736
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9745,
+  "secondPos" : 9745,
+  "firstEndPos" : 9759,
+  "secondEndPos" : 9759
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The user data repository.</value>",
+  "secondLabel" : "/// <value>The user data repository.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9768,
+  "secondPos" : 9768,
   "firstEndPos" : 9812,
   "secondEndPos" : 9812
 }, {
@@ -21748,12 +22342,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the installation manager.\n        /// </summary>\n        /// <value>The installation manager.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the installation manager.\n        /// </summary>\n        /// <value>The installation manager.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10743,
   "secondPos" : 10743,
+  "firstEndPos" : 10756,
+  "secondEndPos" : 10756
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the installation manager.",
+  "secondLabel" : "/// Gets or sets the installation manager.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10765,
+  "secondPos" : 10765,
+  "firstEndPos" : 10807,
+  "secondEndPos" : 10807
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10816,
+  "secondPos" : 10816,
+  "firstEndPos" : 10830,
+  "secondEndPos" : 10830
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The installation manager.</value>",
+  "secondLabel" : "/// <value>The installation manager.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10839,
+  "secondPos" : 10839,
   "firstEndPos" : 10883,
   "secondEndPos" : 10883
 }, {
@@ -21935,12 +22562,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets the zip client.\n        /// </summary>\n        /// <value>The zip client.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets the zip client.\n        /// </summary>\n        /// <value>The zip client.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10974,
   "secondPos" : 10974,
+  "firstEndPos" : 10987,
+  "secondEndPos" : 10987
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the zip client.",
+  "secondLabel" : "/// Gets or sets the zip client.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10996,
+  "secondPos" : 10996,
+  "firstEndPos" : 11028,
+  "secondEndPos" : 11028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11037,
+  "secondPos" : 11037,
+  "firstEndPos" : 11051,
+  "secondEndPos" : 11051
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The zip client.</value>",
+  "secondLabel" : "/// <value>The zip client.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11060,
+  "secondPos" : 11060,
   "firstEndPos" : 11094,
   "secondEndPos" : 11094
 }, {
@@ -24091,12 +24751,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Initializes a new instance of the <see cref=\"ApplicationHost\" /> class.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Initializes a new instance of the <see cref=\"ApplicationHost\" /> class.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11956,
   "secondPos" : 11956,
+  "firstEndPos" : 11969,
+  "secondEndPos" : 11969
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes a new instance of the <see cref=\"ApplicationHost\" /> class.",
+  "secondLabel" : "/// Initializes a new instance of the <see cref=\"ApplicationHost\" /> class.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11978,
+  "secondPos" : 11978,
+  "firstEndPos" : 12053,
+  "secondEndPos" : 12053
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12062,
+  "secondPos" : 12062,
   "firstEndPos" : 12076,
   "secondEndPos" : 12076
 }, {
@@ -28667,12 +29349,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the current application user agent\n        /// </summary>\n        /// <value>The application user agent.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets the current application user agent\n        /// </summary>\n        /// <value>The application user agent.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14383,
   "secondPos" : 14383,
+  "firstEndPos" : 14396,
+  "secondEndPos" : 14396
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the current application user agent",
+  "secondLabel" : "/// Gets the current application user agent",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14405,
+  "secondPos" : 14405,
+  "firstEndPos" : 14448,
+  "secondEndPos" : 14448
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14457,
+  "secondPos" : 14457,
+  "firstEndPos" : 14471,
+  "secondEndPos" : 14471
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The application user agent.</value>",
+  "secondLabel" : "/// <value>The application user agent.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14480,
+  "secondPos" : 14480,
   "firstEndPos" : 14526,
   "secondEndPos" : 14526
 }, {
@@ -29074,12 +29789,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the email address for use within a comment section of a user agent field.\n        /// Presently used to provide contact information to MusicBrainz service.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Gets the email address for use within a comment section of a user agent field.\n        /// Presently used to provide contact information to MusicBrainz service.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14632,
   "secondPos" : 14632,
+  "firstEndPos" : 14645,
+  "secondEndPos" : 14645
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the email address for use within a comment section of a user agent field.",
+  "secondLabel" : "/// Gets the email address for use within a comment section of a user agent field.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14654,
+  "secondPos" : 14654,
+  "firstEndPos" : 14736,
+  "secondEndPos" : 14736
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Presently used to provide contact information to MusicBrainz service.",
+  "secondLabel" : "/// Presently used to provide contact information to MusicBrainz service.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14745,
+  "secondPos" : 14745,
+  "firstEndPos" : 14818,
+  "secondEndPos" : 14818
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14827,
+  "secondPos" : 14827,
   "firstEndPos" : 14841,
   "secondEndPos" : 14841
 }, {
@@ -29360,12 +30108,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the current application name\n        /// </summary>\n        /// <value>The application name.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets the current application name\n        /// </summary>\n        /// <value>The application name.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14971,
   "secondPos" : 14971,
+  "firstEndPos" : 14984,
+  "secondEndPos" : 14984
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the current application name",
+  "secondLabel" : "/// Gets the current application name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14993,
+  "secondPos" : 14993,
+  "firstEndPos" : 15030,
+  "secondEndPos" : 15030
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15039,
+  "secondPos" : 15039,
+  "firstEndPos" : 15053,
+  "secondEndPos" : 15053
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The application name.</value>",
+  "secondLabel" : "/// <value>The application name.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15062,
+  "secondPos" : 15062,
   "firstEndPos" : 15102,
   "secondEndPos" : 15102
 }, {
@@ -30416,12 +31197,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the name.\n        /// </summary>\n        /// <value>The name.</value>",
-  "secondLabel" : "/// <summary>\n        /// Gets the name.\n        /// </summary>\n        /// <value>The name.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15615,
   "secondPos" : 15615,
+  "firstEndPos" : 15628,
+  "secondEndPos" : 15628
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the name.",
+  "secondLabel" : "/// Gets the name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15637,
+  "secondPos" : 15637,
+  "firstEndPos" : 15655,
+  "secondEndPos" : 15655
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15664,
+  "secondPos" : 15664,
+  "firstEndPos" : 15678,
+  "secondEndPos" : 15678
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The name.</value>",
+  "secondLabel" : "/// <value>The name.</value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15687,
+  "secondPos" : 15687,
   "firstEndPos" : 15715,
   "secondEndPos" : 15715
 }, {
@@ -30526,12 +31340,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates an instance of type and resolves all constructor dependencies\n        /// </summary>\n        /// <param name=\"type\">The type.</param>\n        /// <returns>System.Object.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates an instance of type and resolves all constructor dependencies\n        /// </summary>\n        /// <param name=\"type\">The type.</param>\n        /// <returns>System.Object.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15779,
   "secondPos" : 15779,
+  "firstEndPos" : 15792,
+  "secondEndPos" : 15792
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates an instance of type and resolves all constructor dependencies",
+  "secondLabel" : "/// Creates an instance of type and resolves all constructor dependencies",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15801,
+  "secondPos" : 15801,
+  "firstEndPos" : 15874,
+  "secondEndPos" : 15874
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15883,
+  "secondPos" : 15883,
+  "firstEndPos" : 15897,
+  "secondEndPos" : 15897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The type.</param>",
+  "secondLabel" : "/// <param name=\"type\">The type.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15906,
+  "secondPos" : 15906,
+  "firstEndPos" : 15946,
+  "secondEndPos" : 15946
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>System.Object.</returns>",
+  "secondLabel" : "/// <returns>System.Object.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15955,
+  "secondPos" : 15955,
   "firstEndPos" : 15992,
   "secondEndPos" : 15992
 }, {
@@ -30856,12 +31714,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates an instance of type and resolves all constructor dependencies\n        /// </summary>\n        /// /// <typeparam name=\"T\">The type</typeparam>\n        /// <returns>T</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates an instance of type and resolves all constructor dependencies\n        /// </summary>\n        /// /// <typeparam name=\"T\">The type</typeparam>\n        /// <returns>T</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16124,
   "secondPos" : 16124,
+  "firstEndPos" : 16137,
+  "secondEndPos" : 16137
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates an instance of type and resolves all constructor dependencies",
+  "secondLabel" : "/// Creates an instance of type and resolves all constructor dependencies",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16146,
+  "secondPos" : 16146,
+  "firstEndPos" : 16219,
+  "secondEndPos" : 16219
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16228,
+  "secondPos" : 16228,
+  "firstEndPos" : 16242,
+  "secondEndPos" : 16242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// /// <typeparam name=\"T\">The type</typeparam>",
+  "secondLabel" : "/// /// <typeparam name=\"T\">The type</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16251,
+  "secondPos" : 16251,
+  "firstEndPos" : 16299,
+  "secondEndPos" : 16299
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>T</returns>",
+  "secondLabel" : "/// <returns>T</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16308,
+  "secondPos" : 16308,
   "firstEndPos" : 16332,
   "secondEndPos" : 16332
 }, {
@@ -31208,12 +32110,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates the instance safe.\n        /// </summary>\n        /// <param name=\"type\">The type.</param>\n        /// <returns>System.Object.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates the instance safe.\n        /// </summary>\n        /// <param name=\"type\">The type.</param>\n        /// <returns>System.Object.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16450,
   "secondPos" : 16450,
+  "firstEndPos" : 16463,
+  "secondEndPos" : 16463
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates the instance safe.",
+  "secondLabel" : "/// Creates the instance safe.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16472,
+  "secondPos" : 16472,
+  "firstEndPos" : 16502,
+  "secondEndPos" : 16502
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16511,
+  "secondPos" : 16511,
+  "firstEndPos" : 16525,
+  "secondEndPos" : 16525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The type.</param>",
+  "secondLabel" : "/// <param name=\"type\">The type.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16534,
+  "secondPos" : 16534,
+  "firstEndPos" : 16574,
+  "secondEndPos" : 16574
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>System.Object.</returns>",
+  "secondLabel" : "/// <returns>System.Object.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16583,
+  "secondPos" : 16583,
   "firstEndPos" : 16620,
   "secondEndPos" : 16620
 }, {
@@ -32231,12 +33177,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resolves this instance.\n        /// </summary>\n        /// <typeparam name=\"T\">The type</typeparam>\n        /// <returns>``0.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Resolves this instance.\n        /// </summary>\n        /// <typeparam name=\"T\">The type</typeparam>\n        /// <returns>``0.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17059,
   "secondPos" : 17059,
+  "firstEndPos" : 17072,
+  "secondEndPos" : 17072
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resolves this instance.",
+  "secondLabel" : "/// Resolves this instance.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17081,
+  "secondPos" : 17081,
+  "firstEndPos" : 17108,
+  "secondEndPos" : 17108
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17117,
+  "secondPos" : 17117,
+  "firstEndPos" : 17131,
+  "secondEndPos" : 17131
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The type</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The type</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17140,
+  "secondPos" : 17140,
+  "firstEndPos" : 17184,
+  "secondEndPos" : 17184
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>``0.</returns>",
+  "secondLabel" : "/// <returns>``0.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17193,
+  "secondPos" : 17193,
   "firstEndPos" : 17220,
   "secondEndPos" : 17220
 }, {
@@ -32561,12 +33551,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the export types.\n        /// </summary>\n        /// <typeparam name=\"T\">The type</typeparam>\n        /// <returns>IEnumerable{Type}.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the export types.\n        /// </summary>\n        /// <typeparam name=\"T\">The type</typeparam>\n        /// <returns>IEnumerable{Type}.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17297,
   "secondPos" : 17297,
+  "firstEndPos" : 17310,
+  "secondEndPos" : 17310
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the export types.",
+  "secondLabel" : "/// Gets the export types.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17319,
+  "secondPos" : 17319,
+  "firstEndPos" : 17345,
+  "secondEndPos" : 17345
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17354,
+  "secondPos" : 17354,
+  "firstEndPos" : 17368,
+  "secondEndPos" : 17368
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The type</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The type</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17377,
+  "secondPos" : 17377,
+  "firstEndPos" : 17421,
+  "secondEndPos" : 17421
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>IEnumerable{Type}.</returns>",
+  "secondLabel" : "/// <returns>IEnumerable{Type}.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17430,
+  "secondPos" : 17430,
   "firstEndPos" : 17471,
   "secondEndPos" : 17471
 }, {
@@ -33221,12 +34255,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the exports.\n        /// </summary>\n        /// <typeparam name=\"T\">The type</typeparam>\n        /// <param name=\"manageLifetime\">if set to <c>true</c> [manage lifetime].</param>\n        /// <returns>IEnumerable{``0}.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the exports.\n        /// </summary>\n        /// <typeparam name=\"T\">The type</typeparam>\n        /// <param name=\"manageLifetime\">if set to <c>true</c> [manage lifetime].</param>\n        /// <returns>IEnumerable{``0}.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17677,
   "secondPos" : 17677,
+  "firstEndPos" : 17690,
+  "secondEndPos" : 17690
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the exports.",
+  "secondLabel" : "/// Gets the exports.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17699,
+  "secondPos" : 17699,
+  "firstEndPos" : 17720,
+  "secondEndPos" : 17720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17729,
+  "secondPos" : 17729,
+  "firstEndPos" : 17743,
+  "secondEndPos" : 17743
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <typeparam name=\"T\">The type</typeparam>",
+  "secondLabel" : "/// <typeparam name=\"T\">The type</typeparam>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17752,
+  "secondPos" : 17752,
+  "firstEndPos" : 17796,
+  "secondEndPos" : 17796
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"manageLifetime\">if set to <c>true</c> [manage lifetime].</param>",
+  "secondLabel" : "/// <param name=\"manageLifetime\">if set to <c>true</c> [manage lifetime].</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17805,
+  "secondPos" : 17805,
+  "firstEndPos" : 17886,
+  "secondEndPos" : 17886
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>IEnumerable{``0}.</returns>",
+  "secondLabel" : "/// <returns>IEnumerable{``0}.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17895,
+  "secondPos" : 17895,
   "firstEndPos" : 17935,
   "secondEndPos" : 17935
 }, {
@@ -34695,12 +35784,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Runs the startup tasks.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Runs the startup tasks.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 18519,
   "secondPos" : 18519,
+  "firstEndPos" : 18532,
+  "secondEndPos" : 18532
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Runs the startup tasks.",
+  "secondLabel" : "/// Runs the startup tasks.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18541,
+  "secondPos" : 18541,
+  "firstEndPos" : 18568,
+  "secondEndPos" : 18568
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 18577,
+  "secondPos" : 18577,
   "firstEndPos" : 18591,
   "secondEndPos" : 18591
 }, {
@@ -47565,12 +48676,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Registers resources that classes will depend on\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Registers resources that classes will depend on\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 23749,
   "secondPos" : 23749,
+  "firstEndPos" : 23762,
+  "secondEndPos" : 23762
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Registers resources that classes will depend on",
+  "secondLabel" : "/// Registers resources that classes will depend on",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23771,
+  "secondPos" : 23771,
+  "firstEndPos" : 23822,
+  "secondEndPos" : 23822
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 23831,
+  "secondPos" : 23831,
   "firstEndPos" : 23845,
   "secondEndPos" : 23845
 }, {
@@ -78002,12 +79135,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the user repository.\n        /// </summary>\n        /// <returns>Task{IUserRepository}.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the user repository.\n        /// </summary>\n        /// <returns>Task{IUserRepository}.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 38196,
   "secondPos" : 38216,
+  "firstEndPos" : 38209,
+  "secondEndPos" : 38229
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the user repository.",
+  "secondLabel" : "/// Gets the user repository.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38218,
+  "secondPos" : 38238,
+  "firstEndPos" : 38247,
+  "secondEndPos" : 38267
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38256,
+  "secondPos" : 38276,
+  "firstEndPos" : 38270,
+  "secondEndPos" : 38290
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Task{IUserRepository}.</returns>",
+  "secondLabel" : "/// <returns>Task{IUserRepository}.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38279,
+  "secondPos" : 38299,
   "firstEndPos" : 38324,
   "secondEndPos" : 38344
 }, {
@@ -79564,12 +80730,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Dirty hacks\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Dirty hacks\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 39077,
   "secondPos" : 39097,
+  "firstEndPos" : 39090,
+  "secondEndPos" : 39110
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Dirty hacks",
+  "secondLabel" : "/// Dirty hacks",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39099,
+  "secondPos" : 39119,
+  "firstEndPos" : 39114,
+  "secondEndPos" : 39134
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 39123,
+  "secondPos" : 39143,
   "firstEndPos" : 39137,
   "secondEndPos" : 39157
 }, {
@@ -86879,12 +88067,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Finds the parts.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Finds the parts.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 41899,
   "secondPos" : 41919,
+  "firstEndPos" : 41912,
+  "secondEndPos" : 41932
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Finds the parts.",
+  "secondLabel" : "/// Finds the parts.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41921,
+  "secondPos" : 41941,
+  "firstEndPos" : 41941,
+  "secondEndPos" : 41961
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 41950,
+  "secondPos" : 41970,
   "firstEndPos" : 41964,
   "secondEndPos" : 41984
 }, {
@@ -96746,12 +97956,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Discovers the types.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Discovers the types.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 45803,
   "secondPos" : 45823,
+  "firstEndPos" : 45816,
+  "secondEndPos" : 45836
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Discovers the types.",
+  "secondLabel" : "/// Discovers the types.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45825,
+  "secondPos" : 45845,
+  "firstEndPos" : 45849,
+  "secondEndPos" : 45869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 45858,
+  "secondPos" : 45878,
   "firstEndPos" : 45872,
   "secondEndPos" : 45892
 }, {
@@ -103291,12 +104523,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when [configuration updated].\n        /// </summary>\n        /// <param name=\"sender\">The sender.</param>\n        /// <param name=\"e\">The <see cref=\"EventArgs\"/> instance containing the event data.</param>",
-  "secondLabel" : "/// <summary>\n        /// Called when [configuration updated].\n        /// </summary>\n        /// <param name=\"sender\">The sender.</param>\n        /// <param name=\"e\">The <see cref=\"EventArgs\"/> instance containing the event data.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 48659,
   "secondPos" : 48679,
+  "firstEndPos" : 48672,
+  "secondEndPos" : 48692
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when [configuration updated].",
+  "secondLabel" : "/// Called when [configuration updated].",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48681,
+  "secondPos" : 48701,
+  "firstEndPos" : 48721,
+  "secondEndPos" : 48741
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48730,
+  "secondPos" : 48750,
+  "firstEndPos" : 48744,
+  "secondEndPos" : 48764
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sender\">The sender.</param>",
+  "secondLabel" : "/// <param name=\"sender\">The sender.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48753,
+  "secondPos" : 48773,
+  "firstEndPos" : 48797,
+  "secondEndPos" : 48817
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"e\">The <see cref=\"EventArgs\"/> instance containing the event data.</param>",
+  "secondLabel" : "/// <param name=\"e\">The <see cref=\"EventArgs\"/> instance containing the event data.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48806,
+  "secondPos" : 48826,
   "firstEndPos" : 48897,
   "secondEndPos" : 48917
 }, {
@@ -106250,12 +107526,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Notifies that the kernel that a change has been made that requires a restart\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Notifies that the kernel that a change has been made that requires a restart\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 50510,
   "secondPos" : 50530,
+  "firstEndPos" : 50523,
+  "secondEndPos" : 50543
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Notifies that the kernel that a change has been made that requires a restart",
+  "secondLabel" : "/// Notifies that the kernel that a change has been made that requires a restart",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 50532,
+  "secondPos" : 50552,
+  "firstEndPos" : 50612,
+  "secondEndPos" : 50632
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 50621,
+  "secondPos" : 50641,
   "firstEndPos" : 50635,
   "secondEndPos" : 50655
 }, {
@@ -107097,12 +108395,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Restarts this instance.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Restarts this instance.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 51019,
   "secondPos" : 51039,
+  "firstEndPos" : 51032,
+  "secondEndPos" : 51052
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Restarts this instance.",
+  "secondLabel" : "/// Restarts this instance.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51041,
+  "secondPos" : 51061,
+  "firstEndPos" : 51068,
+  "secondEndPos" : 51088
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 51077,
+  "secondPos" : 51097,
   "firstEndPos" : 51091,
   "secondEndPos" : 51111
 }, {
@@ -108934,12 +110254,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the composable part assemblies.\n        /// </summary>\n        /// <returns>IEnumerable{Assembly}.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the composable part assemblies.\n        /// </summary>\n        /// <returns>IEnumerable{Assembly}.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 52008,
   "secondPos" : 52028,
+  "firstEndPos" : 52021,
+  "secondEndPos" : 52041
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the composable part assemblies.",
+  "secondLabel" : "/// Gets the composable part assemblies.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 52030,
+  "secondPos" : 52050,
+  "firstEndPos" : 52070,
+  "secondEndPos" : 52090
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 52079,
+  "secondPos" : 52099,
+  "firstEndPos" : 52093,
+  "secondEndPos" : 52113
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>IEnumerable{Assembly}.</returns>",
+  "secondLabel" : "/// <returns>IEnumerable{Assembly}.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 52102,
+  "secondPos" : 52122,
   "firstEndPos" : 52147,
   "secondEndPos" : 52167
 }, {
@@ -113125,12 +114478,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the system status.\n        /// </summary>\n        /// <param name=\"cancellationToken\">The cancellation token</param>\n        /// <returns>SystemInfo.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the system status.\n        /// </summary>\n        /// <param name=\"cancellationToken\">The cancellation token</param>\n        /// <returns>SystemInfo.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 54680,
   "secondPos" : 54700,
+  "firstEndPos" : 54693,
+  "secondEndPos" : 54713
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the system status.",
+  "secondLabel" : "/// Gets the system status.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 54702,
+  "secondPos" : 54722,
+  "firstEndPos" : 54729,
+  "secondEndPos" : 54749
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 54738,
+  "secondPos" : 54758,
+  "firstEndPos" : 54752,
+  "secondEndPos" : 54772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"cancellationToken\">The cancellation token</param>",
+  "secondLabel" : "/// <param name=\"cancellationToken\">The cancellation token</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 54761,
+  "secondPos" : 54781,
+  "firstEndPos" : 54827,
+  "secondEndPos" : 54847
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>SystemInfo.</returns>",
+  "secondLabel" : "/// <returns>SystemInfo.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 54836,
+  "secondPos" : 54856,
   "firstEndPos" : 54870,
   "secondEndPos" : 54890
 }, {
@@ -123102,12 +124499,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Removes the scope id from IPv6 addresses.\n        /// </summary>\n        /// <param name=\"address\">The IPv6 address.</param>\n        /// <returns>The IPv6 address without the scope id.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Removes the scope id from IPv6 addresses.\n        /// </summary>\n        /// <param name=\"address\">The IPv6 address.</param>\n        /// <returns>The IPv6 address without the scope id.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 60352,
   "secondPos" : 60372,
+  "firstEndPos" : 60365,
+  "secondEndPos" : 60385
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Removes the scope id from IPv6 addresses.",
+  "secondLabel" : "/// Removes the scope id from IPv6 addresses.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60374,
+  "secondPos" : 60394,
+  "firstEndPos" : 60419,
+  "secondEndPos" : 60439
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60428,
+  "secondPos" : 60448,
+  "firstEndPos" : 60442,
+  "secondEndPos" : 60462
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"address\">The IPv6 address.</param>",
+  "secondLabel" : "/// <param name=\"address\">The IPv6 address.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60451,
+  "secondPos" : 60471,
+  "firstEndPos" : 60502,
+  "secondEndPos" : 60522
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The IPv6 address without the scope id.</returns>",
+  "secondLabel" : "/// <returns>The IPv6 address without the scope id.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 60511,
+  "secondPos" : 60531,
   "firstEndPos" : 60572,
   "secondEndPos" : 60592
 }, {
@@ -139118,12 +140559,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Shuts down.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Shuts down.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 67209,
   "secondPos" : 67229,
+  "firstEndPos" : 67222,
+  "secondEndPos" : 67242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Shuts down.",
+  "secondLabel" : "/// Shuts down.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67231,
+  "secondPos" : 67251,
+  "firstEndPos" : 67246,
+  "secondEndPos" : 67266
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 67255,
+  "secondPos" : 67275,
   "firstEndPos" : 67269,
   "secondEndPos" : 67289
 }, {
@@ -141252,12 +142715,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Removes the plugin.\n        /// </summary>\n        /// <param name=\"plugin\">The plugin.</param>",
-  "secondLabel" : "/// <summary>\n        /// Removes the plugin.\n        /// </summary>\n        /// <param name=\"plugin\">The plugin.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 68350,
   "secondPos" : 68370,
+  "firstEndPos" : 68363,
+  "secondEndPos" : 68383
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Removes the plugin.",
+  "secondLabel" : "/// Removes the plugin.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68372,
+  "secondPos" : 68392,
+  "firstEndPos" : 68395,
+  "secondEndPos" : 68415
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68404,
+  "secondPos" : 68424,
+  "firstEndPos" : 68418,
+  "secondEndPos" : 68438
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"plugin\">The plugin.</param>",
+  "secondLabel" : "/// <param name=\"plugin\">The plugin.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68427,
+  "secondPos" : 68447,
   "firstEndPos" : 68471,
   "secondEndPos" : 68491
 }, {
@@ -141868,12 +143364,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// This returns localhost in the case of no external dns, and the hostname if the\n        /// dns is prefixed with a valid Uri prefix.\n        /// </summary>\n        /// <param name=\"externalDns\">The external dns prefix to get the hostname of.</param>\n        /// <returns>The hostname in <paramref name=\"externalDns\"/></returns>",
-  "secondLabel" : "/// <summary>\n        /// This returns localhost in the case of no external dns, and the hostname if the\n        /// dns is prefixed with a valid Uri prefix.\n        /// </summary>\n        /// <param name=\"externalDns\">The external dns prefix to get the hostname of.</param>\n        /// <returns>The hostname in <paramref name=\"externalDns\"/></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 68662,
   "secondPos" : 68682,
+  "firstEndPos" : 68675,
+  "secondEndPos" : 68695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This returns localhost in the case of no external dns, and the hostname if the",
+  "secondLabel" : "/// This returns localhost in the case of no external dns, and the hostname if the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68684,
+  "secondPos" : 68704,
+  "firstEndPos" : 68766,
+  "secondEndPos" : 68786
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// dns is prefixed with a valid Uri prefix.",
+  "secondLabel" : "/// dns is prefixed with a valid Uri prefix.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68775,
+  "secondPos" : 68795,
+  "firstEndPos" : 68819,
+  "secondEndPos" : 68839
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68828,
+  "secondPos" : 68848,
+  "firstEndPos" : 68842,
+  "secondEndPos" : 68862
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"externalDns\">The external dns prefix to get the hostname of.</param>",
+  "secondLabel" : "/// <param name=\"externalDns\">The external dns prefix to get the hostname of.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68851,
+  "secondPos" : 68871,
+  "firstEndPos" : 68936,
+  "secondEndPos" : 68956
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The hostname in <paramref name=\"externalDns\"/></returns>",
+  "secondLabel" : "/// <returns>The hostname in <paramref name=\"externalDns\"/></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 68945,
+  "secondPos" : 68965,
   "firstEndPos" : 69014,
   "secondEndPos" : 69034
 }, {
@@ -144849,12 +146400,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 70385,
   "secondPos" : 70405,
+  "firstEndPos" : 70398,
+  "secondEndPos" : 70418
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.",
+  "secondLabel" : "/// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70407,
+  "secondPos" : 70427,
+  "firstEndPos" : 70515,
+  "secondEndPos" : 70535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70524,
+  "secondPos" : 70544,
   "firstEndPos" : 70538,
   "secondEndPos" : 70558
 }, {
@@ -145223,12 +146796,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Releases unmanaged and - optionally - managed resources.\n        /// </summary>\n        /// <param name=\"dispose\"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>",
-  "secondLabel" : "/// <summary>\n        /// Releases unmanaged and - optionally - managed resources.\n        /// </summary>\n        /// <param name=\"dispose\"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 70664,
   "secondPos" : 70684,
+  "firstEndPos" : 70677,
+  "secondEndPos" : 70697
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Releases unmanaged and - optionally - managed resources.",
+  "secondLabel" : "/// Releases unmanaged and - optionally - managed resources.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70686,
+  "secondPos" : 70706,
+  "firstEndPos" : 70746,
+  "secondEndPos" : 70766
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70755,
+  "secondPos" : 70775,
+  "firstEndPos" : 70769,
+  "secondEndPos" : 70789
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"dispose\"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>",
+  "secondLabel" : "/// <param name=\"dispose\"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 70778,
+  "secondPos" : 70798,
   "firstEndPos" : 70922,
   "secondEndPos" : 70942
 }, {

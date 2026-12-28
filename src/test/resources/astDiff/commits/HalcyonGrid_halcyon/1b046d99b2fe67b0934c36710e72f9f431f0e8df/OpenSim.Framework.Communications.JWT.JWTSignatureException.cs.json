@@ -243,12 +243,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The cause for this exception\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The cause for this exception\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 130,
   "secondPos" : 106,
+  "firstEndPos" : 143,
+  "secondEndPos" : 119
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The cause for this exception",
+  "secondLabel" : "/// The cause for this exception",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 152,
+  "secondPos" : 128,
+  "firstEndPos" : 184,
+  "secondEndPos" : 160
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 193,
+  "secondPos" : 169,
   "firstEndPos" : 207,
   "secondEndPos" : 183
 }, {
@@ -408,12 +430,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Constructor\n        /// </summary>\n        /// <param name=\"cause\">The cause of the exception</param>",
-  "secondLabel" : "/// <summary>\n        /// Constructor\n        /// </summary>\n        /// <param name=\"cause\">The cause of the exception</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 278,
   "secondPos" : 254,
+  "firstEndPos" : 291,
+  "secondEndPos" : 267
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor",
+  "secondLabel" : "/// Constructor",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 300,
+  "secondPos" : 276,
+  "firstEndPos" : 315,
+  "secondEndPos" : 291
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 324,
+  "secondPos" : 300,
+  "firstEndPos" : 338,
+  "secondEndPos" : 314
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"cause\">The cause of the exception</param>",
+  "secondLabel" : "/// <param name=\"cause\">The cause of the exception</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 347,
+  "secondPos" : 323,
   "firstEndPos" : 405,
   "secondEndPos" : 381
 }, {

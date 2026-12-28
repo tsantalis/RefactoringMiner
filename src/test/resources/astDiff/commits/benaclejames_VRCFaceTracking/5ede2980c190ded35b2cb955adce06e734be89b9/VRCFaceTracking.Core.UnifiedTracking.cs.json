@@ -991,12 +991,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Class that contains all relevant data\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Class that contains all relevant data\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 306,
   "secondPos" : 306,
+  "firstEndPos" : 319,
+  "secondEndPos" : 319
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Class that contains all relevant data",
+  "secondLabel" : "/// Class that contains all relevant data",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 324,
+  "secondPos" : 324,
+  "firstEndPos" : 365,
+  "secondEndPos" : 365
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 370,
+  "secondPos" : 370,
   "firstEndPos" : 384,
   "secondEndPos" : 384
 }, {
@@ -1079,12 +1101,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Eye image data sent from the loaded eye module.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Eye image data sent from the loaded eye module.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 432,
   "secondPos" : 432,
+  "firstEndPos" : 445,
+  "secondEndPos" : 445
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Eye image data sent from the loaded eye module.",
+  "secondLabel" : "/// Eye image data sent from the loaded eye module.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 454,
+  "secondPos" : 454,
+  "firstEndPos" : 505,
+  "secondEndPos" : 505
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 514,
+  "secondPos" : 514,
   "firstEndPos" : 528,
   "secondEndPos" : 528
 }, {
@@ -1277,12 +1321,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Lip / Expression image data sent from the loaded expressions module.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Lip / Expression image data sent from the loaded expressions module.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 594,
   "secondPos" : 594,
+  "firstEndPos" : 607,
+  "secondEndPos" : 607
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Lip / Expression image data sent from the loaded expressions module.",
+  "secondLabel" : "/// Lip / Expression image data sent from the loaded expressions module.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 616,
+  "secondPos" : 616,
+  "firstEndPos" : 688,
+  "secondEndPos" : 688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 697,
+  "secondPos" : 697,
   "firstEndPos" : 711,
   "secondEndPos" : 711
 }, {
@@ -1475,12 +1541,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Latest Expression Data accessible and sent by all VRCFaceTracking modules.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Latest Expression Data accessible and sent by all VRCFaceTracking modules.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 777,
   "secondPos" : 777,
+  "firstEndPos" : 790,
+  "secondEndPos" : 790
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Latest Expression Data accessible and sent by all VRCFaceTracking modules.",
+  "secondLabel" : "/// Latest Expression Data accessible and sent by all VRCFaceTracking modules.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 799,
+  "secondPos" : 799,
+  "firstEndPos" : 877,
+  "secondEndPos" : 877
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 886,
+  "secondPos" : 886,
   "firstEndPos" : 900,
   "secondEndPos" : 900
 }, {
@@ -1662,12 +1750,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Container of all features and functions that mutates the incoming expression data into output data suitable for driving Unified Expressions.\n        /// </summary>\n        /// <remarks> Mutates data on update. </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Container of all features and functions that mutates the incoming expression data into output data suitable for driving Unified Expressions.\n        /// </summary>\n        /// <remarks> Mutates data on update. </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 966,
   "secondPos" : 966,
+  "firstEndPos" : 979,
+  "secondEndPos" : 979
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Container of all features and functions that mutates the incoming expression data into output data suitable for driving Unified Expressions.",
+  "secondLabel" : "/// Container of all features and functions that mutates the incoming expression data into output data suitable for driving Unified Expressions.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 988,
+  "secondPos" : 988,
+  "firstEndPos" : 1132,
+  "secondEndPos" : 1132
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1141,
+  "secondPos" : 1141,
+  "firstEndPos" : 1155,
+  "secondEndPos" : 1155
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks> Mutates data on update. </remarks>",
+  "secondLabel" : "/// <remarks> Mutates data on update. </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1164,
+  "secondPos" : 1164,
   "firstEndPos" : 1212,
   "secondEndPos" : 1212
 }, {
@@ -1838,12 +1959,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Version 1 (VRCFaceTracking SRanipal) of all accessible output parameters.\n        /// </summary>\n        /// <remarks> These parameters are going to be undocumented in the near future and are directly emulated by Version 2 (Unified Expressions) parameters. </remarks>",
-  "secondLabel" : "/// <summary>\n        /// Version 1 (VRCFaceTracking SRanipal) of all accessible output parameters.\n        /// </summary>\n        /// <remarks> These parameters are going to be undocumented in the near future and are directly emulated by Version 2 (Unified Expressions) parameters. </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1307,
   "secondPos" : 1307,
+  "firstEndPos" : 1320,
+  "secondEndPos" : 1320
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Version 1 (VRCFaceTracking SRanipal) of all accessible output parameters.",
+  "secondLabel" : "/// Version 1 (VRCFaceTracking SRanipal) of all accessible output parameters.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1329,
+  "secondPos" : 1329,
+  "firstEndPos" : 1406,
+  "secondEndPos" : 1406
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1415,
+  "secondPos" : 1415,
+  "firstEndPos" : 1429,
+  "secondEndPos" : 1429
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks> These parameters are going to be undocumented in the near future and are directly emulated by Version 2 (Unified Expressions) parameters. </remarks>",
+  "secondLabel" : "/// <remarks> These parameters are going to be undocumented in the near future and are directly emulated by Version 2 (Unified Expressions) parameters. </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1438,
+  "secondPos" : 1438,
   "firstEndPos" : 1600,
   "secondEndPos" : 1600
 }, {
@@ -2289,12 +2443,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Version 2 (Unified Expressions) of all accessible output parameters.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Version 2 (Unified Expressions) of all accessible output parameters.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1754,
   "secondPos" : 1754,
+  "firstEndPos" : 1767,
+  "secondEndPos" : 1767
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Version 2 (Unified Expressions) of all accessible output parameters.",
+  "secondLabel" : "/// Version 2 (Unified Expressions) of all accessible output parameters.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1776,
+  "secondPos" : 1776,
+  "firstEndPos" : 1848,
+  "secondEndPos" : 1848
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1857,
+  "secondPos" : 1857,
   "firstEndPos" : 1871,
   "secondEndPos" : 1871
 }, {
@@ -2586,12 +2762,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Central update action for all expression data to subscribe to.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Central update action for all expression data to subscribe to.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2025,
   "secondPos" : 2025,
+  "firstEndPos" : 2038,
+  "secondEndPos" : 2038
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Central update action for all expression data to subscribe to.",
+  "secondLabel" : "/// Central update action for all expression data to subscribe to.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2047,
+  "secondPos" : 2047,
+  "firstEndPos" : 2113,
+  "secondEndPos" : 2113
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2122,
+  "secondPos" : 2122,
   "firstEndPos" : 2136,
   "secondEndPos" : 2136
 }, {
@@ -3026,12 +3224,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Central update function that updates all output parameter data and pushes the latest expressions from VRCFaceTracking modules into the internal expressions buffer.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Central update function that updates all output parameter data and pushes the latest expressions from VRCFaceTracking modules into the internal expressions buffer.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2268,
   "secondPos" : 2268,
+  "firstEndPos" : 2281,
+  "secondEndPos" : 2281
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Central update function that updates all output parameter data and pushes the latest expressions from VRCFaceTracking modules into the internal expressions buffer.",
+  "secondLabel" : "/// Central update function that updates all output parameter data and pushes the latest expressions from VRCFaceTracking modules into the internal expressions buffer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2290,
+  "secondPos" : 2290,
+  "firstEndPos" : 2457,
+  "secondEndPos" : 2457
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2466,
+  "secondPos" : 2466,
   "firstEndPos" : 2480,
   "secondEndPos" : 2480
 }, {

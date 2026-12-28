@@ -3125,12 +3125,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Unity OnLoad\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Unity OnLoad\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1354,
   "secondPos" : 1296,
+  "firstEndPos" : 1367,
+  "secondEndPos" : 1309
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity OnLoad",
+  "secondLabel" : "/// Unity OnLoad",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1376,
+  "secondPos" : 1318,
+  "firstEndPos" : 1392,
+  "secondEndPos" : 1334
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1401,
+  "secondPos" : 1343,
   "firstEndPos" : 1415,
   "secondEndPos" : 1357
 }, {
@@ -3785,12 +3807,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Builds the UI for this plugin.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Builds the UI for this plugin.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1640,
   "secondPos" : 1622,
+  "firstEndPos" : 1653,
+  "secondEndPos" : 1635
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Builds the UI for this plugin.",
+  "secondLabel" : "/// Builds the UI for this plugin.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1662,
+  "secondPos" : 1644,
+  "firstEndPos" : 1696,
+  "secondEndPos" : 1678
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1705,
+  "secondPos" : 1687,
   "firstEndPos" : 1719,
   "secondEndPos" : 1701
 }, {
@@ -4544,12 +4588,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Get a handle to the view controllers we are going to add elements to.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Get a handle to the view controllers we are going to add elements to.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2123,
   "secondPos" : 2052,
+  "firstEndPos" : 2136,
+  "secondEndPos" : 2065
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Get a handle to the view controllers we are going to add elements to.",
+  "secondLabel" : "/// Get a handle to the view controllers we are going to add elements to.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2145,
+  "secondPos" : 2074,
+  "firstEndPos" : 2218,
+  "secondEndPos" : 2147
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2227,
+  "secondPos" : 2156,
   "firstEndPos" : 2241,
   "secondEndPos" : 2170
 }, {
@@ -7503,12 +7569,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Builds the SongBrowser UI\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Builds the SongBrowser UI\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3395,
   "secondPos" : 3324,
+  "firstEndPos" : 3408,
+  "secondEndPos" : 3337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Builds the SongBrowser UI",
+  "secondLabel" : "/// Builds the SongBrowser UI",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3417,
+  "secondPos" : 3346,
+  "firstEndPos" : 3446,
+  "secondEndPos" : 3375
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3455,
+  "secondPos" : 3384,
   "firstEndPos" : 3469,
   "secondEndPos" : 3398
 }, {
@@ -13113,12 +13201,133 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generic create sort button.\n        /// </summary>\n        /// <param name=\"rect\"></param>\n        /// <param name=\"templateButtonName\"></param>\n        /// <param name=\"buttonText\"></param>\n        /// <param name=\"iconName\"></param>\n        /// <param name=\"x\"></param>\n        /// <param name=\"y\"></param>\n        /// <param name=\"w\"></param>\n        /// <param name=\"h\"></param>\n        /// <param name=\"action\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Generic create sort button.\n        /// </summary>\n        /// <param name=\"rect\"></param>\n        /// <param name=\"templateButtonName\"></param>\n        /// <param name=\"buttonText\"></param>\n        /// <param name=\"iconName\"></param>\n        /// <param name=\"x\"></param>\n        /// <param name=\"y\"></param>\n        /// <param name=\"w\"></param>\n        /// <param name=\"h\"></param>\n        /// <param name=\"action\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5889,
   "secondPos" : 5818,
+  "firstEndPos" : 5902,
+  "secondEndPos" : 5831
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generic create sort button.",
+  "secondLabel" : "/// Generic create sort button.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5911,
+  "secondPos" : 5840,
+  "firstEndPos" : 5942,
+  "secondEndPos" : 5871
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5951,
+  "secondPos" : 5880,
+  "firstEndPos" : 5965,
+  "secondEndPos" : 5894
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rect\"></param>",
+  "secondLabel" : "/// <param name=\"rect\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5974,
+  "secondPos" : 5903,
+  "firstEndPos" : 6005,
+  "secondEndPos" : 5934
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"templateButtonName\"></param>",
+  "secondLabel" : "/// <param name=\"templateButtonName\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6014,
+  "secondPos" : 5943,
+  "firstEndPos" : 6059,
+  "secondEndPos" : 5988
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"buttonText\"></param>",
+  "secondLabel" : "/// <param name=\"buttonText\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6068,
+  "secondPos" : 5997,
+  "firstEndPos" : 6105,
+  "secondEndPos" : 6034
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"iconName\"></param>",
+  "secondLabel" : "/// <param name=\"iconName\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6114,
+  "secondPos" : 6043,
+  "firstEndPos" : 6149,
+  "secondEndPos" : 6078
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"x\"></param>",
+  "secondLabel" : "/// <param name=\"x\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6158,
+  "secondPos" : 6087,
+  "firstEndPos" : 6186,
+  "secondEndPos" : 6115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"y\"></param>",
+  "secondLabel" : "/// <param name=\"y\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6195,
+  "secondPos" : 6124,
+  "firstEndPos" : 6223,
+  "secondEndPos" : 6152
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"w\"></param>",
+  "secondLabel" : "/// <param name=\"w\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6232,
+  "secondPos" : 6161,
+  "firstEndPos" : 6260,
+  "secondEndPos" : 6189
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"h\"></param>",
+  "secondLabel" : "/// <param name=\"h\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6269,
+  "secondPos" : 6198,
+  "firstEndPos" : 6297,
+  "secondEndPos" : 6226
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"action\"></param>",
+  "secondLabel" : "/// <param name=\"action\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6306,
+  "secondPos" : 6235,
   "firstEndPos" : 6339,
   "secondEndPos" : 6268
 }, {
@@ -16721,12 +16930,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Bind to some UI events.\n        /// </summary>\n        /// <param name=\"arg0\"></param>\n        /// <param name=\"scene\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Bind to some UI events.\n        /// </summary>\n        /// <param name=\"arg0\"></param>\n        /// <param name=\"scene\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7769,
   "secondPos" : 7621,
+  "firstEndPos" : 7782,
+  "secondEndPos" : 7634
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Bind to some UI events.",
+  "secondLabel" : "/// Bind to some UI events.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7791,
+  "secondPos" : 7643,
+  "firstEndPos" : 7818,
+  "secondEndPos" : 7670
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7827,
+  "secondPos" : 7679,
+  "firstEndPos" : 7841,
+  "secondEndPos" : 7693
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"arg0\"></param>",
+  "secondLabel" : "/// <param name=\"arg0\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7850,
+  "secondPos" : 7702,
+  "firstEndPos" : 7881,
+  "secondEndPos" : 7733
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"scene\"></param>",
+  "secondLabel" : "/// <param name=\"scene\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7890,
+  "secondPos" : 7742,
   "firstEndPos" : 7922,
   "secondEndPos" : 7774
 }, {
@@ -17909,12 +18162,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Song Loader has loaded the songs, lets sort them.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Song Loader has loaded the songs, lets sort them.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8686,
   "secondPos" : 8824,
+  "firstEndPos" : 8699,
+  "secondEndPos" : 8837
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Song Loader has loaded the songs, lets sort them.",
+  "secondLabel" : "/// Song Loader has loaded the songs, lets sort them.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8708,
+  "secondPos" : 8846,
+  "firstEndPos" : 8761,
+  "secondEndPos" : 8899
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8770,
+  "secondPos" : 8908,
   "firstEndPos" : 8784,
   "secondEndPos" : 8922
 }, {
@@ -19526,12 +19801,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adjust UI based on song selected.\n        /// Various ways of detecting if a song is not properly selected.  Seems most hit the first one.\n        /// </summary>\n        /// <param name=\"songListViewController\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Adjust UI based on song selected.\n        /// Various ways of detecting if a song is not properly selected.  Seems most hit the first one.\n        /// </summary>\n        /// <param name=\"songListViewController\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9640,
   "secondPos" : 9406,
+  "firstEndPos" : 9653,
+  "secondEndPos" : 9419
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adjust UI based on song selected.",
+  "secondLabel" : "/// Adjust UI based on song selected.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9662,
+  "secondPos" : 9428,
+  "firstEndPos" : 9699,
+  "secondEndPos" : 9465
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Various ways of detecting if a song is not properly selected.  Seems most hit the first one.",
+  "secondLabel" : "/// Various ways of detecting if a song is not properly selected.  Seems most hit the first one.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9708,
+  "secondPos" : 9474,
+  "firstEndPos" : 9804,
+  "secondEndPos" : 9570
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9813,
+  "secondPos" : 9579,
+  "firstEndPos" : 9827,
+  "secondEndPos" : 9593
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"songListViewController\"></param>",
+  "secondLabel" : "/// <param name=\"songListViewController\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9836,
+  "secondPos" : 9602,
   "firstEndPos" : 9885,
   "secondEndPos" : 9651
 }, {
@@ -20549,12 +20868,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Return LevelStaticData or null.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Return LevelStaticData or null.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10387,
   "secondPos" : 10159,
+  "firstEndPos" : 10400,
+  "secondEndPos" : 10172
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Return LevelStaticData or null.",
+  "secondLabel" : "/// Return LevelStaticData or null.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10409,
+  "secondPos" : 10181,
+  "firstEndPos" : 10444,
+  "secondEndPos" : 10216
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10453,
+  "secondPos" : 10225,
   "firstEndPos" : 10467,
   "secondEndPos" : 10239
 }, {
@@ -21418,12 +21759,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add/Remove song from favorites depending on if it already exists.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Add/Remove song from favorites depending on if it already exists.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11008,
   "secondPos" : 10780,
+  "firstEndPos" : 11021,
+  "secondEndPos" : 10793
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add/Remove song from favorites depending on if it already exists.",
+  "secondLabel" : "/// Add/Remove song from favorites depending on if it already exists.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11030,
+  "secondPos" : 10802,
+  "firstEndPos" : 11099,
+  "secondEndPos" : 10871
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11108,
+  "secondPos" : 10880,
   "firstEndPos" : 11122,
   "secondEndPos" : 10894
 }, {
@@ -23310,12 +23673,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper to quickly refresh add to favorites button\n        /// </summary>\n        /// <param name=\"levelId\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Helper to quickly refresh add to favorites button\n        /// </summary>\n        /// <param name=\"levelId\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11969,
   "secondPos" : 11716,
+  "firstEndPos" : 11982,
+  "secondEndPos" : 11729
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper to quickly refresh add to favorites button",
+  "secondLabel" : "/// Helper to quickly refresh add to favorites button",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11991,
+  "secondPos" : 11738,
+  "firstEndPos" : 12044,
+  "secondEndPos" : 11791
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12053,
+  "secondPos" : 11800,
+  "firstEndPos" : 12067,
+  "secondEndPos" : 11814
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"levelId\"></param>",
+  "secondLabel" : "/// <param name=\"levelId\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12076,
+  "secondPos" : 11823,
   "firstEndPos" : 12110,
   "secondEndPos" : 11857
 }, {
@@ -25092,12 +25488,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Fetch the existing song list.\n        /// </summary>\n        /// <returns></returns>",
-  "secondLabel" : "/// <summary>\n        /// Fetch the existing song list.\n        /// </summary>\n        /// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13255,
   "secondPos" : 282,
+  "firstEndPos" : 13268,
+  "secondEndPos" : 295
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Fetch the existing song list.",
+  "secondLabel" : "/// Fetch the existing song list.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13277,
+  "secondPos" : 304,
+  "firstEndPos" : 13310,
+  "secondEndPos" : 337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13319,
+  "secondPos" : 346,
+  "firstEndPos" : 13333,
+  "secondEndPos" : 360
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13342,
+  "secondPos" : 369,
   "firstEndPos" : 13365,
   "secondEndPos" : 392
 }, {
@@ -26368,12 +26797,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Helper to overwrite the existing song list.\n        /// </summary>\n        /// <param name=\"newSongList\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Helper to overwrite the existing song list.\n        /// </summary>\n        /// <param name=\"newSongList\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13827,
   "secondPos" : 846,
+  "firstEndPos" : 13840,
+  "secondEndPos" : 859
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Helper to overwrite the existing song list.",
+  "secondLabel" : "/// Helper to overwrite the existing song list.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13849,
+  "secondPos" : 868,
+  "firstEndPos" : 13896,
+  "secondEndPos" : 915
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13905,
+  "secondPos" : 924,
+  "firstEndPos" : 13919,
+  "secondEndPos" : 938
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"newSongList\"></param>",
+  "secondLabel" : "/// <param name=\"newSongList\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13928,
+  "secondPos" : 947,
   "firstEndPos" : 13966,
   "secondEndPos" : 985
 }, {
@@ -27215,12 +27677,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sort the song list based on the settings.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Sort the song list based on the settings.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14296,
   "secondPos" : 3880,
+  "firstEndPos" : 14309,
+  "secondEndPos" : 3893
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sort the song list based on the settings.",
+  "secondLabel" : "/// Sort the song list based on the settings.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14318,
+  "secondPos" : 3902,
+  "firstEndPos" : 14363,
+  "secondEndPos" : 3947
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14372,
+  "secondPos" : 3956,
   "firstEndPos" : 14386,
   "secondEndPos" : 3970
 }, {
@@ -32682,12 +33166,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Try to refresh the song list.  Broken for now.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Try to refresh the song list.  Broken for now.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17233,
   "secondPos" : 13579,
+  "firstEndPos" : 17246,
+  "secondEndPos" : 13592
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Try to refresh the song list.  Broken for now.",
+  "secondLabel" : "/// Try to refresh the song list.  Broken for now.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17255,
+  "secondPos" : 13601,
+  "firstEndPos" : 17305,
+  "secondEndPos" : 13651
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17314,
+  "secondPos" : 13660,
   "firstEndPos" : 17328,
   "secondEndPos" : 13674
 }, {
@@ -37203,12 +37709,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adjust the UI colors.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adjust the UI colors.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 19657,
   "secondPos" : 13008,
+  "firstEndPos" : 19670,
+  "secondEndPos" : 13021
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adjust the UI colors.",
+  "secondLabel" : "/// Adjust the UI colors.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19679,
+  "secondPos" : 13030,
+  "firstEndPos" : 19704,
+  "secondEndPos" : 13055
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19713,
+  "secondPos" : 13064,
   "firstEndPos" : 19727,
   "secondEndPos" : 13078
 }, {
@@ -38127,12 +38655,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Map some key presses directly to UI interactions to make testing easier.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Map some key presses directly to UI interactions to make testing easier.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20222,
   "secondPos" : 16304,
+  "firstEndPos" : 20235,
+  "secondEndPos" : 16317
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Map some key presses directly to UI interactions to make testing easier.",
+  "secondLabel" : "/// Map some key presses directly to UI interactions to make testing easier.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20244,
+  "secondPos" : 16326,
+  "firstEndPos" : 20320,
+  "secondEndPos" : 16402
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20329,
+  "secondPos" : 16411,
   "firstEndPos" : 20343,
   "secondEndPos" : 16425
 }, {

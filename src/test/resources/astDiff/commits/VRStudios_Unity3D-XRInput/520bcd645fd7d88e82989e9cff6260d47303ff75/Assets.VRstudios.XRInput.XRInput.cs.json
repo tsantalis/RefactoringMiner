@@ -68146,12 +68146,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets full controller state\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Gets full controller state\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 32775,
   "secondPos" : 14483,
+  "firstEndPos" : 32788,
+  "secondEndPos" : 14496
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets full controller state",
+  "secondLabel" : "/// Gets full controller state",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32797,
+  "secondPos" : 14505,
+  "firstEndPos" : 32827,
+  "secondEndPos" : 14535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 32836,
+  "secondPos" : 14544,
   "firstEndPos" : 32850,
   "secondEndPos" : 14558
 }, {
@@ -100462,6 +100484,39 @@
   "firstEndPos" : 48480,
   "secondEndPos" : 29283
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48489,
+  "secondPos" : 29292,
+  "firstEndPos" : 48502,
+  "secondEndPos" : 29305
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// First controller connected",
+  "secondLabel" : "/// First controller connected",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48511,
+  "secondPos" : 29314,
+  "firstEndPos" : 48541,
+  "secondEndPos" : 29344
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48550,
+  "secondPos" : 29353,
+  "firstEndPos" : 48564,
+  "secondEndPos" : 29367
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -100494,6 +100549,39 @@
   "secondPos" : 29381,
   "firstEndPos" : 48579,
   "secondEndPos" : 29382
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48589,
+  "secondPos" : 29392,
+  "firstEndPos" : 48602,
+  "secondEndPos" : 29405
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// All controller states merged",
+  "secondLabel" : "/// All controller states merged",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48611,
+  "secondPos" : 29414,
+  "firstEndPos" : 48643,
+  "secondEndPos" : 29446
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48652,
+  "secondPos" : 29455,
+  "firstEndPos" : 48666,
+  "secondEndPos" : 29469
 }, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
@@ -100528,6 +100616,39 @@
   "firstEndPos" : 48682,
   "secondEndPos" : 29485
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48692,
+  "secondPos" : 29495,
+  "firstEndPos" : 48705,
+  "secondEndPos" : 29508
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Left controller states only",
+  "secondLabel" : "/// Left controller states only",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48714,
+  "secondPos" : 29517,
+  "firstEndPos" : 48745,
+  "secondEndPos" : 29548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48754,
+  "secondPos" : 29557,
+  "firstEndPos" : 48768,
+  "secondEndPos" : 29571
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -100560,6 +100681,39 @@
   "secondPos" : 29584,
   "firstEndPos" : 48782,
   "secondEndPos" : 29585
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48792,
+  "secondPos" : 29595,
+  "firstEndPos" : 48805,
+  "secondEndPos" : 29608
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Right controller states only",
+  "secondLabel" : "/// Right controller states only",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48814,
+  "secondPos" : 29617,
+  "firstEndPos" : 48846,
+  "secondEndPos" : 29649
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 48855,
+  "secondPos" : 29658,
+  "firstEndPos" : 48869,
+  "secondEndPos" : 29672
 }, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",

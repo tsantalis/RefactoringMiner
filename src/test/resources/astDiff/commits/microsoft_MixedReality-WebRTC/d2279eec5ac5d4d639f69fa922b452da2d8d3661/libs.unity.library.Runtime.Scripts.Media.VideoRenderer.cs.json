@@ -1321,12 +1321,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// A textmesh onto which frame load stat data will be written\n        /// </summary>\n        /// <remarks>\n        /// This is how fast the frames are given from the underlying implementation\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// A textmesh onto which frame load stat data will be written\n        /// </summary>\n        /// <remarks>\n        /// This is how fast the frames are given from the underlying implementation\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2088,
   "secondPos" : 537,
+  "firstEndPos" : 2101,
+  "secondEndPos" : 550
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A textmesh onto which frame load stat data will be written",
+  "secondLabel" : "/// A textmesh onto which frame load stat data will be written",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2110,
+  "secondPos" : 559,
+  "firstEndPos" : 2172,
+  "secondEndPos" : 621
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2181,
+  "secondPos" : 630,
+  "firstEndPos" : 2195,
+  "secondEndPos" : 644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2204,
+  "secondPos" : 653,
+  "firstEndPos" : 2217,
+  "secondEndPos" : 666
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is how fast the frames are given from the underlying implementation",
+  "secondLabel" : "/// This is how fast the frames are given from the underlying implementation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2226,
+  "secondPos" : 675,
+  "firstEndPos" : 2302,
+  "secondEndPos" : 751
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2311,
+  "secondPos" : 760,
   "firstEndPos" : 2325,
   "secondEndPos" : 774
 }, {
@@ -1563,12 +1618,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// A textmesh onto which frame present stat data will be written\n        /// </summary>\n        /// <remarks>\n        /// This is how fast we render frames to the display\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// A textmesh onto which frame present stat data will be written\n        /// </summary>\n        /// <remarks>\n        /// This is how fast we render frames to the display\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2460,
   "secondPos" : 909,
+  "firstEndPos" : 2473,
+  "secondEndPos" : 922
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A textmesh onto which frame present stat data will be written",
+  "secondLabel" : "/// A textmesh onto which frame present stat data will be written",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2482,
+  "secondPos" : 931,
+  "firstEndPos" : 2547,
+  "secondEndPos" : 996
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2556,
+  "secondPos" : 1005,
+  "firstEndPos" : 2570,
+  "secondEndPos" : 1019
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2579,
+  "secondPos" : 1028,
+  "firstEndPos" : 2592,
+  "secondEndPos" : 1041
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is how fast we render frames to the display",
+  "secondLabel" : "/// This is how fast we render frames to the display",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2601,
+  "secondPos" : 1050,
+  "firstEndPos" : 2653,
+  "secondEndPos" : 1102
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2662,
+  "secondPos" : 1111,
   "firstEndPos" : 2676,
   "secondEndPos" : 1125
 }, {
@@ -1805,12 +1915,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// A textmesh into which frame skip stat dta will be written\n        /// </summary>\n        /// <remarks>\n        /// This is how often we skip presenting an underlying frame\n        /// </remarks>",
-  "secondLabel" : "/// <summary>\n        /// A textmesh into which frame skip stat dta will be written\n        /// </summary>\n        /// <remarks>\n        /// This is how often we skip presenting an underlying frame\n        /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2817,
   "secondPos" : 1266,
+  "firstEndPos" : 2830,
+  "secondEndPos" : 1279
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A textmesh into which frame skip stat dta will be written",
+  "secondLabel" : "/// A textmesh into which frame skip stat dta will be written",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2839,
+  "secondPos" : 1288,
+  "firstEndPos" : 2900,
+  "secondEndPos" : 1349
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2909,
+  "secondPos" : 1358,
+  "firstEndPos" : 2923,
+  "secondEndPos" : 1372
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2932,
+  "secondPos" : 1381,
+  "firstEndPos" : 2945,
+  "secondEndPos" : 1394
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is how often we skip presenting an underlying frame",
+  "secondLabel" : "/// This is how often we skip presenting an underlying frame",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2954,
+  "secondPos" : 1403,
+  "firstEndPos" : 3014,
+  "secondEndPos" : 1463
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3023,
+  "secondPos" : 1472,
   "firstEndPos" : 3037,
   "secondEndPos" : 1486
 }, {
@@ -2047,12 +2212,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal reference to the attached texture\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal reference to the attached texture\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3172,
   "secondPos" : 1621,
+  "firstEndPos" : 3185,
+  "secondEndPos" : 1634
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal reference to the attached texture",
+  "secondLabel" : "/// Internal reference to the attached texture",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3194,
+  "secondPos" : 1643,
+  "firstEndPos" : 3240,
+  "secondEndPos" : 1689
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3249,
+  "secondPos" : 1698,
   "firstEndPos" : 3263,
   "secondEndPos" : 1712
 }, {
@@ -2399,12 +2586,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal timing counter\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal timing counter\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3429,
   "secondPos" : 1878,
+  "firstEndPos" : 3442,
+  "secondEndPos" : 1891
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal timing counter",
+  "secondLabel" : "/// Internal timing counter",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3451,
+  "secondPos" : 1900,
+  "firstEndPos" : 3478,
+  "secondEndPos" : 1927
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3487,
+  "secondPos" : 1936,
   "firstEndPos" : 3501,
   "secondEndPos" : 1950
 }, {
@@ -14565,12 +14774,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal helper that attempts to process frame data in the frame queue\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal helper that attempts to process frame data in the frame queue\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11192,
   "secondPos" : 8767,
+  "firstEndPos" : 11205,
+  "secondEndPos" : 8780
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal helper that attempts to process frame data in the frame queue",
+  "secondLabel" : "/// Internal helper that attempts to process frame data in the frame queue",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11214,
+  "secondPos" : 8789,
+  "firstEndPos" : 11288,
+  "secondEndPos" : 8863
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11297,
+  "secondPos" : 8872,
   "firstEndPos" : 11311,
   "secondEndPos" : 8886
 }, {
@@ -20329,12 +20560,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Internal helper that attempts to process frame data in the frame queue\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Internal helper that attempts to process frame data in the frame queue\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 14404,
   "secondPos" : 11978,
+  "firstEndPos" : 14417,
+  "secondEndPos" : 11991
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Internal helper that attempts to process frame data in the frame queue",
+  "secondLabel" : "/// Internal helper that attempts to process frame data in the frame queue",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14426,
+  "secondPos" : 12000,
+  "firstEndPos" : 14500,
+  "secondEndPos" : 12074
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14509,
+  "secondPos" : 12083,
   "firstEndPos" : 14523,
   "secondEndPos" : 12097
 }, {

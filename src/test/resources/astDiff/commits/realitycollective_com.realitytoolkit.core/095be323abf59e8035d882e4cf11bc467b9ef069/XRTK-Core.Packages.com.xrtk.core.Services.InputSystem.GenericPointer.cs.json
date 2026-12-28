@@ -1035,12 +1035,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Base Class for pointers that don't inherit from MonoBehaviour.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Base Class for pointers that don't inherit from MonoBehaviour.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 477,
   "secondPos" : 477,
+  "firstEndPos" : 490,
+  "secondEndPos" : 490
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Base Class for pointers that don't inherit from MonoBehaviour.",
+  "secondLabel" : "/// Base Class for pointers that don't inherit from MonoBehaviour.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 495,
+  "secondPos" : 495,
+  "firstEndPos" : 561,
+  "secondEndPos" : 561
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 566,
+  "secondPos" : 566,
   "firstEndPos" : 580,
   "secondEndPos" : 580
 }, {
@@ -1156,12 +1178,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"pointerName\"></param>\n        /// <param name=\"inputSourceParent\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Constructor.\n        /// </summary>\n        /// <param name=\"pointerName\"></param>\n        /// <param name=\"inputSourceParent\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 650,
   "secondPos" : 650,
+  "firstEndPos" : 663,
+  "secondEndPos" : 663
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor.",
+  "secondLabel" : "/// Constructor.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 672,
+  "secondPos" : 672,
+  "firstEndPos" : 688,
+  "secondEndPos" : 688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 697,
+  "secondPos" : 697,
+  "firstEndPos" : 711,
+  "secondEndPos" : 711
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pointerName\"></param>",
+  "secondLabel" : "/// <param name=\"pointerName\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 720,
+  "secondPos" : 720,
+  "firstEndPos" : 758,
+  "secondEndPos" : 758
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"inputSourceParent\"></param>",
+  "secondLabel" : "/// <param name=\"inputSourceParent\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 767,
+  "secondPos" : 767,
   "firstEndPos" : 811,
   "secondEndPos" : 811
 }, {
@@ -4827,6 +4893,17 @@
   "secondPos" : 2797,
   "firstEndPos" : 2710,
   "secondEndPos" : 2798
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <inheritdoc />",
+  "secondLabel" : "/// <inheritdoc />",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2720,
+  "secondPos" : 2808,
+  "firstEndPos" : 2738,
+  "secondEndPos" : 2826
 }, {
   "firstType" : "comment",
   "secondType" : "comment",

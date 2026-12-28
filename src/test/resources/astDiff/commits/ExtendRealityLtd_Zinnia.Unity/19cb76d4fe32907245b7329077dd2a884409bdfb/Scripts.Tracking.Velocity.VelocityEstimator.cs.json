@@ -254,12 +254,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Takes average samples of a <see cref=\"Transform.position\"/> and <see cref=\"Transform.rotation\"/> and uses this cached data to estimate velocity and angular velocity.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Takes average samples of a <see cref=\"Transform.position\"/> and <see cref=\"Transform.rotation\"/> and uses this cached data to estimate velocity and angular velocity.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 92,
   "secondPos" : 92,
+  "firstEndPos" : 105,
+  "secondEndPos" : 105
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Takes average samples of a <see cref=\"Transform.position\"/> and <see cref=\"Transform.rotation\"/> and uses this cached data to estimate velocity and angular velocity.",
+  "secondLabel" : "/// Takes average samples of a <see cref=\"Transform.position\"/> and <see cref=\"Transform.rotation\"/> and uses this cached data to estimate velocity and angular velocity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 111,
+  "secondPos" : 111,
+  "firstEndPos" : 280,
+  "secondEndPos" : 280
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 286,
+  "secondPos" : 286,
   "firstEndPos" : 300,
   "secondEndPos" : 300
 }, {
@@ -375,12 +397,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The source <see cref=\"Transform\"/> to track and estimate velocities for.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The source <see cref=\"Transform\"/> to track and estimate velocities for.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 371,
   "secondPos" : 371,
+  "firstEndPos" : 384,
+  "secondEndPos" : 384
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The source <see cref=\"Transform\"/> to track and estimate velocities for.",
+  "secondLabel" : "/// The source <see cref=\"Transform\"/> to track and estimate velocities for.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 394,
+  "secondPos" : 394,
+  "firstEndPos" : 470,
+  "secondEndPos" : 470
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 480,
+  "secondPos" : 480,
   "firstEndPos" : 494,
   "secondEndPos" : 494
 }, {
@@ -617,12 +661,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Automatically begin collecting samples for estimation.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Automatically begin collecting samples for estimation.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 619,
   "secondPos" : 619,
+  "firstEndPos" : 632,
+  "secondEndPos" : 632
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Automatically begin collecting samples for estimation.",
+  "secondLabel" : "/// Automatically begin collecting samples for estimation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 642,
+  "secondPos" : 642,
+  "firstEndPos" : 700,
+  "secondEndPos" : 700
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 710,
+  "secondPos" : 710,
   "firstEndPos" : 724,
   "secondEndPos" : 724
 }, {
@@ -892,12 +958,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The number of average frames to collect samples for velocity estimation.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The number of average frames to collect samples for velocity estimation.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 858,
   "secondPos" : 858,
+  "firstEndPos" : 871,
+  "secondEndPos" : 871
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The number of average frames to collect samples for velocity estimation.",
+  "secondLabel" : "/// The number of average frames to collect samples for velocity estimation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 881,
+  "secondPos" : 881,
+  "firstEndPos" : 957,
+  "secondEndPos" : 957
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 967,
+  "secondPos" : 967,
   "firstEndPos" : 981,
   "secondEndPos" : 981
 }, {
@@ -1156,12 +1244,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The number of average frames to collect samples for angular velocity estimation.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// The number of average frames to collect samples for angular velocity estimation.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1133,
   "secondPos" : 1133,
+  "firstEndPos" : 1146,
+  "secondEndPos" : 1146
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The number of average frames to collect samples for angular velocity estimation.",
+  "secondLabel" : "/// The number of average frames to collect samples for angular velocity estimation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1156,
+  "secondPos" : 1156,
+  "firstEndPos" : 1240,
+  "secondEndPos" : 1240
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1250,
+  "secondPos" : 1250,
   "firstEndPos" : 1264,
   "secondEndPos" : 1264
 }, {
@@ -3378,12 +3488,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Manually enables the collecting of samples for the estimation process.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Manually enables the collecting of samples for the estimation process.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2296,
   "secondPos" : 1984,
+  "firstEndPos" : 2309,
+  "secondEndPos" : 1997
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Manually enables the collecting of samples for the estimation process.",
+  "secondLabel" : "/// Manually enables the collecting of samples for the estimation process.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2319,
+  "secondPos" : 2007,
+  "firstEndPos" : 2393,
+  "secondEndPos" : 2081
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2403,
+  "secondPos" : 2091,
   "firstEndPos" : 2417,
   "secondEndPos" : 2105
 }, {
@@ -3609,12 +3741,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Manually disables the collecting of samples for the estimation process.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Manually disables the collecting of samples for the estimation process.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2534,
   "secondPos" : 2222,
+  "firstEndPos" : 2547,
+  "secondEndPos" : 2235
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Manually disables the collecting of samples for the estimation process.",
+  "secondLabel" : "/// Manually disables the collecting of samples for the estimation process.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2557,
+  "secondPos" : 2245,
+  "firstEndPos" : 2632,
+  "secondEndPos" : 2320
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2642,
+  "secondPos" : 2330,
   "firstEndPos" : 2656,
   "secondEndPos" : 2344
 }, {
@@ -3840,12 +3994,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Gets whether samples are currently being collected.\r\n        /// </summary>\r\n        /// <returns><see langword=\"true\"/> if samples are currently being collected.</returns>",
-  "secondLabel" : "/// <summary>\r\n        /// Gets whether samples are currently being collected.\r\n        /// </summary>\r\n        /// <returns><see langword=\"true\"/> if samples are currently being collected.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2772,
   "secondPos" : 2460,
+  "firstEndPos" : 2785,
+  "secondEndPos" : 2473
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets whether samples are currently being collected.",
+  "secondLabel" : "/// Gets whether samples are currently being collected.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2795,
+  "secondPos" : 2483,
+  "firstEndPos" : 2850,
+  "secondEndPos" : 2538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2860,
+  "secondPos" : 2548,
+  "firstEndPos" : 2874,
+  "secondEndPos" : 2562
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns><see langword=\"true\"/> if samples are currently being collected.</returns>",
+  "secondLabel" : "/// <returns><see langword=\"true\"/> if samples are currently being collected.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2884,
+  "secondPos" : 2572,
   "firstEndPos" : 2971,
   "secondEndPos" : 2659
 }, {
@@ -4038,12 +4225,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// The acceleration of the <see cref=\"source\"/>.\r\n        /// </summary>\r\n        /// <returns>Acceleration of the <see cref=\"source\"/>.</returns>",
-  "secondLabel" : "/// <summary>\r\n        /// The acceleration of the <see cref=\"source\"/>.\r\n        /// </summary>\r\n        /// <returns>Acceleration of the <see cref=\"source\"/>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3085,
   "secondPos" : 2773,
+  "firstEndPos" : 3098,
+  "secondEndPos" : 2786
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The acceleration of the <see cref=\"source\"/>.",
+  "secondLabel" : "/// The acceleration of the <see cref=\"source\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3108,
+  "secondPos" : 2796,
+  "firstEndPos" : 3157,
+  "secondEndPos" : 2845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3167,
+  "secondPos" : 2855,
+  "firstEndPos" : 3181,
+  "secondEndPos" : 2869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Acceleration of the <see cref=\"source\"/>.</returns>",
+  "secondLabel" : "/// <returns>Acceleration of the <see cref=\"source\"/>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3191,
+  "secondPos" : 2879,
   "firstEndPos" : 3255,
   "secondEndPos" : 2943
 }, {
@@ -6931,12 +7151,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Calulates the multiplication factor for the velocities.\r\n        /// </summary>\r\n        /// <returns>Multiplication value.</returns>",
-  "secondLabel" : "/// <summary>\r\n        /// Calulates the multiplication factor for the velocities.\r\n        /// </summary>\r\n        /// <returns>Multiplication value.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4492,
   "secondPos" : 4602,
+  "firstEndPos" : 4505,
+  "secondEndPos" : 4615
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calulates the multiplication factor for the velocities.",
+  "secondLabel" : "/// Calulates the multiplication factor for the velocities.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4515,
+  "secondPos" : 4625,
+  "firstEndPos" : 4574,
+  "secondEndPos" : 4684
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4584,
+  "secondPos" : 4694,
+  "firstEndPos" : 4598,
+  "secondEndPos" : 4708
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Multiplication value.</returns>",
+  "secondLabel" : "/// <returns>Multiplication value.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4608,
+  "secondPos" : 4718,
   "firstEndPos" : 4652,
   "secondEndPos" : 4762
 }, {
@@ -7195,12 +7448,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Calculates the average estiamte for the given sample set.\r\n        /// </summary>\r\n        /// <param name=\"samples\">An array of samples to estimate with.</param>\r\n        /// <returns>The estimated result.</returns>",
-  "secondLabel" : "/// <summary>\r\n        /// Calculates the average estiamte for the given sample set.\r\n        /// </summary>\r\n        /// <param name=\"samples\">An array of samples to estimate with.</param>\r\n        /// <returns>The estimated result.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4774,
   "secondPos" : 4884,
+  "firstEndPos" : 4787,
+  "secondEndPos" : 4897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates the average estiamte for the given sample set.",
+  "secondLabel" : "/// Calculates the average estiamte for the given sample set.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4797,
+  "secondPos" : 4907,
+  "firstEndPos" : 4858,
+  "secondEndPos" : 4968
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4868,
+  "secondPos" : 4978,
+  "firstEndPos" : 4882,
+  "secondEndPos" : 4992
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"samples\">An array of samples to estimate with.</param>",
+  "secondLabel" : "/// <param name=\"samples\">An array of samples to estimate with.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4892,
+  "secondPos" : 5002,
+  "firstEndPos" : 4963,
+  "secondEndPos" : 5073
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The estimated result.</returns>",
+  "secondLabel" : "/// <returns>The estimated result.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4973,
+  "secondPos" : 5083,
   "firstEndPos" : 5017,
   "secondEndPos" : 5127
 }, {
@@ -8471,12 +8768,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Collects the appropriate samples for velocities and estimates the results.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Collects the appropriate samples for velocities and estimates the results.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5525,
   "secondPos" : 5635,
+  "firstEndPos" : 5538,
+  "secondEndPos" : 5648
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Collects the appropriate samples for velocities and estimates the results.",
+  "secondLabel" : "/// Collects the appropriate samples for velocities and estimates the results.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5548,
+  "secondPos" : 5658,
+  "firstEndPos" : 5626,
+  "secondEndPos" : 5736
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5636,
+  "secondPos" : 5746,
   "firstEndPos" : 5650,
   "secondEndPos" : 5760
 }, {
@@ -9208,12 +9527,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Collects samples for velocity.\r\n        /// </summary>\r\n        /// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
-  "secondLabel" : "/// <summary>\r\n        /// Collects samples for velocity.\r\n        /// </summary>\r\n        /// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6065,
   "secondPos" : 6175,
+  "firstEndPos" : 6078,
+  "secondEndPos" : 6188
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Collects samples for velocity.",
+  "secondLabel" : "/// Collects samples for velocity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6088,
+  "secondPos" : 6198,
+  "firstEndPos" : 6122,
+  "secondEndPos" : 6232
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6132,
+  "secondPos" : 6242,
+  "firstEndPos" : 6146,
+  "secondEndPos" : 6256
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
+  "secondLabel" : "/// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6156,
+  "secondPos" : 6266,
   "firstEndPos" : 6241,
   "secondEndPos" : 6351
 }, {
@@ -10275,12 +10627,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Collects samples for angular velocity.\r\n        /// </summary>\r\n        /// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
-  "secondLabel" : "/// <summary>\r\n        /// Collects samples for angular velocity.\r\n        /// </summary>\r\n        /// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6736,
   "secondPos" : 6846,
+  "firstEndPos" : 6749,
+  "secondEndPos" : 6859
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Collects samples for angular velocity.",
+  "secondLabel" : "/// Collects samples for angular velocity.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6759,
+  "secondPos" : 6869,
+  "firstEndPos" : 6801,
+  "secondEndPos" : 6911
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6811,
+  "secondPos" : 6921,
+  "firstEndPos" : 6825,
+  "secondEndPos" : 6935
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
+  "secondLabel" : "/// <param name=\"factor\">The multiplier to apply to the transform difference.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6835,
+  "secondPos" : 6945,
   "firstEndPos" : 6920,
   "secondEndPos" : 7030
 }, {

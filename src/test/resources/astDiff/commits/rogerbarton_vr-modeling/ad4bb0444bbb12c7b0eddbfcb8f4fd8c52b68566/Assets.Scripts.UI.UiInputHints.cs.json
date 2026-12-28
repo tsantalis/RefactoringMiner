@@ -6909,12 +6909,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Display the message when hovering over this UI element.\r\n        /// Note: Must be attached to the gameObject with the button/toggle component, otherwise clicking may be blocked\r\n        /// </summary>\r\n        /// <param name=\"uiElement\">GameObject with the Button/Toggle UI component</param>\r\n        /// <param name=\"msg\">Message to display when hovering</param>",
-  "secondLabel" : "/// <summary>\r\n        /// Display the message when hovering over this UI element.\r\n        /// Note: Must be attached to the gameObject with the button/toggle component, otherwise clicking may be blocked\r\n        /// </summary>\r\n        /// <param name=\"uiElement\">GameObject with the Button/Toggle UI component</param>\r\n        /// <param name=\"msg\">Message to display when hovering</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2769,
   "secondPos" : 2857,
+  "firstEndPos" : 2782,
+  "secondEndPos" : 2870
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Display the message when hovering over this UI element.",
+  "secondLabel" : "/// Display the message when hovering over this UI element.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2792,
+  "secondPos" : 2880,
+  "firstEndPos" : 2851,
+  "secondEndPos" : 2939
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Note: Must be attached to the gameObject with the button/toggle component, otherwise clicking may be blocked",
+  "secondLabel" : "/// Note: Must be attached to the gameObject with the button/toggle component, otherwise clicking may be blocked",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2861,
+  "secondPos" : 2949,
+  "firstEndPos" : 2973,
+  "secondEndPos" : 3061
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2983,
+  "secondPos" : 3071,
+  "firstEndPos" : 2997,
+  "secondEndPos" : 3085
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"uiElement\">GameObject with the Button/Toggle UI component</param>",
+  "secondLabel" : "/// <param name=\"uiElement\">GameObject with the Button/Toggle UI component</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3007,
+  "secondPos" : 3095,
+  "firstEndPos" : 3089,
+  "secondEndPos" : 3177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"msg\">Message to display when hovering</param>",
+  "secondLabel" : "/// <param name=\"msg\">Message to display when hovering</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3099,
+  "secondPos" : 3187,
   "firstEndPos" : 3161,
   "secondEndPos" : 3249
 }, {
@@ -11925,12 +11980,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        /// Refreshes the Input hints based on the <see cref=\"ActiveTool\"/> and the sub state like <see cref=\"ToolTransformMode\"/>\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        /// Refreshes the Input hints based on the <see cref=\"ActiveTool\"/> and the sub state like <see cref=\"ToolTransformMode\"/>\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5061,
   "secondPos" : 5149,
+  "firstEndPos" : 5074,
+  "secondEndPos" : 5162
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Refreshes the Input hints based on the <see cref=\"ActiveTool\"/> and the sub state like <see cref=\"ToolTransformMode\"/>",
+  "secondLabel" : "/// Refreshes the Input hints based on the <see cref=\"ActiveTool\"/> and the sub state like <see cref=\"ToolTransformMode\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5084,
+  "secondPos" : 5172,
+  "firstEndPos" : 5206,
+  "secondEndPos" : 5294
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5216,
+  "secondPos" : 5304,
   "firstEndPos" : 5230,
   "secondEndPos" : 5318
 }, {

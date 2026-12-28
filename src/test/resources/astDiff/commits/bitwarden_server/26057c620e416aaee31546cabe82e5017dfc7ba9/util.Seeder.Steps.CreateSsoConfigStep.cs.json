@@ -925,12 +925,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Attaches a SAML 2.0 SSO configuration (wired to the local dev IdP) to the organization and sets\n/// its SSO identifier. Only SAML is supported today; other providers are skipped rather than persisting\n/// a config that cannot authenticate against the bundled IdP. The IdP signing certificate is fetched\n/// from the live metadata endpoint at execution time, so no certificate is hardcoded in source.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Attaches a SAML 2.0 SSO configuration (wired to the local dev IdP) to the organization and sets\n/// its SSO identifier. Only SAML is supported today; other providers are skipped rather than persisting\n/// a config that cannot authenticate against the bundled IdP. The IdP signing certificate is fetched\n/// from the live metadata endpoint at execution time, so no certificate is hardcoded in source.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 220,
   "secondPos" : 220,
+  "firstEndPos" : 233,
+  "secondEndPos" : 233
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Attaches a SAML 2.0 SSO configuration (wired to the local dev IdP) to the organization and sets",
+  "secondLabel" : "/// Attaches a SAML 2.0 SSO configuration (wired to the local dev IdP) to the organization and sets",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 234,
+  "secondPos" : 234,
+  "firstEndPos" : 333,
+  "secondEndPos" : 333
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// its SSO identifier. Only SAML is supported today; other providers are skipped rather than persisting",
+  "secondLabel" : "/// its SSO identifier. Only SAML is supported today; other providers are skipped rather than persisting",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 334,
+  "secondPos" : 334,
+  "firstEndPos" : 438,
+  "secondEndPos" : 438
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// a config that cannot authenticate against the bundled IdP. The IdP signing certificate is fetched",
+  "secondLabel" : "/// a config that cannot authenticate against the bundled IdP. The IdP signing certificate is fetched",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 439,
+  "secondPos" : 439,
+  "firstEndPos" : 540,
+  "secondEndPos" : 540
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// from the live metadata endpoint at execution time, so no certificate is hardcoded in source.",
+  "secondLabel" : "/// from the live metadata endpoint at execution time, so no certificate is hardcoded in source.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 541,
+  "secondPos" : 541,
+  "firstEndPos" : 637,
+  "secondEndPos" : 637
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 638,
+  "secondPos" : 638,
   "firstEndPos" : 652,
   "secondEndPos" : 652
 }, {
@@ -3796,12 +3851,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Reads the IdP's public signing certificate from its live metadata document. Keeps the\n    /// (public, image-specific) cert out of source so nothing trips secret/SAST scanners, and tracks the\n    /// running image automatically. Requires the local <c>idp</c> container to be running.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Reads the IdP's public signing certificate from its live metadata document. Keeps the\n    /// (public, image-specific) cert out of source so nothing trips secret/SAST scanners, and tracks the\n    /// running image automatically. Requires the local <c>idp</c> container to be running.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2299,
   "secondPos" : 2294,
+  "firstEndPos" : 2312,
+  "secondEndPos" : 2307
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Reads the IdP's public signing certificate from its live metadata document. Keeps the",
+  "secondLabel" : "/// Reads the IdP's public signing certificate from its live metadata document. Keeps the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2317,
+  "secondPos" : 2312,
+  "firstEndPos" : 2406,
+  "secondEndPos" : 2401
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (public, image-specific) cert out of source so nothing trips secret/SAST scanners, and tracks the",
+  "secondLabel" : "/// (public, image-specific) cert out of source so nothing trips secret/SAST scanners, and tracks the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2411,
+  "secondPos" : 2406,
+  "firstEndPos" : 2512,
+  "secondEndPos" : 2507
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// running image automatically. Requires the local <c>idp</c> container to be running.",
+  "secondLabel" : "/// running image automatically. Requires the local <c>idp</c> container to be running.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2517,
+  "secondPos" : 2512,
+  "firstEndPos" : 2604,
+  "secondEndPos" : 2599
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2609,
+  "secondPos" : 2604,
   "firstEndPos" : 2623,
   "secondEndPos" : 2618
 }, {

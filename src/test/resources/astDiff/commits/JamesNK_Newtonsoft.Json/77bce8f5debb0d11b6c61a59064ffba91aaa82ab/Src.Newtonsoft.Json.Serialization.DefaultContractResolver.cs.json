@@ -4863,12 +4863,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n  /// Used by <see cref=\"JsonSerializer\"/> to resolves a <see cref=\"JsonContract\"/> for a given <see cref=\"Type\"/>.\n  /// </summary>",
-  "secondLabel" : "/// <summary>\n  /// Used by <see cref=\"JsonSerializer\"/> to resolves a <see cref=\"JsonContract\"/> for a given <see cref=\"Type\"/>.\n  /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2740,
   "secondPos" : 2740,
+  "firstEndPos" : 2753,
+  "secondEndPos" : 2753
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Used by <see cref=\"JsonSerializer\"/> to resolves a <see cref=\"JsonContract\"/> for a given <see cref=\"Type\"/>.",
+  "secondLabel" : "/// Used by <see cref=\"JsonSerializer\"/> to resolves a <see cref=\"JsonContract\"/> for a given <see cref=\"Type\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2756,
+  "secondPos" : 2756,
+  "firstEndPos" : 2869,
+  "secondEndPos" : 2869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2872,
+  "secondPos" : 2872,
   "firstEndPos" : 2886,
   "secondEndPos" : 2886
 }, {
@@ -7811,12 +7833,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gets a value indicating whether members are being get and set using dynamic code generation.\n    /// This value is determined by the runtime permissions available.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if using dynamic code generation; otherwise, <c>false</c>.\n    /// </value>",
-  "secondLabel" : "/// <summary>\n    /// Gets a value indicating whether members are being get and set using dynamic code generation.\n    /// This value is determined by the runtime permissions available.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if using dynamic code generation; otherwise, <c>false</c>.\n    /// </value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4059,
   "secondPos" : 4059,
+  "firstEndPos" : 4072,
+  "secondEndPos" : 4072
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets a value indicating whether members are being get and set using dynamic code generation.",
+  "secondLabel" : "/// Gets a value indicating whether members are being get and set using dynamic code generation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4077,
+  "secondPos" : 4077,
+  "firstEndPos" : 4173,
+  "secondEndPos" : 4173
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This value is determined by the runtime permissions available.",
+  "secondLabel" : "/// This value is determined by the runtime permissions available.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4178,
+  "secondPos" : 4178,
+  "firstEndPos" : 4244,
+  "secondEndPos" : 4244
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4249,
+  "secondPos" : 4249,
+  "firstEndPos" : 4263,
+  "secondEndPos" : 4263
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4268,
+  "secondPos" : 4268,
+  "firstEndPos" : 4279,
+  "secondEndPos" : 4279
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// \t<c>true</c> if using dynamic code generation; otherwise, <c>false</c>.",
+  "secondLabel" : "/// \t<c>true</c> if using dynamic code generation; otherwise, <c>false</c>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4284,
+  "secondPos" : 4284,
+  "firstEndPos" : 4359,
+  "secondEndPos" : 4359
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4364,
+  "secondPos" : 4364,
   "firstEndPos" : 4376,
   "secondEndPos" : 4376
 }, {
@@ -8097,12 +8185,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gets or sets the default members search flags.\n    /// </summary>\n    /// <value>The default members search flags.</value>",
-  "secondLabel" : "/// <summary>\n    /// Gets or sets the default members search flags.\n    /// </summary>\n    /// <value>The default members search flags.</value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 4510,
   "secondPos" : 4524,
+  "firstEndPos" : 4523,
+  "secondEndPos" : 4537
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets the default members search flags.",
+  "secondLabel" : "/// Gets or sets the default members search flags.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 4528,
+  "secondPos" : 4542,
+  "firstEndPos" : 4578,
+  "secondEndPos" : 4592
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 4583,
+  "secondPos" : 4597,
+  "firstEndPos" : 4597,
+  "secondEndPos" : 4611
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>The default members search flags.</value>",
+  "secondLabel" : "/// <value>The default members search flags.</value>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 4602,
+  "secondPos" : 4616,
   "firstEndPos" : 4654,
   "secondEndPos" : 4668
 }, {
@@ -8504,12 +8625,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gets or sets a value indicating whether compiler generated members should be serialized.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if serialized compiler generated members; otherwise, <c>false</c>.\n    /// </value>",
-  "secondLabel" : "/// <summary>\n    /// Gets or sets a value indicating whether compiler generated members should be serialized.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if serialized compiler generated members; otherwise, <c>false</c>.\n    /// </value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4835,
   "secondPos" : 4849,
+  "firstEndPos" : 4848,
+  "secondEndPos" : 4862
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets a value indicating whether compiler generated members should be serialized.",
+  "secondLabel" : "/// Gets or sets a value indicating whether compiler generated members should be serialized.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4853,
+  "secondPos" : 4867,
+  "firstEndPos" : 4945,
+  "secondEndPos" : 4959
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4950,
+  "secondPos" : 4964,
+  "firstEndPos" : 4964,
+  "secondEndPos" : 4978
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4969,
+  "secondPos" : 4983,
+  "firstEndPos" : 4980,
+  "secondEndPos" : 4994
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// \t<c>true</c> if serialized compiler generated members; otherwise, <c>false</c>.",
+  "secondLabel" : "/// \t<c>true</c> if serialized compiler generated members; otherwise, <c>false</c>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4985,
+  "secondPos" : 4999,
+  "firstEndPos" : 5068,
+  "secondEndPos" : 5082
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5073,
+  "secondPos" : 5087,
   "firstEndPos" : 5085,
   "secondEndPos" : 5099
 }, {
@@ -8823,12 +8999,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gets or sets a value indicating whether to ignore the <see cref=\"ISerializable\"/> interface when serializing and deserializing types.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if the <see cref=\"ISerializable\"/> interface will be ignored when serializing and deserializing types; otherwise, <c>false</c>.\n    /// </value>",
-  "secondLabel" : "/// <summary>\n    /// Gets or sets a value indicating whether to ignore the <see cref=\"ISerializable\"/> interface when serializing and deserializing types.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if the <see cref=\"ISerializable\"/> interface will be ignored when serializing and deserializing types; otherwise, <c>false</c>.\n    /// </value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 5200,
   "secondPos" : 5214,
+  "firstEndPos" : 5213,
+  "secondEndPos" : 5227
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets a value indicating whether to ignore the <see cref=\"ISerializable\"/> interface when serializing and deserializing types.",
+  "secondLabel" : "/// Gets or sets a value indicating whether to ignore the <see cref=\"ISerializable\"/> interface when serializing and deserializing types.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5218,
+  "secondPos" : 5232,
+  "firstEndPos" : 5355,
+  "secondEndPos" : 5369
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5360,
+  "secondPos" : 5374,
+  "firstEndPos" : 5374,
+  "secondEndPos" : 5388
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5379,
+  "secondPos" : 5393,
+  "firstEndPos" : 5390,
+  "secondEndPos" : 5404
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// \t<c>true</c> if the <see cref=\"ISerializable\"/> interface will be ignored when serializing and deserializing types; otherwise, <c>false</c>.",
+  "secondLabel" : "/// \t<c>true</c> if the <see cref=\"ISerializable\"/> interface will be ignored when serializing and deserializing types; otherwise, <c>false</c>.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5395,
+  "secondPos" : 5409,
+  "firstEndPos" : 5539,
+  "secondEndPos" : 5553
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5544,
+  "secondPos" : 5558,
   "firstEndPos" : 5556,
   "secondEndPos" : 5570
 }, {
@@ -8988,12 +9219,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gets or sets a value indicating whether to ignore the <see cref=\"SerializableAttribute\"/> attribute when serializing and deserializing types.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if the <see cref=\"SerializableAttribute\"/> attribute will be ignored when serializing and deserializing types; otherwise, <c>false</c>.\n    /// </value>",
-  "secondLabel" : "/// <summary>\n    /// Gets or sets a value indicating whether to ignore the <see cref=\"SerializableAttribute\"/> attribute when serializing and deserializing types.\n    /// </summary>\n    /// <value>\n    /// \t<c>true</c> if the <see cref=\"SerializableAttribute\"/> attribute will be ignored when serializing and deserializing types; otherwise, <c>false</c>.\n    /// </value>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 5620,
   "secondPos" : 5634,
+  "firstEndPos" : 5633,
+  "secondEndPos" : 5647
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets a value indicating whether to ignore the <see cref=\"SerializableAttribute\"/> attribute when serializing and deserializing types.",
+  "secondLabel" : "/// Gets or sets a value indicating whether to ignore the <see cref=\"SerializableAttribute\"/> attribute when serializing and deserializing types.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5638,
+  "secondPos" : 5652,
+  "firstEndPos" : 5783,
+  "secondEndPos" : 5797
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5788,
+  "secondPos" : 5802,
+  "firstEndPos" : 5802,
+  "secondEndPos" : 5816
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <value>",
+  "secondLabel" : "/// <value>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5807,
+  "secondPos" : 5821,
+  "firstEndPos" : 5818,
+  "secondEndPos" : 5832
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// \t<c>true</c> if the <see cref=\"SerializableAttribute\"/> attribute will be ignored when serializing and deserializing types; otherwise, <c>false</c>.",
+  "secondLabel" : "/// \t<c>true</c> if the <see cref=\"SerializableAttribute\"/> attribute will be ignored when serializing and deserializing types; otherwise, <c>false</c>.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5823,
+  "secondPos" : 5837,
+  "firstEndPos" : 5975,
+  "secondEndPos" : 5989
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </value>",
+  "secondLabel" : "/// </value>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 5980,
+  "secondPos" : 5994,
   "firstEndPos" : 5992,
   "secondEndPos" : 6006
 }, {
@@ -9164,12 +9450,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6063,
   "secondPos" : 6077,
+  "firstEndPos" : 6076,
+  "secondEndPos" : 6090
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.",
+  "secondLabel" : "/// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6081,
+  "secondPos" : 6095,
+  "firstEndPos" : 6163,
+  "secondEndPos" : 6177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6168,
+  "secondPos" : 6182,
   "firstEndPos" : 6182,
   "secondEndPos" : 6196
 }, {
@@ -9384,12 +9692,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.\n    /// </summary>\n    /// <param name=\"shareCache\">\n    /// If set to <c>true</c> the <see cref=\"DefaultContractResolver\"/> will use a cached shared with other resolvers of the same type.\n    /// Sharing the cache will significantly performance because expensive reflection will only happen once but could cause unexpected\n    /// behavior if different instances of the resolver are suppose to produce different results. When set to false it is highly\n    /// recommended to reuse <see cref=\"DefaultContractResolver\"/> instances with the <see cref=\"JsonSerializer\"/>.\n    /// </param>",
-  "secondLabel" : "/// <summary>\n    /// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.\n    /// </summary>\n    /// <param name=\"shareCache\">\n    /// If set to <c>true</c> the <see cref=\"DefaultContractResolver\"/> will use a cached shared with other resolvers of the same type.\n    /// Sharing the cache will significantly performance because expensive reflection will only happen once but could cause unexpected\n    /// behavior if different instances of the resolver are suppose to produce different results. When set to false it is highly\n    /// recommended to reuse <see cref=\"DefaultContractResolver\"/> instances with the <see cref=\"JsonSerializer\"/>.\n    /// </param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6257,
   "secondPos" : 6271,
+  "firstEndPos" : 6270,
+  "secondEndPos" : 6284
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.",
+  "secondLabel" : "/// Initializes a new instance of the <see cref=\"DefaultContractResolver\"/> class.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6275,
+  "secondPos" : 6289,
+  "firstEndPos" : 6357,
+  "secondEndPos" : 6371
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6362,
+  "secondPos" : 6376,
+  "firstEndPos" : 6376,
+  "secondEndPos" : 6390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"shareCache\">",
+  "secondLabel" : "/// <param name=\"shareCache\">",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6381,
+  "secondPos" : 6395,
+  "firstEndPos" : 6410,
+  "secondEndPos" : 6424
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If set to <c>true</c> the <see cref=\"DefaultContractResolver\"/> will use a cached shared with other resolvers of the same type.",
+  "secondLabel" : "/// If set to <c>true</c> the <see cref=\"DefaultContractResolver\"/> will use a cached shared with other resolvers of the same type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6415,
+  "secondPos" : 6429,
+  "firstEndPos" : 6546,
+  "secondEndPos" : 6560
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sharing the cache will significantly performance because expensive reflection will only happen once but could cause unexpected",
+  "secondLabel" : "/// Sharing the cache will significantly performance because expensive reflection will only happen once but could cause unexpected",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6551,
+  "secondPos" : 6565,
+  "firstEndPos" : 6681,
+  "secondEndPos" : 6695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// behavior if different instances of the resolver are suppose to produce different results. When set to false it is highly",
+  "secondLabel" : "/// behavior if different instances of the resolver are suppose to produce different results. When set to false it is highly",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6686,
+  "secondPos" : 6700,
+  "firstEndPos" : 6810,
+  "secondEndPos" : 6824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// recommended to reuse <see cref=\"DefaultContractResolver\"/> instances with the <see cref=\"JsonSerializer\"/>.",
+  "secondLabel" : "/// recommended to reuse <see cref=\"DefaultContractResolver\"/> instances with the <see cref=\"JsonSerializer\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6815,
+  "secondPos" : 6829,
+  "firstEndPos" : 6926,
+  "secondEndPos" : 6940
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </param>",
+  "secondLabel" : "/// </param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6931,
+  "secondPos" : 6945,
   "firstEndPos" : 6943,
   "secondEndPos" : 6957
 }, {
@@ -10858,12 +11254,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Resolves the contract for a given type.\n    /// </summary>\n    /// <param name=\"type\">The type to resolve a contract for.</param>\n    /// <returns>The contract for a given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Resolves the contract for a given type.\n    /// </summary>\n    /// <param name=\"type\">The type to resolve a contract for.</param>\n    /// <returns>The contract for a given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7644,
   "secondPos" : 7658,
+  "firstEndPos" : 7657,
+  "secondEndPos" : 7671
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resolves the contract for a given type.",
+  "secondLabel" : "/// Resolves the contract for a given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7662,
+  "secondPos" : 7676,
+  "firstEndPos" : 7705,
+  "secondEndPos" : 7719
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7710,
+  "secondPos" : 7724,
+  "firstEndPos" : 7724,
+  "secondEndPos" : 7738
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The type to resolve a contract for.</param>",
+  "secondLabel" : "/// <param name=\"type\">The type to resolve a contract for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7729,
+  "secondPos" : 7743,
+  "firstEndPos" : 7795,
+  "secondEndPos" : 7809
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The contract for a given type.</returns>",
+  "secondLabel" : "/// <returns>The contract for a given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7800,
+  "secondPos" : 7814,
   "firstEndPos" : 7853,
   "secondEndPos" : 7867
 }, {
@@ -13355,12 +13795,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gets the serializable members for the type.\n    /// </summary>\n    /// <param name=\"objectType\">The type to get serializable members for.</param>\n    /// <returns>The serializable members for the type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Gets the serializable members for the type.\n    /// </summary>\n    /// <param name=\"objectType\">The type to get serializable members for.</param>\n    /// <returns>The serializable members for the type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8838,
   "secondPos" : 8852,
+  "firstEndPos" : 8851,
+  "secondEndPos" : 8865
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the serializable members for the type.",
+  "secondLabel" : "/// Gets the serializable members for the type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8856,
+  "secondPos" : 8870,
+  "firstEndPos" : 8903,
+  "secondEndPos" : 8917
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8908,
+  "secondPos" : 8922,
+  "firstEndPos" : 8922,
+  "secondEndPos" : 8936
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">The type to get serializable members for.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">The type to get serializable members for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8927,
+  "secondPos" : 8941,
+  "firstEndPos" : 9005,
+  "secondEndPos" : 9019
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The serializable members for the type.</returns>",
+  "secondLabel" : "/// <returns>The serializable members for the type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9010,
+  "secondPos" : 9024,
   "firstEndPos" : 9071,
   "secondEndPos" : 9085
 }, {
@@ -21033,12 +21517,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonObjectContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonObjectContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonObjectContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonObjectContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 12548,
   "secondPos" : 12562,
+  "firstEndPos" : 12561,
+  "secondEndPos" : 12575
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonObjectContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonObjectContract\"/> for the given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12566,
+  "secondPos" : 12580,
+  "firstEndPos" : 12632,
+  "secondEndPos" : 12646
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12637,
+  "secondPos" : 12651,
+  "firstEndPos" : 12651,
+  "secondEndPos" : 12665
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12656,
+  "secondPos" : 12670,
+  "firstEndPos" : 12712,
+  "secondEndPos" : 12726
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonObjectContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonObjectContract\"/> for the given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 12717,
+  "secondPos" : 12731,
   "firstEndPos" : 12794,
   "secondEndPos" : 12808
 }, {
@@ -28194,12 +28722,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates the constructor parameters.\n    /// </summary>\n    /// <param name=\"constructor\">The constructor to create properties for.</param>\n    /// <param name=\"memberProperties\">The type's member properties.</param>\n    /// <returns>Properties for the given <see cref=\"ConstructorInfo\"/>.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates the constructor parameters.\n    /// </summary>\n    /// <param name=\"constructor\">The constructor to create properties for.</param>\n    /// <param name=\"memberProperties\">The type's member properties.</param>\n    /// <returns>Properties for the given <see cref=\"ConstructorInfo\"/>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16174,
   "secondPos" : 16188,
+  "firstEndPos" : 16187,
+  "secondEndPos" : 16201
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates the constructor parameters.",
+  "secondLabel" : "/// Creates the constructor parameters.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16192,
+  "secondPos" : 16206,
+  "firstEndPos" : 16231,
+  "secondEndPos" : 16245
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16236,
+  "secondPos" : 16250,
+  "firstEndPos" : 16250,
+  "secondEndPos" : 16264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"constructor\">The constructor to create properties for.</param>",
+  "secondLabel" : "/// <param name=\"constructor\">The constructor to create properties for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16255,
+  "secondPos" : 16269,
+  "firstEndPos" : 16334,
+  "secondEndPos" : 16348
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"memberProperties\">The type's member properties.</param>",
+  "secondLabel" : "/// <param name=\"memberProperties\">The type's member properties.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16339,
+  "secondPos" : 16353,
+  "firstEndPos" : 16411,
+  "secondEndPos" : 16425
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Properties for the given <see cref=\"ConstructorInfo\"/>.</returns>",
+  "secondLabel" : "/// <returns>Properties for the given <see cref=\"ConstructorInfo\"/>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16416,
+  "secondPos" : 16430,
   "firstEndPos" : 16494,
   "secondEndPos" : 16508
 }, {
@@ -30185,12 +30768,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.\n    /// </summary>\n    /// <param name=\"matchingMemberProperty\">The matching member property.</param>\n    /// <param name=\"parameterInfo\">The constructor parameter.</param>\n    /// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.\n    /// </summary>\n    /// <param name=\"matchingMemberProperty\">The matching member property.</param>\n    /// <param name=\"parameterInfo\">The constructor parameter.</param>\n    /// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17703,
   "secondPos" : 17717,
+  "firstEndPos" : 17716,
+  "secondEndPos" : 17730
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17721,
+  "secondPos" : 17735,
+  "firstEndPos" : 17804,
+  "secondEndPos" : 17818
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17809,
+  "secondPos" : 17823,
+  "firstEndPos" : 17823,
+  "secondEndPos" : 17837
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"matchingMemberProperty\">The matching member property.</param>",
+  "secondLabel" : "/// <param name=\"matchingMemberProperty\">The matching member property.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17828,
+  "secondPos" : 17842,
+  "firstEndPos" : 17906,
+  "secondEndPos" : 17920
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"parameterInfo\">The constructor parameter.</param>",
+  "secondLabel" : "/// <param name=\"parameterInfo\">The constructor parameter.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17911,
+  "secondPos" : 17925,
+  "firstEndPos" : 17977,
+  "secondEndPos" : 17991
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.</returns>",
+  "secondLabel" : "/// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"ParameterInfo\"/>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17982,
+  "secondPos" : 17996,
   "firstEndPos" : 18084,
   "secondEndPos" : 18098
 }, {
@@ -34398,12 +35036,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Resolves the default <see cref=\"JsonConverter\" /> for the contract.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>The contract's default <see cref=\"JsonConverter\" />.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Resolves the default <see cref=\"JsonConverter\" /> for the contract.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>The contract's default <see cref=\"JsonConverter\" />.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20072,
   "secondPos" : 20086,
+  "firstEndPos" : 20085,
+  "secondEndPos" : 20099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resolves the default <see cref=\"JsonConverter\" /> for the contract.",
+  "secondLabel" : "/// Resolves the default <see cref=\"JsonConverter\" /> for the contract.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20090,
+  "secondPos" : 20104,
+  "firstEndPos" : 20161,
+  "secondEndPos" : 20175
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20166,
+  "secondPos" : 20180,
+  "firstEndPos" : 20180,
+  "secondEndPos" : 20194
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20185,
+  "secondPos" : 20199,
+  "firstEndPos" : 20241,
+  "secondEndPos" : 20255
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The contract's default <see cref=\"JsonConverter\" />.</returns>",
+  "secondLabel" : "/// <returns>The contract's default <see cref=\"JsonConverter\" />.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20246,
+  "secondPos" : 20260,
   "firstEndPos" : 20321,
   "secondEndPos" : 20335
 }, {
@@ -50898,12 +51580,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonDictionaryContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonDictionaryContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonDictionaryContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonDictionaryContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 27496,
   "secondPos" : 27446,
+  "firstEndPos" : 27509,
+  "secondEndPos" : 27459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonDictionaryContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonDictionaryContract\"/> for the given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27514,
+  "secondPos" : 27464,
+  "firstEndPos" : 27584,
+  "secondEndPos" : 27534
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27589,
+  "secondPos" : 27539,
+  "firstEndPos" : 27603,
+  "secondEndPos" : 27553
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27608,
+  "secondPos" : 27558,
+  "firstEndPos" : 27664,
+  "secondEndPos" : 27614
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonDictionaryContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonDictionaryContract\"/> for the given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 27669,
+  "secondPos" : 27619,
   "firstEndPos" : 27750,
   "secondEndPos" : 27700
 }, {
@@ -51492,12 +52218,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonArrayContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonArrayContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonArrayContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonArrayContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 28055,
   "secondPos" : 28005,
+  "firstEndPos" : 28068,
+  "secondEndPos" : 28018
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonArrayContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonArrayContract\"/> for the given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28073,
+  "secondPos" : 28023,
+  "firstEndPos" : 28138,
+  "secondEndPos" : 28088
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28143,
+  "secondPos" : 28093,
+  "firstEndPos" : 28157,
+  "secondEndPos" : 28107
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28162,
+  "secondPos" : 28112,
+  "firstEndPos" : 28218,
+  "secondEndPos" : 28168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonArrayContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonArrayContract\"/> for the given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28223,
+  "secondPos" : 28173,
   "firstEndPos" : 28299,
   "secondEndPos" : 28249
 }, {
@@ -51987,12 +52757,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonPrimitiveContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonPrimitiveContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonPrimitiveContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonPrimitiveContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 28524,
   "secondPos" : 28474,
+  "firstEndPos" : 28537,
+  "secondEndPos" : 28487
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonPrimitiveContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonPrimitiveContract\"/> for the given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28542,
+  "secondPos" : 28492,
+  "firstEndPos" : 28611,
+  "secondEndPos" : 28561
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28616,
+  "secondPos" : 28566,
+  "firstEndPos" : 28630,
+  "secondEndPos" : 28580
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28635,
+  "secondPos" : 28585,
+  "firstEndPos" : 28691,
+  "secondEndPos" : 28641
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonPrimitiveContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonPrimitiveContract\"/> for the given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 28696,
+  "secondPos" : 28646,
   "firstEndPos" : 28776,
   "secondEndPos" : 28726
 }, {
@@ -52482,12 +53296,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonLinqContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonLinqContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonLinqContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonLinqContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 29017,
   "secondPos" : 28967,
+  "firstEndPos" : 29030,
+  "secondEndPos" : 28980
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonLinqContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonLinqContract\"/> for the given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29035,
+  "secondPos" : 28985,
+  "firstEndPos" : 29099,
+  "secondEndPos" : 29049
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29104,
+  "secondPos" : 29054,
+  "firstEndPos" : 29118,
+  "secondEndPos" : 29068
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29123,
+  "secondPos" : 29073,
+  "firstEndPos" : 29179,
+  "secondEndPos" : 29129
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonLinqContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonLinqContract\"/> for the given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 29184,
+  "secondPos" : 29134,
   "firstEndPos" : 29259,
   "secondEndPos" : 29209
 }, {
@@ -53131,12 +53989,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonISerializableContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonISerializableContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonISerializableContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonISerializableContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 29525,
   "secondPos" : 29475,
+  "firstEndPos" : 29538,
+  "secondEndPos" : 29488
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonISerializableContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonISerializableContract\"/> for the given type.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 29543,
+  "secondPos" : 29493,
+  "firstEndPos" : 29616,
+  "secondEndPos" : 29566
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 29621,
+  "secondPos" : 29571,
+  "firstEndPos" : 29635,
+  "secondEndPos" : 29585
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 29640,
+  "secondPos" : 29590,
+  "firstEndPos" : 29696,
+  "secondEndPos" : 29646
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonISerializableContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonISerializableContract\"/> for the given type.</returns>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 29701,
+  "secondPos" : 29651,
   "firstEndPos" : 29785,
   "secondEndPos" : 29735
 }, {
@@ -55166,12 +56068,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonDynamicContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonDynamicContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonDynamicContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonDynamicContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "preproc_if",
   "secondParentType" : "preproc_if",
   "firstPos" : 30569,
   "secondPos" : 30519,
+  "firstEndPos" : 30582,
+  "secondEndPos" : 30532
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonDynamicContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonDynamicContract\"/> for the given type.",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 30587,
+  "secondPos" : 30537,
+  "firstEndPos" : 30654,
+  "secondEndPos" : 30604
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 30659,
+  "secondPos" : 30609,
+  "firstEndPos" : 30673,
+  "secondEndPos" : 30623
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 30678,
+  "secondPos" : 30628,
+  "firstEndPos" : 30734,
+  "secondEndPos" : 30684
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonDynamicContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonDynamicContract\"/> for the given type.</returns>",
+  "firstParentType" : "preproc_if",
+  "secondParentType" : "preproc_if",
+  "firstPos" : 30739,
+  "secondPos" : 30689,
   "firstEndPos" : 30817,
   "secondEndPos" : 30767
 }, {
@@ -56068,12 +57014,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonStringContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonStringContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonStringContract\"/> for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonStringContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 31211,
   "secondPos" : 31161,
+  "firstEndPos" : 31224,
+  "secondEndPos" : 31174
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonStringContract\"/> for the given type.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonStringContract\"/> for the given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31229,
+  "secondPos" : 31179,
+  "firstEndPos" : 31295,
+  "secondEndPos" : 31245
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31300,
+  "secondPos" : 31250,
+  "firstEndPos" : 31314,
+  "secondEndPos" : 31264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31319,
+  "secondPos" : 31269,
+  "firstEndPos" : 31375,
+  "secondEndPos" : 31325
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonStringContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonStringContract\"/> for the given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31380,
+  "secondPos" : 31330,
   "firstEndPos" : 31457,
   "secondEndPos" : 31407
 }, {
@@ -56563,12 +57553,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Determines which contract type is created for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonContract\"/> for the given type.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Determines which contract type is created for the given type.\n    /// </summary>\n    /// <param name=\"objectType\">Type of the object.</param>\n    /// <returns>A <see cref=\"JsonContract\"/> for the given type.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 31686,
   "secondPos" : 31636,
+  "firstEndPos" : 31699,
+  "secondEndPos" : 31649
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Determines which contract type is created for the given type.",
+  "secondLabel" : "/// Determines which contract type is created for the given type.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31704,
+  "secondPos" : 31654,
+  "firstEndPos" : 31769,
+  "secondEndPos" : 31719
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31774,
+  "secondPos" : 31724,
+  "firstEndPos" : 31788,
+  "secondEndPos" : 31738
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "secondLabel" : "/// <param name=\"objectType\">Type of the object.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31793,
+  "secondPos" : 31743,
+  "firstEndPos" : 31849,
+  "secondEndPos" : 31799
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A <see cref=\"JsonContract\"/> for the given type.</returns>",
+  "secondLabel" : "/// <returns>A <see cref=\"JsonContract\"/> for the given type.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 31854,
+  "secondPos" : 31804,
   "firstEndPos" : 31925,
   "secondEndPos" : 31875
 }, {
@@ -69499,12 +70533,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates properties for the given <see cref=\"JsonContract\"/>.\n    /// </summary>\n    /// <param name=\"type\">The type to create properties for.</param>\n    /// /// <param name=\"memberSerialization\">The member serialization mode for the type.</param>\n    /// <returns>Properties for the given <see cref=\"JsonContract\"/>.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates properties for the given <see cref=\"JsonContract\"/>.\n    /// </summary>\n    /// <param name=\"type\">The type to create properties for.</param>\n    /// /// <param name=\"memberSerialization\">The member serialization mode for the type.</param>\n    /// <returns>Properties for the given <see cref=\"JsonContract\"/>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 36589,
   "secondPos" : 36539,
+  "firstEndPos" : 36602,
+  "secondEndPos" : 36552
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates properties for the given <see cref=\"JsonContract\"/>.",
+  "secondLabel" : "/// Creates properties for the given <see cref=\"JsonContract\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36607,
+  "secondPos" : 36557,
+  "firstEndPos" : 36671,
+  "secondEndPos" : 36621
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36676,
+  "secondPos" : 36626,
+  "firstEndPos" : 36690,
+  "secondEndPos" : 36640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"type\">The type to create properties for.</param>",
+  "secondLabel" : "/// <param name=\"type\">The type to create properties for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36695,
+  "secondPos" : 36645,
+  "firstEndPos" : 36760,
+  "secondEndPos" : 36710
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// /// <param name=\"memberSerialization\">The member serialization mode for the type.</param>",
+  "secondLabel" : "/// /// <param name=\"memberSerialization\">The member serialization mode for the type.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36765,
+  "secondPos" : 36715,
+  "firstEndPos" : 36858,
+  "secondEndPos" : 36808
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Properties for the given <see cref=\"JsonContract\"/>.</returns>",
+  "secondLabel" : "/// <returns>Properties for the given <see cref=\"JsonContract\"/>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 36863,
+  "secondPos" : 36813,
   "firstEndPos" : 36938,
   "secondEndPos" : 36888
 }, {
@@ -71479,12 +72568,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates the <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.\n    /// </summary>\n    /// <param name=\"member\">The member.</param>\n    /// <returns>The <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates the <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.\n    /// </summary>\n    /// <param name=\"member\">The member.</param>\n    /// <returns>The <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 37674,
   "secondPos" : 37624,
+  "firstEndPos" : 37687,
+  "secondEndPos" : 37637
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates the <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.",
+  "secondLabel" : "/// Creates the <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37692,
+  "secondPos" : 37642,
+  "firstEndPos" : 37796,
+  "secondEndPos" : 37746
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37801,
+  "secondPos" : 37751,
+  "firstEndPos" : 37815,
+  "secondEndPos" : 37765
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"member\">The member.</param>",
+  "secondLabel" : "/// <param name=\"member\">The member.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37820,
+  "secondPos" : 37770,
+  "firstEndPos" : 37864,
+  "secondEndPos" : 37814
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.</returns>",
+  "secondLabel" : "/// <returns>The <see cref=\"IValueProvider\"/> used by the serializer to get and set values from a member.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 37869,
+  "secondPos" : 37819,
   "firstEndPos" : 37984,
   "secondEndPos" : 37934
 }, {
@@ -72469,12 +73602,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.\n    /// </summary>\n    /// <param name=\"memberSerialization\">The member's parent <see cref=\"MemberSerialization\"/>.</param>\n    /// <param name=\"member\">The member to create a <see cref=\"JsonProperty\"/> for.</param>\n    /// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.\n    /// </summary>\n    /// <param name=\"memberSerialization\">The member's parent <see cref=\"MemberSerialization\"/>.</param>\n    /// <param name=\"member\">The member to create a <see cref=\"JsonProperty\"/> for.</param>\n    /// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 38536,
   "secondPos" : 38486,
+  "firstEndPos" : 38549,
+  "secondEndPos" : 38499
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.",
+  "secondLabel" : "/// Creates a <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38554,
+  "secondPos" : 38504,
+  "firstEndPos" : 38634,
+  "secondEndPos" : 38584
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38639,
+  "secondPos" : 38589,
+  "firstEndPos" : 38653,
+  "secondEndPos" : 38603
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"memberSerialization\">The member's parent <see cref=\"MemberSerialization\"/>.</param>",
+  "secondLabel" : "/// <param name=\"memberSerialization\">The member's parent <see cref=\"MemberSerialization\"/>.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38658,
+  "secondPos" : 38608,
+  "firstEndPos" : 38758,
+  "secondEndPos" : 38708
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"member\">The member to create a <see cref=\"JsonProperty\"/> for.</param>",
+  "secondLabel" : "/// <param name=\"member\">The member to create a <see cref=\"JsonProperty\"/> for.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38763,
+  "secondPos" : 38713,
+  "firstEndPos" : 38850,
+  "secondEndPos" : 38800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.</returns>",
+  "secondLabel" : "/// <returns>A created <see cref=\"JsonProperty\"/> for the given <see cref=\"MemberInfo\"/>.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 38855,
+  "secondPos" : 38805,
   "firstEndPos" : 38954,
   "secondEndPos" : 38904
 }, {
@@ -90751,12 +91939,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Resolves the name of the property.\n    /// </summary>\n    /// <param name=\"propertyName\">Name of the property.</param>\n    /// <returns>Name of the property.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Resolves the name of the property.\n    /// </summary>\n    /// <param name=\"propertyName\">Name of the property.</param>\n    /// <returns>Name of the property.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47025,
   "secondPos" : 46975,
+  "firstEndPos" : 47038,
+  "secondEndPos" : 46988
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resolves the name of the property.",
+  "secondLabel" : "/// Resolves the name of the property.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47043,
+  "secondPos" : 46993,
+  "firstEndPos" : 47081,
+  "secondEndPos" : 47031
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47086,
+  "secondPos" : 47036,
+  "firstEndPos" : 47100,
+  "secondEndPos" : 47050
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"propertyName\">Name of the property.</param>",
+  "secondLabel" : "/// <param name=\"propertyName\">Name of the property.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47105,
+  "secondPos" : 47055,
+  "firstEndPos" : 47165,
+  "secondEndPos" : 47115
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Name of the property.</returns>",
+  "secondLabel" : "/// <returns>Name of the property.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47170,
+  "secondPos" : 47120,
   "firstEndPos" : 47214,
   "secondEndPos" : 47164
 }, {
@@ -91004,12 +92236,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Gets the resolved name of the property.\n    /// </summary>\n    /// <param name=\"propertyName\">Name of the property.</param>\n    /// <returns>Name of the property.</returns>",
-  "secondLabel" : "/// <summary>\n    /// Gets the resolved name of the property.\n    /// </summary>\n    /// <param name=\"propertyName\">Name of the property.</param>\n    /// <returns>Name of the property.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47338,
   "secondPos" : 47288,
+  "firstEndPos" : 47351,
+  "secondEndPos" : 47301
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the resolved name of the property.",
+  "secondLabel" : "/// Gets the resolved name of the property.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47356,
+  "secondPos" : 47306,
+  "firstEndPos" : 47399,
+  "secondEndPos" : 47349
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47404,
+  "secondPos" : 47354,
+  "firstEndPos" : 47418,
+  "secondEndPos" : 47368
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"propertyName\">Name of the property.</param>",
+  "secondLabel" : "/// <param name=\"propertyName\">Name of the property.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47423,
+  "secondPos" : 47373,
+  "firstEndPos" : 47483,
+  "secondEndPos" : 47433
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Name of the property.</returns>",
+  "secondLabel" : "/// <returns>Name of the property.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47488,
+  "secondPos" : 47438,
   "firstEndPos" : 47532,
   "secondEndPos" : 47482
 }, {

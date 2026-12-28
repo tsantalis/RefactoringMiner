@@ -199,12 +199,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// All 3D controls extend the `VRTK_Control` abstract class which provides a default set of methods and events that all of the subsequent controls expose.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// All 3D controls extend the `VRTK_Control` abstract class which provides a default set of methods and events that all of the subsequent controls expose.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 105,
   "secondPos" : 105,
+  "firstEndPos" : 118,
+  "secondEndPos" : 118
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// All 3D controls extend the `VRTK_Control` abstract class which provides a default set of methods and events that all of the subsequent controls expose.",
+  "secondLabel" : "/// All 3D controls extend the `VRTK_Control` abstract class which provides a default set of methods and events that all of the subsequent controls expose.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 123,
+  "secondPos" : 123,
+  "firstEndPos" : 278,
+  "secondEndPos" : 278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 283,
+  "secondPos" : 283,
   "firstEndPos" : 297,
   "secondEndPos" : 297
 }, {
@@ -1057,12 +1079,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n            /// Emitted when the control is interacted with.\n            /// </summary>",
-  "secondLabel" : "/// <summary>\n            /// Emitted when the control is interacted with.\n            /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 697,
   "secondPos" : 697,
+  "firstEndPos" : 710,
+  "secondEndPos" : 710
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Emitted when the control is interacted with.",
+  "secondLabel" : "/// Emitted when the control is interacted with.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 723,
+  "secondPos" : 723,
+  "firstEndPos" : 771,
+  "secondEndPos" : 771
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 784,
+  "secondPos" : 784,
   "firstEndPos" : 798,
   "secondEndPos" : 798
 }, {
@@ -3554,12 +3598,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetValue method returns the current value/position/setting of the control depending on the control that is extending this abstract class.\n        /// </summary>\n        /// <returns>The current value of the control.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetValue method returns the current value/position/setting of the control depending on the control that is extending this abstract class.\n        /// </summary>\n        /// <returns>The current value of the control.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2094,
   "secondPos" : 2094,
+  "firstEndPos" : 2107,
+  "secondEndPos" : 2107
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetValue method returns the current value/position/setting of the control depending on the control that is extending this abstract class.",
+  "secondLabel" : "/// The GetValue method returns the current value/position/setting of the control depending on the control that is extending this abstract class.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2116,
+  "secondPos" : 2116,
+  "firstEndPos" : 2261,
+  "secondEndPos" : 2261
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2270,
+  "secondPos" : 2270,
+  "firstEndPos" : 2284,
+  "secondEndPos" : 2284
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The current value of the control.</returns>",
+  "secondLabel" : "/// <returns>The current value of the control.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2293,
+  "secondPos" : 2293,
   "firstEndPos" : 2349,
   "secondEndPos" : 2349
 }, {
@@ -3730,12 +3807,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetNormalizedValue method returns the current value mapped onto a range between 0 and 100.\n        /// </summary>\n        /// <returns>The current normalized value of the control.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetNormalizedValue method returns the current value mapped onto a range between 0 and 100.\n        /// </summary>\n        /// <returns>The current normalized value of the control.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2437,
   "secondPos" : 2437,
+  "firstEndPos" : 2450,
+  "secondEndPos" : 2450
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetNormalizedValue method returns the current value mapped onto a range between 0 and 100.",
+  "secondLabel" : "/// The GetNormalizedValue method returns the current value mapped onto a range between 0 and 100.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2459,
+  "secondPos" : 2459,
+  "firstEndPos" : 2557,
+  "secondEndPos" : 2557
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2566,
+  "secondPos" : 2566,
+  "firstEndPos" : 2580,
+  "secondEndPos" : 2580
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The current normalized value of the control.</returns>",
+  "secondLabel" : "/// <returns>The current normalized value of the control.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2589,
+  "secondPos" : 2589,
   "firstEndPos" : 2656,
   "secondEndPos" : 2656
 }, {
@@ -4401,12 +4511,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The SetContent method sets the given game object as the content of the control. This will then disable and optionally hide the content when a control is obscuring its view to prevent interacting with content within a control.\n        /// </summary>\n        /// <param name=\"content\">The content to be considered within the control.</param>\n        /// <param name=\"hideContent\">When true the content will be hidden in addition to being non-interactable in case the control is fully closed.</param>",
-  "secondLabel" : "/// <summary>\n        /// The SetContent method sets the given game object as the content of the control. This will then disable and optionally hide the content when a control is obscuring its view to prevent interacting with content within a control.\n        /// </summary>\n        /// <param name=\"content\">The content to be considered within the control.</param>\n        /// <param name=\"hideContent\">When true the content will be hidden in addition to being non-interactable in case the control is fully closed.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2860,
   "secondPos" : 2860,
+  "firstEndPos" : 2873,
+  "secondEndPos" : 2873
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SetContent method sets the given game object as the content of the control. This will then disable and optionally hide the content when a control is obscuring its view to prevent interacting with content within a control.",
+  "secondLabel" : "/// The SetContent method sets the given game object as the content of the control. This will then disable and optionally hide the content when a control is obscuring its view to prevent interacting with content within a control.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2882,
+  "secondPos" : 2882,
+  "firstEndPos" : 3111,
+  "secondEndPos" : 3111
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3120,
+  "secondPos" : 3120,
+  "firstEndPos" : 3134,
+  "secondEndPos" : 3134
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"content\">The content to be considered within the control.</param>",
+  "secondLabel" : "/// <param name=\"content\">The content to be considered within the control.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3143,
+  "secondPos" : 3143,
+  "firstEndPos" : 3225,
+  "secondEndPos" : 3225
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"hideContent\">When true the content will be hidden in addition to being non-interactable in case the control is fully closed.</param>",
+  "secondLabel" : "/// <param name=\"hideContent\">When true the content will be hidden in addition to being non-interactable in case the control is fully closed.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3234,
+  "secondPos" : 3234,
   "firstEndPos" : 3383,
   "secondEndPos" : 3383
 }, {
@@ -4742,12 +4896,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The GetContent method returns the current game object of the control's content.\n        /// </summary>\n        /// <returns>The currently stored content for the control.</returns>",
-  "secondLabel" : "/// <summary>\n        /// The GetContent method returns the current game object of the control's content.\n        /// </summary>\n        /// <returns>The currently stored content for the control.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3566,
   "secondPos" : 3566,
+  "firstEndPos" : 3579,
+  "secondEndPos" : 3579
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The GetContent method returns the current game object of the control's content.",
+  "secondLabel" : "/// The GetContent method returns the current game object of the control's content.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3588,
+  "secondPos" : 3588,
+  "firstEndPos" : 3671,
+  "secondEndPos" : 3671
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3680,
+  "secondPos" : 3680,
+  "firstEndPos" : 3694,
+  "secondEndPos" : 3694
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The currently stored content for the control.</returns>",
+  "secondLabel" : "/// <returns>The currently stored content for the control.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3703,
+  "secondPos" : 3703,
   "firstEndPos" : 3771,
   "secondEndPos" : 3771
 }, {

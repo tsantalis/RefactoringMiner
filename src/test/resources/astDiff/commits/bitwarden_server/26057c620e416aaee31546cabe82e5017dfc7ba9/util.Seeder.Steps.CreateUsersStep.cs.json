@@ -892,12 +892,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Creates member users and links them to the current organization.\n/// When <c>realisticStatusMix</c> is enabled (and count >= 10), users receive a\n/// realistic distribution of Confirmed/Invited/Accepted/Revoked statuses.\n/// An explicit <c>statusMix</c> takes precedence at any count. The first <c>adminCount</c>\n/// Confirmed members are Admins; every other member is a User.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Creates member users and links them to the current organization.\n/// When <c>realisticStatusMix</c> is enabled (and count >= 10), users receive a\n/// realistic distribution of Confirmed/Invited/Accepted/Revoked statuses.\n/// An explicit <c>statusMix</c> takes precedence at any count. The first <c>adminCount</c>\n/// Confirmed members are Admins; every other member is a User.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 214,
   "secondPos" : 214,
+  "firstEndPos" : 227,
+  "secondEndPos" : 227
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates member users and links them to the current organization.",
+  "secondLabel" : "/// Creates member users and links them to the current organization.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 228,
+  "secondPos" : 228,
+  "firstEndPos" : 296,
+  "secondEndPos" : 296
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When <c>realisticStatusMix</c> is enabled (and count >= 10), users receive a",
+  "secondLabel" : "/// When <c>realisticStatusMix</c> is enabled (and count >= 10), users receive a",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 297,
+  "secondPos" : 297,
+  "firstEndPos" : 377,
+  "secondEndPos" : 377
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// realistic distribution of Confirmed/Invited/Accepted/Revoked statuses.",
+  "secondLabel" : "/// realistic distribution of Confirmed/Invited/Accepted/Revoked statuses.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 378,
+  "secondPos" : 378,
+  "firstEndPos" : 452,
+  "secondEndPos" : 452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// An explicit <c>statusMix</c> takes precedence at any count. The first <c>adminCount</c>",
+  "secondLabel" : "/// An explicit <c>statusMix</c> takes precedence at any count. The first <c>adminCount</c>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 453,
+  "secondPos" : 453,
+  "firstEndPos" : 544,
+  "secondEndPos" : 544
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Confirmed members are Admins; every other member is a User.",
+  "secondLabel" : "/// Confirmed members are Admins; every other member is a User.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 545,
+  "secondPos" : 545,
+  "firstEndPos" : 608,
+  "secondEndPos" : 608
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 609,
+  "secondPos" : 609,
   "firstEndPos" : 623,
   "secondEndPos" : 623
 }, {

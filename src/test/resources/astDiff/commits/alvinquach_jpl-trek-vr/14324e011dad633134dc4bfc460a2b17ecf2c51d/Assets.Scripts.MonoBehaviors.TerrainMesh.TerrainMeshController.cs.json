@@ -606,12 +606,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        ///     The wrapped TerrainMesh object.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        ///     The wrapped TerrainMesh object.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 246,
   "secondPos" : 246,
+  "firstEndPos" : 259,
+  "secondEndPos" : 259
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The wrapped TerrainMesh object.",
+  "secondLabel" : "///     The wrapped TerrainMesh object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 269,
+  "secondPos" : 269,
+  "firstEndPos" : 308,
+  "secondEndPos" : 308
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 318,
+  "secondPos" : 318,
   "firstEndPos" : 332,
   "secondEndPos" : 332
 }, {
@@ -705,12 +727,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        ///     The last time that this TerrainMesh's visibility was set from false to true using the SetVisible() method.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        ///     The last time that this TerrainMesh's visibility was set from false to true using the SetVisible() method.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 385,
   "secondPos" : 385,
+  "firstEndPos" : 398,
+  "secondEndPos" : 398
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The last time that this TerrainMesh's visibility was set from false to true using the SetVisible() method.",
+  "secondLabel" : "///     The last time that this TerrainMesh's visibility was set from false to true using the SetVisible() method.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 408,
+  "secondPos" : 408,
+  "firstEndPos" : 522,
+  "secondEndPos" : 522
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 532,
+  "secondPos" : 532,
   "firstEndPos" : 546,
   "secondEndPos" : 546
 }, {
@@ -1035,12 +1079,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n        ///     Sets the visibility of the TerrainMesh object by setting its GameObject to active or inactive.\r\n        /// </summary>",
-  "secondLabel" : "/// <summary>\r\n        ///     Sets the visibility of the TerrainMesh object by setting its GameObject to active or inactive.\r\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 712,
   "secondPos" : 712,
+  "firstEndPos" : 725,
+  "secondEndPos" : 725
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Sets the visibility of the TerrainMesh object by setting its GameObject to active or inactive.",
+  "secondLabel" : "///     Sets the visibility of the TerrainMesh object by setting its GameObject to active or inactive.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 735,
+  "secondPos" : 735,
+  "firstEndPos" : 837,
+  "secondEndPos" : 837
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 847,
+  "secondPos" : 847,
   "firstEndPos" : 861,
   "secondEndPos" : 861
 }, {
@@ -2036,12 +2102,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    ///     The maximum number of meshes that this controller can manage,\r\n    ///     excluding the default planet mesh. Once the number of meshes\r\n    ///     reaches this maximum, the oldest mesh will have to be deleted\r\n    ///     when a new one is created.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    ///     The maximum number of meshes that this controller can manage,\r\n    ///     excluding the default planet mesh. Once the number of meshes\r\n    ///     reaches this maximum, the oldest mesh will have to be deleted\r\n    ///     when a new one is created.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1247,
   "secondPos" : 1247,
+  "firstEndPos" : 1260,
+  "secondEndPos" : 1260
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The maximum number of meshes that this controller can manage,",
+  "secondLabel" : "///     The maximum number of meshes that this controller can manage,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1266,
+  "secondPos" : 1266,
+  "firstEndPos" : 1335,
+  "secondEndPos" : 1335
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     excluding the default planet mesh. Once the number of meshes",
+  "secondLabel" : "///     excluding the default planet mesh. Once the number of meshes",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1341,
+  "secondPos" : 1341,
+  "firstEndPos" : 1409,
+  "secondEndPos" : 1409
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     reaches this maximum, the oldest mesh will have to be deleted",
+  "secondLabel" : "///     reaches this maximum, the oldest mesh will have to be deleted",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1415,
+  "secondPos" : 1415,
+  "firstEndPos" : 1484,
+  "secondEndPos" : 1484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     when a new one is created.",
+  "secondLabel" : "///     when a new one is created.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1490,
+  "secondPos" : 1490,
+  "firstEndPos" : 1524,
+  "secondEndPos" : 1524
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1530,
+  "secondPos" : 1530,
   "firstEndPos" : 1544,
   "secondEndPos" : 1544
 }, {
@@ -2179,12 +2300,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    ///     The instance of the TerrainMeshController that is present in the scene.\r\n    ///     There should only be one TerrainMeshController in the entire scene.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    ///     The instance of the TerrainMeshController that is present in the scene.\r\n    ///     There should only be one TerrainMeshController in the entire scene.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1590,
   "secondPos" : 1590,
+  "firstEndPos" : 1603,
+  "secondEndPos" : 1603
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The instance of the TerrainMeshController that is present in the scene.",
+  "secondLabel" : "///     The instance of the TerrainMeshController that is present in the scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1609,
+  "secondPos" : 1609,
+  "firstEndPos" : 1688,
+  "secondEndPos" : 1688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     There should only be one TerrainMeshController in the entire scene.",
+  "secondLabel" : "///     There should only be one TerrainMeshController in the entire scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1694,
+  "secondPos" : 1694,
+  "firstEndPos" : 1769,
+  "secondEndPos" : 1769
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1775,
+  "secondPos" : 1775,
   "firstEndPos" : 1789,
   "secondEndPos" : 1789
 }, {
@@ -2674,12 +2828,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    ///     The default material that is used as a base for new terrain meshes.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    ///     The default material that is used as a base for new terrain meshes.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2019,
   "secondPos" : 2019,
+  "firstEndPos" : 2032,
+  "secondEndPos" : 2032
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     The default material that is used as a base for new terrain meshes.",
+  "secondLabel" : "///     The default material that is used as a base for new terrain meshes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2038,
+  "secondPos" : 2038,
+  "firstEndPos" : 2113,
+  "secondEndPos" : 2113
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2119,
+  "secondPos" : 2119,
   "firstEndPos" : 2133,
   "secondEndPos" : 2133
 }, {
@@ -11958,12 +12134,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    ///     Whether the default planet mesh is currently visible as per this controller.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    ///     Whether the default planet mesh is currently visible as per this controller.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6578,
   "secondPos" : 6001,
+  "firstEndPos" : 6591,
+  "secondEndPos" : 6014
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Whether the default planet mesh is currently visible as per this controller.",
+  "secondLabel" : "///     Whether the default planet mesh is currently visible as per this controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6597,
+  "secondPos" : 6020,
+  "firstEndPos" : 6681,
+  "secondEndPos" : 6104
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6687,
+  "secondPos" : 6110,
   "firstEndPos" : 6701,
   "secondEndPos" : 6124
 }, {
@@ -12200,12 +12398,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    ///     Shows the default planet mesh and hides the other TerrainMesh objects that\r\n    ///     are managed by this controller.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    ///     Shows the default planet mesh and hides the other TerrainMesh objects that\r\n    ///     are managed by this controller.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6822,
   "secondPos" : 6245,
+  "firstEndPos" : 6835,
+  "secondEndPos" : 6258
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Shows the default planet mesh and hides the other TerrainMesh objects that",
+  "secondLabel" : "///     Shows the default planet mesh and hides the other TerrainMesh objects that",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6841,
+  "secondPos" : 6264,
+  "firstEndPos" : 6923,
+  "secondEndPos" : 6346
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     are managed by this controller.",
+  "secondLabel" : "///     are managed by this controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6929,
+  "secondPos" : 6352,
+  "firstEndPos" : 6968,
+  "secondEndPos" : 6391
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6974,
+  "secondPos" : 6397,
   "firstEndPos" : 6988,
   "secondEndPos" : 6411
 }, {
@@ -12783,12 +13014,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    ///     Set the TerrainMesh object to be visible by setting its GameObject to active.\r\n    ///     Does not have any effect if the TerrainMesh's GameObject was already active,\r\n    ///     or if the TerrainMesh is not managed by this controller.\r\n    /// </summary>\r\n    /// <returns>\r\n    ///     True if the visiblity of the TerrainMesh objects in this\r\n    ///     controller was changed. Otherwise, returns false.\r\n    /// </returns>",
-  "secondLabel" : "/// <summary>\r\n    ///     Set the TerrainMesh object to be visible by setting its GameObject to active.\r\n    ///     Does not have any effect if the TerrainMesh's GameObject was already active,\r\n    ///     or if the TerrainMesh is not managed by this controller.\r\n    /// </summary>\r\n    /// <returns>\r\n    ///     True if the visiblity of the TerrainMesh objects in this\r\n    ///     controller was changed. Otherwise, returns false.\r\n    /// </returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7161,
   "secondPos" : 6584,
+  "firstEndPos" : 7174,
+  "secondEndPos" : 6597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Set the TerrainMesh object to be visible by setting its GameObject to active.",
+  "secondLabel" : "///     Set the TerrainMesh object to be visible by setting its GameObject to active.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7180,
+  "secondPos" : 6603,
+  "firstEndPos" : 7265,
+  "secondEndPos" : 6688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Does not have any effect if the TerrainMesh's GameObject was already active,",
+  "secondLabel" : "///     Does not have any effect if the TerrainMesh's GameObject was already active,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7271,
+  "secondPos" : 6694,
+  "firstEndPos" : 7355,
+  "secondEndPos" : 6778
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     or if the TerrainMesh is not managed by this controller.",
+  "secondLabel" : "///     or if the TerrainMesh is not managed by this controller.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7361,
+  "secondPos" : 6784,
+  "firstEndPos" : 7425,
+  "secondEndPos" : 6848
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7431,
+  "secondPos" : 6854,
+  "firstEndPos" : 7445,
+  "secondEndPos" : 6868
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>",
+  "secondLabel" : "/// <returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7451,
+  "secondPos" : 6874,
+  "firstEndPos" : 7464,
+  "secondEndPos" : 6887
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     True if the visiblity of the TerrainMesh objects in this",
+  "secondLabel" : "///     True if the visiblity of the TerrainMesh objects in this",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7470,
+  "secondPos" : 6893,
+  "firstEndPos" : 7534,
+  "secondEndPos" : 6957
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     controller was changed. Otherwise, returns false.",
+  "secondLabel" : "///     controller was changed. Otherwise, returns false.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7540,
+  "secondPos" : 6963,
+  "firstEndPos" : 7597,
+  "secondEndPos" : 7020
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </returns>",
+  "secondLabel" : "/// </returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7603,
+  "secondPos" : 7026,
   "firstEndPos" : 7617,
   "secondEndPos" : 7040
 }, {
@@ -14345,12 +14664,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    ///     Hides all the TerrainMesh objects managed by this controller by setting their\r\n    ///     GameObjects to inactive. Includes the default planet mesh.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    ///     Hides all the TerrainMesh objects managed by this controller by setting their\r\n    ///     GameObjects to inactive. Includes the default planet mesh.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8333,
   "secondPos" : 7756,
+  "firstEndPos" : 8346,
+  "secondEndPos" : 7769
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Hides all the TerrainMesh objects managed by this controller by setting their",
+  "secondLabel" : "///     Hides all the TerrainMesh objects managed by this controller by setting their",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8352,
+  "secondPos" : 7775,
+  "firstEndPos" : 8437,
+  "secondEndPos" : 7860
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     GameObjects to inactive. Includes the default planet mesh.",
+  "secondLabel" : "///     GameObjects to inactive. Includes the default planet mesh.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8443,
+  "secondPos" : 7866,
+  "firstEndPos" : 8509,
+  "secondEndPos" : 7932
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8515,
+  "secondPos" : 7938,
   "firstEndPos" : 8529,
   "secondEndPos" : 7952
 }, {

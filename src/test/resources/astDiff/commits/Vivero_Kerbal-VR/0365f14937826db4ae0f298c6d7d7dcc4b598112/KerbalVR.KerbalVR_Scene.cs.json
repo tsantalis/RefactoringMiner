@@ -342,12 +342,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Scene is a singleton class that encapsulates the code that positions\n    /// the game cameras correctly for rendering them to the VR headset,\n    /// according to the current KSP scene (flight, editor, etc).\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Scene is a singleton class that encapsulates the code that positions\n    /// the game cameras correctly for rendering them to the VR headset,\n    /// according to the current KSP scene (flight, editor, etc).\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 109,
   "secondPos" : 109,
+  "firstEndPos" : 122,
+  "secondEndPos" : 122
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Scene is a singleton class that encapsulates the code that positions",
+  "secondLabel" : "/// Scene is a singleton class that encapsulates the code that positions",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 127,
+  "secondPos" : 127,
+  "firstEndPos" : 199,
+  "secondEndPos" : 199
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the game cameras correctly for rendering them to the VR headset,",
+  "secondLabel" : "/// the game cameras correctly for rendering them to the VR headset,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 204,
+  "secondPos" : 204,
+  "firstEndPos" : 272,
+  "secondEndPos" : 272
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// according to the current KSP scene (flight, editor, etc).",
+  "secondLabel" : "/// according to the current KSP scene (flight, editor, etc).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 277,
+  "secondPos" : 277,
+  "firstEndPos" : 338,
+  "secondEndPos" : 338
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 343,
+  "secondPos" : 343,
   "firstEndPos" : 357,
   "secondEndPos" : 357
 }, {
@@ -6425,12 +6469,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current position of the HMD in Unity world coordinates\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current position of the HMD in Unity world coordinates\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3425,
   "secondPos" : 3793,
+  "firstEndPos" : 3438,
+  "secondEndPos" : 3806
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current position of the HMD in Unity world coordinates",
+  "secondLabel" : "/// The current position of the HMD in Unity world coordinates",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3447,
+  "secondPos" : 3815,
+  "firstEndPos" : 3509,
+  "secondEndPos" : 3877
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3518,
+  "secondPos" : 3886,
   "firstEndPos" : 3532,
   "secondEndPos" : 3900
 }, {
@@ -6612,12 +6678,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current rotation of the HMD in Unity world coordinates\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current rotation of the HMD in Unity world coordinates\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3598,
   "secondPos" : 3966,
+  "firstEndPos" : 3611,
+  "secondEndPos" : 3979
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current rotation of the HMD in Unity world coordinates",
+  "secondLabel" : "/// The current rotation of the HMD in Unity world coordinates",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3620,
+  "secondPos" : 3988,
+  "firstEndPos" : 3682,
+  "secondEndPos" : 4050
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3691,
+  "secondPos" : 4059,
   "firstEndPos" : 3705,
   "secondEndPos" : 4073
 }, {
@@ -6799,12 +6887,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current position of the HMD eye in Unity world coordinates,\n        /// indexed by EVREye value.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current position of the HMD eye in Unity world coordinates,\n        /// indexed by EVREye value.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3775,
   "secondPos" : 4143,
+  "firstEndPos" : 3788,
+  "secondEndPos" : 4156
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current position of the HMD eye in Unity world coordinates,",
+  "secondLabel" : "/// The current position of the HMD eye in Unity world coordinates,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3797,
+  "secondPos" : 4165,
+  "firstEndPos" : 3864,
+  "secondEndPos" : 4232
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// indexed by EVREye value.",
+  "secondLabel" : "/// indexed by EVREye value.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3873,
+  "secondPos" : 4241,
+  "firstEndPos" : 3901,
+  "secondEndPos" : 4269
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3910,
+  "secondPos" : 4278,
   "firstEndPos" : 3924,
   "secondEndPos" : 4292
 }, {
@@ -7030,12 +7151,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current rotation of the HMD left eye in Unity world coordinates,\n        /// indexed by EVREye value.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current rotation of the HMD left eye in Unity world coordinates,\n        /// indexed by EVREye value.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3995,
   "secondPos" : 4363,
+  "firstEndPos" : 4008,
+  "secondEndPos" : 4376
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current rotation of the HMD left eye in Unity world coordinates,",
+  "secondLabel" : "/// The current rotation of the HMD left eye in Unity world coordinates,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4017,
+  "secondPos" : 4385,
+  "firstEndPos" : 4089,
+  "secondEndPos" : 4457
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// indexed by EVREye value.",
+  "secondLabel" : "/// indexed by EVREye value.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4098,
+  "secondPos" : 4466,
+  "firstEndPos" : 4126,
+  "secondEndPos" : 4494
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4135,
+  "secondPos" : 4503,
   "firstEndPos" : 4149,
   "secondEndPos" : 4517
 }, {
@@ -9824,12 +9978,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Set up the list of cameras to render for this scene and the initial position\n        /// corresponding to the origin in the real world device coordinate system.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Set up the list of cameras to render for this scene and the initial position\n        /// corresponding to the origin in the real world device coordinate system.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5446,
   "secondPos" : 5814,
+  "firstEndPos" : 5459,
+  "secondEndPos" : 5827
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set up the list of cameras to render for this scene and the initial position",
+  "secondLabel" : "/// Set up the list of cameras to render for this scene and the initial position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5468,
+  "secondPos" : 5836,
+  "firstEndPos" : 5548,
+  "secondEndPos" : 5916
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// corresponding to the origin in the real world device coordinate system.",
+  "secondLabel" : "/// corresponding to the origin in the real world device coordinate system.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5557,
+  "secondPos" : 5925,
+  "firstEndPos" : 5632,
+  "secondEndPos" : 6000
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5641,
+  "secondPos" : 6009,
   "firstEndPos" : 5655,
   "secondEndPos" : 6023
 }, {
@@ -15401,12 +15588,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Updates the game cameras to the correct position, according to the given HMD eye pose.\n        /// </summary>\n        /// <param name=\"eyePosition\">Position of the HMD eye, in the device space coordinate system</param>\n        /// <param name=\"eyeRotation\">Rotation of the HMD eye, in the device space coordinate system</param>",
-  "secondLabel" : "/// <summary>\n        /// Updates the game cameras to the correct position, according to the given HMD eye pose.\n        /// </summary>\n        /// <param name=\"eyePosition\">Position of the HMD eye, in the device space coordinate system</param>\n        /// <param name=\"eyeRotation\">Rotation of the HMD eye, in the device space coordinate system</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10209,
   "secondPos" : 10577,
+  "firstEndPos" : 10222,
+  "secondEndPos" : 10590
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Updates the game cameras to the correct position, according to the given HMD eye pose.",
+  "secondLabel" : "/// Updates the game cameras to the correct position, according to the given HMD eye pose.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10231,
+  "secondPos" : 10599,
+  "firstEndPos" : 10321,
+  "secondEndPos" : 10689
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10330,
+  "secondPos" : 10698,
+  "firstEndPos" : 10344,
+  "secondEndPos" : 10712
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"eyePosition\">Position of the HMD eye, in the device space coordinate system</param>",
+  "secondLabel" : "/// <param name=\"eyePosition\">Position of the HMD eye, in the device space coordinate system</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10353,
+  "secondPos" : 10721,
+  "firstEndPos" : 10453,
+  "secondEndPos" : 10821
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"eyeRotation\">Rotation of the HMD eye, in the device space coordinate system</param>",
+  "secondLabel" : "/// <param name=\"eyeRotation\">Rotation of the HMD eye, in the device space coordinate system</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10462,
+  "secondPos" : 10830,
   "firstEndPos" : 10562,
   "secondEndPos" : 10930
 }, {
@@ -26896,12 +27127,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resets game cameras back to their original settings\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resets game cameras back to their original settings\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17152,
   "secondPos" : 17520,
+  "firstEndPos" : 17165,
+  "secondEndPos" : 17533
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resets game cameras back to their original settings",
+  "secondLabel" : "/// Resets game cameras back to their original settings",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17174,
+  "secondPos" : 17542,
+  "firstEndPos" : 17229,
+  "secondEndPos" : 17597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17238,
+  "secondPos" : 17606,
   "firstEndPos" : 17252,
   "secondEndPos" : 17620
 }, {
@@ -28139,12 +28392,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Populates the list of cameras according to the cameras that should be used for\n        /// the current game scene.\n        /// </summary>\n        /// <param name=\"cameraNames\">An array of camera names to use for this VR scene.</param>",
-  "secondLabel" : "/// <summary>\n        /// Populates the list of cameras according to the cameras that should be used for\n        /// the current game scene.\n        /// </summary>\n        /// <param name=\"cameraNames\">An array of camera names to use for this VR scene.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17709,
   "secondPos" : 18077,
+  "firstEndPos" : 17722,
+  "secondEndPos" : 18090
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Populates the list of cameras according to the cameras that should be used for",
+  "secondLabel" : "/// Populates the list of cameras according to the cameras that should be used for",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17731,
+  "secondPos" : 18099,
+  "firstEndPos" : 17813,
+  "secondEndPos" : 18181
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the current game scene.",
+  "secondLabel" : "/// the current game scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17822,
+  "secondPos" : 18190,
+  "firstEndPos" : 17849,
+  "secondEndPos" : 18217
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17858,
+  "secondPos" : 18226,
+  "firstEndPos" : 17872,
+  "secondEndPos" : 18240
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"cameraNames\">An array of camera names to use for this VR scene.</param>",
+  "secondLabel" : "/// <param name=\"cameraNames\">An array of camera names to use for this VR scene.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17881,
+  "secondPos" : 18249,
   "firstEndPos" : 17969,
   "secondEndPos" : 18337
 }, {
@@ -34068,12 +34365,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Convert a device position to Unity world coordinates for this scene.\n        /// </summary>\n        /// <param name=\"devicePosition\">Device position in the device space coordinate system.</param>\n        /// <returns>Unity world position corresponding to the device position.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Convert a device position to Unity world coordinates for this scene.\n        /// </summary>\n        /// <param name=\"devicePosition\">Device position in the device space coordinate system.</param>\n        /// <returns>Unity world position corresponding to the device position.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 20716,
   "secondPos" : 21084,
+  "firstEndPos" : 20729,
+  "secondEndPos" : 21097
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Convert a device position to Unity world coordinates for this scene.",
+  "secondLabel" : "/// Convert a device position to Unity world coordinates for this scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20738,
+  "secondPos" : 21106,
+  "firstEndPos" : 20810,
+  "secondEndPos" : 21178
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20819,
+  "secondPos" : 21187,
+  "firstEndPos" : 20833,
+  "secondEndPos" : 21201
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"devicePosition\">Device position in the device space coordinate system.</param>",
+  "secondLabel" : "/// <param name=\"devicePosition\">Device position in the device space coordinate system.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20842,
+  "secondPos" : 21210,
+  "firstEndPos" : 20937,
+  "secondEndPos" : 21305
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Unity world position corresponding to the device position.</returns>",
+  "secondLabel" : "/// <returns>Unity world position corresponding to the device position.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20946,
+  "secondPos" : 21314,
   "firstEndPos" : 21027,
   "secondEndPos" : 21395
 }, {
@@ -34508,12 +34849,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Convert a device rotation to Unity world coordinates for this scene.\n        /// </summary>\n        /// <param name=\"deviceRotation\">Device rotation in the device space coordinate system.</param>\n        /// <returns>Unity world rotation corresponding to the device rotation.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Convert a device rotation to Unity world coordinates for this scene.\n        /// </summary>\n        /// <param name=\"deviceRotation\">Device rotation in the device space coordinate system.</param>\n        /// <returns>Unity world rotation corresponding to the device rotation.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 21246,
   "secondPos" : 21614,
+  "firstEndPos" : 21259,
+  "secondEndPos" : 21627
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Convert a device rotation to Unity world coordinates for this scene.",
+  "secondLabel" : "/// Convert a device rotation to Unity world coordinates for this scene.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21268,
+  "secondPos" : 21636,
+  "firstEndPos" : 21340,
+  "secondEndPos" : 21708
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21349,
+  "secondPos" : 21717,
+  "firstEndPos" : 21363,
+  "secondEndPos" : 21731
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"deviceRotation\">Device rotation in the device space coordinate system.</param>",
+  "secondLabel" : "/// <param name=\"deviceRotation\">Device rotation in the device space coordinate system.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21372,
+  "secondPos" : 21740,
+  "firstEndPos" : 21467,
+  "secondEndPos" : 21835
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Unity world rotation corresponding to the device rotation.</returns>",
+  "secondLabel" : "/// <returns>Unity world rotation corresponding to the device rotation.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21476,
+  "secondPos" : 21844,
   "firstEndPos" : 21557,
   "secondEndPos" : 21925
 }, {

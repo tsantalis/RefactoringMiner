@@ -782,12 +782,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Convenience extension methods for resolving common services from <see cref=\"SeederContext.Services\"/>.\n/// Minimizes churn in step implementations when transitioning from direct property access to DI.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Convenience extension members for resolving common services from <see cref=\"SeederContext.Services\"/>.\n/// Minimizes churn in step implementations when transitioning from direct property access to DI.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 232,
   "secondPos" : 232,
+  "firstEndPos" : 245,
+  "secondEndPos" : 245
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Convenience extension methods for resolving common services from <see cref=\"SeederContext.Services\"/>.",
+  "secondLabel" : "/// Convenience extension members for resolving common services from <see cref=\"SeederContext.Services\"/>.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 246,
+  "secondPos" : 246,
+  "firstEndPos" : 352,
+  "secondEndPos" : 352
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Minimizes churn in step implementations when transitioning from direct property access to DI.",
+  "secondLabel" : "/// Minimizes churn in step implementations when transitioning from direct property access to DI.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 353,
+  "secondPos" : 353,
+  "firstEndPos" : 450,
+  "secondEndPos" : 450
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 451,
+  "secondPos" : 451,
   "firstEndPos" : 465,
   "secondEndPos" : 465
 }, {
@@ -3939,12 +3972,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Resolves the optional progress reporter. Returns null when no UI is attached.\n    /// Callers should null-check before constructing events to keep the no-reporter path allocation-free.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resolves the optional progress reporter. Returns null when no UI is attached.\n        /// Callers should null-check before constructing events to keep the no-reporter path allocation-free.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "extension_body",
   "firstPos" : 1938,
   "secondPos" : 1670,
+  "firstEndPos" : 1951,
+  "secondEndPos" : 1683
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resolves the optional progress reporter. Returns null when no UI is attached.",
+  "secondLabel" : "/// Resolves the optional progress reporter. Returns null when no UI is attached.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "extension_body",
+  "firstPos" : 1956,
+  "secondPos" : 1692,
+  "firstEndPos" : 2037,
+  "secondEndPos" : 1773
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Callers should null-check before constructing events to keep the no-reporter path allocation-free.",
+  "secondLabel" : "/// Callers should null-check before constructing events to keep the no-reporter path allocation-free.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "extension_body",
+  "firstPos" : 2042,
+  "secondPos" : 1782,
+  "firstEndPos" : 2144,
+  "secondEndPos" : 1884
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "extension_body",
+  "firstPos" : 2149,
+  "secondPos" : 1893,
   "firstEndPos" : 2163,
   "secondEndPos" : 1907
 }, {
@@ -4390,12 +4456,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Runtime settings for a seeding operation, registered in DI.\n/// </summary>\n/// <param name=\"Password\">Override for all seeded account passwords. Null falls back to <see cref=\"Factories.UserSeeder.DefaultPassword\"/>.</param>\n/// <param name=\"KdfIterations\">KDF iteration count for all seeded users.</param>\n/// <param name=\"OrgNameOverride\">When set, replaces the fixture/preset-supplied organization name before the mangler runs. Literal without <c>--mangle</c>; gets a unique prefix (e.g. <c>abc12345-MyOrg</c>) with it.</param>\n/// <param name=\"OwnerEmailOverride\">When set, replaces the default <c>owner@&lt;domain&gt;</c> owner email before the mangler runs. Literal without <c>--mangle</c>; with mangling the email becomes <c>&lt;mangleId&gt;+&lt;local&gt;@&lt;domain&gt;</c> — note this is a structurally distinct mailbox, not standard plus-addressing (which would strip the suffix back to the original).</param>",
-  "secondLabel" : "/// <summary>\n/// Runtime settings for a seeding operation, registered in DI.\n/// </summary>\n/// <param name=\"Password\">Override for all seeded account passwords. Null falls back to <see cref=\"Factories.UserSeeder.DefaultPassword\"/>.</param>\n/// <param name=\"KdfIterations\">KDF iteration count for all seeded users.</param>\n/// <param name=\"OrgNameOverride\">When set, replaces the fixture/preset-supplied organization name before the mangler runs. Literal without <c>--mangle</c>; gets a unique prefix (e.g. <c>abc12345-MyOrg</c>) with it.</param>\n/// <param name=\"OwnerEmailOverride\">When set, replaces the default <c>owner@&lt;domain&gt;</c> owner email before the mangler runs. Literal without <c>--mangle</c>; with mangling the email becomes <c>&lt;mangleId&gt;+&lt;local&gt;@&lt;domain&gt;</c> — note this is a structurally distinct mailbox, not standard plus-addressing (which would strip the suffix back to the original).</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 2333,
   "secondPos" : 2053,
+  "firstEndPos" : 2346,
+  "secondEndPos" : 2066
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Runtime settings for a seeding operation, registered in DI.",
+  "secondLabel" : "/// Runtime settings for a seeding operation, registered in DI.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 2347,
+  "secondPos" : 2067,
+  "firstEndPos" : 2410,
+  "secondEndPos" : 2130
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 2411,
+  "secondPos" : 2131,
+  "firstEndPos" : 2425,
+  "secondEndPos" : 2145
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"Password\">Override for all seeded account passwords. Null falls back to <see cref=\"Factories.UserSeeder.DefaultPassword\"/>.</param>",
+  "secondLabel" : "/// <param name=\"Password\">Override for all seeded account passwords. Null falls back to <see cref=\"Factories.UserSeeder.DefaultPassword\"/>.</param>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 2426,
+  "secondPos" : 2146,
+  "firstEndPos" : 2574,
+  "secondEndPos" : 2294
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"KdfIterations\">KDF iteration count for all seeded users.</param>",
+  "secondLabel" : "/// <param name=\"KdfIterations\">KDF iteration count for all seeded users.</param>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 2575,
+  "secondPos" : 2295,
+  "firstEndPos" : 2656,
+  "secondEndPos" : 2376
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"OrgNameOverride\">When set, replaces the fixture/preset-supplied organization name before the mangler runs. Literal without <c>--mangle</c>; gets a unique prefix (e.g. <c>abc12345-MyOrg</c>) with it.</param>",
+  "secondLabel" : "/// <param name=\"OrgNameOverride\">When set, replaces the fixture/preset-supplied organization name before the mangler runs. Literal without <c>--mangle</c>; gets a unique prefix (e.g. <c>abc12345-MyOrg</c>) with it.</param>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 2657,
+  "secondPos" : 2377,
+  "firstEndPos" : 2880,
+  "secondEndPos" : 2600
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"OwnerEmailOverride\">When set, replaces the default <c>owner@&lt;domain&gt;</c> owner email before the mangler runs. Literal without <c>--mangle</c>; with mangling the email becomes <c>&lt;mangleId&gt;+&lt;local&gt;@&lt;domain&gt;</c> — note this is a structurally distinct mailbox, not standard plus-addressing (which would strip the suffix back to the original).</param>",
+  "secondLabel" : "/// <param name=\"OwnerEmailOverride\">When set, replaces the default <c>owner@&lt;domain&gt;</c> owner email before the mangler runs. Literal without <c>--mangle</c>; with mangling the email becomes <c>&lt;mangleId&gt;+&lt;local&gt;@&lt;domain&gt;</c> — note this is a structurally distinct mailbox, not standard plus-addressing (which would strip the suffix back to the original).</param>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 2881,
+  "secondPos" : 2601,
   "firstEndPos" : 3269,
   "secondEndPos" : 2989
 }, {

@@ -7690,12 +7690,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// When a script is restored with state the listen handle it previously had\n        /// may not be available. This collection remaps the previous handle with a new\n        /// one\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// When a script is restored with state the listen handle it previously had\n        /// may not be available. This collection remaps the previous handle with a new\n        /// one\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2965,
   "secondPos" : 2965,
+  "firstEndPos" : 2978,
+  "secondEndPos" : 2978
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When a script is restored with state the listen handle it previously had",
+  "secondLabel" : "/// When a script is restored with state the listen handle it previously had",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2987,
+  "secondPos" : 2987,
+  "firstEndPos" : 3063,
+  "secondEndPos" : 3063
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// may not be available. This collection remaps the previous handle with a new",
+  "secondLabel" : "/// may not be available. This collection remaps the previous handle with a new",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3072,
+  "secondPos" : 3072,
+  "firstEndPos" : 3151,
+  "secondEndPos" : 3151
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// one",
+  "secondLabel" : "/// one",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3160,
+  "secondPos" : 3160,
+  "firstEndPos" : 3167,
+  "secondEndPos" : 3167
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3176,
+  "secondPos" : 3176,
   "firstEndPos" : 3190,
   "secondEndPos" : 3190
 }, {
@@ -8482,12 +8526,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Random number generator used for all scripts. This does not have to be \n        /// locked before use because all scripts run inside the script engine thread\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Random number generator used for all scripts. This does not have to be \n        /// locked before use because all scripts run inside the script engine thread\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3545,
   "secondPos" : 3545,
+  "firstEndPos" : 3558,
+  "secondEndPos" : 3558
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Random number generator used for all scripts. This does not have to be ",
+  "secondLabel" : "/// Random number generator used for all scripts. This does not have to be ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3567,
+  "secondPos" : 3567,
+  "firstEndPos" : 3642,
+  "secondEndPos" : 3642
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// locked before use because all scripts run inside the script engine thread",
+  "secondLabel" : "/// locked before use because all scripts run inside the script engine thread",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3651,
+  "secondPos" : 3651,
+  "firstEndPos" : 3728,
+  "secondEndPos" : 3728
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3737,
+  "secondPos" : 3737,
   "firstEndPos" : 3751,
   "secondEndPos" : 3751
 }, {
@@ -45354,12 +45431,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called by the script engine when the script is ready after a crossing, teleport, or relog and the avatar or seated prim is ready.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called by the script engine when the script is ready after a crossing, teleport, or relog and the avatar or seated prim is ready.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 19905,
   "secondPos" : 19905,
+  "firstEndPos" : 19918,
+  "secondEndPos" : 19918
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by the script engine when the script is ready after a crossing, teleport, or relog and the avatar or seated prim is ready.",
+  "secondLabel" : "/// Called by the script engine when the script is ready after a crossing, teleport, or relog and the avatar or seated prim is ready.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19927,
+  "secondPos" : 19927,
+  "firstEndPos" : 20060,
+  "secondEndPos" : 20060
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 20069,
+  "secondPos" : 20069,
   "firstEndPos" : 20083,
   "secondEndPos" : 20083
 }, {
@@ -47895,12 +47994,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Reset the named script. The script must be present\n        /// in the same prim.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Reset the named script. The script must be present\n        /// in the same prim.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 21090,
   "secondPos" : 21090,
+  "firstEndPos" : 21103,
+  "secondEndPos" : 21103
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Reset the named script. The script must be present",
+  "secondLabel" : "/// Reset the named script. The script must be present",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21112,
+  "secondPos" : 21112,
+  "firstEndPos" : 21166,
+  "secondEndPos" : 21166
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// in the same prim.",
+  "secondLabel" : "/// in the same prim.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21175,
+  "secondPos" : 21175,
+  "firstEndPos" : 21196,
+  "secondEndPos" : 21196
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 21205,
+  "secondPos" : 21205,
   "firstEndPos" : 21219,
   "secondEndPos" : 21219
 }, {
@@ -59038,12 +59170,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Accepts a valid UUID, -or- a name of an inventory item.\n        /// Returns a valid UUID or UUID.Zero if the item was not found in prim inventory and the key is invalid.\n        ///\n        /// Checks the inventory first as otherwise someone could exploit the system by naming their inventory object a UUID.\n        /// </summary>\n        /// <param name=\"k\">The name of an inventory item or a UUID string.</param>\n        /// <returns>either the UUID of the inventory item, UUID parsed from the string, or UUID.Zero.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Accepts a valid UUID, -or- a name of an inventory item.\n        /// Returns a valid UUID or UUID.Zero if the item was not found in prim inventory and the key is invalid.\n        ///\n        /// Checks the inventory first as otherwise someone could exploit the system by naming their inventory object a UUID.\n        /// </summary>\n        /// <param name=\"k\">The name of an inventory item or a UUID string.</param>\n        /// <returns>either the UUID of the inventory item, UUID parsed from the string, or UUID.Zero.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 26400,
   "secondPos" : 26492,
+  "firstEndPos" : 26413,
+  "secondEndPos" : 26505
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Accepts a valid UUID, -or- a name of an inventory item.",
+  "secondLabel" : "/// Accepts a valid UUID, -or- a name of an inventory item.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26422,
+  "secondPos" : 26514,
+  "firstEndPos" : 26481,
+  "secondEndPos" : 26573
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns a valid UUID or UUID.Zero if the item was not found in prim inventory and the key is invalid.",
+  "secondLabel" : "/// Returns a valid UUID or UUID.Zero if the item was not found in prim inventory and the key is invalid.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26490,
+  "secondPos" : 26582,
+  "firstEndPos" : 26595,
+  "secondEndPos" : 26687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26604,
+  "secondPos" : 26696,
+  "firstEndPos" : 26607,
+  "secondEndPos" : 26699
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks the inventory first as otherwise someone could exploit the system by naming their inventory object a UUID.",
+  "secondLabel" : "/// Checks the inventory first as otherwise someone could exploit the system by naming their inventory object a UUID.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26616,
+  "secondPos" : 26708,
+  "firstEndPos" : 26733,
+  "secondEndPos" : 26825
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26742,
+  "secondPos" : 26834,
+  "firstEndPos" : 26756,
+  "secondEndPos" : 26848
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"k\">The name of an inventory item or a UUID string.</param>",
+  "secondLabel" : "/// <param name=\"k\">The name of an inventory item or a UUID string.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26765,
+  "secondPos" : 26857,
+  "firstEndPos" : 26840,
+  "secondEndPos" : 26932
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>either the UUID of the inventory item, UUID parsed from the string, or UUID.Zero.</returns>",
+  "secondLabel" : "/// <returns>either the UUID of the inventory item, UUID parsed from the string, or UUID.Zero.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 26849,
+  "secondPos" : 26941,
   "firstEndPos" : 26953,
   "secondEndPos" : 27045
 }, {
@@ -111981,12 +112190,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchBinormal for details\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchBinormal for details\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47480,
   "secondPos" : 47572,
+  "firstEndPos" : 47493,
+  "secondEndPos" : 47585
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchBinormal for details",
+  "secondLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchBinormal for details",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47502,
+  "secondPos" : 47594,
+  "firstEndPos" : 47577,
+  "secondEndPos" : 47669
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47586,
+  "secondPos" : 47678,
   "firstEndPos" : 47600,
   "secondEndPos" : 47692
 }, {
@@ -112663,12 +112894,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchFace for details\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchFace for details\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 47921,
   "secondPos" : 48013,
+  "firstEndPos" : 47934,
+  "secondEndPos" : 48026
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchFace for details",
+  "secondLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchFace for details",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 47943,
+  "secondPos" : 48035,
+  "firstEndPos" : 48014,
+  "secondEndPos" : 48106
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48023,
+  "secondPos" : 48115,
   "firstEndPos" : 48037,
   "secondEndPos" : 48129
 }, {
@@ -113312,12 +113565,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchNormal for details\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchNormal for details\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 48329,
   "secondPos" : 48421,
+  "firstEndPos" : 48342,
+  "secondEndPos" : 48434
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchNormal for details",
+  "secondLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchNormal for details",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48351,
+  "secondPos" : 48443,
+  "firstEndPos" : 48424,
+  "secondEndPos" : 48516
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48433,
+  "secondPos" : 48525,
   "firstEndPos" : 48447,
   "secondEndPos" : 48539
 }, {
@@ -113994,12 +114269,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchPos for details\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchPos for details\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 48764,
   "secondPos" : 48856,
+  "firstEndPos" : 48777,
+  "secondEndPos" : 48869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchPos for details",
+  "secondLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchPos for details",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48786,
+  "secondPos" : 48878,
+  "firstEndPos" : 48856,
+  "secondEndPos" : 48948
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 48865,
+  "secondPos" : 48957,
   "firstEndPos" : 48879,
   "secondEndPos" : 48971
 }, {
@@ -114676,12 +114973,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchST for details\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchST for details\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 49190,
   "secondPos" : 49282,
+  "firstEndPos" : 49203,
+  "secondEndPos" : 49295
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchST for details",
+  "secondLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchST for details",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 49212,
+  "secondPos" : 49304,
+  "firstEndPos" : 49281,
+  "secondEndPos" : 49373
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 49290,
+  "secondPos" : 49382,
   "firstEndPos" : 49304,
   "secondEndPos" : 49396
 }, {
@@ -115490,12 +115809,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchUV for details\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// See http://wiki.secondlife.com/wiki/LlDetectedTouchUV for details\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 49631,
   "secondPos" : 49723,
+  "firstEndPos" : 49644,
+  "secondEndPos" : 49736
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchUV for details",
+  "secondLabel" : "/// See http://wiki.secondlife.com/wiki/LlDetectedTouchUV for details",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 49653,
+  "secondPos" : 49745,
+  "firstEndPos" : 49722,
+  "secondEndPos" : 49814
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 49731,
+  "secondPos" : 49823,
   "firstEndPos" : 49745,
   "secondEndPos" : 49837
 }, {
@@ -171986,12 +172327,144 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Set flexi parameters of a part.\n        ///\n        /// FIXME: Much of this code should probably be within the part itself.\n        /// </summary>\n        /// <param name=\"part\"></param>\n        /// <param name=\"flexi\"></param>\n        /// <param name=\"softness\"></param>\n        /// <param name=\"gravity\"></param>\n        /// <param name=\"friction\"></param>\n        /// <param name=\"wind\"></param>\n        /// <param name=\"tension\"></param>\n        /// <param name=\"Force\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Set flexi parameters of a part.\n        ///\n        /// FIXME: Much of this code should probably be within the part itself.\n        /// </summary>\n        /// <param name=\"part\"></param>\n        /// <param name=\"flexi\"></param>\n        /// <param name=\"softness\"></param>\n        /// <param name=\"gravity\"></param>\n        /// <param name=\"friction\"></param>\n        /// <param name=\"wind\"></param>\n        /// <param name=\"tension\"></param>\n        /// <param name=\"Force\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 71624,
   "secondPos" : 71702,
+  "firstEndPos" : 71637,
+  "secondEndPos" : 71715
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set flexi parameters of a part.",
+  "secondLabel" : "/// Set flexi parameters of a part.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71646,
+  "secondPos" : 71724,
+  "firstEndPos" : 71681,
+  "secondEndPos" : 71759
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71690,
+  "secondPos" : 71768,
+  "firstEndPos" : 71693,
+  "secondEndPos" : 71771
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// FIXME: Much of this code should probably be within the part itself.",
+  "secondLabel" : "/// FIXME: Much of this code should probably be within the part itself.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71702,
+  "secondPos" : 71780,
+  "firstEndPos" : 71773,
+  "secondEndPos" : 71851
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71782,
+  "secondPos" : 71860,
+  "firstEndPos" : 71796,
+  "secondEndPos" : 71874
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"part\"></param>",
+  "secondLabel" : "/// <param name=\"part\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71805,
+  "secondPos" : 71883,
+  "firstEndPos" : 71836,
+  "secondEndPos" : 71914
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"flexi\"></param>",
+  "secondLabel" : "/// <param name=\"flexi\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71845,
+  "secondPos" : 71923,
+  "firstEndPos" : 71877,
+  "secondEndPos" : 71955
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"softness\"></param>",
+  "secondLabel" : "/// <param name=\"softness\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71886,
+  "secondPos" : 71964,
+  "firstEndPos" : 71921,
+  "secondEndPos" : 71999
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"gravity\"></param>",
+  "secondLabel" : "/// <param name=\"gravity\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71930,
+  "secondPos" : 72008,
+  "firstEndPos" : 71964,
+  "secondEndPos" : 72042
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"friction\"></param>",
+  "secondLabel" : "/// <param name=\"friction\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 71973,
+  "secondPos" : 72051,
+  "firstEndPos" : 72008,
+  "secondEndPos" : 72086
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"wind\"></param>",
+  "secondLabel" : "/// <param name=\"wind\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 72017,
+  "secondPos" : 72095,
+  "firstEndPos" : 72048,
+  "secondEndPos" : 72126
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"tension\"></param>",
+  "secondLabel" : "/// <param name=\"tension\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 72057,
+  "secondPos" : 72135,
+  "firstEndPos" : 72091,
+  "secondEndPos" : 72169
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"Force\"></param>",
+  "secondLabel" : "/// <param name=\"Force\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 72100,
+  "secondPos" : 72178,
   "firstEndPos" : 72132,
   "secondEndPos" : 72210
 }, {
@@ -177464,12 +177937,122 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Set a light point on a part\n        /// </summary>\n        /// FIXME: Much of this code should probably be in SceneObjectGroup\n        /// \n        /// <param name=\"part\"></param>\n        /// <param name=\"light\"></param>\n        /// <param name=\"color\"></param>\n        /// <param name=\"intensity\"></param>\n        /// <param name=\"radius\"></param>\n        /// <param name=\"falloff\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Set a light point on a part\n        /// </summary>\n        /// FIXME: Much of this code should probably be in SceneObjectGroup\n        /// \n        /// <param name=\"part\"></param>\n        /// <param name=\"light\"></param>\n        /// <param name=\"color\"></param>\n        /// <param name=\"intensity\"></param>\n        /// <param name=\"radius\"></param>\n        /// <param name=\"falloff\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 74648,
   "secondPos" : 74726,
+  "firstEndPos" : 74661,
+  "secondEndPos" : 74739
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Set a light point on a part",
+  "secondLabel" : "/// Set a light point on a part",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74670,
+  "secondPos" : 74748,
+  "firstEndPos" : 74701,
+  "secondEndPos" : 74779
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74710,
+  "secondPos" : 74788,
+  "firstEndPos" : 74724,
+  "secondEndPos" : 74802
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// FIXME: Much of this code should probably be in SceneObjectGroup",
+  "secondLabel" : "/// FIXME: Much of this code should probably be in SceneObjectGroup",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74733,
+  "secondPos" : 74811,
+  "firstEndPos" : 74800,
+  "secondEndPos" : 74878
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74809,
+  "secondPos" : 74887,
+  "firstEndPos" : 74813,
+  "secondEndPos" : 74891
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"part\"></param>",
+  "secondLabel" : "/// <param name=\"part\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74822,
+  "secondPos" : 74900,
+  "firstEndPos" : 74853,
+  "secondEndPos" : 74931
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"light\"></param>",
+  "secondLabel" : "/// <param name=\"light\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74862,
+  "secondPos" : 74940,
+  "firstEndPos" : 74894,
+  "secondEndPos" : 74972
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"color\"></param>",
+  "secondLabel" : "/// <param name=\"color\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74903,
+  "secondPos" : 74981,
+  "firstEndPos" : 74935,
+  "secondEndPos" : 75013
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"intensity\"></param>",
+  "secondLabel" : "/// <param name=\"intensity\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74944,
+  "secondPos" : 75022,
+  "firstEndPos" : 74980,
+  "secondEndPos" : 75058
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"radius\"></param>",
+  "secondLabel" : "/// <param name=\"radius\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 74989,
+  "secondPos" : 75067,
+  "firstEndPos" : 75022,
+  "secondEndPos" : 75100
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"falloff\"></param>",
+  "secondLabel" : "/// <param name=\"falloff\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 75031,
+  "secondPos" : 75109,
   "firstEndPos" : 75065,
   "secondEndPos" : 75143
 }, {
@@ -214303,12 +214886,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// See http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// See http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 90058,
   "secondPos" : 90122,
+  "firstEndPos" : 90071,
+  "secondEndPos" : 90135
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// See http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation",
+  "secondLabel" : "/// See http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 90080,
+  "secondPos" : 90144,
+  "firstEndPos" : 90144,
+  "secondEndPos" : 90208
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 90153,
+  "secondPos" : 90217,
   "firstEndPos" : 90167,
   "secondEndPos" : 90231
 }, {
@@ -234631,12 +235236,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Return a portion of the designated string bounded by\n        /// inclusive indices (start and end). As usual, the negative\n        /// indices, and the tolerance for out-of-bound values, makes\n        /// this more complicated than it might otherwise seem.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Return a portion of the designated string bounded by\n        /// inclusive indices (start and end). As usual, the negative\n        /// indices, and the tolerance for out-of-bound values, makes\n        /// this more complicated than it might otherwise seem.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 98166,
   "secondPos" : 98230,
+  "firstEndPos" : 98179,
+  "secondEndPos" : 98243
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Return a portion of the designated string bounded by",
+  "secondLabel" : "/// Return a portion of the designated string bounded by",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 98188,
+  "secondPos" : 98252,
+  "firstEndPos" : 98244,
+  "secondEndPos" : 98308
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// inclusive indices (start and end). As usual, the negative",
+  "secondLabel" : "/// inclusive indices (start and end). As usual, the negative",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 98253,
+  "secondPos" : 98317,
+  "firstEndPos" : 98314,
+  "secondEndPos" : 98378
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// indices, and the tolerance for out-of-bound values, makes",
+  "secondLabel" : "/// indices, and the tolerance for out-of-bound values, makes",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 98323,
+  "secondPos" : 98387,
+  "firstEndPos" : 98384,
+  "secondEndPos" : 98448
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// this more complicated than it might otherwise seem.",
+  "secondLabel" : "/// this more complicated than it might otherwise seem.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 98393,
+  "secondPos" : 98457,
+  "firstEndPos" : 98448,
+  "secondEndPos" : 98512
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 98457,
+  "secondPos" : 98521,
   "firstEndPos" : 98471,
   "secondEndPos" : 98535
 }, {
@@ -238655,6 +239315,72 @@
   "firstEndPos" : 101164,
   "secondEndPos" : 101228
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 101174,
+  "secondPos" : 101238,
+  "firstEndPos" : 101187,
+  "secondEndPos" : 101251
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Delete substring removes the specified substring bounded",
+  "secondLabel" : "/// Delete substring removes the specified substring bounded",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 101196,
+  "secondPos" : 101260,
+  "firstEndPos" : 101256,
+  "secondEndPos" : 101320
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// by the inclusive indices start and end. Indices may be",
+  "secondLabel" : "/// by the inclusive indices start and end. Indices may be",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 101265,
+  "secondPos" : 101329,
+  "firstEndPos" : 101323,
+  "secondEndPos" : 101387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// negative (indicating end-relative) and may be inverted,",
+  "secondLabel" : "/// negative (indicating end-relative) and may be inverted,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 101332,
+  "secondPos" : 101396,
+  "firstEndPos" : 101391,
+  "secondEndPos" : 101455
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// i.e. end < start.",
+  "secondLabel" : "/// i.e. end < start.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 101400,
+  "secondPos" : 101464,
+  "firstEndPos" : 101421,
+  "secondEndPos" : 101485
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 101430,
+  "secondPos" : 101494,
+  "firstEndPos" : 101444,
+  "secondEndPos" : 101508
+}, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
   "firstLabel" : "",
@@ -242251,6 +242977,72 @@
   "secondPos" : 103729,
   "firstEndPos" : 103666,
   "secondEndPos" : 103730
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 103676,
+  "secondPos" : 103740,
+  "firstEndPos" : 103689,
+  "secondEndPos" : 103753
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Insert string inserts the specified string identified by src",
+  "secondLabel" : "/// Insert string inserts the specified string identified by src",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 103698,
+  "secondPos" : 103762,
+  "firstEndPos" : 103762,
+  "secondEndPos" : 103826
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// at the index indicated by index. Index may be negative, in",
+  "secondLabel" : "/// at the index indicated by index. Index may be negative, in",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 103771,
+  "secondPos" : 103835,
+  "firstEndPos" : 103833,
+  "secondEndPos" : 103897
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// which case it is end-relative. The index may exceed either",
+  "secondLabel" : "/// which case it is end-relative. The index may exceed either",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 103842,
+  "secondPos" : 103906,
+  "firstEndPos" : 103904,
+  "secondEndPos" : 103968
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// string bound, with the result being a concatenation.",
+  "secondLabel" : "/// string bound, with the result being a concatenation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 103913,
+  "secondPos" : 103977,
+  "firstEndPos" : 103969,
+  "secondEndPos" : 104033
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 103978,
+  "secondPos" : 104042,
+  "firstEndPos" : 103992,
+  "secondEndPos" : 104056
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
@@ -324292,12 +325084,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Attempt to clamp the object on the Z axis at the given height over tau seconds.\n        /// </summary>\n        /// <param name=\"height\">Height to hover.  Height of zero disables hover.</param>\n        /// <param name=\"water\">False if height is calculated just from ground, otherwise uses ground or water depending on whichever is higher</param>\n        /// <param name=\"tau\">Number of seconds over which to reach target</param>",
-  "secondLabel" : "/// <summary>\n        /// Attempt to clamp the object on the Z axis at the given height over tau seconds.\n        /// </summary>\n        /// <param name=\"height\">Height to hover.  Height of zero disables hover.</param>\n        /// <param name=\"water\">False if height is calculated just from ground, otherwise uses ground or water depending on whichever is higher</param>\n        /// <param name=\"tau\">Number of seconds over which to reach target</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 143464,
   "secondPos" : 143528,
+  "firstEndPos" : 143477,
+  "secondEndPos" : 143541
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Attempt to clamp the object on the Z axis at the given height over tau seconds.",
+  "secondLabel" : "/// Attempt to clamp the object on the Z axis at the given height over tau seconds.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 143486,
+  "secondPos" : 143550,
+  "firstEndPos" : 143569,
+  "secondEndPos" : 143633
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 143578,
+  "secondPos" : 143642,
+  "firstEndPos" : 143592,
+  "secondEndPos" : 143656
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"height\">Height to hover.  Height of zero disables hover.</param>",
+  "secondLabel" : "/// <param name=\"height\">Height to hover.  Height of zero disables hover.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 143601,
+  "secondPos" : 143665,
+  "firstEndPos" : 143682,
+  "secondEndPos" : 143746
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"water\">False if height is calculated just from ground, otherwise uses ground or water depending on whichever is higher</param>",
+  "secondLabel" : "/// <param name=\"water\">False if height is calculated just from ground, otherwise uses ground or water depending on whichever is higher</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 143691,
+  "secondPos" : 143755,
+  "firstEndPos" : 143834,
+  "secondEndPos" : 143898
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"tau\">Number of seconds over which to reach target</param>",
+  "secondLabel" : "/// <param name=\"tau\">Number of seconds over which to reach target</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 143843,
+  "secondPos" : 143907,
   "firstEndPos" : 143917,
   "secondEndPos" : 143981
 }, {
@@ -326305,12 +327152,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// llSoundPreload is deprecated. In SL this appears to do absolutely nothing\n        /// and is documented to have no delay.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// llSoundPreload is deprecated. In SL this appears to do absolutely nothing\n        /// and is documented to have no delay.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 144922,
   "secondPos" : 144986,
+  "firstEndPos" : 144935,
+  "secondEndPos" : 144999
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// llSoundPreload is deprecated. In SL this appears to do absolutely nothing",
+  "secondLabel" : "/// llSoundPreload is deprecated. In SL this appears to do absolutely nothing",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 144944,
+  "secondPos" : 145008,
+  "firstEndPos" : 145021,
+  "secondEndPos" : 145085
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and is documented to have no delay.",
+  "secondLabel" : "/// and is documented to have no delay.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 145030,
+  "secondPos" : 145094,
+  "firstEndPos" : 145069,
+  "secondEndPos" : 145133
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 145078,
+  "secondPos" : 145142,
   "firstEndPos" : 145092,
   "secondEndPos" : 145156
 }, {
@@ -385034,12 +385914,287 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The rules governing the returned name are not simple. The only\n        /// time a blank name is returned is if the target prim has a blank\n        /// name. If no prim with the given link number can be found then\n        /// usually NULL_KEY is returned but there are exceptions.\n        /// \n        /// In a single unlinked prim, a call with 0 or LINK_THIS returns the name, all \n        /// other values for link number return NULL_KEY\n        ///\n        /// In link sets it is more complicated.\n        /// \n        /// If the script is in the root prim:-\n        ///     A link number returns NULL_KEY.\n        ///     Positive link numbers return the name of the prim, \n        ///     or NULL_KEY if a prim does not exist at that position.\n        ///     Negative link numbers (even out of range values) return the name \n        ///     of the first child prim (link 2), except for LINK_THIS (-4) which\n        ///     returns the current link's name.\n        /// \n        /// If the script is in a child prim:-\n        ///     Link numbers 0 or 1 return the name of the root prim.\n        ///     Positive link numbers return the name of the prim,\n        ///     or NULL_KEY if a prim does not exist at that position.\n        ///     Negative numbers (even out of range values) return the name of the root prim,\n        ///     except for LINK_THIS (-4) which returns the current link's name.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The rules governing the returned name are not simple. The only\n        /// time a blank name is returned is if the target prim has a blank\n        /// name. If no prim with the given link number can be found then\n        /// usually NULL_KEY is returned but there are exceptions.\n        /// \n        /// In a single unlinked prim, a call with 0 or LINK_THIS returns the name, all \n        /// other values for link number return NULL_KEY\n        ///\n        /// In link sets it is more complicated.\n        /// \n        /// If the script is in the root prim:-\n        ///     A link number returns NULL_KEY.\n        ///     Positive link numbers return the name of the prim, \n        ///     or NULL_KEY if a prim does not exist at that position.\n        ///     Negative link numbers (even out of range values) return the name \n        ///     of the first child prim (link 2), except for LINK_THIS (-4) which\n        ///     returns the current link's name.\n        /// \n        /// If the script is in a child prim:-\n        ///     Link numbers 0 or 1 return the name of the root prim.\n        ///     Positive link numbers return the name of the prim,\n        ///     or NULL_KEY if a prim does not exist at that position.\n        ///     Negative numbers (even out of range values) return the name of the root prim,\n        ///     except for LINK_THIS (-4) which returns the current link's name.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 179064,
   "secondPos" : 179072,
+  "firstEndPos" : 179077,
+  "secondEndPos" : 179085
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The rules governing the returned name are not simple. The only",
+  "secondLabel" : "/// The rules governing the returned name are not simple. The only",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179086,
+  "secondPos" : 179094,
+  "firstEndPos" : 179152,
+  "secondEndPos" : 179160
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// time a blank name is returned is if the target prim has a blank",
+  "secondLabel" : "/// time a blank name is returned is if the target prim has a blank",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179161,
+  "secondPos" : 179169,
+  "firstEndPos" : 179228,
+  "secondEndPos" : 179236
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// name. If no prim with the given link number can be found then",
+  "secondLabel" : "/// name. If no prim with the given link number can be found then",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179237,
+  "secondPos" : 179245,
+  "firstEndPos" : 179302,
+  "secondEndPos" : 179310
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// usually NULL_KEY is returned but there are exceptions.",
+  "secondLabel" : "/// usually NULL_KEY is returned but there are exceptions.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179311,
+  "secondPos" : 179319,
+  "firstEndPos" : 179369,
+  "secondEndPos" : 179377
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179378,
+  "secondPos" : 179386,
+  "firstEndPos" : 179382,
+  "secondEndPos" : 179390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// In a single unlinked prim, a call with 0 or LINK_THIS returns the name, all ",
+  "secondLabel" : "/// In a single unlinked prim, a call with 0 or LINK_THIS returns the name, all ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179391,
+  "secondPos" : 179399,
+  "firstEndPos" : 179471,
+  "secondEndPos" : 179479
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// other values for link number return NULL_KEY",
+  "secondLabel" : "/// other values for link number return NULL_KEY",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179480,
+  "secondPos" : 179488,
+  "firstEndPos" : 179528,
+  "secondEndPos" : 179536
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179537,
+  "secondPos" : 179545,
+  "firstEndPos" : 179540,
+  "secondEndPos" : 179548
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// In link sets it is more complicated.",
+  "secondLabel" : "/// In link sets it is more complicated.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179549,
+  "secondPos" : 179557,
+  "firstEndPos" : 179589,
+  "secondEndPos" : 179597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179598,
+  "secondPos" : 179606,
+  "firstEndPos" : 179602,
+  "secondEndPos" : 179610
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If the script is in the root prim:-",
+  "secondLabel" : "/// If the script is in the root prim:-",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179611,
+  "secondPos" : 179619,
+  "firstEndPos" : 179650,
+  "secondEndPos" : 179658
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     A link number returns NULL_KEY.",
+  "secondLabel" : "///     A link number returns NULL_KEY.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179659,
+  "secondPos" : 179667,
+  "firstEndPos" : 179698,
+  "secondEndPos" : 179706
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Positive link numbers return the name of the prim, ",
+  "secondLabel" : "///     Positive link numbers return the name of the prim, ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179707,
+  "secondPos" : 179715,
+  "firstEndPos" : 179766,
+  "secondEndPos" : 179774
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     or NULL_KEY if a prim does not exist at that position.",
+  "secondLabel" : "///     or NULL_KEY if a prim does not exist at that position.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179775,
+  "secondPos" : 179783,
+  "firstEndPos" : 179837,
+  "secondEndPos" : 179845
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Negative link numbers (even out of range values) return the name ",
+  "secondLabel" : "///     Negative link numbers (even out of range values) return the name ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179846,
+  "secondPos" : 179854,
+  "firstEndPos" : 179919,
+  "secondEndPos" : 179927
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     of the first child prim (link 2), except for LINK_THIS (-4) which",
+  "secondLabel" : "///     of the first child prim (link 2), except for LINK_THIS (-4) which",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 179928,
+  "secondPos" : 179936,
+  "firstEndPos" : 180001,
+  "secondEndPos" : 180009
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     returns the current link's name.",
+  "secondLabel" : "///     returns the current link's name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180010,
+  "secondPos" : 180018,
+  "firstEndPos" : 180050,
+  "secondEndPos" : 180058
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// ",
+  "secondLabel" : "/// ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180059,
+  "secondPos" : 180067,
+  "firstEndPos" : 180063,
+  "secondEndPos" : 180071
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If the script is in a child prim:-",
+  "secondLabel" : "/// If the script is in a child prim:-",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180072,
+  "secondPos" : 180080,
+  "firstEndPos" : 180110,
+  "secondEndPos" : 180118
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Link numbers 0 or 1 return the name of the root prim.",
+  "secondLabel" : "///     Link numbers 0 or 1 return the name of the root prim.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180119,
+  "secondPos" : 180127,
+  "firstEndPos" : 180180,
+  "secondEndPos" : 180188
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Positive link numbers return the name of the prim,",
+  "secondLabel" : "///     Positive link numbers return the name of the prim,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180189,
+  "secondPos" : 180197,
+  "firstEndPos" : 180247,
+  "secondEndPos" : 180255
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     or NULL_KEY if a prim does not exist at that position.",
+  "secondLabel" : "///     or NULL_KEY if a prim does not exist at that position.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180256,
+  "secondPos" : 180264,
+  "firstEndPos" : 180318,
+  "secondEndPos" : 180326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Negative numbers (even out of range values) return the name of the root prim,",
+  "secondLabel" : "///     Negative numbers (even out of range values) return the name of the root prim,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180327,
+  "secondPos" : 180335,
+  "firstEndPos" : 180412,
+  "secondEndPos" : 180420
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     except for LINK_THIS (-4) which returns the current link's name.",
+  "secondLabel" : "///     except for LINK_THIS (-4) which returns the current link's name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180421,
+  "secondPos" : 180429,
+  "firstEndPos" : 180493,
+  "secondEndPos" : 180501
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 180502,
+  "secondPos" : 180510,
   "firstEndPos" : 180516,
   "secondEndPos" : 180524
 }, {
@@ -515307,12 +516462,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Process the supplied list and return the\n        /// content of the list formatted as a comma\n        /// separated list. There is a space after\n        /// each comma.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Process the supplied list and return the\n        /// content of the list formatted as a comma\n        /// separated list. There is a space after\n        /// each comma.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 239755,
   "secondPos" : 239635,
+  "firstEndPos" : 239768,
+  "secondEndPos" : 239648
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Process the supplied list and return the",
+  "secondLabel" : "/// Process the supplied list and return the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 239777,
+  "secondPos" : 239657,
+  "firstEndPos" : 239821,
+  "secondEndPos" : 239701
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// content of the list formatted as a comma",
+  "secondLabel" : "/// content of the list formatted as a comma",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 239830,
+  "secondPos" : 239710,
+  "firstEndPos" : 239874,
+  "secondEndPos" : 239754
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// separated list. There is a space after",
+  "secondLabel" : "/// separated list. There is a space after",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 239883,
+  "secondPos" : 239763,
+  "firstEndPos" : 239925,
+  "secondEndPos" : 239805
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// each comma.",
+  "secondLabel" : "/// each comma.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 239934,
+  "secondPos" : 239814,
+  "firstEndPos" : 239949,
+  "secondEndPos" : 239829
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 239958,
+  "secondPos" : 239838,
   "firstEndPos" : 239972,
   "secondEndPos" : 239852
 }, {
@@ -517067,12 +518277,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The supplied string is scanned for commas\n        /// and converted into a list. Commas are only\n        /// effective if they are encountered outside\n        /// of '<' '>' delimiters. Any whitespace\n        /// before or after an element is trimmed.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The supplied string is scanned for commas\n        /// and converted into a list. Commas are only\n        /// effective if they are encountered outside\n        /// of '<' '>' delimiters. Any whitespace\n        /// before or after an element is trimmed.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 240501,
   "secondPos" : 240381,
+  "firstEndPos" : 240514,
+  "secondEndPos" : 240394
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The supplied string is scanned for commas",
+  "secondLabel" : "/// The supplied string is scanned for commas",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 240523,
+  "secondPos" : 240403,
+  "firstEndPos" : 240568,
+  "secondEndPos" : 240448
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and converted into a list. Commas are only",
+  "secondLabel" : "/// and converted into a list. Commas are only",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 240577,
+  "secondPos" : 240457,
+  "firstEndPos" : 240623,
+  "secondEndPos" : 240503
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// effective if they are encountered outside",
+  "secondLabel" : "/// effective if they are encountered outside",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 240632,
+  "secondPos" : 240512,
+  "firstEndPos" : 240677,
+  "secondEndPos" : 240557
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// of '<' '>' delimiters. Any whitespace",
+  "secondLabel" : "/// of '<' '>' delimiters. Any whitespace",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 240686,
+  "secondPos" : 240566,
+  "firstEndPos" : 240727,
+  "secondEndPos" : 240607
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// before or after an element is trimmed.",
+  "secondLabel" : "/// before or after an element is trimmed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 240736,
+  "secondPos" : 240616,
+  "firstEndPos" : 240778,
+  "secondEndPos" : 240658
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 240787,
+  "secondPos" : 240667,
   "firstEndPos" : 240801,
   "secondEndPos" : 240681
 }, {
@@ -520356,12 +521632,111 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "///  <summary>\n        ///  Randomizes the list, be arbitrarily reordering\n        ///  sublists of stride elements. As the stride approaches\n        ///  the size of the list, the options become very\n        ///  limited.\n        ///  </summary>\n        ///  <remarks>\n        ///  This could take a while for very large list\n        ///  sizes.\n        ///  </remarks>",
-  "secondLabel" : "///  <summary>\n        ///  Randomizes the list, be arbitrarily reordering\n        ///  sublists of stride elements. As the stride approaches\n        ///  the size of the list, the options become very\n        ///  limited.\n        ///  </summary>\n        ///  <remarks>\n        ///  This could take a while for very large list\n        ///  sizes.\n        ///  </remarks>",
+  "firstLabel" : "///  <summary>",
+  "secondLabel" : "///  <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 242190,
   "secondPos" : 242070,
+  "firstEndPos" : 242204,
+  "secondEndPos" : 242084
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  Randomizes the list, be arbitrarily reordering",
+  "secondLabel" : "///  Randomizes the list, be arbitrarily reordering",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242213,
+  "secondPos" : 242093,
+  "firstEndPos" : 242264,
+  "secondEndPos" : 242144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  sublists of stride elements. As the stride approaches",
+  "secondLabel" : "///  sublists of stride elements. As the stride approaches",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242273,
+  "secondPos" : 242153,
+  "firstEndPos" : 242331,
+  "secondEndPos" : 242211
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  the size of the list, the options become very",
+  "secondLabel" : "///  the size of the list, the options become very",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242340,
+  "secondPos" : 242220,
+  "firstEndPos" : 242390,
+  "secondEndPos" : 242270
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  limited.",
+  "secondLabel" : "///  limited.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242399,
+  "secondPos" : 242279,
+  "firstEndPos" : 242412,
+  "secondEndPos" : 242292
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  </summary>",
+  "secondLabel" : "///  </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242421,
+  "secondPos" : 242301,
+  "firstEndPos" : 242436,
+  "secondEndPos" : 242316
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  <remarks>",
+  "secondLabel" : "///  <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242445,
+  "secondPos" : 242325,
+  "firstEndPos" : 242459,
+  "secondEndPos" : 242339
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  This could take a while for very large list",
+  "secondLabel" : "///  This could take a while for very large list",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242468,
+  "secondPos" : 242348,
+  "firstEndPos" : 242516,
+  "secondEndPos" : 242396
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  sizes.",
+  "secondLabel" : "///  sizes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242525,
+  "secondPos" : 242405,
+  "firstEndPos" : 242536,
+  "secondEndPos" : 242416
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///  </remarks>",
+  "secondLabel" : "///  </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 242545,
+  "secondPos" : 242425,
   "firstEndPos" : 242560,
   "secondEndPos" : 242440
 }, {
@@ -525152,12 +526527,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Elements in the source list starting with 0 and then\n        /// every i+stride. If the stride is negative then the scan\n        /// is backwards producing an inverted result.\n        /// Only those elements that are also in the specified\n        /// range are included in the result.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Elements in the source list starting with 0 and then\n        /// every i+stride. If the stride is negative then the scan\n        /// is backwards producing an inverted result.\n        /// Only those elements that are also in the specified\n        /// range are included in the result.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 244389,
   "secondPos" : 244269,
+  "firstEndPos" : 244402,
+  "secondEndPos" : 244282
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Elements in the source list starting with 0 and then",
+  "secondLabel" : "/// Elements in the source list starting with 0 and then",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244411,
+  "secondPos" : 244291,
+  "firstEndPos" : 244467,
+  "secondEndPos" : 244347
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// every i+stride. If the stride is negative then the scan",
+  "secondLabel" : "/// every i+stride. If the stride is negative then the scan",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244476,
+  "secondPos" : 244356,
+  "firstEndPos" : 244535,
+  "secondEndPos" : 244415
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// is backwards producing an inverted result.",
+  "secondLabel" : "/// is backwards producing an inverted result.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244544,
+  "secondPos" : 244424,
+  "firstEndPos" : 244590,
+  "secondEndPos" : 244470
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Only those elements that are also in the specified",
+  "secondLabel" : "/// Only those elements that are also in the specified",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244599,
+  "secondPos" : 244479,
+  "firstEndPos" : 244653,
+  "secondEndPos" : 244533
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// range are included in the result.",
+  "secondLabel" : "/// range are included in the result.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244662,
+  "secondPos" : 244542,
+  "firstEndPos" : 244699,
+  "secondEndPos" : 244579
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 244708,
+  "secondPos" : 244588,
   "firstEndPos" : 244722,
   "secondEndPos" : 244602
 }, {
@@ -532588,12 +534029,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Insert the list identified by <src> into the\n        /// list designated by <dest> such that the first\n        /// new element has the index specified by <index>\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Insert the list identified by <src> into the\n        /// list designated by <dest> such that the first\n        /// new element has the index specified by <index>\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 247566,
   "secondPos" : 247446,
+  "firstEndPos" : 247579,
+  "secondEndPos" : 247459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Insert the list identified by <src> into the",
+  "secondLabel" : "/// Insert the list identified by <src> into the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 247588,
+  "secondPos" : 247468,
+  "firstEndPos" : 247636,
+  "secondEndPos" : 247516
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// list designated by <dest> such that the first",
+  "secondLabel" : "/// list designated by <dest> such that the first",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 247645,
+  "secondPos" : 247525,
+  "firstEndPos" : 247694,
+  "secondEndPos" : 247574
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// new element has the index specified by <index>",
+  "secondLabel" : "/// new element has the index specified by <index>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 247703,
+  "secondPos" : 247583,
+  "firstEndPos" : 247753,
+  "secondEndPos" : 247633
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 247762,
+  "secondPos" : 247642,
   "firstEndPos" : 247776,
   "secondEndPos" : 247656
 }, {
@@ -534997,12 +536482,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the index of the first occurrence of test\n        /// in src.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns the index of the first occurrence of test\n        /// in src.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 248845,
   "secondPos" : 248725,
+  "firstEndPos" : 248858,
+  "secondEndPos" : 248738
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the index of the first occurrence of test",
+  "secondLabel" : "/// Returns the index of the first occurrence of test",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 248867,
+  "secondPos" : 248747,
+  "firstEndPos" : 248920,
+  "secondEndPos" : 248800
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// in src.",
+  "secondLabel" : "/// in src.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 248929,
+  "secondPos" : 248809,
+  "firstEndPos" : 248940,
+  "secondEndPos" : 248820
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 248949,
+  "secondPos" : 248829,
   "firstEndPos" : 248963,
   "secondEndPos" : 248843
 }, {
@@ -619070,12 +620588,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// According to http://lslwiki.net/lslwiki/wakka.php?wakka=llGetAgentSize\n        /// only the height of avatars vary and that says:- \n        /// Width (x) and depth (y) are constant. (0.45m and 0.6m respectively).\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// According to http://lslwiki.net/lslwiki/wakka.php?wakka=llGetAgentSize\n        /// only the height of avatars vary and that says:- \n        /// Width (x) and depth (y) are constant. (0.45m and 0.6m respectively).\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 283632,
   "secondPos" : 283498,
+  "firstEndPos" : 283645,
+  "secondEndPos" : 283511
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// According to http://lslwiki.net/lslwiki/wakka.php?wakka=llGetAgentSize",
+  "secondLabel" : "/// According to http://lslwiki.net/lslwiki/wakka.php?wakka=llGetAgentSize",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 283654,
+  "secondPos" : 283520,
+  "firstEndPos" : 283728,
+  "secondEndPos" : 283594
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// only the height of avatars vary and that says:- ",
+  "secondLabel" : "/// only the height of avatars vary and that says:- ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 283737,
+  "secondPos" : 283603,
+  "firstEndPos" : 283789,
+  "secondEndPos" : 283655
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Width (x) and depth (y) are constant. (0.45m and 0.6m respectively).",
+  "secondLabel" : "/// Width (x) and depth (y) are constant. (0.45m and 0.6m respectively).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 283798,
+  "secondPos" : 283664,
+  "firstEndPos" : 283870,
+  "secondEndPos" : 283736
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 283879,
+  "secondPos" : 283745,
   "firstEndPos" : 283893,
   "secondEndPos" : 283759
 }, {
@@ -633953,12 +635515,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Returns the value reported in the client Statistics window\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Returns the value reported in the client Statistics window\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 290533,
   "secondPos" : 290399,
+  "firstEndPos" : 290546,
+  "secondEndPos" : 290412
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the value reported in the client Statistics window",
+  "secondLabel" : "/// Returns the value reported in the client Statistics window",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 290555,
+  "secondPos" : 290421,
+  "firstEndPos" : 290617,
+  "secondEndPos" : 290483
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 290626,
+  "secondPos" : 290492,
   "firstEndPos" : 290640,
   "secondEndPos" : 290506
 }, {
@@ -701402,6 +702986,50 @@
   "secondPos" : 320634,
   "firstEndPos" : 320853,
   "secondEndPos" : 320635
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 320863,
+  "secondPos" : 320645,
+  "firstEndPos" : 320876,
+  "secondEndPos" : 320658
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is a depecated function so this just replicates the result of",
+  "secondLabel" : "/// This is a depecated function so this just replicates the result of",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 320885,
+  "secondPos" : 320667,
+  "firstEndPos" : 320955,
+  "secondEndPos" : 320737
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// invoking it in SL",
+  "secondLabel" : "/// invoking it in SL",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 320964,
+  "secondPos" : 320746,
+  "firstEndPos" : 320985,
+  "secondEndPos" : 320767
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 320994,
+  "secondPos" : 320776,
+  "firstEndPos" : 321008,
+  "secondEndPos" : 320790
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
@@ -829962,12 +831590,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Assign a single material value.  Based on the values passed we'll either set (or clear) the materials for a SOP.\n        /// </summary>\n        /// <param name=\"sop\">The SOP being affected.</param>\n        /// <param name=\"face\">The face to assign, or -1 if the default texture is being set.</param>\n        /// <param name=\"id\">The ID assigned to this material.  Setting a Zero UUID clears it.</param>\n        /// <param name=\"material\">If not null, the material to set.  Otherwise we are clearing.</param>",
-  "secondLabel" : "/// <summary>\n        /// Assign a single material value.  Based on the values passed we'll either set (or clear) the materials for a SOP.\n        /// </summary>\n        /// <param name=\"sop\">The SOP being affected.</param>\n        /// <param name=\"face\">The face to assign, or -1 if the default texture is being set.</param>\n        /// <param name=\"id\">The ID assigned to this material.  Setting a Zero UUID clears it.</param>\n        /// <param name=\"material\">If not null, the material to set.  Otherwise we are clearing.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 378575,
   "secondPos" : 378421,
+  "firstEndPos" : 378588,
+  "secondEndPos" : 378434
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Assign a single material value.  Based on the values passed we'll either set (or clear) the materials for a SOP.",
+  "secondLabel" : "/// Assign a single material value.  Based on the values passed we'll either set (or clear) the materials for a SOP.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 378597,
+  "secondPos" : 378443,
+  "firstEndPos" : 378713,
+  "secondEndPos" : 378559
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 378722,
+  "secondPos" : 378568,
+  "firstEndPos" : 378736,
+  "secondEndPos" : 378582
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sop\">The SOP being affected.</param>",
+  "secondLabel" : "/// <param name=\"sop\">The SOP being affected.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 378745,
+  "secondPos" : 378591,
+  "firstEndPos" : 378798,
+  "secondEndPos" : 378644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"face\">The face to assign, or -1 if the default texture is being set.</param>",
+  "secondLabel" : "/// <param name=\"face\">The face to assign, or -1 if the default texture is being set.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 378807,
+  "secondPos" : 378653,
+  "firstEndPos" : 378900,
+  "secondEndPos" : 378746
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"id\">The ID assigned to this material.  Setting a Zero UUID clears it.</param>",
+  "secondLabel" : "/// <param name=\"id\">The ID assigned to this material.  Setting a Zero UUID clears it.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 378909,
+  "secondPos" : 378755,
+  "firstEndPos" : 379003,
+  "secondEndPos" : 378849
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"material\">If not null, the material to set.  Otherwise we are clearing.</param>",
+  "secondLabel" : "/// <param name=\"material\">If not null, the material to set.  Otherwise we are clearing.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 379012,
+  "secondPos" : 378858,
   "firstEndPos" : 379108,
   "secondEndPos" : 378954
 }, {
@@ -842458,12 +844152,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetRot\n        /// http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation\n        /// Also tested in sl in regards to the behaviour in attachments/mouselook\n        /// In the root prim:-\n        ///     Returns the object rotation if not attached\n        ///     Returns the avatars rotation if attached\n        ///     Returns the camera rotation if attached and the avatar is in mouselook\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetRot\n        /// http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation\n        /// Also tested in sl in regards to the behaviour in attachments/mouselook\n        /// In the root prim:-\n        ///     Returns the object rotation if not attached\n        ///     Returns the avatars rotation if attached\n        ///     Returns the camera rotation if attached and the avatar is in mouselook\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 384338,
   "secondPos" : 384184,
+  "firstEndPos" : 384351,
+  "secondEndPos" : 384197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetRot",
+  "secondLabel" : "/// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetRot",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384360,
+  "secondPos" : 384206,
+  "firstEndPos" : 384415,
+  "secondEndPos" : 384261
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation",
+  "secondLabel" : "/// http://lslwiki.net/lslwiki/wakka.php?wakka=ChildRotation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384424,
+  "secondPos" : 384270,
+  "firstEndPos" : 384484,
+  "secondEndPos" : 384330
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Also tested in sl in regards to the behaviour in attachments/mouselook",
+  "secondLabel" : "/// Also tested in sl in regards to the behaviour in attachments/mouselook",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384493,
+  "secondPos" : 384339,
+  "firstEndPos" : 384567,
+  "secondEndPos" : 384413
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// In the root prim:-",
+  "secondLabel" : "/// In the root prim:-",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384576,
+  "secondPos" : 384422,
+  "firstEndPos" : 384598,
+  "secondEndPos" : 384444
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Returns the object rotation if not attached",
+  "secondLabel" : "///     Returns the object rotation if not attached",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384607,
+  "secondPos" : 384453,
+  "firstEndPos" : 384658,
+  "secondEndPos" : 384504
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Returns the avatars rotation if attached",
+  "secondLabel" : "///     Returns the avatars rotation if attached",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384667,
+  "secondPos" : 384513,
+  "firstEndPos" : 384715,
+  "secondEndPos" : 384561
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///     Returns the camera rotation if attached and the avatar is in mouselook",
+  "secondLabel" : "///     Returns the camera rotation if attached and the avatar is in mouselook",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384724,
+  "secondPos" : 384570,
+  "firstEndPos" : 384802,
+  "secondEndPos" : 384648
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 384811,
+  "secondPos" : 384657,
   "firstEndPos" : 384825,
   "secondEndPos" : 384671
 }, {
@@ -855020,12 +856802,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// A partial implementation.\n        /// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetBoundingBox\n        /// So far only valid for standing/flying/ground sitting avatars and single prim objects.\n        /// If the object has multiple prims and/or a sitting avatar then the bounding\n        /// box is for the root prim only.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// A partial implementation.\n        /// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetBoundingBox\n        /// So far only valid for standing/flying/ground sitting avatars and single prim objects.\n        /// If the object has multiple prims and/or a sitting avatar then the bounding\n        /// box is for the root prim only.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 390233,
   "secondPos" : 390079,
+  "firstEndPos" : 390246,
+  "secondEndPos" : 390092
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A partial implementation.",
+  "secondLabel" : "/// A partial implementation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 390255,
+  "secondPos" : 390101,
+  "firstEndPos" : 390284,
+  "secondEndPos" : 390130
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetBoundingBox",
+  "secondLabel" : "/// http://lslwiki.net/lslwiki/wakka.php?wakka=llGetBoundingBox",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 390293,
+  "secondPos" : 390139,
+  "firstEndPos" : 390356,
+  "secondEndPos" : 390202
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// So far only valid for standing/flying/ground sitting avatars and single prim objects.",
+  "secondLabel" : "/// So far only valid for standing/flying/ground sitting avatars and single prim objects.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 390365,
+  "secondPos" : 390211,
+  "firstEndPos" : 390454,
+  "secondEndPos" : 390300
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If the object has multiple prims and/or a sitting avatar then the bounding",
+  "secondLabel" : "/// If the object has multiple prims and/or a sitting avatar then the bounding",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 390463,
+  "secondPos" : 390309,
+  "firstEndPos" : 390541,
+  "secondEndPos" : 390387
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// box is for the root prim only.",
+  "secondLabel" : "/// box is for the root prim only.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 390550,
+  "secondPos" : 390396,
+  "firstEndPos" : 390584,
+  "secondEndPos" : 390430
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 390593,
+  "secondPos" : 390439,
   "firstEndPos" : 390607,
   "secondEndPos" : 390453
 }, {
@@ -1018797,6 +1020645,127 @@
   "firstEndPos" : 465247,
   "secondEndPos" : 465055
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465257,
+  "secondPos" : 465065,
+  "firstEndPos" : 465270,
+  "secondEndPos" : 465078
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// illListReplaceList removes the sub-list defined by the inclusive indices",
+  "secondLabel" : "/// illListReplaceList removes the sub-list defined by the inclusive indices",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465279,
+  "secondPos" : 465087,
+  "firstEndPos" : 465355,
+  "secondEndPos" : 465163
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// start and end and inserts the src list in its place. The inclusive",
+  "secondLabel" : "/// start and end and inserts the src list in its place. The inclusive",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465364,
+  "secondPos" : 465172,
+  "firstEndPos" : 465434,
+  "secondEndPos" : 465242
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// nature of the indices means that at least one element must be deleted",
+  "secondLabel" : "/// nature of the indices means that at least one element must be deleted",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465443,
+  "secondPos" : 465251,
+  "firstEndPos" : 465516,
+  "secondEndPos" : 465324
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// if the indices are within the bounds of the existing list. I.e. 2,2",
+  "secondLabel" : "/// if the indices are within the bounds of the existing list. I.e. 2,2",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465525,
+  "secondPos" : 465333,
+  "firstEndPos" : 465596,
+  "secondEndPos" : 465404
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// will remove the element at index 2 and replace it with the source",
+  "secondLabel" : "/// will remove the element at index 2 and replace it with the source",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465605,
+  "secondPos" : 465413,
+  "firstEndPos" : 465674,
+  "secondEndPos" : 465482
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// list. Both indices may be negative, with the usual interpretation. An",
+  "secondLabel" : "/// list. Both indices may be negative, with the usual interpretation. An",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465683,
+  "secondPos" : 465491,
+  "firstEndPos" : 465756,
+  "secondEndPos" : 465564
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// interesting case is where end is lower than start. As these indices",
+  "secondLabel" : "/// interesting case is where end is lower than start. As these indices",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465765,
+  "secondPos" : 465573,
+  "firstEndPos" : 465836,
+  "secondEndPos" : 465644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// bound the list to be removed, then 0->end, and start->lim are removed",
+  "secondLabel" : "/// bound the list to be removed, then 0->end, and start->lim are removed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465845,
+  "secondPos" : 465653,
+  "firstEndPos" : 465918,
+  "secondEndPos" : 465726
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// and the source list is added as a suffix.",
+  "secondLabel" : "/// and the source list is added as a suffix.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465927,
+  "secondPos" : 465735,
+  "firstEndPos" : 465972,
+  "secondEndPos" : 465780
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 465981,
+  "secondPos" : 465789,
+  "firstEndPos" : 465995,
+  "secondEndPos" : 465803
+}, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
   "firstLabel" : "",
@@ -1061611,12 +1063580,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The SL implementation does nothing, it is deprecated\n        /// This duplicates SL\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The SL implementation does nothing, it is deprecated\n        /// This duplicates SL\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 489489,
   "secondPos" : 489287,
+  "firstEndPos" : 489502,
+  "secondEndPos" : 489300
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SL implementation does nothing, it is deprecated",
+  "secondLabel" : "/// The SL implementation does nothing, it is deprecated",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 489511,
+  "secondPos" : 489309,
+  "firstEndPos" : 489567,
+  "secondEndPos" : 489365
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This duplicates SL",
+  "secondLabel" : "/// This duplicates SL",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 489576,
+  "secondPos" : 489374,
+  "firstEndPos" : 489598,
+  "secondEndPos" : 489396
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 489607,
+  "secondPos" : 489405,
   "firstEndPos" : 489621,
   "secondEndPos" : 489419
 }, {
@@ -1061787,12 +1063789,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The SL implementation shouts an error, it is deprecated\n        /// This duplicates SL\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The SL implementation shouts an error, it is deprecated\n        /// This duplicates SL\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 489743,
   "secondPos" : 489541,
+  "firstEndPos" : 489756,
+  "secondEndPos" : 489554
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SL implementation shouts an error, it is deprecated",
+  "secondLabel" : "/// The SL implementation shouts an error, it is deprecated",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 489765,
+  "secondPos" : 489563,
+  "firstEndPos" : 489824,
+  "secondEndPos" : 489622
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This duplicates SL",
+  "secondLabel" : "/// This duplicates SL",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 489833,
+  "secondPos" : 489631,
+  "firstEndPos" : 489855,
+  "secondEndPos" : 489653
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 489864,
+  "secondPos" : 489662,
   "firstEndPos" : 489878,
   "secondEndPos" : 489676
 }, {
@@ -1157157,12 +1159192,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called by the script engine for internal errors\n        /// </summary>\n        /// <param name=\"msg\"></param>",
-  "secondLabel" : "/// <summary>\n        /// Called by the script engine for internal errors\n        /// </summary>\n        /// <param name=\"msg\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 532740,
   "secondPos" : 532538,
+  "firstEndPos" : 532753,
+  "secondEndPos" : 532551
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by the script engine for internal errors",
+  "secondLabel" : "/// Called by the script engine for internal errors",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 532762,
+  "secondPos" : 532560,
+  "firstEndPos" : 532813,
+  "secondEndPos" : 532611
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 532822,
+  "secondPos" : 532620,
+  "firstEndPos" : 532836,
+  "secondEndPos" : 532634
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"msg\"></param>",
+  "secondLabel" : "/// <param name=\"msg\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 532845,
+  "secondPos" : 532643,
   "firstEndPos" : 532875,
   "secondEndPos" : 532673
 }, {
@@ -1174438,12 +1176506,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Does a lookup of the given avatar name and returns the user UUID if it exists,\n        /// this is defined as a long system call so results are returned through the sysreturn\n        /// interface\n        /// </summary>\n        /// <param name=\"firstname\">Avatar first name</param>\n        /// <param name=\"lastname\">Avatar last name</param>",
-  "secondLabel" : "/// <summary>\n        /// Does a lookup of the given avatar name and returns the user UUID if it exists,\n        /// this is defined as a long system call so results are returned through the sysreturn\n        /// interface\n        /// </summary>\n        /// <param name=\"firstname\">Avatar first name</param>\n        /// <param name=\"lastname\">Avatar last name</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 540216,
   "secondPos" : 539971,
+  "firstEndPos" : 540229,
+  "secondEndPos" : 539984
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Does a lookup of the given avatar name and returns the user UUID if it exists,",
+  "secondLabel" : "/// Does a lookup of the given avatar name and returns the user UUID if it exists,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 540238,
+  "secondPos" : 539993,
+  "firstEndPos" : 540320,
+  "secondEndPos" : 540075
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// this is defined as a long system call so results are returned through the sysreturn",
+  "secondLabel" : "/// this is defined as a long system call so results are returned through the sysreturn",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 540329,
+  "secondPos" : 540084,
+  "firstEndPos" : 540416,
+  "secondEndPos" : 540171
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// interface",
+  "secondLabel" : "/// interface",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 540425,
+  "secondPos" : 540180,
+  "firstEndPos" : 540438,
+  "secondEndPos" : 540193
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 540447,
+  "secondPos" : 540202,
+  "firstEndPos" : 540461,
+  "secondEndPos" : 540216
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"firstname\">Avatar first name</param>",
+  "secondLabel" : "/// <param name=\"firstname\">Avatar first name</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 540470,
+  "secondPos" : 540225,
+  "firstEndPos" : 540523,
+  "secondEndPos" : 540278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"lastname\">Avatar last name</param>",
+  "secondLabel" : "/// <param name=\"lastname\">Avatar last name</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 540532,
+  "secondPos" : 540287,
   "firstEndPos" : 540583,
   "secondEndPos" : 540338
 }, {
@@ -1176638,12 +1178772,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates a new notecard in the inventory of the given prim\n        /// </summary>\n        /// <param name=\"notecardName\">Name of the inventory note card</param>\n        /// <param name=\"contents\">A string to contain in the notecard</param>",
-  "secondLabel" : "/// <summary>\n        /// Creates a new notecard in the inventory of the given prim\n        /// </summary>\n        /// <param name=\"notecardName\">Name of the inventory note card</param>\n        /// <param name=\"contents\">A string to contain in the notecard</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 541598,
   "secondPos" : 541353,
+  "firstEndPos" : 541611,
+  "secondEndPos" : 541366
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new notecard in the inventory of the given prim",
+  "secondLabel" : "/// Creates a new notecard in the inventory of the given prim",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 541620,
+  "secondPos" : 541375,
+  "firstEndPos" : 541681,
+  "secondEndPos" : 541436
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 541690,
+  "secondPos" : 541445,
+  "firstEndPos" : 541704,
+  "secondEndPos" : 541459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"notecardName\">Name of the inventory note card</param>",
+  "secondLabel" : "/// <param name=\"notecardName\">Name of the inventory note card</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 541713,
+  "secondPos" : 541468,
+  "firstEndPos" : 541783,
+  "secondEndPos" : 541538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"contents\">A string to contain in the notecard</param>",
+  "secondLabel" : "/// <param name=\"contents\">A string to contain in the notecard</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 541792,
+  "secondPos" : 541547,
   "firstEndPos" : 541862,
   "secondEndPos" : 541617
 }, {
@@ -1519057,12 +1521235,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Timeout in seconds before we purge notecards from the cache\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Timeout in seconds before we purge notecards from the cache\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 680687,
   "secondPos" : 680434,
+  "firstEndPos" : 680700,
+  "secondEndPos" : 680447
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Timeout in seconds before we purge notecards from the cache",
+  "secondLabel" : "/// Timeout in seconds before we purge notecards from the cache",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 680709,
+  "secondPos" : 680456,
+  "firstEndPos" : 680772,
+  "secondEndPos" : 680519
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 680781,
+  "secondPos" : 680528,
   "firstEndPos" : 680795,
   "secondEndPos" : 680542
 }, {
@@ -1535139,12 +1537339,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// this must be done in the script engine thread to avoid race conditions\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// this must be done in the script engine thread to avoid race conditions\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 686731,
   "secondPos" : 686478,
+  "firstEndPos" : 686744,
+  "secondEndPos" : 686491
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// this must be done in the script engine thread to avoid race conditions",
+  "secondLabel" : "/// this must be done in the script engine thread to avoid race conditions",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 686753,
+  "secondPos" : 686500,
+  "firstEndPos" : 686827,
+  "secondEndPos" : 686574
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 686836,
+  "secondPos" : 686583,
   "firstEndPos" : 686850,
   "secondEndPos" : 686597
 }, {

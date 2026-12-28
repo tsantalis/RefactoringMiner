@@ -124,7 +124,14 @@ public class CommentsMovedBetweenElements {
 			correspondingLocations.put(attributeDiff.getRemovedAttribute().getLocationInfo(), attributeDiff.getAddedAttribute().getLocationInfo());
 		}
 		for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
-			addLeftovers(leadingComments(mapper.getContainer1()), leadingComments(mapper.getContainer2()));
+			//the comments matched by the mapper itself are not left, i.e., /// <param name="scene"> -> /// <param name="loadingScene"> of a renamed parameter
+			List<UMLComment> comments1 = leadingComments(mapper.getContainer1());
+			List<UMLComment> comments2 = leadingComments(mapper.getContainer2());
+			for(Pair<UMLComment, UMLComment> pair : mapper.getCommentListDiff().getCommonComments()) {
+				comments1.remove(pair.getLeft());
+				comments2.remove(pair.getRight());
+			}
+			addLeftovers(comments1, comments2);
 			correspondingLocations.put(mapper.getContainer1().getLocationInfo(), mapper.getContainer2().getLocationInfo());
 		}
 		for(UMLEnumConstant enumConstant : classDiff.getRemovedEnumConstants()) {

@@ -419,12 +419,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Spatial Mapping Observer states.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Spatial Mapping Observer states.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 284,
   "secondPos" : 298,
+  "firstEndPos" : 297,
+  "secondEndPos" : 311
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Spatial Mapping Observer states.",
+  "secondLabel" : "/// Spatial Mapping Observer states.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 302,
+  "secondPos" : 316,
+  "firstEndPos" : 338,
+  "secondEndPos" : 352
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 343,
+  "secondPos" : 357,
   "firstEndPos" : 357,
   "secondEndPos" : 371
 }, {
@@ -505,6 +527,39 @@
   "firstEndPos" : 394,
   "secondEndPos" : 408
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 403,
+  "secondPos" : 417,
+  "firstEndPos" : 416,
+  "secondEndPos" : 430
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SurfaceObserver is currently running.",
+  "secondLabel" : "/// The SurfaceObserver is currently running.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 425,
+  "secondPos" : 439,
+  "firstEndPos" : 470,
+  "secondEndPos" : 484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 479,
+  "secondPos" : 493,
+  "firstEndPos" : 493,
+  "secondEndPos" : 507
+}, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
   "firstLabel" : "",
@@ -559,6 +614,39 @@
   "secondPos" : 527,
   "firstEndPos" : 514,
   "secondEndPos" : 528
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 524,
+  "secondPos" : 538,
+  "firstEndPos" : 537,
+  "secondEndPos" : 551
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SurfaceObserver is currently idle.",
+  "secondLabel" : "/// The SurfaceObserver is currently idle.",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 546,
+  "secondPos" : 560,
+  "firstEndPos" : 588,
+  "secondEndPos" : 602
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "enum_member_declaration_list",
+  "secondParentType" : "enum_member_declaration_list",
+  "firstPos" : 597,
+  "secondPos" : 611,
+  "firstEndPos" : 611,
+  "secondEndPos" : 625
 }, {
   "firstType" : "enum_member_declaration",
   "secondType" : "enum_member_declaration",
@@ -617,12 +705,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// The SpatialMappingObserver class encapsulates the SurfaceObserver into an easy to use\n    /// object that handles managing the observed surfaces and the rendering of surface geometry.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// The SpatialMappingObserver class encapsulates the SurfaceObserver into an easy to use\n    /// object that handles managing the observed surfaces and the rendering of surface geometry.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 643,
   "secondPos" : 657,
+  "firstEndPos" : 656,
+  "secondEndPos" : 670
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The SpatialMappingObserver class encapsulates the SurfaceObserver into an easy to use",
+  "secondLabel" : "/// The SpatialMappingObserver class encapsulates the SurfaceObserver into an easy to use",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 661,
+  "secondPos" : 675,
+  "firstEndPos" : 750,
+  "secondEndPos" : 764
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// object that handles managing the observed surfaces and the rendering of surface geometry.",
+  "secondLabel" : "/// object that handles managing the observed surfaces and the rendering of surface geometry.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 755,
+  "secondPos" : 769,
+  "firstEndPos" : 848,
+  "secondEndPos" : 862
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 853,
+  "secondPos" : 867,
   "firstEndPos" : 867,
   "secondEndPos" : 881
 }, {
@@ -1563,12 +1684,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Indicates the current state of the Surface Observer.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Indicates the current state of the Surface Observer.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1683,
   "secondPos" : 1331,
+  "firstEndPos" : 1696,
+  "secondEndPos" : 1344
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Indicates the current state of the Surface Observer.",
+  "secondLabel" : "/// Indicates the current state of the Surface Observer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1705,
+  "secondPos" : 1353,
+  "firstEndPos" : 1761,
+  "secondEndPos" : 1409
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1770,
+  "secondPos" : 1418,
   "firstEndPos" : 1784,
   "secondEndPos" : 1432
 }, {
@@ -1750,12 +1893,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Our Surface Observer object for generating/updating Spatial Mapping data.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Our Surface Observer object for generating/updating Spatial Mapping data.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1860,
   "secondPos" : 1508,
+  "firstEndPos" : 1873,
+  "secondEndPos" : 1521
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Our Surface Observer object for generating/updating Spatial Mapping data.",
+  "secondLabel" : "/// Our Surface Observer object for generating/updating Spatial Mapping data.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1882,
+  "secondPos" : 1530,
+  "firstEndPos" : 1959,
+  "secondEndPos" : 1607
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1968,
+  "secondPos" : 1616,
   "firstEndPos" : 1982,
   "secondEndPos" : 1630
 }, {
@@ -1849,12 +2014,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// A queue of SurfaceData objects. SurfaceData objects are sent to the\n        /// SurfaceObserver to generate meshes of the environment.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// A queue of surfaces that need their meshes created (or updated).\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2915,
   "secondPos" : 1682,
+  "firstEndPos" : 2928,
+  "secondEndPos" : 1695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A queue of SurfaceData objects. SurfaceData objects are sent to the",
+  "secondLabel" : "/// A queue of surfaces that need their meshes created (or updated).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2937,
+  "secondPos" : 1704,
+  "firstEndPos" : 3008,
+  "secondEndPos" : 1772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3084,
+  "secondPos" : 1781,
   "firstEndPos" : 3098,
   "secondEndPos" : 1795
 }, {
@@ -2135,12 +2322,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Used to track when the Observer was last updated.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Used to track when the Observer was last updated.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3188,
+  "secondPos" : 1890,
+  "firstEndPos" : 3201,
+  "secondEndPos" : 1903
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// To prevent too many meshes from being generated at the same time, we will",
+  "secondLabel" : "/// To prevent too many meshes from being generated at the same time, we will",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3210,
+  "secondPos" : 1912,
+  "firstEndPos" : 3287,
+  "secondEndPos" : 1989
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// only request one mesh to be created at a time.  This variable will track",
+  "secondLabel" : "/// only request one mesh to be created at a time.  This variable will track",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3296,
+  "secondPos" : 1998,
+  "firstEndPos" : 3372,
+  "secondEndPos" : 2074
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// if a mesh creation request is in flight.",
+  "secondLabel" : "/// if a mesh creation request is in flight.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3381,
+  "secondPos" : 2083,
+  "firstEndPos" : 3425,
+  "secondEndPos" : 2127
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3434,
+  "secondPos" : 2136,
+  "firstEndPos" : 3448,
+  "secondEndPos" : 2150
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3511,
   "secondPos" : 2222,
+  "firstEndPos" : 3524,
+  "secondEndPos" : 2235
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Used to track when the Observer was last updated.",
+  "secondLabel" : "/// Used to track when the Observer was last updated.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3533,
+  "secondPos" : 2244,
+  "firstEndPos" : 3586,
+  "secondEndPos" : 2297
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3595,
+  "secondPos" : 2306,
   "firstEndPos" : 3609,
   "secondEndPos" : 2320
 }, {
@@ -2586,12 +2850,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called once per frame.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called once per frame.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3793,
   "secondPos" : 2504,
+  "firstEndPos" : 3806,
+  "secondEndPos" : 2517
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called once per frame.",
+  "secondLabel" : "/// Called once per frame.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3815,
+  "secondPos" : 2526,
+  "firstEndPos" : 3841,
+  "secondEndPos" : 2552
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3850,
+  "secondPos" : 2561,
   "firstEndPos" : 3864,
   "secondEndPos" : 2575
 }, {
@@ -3807,12 +4093,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Starts the Surface Observer.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Starts the Surface Observer.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5224,
   "secondPos" : 4708,
+  "firstEndPos" : 5237,
+  "secondEndPos" : 4721
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Starts the Surface Observer.",
+  "secondLabel" : "/// Starts the Surface Observer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5246,
+  "secondPos" : 4730,
+  "firstEndPos" : 5278,
+  "secondEndPos" : 4762
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5287,
+  "secondPos" : 4771,
   "firstEndPos" : 5301,
   "secondEndPos" : 4785
 }, {
@@ -4874,12 +5182,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Stops the Surface Observer.\n        /// </summary>\n        /// <remarks>Sets the Surface Observer state to ObserverStates.Stopped.</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Stops the Surface Observer.\n        /// </summary>\n        /// <remarks>Sets the Surface Observer state to ObserverStates.Stopped.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5840,
   "secondPos" : 5324,
+  "firstEndPos" : 5853,
+  "secondEndPos" : 5337
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stops the Surface Observer.",
+  "secondLabel" : "/// Stops the Surface Observer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5862,
+  "secondPos" : 5346,
+  "firstEndPos" : 5893,
+  "secondEndPos" : 5377
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5902,
+  "secondPos" : 5386,
+  "firstEndPos" : 5916,
+  "secondEndPos" : 5400
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Sets the Surface Observer state to ObserverStates.Stopped.</remarks>",
+  "secondLabel" : "/// <remarks>Sets the Surface Observer state to ObserverStates.Stopped.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5925,
+  "secondPos" : 5409,
   "firstEndPos" : 6006,
   "secondEndPos" : 5490
 }, {
@@ -5424,12 +5765,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Cleans up all memory and objects associated with the observer.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Cleans up all memory and objects associated with the observer.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6267,
   "secondPos" : 5825,
+  "firstEndPos" : 6280,
+  "secondEndPos" : 5838
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Cleans up all memory and objects associated with the observer.",
+  "secondLabel" : "/// Cleans up all memory and objects associated with the observer.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6289,
+  "secondPos" : 5847,
+  "firstEndPos" : 6355,
+  "secondEndPos" : 5913
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6364,
+  "secondPos" : 5922,
   "firstEndPos" : 6378,
   "secondEndPos" : 5936
 }, {
@@ -5930,12 +6293,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Can be called to override the default origin for the observed volume.  Can only be called while observer has been started.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Can be called to override the default origin for the observed volume.  Can only be called while observer has been started.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7470,
   "secondPos" : 6313,
+  "firstEndPos" : 7483,
+  "secondEndPos" : 6326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Can be called to override the default origin for the observed volume.  Can only be called while observer has been started.",
+  "secondLabel" : "/// Can be called to override the default origin for the observed volume.  Can only be called while observer has been started.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7492,
+  "secondPos" : 6335,
+  "firstEndPos" : 7618,
+  "secondEndPos" : 6461
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7627,
+  "secondPos" : 6470,
   "firstEndPos" : 7641,
   "secondEndPos" : 6484
 }, {
@@ -6601,12 +6986,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Handles the SurfaceObserver's OnDataReady event.\n        /// </summary>\n        /// <param name=\"cookedData\">Struct containing output data.</param>\n        /// <param name=\"outputWritten\">Set to true if output has been written.</param>\n        /// <param name=\"elapsedCookTimeSeconds\">Seconds between mesh cook request and propagation of this event.</param>",
-  "secondLabel" : "/// <summary>\n        /// Handles the SurfaceObserver's OnDataReady event.\n        /// </summary>\n        /// <param name=\"cookedData\">Struct containing output data.</param>\n        /// <param name=\"outputWritten\">Set to true if output has been written.</param>\n        /// <param name=\"elapsedCookTimeSeconds\">Seconds between mesh cook request and propagation of this event.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7970,
   "secondPos" : 6813,
+  "firstEndPos" : 7983,
+  "secondEndPos" : 6826
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handles the SurfaceObserver's OnDataReady event.",
+  "secondLabel" : "/// Handles the SurfaceObserver's OnDataReady event.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7992,
+  "secondPos" : 6835,
+  "firstEndPos" : 8044,
+  "secondEndPos" : 6887
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8053,
+  "secondPos" : 6896,
+  "firstEndPos" : 8067,
+  "secondEndPos" : 6910
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"cookedData\">Struct containing output data.</param>",
+  "secondLabel" : "/// <param name=\"cookedData\">Struct containing output data.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8076,
+  "secondPos" : 6919,
+  "firstEndPos" : 8143,
+  "secondEndPos" : 6986
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"outputWritten\">Set to true if output has been written.</param>",
+  "secondLabel" : "/// <param name=\"outputWritten\">Set to true if output has been written.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8152,
+  "secondPos" : 6995,
+  "firstEndPos" : 8231,
+  "secondEndPos" : 7074
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"elapsedCookTimeSeconds\">Seconds between mesh cook request and propagation of this event.</param>",
+  "secondLabel" : "/// <param name=\"elapsedCookTimeSeconds\">Seconds between mesh cook request and propagation of this event.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8240,
+  "secondPos" : 7083,
   "firstEndPos" : 8353,
   "secondEndPos" : 7196
 }, {
@@ -7104,6 +7544,83 @@
   "secondPos" : 9106,
   "firstEndPos" : 9774,
   "secondEndPos" : 9107
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11441,
+  "secondPos" : 9117,
+  "firstEndPos" : 11454,
+  "secondEndPos" : 9130
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handles the SurfaceObserver's OnSurfaceChanged event.",
+  "secondLabel" : "/// Handles the SurfaceObserver's OnSurfaceChanged event.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11463,
+  "secondPos" : 9139,
+  "firstEndPos" : 11520,
+  "secondEndPos" : 9196
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11529,
+  "secondPos" : 9205,
+  "firstEndPos" : 11543,
+  "secondEndPos" : 9219
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"id\">The identifier assigned to the surface which has changed.</param>",
+  "secondLabel" : "/// <param name=\"id\">The identifier assigned to the surface which has changed.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11552,
+  "secondPos" : 9228,
+  "firstEndPos" : 11638,
+  "secondEndPos" : 9314
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"changeType\">The type of change that occurred on the surface.</param>",
+  "secondLabel" : "/// <param name=\"changeType\">The type of change that occurred on the surface.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11647,
+  "secondPos" : 9323,
+  "firstEndPos" : 11732,
+  "secondEndPos" : 9408
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"bounds\">The bounds of the surface.</param>",
+  "secondLabel" : "/// <param name=\"bounds\">The bounds of the surface.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11741,
+  "secondPos" : 9417,
+  "firstEndPos" : 11800,
+  "secondEndPos" : 9476
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"updateTime\">The date and time at which the change occurred.</param>",
+  "secondLabel" : "/// <param name=\"updateTime\">The date and time at which the change occurred.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11809,
+  "secondPos" : 9485,
+  "firstEndPos" : 11893,
+  "secondEndPos" : 9569
 }, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",
@@ -7646,12 +8163,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called when the GameObject is unloaded.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called when the GameObject is unloaded.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 15159,
   "secondPos" : 10588,
+  "firstEndPos" : 15172,
+  "secondEndPos" : 10601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called when the GameObject is unloaded.",
+  "secondLabel" : "/// Called when the GameObject is unloaded.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15181,
+  "secondPos" : 10610,
+  "firstEndPos" : 15224,
+  "secondEndPos" : 10653
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 15233,
+  "secondPos" : 10662,
   "firstEndPos" : 15247,
   "secondEndPos" : 10676
 }, {

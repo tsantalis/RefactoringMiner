@@ -595,12 +595,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Creates the seeded premium user's Stripe customer and subscription.\n/// </summary>\n/// <remarks>\n/// Runs as the last pre-commit step, not as an <see cref=\"IPostCommitStep\"/>, so <see cref=\"BulkCommitter\"/>\n/// writes the user row once with its billing fields, and Stripe is called only after every other pre-commit\n/// step has succeeded. Registered only by <c>RecipeBuilderExtensions.WithStripeUserBilling</c>, never\n/// appended automatically, so a default seed makes no Stripe calls.\n/// </remarks>",
-  "secondLabel" : "/// <summary>\n/// Creates the seeded premium user's Stripe customer and subscription.\n/// </summary>\n/// <remarks>\n/// Runs as the last pre-commit step, not as an <see cref=\"IPostCommitStep\"/>, so <see cref=\"BulkCommitter\"/>\n/// writes the user row once with its billing fields, and Stripe is called only after every other pre-commit\n/// step has succeeded. Registered only by <c>RecipeBuilderMemberExtensions.WithStripeUserBilling</c>, never\n/// appended automatically, so a default seed makes no Stripe calls.\n/// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 140,
   "secondPos" : 140,
+  "firstEndPos" : 153,
+  "secondEndPos" : 153
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates the seeded premium user's Stripe customer and subscription.",
+  "secondLabel" : "/// Creates the seeded premium user's Stripe customer and subscription.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 154,
+  "secondPos" : 154,
+  "firstEndPos" : 225,
+  "secondEndPos" : 225
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 226,
+  "secondPos" : 226,
+  "firstEndPos" : 240,
+  "secondEndPos" : 240
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 241,
+  "secondPos" : 241,
+  "firstEndPos" : 254,
+  "secondEndPos" : 254
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Runs as the last pre-commit step, not as an <see cref=\"IPostCommitStep\"/>, so <see cref=\"BulkCommitter\"/>",
+  "secondLabel" : "/// Runs as the last pre-commit step, not as an <see cref=\"IPostCommitStep\"/>, so <see cref=\"BulkCommitter\"/>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 255,
+  "secondPos" : 255,
+  "firstEndPos" : 364,
+  "secondEndPos" : 364
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// writes the user row once with its billing fields, and Stripe is called only after every other pre-commit",
+  "secondLabel" : "/// writes the user row once with its billing fields, and Stripe is called only after every other pre-commit",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 365,
+  "secondPos" : 365,
+  "firstEndPos" : 473,
+  "secondEndPos" : 473
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// step has succeeded. Registered only by <c>RecipeBuilderExtensions.WithStripeUserBilling</c>, never",
+  "secondLabel" : "/// step has succeeded. Registered only by <c>RecipeBuilderMemberExtensions.WithStripeUserBilling</c>, never",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 474,
+  "secondPos" : 474,
+  "firstEndPos" : 576,
+  "secondEndPos" : 582
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// appended automatically, so a default seed makes no Stripe calls.",
+  "secondLabel" : "/// appended automatically, so a default seed makes no Stripe calls.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 577,
+  "secondPos" : 583,
+  "firstEndPos" : 645,
+  "secondEndPos" : 651
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 646,
+  "secondPos" : 652,
   "firstEndPos" : 660,
   "secondEndPos" : 666
 }, {

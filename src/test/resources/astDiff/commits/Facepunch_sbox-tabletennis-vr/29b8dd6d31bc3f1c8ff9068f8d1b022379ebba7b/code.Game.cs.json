@@ -2498,12 +2498,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Client only\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Client only\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 817,
   "secondPos" : 831,
+  "firstEndPos" : 830,
+  "secondEndPos" : 844
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Client only",
+  "secondLabel" : "/// Client only",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 832,
+  "secondPos" : 846,
+  "firstEndPos" : 847,
+  "secondEndPos" : 861
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 849,
+  "secondPos" : 863,
   "firstEndPos" : 863,
   "secondEndPos" : 877
 }, {

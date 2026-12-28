@@ -1255,12 +1255,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Requests an exhibition and calls the processor, once the exhibition is loaded.\n    /// </summary>\n    /// <param name=\"exhibitionId\">The ID of the exhibition.</param>\n    /// <param name=\"processor\">An Action which processes VREM's response. If null is passed to that action, an error occurred.</param>",
-  "secondLabel" : "/// <summary>\n    /// Requests an exhibition and calls the processor, once the exhibition is loaded.\n    /// </summary>\n    /// <param name=\"exhibitionId\">The ID of the exhibition.</param>\n    /// <param name=\"processor\">An Action which processes VREM's response. If null is passed to that action, an error occurred.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 450,
   "secondPos" : 450,
+  "firstEndPos" : 463,
+  "secondEndPos" : 463
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Requests an exhibition and calls the processor, once the exhibition is loaded.",
+  "secondLabel" : "/// Requests an exhibition and calls the processor, once the exhibition is loaded.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 468,
+  "secondPos" : 468,
+  "firstEndPos" : 550,
+  "secondEndPos" : 550
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 555,
+  "secondPos" : 555,
+  "firstEndPos" : 569,
+  "secondEndPos" : 569
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"exhibitionId\">The ID of the exhibition.</param>",
+  "secondLabel" : "/// <param name=\"exhibitionId\">The ID of the exhibition.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 574,
+  "secondPos" : 574,
+  "firstEndPos" : 638,
+  "secondEndPos" : 638
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"processor\">An Action which processes VREM's response. If null is passed to that action, an error occurred.</param>",
+  "secondLabel" : "/// <param name=\"processor\">An Action which processes VREM's response. If null is passed to that action, an error occurred.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 643,
+  "secondPos" : 643,
   "firstEndPos" : 774,
   "secondEndPos" : 774
 }, {

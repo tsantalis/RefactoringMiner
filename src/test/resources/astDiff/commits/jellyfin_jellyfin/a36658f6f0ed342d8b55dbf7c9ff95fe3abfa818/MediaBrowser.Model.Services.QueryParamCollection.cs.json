@@ -2740,12 +2740,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adds a new query parameter.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adds a new query parameter.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1058,
   "secondPos" : 1058,
+  "firstEndPos" : 1071,
+  "secondEndPos" : 1071
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adds a new query parameter.",
+  "secondLabel" : "/// Adds a new query parameter.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1080,
+  "secondPos" : 1080,
+  "firstEndPos" : 1111,
+  "secondEndPos" : 1111
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1120,
+  "secondPos" : 1120,
   "firstEndPos" : 1134,
   "secondEndPos" : 1134
 }, {
@@ -4841,12 +4863,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Removes all parameters of the given name.\n        /// </summary>\n        /// <returns>The number of parameters that were removed</returns>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\" /> is null.</exception>",
-  "secondLabel" : "/// <summary>\n        /// Removes all parameters of the given name.\n        /// </summary>\n        /// <returns>The number of parameters that were removed</returns>\n        /// <exception cref=\"ArgumentNullException\"><paramref name=\"name\" /> is null.</exception>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1943,
   "secondPos" : 1943,
+  "firstEndPos" : 1956,
+  "secondEndPos" : 1956
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Removes all parameters of the given name.",
+  "secondLabel" : "/// Removes all parameters of the given name.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1965,
+  "secondPos" : 1965,
+  "firstEndPos" : 2010,
+  "secondEndPos" : 2010
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2019,
+  "secondPos" : 2019,
+  "firstEndPos" : 2033,
+  "secondEndPos" : 2033
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The number of parameters that were removed</returns>",
+  "secondLabel" : "/// <returns>The number of parameters that were removed</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2042,
+  "secondPos" : 2042,
+  "firstEndPos" : 2107,
+  "secondEndPos" : 2107
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <exception cref=\"ArgumentNullException\"><paramref name=\"name\" /> is null.</exception>",
+  "secondLabel" : "/// <exception cref=\"ArgumentNullException\"><paramref name=\"name\" /> is null.</exception>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2116,
+  "secondPos" : 2116,
   "firstEndPos" : 2205,
   "secondEndPos" : 2205
 }, {
@@ -10396,12 +10462,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets or sets a query parameter value by name. A query may contain multiple values of the same name\n        /// (i.e. \"x=1&amp;x=2\"), in which case the value is an array, which works for both getting and setting.\n        /// </summary>\n        /// <param name=\"name\">The query parameter name</param>\n        /// <returns>The query parameter value or array of values</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets or sets a query parameter value by name. A query may contain multiple values of the same name\n        /// (i.e. \"x=1&amp;x=2\"), in which case the value is an array, which works for both getting and setting.\n        /// </summary>\n        /// <param name=\"name\">The query parameter name</param>\n        /// <returns>The query parameter value or array of values</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4219,
   "secondPos" : 4219,
+  "firstEndPos" : 4232,
+  "secondEndPos" : 4232
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets or sets a query parameter value by name. A query may contain multiple values of the same name",
+  "secondLabel" : "/// Gets or sets a query parameter value by name. A query may contain multiple values of the same name",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4241,
+  "secondPos" : 4241,
+  "firstEndPos" : 4343,
+  "secondEndPos" : 4343
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// (i.e. \"x=1&amp;x=2\"), in which case the value is an array, which works for both getting and setting.",
+  "secondLabel" : "/// (i.e. \"x=1&amp;x=2\"), in which case the value is an array, which works for both getting and setting.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4352,
+  "secondPos" : 4352,
+  "firstEndPos" : 4456,
+  "secondEndPos" : 4456
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4465,
+  "secondPos" : 4465,
+  "firstEndPos" : 4479,
+  "secondEndPos" : 4479
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"name\">The query parameter name</param>",
+  "secondLabel" : "/// <param name=\"name\">The query parameter name</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4488,
+  "secondPos" : 4488,
+  "firstEndPos" : 4543,
+  "secondEndPos" : 4543
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The query parameter value or array of values</returns>",
+  "secondLabel" : "/// <returns>The query parameter value or array of values</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4552,
+  "secondPos" : 4552,
   "firstEndPos" : 4619,
   "secondEndPos" : 4619
 }, {

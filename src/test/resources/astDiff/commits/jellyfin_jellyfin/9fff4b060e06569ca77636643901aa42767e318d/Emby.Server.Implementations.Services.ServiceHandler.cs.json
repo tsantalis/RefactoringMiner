@@ -11100,12 +11100,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Duplicate Params are given a unique key by appending a #1 suffix\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Duplicate Params are given a unique key by appending a #1 suffix\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4840,
   "secondPos" : 4859,
+  "firstEndPos" : 4853,
+  "secondEndPos" : 4872
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Duplicate Params are given a unique key by appending a #1 suffix",
+  "secondLabel" : "/// Duplicate Params are given a unique key by appending a #1 suffix",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4862,
+  "secondPos" : 4881,
+  "firstEndPos" : 4930,
+  "secondEndPos" : 4949
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4939,
+  "secondPos" : 4958,
   "firstEndPos" : 4953,
   "secondEndPos" : 4972
 }, {
@@ -15137,12 +15159,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Duplicate params have their values joined together in a comma-delimited string\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Duplicate params have their values joined together in a comma-delimited string\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7028,
   "secondPos" : 6540,
+  "firstEndPos" : 7041,
+  "secondEndPos" : 6553
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Duplicate params have their values joined together in a comma-delimited string",
+  "secondLabel" : "/// Duplicate params have their values joined together in a comma-delimited string",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7050,
+  "secondPos" : 6562,
+  "firstEndPos" : 7132,
+  "secondEndPos" : 6644
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7141,
+  "secondPos" : 6653,
   "firstEndPos" : 7155,
   "secondEndPos" : 6667
 }, {

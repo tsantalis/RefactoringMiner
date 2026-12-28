@@ -2421,12 +2421,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The object that is set when LockRay is called while the ray is unlocked.\n\t\t/// As long as this reference is set, and the ray is locked, only that object can unlock the ray.\n\t\t/// If the object reference becomes null, the ray will be free to show/hide/lock/unlock until another locking entity takes ownership.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// The object that is set when LockRay is called while the ray is unlocked.\n\t\t/// As long as this reference is set, and the ray is locked, only that object can unlock the ray.\n\t\t/// If the object reference becomes null, the ray will be free to show/hide/lock/unlock until another locking entity takes ownership.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 984,
   "secondPos" : 950,
+  "firstEndPos" : 997,
+  "secondEndPos" : 963
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The object that is set when LockRay is called while the ray is unlocked.",
+  "secondLabel" : "/// The object that is set when LockRay is called while the ray is unlocked.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1000,
+  "secondPos" : 966,
+  "firstEndPos" : 1076,
+  "secondEndPos" : 1042
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// As long as this reference is set, and the ray is locked, only that object can unlock the ray.",
+  "secondLabel" : "/// As long as this reference is set, and the ray is locked, only that object can unlock the ray.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1079,
+  "secondPos" : 1045,
+  "firstEndPos" : 1176,
+  "secondEndPos" : 1142
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If the object reference becomes null, the ray will be free to show/hide/lock/unlock until another locking entity takes ownership.",
+  "secondLabel" : "/// If the object reference becomes null, the ray will be free to show/hide/lock/unlock until another locking entity takes ownership.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1179,
+  "secondPos" : 1145,
+  "firstEndPos" : 1312,
+  "secondEndPos" : 1278
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1315,
+  "secondPos" : 1281,
   "firstEndPos" : 1329,
   "secondEndPos" : 1295
 }, {
@@ -3037,12 +3081,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// The length of the direct selection pointer\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// The length of the direct selection pointer\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1550,
   "secondPos" : 1536,
+  "firstEndPos" : 1563,
+  "secondEndPos" : 1549
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The length of the direct selection pointer",
+  "secondLabel" : "/// The length of the direct selection pointer",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1566,
+  "secondPos" : 1552,
+  "firstEndPos" : 1612,
+  "secondEndPos" : 1598
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1615,
+  "secondPos" : 1601,
   "firstEndPos" : 1629,
   "secondEndPos" : 1615
 }, {

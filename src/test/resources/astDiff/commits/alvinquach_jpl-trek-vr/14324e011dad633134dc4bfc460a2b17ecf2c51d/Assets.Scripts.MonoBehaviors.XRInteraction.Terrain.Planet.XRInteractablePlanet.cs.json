@@ -27182,12 +27182,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Calculates a version of the planet's current rotation but with the  \r\n    /// planet's up direction oriented toward the world's up direction when \r\n    /// viewed from the provided relative position.\r\n    /// </summary>\r\n    /// <param name=\"relativePosition\">\r\n    /// A vector describing a position relative to the planet's center.\r\n    /// This is typically the vector between the camera's position and planet's position.\r\n    /// </param>",
-  "secondLabel" : "/// <summary>\r\n    /// Calculates a version of the planet's current rotation but with the  \r\n    /// planet's up direction oriented toward the world's up direction when \r\n    /// viewed from the provided relative position.\r\n    /// </summary>\r\n    /// <param name=\"relativePosition\">\r\n    /// A vector describing a position relative to the planet's center.\r\n    /// This is typically the vector between the camera's position and planet's position.\r\n    /// </param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 13802,
   "secondPos" : 13803,
+  "firstEndPos" : 13815,
+  "secondEndPos" : 13816
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates a version of the planet's current rotation but with the  ",
+  "secondLabel" : "/// Calculates a version of the planet's current rotation but with the  ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13821,
+  "secondPos" : 13822,
+  "firstEndPos" : 13893,
+  "secondEndPos" : 13894
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// planet's up direction oriented toward the world's up direction when ",
+  "secondLabel" : "/// planet's up direction oriented toward the world's up direction when ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13899,
+  "secondPos" : 13900,
+  "firstEndPos" : 13971,
+  "secondEndPos" : 13972
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// viewed from the provided relative position.",
+  "secondLabel" : "/// viewed from the provided relative position.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 13977,
+  "secondPos" : 13978,
+  "firstEndPos" : 14024,
+  "secondEndPos" : 14025
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14030,
+  "secondPos" : 14031,
+  "firstEndPos" : 14044,
+  "secondEndPos" : 14045
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"relativePosition\">",
+  "secondLabel" : "/// <param name=\"relativePosition\">",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14050,
+  "secondPos" : 14051,
+  "firstEndPos" : 14085,
+  "secondEndPos" : 14086
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A vector describing a position relative to the planet's center.",
+  "secondLabel" : "/// A vector describing a position relative to the planet's center.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14091,
+  "secondPos" : 14092,
+  "firstEndPos" : 14158,
+  "secondEndPos" : 14159
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is typically the vector between the camera's position and planet's position.",
+  "secondLabel" : "/// This is typically the vector between the camera's position and planet's position.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14164,
+  "secondPos" : 14165,
+  "firstEndPos" : 14249,
+  "secondEndPos" : 14250
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </param>",
+  "secondLabel" : "/// </param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 14255,
+  "secondPos" : 14256,
   "firstEndPos" : 14267,
   "secondEndPos" : 14268
 }, {
@@ -37764,12 +37852,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// This function uses the law of cosines formula to find the distance\r\n    /// between the controller and the current location of the grab point.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// This function uses the law of cosines formula to find the distance\r\n    /// between the controller and the current location of the grab point.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 19300,
   "secondPos" : 19301,
+  "firstEndPos" : 19313,
+  "secondEndPos" : 19314
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This function uses the law of cosines formula to find the distance",
+  "secondLabel" : "/// This function uses the law of cosines formula to find the distance",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19319,
+  "secondPos" : 19320,
+  "firstEndPos" : 19389,
+  "secondEndPos" : 19390
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// between the controller and the current location of the grab point.",
+  "secondLabel" : "/// between the controller and the current location of the grab point.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19395,
+  "secondPos" : 19396,
+  "firstEndPos" : 19465,
+  "secondEndPos" : 19466
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 19471,
+  "secondPos" : 19472,
   "firstEndPos" : 19485,
   "secondEndPos" : 19486
 }, {

@@ -122,12 +122,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// This script extends VRTK_Lever to add spring force toward whichever end of the lever's range it is closest to.\n    /// </summary>\n    /// <remarks>\n    /// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.\n    /// </remarks>",
-  "secondLabel" : "/// <summary>\n    /// This script extends VRTK_Lever to add spring force toward whichever end of the lever's range it is closest to.\n    /// </summary>\n    /// <remarks>\n    /// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.\n    /// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 80,
   "secondPos" : 80,
+  "firstEndPos" : 93,
+  "secondEndPos" : 93
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This script extends VRTK_Lever to add spring force toward whichever end of the lever's range it is closest to.",
+  "secondLabel" : "/// This script extends VRTK_Lever to add spring force toward whichever end of the lever's range it is closest to.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 98,
+  "secondPos" : 98,
+  "firstEndPos" : 212,
+  "secondEndPos" : 212
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 217,
+  "secondPos" : 217,
+  "firstEndPos" : 231,
+  "secondEndPos" : 231
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 236,
+  "secondPos" : 236,
+  "firstEndPos" : 249,
+  "secondEndPos" : 249
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.",
+  "secondLabel" : "/// The script will instantiate the required Rigidbody, Interactable and HingeJoint components automatically in case they do not exist yet. The joint is very tricky to setup automatically though and will only work in straight forward cases. If there are any issues, then create the HingeJoint component manually and configure it as needed.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 254,
+  "secondPos" : 254,
+  "firstEndPos" : 593,
+  "secondEndPos" : 593
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 598,
+  "secondPos" : 598,
   "firstEndPos" : 612,
   "secondEndPos" : 612
 }, {
@@ -705,12 +760,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Override the original InitRequiredComponents() to add\n        /// handling of spring forces on the hingeJoint\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Override the original InitRequiredComponents() to add\n        /// handling of spring forces on the hingeJoint\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 905,
   "secondPos" : 905,
+  "firstEndPos" : 918,
+  "secondEndPos" : 918
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Override the original InitRequiredComponents() to add",
+  "secondLabel" : "/// Override the original InitRequiredComponents() to add",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 927,
+  "secondPos" : 927,
+  "firstEndPos" : 984,
+  "secondEndPos" : 984
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// handling of spring forces on the hingeJoint",
+  "secondLabel" : "/// handling of spring forces on the hingeJoint",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 993,
+  "secondPos" : 993,
+  "firstEndPos" : 1040,
+  "secondEndPos" : 1040
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1049,
+  "secondPos" : 1049,
   "firstEndPos" : 1063,
   "secondEndPos" : 1063
 }, {
@@ -1838,12 +1926,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Adjust spring force during HandleUpdate()\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Adjust spring force during HandleUpdate()\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1764,
   "secondPos" : 1829,
+  "firstEndPos" : 1777,
+  "secondEndPos" : 1842
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Adjust spring force during HandleUpdate()",
+  "secondLabel" : "/// Adjust spring force during HandleUpdate()",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1786,
+  "secondPos" : 1851,
+  "firstEndPos" : 1831,
+  "secondEndPos" : 1896
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1840,
+  "secondPos" : 1905,
   "firstEndPos" : 1854,
   "secondEndPos" : 1919
 }, {
@@ -2179,12 +2289,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Check which direction the lever needs to be pushed in and\n        /// switch spring direction as necessary\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Check which direction the lever needs to be pushed in and\n        /// switch spring direction as necessary\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1996,
   "secondPos" : 2061,
+  "firstEndPos" : 2009,
+  "secondEndPos" : 2074
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Check which direction the lever needs to be pushed in and",
+  "secondLabel" : "/// Check which direction the lever needs to be pushed in and",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2018,
+  "secondPos" : 2083,
+  "firstEndPos" : 2079,
+  "secondEndPos" : 2144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// switch spring direction as necessary",
+  "secondLabel" : "/// switch spring direction as necessary",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2088,
+  "secondPos" : 2153,
+  "firstEndPos" : 2128,
+  "secondEndPos" : 2193
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2137,
+  "secondPos" : 2202,
   "firstEndPos" : 2151,
   "secondEndPos" : 2216
 }, {

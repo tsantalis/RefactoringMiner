@@ -5974,12 +5974,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Used instead of mediaEngine to show non-animated content.\n\t\t/// Should contain the bytes of a png or jpeg (stored, so the textures can be recreated with other stereoscopy values)\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// Used instead of mediaEngine to show non-animated content.\n\t\t/// Should contain the bytes of a png or jpeg (stored, so the textures can be recreated with other stereoscopy values)\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2184,
   "secondPos" : 2198,
+  "firstEndPos" : 2197,
+  "secondEndPos" : 2211
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Used instead of mediaEngine to show non-animated content.",
+  "secondLabel" : "/// Used instead of mediaEngine to show non-animated content.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2200,
+  "secondPos" : 2214,
+  "firstEndPos" : 2261,
+  "secondEndPos" : 2275
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Should contain the bytes of a png or jpeg (stored, so the textures can be recreated with other stereoscopy values)",
+  "secondLabel" : "/// Should contain the bytes of a png or jpeg (stored, so the textures can be recreated with other stereoscopy values)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2264,
+  "secondPos" : 2278,
+  "firstEndPos" : 2382,
+  "secondEndPos" : 2396
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2385,
+  "secondPos" : 2399,
   "firstEndPos" : 2399,
   "secondEndPos" : 2413
 }, {
@@ -46817,12 +46850,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Called by a IContentUpdatableFromMediaEngine when it wants\n\t\t/// to have their content updated\n\t\t/// </summary>\n\t\t/// <param name=\"obj\"></param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Called by a IContentUpdatableFromMediaEngine when it wants\n\t\t/// to have their content updated\n\t\t/// </summary>\n\t\t/// <param name=\"obj\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16591,
   "secondPos" : 16791,
+  "firstEndPos" : 16604,
+  "secondEndPos" : 16804
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called by a IContentUpdatableFromMediaEngine when it wants",
+  "secondLabel" : "/// Called by a IContentUpdatableFromMediaEngine when it wants",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16607,
+  "secondPos" : 16807,
+  "firstEndPos" : 16669,
+  "secondEndPos" : 16869
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// to have their content updated",
+  "secondLabel" : "/// to have their content updated",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16672,
+  "secondPos" : 16872,
+  "firstEndPos" : 16705,
+  "secondEndPos" : 16905
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16708,
+  "secondPos" : 16908,
+  "firstEndPos" : 16722,
+  "secondEndPos" : 16922
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"obj\"></param>",
+  "secondLabel" : "/// <param name=\"obj\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16725,
+  "secondPos" : 16925,
   "firstEndPos" : 16755,
   "secondEndPos" : 16955
 }, {
@@ -47169,12 +47246,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// When content changes (media, format, stereoscopy etc. changed), this event is called.\n\t\t/// Objects implementing IContentUpdatableFromMediaEngine should react and call ContentRequested.\n\t\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t\t/// When content changes (media, format, stereoscopy etc. changed), this event is called.\n\t\t/// Objects implementing IContentUpdatableFromMediaEngine should react and call ContentRequested.\n\t\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 16904,
   "secondPos" : 17238,
+  "firstEndPos" : 16917,
+  "secondEndPos" : 17251
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// When content changes (media, format, stereoscopy etc. changed), this event is called.",
+  "secondLabel" : "/// When content changes (media, format, stereoscopy etc. changed), this event is called.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 16920,
+  "secondPos" : 17254,
+  "firstEndPos" : 17009,
+  "secondEndPos" : 17343
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Objects implementing IContentUpdatableFromMediaEngine should react and call ContentRequested.",
+  "secondLabel" : "/// Objects implementing IContentUpdatableFromMediaEngine should react and call ContentRequested.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17012,
+  "secondPos" : 17346,
+  "firstEndPos" : 17109,
+  "secondEndPos" : 17443
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17112,
+  "secondPos" : 17446,
   "firstEndPos" : 17126,
   "secondEndPos" : 17460
 }, {
@@ -47488,12 +47598,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Mark content as changed and notify whoever listens.\n\t\t/// </summary>\n\t\t/// <param name=\"contentChangeDelegate\"></param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Mark content as changed and notify whoever listens.\n\t\t/// </summary>\n\t\t/// <param name=\"contentChangeDelegate\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17261,
   "secondPos" : 17595,
+  "firstEndPos" : 17274,
+  "secondEndPos" : 17608
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Mark content as changed and notify whoever listens.",
+  "secondLabel" : "/// Mark content as changed and notify whoever listens.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17277,
+  "secondPos" : 17611,
+  "firstEndPos" : 17332,
+  "secondEndPos" : 17666
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17335,
+  "secondPos" : 17669,
+  "firstEndPos" : 17349,
+  "secondEndPos" : 17683
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"contentChangeDelegate\"></param>",
+  "secondLabel" : "/// <param name=\"contentChangeDelegate\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17352,
+  "secondPos" : 17686,
   "firstEndPos" : 17400,
   "secondEndPos" : 17734
 }, {
@@ -48027,12 +48170,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Should be executed in locked context\n\t\t/// </summary>\n\t\t/// <param name=\"w\"></param>\n\t\t/// <param name=\"h\"></param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Should be executed in locked context\n\t\t/// </summary>\n\t\t/// <param name=\"w\"></param>\n\t\t/// <param name=\"h\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 17631,
   "secondPos" : 17965,
+  "firstEndPos" : 17644,
+  "secondEndPos" : 17978
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Should be executed in locked context",
+  "secondLabel" : "/// Should be executed in locked context",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17647,
+  "secondPos" : 17981,
+  "firstEndPos" : 17687,
+  "secondEndPos" : 18021
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17690,
+  "secondPos" : 18024,
+  "firstEndPos" : 17704,
+  "secondEndPos" : 18038
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"w\"></param>",
+  "secondLabel" : "/// <param name=\"w\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17707,
+  "secondPos" : 18041,
+  "firstEndPos" : 17735,
+  "secondEndPos" : 18069
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"h\"></param>",
+  "secondLabel" : "/// <param name=\"h\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 17738,
+  "secondPos" : 18072,
   "firstEndPos" : 17766,
   "secondEndPos" : 18100
 }, {

@@ -298,12 +298,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Hides items when clicked/toggled\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// UI Component header that hides items when clicked/toggled.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 98,
   "secondPos" : 98,
+  "firstEndPos" : 111,
+  "secondEndPos" : 111
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Hides items when clicked/toggled",
+  "secondLabel" : "/// UI Component header that hides items when clicked/toggled.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 116,
+  "secondPos" : 116,
+  "firstEndPos" : 152,
+  "secondEndPos" : 178
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 157,
+  "secondPos" : 183,
   "firstEndPos" : 171,
   "secondEndPos" : 197
 }, {
@@ -1365,14 +1387,36 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Add an item to the group, visibility is immediately set\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Add an item to the group, visibility is immediately set\n        /// </summary>\n        /// <param name=\"setAsLastSibling\">Add the item to the end of the group. Set this to false to have an item\n        /// collapse/hide with this group but leave it in the place/sibling that it is.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 584,
   "secondPos" : 610,
+  "firstEndPos" : 597,
+  "secondEndPos" : 623
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Add an item to the group, visibility is immediately set",
+  "secondLabel" : "/// Add an item to the group, visibility is immediately set",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 606,
+  "secondPos" : 632,
+  "firstEndPos" : 665,
+  "secondEndPos" : 691
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 674,
+  "secondPos" : 700,
   "firstEndPos" : 688,
-  "secondEndPos" : 925
+  "secondEndPos" : 714
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",
@@ -2586,12 +2630,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Change the visibility, callable from UI Event OnClick\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Change the visibility of the group's items.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1149,
   "secondPos" : 1516,
+  "firstEndPos" : 1162,
+  "secondEndPos" : 1529
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Change the visibility, callable from UI Event OnClick",
+  "secondLabel" : "/// Change the visibility of the group's items.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1171,
+  "secondPos" : 1538,
+  "firstEndPos" : 1228,
+  "secondEndPos" : 1585
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1237,
+  "secondPos" : 1594,
   "firstEndPos" : 1251,
   "secondEndPos" : 1608
 }, {

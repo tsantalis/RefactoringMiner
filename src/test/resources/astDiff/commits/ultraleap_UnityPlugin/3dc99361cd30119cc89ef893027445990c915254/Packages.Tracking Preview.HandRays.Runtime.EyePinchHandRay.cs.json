@@ -485,12 +485,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Calculates a far field hand ray that goes from the eye through the pinch position.\n    /// This allows for a really precise ray that is great for inferring gaze and selecting objects,\n    /// as the user forced to look through the pinch position in order to aim.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Calculates a far field hand ray that goes from the eye through the pinch position.\n    /// This allows for a really precise ray that is great for inferring gaze and selecting objects,\n    /// as the user forced to look through the pinch position in order to aim.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 691,
   "secondPos" : 691,
+  "firstEndPos" : 704,
+  "secondEndPos" : 704
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates a far field hand ray that goes from the eye through the pinch position.",
+  "secondLabel" : "/// Calculates a far field hand ray that goes from the eye through the pinch position.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 709,
+  "secondPos" : 709,
+  "firstEndPos" : 795,
+  "secondEndPos" : 795
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This allows for a really precise ray that is great for inferring gaze and selecting objects,",
+  "secondLabel" : "/// This allows for a really precise ray that is great for inferring gaze and selecting objects,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 800,
+  "secondPos" : 800,
+  "firstEndPos" : 896,
+  "secondEndPos" : 896
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// as the user forced to look through the pinch position in order to aim.",
+  "secondLabel" : "/// as the user forced to look through the pinch position in order to aim.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 901,
+  "secondPos" : 901,
+  "firstEndPos" : 975,
+  "secondEndPos" : 975
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 980,
+  "secondPos" : 980,
   "firstEndPos" : 994,
   "secondEndPos" : 994
 }, {
@@ -1893,12 +1937,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// This local-space offset from the wrist is used to better align the ray to the pinch position\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// This local-space offset from the wrist is used to better align the ray to the pinch position\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1522,
   "secondPos" : 1522,
+  "firstEndPos" : 1535,
+  "secondEndPos" : 1535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This local-space offset from the wrist is used to better align the ray to the pinch position",
+  "secondLabel" : "/// This local-space offset from the wrist is used to better align the ray to the pinch position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1544,
+  "secondPos" : 1544,
+  "firstEndPos" : 1640,
+  "secondEndPos" : 1640
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1649,
+  "secondPos" : 1649,
   "firstEndPos" : 1663,
   "secondEndPos" : 1663
 }, {
@@ -2531,12 +2597,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Beta param for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// If you're experiencing high speed lag, increase beta\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Beta param for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// If you're experiencing high speed lag, increase beta\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1906,
   "secondPos" : 1906,
+  "firstEndPos" : 1919,
+  "secondEndPos" : 1919
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Beta param for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "secondLabel" : "/// Beta param for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1928,
+  "secondPos" : 1928,
+  "firstEndPos" : 2011,
+  "secondEndPos" : 2011
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If you're experiencing high speed lag, increase beta",
+  "secondLabel" : "/// If you're experiencing high speed lag, increase beta",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2020,
+  "secondPos" : 2020,
+  "firstEndPos" : 2076,
+  "secondEndPos" : 2076
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2085,
+  "secondPos" : 2085,
   "firstEndPos" : 2099,
   "secondEndPos" : 2099
 }, {
@@ -2652,12 +2751,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// MinCutoff for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// If you're experiencing slow speed jitter, decrease MinCutoff\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// MinCutoff for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)\n        /// If you're experiencing slow speed jitter, decrease MinCutoff\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2149,
   "secondPos" : 2149,
+  "firstEndPos" : 2162,
+  "secondEndPos" : 2162
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// MinCutoff for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "secondLabel" : "/// MinCutoff for OneEuroFilter (see https://cristal.univ-lille.fr/~casiez/1euro/)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2171,
+  "secondPos" : 2171,
+  "firstEndPos" : 2253,
+  "secondEndPos" : 2253
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// If you're experiencing slow speed jitter, decrease MinCutoff",
+  "secondLabel" : "/// If you're experiencing slow speed jitter, decrease MinCutoff",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2262,
+  "secondPos" : 2262,
+  "firstEndPos" : 2326,
+  "secondEndPos" : 2326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2335,
+  "secondPos" : 2335,
   "firstEndPos" : 2349,
   "secondEndPos" : 2349
 }, {
@@ -2905,12 +3037,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The min dot product allowed when calculating if the hand is facing the camera\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The min dot product allowed when calculating if the hand is facing the camera\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2453,
   "secondPos" : 2453,
+  "firstEndPos" : 2466,
+  "secondEndPos" : 2466
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The min dot product allowed when calculating if the hand is facing the camera",
+  "secondLabel" : "/// The min dot product allowed when calculating if the hand is facing the camera",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2475,
+  "secondPos" : 2475,
+  "firstEndPos" : 2556,
+  "secondEndPos" : 2556
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2565,
+  "secondPos" : 2565,
   "firstEndPos" : 2579,
   "secondEndPos" : 2579
 }, {
@@ -4478,12 +4632,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calculates whether the hand ray should be enabled\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Calculates whether the hand ray should be enabled\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3323,
   "secondPos" : 3323,
+  "firstEndPos" : 3336,
+  "secondEndPos" : 3336
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates whether the hand ray should be enabled",
+  "secondLabel" : "/// Calculates whether the hand ray should be enabled",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3345,
+  "secondPos" : 3345,
+  "firstEndPos" : 3398,
+  "secondEndPos" : 3398
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3407,
+  "secondPos" : 3407,
   "firstEndPos" : 3421,
   "secondEndPos" : 3421
 }, {
@@ -6623,12 +6799,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Calculates the Ray Direction using the wrist and shoulder position aimed through a stable pinch position\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Calculates the Ray Direction\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4315,
   "secondPos" : 3712,
+  "firstEndPos" : 4328,
+  "secondEndPos" : 3725
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates the Ray Direction using the wrist and shoulder position aimed through a stable pinch position",
+  "secondLabel" : "/// Calculates the Ray Direction",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4337,
+  "secondPos" : 3734,
+  "firstEndPos" : 4445,
+  "secondEndPos" : 3766
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4454,
+  "secondPos" : 3775,
   "firstEndPos" : 4468,
   "secondEndPos" : 3789
 }, {

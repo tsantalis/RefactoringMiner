@@ -716,12 +716,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// MeshSaver is a static class containing methods used for saving and loading meshes.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// MeshSaver is a static class containing methods used for saving and loading meshes.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 383,
   "secondPos" : 383,
+  "firstEndPos" : 396,
+  "secondEndPos" : 396
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// MeshSaver is a static class containing methods used for saving and loading meshes.",
+  "secondLabel" : "/// MeshSaver is a static class containing methods used for saving and loading meshes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 401,
+  "secondPos" : 401,
+  "firstEndPos" : 487,
+  "secondEndPos" : 487
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 492,
+  "secondPos" : 492,
   "firstEndPos" : 506,
   "secondEndPos" : 506
 }, {
@@ -826,12 +848,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The extension given to mesh files.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The extension given to mesh files.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 555,
   "secondPos" : 555,
+  "firstEndPos" : 568,
+  "secondEndPos" : 568
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The extension given to mesh files.",
+  "secondLabel" : "/// The extension given to mesh files.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 577,
+  "secondPos" : 577,
+  "firstEndPos" : 615,
+  "secondEndPos" : 615
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 624,
+  "secondPos" : 624,
   "firstEndPos" : 638,
   "secondEndPos" : 638
 }, {
@@ -1002,12 +1046,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Read-only property which returns the folder path where mesh files are stored.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Read-only property which returns the folder path where mesh files are stored.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 703,
   "secondPos" : 703,
+  "firstEndPos" : 716,
+  "secondEndPos" : 716
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Read-only property which returns the folder path where mesh files are stored.",
+  "secondLabel" : "/// Read-only property which returns the folder path where mesh files are stored.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 725,
+  "secondPos" : 725,
+  "firstEndPos" : 806,
+  "secondEndPos" : 806
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 815,
+  "secondPos" : 815,
   "firstEndPos" : 829,
   "secondEndPos" : 829
 }, {
@@ -1519,12 +1585,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Saves the provided meshes to the specified file.\n        /// </summary>\n        /// <param name=\"fileName\">Name to give the saved mesh file. Exclude path and extension.</param>\n        /// <param name=\"meshes\">The collection of Mesh objects to save.</param>\n        /// <returns>Fully qualified name of the saved mesh file.</returns>\n        /// <remarks>Determines the save path to use and automatically applies the file extension.</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Saves the provided meshes to the specified file.\n        /// </summary>\n        /// <param name=\"fileName\">Name to give the saved mesh file. Exclude path and extension.</param>\n        /// <param name=\"meshes\">The collection of Mesh objects to save.</param>\n        /// <returns>Fully qualified name of the saved mesh file.</returns>\n        /// <remarks>Determines the save path to use and automatically applies the file extension.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1115,
   "secondPos" : 1115,
+  "firstEndPos" : 1128,
+  "secondEndPos" : 1128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Saves the provided meshes to the specified file.",
+  "secondLabel" : "/// Saves the provided meshes to the specified file.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1137,
+  "secondPos" : 1137,
+  "firstEndPos" : 1189,
+  "secondEndPos" : 1189
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1198,
+  "secondPos" : 1198,
+  "firstEndPos" : 1212,
+  "secondEndPos" : 1212
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"fileName\">Name to give the saved mesh file. Exclude path and extension.</param>",
+  "secondLabel" : "/// <param name=\"fileName\">Name to give the saved mesh file. Exclude path and extension.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1221,
+  "secondPos" : 1221,
+  "firstEndPos" : 1317,
+  "secondEndPos" : 1317
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"meshes\">The collection of Mesh objects to save.</param>",
+  "secondLabel" : "/// <param name=\"meshes\">The collection of Mesh objects to save.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1326,
+  "secondPos" : 1326,
+  "firstEndPos" : 1398,
+  "secondEndPos" : 1398
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Fully qualified name of the saved mesh file.</returns>",
+  "secondLabel" : "/// <returns>Fully qualified name of the saved mesh file.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1407,
+  "secondPos" : 1407,
+  "firstEndPos" : 1474,
+  "secondEndPos" : 1474
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Determines the save path to use and automatically applies the file extension.</remarks>",
+  "secondLabel" : "/// <remarks>Determines the save path to use and automatically applies the file extension.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1483,
+  "secondPos" : 1483,
   "firstEndPos" : 1583,
   "secondEndPos" : 1583
 }, {
@@ -4214,12 +4346,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Loads the specified mesh file.\n        /// </summary>\n        /// <param name=\"fileName\">Name of the saved mesh file. Exclude path and extension.</param>\n        /// <returns>Collection of Mesh objects read from the file.</returns>\n        /// <remarks>Determines the path from which to load and automatically applies the file extension.</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Loads the specified mesh file.\n        /// </summary>\n        /// <param name=\"fileName\">Name of the saved mesh file. Exclude path and extension.</param>\n        /// <returns>Collection of Mesh objects read from the file.</returns>\n        /// <remarks>Determines the path from which to load and automatically applies the file extension.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2644,
   "secondPos" : 2644,
+  "firstEndPos" : 2657,
+  "secondEndPos" : 2657
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Loads the specified mesh file.",
+  "secondLabel" : "/// Loads the specified mesh file.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2666,
+  "secondPos" : 2666,
+  "firstEndPos" : 2700,
+  "secondEndPos" : 2700
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2709,
+  "secondPos" : 2709,
+  "firstEndPos" : 2723,
+  "secondEndPos" : 2723
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"fileName\">Name of the saved mesh file. Exclude path and extension.</param>",
+  "secondLabel" : "/// <param name=\"fileName\">Name of the saved mesh file. Exclude path and extension.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2732,
+  "secondPos" : 2732,
+  "firstEndPos" : 2823,
+  "secondEndPos" : 2823
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Collection of Mesh objects read from the file.</returns>",
+  "secondLabel" : "/// <returns>Collection of Mesh objects read from the file.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2832,
+  "secondPos" : 2832,
+  "firstEndPos" : 2901,
+  "secondEndPos" : 2901
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>Determines the path from which to load and automatically applies the file extension.</remarks>",
+  "secondLabel" : "/// <remarks>Determines the path from which to load and automatically applies the file extension.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2910,
+  "secondPos" : 2910,
   "firstEndPos" : 3017,
   "secondEndPos" : 3017
 }, {
@@ -6810,12 +6997,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Opens the specified file for reading.\n        /// </summary>\n        /// <param name=\"folderName\">The name of the folder containing the file.</param>\n        /// <param name=\"fileName\">The name of the file, including extension. </param>\n        /// <returns>Stream used for reading the file's data.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Opens the specified file for reading.\n        /// </summary>\n        /// <param name=\"folderName\">The name of the folder containing the file.</param>\n        /// <param name=\"fileName\">The name of the file, including extension. </param>\n        /// <returns>Stream used for reading the file's data.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3948,
   "secondPos" : 3942,
+  "firstEndPos" : 3961,
+  "secondEndPos" : 3955
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Opens the specified file for reading.",
+  "secondLabel" : "/// Opens the specified file for reading.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3970,
+  "secondPos" : 3964,
+  "firstEndPos" : 4011,
+  "secondEndPos" : 4005
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4020,
+  "secondPos" : 4014,
+  "firstEndPos" : 4034,
+  "secondEndPos" : 4028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"folderName\">The name of the folder containing the file.</param>",
+  "secondLabel" : "/// <param name=\"folderName\">The name of the folder containing the file.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4043,
+  "secondPos" : 4037,
+  "firstEndPos" : 4123,
+  "secondEndPos" : 4117
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"fileName\">The name of the file, including extension. </param>",
+  "secondLabel" : "/// <param name=\"fileName\">The name of the file, including extension. </param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4132,
+  "secondPos" : 4126,
+  "firstEndPos" : 4210,
+  "secondEndPos" : 4204
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Stream used for reading the file's data.</returns>",
+  "secondLabel" : "/// <returns>Stream used for reading the file's data.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4219,
+  "secondPos" : 4213,
   "firstEndPos" : 4282,
   "secondEndPos" : 4276
 }, {
@@ -8977,12 +9219,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Opens the specified file for writing.\n        /// </summary>\n        /// <param name=\"folderName\">The name of the folder containing the file.</param>\n        /// <param name=\"fileName\">The name of the file, including extension.</param>\n        /// <returns>Stream used for writing the file's data.</returns>\n        /// <remarks>If the specified file already exists, it will be overwritten.</remarks>",
-  "secondLabel" : "/// <summary>\n        /// Opens the specified file for writing.\n        /// </summary>\n        /// <param name=\"folderName\">The name of the folder containing the file.</param>\n        /// <param name=\"fileName\">The name of the file, including extension.</param>\n        /// <returns>Stream used for writing the file's data.</returns>\n        /// <remarks>If the specified file already exists, it will be overwritten.</remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5102,
   "secondPos" : 5096,
+  "firstEndPos" : 5115,
+  "secondEndPos" : 5109
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Opens the specified file for writing.",
+  "secondLabel" : "/// Opens the specified file for writing.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5124,
+  "secondPos" : 5118,
+  "firstEndPos" : 5165,
+  "secondEndPos" : 5159
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5174,
+  "secondPos" : 5168,
+  "firstEndPos" : 5188,
+  "secondEndPos" : 5182
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"folderName\">The name of the folder containing the file.</param>",
+  "secondLabel" : "/// <param name=\"folderName\">The name of the folder containing the file.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5197,
+  "secondPos" : 5191,
+  "firstEndPos" : 5277,
+  "secondEndPos" : 5271
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"fileName\">The name of the file, including extension.</param>",
+  "secondLabel" : "/// <param name=\"fileName\">The name of the file, including extension.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5286,
+  "secondPos" : 5280,
+  "firstEndPos" : 5363,
+  "secondEndPos" : 5357
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Stream used for writing the file's data.</returns>",
+  "secondLabel" : "/// <returns>Stream used for writing the file's data.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5372,
+  "secondPos" : 5366,
+  "firstEndPos" : 5435,
+  "secondEndPos" : 5429
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>If the specified file already exists, it will be overwritten.</remarks>",
+  "secondLabel" : "/// <remarks>If the specified file already exists, it will be overwritten.</remarks>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5444,
+  "secondPos" : 5438,
   "firstEndPos" : 5528,
   "secondEndPos" : 5522
 }, {

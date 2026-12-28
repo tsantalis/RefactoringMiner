@@ -782,12 +782,133 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n  /// A cuboid exhibition room.\r\n  /// The exhibition room has four walls of type <see cref=\"ExhibitionWall\"/> (north, east, south. west).\r\n  ///\r\n  /// The walls manage the exhibits associated with them by themselves. Call PopulateWalls() for that purpose.\r\n  /// The room may has 3D exhibits associated with it, which are placed by PopulateRoom().\r\n  ///\r\n  /// There are two handlers for entering and leaving the room: OnRoomEnter() and OnRoomLeave() respectively.\r\n  /// It is expected that these handlers are called when appropriate.\r\n  ///\r\n  /// The room is set up as its corresponding model is defined (RoomData). The virtual 3D appearance is driven by its model.\r\n  /// </summary>",
-  "secondLabel" : "/// <summary>\r\n  /// A cuboid exhibition room.\r\n  /// The exhibition room has four walls of type <see cref=\"ExhibitionWall\"/> (north, east, south. west).\r\n  ///\r\n  /// The walls manage the exhibits associated with them by themselves. Call PopulateWalls() for that purpose.\r\n  /// The room may has 3D exhibits associated with it, which are placed by PopulateRoom().\r\n  ///\r\n  /// There are two handlers for entering and leaving the room: OnRoomEnter() and OnRoomLeave() respectively.\r\n  /// It is expected that these handlers are called when appropriate.\r\n  ///\r\n  /// The room is set up as its corresponding model is defined (RoomData). The virtual 3D appearance is driven by its model.\r\n  /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 212,
   "secondPos" : 212,
+  "firstEndPos" : 225,
+  "secondEndPos" : 225
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A cuboid exhibition room.",
+  "secondLabel" : "/// A cuboid exhibition room.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 229,
+  "secondPos" : 229,
+  "firstEndPos" : 258,
+  "secondEndPos" : 258
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The exhibition room has four walls of type <see cref=\"ExhibitionWall\"/> (north, east, south. west).",
+  "secondLabel" : "/// The exhibition room has four walls of type <see cref=\"ExhibitionWall\"/> (north, east, south. west).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 262,
+  "secondPos" : 262,
+  "firstEndPos" : 365,
+  "secondEndPos" : 365
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 369,
+  "secondPos" : 369,
+  "firstEndPos" : 372,
+  "secondEndPos" : 372
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The walls manage the exhibits associated with them by themselves. Call PopulateWalls() for that purpose.",
+  "secondLabel" : "/// The walls manage the exhibits associated with them by themselves. Call PopulateWalls() for that purpose.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 376,
+  "secondPos" : 376,
+  "firstEndPos" : 484,
+  "secondEndPos" : 484
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The room may has 3D exhibits associated with it, which are placed by PopulateRoom().",
+  "secondLabel" : "/// The room may has 3D exhibits associated with it, which are placed by PopulateRoom().",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 488,
+  "secondPos" : 488,
+  "firstEndPos" : 576,
+  "secondEndPos" : 576
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 580,
+  "secondPos" : 580,
+  "firstEndPos" : 583,
+  "secondEndPos" : 583
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// There are two handlers for entering and leaving the room: OnRoomEnter() and OnRoomLeave() respectively.",
+  "secondLabel" : "/// There are two handlers for entering and leaving the room: OnRoomEnter() and OnRoomLeave() respectively.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 587,
+  "secondPos" : 587,
+  "firstEndPos" : 694,
+  "secondEndPos" : 694
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// It is expected that these handlers are called when appropriate.",
+  "secondLabel" : "/// It is expected that these handlers are called when appropriate.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 698,
+  "secondPos" : 698,
+  "firstEndPos" : 765,
+  "secondEndPos" : 765
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///",
+  "secondLabel" : "///",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 769,
+  "secondPos" : 769,
+  "firstEndPos" : 772,
+  "secondEndPos" : 772
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The room is set up as its corresponding model is defined (RoomData). The virtual 3D appearance is driven by its model.",
+  "secondLabel" : "/// The room is set up as its corresponding model is defined (RoomData). The virtual 3D appearance is driven by its model.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 776,
+  "secondPos" : 776,
+  "firstEndPos" : 898,
+  "secondEndPos" : 898
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 902,
+  "secondPos" : 902,
   "firstEndPos" : 916,
   "secondEndPos" : 916
 }, {
@@ -1057,12 +1178,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// The room's 3D appearance as a model.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// The room's 3D appearance as a model.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1023,
   "secondPos" : 1023,
+  "firstEndPos" : 1036,
+  "secondEndPos" : 1036
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The room's 3D appearance as a model.",
+  "secondLabel" : "/// The room's 3D appearance as a model.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1042,
+  "secondPos" : 1042,
+  "firstEndPos" : 1082,
+  "secondEndPos" : 1082
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1088,
+  "secondPos" : 1088,
   "firstEndPos" : 1102,
   "secondEndPos" : 1102
 }, {
@@ -1222,12 +1365,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// The model of the room which defines its appearance, its walls and everything.\r\n    /// This shall directly be passed from the backend server.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// The model of the room which defines its appearance, its walls and everything.\r\n    /// This shall directly be passed from the backend server.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1162,
   "secondPos" : 1162,
+  "firstEndPos" : 1175,
+  "secondEndPos" : 1175
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The model of the room which defines its appearance, its walls and everything.",
+  "secondLabel" : "/// The model of the room which defines its appearance, its walls and everything.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1181,
+  "secondPos" : 1181,
+  "firstEndPos" : 1262,
+  "secondEndPos" : 1262
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This shall directly be passed from the backend server.",
+  "secondLabel" : "/// This shall directly be passed from the backend server.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1268,
+  "secondPos" : 1268,
+  "firstEndPos" : 1326,
+  "secondEndPos" : 1326
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1332,
+  "secondPos" : 1332,
   "firstEndPos" : 1346,
   "secondEndPos" : 1346
 }, {
@@ -1387,12 +1563,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// The actual model game object.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// The actual model game object.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1394,
   "secondPos" : 1394,
+  "firstEndPos" : 1407,
+  "secondEndPos" : 1407
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The actual model game object.",
+  "secondLabel" : "/// The actual model game object.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1413,
+  "secondPos" : 1413,
+  "firstEndPos" : 1446,
+  "secondEndPos" : 1446
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1452,
+  "secondPos" : 1452,
   "firstEndPos" : 1466,
   "secondEndPos" : 1466
 }, {
@@ -1552,12 +1750,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// A list of ExhibitionWalls, which form the walls of this room.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// A list of ExhibitionWalls, which form the walls of this room.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1517,
   "secondPos" : 1517,
+  "firstEndPos" : 1530,
+  "secondEndPos" : 1530
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A list of ExhibitionWalls, which form the walls of this room.",
+  "secondLabel" : "/// A list of ExhibitionWalls, which form the walls of this room.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1536,
+  "secondPos" : 1536,
+  "firstEndPos" : 1601,
+  "secondEndPos" : 1601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1607,
+  "secondPos" : 1607,
   "firstEndPos" : 1621,
   "secondEndPos" : 1621
 }, {
@@ -1772,12 +1992,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// The private audio loader component reference.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// The private audio loader component reference.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1682,
   "secondPos" : 1682,
+  "firstEndPos" : 1695,
+  "secondEndPos" : 1695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The private audio loader component reference.",
+  "secondLabel" : "/// The private audio loader component reference.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1701,
+  "secondPos" : 1701,
+  "firstEndPos" : 1750,
+  "secondEndPos" : 1750
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1756,
+  "secondPos" : 1756,
   "firstEndPos" : 1770,
   "secondEndPos" : 1770
 }, {
@@ -1871,12 +2113,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Populates this room.\r\n    /// In other words: The walls will load their exhibits and this room will place its exhibits in its space.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Populates this room (walls load their exhibits).\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1817,
   "secondPos" : 1817,
+  "firstEndPos" : 1830,
+  "secondEndPos" : 1830
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Populates this room.",
+  "secondLabel" : "/// Populates this room (walls load their exhibits).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1836,
+  "secondPos" : 1836,
+  "firstEndPos" : 1860,
+  "secondEndPos" : 1888
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1978,
+  "secondPos" : 1894,
   "firstEndPos" : 1992,
   "secondEndPos" : 1908
 }, {
@@ -2157,12 +2421,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Handler for leaving this room.\r\n    /// Shall be called whenever the player leaves this room\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Handler for leaving this room.\r\n    /// Shall be called whenever the player leaves this room\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2089,
   "secondPos" : 2029,
+  "firstEndPos" : 2102,
+  "secondEndPos" : 2042
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handler for leaving this room.",
+  "secondLabel" : "/// Handler for leaving this room.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2108,
+  "secondPos" : 2048,
+  "firstEndPos" : 2142,
+  "secondEndPos" : 2082
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Shall be called whenever the player leaves this room",
+  "secondLabel" : "/// Shall be called whenever the player leaves this room",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2148,
+  "secondPos" : 2088,
+  "firstEndPos" : 2204,
+  "secondEndPos" : 2144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2210,
+  "secondPos" : 2150,
   "firstEndPos" : 2224,
   "secondEndPos" : 2164
 }, {
@@ -2960,12 +3257,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Handler for entering this room\r\n    /// Shall be called whenever the player enters this room\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Handler for entering this room\r\n    /// Shall be called whenever the player enters this room\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2458,
   "secondPos" : 2398,
+  "firstEndPos" : 2471,
+  "secondEndPos" : 2411
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handler for entering this room",
+  "secondLabel" : "/// Handler for entering this room",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2477,
+  "secondPos" : 2417,
+  "firstEndPos" : 2511,
+  "secondEndPos" : 2451
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Shall be called whenever the player enters this room",
+  "secondLabel" : "/// Shall be called whenever the player enters this room",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2517,
+  "secondPos" : 2457,
+  "firstEndPos" : 2573,
+  "secondEndPos" : 2513
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2579,
+  "secondPos" : 2519,
   "firstEndPos" : 2593,
   "secondEndPos" : 2533
 }, {
@@ -3609,12 +3939,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Places the exhibits in this room's space.\r\n    /// Currently not implemented.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Places the exhibits in this room's space.\r\n    /// Currently not implemented.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2770,
   "secondPos" : 2710,
+  "firstEndPos" : 2783,
+  "secondEndPos" : 2723
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Places the exhibits in this room's space.",
+  "secondLabel" : "/// Places the exhibits in this room's space.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2789,
+  "secondPos" : 2729,
+  "firstEndPos" : 2834,
+  "secondEndPos" : 2774
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Currently not implemented.",
+  "secondLabel" : "/// Currently not implemented.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2840,
+  "secondPos" : 2780,
+  "firstEndPos" : 2870,
+  "secondEndPos" : 2810
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2876,
+  "secondPos" : 2816,
   "firstEndPos" : 2890,
   "secondEndPos" : 2830
 }, {
@@ -3928,12 +4291,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Induces the walls to place their exhibits.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Induces the walls to place their exhibits.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3008,
   "secondPos" : 2948,
+  "firstEndPos" : 3021,
+  "secondEndPos" : 2961
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Induces the walls to place their exhibits.",
+  "secondLabel" : "/// Induces the walls to place their exhibits.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3027,
+  "secondPos" : 2967,
+  "firstEndPos" : 3073,
+  "secondEndPos" : 3013
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3079,
+  "secondPos" : 3019,
   "firstEndPos" : 3093,
   "secondEndPos" : 3033
 }, {
@@ -4302,12 +4687,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Returns the wall for the orientation.\r\n    /// </summary>\r\n    /// <param name=\"orientation\">The orientation for which the wall is requested</param>\r\n    /// <returns>The ExhibitionWall component for the specified orientation</returns>",
-  "secondLabel" : "/// <summary>\r\n    /// Returns the wall for the orientation.\r\n    /// </summary>\r\n    /// <param name=\"orientation\">The orientation for which the wall is requested</param>\r\n    /// <returns>The ExhibitionWall component for the specified orientation</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3197,
   "secondPos" : 3137,
+  "firstEndPos" : 3210,
+  "secondEndPos" : 3150
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Returns the wall for the orientation.",
+  "secondLabel" : "/// Returns the wall for the orientation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3216,
+  "secondPos" : 3156,
+  "firstEndPos" : 3257,
+  "secondEndPos" : 3197
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3263,
+  "secondPos" : 3203,
+  "firstEndPos" : 3277,
+  "secondEndPos" : 3217
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"orientation\">The orientation for which the wall is requested</param>",
+  "secondLabel" : "/// <param name=\"orientation\">The orientation for which the wall is requested</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3283,
+  "secondPos" : 3223,
+  "firstEndPos" : 3368,
+  "secondEndPos" : 3308
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The ExhibitionWall component for the specified orientation</returns>",
+  "secondLabel" : "/// <returns>The ExhibitionWall component for the specified orientation</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3374,
+  "secondPos" : 3314,
   "firstEndPos" : 3455,
   "secondEndPos" : 3395
 }, {
@@ -4753,12 +5182,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\r\n    /// Loads the ambient audio of this room.\r\n    /// As soon as the audio is loaded, it will be played.\r\n    /// </summary>",
-  "secondLabel" : "/// <summary>\r\n    /// Loads the ambient audio of this room.\r\n    /// As soon as the audio is loaded, it will be played.\r\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3627,
   "secondPos" : 3567,
+  "firstEndPos" : 3640,
+  "secondEndPos" : 3580
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Loads the ambient audio of this room.",
+  "secondLabel" : "/// Loads the ambient audio of this room.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3646,
+  "secondPos" : 3586,
+  "firstEndPos" : 3687,
+  "secondEndPos" : 3627
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// As soon as the audio is loaded, it will be played.",
+  "secondLabel" : "/// As soon as the audio is loaded, it will be played.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3693,
+  "secondPos" : 3633,
+  "firstEndPos" : 3747,
+  "secondEndPos" : 3687
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3753,
+  "secondPos" : 3693,
   "firstEndPos" : 3767,
   "secondEndPos" : 3707
 }, {

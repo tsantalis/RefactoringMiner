@@ -155,12 +155,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// A game of table tennis has a total of 11 points.\n\t/// A game must be won by two points.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// A game of table tennis has a total of 11 points.\n\t/// A game must be won by two points.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 64,
   "secondPos" : 64,
+  "firstEndPos" : 77,
+  "secondEndPos" : 77
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A game of table tennis has a total of 11 points.",
+  "secondLabel" : "/// A game of table tennis has a total of 11 points.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 79,
+  "secondPos" : 79,
+  "firstEndPos" : 131,
+  "secondEndPos" : 131
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// A game must be won by two points.",
+  "secondLabel" : "/// A game must be won by two points.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 133,
+  "secondPos" : 133,
+  "firstEndPos" : 170,
+  "secondEndPos" : 170
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 172,
+  "secondPos" : 172,
   "firstEndPos" : 186,
   "secondEndPos" : 186
 }, {
@@ -287,12 +320,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// The game's state. <see cref=\"GameState\"/> for all available states of play.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// The game's state. <see cref=\"GameState\"/> for all available states of play.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 225,
   "secondPos" : 225,
+  "firstEndPos" : 238,
+  "secondEndPos" : 238
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The game's state. <see cref=\"GameState\"/> for all available states of play.",
+  "secondLabel" : "/// The game's state. <see cref=\"GameState\"/> for all available states of play.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 240,
+  "secondPos" : 240,
+  "firstEndPos" : 319,
+  "secondEndPos" : 319
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 321,
+  "secondPos" : 321,
   "firstEndPos" : 335,
   "secondEndPos" : 335
 }, {
@@ -1915,12 +1970,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// The current serve. In table tennis, the person who serves gets alternated evey 2 serves.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// The current serve. In table tennis, the person who serves gets alternated evey 2 serves.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 763,
   "secondPos" : 763,
+  "firstEndPos" : 776,
+  "secondEndPos" : 776
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current serve. In table tennis, the person who serves gets alternated evey 2 serves.",
+  "secondLabel" : "/// The current serve. In table tennis, the person who serves gets alternated evey 2 serves.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 778,
+  "secondPos" : 778,
+  "firstEndPos" : 870,
+  "secondEndPos" : 870
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 872,
+  "secondPos" : 872,
   "firstEndPos" : 886,
   "secondEndPos" : 886
 }, {
@@ -2168,12 +2245,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// The amount of serves that have happened in the current rotation.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// The amount of serves that have happened in the current rotation.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 941,
   "secondPos" : 941,
+  "firstEndPos" : 954,
+  "secondEndPos" : 954
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The amount of serves that have happened in the current rotation.",
+  "secondLabel" : "/// The amount of serves that have happened in the current rotation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 956,
+  "secondPos" : 956,
+  "firstEndPos" : 1024,
+  "secondEndPos" : 1024
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1026,
+  "secondPos" : 1026,
   "firstEndPos" : 1040,
   "secondEndPos" : 1040
 }, {
@@ -3059,12 +3158,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// The current bounce. When this hits two, we can assume a point will be awarded.\n\t/// This is reset when a ball is hit.\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// The current bounce. When this hits two, we can assume a point will be awarded.\n\t/// This is reset when a ball is hit.\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1323,
   "secondPos" : 1323,
+  "firstEndPos" : 1336,
+  "secondEndPos" : 1336
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current bounce. When this hits two, we can assume a point will be awarded.",
+  "secondLabel" : "/// The current bounce. When this hits two, we can assume a point will be awarded.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1338,
+  "secondPos" : 1338,
+  "firstEndPos" : 1420,
+  "secondEndPos" : 1420
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is reset when a ball is hit.",
+  "secondLabel" : "/// This is reset when a ball is hit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1422,
+  "secondPos" : 1422,
+  "firstEndPos" : 1459,
+  "secondEndPos" : 1459
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1461,
+  "secondPos" : 1461,
   "firstEndPos" : 1475,
   "secondEndPos" : 1475
 }, {
@@ -3312,12 +3444,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Incremented every time the ball gets hit\n\t/// </summary>",
-  "secondLabel" : "/// <summary>\n\t/// Incremented every time the ball gets hit\n\t/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1529,
   "secondPos" : 1529,
+  "firstEndPos" : 1542,
+  "secondEndPos" : 1542
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Incremented every time the ball gets hit",
+  "secondLabel" : "/// Incremented every time the ball gets hit",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1544,
+  "secondPos" : 1544,
+  "firstEndPos" : 1588,
+  "secondEndPos" : 1588
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1590,
+  "secondPos" : 1590,
   "firstEndPos" : 1604,
   "secondEndPos" : 1604
 }, {
@@ -29767,12 +29921,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Called clientside by the person hitting the paddle.\n\t/// </summary>\n\t/// <param name=\"paddle\"></param>\n\t/// <param name=\"hitPosition\"></param>\n\t/// <param name=\"isLocal\"></param>",
-  "secondLabel" : "/// <summary>\n\t/// Called clientside by the person hitting the paddle.\n\t/// </summary>\n\t/// <param name=\"paddle\"></param>\n\t/// <param name=\"hitPosition\"></param>\n\t/// <param name=\"isLocal\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9301,
   "secondPos" : 9278,
+  "firstEndPos" : 9314,
+  "secondEndPos" : 9291
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called clientside by the person hitting the paddle.",
+  "secondLabel" : "/// Called clientside by the person hitting the paddle.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9316,
+  "secondPos" : 9293,
+  "firstEndPos" : 9371,
+  "secondEndPos" : 9348
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9373,
+  "secondPos" : 9350,
+  "firstEndPos" : 9387,
+  "secondEndPos" : 9364
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"paddle\"></param>",
+  "secondLabel" : "/// <param name=\"paddle\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9389,
+  "secondPos" : 9366,
+  "firstEndPos" : 9422,
+  "secondEndPos" : 9399
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"hitPosition\"></param>",
+  "secondLabel" : "/// <param name=\"hitPosition\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9424,
+  "secondPos" : 9401,
+  "firstEndPos" : 9462,
+  "secondEndPos" : 9439
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"isLocal\"></param>",
+  "secondLabel" : "/// <param name=\"isLocal\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9464,
+  "secondPos" : 9441,
   "firstEndPos" : 9498,
   "secondEndPos" : 9475
 }, {
@@ -35278,12 +35487,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t/// Called on server & client when the game state changes.\n\t/// </summary>\n\t/// <param name=\"oldState\"></param>\n\t/// <param name=\"newState\"></param>",
-  "secondLabel" : "/// <summary>\n\t/// Called on server & client when the game state changes.\n\t/// </summary>\n\t/// <param name=\"oldState\"></param>\n\t/// <param name=\"newState\"></param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 11274,
   "secondPos" : 11251,
+  "firstEndPos" : 11287,
+  "secondEndPos" : 11264
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called on server & client when the game state changes.",
+  "secondLabel" : "/// Called on server & client when the game state changes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11289,
+  "secondPos" : 11266,
+  "firstEndPos" : 11347,
+  "secondEndPos" : 11324
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11349,
+  "secondPos" : 11326,
+  "firstEndPos" : 11363,
+  "secondEndPos" : 11340
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"oldState\"></param>",
+  "secondLabel" : "/// <param name=\"oldState\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11365,
+  "secondPos" : 11342,
+  "firstEndPos" : 11400,
+  "secondEndPos" : 11377
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"newState\"></param>",
+  "secondLabel" : "/// <param name=\"newState\"></param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 11402,
+  "secondPos" : 11379,
   "firstEndPos" : 11437,
   "secondEndPos" : 11414
 }, {

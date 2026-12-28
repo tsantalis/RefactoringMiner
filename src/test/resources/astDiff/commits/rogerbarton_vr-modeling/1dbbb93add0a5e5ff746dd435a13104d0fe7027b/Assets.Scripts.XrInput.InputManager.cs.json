@@ -529,12 +529,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// This script handles the controller input and is based on the Unity XR Interaction Toolkit.\n    /// An important part is that this is where the <see cref=\"InputState\"/> can be accessed and is updated.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// This script handles the controller input and is based on the Unity XR Interaction Toolkit.\n    /// An important part is that this is where the <see cref=\"InputState\"/> can be accessed and is updated.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 166,
   "secondPos" : 182,
+  "firstEndPos" : 179,
+  "secondEndPos" : 195
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This script handles the controller input and is based on the Unity XR Interaction Toolkit.",
+  "secondLabel" : "/// This script handles the controller input and is based on the Unity XR Interaction Toolkit.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 184,
+  "secondPos" : 200,
+  "firstEndPos" : 278,
+  "secondEndPos" : 294
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// An important part is that this is where the <see cref=\"InputState\"/> can be accessed and is updated.",
+  "secondLabel" : "/// An important part is that this is where the <see cref=\"InputState\"/> can be accessed and is updated.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 283,
+  "secondPos" : 299,
+  "firstEndPos" : 387,
+  "secondEndPos" : 403
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 392,
+  "secondPos" : 408,
   "firstEndPos" : 406,
   "secondEndPos" : 422
 }, {
@@ -672,12 +705,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The singleton instance.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The singleton instance.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 475,
   "secondPos" : 491,
+  "firstEndPos" : 488,
+  "secondEndPos" : 504
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The singleton instance.",
+  "secondLabel" : "/// The singleton instance.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 497,
+  "secondPos" : 513,
+  "firstEndPos" : 524,
+  "secondEndPos" : 540
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 533,
+  "secondPos" : 549,
   "firstEndPos" : 547,
   "secondEndPos" : 563
 }, {
@@ -793,12 +848,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// The current input state shared between all meshes.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The current input state shared between all meshes.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 596,
   "secondPos" : 612,
+  "firstEndPos" : 609,
+  "secondEndPos" : 625
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// The current input state shared between all meshes.",
+  "secondLabel" : "/// The current input state shared between all meshes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 618,
+  "secondPos" : 634,
+  "firstEndPos" : 672,
+  "secondEndPos" : 688
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 681,
+  "secondPos" : 697,
   "firstEndPos" : 695,
   "secondEndPos" : 711
 }, {
@@ -914,12 +991,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Input at the last frame (main thread).\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Input at the last frame (main thread).\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 744,
   "secondPos" : 760,
+  "firstEndPos" : 757,
+  "secondEndPos" : 773
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Input at the last frame (main thread).",
+  "secondLabel" : "/// Input at the last frame (main thread).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 766,
+  "secondPos" : 782,
+  "firstEndPos" : 808,
+  "secondEndPos" : 824
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 817,
+  "secondPos" : 833,
   "firstEndPos" : 831,
   "secondEndPos" : 847
 }, {
@@ -1035,12 +1134,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Get the XR Rig Transform, to determine world positions of controllers.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Get the XR Rig Transform, to determine world positions of controllers.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 885,
   "secondPos" : 901,
+  "firstEndPos" : 898,
+  "secondEndPos" : 914
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Get the XR Rig Transform, to determine world positions of controllers.",
+  "secondLabel" : "/// Get the XR Rig Transform, to determine world positions of controllers.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 907,
+  "secondPos" : 923,
+  "firstEndPos" : 981,
+  "secondEndPos" : 997
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 990,
+  "secondPos" : 1006,
   "firstEndPos" : 1004,
   "secondEndPos" : 1020
 }, {
@@ -1134,12 +1255,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Called just after the active tool has changed\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Called just after the active tool has changed\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1046,
   "secondPos" : 1062,
+  "firstEndPos" : 1059,
+  "secondEndPos" : 1075
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Called just after the active tool has changed",
+  "secondLabel" : "/// Called just after the active tool has changed",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1068,
+  "secondPos" : 1084,
+  "firstEndPos" : 1117,
+  "secondEndPos" : 1133
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1126,
+  "secondPos" : 1142,
   "firstEndPos" : 1140,
   "secondEndPos" : 1156
 }, {
@@ -7558,12 +7701,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Gets the XR InputDevice and sets the correct model to display.\n        /// This is where a controller is detected and initialized.\n        /// </summary>\n        /// <returns>True if successful</returns>",
-  "secondLabel" : "/// <summary>\n        /// Gets the XR InputDevice and sets the correct model to display.\n        /// This is where a controller is detected and initialized.\n        /// </summary>\n        /// <returns>True if successful</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4031,
   "secondPos" : 4047,
+  "firstEndPos" : 4044,
+  "secondEndPos" : 4060
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the XR InputDevice and sets the correct model to display.",
+  "secondLabel" : "/// Gets the XR InputDevice and sets the correct model to display.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4053,
+  "secondPos" : 4069,
+  "firstEndPos" : 4119,
+  "secondEndPos" : 4135
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This is where a controller is detected and initialized.",
+  "secondLabel" : "/// This is where a controller is detected and initialized.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4128,
+  "secondPos" : 4144,
+  "firstEndPos" : 4187,
+  "secondEndPos" : 4203
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4196,
+  "secondPos" : 4212,
+  "firstEndPos" : 4210,
+  "secondEndPos" : 4226
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>True if successful</returns>",
+  "secondLabel" : "/// <returns>True if successful</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4219,
+  "secondPos" : 4235,
   "firstEndPos" : 4260,
   "secondEndPos" : 4276
 }, {
@@ -17348,12 +17535,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Sets the active tool and updates the UI\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Sets the active tool and updates the UI\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8500,
   "secondPos" : 8516,
+  "firstEndPos" : 8513,
+  "secondEndPos" : 8529
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Sets the active tool and updates the UI",
+  "secondLabel" : "/// Sets the active tool and updates the UI",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8522,
+  "secondPos" : 8538,
+  "firstEndPos" : 8565,
+  "secondEndPos" : 8581
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8574,
+  "secondPos" : 8590,
   "firstEndPos" : 8588,
   "secondEndPos" : 8604
 }, {
@@ -18096,12 +18305,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Safely repaint the input hints on the controllers, specify which hands should be repainted.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Safely repaint the input hints on the controllers, specify which hands should be repainted.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 8895,
   "secondPos" : 8911,
+  "firstEndPos" : 8908,
+  "secondEndPos" : 8924
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Safely repaint the input hints on the controllers, specify which hands should be repainted.",
+  "secondLabel" : "/// Safely repaint the input hints on the controllers, specify which hands should be repainted.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 8917,
+  "secondPos" : 8933,
+  "firstEndPos" : 9012,
+  "secondEndPos" : 9028
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9021,
+  "secondPos" : 9037,
   "firstEndPos" : 9035,
   "secondEndPos" : 9051
 }, {

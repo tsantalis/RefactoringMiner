@@ -4995,12 +4995,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Makes a specific Ghost run home.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Makes a specific Ghost run home.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1662,
   "secondPos" : 1662,
+  "firstEndPos" : 1675,
+  "secondEndPos" : 1675
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Makes a specific Ghost run home.",
+  "secondLabel" : "/// Makes a specific Ghost run home.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1684,
+  "secondPos" : 1684,
+  "firstEndPos" : 1720,
+  "secondEndPos" : 1720
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1729,
+  "secondPos" : 1729,
   "firstEndPos" : 1743,
   "secondEndPos" : 1743
 }, {
@@ -6007,12 +6029,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resets a specific Ghost.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resets a specific Ghost.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2142,
   "secondPos" : 2142,
+  "firstEndPos" : 2155,
+  "secondEndPos" : 2155
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resets a specific Ghost.",
+  "secondLabel" : "/// Resets a specific Ghost.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2164,
+  "secondPos" : 2164,
+  "firstEndPos" : 2192,
+  "secondEndPos" : 2192
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2201,
+  "secondPos" : 2201,
   "firstEndPos" : 2215,
   "secondEndPos" : 2215
 }, {
@@ -7162,12 +7206,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resets all Ghosts.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resets all Ghosts.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2738,
   "secondPos" : 2438,
+  "firstEndPos" : 2751,
+  "secondEndPos" : 2451
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resets all Ghosts.",
+  "secondLabel" : "/// Resets all Ghosts.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2760,
+  "secondPos" : 2460,
+  "firstEndPos" : 2782,
+  "secondEndPos" : 2482
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2791,
+  "secondPos" : 2491,
   "firstEndPos" : 2805,
   "secondEndPos" : 2505
 }, {
@@ -7734,12 +7800,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Checks if any of the Ghosts are running home. If at least one Ghost is running home, this method\n        /// returns true.\n        /// </summary>\n        /// <returns><c>true</c>, if ghosts running home was alled, <c>false</c> otherwise.</returns>",
-  "secondLabel" : "/// <summary>\n        /// Checks if any of the Ghosts are running home. If at least one Ghost is running home, this method\n        /// returns true.\n        /// </summary>\n        /// <returns><c>true</c>, if ghosts running home was alled, <c>false</c> otherwise.</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3006,
   "secondPos" : 2706,
+  "firstEndPos" : 3019,
+  "secondEndPos" : 2719
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Checks if any of the Ghosts are running home. If at least one Ghost is running home, this method",
+  "secondLabel" : "/// Checks if any of the Ghosts are running home. If at least one Ghost is running home, this method",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3028,
+  "secondPos" : 2728,
+  "firstEndPos" : 3128,
+  "secondEndPos" : 2828
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// returns true.",
+  "secondLabel" : "/// returns true.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3137,
+  "secondPos" : 2837,
+  "firstEndPos" : 3154,
+  "secondEndPos" : 2854
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3163,
+  "secondPos" : 2863,
+  "firstEndPos" : 3177,
+  "secondEndPos" : 2877
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns><c>true</c>, if ghosts running home was alled, <c>false</c> otherwise.</returns>",
+  "secondLabel" : "/// <returns><c>true</c>, if ghosts running home was alled, <c>false</c> otherwise.</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3186,
+  "secondPos" : 2886,
   "firstEndPos" : 3279,
   "secondEndPos" : 2979
 }, {
@@ -8713,12 +8823,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Makes all Ghosts edible.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Makes all Ghosts edible.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3759,
   "secondPos" : 3489,
+  "firstEndPos" : 3772,
+  "secondEndPos" : 3502
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Makes all Ghosts edible.",
+  "secondLabel" : "/// Makes all Ghosts edible.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3781,
+  "secondPos" : 3511,
+  "firstEndPos" : 3809,
+  "secondEndPos" : 3539
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3818,
+  "secondPos" : 3548,
   "firstEndPos" : 3832,
   "secondEndPos" : 3562
 }, {
@@ -9505,12 +9637,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Starts moving Pacman and the Ghosts.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Starts moving Pacman and the Ghosts.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4166,
   "secondPos" : 3869,
+  "firstEndPos" : 4179,
+  "secondEndPos" : 3882
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Starts moving Pacman and the Ghosts.",
+  "secondLabel" : "/// Starts moving Pacman and the Ghosts.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4188,
+  "secondPos" : 3891,
+  "firstEndPos" : 4228,
+  "secondEndPos" : 3931
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4237,
+  "secondPos" : 3940,
   "firstEndPos" : 4251,
   "secondEndPos" : 3954
 }, {
@@ -10946,12 +11100,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Stops moving Pacman and the Ghosts.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Stops moving Pacman and the Ghosts.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4774,
   "secondPos" : 4477,
+  "firstEndPos" : 4787,
+  "secondEndPos" : 4490
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Stops moving Pacman and the Ghosts.",
+  "secondLabel" : "/// Stops moving Pacman and the Ghosts.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4796,
+  "secondPos" : 4499,
+  "firstEndPos" : 4835,
+  "secondEndPos" : 4538
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4844,
+  "secondPos" : 4547,
   "firstEndPos" : 4858,
   "secondEndPos" : 4561
 }, {
@@ -11859,12 +12035,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Resets Pacman and Ghost positions.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Resets Pacman and Ghost positions.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5185,
   "secondPos" : 4888,
+  "firstEndPos" : 5198,
+  "secondEndPos" : 4901
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Resets Pacman and Ghost positions.",
+  "secondLabel" : "/// Resets Pacman and Ghost positions.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5207,
+  "secondPos" : 4910,
+  "firstEndPos" : 5245,
+  "secondEndPos" : 4948
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5254,
+  "secondPos" : 4957,
   "firstEndPos" : 5268,
   "secondEndPos" : 4971
 }, {
@@ -13476,12 +13674,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Activates the food.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Activates the food.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5902,
   "secondPos" : 5605,
+  "firstEndPos" : 5915,
+  "secondEndPos" : 5618
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Activates the food.",
+  "secondLabel" : "/// Activates the food.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5924,
+  "secondPos" : 5627,
+  "firstEndPos" : 5947,
+  "secondEndPos" : 5650
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5956,
+  "secondPos" : 5659,
   "firstEndPos" : 5970,
   "secondEndPos" : 5673
 }, {
@@ -14092,12 +14312,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Activates the powerups.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Activates the powerups.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6156,
   "secondPos" : 5859,
+  "firstEndPos" : 6169,
+  "secondEndPos" : 5872
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Activates the powerups.",
+  "secondLabel" : "/// Activates the powerups.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6178,
+  "secondPos" : 5881,
+  "firstEndPos" : 6205,
+  "secondEndPos" : 5908
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6214,
+  "secondPos" : 5917,
   "firstEndPos" : 6228,
   "secondEndPos" : 5931
 }, {
@@ -14708,12 +14950,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Spawns a cherry.\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Spawns a cherry.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6424,
   "secondPos" : 6127,
+  "firstEndPos" : 6437,
+  "secondEndPos" : 6140
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Spawns a cherry.",
+  "secondLabel" : "/// Spawns a cherry.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6446,
+  "secondPos" : 6149,
+  "firstEndPos" : 6466,
+  "secondEndPos" : 6169
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6475,
+  "secondPos" : 6178,
   "firstEndPos" : 6489,
   "secondEndPos" : 6192
 }, {

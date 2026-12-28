@@ -5457,12 +5457,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Create a GLTFExporter that exports out a transform. if dynamic is NOT set, skip any dynamic objects in nodes. if dynamic IS set, skip any dynamics that are not equal to this object\n\t\t/// </summary>\n\t\t/// <param name=\"rootTransforms\">Root transform of object to export</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Create a GLTFExporter that exports out a transform. if dynamic is NOT set, skip any dynamic objects in nodes. if dynamic IS set, skip any dynamics that are not equal to this object\n\t\t/// </summary>\n\t\t/// <param name=\"rootTransforms\">Root transform of object to export</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1880,
   "secondPos" : 1880,
+  "firstEndPos" : 1893,
+  "secondEndPos" : 1893
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Create a GLTFExporter that exports out a transform. if dynamic is NOT set, skip any dynamic objects in nodes. if dynamic IS set, skip any dynamics that are not equal to this object",
+  "secondLabel" : "/// Create a GLTFExporter that exports out a transform. if dynamic is NOT set, skip any dynamic objects in nodes. if dynamic IS set, skip any dynamics that are not equal to this object",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1896,
+  "secondPos" : 1896,
+  "firstEndPos" : 2080,
+  "secondEndPos" : 2080
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2083,
+  "secondPos" : 2083,
+  "firstEndPos" : 2097,
+  "secondEndPos" : 2097
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"rootTransforms\">Root transform of object to export</param>",
+  "secondLabel" : "/// <param name=\"rootTransforms\">Root transform of object to export</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2100,
+  "secondPos" : 2100,
   "firstEndPos" : 2175,
   "secondEndPos" : 2175
 }, {
@@ -11265,12 +11298,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Gets the root object of the exported GLTF\n\t\t/// </summary>\n\t\t/// <returns>Root parsed GLTF Json</returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Gets the root object of the exported GLTF\n\t\t/// </summary>\n\t\t/// <returns>Root parsed GLTF Json</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3961,
   "secondPos" : 3961,
+  "firstEndPos" : 3974,
+  "secondEndPos" : 3974
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Gets the root object of the exported GLTF",
+  "secondLabel" : "/// Gets the root object of the exported GLTF",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3977,
+  "secondPos" : 3977,
+  "firstEndPos" : 4022,
+  "secondEndPos" : 4022
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4025,
+  "secondPos" : 4025,
+  "firstEndPos" : 4039,
+  "secondEndPos" : 4039
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>Root parsed GLTF Json</returns>",
+  "secondLabel" : "/// <returns>Root parsed GLTF Json</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4042,
+  "secondPos" : 4042,
   "firstEndPos" : 4086,
   "secondEndPos" : 4086
 }, {
@@ -11441,12 +11507,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Writes a binary GLB file with filename at path.\n\t\t/// </summary>\n\t\t/// <param name=\"path\">File path for saving the binary file</param>\n\t\t/// <param name=\"fileName\">The name of the GLTF file</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Writes a binary GLB file with filename at path.\n\t\t/// </summary>\n\t\t/// <param name=\"path\">File path for saving the binary file</param>\n\t\t/// <param name=\"fileName\">The name of the GLTF file</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 4143,
   "secondPos" : 4143,
+  "firstEndPos" : 4156,
+  "secondEndPos" : 4156
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Writes a binary GLB file with filename at path.",
+  "secondLabel" : "/// Writes a binary GLB file with filename at path.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4159,
+  "secondPos" : 4159,
+  "firstEndPos" : 4210,
+  "secondEndPos" : 4210
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4213,
+  "secondPos" : 4213,
+  "firstEndPos" : 4227,
+  "secondEndPos" : 4227
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\">File path for saving the binary file</param>",
+  "secondLabel" : "/// <param name=\"path\">File path for saving the binary file</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4230,
+  "secondPos" : 4230,
+  "firstEndPos" : 4297,
+  "secondEndPos" : 4297
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"fileName\">The name of the GLTF file</param>",
+  "secondLabel" : "/// <param name=\"fileName\">The name of the GLTF file</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 4300,
+  "secondPos" : 4300,
   "firstEndPos" : 4360,
   "secondEndPos" : 4360
 }, {
@@ -16281,12 +16391,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Convenience function to copy from a stream to a binary writer, for\n\t\t/// compatibility with pre-.NET 4.0.\n\t\t/// Note: Does not set position/seek in either stream. After executing,\n\t\t/// the input buffer's position should be the end of the stream.\n\t\t/// </summary>\n\t\t/// <param name=\"input\">Stream to copy from</param>\n\t\t/// <param name=\"output\">Stream to copy to.</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Convenience function to copy from a stream to a binary writer, for\n\t\t/// compatibility with pre-.NET 4.0.\n\t\t/// Note: Does not set position/seek in either stream. After executing,\n\t\t/// the input buffer's position should be the end of the stream.\n\t\t/// </summary>\n\t\t/// <param name=\"input\">Stream to copy from</param>\n\t\t/// <param name=\"output\">Stream to copy to.</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 5761,
   "secondPos" : 5761,
+  "firstEndPos" : 5774,
+  "secondEndPos" : 5774
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Convenience function to copy from a stream to a binary writer, for",
+  "secondLabel" : "/// Convenience function to copy from a stream to a binary writer, for",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5777,
+  "secondPos" : 5777,
+  "firstEndPos" : 5847,
+  "secondEndPos" : 5847
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// compatibility with pre-.NET 4.0.",
+  "secondLabel" : "/// compatibility with pre-.NET 4.0.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5850,
+  "secondPos" : 5850,
+  "firstEndPos" : 5886,
+  "secondEndPos" : 5886
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Note: Does not set position/seek in either stream. After executing,",
+  "secondLabel" : "/// Note: Does not set position/seek in either stream. After executing,",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5889,
+  "secondPos" : 5889,
+  "firstEndPos" : 5960,
+  "secondEndPos" : 5960
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the input buffer's position should be the end of the stream.",
+  "secondLabel" : "/// the input buffer's position should be the end of the stream.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 5963,
+  "secondPos" : 5963,
+  "firstEndPos" : 6027,
+  "secondEndPos" : 6027
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6030,
+  "secondPos" : 6030,
+  "firstEndPos" : 6044,
+  "secondEndPos" : 6044
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"input\">Stream to copy from</param>",
+  "secondLabel" : "/// <param name=\"input\">Stream to copy from</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6047,
+  "secondPos" : 6047,
+  "firstEndPos" : 6098,
+  "secondEndPos" : 6098
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"output\">Stream to copy to.</param>",
+  "secondLabel" : "/// <param name=\"output\">Stream to copy to.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6101,
+  "secondPos" : 6101,
   "firstEndPos" : 6152,
   "secondEndPos" : 6152
 }, {
@@ -17403,12 +17590,89 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Pads a stream with additional bytes.\n\t\t/// </summary>\n\t\t/// <param name=\"stream\">The stream to be modified.</param>\n\t\t/// <param name=\"pad\">The padding byte to append. Defaults to ASCII\n\t\t/// space (' ').</param>\n\t\t/// <param name=\"boundary\">The boundary to align with, in bytes.\n\t\t/// </param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Pads a stream with additional bytes.\n\t\t/// </summary>\n\t\t/// <param name=\"stream\">The stream to be modified.</param>\n\t\t/// <param name=\"pad\">The padding byte to append. Defaults to ASCII\n\t\t/// space (' ').</param>\n\t\t/// <param name=\"boundary\">The boundary to align with, in bytes.\n\t\t/// </param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6396,
   "secondPos" : 6396,
+  "firstEndPos" : 6409,
+  "secondEndPos" : 6409
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Pads a stream with additional bytes.",
+  "secondLabel" : "/// Pads a stream with additional bytes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6412,
+  "secondPos" : 6412,
+  "firstEndPos" : 6452,
+  "secondEndPos" : 6452
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6455,
+  "secondPos" : 6455,
+  "firstEndPos" : 6469,
+  "secondEndPos" : 6469
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"stream\">The stream to be modified.</param>",
+  "secondLabel" : "/// <param name=\"stream\">The stream to be modified.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6472,
+  "secondPos" : 6472,
+  "firstEndPos" : 6531,
+  "secondEndPos" : 6531
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pad\">The padding byte to append. Defaults to ASCII",
+  "secondLabel" : "/// <param name=\"pad\">The padding byte to append. Defaults to ASCII",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6534,
+  "secondPos" : 6534,
+  "firstEndPos" : 6601,
+  "secondEndPos" : 6601
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// space (' ').</param>",
+  "secondLabel" : "/// space (' ').</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6604,
+  "secondPos" : 6604,
+  "firstEndPos" : 6628,
+  "secondEndPos" : 6628
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"boundary\">The boundary to align with, in bytes.",
+  "secondLabel" : "/// <param name=\"boundary\">The boundary to align with, in bytes.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6631,
+  "secondPos" : 6631,
+  "firstEndPos" : 6695,
+  "secondEndPos" : 6695
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </param>",
+  "secondLabel" : "/// </param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6698,
+  "secondPos" : 6698,
   "firstEndPos" : 6710,
   "secondEndPos" : 6710
 }, {
@@ -18558,12 +18822,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Calculates the number of bytes of padding required to align the\n\t\t/// size of a buffer with some multiple of byteAllignment.\n\t\t/// </summary>\n\t\t/// <param name=\"currentSize\">The current size of the buffer.</param>\n\t\t/// <param name=\"byteAlignment\">The number of bytes to align with.</param>\n\t\t/// <returns></returns>",
-  "secondLabel" : "/// <summary>\n\t\t/// Calculates the number of bytes of padding required to align the\n\t\t/// size of a buffer with some multiple of byteAllignment.\n\t\t/// </summary>\n\t\t/// <param name=\"currentSize\">The current size of the buffer.</param>\n\t\t/// <param name=\"byteAlignment\">The number of bytes to align with.</param>\n\t\t/// <returns></returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7018,
   "secondPos" : 7018,
+  "firstEndPos" : 7031,
+  "secondEndPos" : 7031
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Calculates the number of bytes of padding required to align the",
+  "secondLabel" : "/// Calculates the number of bytes of padding required to align the",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7034,
+  "secondPos" : 7034,
+  "firstEndPos" : 7101,
+  "secondEndPos" : 7101
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// size of a buffer with some multiple of byteAllignment.",
+  "secondLabel" : "/// size of a buffer with some multiple of byteAllignment.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7104,
+  "secondPos" : 7104,
+  "firstEndPos" : 7162,
+  "secondEndPos" : 7162
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7165,
+  "secondPos" : 7165,
+  "firstEndPos" : 7179,
+  "secondEndPos" : 7179
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"currentSize\">The current size of the buffer.</param>",
+  "secondLabel" : "/// <param name=\"currentSize\">The current size of the buffer.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7182,
+  "secondPos" : 7182,
+  "firstEndPos" : 7251,
+  "secondEndPos" : 7251
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"byteAlignment\">The number of bytes to align with.</param>",
+  "secondLabel" : "/// <param name=\"byteAlignment\">The number of bytes to align with.</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7254,
+  "secondPos" : 7254,
+  "firstEndPos" : 7328,
+  "secondEndPos" : 7328
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns></returns>",
+  "secondLabel" : "/// <returns></returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7331,
+  "secondPos" : 7331,
   "firstEndPos" : 7354,
   "secondEndPos" : 7354
 }, {
@@ -18998,12 +19328,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// Specifies the path and filename for the GLTF Json and binary\n\t\t/// </summary>\n\t\t/// <param name=\"path\">File path for saving the GLTF and binary files</param>\n\t\t/// <param name=\"fileName\">The name of the GLTF file</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// Specifies the path and filename for the GLTF Json and binary\n\t\t/// </summary>\n\t\t/// <param name=\"path\">File path for saving the GLTF and binary files</param>\n\t\t/// <param name=\"fileName\">The name of the GLTF file</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7522,
   "secondPos" : 7522,
+  "firstEndPos" : 7535,
+  "secondEndPos" : 7535
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Specifies the path and filename for the GLTF Json and binary",
+  "secondLabel" : "/// Specifies the path and filename for the GLTF Json and binary",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7538,
+  "secondPos" : 7538,
+  "firstEndPos" : 7602,
+  "secondEndPos" : 7602
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7605,
+  "secondPos" : 7605,
+  "firstEndPos" : 7619,
+  "secondEndPos" : 7619
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"path\">File path for saving the GLTF and binary files</param>",
+  "secondLabel" : "/// <param name=\"path\">File path for saving the GLTF and binary files</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7622,
+  "secondPos" : 7622,
+  "firstEndPos" : 7699,
+  "secondEndPos" : 7699
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"fileName\">The name of the GLTF file</param>",
+  "secondLabel" : "/// <param name=\"fileName\">The name of the GLTF file</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7702,
+  "secondPos" : 7702,
   "firstEndPos" : 7762,
   "secondEndPos" : 7762
 }, {
@@ -23453,12 +23827,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// This converts Unity's metallic-gloss texture representation into GLTF's metallic-roughness specifications. \n\t\t/// Unity's metallic-gloss A channel (glossiness) is inverted and goes into GLTF's metallic-roughness G channel (roughness).\n\t\t/// Unity's metallic-gloss R channel (metallic) goes into GLTF's metallic-roughess B channel.\n\t\t/// </summary>\n\t\t/// <param name=\"texture\">Unity's metallic-gloss texture to be exported</param>\n\t\t/// <param name=\"outputPath\">The location to export the texture</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// This converts Unity's metallic-gloss texture representation into GLTF's metallic-roughness specifications. \n\t\t/// Unity's metallic-gloss A channel (glossiness) is inverted and goes into GLTF's metallic-roughness G channel (roughness).\n\t\t/// Unity's metallic-gloss R channel (metallic) goes into GLTF's metallic-roughess B channel.\n\t\t/// </summary>\n\t\t/// <param name=\"texture\">Unity's metallic-gloss texture to be exported</param>\n\t\t/// <param name=\"outputPath\">The location to export the texture</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 9004,
   "secondPos" : 9004,
+  "firstEndPos" : 9017,
+  "secondEndPos" : 9017
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This converts Unity's metallic-gloss texture representation into GLTF's metallic-roughness specifications. ",
+  "secondLabel" : "/// This converts Unity's metallic-gloss texture representation into GLTF's metallic-roughness specifications. ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9020,
+  "secondPos" : 9020,
+  "firstEndPos" : 9131,
+  "secondEndPos" : 9131
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity's metallic-gloss A channel (glossiness) is inverted and goes into GLTF's metallic-roughness G channel (roughness).",
+  "secondLabel" : "/// Unity's metallic-gloss A channel (glossiness) is inverted and goes into GLTF's metallic-roughness G channel (roughness).",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9134,
+  "secondPos" : 9134,
+  "firstEndPos" : 9258,
+  "secondEndPos" : 9258
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Unity's metallic-gloss R channel (metallic) goes into GLTF's metallic-roughess B channel.",
+  "secondLabel" : "/// Unity's metallic-gloss R channel (metallic) goes into GLTF's metallic-roughess B channel.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9261,
+  "secondPos" : 9261,
+  "firstEndPos" : 9354,
+  "secondEndPos" : 9354
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9357,
+  "secondPos" : 9357,
+  "firstEndPos" : 9371,
+  "secondEndPos" : 9371
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"texture\">Unity's metallic-gloss texture to be exported</param>",
+  "secondLabel" : "/// <param name=\"texture\">Unity's metallic-gloss texture to be exported</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9374,
+  "secondPos" : 9374,
+  "firstEndPos" : 9453,
+  "secondEndPos" : 9453
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"outputPath\">The location to export the texture</param>",
+  "secondLabel" : "/// <param name=\"outputPath\">The location to export the texture</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 9456,
+  "secondPos" : 9456,
   "firstEndPos" : 9527,
   "secondEndPos" : 9527
 }, {
@@ -26126,12 +26566,67 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n\t\t/// This export's the normal texture. If a texture is marked as a normal map, the values are stored in the A and G channel.\n\t\t/// To output the correct normal texture, the A channel is put into the R channel.\n\t\t/// </summary>\n\t\t/// <param name=\"texture\">Unity's normal texture to be exported</param>\n\t\t/// <param name=\"outputPath\">The location to export the texture</param>",
-  "secondLabel" : "/// <summary>\n\t\t/// This export's the normal texture. If a texture is marked as a normal map, the values are stored in the A and G channel.\n\t\t/// To output the correct normal texture, the A channel is put into the R channel.\n\t\t/// </summary>\n\t\t/// <param name=\"texture\">Unity's normal texture to be exported</param>\n\t\t/// <param name=\"outputPath\">The location to export the texture</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 10369,
   "secondPos" : 10369,
+  "firstEndPos" : 10382,
+  "secondEndPos" : 10382
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// This export's the normal texture. If a texture is marked as a normal map, the values are stored in the A and G channel.",
+  "secondLabel" : "/// This export's the normal texture. If a texture is marked as a normal map, the values are stored in the A and G channel.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10385,
+  "secondPos" : 10385,
+  "firstEndPos" : 10508,
+  "secondEndPos" : 10508
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// To output the correct normal texture, the A channel is put into the R channel.",
+  "secondLabel" : "/// To output the correct normal texture, the A channel is put into the R channel.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10511,
+  "secondPos" : 10511,
+  "firstEndPos" : 10593,
+  "secondEndPos" : 10593
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10596,
+  "secondPos" : 10596,
+  "firstEndPos" : 10610,
+  "secondEndPos" : 10610
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"texture\">Unity's normal texture to be exported</param>",
+  "secondLabel" : "/// <param name=\"texture\">Unity's normal texture to be exported</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10613,
+  "secondPos" : 10613,
+  "firstEndPos" : 10684,
+  "secondEndPos" : 10684
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"outputPath\">The location to export the texture</param>",
+  "secondLabel" : "/// <param name=\"outputPath\">The location to export the texture</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 10687,
+  "secondPos" : 10687,
   "firstEndPos" : 10758,
   "secondEndPos" : 10758
 }, {

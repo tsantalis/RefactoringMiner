@@ -298,12 +298,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Constructor of Skirt object\n        /// </summary>\n        /// <param name=\"pathToImage\">Path to original image of item</param>\n        /// <param name=\"imageWidthToItemWidth\">Proportion image width to significant width of item</param>",
-  "secondLabel" : "/// <summary>\n        /// Constructor of Skirt object\n        /// </summary>\n        /// <param name=\"pathToImage\">Path to original image of item</param>\n        /// <param name=\"imageWidthToItemWidth\">Proportion image width to significant width of item</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 271,
   "secondPos" : 155,
+  "firstEndPos" : 284,
+  "secondEndPos" : 168
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Constructor of Skirt object",
+  "secondLabel" : "/// Constructor of Skirt object",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 293,
+  "secondPos" : 177,
+  "firstEndPos" : 324,
+  "secondEndPos" : 208
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 333,
+  "secondPos" : 217,
+  "firstEndPos" : 347,
+  "secondEndPos" : 231
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"pathToImage\">Path to original image of item</param>",
+  "secondLabel" : "/// <param name=\"pathToImage\">Path to original image of item</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 356,
+  "secondPos" : 240,
+  "firstEndPos" : 424,
+  "secondEndPos" : 308
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"imageWidthToItemWidth\">Proportion image width to significant width of item</param>",
+  "secondLabel" : "/// <param name=\"imageWidthToItemWidth\">Proportion image width to significant width of item</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 433,
+  "secondPos" : 317,
   "firstEndPos" : 532,
   "secondEndPos" : 416
 }, {
@@ -617,12 +661,78 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        ///Set position for skirt\n        /// </summary>\n        /// <param name=\"skeleton\">Recognised skeleton</param>\n        /// <param name=\"sensor\">Kinect sensor</param>\n        /// <param name=\"width\">Kinect image width</param>\n        /// <param name=\"height\">Kinect image height</param>",
-  "secondLabel" : "/// <summary>\n        ///Set position for skirt\n        /// </summary>\n        /// <param name=\"skeleton\">Recognised skeleton</param>\n        /// <param name=\"sensor\">Kinect sensor</param>\n        /// <param name=\"width\">Kinect image width</param>\n        /// <param name=\"height\">Kinect image height</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 692,
   "secondPos" : 623,
+  "firstEndPos" : 705,
+  "secondEndPos" : 636
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "///Set position for skirt",
+  "secondLabel" : "///Set position for skirt",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 714,
+  "secondPos" : 645,
+  "firstEndPos" : 739,
+  "secondEndPos" : 670
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 748,
+  "secondPos" : 679,
+  "firstEndPos" : 762,
+  "secondEndPos" : 693
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"skeleton\">Recognised skeleton</param>",
+  "secondLabel" : "/// <param name=\"skeleton\">Recognised skeleton</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 771,
+  "secondPos" : 702,
+  "firstEndPos" : 825,
+  "secondEndPos" : 756
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"sensor\">Kinect sensor</param>",
+  "secondLabel" : "/// <param name=\"sensor\">Kinect sensor</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 834,
+  "secondPos" : 765,
+  "firstEndPos" : 880,
+  "secondEndPos" : 811
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"width\">Kinect image width</param>",
+  "secondLabel" : "/// <param name=\"width\">Kinect image width</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 889,
+  "secondPos" : 820,
+  "firstEndPos" : 939,
+  "secondEndPos" : 870
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"height\">Kinect image height</param>",
+  "secondLabel" : "/// <param name=\"height\">Kinect image height</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 948,
+  "secondPos" : 879,
   "firstEndPos" : 1000,
   "secondEndPos" : 931
 }, {

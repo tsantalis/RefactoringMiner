@@ -21,6 +21,17 @@
   "firstEndPos" : 23,
   "secondEndPos" : 23
 }, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/**\n * TEMPORARY: the response the extension expects from the US-5 read-only API (task 5.6).\n *\n * The conventions say API types must be generated into `@nikolai/api-client` from the backend's\n * OpenAPI schema. That endpoint doesn't exist yet, so this file is the proposed contract for it,\n * built from the US-4 tables (`pull_requests`, `analysis_runs`, `analysis_outputs`, `findings`,\n * `finding_locations`, `github_publications`). Once 5.6 ships, run `pnpm generate:api` and replace\n * these imports with the generated types, then delete this file.\n *\n * Endpoint: GET /api/repos/{owner}/{repo}/pulls?limit=50&offset=0\n *   200 → PullRequestSummary[], newest updated first (limit 1 to 100)\n *   401, 403 and 404 (repository_not_registered) as below\n *\n * Endpoint: GET /api/repos/{owner}/{repo}/pulls/{number}\n *   200 → PullRequestFeedback\n *   401 → not signed in (US-11)\n *   403 → signed in but not on this team (US-10)\n *   404 → {\"detail\": {\"code\": \"repository_not_registered\" | \"pull_request_not_found\"}}\n */",
+  "secondLabel" : "/**\n * The NikolAI backend's response types, generated from its OpenAPI schema (`src/schema.d.ts`,\n * `pnpm generate:api`). Import these names rather than `components[\"schemas\"][...]`, so a\n * renamed backend model breaks here, in one place. Add a name when a view first needs it.\n *\n * These are compile-time types only: a view still checks each response at runtime before it\n * trusts it (`apps/extension/src/shared/api/schema.ts`).\n */",
+  "firstParentType" : "program",
+  "secondParentType" : "program",
+  "firstPos" : 24,
+  "secondPos" : 24,
+  "firstEndPos" : 1044,
+  "secondEndPos" : 462
+}, {
   "firstType" : "export_statement",
   "secondType" : "export_statement",
   "firstLabel" : "",

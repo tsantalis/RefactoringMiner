@@ -474,12 +474,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Handles easy creation of operations to be done on a mesh and the user interaction (2D UI, speech, gestures)\n    /// that comes with it.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Handles easy creation of operations to be done on a mesh and the user interaction (2D UI, speech, gestures)\n    /// that comes with it.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 150,
   "secondPos" : 164,
+  "firstEndPos" : 163,
+  "secondEndPos" : 177
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Handles easy creation of operations to be done on a mesh and the user interaction (2D UI, speech, gestures)",
+  "secondLabel" : "/// Handles easy creation of operations to be done on a mesh and the user interaction (2D UI, speech, gestures)",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 168,
+  "secondPos" : 182,
+  "firstEndPos" : 279,
+  "secondEndPos" : 293
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// that comes with it.",
+  "secondLabel" : "/// that comes with it.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 284,
+  "secondPos" : 298,
+  "firstEndPos" : 307,
+  "secondEndPos" : 321
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 312,
+  "secondPos" : 326,
   "firstEndPos" : 326,
   "secondEndPos" : 340
 }, {
@@ -4027,12 +4060,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Creates a new Details panel and initializes it\n        /// </summary>\n        /// <returns>The Vertical Scroll List parent to which items can be added as a child</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates a new Details panel and initializes it\n        /// </summary>\n        /// <returns>The Vertical Scroll List parent to which items can be added as a child</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2014,
   "secondPos" : 2115,
+  "firstEndPos" : 2027,
+  "secondEndPos" : 2128
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new Details panel and initializes it",
+  "secondLabel" : "/// Creates a new Details panel and initializes it",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2036,
+  "secondPos" : 2137,
+  "firstEndPos" : 2086,
+  "secondEndPos" : 2187
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2095,
+  "secondPos" : 2196,
+  "firstEndPos" : 2109,
+  "secondEndPos" : 2210
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>The Vertical Scroll List parent to which items can be added as a child</returns>",
+  "secondLabel" : "/// <returns>The Vertical Scroll List parent to which items can be added as a child</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2118,
+  "secondPos" : 2219,
   "firstEndPos" : 2211,
   "secondEndPos" : 2312
 }, {
@@ -5886,12 +5952,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generates the UI unrelated to a mesh or to manipulate the <i>active mesh</i> <see cref=\"MeshManager.ActiveMesh\"/>\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Generates the UI unrelated to a mesh or to manipulate the <i>active mesh</i> <see cref=\"MeshManager.ActiveMesh\"/>\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2859,
   "secondPos" : 2960,
+  "firstEndPos" : 2872,
+  "secondEndPos" : 2973
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generates the UI unrelated to a mesh or to manipulate the <i>active mesh</i> <see cref=\"MeshManager.ActiveMesh\"/>",
+  "secondLabel" : "/// Generates the UI unrelated to a mesh or to manipulate the <i>active mesh</i> <see cref=\"MeshManager.ActiveMesh\"/>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2881,
+  "secondPos" : 2982,
+  "firstEndPos" : 2998,
+  "secondEndPos" : 3099
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3007,
+  "secondPos" : 3108,
   "firstEndPos" : 3021,
   "secondEndPos" : 3122
 }, {
@@ -15302,12 +15390,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Generates UI, gesture and speed entry points based on an action\n        /// </summary>\n        /// <param name=\"onClick\">Code to execute when an entry point is triggered</param>\n        /// <param name=\"collapsible\">The group to add this item under</param>",
-  "secondLabel" : "/// <summary>\n        /// Generates UI, gesture and speed entry points based on an action\n        /// </summary>\n        /// <param name=\"onClick\">Code to execute when an entry point is triggered</param>\n        /// <param name=\"collapsible\">The group to add this item under</param>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 6623,
   "secondPos" : 6720,
+  "firstEndPos" : 6636,
+  "secondEndPos" : 6733
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Generates UI, gesture and speed entry points based on an action",
+  "secondLabel" : "/// Generates UI, gesture and speed entry points based on an action",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6645,
+  "secondPos" : 6742,
+  "firstEndPos" : 6712,
+  "secondEndPos" : 6809
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6721,
+  "secondPos" : 6818,
+  "firstEndPos" : 6735,
+  "secondEndPos" : 6832
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"onClick\">Code to execute when an entry point is triggered</param>",
+  "secondLabel" : "/// <param name=\"onClick\">Code to execute when an entry point is triggered</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6744,
+  "secondPos" : 6841,
+  "firstEndPos" : 6826,
+  "secondEndPos" : 6923
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"collapsible\">The group to add this item under</param>",
+  "secondLabel" : "/// <param name=\"collapsible\">The group to add this item under</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 6835,
+  "secondPos" : 6932,
   "firstEndPos" : 6905,
   "secondEndPos" : 7002
 }, {

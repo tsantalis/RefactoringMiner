@@ -1167,12 +1167,100 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Creates personal cipher entities per user, encrypted with each user's symmetric key.\n/// </summary>\n/// <remarks>\n/// Iterates over <see cref=\"EntityRegistry.UserDigests\"/> and creates ciphers with\n/// <c>UserId</c> set and <c>OrganizationId</c> null. Personal ciphers are not assigned\n/// to collections. When a <see cref=\"DensityProfile.PersonalCipherDistribution\"/> is set,\n/// each user's count varies according to the distribution instead of using a flat count.\n/// </remarks>",
-  "secondLabel" : "/// <summary>\n/// Creates personal cipher entities per user, encrypted with each user's symmetric key.\n/// </summary>\n/// <remarks>\n/// Iterates over <see cref=\"EntityRegistry.UserDigests\"/> and creates ciphers with\n/// <c>UserId</c> set and <c>OrganizationId</c> null. Personal ciphers are not assigned\n/// to collections. When a <see cref=\"DensityProfile.PersonalCipherDistribution\"/> is set,\n/// each user's count varies according to the distribution instead of using a flat count.\n/// </remarks>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 267,
   "secondPos" : 267,
+  "firstEndPos" : 280,
+  "secondEndPos" : 280
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates personal cipher entities per user, encrypted with each user's symmetric key.",
+  "secondLabel" : "/// Creates personal cipher entities per user, encrypted with each user's symmetric key.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 281,
+  "secondPos" : 281,
+  "firstEndPos" : 369,
+  "secondEndPos" : 369
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 370,
+  "secondPos" : 370,
+  "firstEndPos" : 384,
+  "secondEndPos" : 384
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <remarks>",
+  "secondLabel" : "/// <remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 385,
+  "secondPos" : 385,
+  "firstEndPos" : 398,
+  "secondEndPos" : 398
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Iterates over <see cref=\"EntityRegistry.UserDigests\"/> and creates ciphers with",
+  "secondLabel" : "/// Iterates over <see cref=\"EntityRegistry.UserDigests\"/> and creates ciphers with",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 399,
+  "secondPos" : 399,
+  "firstEndPos" : 482,
+  "secondEndPos" : 482
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <c>UserId</c> set and <c>OrganizationId</c> null. Personal ciphers are not assigned",
+  "secondLabel" : "/// <c>UserId</c> set and <c>OrganizationId</c> null. Personal ciphers are not assigned",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 483,
+  "secondPos" : 483,
+  "firstEndPos" : 570,
+  "secondEndPos" : 570
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// to collections. When a <see cref=\"DensityProfile.PersonalCipherDistribution\"/> is set,",
+  "secondLabel" : "/// to collections. When a <see cref=\"DensityProfile.PersonalCipherDistribution\"/> is set,",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 571,
+  "secondPos" : 571,
+  "firstEndPos" : 661,
+  "secondEndPos" : 661
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// each user's count varies according to the distribution instead of using a flat count.",
+  "secondLabel" : "/// each user's count varies according to the distribution instead of using a flat count.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 662,
+  "secondPos" : 662,
+  "firstEndPos" : 751,
+  "secondEndPos" : 751
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </remarks>",
+  "secondLabel" : "/// </remarks>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 752,
+  "secondPos" : 752,
   "firstEndPos" : 766,
   "secondEndPos" : 766
 }, {
@@ -15896,12 +15984,45 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Computes each user's personal cipher count: the flat <paramref name=\"countPerUser\"/>, or with a\n    /// distribution, the user's bucket minimum plus <c>u</c> modulo the bucket width.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Computes each user's personal cipher count: the flat <paramref name=\"countPerUser\"/>, or with a\n    /// distribution, the user's bucket minimum plus <c>u</c> modulo the bucket width.\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 7123,
   "secondPos" : 7118,
+  "firstEndPos" : 7136,
+  "secondEndPos" : 7131
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Computes each user's personal cipher count: the flat <paramref name=\"countPerUser\"/>, or with a",
+  "secondLabel" : "/// Computes each user's personal cipher count: the flat <paramref name=\"countPerUser\"/>, or with a",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7141,
+  "secondPos" : 7136,
+  "firstEndPos" : 7240,
+  "secondEndPos" : 7235
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// distribution, the user's bucket minimum plus <c>u</c> modulo the bucket width.",
+  "secondLabel" : "/// distribution, the user's bucket minimum plus <c>u</c> modulo the bucket width.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7245,
+  "secondPos" : 7240,
+  "firstEndPos" : 7327,
+  "secondEndPos" : 7322
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 7332,
+  "secondPos" : 7327,
   "firstEndPos" : 7346,
   "secondEndPos" : 7341
 }, {

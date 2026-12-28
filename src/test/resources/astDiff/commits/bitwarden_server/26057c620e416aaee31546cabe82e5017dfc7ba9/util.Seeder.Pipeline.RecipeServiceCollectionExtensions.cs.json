@@ -232,12 +232,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n/// Entry point extension method for registering recipes on <see cref=\"IServiceCollection\"/>.\n/// </summary>",
-  "secondLabel" : "/// <summary>\n/// Entry point extension method for registering recipes on <see cref=\"IServiceCollection\"/>.\n/// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "compilation_unit",
   "secondParentType" : "compilation_unit",
   "firstPos" : 82,
   "secondPos" : 82,
+  "firstEndPos" : 95,
+  "secondEndPos" : 95
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Entry point extension method for registering recipes on <see cref=\"IServiceCollection\"/>.",
+  "secondLabel" : "/// Entry point extension method for registering recipes on <see cref=\"IServiceCollection\"/>.",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 96,
+  "secondPos" : 96,
+  "firstEndPos" : 189,
+  "secondEndPos" : 189
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "compilation_unit",
+  "secondParentType" : "compilation_unit",
+  "firstPos" : 190,
+  "secondPos" : 190,
   "firstEndPos" : 204,
   "secondEndPos" : 204
 }, {
@@ -342,12 +364,56 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// Creates a new <see cref=\"RecipeBuilder\"/> for registering steps as keyed services.\n    /// </summary>\n    /// <param name=\"services\">The service collection to register steps in</param>\n    /// <param name=\"recipeName\">Unique name used as the keyed service key</param>\n    /// <returns>A new RecipeBuilder for fluent step registration</returns>",
-  "secondLabel" : "/// <summary>\n        /// Creates a new <see cref=\"RecipeBuilder\"/> for registering steps as keyed services.\n        /// </summary>\n        /// <param name=\"recipeName\">Unique name used as the keyed service key</param>\n        /// <returns>A new RecipeBuilder for fluent step registration</returns>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "extension_body",
   "firstPos" : 265,
   "secondPos" : 318,
+  "firstEndPos" : 278,
+  "secondEndPos" : 331
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Creates a new <see cref=\"RecipeBuilder\"/> for registering steps as keyed services.",
+  "secondLabel" : "/// Creates a new <see cref=\"RecipeBuilder\"/> for registering steps as keyed services.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "extension_body",
+  "firstPos" : 283,
+  "secondPos" : 340,
+  "firstEndPos" : 369,
+  "secondEndPos" : 426
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "extension_body",
+  "firstPos" : 374,
+  "secondPos" : 435,
+  "firstEndPos" : 388,
+  "secondEndPos" : 449
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <param name=\"recipeName\">Unique name used as the keyed service key</param>",
+  "secondLabel" : "/// <param name=\"recipeName\">Unique name used as the keyed service key</param>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "extension_body",
+  "firstPos" : 476,
+  "secondPos" : 458,
+  "firstEndPos" : 554,
+  "secondEndPos" : 536
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <returns>A new RecipeBuilder for fluent step registration</returns>",
+  "secondLabel" : "/// <returns>A new RecipeBuilder for fluent step registration</returns>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "extension_body",
+  "firstPos" : 559,
+  "secondPos" : 545,
   "firstEndPos" : 630,
   "secondEndPos" : 616
 }, {

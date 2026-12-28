@@ -386,12 +386,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n    /// infers a body position from .. including predicted shoulder positions and stable pinch position.\n    /// Used by the 'FarFieldDirection', \n    /// and requires a 'RotationDeadzone' component on the same script.\n    /// </summary>",
-  "secondLabel" : "/// <summary>\n    /// Infers neck and shoulder positions using real world head data.\n    /// Used by the 'FarFieldDirection', and requires a 'RotationDeadzone' component\n    /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 731,
   "secondPos" : 701,
+  "firstEndPos" : 744,
+  "secondEndPos" : 714
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Used by the 'FarFieldDirection', ",
+  "secondLabel" : "/// Used by the 'FarFieldDirection', and requires a 'RotationDeadzone' component",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 854,
+  "secondPos" : 790,
+  "firstEndPos" : 891,
+  "secondEndPos" : 870
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 968,
+  "secondPos" : 875,
   "firstEndPos" : 982,
   "secondEndPos" : 889
 }, {
@@ -661,12 +683,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// should the NeckRotation be used to predict shoulder positions?\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Should the Neck Position be used to predict shoulder positions?\n        /// If true, the shoulders are less affected by head roll & pitch rotation (z & x rotation)\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "field_declaration",
   "firstPos" : 1101,
   "secondPos" : 1055,
+  "firstEndPos" : 1114,
+  "secondEndPos" : 1068
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// should the NeckRotation be used to predict shoulder positions?",
+  "secondLabel" : "/// Should the Neck Position be used to predict shoulder positions?",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 1123,
+  "secondPos" : 1077,
+  "firstEndPos" : 1189,
+  "secondEndPos" : 1144
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 1198,
+  "secondPos" : 1253,
   "firstEndPos" : 1212,
   "secondEndPos" : 1267
 }, {
@@ -793,12 +837,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// use a deadzone for a neck's y-rotation\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Use a deadzone for a neck's y-rotation.\n        /// If true, the neck's Yaw is not affected by the head's Yaw \n        /// until the head's Yaw has moved over a certain threshold - this has the\n        /// benefit of keeping the neck's rotation fairly stable.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1277,
   "secondPos" : 1988,
+  "firstEndPos" : 1290,
+  "secondEndPos" : 2001
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// use a deadzone for a neck's y-rotation",
+  "secondLabel" : "/// Use a deadzone for a neck's y-rotation.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1299,
+  "secondPos" : 2010,
+  "firstEndPos" : 1341,
+  "secondEndPos" : 2053
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1350,
+  "secondPos" : 2282,
   "firstEndPos" : 1364,
   "secondEndPos" : 2296
 }, {
@@ -925,12 +991,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// the shoulder offset from the neck\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The shoulder's horizontal offset from the neck.\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1420,
   "secondPos" : 1524,
+  "firstEndPos" : 1433,
+  "secondEndPos" : 1537
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the shoulder offset from the neck",
+  "secondLabel" : "/// The shoulder's horizontal offset from the neck.",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1442,
+  "secondPos" : 1546,
+  "firstEndPos" : 1479,
+  "secondEndPos" : 1597
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1488,
+  "secondPos" : 1606,
   "firstEndPos" : 1502,
   "secondEndPos" : 1620
 }, {
@@ -1046,12 +1134,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// the neck offset from the head\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// The neck's vertical offset from the head\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "field_declaration",
   "firstPos" : 1555,
   "secondPos" : 1786,
+  "firstEndPos" : 1568,
+  "secondEndPos" : 1799
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// the neck offset from the head",
+  "secondLabel" : "/// The neck's vertical offset from the head",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 1577,
+  "secondPos" : 1808,
+  "firstEndPos" : 1610,
+  "secondEndPos" : 1852
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "field_declaration",
+  "firstPos" : 1619,
+  "secondPos" : 1861,
   "firstEndPos" : 1633,
   "secondEndPos" : 1875
 }, {
@@ -1189,12 +1299,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// blend between the NeckPositionLocalOffset and the NeckPositionWorldOffset\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Blends between the NeckPositionLocalOffset and the NeckPositionWorldOffset.\n        /// At 0, only the local position is into account.\n        /// At 1, only the world position is into account.\n        /// A blend between the two stops head roll & pitch rotation (z & x rotation) \n        /// having a large effect on the neck position\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1683,
   "secondPos" : 2649,
+  "firstEndPos" : 1696,
+  "secondEndPos" : 2662
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// blend between the NeckPositionLocalOffset and the NeckPositionWorldOffset",
+  "secondLabel" : "/// A blend between the two stops head roll & pitch rotation (z & x rotation) ",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1705,
+  "secondPos" : 2877,
+  "firstEndPos" : 1782,
+  "secondEndPos" : 2955
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1791,
+  "secondPos" : 3019,
   "firstEndPos" : 1805,
   "secondEndPos" : 3033
 }, {
@@ -1453,12 +1585,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// how quickly to update the neck rotation\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// How quickly the neck rotation updates\n        /// Used to smooth out sudden large rotations\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 1889,
   "secondPos" : 3512,
+  "firstEndPos" : 1902,
+  "secondEndPos" : 3525
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// how quickly to update the neck rotation",
+  "secondLabel" : "/// How quickly the neck rotation updates",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1911,
+  "secondPos" : 3534,
+  "firstEndPos" : 1954,
+  "secondEndPos" : 3575
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 1963,
+  "secondPos" : 3638,
   "firstEndPos" : 1977,
   "secondEndPos" : 3652
 }, {
@@ -2333,12 +2487,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Inferred Neck position\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Inferred Neck position\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2662,
   "secondPos" : 4536,
+  "firstEndPos" : 2675,
+  "secondEndPos" : 4549
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Inferred Neck position",
+  "secondLabel" : "/// Inferred Neck position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2684,
+  "secondPos" : 4558,
+  "firstEndPos" : 2710,
+  "secondEndPos" : 4584
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2719,
+  "secondPos" : 4593,
   "firstEndPos" : 2733,
   "secondEndPos" : 4607
 }, {
@@ -2520,12 +2696,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Inferred local offset of the neck position (relative to head)\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Inferred neck position, based purely off of a local space offset to the head\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2800,
   "secondPos" : 4683,
+  "firstEndPos" : 2813,
+  "secondEndPos" : 4696
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 2896,
+  "secondPos" : 4794,
   "firstEndPos" : 2910,
   "secondEndPos" : 4808
 }, {
@@ -2707,12 +2894,23 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Inferred world offset of the neck position (relative to head)\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Inferred neck position, based purely off of a world space offset to the head\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 2988,
   "secondPos" : 4894,
+  "firstEndPos" : 3001,
+  "secondEndPos" : 4907
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3084,
+  "secondPos" : 5005,
   "firstEndPos" : 3098,
   "secondEndPos" : 5019
 }, {
@@ -2894,12 +3092,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Inferred neck rotation\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Inferred neck rotation\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3176,
   "secondPos" : 5105,
+  "firstEndPos" : 3189,
+  "secondEndPos" : 5118
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Inferred neck rotation",
+  "secondLabel" : "/// Inferred neck rotation",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3198,
+  "secondPos" : 5127,
+  "firstEndPos" : 3224,
+  "secondEndPos" : 5153
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3233,
+  "secondPos" : 5162,
   "firstEndPos" : 3247,
   "secondEndPos" : 5176
 }, {
@@ -3081,12 +3301,34 @@
 }, {
   "firstType" : "comment",
   "secondType" : "comment",
-  "firstLabel" : "/// <summary>\n        /// Inferrerd shoulder position\n        /// </summary>",
-  "secondLabel" : "/// <summary>\n        /// Inferrerd shoulder position\n        /// </summary>",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
   "firstParentType" : "declaration_list",
   "secondParentType" : "declaration_list",
   "firstPos" : 3318,
   "secondPos" : 5247,
+  "firstEndPos" : 3331,
+  "secondEndPos" : 5260
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// Inferrerd shoulder position",
+  "secondLabel" : "/// Inferrerd shoulder position",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3340,
+  "secondPos" : 5269,
+  "firstEndPos" : 3371,
+  "secondEndPos" : 5300
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// </summary>",
+  "secondLabel" : "/// </summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3380,
+  "secondPos" : 5309,
   "firstEndPos" : 3394,
   "secondEndPos" : 5323
 }, {
@@ -3309,6 +3551,17 @@
   "secondPos" : 5387,
   "firstEndPos" : 3459,
   "secondEndPos" : 5388
+}, {
+  "firstType" : "comment",
+  "secondType" : "comment",
+  "firstLabel" : "/// <summary>",
+  "secondLabel" : "/// <summary>",
+  "firstParentType" : "declaration_list",
+  "secondParentType" : "declaration_list",
+  "firstPos" : 3468,
+  "secondPos" : 5398,
+  "firstEndPos" : 3481,
+  "secondEndPos" : 5411
 }, {
   "firstType" : "method_declaration",
   "secondType" : "method_declaration",

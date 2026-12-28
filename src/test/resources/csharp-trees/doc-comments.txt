@@ -4,7 +4,9 @@
 2 identifier 10 11 N
 2 declaration_list 12 338
 3 { 12 13 {
-3 comment 18 67 /// <summary>\n    /// A class.\n    /// </summary>
+3 comment 18 31 /// <summary>
+3 comment 36 48 /// A class.
+3 comment 53 67 /// </summary>
 3 class_declaration 72 336
 4 modifier 72 78
 5 public 72 78 public
@@ -26,7 +28,10 @@
 8 string_literal_content 181 182 k
 8 " 182 183 "
 6 ; 183 184 ;
-5 comment 194 295 /// <summary>\n        /// Runs.\n        /// </summary>\n        /// <param name="x">The value.</param>
+5 comment 194 207 /// <summary>
+5 comment 216 225 /// Runs.
+5 comment 234 248 /// </summary>
+5 comment 257 295 /// <param name="x">The value.</param>
 5 method_declaration 304 330
 6 modifier 304 310
 7 public 304 310 public

@@ -149,9 +149,10 @@ public class CSharpFileProcessorTest {
 		assertEquals("T", cart.getTypeParameters().get(0).getName());
 		assertEquals("Serializable", cart.getAnnotations().get(0).getTypeName());
 		assertEquals(3, cart.getImportedTypes().size());
-		//the documentation comment is the Javadoc of the class, not one of its comments
+		//the documentation comment is the Javadoc of the class
 		assertEquals("/// <summary>A cart.</summary>", cart.getJavadoc().getFullText());
-		assertTrue(cart.getComments().isEmpty(), cart.getComments().toString());
+		//the /// lines are also comments of the declaration, so that the AST diff matches them line by line
+		assertEquals(List.of("/// <summary>A cart.</summary>"), cart.getComments().stream().map(UMLComment::getFullText).toList());
 
 		assertTrue(classNamed(model, "Shop.Orders.IItem").isInterface());
 		assertTrue(classNamed(model, "Shop.Orders.Point").isStruct());

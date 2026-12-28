@@ -1446,6 +1446,35 @@ public class RustFileProcessorTest {
 		}
 	}
 
+	//the variables destructured from the initializer of a variable, which were used as its members, split it, also when the call is renamed
+	@Test
+	public void variableReplacedWithDestructuredMembers() throws Exception {
+		String before = """
+				fn handle(stream: &mut Stream, token: &str) -> bool {
+				    let envelope = read_frame(stream);
+				    if envelope.id != token {
+				        return false;
+				    }
+				    dispatch(envelope.request)
+				}
+				""";
+		String after = """
+				fn handle(stream: &mut Stream, token: &str) -> bool {
+				    let (id, request) = read_envelope(stream);
+				    if id != token {
+				        return false;
+				    }
+				    dispatch(request)
+				}
+				""";
+		assertEquals(List.of("Split Variable\tenvelope : Inferred to [id : Inferred, request : Inferred] in method private handle(stream &mut Stream, token &str) : bool from class geo.shapes.__module__"), refactorings(Map.of(FILE, before), Map.of(FILE, after)));
+		assertEquals(List.of("Merge Variable\t[id : Inferred, request : Inferred] to envelope : Inferred in method private handle(stream &mut Stream, token &str) : bool from class geo.shapes.__module__"), refactorings(Map.of(FILE, after), Map.of(FILE, before)));
+		//id is not a member of the variable
+		assertEquals(List.of(), refactorings(Map.of(FILE, before.replace("envelope.id", "envelope.token")), Map.of(FILE, after)));
+		//the renamed call has another argument
+		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, after.replace("read_envelope(stream)", "read_envelope(token)"))));
+	}
+
 	private static List<String> commentTexts(List<UMLComment> comments) {
 		return comments.stream().map(comment -> comment.getText().trim()).toList();
 	}

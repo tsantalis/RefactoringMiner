@@ -569,9 +569,9 @@ public class ReplacementAlgorithm {
 		return null;
 	}
 
-	private static Set<String> variableNames(CompositeStatementObject enhancedFor) {
+	private static Set<String> variableNames(AbstractCodeFragment statement) {
 		Set<String> names = new LinkedHashSet<String>();
-		for(VariableDeclaration declaration : enhancedFor.getVariableDeclarations()) {
+		for(VariableDeclaration declaration : statement.getVariableDeclarations()) {
 			names.add(declaration.getVariableName());
 		}
 		return names;
@@ -583,24 +583,78 @@ public class ReplacementAlgorithm {
 				destructuringDeclaration(variableFor) != null || variableFor.getVariableDeclarations().size() != 1) {
 			return false;
 		}
-		String variable = variableFor.getVariableDeclarations().get(0).getVariableName();
 		List<AbstractCodeFragment> body = new ArrayList<AbstractCodeFragment>(variableFor.getLeaves());
 		body.addAll(variableFor.getInnerNodes());
 		body.remove(variableFor);
-		for(String destructuredVariable : variableNames(destructuringFor)) {
+		return allUsedAsMembers(variableNames(destructuringFor), variableFor.getVariableDeclarations().get(0).getVariableName(), body);
+	}
+
+	private static boolean allUsedAsMembers(Set<String> destructuredVariables, String variable, Collection<AbstractCodeFragment> fragments) {
+		for(String destructuredVariable : destructuredVariables) {
 			Pattern memberPattern = memberPattern(variable, destructuredVariable);
-			boolean found = false;
-			for(AbstractCodeFragment fragment : body) {
-				if(memberPattern.matcher(fragment.getString()).find()) {
-					found = true;
-					break;
-				}
-			}
-			if(!found) {
+			if(fragments.stream().noneMatch(fragment -> memberPattern.matcher(fragment.getString()).find())) {
 				return false;
 			}
 		}
 		return true;
+	}
+
+	//a variable replaced with the variables destructured from its initializer, which were used as its members, or the reverse,
+	//i.e., let envelope = read_frame(&mut stream)?; -> let (token, request) = read_envelope(&mut stream)?; with envelope.token -> token and envelope.request -> request
+	private static Set<Replacement> variableReplacedWithDestructuredMembers(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		if(!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT) ||
+				!statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT)) {
+			return Set.of();
+		}
+		boolean split = destructuredFromInitializer(statement2, statement1);
+		if(!split && !destructuredFromInitializer(statement1, statement2)) {
+			return Set.of();
+		}
+		Set<Replacement> replacements = new LinkedHashSet<Replacement>();
+		AbstractCodeFragment variableStatement = split ? statement1 : statement2;
+		AbstractCodeFragment destructuringStatement = split ? statement2 : statement1;
+		String initializer = variableStatement.getVariableDeclarations().get(0).getInitializer().getString();
+		if(!isInitializedWith(destructuringStatement, initializer)) {
+			MethodInvocationReplacement renamedCall = renamedCallOfInitializer(statement1, statement2, initializer, split);
+			if(renamedCall == null) {
+				return Set.of();
+			}
+			replacements.add(renamedCall);
+		}
+		String variable = variableStatement.getVariableDeclarations().get(0).getVariableName();
+		Set<String> destructuredVariables = variableNames(destructuringStatement);
+		replacements.add(split ? new SplitVariableReplacement(variable, destructuredVariables) : new MergeVariableReplacement(destructuredVariables, variable));
+		return replacements;
+	}
+
+	//the variables of a destructuring declaration have no initializer of their own, since the initializer is of the whole pattern
+	private static boolean destructuredFromInitializer(AbstractCodeFragment destructuringStatement, AbstractCodeFragment variableStatement) {
+		List<VariableDeclaration> destructured = destructuringStatement.getVariableDeclarations();
+		List<VariableDeclaration> variables = variableStatement.getVariableDeclarations();
+		return destructured.size() > 1 && destructured.stream().allMatch(declaration -> declaration.getInitializer() == null) &&
+				variables.size() == 1 && variables.get(0).getInitializer() != null &&
+				allUsedAsMembers(variableNames(destructuringStatement), variables.get(0).getVariableName(), variables.get(0).getStatementsInScopeUsingVariable());
+	}
+
+	private static boolean isInitializedWith(AbstractCodeFragment destructuringStatement, String initializer) {
+		Constants LANG = destructuringStatement.getLANG();
+		String s = destructuringStatement.getString();
+		return s.endsWith(LANG.ASSIGNMENT + initializer) || s.endsWith(LANG.ASSIGNMENT + initializer + LANG.STATEMENT_TERMINATION);
+	}
+
+	//the call with a different name and the same receiver and arguments, which makes the initializers the same
+	private static MethodInvocationReplacement renamedCallOfInitializer(AbstractCodeFragment statement1, AbstractCodeFragment statement2, String initializer, boolean split) {
+		for(AbstractCall call1 : statement1.getMethodInvocations()) {
+			for(AbstractCall call2 : statement2.getMethodInvocations()) {
+				if(!call1.arguments().isEmpty() && call1.identicalExpression(call2) && call1.equalArguments(call2)) {
+					String renamed = split ? initializer.replace(call1.actualString(), call2.actualString()) : initializer.replace(call2.actualString(), call1.actualString());
+					if(isInitializedWith(split ? statement2 : statement1, renamed)) {
+						return new MethodInvocationReplacement(call1.getName(), call2.getName(), call1, call2, ReplacementType.METHOD_INVOCATION_NAME);
+					}
+				}
+			}
+		}
+		return null;
 	}
 
 	//the variable, which is not a member of another variable or a qualified name, i.e., executable in executable.ok(), but not in candidate.executable.ok()
@@ -617,6 +671,11 @@ public class ReplacementAlgorithm {
 		Replacement valueReplacement = valueReplacedWithInitializer(statement1, statement2, operationBodyMapper);
 		if(valueReplacement != null) {
 			replacementInfo.addReplacement(valueReplacement);
+			return replacementInfo.getReplacements();
+		}
+		Set<Replacement> destructuringReplacements = variableReplacedWithDestructuredMembers(statement1, statement2);
+		if(!destructuringReplacements.isEmpty()) {
+			replacementInfo.addReplacements(destructuringReplacements);
 			return replacementInfo.getReplacements();
 		}
 		if(nothingInCommon(statement1, statement2, replacementInfo)) {

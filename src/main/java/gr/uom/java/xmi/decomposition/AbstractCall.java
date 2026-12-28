@@ -2031,7 +2031,7 @@ public abstract class AbstractCall extends LeafExpression {
 	protected void update(AbstractCall newCall, String oldExpression, String newExpression) {
 		newCall.numberOfArguments = this.numberOfArguments;
 		if(this.expression != null && this.expression.equals(oldExpression)) {
-			newCall.expression = newExpression;
+			newCall.expression = LANG.referencedValue(newExpression);
 		}
 		else {
 			newCall.expression = this.expression;

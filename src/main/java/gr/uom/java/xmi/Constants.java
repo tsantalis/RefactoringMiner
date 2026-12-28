@@ -271,6 +271,18 @@ public enum Constants {
 
 	private static final String MEMBER_ACCESS = ".";
 	private static final String POINTER_MEMBER_ACCESS = "->";
+	private static final String REFERENCE = "&";
+	private static final String MUTABLE_REFERENCE = "&mut ";
+
+	/**
+	 * The value that a Rust argument is a reference to, i.e., dequeued of &mut dequeued and &dequeued, or the argument itself.
+	 */
+	public String referencedValue(String argument) {
+		if(this != RUST || !argument.startsWith(REFERENCE)) {
+			return argument;
+		}
+		return argument.substring(argument.startsWith(MUTABLE_REFERENCE) ? MUTABLE_REFERENCE.length() : REFERENCE.length());
+	}
 
 	//the expression is an access to the member with the given name, i.e., it.enc, and it->enc in C/C++
 	public boolean isAccessToMember(String expression, String memberName) {

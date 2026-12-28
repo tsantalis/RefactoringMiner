@@ -965,10 +965,10 @@ public class ReplacementAlgorithm {
 			replacementInfo.getReplacements().addAll(replacementsToBeAdded);
 			
 			// replace variables with the corresponding arguments in method invocations
-			replaceVariablesWithArguments(methodInvocationMap1, methodInvocations1, parameterToArgumentMap);
-			replaceVariablesWithArguments(methodInvocationMap2, methodInvocations2, parameterToArgumentMap);
+			replaceVariablesWithArguments(methodInvocationMap1, methodInvocations1, parameterToArgumentMap, LANG1);
+			replaceVariablesWithArguments(methodInvocationMap2, methodInvocations2, parameterToArgumentMap, LANG2);
 			
-			replaceVariablesWithArguments(methodInvocationMap1, methodInvocations1, map);
+			replaceVariablesWithArguments(methodInvocationMap1, methodInvocations1, map, LANG1);
 			
 			//remove methodInvocation covering the entire statement
 			variableReturn2 = statement2.getVariables().size() > 0 && statement2.getString().equals(LANG2.RETURN_SPACE + statement2.getVariables().get(0).getString() + LANG2.STATEMENT_TERMINATION);
@@ -1745,10 +1745,10 @@ public class ReplacementAlgorithm {
 			removeCommonTypes(types1, types2, statement1.getTypes(), statement2.getTypes());
 			
 			// replace variables with the corresponding arguments in object creations
-			replaceVariablesWithArguments(creationMap1, creations1, parameterToArgumentMap);
-			replaceVariablesWithArguments(creationMap2, creations2, parameterToArgumentMap);
+			replaceVariablesWithArguments(creationMap1, creations1, parameterToArgumentMap, LANG1);
+			replaceVariablesWithArguments(creationMap2, creations2, parameterToArgumentMap, LANG2);
 			
-			replaceVariablesWithArguments(creationMap1, creations1, map);
+			replaceVariablesWithArguments(creationMap1, creations1, map, LANG1);
 			
 			//remove objectCreation covering the entire statement
 			if(variableReturn2 && creationCoveringTheEntireStatement1 != null) {
@@ -7378,14 +7378,14 @@ public class ReplacementAlgorithm {
 	}
 
 	private static void replaceVariablesWithArguments(Map<String, List<AbstractCall>> callMap,
-			Set<String> calls, Map<String, String> parameterToArgumentMap) {
+			Set<String> calls, Map<String, String> parameterToArgumentMap, Constants LANG) {
 		if(isCallChain(callMap.values())) {
 			for(String parameter : parameterToArgumentMap.keySet()) {
 				String argument = parameterToArgumentMap.get(parameter);
 				if(!parameter.equals(argument)) {
 					Set<String> toBeAdded = new LinkedHashSet<String>();
 					for(String call : calls) {
-						String afterReplacement = ReplacementUtil.performArgumentReplacement(call, parameter, argument);
+						String afterReplacement = replaceParameterWithArgument(call, parameter, argument, LANG);
 						if(!call.equals(afterReplacement)) {
 							toBeAdded.add(afterReplacement);
 							List<? extends AbstractCall> oldCalls = callMap.get(call);
@@ -7408,7 +7408,7 @@ public class ReplacementAlgorithm {
 				if(!parameter.equals(argument)) {
 					Set<String> toBeAdded = new LinkedHashSet<String>();
 					for(String call : calls) {
-						String afterReplacement = ReplacementUtil.performArgumentReplacement(call, parameter, argument);
+						String afterReplacement = replaceParameterWithArgument(call, parameter, argument, LANG);
 						if(!call.equals(afterReplacement)) {
 							toBeAdded.add(afterReplacement);
 							List<? extends AbstractCall> oldCalls = callMap.get(call);
@@ -7425,6 +7425,17 @@ public class ReplacementAlgorithm {
 			}
 			calls.addAll(finalNewCalls);
 		}
+	}
+
+	//the variable that a Rust argument is a reference to is the receiver, where a member of the parameter is accessed,
+	//i.e., dst.push(x) is dequeued.push(x) with the argument &mut dequeued, while store(dst) is store(&mut dequeued)
+	private static String replaceParameterWithArgument(String call, String parameter, String argument, Constants LANG) {
+		String afterReplacement = ReplacementUtil.performArgumentReplacement(call, parameter, argument);
+		String value = LANG.referencedValue(argument);
+		if(value.equals(argument) || afterReplacement.equals(call)) {
+			return afterReplacement;
+		}
+		return afterReplacement.replace(argument + ".", value + ".");
 	}
 
 	private static boolean isCallChain(Collection<List<AbstractCall>> calls) {

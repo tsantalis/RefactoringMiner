@@ -8198,6 +8198,14 @@
         "validation": "TP",
         "detectionTools": "sem-jiff",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private load_font_metrics(rasterizer &mut Rasterizer, font &Font, key FontKey) : Result<Metrics, crossfont.Error> extracted from public update_font_size(font &Font) : Result<(), crossfont.Error> in class alacritty.renderer.text.glyph_cache.GlyphCache",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -10252,6 +10260,22 @@
       {
         "type": "Extract Method",
         "description": "Extract Method internal is_literal_like(working_set &mut StateWorkingSet, span Span) : bool extracted from public is_math_expression_like(working_set &mut StateWorkingSet, span Span) : bool in class nu_parser.parse_expressions.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public is_uncallable_name(working_set &mut StateWorkingSet, name &str, name_span Span) : bool extracted from public parse_alias(working_set &mut StateWorkingSet, lite_command &LiteCommand, module_name Option<&[u8]>) : Pipeline in class nu_parser.parse_alias.__module__ & moved to class nu_parser.parse_keywords.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public is_uncallable_name(working_set &mut StateWorkingSet, name &str, name_span Span) : bool extracted from public parse_def_predecl(working_set &mut StateWorkingSet, spans &[Span]) in class nu_parser.parse_def.__module__ & moved to class nu_parser.parse_keywords.__module__",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

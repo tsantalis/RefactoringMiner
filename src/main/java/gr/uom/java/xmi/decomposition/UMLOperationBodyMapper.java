@@ -8413,6 +8413,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		for(String key : parameterToArgumentMap.keySet()) {
 			String value = parameterToArgumentMap.get(key);
+			if(!ReplacementUtil.contains(statement1.getString(), value)) {
+				//the variable behind the reference, i.e., dequeued.push(x) -> dst.push(x) with the argument &mut dequeued
+				value = LANG1.referencedValue(value);
+			}
 			if(!key.equals(value) && ReplacementUtil.contains(statement2.getString(), key) && ReplacementUtil.contains(statement1.getString(), value)) {
 				mapping.addReplacement(new Replacement(value, key, ReplacementType.VARIABLE_NAME));
 			}
@@ -13245,6 +13249,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						}
 					}
 				}
+			}
+			if(!ReplacementUtil.contains(leaf1.getString(), value)) {
+				//the variable behind the reference, i.e., dequeued.push(x) -> dst.push(x) with the argument &mut dequeued
+				value = LANG1.referencedValue(value);
 			}
 			if(!key.equals(value) && ReplacementUtil.contains(leaf2.getString(), key) && ReplacementUtil.contains(leaf1.getString(), value)) {
 				mapping.addReplacement(new Replacement(value, key, ReplacementType.VARIABLE_NAME));

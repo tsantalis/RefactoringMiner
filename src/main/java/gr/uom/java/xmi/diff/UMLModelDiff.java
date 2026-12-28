@@ -6365,7 +6365,7 @@ public class UMLModelDiff {
 				UMLAbstractClass parentClass = pair.getLeft();
 				UMLAbstractClass childClass = pair.getRight();
 				if(refs.size() >= parentClass.getOperations().size()/2 && refs.size() >= childClass.getOperations().size()/2) {
-					if(parentClass instanceof UMLClass && childClass instanceof UMLClass) {
+					if(parentClass instanceof UMLClass && childClass instanceof UMLClass && !partsOfExistingClasses((UMLClass)parentClass, (UMLClass)childClass)) {
 						if(!parentClass.getNonQualifiedName().equals(childClass.getNonQualifiedName())) {
 							int totalOperations = parentClass.getOperations().size() + childClass.getOperations().size();
 							int totalAttributes = parentClass.getAttributes().size() + childClass.getAttributes().size();

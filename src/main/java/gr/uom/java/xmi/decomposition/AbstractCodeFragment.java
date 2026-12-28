@@ -397,7 +397,7 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 							m.appendReplacement(sb, Matcher.quoteReplacement(parameter + ": " + argument));
 						}
 						else {
-							m.appendReplacement(sb, Matcher.quoteReplacement(argument));
+							m.appendReplacement(sb, Matcher.quoteReplacement(argumentAt(argument, afterReplacements, start + parameter.length())));
 						}
 					}
 				}
@@ -406,6 +406,13 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			}
 		}
 		return afterReplacements;
+	}
+
+	//the text replacing a parameter, which is the variable that a Rust argument is a reference to when the parameter is followed by a member or an index, i.e.,
+	//dequeued.push(x) for dst.push(x) with the argument &mut dequeued, since the reference is dereferenced there, while store(dst) is store(&mut dequeued)
+	private String argumentAt(String argument, String s, int parameterEnd) {
+		boolean dereferenced = parameterEnd < s.length() && (s.charAt(parameterEnd) == '.' || s.charAt(parameterEnd) == '[');
+		return dereferenced ? LANG.referencedValue(argument) : argument;
 	}
 
 	//the identifier at [start, end) is a shorthand property of an object literal, i.e., coords in { coords } or { a, coords, b }

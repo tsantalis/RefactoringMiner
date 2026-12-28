@@ -1085,9 +1085,53 @@ public class RustFileProcessorTest {
 		Map<String, String> before = Map.of("src/queue.rs", types, "src/push.rs", push, "src/trace.rs", trace);
 		Map<String, String> after = Map.of("src/queue.rs", types.replace("{ 1 }", "{ 2 }"), "src/push.rs", push.replace("impl Shared", "impl Queue"),
 				"src/trace.rs", trace.replace("&Shared", "&Queue"));
-		List<String> refactorings = refactorings(before, after);
-		assertTrue(refactorings.stream().noneMatch(refactoring -> refactoring.startsWith("Rename Class")), refactorings.toString());
-		assertTrue(refactorings.stream().anyMatch(refactoring -> refactoring.startsWith("Move Method")), refactorings.toString());
+		//the result does not depend on the order of the files
+		List<List<String>> orders = List.of(List.of("src/queue.rs", "src/push.rs", "src/trace.rs"), List.of("src/queue.rs", "src/trace.rs", "src/push.rs"),
+				List.of("src/push.rs", "src/queue.rs", "src/trace.rs"), List.of("src/push.rs", "src/trace.rs", "src/queue.rs"),
+				List.of("src/trace.rs", "src/queue.rs", "src/push.rs"), List.of("src/trace.rs", "src/push.rs", "src/queue.rs"));
+		for(List<String> orderBefore : orders) {
+			for(List<String> orderAfter : orders) {
+				List<String> refactorings = refactorings(inOrder(before, orderBefore), inOrder(after, orderAfter));
+				assertTrue(refactorings.stream().noneMatch(refactoring -> refactoring.startsWith("Rename Class") || refactoring.startsWith("Move Class")), refactorings.toString());
+				assertTrue(refactorings.stream().anyMatch(refactoring -> refactoring.startsWith("Move Method")), refactorings.toString());
+			}
+		}
+	}
+
+	private static Map<String, String> inOrder(Map<String, String> files, List<String> order) {
+		Map<String, String> ordered = new LinkedHashMap<>();
+		for(String file : order) {
+			ordered.put(file, files.get(file));
+		}
+		return ordered;
+	}
+
+	//the variable that an argument is a reference to is the variable renamed to the parameter, i.e., dequeued -> dst with the argument &mut dequeued
+	@Test
+	public void referencedArgumentIsTheVariable() throws Exception {
+		String loop = """
+				        let lock = self.queue.lock();
+				        while let Some(task) = self.queue.pop(lock) {
+				            dequeued.push(task);
+				        }
+				""";
+		String source = """
+				impl Tasks {
+				    fn trace(&self, local: &Local) -> Vec<Task> {
+				        let mut dequeued = Vec::new();
+				        while local.has() {
+				            dequeued.push(local.next());
+				        }
+				%s        owned(dequeued)
+				    }
+				%s}
+				""";
+		for(String reference : List.of("", "&", "&mut ")) {
+			String drain = "    fn drain(&self, dst: " + reference + "Vec<Task>) {\n" + loop.replace("dequeued", "dst") + "    }\n";
+			List<String> refactorings = refactorings(Map.of(FILE, source.formatted(loop, "")),
+					Map.of(FILE, source.formatted("        self.drain(" + reference + "dequeued);\n", drain)));
+			assertTrue(refactorings.stream().anyMatch(refactoring -> refactoring.startsWith("Parameterize Variable\tdequeued : Inferred to dst : ")), refactorings.toString());
+		}
 	}
 
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }

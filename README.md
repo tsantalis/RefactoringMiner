@@ -49,6 +49,7 @@ Table of Contents
       * [AST diff features](#ast-diff-features)
          * [Cross-language diff](#cross-language-diff)
          * [Refactoring-aware tooltips](#refactoring-aware-tooltips)
+         * [Connectors for moved code](#connectors-for-moved-code)
          * [Refactoring listing with links to diffs](#refactoring-listing-with-links-to-diffs)
          * [Single Page View](#single-page-view)
          * [Embedded GitHub Code Review Comments](#embedded-github-code-review-comments)
@@ -125,6 +126,16 @@ https://github.com/user-attachments/assets/0163f2ee-3ab5-475e-b42d-1b3c947abf20
 ### Refactoring-aware tooltips
 <img width="1920" height="1080" alt="RefactoringAwareTooltips" src="https://github.com/user-attachments/assets/e4e14c4c-a966-46e3-b4c7-6808a0506a9c" />
 <img width="1920" height="1080" alt="RefactoringAwareTooltips2" src="https://github.com/user-attachments/assets/51731aaa-fcbc-4704-ae39-8365b93bcdf3" />
+
+### Connectors for moved code
+Code that is extracted, inlined or reordered within a file is connected between the two sides of the diff.
+Clicking on a connector brings the connected code side-by-side, and clicking on moved code highlights all its connectors.
+
+Extract Method and Extract Variable refactorings in [JetBrains/intellij-community@7ed3f27](https://github.com/JetBrains/intellij-community/commit/7ed3f273ab0caf0337c22f0b721d51829bb0c877)
+<img alt="Connectors" src="https://github.com/user-attachments/assets/79897d4c-d562-47e1-8b4b-ffcf72191b0e" />
+
+Duplicated code extracted into a single method, with nested extractions, in [jodavimehran/code-tracker@6969d61](https://github.com/jodavimehran/code-tracker/commit/6969d61a53c83a14a8e529efc4f45bcae0ec66c0)
+<img alt="ConnectorsDuplicatedCode" src="https://github.com/user-attachments/assets/09736433-7710-44f4-a22a-6e565a07b52c" />
 
 ### Refactoring listing with links to diffs
 <img width="1920" height="1080" alt="RefactoringAnalysis" src="https://github.com/user-attachments/assets/351d059a-1767-4032-a541-b9f6589ec35b" />

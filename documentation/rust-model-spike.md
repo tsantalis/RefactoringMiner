@@ -117,8 +117,18 @@ Steps:
     - ~~two same-named locals in sibling blocks both renamed give a third, spurious Rename Variable between them (no references); Java gives the same for the equivalent code, so it is in the shared rename analysis.~~ Fixed in the shared rename analysis: each old declaration is paired with the new declaration in the mappings that use it.
 - [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
   - Done: the Rust node types in `Constants`, `.rs` as a supported file, WebDiff highlighting; the statement expressions (`if`, `match` without `;`), visibilities, attributes and comments are matched (ripgrep 6e527e92).
-  - Deviations from tree-sitter-rust: a comment is a leaf with its text, and the range of a `///` line does not include the newline, as in the model.
-  - Open: `RustDiffTest`, and the AST diffs of structs, enums, traits, `impl` blocks, `match` and macros.
+  - Done (2026-12-28): structs, enums, traits, `impl` blocks, `match`, macros and imports, and `RustDiffTest` with ripgrep 6e527e92 as its first case. The gaps were fixed in the model where the model lacked the element (user), so that the matchers pair what the model pairs:
+    - `UMLImplBlock`: the `impl` blocks of a type, whose members stay folded into the type (D1); they are paired by self type and trait, and the `impl_item` nodes are mapped by these pairs. The `impl` blocks in function bodies have them too;
+    - directives (`UMLPreprocessorStatement`), as in C++: `mod x;` is an INCLUDE, `macro_rules!` a DEFINE, `#[cfg]` of a `use`, `mod x;`, macro call or statement a CFG, and any other attribute there a PRAGMA (`#[allow(…)]`, `#[path = …]`). `cfg_rt! { … }` around items is also a CFG;
+    - each name of a `use` tree is an import with its own location, instead of the location of the whole `use`; the lists around two names are paired from the outermost one, since `ast::Block` can become `ast::{self, Block}`;
+    - macro calls at module level without items (`thread_local!`, `criterion_group!`) are statements of the module, in a `ModuleContainer`, as the module statements of Python;
+    - a test macro with a closure (`rgtest!(name, |dir: Dir| { … })`) is mapped with its comments and attributes as the function it defines;
+    - the attribute of a match arm is part of the arm.
+  - The directives with equal conditions that are left after the pairing in the same scope are paired one to one, first those controlling the same code. Before, all of them could get the same directive of the new version (nushell 701dc77c: six `#[cfg(feature = "mcp")]` match arms moved to an extracted function). The rule is shared with C, C++ and C#.
+  - A variable replaced with the variables destructured from its initializer, which were used as its members, is a Split Variable, and the reverse a Merge Variable, also when only the name of the call changes: `let envelope = read_frame(s)?;` → `let (token, request) = read_envelope(s)?;` (opencode 9b860751). The rule is in `ReplacementAlgorithm` and shared by all languages.
+  - Deviations from tree-sitter-rust: see step 4 of the [parser spike](rust-parser-spike.md).
+  - Check: for the 114 Rust commits of the sem-jiff dataset, the leaves on the lines that a line diff leaves unchanged should be mapped. 229,495 were not before these changes, 3,083 are not now; most of the rest are inside added, removed or moved code. The refactorings of these commits did not change, except for two new Split Variable in opencode 9b860751.
+  - Open: two equal `signature: Signature {` lines of helix e42c1e7d `typed.rs` are swapped (L2922, L3073), because ties between identical candidates are decided by their position in the whole file.
 - [ ] 5. Commented-out and uncommented code (§7).
 - [x] 6. Macros in the model, and `#[cfg]` variants (§8).
 - [ ] 7. Dataset + `TestRustDatasetRefactorings` + `RustDiffTest` (§9).
@@ -164,7 +174,7 @@ The syntax tree is lossless: whitespace, comments and doc comments are tokens of
 - keywords and punctuation are leaves;
 - `string_literal`, `scoped_identifier` and `visibility_modifier` are flattened.
 
-It is not yet wired into the AST diff; that is step 4 (§5).
+It is wired into the AST diff in step 4 (§5), which made some deviations from the tree-sitter shape.
 
 ## 3. Is the RefactoringMiner model sufficient?
 

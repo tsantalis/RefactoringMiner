@@ -191,6 +191,16 @@ public interface UMLClassMatcher {
 		}
 	}
 
+	//all the operations of the two classes have identical bodies, parameter types and return types, and can differ only in their names, i.e., Prefix -> Postfix
+	public static class IdenticalBodyRename implements UMLClassMatcher {
+		public MatchResult match(UMLClass removedClass, UMLClass addedClass) {
+			MatchResult matchResult = removedClass.hasSameAttributesAndOperations(addedClass);
+			matchResult.setMatch(removedClass.hasSameKind(addedClass) && matchResult.matchedAttributes == matchResult.totalAttributes &&
+					removedClass.hasIdenticalOperationsIgnoringNames(addedClass));
+			return matchResult;
+		}
+	}
+
 	public static class RelaxedRename implements UMLClassMatcher {
 		public MatchResult match(UMLClass removedClass, UMLClass addedClass) {
 			MatchResult matchResult = removedClass.hasCommonAttributesAndOperations(addedClass);

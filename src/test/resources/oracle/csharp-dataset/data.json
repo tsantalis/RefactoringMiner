@@ -23819,7 +23819,7 @@
       },
       {
         "type": "Rename Method",
-        "description": "Rename Method private Prefix(__instance CrosshairGuiLayer) renamed to private Postfix(__instance CrosshairGuiLayer) in class GTFO_VR_BepInEx.Core.InjectRemoveCrosshairDot",
+        "description": "Rename Method private Prefix(__instance CrosshairGuiLayer) : void renamed to private Postfix(__instance CrosshairGuiLayer) : void in class GTFO_VR_BepInEx.Core.InjectRemoveCrosshairDot",
         "comment": "Harmony prefix became a postfix, same body",
         "validation": "TP",
         "detectionTools": "Manual",
@@ -23838,6 +23838,14 @@
         "description": "Modify Class Annotation @HarmonyPatch(typeof(CrosshairGuiLayer), \"SetCrosshairAlpha\") to @HarmonyPatch(typeof(BulletWeapon), \"Fire\") in class GTFO_VR_BepInEx.Core.InjectAimSpreadInVR",
         "comment": "follows the Rename Class InjectRemoveCrosshair to InjectAimSpreadInVR [ISSUE-77]",
         "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Class Annotation",
+        "description": "Modify Class Annotation @HarmonyPatch(typeof(CrosshairGuiLayer), \"SetCrosshairAlpha\") to @HarmonyPatch(typeof(CrosshairGuiLayer), \"ShowPrecisionDot\") in class GTFO_VR_BepInEx.Core.InjectRemoveCrosshairDot",
+        "comment": null,
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       }

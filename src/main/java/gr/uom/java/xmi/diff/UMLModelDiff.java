@@ -2208,6 +2208,12 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		if(matcher instanceof UMLClassMatcher.Rename && matchedOnlyByOperationNames(diffSet)) {
+			TreeSet<UMLClassRenameDiff> identicalBodyDiffSet = findRenameMatchesWithIdenticalBodies(List.of(removedClass), addedClasses);
+			if(!identicalBodyDiffSet.isEmpty()) {
+				return identicalBodyDiffSet;
+			}
+		}
 		TreeSet<UMLClassRenameDiff> optimized = optimize(diffSet);
 		if(optimized.size() == 1) {
 			return optimized;
@@ -2338,9 +2344,42 @@ public class UMLModelDiff {
 				}
 			}
 		}
+		if(matcher instanceof UMLClassMatcher.Rename && matchedOnlyByOperationNames(diffSet)) {
+			TreeSet<UMLClassRenameDiff> identicalBodyDiffSet = findRenameMatchesWithIdenticalBodies(removedClasses, List.of(addedClass));
+			if(!identicalBodyDiffSet.isEmpty()) {
+				return identicalBodyDiffSet;
+			}
+		}
 		TreeSet<UMLClassRenameDiff> optimized = optimize(diffSet);
 		if(optimized.size() == 1) {
 			return optimized;
+		}
+		return diffSet;
+	}
+
+	//the classes share only the names of their operations, and no attribute or operation body
+	private static boolean matchedOnlyByOperationNames(TreeSet<UMLClassRenameDiff> diffSet) {
+		for(UMLClassRenameDiff renameDiff : diffSet) {
+			MatchResult matchResult = renameDiff.getMatchResult();
+			if(matchResult.getMatchedOperations() == 0 || matchResult.getMatchedAttributes() > 0 || renameDiff.getOriginalClass().hasCommonOperationBody(renameDiff.getRenamedClass())) {
+				return false;
+			}
+		}
+		return !diffSet.isEmpty();
+	}
+
+	//the classes whose operations are identical except for their names, i.e., class InjectRemoveCrosshair { static void Prefix(CrosshairGuiLayer __instance) { __instance.HideAllCrosshairs(); } }
+	//became InjectRemoveCrosshairDot, whose only change is Prefix -> Postfix, and not InjectAimSpreadInVR { static void Prefix(BulletWeapon __instance) { __instance.FPItemHolder.ItemAimTrigger = true; } }
+	private TreeSet<UMLClassRenameDiff> findRenameMatchesWithIdenticalBodies(List<UMLClass> removedClasses, List<UMLClass> addedClasses) {
+		UMLClassMatcher matcher = new UMLClassMatcher.IdenticalBodyRename();
+		TreeSet<UMLClassRenameDiff> diffSet = new TreeSet<UMLClassRenameDiff>(new ClassRenameComparator());
+		for(UMLClass removedClass : removedClasses) {
+			for(UMLClass addedClass : addedClasses) {
+				MatchResult matchResult = matcher.match(removedClass, addedClass);
+				if(matchResult.isMatch() && !conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass) && !partsOfExistingClasses(removedClass, addedClass)) {
+					diffSet.add(new UMLClassRenameDiff(removedClass, addedClass, this, matchResult));
+				}
+			}
 		}
 		return diffSet;
 	}

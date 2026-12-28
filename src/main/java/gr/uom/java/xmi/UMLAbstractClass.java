@@ -649,6 +649,44 @@ public abstract class UMLAbstractClass implements UMLTypeDeclaration, CommentPro
 		return false;
 	}
 
+	//each operation has its own counterpart, which can differ only in its name
+	public boolean hasIdenticalOperationsIgnoringNames(UMLAbstractClass umlClass) {
+		if(operations.isEmpty() || operations.size() != umlClass.operations.size()) {
+			return false;
+		}
+		List<UMLOperation> otherOperations = new ArrayList<UMLOperation>(umlClass.operations);
+		for(UMLOperation operation : operations) {
+			boolean found = false;
+			for(UMLOperation otherOperation : otherOperations) {
+				if(identicalNonEmptyBodies(operation, otherOperation) && operation.equalSignatureIgnoringOperationName(otherOperation)) {
+					otherOperations.remove(otherOperation);
+					found = true;
+					break;
+				}
+			}
+			if(!found) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	public boolean hasCommonOperationBody(UMLAbstractClass umlClass) {
+		for(UMLOperation operation : operations) {
+			for(UMLOperation otherOperation : umlClass.operations) {
+				if(identicalNonEmptyBodies(operation, otherOperation)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean identicalNonEmptyBodies(UMLOperation operation1, UMLOperation operation2) {
+		return operation1.getBody() != null && operation2.getBody() != null && !operation1.hasEmptyBody() && !operation2.hasEmptyBody() &&
+				operation1.stringRepresentation().equals(operation2.stringRepresentation());
+	}
+
 	private boolean containsSingleStatementWithRenamedCall(UMLAbstractClass umlClass, UMLOperation operation2) {
 		if(operation2.stringRepresentation().size() == 3) {
 			for(UMLOperation operation1 : operations) {

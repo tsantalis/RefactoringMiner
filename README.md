@@ -16,7 +16,7 @@
 |<img src="https://skillicons.dev/icons?i=js" alt="JavaScript" width="24" height="24" align="middle">&nbsp;JavaScript | ✅ | ✅ | ES2026 (+ ESNext proposals) |
 |<img src="https://skillicons.dev/icons?i=c" alt="C" width="24" height="24" align="middle">&nbsp;C / <img src="https://skillicons.dev/icons?i=cpp" alt="C++" width="24" height="24" align="middle">&nbsp;C++ | ✅ | ✅ | C99 / C++17 (C++20 partially) |
 |<img src="https://skillicons.dev/icons?i=cs" alt="C#" width="24" height="24" align="middle">&nbsp;C# | ✅ | ✅ | C# 15 |
-|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=rust&amp;theme=dark"><img src="https://skillicons.dev/icons?i=rust&amp;theme=light" alt="Rust" width="24" height="24" align="middle"></picture>&nbsp;Rust | 🚧 In progress | 🚧 In progress | Rust 1.100 (edition 2024) |
+|<picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=rust&amp;theme=dark"><img src="https://skillicons.dev/icons?i=rust&amp;theme=light" alt="Rust" width="24" height="24" align="middle"></picture>&nbsp;Rust | ✅ | ✅ | Rust 1.100 (edition 2024) |
 
 ### Cross-language diff scenarios supported by RefactoringMiner:
 <table>
@@ -135,7 +135,8 @@ Extract Method and Extract Variable refactorings in [JetBrains/intellij-communit
 <img alt="Connectors" src="https://github.com/user-attachments/assets/79897d4c-d562-47e1-8b4b-ffcf72191b0e" />
 
 Duplicated code extracted into a single method, with nested extractions, in [jodavimehran/code-tracker@6969d61](https://github.com/jodavimehran/code-tracker/commit/6969d61a53c83a14a8e529efc4f45bcae0ec66c0)
-<img alt="ConnectorsDuplicatedCode" src="https://github.com/user-attachments/assets/09736433-7710-44f4-a22a-6e565a07b52c" />
+
+https://github.com/user-attachments/assets/7f374faa-9ea3-401e-8f7f-32b7a3679ebf
 
 ### Refactoring listing with links to diffs
 <img width="1920" height="1080" alt="RefactoringAnalysis" src="https://github.com/user-attachments/assets/351d059a-1767-4032-a541-b9f6589ec35b" />

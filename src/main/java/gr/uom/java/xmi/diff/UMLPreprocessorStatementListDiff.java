@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.BiPredicate;
 
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -119,23 +120,9 @@ public class UMLPreprocessorStatementListDiff {
 		newToBeRemoved.clear();
 		pairConditionalsWithChangedCondition(oldStatementsCopy, newStatementsCopy, oldStatements, newStatements);
 		//check if some of the remaining statements of the same type have equal values, i.e., #define A 0 -> #define B 0, but not #if 0 -> #define B 0
-		for(UMLPreprocessorStatement oldStatement : oldStatementsCopy) {
-			if(oldStatement.getValue().isPresent()) {
-				for(UMLPreprocessorStatement newStatement : newStatementsCopy) {
-					if(newStatement.getType() == oldStatement.getType() && newStatement.getValue().isPresent()) {
-						if(oldStatement.getValue().get().equals(newStatement.getValue().get())) {
-							Pair<UMLPreprocessorStatement, UMLPreprocessorStatement> pair = Pair.of(oldStatement, newStatement);
-							changedStatements.add(pair);
-							oldToBeRemoved.add(oldStatement);
-							newToBeRemoved.add(newStatement);
-							break;
-						}
-					}
-				}
-			}
-		}
-		removeByIdentity(oldStatementsCopy, oldToBeRemoved);
-		removeByIdentity(newStatementsCopy, newToBeRemoved);
+		//each one is paired once, and the ones controlling the same code are paired first, i.e., the #[cfg(feature = "mcp")] of the match arms moved to an extracted function
+		pairStatements(oldStatementsCopy, newStatementsCopy, UMLPreprocessorStatementListDiff::haveEqualValuesAndBlocks);
+		pairStatements(oldStatementsCopy, newStatementsCopy, UMLPreprocessorStatementListDiff::haveEqualValues);
 		pairStatementsInPairedBranches(oldStatementsCopy, newStatementsCopy, oldStatements, newStatements);
 		//handles modified include statements, because the parent container is moved
 		for(UMLPreprocessorStatement oldStatement : oldStatementsCopy) {
@@ -297,6 +284,33 @@ public class UMLPreprocessorStatementListDiff {
 			}
 		}
 		return innermost;
+	}
+
+	//each old statement is paired with the first new statement satisfying the condition, and both are removed from the remaining ones
+	private void pairStatements(List<UMLPreprocessorStatement> oldStatements, List<UMLPreprocessorStatement> newStatements,
+			BiPredicate<UMLPreprocessorStatement, UMLPreprocessorStatement> condition) {
+		Iterator<UMLPreprocessorStatement> oldIterator = oldStatements.iterator();
+		while(oldIterator.hasNext()) {
+			UMLPreprocessorStatement oldStatement = oldIterator.next();
+			Iterator<UMLPreprocessorStatement> newIterator = newStatements.iterator();
+			while(newIterator.hasNext()) {
+				UMLPreprocessorStatement newStatement = newIterator.next();
+				if(condition.test(oldStatement, newStatement)) {
+					changedStatements.add(Pair.of(oldStatement, newStatement));
+					oldIterator.remove();
+					newIterator.remove();
+					break;
+				}
+			}
+		}
+	}
+
+	private static boolean haveEqualValues(UMLPreprocessorStatement oldStatement, UMLPreprocessorStatement newStatement) {
+		return oldStatement.getType() == newStatement.getType() && oldStatement.getValue().isPresent() && oldStatement.getValue().equals(newStatement.getValue());
+	}
+
+	private static boolean haveEqualValuesAndBlocks(UMLPreprocessorStatement oldStatement, UMLPreprocessorStatement newStatement) {
+		return haveEqualValues(oldStatement, newStatement) && oldStatement.getBlockText().isPresent() && oldStatement.getBlockText().equals(newStatement.getBlockText());
 	}
 
 	//the statements themselves, as the directives with the same condition are equal

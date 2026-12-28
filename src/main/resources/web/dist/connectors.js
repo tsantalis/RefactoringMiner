@@ -6,6 +6,11 @@
 const CONNECTOR_STRIP_WIDTH = 56;
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 const MOVED_KINDS = ['moved', 'mm'];
+//how far from a line the mouse can be to point at it
+const CONNECTOR_REACH = 4;
+//points of the curve connecting the two sides: x within the strip, and y as a fraction of the way from its left to its right end
+const CONNECTOR_CURVE = Array.from({length: 65}, (_, i) => i / 64).map(t =>
+    ({x: CONNECTOR_STRIP_WIDTH * (1.5 * t * (1 - t) + t * t * t), y: t * t * (3 - 2 * t)}));
 
 //one side of the diff: the lines of its text, and the kinds of the marks shown in each line
 function connectorSide(content, ranges) {
@@ -214,6 +219,31 @@ function movedConnectors(mappings, left, right, blocks) {
     return bands;
 }
 
+//the distance of the mouse from the line connecting the middle of the two ends
+function distanceToLine({l1, l2, r1, r2}, {x, y}) {
+    const start = (l1 + l2) / 2;
+    const height = (r1 + r2) / 2 - start;
+    let distance = Infinity;
+    for (let i = 1; i < CONNECTOR_CURVE.length; i++) {
+        const from = CONNECTOR_CURVE[i - 1];
+        const dx = CONNECTOR_CURVE[i].x - from.x;
+        const dy = (CONNECTOR_CURVE[i].y - from.y) * height;
+        const mx = x - from.x;
+        const my = y - start - from.y * height;
+        const t = Math.min(1, Math.max(0, (mx * dx + my * dy) / (dx * dx + dy * dy)));
+        distance = Math.min(distance, Math.hypot(mx - t * dx, my - t * dy));
+    }
+    return distance;
+}
+
+//the mouse is between the curves connecting the top and the bottom of the two ends
+function isInArea({l1, l2, r1, r2}, {x, y}) {
+    const i = CONNECTOR_CURVE.findIndex(point => point.x >= x);
+    if (i === -1) return false;
+    const fraction = CONNECTOR_CURVE[i].y;
+    return l1 + (r1 - l1) * fraction <= y && y <= l2 + (r2 - l2) * fraction;
+}
+
 function addConnectors(config, mappings, leftEditor, rightEditor) {
     const leftContainer = document.getElementById(config.lcid);
     const rightContainer = document.getElementById(config.rcid);
@@ -243,13 +273,7 @@ function addConnectors(config, mappings, leftEditor, rightEditor) {
         const connector = {band, group, isMoved, area: path('connector-area')};
         if (isMoved) {
             connector.line = path('connector-line');
-            //a wider invisible line, so that it is easy to point at
-            connector.target = path('connector-target');
         }
-        group.addEventListener('click', () => {
-            select([connector]);
-            align(band);
-        });
         svg.appendChild(group);
         return connector;
     }
@@ -296,6 +320,40 @@ function addConnectors(config, mappings, leftEditor, rightEditor) {
             select(connectors.filter(connector => connector.isMoved && connector.band[first] <= line && line <= connector.band[last]));
         });
     }
+    //the connector that the mouse points at, instead of the one drawn last when the connectors are close to each other
+    let mouse = null;
+    function pointed() {
+        if (!mouse || mouse.y < 0 || mouse.y > svg.clientHeight) return undefined;
+        const visible = connectors.filter(connector => connector.ends);
+        const lines = visible.filter(connector => connector.isMoved)
+            .map(connector => ({connector, distance: distanceToLine(connector.ends, mouse)}))
+            .filter(line => line.distance <= CONNECTOR_REACH)
+            .sort((a, b) => a.distance - b.distance);
+        if (lines.length > 0) return lines[0].connector;
+        return visible.find(connector => !connector.isMoved && isInArea(connector.ends, mouse));
+    }
+    function hover() {
+        const hovered = pointed();
+        connectors.forEach(connector => connector.group.classList.toggle('hovered', connector === hovered));
+        strip.style.cursor = hovered ? 'pointer' : '';
+        return hovered;
+    }
+    function moveMouse(event) {
+        const {left, top} = svg.getBoundingClientRect();
+        mouse = {x: event.clientX - left, y: event.clientY - top};
+        return hover();
+    }
+    strip.addEventListener('mousemove', moveMouse);
+    strip.addEventListener('mouseleave', () => {
+        mouse = null;
+        hover();
+    });
+    strip.addEventListener('click', event => {
+        const connector = moveMouse(event);
+        if (!connector) return;
+        select([connector]);
+        align(connector.band);
+    });
     selectAt(leftEditor, 'l1', 'l2');
     selectAt(rightEditor, 'r1', 'r2');
 
@@ -322,14 +380,16 @@ function addConnectors(config, mappings, leftEditor, rightEditor) {
             const [r1, r2] = verticalRange(rightEditor, band.r1, band.r2).map(y => y + rightOffset);
             const visible = Math.max(l2, r2) >= 0 && Math.min(l1, r1) <= height;
             connector.group.style.display = visible ? '' : 'none';
+            connector.ends = visible ? {l1, l2, r1, r2} : null;
             if (!visible) return;
             connector.area.setAttribute('d', `M 0 ${l1} ${curve(l1, r1)} L ${width} ${r2} ${curveBack(r2, l2)} Z`);
             if (connector.isMoved) {
                 const y1 = (l1 + l2) / 2, y2 = (r1 + r2) / 2;
                 connector.line.setAttribute('d', `M 0 ${y1} ${curve(y1, y2)}`);
-                connector.target.setAttribute('d', `M 0 ${y1} ${curve(y1, y2)}`);
             }
         });
+        //the connectors can move under the mouse
+        hover();
     }
     let scheduled = false;
     const schedule = () => {

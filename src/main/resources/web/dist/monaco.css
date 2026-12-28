@@ -175,10 +175,6 @@ border-radius: 4px;
 	overflow: hidden;
 }
 
-.connector {
-	cursor: pointer;
-}
-
 .connector-area {
 	fill: currentColor;
 	fill-opacity: 0.25;
@@ -187,17 +183,16 @@ border-radius: 4px;
 	stroke-width: 1;
 }
 
-.connector:hover .connector-area, .connector.active .connector-area {
+.connector.hovered .connector-area, .connector.active .connector-area {
 	fill-opacity: 0.5;
 	stroke-opacity: 1;
 }
 
 .connector-moved .connector-area {
 	visibility: hidden;
-	pointer-events: none;
 }
 
-.connector-moved:hover .connector-area, .connector-moved.active .connector-area {
+.connector-moved.hovered .connector-area, .connector-moved.active .connector-area {
 	visibility: visible;
 }
 
@@ -208,14 +203,7 @@ border-radius: 4px;
 	stroke-width: 1.5;
 }
 
-.connector-moved:hover .connector-line, .connector-moved.active .connector-line {
+.connector-moved.hovered .connector-line, .connector-moved.active .connector-line {
 	stroke-opacity: 1;
 	stroke-width: 2;
-}
-
-.connector-target {
-	fill: none;
-	stroke: transparent;
-	stroke-width: 8;
-	pointer-events: stroke;
 }

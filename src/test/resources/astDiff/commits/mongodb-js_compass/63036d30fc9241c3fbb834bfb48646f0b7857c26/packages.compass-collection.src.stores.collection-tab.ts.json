@@ -3684,6 +3684,17 @@
   "firstEndPos" : 1650,
   "secondEndPos" : 1957
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "namespace",
+  "secondLabel" : "namespace",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "pair",
+  "firstPos" : 1670,
+  "secondPos" : 1958,
+  "firstEndPos" : 1679,
+  "secondEndPos" : 1967
+}, {
   "firstType" : ",",
   "secondType" : ",",
   "firstLabel" : ",",
@@ -4002,6 +4013,17 @@
   "secondPos" : 2140,
   "firstEndPos" : 1771,
   "secondEndPos" : 2141
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "namespace",
+  "secondLabel" : "namespace",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "arguments",
+  "firstPos" : 1790,
+  "secondPos" : 2141,
+  "firstEndPos" : 1799,
+  "secondEndPos" : 2150
 }, {
   "firstType" : ")",
   "secondType" : ")",

@@ -868,6 +868,17 @@
   "firstEndPos" : 993,
   "secondEndPos" : 1247
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "HTTPClient",
+  "secondLabel" : "HTTPClient",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 1001,
+  "secondPos" : 1248,
+  "firstEndPos" : 1011,
+  "secondEndPos" : 1258
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -1539,6 +1550,17 @@
   "firstEndPos" : 1764,
   "secondEndPos" : 1424
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "MakeHealthCheck",
+  "secondLabel" : "MakeHealthCheck",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 1769,
+  "secondPos" : 1425,
+  "firstEndPos" : 1784,
+  "secondEndPos" : 1440
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -1835,6 +1857,17 @@
   "secondPos" : 1637,
   "firstEndPos" : 1976,
   "secondEndPos" : 1640
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupAssetBalances",
+  "secondLabel" : "LookupAssetBalances",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 1982,
+  "secondPos" : 1641,
+  "firstEndPos" : 2001,
+  "secondEndPos" : 1660
 }, {
   "firstType" : "arguments",
   "secondType" : "arguments",
@@ -2155,6 +2188,17 @@
   "firstEndPos" : 2209,
   "secondEndPos" : 1876
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupAssetTransactions",
+  "secondLabel" : "LookupAssetTransactions",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 2215,
+  "secondPos" : 1877,
+  "firstEndPos" : 2238,
+  "secondEndPos" : 1900
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -2473,6 +2517,17 @@
   "secondPos" : 2124,
   "firstEndPos" : 2457,
   "secondEndPos" : 2127
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupAccountTransactions",
+  "secondLabel" : "LookupAccountTransactions",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 2463,
+  "secondPos" : 2128,
+  "firstEndPos" : 2488,
+  "secondEndPos" : 2153
 }, {
   "firstType" : "arguments",
   "secondType" : "arguments",
@@ -2793,6 +2848,17 @@
   "firstEndPos" : 2711,
   "secondEndPos" : 2360
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupBlock",
+  "secondLabel" : "LookupBlock",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 2715,
+  "secondPos" : 2361,
+  "firstEndPos" : 2726,
+  "secondEndPos" : 2372
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -3111,6 +3177,17 @@
   "secondPos" : 2593,
   "firstEndPos" : 2942,
   "secondEndPos" : 2596
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupTransactionByID",
+  "secondLabel" : "LookupTransactionByID",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 2949,
+  "secondPos" : 2597,
+  "firstEndPos" : 2970,
+  "secondEndPos" : 2618
 }, {
   "firstType" : "arguments",
   "secondType" : "arguments",
@@ -3431,6 +3508,17 @@
   "firstEndPos" : 3184,
   "secondEndPos" : 2840
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupAccountByID",
+  "secondLabel" : "LookupAccountByID",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 3192,
+  "secondPos" : 2841,
+  "firstEndPos" : 3209,
+  "secondEndPos" : 2858
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -3749,6 +3837,17 @@
   "secondPos" : 3066,
   "firstEndPos" : 3412,
   "secondEndPos" : 3069
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupAssetByID",
+  "secondLabel" : "LookupAssetByID",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 3420,
+  "secondPos" : 3070,
+  "firstEndPos" : 3435,
+  "secondEndPos" : 3085
 }, {
   "firstType" : "arguments",
   "secondType" : "arguments",
@@ -4069,6 +4168,17 @@
   "firstEndPos" : 3651,
   "secondEndPos" : 3301
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "LookupApplications",
+  "secondLabel" : "LookupApplications",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 3657,
+  "secondPos" : 3302,
+  "firstEndPos" : 3675,
+  "secondEndPos" : 3320
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -4377,6 +4487,17 @@
   "firstEndPos" : 3811,
   "secondEndPos" : 3456
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "SearchAccounts",
+  "secondLabel" : "SearchAccounts",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 3816,
+  "secondPos" : 3457,
+  "firstEndPos" : 3830,
+  "secondEndPos" : 3471
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -4662,6 +4783,17 @@
   "secondPos" : 3608,
   "firstEndPos" : 3970,
   "secondEndPos" : 3611
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "SearchForTransactions",
+  "secondLabel" : "SearchForTransactions",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 3975,
+  "secondPos" : 3612,
+  "firstEndPos" : 3996,
+  "secondEndPos" : 3633
 }, {
   "firstType" : "arguments",
   "secondType" : "arguments",
@@ -4949,6 +5081,17 @@
   "firstEndPos" : 4124,
   "secondEndPos" : 3761
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "SearchForAssets",
+  "secondLabel" : "SearchForAssets",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 4130,
+  "secondPos" : 3762,
+  "firstEndPos" : 4145,
+  "secondEndPos" : 3777
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -5234,6 +5377,17 @@
   "secondPos" : 3914,
   "firstEndPos" : 4285,
   "secondEndPos" : 3917
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "SearchForApplications",
+  "secondLabel" : "SearchForApplications",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "new_expression",
+  "firstPos" : 4292,
+  "secondPos" : 3918,
+  "firstEndPos" : 4313,
+  "secondEndPos" : 3939
 }, {
   "firstType" : "arguments",
   "secondType" : "arguments",

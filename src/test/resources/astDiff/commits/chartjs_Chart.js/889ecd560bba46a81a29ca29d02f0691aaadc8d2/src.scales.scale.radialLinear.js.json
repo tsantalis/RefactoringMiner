@@ -472,6 +472,17 @@
   "firstEndPos" : 138,
   "secondEndPos" : 224
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "defaults",
+  "secondLabel" : "defaults",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 123,
+  "secondPos" : 209,
+  "firstEndPos" : 131,
+  "secondEndPos" : 217
+}, {
   "firstType" : ".",
   "secondType" : ".",
   "firstLabel" : ".",
@@ -1601,6 +1612,17 @@
   "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
   "firstPos" : 829,
+  "secondPos" : 915,
+  "firstEndPos" : 840,
+  "secondEndPos" : 920
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "Ticks",
+  "secondLabel" : "Ticks",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 835,
   "secondPos" : 915,
   "firstEndPos" : 840,
   "secondEndPos" : 920

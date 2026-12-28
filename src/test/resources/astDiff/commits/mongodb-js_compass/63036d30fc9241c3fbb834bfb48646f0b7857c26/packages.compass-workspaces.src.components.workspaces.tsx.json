@@ -8887,6 +8887,17 @@
   "firstEndPos" : 3223,
   "secondEndPos" : 2778
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "isTimeSeries",
+  "secondLabel" : "isTimeSeries",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "ternary_expression",
+  "firstPos" : 3211,
+  "secondPos" : 3046,
+  "firstEndPos" : 3223,
+  "secondEndPos" : 3058
+}, {
   "firstType" : "?",
   "secondType" : "?",
   "firstLabel" : "?",
@@ -8963,6 +8974,17 @@
   "secondPos" : 3100,
   "firstEndPos" : 3327,
   "secondEndPos" : 3158
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "isReadonly",
+  "secondLabel" : "isReadonly",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "ternary_expression",
+  "firstPos" : 3269,
+  "secondPos" : 3100,
+  "firstEndPos" : 3279,
+  "secondEndPos" : 3110
 }, {
   "firstType" : "?",
   "secondType" : "?",

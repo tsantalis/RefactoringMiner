@@ -82,12 +82,12 @@ public class BasicTreeMatcher implements TreeMatcher {
 		return name.getType().name.equals(LANG.SIMPLE_NAME) || name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;
 	}
 
-    //the property x of the member expression this.x
-    private static Tree thisMemberName(Tree tree, Constants LANG) {
-		if (!tree.getType().name.equals(LANG.MEMBER_EXPRESSION) || tree.getChildren().size() != 3 || !tree.getChild(0).getLabel().equals(LANG.THIS_KEYWORD) || !tree.getChild(0).isLeaf())
+    //the member x of this.x or variable.x
+    private static Tree memberName(Tree tree, Constants LANG) {
+		if (!(tree.getType().name.equals(LANG.MEMBER_EXPRESSION) || tree.getType().name.equals(LANG.FIELD_EXPRESSION)) || !tree.getChild(0).isLeaf())
 			return null;
-		Tree name = tree.getChild(2);
-		return name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) ? name : null;
+		Tree name = tree.getChild(tree.getChildren().size() - 1);
+		return name.getType().name.equals(LANG.PROPERTY_IDENTIFIER) || name.getType().name.equals(LANG.FIELD_IDENTIFIER) ? name : null;
 	}
 
     private static Tree calleeName(Tree call, Constants LANG) {
@@ -170,10 +170,11 @@ public class BasicTreeMatcher implements TreeMatcher {
 			match.addMapping(treeTreePair.first, treeTreePair.second);
 		}
 
-		//a this member becomes a variable, or the reverse, so the name is the property of this.x on one side and the identifier x on the other side
+		//a member becomes a variable, or the reverse, so the name is the member of this.x or variable.x on one side and the identifier x on the other side
 		//at the same position under matched nodes, i.e., this.headerGrid.measureAllCells() -> headerGrid.measureAllCells() and
-		//if (this.headerGrid) -> if (headerGrid) map headerGrid, and this. is removed (sqlectron 6d20036c)
-		List<Pair<Tree, Tree>> thisMemberNames = new ArrayList<>();
+		//if (this.headerGrid) -> if (headerGrid) map headerGrid, and this. is removed (sqlectron 6d20036c),
+		//and dispatch(envelope.request) -> dispatch(request) map request, after the envelope is split into its members (opencode 9b860751)
+		List<Pair<Tree, Tree>> memberNames = new ArrayList<>();
 		for (Mapping mapping : match) {
 			if (mapping.first.getChildren().size() != mapping.second.getChildren().size())
 				continue;
@@ -182,15 +183,15 @@ public class BasicTreeMatcher implements TreeMatcher {
 				Tree child2 = mapping.second.getChild(i);
 				if (match.isSrcMapped(child1) || match.isDstMapped(child2))
 					continue;
-				Tree name1 = child1.isLeaf() ? child1 : thisMemberName(child1, LANG1);
-				Tree name2 = child2.isLeaf() ? child2 : thisMemberName(child2, LANG2);
+				Tree name1 = child1.isLeaf() ? child1 : memberName(child1, LANG1);
+				Tree name2 = child2.isLeaf() ? child2 : memberName(child2, LANG2);
 				if (name1 != null && name2 != null && child1.isLeaf() != child2.isLeaf() &&
 						(child1.isLeaf() ? name1.getType().name.equals(LANG1.SIMPLE_NAME) : name2.getType().name.equals(LANG2.SIMPLE_NAME)) &&
 						name1.getLabel().equals(name2.getLabel()) && !match.isSrcMapped(name1) && !match.isDstMapped(name2))
-					thisMemberNames.add(new Pair<>(name1, name2));
+					memberNames.add(new Pair<>(name1, name2));
 			}
 		}
-		for (Pair<Tree, Tree> treeTreePair : thisMemberNames) {
+		for (Pair<Tree, Tree> treeTreePair : memberNames) {
 			match.addMapping(treeTreePair.first, treeTreePair.second);
 		}
 

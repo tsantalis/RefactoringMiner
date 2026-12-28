@@ -2100,6 +2100,17 @@
   "firstEndPos" : 832,
   "secondEndPos" : 845
 }, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "readOnly",
+  "secondLabel" : "readOnly",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "binary_expression",
+  "firstPos" : 788,
+  "secondPos" : 823,
+  "firstEndPos" : 796,
+  "secondEndPos" : 831
+}, {
   "firstType" : "||",
   "secondType" : "||",
   "firstLabel" : "||",
@@ -2110,6 +2121,17 @@
   "secondPos" : 832,
   "firstEndPos" : 799,
   "secondEndPos" : 834
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "isDataLake",
+  "secondLabel" : "isDataLake",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "binary_expression",
+  "firstPos" : 822,
+  "secondPos" : 835,
+  "firstEndPos" : 832,
+  "secondEndPos" : 845
 }, {
   "firstType" : "||",
   "secondType" : "||",
@@ -2143,6 +2165,17 @@
   "secondPos" : 849,
   "firstEndPos" : 841,
   "secondEndPos" : 850
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "isWritable",
+  "secondLabel" : "isWritable",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "unary_expression",
+  "firstPos" : 859,
+  "secondPos" : 850,
+  "firstEndPos" : 869,
+  "secondEndPos" : 860
 }, {
   "firstType" : ";",
   "secondType" : ";",

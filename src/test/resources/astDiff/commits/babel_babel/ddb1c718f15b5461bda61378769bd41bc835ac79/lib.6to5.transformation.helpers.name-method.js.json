@@ -2199,6 +2199,17 @@
   "firstEndPos" : 616,
   "secondEndPos" : 317
 }, {
+  "firstType" : "identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "id",
+  "secondLabel" : "id",
+  "firstParentType" : "pair",
+  "secondParentType" : "member_expression",
+  "firstPos" : 617,
+  "secondPos" : 324,
+  "firstEndPos" : 619,
+  "secondEndPos" : 326
+}, {
   "firstType" : "}",
   "secondType" : "}",
   "firstLabel" : "}",
@@ -2661,6 +2672,17 @@
   "firstEndPos" : 877,
   "secondEndPos" : 574
 }, {
+  "firstType" : "identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "id",
+  "secondLabel" : "id",
+  "firstParentType" : "arguments",
+  "secondParentType" : "member_expression",
+  "firstPos" : 877,
+  "secondPos" : 580,
+  "firstEndPos" : 879,
+  "secondEndPos" : 582
+}, {
   "firstType" : ",",
   "secondType" : ",",
   "firstLabel" : ",",
@@ -2782,6 +2804,17 @@
   "firstEndPos" : 913,
   "secondEndPos" : 614
 }, {
+  "firstType" : "identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "outerDeclar",
+  "secondLabel" : "outerDeclar",
+  "firstParentType" : "binary_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 914,
+  "secondPos" : 621,
+  "firstEndPos" : 925,
+  "secondEndPos" : 632
+}, {
   "firstType" : ")",
   "secondType" : ")",
   "firstLabel" : ")",
@@ -2847,6 +2880,17 @@
   "secondPos" : 647,
   "firstEndPos" : 962,
   "secondEndPos" : 673
+}, {
+  "firstType" : "identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "selfReference",
+  "secondLabel" : "selfReference",
+  "firstParentType" : "assignment_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 942,
+  "secondPos" : 653,
+  "firstEndPos" : 955,
+  "secondEndPos" : 666
 }, {
   "firstType" : "=",
   "secondType" : "=",
@@ -2990,6 +3034,17 @@
   "secondPos" : 1087,
   "firstEndPos" : 1009,
   "secondEndPos" : 1088
+}, {
+  "firstType" : "identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "selfReference",
+  "secondLabel" : "selfReference",
+  "firstParentType" : "parenthesized_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 1009,
+  "secondPos" : 1094,
+  "firstEndPos" : 1022,
+  "secondEndPos" : 1107
 }, {
   "firstType" : ")",
   "secondType" : ")",

@@ -440,7 +440,9 @@ As for Java, Python, TypeScript, Kotlin, C/C++ and C# (C# step 6, 9f62bbde9a):
 
 The order of work in step 6:
 1. Macro calls in bodies as invocations (D7), part of step 3. This covers the 32,569 body calls without expansion.
-2. Items written in item-position calls (D7, changed 2026-12-27), without expansion: a call whose content parses as items, i.e., `cfg_net_unix! { mod async_fd; … }`, gives its items to the module, and a call with a name and a closure, i.e., `rgtest!(name, |dir, cmd| { … })`, is a function with that name.
+2. Items written in item-position calls (D7, changed 2026-12-27), without expansion:
+   - ~~a call whose content parses as items.~~ Done (2026-12-27): the items of `cfg_net_unix! { mod async_fd; … }`, `thread_local! { static … }` and `pin_project! { struct … }` are items of the module, and those of a call in an `impl` or `trait` its members, also when the calls are nested. In the cached commits about 70 calls hold items, most of them the `cfg_*!` wrappers of tokio. A function in both `cfg_x!` and `cfg_not_x!` is there twice, as with `#[cfg]` (point 3). In tokio 6b3c90cc the new parameters gave a wrong Rename Class `Shared` → `Inject` from functions moved between the impls of two existing types, so a part of a type that is in the other model too is no longer the subject of an inferred class rename;
+   - a call with a name and a closure, i.e., `rgtest!(name, |dir, cmd| { … })`, is a function with that name.
 3. `#[cfg]` variants (D9).
 
 Out of scope:

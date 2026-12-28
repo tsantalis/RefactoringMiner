@@ -2156,7 +2156,7 @@ public class UMLModelDiff {
 				matchingMovedInnerClasses = matchingMovedInnerClasses(removedClass, addedClass);
 			}
 			if((matchResult.isMatch() || matchingMovedInnerClasses > 0) && !onlyRetypedTypeAliasMembers(removedClass, addedClass)) {
-				if(!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass)) {
+				if(!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass) && !partsOfExistingClasses(removedClass, addedClass)) {
 					UMLClassRenameDiff classRenameDiff = new UMLClassRenameDiff(removedClass, addedClass, this, matchResult);
 					boolean renamedTypeScriptModule = PathFileUtils.isTypeScriptFile(classRenameDiff.getOriginalClass().getSourceFile()) && classRenameDiff.getOriginalClass().isModule() && !classRenameDiff.getOriginalClass().getPackageName().equals(classRenameDiff.getRenamedClass().getPackageName());
 					if(!classRenameDiff.getOriginalClass().getNonQualifiedName().equals(classRenameDiff.getRenamedClass().getNonQualifiedName()) ||
@@ -2166,7 +2166,7 @@ public class UMLModelDiff {
 				}
 			}
 			else if(matchResult.getMatchedAttributes() > 0 && matchResult.getMatchedOperations() > 0 && removedClass.identicalMultiLineBlockComments(addedClass) &&
-					!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass)) {
+					!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass) && !partsOfExistingClasses(removedClass, addedClass)) {
 				UMLClassRenameDiff classRenameDiff = new UMLClassRenameDiff(removedClass, addedClass, this, matchResult);
 				boolean renamedTypeScriptModule = PathFileUtils.isTypeScriptFile(classRenameDiff.getOriginalClass().getSourceFile()) && classRenameDiff.getOriginalClass().isModule() && !classRenameDiff.getOriginalClass().getPackageName().equals(classRenameDiff.getRenamedClass().getPackageName());
 				if(!classRenameDiff.getOriginalClass().getNonQualifiedName().equals(classRenameDiff.getRenamedClass().getNonQualifiedName()) ||
@@ -2296,7 +2296,7 @@ public class UMLModelDiff {
 				matchingMovedInnerClasses = matchingMovedInnerClasses(removedClass, addedClass);
 			}
 			if((matchResult.isMatch() || matchingMovedInnerClasses > 0) && !onlyRetypedTypeAliasMembers(removedClass, addedClass)) {
-				if(!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass)) {
+				if(!conflictingMoveOfTopLevelClass(removedClass, addedClass) && !innerClassWithTheSameName(removedClass, addedClass) && !partsOfExistingClasses(removedClass, addedClass)) {
 					UMLClassRenameDiff classRenameDiff = new UMLClassRenameDiff(removedClass, addedClass, this, matchResult);
 					boolean renamedTypeScriptModule = PathFileUtils.isTypeScriptFile(classRenameDiff.getOriginalClass().getSourceFile()) && classRenameDiff.getOriginalClass().isModule() && !classRenameDiff.getOriginalClass().getPackageName().equals(classRenameDiff.getRenamedClass().getPackageName());
 					if(!classRenameDiff.getOriginalClass().getNonQualifiedName().equals(classRenameDiff.getRenamedClass().getNonQualifiedName()) ||
@@ -2772,6 +2772,8 @@ public class UMLModelDiff {
 					}
 				}
 				if(removedClass.isAbstract() != addedClass.isAbstract())
+					skip = true;
+				if(partsOfExistingClasses(removedClass, addedClass))
 					skip = true;
 				if(!skip) {
 					if(removedClass.getNonQualifiedName().equals(addedClass.getNonQualifiedName())) {
@@ -8562,6 +8564,17 @@ public class UMLModelDiff {
 		String operationFile = operation.getLocationInfo().getFilePath();
 		return caller.getClassName().equals(operation.getClassName()) && !callerFile.equals(operationFile) &&
 				isPartialClass(model, operation.getClassName(), callerFile) && isPartialClass(model, operation.getClassName(), operationFile);
+	}
+
+	//the removed class is a part of a class that has another part after the change, or the added class a part of a class that had another part before it, so that the
+	//class was not renamed, i.e., the parts of Shared and Inject in inject/rt_multi_thread.rs of tokio 6b3c90cc, where two functions moved from the impl of Shared to
+	//the impl of Inject, while Inject is declared in inject.rs before the change too
+	private boolean partsOfExistingClasses(UMLClass removedClass, UMLClass addedClass) {
+		return partOfExistingClass(removedClass, childModel) || partOfExistingClass(addedClass, parentModel);
+	}
+
+	private static boolean partOfExistingClass(UMLClass part, UMLModel otherModel) {
+		return part.isPartial() && otherModel.getClassList().stream().anyMatch(umlClass -> umlClass.getName().equals(part.getName()));
 	}
 
 	private static boolean isPartialClass(UMLModel model, String className, String filePath) {

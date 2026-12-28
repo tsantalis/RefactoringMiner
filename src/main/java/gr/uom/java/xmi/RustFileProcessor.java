@@ -33,6 +33,7 @@ import extension.base.lang.rust.ast.RustAst.Type;
 import extension.umladapter.UMLAdapterUtil;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
+import gr.uom.java.xmi.decomposition.RustMacroArguments;
 import gr.uom.java.xmi.decomposition.RustOperationBody;
 import gr.uom.java.xmi.decomposition.RustVisitor;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
@@ -116,7 +117,8 @@ public class RustFileProcessor {
 		if(javadoc != null) {
 			moduleClass.setJavadoc(javadoc);
 		}
-		for(Item item : owner.items()) {
+		List<Item> items = items(owner.items());
+		for(Item item : items) {
 			if(item instanceof RustAst.Use use) {
 				processUse(use, module);
 			}
@@ -128,10 +130,37 @@ public class RustFileProcessor {
 				imports.add(umlImport);
 			}
 		}
-		for(Item item : owner.items()) {
+		for(Item item : items) {
 			processItem(item, module);
 		}
 		umlModel.addClass(moduleClass);
+	}
+
+	//the items, with those written in a macro call in place of the call, i.e., the module async_fd of cfg_net_unix! { mod async_fd; }, since a macro is not expanded (D7)
+	private List<Item> items(List<Item> items) {
+		List<Item> result = new ArrayList<>();
+		for(Item item : items) {
+			if(item instanceof RustAst.MacroCall macroCall) {
+				result.addAll(items(RustMacroArguments.items(macroCall, fileContent)));
+			}
+			else {
+				result.add(item);
+			}
+		}
+		return result;
+	}
+
+	private List<AssocItem> assocItems(List<AssocItem> items) {
+		List<AssocItem> result = new ArrayList<>();
+		for(AssocItem item : items) {
+			if(item instanceof RustAst.MacroCall macroCall) {
+				result.addAll(assocItems(RustMacroArguments.assocItems(macroCall, fileContent)));
+			}
+			else {
+				result.add(item);
+			}
+		}
+		return result;
 	}
 
 	private void processItem(Item item, Module module) {
@@ -169,7 +198,7 @@ public class RustFileProcessor {
 				}
 			}
 		}
-		//uses and extern crates are the imports of the module; macro_rules! definitions and macro calls are not modelled yet (D7, step 6)
+		//uses and extern crates are the imports of the module; macro_rules! definitions are not modelled (D7)
 	}
 
 	//a struct, union, enum or trait, registered as a type of the file, or as a nested class of the function declaring it
@@ -438,7 +467,7 @@ public class RustFileProcessor {
 	private void processAssocItems(RustAst.AssocItemList items, UMLClass owner, String qualifier, Visibility defaultVisibility, String className, Module module) {
 		boolean inTrait = owner.isInterface() && qualifier == null && defaultVisibility == Visibility.PUBLIC;
 		String memberQualifier = owner.isModule() ? qualifier + "::" : "";
-		for(AssocItem item : items.assocItems()) {
+		for(AssocItem item : assocItems(items.assocItems())) {
 			if(item instanceof RustAst.Fn fn && fn.name() != null) {
 				Visibility visibility = defaultVisibility != null ? defaultVisibility : visibility(fn);
 				UMLOperation operation = processFunction(fn, className, qualifier, visibility, false, module);

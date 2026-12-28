@@ -10882,6 +10882,14 @@
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method internal drain_into(dst &mut Vec<task.Notified<T>>) extracted from package trace_multi_thread(owned &OwnedTasks<Arc<multi_thread.Handle>>, local &mut multi_thread.queue.Local<Arc<multi_thread.Handle>>, synced &Mutex<Synced>, injection &Shared<Arc<multi_thread.Handle>>) : Vec<(Id, Trace)> in class tokio.runtime.task.trace.__module__ & moved to class tokio.runtime.scheduler.inject.Inject",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

@@ -550,7 +550,7 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 ## sem-jiff Benchmark
 **Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
 
-**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 777 true refactoring instances
+**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 778 true refactoring instances
 
 **File**: [semjiff-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/semjiff-dataset/data.json)
 
@@ -563,9 +563,9 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|688  | 70  | 89  | 0.908  | 0.885|
+|**Total**|689  | 70  | 89  | 0.908  | 0.886|
 |Extract Method|514  | 37  | 52  | 0.933  | 0.908|
-|Extract And Move Method|109  | 13  | 17  | 0.893  | 0.865|
+|Extract And Move Method|110  | 13  | 17  | 0.894  | 0.866|
 |Inline Method|52  | 17  | 14  | 0.754  | 0.788|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
@@ -603,9 +603,9 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|187  | 17  | 31  | 0.917  | 0.858|
+|**Total**|188  | 17  | 31  | 0.917  | 0.858|
 |Extract Method|110  |  6  | 16  | 0.948  | 0.873|
-|Extract And Move Method|62  |  4  |  8  | 0.939  | 0.886|
+|Extract And Move Method|63  | 4  | 8  | 0.940  | 0.887|
 |Inline Method|12  |  7  |  5  | 0.632  | 0.706|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 

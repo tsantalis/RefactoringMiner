@@ -26,6 +26,8 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 	private static final String MATCH_PREFIX = "fn f(){match ";
 	private static final String MATCH_SUFFIX = "=>0}}";
 	private static final String BLOCK_PREFIX = "fn f()";
+	private static final String IMPL_PREFIX = "impl T{";
+	private static final String IMPL_SUFFIX = "}";
 	private static final Map<RustSyntaxNode, Optional<RustMacroArguments>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
 
 	//the arguments of the macro call, or null when its token tree is not a list of expressions, an expression and a pattern, or a list with a block, i.e., the
@@ -40,20 +42,12 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 	}
 
 	private static RustMacroArguments parse(RustSyntaxNode macroCall, String fileContent) {
-		RustSyntaxNode tokenTree = null;
-		for(RustSyntaxNode child : macroCall.children()) {
-			if(child.kind() == SyntaxKind.TOKEN_TREE) {
-				tokenTree = child;
-			}
-		}
+		RustSyntaxNode tokenTree = tokenTree(macroCall);
 		if(tokenTree == null) {
 			return null;
 		}
 		RustSyntaxNode open = tokenTree.firstChild();
 		RustSyntaxNode close = tokenTree.lastChild();
-		if(open == null || close == null || open == close || !open.isToken() || !close.isToken() || close.kind() == SyntaxKind.ERROR) {
-			return null;
-		}
 		RustMacroArguments expressions = expressions(tokenTree, open, close, fileContent);
 		if(open.kind() == SyntaxKind.L_CURLY && (expressions == null || (expressions.arguments().size() == 1 && !RustOperationBody.isExpression(expressions.arguments().get(0))))) {
 			RustSyntaxNode block = block(tokenTree, fileContent);
@@ -66,6 +60,22 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		}
 		RustMacroArguments expressionAndPattern = expressionAndPattern(tokenTree, open, close, fileContent);
 		return expressionAndPattern != null ? expressionAndPattern : argumentsWithBlock(tokenTree, open, close, fileContent);
+	}
+
+	//the token tree of the macro call with its brackets, or null when it is not complete
+	private static RustSyntaxNode tokenTree(RustSyntaxNode macroCall) {
+		RustSyntaxNode tokenTree = null;
+		for(RustSyntaxNode child : macroCall.children()) {
+			if(child.kind() == SyntaxKind.TOKEN_TREE) {
+				tokenTree = child;
+			}
+		}
+		if(tokenTree == null) {
+			return null;
+		}
+		RustSyntaxNode open = tokenTree.firstChild();
+		RustSyntaxNode close = tokenTree.lastChild();
+		return open == null || close == null || open == close || !open.isToken() || !close.isToken() || close.kind() == SyntaxKind.ERROR ? null : tokenTree;
 	}
 
 	//the token tree in braces parsed as a block, or null when it does not hold statements or an expression, i.e., { filters => f } and { "a": 1 }
@@ -144,7 +154,7 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		return new RustMacroArguments(open, close, arguments, repeat, null);
 	}
 
-	//the list of the kind that the text of the file between the offsets, which is a part of the token tree, is between the prefix and the suffix, or null when it does not parse
+	//the node of the kind that the text of the file between the offsets, which is a part of the token tree, is between the prefix and the suffix, or null when it does not parse
 	private static RustSyntaxNode list(String prefix, int start, int end, String suffix, SyntaxKind kind, RustSyntaxNode tokenTree, String fileContent) {
 		if(start < prefix.length() || end < start) {
 			return null;
@@ -217,6 +227,23 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 			}
 		}
 		return null;
+	}
+
+	//the items written in a macro call outside a body, i.e., the module async_fd of cfg_net_unix! { mod async_fd; }, or none when its token tree does not hold items
+	public static List<RustAst.Item> items(RustAst.MacroCall macroCall, String fileContent) {
+		RustAst.SourceFile items = RustAst.cast(itemTree(macroCall, "", "", SyntaxKind.SOURCE_FILE, fileContent), RustAst.SourceFile.class);
+		return items != null ? items.items() : List.of();
+	}
+
+	//the items written in a macro call in an impl or trait, i.e., the function depth of cfg_metrics! { fn depth(&self) -> usize { 0 } }
+	public static List<RustAst.AssocItem> assocItems(RustAst.MacroCall macroCall, String fileContent) {
+		RustAst.AssocItemList items = RustAst.cast(itemTree(macroCall, IMPL_PREFIX, IMPL_SUFFIX, SyntaxKind.ASSOC_ITEM_LIST, fileContent), RustAst.AssocItemList.class);
+		return items != null ? items.assocItems() : List.of();
+	}
+
+	private static RustSyntaxNode itemTree(RustAst.MacroCall macroCall, String prefix, String suffix, SyntaxKind kind, String fileContent) {
+		RustSyntaxNode tokenTree = tokenTree(macroCall.syntax());
+		return tokenTree != null ? list(prefix, tokenTree.firstChild().end(), tokenTree.lastChild().start(), suffix, kind, tokenTree, fileContent) : null;
 	}
 
 	//the macro call is the call of the macro_rules! of a name, i.e., assert_eq for assert_eq!(a, b) and tokio::select for tokio::select! { … }

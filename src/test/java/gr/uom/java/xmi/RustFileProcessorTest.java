@@ -1022,6 +1022,74 @@ public class RustFileProcessorTest {
 				refactorings(Map.of(FILE, before), Map.of(FILE, after)));
 	}
 
+	//the items written in a macro call outside a body are items of the module, impl or trait with the call, and a macro is not expanded
+	@Test
+	public void itemsInMacroCalls() throws Exception {
+		String before = """
+				cfg_unix! {
+				    use std::fmt::Display;
+				    cfg_net! {
+				        /// A socket.
+				        #[derive(Debug)]
+				        pub struct Socket { id: u32 }
+				    }
+				    impl Socket {
+				        cfg_metrics! {
+				            pub fn depth(&self) -> u32 { self.id + 1 }
+				        }
+				    }
+				    mod sys { pub fn open() {} }
+				}
+				thread_local! {
+				    static CURRENT: Cell<u32> = const { Cell::new(0) };
+				}
+				bitflags! { pub struct Mode: u32 { const NONE = 0; } }
+				assert_value!(Socket: Send & Sync);
+				include_str!("a.md");
+				""";
+		UMLModel model = model(Map.of(FILE, before));
+		assertEquals(List.of("geo.shapes.Socket", "geo.shapes.__module__", "geo.shapes.sys.__module__"), model.getClassList().stream().map(UMLClass::getName).sorted().toList());
+		UMLClass socket = classNamed(model, "geo.shapes.Socket");
+		assertEquals(List.of("depth"), socket.getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("id"), socket.getAttributes().stream().map(UMLAttribute::getName).toList());
+		assertEquals(1, socket.getAnnotations().size());
+		assertNotNull(socket.getJavadoc());
+		assertEquals(6, socket.getLocationInfo().getStartLine());
+		UMLClass module = classNamed(model, "geo.shapes.__module__");
+		assertEquals(List.of("CURRENT"), module.getAttributes().stream().map(UMLAttribute::getName).toList());
+		assertEquals(List.of("std.fmt.Display"), module.getImportedTypes().stream().map(UMLImport::getName).toList());
+		assertEquals(List.of("Rename Method\tpublic depth() : u32 renamed to public size() : u32 in class geo.shapes.Socket"),
+				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("depth", "size"))));
+		//a wrapped item is the same item without the call
+		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("cfg_net! {", "cfg_net_unix! {"))));
+	}
+
+	//a function moved from the impl of a type to the impl of another type, which is declared before the change too, is not a rename of the type
+	@Test
+	public void implOfAnExistingTypeIsNotARenamedType() throws Exception {
+		String types = """
+				pub struct Shared { len: u32 }
+				pub struct Queue { shared: Shared }
+				impl Queue { pub fn size(&self) -> u32 { 1 } }
+				""";
+		String push = """
+				use crate::queue::{Queue, Shared};
+				impl Shared {
+				    pub fn push(&self, count: u32) { store(self.len + count); }
+				}
+				""";
+		String trace = """
+				use crate::queue::{Queue, Shared};
+				pub fn trace(queue: &Shared, name: u32) { log(queue, name); }
+				""";
+		Map<String, String> before = Map.of("src/queue.rs", types, "src/push.rs", push, "src/trace.rs", trace);
+		Map<String, String> after = Map.of("src/queue.rs", types.replace("{ 1 }", "{ 2 }"), "src/push.rs", push.replace("impl Shared", "impl Queue"),
+				"src/trace.rs", trace.replace("&Shared", "&Queue"));
+		List<String> refactorings = refactorings(before, after);
+		assertTrue(refactorings.stream().noneMatch(refactoring -> refactoring.startsWith("Rename Class")), refactorings.toString());
+		assertTrue(refactorings.stream().anyMatch(refactoring -> refactoring.startsWith("Move Method")), refactorings.toString());
+	}
+
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }
 	@Test
 	public void variableOfTheTailIsInlined() throws Exception {

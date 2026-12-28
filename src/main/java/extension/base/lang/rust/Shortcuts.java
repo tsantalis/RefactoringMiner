@@ -229,7 +229,7 @@ public final class Shortcuts {
 				int index = pos + trivias - 1 - i;
 				SyntaxKind triviaKind = lexed.kind(index);
 				String text = lexed.text(index);
-				if(triviaKind == WHITESPACE && text.contains("\n\n")) {
+				if(triviaKind == WHITESPACE && (text.contains("\n\n") || text.contains("\n\r\n"))) {
 					//a doc comment before a blank line is still attached
 					if(i + 1 < trivias) {
 						int next = index - 1;

@@ -1414,6 +1414,42 @@ public class RustFileProcessorTest {
 		}
 	}
 
+	//the doc comments belong to the item after them, and a // comment before a blank line to the module, with both line endings
+	@Test
+	public void commentsOfDeclarations() throws Exception {
+		String source = """
+				/// Doc of a.
+				/// More doc.
+
+				fn a() {}
+
+				// before b
+				fn b() {}
+
+				// before a blank line
+
+				fn c() {}
+
+				struct S {
+				    size: usize, // bytes
+				}
+				""";
+		for(String code : List.of(source, source.replace("\n", "\r\n"))) {
+			Map<String, List<String>> comments = new LinkedHashMap<>();
+			for(UMLClass umlClass : new UMLModelASTReader(Map.of(FILE, code), Set.of(), false).getUmlModel().getClassList()) {
+				comments.put(umlClass.getNonQualifiedName(), commentTexts(umlClass.getComments()));
+				umlClass.getOperations().forEach(operation -> comments.put(operation.getName(), commentTexts(operation.getComments())));
+				umlClass.getAttributes().forEach(attribute -> comments.put(attribute.getName(), commentTexts(attribute.getComments())));
+			}
+			assertEquals(Map.of("__module__", List.of("before a blank line"), "a", List.of("Doc of a.", "More doc."), "b", List.of("before b"), "c", List.of(),
+					"S", List.of(), "size", List.of("bytes")), comments);
+		}
+	}
+
+	private static List<String> commentTexts(List<UMLComment> comments) {
+		return comments.stream().map(comment -> comment.getText().trim()).toList();
+	}
+
 	private static void assertLocations(UMLType type, String source) {
 		assertEquals(type.toQualifiedString(), source.substring(type.getLocationInfo().getStartOffset(), type.getLocationInfo().getEndOffset()).replace("::", "."));
 		for(UMLType component : type.components()) {

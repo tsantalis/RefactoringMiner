@@ -2023,7 +2023,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	private void checkForOperationsSplitByConfiguration() throws RefactoringMinerTimedOutException {
 		for(UMLOperation addedOperation : new ArrayList<>(addedOperations)) {
 			String preprocessorBranch = addedOperation.getPreprocessorBranch();
-			if(preprocessorBranch == null) {
+			if(preprocessorBranch == null || PreprocessorBranch.isAttribute(preprocessorBranch)) {
 				continue;
 			}
 			String innermost = preprocessorBranch.contains(" > ") ? preprocessorBranch.substring(preprocessorBranch.lastIndexOf(" > ") + " > ".length()) : preprocessorBranch;
@@ -3588,7 +3588,8 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	//in the closest branches, i.e., free_thread_stack() of #if A[0] with the one of #if A[0] > #ifdef B[0], not with the ones of #ifdef B[1] or #if A[1]
 	private static boolean closerPreprocessorVariantExists(UMLOperation removedOperation, UMLOperation addedOperation, List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
 		return PreprocessorBranch.closerVariantExists(removedOperation, addedOperation, removedOperations, addedOperations,
-				UMLOperation::getEnclosingPreprocessorBranch, UMLClassBaseDiff::sameSignatureIgnoringBranch);
+				UMLOperation::getEnclosingPreprocessorBranch, UMLClassBaseDiff::sameSignatureIgnoringBranch,
+				(operation1, operation2) -> operation1.stringRepresentation().equals(operation2.stringRepresentation()));
 	}
 
 	private static boolean sameSignatureIgnoringBranch(UMLOperation operation1, UMLOperation operation2) {

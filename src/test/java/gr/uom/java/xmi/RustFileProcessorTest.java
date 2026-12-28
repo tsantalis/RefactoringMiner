@@ -7,11 +7,14 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import gr.uom.java.xmi.diff.UMLClassDiff;
 import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
@@ -1104,6 +1107,45 @@ public class RustFileProcessorTest {
 			ordered.put(file, files.get(file));
 		}
 		return ordered;
+	}
+
+	//the variants of a function, type or module under different conditions are paired by their conditions, and not by their order (D9): those of #[cfg], also of an
+	//impl, and those of macro calls such as cfg_rt! { … }; a function without a condition is paired with the variant having its body
+	@Test
+	public void cfgVariantsArePairedByTheirConditions() throws Exception {
+		String unix = "#[cfg(unix)]\nfn open(p: u32) -> u32 {\n    let fd = create(p);\n    check(fd)\n}\n";
+		String windows = "#[cfg(windows)]\nfn open(p: u32) -> u32 {\n    let handle = make(p);\n    verify(handle)\n}\n";
+		String macos = "#[cfg(target_os = \"macos\")]\nfn open(p: u32) -> u32 {\n    port(p)\n}\n";
+		assertEquals(List.of("open 2->11", "open 7->6", "added 2"), pairs(unix + windows, macos + windows + unix));
+		assertEquals(List.of("open 2->7", "added 2"), pairs(unix.replace("#[cfg(unix)]", "#[inline]"), windows + unix));
+		String unixImpl = "#[cfg(unix)]\nimpl File {\n    fn id(&self) -> u32 { self.fd }\n}\n";
+		String windowsImpl = "#[cfg(windows)]\nimpl File {\n    fn id(&self) -> u32 { self.raw }\n}\n";
+		assertEquals(List.of("id 4->8", "id 8->4"), pairs("struct File;\n" + unixImpl + windowsImpl, "struct File;\n" + windowsImpl + unixImpl));
+		String unixModule = "#[cfg(unix)]\nmod imp {\n    fn size() -> u32 { 10 }\n}\n";
+		String windowsModule = "#[cfg(windows)]\nmod imp {\n    fn size() -> u32 { 20 }\n}\n";
+		assertEquals(List.of("size 3->7", "size 7->3"), pairs(unixModule + windowsModule, windowsModule + unixModule));
+		String with = "cfg_rt! {\n    fn get(p: u32) -> u32 { load(p) }\n}\n";
+		String without = "cfg_not_rt! {\n    fn get(p: u32) -> u32 { panic(p) }\n}\n";
+		assertEquals(List.of("get 2->5", "get 5->2"), pairs(with + without, without + with));
+		String types = "#[cfg(unix)]\nstruct Handle { fd: i32 }\n#[cfg(windows)]\nstruct Handle { raw: usize }\n#[cfg(unix)]\nimpl Handle { fn close(&self) {} }\n";
+		List<UMLClass> variants = model(Map.of(FILE, types)).getClassList().stream().filter(umlClass -> umlClass.getName().endsWith("Handle")).toList();
+		assertEquals(List.of("#[cfg(unix)]", "#[cfg(windows)]"), variants.stream().map(UMLClass::getPreprocessorBranch).toList());
+		assertEquals(List.of(1, 0), variants.stream().map(umlClass -> umlClass.getOperations().size()).toList());
+		assertEquals(null, classNamed(model(Map.of(FILE, unix)), "geo.shapes.__module__").getOperations().get(0).getPreprocessorBranch());
+	}
+
+	//the paired functions with their lines, and the lines of the added ones
+	private static List<String> pairs(String before, String after) throws Exception {
+		List<String> pairs = new ArrayList<>();
+		List<String> added = new ArrayList<>();
+		for(UMLClassDiff classDiff : model(Map.of(FILE, before)).diff(model(Map.of(FILE, after))).getCommonClassDiffList()) {
+			classDiff.getOperationBodyMapperList().forEach(mapper -> pairs.add(mapper.getOperation1().getName() + " " +
+					mapper.getOperation1().getLocationInfo().getStartLine() + "->" + mapper.getOperation2().getLocationInfo().getStartLine()));
+			classDiff.getAddedOperations().forEach(operation -> added.add("added " + operation.getLocationInfo().getStartLine()));
+		}
+		Collections.sort(pairs);
+		pairs.addAll(added);
+		return pairs;
 	}
 
 	//the arms of tokio::select! and crossbeam_channel::select! are the entries of a when statement, as those of a match, also when the call is the value of a let

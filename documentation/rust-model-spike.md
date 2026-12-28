@@ -1,6 +1,6 @@
 # Spike: a RefactoringMiner model for Rust
 
-Date: 2026-12-19. Status: steps 1 (infrastructure), 2 (declarations) and 3 (bodies) done, step 6 (macros and `cfg`) in progress; D1 to D8 and D10 decided; D9 open.
+Date: 2026-12-19. Status: steps 1 (infrastructure), 2 (declarations) and 3 (bodies) done, step 6 (macros and `cfg`) in progress; D1 to D10 decided.
 
 This spike builds on the parser spike ([rust-parser-spike.md](rust-parser-spike.md)), which ported three things to Java (`extension.base.lang.rust`):
 - rust-analyzer's lexer and parser (lossless syntax tree, `RustSyntaxNode`);
@@ -27,7 +27,7 @@ Decisions (§3.1, §4.1):
   - D7, macros: calls in bodies are invocations; item-position calls to a `macro_rules!` of the same repository are expanded.
   - D8, `Constants`: the statement strings keep the Rust syntax, and `RUST.METHOD_REFERENCE` and `LAMBDA_ARROW` are values that never occur (`\u0000::\u0000`, `\u0000->\u0000`), so the Java heuristics on method references and lambda arrows stay off for Rust.
   - D6, `let` shadowing: the scope of a `let`'s bindings ends with the next `let` of the same name in the same block, which is in it (`let x = x + 1;`); a later reference binds only to the second `let`.
-- Open: D9 (`#[cfg]` variants, step 6).
+- D9 decided 2026-12-27 (`#[cfg]` variants, step 6): the variants of a declaration have a `preprocessorBranch`, the `#[cfg]` of statements become preprocessor statements, and the arms of `cfg_select!` are modelled as those of `select!`.
 
 Steps:
 - [x] 1. Infrastructure: `.rs` files, `Constants.RUST`, module paths from file paths, typed accessors over the syntax tree, `LocationInfo` from `RustSyntaxNode` (§4.1, §4.6). Done 2026-12-19.
@@ -444,7 +444,10 @@ The order of work in step 6:
 2. Items written in item-position calls (D7, changed 2026-12-27), without expansion:
    - ~~a call whose content parses as items.~~ Done (2026-12-27): the items of `cfg_net_unix! { mod async_fd; … }`, `thread_local! { static … }` and `pin_project! { struct … }` are items of the module, and those of a call in an `impl` or `trait` its members, also when the calls are nested. In the cached commits about 70 calls hold items, most of them the `cfg_*!` wrappers of tokio. A function in both `cfg_x!` and `cfg_not_x!` is there twice, as with `#[cfg]` (point 3). In tokio 6b3c90cc the new parameters gave a wrong Rename Class `Shared` → `Inject` from functions moved between the impls of two existing types, so a part of a type that is in the other model too is no longer the subject of an inferred class rename;
    - ~~a call with a name and a closure is a function with that name.~~ Done (2026-12-27): `rgtest!(r16, |dir: Dir, mut cmd: TestCommand| { … })` is the function `r16(dir, cmd)`, by its shape and not by the name of the macro, with the attributes of the call. In the cached commits only the tests of ripgrep have this shape. The parameters need a type, as those of a function.
-3. `#[cfg]` variants (D9), with the arms of `cfg_select!`.
+3. `#[cfg]` variants (D9):
+   - ~~declarations.~~ Done (2026-12-27): the functions, types, inline modules, constants and fields with the same identity under different conditions have them as their `preprocessorBranch`, i.e., `#[cfg(unix)]`, and are paired by it instead of by their order. The conditions of the enclosing `impl`, module and macro call count too, i.e., `#[cfg_rt!]` for `cfg_rt! { … }`, and an `impl` is folded into the type variant with the closest conditions. When the conditions do not decide, the variant with an identical body is preferred, i.e., nushell 701dc77c, where `parse_cli_args_from_env` is split into a `windows` and a `not(windows)` variant. The 177 cached commits keep the same refactorings and mappings. Known limits: type aliases have no `preprocessorBranch`, and two different conditions count as exclusive, although `unix` and `feature = "x"` can hold together;
+   - the `#[cfg]` of statements as preprocessor statements, out of their text;
+   - the arms of `cfg_select!`.
 
 Out of scope:
 - procedural macros, including `#[derive]` expansion: they need compiled code, so derives stay annotations;

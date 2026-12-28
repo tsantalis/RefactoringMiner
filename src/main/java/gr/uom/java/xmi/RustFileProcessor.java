@@ -3,13 +3,17 @@ package gr.uom.java.xmi;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 import org.refactoringminer.astDiff.utils.RustTreeGenerator;
 
@@ -47,16 +51,21 @@ public class RustFileProcessor {
 	private String fileContent;
 	private List<UMLComment> fileComments;
 	private RustModulePath modulePath;
-	//the types declared in the file by qualified name, into which the impl blocks of the file are folded
-	private final Map<String, UMLClass> typesOfFile = new HashMap<>();
+	//the types declared in the file by qualified name, into which the impl blocks of the file are folded, more than one for the #[cfg] variants of a type
+	private final Map<String, List<UMLClass>> typesOfFile = new HashMap<>();
 	//the parts of the types declared in other files, one per type, holding the impl blocks of the file for the type
 	private final Map<String, UMLClass> partsOfFile = new LinkedHashMap<>();
 	private final List<PendingImpl> impls = new ArrayList<>();
+	//the code of the file compiled under a condition
+	private final List<Condition> conditions = new ArrayList<>();
 
 	//a module of the file: the file itself or an inline module, with its package, module class and imports
 	private record Module(String packageName, UMLClass moduleClass, List<UMLImport> imports) {}
 
 	private record PendingImpl(RustAst.Impl impl, Module module) {}
+
+	//the [start, end) of the item with an attribute #[cfg(unix)], or of the macro call holding items, i.e., #[cfg_rt!] for cfg_rt! { … }
+	private record Condition(int start, int end, String branch) {}
 
 	private static final String MODULE_CLASS_NAME = "__module__";
 
@@ -74,6 +83,7 @@ public class RustFileProcessor {
 			umlModel.getTreeContextMap().put(filePath, RustTreeGenerator.generate(fileContent, parse));
 		}
 		this.fileComments = comments(parse.root);
+		int classesBefore = umlModel.getClassList().size();
 		umlModel.getCommentMap().put(filePath, fileComments);
 		RustAst.SourceFile sourceFile = RustAst.cast(parse.root, RustAst.SourceFile.class);
 		LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, 0, fileContent.length(), fileContent.length(), CodeElementType.TYPE_DECLARATION, fileContent);
@@ -85,6 +95,73 @@ public class RustFileProcessor {
 		for(UMLClass part : partsOfFile.values()) {
 			umlModel.addClass(part);
 		}
+		if(!conditions.isEmpty()) {
+			identifyVariants(umlModel.getClassList().subList(classesBefore, umlModel.getClassList().size()));
+		}
+	}
+
+	//the types, functions, constants and fields declared under more than one condition, i.e., fn open() {…} with #[cfg(unix)] and with #[cfg(windows)],
+	//identified by their conditions, as the C/C++ and C# variants in the branches of an #if (D9)
+	private void identifyVariants(List<UMLClass> classes) {
+		identifyVariants(classes, UMLClass::getName, UMLClass::setPreprocessorBranch);
+		for(UMLClass umlClass : classes) {
+			identifyVariants(umlClass.getOperations(), operation -> List.of(operation.getName(), operation.getTypeParameters().size(), operation.getParameterTypeList()),
+					UMLOperation::setPreprocessorBranch);
+			identifyVariants(umlClass.getAttributes(), UMLAttribute::getName, UMLAttribute::setPreprocessorBranch);
+			identifyVariants(umlClass.getEnumConstants(), UMLAttribute::getName, UMLAttribute::setPreprocessorBranch);
+			//the members under a condition, variants or not, whose conditions pair the variants of the other version
+			umlClass.getOperations().forEach(operation -> operation.setEnclosingPreprocessorBranch(branch(operation)));
+			umlClass.getAttributes().forEach(attribute -> attribute.setEnclosingPreprocessorBranch(branch(attribute)));
+			umlClass.getEnumConstants().forEach(attribute -> attribute.setEnclosingPreprocessorBranch(branch(attribute)));
+		}
+	}
+
+	private <T extends LocationInfoProvider> void identifyVariants(List<T> elements, Function<T, Object> identity, BiConsumer<T, String> setBranch) {
+		Map<Object, List<T>> elementsByIdentity = new LinkedHashMap<>();
+		for(T element : elements) {
+			elementsByIdentity.computeIfAbsent(identity.apply(element), k -> new ArrayList<>()).add(element);
+		}
+		for(List<T> sameIdentity : elementsByIdentity.values()) {
+			if(sameIdentity.stream().map(this::branch).distinct().count() > 1) {
+				sameIdentity.forEach(element -> setBranch.accept(element, branch(element)));
+			}
+		}
+	}
+
+	private String branch(LocationInfoProvider element) {
+		return branch(element.getLocationInfo().getStartOffset());
+	}
+
+	//the conditions of the code at the offset, from the outermost one, i.e., #[cfg(unix)] > #[cfg(feature = "x")], or null
+	private String branch(int offset) {
+		String branch = conditions.stream().filter(condition -> condition.start() <= offset && offset < condition.end())
+				.sorted(Comparator.comparingInt(Condition::start).thenComparing(Condition::end, Comparator.reverseOrder()))
+				.map(Condition::branch).collect(Collectors.joining(" > "));
+		return branch.isEmpty() ? null : branch;
+	}
+
+	private void addConditions(HasAttrs item) {
+		for(Attr attr : item.attrs()) {
+			addCondition(item, attr);
+		}
+	}
+
+	private void addCondition(HasAttrs item, Attr attr) {
+		if(attr.meta() instanceof RustAst.CfgMeta cfg) {
+			addCondition(((AstNode)item).syntax(), canonicalText(cfg.syntax()));
+		}
+	}
+
+	//the attributes of a macro call holding items, and the call itself, since a macro can add a condition to them, i.e., cfg_rt! { fn current() {…} }
+	private void addConditions(RustAst.MacroCall macroCall, boolean hasItems) {
+		if(hasItems && macroCall.path() != null) {
+			addConditions(macroCall);
+			addCondition(macroCall.syntax(), canonicalText(macroCall.path().syntax()) + "!");
+		}
+	}
+
+	private void addCondition(RustSyntaxNode node, String condition) {
+		conditions.add(new Condition(node.start(), node.end(), PreprocessorBranch.ATTRIBUTE_START + condition + "]"));
 	}
 
 	//the module class of a module, with the items of the module, and the modules nested in it; it is named __module__ in the package of the module,
@@ -141,7 +218,9 @@ public class RustFileProcessor {
 		List<Item> result = new ArrayList<>();
 		for(Item item : items) {
 			if(item instanceof RustAst.MacroCall macroCall) {
-				result.addAll(items(RustMacroArguments.items(macroCall, fileContent)));
+				List<Item> itemsOfCall = items(RustMacroArguments.items(macroCall, fileContent));
+				addConditions(macroCall, !itemsOfCall.isEmpty());
+				result.addAll(itemsOfCall);
 			}
 			else {
 				result.add(item);
@@ -154,7 +233,9 @@ public class RustFileProcessor {
 		List<AssocItem> result = new ArrayList<>();
 		for(AssocItem item : items) {
 			if(item instanceof RustAst.MacroCall macroCall) {
-				result.addAll(assocItems(RustMacroArguments.assocItems(macroCall, fileContent)));
+				List<AssocItem> itemsOfCall = assocItems(RustMacroArguments.assocItems(macroCall, fileContent));
+				addConditions(macroCall, !itemsOfCall.isEmpty());
+				result.addAll(itemsOfCall);
 			}
 			else {
 				result.add(item);
@@ -189,6 +270,7 @@ public class RustFileProcessor {
 			processModule(inlineModule.itemList(), inlineModule, packageName, location(inlineModule, CodeElementType.TYPE_DECLARATION));
 		}
 		else if(item instanceof RustAst.ExternBlock externBlock && externBlock.externItemList() != null) {
+			addConditions(externBlock);
 			for(ExternItem externItem : externBlock.externItemList().externItems()) {
 				if(externItem instanceof RustAst.Fn fn) {
 					moduleClass.addOperation(processFunction(fn, moduleClass.getName(), null, visibility(fn), true, module));
@@ -224,7 +306,7 @@ public class RustFileProcessor {
 	}
 
 	private void addTopLevelType(UMLClass umlClass) {
-		typesOfFile.put(umlClass.getName(), umlClass);
+		typesOfFile.computeIfAbsent(umlClass.getName(), k -> new ArrayList<>()).add(umlClass);
 		umlModel.addClass(umlClass);
 	}
 
@@ -417,6 +499,7 @@ public class RustFileProcessor {
 		if(selfType == null || impl.assocItemList() == null) {
 			return;
 		}
+		addConditions(impl);
 		Set<String> implTypeParameters = new HashSet<>();
 		if(impl.genericParamList() != null) {
 			for(GenericParam parameter : impl.genericParamList().genericParams()) {
@@ -430,8 +513,11 @@ public class RustFileProcessor {
 			List<String> segments = segments(pathType.path());
 			if(!(segments.size() == 1 && implTypeParameters.contains(segments.get(0))) && !segments.isEmpty()) {
 				String qualifiedName = resolve(segments, module);
-				owner = typesOfFile.get(qualifiedName);
-				if(owner == null) {
+				List<UMLClass> types = typesOfFile.get(qualifiedName);
+				if(types != null) {
+					owner = PreprocessorBranch.closestVariants(types, branch(impl.syntax().start()), this::branch).get(0);
+				}
+				else {
 					owner = partsOfFile.computeIfAbsent(qualifiedName, k -> createPart(k, impl, module));
 				}
 			}
@@ -853,6 +939,7 @@ public class RustFileProcessor {
 			if((attr.exclToken() != null) != inner) {
 				continue;
 			}
+			addCondition(item, attr);
 			String name = attributeName(attr.meta());
 			if(name != null) {
 				annotations.add(new UMLAnnotation(name, location(attr, CodeElementType.ANNOTATION)));

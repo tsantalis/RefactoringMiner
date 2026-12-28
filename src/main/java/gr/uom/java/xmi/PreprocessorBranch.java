@@ -5,11 +5,18 @@ import java.util.List;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
 
-//the enclosing preprocessor branches of the C/C++ and C# variants of an operation, type or field, from the outermost one, i.e., #ifdef X[1] > #if Y[0]
+//the enclosing preprocessor branches of the C/C++ and C# variants of an operation, type or field, from the outermost one, i.e., #ifdef X[1] > #if Y[0],
+//or the conditions of the Rust ones, i.e., #[cfg(unix)] > #[cfg(loom)]
 public final class PreprocessorBranch {
 	private static final String SEPARATOR = " > ";
+	//the start of a Rust condition, which is an attribute of the variant itself and not a branch of a conditional group
+	static final String ATTRIBUTE_START = "#[";
 
 	private PreprocessorBranch() {
+	}
+
+	public static boolean isAttribute(String branch) {
+		return branch.startsWith(ATTRIBUTE_START);
 	}
 
 	//the number of enclosing branches the variants have in common, from the outermost one
@@ -49,19 +56,26 @@ public final class PreprocessorBranch {
 	//i.e., free_thread_stack() of #if A[0] with the one of #if A[0] > #ifdef B[0], not with the ones of #ifdef B[1] or #if A[1]
 	public static <T> boolean closerVariantExists(T element1, T element2, List<? extends T> elements1, List<? extends T> elements2,
 			Function<T, String> branchOf, BiPredicate<T, T> sameIdentity) {
+		return closerVariantExists(element1, element2, elements1, elements2, branchOf, sameIdentity, (e1, e2) -> false);
+	}
+
+	//the elements in branches equally close are paired first with the one of the same code, i.e., the function without a condition with the variant of #[cfg(not(windows))]
+	//that has its body, and not with the one of #[cfg(windows)] declared before it
+	public static <T> boolean closerVariantExists(T element1, T element2, List<? extends T> elements1, List<? extends T> elements2,
+			Function<T, String> branchOf, BiPredicate<T, T> sameIdentity, BiPredicate<T, T> sameCode) {
 		if(branchOf.apply(element1) == null && branchOf.apply(element2) == null) {
 			return false;
 		}
 		if(!sameIdentity.test(element1, element2)) {
 			return false;
 		}
-		int closeness = commonBranches(branchOf.apply(element1), branchOf.apply(element2));
+		int closeness = closeness(element1, element2, branchOf, sameCode);
 		int index2 = indexOf(elements2, element2);
 		for(int i = 0; i < elements2.size(); i++) {
 			T other = elements2.get(i);
 			if(other != element2 && sameIdentity.test(element1, other)) {
-				int common = commonBranches(branchOf.apply(element1), branchOf.apply(other));
-				if(i < index2 ? common >= closeness : common > closeness) {
+				int otherCloseness = closeness(element1, other, branchOf, sameCode);
+				if(i < index2 ? otherCloseness >= closeness : otherCloseness > closeness) {
 					return true;
 				}
 			}
@@ -70,13 +84,17 @@ public final class PreprocessorBranch {
 		for(int i = 0; i < elements1.size(); i++) {
 			T other = elements1.get(i);
 			if(other != element1 && sameIdentity.test(other, element2)) {
-				int common = commonBranches(branchOf.apply(other), branchOf.apply(element2));
-				if(i < index1 ? common >= closeness : common > closeness) {
+				int otherCloseness = closeness(other, element2, branchOf, sameCode);
+				if(i < index1 ? otherCloseness >= closeness : otherCloseness > closeness) {
 					return true;
 				}
 			}
 		}
 		return false;
+	}
+
+	private static <T> int closeness(T element1, T element2, Function<T, String> branchOf, BiPredicate<T, T> sameCode) {
+		return 2 * commonBranches(branchOf.apply(element1), branchOf.apply(element2)) + (sameCode.test(element1, element2) ? 1 : 0);
 	}
 
 	private static int indexOf(List<?> elements, Object element) {

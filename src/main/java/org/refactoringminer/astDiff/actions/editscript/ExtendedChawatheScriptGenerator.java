@@ -170,7 +170,9 @@ public class ExtendedChawatheScriptGenerator implements ExtendedEditScriptGenera
 			}
 		}
 
-		for (Tree w : cpySrc.postOrder()) {
+		//the original tree is traversed, as a tree moved under a node that is not in the copy, i.e., the arguments of a multi-mapped statement, is no longer reachable in the copy
+		for (Tree t : origSrc.postOrder()) {
+			Tree w = origToCopy.get(t);
 			if (!cpyMappings.isSrcMapped(w) && !multiMappingStore.isSrcMultiMapped(copyToOrig.get(w))) {
 				actions.add(new Delete(copyToOrig.get(w)));
 

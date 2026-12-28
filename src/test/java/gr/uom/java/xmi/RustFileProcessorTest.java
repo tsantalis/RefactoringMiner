@@ -1446,6 +1446,34 @@ public class RustFileProcessorTest {
 		}
 	}
 
+	//the parts of a module that are not declarations are preprocessor statements, as for C/C++, and each name of a use has its own location
+	@Test
+	public void directivesAndImportsOfModules() throws Exception {
+		String source = """
+				#[cfg(unix)]
+				mod unix;
+				pub mod walk;
+				#[cfg(windows)]
+				use std::{io, path::{Path, PathBuf as Buf}};
+				macro_rules! ready { ($e:expr) => { $e } }
+
+				fn f(x: Option<u8>) -> u8 {
+				    match x {
+				        #[cfg(unix)]
+				        Some(n) => n,
+				        _ => 0,
+				    }
+				}
+				""";
+		UMLClass module = new UMLModelASTReader(Map.of(FILE, source), Set.of(), false).getUmlModel().getClassList().get(0);
+		String prefix = module.getPackageName();
+		assertEquals(List.of("#[cfg] unix", "#include " + prefix + ".unix", "#include " + prefix + ".walk", "#[cfg] windows", "#define ready {($e: expr) = >{$e}}", "#[cfg] unix"),
+				module.getPreprocessorStatements().stream().map(UMLPreprocessorStatement::toString).toList());
+		assertEquals(List.of("io", "Path", "PathBuf as Buf"), module.getImportedTypes().stream().map(imported -> text(source, imported.getLocationInfo())).toList());
+		assertEquals("#[cfg(unix)]\n        Some(n) => n,", text(source, module.getOperations().get(0).getBody().getCompositeStatement().getInnerNodes().stream()
+				.filter(statement -> statement.getLocationInfo().getCodeElementType() == LocationInfo.CodeElementType.WHEN_ENTRY).findFirst().orElseThrow().getLocationInfo()));
+	}
+
 	//the variables destructured from the initializer of a variable, which were used as its members, split it, also when the call is renamed
 	@Test
 	public void variableReplacedWithDestructuredMembers() throws Exception {
@@ -1473,6 +1501,10 @@ public class RustFileProcessorTest {
 		assertEquals(List.of(), refactorings(Map.of(FILE, before.replace("envelope.id", "envelope.token")), Map.of(FILE, after)));
 		//the renamed call has another argument
 		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, after.replace("read_envelope(stream)", "read_envelope(token)"))));
+	}
+
+	private static String text(String source, LocationInfo location) {
+		return source.substring(location.getStartOffset(), location.getEndOffset());
 	}
 
 	private static List<String> commentTexts(List<UMLComment> comments) {

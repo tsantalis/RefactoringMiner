@@ -230,6 +230,10 @@ public class LocationInfo {
 			return node;
 		}
 		for(RustSyntaxNode child : node.children()) {
+			//the attributes of a match arm are a part of it in the tree, i.e., #[cfg(unix)] of #[cfg(unix)] Some(x) => x
+			if(node.kind() == SyntaxKind.MATCH_ARM && child.kind() == SyntaxKind.ATTR) {
+				return child.firstToken();
+			}
 			if(child.isToken() ? !child.kind().isTrivia() : child.kind() != SyntaxKind.DOC_COMMENT && child.kind() != SyntaxKind.ATTR) {
 				return firstTokenAfterAttributes(child);
 			}

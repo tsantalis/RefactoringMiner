@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -62,6 +63,8 @@ public class RustFileProcessor {
 	private final List<Condition> conditions = new ArrayList<>();
 	//the #[cfg] of the statements in the functions of the file
 	private final List<UMLPreprocessorStatement> preprocessorStatements = new ArrayList<>();
+	//the macro calls that define a function, by the function they define, i.e., rgtest!(r16, |dir: Dir| { … });
+	private final Map<RustSyntaxNode, RustAst.MacroCall> macroFunctions = new IdentityHashMap<>();
 
 	//a module of the file: the file itself or an inline module, with its package, module class and imports
 	private record Module(String packageName, UMLClass moduleClass, List<UMLImport> imports) {}
@@ -78,6 +81,7 @@ public class RustFileProcessor {
 	private record Condition(int start, int end, String branch) {}
 
 	private static final String MODULE_CLASS_NAME = "__module__";
+	private static final String MACRO_RULES = "macro_rules!";
 
 	public RustFileProcessor(UMLModel umlModel) {
 		this.umlModel = umlModel;
@@ -144,10 +148,11 @@ public class RustFileProcessor {
 		return owner.end() <= commentStart && fileContent.substring(owner.end(), commentStart).matches(",?[ \\t]*");
 	}
 
-	//the #[cfg] of a statement belongs to the class of the function having it in its body
+	//the attribute of a statement belongs to the class of the function having it in its body, and the directives outside the functions to their module
 	private void distributePreprocessorStatements(List<UMLClass> classes) {
 		preprocessorStatements.sort(Comparator.comparingInt(statement -> statement.getLocationInfo().getStartOffset()));
 		for(UMLPreprocessorStatement statement : preprocessorStatements) {
+			UMLClass module = null;
 			for(UMLClass umlClass : classes) {
 				for(UMLOperation operation : umlClass.getOperations()) {
 					if(operation.getLocationInfo().subsumes(statement.getLocationInfo())) {
@@ -155,12 +160,19 @@ public class RustFileProcessor {
 						umlClass.addPreprocessorStatement(statement);
 					}
 				}
+				if(umlClass.isModule() && umlClass.getLocationInfo().subsumes(statement.getLocationInfo()) &&
+						(module == null || module.getLocationInfo().subsumes(umlClass.getLocationInfo()))) {
+					module = umlClass;
+				}
+			}
+			if(statement.getEnclosingOperation() == null && module != null) {
+				module.addPreprocessorStatement(statement);
 			}
 		}
 	}
 
-	//the #[cfg] in the body of a function, i.e., of a let, block, match arm or argument, with the code that is conditional as its block;
-	//those of the items declared in it are annotations
+	//the attributes in the body of a function, i.e., #[cfg(unix)] of a let, block, match arm or argument, and the macros defined in it;
+	//the attributes of the items declared in it are annotations
 	private void addPreprocessorStatements(RustSyntaxNode node) {
 		for(RustSyntaxNode child : node.children()) {
 			if(child.isToken()) {
@@ -168,10 +180,14 @@ public class RustFileProcessor {
 			}
 			AstNode ast = RustAst.cast(child);
 			if(ast instanceof Attr attr) {
-				if(attr.meta() instanceof RustAst.CfgMeta cfg && cfg.cfgPredicate() != null) {
-					UMLPreprocessorStatement statement = new UMLPreprocessorStatement(location(attr, CodeElementType.PREPROCESSOR_DIRECTIVE), UMLPreprocessorStatement.Directive.CFG,
-							canonicalText(cfg.cfgPredicate().syntax()));
-					statement.setBlockText(fileContent.substring(child.start(), node.end()));
+				UMLPreprocessorStatement statement = directive(attr, node);
+				if(statement != null) {
+					preprocessorStatements.add(statement);
+				}
+			}
+			else if(ast instanceof RustAst.MacroRules macroRules) {
+				UMLPreprocessorStatement statement = macroDefinition(macroRules);
+				if(statement != null) {
 					preprocessorStatements.add(statement);
 				}
 			}
@@ -252,7 +268,14 @@ public class RustFileProcessor {
 	private void addConditions(RustAst.MacroCall macroCall, boolean hasItems) {
 		if(hasItems && macroCall.path() != null) {
 			addConditions(macroCall);
-			addCondition(macroCall.syntax(), canonicalText(macroCall.path().syntax()) + "!");
+			String condition = canonicalText(macroCall.path().syntax()) + "!";
+			addCondition(macroCall.syntax(), condition);
+			//a function defined by a macro call is the function of the call
+			if(!macroFunctions.containsValue(macroCall)) {
+				UMLPreprocessorStatement statement = new UMLPreprocessorStatement(location(macroCall, CodeElementType.PREPROCESSOR_DIRECTIVE), UMLPreprocessorStatement.Directive.CFG, condition);
+				statement.setBlockText(text(macroCall.syntax()));
+				preprocessorStatements.add(statement);
+			}
 		}
 	}
 
@@ -306,7 +329,9 @@ public class RustFileProcessor {
 		}
 		for(Item item : items) {
 			processItem(item, module);
+			processDirectives(item, module);
 		}
+		processMacroCalls(items, module, location(((AstNode)owner).syntax(), CodeElementType.BLOCK));
 		umlModel.addClass(moduleClass);
 	}
 
@@ -316,6 +341,12 @@ public class RustFileProcessor {
 		for(Item item : items) {
 			if(item instanceof RustAst.MacroCall macroCall) {
 				List<Item> itemsOfCall = items(RustMacroArguments.items(macroCall, fileContent));
+				if(itemsOfCall.isEmpty()) {
+					result.add(macroCall);
+				}
+				else if(RustMacroArguments.itemNodes(macroCall, fileContent).isEmpty()) {
+					macroFunctions.put(((AstNode)itemsOfCall.get(0)).syntax(), macroCall);
+				}
 				addConditions(macroCall, !itemsOfCall.isEmpty());
 				result.addAll(itemsOfCall);
 			}
@@ -339,6 +370,63 @@ public class RustFileProcessor {
 			}
 		}
 		return result;
+	}
+
+	//the macro calls that do not hold items, i.e., assert_value!(Foo: Send); or static_commands!(no_op, "Do nothing"), are the statements of the module, as for Python
+	private void processMacroCalls(List<Item> items, Module module, LocationInfo locationInfo) {
+		List<RustSyntaxNode> macroCalls = items.stream().filter(RustAst.MacroCall.class::isInstance).map(item -> ((RustAst.MacroCall)item).syntax()).toList();
+		if(!macroCalls.isEmpty()) {
+			UMLClass moduleClass = module.moduleClass();
+			ModuleContainer container = new ModuleContainer(moduleClass.getLocationInfo(), moduleClass.getName());
+			container.addStatements(new RustOperationBody(sourceFolder, filePath, macroCalls, container, locationInfo, fileContent).getCompositeStatement().getStatements());
+			moduleClass.setContainer(container);
+		}
+	}
+
+	//the items that are not declarations, as the preprocessor statements of C/C++: the module of another file, i.e., mod walk;, is an include,
+	//and macro_rules! ready { … } a definition, with their #[cfg(unix)], and that of a use, an extern crate and a macro call
+	private void processDirectives(Item item, Module module) {
+		UMLPreprocessorStatement statement = null;
+		if(item instanceof RustAst.Module fileModule && fileModule.itemList() == null && fileModule.name() != null) {
+			String name = name(fileModule.name());
+			statement = new UMLPreprocessorStatement(location(fileModule, CodeElementType.PREPROCESSOR_DIRECTIVE), UMLPreprocessorStatement.Directive.INCLUDE, null,
+					module.packageName().isEmpty() ? name : module.packageName() + "." + name);
+		}
+		else if(item instanceof RustAst.MacroRules macroRules) {
+			statement = macroDefinition(macroRules);
+		}
+		if(statement != null || item instanceof RustAst.Use || item instanceof RustAst.ExternCrate || item instanceof RustAst.MacroCall) {
+			for(Attr attr : ((HasAttrs)item).attrs()) {
+				UMLPreprocessorStatement directive = directive(attr, item.syntax());
+				if(directive != null) {
+					preprocessorStatements.add(directive);
+				}
+			}
+		}
+		if(statement != null) {
+			preprocessorStatements.add(statement);
+		}
+	}
+
+	//null for a definition without a name or rules, i.e., an incomplete one
+	private UMLPreprocessorStatement macroDefinition(RustAst.MacroRules macroRules) {
+		return macroRules.name() == null || macroRules.tokenTree() == null ? null :
+			new UMLPreprocessorStatement(location(macroRules, CodeElementType.PREPROCESSOR_DIRECTIVE), UMLPreprocessorStatement.Directive.DEFINE,
+					canonicalText(macroRules.tokenTree().syntax()), name(macroRules.name()));
+	}
+
+	//the attribute of the node, with the text of the node as the code it controls: #[cfg(unix)] is a condition, and another attribute, i.e., #[allow(deprecated)],
+	//#[path = "a.rs"] and #[macro_use], is an instruction to the compiler, as a #pragma; null for an incomplete attribute
+	private UMLPreprocessorStatement directive(Attr attr, RustSyntaxNode node) {
+		if(attr.meta() == null) {
+			return null;
+		}
+		RustSyntaxNode predicate = attr.meta() instanceof RustAst.CfgMeta cfg && cfg.cfgPredicate() != null ? cfg.cfgPredicate().syntax() : null;
+		UMLPreprocessorStatement statement = new UMLPreprocessorStatement(location(attr, CodeElementType.PREPROCESSOR_DIRECTIVE),
+				predicate != null ? UMLPreprocessorStatement.Directive.CFG : UMLPreprocessorStatement.Directive.PRAGMA,
+				canonicalText(predicate != null ? predicate : ((AstNode)attr.meta()).syntax()));
+		statement.setBlockText(fileContent.substring(attr.syntax().start(), node.end()));
+		return statement;
 	}
 
 	private void processItem(Item item, Module module) {
@@ -377,7 +465,7 @@ public class RustFileProcessor {
 				}
 			}
 		}
-		//uses and extern crates are the imports of the module; macro_rules! definitions are not modelled (D7)
+		//uses and extern crates are the imports of the module
 	}
 
 	//a struct, union, enum or trait, registered as a type of the file, or as a nested class of the function declaring it
@@ -601,7 +689,7 @@ public class RustFileProcessor {
 		if(selfType == null || impl.assocItemList() == null) {
 			return;
 		}
-		addConditions(impl);
+		UMLImplBlock implBlock = implBlock(impl);
 		Set<String> implTypeParameters = new HashSet<>();
 		if(impl.genericParamList() != null) {
 			for(GenericParam parameter : impl.genericParamList().genericParams()) {
@@ -624,6 +712,7 @@ public class RustFileProcessor {
 				}
 			}
 		}
+		(owner != null ? owner : module.moduleClass()).addImplBlock(implBlock);
 		Visibility defaultVisibility = traitType != null ? Visibility.PUBLIC : null;
 		if(owner != null) {
 			if(traitType != null) {
@@ -638,6 +727,11 @@ public class RustFileProcessor {
 			UMLClass moduleClass = module.moduleClass();
 			processAssocItems(impl.assocItemList(), moduleClass, qualifier, defaultVisibility, moduleClass.getName(), module);
 		}
+	}
+
+	//the block with its attributes, whose #[cfg] are conditions of its functions
+	private UMLImplBlock implBlock(RustAst.Impl impl) {
+		return new UMLImplBlock(location(impl, CodeElementType.TYPE_DECLARATION), type(impl.selfTy()), impl.trait_() != null ? type(impl.trait_()) : null, annotations(impl, false));
 	}
 
 	//the part of a type declared in another file, holding the impl blocks of this file for the type, located at its first impl block
@@ -686,6 +780,11 @@ public class RustFileProcessor {
 			name = qualifier + "::" + name;
 		}
 		LocationInfo locationInfo = location(fn, CodeElementType.METHOD_DECLARATION);
+		RustAst.MacroCall macroCall = macroFunctions.get(fn.syntax());
+		if(macroCall != null) {
+			//the function r16 defined by rgtest!(r16, |dir: Dir| { … }); has the location of the call
+			locationInfo = location(macroCall, CodeElementType.METHOD_DECLARATION).withEndOffset(macroCall.tokenTree().syntax().end(), fileContent);
+		}
 		UMLOperation operation = new UMLOperation(name, locationInfo, className);
 		operation.setVisibility(visibility);
 		operation.setActualSignature(name);
@@ -736,8 +835,9 @@ public class RustFileProcessor {
 		operation.setStatic(!hasSelf);
 		addCommentOwner(fn.syntax(), operation.getComments());
 		if(fn.body() != null) {
-			int cfg = fileContent.indexOf("cfg(", locationInfo.getStartOffset());
-			if(cfg != -1 && cfg < locationInfo.getEndOffset()) {
+			//most bodies have no attributes and macro definitions
+			String bodyText = text(fn.body().syntax());
+			if(bodyText.contains(PreprocessorBranch.ATTRIBUTE_START) || bodyText.contains(MACRO_RULES)) {
 				addPreprocessorStatements(fn.body().syntax());
 			}
 			RustAst.Expr expression = bodyExpression(fn.body());
@@ -786,6 +886,7 @@ public class RustFileProcessor {
 				List<String> segments = impl.selfTy() instanceof RustAst.PathType pathType && pathType.path() != null ? segments(pathType.path()) : List.of();
 				UMLClass owner = segments.size() == 1 ? nestedTypes.get(segments.get(0)) : null;
 				if(owner != null) {
+					owner.addImplBlock(implBlock(impl));
 					Type traitType = impl.trait_();
 					if(traitType != null) {
 						owner.addImplementedInterface(type(traitType));
@@ -880,21 +981,21 @@ public class RustFileProcessor {
 	}
 
 	//one import per leaf of the use tree, by its absolute path (crate, self and super resolved), i.e., crate.a.b and crate.a.c for use crate::a::{b, c};
-	//a group's self imports the group's path, i.e., a for use a::{self}; * is an on-demand import
+	//a group's self imports the group's path, i.e., a for use a::{self}; * is an on-demand import; the location of an import is its leaf, i.e., b and c, as for TypeScript and Python
 	private void processUse(RustAst.Use use, Module module) {
 		if(use.useTree() != null) {
-			processUseTree(use.useTree(), new ArrayList<>(), module, location(use, CodeElementType.IMPORT_DECLARATION));
+			processUseTree(use.useTree(), new ArrayList<>(), module);
 		}
 	}
 
-	private void processUseTree(RustAst.UseTree tree, List<String> prefix, Module module, LocationInfo locationInfo) {
+	private void processUseTree(RustAst.UseTree tree, List<String> prefix, Module module) {
 		List<String> segments = new ArrayList<>(prefix);
 		if(tree.path() != null) {
 			segments.addAll(segments(tree.path()));
 		}
 		if(tree.useTreeList() != null) {
 			for(RustAst.UseTree child : tree.useTreeList().useTrees()) {
-				processUseTree(child, segments, module, locationInfo);
+				processUseTree(child, segments, module);
 			}
 			return;
 		}
@@ -905,7 +1006,7 @@ public class RustFileProcessor {
 		if(segments.isEmpty()) {
 			return;
 		}
-		UMLImport umlImport = new UMLImport(resolve(segments, module), onDemand, false, locationInfo);
+		UMLImport umlImport = new UMLImport(resolve(segments, module), onDemand, false, location(tree, CodeElementType.IMPORT_DECLARATION));
 		if(tree.rename() != null) {
 			umlImport.setAlias(renameText(tree.rename()));
 		}

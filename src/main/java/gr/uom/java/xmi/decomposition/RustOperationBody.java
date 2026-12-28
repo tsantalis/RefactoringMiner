@@ -12,6 +12,7 @@ import extension.base.lang.rust.ast.RustAst;
 import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.ModuleContainer;
 import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.VariableDeclarationContainer;
@@ -33,6 +34,25 @@ public class RustOperationBody extends OperationBody {
 	public RustOperationBody(String sourceFolder, String filePath, RustSyntaxNode block, VariableDeclarationContainer container,
 			Map<String, Set<VariableDeclaration>> activeVariableDeclarations, String fileContent, RustItems items) {
 		this(sourceFolder, filePath, block, container, activeVariableDeclarations, fileContent, items, null);
+	}
+
+	//the macro calls outside the functions of a module, as its statements
+	public RustOperationBody(String sourceFolder, String filePath, List<RustSyntaxNode> macroCalls, ModuleContainer module, LocationInfo locationInfo, String fileContent) {
+		this.tailExpressionType = null;
+		this.sourceFolder = sourceFolder;
+		this.items = null;
+		this.filePath = filePath;
+		this.fileContent = fileContent;
+		this.container = module;
+		this.comments = module.getComments();
+		this.compositeStatement = new CompositeStatementObject(locationInfo, 0, fileContent);
+		this.compositeStatement.setOwner(module);
+		this.bodyHashCode = RustFlattener.flatten(macroCalls, fileContent).hashCode();
+		this.activeVariableDeclarations = new HashMap<>();
+		for(RustSyntaxNode macroCall : macroCalls) {
+			processStatement(compositeStatement, macroCall);
+		}
+		this.activeVariableDeclarations = null;
 	}
 
 	//with a tailExpressionType, the tail expression of the block is not a statement of the body, but its tail expression of this type, i.e., doubled of

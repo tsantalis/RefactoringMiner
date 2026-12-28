@@ -241,6 +241,12 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		return function != null ? List.of(function) : List.of();
 	}
 
+	//the nodes of the items written in a macro call, also in an impl or trait, or none when its token tree does not hold items
+	public static List<RustSyntaxNode> itemNodes(RustAst.MacroCall macroCall, String fileContent) {
+		RustAst.SourceFile items = RustAst.cast(itemTree(macroCall, "", "", SyntaxKind.SOURCE_FILE, fileContent), RustAst.SourceFile.class);
+		return items != null ? items.items().stream().map(item -> ((RustAst.Node)item).syntax()).toList() : List.of();
+	}
+
 	//the function that a macro call with a name and a closure defines, i.e., fn r16(dir: Dir) { … } for rgtest!(r16, |dir: Dir| { … }), or null for the other calls;
 	//it is parsed in the place of the call, with the brackets of its parameters in the place of the bars of the closure, so that it has the offsets of the file
 	private static RustAst.Fn function(RustAst.MacroCall macroCall, String fileContent) {

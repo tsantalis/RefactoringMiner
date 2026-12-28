@@ -57,6 +57,8 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
     private List<UMLForwardDeclaration> forwardDeclarations;
     private List<UMLProblemDeclaration> problemDeclarations;
     private List<UMLStaticAssertionDeclaration> staticAssertionDeclarations;
+    //the Rust impl blocks folded into the type, or of a module for the types that are not named types, i.e., impl<T> Display for T
+    private List<UMLImplBlock> implBlocks;
 
     public UMLClass(String packageName, String name, LocationInfo locationInfo, boolean topLevel, List<UMLImport> importedTypes) {
     	super(packageName, name, locationInfo, importedTypes, topLevel);
@@ -81,6 +83,7 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
         this.forwardDeclarations = new ArrayList<UMLForwardDeclaration>();
         this.problemDeclarations = new ArrayList<UMLProblemDeclaration>();
         this.staticAssertionDeclarations = new ArrayList<UMLStaticAssertionDeclaration>();
+        this.implBlocks = new ArrayList<UMLImplBlock>();
     }
 
     public String getTypeDeclarationKind() {
@@ -192,6 +195,14 @@ public class UMLClass extends UMLAbstractClass implements Comparable<UMLClass>, 
 
 	public List<UMLStaticAssertionDeclaration> getStaticAssertionDeclarations() {
 		return staticAssertionDeclarations;
+	}
+
+	public void addImplBlock(UMLImplBlock implBlock) {
+		this.implBlocks.add(implBlock);
+	}
+
+	public List<UMLImplBlock> getImplBlocks() {
+		return implBlocks;
 	}
 
 	public void addSuperTypeCallEntry(AbstractExpression expr) {

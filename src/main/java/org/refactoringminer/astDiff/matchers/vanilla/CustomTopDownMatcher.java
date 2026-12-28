@@ -166,6 +166,14 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 		//the pairs of nested statements sharing an identifier, a literal or a type
 		Map<Tree, Set<Tree>> linkedStatements = new HashMap<>();
 		List<Mapping> syntaxOnlyCandidates = new ArrayList<>();
+		//the JSX elements, their attributes and the arguments of the calls are the units within a statement, whose syntax tokens are not linked either, when they share nothing,
+		//i.e., <Card title={<h3>Burndown</h3>}> with <BurndownSection client={client}/> by their < = { } (NikolAI pull request 282 PlanningPage.tsx),
+		//or the array [SupportedLanguages.Go, SupportedLanguages.Ruby] with Object.values(providers).map(p => p.id) by their dots (GitNexus 7999b6ba pipeline.ts)
+		Map<Tree, Set<Tree>> linkedUnits = new HashMap<>();
+		for (Mapping mapping : multiMappings) {
+			if (!onlySyntaxTokens(mapping.first) || TreeUtilFunctions.isFromType(mapping.first, LANG1.THIS_EXPRESSION, LANG1.THIS_KEYWORD))
+				linkEnclosing(mapping, linkedUnits);
+		}
 		for (Mapping mapping : multiMappings) {
 			Tree srcStatement = nestedStatement(mapping.first, src, LANG1, srcStatements);
 			Tree dstStatement = nestedStatement(mapping.second, dst, LANG2, dstStatements);
@@ -187,7 +195,46 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 		for (Mapping mapping : syntaxOnlyCandidates)
 			if (!linkedStatements.getOrDefault(srcStatements.get(mapping.first), Set.of()).contains(dstStatements.get(mapping.second)))
 				unlinkedSyntaxOnlyCandidates.computeIfAbsent(mapping.first, k -> new HashSet<>()).add(mapping.second);
+		for (Mapping mapping : multiMappings) {
+			Tree srcUnit = enclosingUnit(mapping.first, src, LANG1);
+			Tree dstUnit = enclosingUnit(mapping.second, dst, LANG2);
+			if (srcUnit != null && dstUnit != null && isUnitOfToken(mapping.first, srcUnit, dstUnit) && !linkedUnits.getOrDefault(srcUnit, Set.of()).contains(dstUnit) && onlySyntaxTokens(mapping.first))
+				unlinkedSyntaxOnlyCandidates.computeIfAbsent(mapping.first, k -> new HashSet<>()).add(mapping.second);
+		}
 		selectMappings(multiMappings);
+	}
+
+	//the enclosing units of a linked pair of units are all linked, so the climbing stops there
+	private void linkEnclosing(Mapping mapping, Map<Tree, Set<Tree>> linked) {
+		Tree dstInnermost = enclosingUnit(mapping.second, dst, LANG2);
+		if (dstInnermost == null)
+			return;
+		for (Tree srcUnit = enclosingUnit(mapping.first, src, LANG1); srcUnit != null; srcUnit = enclosingUnit(srcUnit.getParent(), src, LANG1)) {
+			Set<Tree> dstUnits = linked.computeIfAbsent(srcUnit, k -> new HashSet<>());
+			if (!dstUnits.add(dstInnermost))
+				return;
+			for (Tree dstUnit = enclosingUnit(dstInnermost.getParent(), dst, LANG2); dstUnit != null && dstUnits.add(dstUnit);)
+				dstUnit = enclosingUnit(dstUnit.getParent(), dst, LANG2);
+		}
+	}
+
+	//the innermost JSX element, JSX attribute or argument nested in the root containing the node, or null
+	private static Tree enclosingUnit(Tree node, Tree root, Constants LANG) {
+		for (Tree current = node; current != null && current != root; current = current.getParent())
+			if (TreeUtilFunctions.isFromType(current, LANG.JSX_ELEMENT, LANG.JSX_SELF_CLOSING_ELEMENT, LANG.JSX_ATTRIBUTE) || isArgument(current, LANG))
+				return current;
+		return null;
+	}
+
+	private static boolean isArgument(Tree tree, Constants LANG) {
+		return !tree.isLeaf() && tree.getParent() != null && TreeUtilFunctions.isFromType(tree.getParent(), LANG.METHOD_INVOCATION_ARGUMENTS);
+	}
+
+	//two arguments are only compared for the dots of their member accesses, when an argument is replaced with another kind of expression,
+	//as the other tokens belong to the arguments themselves, i.e., the parentheses of function () {} and () => {}
+	private boolean isUnitOfToken(Tree token, Tree srcUnit, Tree dstUnit) {
+		return !isArgument(srcUnit, LANG1) || !isArgument(dstUnit, LANG2) ||
+				(TreeUtilFunctions.isFromType(token, LANG1.DOT) && !srcUnit.getType().name.equals(dstUnit.getType().name));
 	}
 
 	//the syntax-only candidates linking nested statements sharing no identifier, literal or type

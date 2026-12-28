@@ -780,6 +780,7 @@ public class Constants {
     public final String FUNCTION = "function";
     public final String FORMAL_PARAMETERS = "formal_parameters";
     public final String COMMA = ",";
+    public final String DOT = ".";
     public final String TYPE_ANNOTATION = "type_annotation";
     public final String TYPE_PREDICATE_ANNOTATION = "type_predicate_annotation";
     public final String ASSERTS_ANNOTATION = "asserts_annotation";

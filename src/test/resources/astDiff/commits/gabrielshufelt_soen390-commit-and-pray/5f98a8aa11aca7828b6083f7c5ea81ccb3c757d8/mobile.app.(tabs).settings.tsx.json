@@ -6914,9 +6914,9 @@
   "firstParentType" : "jsx_attribute",
   "secondParentType" : "jsx_attribute",
   "firstPos" : 2352,
-  "secondPos" : 7940,
+  "secondPos" : 7863,
   "firstEndPos" : 2353,
-  "secondEndPos" : 7941
+  "secondEndPos" : 7864
 }, {
   "firstType" : "{",
   "secondType" : "{",
@@ -6925,20 +6925,9 @@
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
   "firstPos" : 2353,
-  "secondPos" : 7941,
+  "secondPos" : 7864,
   "firstEndPos" : 2354,
-  "secondEndPos" : 7942
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "object",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2376,
-  "secondPos" : 7886,
-  "firstEndPos" : 2377,
-  "secondEndPos" : 7887
+  "secondEndPos" : 7865
 }, {
   "firstType" : "ternary_expression",
   "secondType" : "ternary_expression",
@@ -7076,23 +7065,12 @@
   "secondType" : "}",
   "firstLabel" : "}",
   "secondLabel" : "}",
-  "firstParentType" : "object",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2416,
-  "secondPos" : 7891,
-  "firstEndPos" : 2417,
-  "secondEndPos" : 7892
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
   "firstPos" : 2418,
-  "secondPos" : 7951,
+  "secondPos" : 7871,
   "firstEndPos" : 2419,
-  "secondEndPos" : 7952
+  "secondEndPos" : 7872
 }, {
   "firstType" : "<",
   "secondType" : "<",
@@ -7112,9 +7090,9 @@
   "firstParentType" : "jsx_attribute",
   "secondParentType" : "jsx_attribute",
   "firstPos" : 2471,
-  "secondPos" : 7699,
+  "secondPos" : 7684,
   "firstEndPos" : 2472,
-  "secondEndPos" : 7700
+  "secondEndPos" : 7685
 }, {
   "firstType" : "{",
   "secondType" : "{",
@@ -7123,20 +7101,9 @@
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
   "firstPos" : 2472,
-  "secondPos" : 7717,
+  "secondPos" : 7685,
   "firstEndPos" : 2473,
-  "secondEndPos" : 7718
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "object",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2499,
-  "secondPos" : 7864,
-  "firstEndPos" : 2500,
-  "secondEndPos" : 7865
+  "secondEndPos" : 7686
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
@@ -7153,34 +7120,12 @@
   "secondType" : "}",
   "firstLabel" : "}",
   "secondLabel" : "}",
-  "firstParentType" : "object",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2549,
-  "secondPos" : 7871,
-  "firstEndPos" : 2550,
-  "secondEndPos" : 7872
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
   "firstPos" : 2551,
-  "secondPos" : 7726,
+  "secondPos" : 7692,
   "firstEndPos" : 2552,
-  "secondEndPos" : 7727
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 2562,
-  "secondPos" : 7685,
-  "firstEndPos" : 2563,
-  "secondEndPos" : 7686
+  "secondEndPos" : 7693
 }, {
   "firstType" : "call_expression",
   "secondType" : "call_expression",
@@ -7313,17 +7258,6 @@
   "secondPos" : 7706,
   "firstEndPos" : 3168,
   "secondEndPos" : 7707
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 3202,
-  "secondPos" : 7692,
-  "firstEndPos" : 3203,
-  "secondEndPos" : 7693
 }, {
   "firstType" : "jsx_element",
   "secondType" : "jsx_element",
@@ -7864,83 +7798,6 @@
   "firstEndPos" : 3373,
   "secondEndPos" : 7921
 }, {
-  "firstType" : "jsx_attribute",
-  "secondType" : "jsx_attribute",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "jsx_opening_element",
-  "secondParentType" : "jsx_self_closing_element",
-  "firstPos" : 3392,
-  "secondPos" : 8009,
-  "firstEndPos" : 3423,
-  "secondEndPos" : 8048
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "style",
-  "secondLabel" : "selectedCalendarId",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 3392,
-  "secondPos" : 8009,
-  "firstEndPos" : 3397,
-  "secondEndPos" : 8027
-}, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 3397,
-  "secondPos" : 8027,
-  "firstEndPos" : 3398,
-  "secondEndPos" : 8028
-}, {
-  "firstType" : "jsx_expression",
-  "secondType" : "jsx_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 3398,
-  "secondPos" : 8028,
-  "firstEndPos" : 3423,
-  "secondEndPos" : 8048
-}, {
-  "firstType" : "{",
-  "secondType" : "{",
-  "firstLabel" : "{",
-  "secondLabel" : "{",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 3398,
-  "secondPos" : 8028,
-  "firstEndPos" : 3399,
-  "secondEndPos" : 8029
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 3422,
-  "secondPos" : 8047,
-  "firstEndPos" : 3423,
-  "secondEndPos" : 8048
-}, {
-  "firstType" : "/>",
-  "secondType" : "/>",
-  "firstLabel" : "/>",
-  "secondLabel" : "/>",
-  "firstParentType" : "jsx_self_closing_element",
-  "secondParentType" : "jsx_self_closing_element",
-  "firstPos" : 3454,
-  "secondPos" : 8137,
-  "firstEndPos" : 3456,
-  "secondEndPos" : 8139
-}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "user",
@@ -7958,43 +7815,43 @@
   "secondLabel" : "=",
   "firstParentType" : "jsx_attribute",
   "secondParentType" : "jsx_attribute",
-  "firstPos" : 3528,
-  "secondPos" : 7716,
-  "firstEndPos" : 3529,
-  "secondEndPos" : 7717
-}, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 3634,
-  "secondPos" : 7910,
-  "firstEndPos" : 3635,
-  "secondEndPos" : 7911
-}, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
   "firstPos" : 3742,
   "secondPos" : 7885,
   "firstEndPos" : 3743,
   "secondEndPos" : 7886
 }, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 3789,
-  "secondPos" : 8073,
-  "firstEndPos" : 3790,
-  "secondEndPos" : 8074
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "jsx_expression",
+  "secondParentType" : "jsx_expression",
+  "firstPos" : 3743,
+  "secondPos" : 7886,
+  "firstEndPos" : 3744,
+  "secondEndPos" : 7887
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "jsx_expression",
+  "secondParentType" : "jsx_expression",
+  "firstPos" : 3763,
+  "secondPos" : 7891,
+  "firstEndPos" : 3764,
+  "secondEndPos" : 7892
+}, {
+  "firstType" : "/>",
+  "secondType" : "/>",
+  "firstLabel" : "/>",
+  "secondLabel" : "/>",
+  "firstParentType" : "jsx_self_closing_element",
+  "secondParentType" : "jsx_self_closing_element",
+  "firstPos" : 3828,
+  "secondPos" : 8137,
+  "firstEndPos" : 3830,
+  "secondEndPos" : 8139
 }, {
   "firstType" : "ternary_expression",
   "secondType" : "ternary_expression",
@@ -8128,16 +7985,16 @@
   "firstEndPos" : 4127,
   "secondEndPos" : 7565
 }, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "jsx_attribute",
+  "firstType" : "jsx_expression",
+  "secondType" : "jsx_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "jsx_element",
   "secondParentType" : "jsx_attribute",
-  "firstPos" : 4312,
-  "secondPos" : 7863,
-  "firstEndPos" : 4313,
-  "secondEndPos" : 7864
+  "firstPos" : 4265,
+  "secondPos" : 7941,
+  "firstEndPos" : 4290,
+  "secondEndPos" : 7952
 }, {
   "firstType" : "{",
   "secondType" : "{",
@@ -8145,10 +8002,21 @@
   "secondLabel" : "{",
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
-  "firstPos" : 4313,
-  "secondPos" : 8074,
-  "firstEndPos" : 4314,
-  "secondEndPos" : 8075
+  "firstPos" : 4265,
+  "secondPos" : 7941,
+  "firstEndPos" : 4266,
+  "secondEndPos" : 7942
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "jsx_expression",
+  "secondParentType" : "jsx_expression",
+  "firstPos" : 4289,
+  "secondPos" : 7951,
+  "firstEndPos" : 4290,
+  "secondEndPos" : 7952
 }, {
   "firstType" : "ternary_expression",
   "secondType" : "ternary_expression",
@@ -8281,28 +8149,6 @@
   "secondPos" : 7564,
   "firstEndPos" : 4375,
   "secondEndPos" : 7565
-}, {
-  "firstType" : "}",
-  "secondType" : "}",
-  "firstLabel" : "}",
-  "secondLabel" : "}",
-  "firstParentType" : "jsx_expression",
-  "secondParentType" : "jsx_expression",
-  "firstPos" : 4393,
-  "secondPos" : 8095,
-  "firstEndPos" : 4394,
-  "secondEndPos" : 8096
-}, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 4457,
-  "secondPos" : 7979,
-  "firstEndPos" : 4458,
-  "secondEndPos" : 7980
 }, {
   "firstType" : "{",
   "secondType" : "{",
@@ -8491,6 +8337,17 @@
   "firstEndPos" : 5037,
   "secondEndPos" : 7565
 }, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "jsx_attribute",
+  "secondParentType" : "jsx_attribute",
+  "firstPos" : 5324,
+  "secondPos" : 7940,
+  "firstEndPos" : 5325,
+  "secondEndPos" : 7941
+}, {
   "firstType" : "arguments",
   "secondType" : "arguments",
   "firstLabel" : "",
@@ -8568,6 +8425,28 @@
   "firstEndPos" : 5593,
   "secondEndPos" : 3307
 }, {
+  "firstType" : "=",
+  "secondType" : "=",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "jsx_attribute",
+  "secondParentType" : "jsx_attribute",
+  "firstPos" : 5718,
+  "secondPos" : 8027,
+  "firstEndPos" : 5719,
+  "secondEndPos" : 8028
+}, {
+  "firstType" : "{",
+  "secondType" : "{",
+  "firstLabel" : "{",
+  "secondLabel" : "{",
+  "firstParentType" : "jsx_expression",
+  "secondParentType" : "jsx_expression",
+  "firstPos" : 5719,
+  "secondPos" : 8028,
+  "firstEndPos" : 5720,
+  "secondEndPos" : 8029
+}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "selectedCalendarId",
@@ -8585,21 +8464,21 @@
   "secondLabel" : "}",
   "firstParentType" : "jsx_expression",
   "secondParentType" : "jsx_expression",
+  "firstPos" : 6100,
+  "secondPos" : 8047,
+  "firstEndPos" : 6101,
+  "secondEndPos" : 8048
+}, {
+  "firstType" : "}",
+  "secondType" : "}",
+  "firstLabel" : "}",
+  "secondLabel" : "}",
+  "firstParentType" : "jsx_expression",
+  "secondParentType" : "jsx_expression",
   "firstPos" : 6681,
   "secondPos" : 7999,
   "firstEndPos" : 6682,
   "secondEndPos" : 8000
-}, {
-  "firstType" : "=",
-  "secondType" : "=",
-  "firstLabel" : "=",
-  "secondLabel" : "=",
-  "firstParentType" : "jsx_attribute",
-  "secondParentType" : "jsx_attribute",
-  "firstPos" : 6723,
-  "secondPos" : 7684,
-  "firstEndPos" : 6724,
-  "secondEndPos" : 7685
 }, {
   "firstType" : "<",
   "secondType" : "<",
@@ -8688,17 +8567,6 @@
   "secondPos" : 8129,
   "firstEndPos" : 6935,
   "secondEndPos" : 8130
-}, {
-  "firstType" : "/>",
-  "secondType" : "/>",
-  "firstLabel" : "/>",
-  "secondLabel" : "/>",
-  "firstParentType" : "jsx_self_closing_element",
-  "secondParentType" : "jsx_self_closing_element",
-  "firstPos" : 7160,
-  "secondPos" : 7728,
-  "firstEndPos" : 7162,
-  "secondEndPos" : 7730
 }, {
   "firstType" : "}",
   "secondType" : "}",

@@ -78,6 +78,9 @@ public class RustFlattener {
 			if(i > 0) {
 				text(",", SyntaxKind.COMMA);
 			}
+			if(RustMacroArguments.isInlineSnapshot(arguments.arguments().get(i).start(), fileContent)) {
+				text(i > 0 ? " @" : "@", SyntaxKind.AT);
+			}
 			print(arguments.arguments().get(i), false);
 		}
 		if(arguments.repeat() != null) {

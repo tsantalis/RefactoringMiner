@@ -962,6 +962,28 @@ public class RustFileProcessorTest {
 				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("limit", "max"))));
 	}
 
+	//the inline snapshot @"…" of insta's macros is a string argument, and the @ stays in the text of the call
+	@Test
+	public void inlineSnapshotsAreMacroArguments() throws Exception {
+		String before = """
+				fn check(context: Context) {
+				    uv_snapshot!(context.filters(), context.lock()
+				        .arg("--frozen"), @r#"exit "0""#);
+				    insta::assert_snapshot!(context.name(), @"abc",);
+				    assert_snapshot!(@"def");
+				    bind!(name @ value);
+				}
+				""";
+		UMLOperation check = model(Map.of(FILE, before)).getClassList().get(0).getOperations().get(0);
+		List<AbstractCall> macros = check.getAllOperationInvocations().stream().filter(call -> call.getName().endsWith("!")).toList();
+		assertEquals(List.of("uv_snapshot!(context.filters(), context.lock().arg(\"--frozen\"), @r#\"exit \"0\"\"#)", "insta::assert_snapshot!(context.name(), @\"abc\")",
+				"assert_snapshot!(@\"def\")", "bind!(name @ value)"), macros.stream().map(AbstractCall::getString).toList());
+		assertEquals(List.of(List.of("context.filters()", "context.lock().arg(\"--frozen\")", "r#\"exit \"0\"\"#"), List.of("context.name()", "\"abc\""), List.of("\"def\""), List.of()),
+				macros.stream().map(AbstractCall::arguments).toList());
+		//the calls within the arguments are calls of the function
+		assertTrue(check.getAllOperationInvocations().stream().anyMatch(call -> call.getName().equals("filters")));
+	}
+
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }
 	@Test
 	public void variableOfTheTailIsInlined() throws Exception {

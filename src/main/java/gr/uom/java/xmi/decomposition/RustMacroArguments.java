@@ -51,11 +51,11 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		if(open == null || close == null || open == close || !open.isToken() || !close.isToken() || close.kind() == SyntaxKind.ERROR) {
 			return null;
 		}
-		RustMacroArguments expressions = expressions(open, close, fileContent);
+		RustMacroArguments expressions = expressions(tokenTree, open, close, fileContent);
 		return expressions != null ? expressions : expressionAndPattern(tokenTree, open, close, fileContent);
 	}
 
-	private static RustMacroArguments expressions(RustSyntaxNode open, RustSyntaxNode close, String fileContent) {
+	private static RustMacroArguments expressions(RustSyntaxNode tokenTree, RustSyntaxNode open, RustSyntaxNode close, String fileContent) {
 		boolean array = open.kind() == SyntaxKind.L_BRACK;
 		String prefix = array ? ARRAY_PREFIX : CALL_PREFIX;
 		String suffix = array ? ARRAY_SUFFIX : CALL_SUFFIX;
@@ -66,6 +66,11 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		}
 		StringBuilder text = new StringBuilder(innerEnd + suffix.length());
 		text.append(" ".repeat(innerStart - prefix.length())).append(prefix).append(fileContent, innerStart, innerEnd).append(suffix);
+		for(RustSyntaxNode child : tokenTree.children()) {
+			if(child.kind() == SyntaxKind.AT && isInlineSnapshot(child.end(), fileContent)) {
+				text.setCharAt(child.start(), ' ');
+			}
+		}
 		RustParser.Parse parse = RustParser.parse(text.toString());
 		if(!parse.errors.isEmpty()) {
 			return null;
@@ -91,6 +96,12 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 			}
 		}
 		return new RustMacroArguments(open, close, arguments, repeat, null);
+	}
+
+	//the @ before the string at the offset, i.e., the inline snapshot @"…" or @r#"…"# of insta's assert_snapshot!(value, @"…"), which is not an expression
+	static boolean isInlineSnapshot(int offset, String fileContent) {
+		return offset > 0 && offset < fileContent.length() && fileContent.charAt(offset - 1) == '@' &&
+				(fileContent.charAt(offset) == '"' || fileContent.startsWith("r\"", offset) || fileContent.startsWith("r#", offset));
 	}
 
 	//x and Some(n) of matches!(x, Some(n) if n > 1), with the guard if n > 1; the first comma is replaced with the brace of the match, and a trailing comma with a space

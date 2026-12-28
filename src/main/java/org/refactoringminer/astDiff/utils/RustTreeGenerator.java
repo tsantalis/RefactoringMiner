@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeMap;
 
 import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.tree.TreeContext;
@@ -14,6 +15,9 @@ import com.github.gumtreediff.tree.TypeSet;
 import extension.base.lang.rust.RustParser;
 import extension.base.lang.rust.RustSyntaxNode;
 import extension.base.lang.rust.SyntaxKind;
+import extension.base.lang.rust.ast.RustAst;
+import gr.uom.java.xmi.decomposition.RustMacroArguments;
+import gr.uom.java.xmi.decomposition.RustMacroArm;
 
 /**
  * Generates the AST diff tree of a Rust file from the tree of the rust-analyzer parser port, with the node types and the structure
@@ -22,6 +26,9 @@ import extension.base.lang.rust.SyntaxKind;
  * The comments are placed like the extras of tree-sitter, i.e., in the smallest node containing the tokens before and after them.
  * The tree follows the tree-sitter-rust grammar where rust-analyzer and tree-sitter parse the same code,
  * and the rust-analyzer structure where tree-sitter misparses the code.
+ * It deviates from tree-sitter-rust where the model has more structure: the arguments, blocks, arms and items that the model reads
+ * in a macro call have their nodes instead of flat tokens, the semicolon of an expression statement is always within the statement,
+ * a receiver with a type (self: Pin<&mut Self>) is a self_parameter, and a comment is a leaf without its newline.
  */
 public class RustTreeGenerator {
 	//the anonymous tokens removed by the gumtree rules
@@ -254,7 +261,7 @@ public class RustTreeGenerator {
 				root.add(leaf("frontmatter", child));
 			}
 			else {
-				root.add(item(child, false));
+				root.add(item(child));
 			}
 		}
 		return root;
@@ -271,8 +278,9 @@ public class RustTreeGenerator {
 		return inline(attributes);
 	}
 
-	//an item or a statement; in a declaration list, the semicolon after a macro call is an empty statement
-	private Node item(RustSyntaxNode node, boolean declarationList) {
+	//an item or a statement; the semicolon after a macro call or a block is a part of its statement, while it is an empty statement of tree-sitter
+	//in a declaration list and after a block, i.e., after assert_value!(Foo: Send); and unsafe { free(p) };
+	private Node item(RustSyntaxNode node) {
 		switch(node.kind()) {
 		case FN: return inline(attributes(node), function(node));
 		case STRUCT: return inline(attributes(node), struct(node, "struct_item"));
@@ -290,12 +298,9 @@ public class RustTreeGenerator {
 		case MACRO_RULES: return inline(attributes(node), macroRules(node));
 		case MACRO_CALL: {
 			RustSyntaxNode semicolon = child(node, SEMICOLON);
-			Node macro = macroCall(node);
+			Node macro = macroCall(node, true);
 			if(semicolon == null) {
 				return inline(attributes(node), macro);
-			}
-			if(declarationList) {
-				return inline(attributes(node), macro, new Node("empty_statement").add(anonymous(semicolon)));
 			}
 			return inline(attributes(node), new Node("expression_statement").add(macro, anonymous(semicolon)));
 		}
@@ -326,13 +331,6 @@ public class RustTreeGenerator {
 			if(tokenTree != null && firstToken(tokenTree).kind() == L_CURLY) {
 				return inline(attributes, converted);
 			}
-		}
-		if(isBlockLike(expression)) {
-			Node statement = new Node("expression_statement").add(converted);
-			if(semicolon != null) {
-				return inline(attributes, statement, new Node("empty_statement").add(anonymous(semicolon)));
-			}
-			return inline(attributes, statement);
 		}
 		return inline(attributes, new Node("expression_statement").add(converted, semicolon == null ? null : anonymous(semicolon)));
 	}
@@ -397,7 +395,7 @@ public class RustTreeGenerator {
 			return pattern(node, false);
 		}
 		if(isItem(node.kind()) || node.kind() == LET_STMT || node.kind() == EXPR_STMT) {
-			return item(node, false);
+			return item(node);
 		}
 		return expression(node);
 	}
@@ -591,6 +589,10 @@ public class RustTreeGenerator {
 
 	//the token tree starting with the delimiter at index[0], which ends after the closing delimiter
 	private Node tokenTree(List<RustSyntaxNode> tokens, int[] index, int mode, String type) {
+		return tokenTree(tokens, index, mode, type, new TreeMap<>());
+	}
+
+	private Node tokenTree(List<RustSyntaxNode> tokens, int[] index, int mode, String type, TreeMap<Integer, Node> parsed) {
 		Node tree = new Node(type);
 		tree.add(anonymous(tokens.get(index[0])));
 		index[0]++;
@@ -601,9 +603,22 @@ public class RustTreeGenerator {
 				index[0]++;
 				return tree;
 			}
-			tree.add(tokenTreeToken(tokens, index, mode));
+			tree.add(parsedOrToken(tokens, index, mode, parsed));
 		}
 		return tree;
+	}
+
+	//the parsed node starting at the token at index[0], in the place of all its tokens, or the node of the token
+	private Node parsedOrToken(List<RustSyntaxNode> tokens, int[] index, int mode, TreeMap<Integer, Node> parsed) {
+		Node node = parsed.get(tokens.get(index[0]).start());
+		if(node == null) {
+			return tokenTreeToken(tokens, index, mode);
+		}
+		node.computeRange();
+		while(index[0] < tokens.size() && tokens.get(index[0]).start() < node.end) {
+			index[0]++;
+		}
+		return node;
 	}
 
 	//the node of the token at index[0] of a token tree, which may consume several tokens
@@ -722,12 +737,70 @@ public class RustTreeGenerator {
 	}
 
 	private Node macroCall(RustSyntaxNode node) {
+		return macroCall(node, false);
+	}
+
+	//the token tree of a macro call, with the nodes of the parts that the model parses in the place of their tokens (D7): the items of a call outside the bodies, i.e.,
+	//mod async_fd; of cfg_net_unix! { mod async_fd; }, the arms of tokio::select! { … } and the arguments of assert_eq!(a, b.len()); a block that is the only argument
+	//has the braces of the call
+	private Node macroTokenTree(RustSyntaxNode call, RustSyntaxNode tokenTree, boolean item) {
+		List<RustSyntaxNode> items = item ? RustMacroArguments.itemNodes(RustAst.cast(call, RustAst.MacroCall.class), content) : List.of();
+		TreeMap<Integer, Node> parsed = new TreeMap<>();
+		for(RustSyntaxNode node : items) {
+			parsed.put(firstToken(node).start(), item(node));
+		}
+		List<RustMacroArm> arms = items.isEmpty() ? RustMacroArm.of(call, content) : List.of();
+		for(RustMacroArm arm : arms) {
+			parsed.put(arm.start().start(), macroArm(tokenTree, arm));
+		}
+		RustMacroArguments arguments = items.isEmpty() && arms.isEmpty() ? RustMacroArguments.of(call, content) : null;
+		if(arguments != null) {
+			if(arguments.open() == null) {
+				return expression(arguments.arguments().get(0));
+			}
+			for(RustSyntaxNode argument : arguments.arguments()) {
+				if(argument.kind() != TOKEN_TREE) {
+					parsed.put(firstToken(argument).start(), any(argument));
+				}
+			}
+			if(arguments.repeat() != null) {
+				parsed.put(firstToken(arguments.repeat()).start(), expression(arguments.repeat()));
+			}
+			if(arguments.guard() != null) {
+				for(RustSyntaxNode part : children(arguments.guard())) {
+					parsed.put(firstToken(part).start(), part.isToken() ? anonymous(part) : condition(part));
+				}
+			}
+		}
+		List<RustSyntaxNode> tokens = new ArrayList<>();
+		tokens(tokenTree, tokens);
+		return tokenTree(tokens, new int[] {0}, DELIMITED, "token_tree", parsed);
+	}
+
+	//an arm of a macro call as an arm of a match, i.e., Some(event) = queue.next(), if ready => { … }
+	private Node macroArm(RustSyntaxNode tokenTree, RustMacroArm macroArm) {
+		TreeMap<Integer, Node> parsed = new TreeMap<>();
+		for(RustSyntaxNode condition : macroArm.conditions()) {
+			parsed.put(firstToken(condition).start(), any(condition));
+		}
+		List<RustSyntaxNode> tokens = new ArrayList<>();
+		tokens(tokenTree, tokens);
+		tokens.removeIf(token -> token.start() < macroArm.start().start() || token.start() >= macroArm.body().start());
+		Node pattern = new Node("match_pattern");
+		int[] index = {0};
+		while(index[0] < tokens.size() - 2) {
+			pattern.add(parsedOrToken(tokens, index, DELIMITED, parsed));
+		}
+		return new Node("match_arm").add(pattern, tokenTreeToken(tokens, index, DELIMITED), any(macroArm.body()));
+	}
+
+	private Node macroCall(RustSyntaxNode node, boolean item) {
 		Node macro = new Node("macro_invocation");
 		for(RustSyntaxNode child : children(node)) {
 			switch(child.kind()) {
 			case PATH: macro.add(expressionPath(child, false)); break;
 			case BANG: macro.add(anonymous(child)); break;
-			case TOKEN_TREE: macro.add(tokenTree(child, DELIMITED)); break;
+			case TOKEN_TREE: macro.add(macroTokenTree(node, child, item)); break;
 			default: break;
 			}
 		}
@@ -1418,8 +1491,8 @@ public class RustTreeGenerator {
 			}
 			case SELF_PARAM: {
 				parameters.add(attributes(child));
-				RustSyntaxNode colon = child(child, COLON);
-				Node parameter = new Node(colon == null ? "self_parameter" : "parameter");
+				//also self: Pin<&mut Self>, which is a parameter of tree-sitter
+				Node parameter = new Node("self_parameter");
 				for(RustSyntaxNode part : children(child)) {
 					switch(part.kind()) {
 					case ATTR: break;
@@ -1555,7 +1628,7 @@ public class RustTreeGenerator {
 	private Node declarationList(RustSyntaxNode node) {
 		Node list = new Node("declaration_list");
 		for(RustSyntaxNode child : children(node)) {
-			list.add(child.isToken() && child.kind() != SEMICOLON ? anonymous(child) : item(child, true));
+			list.add(child.isToken() && child.kind() != SEMICOLON ? anonymous(child) : item(child));
 		}
 		return list;
 	}
@@ -1727,7 +1800,7 @@ public class RustTreeGenerator {
 				block.add(anonymous(child));
 			}
 			else if(child.isToken() || isItem(child.kind()) || child.kind() == LET_STMT || child.kind() == EXPR_STMT || child.kind() == ATTR) {
-				block.add(item(child, false));
+				block.add(item(child));
 			}
 			else if(isBlockLike(child)) {
 				block.add(inline(attributes(child), new Node("expression_statement").add(expressionWithoutAttributes(child))));

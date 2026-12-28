@@ -11,6 +11,7 @@ import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLForwardDeclaration;
+import gr.uom.java.xmi.UMLImplBlock;
 import gr.uom.java.xmi.UMLJavadoc;
 import gr.uom.java.xmi.UMLNamedExport;
 import gr.uom.java.xmi.UMLParameter;
@@ -84,9 +85,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
     private void processClassDeclarationMapping(Tree srcTree, Tree dstTree, UMLClassBaseDiff classDiff, ExtendedMultiMappingStore mappingStore) {
         String[] AST_types1 = astTypes(classDiff.getOriginalClass(), LANG1);
         String[] AST_types2 = astTypes(classDiff.getNextClass(), LANG2);
+        processImplBlocks(srcTree, dstTree, classDiff, mappingStore);
         //a module is the whole file
-        Tree srcTypeDeclaration = classDiff.getOriginalClass().isModule() ? root(srcTree) : TreeUtilFunctions.findByLocationInfo(srcTree,classDiff.getOriginalClass().getLocationInfo(),LANG1,AST_types1);
-        Tree dstTypeDeclaration = classDiff.getNextClass().isModule() ? root(dstTree) : TreeUtilFunctions.findByLocationInfo(dstTree,classDiff.getNextClass().getLocationInfo(),LANG2,AST_types2);
+        Tree srcTypeDeclaration = classDiff.getOriginalClass().isModule() ? module(srcTree, classDiff.getOriginalClass(), LANG1) : TreeUtilFunctions.findByLocationInfo(srcTree,classDiff.getOriginalClass().getLocationInfo(),LANG1,AST_types1);
+        Tree dstTypeDeclaration = classDiff.getNextClass().isModule() ? module(dstTree, classDiff.getNextClass(), LANG2) : TreeUtilFunctions.findByLocationInfo(dstTree,classDiff.getNextClass().getLocationInfo(),LANG2,AST_types2);
         if(classDiff.getTypeAliasListDiff().isPresent()) {
             processTypeAliasList(srcTree, dstTree, classDiff.getTypeAliasListDiff().get(), mappingStore);
         }
@@ -534,6 +536,11 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
                 else if(!mappingStore.isSrcMapped(srcStatement) && !mappingStore.isDstMapped(dstStatement)) {
                     if(macroDefinition(srcStatement, LANG1) && macroDefinition(dstStatement, LANG2))
                         matchMacroDefinition(srcStatement, dstStatement, mappingStore);
+                    //the changed rules of a Rust macro, i.e., macro_rules! ready { ... }
+                    else if(srcStatement != null && dstStatement != null && srcStatement.getType().name.equals(LANG1.MACRO_DEFINITION) && dstStatement.getType().name.equals(LANG2.MACRO_DEFINITION)) {
+                        mappingStore.addMapping(srcStatement, dstStatement);
+                        new LeafMatcher(LANG1, LANG2).match(srcStatement, dstStatement, mappingStore);
+                    }
                     else
                         mappingStore.addMappingRecursively(srcStatement, dstStatement);
                 }
@@ -880,6 +887,13 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         mappingStore.addMapping(srcStatement, dstStatement);
         if(srcStatement.getChildren().isEmpty() || dstStatement.getChildren().isEmpty())
             return;
+        //a Rust macro call with changed items, which are mapped by the pairs of the model, i.e., cfg_rt! { fn current() {...} }
+        if(srcStatement.getType().name.equals(LANG1.MACRO_INVOCATION) && dstStatement.getType().name.equals(LANG2.MACRO_INVOCATION)) {
+            Helpers.matchKeywords(srcStatement, dstStatement, mappingStore);
+            Pair<Tree, Tree> items = Helpers.findPairOfType(srcStatement, dstStatement, LANG1.TOKEN_TREE, LANG2.TOKEN_TREE);
+            if(items != null)
+                mappingStore.addMapping(items.first, items.second);
+        }
         Tree directive1 = srcStatement.getChild(0);
         Tree directive2 = dstStatement.getChild(0);
         if(directive1.isLeaf() && directive2.isLeaf() && directive1.getType().equals(directive2.getType()))
@@ -1047,6 +1061,33 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         return null;
     }
 
+    //the keywords, bounds and body of a Rust struct, enum, union, trait, module or impl block, whose members are matched by their own diffs
+    private void processRustDeclaration(Tree declaration1, Tree declaration2, ExtendedMultiMappingStore mappingStore) {
+        Helpers.matchKeywords(declaration1, declaration2, mappingStore);
+        Helpers.matchChildrenOfTypes(declaration1, declaration2, LANG1, LANG2, mappingStore, LANG1.TRAIT_BOUNDS, LANG1.WHERE_CLAUSE);
+        for (String body : LANG1.RUST_DECLARATION_BODIES) {
+            Pair<Tree, Tree> bodies = Helpers.findPairOfType(declaration1, declaration2, body, body);
+            if (bodies != null)
+                mappingStore.addMapping(bodies.first, bodies.second);
+        }
+    }
+
+    //the impl blocks of a Rust type, whose functions are operations of the type
+    private void processImplBlocks(Tree srcTree, Tree dstTree, UMLClassBaseDiff classDiff, ExtendedMultiMappingStore mappingStore) {
+        for (org.apache.commons.lang3.tuple.Pair<UMLImplBlock, UMLImplBlock> pair : classDiff.getImplBlockListDiff().getCommonBlocks()) {
+            Tree impl1 = TreeUtilFunctions.findByLocationInfo(srcTree, pair.getLeft().getLocationInfo(), LANG1, LANG1.IMPL_ITEM);
+            Tree impl2 = TreeUtilFunctions.findByLocationInfo(dstTree, pair.getRight().getLocationInfo(), LANG2, LANG2.IMPL_ITEM);
+            if (impl1 == null || impl2 == null) continue;
+            mappingStore.addMapping(impl1, impl2);
+            Helpers.matchChildrenOfTypes(impl1, impl2, LANG1, LANG2, mappingStore, LANG1.TYPE_PARAMETERS);
+            if (pair.getLeft().getTraitType() != null && pair.getRight().getTraitType() != null)
+                processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, pair.getLeft().getTraitType(), pair.getRight().getTraitType());
+            processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, pair.getLeft().getSelfType(), pair.getRight().getSelfType());
+            processClassAnnotations(srcTree, dstTree, new UMLAnnotationListDiff(pair.getLeft().getAnnotations(), pair.getRight().getAnnotations()), mappingStore);
+            processRustDeclaration(impl1, impl2, mappingStore);
+        }
+    }
+
     private void processIsomorphicChildren(Tree srcBlock, Tree dstBlock, ExtendedMultiMappingStore mappingStore) {
         if(srcBlock.getChildren().size() == dstBlock.getChildren().size()) {
             for(int i=0; i<srcBlock.getChildren().size(); i++) {
@@ -1200,6 +1241,13 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         return type1.isPresent() && type2.isPresent() && !(type1.get() instanceof InferredType) && type1.get().equals(type2.get());
     }
 
+    //the whole file, or an inline module of Rust, i.e., mod tests { ... }
+    private static Tree module(Tree tree, UMLClass module, Constants LANG) {
+        Tree inlineModule = LANG.isRust() ? TreeUtilFunctions.findByLocationInfo(tree, module.getLocationInfo(), LANG, LANG.NAMESPACE_DEFINITION) : null;
+        return inlineModule != null && inlineModule.getPos() == module.getLocationInfo().getStartOffset() && inlineModule.getEndPos() == module.getLocationInfo().getEndOffset() ?
+                inlineModule : root(tree);
+    }
+
     private static Tree root(Tree tree) {
         while (tree.getParent() != null)
             tree = tree.getParent();
@@ -1218,7 +1266,8 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         if (umlClass.isObject())
             return new String[] {LANG.COMPANION_OBJECT, LANG.OBJECT_DECLARATION, LANG.OBJECT};
         if (umlClass.isStruct())
-            return new String[] {LANG.STRUCT_SPECIFIER, LANG.STRUCT_DECLARATION};
+            //the Rust enum variant with named fields, i.e., Rect { width: f64, height: f64 }
+            return new String[] {LANG.STRUCT_SPECIFIER, LANG.STRUCT_DECLARATION, LANG.ENUM_VARIANT};
         if (umlClass.isUnion())
             return new String[] {LANG.UNION_SPECIFIER};
         if (umlClass.isTypeAlias())
@@ -1330,6 +1379,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
     }
 
     private void processClassBlock(Tree srcTypeDeclaration, Tree dstTypeDeclaration, UMLClassBaseDiff classDiff, ExtendedMultiMappingStore mappingStore) {
+        if (LANG1.isRust() && LANG2.isRust()) {
+            processRustDeclaration(srcTypeDeclaration, dstTypeDeclaration, mappingStore);
+            return;
+        }
         Tree srcBlock = TreeUtilFunctions.findFirstByType(srcTypeDeclaration, LANG1.CLASS_BLOCK);
         Tree dstBlock = TreeUtilFunctions.findFirstByType(dstTypeDeclaration, LANG2.CLASS_BLOCK);
         if (srcTypeDeclaration.getType().name.equals(LANG1.TYPE_DECLARATION) && (dstTypeDeclaration.getType().name.equals(LANG2.CLASS_DECLARATION) || dstTypeDeclaration.getType().name.equals(LANG2.OBJECT_DECLARATION)) && dstBlock != null && srcBlock == null) {

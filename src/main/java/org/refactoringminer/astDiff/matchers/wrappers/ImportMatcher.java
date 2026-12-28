@@ -183,7 +183,39 @@ public class ImportMatcher implements TreeMatcher {
         return true;
     }
 
+    //the lists having a name of a Rust use are matched from the outermost one, as a list can be added around the name, i.e., use std::{ io, path::Path }; -> use std::{ io, path::{ Path, PathBuf } };
+    private void handleUseTree(ExtendedMultiMappingStore mappingStore, Tree srcName, Tree dstName) {
+        List<Tree> srcLists = useLists(srcName, LANG1);
+        List<Tree> dstLists = useLists(dstName, LANG2);
+        for (int i = 0; i < Math.min(srcLists.size(), dstLists.size()) && srcLists.get(i).getType().equals(dstLists.get(i).getType()); i++) {
+            Tree srcList = srcLists.get(i);
+            Tree dstList = dstLists.get(i);
+            mappingStore.addMapping(srcList, dstList);
+            if (srcList.getType().name.equals(LANG1.SCOPED_USE_LIST))
+                mappingStore.addMappingRecursively(srcList.getChild(0), dstList.getChild(0));
+        }
+        Tree src = TreeUtilFunctions.getParentUntilType(srcName, LANG1.IMPORT_DECLARATION);
+        Tree dst = TreeUtilFunctions.getParentUntilType(dstName, LANG2.IMPORT_DECLARATION);
+        if (src != null && dst != null) {
+            mappingStore.addMapping(src, dst);
+            Helpers.matchKeywords(src, dst, mappingStore);
+            Helpers.matchChildrenOfTypes(src, dst, LANG1, LANG2, mappingStore, LANG1.MODIFIER);
+        }
+    }
+
+    //the lists having a name of a Rust use, from the outermost one, i.e., std::{ io, path::{ Path, PathBuf } } and path::{ Path, PathBuf } for PathBuf
+    private static List<Tree> useLists(Tree name, Constants LANG) {
+        List<Tree> lists = new ArrayList<>();
+        for (Tree parent = name.getParent(); parent != null && (parent.getType().name.equals(LANG.USE_LIST) || parent.getType().name.equals(LANG.SCOPED_USE_LIST)); parent = parent.getParent())
+            lists.add(0, parent);
+        return lists;
+    }
+
     private void handleParent(ExtendedMultiMappingStore mappingStore, Tree srcImportStatement, Tree dstImportStatement) {
+        if (LANG1.isRust() && LANG2.isRust()) {
+            handleUseTree(mappingStore, srcImportStatement, dstImportStatement);
+            return;
+        }
         //python handling
         if (srcImportStatement.getParent() != null && dstImportStatement.getParent() != null &&
                 srcImportStatement.getParent().getType().name.equals(LANG1.IMPORT_FROM_STATEMENT) &&

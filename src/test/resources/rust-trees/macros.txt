@@ -138,12 +138,14 @@
 5 ! 380 381 !
 5 token_tree 381 408
 6 string_literal 382 389 "{x:?}"
-6 identifier 391 392 x
-6 = 393 394 =
-6 & 395 396 &
-6 identifier 396 399 raw
-6 const 400 405 const
-6 identifier 406 407 y
+6 assignment_expression 391 407
+7 identifier 391 392 x
+7 = 393 394 =
+7 reference_expression 395 407
+8 & 395 396 &
+8 raw 396 399 raw
+8 const 400 405 const
+8 identifier 406 407 y
 3 expression_statement 410 437
 4 macro_invocation 410 436
 5 identifier 410 411 m

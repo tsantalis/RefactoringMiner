@@ -191,6 +191,7 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
         this.srcFieldDeclaration = srcFieldDeclaration;
         this.dstFieldDeclaration = dstFieldDeclaration;
         new CommentMatcher(optimizationData, umlCommentListDiff, LANG1, LANG2).match(srcTree, dstTree, mappingStore);
+        Helpers.matchRustAttributes(srcTree, dstTree, srcUMLAttribute.getAnnotations(), dstUMLAttribute.getAnnotations(), LANG1, LANG2, mappingStore);
         if (srcFieldDeclaration != null && dstFieldDeclaration != null && srcFieldDeclaration.getMetrics().hash == dstFieldDeclaration.getMetrics().hash) {
             //IsoStructural can't be a good idea here, i.e. anonymous class
             mappingStore.addMappingRecursively(srcFieldDeclaration, dstFieldDeclaration);

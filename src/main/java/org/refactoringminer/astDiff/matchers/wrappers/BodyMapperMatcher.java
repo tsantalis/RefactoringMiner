@@ -336,6 +336,22 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 if(LANG1.isRust() && LANG2.isRust() && srcStatementNode.getParent().getType().name.equals(LANG1.EXPRESSION_STATEMENT) && dstStatementNode.getParent().getType().name.equals(LANG2.EXPRESSION_STATEMENT)) {
                     mappingStore.addMapping(srcStatementNode.getParent(), dstStatementNode.getParent());
                 }
+                if(LANG1.isRust() && LANG2.isRust()) {
+                    Helpers.matchKeywords(srcStatementNode, dstStatementNode, mappingStore);
+                    //the arms of a match, and the pattern of an arm with its guard, i.e., Some(x) if x > 0
+                    for(String type : new String[] {LANG1.MATCH_BLOCK, LANG1.MATCH_PATTERN}) {
+                        Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode, dstStatementNode, type, type);
+                        if(matched != null) {
+                            mappingStore.addMapping(matched.first, matched.second);
+                            Helpers.matchKeywords(matched.first, matched.second, mappingStore);
+                        }
+                    }
+                    if(srcStatementNode.getType().name.equals(LANG1.UNSAFE_BLOCK) && dstStatementNode.getType().name.equals(LANG2.UNSAFE_BLOCK)) {
+                        Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode, dstStatementNode, LANG1.STATEMENT_BLOCK, LANG2.STATEMENT_BLOCK);
+                        if(matched != null)
+                            mappingStore.addMapping(matched.first, matched.second);
+                    }
+                }
                 if(isStatementBlock(srcStatementNode, LANG1) && isStatementBlock(dstStatementNode, LANG2)) {
                     matchBraces(srcStatementNode, dstStatementNode, mappingStore, LANG1, LANG2);
                 }

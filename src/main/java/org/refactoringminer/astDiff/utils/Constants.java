@@ -462,6 +462,9 @@ public class Constants {
 		}
 		//the block of statements, i.e., the { ... } of a method body or an if statement
 		STATEMENT_BLOCK = csharp || rust ? "block" : "statement_block";
+		STRUCT_DECLARATION = rust ? "struct_item" : "struct_declaration";
+		UNION_SPECIFIER = rust ? "union_item" : "union_specifier";
+		INTERFACE_DECLARATION = rust ? "trait_item" : "interface_declaration";
 	}
 
     // AST node type labels
@@ -480,9 +483,6 @@ public class Constants {
     //a namespace holding its declarations, i.e., namespace a { ... } in C++ and C#
     public final String NAMESPACE_DEFINITION;
     public final String CSHARP_COMPILATION_UNIT = "compilation_unit";
-    public final String RUST_FUNCTION_SIGNATURE = "function_signature_item";
-    public final String RUST_ATTRIBUTE = "attribute";
-    public final String TOKEN_TREE = "token_tree";
     public final String MODULE_DECLARATION = "ModuleDeclaration";
     public final String ANONYMOUS_CLASS_DECLARATION = "AnonymousClassDeclaration";
     public final String LABELED_STATEMENT = "LabeledStatement";
@@ -809,7 +809,7 @@ public class Constants {
     public final String ASSIGNMENT_PATTERN = "assignment_pattern";
     public final String OPENING_TAG = "<";
     public final String CLOSING_TAG = ">";
-    public final String INTERFACE_DECLARATION = "interface_declaration";
+    public final String INTERFACE_DECLARATION;
     public final String INTERFACE_BODY = "interface_body";
     public final String CLASS_DECLARATION = "class_declaration";
     public final String CLASS_BODY = "class_body";
@@ -906,7 +906,7 @@ public class Constants {
     public final String STRUCTURED_BINDING_DECLARATOR = "structured_binding_declarator";
     public final String FOR_RANGE_LOOP = "for_range_loop";
     public final String STRUCT_SPECIFIER = "struct_specifier";
-    public final String UNION_SPECIFIER = "union_specifier";
+    public final String UNION_SPECIFIER;
     public final String STRUCT_KEYWORD = "struct";
     public final String UNION_KEYWORD = "union";
     public final String POINTER = "*";
@@ -994,7 +994,7 @@ public class Constants {
     public final String TYPE_PARAMETER_LIST = "type_parameter_list";
     public final String DELEGATE = "delegate";
     //a struct, i.e., internal struct ResolverContractKey : IEquatable<ResolverContractKey> {...} of Newtonsoft.Json
-    public final String STRUCT_DECLARATION = "struct_declaration";
+    public final String STRUCT_DECLARATION;
     //a delegate, which the model has as an interface, i.e., public delegate void SerializationCallback(object o, StreamingContext context); of Newtonsoft.Json
     public final String DELEGATE_DECLARATION = "delegate_declaration";
     //a union, which the model has as a class, i.e., public union Shape(Circle, Square);
@@ -1023,4 +1023,34 @@ public class Constants {
     public final String CSHARP_PARAMETER_LIST = "parameter_list";
     //the interface of an explicit interface implementation, i.e., IDisposable. of void IDisposable.Dispose() and IDictionary. of object IDictionary.this[object key]
     public final String EXPLICIT_INTERFACE_SPECIFIER = "explicit_interface_specifier";
+
+    //Rust specific
+    //the declarations, i.e., impl Display for Path { ... }, the variant Rect { w: f64 } of an enum, fn area(&self) -> f64; of a trait, and macro_rules! ready { ... }
+    public final String IMPL_ITEM = "impl_item";
+    public final String ENUM_VARIANT = "enum_variant";
+    public final String RUST_FUNCTION_SIGNATURE = "function_signature_item";
+    public final String MACRO_DEFINITION = "macro_definition";
+    public final String MACRO_INVOCATION = "macro_invocation";
+    //the bodies of the declarations, i.e., { ... } of an impl block, a trait, a struct and an enum, and ( ... ) of a tuple struct
+    public final java.util.List<String> RUST_DECLARATION_BODIES = java.util.List.of("declaration_list", "field_declaration_list", "ordered_field_declaration_list", "enum_variant_list");
+    //the names of a use, i.e., { Path, PathBuf } and path::{ Path, PathBuf } of use std::{ io, path::{ Path, PathBuf } };
+    public final String USE_LIST = "use_list";
+    public final String SCOPED_USE_LIST = "scoped_use_list";
+    //the parts of a function, i.e., async unsafe, &mut self and where T: Debug
+    public final String FUNCTION_MODIFIERS = "function_modifiers";
+    public final String SELF_PARAMETER = "self_parameter";
+    public final String WHERE_CLAUSE = "where_clause";
+    public final String TRAIT_BOUNDS = "trait_bounds";
+    //the attributes, i.e., #[cfg(unix)], with cfg(unix) as the attribute and (unix) as its token tree, which is also the arguments of a macro call
+    public final String ATTRIBUTE_ITEM = "attribute_item";
+    public final String RUST_ATTRIBUTE = "attribute";
+    public final String TOKEN_TREE = "token_tree";
+    //the arms of a match, and the pattern of an arm with its guard, i.e., Some(x) if x > 0
+    public final String MATCH_BLOCK = "match_block";
+    public final String MATCH_PATTERN = "match_pattern";
+    //the block of unsafe { free(p) }
+    public final String UNSAFE_BLOCK = "unsafe_block";
+    //the closure |x| x + 1 and its parameters |x|
+    public final String CLOSURE_EXPRESSION = "closure_expression";
+    public final String CLOSURE_PARAMETERS = "closure_parameters";
 }

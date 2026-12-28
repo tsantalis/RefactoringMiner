@@ -4,11 +4,15 @@ import java.util.regex.Pattern;
 import com.github.gumtreediff.tree.Tree;
 import com.github.gumtreediff.tree.TreeContext;
 import com.github.gumtreediff.utils.Pair;
+import gr.uom.java.xmi.UMLAnnotation;
 import gr.uom.java.xmi.diff.UMLAbstractClassDiff;
+import gr.uom.java.xmi.diff.UMLAnnotationDiff;
+import gr.uom.java.xmi.diff.UMLAnnotationListDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 import gr.uom.java.xmi.diff.UMLModuleDiff;
 import gr.uom.java.xmi.diff.UMLPackageInfoDiff;
 
+import org.refactoringminer.astDiff.matchers.statement.LeafMatcher;
 import org.refactoringminer.astDiff.models.ASTDiff;
 import org.refactoringminer.astDiff.models.ExtendedMultiMappingStore;
 
@@ -116,6 +120,57 @@ public class Helpers {
     private static boolean containsWord(String text, String word) {
         return text != null && Pattern.compile("\\b" + Pattern.quote(word) + "\\b").matcher(text).find();
     }
+    //the keywords and operators of two Rust nodes, whose type is their text, i.e., pub struct and where, for and in, or => of a match arm
+    public static void matchKeywords(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+        List<Tree> keywords2 = new ArrayList<>(dst.getChildren());
+        keywords2.removeIf(child -> !isKeyword(child));
+        for (Tree keyword1 : src.getChildren()) {
+            if (!isKeyword(keyword1))
+                continue;
+            for (Tree keyword2 : keywords2) {
+                if (keyword1.getType().equals(keyword2.getType())) {
+                    mappingStore.addMapping(keyword1, keyword2);
+                    keywords2.remove(keyword2);
+                    break;
+                }
+            }
+        }
+    }
+
+    private static boolean isKeyword(Tree node) {
+        return node.isLeaf() && node.getType().name.equals(node.getLabel());
+    }
+
+    //the attributes of two Rust fields, enum variants or parameters, which are before them in the tree, i.e., #[serde(default)] name: String
+    public static void matchRustAttributes(Tree srcTree, Tree dstTree, List<UMLAnnotation> annotations1, List<UMLAnnotation> annotations2, Constants LANG1, Constants LANG2, ExtendedMultiMappingStore mappingStore) {
+        if (!LANG1.isRust() || !LANG2.isRust())
+            return;
+        UMLAnnotationListDiff listDiff = new UMLAnnotationListDiff(annotations1, annotations2);
+        List<org.apache.commons.lang3.tuple.Pair<UMLAnnotation, UMLAnnotation>> pairs = new ArrayList<>(listDiff.getCommonAnnotations());
+        for (UMLAnnotationDiff diff : listDiff.getAnnotationDiffs())
+            pairs.add(org.apache.commons.lang3.tuple.Pair.of(diff.getRemovedAnnotation(), diff.getAddedAnnotation()));
+        for (org.apache.commons.lang3.tuple.Pair<UMLAnnotation, UMLAnnotation> pair : pairs) {
+            Tree attribute1 = TreeUtilFunctions.findByLocationInfo(srcTree, pair.getLeft().getLocationInfo(), LANG1);
+            Tree attribute2 = TreeUtilFunctions.findByLocationInfo(dstTree, pair.getRight().getLocationInfo(), LANG2);
+            if (attribute1 != null && attribute2 != null) {
+                new LeafMatcher(LANG1, LANG2).match(attribute1, attribute2, mappingStore);
+                mappingStore.addMapping(attribute1, attribute2);
+                matchAttributeLists(attribute1, attribute2, LANG1, LANG2, mappingStore);
+            }
+        }
+    }
+
+    //the first children of the given types, with their contents, i.e., where T: Debug -> where T: Debug + Clone
+    public static void matchChildrenOfTypes(Tree src, Tree dst, Constants LANG1, Constants LANG2, ExtendedMultiMappingStore mappingStore, String... types) {
+        for (String type : types) {
+            Pair<Tree, Tree> children = findPairOfType(src, dst, type, type);
+            if (children != null) {
+                mappingStore.addMapping(children.first, children.second);
+                new LeafMatcher(LANG1, LANG2).match(children.first, children.second, mappingStore);
+            }
+        }
+    }
+
     //the C# attribute list holding a mapped attribute, with its brackets, i.e., [ and ] of [Obsolete("old")], when both attributes are in attribute lists
     public static void matchAttributeLists(Tree srcAttribute, Tree dstAttribute, Constants LANG1, Constants LANG2, ExtendedMultiMappingStore mappingStore) {
         //the Rust attribute inside its #[ ], and its arguments, i.e., cfg(unix) of #[cfg(unix)] -> cfg(not(windows)) of #[cfg(not(windows))]

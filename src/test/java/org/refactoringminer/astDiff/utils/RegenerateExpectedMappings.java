@@ -37,7 +37,7 @@ public class RegenerateExpectedMappings {
 	//the tests of these datasets skip a file outside the source files only when more than one source file is listed
 	//the datasets whose listed files are diffed together, as in CppDiffTest
 	private static final Set<String> LISTED_FILES_TOGETHER = Set.of("commits/cpp.json");
-	private static final Set<String> SKIP_ONLY_WITH_MULTIPLE_SOURCE_FILES = Set.of("commits/kotlin.json", "commits/typescript.json", "commits/python.json");
+	private static final Set<String> SKIP_ONLY_WITH_MULTIPLE_SOURCE_FILES = Set.of("commits/kotlin.json", "commits/typescript.json", "commits/python.json", "commits/rust.json");
 
 	public static void main(String[] args) throws Exception {
 		if (args.length < 1 || args[0].isBlank()) {

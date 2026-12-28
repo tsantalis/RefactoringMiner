@@ -141,6 +141,35 @@ public class MethodMatcher extends BodyMapperMatcher{
         return LANG.isCSharp() && node.getType().name.equals(LANG.CSHARP_PARAMETER_LIST) && node.getParent() != null && LANG.isType(node.getParent().getType().name);
     }
 
+    private static boolean isMacroFunction(Tree node, Constants LANG) {
+        return LANG.isRust() && node.getType().name.equals(LANG.MACRO_INVOCATION);
+    }
+
+    //the macro name, the function name and the closure of two functions defined by macro calls, i.e., rgtest!(r16, |dir: Dir| { ... });, whose parameters and
+    //statements are matched by the model
+    private void matchMacroFunctions(Tree srcCall, Tree dstCall, ExtendedMultiMappingStore mappingStore) {
+        if (srcCall.getParent().getType().name.equals(LANG1.EXPRESSION_STATEMENT) && dstCall.getParent().getType().name.equals(LANG2.EXPRESSION_STATEMENT))
+            mappingStore.addMapping(srcCall.getParent(), dstCall.getParent());
+        Tree src = srcCall;
+        Tree dst = dstCall;
+        for (String type : List.of(LANG1.MACRO_INVOCATION, LANG1.TOKEN_TREE, LANG1.CLOSURE_EXPRESSION, LANG1.CLOSURE_PARAMETERS)) {
+            if (!type.equals(LANG1.MACRO_INVOCATION)) {
+                com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(src, dst, type, type);
+                if (matched == null)
+                    return;
+                mappingStore.addMapping(matched.first, matched.second);
+                src = matched.first;
+                dst = matched.second;
+            }
+            Helpers.matchKeywords(src, dst, mappingStore);
+            for (String child : List.of(LANG1.SIMPLE_NAME, LANG1.STATEMENT_BLOCK)) {
+                com.github.gumtreediff.utils.Pair<Tree,Tree> matched = Helpers.findPairOfType(src, dst, child, child);
+                if (matched != null)
+                    mappingStore.addMapping(matched.first, matched.second);
+            }
+        }
+    }
+
     //a property of a C# 14 extension block, whose accessors are methods of the enclosing class
     private static boolean isExtensionProperty(Tree node, Constants LANG) {
         return node.getType().name.equals(LANG.CSHARP_PROPERTY_DECLARATION) && node.getParent() != null && node.getParent().getType().name.equals(LANG.EXTENSION_BODY);
@@ -236,10 +265,13 @@ public class MethodMatcher extends BodyMapperMatcher{
             }
             //the getter of an expression-bodied property of an extension block is located at the property, i.e., public bool IsEmpty => list.Count == 0;
             //a primary constructor is located at its parameters, i.e., (int count, int seed) of class Step(int count, int seed) : IStep
-            if (srcOperationNode == null || !(LANG1.isMethod(srcOperationNode.getType().name) || isExtensionProperty(srcOperationNode, LANG1) || isPrimaryConstructor(srcOperationNode, LANG1))) return;
-            if (dstOperationNode == null || !(LANG2.isMethod(dstOperationNode.getType().name) || isExtensionProperty(dstOperationNode, LANG2) || isPrimaryConstructor(dstOperationNode, LANG2))) return;
+            //a Rust function defined by a macro call is located at the call, i.e., rgtest!(r16, |dir: Dir| { ... })
+            if (srcOperationNode == null || !(LANG1.isMethod(srcOperationNode.getType().name) || isMacroFunction(srcOperationNode, LANG1) || isExtensionProperty(srcOperationNode, LANG1) || isPrimaryConstructor(srcOperationNode, LANG1))) return;
+            if (dstOperationNode == null || !(LANG2.isMethod(dstOperationNode.getType().name) || isMacroFunction(dstOperationNode, LANG2) || isExtensionProperty(dstOperationNode, LANG2) || isPrimaryConstructor(dstOperationNode, LANG2))) return;
             if (isPrimaryConstructor(srcOperationNode, LANG1) && isPrimaryConstructor(dstOperationNode, LANG2))
                 matchDelimited(new com.github.gumtreediff.utils.Pair<>(srcOperationNode, dstOperationNode), mappingStore);
+            if (isMacroFunction(srcOperationNode, LANG1) && isMacroFunction(dstOperationNode, LANG2))
+                matchMacroFunctions(srcOperationNode, dstOperationNode, mappingStore);
             //a function assigned to a property and a class field initialized with an arrow function, i.e., C.prototype.f = async function(x) {...} -> private f = async (x) => {...} (matrix-js-sdk 17dc1bda),
             //whose functions are matched like the functions of two methods, and whose assignment like the declaration of the field
             if (LANG1.isFunctionExpression(srcOperationNode.getType().name) && LANG2.isFieldDefinition(dstOperationNode.getType().name)) {
@@ -1494,7 +1526,12 @@ public class MethodMatcher extends BodyMapperMatcher{
             mappingStore.addMapping(matched.first,matched.second);
             matchParameterSeparators(matched.first, matched.second, mappingStore);
             matchSelfParameters(matched.first, matched.second, mappingStore);
+            //the Rust receiver, i.e., &mut self
+            Helpers.matchChildrenOfTypes(matched.first, matched.second, LANG1, LANG2, mappingStore, LANG1.SELF_PARAMETER);
         }
+        //i.e., async and where F: Future in async fn run<F>(future: F) where F: Future
+        if (LANG1.isRust() && LANG2.isRust())
+            Helpers.matchChildrenOfTypes(srcOperationNode, dstOperationNode, LANG1, LANG2, mappingStore, LANG1.FUNCTION_MODIFIERS, LANG1.WHERE_CLAUSE);
         //the C# parameter list is a child of the declaration, i.e., (int x) in void F(int x)
         matched = Helpers.findPairOfType(srcOperationNode,dstOperationNode,LANG1.PARAMETER_LIST,LANG2.PARAMETER_LIST);
         if (matched != null) {
@@ -2396,6 +2433,7 @@ public class MethodMatcher extends BodyMapperMatcher{
         if (leftReceiver && rightReceiver && mappedToBlockHeader(leftTree, rightTree, mappingStore))
             return;
         if ((leftVarDecl.isParameter() || lambdaParameters.contains(leftVarDecl)) && (rightVarDecl.isParameter() || lambdaParameters.contains(rightVarDecl))) {
+            Helpers.matchRustAttributes(srcTree, dstTree, leftVarDecl.getAnnotations(), rightVarDecl.getAnnotations(), LANG1, LANG2, mappingStore);
             //a JavaScript parameter name paired with a TypeScript parameter
             boolean aligned = PathFileUtils.isTypeScriptFile(leftVarDecl.getLocationInfo().getFilePath()) && PathFileUtils.isTypeScriptFile(rightVarDecl.getLocationInfo().getFilePath()) &&
                     BodyMapperMatcher.alignParameter(leftTree, rightTree, mappingStore, optimizationData.getDeferredFlattenings(), LANG1, LANG2);

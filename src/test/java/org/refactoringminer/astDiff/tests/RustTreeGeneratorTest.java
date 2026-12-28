@@ -18,7 +18,8 @@ import com.github.gumtreediff.tree.TreeContext;
 /**
  * The Rust trees have the node types and the structure of tree-sitter-rust after the gumtree rules (rules.yml).
  * Each .txt file in rust-trees is the tree of the .rs file of the same name, a line per node (depth, type, start, end and the label of a leaf),
- * whose types and ranges are those of the tree of tree-sitter-rust 0.24 after the gumtree rules.
+ * whose types and ranges are those of the tree of tree-sitter-rust 0.24 after the gumtree rules,
+ * except for the deviations listed in RustTreeGenerator, i.e., the nodes of the macro call arguments.
  */
 public class RustTreeGeneratorTest {
 	private static final Path DIR = Path.of("src/test/resources/rust-trees");

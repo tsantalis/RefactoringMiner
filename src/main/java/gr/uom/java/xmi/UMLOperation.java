@@ -839,6 +839,34 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 			return false;
 	}
 
+	//the type parameters are equal, ignoring the ones removed or added along with the parameters having them as type,
+	//i.e., push_batch<L, I>(shared: L, iter: I) -> push_batch<I>(iter: I) (tokio 6b3c90cc)
+	public boolean equalTypeParametersOfCommonParameters(UMLOperation operation) {
+		return this.typeParametersOfCommonParameters(operation).equals(operation.typeParametersOfCommonParameters(this));
+	}
+
+	private List<UMLTypeParameter> typeParametersOfCommonParameters(UMLOperation operation) {
+		List<String> otherParameterNames = operation.getParameterNameList();
+		List<UMLTypeParameter> commonTypeParameters = new ArrayList<UMLTypeParameter>();
+		for(UMLTypeParameter typeParameter : typeParameters) {
+			boolean typeOfChangedParameter = false;
+			boolean typeOfCommonParameter = false;
+			for(UMLParameter parameter : parameters) {
+				if(parameter.getType().consistsOf(typeParameter.getName())) {
+					if(parameter.getKind().equals("return") || otherParameterNames.contains(parameter.getName()))
+						typeOfCommonParameter = true;
+					else
+						typeOfChangedParameter = true;
+				}
+			}
+			boolean inBothOperations = operation.typeParameters.stream().anyMatch(other -> other.getName().equals(typeParameter.getName()));
+			if(inBothOperations || typeOfCommonParameter || !typeOfChangedParameter) {
+				commonTypeParameters.add(typeParameter);
+			}
+		}
+		return commonTypeParameters;
+	}
+
 	public boolean equalReturnParameter(UMLOperation operation) {
 		UMLParameter thisReturnParameter = this.getReturnParameter();
 		UMLParameter otherReturnParameter = operation.getReturnParameter();

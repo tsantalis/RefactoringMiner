@@ -1503,6 +1503,72 @@ public class RustFileProcessorTest {
 		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, after.replace("read_envelope(stream)", "read_envelope(token)"))));
 	}
 
+	//the type parameter of a removed parameter is removed with it, so the methods are moved, and the callers are not extracted
+	@Test
+	public void methodMovedWithoutParameterOfGenericType() throws Exception {
+		String before = """
+				pub struct Shared {
+				    len: usize,
+				}
+
+				pub struct Inject {
+				    shared: Shared,
+				}
+
+				impl Shared {
+				    pub fn push_batch<L, I>(&self, shared: L, iter: I)
+				    where
+				        L: Lock,
+				        I: Iterator<Item = u32>,
+				    {
+				        let first = match iter.next() {
+				            Some(first) => first,
+				            None => return,
+				        };
+				        let mut counter = 1;
+				        iter.for_each(|next| {
+				            link(first, next);
+				            counter += 1;
+				        });
+				        self.push_batch_inner(shared, first, counter);
+				    }
+				}
+				""";
+		String after = """
+				pub struct Shared {
+				    len: usize,
+				}
+
+				pub struct Inject {
+				    shared: Shared,
+				}
+
+				impl Inject {
+				    pub fn push_batch<I>(&self, iter: I)
+				    where
+				        I: Iterator<Item = u32>,
+				    {
+				        let first = match iter.next() {
+				            Some(first) => first,
+				            None => return,
+				        };
+				        let mut counter = 1;
+				        iter.for_each(|next| {
+				            link(first, next);
+				            counter += 1;
+				        });
+				        self.push_batch_inner(first, counter);
+				    }
+				}
+				""";
+		String move = "Move Method\tpublic push_batch(shared L, iter I) from class geo.shapes.Shared to public push_batch(iter I) from class geo.shapes.Inject";
+		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
+		assertTrue(refactorings.contains(move), refactorings.toString());
+		//a type parameter of a common parameter still has to be equal
+		refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after.replace("Item = u32", "Item = u64")));
+		assertTrue(refactorings.stream().noneMatch(refactoring -> refactoring.startsWith("Move Method")), refactorings.toString());
+	}
+
 	private static String text(String source, LocationInfo location) {
 		return source.substring(location.getStartOffset(), location.getEndOffset());
 	}

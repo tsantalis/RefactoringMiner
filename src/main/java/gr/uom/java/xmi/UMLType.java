@@ -494,6 +494,19 @@ public abstract class UMLType implements Serializable, AnnotationProvider {
 		return typeArguments;
 	}
 
+	//whether this type is the type with the given name, or one of the types it consists of is, i.e., Vec<T> consists of T
+	public boolean consistsOf(String typeName) {
+		if(getClassType().equals(typeName)) {
+			return true;
+		}
+		for(UMLType component : components()) {
+			if(component.consistsOf(typeName)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public boolean equalsWithSubType(UMLType type) {
 		if(this.getClass() == type.getClass()) {
 			return this.equals(type);

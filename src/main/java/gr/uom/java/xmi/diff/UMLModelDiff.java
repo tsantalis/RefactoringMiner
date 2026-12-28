@@ -11686,7 +11686,7 @@ public class UMLModelDiff {
 			}
 		}
 		if(addedOperation.isAbstract() == removedOperation.isAbstract() &&
-				addedOperation.getTypeParameters().equals(removedOperation.getTypeParameters())) {
+				addedOperation.equalTypeParametersOfCommonParameters(removedOperation)) {
 			List<UMLType> addedOperationParameterTypeList = addedOperation.getParameterTypeList();
 			List<UMLType> removedOperationParameterTypeList = removedOperation.getParameterTypeList();
 			if(addedOperationParameterTypeList.equals(removedOperationParameterTypeList) && addedOperationParameterTypeList.size() > 0) {
@@ -11753,7 +11753,7 @@ public class UMLModelDiff {
 				return false;
 		}
 		boolean equalReturnTypeAndTypeParameter = (addedOperation.equalReturnParameter(removedOperation) || addedOperation.equalReturnParameterWithPluralClassType(removedOperation)) &&
-						addedOperation.getTypeParameters().equals(removedOperation.getTypeParameters());
+						addedOperation.equalTypeParametersOfCommonParameters(removedOperation);
 		boolean allMappingsAreIdentical = mapper.allMappingsAreIdentical() && !removedOperation.isGetter() && !addedOperation.isGetter();
 		if(addedOperation.getName().equals(removedOperation.getName()) &&
 				addedOperation.isAbstract() == removedOperation.isAbstract() &&

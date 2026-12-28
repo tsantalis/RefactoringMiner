@@ -13937,6 +13937,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
+	private static Set<AbstractCodeFragment> leavesInLambdas(List<AbstractCodeFragment> leaves) {
+		Set<AbstractCodeFragment> leavesInLambdas = new HashSet<>();
+		for(AbstractCodeFragment leaf : leaves) {
+			for(LambdaExpressionObject lambda : leaf.getLambdas()) {
+				if(lambda.getBody() != null) {
+					leavesInLambdas.addAll(lambda.getBody().getCompositeStatement().getLeaves());
+				}
+			}
+		}
+		return leavesInLambdas;
+	}
+
 	private double compositeChildMatchingScore(CompositeStatementObject comp1, CompositeStatementObject comp2, 
 			Optional<ReplacementInfo> replacementInfo, Set<AbstractCodeMapping> mappings,
 			List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
@@ -14053,8 +14065,20 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					containsMapping(comp1.getTryContainer().get(), comp2.getTryContainer().get());
 			Set<AbstractCodeFragment> leafSet1 = new HashSet<>(leaves1);
 			Set<AbstractCodeFragment> leafSet2 = new HashSet<>(leaves2);
+			//the statements in the lambdas of the leaves count as nested in the composite too, like the ones in the lambdas of its children, i.e., the loop in if(m_toggleToRelease) { for(...) { ... } }
+			//replaced with if(toggleToRelease) { m_eventGrabberSet.RemoveAll((pair) => { ... }); } (ViveInputUtility-Unity 6ba68b49 StickyGrabbable.cs),
+			//only for two composites of the same kind, as a loop corresponds to the statement with the lambda, and its block to the block of the lambda, and not to the composite and block holding that statement,
+			//i.e., for(result in analysisResults) to heapAnalysis.retainedInstances.forEachIndexed { ... }, and not to is HeapAnalysisSuccess -> { ... } (leakcanary 7c149da7 HeapAnalyzerService.kt)
+			CodeElementType type1 = comp1.getLocationInfo().getCodeElementType();
+			boolean sameKind = type1.equals(comp2.getLocationInfo().getCodeElementType()) && !type1.equals(CodeElementType.BLOCK);
+			Set<AbstractCodeFragment> lambdaLeafSet1 = sameKind ? leavesInLambdas(leaves1) : Collections.emptySet();
+			Set<AbstractCodeFragment> lambdaLeafSet2 = sameKind ? leavesInLambdas(leaves2) : Collections.emptySet();
+			boolean mappedInLambdas1 = false;
+			boolean mappedInLambdas2 = false;
 			for(AbstractCodeMapping mapping : mappings) {
-				if(leafSet1.contains(mapping.getFragment1()) && leafSet2.contains(mapping.getFragment2())) {
+				boolean leaf1 = leafSet1.contains(mapping.getFragment1());
+				boolean leaf2 = leafSet2.contains(mapping.getFragment2());
+				if((leaf1 && leaf2) || (leaf1 && lambdaLeafSet2.contains(mapping.getFragment2())) || (leaf2 && lambdaLeafSet1.contains(mapping.getFragment1()))) {
 					boolean mappingNestedAtSameLevel = false;
 					CompositeStatementObject parent1 = mapping.getFragment1().getParent();
 					CompositeStatementObject parent2 = mapping.getFragment2().getParent();
@@ -14115,8 +14139,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					if(!mappingUnderNestedTryCatch && (!equalIfElseIfChain || reorderedIfElseIfChain)) {
 						mappedLeavesSize++;
+						mappedInLambdas1 = mappedInLambdas1 || !leaf1;
+						mappedInLambdas2 = mappedInLambdas2 || !leaf2;
 					}
 				}
+			}
+			if(mappedInLambdas1) {
+				leaveSize1 += lambdaLeafSet1.size();
+			}
+			if(mappedInLambdas2) {
+				leaveSize2 += lambdaLeafSet2.size();
 			}
 			if(mappedLeavesSize == 0) {
 				//check for possible extract or inline

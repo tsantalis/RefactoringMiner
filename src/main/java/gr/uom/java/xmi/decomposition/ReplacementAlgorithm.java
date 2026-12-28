@@ -681,6 +681,9 @@ public class ReplacementAlgorithm {
 		if(nothingInCommon(statement1, statement2, replacementInfo)) {
 			return null;
 		}
+		if(conditionInCalledOperation(statement1, statement2, operationBodyMapper)) {
+			return null;
+		}
 		return new ExactMatching(statement1, statement2, parameterToArgumentMap, replacementInfo, equalNumberOfAssertions, operationBodyMapper, isomorphic).match();
 	}
 
@@ -6152,7 +6155,7 @@ public class ReplacementAlgorithm {
 				boolean variableDeclarationInitializer1 =  invocationCoveringTheEntireStatement1.getCoverage().equals(StatementCoverageType.VARIABLE_DECLARATION_INITIALIZER_CALL);
 				boolean variableDeclarationInitializer2 =  invocationCoveringTheEntireStatement2.getCoverage().equals(StatementCoverageType.VARIABLE_DECLARATION_INITIALIZER_CALL);
 				if(variableDeclarationInitializer1 && variableDeclarationInitializer2) {
-					if(variableDeclarations1.toString().equals(variableDeclarations2.toString()) && variableDeclarations1.size() > 0) {
+					if(variableDeclarations1.size() > 0 && (variableDeclarations1.toString().equals(variableDeclarations2.toString()) || renamedVariableInitializedWithWrapperCall())) {
 						boolean callToAddedOperation = false;
 						boolean callToDeletedOperation = false;
 						boolean statementIsExtracted = false;
@@ -6276,6 +6279,38 @@ public class ReplacementAlgorithm {
 						invocationCoveringTheEntireStatement1.getName().toLowerCase().contains(name.toLowerCase());
 			}
 			return false;
+		}
+
+		//the variable is renamed, and the call initializing it is replaced with a call to an added operation, which passes its parameters to that call,
+		//i.e., Block nestedBlockAfter = Block.of(fragment, container, currentVersion) -> Block blockAfter = blockOf(statement, container, currentVersion),
+		//where blockOf(statement, container, version) returns Block.of((StatementObject) statement, container, version) (code-tracker 6969d61a)
+		private boolean renamedVariableInitializedWithWrapperCall() {
+			if(classDiff == null || variableDeclarations1.size() != 1 || variableDeclarations2.size() != 1 || !variableDeclarations1.get(0).equalType(variableDeclarations2.get(0))) {
+				return false;
+			}
+			String name1 = variableDeclarations1.get(0).getVariableName();
+			String name2 = variableDeclarations2.get(0).getVariableName();
+			if(replacementInfo.getReplacements(ReplacementType.VARIABLE_NAME).stream().noneMatch(r -> r.getBefore().equals(name1) && r.getAfter().equals(name2)) ||
+					!invocationCoveringTheEntireStatement1.identicalOrReplacedArguments(invocationCoveringTheEntireStatement2, replacementInfo.getReplacements(), Collections.emptyList(), Collections.emptyList(), parameterToArgumentMap)) {
+				return false;
+			}
+			UMLOperation addedOperation = classDiff.matchesOperation(invocationCoveringTheEntireStatement2, classDiff.getAddedOperations(), container2);
+			return addedOperation != null && addedOperation.getAllOperationInvocations().stream().anyMatch(call -> call.identicalName(invocationCoveringTheEntireStatement1) &&
+					call.getExpression() != null && call.getExpression().equals(invocationCoveringTheEntireStatement1.getExpression()) && passesParameters(call, addedOperation.getParameterNameList()));
+		}
+
+		//the arguments of the call are the parameters in the same order, and might be cast to another type
+		private static boolean passesParameters(AbstractCall call, List<String> parameterNames) {
+			if(parameterNames.isEmpty() || call.arguments().size() != parameterNames.size()) {
+				return false;
+			}
+			for(int i=0; i<parameterNames.size(); i++) {
+				String argument = call.arguments().get(i);
+				if(!argument.equals(parameterNames.get(i)) && !(argument.startsWith("(") && argument.endsWith(")" + parameterNames.get(i)))) {
+					return false;
+				}
+			}
+			return true;
 		}
 
 		private Set<Replacement> matchReturnStatements() throws RefactoringMinerTimedOutException {
@@ -8228,6 +8263,39 @@ public class ReplacementAlgorithm {
 				replacementInfo.addSubExpressionMapping(leafMapping);
 			}
 		}
+	}
+
+	//the condition of a statement is a call to an added operation, which has the other statement, or a statement enclosing it, in its body, thus the other statement is extracted (or inlined, when the operation is removed),
+	//i.e., if(anonymousClass.getLocationInfo().equals(anonymousClassDeclaration.getLocationInfo())) is not matched with if(isAddedInAnonymousClass(composite, ...)) (code-tracker 6969d61a)
+	private static boolean conditionInCalledOperation(AbstractCodeFragment statement1, AbstractCodeFragment statement2, UMLOperationBodyMapper operationBodyMapper) {
+		UMLAbstractClassDiff classDiff = operationBodyMapper.getClassDiff();
+		return classDiff != null && (conditionCallsOperationWithStatement(statement2, statement1, classDiff.getAddedOperations(), operationBodyMapper.getContainer2(), classDiff) ||
+				conditionCallsOperationWithStatement(statement1, statement2, classDiff.getRemovedOperations(), operationBodyMapper.getContainer1(), classDiff));
+	}
+
+	private static boolean conditionCallsOperationWithStatement(AbstractCodeFragment caller, AbstractCodeFragment statement, List<UMLOperation> operations,
+			VariableDeclarationContainer container, UMLAbstractClassDiff classDiff) {
+		if(operations.isEmpty() || !(statement instanceof CompositeStatementObject) || !(caller instanceof CompositeStatementObject composite) || composite.getExpressions().size() != 1) {
+			return false;
+		}
+		AbstractCall call = composite.getExpressions().get(0).invocationCoveringEntireFragment();
+		UMLOperation operation = call != null ? classDiff.matchesOperation(call, operations, container) : null;
+		if(operation == null || operation.equals(container) || operation.getBody() == null) {
+			return false;
+		}
+		Set<String> statements = new HashSet<>();
+		for(CompositeStatementObject innerNode : operation.getBody().getCompositeStatement().getInnerNodes()) {
+			if(!innerNode.getExpressions().isEmpty()) {
+				statements.add(innerNode.getString());
+			}
+		}
+		//a statement nested in an extracted statement is also extracted, i.e., if(equalOperator.test(nestedBlockAfter)) nested in the if statement above
+		for(AbstractCodeFragment parent = statement; parent != null; parent = parent.getParent()) {
+			if(statements.contains(parent.getString())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static boolean checkIfStatementIsExtracted(AbstractCodeFragment statement1, AbstractCodeFragment statement2, UMLOperation addedOperation, UMLOperationBodyMapper operationBodyMapper) {

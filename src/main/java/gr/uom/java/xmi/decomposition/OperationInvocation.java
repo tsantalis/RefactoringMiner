@@ -1036,7 +1036,9 @@ public class OperationInvocation extends AbstractCall {
     	if(superclassDiff != null && subclassDiff == null) {
     		return true;
     	}
-    	if(classDiff != null && (modelDiff == null || modelDiff.partialModel())) {
+    	//two types imported from the same package might be related, although their hierarchy is not in the model, i.e., isAddedInAnonymousClass(AbstractCodeFragment newStatement, ...)
+    	//called with CompositeStatementObject composite, both imported from gr.uom.java.xmi.decomposition (code-tracker 6969d61a)
+    	if(classDiff != null) {
     		List<UMLImport> imports = classDiff.getNextClass().getImportedTypes();
 			String qualifiedType1Prefix = null;
 			String qualifiedType2Prefix = null;

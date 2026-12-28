@@ -393,13 +393,13 @@ public class ExtractOperationDetection {
 		}
 		boolean skip = operationBodyMapper != null && operationBodyMapper.hasAnonymousClassDiffNestedUnderLambda() && mapper.hasAnonymousClassDiffNestedUnderLambda() &&
 				operationBodyMapper.getAnonymousClassDiffs().iterator().next().getOriginalClass().equals(mapper.getAnonymousClassDiffs().iterator().next().getOriginalClass());
-		if(operationBodyMapper != null && (!containsRefactoringWithIdenticalMappings(refactorings, operationBodyMapper) || parentMapperContainsOperationInvocation(mapper, operationBodyMapper, addedOperationInvocation)) && !skip) {
+		if(operationBodyMapper != null && (!containsRefactoringWithIdenticalMappings(refactorings, operationBodyMapper) || parentMapperContainsOperationInvocation(mapper, operationBodyMapper, addedOperationInvocation)) && !extractedThroughNestedCall(operationBodyMapper) && !skip) {
 			List<AbstractCodeMapping> additionalExactMatches = new ArrayList<AbstractCodeMapping>();
 			List<CallTreeNode> nodesInBreadthFirstOrder = callTree.getNodesInBreadthFirstOrder();
 			for(int i=1; i<nodesInBreadthFirstOrder.size(); i++) {
 				CallTreeNode node = nodesInBreadthFirstOrder.get(i);
 				//if(matchingInvocations(node.getInvokedOperation(), operationInvocations, mapper.getContainer2()).size() == 0) {
-					processNestedMapper(operationBodyMapper, operationBodyMapper, refactorings, additionalExactMatches, node);
+					processNestedMapper(operationBodyMapper, operationBodyMapper, refactorings, additionalExactMatches, node, addedOperationInvocations.size() > 1);
 				//}
 			}
 			UMLOperation delegateMethod = findDelegateMethod(mapper.getContainer1(), addedOperation, addedOperationInvocation);
@@ -555,7 +555,7 @@ public class ExtractOperationDetection {
 
 	private void processNestedMapper(UMLOperationBodyMapper mapper, UMLOperationBodyMapper operationBodyMapper,
 			List<ExtractOperationRefactoring> refactorings, List<AbstractCodeMapping> additionalExactMatches,
-			CallTreeNode node) throws RefactoringMinerTimedOutException {
+			CallTreeNode node, boolean severalCalls) throws RefactoringMinerTimedOutException {
 		UMLOperationBodyMapper nestedMapper = createMapperForExtractedMethod(mapper, node.getOriginalOperation(), node.getInvokedOperation(), node.getInvocation(), true);
 		if(nestedMapper != null && !containsRefactoringWithIdenticalMappings(refactorings, nestedMapper)) {
 			additionalExactMatches.addAll(nestedMapper.getExactMatches());
@@ -564,6 +564,12 @@ public class ExtractOperationDetection {
 				ExtractOperationRefactoring nestedRefactoring = new ExtractOperationRefactoring(nestedMapper, mapper.getContainer2(), nestedMatchingInvocations);
 				refactorings.add(nestedRefactoring);
 				operationBodyMapper.addChildMapper(nestedMapper);
+				//each call of the extracted operation replaces another copy of the code, i.e., the second call of isAddedInAnonymousClass does not extract the first copy to addIfEqual again (code-tracker 6969d61a)
+				if(severalCalls) {
+					for(AbstractCodeMapping mapping : nestedMapper.getMappings()) {
+						this.mapper.getNonMappedLeavesT1().remove(mapping.getFragment1());
+					}
+				}
 			}
 			else {
 				//add any mappings back to parent mapper as non-mapped statements
@@ -613,6 +619,17 @@ public class ExtractOperationDetection {
 				if(mapping.getFragment1().equals(callerMapping.getFragment1())) {
 					return true;
 				}
+			}
+		}
+		return false;
+	}
+
+	//the statements are already extracted to the same operation called by another extracted operation,
+	//i.e., the call of addIfEqual in the new loop of isAdded extracts nothing more than its call in isAddedInAnonymousClass (code-tracker 6969d61a)
+	private boolean extractedThroughNestedCall(UMLOperationBodyMapper operationBodyMapper) {
+		for(UMLOperationBodyMapper childMapper : mapper.getChildMappers()) {
+			if(childMapper.isNested() && childMapper.getContainer2().equals(operationBodyMapper.getContainer2()) && childMapper.getMappings().containsAll(operationBodyMapper.getMappings())) {
+				return true;
 			}
 		}
 		return false;

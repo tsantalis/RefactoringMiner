@@ -3789,7 +3789,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						for(AbstractCodeFragment leaf2 : leaves2) {
 							if(mapping.getFragment1().getString().equals(leaf2.getString())) {
 								CompositeStatementObject parent1 = mapping.getFragment1().getParent();
-								if(parent1 != null && parent1.getParent() != null && (!operationBodyMapper.alreadyMatched1(parent1) || (parent1.isBlock() && !operationBodyMapper.alreadyMatched1(parent1.getParent())))) {
+								//the statement enclosing it is neither matched in the caller, nor already extracted for another call of the same operation, i.e., return true; in the first of the two loops extracted to isAddedInAnonymousClass (code-tracker 6969d61a)
+								if(parent1 != null && parent1.getParent() != null && (availableForExtraction(parent1, operationBodyMapper, innerNodes1) || (parent1.isBlock() && availableForExtraction(parent1.getParent(), operationBodyMapper, innerNodes1)))) {
 									AbstractCodeFragment fragment = mapping.getFragment1();
 									expandAnonymousAndLambdas(fragment, leaves1, innerNodes1, addedLeaves1, addedInnerNodes1, operationBodyMapper.anonymousClassList1(), codeFragmentOperationMap1, container1, false);
 									break;
@@ -3809,7 +3810,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 					for(AbstractCodeMapping mapping : operationBodyMapper.getParentMapper().getMappings()) {
 						if(mapping.getFragment1().getString().equals(mapping.getFragment2().getString())) {
-							if((mapping.getFragment1().getString().equals(LANG1.RETURN_TRUE) || mapping.getFragment1().getString().equals(LANG1.RETURN_FALSE)) && addedOperation.returnsType("boolean")) {
+							//the last statement of the caller is not extracted to a nested statement, i.e., return false; in isAdded to return false; under the if statement in addIfEqual (code-tracker 6969d61a)
+							if((mapping.getFragment1().getString().equals(LANG1.RETURN_TRUE) || mapping.getFragment1().getString().equals(LANG1.RETURN_FALSE)) && addedOperation.returnsType("boolean") &&
+									(!LeafMapping.directlyWithinMethodBody(mapping.getFragment1()) || leaves2.stream().anyMatch(leaf2 -> LeafMapping.directlyWithinMethodBody(leaf2) && leaf2.getString().equals(mapping.getFragment1().getString())))) {
 								AbstractCodeFragment fragment = mapping.getFragment1();
 								expandAnonymousAndLambdas(fragment, leaves1, innerNodes1, addedLeaves1, addedInnerNodes1, operationBodyMapper.anonymousClassList1(), codeFragmentOperationMap1, container1, false);
 							}
@@ -14763,6 +14766,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 		}
 		return statements;
+	}
+
+	//the body of the operation is not listed in the inner nodes
+	private static boolean availableForExtraction(CompositeStatementObject statement, UMLOperationBodyMapper callerMapper, List<CompositeStatementObject> remainingInnerNodes) {
+		return !callerMapper.alreadyMatched1(statement) && (statement.getParent() == null || remainingInnerNodes.contains(statement));
 	}
 
 	//the statement is mapped to a statement of the other parent, so it is not added, removed or moved to another parent

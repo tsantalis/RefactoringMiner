@@ -3540,7 +3540,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 	}
 
 	//the added operation is the extracted operation of an Extract Method refactoring, which explains its statements
-	private boolean extractedOperation(UMLOperation addedOperation) {
+	boolean extractedOperation(UMLOperation addedOperation) {
 		for(Refactoring r : refactorings) {
 			if(r instanceof ExtractOperationRefactoring extract && extract.getExtractedOperation() == addedOperation) {
 				return true;

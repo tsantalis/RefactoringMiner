@@ -6562,26 +6562,23 @@ public class UMLModelDiff {
 					(classDiff.getOriginalClass().isTypeAlias() && classDiff.getNextClass().isTypeAlias())) {
 				List<UMLOperation> removedOperations = classDiff.getRemovedOperations();
 				List<UMLOperation> addedOperations = classDiff.getAddedOperations();
+				for(UMLOperation removedOperation : removedOperations) {
+					for(UMLOperation addedOperation : addedOperations) {
+						if(removedOperation.getName().equals(addedOperation.getName()) && removedOperation.getBody() == null && addedOperation.getBody() == null &&
+								declaredOnceInBothVersions(classDiff, removedOperation.getName()) &&
+								!classDiff.containsMapperForOperation1(removedOperation) && !classDiff.containsMapperForOperation2(addedOperation)) {
+							matchOperationsWithChangedSignature(classDiff, removedOperation, addedOperation);
+						}
+					}
+				}
 				if(removedOperations.size() == addedOperations.size()) {
 					for(int i=0; i<removedOperations.size(); i++) {
 						UMLOperation removedOperation = removedOperations.get(i);
 						UMLOperation addedOperation = addedOperations.get(i);
 						int index1 = classDiff.getOriginalClass().getOperations().indexOf(removedOperation);
 						int index2 = classDiff.getNextClass().getOperations().indexOf(addedOperation);
-						if (index1 == index2) {
-							UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(removedOperation, addedOperation, classDiff);
-							if(!classDiff.getOperationBodyMapperList().contains(mapper)) {
-								classDiff.addOperationBodyMapper(mapper);
-								mapper.computeRefactoringsWithinBody();
-								refactorings.addAll(mapper.getRefactoringsAfterPostProcessing());
-								UMLOperationDiff operationSignatureDiff = mapper.getOperationSignatureDiff().get();
-								if(operationSignatureDiff.isOperationRenamed()) {
-									RenameOperationRefactoring refactoring = new RenameOperationRefactoring(removedOperation, addedOperation);
-									refactorings.add(refactoring);
-								}
-								Set<Refactoring> signatureRefactorings = operationSignatureDiff.getRefactorings();
-								refactorings.addAll(signatureRefactorings);
-							}
+						if (index1 == index2 && !keepsName(classDiff, removedOperation, addedOperation)) {
+							matchOperationsWithChangedSignature(classDiff, removedOperation, addedOperation);
 						}
 					}
 				}
@@ -6939,6 +6936,22 @@ public class UMLModelDiff {
 		}
 	}
 
+	private void matchOperationsWithChangedSignature(UMLClassBaseDiff classDiff, UMLOperation removedOperation, UMLOperation addedOperation) throws RefactoringMinerTimedOutException {
+		UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(removedOperation, addedOperation, classDiff);
+		if(!classDiff.getOperationBodyMapperList().contains(mapper)) {
+			classDiff.addOperationBodyMapper(mapper);
+			mapper.computeRefactoringsWithinBody();
+			refactorings.addAll(mapper.getRefactoringsAfterPostProcessing());
+			UMLOperationDiff operationSignatureDiff = mapper.getOperationSignatureDiff().get();
+			if(operationSignatureDiff.isOperationRenamed()) {
+				RenameOperationRefactoring refactoring = new RenameOperationRefactoring(removedOperation, addedOperation);
+				refactorings.add(refactoring);
+			}
+			Set<Refactoring> signatureRefactorings = operationSignatureDiff.getRefactorings();
+			refactorings.addAll(signatureRefactorings);
+		}
+	}
+
 	private void inferMethodSignatureRelatedRefactorings(UMLClassBaseDiff classDiff, Set<Refactoring> refactorings, Map<Pair<UMLOperation, UMLOperation>, Set<MethodInvocationReplacement>> map) throws RefactoringMinerTimedOutException {
 		Set<UMLOperation> removedOperationsToBeRemoved = new LinkedHashSet<UMLOperation>();
 		Set<UMLOperation> addedOperationsToBeRemoved = new LinkedHashSet<UMLOperation>();
@@ -6970,7 +6983,8 @@ public class UMLModelDiff {
 						}
 					}
 					else {
-						Set<MethodInvocationReplacement> replacements = findMethodInvocationReplacementWithMatchingSignatures(removedOperation, addedOperation, differingCallsPerMapping);
+						Set<MethodInvocationReplacement> replacements = keepsName(classDiff, removedOperation, addedOperation) ? Collections.emptySet() :
+								findMethodInvocationReplacementWithMatchingSignatures(removedOperation, addedOperation, differingCallsPerMapping);
 						if(exactMatchingMethodInvocationReplacements(replacements, removedOperation, addedOperation)) {
 							Set<Pair<UMLOperation, UMLOperation>> conflictingPairs = new LinkedHashSet<Pair<UMLOperation, UMLOperation>>();
 							for(Pair<UMLOperation, UMLOperation> pair : map.keySet()) {
@@ -7182,6 +7196,21 @@ public class UMLModelDiff {
 			return count == replacements.size();
 		}
 		return false;
+	}
+
+	//both versions of the class declare one method with the name of the removed or the added method, so the call of one replaced with a call of the other is not a rename,
+	//i.e., DropHeldObjects(rayOrigin, out positionOffset, out rotationOffset) -> DropHeldObjects(node), although a call to it is replaced with SuspendHoldingObjects(node) (EditorXR 32ebfdc9)
+	private static boolean keepsName(UMLClassBaseDiff classDiff, UMLOperation removedOperation, UMLOperation addedOperation) {
+		return !removedOperation.getName().equals(addedOperation.getName()) &&
+				(declaredOnceInBothVersions(classDiff, removedOperation.getName()) || declaredOnceInBothVersions(classDiff, addedOperation.getName()));
+	}
+
+	//an extracted method can take the name of a renamed method,
+	//i.e., getPathToJSBundleDir() -> getJSBundleDir() with the extracted getPathToJSBundleDir(target) (buck cfea606b)
+	private static boolean declaredOnceInBothVersions(UMLClassBaseDiff classDiff, String name) {
+		return classDiff.getOriginalClass().getOperations().stream().filter(operation -> operation.getName().equals(name)).count() == 1 &&
+				classDiff.getNextClass().getOperations().stream().filter(operation -> operation.getName().equals(name)).count() == 1 &&
+				classDiff.getNextClass().getOperations().stream().noneMatch(operation -> operation.getName().equals(name) && classDiff.extractedOperation(operation));
 	}
 
 	private boolean allowInference(UMLClassBaseDiff classDiff, UMLOperation removedOperation, UMLOperation addedOperation) {

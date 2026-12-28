@@ -5447,6 +5447,21 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
+	//a method with another name that only returns its parameter, mapped to the return of something else, is new,
+	//i.e., return globalScale; of IncrementGlobal(input) and return input; of GetNewSetValue(input) (Zinnia.Unity cea6537b TransformScaleMutator)
+	private static boolean onlyReturnsItsParameter(UMLOperationBodyMapper mapper) {
+		if(mapper.getContainer1().getName().equals(mapper.getContainer2().getName()) || !ExtractOperationDetection.onlyReturnedParameterExtracted(mapper)) {
+			return false;
+		}
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(UMLModelDiff.returnsVariable(mapping.getFragment1(), mapper.LANG1) &&
+					mapper.getContainer1().getParameterNameList().contains(mapping.getFragment1().getVariables().get(0).getString())) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	private void updateMapperSet(TreeSet<UMLOperationBodyMapper> mapperSet, UMLOperation removedOperation, UMLOperation addedOperation, int differenceInPosition) throws RefactoringMinerTimedOutException {
 		boolean mapperWithZeroNonMappedStatementsOrIdenticalMethodName = false;
 		for(UMLOperationBodyMapper mapper : mapperSet) {
@@ -5463,6 +5478,9 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, addedOperation, this);
+		if(onlyReturnsItsParameter(operationBodyMapper)) {
+			return;
+		}
 		List<AbstractCodeMapping> totalMappings = new ArrayList<AbstractCodeMapping>(operationBodyMapper.getMappings());
 		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
 			Set<Replacement> replacements = mapping.getReplacements();

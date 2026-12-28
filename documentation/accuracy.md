@@ -467,17 +467,17 @@ every refactoring reported by RefactoringMiner is validated against the source c
 and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
 The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
 
-As of **December 27, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 28, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2604  | 162  | 184  | 0.941  | 0.934|
+|**Total**|2604 | 155  | 184  | 0.944  | 0.934|
 |Extract Method|96  |  2  |  6  | 0.980  | 0.941|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
 |Move And Rename Attribute|17  |  3  |  8  | 0.850  | 0.680|
 |Replace Attribute| 0  |  1  |  1  | 0.000  | 0.000|
-|Rename Method|145  | 16  | 17  | 0.901  | 0.895|
+|Rename Method|145 | 10  | 17  | 0.935  | 0.895|
 |Inline Method|17  |  7  |  5  | 0.708  | 0.773|
 |Move Method|65  | 12  |  3  | 0.844  | 0.956|
 |Move And Rename Method|24  |  1  |  7  | 0.960  | 0.774|
@@ -496,7 +496,7 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 |Move And Inline Method| 4  |  0  |  2  | 1.000  | 0.667|
 |Extract Variable|40  |  7  |  3  | 0.851  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
-|Inline Variable|17  |  9  |  0  | 0.654  | 1.000|
+|Inline Variable|17  |  8  |  0  | 0.680  | 1.000|
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
 |Rename Variable|102  |  8  |  1  | 0.927  | 0.990|
 |Rename Parameter|51  |  4  | 10  | 0.927  | 0.836|

@@ -1,4 +1,28 @@
 [ {
   "repo" : "https://github.com/BurntSushi/ripgrep.git",
   "commit" : "6e527e9202f85a39ab2c4698636710204eb096e0"
+}, {
+  "repo" : "https://github.com/helix-editor/helix.git",
+  "commit" : "e42c1e7db5bdd249feb653cc27502db18bf1f3e7",
+  "src_files" : [
+    "helix-term/src/commands/typed.rs"
+  ]
+}, {
+  "repo" : "https://github.com/astral-sh/uv.git",
+  "commit" : "a43f5fd51c69b628576dce2eacb10567f0c25908",
+  "src_files" : [
+    "crates/uv-auth/src/middleware.rs"
+  ]
+}, {
+  "repo" : "https://github.com/anomalyco/opencode.git",
+  "commit" : "9b860751956244afd7acf53fc3529a2f209c0712",
+  "src_files" : [
+    "packages/process-daemon/src/daemon/server.rs"
+  ]
+}, {
+  "repo" : "https://github.com/tokio-rs/tokio.git",
+  "commit" : "6b3c90cc5898a0ac10f06b8e09593a00a09ce7be",
+  "src_files" : [
+    "tokio/src/runtime/scheduler/inject/rt_multi_thread.rs"
+  ]
 } ]

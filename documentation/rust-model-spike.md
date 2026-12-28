@@ -128,7 +128,7 @@ Steps:
   - A variable replaced with the variables destructured from its initializer, which were used as its members, is a Split Variable, and the reverse a Merge Variable, also when only the name of the call changes: `let envelope = read_frame(s)?;` → `let (token, request) = read_envelope(s)?;` (opencode 9b860751). The rule is in `ReplacementAlgorithm` and shared by all languages.
   - Deviations from tree-sitter-rust: see step 4 of the [parser spike](rust-parser-spike.md).
   - Check: for the 114 Rust commits of the sem-jiff dataset, the leaves on the lines that a line diff leaves unchanged should be mapped. 229,495 were not before these changes, 3,083 are not now; most of the rest are inside added, removed or moved code. The refactorings of these commits did not change, except for two new Split Variable in opencode 9b860751.
-  - Open: two equal `signature: Signature {` lines of helix e42c1e7d `typed.rs` are swapped (L2922, L3073), because ties between identical candidates are decided by their position in the whole file.
+  - Fixed (2026-12-28): two equal `signature: Signature {` lines of helix e42c1e7d `typed.rs` were swapped (L2922, L3073), because ties between identical candidates were decided by their position in the whole file. When both sides have the same number of identical subtrees, they are now matched in their order. `RustDiffTest` has this case and one each of uv, opencode and tokio.
 - [ ] 5. Commented-out and uncommented code (§7).
 - [x] 6. Macros in the model, and `#[cfg]` variants (§8).
 - [ ] 7. Dataset + `TestRustDatasetRefactorings` + `RustDiffTest` (§9).

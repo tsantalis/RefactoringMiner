@@ -21,6 +21,7 @@ public class UMLAnnotationDiff {
 	private boolean valueChanged = false;
 	private boolean valueRemoved = false;
 	private boolean valueAdded = false;
+	private boolean argumentsChanged = false;
 	private List<SimpleEntry<String, AbstractExpression>> removedMemberValuePairs;
 	private List<SimpleEntry<String, AbstractExpression>> addedMemberValuePairs;
 	private Map<SimpleEntry<String, AbstractExpression>, SimpleEntry<String, AbstractExpression>> matchedMemberValuePairsWithDifferentExpressions;
@@ -37,6 +38,7 @@ public class UMLAnnotationDiff {
 			typeNameChanged = true;
 		}
 		boolean equalArguments = removedAnnotation.argumentEquals(addedAnnotation) && (removedAnnotation.getArguments().size() > 0 || addedAnnotation.getArguments().size() > 0);
+		argumentsChanged = !removedAnnotation.argumentEquals(addedAnnotation);
 		AbstractExpression value1 = removedAnnotation.getValue();
 		AbstractExpression value2 = addedAnnotation.getValue();
 		if(value1 != null && value2 != null) {
@@ -109,7 +111,7 @@ public class UMLAnnotationDiff {
 	}
 
 	public boolean isEmpty() {
-		return !typeNameChanged && !valueChanged && !valueAdded && !valueRemoved &&
+		return !typeNameChanged && !valueChanged && !valueAdded && !valueRemoved && !argumentsChanged &&
 				removedMemberValuePairs.isEmpty() && addedMemberValuePairs.isEmpty() &&
 				matchedMemberValuePairsWithDifferentExpressions.isEmpty();
 	}

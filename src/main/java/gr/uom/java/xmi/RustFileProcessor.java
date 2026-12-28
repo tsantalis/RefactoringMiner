@@ -36,6 +36,7 @@ import extension.base.lang.rust.ast.RustAst.Meta;
 import extension.base.lang.rust.ast.RustAst.Type;
 import extension.umladapter.UMLAdapterUtil;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.RustMacroArguments;
 import gr.uom.java.xmi.decomposition.RustMacroArm;
@@ -995,10 +996,54 @@ public class RustFileProcessor {
 			addCondition(item, attr);
 			String name = attributeName(attr.meta());
 			if(name != null) {
-				annotations.add(new UMLAnnotation(name, location(attr, CodeElementType.ANNOTATION)));
+				annotations.add(annotation(name, attr));
 			}
 		}
 		return annotations;
+	}
+
+	private UMLAnnotation annotation(String name, Attr attr) {
+		LocationInfo locationInfo = location(attr, CodeElementType.ANNOTATION);
+		Meta meta = attr.meta();
+		while(meta instanceof RustAst.UnsafeMeta unsafeMeta) {
+			meta = unsafeMeta.meta();
+		}
+		List<RustSyntaxNode> arguments = attributeArguments(meta);
+		Map<String, AbstractExpression> memberValuePairs = new LinkedHashMap<>();
+		for(RustSyntaxNode argument : arguments) {
+			if(RustAst.cast(argument) instanceof RustAst.BinExpr pair && pair.opToken() != null && pair.opToken().kind() == SyntaxKind.EQ && pair.lhs() != null && pair.rhs() != null) {
+				memberValuePairs.put(canonicalText(pair.lhs().syntax()), annotationValue(pair.rhs().syntax(), CodeElementType.NORMAL_ANNOTATION_MEMBER_VALUE_PAIR));
+			}
+		}
+		if(!arguments.isEmpty() && memberValuePairs.size() == arguments.size()) {
+			return new UMLAnnotation(name, locationInfo, memberValuePairs, List.of());
+		}
+		return new UMLAnnotation(name, locationInfo, Map.of(), arguments.stream().map(argument -> annotationValue(argument, CodeElementType.SINGLE_MEMBER_ANNOTATION_VALUE)).toList());
+	}
+
+	private AbstractExpression annotationValue(RustSyntaxNode node, CodeElementType codeElementType) {
+		return RustVisitor.expression(sourceFolder, filePath, node, codeElementType, null, new HashMap<>(), fileContent, null);
+	}
+
+	//the value of #[doc = "a"], the condition of #[cfg(unix)], the condition and attributes of #[cfg_attr(unix, derive(A))], and the arguments of #[derive(Debug, Clone)],
+	//or all of them as one when they are not expressions, i.e., #[serde(type = "a")]
+	private List<RustSyntaxNode> attributeArguments(Meta meta) {
+		if(meta instanceof RustAst.KeyValueMeta keyValueMeta && keyValueMeta.expr() != null) {
+			return List.of(keyValueMeta.expr().syntax());
+		}
+		else if(meta instanceof RustAst.CfgMeta cfg && cfg.cfgPredicate() != null) {
+			return List.of(cfg.cfgPredicate().syntax());
+		}
+		else if(meta instanceof RustAst.CfgAttrMeta cfgAttr && cfgAttr.cfgPredicate() != null) {
+			List<RustSyntaxNode> arguments = new ArrayList<>(List.of(cfgAttr.cfgPredicate().syntax()));
+			cfgAttr.metas().forEach(conditional -> arguments.add(conditional.syntax()));
+			return arguments;
+		}
+		else if(meta instanceof RustAst.TokenTreeMeta tokenTreeMeta && tokenTreeMeta.tokenTree() != null) {
+			RustMacroArguments arguments = RustMacroArguments.of(tokenTreeMeta.syntax(), fileContent);
+			return arguments != null && arguments.open() != null && arguments.repeat() == null && arguments.guard() == null ? arguments.arguments() : List.of(tokenTreeMeta.tokenTree().syntax());
+		}
+		return List.of();
 	}
 
 	private String attributeName(Meta meta) {

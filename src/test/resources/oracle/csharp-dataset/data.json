@@ -3465,6 +3465,22 @@
         "validation": "TP",
         "detectionTools": "Manual",
         "validators": "Nikos"
+      },
+      {
+        "type": "Modify Attribute Annotation",
+        "description": "Modify Attribute Annotation @Range(0.01f, 1) to @Range(0f, 1) in attribute public WorldLocalNeckPositionBlend : float from class Leap.Unity.Preview.FarFieldInteractions.InferredBodyPositions",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Attribute Annotation",
+        "description": "Modify Attribute Annotation @Range(0.01f, 1) to @Range(0f, 1) in attribute public wristShoulderBlendAmount : float from class Leap.Unity.Preview.FarFieldInteractions.WristShoulderFarFieldRay",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },
@@ -23808,6 +23824,22 @@
         "validation": "TP",
         "detectionTools": "Manual",
         "validators": "Nikos"
+      },
+      {
+        "type": "Modify Class Annotation",
+        "description": "Modify Class Annotation @HarmonyPatch(typeof(FirstPersonItemHolder), \"Update\") to @HarmonyPatch(typeof(FirstPersonItemHolder), \"LateUpdate\") in class GTFO_VR_BepInEx.Core.InjectControllerAim",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Class Annotation",
+        "description": "Modify Class Annotation @HarmonyPatch(typeof(CrosshairGuiLayer), \"SetCrosshairAlpha\") to @HarmonyPatch(typeof(BulletWeapon), \"Fire\") in class GTFO_VR_BepInEx.Core.InjectAimSpreadInVR",
+        "comment": "follows the Rename Class InjectRemoveCrosshair to InjectAimSpreadInVR [ISSUE-77]",
+        "validation": "FP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

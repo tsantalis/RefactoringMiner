@@ -1343,6 +1343,42 @@ public class RustFileProcessorTest {
 		assertEquals(List.of(), refactorings(Map.of(FILE, changed), Map.of(FILE, empty)));
 	}
 
+	//the arguments of an attribute are its value when it has one, its pairs when all have a name, and otherwise a list
+	@Test
+	public void attributeArguments() throws Exception {
+		String before = """
+				#[derive(Debug, Clone)]
+				#[serde(rename_all = "kebab-case", default)]
+				#[serde(rename = "a", skip_serializing_if = "Option::is_none")]
+				#[serde(type = "b")]
+				struct Shape;
+
+				#[cfg(any(unix, windows))]
+				#[cfg_attr(unix, derive(Hash), allow(dead_code))]
+				#[doc = "text"]
+				#[unsafe(export_name = "q")]
+				#[test]
+				#[case(1, "a")]
+				#[case(2, "b")]
+				fn f() {}
+				""";
+		UMLModel model = new UMLModelASTReader(Map.of(FILE, before), Set.of(), false).getUmlModel();
+		List<String> annotations = new ArrayList<>();
+		for(UMLClass umlClass : model.getClassList()) {
+			umlClass.getAnnotations().forEach(annotation -> annotations.add(annotation.toString()));
+			umlClass.getOperations().forEach(operation -> operation.getAnnotations().forEach(annotation -> annotations.add(annotation.toString())));
+		}
+		assertEquals(Set.of("@derive(Debug, Clone)", "@serde(rename_all = \"kebab-case\", default)", "@serde(rename = \"a\", skip_serializing_if = \"Option::is_none\")", "@serde((type = \"b\"))",
+				"@cfg(any(unix, windows))", "@cfg_attr(unix, derive(Hash), allow(dead_code))", "@doc(\"text\")", "@export_name(\"q\")", "@test", "@case(1, \"a\")", "@case(2, \"b\")"), Set.copyOf(annotations));
+		assertEquals(11, annotations.size());
+		//the first case is removed, and the second one is not paired with it
+		String after = before.replace("Debug, Clone", "Debug, Clone, Copy").replace("#[case(1, \"a\")]\n", "").replace("any(unix, windows)", "unix");
+		assertEquals(Set.of("Modify Class Annotation\t@derive(Debug, Clone) to @derive(Debug, Clone, Copy) in class geo.shapes.Shape",
+				"Modify Method Annotation\t@cfg(any(unix, windows)) to @cfg(unix) in method private f() from class geo.shapes.__module__",
+				"Remove Method Annotation\t@case(1, \"a\") in method private f() from class geo.shapes.__module__"),
+				Set.copyOf(refactorings(Map.of(FILE, before), Map.of(FILE, after))));
+	}
+
 	//every type inside a type has its own location, and the operators applied on a type are in its list of operators
 	@Test
 	public void typesAreBuiltFromTheirNodes() throws Exception {

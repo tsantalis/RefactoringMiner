@@ -1,9 +1,11 @@
 package gr.uom.java.xmi.diff;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BiPredicate;
 
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -21,56 +23,14 @@ public class UMLAnnotationListDiff {
 		this.annotationDiffs = new LinkedHashSet<UMLAnnotationDiff>();
 		this.commonAnnotations = new LinkedHashSet<Pair<UMLAnnotation,UMLAnnotation>>();
 		Set<Pair<UMLAnnotation, UMLAnnotation>> matchedAnnotations = new LinkedHashSet<Pair<UMLAnnotation,UMLAnnotation>>();
-		for(UMLAnnotation annotation1 : annotations1) {
-			boolean found = false;
-			for(UMLAnnotation annotation2 : annotations2) {
-				if(annotation1.equals(annotation2)) {
-					matchedAnnotations.add(Pair.of(annotation1, annotation2));
-					found = true;
-					break;
-				}
-			}
-			if(!found) {
-				for(UMLAnnotation annotation2 : annotations2) {
-					if(annotation1.getTypeName().equals(annotation2.getTypeName()) && !alreadyMatchedAnnotation2(annotation2, matchedAnnotations)) {
-						matchedAnnotations.add(Pair.of(annotation1, annotation2));
-						found = true;
-						break;
-					}
-					if(matchedAnnotations.contains(Pair.of(annotation1, annotation2))) {
-						found = true;
-					}
-				}
-			}
-			if(!found) {
-				removedAnnotations.add(annotation1);
-			}
-		}
-		for(UMLAnnotation annotation2 : annotations2) {
-			boolean found = false;
-			for(UMLAnnotation annotation1 : annotations1) {
-				if(annotation1.equals(annotation2)) {
-					matchedAnnotations.add(Pair.of(annotation1, annotation2));
-					found = true;
-					break;
-				}
-			}
-			if(!found) {
-				for(UMLAnnotation annotation1 : annotations1) {
-					if(annotation1.getTypeName().equals(annotation2.getTypeName()) && !alreadyMatchedAnnotation1(annotation1, matchedAnnotations)) {
-						matchedAnnotations.add(Pair.of(annotation1, annotation2));
-						found = true;
-						break;
-					}
-					if(matchedAnnotations.contains(Pair.of(annotation1, annotation2))) {
-						found = true;
-					}
-				}
-			}
-			if(!found) {
-				addedAnnotations.add(annotation2);
-			}
-		}
+		//the equal annotations are paired first, so that a removed annotation is not paired with the next one of the same type,
+		//i.e., #[case(1)] removed from #[case(1)] #[case(2)] with #[case(2)]
+		List<UMLAnnotation> unmatchedAnnotations1 = new ArrayList<UMLAnnotation>(annotations1);
+		List<UMLAnnotation> unmatchedAnnotations2 = new ArrayList<UMLAnnotation>(annotations2);
+		pairAnnotations(unmatchedAnnotations1, unmatchedAnnotations2, UMLAnnotation::equals, matchedAnnotations);
+		pairAnnotations(unmatchedAnnotations1, unmatchedAnnotations2, (annotation1, annotation2) -> annotation1.getTypeName().equals(annotation2.getTypeName()), matchedAnnotations);
+		removedAnnotations.addAll(unmatchedAnnotations1);
+		addedAnnotations.addAll(unmatchedAnnotations2);
 		//the annotations whose type names differ only in the qualifier, i.e., the Python decorators @app.get("/") -> @application.get("/") after the renamed app,
 		//when each one is the only candidate of the other
 		for(UMLAnnotation annotation1 : new ArrayList<>(removedAnnotations)) {
@@ -107,22 +67,23 @@ public class UMLAnnotationListDiff {
 		return typeName.contains(".") ? typeName.substring(typeName.lastIndexOf('.') + 1) : typeName;
 	}
 
-	private static boolean alreadyMatchedAnnotation1(UMLAnnotation annotation1, Set<Pair<UMLAnnotation, UMLAnnotation>> matchedAnnotations) {
-		for(Pair<UMLAnnotation, UMLAnnotation> pair : matchedAnnotations) {
-			if(pair.getLeft().equals(annotation1)) {
-				return true;
+	//pairs each annotation with the first one of the other version satisfying the relation, and removes both from the unmatched ones
+	private static void pairAnnotations(List<UMLAnnotation> unmatchedAnnotations1, List<UMLAnnotation> unmatchedAnnotations2, BiPredicate<UMLAnnotation, UMLAnnotation> relation,
+			Set<Pair<UMLAnnotation, UMLAnnotation>> matchedAnnotations) {
+		Iterator<UMLAnnotation> iterator1 = unmatchedAnnotations1.iterator();
+		while(iterator1.hasNext()) {
+			UMLAnnotation annotation1 = iterator1.next();
+			Iterator<UMLAnnotation> iterator2 = unmatchedAnnotations2.iterator();
+			while(iterator2.hasNext()) {
+				UMLAnnotation annotation2 = iterator2.next();
+				if(relation.test(annotation1, annotation2)) {
+					matchedAnnotations.add(Pair.of(annotation1, annotation2));
+					iterator1.remove();
+					iterator2.remove();
+					break;
+				}
 			}
 		}
-		return false;
-	}
-
-	private static boolean alreadyMatchedAnnotation2(UMLAnnotation annotation2, Set<Pair<UMLAnnotation, UMLAnnotation>> matchedAnnotations) {
-		for(Pair<UMLAnnotation, UMLAnnotation> pair : matchedAnnotations) {
-			if(pair.getRight().equals(annotation2)) {
-				return true;
-			}
-		}
-		return false;
 	}
 
 	public Set<UMLAnnotation> getRemovedAnnotations() {

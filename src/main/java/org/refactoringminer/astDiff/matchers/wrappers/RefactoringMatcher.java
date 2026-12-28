@@ -16,6 +16,7 @@ import org.refactoringminer.astDiff.matchers.statement.ObjectTypeMatcher;
 import org.refactoringminer.astDiff.models.ExtendedMultiMappingStore;
 import org.refactoringminer.astDiff.models.OptimizationData;
 import org.refactoringminer.astDiff.utils.Constants;
+import org.refactoringminer.astDiff.utils.Helpers;
 import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
 import org.refactoringminer.util.PathFileUtils;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
@@ -619,8 +620,14 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
         Constants LANG2 = new Constants(annotationAfter.getLocationInfo().getFilePath());
         Tree srcAnnotationTree = TreeUtilFunctions.findByLocationInfo(srcTree, annotationBefore.getLocationInfo(),LANG1);
         Tree dstAnnotationTree = TreeUtilFunctions.findByLocationInfo(dstTree, annotationAfter.getLocationInfo(),LANG2);
-        if (srcAnnotationTree != null & dstAnnotationTree != null)
+        if (srcAnnotationTree != null && dstAnnotationTree != null) {
             new BasicTreeMatcher(LANG1, LANG2).match(srcAnnotationTree,dstAnnotationTree, mappingStore);
+            Helpers.matchAttributeLists(srcAnnotationTree, dstAnnotationTree, LANG1, LANG2, mappingStore);
+            //the annotation that is the only modifier, found by its location as the modifiers, i.e., @Test -> @Test(expected = Exception::class) in Kotlin
+            if (srcAnnotationTree.getType().name.equals(LANG1.MODIFIERS) && dstAnnotationTree.getType().name.equals(LANG2.MODIFIERS) &&
+                    srcAnnotationTree.getChildren().size() == 1 && dstAnnotationTree.getChildren().size() == 1 && srcAnnotationTree.getChild(0).hasSameType(dstAnnotationTree.getChild(0)))
+                mappingStore.addMapping(srcAnnotationTree.getChild(0), dstAnnotationTree.getChild(0));
+        }
         mappingStore.addMapping(srcAnnotationTree,dstAnnotationTree);
     }
 

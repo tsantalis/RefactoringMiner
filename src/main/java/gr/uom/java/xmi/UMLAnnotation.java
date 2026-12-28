@@ -113,6 +113,19 @@ public class UMLAnnotation implements Serializable, LocationInfoProvider {
 		this.LANG = PathFileUtils.getLang(locationInfo.getFilePath());
 	}
 
+	//a Rust attribute, whose arguments are its pairs when all have a name, i.e., #[serde(rename = "a", default = "b")], its value when it has one, i.e., #[doc = "a"], #[cfg(unix)] and
+	//#[derive(Debug)], and otherwise a list, i.e., #[derive(Debug, Clone)] and #[arg(long, env = "A")]
+	public UMLAnnotation(String typeName, LocationInfo locationInfo, Map<String, AbstractExpression> memberValuePairs, List<AbstractExpression> arguments) {
+		this(typeName, locationInfo);
+		this.memberValuePairs.putAll(memberValuePairs);
+		if(arguments.size() == 1) {
+			this.value = arguments.get(0);
+		}
+		else {
+			this.arguments.addAll(arguments);
+		}
+	}
+
 	public String getTypeName() {
 		return typeName;
 	}

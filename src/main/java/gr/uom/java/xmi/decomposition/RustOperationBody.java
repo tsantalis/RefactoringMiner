@@ -156,6 +156,12 @@ public class RustOperationBody extends OperationBody {
 					declaredInBlock.computeIfAbsent(declaration.getVariableName(), k -> new ArrayList<>()).add(declaration);
 				}
 			}
+			else if(statement.kind() == SyntaxKind.CONST || statement.kind() == SyntaxKind.STATIC) {
+				VariableDeclaration declaration = processConstant(parent, statement, blockEnd);
+				if(declaration != null) {
+					declaredInBlock.computeIfAbsent(declaration.getVariableName(), k -> new ArrayList<>()).add(declaration);
+				}
+			}
 			else {
 				processStatement(parent, statement);
 			}
@@ -217,6 +223,39 @@ public class RustOperationBody extends OperationBody {
 			processStatement(parent, let.letElse().blockExpr().syntax());
 		}
 		return declarations;
+	}
+
+	//const MAX: usize = 10; or static mut COUNT: u32 = 0; in a body, a local variable, final unless static mut; const _: () = …; declares none
+	private VariableDeclaration processConstant(CompositeStatementObject parent, RustSyntaxNode statement, int blockEnd) {
+		assignComments(parent);
+		RustAst.Const constant = RustAst.cast(statement, RustAst.Const.class);
+		RustAst.Static staticItem = RustAst.cast(statement, RustAst.Static.class);
+		RustAst.Name name = constant != null ? constant.name() : staticItem.name();
+		RustAst.Type type = constant != null ? constant.ty() : staticItem.ty();
+		RustAst.Expr initializer = constant != null ? constant.body() : staticItem.body();
+		if(initializer != null) {
+			processValue(parent, initializer.syntax());
+		}
+		StatementObject child = leaf(parent, statement, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
+		VariableDeclaration declaration = null;
+		if(name != null) {
+			int start = name.syntax().start();
+			int end = initializer != null ? initializer.syntax().end() : type != null ? type.syntax().end() : name.syntax().end();
+			declaration = new VariableDeclaration(filePath, fileContent.substring(start, name.syntax().end()),
+					type != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, type) : new InferredType(),
+					new LocationInfo(sourceFolder, filePath, start, end - start, end, CodeElementType.VARIABLE_DECLARATION_STATEMENT, fileContent),
+					blockEnd, constant != null || staticItem.mutToken() == null, new ArrayList<>(), new ArrayList<>());
+			if(initializer != null) {
+				declaration.setInitializer(RustVisitor.expression(sourceFolder, filePath, initializer.syntax(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER,
+						container, activeVariableDeclarations, fileContent, items));
+			}
+			child.addVariableDeclaration(declaration);
+		}
+		addStatementInVariableScopes(child);
+		if(declaration != null) {
+			addAllInActiveVariableDeclarations(List.of(declaration));
+		}
+		return declaration;
 	}
 
 	//the scope of a binding of the let at the index ends with the next let of the same name in the block, which is in its scope, i.e., let x = x + 1

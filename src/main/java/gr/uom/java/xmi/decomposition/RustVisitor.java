@@ -60,7 +60,7 @@ public class RustVisitor implements ExpressionElements {
 			SyntaxKind.SLASHEQ, SyntaxKind.PERCENTEQ, SyntaxKind.AMPEQ, SyntaxKind.PIPEEQ, SyntaxKind.CARETEQ, SyntaxKind.SHLEQ, SyntaxKind.SHREQ);
 	//the items a body may declare, which are not visited as parts of its statements
 	static final Set<SyntaxKind> ITEMS = EnumSet.of(SyntaxKind.FN, SyntaxKind.STRUCT, SyntaxKind.ENUM, SyntaxKind.UNION, SyntaxKind.TRAIT, SyntaxKind.IMPL,
-			SyntaxKind.USE, SyntaxKind.CONST, SyntaxKind.STATIC, SyntaxKind.TYPE_ALIAS, SyntaxKind.MODULE, SyntaxKind.MACRO_RULES, SyntaxKind.MACRO_DEF,
+			SyntaxKind.USE, SyntaxKind.TYPE_ALIAS, SyntaxKind.MODULE, SyntaxKind.MACRO_RULES, SyntaxKind.MACRO_DEF,
 			SyntaxKind.EXTERN_BLOCK, SyntaxKind.EXTERN_CRATE);
 
 	public RustVisitor(String sourceFolder, String filePath, VariableDeclarationContainer container, Map<String, Set<VariableDeclaration>> activeVariableDeclarations,
@@ -91,6 +91,7 @@ public class RustVisitor implements ExpressionElements {
 		}
 		switch(kind) {
 			case CLOSURE_EXPR -> closure(node);
+			case CONST, STATIC -> constant(node);
 			case BLOCK_EXPR -> {
 				if(isLambdaBlock(node)) {
 					lambdaBlock(node);
@@ -179,6 +180,16 @@ public class RustVisitor implements ExpressionElements {
 				visit(child);
 			}
 		}
+	}
+
+	//a const or static declared in a body, with its name as a variable, as for the binding of a let
+	private void constant(RustSyntaxNode node) {
+		for(RustSyntaxNode child : node.children()) {
+			if(child.kind() == SyntaxKind.NAME) {
+				variables.add(leaf(child, CodeElementType.SIMPLE_NAME));
+			}
+		}
+		visitChildren(node);
 	}
 
 	private void closure(RustSyntaxNode node) {

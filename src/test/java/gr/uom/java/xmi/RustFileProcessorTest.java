@@ -854,6 +854,31 @@ public class RustFileProcessorTest {
 				.filter(CompositeStatementObjectMapping.class::isInstance).map(m -> m.getFragment1().getString().strip() + " -> " + m.getFragment2().getString().strip()).toList();
 	}
 
+	//a const or static declared in a body is a local variable, final unless static mut
+	@Test
+	public void constantsInBodiesAreLocalVariables() throws Exception {
+		String before = """
+				fn area(x: usize) -> usize {
+				    const MAX: usize = 10;
+				    static mut COUNT: u32 = 0;
+				    const _: () = check();
+				    send(x, MAX);
+				    x * 2
+				}
+				""";
+		UMLOperation area = model(Map.of(FILE, before)).getClassList().get(0).getOperations().get(0);
+		assertEquals(List.of("const MAX: usize = 10;", "static mut COUNT: u32 = 0;", "const _: () = check();", "send(x, MAX);"),
+				area.getBody().getCompositeStatement().getStatements().stream().map(statement -> statement.getString().strip()).toList());
+		assertEquals(List.of("MAX : usize final true", "COUNT : u32 final false"),
+				area.getAllVariableDeclarations().stream().filter(v -> !v.isParameter()).map(v -> v + " final " + v.isFinal()).toList());
+		String method = " in method private area(x usize) : usize from class geo.shapes.__module__";
+		assertEquals(List.of("Rename Variable\tMAX : usize to LIMIT : usize" + method),
+				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("MAX", "LIMIT"))));
+		String inlined = before.replace("    const MAX: usize = 10;\n", "").replace("MAX", "10");
+		assertEquals(List.of("Inline Variable\tMAX : usize" + method), refactorings(Map.of(FILE, before), Map.of(FILE, inlined)));
+		assertEquals(List.of("Extract Variable\tMAX : usize" + method), refactorings(Map.of(FILE, inlined), Map.of(FILE, before)));
+	}
+
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }
 	@Test
 	public void variableOfTheTailIsInlined() throws Exception {

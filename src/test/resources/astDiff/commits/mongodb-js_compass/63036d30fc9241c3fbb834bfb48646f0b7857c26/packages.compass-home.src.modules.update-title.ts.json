@@ -751,23 +751,12 @@
   "secondType" : "identifier",
   "firstLabel" : "namespace",
   "secondLabel" : "namespace",
-  "firstParentType" : "unary_expression",
-  "secondParentType" : "arguments",
-  "firstPos" : 253,
-  "secondPos" : 203,
-  "firstEndPos" : 262,
-  "secondEndPos" : 212
-}, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
-  "firstLabel" : "namespace",
-  "secondLabel" : "namespace",
   "firstParentType" : "member_expression",
-  "secondParentType" : "ternary_expression",
+  "secondParentType" : "arguments",
   "firstPos" : 267,
-  "secondPos" : 186,
+  "secondPos" : 203,
   "firstEndPos" : 276,
-  "secondEndPos" : 195
+  "secondEndPos" : 212
 }, {
   "firstType" : "property_identifier",
   "secondType" : "property_identifier",

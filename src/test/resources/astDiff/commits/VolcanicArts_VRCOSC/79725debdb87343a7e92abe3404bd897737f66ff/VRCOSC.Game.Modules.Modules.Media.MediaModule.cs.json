@@ -2606,6 +2606,28 @@
   "firstEndPos" : 1392,
   "secondEndPos" : 1281
 }, {
+  "firstType" : "argument",
+  "secondType" : "argument",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "argument_list",
+  "secondParentType" : "argument_list",
+  "firstPos" : 1393,
+  "secondPos" : 1282,
+  "firstEndPos" : 1410,
+  "secondEndPos" : 1296
+}, {
+  "firstType" : "string_literal",
+  "secondType" : "string_literal",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "argument",
+  "secondParentType" : "argument",
+  "firstPos" : 1393,
+  "secondPos" : 1282,
+  "firstEndPos" : 1410,
+  "secondEndPos" : 1296
+}, {
   "firstType" : "\"",
   "secondType" : "\"",
   "firstLabel" : "\"",
@@ -2617,6 +2639,17 @@
   "firstEndPos" : 1394,
   "secondEndPos" : 1283
 }, {
+  "firstType" : "string_literal_content",
+  "secondType" : "string_literal_content",
+  "firstLabel" : "Continuous Show",
+  "secondLabel" : "ChatBox Mode",
+  "firstParentType" : "string_literal",
+  "secondParentType" : "string_literal",
+  "firstPos" : 1394,
+  "secondPos" : 1283,
+  "firstEndPos" : 1409,
+  "secondEndPos" : 1295
+}, {
   "firstType" : "\"",
   "secondType" : "\"",
   "firstLabel" : "\"",
@@ -2624,9 +2657,9 @@
   "firstParentType" : "string_literal",
   "secondParentType" : "string_literal",
   "firstPos" : 1409,
-  "secondPos" : 1298,
+  "secondPos" : 1295,
   "firstEndPos" : 1410,
-  "secondEndPos" : 1299
+  "secondEndPos" : 1296
 }, {
   "firstType" : ",",
   "secondType" : ",",
@@ -2639,6 +2672,28 @@
   "firstEndPos" : 1411,
   "secondEndPos" : 1297
 }, {
+  "firstType" : "argument",
+  "secondType" : "argument",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "argument_list",
+  "secondParentType" : "argument_list",
+  "firstPos" : 1412,
+  "secondPos" : 1298,
+  "firstEndPos" : 1526,
+  "secondEndPos" : 1358
+}, {
+  "firstType" : "string_literal",
+  "secondType" : "string_literal",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "argument",
+  "secondParentType" : "argument",
+  "firstPos" : 1412,
+  "secondPos" : 1298,
+  "firstEndPos" : 1526,
+  "secondEndPos" : 1358
+}, {
   "firstType" : "\"",
   "secondType" : "\"",
   "firstLabel" : "\"",
@@ -2646,9 +2701,20 @@
   "firstParentType" : "string_literal",
   "secondParentType" : "string_literal",
   "firstPos" : 1412,
-  "secondPos" : 1295,
+  "secondPos" : 1298,
   "firstEndPos" : 1413,
-  "secondEndPos" : 1296
+  "secondEndPos" : 1299
+}, {
+  "firstType" : "string_literal_content",
+  "secondType" : "string_literal_content",
+  "firstLabel" : "Should the ChatBox always be showing the song's details? If you want to show the current time, this should be on",
+  "secondLabel" : "Should this module display every X seconds or always show?",
+  "firstParentType" : "string_literal",
+  "secondParentType" : "string_literal",
+  "firstPos" : 1413,
+  "secondPos" : 1299,
+  "firstEndPos" : 1525,
+  "secondEndPos" : 1357
 }, {
   "firstType" : "\"",
   "secondType" : "\"",

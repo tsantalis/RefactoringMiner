@@ -39617,9 +39617,9 @@
   "firstParentType" : "arguments",
   "secondParentType" : "call_expression",
   "firstPos" : 22643,
-  "secondPos" : 24117,
+  "secondPos" : 24064,
   "firstEndPos" : 22679,
-  "secondEndPos" : 24138
+  "secondEndPos" : 24101
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
@@ -39628,63 +39628,8 @@
   "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
   "firstPos" : 22643,
-  "secondPos" : 24117,
+  "secondPos" : 24064,
   "firstEndPos" : 22657,
-  "secondEndPos" : 24131
-}, {
-  "firstType" : ".",
-  "secondType" : ".",
-  "firstLabel" : ".",
-  "secondLabel" : ".",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 22657,
-  "secondPos" : 24131,
-  "firstEndPos" : 22658,
-  "secondEndPos" : 24132
-}, {
-  "firstType" : "property_identifier",
-  "secondType" : "property_identifier",
-  "firstLabel" : "_crossSigningVerified",
-  "secondLabel" : "isTofu",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 22658,
-  "secondPos" : 24132,
-  "firstEndPos" : 22679,
-  "secondEndPos" : 24138
-}, {
-  "firstType" : ",",
-  "secondType" : ",",
-  "firstLabel" : ",",
-  "secondLabel" : ",",
-  "firstParentType" : "arguments",
-  "secondParentType" : "arguments",
-  "firstPos" : 22679,
-  "secondPos" : 24140,
-  "firstEndPos" : 22680,
-  "secondEndPos" : 24141
-}, {
-  "firstType" : "member_expression",
-  "secondType" : "member_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "arguments",
-  "secondParentType" : "call_expression",
-  "firstPos" : 22693,
-  "secondPos" : 24064,
-  "firstEndPos" : 22713,
-  "secondEndPos" : 24101
-}, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
-  "firstLabel" : "userTrustLevel",
-  "secondLabel" : "userTrustLevel",
-  "firstParentType" : "member_expression",
-  "secondParentType" : "member_expression",
-  "firstPos" : 22693,
-  "secondPos" : 24064,
-  "firstEndPos" : 22707,
   "secondEndPos" : 24078
 }, {
   "firstType" : ".",
@@ -39693,20 +39638,20 @@
   "secondLabel" : ".",
   "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
-  "firstPos" : 22707,
+  "firstPos" : 22657,
   "secondPos" : 24078,
-  "firstEndPos" : 22708,
+  "firstEndPos" : 22658,
   "secondEndPos" : 24079
 }, {
   "firstType" : "property_identifier",
   "secondType" : "property_identifier",
-  "firstLabel" : "_tofu",
+  "firstLabel" : "_crossSigningVerified",
   "secondLabel" : "isCrossSigningVerified",
   "firstParentType" : "member_expression",
   "secondParentType" : "member_expression",
-  "firstPos" : 22708,
+  "firstPos" : 22658,
   "secondPos" : 24079,
-  "firstEndPos" : 22713,
+  "firstEndPos" : 22679,
   "secondEndPos" : 24101
 }, {
   "firstType" : ",",
@@ -39715,10 +39660,65 @@
   "secondLabel" : ",",
   "firstParentType" : "arguments",
   "secondParentType" : "arguments",
-  "firstPos" : 22713,
+  "firstPos" : 22679,
   "secondPos" : 24103,
-  "firstEndPos" : 22714,
+  "firstEndPos" : 22680,
   "secondEndPos" : 24104
+}, {
+  "firstType" : "member_expression",
+  "secondType" : "member_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "arguments",
+  "secondParentType" : "call_expression",
+  "firstPos" : 22693,
+  "secondPos" : 24117,
+  "firstEndPos" : 22713,
+  "secondEndPos" : 24138
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "userTrustLevel",
+  "secondLabel" : "userTrustLevel",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 22693,
+  "secondPos" : 24117,
+  "firstEndPos" : 22707,
+  "secondEndPos" : 24131
+}, {
+  "firstType" : ".",
+  "secondType" : ".",
+  "firstLabel" : ".",
+  "secondLabel" : ".",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 22707,
+  "secondPos" : 24131,
+  "firstEndPos" : 22708,
+  "secondEndPos" : 24132
+}, {
+  "firstType" : "property_identifier",
+  "secondType" : "property_identifier",
+  "firstLabel" : "_tofu",
+  "secondLabel" : "isTofu",
+  "firstParentType" : "member_expression",
+  "secondParentType" : "member_expression",
+  "firstPos" : 22708,
+  "secondPos" : 24132,
+  "firstEndPos" : 22713,
+  "secondEndPos" : 24138
+}, {
+  "firstType" : ",",
+  "secondType" : ",",
+  "firstLabel" : ",",
+  "secondLabel" : ",",
+  "firstParentType" : "arguments",
+  "secondParentType" : "arguments",
+  "firstPos" : 22713,
+  "secondPos" : 24140,
+  "firstEndPos" : 22714,
+  "secondEndPos" : 24141
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",

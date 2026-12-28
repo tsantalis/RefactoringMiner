@@ -263,9 +263,12 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 		List<ScoredMapping> ambiguousList = new ArrayList<>(initialCapacity(ambiguousMappingCount));
 		long order = 0;
 		for (AmbiguousGroup ambiguousGroup : ambiguousGroups) {
+			Map<Tree, Integer> srcRanks = ranks(ambiguousGroup.srcs);
+			Map<Tree, Integer> dstRanks = ranks(ambiguousGroup.dsts);
+			boolean sameNumber = srcRanks.size() == dstRanks.size();
 			for (Tree asrc : ambiguousGroup.srcs)
 				for (Tree adst : ambiguousGroup.dsts)
-					ambiguousList.add(scoredMappingFactory.score(asrc, adst, order++));
+					ambiguousList.add(scoredMappingFactory.score(asrc, adst, sameNumber && srcRanks.get(asrc).equals(dstRanks.get(adst)), order++));
 		}
 		Set<Tree> srcIgnored = new HashSet<>();
 		Set<Tree> dstIgnored = new HashSet<>();
@@ -274,6 +277,16 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 			ambiguousLeafModification(ambiguousList,srcIgnored,dstIgnored);
 		// Select the best ambiguous mappings
 		retainBestScoredMapping(ambiguousList, srcIgnored, dstIgnored);
+	}
+
+	//the order of the identical subtrees in the source code
+	private static Map<Tree, Integer> ranks(Set<Tree> identicalTrees) {
+		List<Tree> trees = new ArrayList<>(identicalTrees);
+		trees.sort(Comparator.comparingInt(Tree::getPos));
+		Map<Tree, Integer> ranks = new HashMap<>();
+		for (Tree tree : trees)
+			ranks.put(tree, ranks.size());
+		return ranks;
 	}
 
 	private int initialCapacity(long mappingCount) {
@@ -390,14 +403,14 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 		private final ScoredMappingFactory factory;
 		private boolean wrappedSiblingsSimilarityComputed;
 		private double wrappedSiblingsSimilarity;
-		private final boolean hasFollowingIdenticalSibling;
+		private final boolean sameOrder;
 		private final int srcPosition;
 		private final int dstPosition;
 		private final long order;
 
 		private ScoredMapping(Tree first, Tree second, double siblingsSimilarity, double parentsSimilarity,
 							  double parentPositionDistance, int absolutePositionDistance, int neighborAnchorScore, int distantAnchorScore,
-							  ScoredMappingFactory factory, boolean hasFollowingIdenticalSibling, long order) {
+							  ScoredMappingFactory factory, boolean sameOrder, long order) {
 			this.first = first;
 			this.second = second;
 			this.siblingsSimilarity = siblingsSimilarity;
@@ -407,7 +420,7 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 			this.neighborAnchorScore = neighborAnchorScore;
 			this.distantAnchorScore = distantAnchorScore;
 			this.factory = factory;
-			this.hasFollowingIdenticalSibling = hasFollowingIdenticalSibling;
+			this.sameOrder = sameOrder;
 			this.srcPosition = first.getPos();
 			this.dstPosition = second.getPos();
 			this.order = order;
@@ -438,21 +451,16 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 			//i.e., e.rotationRate in e.rotationRate.alpha -> e.rotationRate in e.rotationRate!.alpha, where alpha is mapped next to the non-null expression
 			result = Double.compare(other.wrappedSiblingsSimilarity(), wrappedSiblingsSimilarity());
 			if (result != 0) return result;
-			//an exact absolute-position match can be a pure coincidence between two unrelated trees
-			//when the src side has multiple identical siblings (e.g. repeated isomorphic statements/calls
-			//in the same list): the global traversal index is not a reliable disambiguator there, so this
-			//short-circuit is skipped in that case and the position-distance metrics below decide instead.
-			//It is a property of each candidate, so that the order is consistent: requiring both candidates to have no following identical sibling
-			//made it cyclic for candidates with and without one, i.e., the ~0u entries of a list of offsets, and the sort failed
-			boolean thisTrustedExact = !hasFollowingIdenticalSibling && absolutePositionDistance == 0;
-			boolean otherTrustedExact = !other.hasFollowingIdenticalSibling && other.absolutePositionDistance == 0;
-			if (thisTrustedExact != otherTrustedExact)
-				return thisTrustedExact ? -1 : 1;
 			//when the parents of the candidates contain no mapped node, the siblings similarity is compared at the nearest ancestors containing one,
 			//i.e., the dots of context.GetMangler() in both branches of c ? context.GetMangler().Mangle(e) : context.GetMangler().Mangle(d),
 			//whose branches are told apart by the arguments (e) and (d) mapped with their counterparts (bitwarden server 26057c62)
 			result = Double.compare(other.mappedAncestorsSimilarity(), mappedAncestorsSimilarity());
 			if (result != 0) return result;
+			//when both sides have the same number of identical subtrees, the k-th one on the left side corresponds to the k-th one on the right side,
+			//i.e., the two base_url_1.clone() of url: SafeUrl::from_url(base_url_1.clone()), root_url: SafeUrl::from_url(base_url_1.clone()),
+			//whose positions in their parents change when the calls around them are removed (uv a43f5fd5 middleware.rs)
+			if (sameOrder != other.sameOrder)
+				return sameOrder ? -1 : 1;
 			result = Double.compare(parentPositionDistance, other.parentPositionDistance);
 			if (result != 0) return result;
 			result = Integer.compare(absolutePositionDistance, other.absolutePositionDistance);
@@ -566,7 +574,7 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 			return tree.getMetrics().size - 1;
 		}
 
-		private ScoredMapping score(Tree src, Tree dst, long order) {
+		private ScoredMapping score(Tree src, Tree dst, boolean sameOrder, long order) {
 			return new ScoredMapping(src, dst,
 					siblingsSimilarity(src.getParent(), dst.getParent()),
 					parentsSimilarity(src, dst),
@@ -575,33 +583,8 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 					neighborAnchorScore(src, dst),
 					distantAnchorScore(src, dst),
 					this,
-					hasFollowingIdenticalSibling(src),
+					sameOrder,
 					order);
-		}
-
-		//true when a later sibling under src's immediate parent is structurally identical (same hash) to
-		//src itself, e.g. repeated isomorphic calls/statements in the same list; such repetition is exactly
-		//what makes a coincidental exact-position match across src/dst unreliable as a disambiguator.
-		//Leaves (e.g. punctuation like repeated commas in an argument list) are excluded: they trivially
-		//share a hash with every sibling of the same label, yet their exact position is normally the
-		//correct and stable disambiguator, so flagging them here would defeat the exact-tie short-circuit
-		//far more often than the genuine repeated-subtree case this guard targets.
-		private boolean hasFollowingIdenticalSibling(Tree src) {
-			if (src.getChildren().isEmpty()) {
-				return false;
-			}
-			Tree parent = src.getParent();
-			if (parent == null) {
-				return false;
-			}
-			List<Tree> siblings = parent.getChildren();
-			int index = parent.getChildPosition(src);
-			for (int i = index + 1; i < siblings.size(); i++) {
-				if (siblings.get(i).getMetrics().hash == src.getMetrics().hash) {
-					return true;
-				}
-			}
-			return false;
 		}
 
 		//+1/-1 per immediate sibling (previous and next) whose own mapping is already established:

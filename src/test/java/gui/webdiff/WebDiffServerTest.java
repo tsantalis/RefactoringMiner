@@ -231,6 +231,7 @@ public class WebDiffServerTest {
 	void staticResourcesAreServedFromTheClasspath() throws Exception {
 		assertResource("/dist/monaco.css", "text/css");
 		assertResource("/dist/monaco.js", "javascript");
+		assertResource("/dist/connectors.js", "javascript");
 		assertResource("/dist/icons8-file-edit.svg", "image/svg+xml");
 		assertResource("/monaco/min/vs/loader.js", "javascript");
 		assertResource("/favicon.ico", "icon");

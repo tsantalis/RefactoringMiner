@@ -130,6 +130,7 @@ public class MonacoView extends AbstractDiffView implements Renderable {
                     .macros().javascript("/dist/utils.js")
                     .macros().javascript("/dist/folding.js")
                     .macros().javascript("/dist/decorations.js")
+                    .macros().javascript("/dist/connectors.js")
                     .macros().javascript("/dist/pr-utils.js")
                     .macros().javascript("/dist/monaco-cdn.js")
                     .macros().javascript("/dist/monaco.js")

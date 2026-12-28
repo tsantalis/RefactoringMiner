@@ -155,3 +155,67 @@ border-radius: 4px;
 .inline-comment.info     { border-left-color: #6c757d; }
 .inline-comment strong   { color: #111; }
 
+/*the strip between the two editors with the bands connecting their moved code, see connectors.js*/
+.with-connectors {
+	flex-wrap: nowrap;
+}
+
+.with-connectors > .col-6 {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.connectors {
+	position: relative;
+}
+
+.connectors svg {
+	position: absolute;
+	left: 0;
+	overflow: hidden;
+}
+
+.connector {
+	cursor: pointer;
+}
+
+.connector-area {
+	fill: currentColor;
+	fill-opacity: 0.25;
+	stroke: currentColor;
+	stroke-opacity: 0.6;
+	stroke-width: 1;
+}
+
+.connector:hover .connector-area, .connector.active .connector-area {
+	fill-opacity: 0.5;
+	stroke-opacity: 1;
+}
+
+.connector-moved .connector-area {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.connector-moved:hover .connector-area, .connector-moved.active .connector-area {
+	visibility: visible;
+}
+
+.connector-line {
+	fill: none;
+	stroke: currentColor;
+	stroke-opacity: 0.7;
+	stroke-width: 1.5;
+}
+
+.connector-moved:hover .connector-line, .connector-moved.active .connector-line {
+	stroke-opacity: 1;
+	stroke-width: 2;
+}
+
+.connector-target {
+	fill: none;
+	stroke: transparent;
+	stroke-width: 8;
+	pointer-events: stroke;
+}

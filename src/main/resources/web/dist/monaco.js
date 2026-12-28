@@ -60,6 +60,7 @@ function mymonaco(config) {
             Promise.resolve(monaco.editor.create(leftContainer, getEditorOptions(config, config.left.content, config.file))),
             Promise.resolve(monaco.editor.create(rightContainer, getEditorOptions(config, config.right.content, config.dstFile)))
         ]).then(([leftEditor, rightEditor]) => {
+            const mappedOffsets = config.mappings;
             config.mappings = config.mappings.map(mapping =>
                 [
                     monaco.Range.fromPositions(leftEditor.getModel().getPositionAt(mapping[0]), leftEditor.getModel().getPositionAt(mapping[1])),
@@ -85,6 +86,9 @@ function mymonaco(config) {
 
             setAllFoldings(config, leftEditor, rightEditor);
             syncFoldings(config, leftEditor, rightEditor);
+            if (config.spv !== true) {
+                addConnectors(config, mappedOffsets, leftEditor, rightEditor);
+            }
 
 
             if (config.spv === true) {

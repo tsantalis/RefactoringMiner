@@ -388,6 +388,13 @@ public class TreeUtilFunctions {
 		return fieldAnnotation;
 	}
 
+	//the commas between the elements of a list, and the semicolons between the members of a type, i.e., { reload: () => void; addCourse: () => void; },
+	//but not the semicolon ending a statement, which is a part of the statement
+	public static boolean isSeparator(Tree tree, Constants LANG) {
+		return tree.isLeaf() && (isFromType(tree, LANG.COMMA) || (isFromType(tree, LANG.SEMICOLON) &&
+				tree.getParent() != null && isFromType(tree.getParent(), LANG.OBJECT_TYPE, LANG.INTERFACE_BODY, LANG.CLASS_BODY)));
+	}
+
 	public static LineRange getLineRange(Tree tree, String fileContent) {
 		int[] lineEnds = LINE_ENDS.get(fileContent, TreeUtilFunctions::lineEnds);
 

@@ -11,6 +11,8 @@ import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
 
 import java.util.*;
 
+import static org.refactoringminer.astDiff.utils.TreeUtilFunctions.isSeparator;
+
 /**
  * @author  Pourya Alikhani Fard pouryafard75@gmail.com
  * @since   2022-12-27 8:46 p.m.
@@ -236,7 +238,7 @@ public class CustomBottomUpMatcher implements Matcher {
 		histogramMatching(mappings, src, dst);
 	}
 
-	//the separators of a list, i.e., the commas, have no identity of their own and stand between the elements of the list,
+	//the separators of a list, i.e., the commas and the semicolons between members, have no identity of their own and stand between the elements of the list,
 	//so they are mapped after the elements, to the comma after the counterpart of the element before them, i.e., the comma after "use_direct_io" -> "load_mode",
 	//or else to the comma before the counterpart of the element after them, i.e., '/health', {} -> this.path(), {},
 	//or else by position, when the lists have the same length, i.e., [DIRECTIONS.HORIZONTAL, DIRECTIONS.VERTICAL] -> ['horizontal', 'vertical'],
@@ -291,10 +293,6 @@ public class CustomBottomUpMatcher implements Matcher {
 			}
 		}
 		return counterpart != null && counterpart.getParent() != null ? counterpart : null;
-	}
-
-	private static boolean isSeparator(Tree tree, Constants LANG) {
-		return tree.isLeaf() && tree.getType().name.equals(LANG.COMMA);
 	}
 
 	protected void lcsEqualMatching(MappingStore mappings, Tree src, Tree dst) {

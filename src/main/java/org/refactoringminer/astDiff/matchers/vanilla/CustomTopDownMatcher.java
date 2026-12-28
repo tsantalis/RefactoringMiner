@@ -8,6 +8,8 @@ import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
 
 import java.util.*;
 
+import static org.refactoringminer.astDiff.utils.TreeUtilFunctions.isSeparator;
+
 public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 	private final Constants LANG1;
 	private final Constants LANG2;
@@ -334,7 +336,7 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 		dstIgnored.add(adst);
 	}
 
-	//the separators of a list, i.e., the commas, have no identity of their own and follow the elements before them,
+	//the separators of a list, i.e., the commas and the semicolons between members, have no identity of their own and follow the elements before them,
 	//so the elements are retained first, then each comma after a mapped element is mapped to the comma after its counterpart,
 	//i.e., the comma after the ~0u of a list of offsets, where an inserted element shifts the identical commas by one,
 	//and the remaining commas, i.e., after elements not mapped yet, are left to the bottom-up matching of their lists,
@@ -368,10 +370,6 @@ public class CustomTopDownMatcher extends GreedySubtreeMatcher {
 			dstIgnored.add(second);
 			dstIgnored.addAll(second.getDescendants());
 		}
-	}
-
-	private static boolean isSeparator(Tree tree, Constants LANG) {
-		return tree.isLeaf() && tree.getType().name.equals(LANG.COMMA);
 	}
 
 	private boolean isVerifiedMapping(Tree first, Tree second) {

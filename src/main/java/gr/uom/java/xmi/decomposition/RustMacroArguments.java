@@ -15,7 +15,9 @@ import extension.base.lang.rust.ast.RustAst;
 //the arguments of a macro call in a body, when its token tree parses as a list of expressions, i.e., a and b in assert_eq!(a, b) and 0 and n in vec![0; n]
 //(decision D7 of the Rust model spike); the token tree is parsed in a call g(…) or an array […] placed at the offsets of the file, so that the nodes of the
 //arguments have the offsets and the text of the file, i.e., for their locations and their flattened text; an expression and a pattern that is not an expression too,
-//i.e., x and Some(n) if n > 1 in matches!(x, Some(n) if n > 1), are parsed as the match x { Some(n) if n > 1 => 0 }, with the guard apart from the arguments
+//i.e., x and Some(n) if n > 1 in matches!(x, Some(n) if n > 1), are parsed as the match x { Some(n) if n > 1 => 0 }, with the guard apart from the arguments;
+//an argument in braces that has statements, i.e., the second one of with_settings!({ filters => f }, { check(a); }), is parsed as a block, and the braces of a call that has
+//statements in them, i.e., allow_duplicates! { check(a); check(b); }, are a block that is its only argument, without other brackets around it
 public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List<RustSyntaxNode> arguments, RustSyntaxNode repeat, RustSyntaxNode guard) {
 	private static final String CALL_PREFIX = "fn f(){g(";
 	private static final String CALL_SUFFIX = ");}";
@@ -23,10 +25,11 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 	private static final String ARRAY_SUFFIX = "];}";
 	private static final String MATCH_PREFIX = "fn f(){match ";
 	private static final String MATCH_SUFFIX = "=>0}}";
+	private static final String BLOCK_PREFIX = "fn f()";
 	private static final Map<RustSyntaxNode, Optional<RustMacroArguments>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
 
-	//the arguments of the macro call, or null when its token tree is not a list of expressions or an expression and a pattern, i.e., the patterns of
-	//matches!(x, Some(_) | None) are expressions, while the arms of tokio::select! { … } are not
+	//the arguments of the macro call, or null when its token tree is not a list of expressions, an expression and a pattern, or a list with a block, i.e., the
+	//patterns of matches!(x, Some(_) | None) are expressions, while the arms of tokio::select! { … } are not
 	public static RustMacroArguments of(RustSyntaxNode macroCall, String fileContent) {
 		Optional<RustMacroArguments> cached = CACHE.get(macroCall);
 		if(cached == null) {
@@ -52,30 +55,73 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 			return null;
 		}
 		RustMacroArguments expressions = expressions(tokenTree, open, close, fileContent);
-		return expressions != null ? expressions : expressionAndPattern(tokenTree, open, close, fileContent);
+		if(open.kind() == SyntaxKind.L_CURLY && (expressions == null || (expressions.arguments().size() == 1 && !RustOperationBody.isExpression(expressions.arguments().get(0))))) {
+			RustSyntaxNode block = block(tokenTree, fileContent);
+			if(block != null) {
+				return new RustMacroArguments(null, null, List.of(block), null, null);
+			}
+		}
+		if(expressions != null) {
+			return expressions;
+		}
+		RustMacroArguments expressionAndPattern = expressionAndPattern(tokenTree, open, close, fileContent);
+		return expressionAndPattern != null ? expressionAndPattern : argumentsWithBlock(tokenTree, open, close, fileContent);
+	}
+
+	//the token tree in braces parsed as a block, or null when it does not hold statements or an expression, i.e., { filters => f } and { "a": 1 }
+	private static RustSyntaxNode block(RustSyntaxNode tokenTree, String fileContent) {
+		if(tokenTree.start() < BLOCK_PREFIX.length()) {
+			return null;
+		}
+		RustParser.Parse parse = RustParser.parse(" ".repeat(tokenTree.start() - BLOCK_PREFIX.length()) + BLOCK_PREFIX + fileContent.substring(tokenTree.start(), tokenTree.end()));
+		RustSyntaxNode block = parse.errors.isEmpty() ? find(parse.root, SyntaxKind.BLOCK_EXPR) : null;
+		return block != null && isBlock(block) ? block : null;
+	}
+
+	//a block without a keyword or a label, which is not empty
+	static boolean isBlock(RustSyntaxNode node) {
+		RustAst.BlockExpr block = RustAst.cast(node, RustAst.BlockExpr.class);
+		return block != null && block.stmtList() != null && node.start() == block.stmtList().syntax().start() && (!block.statements().isEmpty() || block.tailExpr() != null);
+	}
+
+	//{ filters => f } and { check(a); } of with_settings!({ filters => f }, { check(a); }), where the arguments that are not a block are expressions or token trees
+	private static RustMacroArguments argumentsWithBlock(RustSyntaxNode tokenTree, RustSyntaxNode open, RustSyntaxNode close, String fileContent) {
+		List<RustSyntaxNode> arguments = new ArrayList<>();
+		List<RustSyntaxNode> argument = new ArrayList<>();
+		boolean hasBlock = false;
+		for(RustSyntaxNode child : tokenTree.children()) {
+			if(child == open || child.kind().isTrivia()) {
+				continue;
+			}
+			if(child != close && child.kind() != SyntaxKind.COMMA) {
+				argument.add(child);
+				continue;
+			}
+			if(argument.isEmpty() && child == close) {
+				continue;
+			}
+			if(argument.size() != 1 || argument.get(0).kind() != SyntaxKind.TOKEN_TREE || argument.get(0).firstChild().kind() != SyntaxKind.L_CURLY) {
+				RustSyntaxNode list = argument.isEmpty() ? null : list(CALL_PREFIX, argument.get(0).start(), argument.get(argument.size() - 1).end(), CALL_SUFFIX,
+						SyntaxKind.ARG_LIST, tokenTree, fileContent);
+				if(list == null) {
+					return null;
+				}
+				list.children().stream().filter(node -> RustAst.cast(node) instanceof RustAst.Expr).forEach(arguments::add);
+			}
+			else {
+				RustSyntaxNode block = block(argument.get(0), fileContent);
+				hasBlock |= block != null;
+				arguments.add(block != null ? block : argument.get(0));
+			}
+			argument.clear();
+		}
+		return hasBlock ? new RustMacroArguments(open, close, arguments, null, null) : null;
 	}
 
 	private static RustMacroArguments expressions(RustSyntaxNode tokenTree, RustSyntaxNode open, RustSyntaxNode close, String fileContent) {
 		boolean array = open.kind() == SyntaxKind.L_BRACK;
-		String prefix = array ? ARRAY_PREFIX : CALL_PREFIX;
-		String suffix = array ? ARRAY_SUFFIX : CALL_SUFFIX;
-		int innerStart = open.end();
-		int innerEnd = close.start();
-		if(innerStart < prefix.length() || innerEnd < innerStart) {
-			return null;
-		}
-		StringBuilder text = new StringBuilder(innerEnd + suffix.length());
-		text.append(" ".repeat(innerStart - prefix.length())).append(prefix).append(fileContent, innerStart, innerEnd).append(suffix);
-		for(RustSyntaxNode child : tokenTree.children()) {
-			if(child.kind() == SyntaxKind.AT && isInlineSnapshot(child.end(), fileContent)) {
-				text.setCharAt(child.start(), ' ');
-			}
-		}
-		RustParser.Parse parse = RustParser.parse(text.toString());
-		if(!parse.errors.isEmpty()) {
-			return null;
-		}
-		RustSyntaxNode list = find(parse.root, array ? SyntaxKind.ARRAY_EXPR : SyntaxKind.ARG_LIST);
+		RustSyntaxNode list = list(array ? ARRAY_PREFIX : CALL_PREFIX, open.end(), close.start(), array ? ARRAY_SUFFIX : CALL_SUFFIX,
+				array ? SyntaxKind.ARRAY_EXPR : SyntaxKind.ARG_LIST, tokenTree, fileContent);
 		if(list == null) {
 			return null;
 		}
@@ -96,6 +142,22 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 			}
 		}
 		return new RustMacroArguments(open, close, arguments, repeat, null);
+	}
+
+	//the list of the kind that the text of the file between the offsets, which is a part of the token tree, is between the prefix and the suffix, or null when it does not parse
+	private static RustSyntaxNode list(String prefix, int start, int end, String suffix, SyntaxKind kind, RustSyntaxNode tokenTree, String fileContent) {
+		if(start < prefix.length() || end < start) {
+			return null;
+		}
+		StringBuilder text = new StringBuilder(end + suffix.length());
+		text.append(" ".repeat(start - prefix.length())).append(prefix).append(fileContent, start, end).append(suffix);
+		for(RustSyntaxNode child : tokenTree.children()) {
+			if(child.kind() == SyntaxKind.AT && child.start() >= start && child.start() < end && isInlineSnapshot(child.end(), fileContent)) {
+				text.setCharAt(child.start(), ' ');
+			}
+		}
+		RustParser.Parse parse = RustParser.parse(text.toString());
+		return parse.errors.isEmpty() ? find(parse.root, kind) : null;
 	}
 
 	//the @ before the string at the offset, i.e., the inline snapshot @"…" or @r#"…"# of insta's assert_snapshot!(value, @"…"), which is not an expression

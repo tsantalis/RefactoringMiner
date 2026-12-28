@@ -984,6 +984,44 @@ public class RustFileProcessorTest {
 		assertTrue(check.getAllOperationInvocations().stream().anyMatch(call -> call.getName().equals("filters")));
 	}
 
+	//a block with statements given to a macro is a lambda without parameters, whose statements are matched one by one
+	@Test
+	public void blocksGivenToMacrosAreLambdas() throws Exception {
+		String before = """
+				fn check(context: Context) {
+				    insta::with_settings!({
+				        filters => context.filters(),
+				    }, {
+				        let content = context.read("a");
+				        assert_snapshot!(content, @"abc");
+				    });
+				    allow_duplicates! {
+				        for name in context.names() {
+				            verify(name, 1);
+				        }
+				    }
+				    send(json!({"type": "process", "id": 1}));
+				    empty!({});
+				    unsafe_call!(unsafe { read(1) });
+				}
+				""";
+		UMLOperation check = model(Map.of(FILE, before)).getClassList().get(0).getOperations().get(0);
+		List<AbstractCall> macros = check.getAllOperationInvocations().stream().filter(call -> call.getName().endsWith("!") && !call.getName().equals("assert_snapshot!")).toList();
+		assertEquals(List.of("insta::with_settings!({ filters => context.filters() }, { let content = context.read(\"a\"); assert_snapshot!(content, @\"abc\"); })",
+				"allow_duplicates! { for name in context.names() { verify(name, 1); } }", "json!({\"type\": \"process\", \"id\": 1})", "empty!({})",
+				"unsafe_call!(unsafe { read(1) })"), macros.stream().map(AbstractCall::getString).toList());
+		assertEquals(List.of(2, 1, 0, 1, 1), macros.stream().map(call -> call.arguments().size()).toList());
+		List<LambdaExpressionObject> lambdas = check.getAllLambdas();
+		assertEquals(2, lambdas.size());
+		assertEquals(List.of("let content = context.read(\"a\");", "assert_snapshot!(content, @\"abc\");"),
+				lambdas.get(0).getBody().getCompositeStatement().getLeaves().stream().map(statement -> statement.getString().strip()).toList());
+		assertEquals(List.of("verify(name, 1);"),
+				lambdas.get(1).getBody().getCompositeStatement().getLeaves().stream().map(statement -> statement.getString().strip()).toList());
+		String after = before.replace("content", "text").replace("verify(name, 1)", "verify(name, 2)");
+		assertEquals(List.of("Rename Variable\tcontent : Inferred to text : Inferred in method private check(context Context) from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, before), Map.of(FILE, after)));
+	}
+
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }
 	@Test
 	public void variableOfTheTailIsInlined() throws Exception {

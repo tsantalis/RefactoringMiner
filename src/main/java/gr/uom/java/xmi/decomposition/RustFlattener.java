@@ -73,6 +73,10 @@ public class RustFlattener {
 				print(child, false);
 			}
 		}
+		if(arguments.open() == null) {
+			print(arguments.arguments().get(0), false);
+			return true;
+		}
 		token(arguments.open());
 		for(int i = 0; i < arguments.arguments().size(); i++) {
 			if(i > 0) {

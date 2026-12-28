@@ -241,7 +241,13 @@ public class RustVisitor implements ExpressionElements {
 				name, expression, RustFlattener.flatten(argumentNodes, fileContent), List.of(), List.of());
 		methodInvocations.add(invocation);
 		for(RustSyntaxNode argument : argumentNodes) {
-			visit(argument);
+			//a block given to a macro is a lambda without parameters, as the block of Kotlin's withLock(lock) { … }, since the macro decides when and how often it runs
+			if(RustMacroArguments.isBlock(argument)) {
+				lambdaBlock(argument);
+			}
+			else {
+				visit(argument);
+			}
 		}
 	}
 

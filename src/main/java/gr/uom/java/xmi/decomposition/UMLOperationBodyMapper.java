@@ -7958,7 +7958,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	}
 
 	private boolean allLeavesWithinBodyMapped(CompositeStatementObject statement1, CompositeStatementObject statement2) {
-		if(statement1.getLocationInfo().getCodeElementType().equals(statement2.getLocationInfo().getCodeElementType())) {
+		CodeElementType type1 = statement1.getLocationInfo().getCodeElementType();
+		CodeElementType type2 = statement2.getLocationInfo().getCodeElementType();
+		//blocks of different kinds have the same body, i.e., unsafe { ... } -> { ... }
+		if(type1.equals(type2) || (type1.isBlockWithBraces() && type2.isBlockWithBraces())) {
 			int allLeaves1 = 0;
 			int mappedLeaves1 = 0;
 			for(AbstractCodeFragment leaf1 : statement1.getLeaves()) {

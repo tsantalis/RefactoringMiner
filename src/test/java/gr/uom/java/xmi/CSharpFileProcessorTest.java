@@ -350,6 +350,17 @@ public class CSharpFileProcessorTest {
 		assertTrue(mapped.contains("*p = 1; -> *p = 1;"), mapped.toString());
 	}
 
+	//a keyword block with only simple statements is mapped to a block of another kind, also when its statements change
+	@Test
+	public void keywordBlockWithSimpleStatementsIsMapped() throws Exception {
+		String before = KEYWORD_BLOCKS.replace("total += step;", "Add(step, 1);");
+		String changed = before.replace("Add(step, 1);", "Add(step, 2);");
+		assertTrue(mappings(before, before.replace("checked\n", "")).contains("checked { -> {"));
+		assertTrue(mappings(before.replace("checked\n", ""), before).contains("{ -> checked {"));
+		assertTrue(mappings(before, changed.replace("checked\n", "")).contains("checked { -> {"));
+		assertTrue(mappings(before, changed.replace("checked", "unchecked")).contains("checked { -> unchecked {"));
+	}
+
 	private static List<String> mappings(String before, String after) throws Exception {
 		return mappings(model(before).diff(model(after)).getUMLClassDiff("Shop.Buffer").getOperationBodyMapperList().get(0));
 	}

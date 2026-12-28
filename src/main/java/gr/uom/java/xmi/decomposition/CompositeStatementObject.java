@@ -1125,7 +1125,7 @@ public class CompositeStatementObject extends AbstractStatement {
 		if(tailExpression != null) {
 			stringRepresentation.add(tailExpression.getString());
 		}
-		if(getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+		if(getLocationInfo().getCodeElementType().isBlockWithBraces()) {
 			stringRepresentation.add(LANG.CLOSE_BLOCK);
 		}
 		return stringRepresentation;
@@ -1139,7 +1139,7 @@ public class CompositeStatementObject extends AbstractStatement {
 		if(tailExpression != null) {
 			stringRepresentation.add(tailExpression.getString());
 		}
-		if(getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+		if(getLocationInfo().getCodeElementType().isBlockWithBraces()) {
 			stringRepresentation.add(LANG.CLOSE_BLOCK);
 		}
 		return stringRepresentation;

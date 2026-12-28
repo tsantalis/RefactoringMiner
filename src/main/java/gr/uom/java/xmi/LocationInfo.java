@@ -869,5 +869,12 @@ public class LocationInfo {
 			return name;
 		}
 
+		//a block with braces, plain or of its own kind, i.e., { ... } and unsafe { ... }
+		public boolean isBlockWithBraces() {
+			return switch(this) {
+				case BLOCK, CHECKED_STATEMENT, UNCHECKED_STATEMENT, UNSAFE_STATEMENT, CONST_STATEMENT -> true;
+				default -> false;
+			};
+		}
 	}
 }

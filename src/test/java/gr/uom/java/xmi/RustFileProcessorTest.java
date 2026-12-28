@@ -16,6 +16,7 @@ import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
+import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import org.junit.jupiter.api.Test;
@@ -825,6 +826,32 @@ public class RustFileProcessorTest {
 		assertTrue(mappings.contains("2 { -> 2 {"), mappings.toString());
 		assertFalse(mappings.contains("7 { -> 8 {"), mappings.toString());
 		assertFalse(mappings.contains("8 None -> 9 tail"), mappings.toString());
+	}
+
+	//an unsafe or const block with only simple statements is mapped to a plain block, also when its statements change
+	@Test
+	public void unsafeBlockBecomingPlainBlockIsMapped() throws Exception {
+		String before = """
+				fn copy(p: *mut u32, x: u32) {
+				    start(x);
+				    unsafe {
+				        read(p);
+				        write(p, x + 1);
+				    }
+				    end(x);
+				}
+				""";
+		String after = before.replace("unsafe {", "{");
+		String changed = after.replace("x + 1", "x + 2");
+		assertTrue(compositeMappings(before, after).contains("unsafe { -> {"));
+		assertTrue(compositeMappings(after, before).contains("{ -> unsafe {"));
+		assertTrue(compositeMappings(before, changed).contains("unsafe { -> {"));
+		assertTrue(compositeMappings(before.replace("unsafe", "const"), after).contains("const { -> {"));
+	}
+
+	private static List<String> compositeMappings(String before, String after) throws Exception {
+		return model(Map.of(FILE, before)).diff(model(Map.of(FILE, after))).getCommonClassDiffList().get(0).getOperationBodyMapperList().get(0).getMappings().stream()
+				.filter(CompositeStatementObjectMapping.class::isInstance).map(m -> m.getFragment1().getString().strip() + " -> " + m.getFragment2().getString().strip()).toList();
 	}
 
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }

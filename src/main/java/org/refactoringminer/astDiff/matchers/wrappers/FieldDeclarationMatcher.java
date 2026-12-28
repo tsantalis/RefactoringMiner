@@ -12,6 +12,7 @@ import org.refactoringminer.astDiff.utils.Constants;
 import org.refactoringminer.astDiff.utils.Helpers;
 import org.refactoringminer.astDiff.models.ExtendedMultiMappingStore;
 import org.refactoringminer.astDiff.matchers.statement.LeafMatcher;
+import org.refactoringminer.astDiff.matchers.statement.IgnoringTypeLeafMatcher;
 import org.refactoringminer.astDiff.matchers.statement.ObjectTypeMatcher;
 import org.refactoringminer.astDiff.utils.TreeUtilFunctions;
 import org.refactoringminer.util.PathFileUtils;
@@ -406,6 +407,7 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             Tree srcType = TreeUtilFunctions.findByLocationInfo(srcTree,srcUMLAttribute.getType().getLocationInfo(),LANG1);
             Tree dstType = TreeUtilFunctions.findByLocationInfo(dstTree,dstUMLAttribute.getType().getLocationInfo(),LANG2);
 
+            boolean membersMatchedByName = false;
             if (srcType != null && dstType != null && srcType.isIsoStructuralTo(dstType)) {
                 mappingStore.addMappingRecursively(srcType,dstType);
             }
@@ -413,6 +415,7 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
                 //the members of a changed object type are matched by their names, and their comments are left to the comment matching,
                 //i.e., schemas: { ...; FillInView: {...} } -> schemas: { BoardEstimates: {...}; ...; FillInView: {...} }, where the comment of FillInView is not the comment of the added BoardEstimates
                 new ObjectTypeMatcher(LANG1, LANG2).match(srcType,dstType,mappingStore);
+                membersMatchedByName = true;
             }
             else {
                 new LeafMatcher(LANG1, LANG2).match(srcType,dstType,mappingStore);
@@ -443,6 +446,8 @@ public class FieldDeclarationMatcher extends OptimizationAwareMatcher {
             }
             else if (PathFileUtils.isKotlinFile(srcUMLAttribute.getLocationInfo().getFilePath()))
                 matchLeavesAtSameLambdaDepth(srcVarDeclaration, dstVarDeclaration, mappingStore);
+            else if (membersMatchedByName)
+                new IgnoringTypeLeafMatcher(LANG1, LANG2, srcType, dstType).match(srcVarDeclaration,dstVarDeclaration,mappingStore);
             else
                 new LeafMatcher(LANG1, LANG2).match(srcVarDeclaration,dstVarDeclaration,mappingStore);
             //the name of a class field becoming private with a # name, or the reverse, i.e., private translations -> #translations (pf2e 4a785a63)

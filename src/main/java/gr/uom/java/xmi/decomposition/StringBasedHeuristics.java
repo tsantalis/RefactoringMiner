@@ -964,6 +964,69 @@ public class StringBasedHeuristics {
 				Collections.disjoint(argumentizedWords1, argumentizedWords2);
 	}
 
+	//the value of a body or a block is a variable, and the value of the other one is the initializer of the variable,
+	//i.e., { let doubled = x * 2; doubled } -> { x * 2 } in Rust, or { val doubled = x * 2; return doubled } -> = x * 2 in Kotlin
+	protected static Replacement valueReplacedWithInitializer(AbstractCodeFragment statement1, AbstractCodeFragment statement2, UMLOperationBodyMapper mapper) {
+		if(!isValueExpression(statement1) && !isValueExpression(statement2)) {
+			return null;
+		}
+		String value1 = value(statement1);
+		String value2 = value(statement2);
+		if(value1 == null || value2 == null || value1.equals(value2) ||
+				(!isInitializerOfVariable(value2, value1, statement1, mapper.getContainer1()) && !isInitializerOfVariable(value1, value2, statement2, mapper.getContainer2()))) {
+			return null;
+		}
+		return new Replacement(value1, value2, ReplacementType.VARIABLE_DECLARATION_INITIALIZER);
+	}
+
+	//the expression that is the value of a function, a lambda or a block
+	private static boolean isValueExpression(AbstractCodeFragment fragment) {
+		CodeElementType type = fragment.getLocationInfo().getCodeElementType();
+		return type.equals(CodeElementType.FUNCTION_INITIALIZER_EXPRESSION) || type.equals(CodeElementType.LAMBDA_EXPRESSION_BODY) || type.equals(CodeElementType.BLOCK_TAIL_EXPRESSION);
+	}
+
+	private static String value(AbstractCodeFragment fragment) {
+		Constants LANG = fragment.getLANG();
+		String s = fragment.getString();
+		if(!isValueExpression(fragment)) {
+			if(!s.startsWith(LANG.RETURN_SPACE)) {
+				return null;
+			}
+			s = s.substring(LANG.RETURN_SPACE.length());
+		}
+		return s.endsWith(LANG.STATEMENT_TERMINATION) ? s.substring(0, s.length() - LANG.STATEMENT_TERMINATION.length()) : s;
+	}
+
+	private static boolean isInitializerOfVariable(String initializer, String variable, AbstractCodeFragment fragment, VariableDeclarationContainer container) {
+		if(fragment.getVariables().size() != 1 || !fragment.getVariables().get(0).getString().equals(variable)) {
+			return false;
+		}
+		VariableDeclaration lastDeclaration = null;
+		for(VariableDeclaration declaration : container.getVariableDeclarationsInScope(fragment.getLocationInfo())) {
+			if(declaration.getVariableName().equals(variable)) {
+				lastDeclaration = declaration;
+			}
+		}
+		return lastDeclaration != null && lastDeclaration.getInitializer() != null && lastDeclaration.getInitializer().getString().equals(initializer) &&
+				!isChanged(lastDeclaration, fragment);
+	}
+
+	//the value of the variable is no longer its initializer, i.e., { let mut res = Vec::new(); for arg in argv { res.push(arg); } res } (nushell b6671f5c)
+	private static boolean isChanged(VariableDeclaration declaration, AbstractCodeFragment value) {
+		//a Rust variable can be changed only if it is declared as mutable
+		if(value.getLANG().equals(Constants.RUST)) {
+			return !declaration.isFinal();
+		}
+		//a statement starting with the variable changes it, i.e., list.add(x), sum += x, or array[0] = x
+		Pattern variableAtStart = Pattern.compile(Pattern.quote(declaration.getVariableName()) + "(?!\\w)");
+		for(AbstractCodeFragment statement : declaration.getStatementsInScopeUsingVariable()) {
+			if(statement instanceof StatementObject && variableAtStart.matcher(statement.getString()).lookingAt()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	//two tail expressions with the same text, a common word in their names, a common literal, or a renamed variable, whose declarations are mapped,
 	//unlike "" and "\n│$referenceLine" (leakcanary 50b3d175), or GetPriorityClass(handle) and Ok(()) of two unsafe blocks (nushell b6671f5c)
 	protected static boolean somethingInCommon(AbstractExpression tail1, AbstractExpression tail2, Set<AbstractCodeMapping> mappings) {

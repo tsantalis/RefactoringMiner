@@ -827,6 +827,40 @@ public class RustFileProcessorTest {
 		assertFalse(mappings.contains("8 None -> 9 tail"), mappings.toString());
 	}
 
+	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }
+	@Test
+	public void variableOfTheTailIsInlined() throws Exception {
+		String before = """
+				fn double(x: u32) -> u32 {
+				    let doubled = x * 2;
+				    doubled
+				}
+				""";
+		String after = """
+				fn double(x: u32) -> u32 {
+				    x * 2
+				}
+				""";
+		assertEquals(List.of("Inline Variable\tdoubled : Inferred in method private double(x u32) : u32 from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, before), Map.of(FILE, after)));
+		assertEquals(List.of("Extract Variable\tdoubled : Inferred in method private double(x u32) : u32 from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, after), Map.of(FILE, before)));
+		//the value of a variable that is changed is not its initializer
+		String changed = """
+				fn values(x: &mut File) -> Vec<u8> {
+				    let mut buffer = Vec::new();
+				    x.read_to_end(&mut buffer);
+				    buffer
+				}
+				""";
+		String empty = """
+				fn values(x: &mut File) -> Vec<u8> {
+				    Vec::new()
+				}
+				""";
+		assertEquals(List.of(), refactorings(Map.of(FILE, changed), Map.of(FILE, empty)));
+	}
+
 	//every type inside a type has its own location, and the operators applied on a type are in its list of operators
 	@Test
 	public void typesAreBuiltFromTheirNodes() throws Exception {

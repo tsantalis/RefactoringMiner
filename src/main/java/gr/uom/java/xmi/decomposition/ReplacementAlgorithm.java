@@ -614,6 +614,11 @@ public class ReplacementAlgorithm {
 
 	private static Set<Replacement> exactMatchingReplacements(AbstractCodeFragment statement1, AbstractCodeFragment statement2,
 			Map<String, String> parameterToArgumentMap, ReplacementInfo replacementInfo, boolean equalNumberOfAssertions, UMLOperationBodyMapper operationBodyMapper, boolean isomorphic) throws RefactoringMinerTimedOutException {
+		Replacement valueReplacement = valueReplacedWithInitializer(statement1, statement2, operationBodyMapper);
+		if(valueReplacement != null) {
+			replacementInfo.addReplacement(valueReplacement);
+			return replacementInfo.getReplacements();
+		}
 		if(nothingInCommon(statement1, statement2, replacementInfo)) {
 			return null;
 		}

@@ -84,6 +84,9 @@ public class RustFlattener {
 			text(";", SyntaxKind.SEMICOLON);
 			print(arguments.repeat(), false);
 		}
+		if(arguments.guard() != null) {
+			print(arguments.guard(), false);
+		}
 		token(arguments.close());
 		return true;
 	}

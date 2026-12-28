@@ -937,6 +937,31 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("self.print();"), show.getBody().getCompositeStatement().getStatements().stream().map(statement -> statement.getString().strip()).toList());
 	}
 
+	//the pattern of matches!(…) with a guard is not an expression, and is an argument of the call with the condition of the guard
+	@Test
+	public void patternsAreMacroArguments() throws Exception {
+		String before = """
+				fn check(event: Event, limit: u32) {
+				    let found = matches!(event.key(), Some(n) if n > limit && valid(n));
+				    assert_matches!(
+				        event,
+				        Event::Resize { width, .. } if width == limit,
+				    );
+				    select!(a = first() => 1, b = second() => 2);
+				}
+				""";
+		UMLOperation check = model(Map.of(FILE, before)).getClassList().get(0).getOperations().get(0);
+		List<AbstractCall> macros = check.getAllOperationInvocations().stream().filter(call -> call.getName().endsWith("!")).toList();
+		assertEquals(List.of("matches!(event.key(), Some(n) if n > limit && valid(n))", "assert_matches!(event, Event::Resize { width, .. } if width == limit)",
+				"select!(a = first() => 1, b = second() => 2)"), macros.stream().map(AbstractCall::getString).toList());
+		assertEquals(List.of(List.of("event.key()", "Some(n)", "n > limit && valid(n)"), List.of("event", "Event::Resize { width, .. }", "width == limit"), List.of()),
+				macros.stream().map(AbstractCall::arguments).toList());
+		//the calls within the condition of the guard are calls of the function
+		assertTrue(check.getAllOperationInvocations().stream().anyMatch(call -> call.getString().equals("valid(n)")));
+		assertEquals(List.of("Rename Parameter\tlimit : u32 to max : u32 in method private check(event Event, max u32) from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, before), Map.of(FILE, before.replace("limit", "max"))));
+	}
+
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }
 	@Test
 	public void variableOfTheTailIsInlined() throws Exception {

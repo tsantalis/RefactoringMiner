@@ -231,6 +231,11 @@ public class RustVisitor implements ExpressionElements {
 			if(macroArguments.repeat() != null) {
 				argumentNodes.add(macroArguments.repeat());
 			}
+			//the condition of the guard is an argument, as n > 1 of matches!(x, Some(n) if n > 1)
+			RustAst.MatchGuard guard = RustAst.cast(macroArguments.guard(), RustAst.MatchGuard.class);
+			if(guard != null && guard.condition() != null) {
+				argumentNodes.add(guard.condition().syntax());
+			}
 		}
 		OperationInvocation invocation = new OperationInvocation(RustFlattener.flatten(node, fileContent), location(node, CodeElementType.METHOD_INVOCATION), container,
 				name, expression, RustFlattener.flatten(argumentNodes, fileContent), List.of(), List.of());

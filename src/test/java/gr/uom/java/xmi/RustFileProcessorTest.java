@@ -1130,6 +1130,15 @@ public class RustFileProcessorTest {
 		String with = "cfg_rt! {\n    fn get(p: u32) -> u32 { load(p) }\n}\n";
 		String without = "cfg_not_rt! {\n    fn get(p: u32) -> u32 { panic(p) }\n}\n";
 		assertEquals(List.of("get 2->5", "get 5->2"), pairs(with + without, without + with));
+		//the functions nested in a body too, i.e., the one of unix is not paired with the one of windows, whose body is closer to it
+		String nested = "fn hidden(p: u32) -> bool {\n    #[cfg(unix)]\n    fn imp(p: u32) -> bool {\n        if named(p) { first(p) } else { false }\n    }\n" +
+				"    #[cfg(windows)]\n    fn imp(p: u32) -> bool {\n        if load(p) { return true; }\n        if named(p) { text(p) } else { false }\n    }\n    imp(p)\n}\n";
+		String nestedAfter = "fn hidden(p: u32) -> bool {\n    #[cfg(not(windows))]\n    fn imp(p: u32) -> bool {\n        only(p)\n    }\n" +
+				"    #[cfg(windows)]\n    fn imp(p: u32) -> bool {\n        if load(p) { return true; }\n        only(p)\n    }\n    imp(p)\n}\n";
+		assertEquals(List.of("hidden 1->1", "imp 3->3", "imp 7->7"), pairs(nested, nestedAfter));
+		//a function with only an expression is paired with one with statements too, i.e., the one of unix with the one of not(windows)
+		String withStatements = nested.replace("        if named(p) { first(p) } else { false }\n", "        let named = named(p);\n        first(named)\n");
+		assertEquals(List.of("hidden 1->1", "imp 3->3", "imp 8->7"), pairs(withStatements, nestedAfter));
 		String types = "#[cfg(unix)]\nstruct Handle { fd: i32 }\n#[cfg(windows)]\nstruct Handle { raw: usize }\n#[cfg(unix)]\nimpl Handle { fn close(&self) {} }\n";
 		List<UMLClass> variants = model(Map.of(FILE, types)).getClassList().stream().filter(umlClass -> umlClass.getName().endsWith("Handle")).toList();
 		assertEquals(List.of("#[cfg(unix)]", "#[cfg(windows)]"), variants.stream().map(UMLClass::getPreprocessorBranch).toList());

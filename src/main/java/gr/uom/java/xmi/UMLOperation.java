@@ -182,15 +182,30 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		return false;
 	}
 
-	public UMLOperation nestedOperationWithTheSameSignatureIgnoringChangedTypes(UMLOperation operation) {
+	//the variants of a C/C++ function in sibling preprocessor branches have the same signature, so a removed variant is paired only with the added variant
+	//in the closest branches, i.e., free_thread_stack() of #if A[0] with the one of #if A[0] > #ifdef B[0], not with the ones of #ifdef B[1] or #if A[1]
+	public static boolean closerPreprocessorVariantExists(UMLOperation removedOperation, UMLOperation addedOperation, List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
+		return PreprocessorBranch.closerVariantExists(removedOperation, addedOperation, removedOperations, addedOperations,
+				UMLOperation::getEnclosingPreprocessorBranch, UMLOperation::sameSignatureIgnoringBranch,
+				(operation1, operation2) -> operation1.stringRepresentation().equals(operation2.stringRepresentation()));
+	}
+
+	private static boolean sameSignatureIgnoringBranch(UMLOperation operation1, UMLOperation operation2) {
+		return operation1.getName().equals(operation2.getName()) && operation1.getParameterTypeList().equals(operation2.getParameterTypeList());
+	}
+
+	//operations are the nested operations of the other version including the operation, whose variants can be closer to a nested operation of this one,
+	//i.e., fn imp() with #[cfg(unix)] is not matched with fn imp() with #[cfg(windows)], when both versions have the one with #[cfg(windows)]
+	public UMLOperation nestedOperationWithTheSameSignatureIgnoringChangedTypes(UMLOperation operation, List<UMLOperation> operations) {
 		List<UMLOperation> matchingOperations = new ArrayList<UMLOperation>();
 		for(UMLOperation originalOperation : nestedOperations) {
 			boolean matchesOperation = originalOperation.isNative() ?
 				originalOperation.equalSignatureIgnoringChangedTypes(operation) :
 				originalOperation.equalSignatureWithIdenticalNameIgnoringChangedTypes(operation);
-			if(matchesOperation) {
-				boolean originalOperationEmptyBody = originalOperation.getBody() == null || originalOperation.hasEmptyBody();
-				boolean operationEmptyBody = operation.getBody() == null || operation.hasEmptyBody();
+			if(matchesOperation && !closerPreprocessorVariantExists(operation, originalOperation, operations, nestedOperations)) {
+				//a function with only an expression has no body, i.e., fn imp(dent: &DirEntry) -> bool { is_hidden_path_only(dent.path()) }, but it is not a declaration without a body
+				boolean originalOperationEmptyBody = (originalOperation.getBody() == null && originalOperation.getDefaultExpression() == null) || originalOperation.hasEmptyBody();
+				boolean operationEmptyBody = (operation.getBody() == null && operation.getDefaultExpression() == null) || operation.hasEmptyBody();
 				if(originalOperationEmptyBody == operationEmptyBody)
 					matchingOperations.add(originalOperation);
 			}

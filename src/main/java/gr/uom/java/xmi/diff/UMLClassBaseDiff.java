@@ -3347,7 +3347,7 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 		}
 		for(UMLOperation removedOperation : removedOperations) {
 			for(UMLOperation addedOperation : addedOperations) {
-				if(closerPreprocessorVariantExists(removedOperation, addedOperation, removedOperations, addedOperations)) {
+				if(UMLOperation.closerPreprocessorVariantExists(removedOperation, addedOperation, removedOperations, addedOperations)) {
 					continue;
 				}
 				if(removedOperation.equalsIgnoringVisibility(addedOperation) && !differentParameterNames(removedOperation, addedOperation)) {
@@ -3582,18 +3582,6 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 			suffix++;
 		}
 		return after.substring(prefix, after.length() - suffix);
-	}
-
-	//the variants of a C/C++ function in sibling preprocessor branches have the same signature, so a removed variant is paired only with the added variant
-	//in the closest branches, i.e., free_thread_stack() of #if A[0] with the one of #if A[0] > #ifdef B[0], not with the ones of #ifdef B[1] or #if A[1]
-	private static boolean closerPreprocessorVariantExists(UMLOperation removedOperation, UMLOperation addedOperation, List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) {
-		return PreprocessorBranch.closerVariantExists(removedOperation, addedOperation, removedOperations, addedOperations,
-				UMLOperation::getEnclosingPreprocessorBranch, UMLClassBaseDiff::sameSignatureIgnoringBranch,
-				(operation1, operation2) -> operation1.stringRepresentation().equals(operation2.stringRepresentation()));
-	}
-
-	private static boolean sameSignatureIgnoringBranch(UMLOperation operation1, UMLOperation operation2) {
-		return operation1.getName().equals(operation2.getName()) && operation1.getParameterTypeList().equals(operation2.getParameterTypeList());
 	}
 
 	//the methods renamed with an identical body while another method takes their old name or they take the name of another method, which pairing by signature misses,

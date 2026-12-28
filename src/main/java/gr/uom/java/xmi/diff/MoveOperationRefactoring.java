@@ -31,7 +31,7 @@ public class MoveOperationRefactoring extends AbstractMoveRefactoring {
 		if(bodyMapper.getOperation1() != null && bodyMapper.getOperation2() != null &&
 				(bodyMapper.getOperation1().getNestedOperations().size() > 0 || bodyMapper.getOperation2().getNestedOperations().size() > 0)) {
 			for(UMLOperation operation : bodyMapper.getOperation1().getNestedOperations()) {
-				UMLOperation operationWithTheSameSignature = bodyMapper.getOperation2().nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation);
+				UMLOperation operationWithTheSameSignature = bodyMapper.getOperation2().nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation, bodyMapper.getOperation1().getNestedOperations());
 				if(operationWithTheSameSignature != null) {
 					UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(operation, operationWithTheSameSignature, bodyMapper.getClassDiff());
 					//the matched variables, i.e., the parameters of the nested functions, are computed with the refactorings of the mapper, like for the mappers of the class diffs

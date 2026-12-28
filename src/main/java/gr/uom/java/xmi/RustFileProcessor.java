@@ -155,14 +155,22 @@ public class RustFileProcessor {
 	private void identifyVariants(List<UMLClass> classes) {
 		identifyVariants(classes, UMLClass::getName, UMLClass::setPreprocessorBranch);
 		for(UMLClass umlClass : classes) {
-			identifyVariants(umlClass.getOperations(), operation -> List.of(operation.getName(), operation.getTypeParameters().size(), operation.getParameterTypeList()),
-					UMLOperation::setPreprocessorBranch);
+			identifyVariantOperations(umlClass.getOperations());
 			identifyVariants(umlClass.getAttributes(), UMLAttribute::getName, UMLAttribute::setPreprocessorBranch);
 			identifyVariants(umlClass.getEnumConstants(), UMLAttribute::getName, UMLAttribute::setPreprocessorBranch);
 			//the members under a condition, variants or not, whose conditions pair the variants of the other version
-			umlClass.getOperations().forEach(operation -> operation.setEnclosingPreprocessorBranch(branch(operation)));
 			umlClass.getAttributes().forEach(attribute -> attribute.setEnclosingPreprocessorBranch(branch(attribute)));
 			umlClass.getEnumConstants().forEach(attribute -> attribute.setEnclosingPreprocessorBranch(branch(attribute)));
+		}
+	}
+
+	//the functions of a type or module, and those nested in their bodies
+	private void identifyVariantOperations(List<UMLOperation> operations) {
+		identifyVariants(operations, operation -> List.of(operation.getName(), operation.getTypeParameters().size(), operation.getParameterTypeList()),
+				UMLOperation::setPreprocessorBranch);
+		for(UMLOperation operation : operations) {
+			operation.setEnclosingPreprocessorBranch(branch(operation));
+			identifyVariantOperations(operation.getNestedOperations());
 		}
 	}
 

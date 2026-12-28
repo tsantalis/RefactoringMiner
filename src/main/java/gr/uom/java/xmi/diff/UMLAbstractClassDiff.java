@@ -689,7 +689,7 @@ public abstract class UMLAbstractClassDiff {
 				}
 				for(UMLOperation addedNestedOperation : new ArrayList<>(addedNestedOperations)) {
 					if(mapper.getOperation2().getNestedOperations().contains(addedNestedOperation)) {
-						UMLOperation operationWithTheSameSignature = removedNestedOperation.nestedOperationWithTheSameSignatureIgnoringChangedTypes(addedNestedOperation);
+						UMLOperation operationWithTheSameSignature = removedNestedOperation.nestedOperationWithTheSameSignatureIgnoringChangedTypes(addedNestedOperation, mapper.getOperation2().getNestedOperations());
 						if(operationWithTheSameSignature != null && !mapperListContainsOperation(operationWithTheSameSignature, addedNestedOperation)) {
 							UMLOperationBodyMapper nestedMapper = new UMLOperationBodyMapper(operationWithTheSameSignature, addedNestedOperation, this);
 							this.addOperationBodyMapper(nestedMapper);
@@ -727,7 +727,7 @@ public abstract class UMLAbstractClassDiff {
 
 	private void processNestedOperations(UMLOperation operation1, UMLOperation operation2) throws RefactoringMinerTimedOutException {
 		for(UMLOperation operation : operation1.getNestedOperations()) {
-			UMLOperation operationWithTheSameSignature = operation2.nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation);
+			UMLOperation operationWithTheSameSignature = operation2.nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation, operation1.getNestedOperations());
 			if(operationWithTheSameSignature == null) {
 				this.removedNestedOperations.add(operation);
 			}
@@ -737,7 +737,7 @@ public abstract class UMLAbstractClassDiff {
 			}
 		}
 		for(UMLOperation operation : operation2.getNestedOperations()) {
-			UMLOperation operationWithTheSameSignature = operation1.nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation);
+			UMLOperation operationWithTheSameSignature = operation1.nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation, operation2.getNestedOperations());
 			if(operationWithTheSameSignature == null) {
 				this.addedNestedOperations.add(operation);
 			}
@@ -7207,7 +7207,7 @@ public abstract class UMLAbstractClassDiff {
 	private Set<UMLOperationBodyMapper> processNestedOperationsForExtractedMethod(List<UMLOperation> operations1, UMLOperation operation2) throws RefactoringMinerTimedOutException {
 		Set<UMLOperationBodyMapper> nestedMappers = new LinkedHashSet<>();
 		for(UMLOperation operation : operations1) {
-			UMLOperation operationWithTheSameSignature = operation2.nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation);
+			UMLOperation operationWithTheSameSignature = operation2.nestedOperationWithTheSameSignatureIgnoringChangedTypes(operation, operations1);
 			if(removedOperations.contains(operation) && operationWithTheSameSignature != null && !mapperListContainsOperation(operation, operationWithTheSameSignature)) {
 				UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(operation, operationWithTheSameSignature, this);
 				nestedMappers.add(mapper);

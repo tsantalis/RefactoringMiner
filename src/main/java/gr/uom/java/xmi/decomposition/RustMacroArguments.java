@@ -19,8 +19,8 @@ import extension.base.lang.rust.ast.RustAst;
 //an argument in braces that has statements, i.e., the second one of with_settings!({ filters => f }, { check(a); }), is parsed as a block, and the braces of a call that has
 //statements in them, i.e., allow_duplicates! { check(a); check(b); }, are a block that is its only argument, without other brackets around it
 public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List<RustSyntaxNode> arguments, RustSyntaxNode repeat, RustSyntaxNode guard) {
-	private static final String CALL_PREFIX = "fn f(){g(";
-	private static final String CALL_SUFFIX = ");}";
+	static final String CALL_PREFIX = "fn f(){g(";
+	static final String CALL_SUFFIX = ");}";
 	private static final String ARRAY_PREFIX = "fn f(){[";
 	private static final String ARRAY_SUFFIX = "];}";
 	private static final String MATCH_PREFIX = "fn f(){match ";
@@ -50,7 +50,7 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		RustSyntaxNode open = tokenTree.firstChild();
 		RustSyntaxNode close = tokenTree.lastChild();
 		RustMacroArguments expressions = expressions(tokenTree, open, close, fileContent);
-		if(open.kind() == SyntaxKind.L_CURLY && (expressions == null || (expressions.arguments().size() == 1 && !RustOperationBody.isExpression(expressions.arguments().get(0))))) {
+		if(open.kind() == SyntaxKind.L_CURLY && (expressions == null || (expressions.arguments().size() == 1 && !RustOperationBody.isExpression(expressions.arguments().get(0), fileContent)))) {
 			RustSyntaxNode block = block(tokenTree, fileContent);
 			if(block != null) {
 				return new RustMacroArguments(null, null, List.of(block), null, null);
@@ -64,7 +64,7 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 	}
 
 	//the token tree of the macro call with its brackets, or null when it is not complete
-	private static RustSyntaxNode tokenTree(RustSyntaxNode macroCall) {
+	static RustSyntaxNode tokenTree(RustSyntaxNode macroCall) {
 		RustSyntaxNode tokenTree = null;
 		for(RustSyntaxNode child : macroCall.children()) {
 			if(child.kind() == SyntaxKind.TOKEN_TREE) {
@@ -156,7 +156,7 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 	}
 
 	//the node of the kind that the text of the file between the offsets, which is a part of the token tree, is between the prefix and the suffix, or null when it does not parse
-	private static RustSyntaxNode list(String prefix, int start, int end, String suffix, SyntaxKind kind, RustSyntaxNode tokenTree, String fileContent) {
+	static RustSyntaxNode list(String prefix, int start, int end, String suffix, SyntaxKind kind, RustSyntaxNode tokenTree, String fileContent) {
 		if(start < prefix.length() || end < start) {
 			return null;
 		}

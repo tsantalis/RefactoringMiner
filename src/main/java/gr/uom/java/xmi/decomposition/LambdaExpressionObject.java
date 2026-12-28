@@ -263,8 +263,8 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 			//same body with braces, i.e., the match of |x| match x { … } is a composite of the closure's body, as for |x| { match x { … } }
 			RustAst.BlockExpr block = closureExpr == null ? (RustAst.BlockExpr)body :
 				body instanceof RustAst.BlockExpr blockExpr && blockExpr.label() == null && !RustVisitor.isLambdaBlock(blockExpr.syntax()) ? blockExpr : null;
-			RustAst.Expr expressionBody = block == null ? (RustOperationBody.isExpression(body.syntax()) ? body : null) : (block.statements().isEmpty() ?
-					(closureExpr == null ? RustOperationBody.tail(block) : RustOperationBody.expressionTail(block)) : null);
+			RustAst.Expr expressionBody = block == null ? (RustOperationBody.isExpression(body.syntax(), fileContent) ? body : null) : (block.statements().isEmpty() ?
+					(closureExpr == null ? RustOperationBody.tail(block, fileContent) : RustOperationBody.expressionTail(block, fileContent)) : null);
 			if(expressionBody != null) {
 				this.expression = RustVisitor.expression(sourceFolder, filePath, expressionBody.syntax(), CodeElementType.LAMBDA_EXPRESSION_BODY, this, active, fileContent, items);
 			}

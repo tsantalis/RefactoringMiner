@@ -947,13 +947,13 @@ public class RustFileProcessorTest {
 				        event,
 				        Event::Resize { width, .. } if width == limit,
 				    );
-				    select!(a = first() => 1, b = second() => 2);
+				    record!(a => first(), b => second());
 				}
 				""";
 		UMLOperation check = model(Map.of(FILE, before)).getClassList().get(0).getOperations().get(0);
 		List<AbstractCall> macros = check.getAllOperationInvocations().stream().filter(call -> call.getName().endsWith("!")).toList();
 		assertEquals(List.of("matches!(event.key(), Some(n) if n > limit && valid(n))", "assert_matches!(event, Event::Resize { width, .. } if width == limit)",
-				"select!(a = first() => 1, b = second() => 2)"), macros.stream().map(AbstractCall::getString).toList());
+				"record!(a => first(), b => second())"), macros.stream().map(AbstractCall::getString).toList());
 		assertEquals(List.of(List.of("event.key()", "Some(n)", "n > limit && valid(n)"), List.of("event", "Event::Resize { width, .. }", "width == limit"), List.of()),
 				macros.stream().map(AbstractCall::arguments).toList());
 		//the calls within the condition of the guard are calls of the function
@@ -1104,6 +1104,40 @@ public class RustFileProcessorTest {
 			ordered.put(file, files.get(file));
 		}
 		return ordered;
+	}
+
+	//the arms of tokio::select! and crossbeam_channel::select! are the entries of a when statement, as those of a match, also when the call is the value of a let
+	@Test
+	public void armsOfSelectAreWhenEntries() throws Exception {
+		String source = """
+				async fn run(queue: Queue, jobs: Jobs) {
+				    tokio::select! {
+				        biased;
+				        Some(event) = queue.next(), if jobs.ready() => {
+				            handle(event).await;
+				        }
+				        _ = sleep(10) => {}
+				        else => stop(),
+				    }
+				    let count = crossbeam_channel::select! {
+				        recv(queue) -> message => message.len(),
+				        default(5) => 0,
+				    };
+				    cfg_select! {
+				        feature = "full" => { log(count); }
+				        _ => {}
+				    }
+				}
+				""";
+		UMLOperation run = classNamed(model(Map.of(FILE, source)), "geo.shapes.__module__").getOperations().get(0);
+		List<String> composites = run.getBody().getCompositeStatement().getInnerNodes().stream().map(CompositeStatementObject::getString).toList();
+		assertTrue(composites.containsAll(List.of("when(tokio::select)", "(Some(event); queue.next(); jobs.ready())", "(_; sleep(10))", "(stop())",
+				"when(crossbeam_channel::select)", "(recv(queue); message; message.len())", "(default(5); 0)")), composites.toString());
+		assertEquals(2, composites.stream().filter(composite -> composite.startsWith("when")).count());
+		LocationInfo arm = run.getBody().getCompositeStatement().getInnerNodes().stream().filter(composite -> composite.getString().startsWith("(Some(event)")).findFirst().get().getLocationInfo();
+		assertEquals(List.of(4, 9, 6), List.of(arm.getStartLine(), arm.getStartColumn(), arm.getEndLine()));
+		assertEquals(List.of("Rename Variable\tevent : Inferred to signal : Inferred in method private run(queue Queue, jobs Jobs) from class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, source), Map.of(FILE, source.replace("event", "signal"))));
 	}
 
 	//a macro call with a name and a closure outside a body is a function with that name, i.e., the tests of ripgrep

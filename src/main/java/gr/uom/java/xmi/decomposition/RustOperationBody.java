@@ -75,39 +75,40 @@ public class RustOperationBody extends OperationBody {
 
 	//the tail expression of a block that is only a tail expression and can be the expression of its function or closure, i.e., not the tail of an unsafe,
 	//const or try block, which the closure || unsafe { read(p) } returns as a whole
-	public static RustAst.Expr expressionTail(RustAst.BlockExpr block) {
+	public static RustAst.Expr expressionTail(RustAst.BlockExpr block, String fileContent) {
 		if(block.unsafeToken() != null || block.asyncToken() != null || block.constToken() != null || block.genToken() != null || block.tryBlockModifier() != null) {
 			return null;
 		}
-		return tail(block);
+		return tail(block, fileContent);
 	}
 
 	//the tail expression of a block that can be an expression, i.e., not the if, match, block or loop composite of a block; a return, break or continue
 	//is its statement, and an assignment of an if, match, block or loop is the statement placed after its composite, i.e., if done { return x } or
 	//match y { A => { n = if c { 1 } else { 2 } } … }; the tails of labeled, unsafe, async, const, gen and try blocks are tail expressions, i.e., v of
 	//'found: { if x { break 'found 0; } v } or p of unsafe { let p = ptr.add(1); p }; an async or gen block is a lambda, and can be a tail expression
-	static RustAst.Expr tail(RustAst.BlockExpr block) {
-		return block.tailExpr() != null && isExpression(block.tailExpr().syntax()) ? block.tailExpr() : null;
+	static RustAst.Expr tail(RustAst.BlockExpr block, String fileContent) {
+		return block.tailExpr() != null && isExpression(block.tailExpr().syntax(), fileContent) ? block.tailExpr() : null;
 	}
 
 	//the last expression of a block, or the body of a closure without braces, is an expression, and not a statement or a composite, i.e., x + 1 of |x| x + 1, but
 	//not match x { … } of |x| match x { … }
-	static boolean isExpression(RustSyntaxNode value) {
+	static boolean isExpression(RustSyntaxNode value, String fileContent) {
 		return switch(value.kind()) {
 			case RETURN_EXPR, BREAK_EXPR, CONTINUE_EXPR -> false;
-			case BIN_EXPR -> !assignedComposite(RustAst.cast(value, RustAst.BinExpr.class));
-			default -> !isComposite(value);
+			case BIN_EXPR -> !assignedComposite(RustAst.cast(value, RustAst.BinExpr.class), fileContent);
+			default -> !isComposite(value, fileContent);
 		};
 	}
 
-	private static boolean assignedComposite(RustAst.BinExpr binary) {
-		return binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null && isComposite(binary.rhs().syntax());
+	private static boolean assignedComposite(RustAst.BinExpr binary, String fileContent) {
+		return binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null && isComposite(binary.rhs().syntax(), fileContent);
 	}
 
-	//an if, match, block or loop, which processValue makes a composite, while an async or gen block is a lambda
-	private static boolean isComposite(RustSyntaxNode value) {
+	//an if, match, block, loop or macro call with arms, which processValue makes a composite, while an async or gen block is a lambda
+	private static boolean isComposite(RustSyntaxNode value, String fileContent) {
 		return switch(value.kind()) {
 			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> !RustVisitor.isLambdaBlock(value);
+			case MACRO_EXPR, MACRO_CALL -> !RustMacroArm.of(value, fileContent).isEmpty();
 			default -> false;
 		};
 	}
@@ -126,7 +127,7 @@ public class RustOperationBody extends OperationBody {
 		//expression of its block composite, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }
 		boolean bodyBlock = parent == compositeStatement;
 		RustAst.Expr expressionTail = (bodyBlock && tailExpressionType != null) || (!bodyBlock && isBlock(parent)) ?
-				tail(blockExpr) : null;
+				tail(blockExpr, fileContent) : null;
 		if(blockExpr.tailExpr() != null && expressionTail == null) {
 			statements.add(blockExpr.tailExpr().syntax());
 		}
@@ -320,7 +321,14 @@ public class RustOperationBody extends OperationBody {
 				}
 				addStatementInVariableScopes(leaf(parent, statement, CodeElementType.EXPRESSION_STATEMENT));
 			}
-			default -> addStatementInVariableScopes(leaf(parent, statement, CodeElementType.EXPRESSION_STATEMENT));
+			default -> {
+				if(isComposite(expression, fileContent)) {
+					processValue(parent, expression);
+				}
+				else {
+					addStatementInVariableScopes(leaf(parent, statement, CodeElementType.EXPRESSION_STATEMENT));
+				}
+			}
 		}
 	}
 
@@ -334,6 +342,7 @@ public class RustOperationBody extends OperationBody {
 		switch(value.kind()) {
 			case IF_EXPR -> processIf(parent, value);
 			case MATCH_EXPR -> processMatch(parent, value);
+			case MACRO_EXPR, MACRO_CALL -> processMacroArms(parent, value);
 			case WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> {
 				RustSyntaxNode label = labelOf(value);
 				processLoop(label != null ? labeled(parent, value, RustAst.cast(label, RustAst.Label.class)) : parent, value);
@@ -458,41 +467,63 @@ public class RustOperationBody extends OperationBody {
 			return;
 		}
 		for(RustAst.MatchArm arm : matchExpr.matchArmList().arms()) {
-			assignComments(child);
-			CompositeStatementObject entry = composite(child, arm.syntax(), CodeElementType.WHEN_ENTRY);
-			List<VariableDeclaration> declarations = new ArrayList<>();
-			if(arm.pat() != null) {
-				entry.addExpression(RustVisitor.expression(sourceFolder, filePath, arm.pat().syntax(), CodeElementType.WHEN_ENTRY_CONDITION,
-						container, activeVariableDeclarations, fileContent, items));
-				declarations.addAll(declarations(arm.pat().syntax(), null, arm.syntax().end(), CodeElementType.SINGLE_VARIABLE_DECLARATION));
-			}
-			for(VariableDeclaration declaration : declarations) {
-				entry.addVariableDeclaration(declaration);
-			}
-			addAllInActiveVariableDeclarations(declarations);
-			if(arm.guard() != null && arm.guard().condition() != null) {
-				entry.addExpression(RustVisitor.expression(sourceFolder, filePath, arm.guard().condition().syntax(), CodeElementType.WHEN_ENTRY_CONDITION,
-						container, activeVariableDeclarations, fileContent, items));
-			}
-			RustAst.Expr body = arm.expr();
-			if(body != null) {
-				if(body.syntax().kind() == SyntaxKind.BLOCK_EXPR && !RustVisitor.isLambdaBlock(body.syntax())) {
-					addStatementInVariableScopes(entry);
-					processValue(entry, body.syntax());
-				}
-				else {
-					//an arm whose value is a match, an if or a loop, i.e., A => if c { … } else { … }, has its composite, while its expression is the value of the arm
-					processValue(entry, body.syntax());
-					entry.addExpression(RustVisitor.expression(sourceFolder, filePath, body.syntax(), CodeElementType.WHEN_ENTRY_EXPRESSION,
-							container, activeVariableDeclarations, fileContent, items));
-					addStatementInVariableScopes(entry);
-				}
+			RustSyntaxNode pattern = arm.pat() != null ? arm.pat().syntax() : null;
+			processArm(child, location(arm.syntax(), CodeElementType.WHEN_ENTRY), pattern != null ? List.of(pattern) : List.of(), pattern,
+					arm.guard() != null && arm.guard().condition() != null ? arm.guard().condition().syntax() : null, arm.expr() != null ? arm.expr().syntax() : null);
+		}
+	}
+
+	//tokio::select! { Some(event) = queue.next() => { … } } as a when statement with the name of the macro as its subject, and an entry per arm, as for a match
+	private void processMacroArms(CompositeStatementObject parent, RustSyntaxNode value) {
+		List<RustMacroArm> arms = RustMacroArm.of(value, fileContent);
+		if(arms.isEmpty()) {
+			return;
+		}
+		CompositeStatementObject child = composite(parent, value, CodeElementType.WHEN_STATEMENT);
+		RustAst.MacroCall macroCall = RustAst.cast(RustMacroArm.macroCall(value), RustAst.MacroCall.class);
+		child.addExpression(RustVisitor.expression(sourceFolder, filePath, macroCall.path().syntax(), CodeElementType.WHEN_SUBJECT_EXPRESSION,
+				container, activeVariableDeclarations, fileContent, items));
+		addStatementInVariableScopes(child);
+		for(RustMacroArm arm : arms) {
+			processArm(child, location(arm.start(), CodeElementType.WHEN_ENTRY).withEndOffset(arm.body().end(), fileContent), arm.conditions(), arm.pattern(), null, arm.body());
+		}
+	}
+
+	//an arm with its conditions, a guard and a body, which are in the scope of the bindings of the pattern
+	private void processArm(CompositeStatementObject parent, LocationInfo locationInfo, List<RustSyntaxNode> conditions, RustSyntaxNode pattern, RustSyntaxNode guard, RustSyntaxNode body) {
+		assignComments(parent);
+		CompositeStatementObject entry = new CompositeStatementObject(locationInfo, parent.getDepth() + 1, fileContent);
+		parent.addStatement(entry);
+		for(RustSyntaxNode condition : conditions) {
+			entry.addExpression(RustVisitor.expression(sourceFolder, filePath, condition, CodeElementType.WHEN_ENTRY_CONDITION,
+					container, activeVariableDeclarations, fileContent, items));
+		}
+		List<VariableDeclaration> declarations = pattern != null ? declarations(pattern, null, locationInfo.getEndOffset(), CodeElementType.SINGLE_VARIABLE_DECLARATION) : List.of();
+		for(VariableDeclaration declaration : declarations) {
+			entry.addVariableDeclaration(declaration);
+		}
+		addAllInActiveVariableDeclarations(declarations);
+		if(guard != null) {
+			entry.addExpression(RustVisitor.expression(sourceFolder, filePath, guard, CodeElementType.WHEN_ENTRY_CONDITION,
+					container, activeVariableDeclarations, fileContent, items));
+		}
+		if(body != null) {
+			if(body.kind() == SyntaxKind.BLOCK_EXPR && !RustVisitor.isLambdaBlock(body)) {
+				addStatementInVariableScopes(entry);
+				processValue(entry, body);
 			}
 			else {
+				//an arm whose value is a match, an if or a loop, i.e., A => if c { … } else { … }, has its composite, while its expression is the value of the arm
+				processValue(entry, body);
+				entry.addExpression(RustVisitor.expression(sourceFolder, filePath, body, CodeElementType.WHEN_ENTRY_EXPRESSION,
+						container, activeVariableDeclarations, fileContent, items));
 				addStatementInVariableScopes(entry);
 			}
-			removeAllFromActiveVariableDeclarations(declarations);
 		}
+		else {
+			addStatementInVariableScopes(entry);
+		}
+		removeAllFromActiveVariableDeclarations(declarations);
 	}
 
 	//while c { … } and while let p = e { … } as while statements, loop { … } as a while statement without a condition, for p in e { … } as an enhanced for

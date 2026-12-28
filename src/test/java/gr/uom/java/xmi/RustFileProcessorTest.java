@@ -19,6 +19,7 @@ import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
+import gr.uom.java.xmi.diff.UMLImportListDiff;
 import org.junit.jupiter.api.Test;
 import org.refactoringminer.api.Refactoring;
 
@@ -877,6 +878,36 @@ public class RustFileProcessorTest {
 		String inlined = before.replace("    const MAX: usize = 10;\n", "").replace("MAX", "10");
 		assertEquals(List.of("Inline Variable\tMAX : usize" + method), refactorings(Map.of(FILE, before), Map.of(FILE, inlined)));
 		assertEquals(List.of("Extract Variable\tMAX : usize" + method), refactorings(Map.of(FILE, inlined), Map.of(FILE, before)));
+	}
+
+	//the uses of a body are the nested imports of its function, also when they are in a closure, and shadow the imports of the module for the items of the block
+	@Test
+	public void usesInBodiesAreNestedImports() throws Exception {
+		String before = """
+				use a::Item;
+				use std::fs;
+
+				fn load(x: u32) {
+				    use crate::units::{Item, Meter as M};
+				    use fs::File;
+				    struct Holder { item: Item }
+				    run(|| {
+				        use b::prelude::*;
+				        open(x);
+				    });
+				}
+				""";
+		UMLClass module = classNamed(model(Map.of(FILE, before)), "geo.shapes.__module__");
+		UMLOperation load = module.getOperations().get(0);
+		assertEquals(List.of("geo.units.Item", "geo.units.Meter", "std.fs.File", "b.prelude"), load.getNestedImports().stream().map(UMLImport::getName).toList());
+		assertEquals("M", load.getNestedImports().get(1).getAlias().get());
+		assertTrue(load.getNestedImports().get(3).isOnDemand());
+		assertEquals(List.of("a.Item", "std.fs"), module.getImportedTypes().stream().map(UMLImport::getName).toList());
+		assertEquals("geo.units.Item", load.getNestedClasses().get(0).getImportedTypes().get(0).getName());
+		UMLImportListDiff diff = model(Map.of(FILE, before)).diff(model(Map.of(FILE, before.replace("fs::File", "fs::Dir")))).getCommonClassDiffList().get(0)
+				.getOperationBodyMapperList().get(0).getImportListDiff();
+		assertEquals(List.of("std.fs.File"), diff.getRemovedImports().stream().map(UMLImport::getName).toList());
+		assertEquals(List.of("std.fs.Dir"), diff.getAddedImports().stream().map(UMLImport::getName).toList());
 	}
 
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }

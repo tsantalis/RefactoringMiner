@@ -2,6 +2,7 @@ package gr.uom.java.xmi;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -540,8 +541,10 @@ public class RustFileProcessor {
 	}
 
 	//the items declared in a function or closure body: functions are its nested operations, structs, unions, enums and traits its nested classes,
-	//named as the types of the module, and the impls of these types are folded into them; the impls of other types, and the other items, are not modelled yet
-	private void processNestedItems(List<RustSyntaxNode> items, VariableDeclarationContainer container, Module module) {
+	//named as the types of the module, and the impls of these types are folded into them, and uses its nested imports;
+	//the impls of other types, and the other items, are not modelled yet
+	private void processNestedItems(List<RustSyntaxNode> items, VariableDeclarationContainer container, Module enclosingModule) {
+		Module module = processNestedUses(items, container, enclosingModule);
 		Map<String, UMLClass> nestedTypes = new HashMap<>();
 		Consumer<UMLClass> register = nestedClass -> addNestedClass(container, nestedClass);
 		for(RustSyntaxNode node : items) {
@@ -571,10 +574,35 @@ public class RustFileProcessor {
 		}
 	}
 
+	//the uses of a body are the nested imports of its function, as for Python, and the imports of the items declared in the same block, before those of the module, which they shadow
+	private Module processNestedUses(List<RustSyntaxNode> items, VariableDeclarationContainer container, Module module) {
+		List<UMLImport> imports = new ArrayList<>(module.imports());
+		Module block = new Module(module.packageName(), module.moduleClass(), imports);
+		for(RustSyntaxNode node : items) {
+			if(RustAst.cast(node) instanceof RustAst.Use use) {
+				processUse(use, block);
+			}
+		}
+		List<UMLImport> nestedImports = new ArrayList<>(imports.subList(module.imports().size(), imports.size()));
+		if(nestedImports.isEmpty()) {
+			return module;
+		}
+		if(function(container) instanceof UMLOperation operation) {
+			nestedImports.forEach(operation::addNestedImport);
+		}
+		Collections.rotate(imports, nestedImports.size());
+		return block;
+	}
+
+	//the function owning a closure, or the function itself
+	private static VariableDeclarationContainer function(VariableDeclarationContainer container) {
+		return container instanceof LambdaExpressionObject lambda && lambda.getOwner() != null ? lambda.getOwner() : container;
+	}
+
 	//the class of a nested function is its function, as for Python, i.e., geo.shapes.__module__.summarize for fn double in fn summarize,
 	//and the function owning a closure for a function nested in the closure
 	private static String nestedClassName(VariableDeclarationContainer container) {
-		VariableDeclarationContainer function = container instanceof LambdaExpressionObject lambda && lambda.getOwner() != null ? lambda.getOwner() : container;
+		VariableDeclarationContainer function = function(container);
 		return function.getClassName() + "." + function.getName();
 	}
 

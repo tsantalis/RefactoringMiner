@@ -21,6 +21,7 @@ import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
+import gr.uom.java.xmi.decomposition.OperationBody;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
 import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
@@ -1176,6 +1177,35 @@ public class RustFileProcessorTest {
 		assertEquals(List.of(5, 5), List.of(log.getFragment1().getLocationInfo().getStartLine(), log.getFragment2().getLocationInfo().getStartLine()));
 	}
 
+	//the arms of cfg_select!, also as the value of a let, are the entries of a when statement with their configurations as conditions (D9), while those in an argument
+	//are in the text of its statement, as a match
+	@Test
+	public void armsOfCfgSelectAreWhenEntries() throws Exception {
+		String source = """
+				fn run(p: u32) -> u32 {
+				    let size = cfg_select! {
+				        all(unix, feature = "full") => 10,
+				        _ => 20,
+				    };
+				    check(cfg_select! { unix => 1, _ => 2 });
+				    std::cfg_select! {
+				        feature = "full" => {
+				            log(p);
+				            size
+				        }
+				        windows => p,
+				    }
+				}
+				""";
+		OperationBody body = classNamed(model(Map.of(FILE, source)), "geo.shapes.__module__").getOperations().get(0).getBody();
+		List<String> composites = body.getCompositeStatement().getInnerNodes().stream().map(CompositeStatementObject::getString).toList();
+		assertTrue(composites.containsAll(List.of("when(cfg_select)", "(all(unix, feature = \"full\"); 10)", "(_; 20)", "when(std::cfg_select)", "(feature = \"full\")", "(windows; p)")),
+				composites.toString());
+		assertEquals(2, composites.stream().filter(composite -> composite.startsWith("when")).count());
+		List<String> leaves = body.getCompositeStatement().getLeaves().stream().map(leaf -> leaf.getString().trim()).toList();
+		assertTrue(leaves.containsAll(List.of("check(cfg_select! { unix => 1, _ => 2 });", "log(p);")), leaves.toString());
+	}
+
 	//the paired functions with their lines, and the lines of the added ones
 	private static List<String> pairs(String before, String after) throws Exception {
 		List<String> pairs = new ArrayList<>();
@@ -1207,8 +1237,8 @@ public class RustFileProcessorTest {
 				        recv(queue) -> message => message.len(),
 				        default(5) => 0,
 				    };
-				    cfg_select! {
-				        feature = "full" => { log(count); }
+				    record! {
+				        level = "full" => { log(count); }
 				        _ => {}
 				    }
 				}

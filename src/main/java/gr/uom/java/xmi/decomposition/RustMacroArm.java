@@ -9,10 +9,13 @@ import java.util.WeakHashMap;
 import extension.base.lang.rust.RustSyntaxNode;
 import extension.base.lang.rust.SyntaxKind;
 import extension.base.lang.rust.ast.RustAst;
+import gr.uom.java.xmi.Constants;
 
 //an arm of a macro call that waits for one of several operations, i.e., Some(event) = queue.next(), if ready => { … } of tokio::select! { … } and
 //recv(queue) -> event => { … } of crossbeam_channel::select! { … }, which is like an arm of a match: its conditions are the pattern, the operation and the
 //precondition in their order, and its body, which is its end, is in the scope of the bindings of the pattern; the arm else => { … } has no conditions, and default => { … } no pattern.
+//the arms of cfg_select! { unix => { … } _ => { … } } of the standard library have their configuration as the condition, and are known by the name of the macro, since
+//they look like keys with their values, i.e., record! { a => 1 }.
 //The nodes have the offsets of the file, as the arguments of a macro call (RustMacroArguments)
 public record RustMacroArm(RustSyntaxNode start, List<RustSyntaxNode> conditions, RustSyntaxNode pattern, RustSyntaxNode body) {
 	private static final String LET_PREFIX = "fn f(){let ";
@@ -20,7 +23,7 @@ public record RustMacroArm(RustSyntaxNode start, List<RustSyntaxNode> conditions
 	private static final String PATTERN_SUFFIX = "=0;}";
 	private static final Map<RustSyntaxNode, List<RustMacroArm>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
 
-	//the arms of the macro call, or none when it does not have arms with an operation and a pattern, i.e., record!{ "a" => 1 } and cfg_select! { unix => { … } }
+	//the arms of the macro call, or none when it does not have arms with an operation and a pattern, i.e., record!{ "a" => 1 }, unless it is a cfg_select!
 	public static List<RustMacroArm> of(RustSyntaxNode value, String fileContent) {
 		RustSyntaxNode macroCall = macroCall(value);
 		if(macroCall == null) {
@@ -54,6 +57,7 @@ public record RustMacroArm(RustSyntaxNode start, List<RustSyntaxNode> conditions
 			}
 		}
 		List<RustMacroArm> arms = new ArrayList<>();
+		boolean cfgSelect = isCfgSelect(macroCall, fileContent);
 		boolean hasOperation = false;
 		//biased; before the arms of tokio::select!
 		int index = tokens.size() > 1 && tokens.get(0).kind() == SyntaxKind.IDENT && tokens.get(1).kind() == SyntaxKind.SEMICOLON ? 2 : 0;
@@ -72,7 +76,15 @@ public record RustMacroArm(RustSyntaxNode start, List<RustSyntaxNode> conditions
 			RustSyntaxNode pattern = null;
 			int assignment = indexOf(tokens, index, arrow, SyntaxKind.EQ);
 			int operationArrow = arrow(tokens, index, arrow, SyntaxKind.MINUS);
-			if(operationArrow != -1 && (assignment == -1 || operationArrow < assignment)) {
+			if(cfgSelect) {
+				//unix, feature = "full" or _
+				RustSyntaxNode configuration = expression(tokens, index, arrow, tokenTree, fileContent);
+				if(configuration == null) {
+					return List.of();
+				}
+				conditions.add(configuration);
+			}
+			else if(operationArrow != -1 && (assignment == -1 || operationArrow < assignment)) {
 				//recv(queue) -> event
 				RustSyntaxNode operation = expression(tokens, index, operationArrow, tokenTree, fileContent);
 				RustAst.LetStmt let = let(tokens, operationArrow + 2, arrow, PATTERN_SUFFIX, tokenTree, fileContent);
@@ -88,7 +100,7 @@ public record RustMacroArm(RustSyntaxNode start, List<RustSyntaxNode> conditions
 				//Some(event) = queue.next(), if ready
 				int comma = indexOf(tokens, assignment, arrow, SyntaxKind.COMMA);
 				RustAst.LetStmt let = let(tokens, index, comma != -1 ? comma : arrow, LET_SUFFIX, tokenTree, fileContent);
-				//a literal is not an operation, i.e., feature = "full" => { … } of cfg_select! { … } is a configuration
+				//a literal is not an operation, i.e., name = "full" => { … }
 				if(let == null || let.pat() == null || let.initializer() == null || let.initializer().syntax().kind() == SyntaxKind.LITERAL) {
 					return List.of();
 				}
@@ -115,7 +127,13 @@ public record RustMacroArm(RustSyntaxNode start, List<RustSyntaxNode> conditions
 			arms.add(new RustMacroArm(tokens.get(index), conditions, pattern, body));
 			index = bodyEnd < tokens.size() && tokens.get(bodyEnd).kind() == SyntaxKind.COMMA ? bodyEnd + 1 : bodyEnd;
 		}
-		return hasOperation ? arms : List.of();
+		return hasOperation || cfgSelect ? arms : List.of();
+	}
+
+	//cfg_select! and std::cfg_select!
+	private static boolean isCfgSelect(RustSyntaxNode macroCall, String fileContent) {
+		RustAst.Path path = RustAst.cast(macroCall, RustAst.MacroCall.class).path();
+		return path != null && path.segment() != null && RustFlattener.flatten(path.segment().syntax(), fileContent).equals(Constants.CFG_SELECT);
 	}
 
 	//a body in braces ends with them, also without a comma, and another body ends before the comma

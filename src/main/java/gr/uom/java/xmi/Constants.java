@@ -273,6 +273,8 @@ public enum Constants {
 	private static final String POINTER_MEMBER_ACCESS = "->";
 	private static final String REFERENCE = "&";
 	private static final String MUTABLE_REFERENCE = "&mut ";
+	//the macro of the Rust standard library that selects code by configuration, i.e., cfg_select! { unix => { … } _ => { … } }
+	public static final String CFG_SELECT = "cfg_select";
 
 	/**
 	 * The value that a Rust argument is a reference to, i.e., dequeued of &mut dequeued and &dequeued, or the argument itself.

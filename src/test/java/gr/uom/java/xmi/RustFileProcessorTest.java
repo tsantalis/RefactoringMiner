@@ -1106,6 +1106,33 @@ public class RustFileProcessorTest {
 		return ordered;
 	}
 
+	//a macro call with a name and a closure outside a body is a function with that name, i.e., the tests of ripgrep
+	@Test
+	public void nameAndClosureOfMacroCallAreAFunction() throws Exception {
+		String source = """
+				use crate::util::{Dir, TestCommand};
+
+				// See: https://example.com/16
+				#[cfg(unix)]
+				rgtest!(r16, |dir: Dir, mut cmd: TestCommand| {
+				    dir.create_dir("ghi");
+				    cmd.arg("xyz").assert_err();
+				});
+
+				rgtest!(empty, |dir: Dir| {});
+				other!(name, value);
+				""";
+		UMLClass module = classNamed(model(Map.of(FILE, source)), "geo.shapes.__module__");
+		assertEquals(List.of("private r16(dir Dir, cmd TestCommand)", "private empty(dir Dir)"), module.getOperations().stream().map(UMLOperation::toString).toList());
+		UMLOperation r16 = module.getOperations().get(0);
+		assertEquals(1, r16.getAnnotations().size());
+		assertEquals(8, r16.getLocationInfo().getEndLine());
+		assertEquals(List.of("dir.create_dir(\"ghi\");\n", "cmd.arg(\"xyz\").assert_err();\n"),
+				r16.getBody().getCompositeStatement().getStatements().stream().map(statement -> statement.getString()).toList());
+		assertEquals(List.of("Rename Method\tprivate r16(dir Dir, cmd TestCommand) renamed to private ignored_directory(dir Dir, cmd TestCommand) in class geo.shapes.__module__"),
+				refactorings(Map.of(FILE, source), Map.of(FILE, source.replace("r16", "ignored_directory"))));
+	}
+
 	//the variable that an argument is a reference to is the variable renamed to the parameter, i.e., dequeued -> dst with the argument &mut dequeued
 	@Test
 	public void referencedArgumentIsTheVariable() throws Exception {

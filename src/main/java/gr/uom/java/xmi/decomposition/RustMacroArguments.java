@@ -26,6 +26,7 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 	private static final String MATCH_PREFIX = "fn f(){match ";
 	private static final String MATCH_SUFFIX = "=>0}}";
 	private static final String BLOCK_PREFIX = "fn f()";
+	private static final String FUNCTION_PREFIX = "fn ";
 	private static final String IMPL_PREFIX = "impl T{";
 	private static final String IMPL_SUFFIX = "}";
 	private static final Map<RustSyntaxNode, Optional<RustMacroArguments>> CACHE = Collections.synchronizedMap(new WeakHashMap<>());
@@ -229,10 +230,38 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		return null;
 	}
 
-	//the items written in a macro call outside a body, i.e., the module async_fd of cfg_net_unix! { mod async_fd; }, or none when its token tree does not hold items
+	//the items written in a macro call outside a body, i.e., the module async_fd of cfg_net_unix! { mod async_fd; } and the function r16 of rgtest!(r16, |dir: Dir| { … }),
+	//or none when its token tree does not hold items
 	public static List<RustAst.Item> items(RustAst.MacroCall macroCall, String fileContent) {
 		RustAst.SourceFile items = RustAst.cast(itemTree(macroCall, "", "", SyntaxKind.SOURCE_FILE, fileContent), RustAst.SourceFile.class);
-		return items != null ? items.items() : List.of();
+		if(items != null) {
+			return items.items();
+		}
+		RustAst.Fn function = function(macroCall, fileContent);
+		return function != null ? List.of(function) : List.of();
+	}
+
+	//the function that a macro call with a name and a closure defines, i.e., fn r16(dir: Dir) { … } for rgtest!(r16, |dir: Dir| { … }), or null for the other calls;
+	//it is parsed in the place of the call, with the brackets of its parameters in the place of the bars of the closure, so that it has the offsets of the file
+	private static RustAst.Fn function(RustAst.MacroCall macroCall, String fileContent) {
+		RustMacroArguments arguments = of(macroCall.syntax(), fileContent);
+		if(arguments == null || arguments.arguments().size() != 2 || arguments.arguments().get(0).kind() != SyntaxKind.PATH_EXPR) {
+			return null;
+		}
+		RustSyntaxNode name = arguments.arguments().get(0);
+		RustAst.ClosureExpr closure = RustAst.cast(arguments.arguments().get(1), RustAst.ClosureExpr.class);
+		int callStart = macroCall.path().syntax().start();
+		if(closure == null || closure.paramList() == null || closure.body() == null || name.start() - callStart < FUNCTION_PREFIX.length()) {
+			return null;
+		}
+		RustSyntaxNode parameters = closure.paramList().syntax();
+		StringBuilder text = new StringBuilder(closure.syntax().end());
+		text.append(" ".repeat(macroCall.syntax().start())).append(fileContent, macroCall.syntax().start(), callStart);
+		text.append(FUNCTION_PREFIX).append(" ".repeat(name.start() - text.length())).append(fileContent, name.start(), name.end());
+		text.append(" ".repeat(parameters.start() - name.end())).append("(").append(fileContent, parameters.start() + 1, parameters.end() - 1).append(")");
+		text.append(fileContent, parameters.end(), closure.syntax().end());
+		RustParser.Parse parse = RustParser.parse(text.toString());
+		return parse.errors.isEmpty() ? RustAst.cast(find(parse.root, SyntaxKind.FN), RustAst.Fn.class) : null;
 	}
 
 	//the items written in a macro call in an impl or trait, i.e., the function depth of cfg_metrics! { fn depth(&self) -> usize { 0 } }

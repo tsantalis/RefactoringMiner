@@ -72,6 +72,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 			this.extractedCodeFragmentsFromSourceOperation.add(mapping.getFragment1());
 			this.extractedCodeFragmentsToExtractedOperation.add(mapping.getFragment2());
 			createArgumentMappings(mapping);
+			mapArgumentOfOuterCall(mapping);
 			checkForMatchingCallChain(mapping);
 		}
 	}
@@ -95,6 +96,7 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 			this.extractedCodeFragmentsFromSourceOperation.add(mapping.getFragment1());
 			this.extractedCodeFragmentsToExtractedOperation.add(mapping.getFragment2());
 			createArgumentMappings(mapping);
+			mapArgumentOfOuterCall(mapping);
 			checkForMatchingCallChain(mapping);
 		}
 	}
@@ -359,6 +361,36 @@ public class ExtractOperationRefactoring extends ChangeTypeRefactoring {
 								}
 							}
 						}
+					}
+				}
+			}
+		}
+	}
+
+	//an argument passed to the extracted operation by the operation calling it, which is extracted too, is mapped at the call of the outer operation,
+	//i.e., dent.path() with is_hidden_path_only(dent.path()), when fn is_hidden_path_only(path) calls imp(path) (ripgrep 6e527e92)
+	private void mapArgumentOfOuterCall(AbstractCodeMapping mapping) {
+		UMLOperationBodyMapper outerMapper = bodyMapper.getParentMapper();
+		if(outerMapper == null || outerMapper.getOperationInvocation() == null || outerMapper.getParameterToArgumentMap2().isEmpty() ||
+				!outerMapper.getContainer2().getAllOperationInvocations().contains(bodyMapper.getOperationInvocation())) {
+			return;
+		}
+		AbstractCall outerCall = outerMapper.getOperationInvocation();
+		Map<String, String> outerParameterToArgumentMap = outerMapper.getParameterToArgumentMap2().get();
+		for(Replacement replacement : mapping.getReplacements()) {
+			String outerParameter = parameterToArgumentMap.get(replacement.getAfter());
+			String argument = outerParameter != null ? outerParameterToArgumentMap.get(outerParameter) : null;
+			if(argument == null || !argument.equals(replacement.getBefore())) {
+				continue;
+			}
+			for(AbstractCodeFragment leaf : outerMapper.getCallSiteOperation().getLeaves()) {
+				if(leaf.getLocationInfo().subsumes(outerCall.getLocationInfo())) {
+					List<LeafExpression> expressions2 = leaf.findExpression(argument).stream().filter(e -> outerCall.getLocationInfo().subsumes(e.getLocationInfo())).toList();
+					if(!expressions2.isEmpty()) {
+						for(LeafExpression expression1 : mapping.getFragment1().findExpression(argument)) {
+							argumentMappings.add(new LeafMapping(expression1, expressions2.get(0), sourceOperationBeforeExtraction, outerMapper.getCallSiteOperation()));
+						}
+						break;
 					}
 				}
 			}

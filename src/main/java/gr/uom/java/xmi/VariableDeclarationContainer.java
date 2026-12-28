@@ -344,6 +344,8 @@ public interface VariableDeclarationContainer extends CommentProvider, Annotatio
 			if(lambdas.size() > 0 && lambdas.get(0).getBody() != null) {
 				return lambdas.get(0).getBody().getCompositeStatement().getLeaves();
 			}
+			//a function with only an expression, i.e., fun isHidden(path: Path) = isHiddenPathOnly(path)
+			return new ArrayList<>(List.of(expression));
 		}
 		return Collections.emptyList();
 	}

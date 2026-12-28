@@ -65,6 +65,7 @@ public class InlineOperationRefactoring extends ChangeTypeRefactoring {
 			this.inlinedCodeFragmentsFromInlinedOperation.add(mapping.getFragment1());
 			this.inlinedCodeFragmentsInTargetOperation.add(mapping.getFragment2());
 			createArgumentMappings(mapping);
+			mapArgumentOfOuterCall(mapping);
 			checkForMatchingCallChain(mapping);
 		}
 	}
@@ -279,6 +280,36 @@ public class InlineOperationRefactoring extends ChangeTypeRefactoring {
 								}
 							}
 						}
+					}
+				}
+			}
+		}
+	}
+
+	//like ExtractOperationRefactoring.mapArgumentOfOuterCall, an argument passed to the inlined operation by the operation calling it, which is inlined too,
+	//is mapped at the call of the outer operation
+	private void mapArgumentOfOuterCall(AbstractCodeMapping mapping) {
+		UMLOperationBodyMapper outerMapper = bodyMapper.getParentMapper();
+		if(outerMapper == null || outerMapper.getOperationInvocation() == null || outerMapper.getParameterToArgumentMap1().isEmpty() ||
+				!outerMapper.getContainer1().getAllOperationInvocations().contains(bodyMapper.getOperationInvocation())) {
+			return;
+		}
+		AbstractCall outerCall = outerMapper.getOperationInvocation();
+		Map<String, String> outerParameterToArgumentMap = outerMapper.getParameterToArgumentMap1().get();
+		for(Replacement replacement : mapping.getReplacements()) {
+			String outerParameter = parameterToArgumentMap.get(replacement.getBefore());
+			String argument = outerParameter != null ? outerParameterToArgumentMap.get(outerParameter) : null;
+			if(argument == null || !argument.equals(replacement.getAfter())) {
+				continue;
+			}
+			for(AbstractCodeFragment leaf : outerMapper.getCallSiteOperation().getLeaves()) {
+				if(leaf.getLocationInfo().subsumes(outerCall.getLocationInfo())) {
+					List<LeafExpression> expressions1 = leaf.findExpression(argument).stream().filter(e -> outerCall.getLocationInfo().subsumes(e.getLocationInfo())).toList();
+					if(!expressions1.isEmpty()) {
+						for(LeafExpression expression2 : mapping.getFragment2().findExpression(argument)) {
+							argumentMappings.add(new LeafMapping(expressions1.get(0), expression2, outerMapper.getCallSiteOperation(), targetOperationAfterInline));
+						}
+						break;
 					}
 				}
 			}

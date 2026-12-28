@@ -277,7 +277,7 @@ public class UnifiedModelDiffRefactoringsMatcher {
 
     //the arguments of the call to a method extracted from or inlined to another class are in the diff of the caller, which the RefactoringMatcher of a class diff does not process
     private void processArgumentMappings(Refactoring refactoring, List<AbstractCodeMapping> argumentMappings) {
-        if (argumentMappings.isEmpty() || !RefactoringMatcher.involvesMultipleClasses(refactoring) || RefactoringMatcher.multipleInstancesWithSameDescription(modelDiffRefactorings, refactoring))
+        if (argumentMappings.isEmpty() || !RefactoringMatcher.involvesMultipleClasses(refactoring) || RefactoringMatcher.ambiguousArgumentMappings(modelDiffRefactorings, refactoring))
             return;
         String srcPath = argumentMappings.get(0).getFragment1().getLocationInfo().getFilePath();
         String dstPath = argumentMappings.get(0).getFragment2().getLocationInfo().getFilePath();

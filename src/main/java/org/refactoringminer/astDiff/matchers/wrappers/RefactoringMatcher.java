@@ -550,7 +550,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
     //the same method extracted (inlined) more than once from (to) the same method has an instance per call site, whose argument mappings are ambiguous
     //when an expression is mapped to the arguments of more than one call, or the arguments of a call are mapped by more than one instance,
     //i.e., the identical calls of the extracted method, but distinct, i.e., _problem_page(GITHUB_FAILED, ...) and _problem_page(STATE_EXPIRED, ...)
-    private static boolean ambiguousArgumentMappings(List<Refactoring> refactoringList, Refactoring refactoring) {
+    static boolean ambiguousArgumentMappings(List<Refactoring> refactoringList, Refactoring refactoring) {
         if(!multipleInstancesWithSameDescription(refactoringList, refactoring))
             return false;
         Map<LocationInfo, Set<LocationInfo>> targets = new HashMap<>();
@@ -582,7 +582,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
         return List.of();
     }
 
-    static boolean multipleInstancesWithSameDescription(List<Refactoring> refactoringList, Refactoring refactoring) {
+    private static boolean multipleInstancesWithSameDescription(List<Refactoring> refactoringList, Refactoring refactoring) {
         int count = 0;
         for (Refactoring r : refactoringList) {
             if(r.toString().equals(refactoring.toString()))

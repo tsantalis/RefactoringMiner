@@ -910,6 +910,33 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("std.fs.Dir"), diff.getAddedImports().stream().map(UMLImport::getName).toList());
 	}
 
+	//an impl in a body of a type declared outside it is an impl of that type, and a type alias in a body is an alias of its function
+	@Test
+	public void implsOfOtherTypesAndTypeAliasesInBodies() throws Exception {
+		String before = """
+				struct Point { x: u32 }
+
+				impl Point {
+				    fn show(&self) {
+				        type Pair = (u32, u32);
+				        struct Local { y: u32 }
+				        impl Local { fn local(&self) {} }
+				        impl Print for Point { fn print(&self) { log(self.x); } }
+				        impl Print for Local { fn print(&self) {} }
+				        self.print();
+				    }
+				}
+				""";
+		UMLModel model = model(Map.of(FILE, before));
+		UMLClass point = classNamed(model, "geo.shapes.Point");
+		assertEquals(List.of("show", "Print::print"), point.getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("Print"), point.getImplementedInterfaces().stream().map(UMLType::toString).toList());
+		UMLOperation show = point.getOperations().get(0);
+		assertEquals(List.of("Pair"), show.getTypeAliases().stream().map(UMLTypeAlias::getNonQualifiedName).toList());
+		assertEquals(List.of("local", "Print::print"), show.getNestedClasses().get(0).getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("self.print();"), show.getBody().getCompositeStatement().getStatements().stream().map(statement -> statement.getString().strip()).toList());
+	}
+
 	//a body that becomes only its tail expression, i.e., { let doubled = x * 2; doubled } -> { x * 2 }
 	@Test
 	public void variableOfTheTailIsInlined() throws Exception {

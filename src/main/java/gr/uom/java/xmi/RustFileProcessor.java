@@ -77,8 +77,9 @@ public class RustFileProcessor {
 		RustAst.SourceFile sourceFile = RustAst.cast(parse.root, RustAst.SourceFile.class);
 		LocationInfo locationInfo = new LocationInfo(sourceFolder, filePath, 0, fileContent.length(), fileContent.length(), CodeElementType.TYPE_DECLARATION, fileContent);
 		processModule(sourceFile, null, modulePath.getPackageName(), locationInfo);
-		for(PendingImpl pending : impls) {
-			processImpl(pending.impl(), pending.module());
+		//the body of a function of an impl can declare other impls, which are added to the list
+		for(int i = 0; i < impls.size(); i++) {
+			processImpl(impls.get(i).impl(), impls.get(i).module());
 		}
 		for(UMLClass part : partsOfFile.values()) {
 			umlModel.addClass(part);
@@ -541,8 +542,8 @@ public class RustFileProcessor {
 	}
 
 	//the items declared in a function or closure body: functions are its nested operations, structs, unions, enums and traits its nested classes,
-	//named as the types of the module, and the impls of these types are folded into them, and uses its nested imports;
-	//the impls of other types, and the other items, are not modelled yet
+	//named as the types of the module, and the impls of these types are folded into them, type aliases its aliases and uses its nested imports;
+	//an impl of another type is an impl of the module, as it holds outside the body too; the other items are not modelled yet
 	private void processNestedItems(List<RustSyntaxNode> items, VariableDeclarationContainer container, Module enclosingModule) {
 		Module module = processNestedUses(items, container, enclosingModule);
 		Map<String, UMLClass> nestedTypes = new HashMap<>();
@@ -558,10 +559,13 @@ public class RustFileProcessor {
 					nestedTypes.put(nestedClass.getNonQualifiedName(), nestedClass);
 				}
 			}
+			else if(item instanceof RustAst.TypeAlias typeAlias && typeAlias.name() != null && function(container) instanceof UMLOperation operation) {
+				operation.addTypeAlias(processTypeAlias(typeAlias, module.packageName(), visibility(typeAlias)));
+			}
 		}
 		for(RustSyntaxNode node : items) {
-			if(RustAst.cast(node) instanceof RustAst.Impl impl && impl.selfTy() instanceof RustAst.PathType pathType && pathType.path() != null && impl.assocItemList() != null) {
-				List<String> segments = segments(pathType.path());
+			if(RustAst.cast(node) instanceof RustAst.Impl impl && impl.assocItemList() != null) {
+				List<String> segments = impl.selfTy() instanceof RustAst.PathType pathType && pathType.path() != null ? segments(pathType.path()) : List.of();
 				UMLClass owner = segments.size() == 1 ? nestedTypes.get(segments.get(0)) : null;
 				if(owner != null) {
 					Type traitType = impl.trait_();
@@ -569,6 +573,9 @@ public class RustFileProcessor {
 						owner.addImplementedInterface(type(traitType));
 					}
 					processAssocItems(impl.assocItemList(), owner, traitType != null ? lastSegmentText(traitType) : null, traitType != null ? Visibility.PUBLIC : null, owner.getName(), module);
+				}
+				else {
+					impls.add(new PendingImpl(impl, module));
 				}
 			}
 		}

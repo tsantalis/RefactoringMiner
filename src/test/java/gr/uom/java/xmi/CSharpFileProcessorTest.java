@@ -639,4 +639,28 @@ public class CSharpFileProcessorTest {
 	public void codeStartingWithCoalescingIsNotParsedAsOperations() {
 		assertEquals(null, CSharpFileProcessor.parseOperations(FILE, "?? x"));
 	}
+
+	//the branch taken with no symbol defined has only an #error, so the body of the method comes from the first branch (efcore 2b992857 SqliteConnectionTest.cs)
+	@Test
+	public void branchWithErrorDirectiveIsNotTaken() {
+		UMLModel model = model("""
+			class Tests
+			{
+				public void Open()
+					=>
+			#if E_SQLITE3 || WINSQLITE3
+						Unsupported();
+			#elif SQLITE3
+						Supported();
+			#else
+			#error Unexpected native library
+			#endif
+
+				private void Unsupported() { Handler(e => 1); }
+			}
+			""");
+		UMLClass tests = classNamed(model, "Tests");
+		assertEquals(List.of("Open", "Unsupported"), tests.getOperations().stream().map(UMLOperation::getName).toList());
+		assertEquals(List.of("Unsupported"), tests.getOperations().get(0).getAllOperationInvocations().stream().map(call -> call.getName()).toList());
+	}
 }

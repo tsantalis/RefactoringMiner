@@ -2134,7 +2134,11 @@ public class CSharpTreeGenerator {
 		}
 		Node group = group();
 		int open = indexOf(ctx, CSharpLexer.OPEN_PARENS, 0);
-		int close = indexOf(ctx, CSharpLexer.CLOSE_PARENS, open);
+		int close = open < 0 ? -1 : indexOf(ctx, CSharpLexer.CLOSE_PARENS, open);
+		//a lambda in code with syntax errors may have no parentheses
+		if(close < 0) {
+			return children(ctx);
+		}
 		addChildren(group, ctx, 0, open);
 		group.add(between("parameter_list", ctx, open, close));
 		return group;

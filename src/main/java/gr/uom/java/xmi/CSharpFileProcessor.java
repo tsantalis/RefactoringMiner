@@ -262,8 +262,49 @@ public class CSharpFileProcessor {
 
 	record ParseResult(CommonTokenStream tokens, CSharpParser.Compilation_unitContext parseTree, List<String> errors) {}
 
-	//SLL prediction first, and LL only when SLL fails, which gives the same tree several times faster
+	private static final Pattern SYMBOL = Pattern.compile("\\b(?!(?:true|false)\\b)[A-Za-z_]\\w*");
+
+	//no symbol is defined, unless this takes a branch with an #error, which no build compiles, and the code around it is incomplete without the code of another branch,
+	//i.e., => #if E_SQLITE3 M1(); #elif SQLITE3 M2(); #else #error Unexpected native library #endif has the body of the method in the other branches
 	static ParseResult parse(String content) {
+		ParseResult result = parse(content, null);
+		if(!result.errors().isEmpty()) {
+			String symbol = symbolOfErrorGroup(content, result.tokens());
+			if(symbol != null) {
+				ParseResult resultWithSymbol = parse(content, symbol);
+				if(resultWithSymbol.errors().isEmpty()) {
+					return resultWithSymbol;
+				}
+			}
+		}
+		return result;
+	}
+
+	//the first symbol in the condition of the #if whose group has an #error in the branch taken, or null
+	private static String symbolOfErrorGroup(String content, CommonTokenStream tokens) {
+		tokens.fill();
+		Deque<Token> groups = new ArrayDeque<>();
+		for(Token token : tokens.getTokens()) {
+			if(token.getChannel() != CSharpLexer.DIRECTIVE) {
+				continue;
+			}
+			if(token.getType() == CSharpLexer.IF) {
+				groups.push(token);
+			}
+			else if(token.getType() == CSharpLexer.ENDIF && !groups.isEmpty()) {
+				groups.pop();
+			}
+			else if(token.getType() == CSharpLexer.ERROR && !groups.isEmpty()) {
+				String condition = content.substring(groups.peek().getStopIndex() + 1).lines().findFirst().orElse("");
+				Matcher matcher = SYMBOL.matcher(condition);
+				return matcher.find() ? matcher.group() : null;
+			}
+		}
+		return null;
+	}
+
+	//SLL prediction first, and LL only when SLL fails, which gives the same tree several times faster
+	private static ParseResult parse(String content, String symbol) {
 		List<String> errors = new ArrayList<String>();
 		BaseErrorListener listener = new BaseErrorListener() {
 			@Override
@@ -272,6 +313,7 @@ public class CSharpFileProcessor {
 			}
 		};
 		CSharpLexer lexer = new CSharpLexer(new Utf16CharStream(content));
+		lexer.addSymbol(symbol);
 		lexer.removeErrorListeners();
 		lexer.addErrorListener(listener);
 		CommonTokenStream tokens = new CommonTokenStream(lexer);

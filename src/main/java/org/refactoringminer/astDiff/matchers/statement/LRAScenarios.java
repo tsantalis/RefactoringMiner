@@ -17,11 +17,12 @@ public enum LRAScenarios {
         List<Pair<Tree, Tree>> makePairs(Tree src, Tree dst, MappingStore match, Constants LANG1, Constants LANG2) {
             List<Pair<Tree,Tree>> pairs = new ArrayList<>();
             Tree srcVarDeclFragment = TreeUtilFunctions.findChildByType(src, LANG1.VARIABLE_DECLARATION_FRAGMENT);
-            if (srcVarDeclFragment == null) return pairs;
+            //the declaration is matched as a whole without fragments, i.e., let x = f(); in Rust
+            if (srcVarDeclFragment == null) return List.of(new Pair<>(src, dst));
             int indexOfSrcVarDeclFragment = srcVarDeclFragment.positionInParent();
 
             Tree dstVarDeclFragment = TreeUtilFunctions.findChildByType(dst, LANG2.VARIABLE_DECLARATION_FRAGMENT);
-            if (dstVarDeclFragment == null) return pairs;
+            if (dstVarDeclFragment == null) return List.of(new Pair<>(src, dst));
             int indexOfDstVarDeclFragment = dstVarDeclFragment.positionInParent();
 
             FakeTree fake_src1 = new FakeTree();

@@ -2192,7 +2192,10 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
         new CommentMatcher(optimizationData, new UMLCommentListDiff(alias1.getComments(), alias2.getComments()), LANG1, LANG2).match(srcTree, dstTree, mappingStore);
         if (processPythonTypeAlias(srcSubTree, dstSubTree, mappingStore)) return true;
         if (processTypeScriptTypeAlias(srcSubTree, dstSubTree, alias1, alias2, mappingStore)) return true;
-        mappingStore.addMappingRecursively(srcSubTree,dstSubTree);
+        if (srcSubTree.getType().equals(dstSubTree.getType()) && !childTypes(srcSubTree).equals(childTypes(dstSubTree)))
+            processTypeAliasParts(srcSubTree, dstSubTree, alias1, alias2, mappingStore);
+        else
+            mappingStore.addMappingRecursively(srcSubTree,dstSubTree);
         if(srcSubTree.getParent().getType().name.equals(LANG1.TEMPLATE_DECLARATION) && dstSubTree.getParent().getType().name.equals(LANG2.TEMPLATE_DECLARATION)) {
             mappingStore.addMapping(srcSubTree.getParent(), dstSubTree.getParent());
             Pair<Tree, Tree> templates = Helpers.findPairOfType(srcSubTree.getParent(), dstSubTree.getParent(),LANG1.TEMPLATE_KEYWORD,LANG2.TEMPLATE_KEYWORD);
@@ -2205,6 +2208,20 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
             }
         }
         return true;
+    }
+
+    private static List<String> childTypes(Tree tree) {
+        return tree.getChildren().stream().map(child -> child.getType().name).toList();
+    }
+
+    //the type aliases with different parts, i.e., type ShutdownHandles = (...); -> pub(super) type ShutdownHandles = (...);, whose aliased types are paired by the model,
+    //and their other parts by type, i.e., the keyword, the name, the type parameters and the =
+    private void processTypeAliasParts(Tree srcSubTree, Tree dstSubTree, UMLTypeAlias alias1, UMLTypeAlias alias2, ExtendedMultiMappingStore mappingStore) {
+        mappingStore.addMapping(srcSubTree, dstSubTree);
+        Tree aliasedType = TreeUtilFunctions.findByLocationInfo(srcSubTree, alias1.getRightType().getLocationInfo(), LANG1);
+        String[] types = srcSubTree.getChildren().stream().filter(child -> child != aliasedType).map(child -> child.getType().name).distinct().toArray(String[]::new);
+        Helpers.matchChildrenOfTypes(srcSubTree, dstSubTree, LANG1, LANG2, mappingStore, types);
+        processFunctionTypePair(srcSubTree, dstSubTree, alias1.getRightType(), alias2.getRightType(), mappingStore);
     }
 
     //the parts of the TypeScript type alias declarations, i.e., the type keywords, the equal operators, and the members of their union and intersection types

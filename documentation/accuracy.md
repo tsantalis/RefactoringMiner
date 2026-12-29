@@ -240,7 +240,7 @@ As of **December 16, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1181  |  0  |  0  | 1.000  | 1.000|
+|**Total**|1182  |  0  |  0  | 1.000  | 1.000|
 |Extract Method|38  |  0  |  0  | 1.000  | 1.000|
 |Rename Class|13  |  0  |  0  | 1.000  | 1.000|
 |Move Attribute| 7  |  0  |  0  | 1.000  | 1.000|
@@ -278,7 +278,7 @@ As of **December 16, 2026** the precision and recall of RefactoringMiner on this
 |Reorder Parameter|18  |  0  |  0  | 1.000  | 1.000|
 |Encapsulate Attribute| 3  |  0  |  0  | 1.000  | 1.000|
 |Split Conditional| 3  |  0  |  0  | 1.000  | 1.000|
-|Invert Condition| 2  |  0  |  0  | 1.000  | 1.000|
+|Invert Condition| 3  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 9  |  0  |  0  | 1.000  | 1.000|
 
 **Important notes**:

@@ -7719,6 +7719,13 @@
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+    }, {
+        "type": "Invert Condition",
+        "description": "Invert Condition if(output_layer is None) to if(output_layer isnot None) in method public __init__(cell, cell_dropout_mode, output_layer, hparams) from class modules.encoders.rnn_encoders.UnidirectionalRNNEncoder",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": null
     }],
     "refDiffExecutionTime": 0
 }, {

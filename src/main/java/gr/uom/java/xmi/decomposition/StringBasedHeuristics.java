@@ -2743,6 +2743,44 @@ public class StringBasedHeuristics {
 		return true;
 	}
 
+	//whether an operator of the condition is replaced with its inverse, i.e., && -> ||, == -> !=, < -> >=, but not when all comparisons are inverted
+	//and the operator joining them remains, i.e., x == null || y == null -> x != null || y != null, where the inverse is x != null && y != null
+	protected static boolean invertedOperators(ReplacementInfo replacementInfo, AbstractCodeFragment statement1, Constants LANG1, Constants LANG2) {
+		String AND1 = LANG1.AND.strip();
+		String OR1 = LANG1.OR.strip();
+		String AND2 = LANG2.AND.strip();
+		String OR2 = LANG2.OR.strip();
+		Set<String> invertedComparisons = new LinkedHashSet<>();
+		for(Replacement r : replacementInfo.getReplacements(ReplacementType.INFIX_OPERATOR)) {
+			if((r.getBefore().equals(AND1) && r.getAfter().equals(OR2)) || (r.getBefore().equals(OR1) && r.getAfter().equals(AND2))) {
+				return true;
+			}
+			if(r.getAfter().equals(Constants.inverseComparison(r.getBefore()))) {
+				invertedComparisons.add(r.getBefore());
+			}
+		}
+		List<String> comparisons = statement1.getInfixOperators().stream().filter(operator -> Constants.inverseComparison(operator) != null).toList();
+		return !invertedComparisons.isEmpty() && !(comparisons.size() > 1 && invertedComparisons.containsAll(comparisons));
+	}
+
+	//the conditions are the same, or one is the inverse of the other, i.e., x != null -> x == null, isEmpty -> !isEmpty
+	protected static boolean equalOrInvertedConditions(CompositeStatementObject statement1, CompositeStatementObject statement2, Constants LANG1, Constants LANG2) {
+		if(statement1.getExpressions().size() != 1 || statement2.getExpressions().size() != 1) {
+			return false;
+		}
+		AbstractExpression expression1 = statement1.getExpressions().get(0);
+		AbstractExpression expression2 = statement2.getExpressions().get(0);
+		String condition1 = expression1.getString();
+		String condition2 = expression2.getString();
+		if(condition1.equals(condition2) || condition1.equals(LANG1.NOT + condition2) || condition2.equals(LANG2.NOT + condition1)) {
+			return true;
+		}
+		List<String> operators1 = expression1.getInfixOperators();
+		List<String> operators2 = expression2.getInfixOperators();
+		return operators1.size() == 1 && operators2.size() == 1 && operators2.get(0).equals(Constants.inverseComparison(operators1.get(0))) &&
+				condition1.replace(" " + operators1.get(0) + " ", " " + operators2.get(0) + " ").equals(condition2);
+	}
+
 	//the operator joining the pieces of a string, which is << in the C++ stream insertion chains, i.e., VLOG(1) << "Compiled " << n << " configs.";
 	private static String concatenationOperator(String s, Constants LANG) {
 		return streamInsertionChain(s, LANG) ? STREAM_INSERTION : LANG.STRING_CONCATENATION;
@@ -5653,34 +5691,7 @@ public class StringBasedHeuristics {
 					}
 				}
 				if((invertedConditionals > 0 || matches > 0 || onlyInfixOperatorReplacementsFound) && info.getReplacements(ReplacementType.TYPE).isEmpty() && validMethodInvocationReplacement(info) && !includesLocalVariable(statement1, statement2, intersection, container1, container2, LANG1, LANG2)) {
-					List<Replacement> operatorReplacements = info.getReplacements(ReplacementType.INFIX_OPERATOR);
-					boolean booleanOperatorReversed = false;
-					for(Replacement r : operatorReplacements) {
-						if(r.getBefore().equals(AND1) && r.getAfter().equals(OR2)) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals(OR1) && r.getAfter().equals(AND2)) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("==") && r.getAfter().equals("!=")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("!=") && r.getAfter().equals("==")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("<") && r.getAfter().equals(">=")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("<=") && r.getAfter().equals(">")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals(">") && r.getAfter().equals("<=")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals(">=") && r.getAfter().equals("<")) {
-							booleanOperatorReversed = true;
-						}
-					}
+					boolean booleanOperatorReversed = invertedOperators(info, statement1, LANG1, LANG2);
 					if(matches == invertedConditionals && (booleanOperatorReversed || !containLogicalOperator)) {
 						if(statement1 instanceof AbstractExpression) {
 							CompositeStatementObject owner = ((AbstractExpression)statement1).getOwner();

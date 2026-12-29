@@ -6877,7 +6877,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					Set<CompositeStatementObjectMapping> childrenOnlyMappings = new LinkedHashSet<CompositeStatementObjectMapping>();
 					for(ListIterator<CompositeStatementObject> innerNodeIterator2 = innerNodes2.listIterator(); innerNodeIterator2.hasNext();) {
 						CompositeStatementObject statement2 = innerNodeIterator2.next();
-						if(!alreadyMatched2(statement2)) {
+						if(!alreadyMatched2(statement2) && !branchesMappedToEnclosingIf(statement1, statement2)) {
 							List<AbstractCodeFragment> allUnmatchedNodes1 = new ArrayList<>();
 							allUnmatchedNodes1.addAll(innerNodes1);
 							allUnmatchedNodes1.addAll(leaves1);
@@ -7010,6 +7010,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 											mapping.addReplacement(r);
 										}
 									}
+								}
+								if(replacements == null) {
+									addMovedConditionMapping(mapping, statement1, statement2);
 								}
 								mapping.addReplacements(replacements);
 								mapping.addLambdaMappers(replacementInfo.getLambdaMappers());
@@ -7284,7 +7287,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					TreeSet<CompositeStatementObjectMapping> mappingSet = parentMapping != null ? new TreeSet<CompositeStatementObjectMapping>(new ScopedCompositeMappingComparatorForExtract(parentMapping)) : new TreeSet<CompositeStatementObjectMapping>();
 					for(ListIterator<CompositeStatementObject> innerNodeIterator1 = innerNodes1.listIterator(); innerNodeIterator1.hasNext();) {
 						CompositeStatementObject statement1 = innerNodeIterator1.next();
-						if(!alreadyMatched1(statement1)) {
+						if(!alreadyMatched1(statement1) && !branchesMappedToEnclosingIf(statement1, statement2)) {
 							List<AbstractCodeFragment> allUnmatchedNodes1 = new ArrayList<>();
 							allUnmatchedNodes1.addAll(innerNodes1);
 							allUnmatchedNodes1.addAll(leaves1);
@@ -7409,6 +7412,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							if(replacementsOrBodyMatch(replacements, statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic) &&
 									(score > 0 || statement1.getChildren().isEmpty() && statement2.getChildren().isEmpty())) {
 								CompositeStatementObjectMapping mapping = createCompositeMapping(statement1, statement2, parameterToArgumentMap, score);
+								if(replacements == null) {
+									addMovedConditionMapping(mapping, statement1, statement2);
+								}
 								mapping.addReplacements(replacements);
 								mapping.addLambdaMappers(replacementInfo.getLambdaMappers());
 								mapping.addSubExpressionMappings(replacementInfo.getSubExpressionMappings());
@@ -8103,7 +8109,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			List<AbstractCodeFragment> allUnmatchedNodes1, List<AbstractCodeFragment> allUnmatchedNodes2, boolean isomorphic) throws RefactoringMinerTimedOutException {
 		boolean match = replacements != null ?
 				parentMapper == null || !allOperandsReplaced(statement1, statement2, replacements) || identicalLeafWithinBody(statement1, statement2) :
-				(identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2)) &&
+				(identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2) || branchesMapped(statement1, statement2)) &&
 				!enclosingStatement2MatchesCondition(statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic);
 		return match && !commentedOutWithin(statement1, statement2, getCommentsOnlyIn2()) && !commentedOutWithin(statement2, statement1, getCommentsOnlyIn1());
 	}
@@ -8400,6 +8406,84 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			ifMapping.setIfBranchesMapped(mapped, mappedElsewhere1, mappedElsewhere2);
 		}
+	}
+
+	//the branches of an if are mapped to the branches of the if enclosing the other one, which is a new check without mapped statements, i.e., the if with the lookup in
+	//if(embedding != null) { x = lookup(); } else { x = inputs; } -> if(use) { if(embedding == null) { throw e; } x = lookup(); } else { x = inputs; }
+	private boolean branchesMappedToEnclosingIf(CompositeStatementObject statement1, CompositeStatementObject statement2) {
+		if(!isIfStatement(statement1) || !isIfStatement(statement2)) {
+			return false;
+		}
+		boolean enclosing = false;
+		for(CompositeStatementObject parent = statement2.getParent(); parent != null && !enclosing; parent = parent.getParent()) {
+			enclosing = branchesMapped(statement1, parent);
+		}
+		for(CompositeStatementObject parent = statement1.getParent(); parent != null && !enclosing; parent = parent.getParent()) {
+			enclosing = branchesMapped(parent, statement2);
+		}
+		return enclosing && mappings.stream().noneMatch(mapping -> isWithin(mapping, statement1, statement2));
+	}
+
+	//the condition of an if matched only by its branches moved to a new if within them, i.e., the condition of the if with the lookup in
+	//if(embedding != null) { x = lookup(); } else { x = inputs; } -> if(use) { if(embedding == null) { throw e; } x = lookup(); } else { x = inputs; }
+	private void addMovedConditionMapping(CompositeStatementObjectMapping mapping, CompositeStatementObject statement1, CompositeStatementObject statement2) {
+		if(!branchesMapped(statement1, statement2)) {
+			return;
+		}
+		for(CompositeStatementObject nested2 : statement2.getInnerNodes()) {
+			if(isIfStatement(nested2) && !nested2.equals(statement2) && !alreadyMatched2(nested2) && equalOrInvertedConditions(statement1, nested2, LANG1, LANG2)) {
+				mapping.addSubExpressionMapping(new LeafMapping(statement1.getExpressions().get(0), nested2.getExpressions().get(0), container1, container2));
+				return;
+			}
+		}
+		for(CompositeStatementObject nested1 : statement1.getInnerNodes()) {
+			if(isIfStatement(nested1) && !nested1.equals(statement1) && !alreadyMatched1(nested1) && equalOrInvertedConditions(nested1, statement2, LANG1, LANG2)) {
+				mapping.addSubExpressionMapping(new LeafMapping(nested1.getExpressions().get(0), statement2.getExpressions().get(0), container1, container2));
+				return;
+			}
+		}
+	}
+
+	//all statements of one if are mapped to the same branches of the other one, which can have more statements
+	private boolean branchesMapped(CompositeStatementObject if1, CompositeStatementObject if2) {
+		return isIfStatement(if1) && isIfStatement(if2) && if1.getStatements().size() == 2 && if2.getStatements().size() == 2 &&
+				branchMapped(if1.getStatements().get(0), if2.getStatements().get(0)) && branchMapped(if1.getStatements().get(1), if2.getStatements().get(1)) &&
+				mappings.stream().noneMatch(mapping -> nestedStatementEnclosesOther(mapping.getFragment1(), if1, mapping.getFragment2(), if2) ||
+						nestedStatementEnclosesOther(mapping.getFragment2(), if2, mapping.getFragment1(), if1));
+	}
+
+	//a composite nested in one if became the one enclosing the other if, which is only a part of it, i.e., the inner if in
+	//if(generic) { if(canWrite()) { x = y; write(x); } } -> if(canWrite()) { x = y; if(converter != null) { write(x); } } (spring-framework 7dd8dc62)
+	private static boolean nestedStatementEnclosesOther(AbstractCodeFragment fragment, CompositeStatementObject ifStatement, AbstractCodeFragment otherFragment, CompositeStatementObject otherIf) {
+		if(!ifStatement.getLocationInfo().subsumes(fragment.getLocationInfo()) || otherIf.getLocationInfo().subsumes(otherFragment.getLocationInfo())) {
+			return false;
+		}
+		CompositeStatementObject parent = fragment.getParent();
+		if(parent != null && parent.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+			parent = parent.getParent();
+		}
+		CompositeStatementObject otherParent = otherFragment.getParent();
+		if(parent == null || parent.equals(ifStatement) || otherParent == null) {
+			return false;
+		}
+		//an else if is not enclosed by the branch before it
+		return isIfStatement(otherParent) ? insideIfBranch(otherIf, otherParent) : otherParent.getLocationInfo().subsumes(otherIf.getLocationInfo());
+	}
+
+	private boolean branchMapped(AbstractStatement branch1, AbstractStatement branch2) {
+		Set<AbstractCodeFragment> mapped1 = new LinkedHashSet<>();
+		Set<AbstractCodeFragment> mapped2 = new LinkedHashSet<>();
+		for(AbstractCodeMapping mapping : mappings) {
+			if(isWithin(mapping, branch1, branch2)) {
+				mapped1.add(mapping.getFragment1());
+				mapped2.add(mapping.getFragment2());
+			}
+		}
+		return !mapped1.isEmpty() && (mapped1.containsAll(branch1.getLeaves()) || mapped2.containsAll(branch2.getLeaves()));
+	}
+
+	private static boolean isWithin(AbstractCodeMapping mapping, AbstractStatement statement1, AbstractStatement statement2) {
+		return statement1.getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) && statement2.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo());
 	}
 
 	private static boolean isIfStatement(CompositeStatementObject composite) {

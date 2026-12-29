@@ -3281,39 +3281,8 @@ public class ReplacementAlgorithm {
 						assignmentInvocationCoveringTheEntireStatement2 != null ? assignmentInvocationCoveringTheEntireStatement2 : assignmentCreationCoveringTheEntireStatement2,
 						methodInvocationMap1, methodInvocationMap2,	anonymousClassDeclarations1, anonymousClassDeclarations2, lambdas1, lambdas2, operationBodyMapper);
 				if(s1.equals(s2) && replacementInfo.containsOnlyReplacement(ReplacementType.INFIX_OPERATOR) && containsValidOperatorReplacements(replacementInfo, LANG1, LANG2)) {
-					String AND1 = LANG1.AND.strip();
-					String OR1 = LANG1.OR.strip();
-					String AND2 = LANG2.AND.strip();
-					String OR2 = LANG2.OR.strip();
-					List<Replacement> operatorReplacements = replacementInfo.getReplacements(ReplacementType.INFIX_OPERATOR);
-					boolean booleanOperatorReversed = false;
-					for(Replacement r : operatorReplacements) {
-						if(r.getBefore().equals(AND1) && r.getAfter().equals(OR2)) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals(OR1) && r.getAfter().equals(AND2)) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("==") && r.getAfter().equals("!=")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("!=") && r.getAfter().equals("==")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("<") && r.getAfter().equals(">=")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals("<=") && r.getAfter().equals(">")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals(">") && r.getAfter().equals("<=")) {
-							booleanOperatorReversed = true;
-						}
-						else if(r.getBefore().equals(">=") && r.getAfter().equals("<")) {
-							booleanOperatorReversed = true;
-						}
-					}
-					if(booleanOperatorReversed) {
+					//an assertion is not a conditional, i.e., assert a is not b -> assert a is b
+					if(!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.ASSERT_STATEMENT) && invertedOperators(replacementInfo, statement1, LANG1, LANG2)) {
 						if(statement1 instanceof AbstractExpression) {
 							CompositeStatementObject owner = ((AbstractExpression)statement1).getOwner();
 							if(owner != null) {

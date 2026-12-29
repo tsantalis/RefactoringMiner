@@ -60,6 +60,6 @@ public class TestPythonDatasetRefactorings {
 					.or(Refactorings.ChangeTypeAliasAccessModifier.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.preparePythonRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(1181, 0, 0);
+		test.assertExpectationsWithGitHubAPI(1182, 0, 0);
 	}
 }

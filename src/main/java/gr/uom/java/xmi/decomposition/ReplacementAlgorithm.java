@@ -2172,6 +2172,14 @@ public class ReplacementAlgorithm {
 			return filtered;
 		}
 
+		//the variables and calls that were only inside a lambda replaced with a variable are replaced along with it, i.e., engine_state in
+		//move || ClosureEval::new(engine_state, stack, closure.clone()) replaced with closure_eval (nushell cfeea823)
+		private void removeVariablesAndCallsOfReplacedLambdas() {
+			for(Replacement replacement : replacementInfo.getReplacements(ReplacementType.VARIABLE_REPLACED_WITH_LAMBDA)) {
+				variablesAndMethodInvocations1.removeIf(s -> replacement.getBefore().contains(s) && !replacementInfo.getArgumentizedString1().contains(s));
+			}
+		}
+
 		private Set<Replacement> findVariableAndCallReplacements() throws RefactoringMinerTimedOutException {
 			for(String s : variables1) {
 				if(statement1.getString().startsWith(s + LANG1.ASSIGNMENT)) {
@@ -2183,6 +2191,7 @@ public class ReplacementAlgorithm {
 			findReplacements(creationsNotNestedInExtractedCall(withScopeFunctionsOnReceiver(statement1, creations1, creationMap1)), variables2, replacementInfo, ReplacementType.VARIABLE_REPLACED_WITH_CLASS_INSTANCE_CREATION, container1, container2, classDiff);
 			findReplacements(variables1, convertLambdasToStringSet(lambdas2), replacementInfo, ReplacementType.VARIABLE_REPLACED_WITH_LAMBDA, container1, container2, classDiff);
 			findReplacements(convertLambdasToStringSet(lambdas1), variables2, replacementInfo, ReplacementType.VARIABLE_REPLACED_WITH_LAMBDA, container1, container2, classDiff);
+			removeVariablesAndCallsOfReplacedLambdas();
 			if(statement1.getString().startsWith(LANG1.THROW_SPACE) && statement2.getString().startsWith(LANG2.THROW_SPACE) && creationCoveringTheEntireStatement2 != null && creations2.isEmpty()) {
 				findReplacements(variables1, Set.of(creationCoveringTheEntireStatement2.actualString()), replacementInfo, ReplacementType.VARIABLE_REPLACED_WITH_CLASS_INSTANCE_CREATION, container1, container2, classDiff);
 			}
@@ -2292,8 +2301,11 @@ public class ReplacementAlgorithm {
 								}
 							}
 							else if(variables1.contains(s1) && methodInvocations2.contains(s2)) {
-								AbstractCall invokedOperationAfter = methodInvocationMap2.get(s2).get(0);
-								replacement = new VariableReplacementWithMethodInvocation(s1, s2, invokedOperationAfter, Direction.VARIABLE_TO_INVOCATION);
+								//not a call that statement1 has too, i.e., doc.diagnostics() (helix e42c1e7d)
+								if(!methodInvocations1.contains(s2)) {
+									AbstractCall invokedOperationAfter = methodInvocationMap2.get(s2).get(0);
+									replacement = new VariableReplacementWithMethodInvocation(s1, s2, invokedOperationAfter, Direction.VARIABLE_TO_INVOCATION);
+								}
 							}
 							else if(methodInvocations1.contains(s1) && methodInvocations2.contains(s2)) {
 								AbstractCall invokedOperationBefore = methodInvocationMap1.get(s1).get(0);

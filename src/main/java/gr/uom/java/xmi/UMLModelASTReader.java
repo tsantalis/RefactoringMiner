@@ -1,12 +1,14 @@
 package gr.uom.java.xmi;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 import org.antlr.v4.runtime.Token;
 import org.eclipse.jdt.core.dom.AST;
@@ -77,13 +79,22 @@ public class UMLModelASTReader {
 			}
 			catch(Exception e) {
 				//the other files of the commit are still processed (Issue #1281)
-				System.err.println("Skipped " + filePath + " because of an error while processing it");
-				e.printStackTrace();
+				System.err.println("Skipped " + filePath + " because of an error while processing it: " + errorSummary(e));
 				continue;
 			}
 			umlModel.addFileModel(fileModel);
 		}
 		resolveIncludedModules();
+	}
+
+	//the error in one line with the place in our code, i.e., java.lang.NullPointerException: Cannot invoke "String.lines()" because "fileContent" is null (CSharpFileProcessor.java:49)
+	private static String errorSummary(Exception e) {
+		String error = e.toString().lines().map(String::strip).collect(Collectors.joining(" "));
+		return Arrays.stream(e.getStackTrace())
+				.filter(frame -> frame.getClassName().startsWith("gr.uom.java.xmi.") || frame.getClassName().startsWith("extension."))
+				.findFirst()
+				.map(frame -> error + " (" + frame.getFileName() + ":" + frame.getLineNumber() + ")")
+				.orElse(error);
 	}
 
 	//the markup is in the code of the file, i.e., yield <warning descr="Expected yield type 'str'">42</warning>, and not in a string, i.e., "<info>--tree</info>" (poetry af8f92a3)

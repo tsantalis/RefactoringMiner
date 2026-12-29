@@ -13,7 +13,7 @@ import extension.base.lang.rust.SyntaxKind;
 import extension.base.lang.rust.ast.RustAst;
 
 //the arguments of a macro call in a body, when its token tree parses as a list of expressions, i.e., a and b in assert_eq!(a, b) and 0 and n in vec![0; n]
-//(decision D7 of the Rust model spike); the token tree is parsed in a call g(…) or an array […] placed at the offsets of the file, so that the nodes of the
+//(decision D7 of the Rust model spike); the token tree is parsed in a call g(…) or an array […] with the offsets of the file, so that the nodes of the
 //arguments have the offsets and the text of the file, i.e., for their locations and their flattened text; an expression and a pattern that is not an expression too,
 //i.e., x and Some(n) if n > 1 in matches!(x, Some(n) if n > 1), are parsed as the match x { Some(n) if n > 1 => 0 }, with the guard apart from the arguments;
 //an argument in braces that has statements, i.e., the second one of with_settings!({ filters => f }, { check(a); }), is parsed as a block, and the braces of a call that has
@@ -84,7 +84,7 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		if(tokenTree.start() < BLOCK_PREFIX.length()) {
 			return null;
 		}
-		RustParser.Parse parse = RustParser.parse(" ".repeat(tokenTree.start() - BLOCK_PREFIX.length()) + BLOCK_PREFIX + fileContent.substring(tokenTree.start(), tokenTree.end()));
+		RustParser.Parse parse = RustParser.parse(BLOCK_PREFIX + fileContent.substring(tokenTree.start(), tokenTree.end()), tokenTree.start() - BLOCK_PREFIX.length());
 		RustSyntaxNode block = parse.errors.isEmpty() ? find(parse.root, SyntaxKind.BLOCK_EXPR) : null;
 		return block != null && isBlock(block) ? block : null;
 	}
@@ -160,14 +160,14 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		if(start < prefix.length() || end < start) {
 			return null;
 		}
-		StringBuilder text = new StringBuilder(end + suffix.length());
-		text.append(" ".repeat(start - prefix.length())).append(prefix).append(fileContent, start, end).append(suffix);
+		int textOffset = start - prefix.length();
+		StringBuilder text = new StringBuilder(prefix).append(fileContent, start, end).append(suffix);
 		for(RustSyntaxNode child : tokenTree.children()) {
 			if(child.kind() == SyntaxKind.AT && child.start() >= start && child.start() < end && isInlineSnapshot(child.end(), fileContent)) {
-				text.setCharAt(child.start(), ' ');
+				text.setCharAt(child.start() - textOffset, ' ');
 			}
 		}
-		RustParser.Parse parse = RustParser.parse(text.toString());
+		RustParser.Parse parse = RustParser.parse(text.toString(), textOffset);
 		return parse.errors.isEmpty() ? find(parse.root, kind) : null;
 	}
 
@@ -193,13 +193,13 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 		if(comma == null || comma == last || innerStart < MATCH_PREFIX.length()) {
 			return null;
 		}
-		StringBuilder text = new StringBuilder(close.start() + MATCH_SUFFIX.length());
-		text.append(" ".repeat(innerStart - MATCH_PREFIX.length())).append(MATCH_PREFIX).append(fileContent, innerStart, close.start()).append(MATCH_SUFFIX);
-		text.setCharAt(comma.start(), '{');
+		int textOffset = innerStart - MATCH_PREFIX.length();
+		StringBuilder text = new StringBuilder(MATCH_PREFIX).append(fileContent, innerStart, close.start()).append(MATCH_SUFFIX);
+		text.setCharAt(comma.start() - textOffset, '{');
 		if(last.kind() == SyntaxKind.COMMA) {
-			text.setCharAt(last.start(), ' ');
+			text.setCharAt(last.start() - textOffset, ' ');
 		}
-		RustParser.Parse parse = RustParser.parse(text.toString());
+		RustParser.Parse parse = RustParser.parse(text.toString(), textOffset);
 		if(!parse.errors.isEmpty()) {
 			return null;
 		}
@@ -261,12 +261,12 @@ public record RustMacroArguments(RustSyntaxNode open, RustSyntaxNode close, List
 			return null;
 		}
 		RustSyntaxNode parameters = closure.paramList().syntax();
-		StringBuilder text = new StringBuilder(closure.syntax().end());
-		text.append(" ".repeat(macroCall.syntax().start())).append(fileContent, macroCall.syntax().start(), callStart);
-		text.append(FUNCTION_PREFIX).append(" ".repeat(name.start() - text.length())).append(fileContent, name.start(), name.end());
+		int textOffset = macroCall.syntax().start();
+		StringBuilder text = new StringBuilder().append(fileContent, textOffset, callStart);
+		text.append(FUNCTION_PREFIX).append(" ".repeat(name.start() - textOffset - text.length())).append(fileContent, name.start(), name.end());
 		text.append(" ".repeat(parameters.start() - name.end())).append("(").append(fileContent, parameters.start() + 1, parameters.end() - 1).append(")");
 		text.append(fileContent, parameters.end(), closure.syntax().end());
-		RustParser.Parse parse = RustParser.parse(text.toString());
+		RustParser.Parse parse = RustParser.parse(text.toString(), textOffset);
 		return parse.errors.isEmpty() ? RustAst.cast(find(parse.root, SyntaxKind.FN), RustAst.Fn.class) : null;
 	}
 

@@ -30,7 +30,7 @@ public final class RustParser {
 	public static final class Parse {
 		public final RustSyntaxNode root;
 		public final List<SyntaxError> errors;
-		/** The text of the tree, which the offsets of its nodes refer to. */
+		/** The text of the tree, which starts at the offset of its root. */
 		public final String text;
 
 		Parse(RustSyntaxNode root, List<SyntaxError> errors, String text) {
@@ -41,7 +41,7 @@ public final class RustParser {
 
 		/** The text of a node or token of the tree. */
 		public String text(RustSyntaxNode node) {
-			return text.substring(node.start(), node.end());
+			return text.substring(node.start() - root.start(), node.end() - root.start());
 		}
 
 		/**
@@ -101,6 +101,15 @@ public final class RustParser {
 	}
 
 	public static Parse parse(String text, Edition edition) {
+		return parse(text, edition, 0);
+	}
+
+	/** The tree of a part of a file, whose nodes have the offsets of the file, where the text starts at the offset. */
+	public static Parse parse(String text, int textOffset) {
+		return parse(text, Edition.CURRENT, textOffset);
+	}
+
+	private static Parse parse(String text, Edition edition, int textOffset) {
 		LexedStr lexed = LexedStr.lex(text, edition);
 		Output output = parseTokens(lexed, edition, TopEntryPoint.SOURCE_FILE);
 		List<SyntaxError> errors = new ArrayList<>();
@@ -108,12 +117,12 @@ public final class RustParser {
 		Shortcuts.intersperseTrivia(lexed, output, new Shortcuts.Sink() {
 			private RustSyntaxNode current;
 			/** The end of the last token. */
-			private int offset;
+			private int offset = textOffset;
 
 			@Override
 			public void token(SyntaxKind kind, int start, int end) {
-				current.add(new RustSyntaxNode(kind, true, start, end, current));
-				offset = end;
+				current.add(new RustSyntaxNode(kind, true, textOffset + start, textOffset + end, current));
+				offset = textOffset + end;
 			}
 
 			@Override
@@ -136,11 +145,11 @@ public final class RustParser {
 
 			@Override
 			public void error(String message, int position) {
-				errors.add(new SyntaxError(message, position));
+				errors.add(new SyntaxError(message, textOffset + position));
 			}
 		});
 		for(int k = 0; k < lexed.errorCount(); k++) {
-			errors.add(new SyntaxError(lexed.errorMessage(k), lexed.textStart(lexed.errorToken(k))));
+			errors.add(new SyntaxError(lexed.errorMessage(k), textOffset + lexed.textStart(lexed.errorToken(k))));
 		}
 		return new Parse(root[0], errors, text);
 	}

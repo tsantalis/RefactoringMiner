@@ -127,9 +127,11 @@ public class RustFileProcessor {
 		for(UMLComment comment : fileComments) {
 			int start = comment.getLocationInfo().getStartOffset();
 			int end = comment.getLocationInfo().getEndOffset();
+			int codeEnd = endOfCodeBefore(start);
 			CommentOwner smallest = null;
 			for(CommentOwner owner : commentOwners) {
-				if(owner.start() <= start && (end <= owner.end() || endsLine(owner, start))) {
+				boolean endsLine = codeEnd <= owner.end() && owner.end() <= start;
+				if(owner.start() <= start && (end <= owner.end() || endsLine)) {
 					if(owner.function()) {
 						owner.comments().add(comment);
 					}
@@ -144,8 +146,13 @@ public class RustFileProcessor {
 		}
 	}
 
-	private boolean endsLine(CommentOwner owner, int commentStart) {
-		return owner.end() <= commentStart && fileContent.substring(owner.end(), commentStart).matches(",?[ \\t]*");
+	//where the code before a comment on the same line ends, without the comma after it, i.e., after usize in size: usize, // bytes
+	private int endOfCodeBefore(int commentStart) {
+		int end = commentStart;
+		while(end > 0 && (fileContent.charAt(end - 1) == ' ' || fileContent.charAt(end - 1) == '\t')) {
+			end--;
+		}
+		return end > 0 && fileContent.charAt(end - 1) == ',' ? end - 1 : end;
 	}
 
 	//the attribute of a statement belongs to the class of the function having it in its body, and the directives outside the functions to their module

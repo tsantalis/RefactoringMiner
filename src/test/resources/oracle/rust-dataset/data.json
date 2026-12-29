@@ -5004,12 +5004,12 @@
         "validators": "Claude"
       },
       {
-        "type": "Rename Method",
-        "description": "Rename Method private customcompletions_invalid() renamed to private a_bare_value_is_one_completion(body &str) in class nu_cli.tests.completions.__module__",
+        "type": "Parameterize Test",
+        "description": "Parameterize Test private customcompletions_invalid() to private a_bare_value_is_one_completion(body &str) in class nu_cli.tests.completions.__module__",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Rename Method",

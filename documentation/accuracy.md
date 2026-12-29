@@ -560,12 +560,12 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1369  | 141  | 46  | 0.907  | 0.967|
+|**Total**|1370  | 138  | 45  | 0.908  | 0.968|
 |Extract Method|113  |  6  | 16  | 0.950  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
 |Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-|Rename Method|57  |  8  |  1  | 0.877  | 0.983|
+|Rename Method|57  |  8  |  0  | 0.877  | 1.000|
 |Inline Method|12  |  7  |  5  | 0.632  | 0.706|
 |Move Method|21  |  3  |  0  | 0.875  | 1.000|
 |Move And Rename Method| 7  |  3  |  0  | 0.700  | 1.000|
@@ -576,7 +576,7 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 |Extract Variable|44  | 19  |  0  | 0.698  | 1.000|
 |Inline Variable|35  |  9  |  0  | 0.795  | 1.000|
-|Rename Variable|56  | 19  |  0  | 0.747  | 1.000|
+|Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
 |Rename Parameter|45  |  6  |  0  | 0.882  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
 |Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
@@ -585,7 +585,7 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Parameterize Variable|36  |  2  |  0  | 0.947  | 1.000|
 |Localize Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 2  |  0  |  0  | 1.000  | 1.000|
-|Parameterize Test| 3  |  2  |  0  | 0.600  | 1.000|
+|Parameterize Test| 4  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|94  |  2  |  0  | 0.979  | 1.000|
 |Change Variable Type|46  |  1  |  0  | 0.979  | 1.000|
 |Change Parameter Type|91  |  4  |  0  | 0.958  | 1.000|

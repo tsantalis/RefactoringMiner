@@ -2700,7 +2700,9 @@ public abstract class UMLAbstractClassDiff {
 					String variableInitialValue = declarations.get(0).getInitializer().getString();
 					for(int parameterIndex=0; parameterIndex<parameterValues.size(); parameterIndex++) {
 						for(String value : parameterValues.get(parameterIndex)) {
-							if(variableInitialValue.contains(sanitizeStringLiteral(value))) {
+							String sanitizedValue = sanitizeStringLiteral(value);
+							//every string contains the empty value, i.e., #[case::plain_completer("", false)]
+							if(!sanitizedValue.isEmpty() && variableInitialValue.contains(sanitizedValue)) {
 								int previousValue = matchingTestParameters.getOrDefault(parameterIndex, 0);
 								matchingTestParameters.put(parameterIndex, previousValue + 1);
 							}
@@ -4071,8 +4073,9 @@ public abstract class UMLAbstractClassDiff {
 	//the target keeps, it adds no method call the target does not add, and it is closer on one side, i.e., greaterThan() calling constraint.greaterThan(100) and isTrue()
 	//leaves invalidLessThan(int value) calling lessThan instead of greaterThan for invalidGreaterThan(int value), while it stays with validGreaterThan(int value) (yavi 44199198),
 	//and testBasicMovement() stays with testBasicMove(...), although testCollidingMoveBlock(...) also keeps the calls testBasicMove(...) loses, since it adds collision calls (litiengine 5c20ffa6);
+	//a target with a value of the removed test in its rows is not left for a target without one;
 	//the parameterized test with the name of the removed test always stays, and a test that is not parameterized is not a candidate next to a parameterized one
-	private static void keepTargetsWithClosestCalls(Set<UMLOperationBodyMapper> mappers) {
+	private void keepTargetsWithClosestCalls(Set<UMLOperationBodyMapper> mappers) {
 		//per removed test, the method calls of the removed test each target loses and the method calls each target adds
 		Map<VariableDeclarationContainer, Map<UMLOperationBodyMapper, List<Set<String>>>> callDifferencesByRemovedTest = new LinkedHashMap<>();
 		for(UMLOperationBodyMapper mapper : mappers) {
@@ -4096,8 +4099,17 @@ public abstract class UMLAbstractClassDiff {
 		for(Map.Entry<VariableDeclarationContainer, Map<UMLOperationBodyMapper, List<Set<String>>>> removedTest : callDifferencesByRemovedTest.entrySet()) {
 			Map<UMLOperationBodyMapper, List<Set<String>>> differences = removedTest.getValue();
 			mappers.removeIf(mapper -> mapper.getContainer1().equals(removedTest.getKey()) && !mapper.getContainer1().getName().equals(mapper.getContainer2().getName()) &&
-					(!differences.containsKey(mapper) || differences.values().stream().anyMatch(other -> closerOnBothSides(other, differences.get(mapper)))));
+					(!differences.containsKey(mapper) || differences.entrySet().stream().anyMatch(other -> closerOnBothSides(other.getValue(), differences.get(mapper)) &&
+							(!matchesValueOfTarget(mapper) || matchesValueOfTarget(other.getKey())))));
 		}
+	}
+
+	//the removed test has a value of the rows of the parameterized test, i.e., 123 in def comp [] { 123 } and #[case::int("123")] (nushell b2637148)
+	private boolean matchesValueOfTarget(UMLOperationBodyMapper mapper) {
+		List<List<String>> parameterValues = getParameterValues(mapper.getOperation2());
+		List<String> parameterNames = mapper.getOperation2().getParameterNameList();
+		return !matchParamsWithReplacements(parameterValues, parameterNames, mapper.getReplacements(), mapper, getOriginalClass()).isEmpty() ||
+				!matchParamsWithRemovedStatements(parameterValues, parameterNames, mapper.getNonMappedLeavesT1()).isEmpty();
 	}
 
 	private static boolean closerOnBothSides(List<Set<String>> differences, List<Set<String>> otherDifferences) {

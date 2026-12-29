@@ -28,6 +28,8 @@ public class LangTemplateExpressionPart extends LangExpression {
         super(NodeTypeEnum.TEMPLATE_EXPRESSION_PART, positionInfo);
         this.expression = expression;
         this.formatExpression = formatExpression;
+        addChild(expression);
+        addChild(formatExpression);
     }
 
 

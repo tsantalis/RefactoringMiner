@@ -27,6 +27,9 @@ public class LangTemplateStringExpression extends LangExpression {
         super(NodeTypeEnum.TEMPLATE_STRING_EXPRESSION, positionInfo);
         this.kind = kind;
         this.parts = parts;
+        for (LangTemplateExpressionPart part : parts) {
+            addChild(part);
+        }
     }
 
     @Override

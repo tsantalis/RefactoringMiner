@@ -677,7 +677,6 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
                 LangTemplateExpressionPart part = LangASTNodeFactory.createTemplateExpressionPart(
                         (ParserRuleContext) child, lit, null
                 );
-                part.addChild(lit);
                 parts.add(part);
             }
         }
@@ -712,7 +711,6 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
                 if (!tokenText.isEmpty()) {
                     LangStringLiteral stringPart = LangASTNodeFactory.createStringLiteral((ParserRuleContext) child, tokenText);
                     LangTemplateExpressionPart part = LangASTNodeFactory.createTemplateExpressionPart(null, stringPart, null);
-                    part.addChild(stringPart);
                     parts.add(part);
                 }
             } else {
@@ -721,7 +719,6 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
                     parts.add(part);
                 } else if (node != null) {
                     LangTemplateExpressionPart part = LangASTNodeFactory.createTemplateExpressionPart((ParserRuleContext) child, node, null);
-                    part.addChild(node);
                     parts.add(part);
                 }
             }
@@ -755,8 +752,6 @@ public class PyExpressionASTBuilder extends PyBaseASTBuilder {
         }
 
         LangTemplateExpressionPart part = LangASTNodeFactory.createTemplateExpressionPart(ctx, expr, format);
-        if (expr != null) part.addChild(expr);
-        if (format != null) part.addChild(format);
         
         if (ctx.EQUAL() != null) {
             part.setDebug(true);

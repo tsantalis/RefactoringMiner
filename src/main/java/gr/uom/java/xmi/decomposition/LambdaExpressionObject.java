@@ -241,8 +241,7 @@ public class LambdaExpressionObject implements VariableDeclarationContainer {
 					continue;
 				}
 				UMLType type = param.ty() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, param.ty()) : null;
-				for(VariableDeclaration parameter : RustOperationBody.declarations(sourceFolder, filePath, param.pat().syntax(), type, closure.end(),
-						CodeElementType.LAMBDA_EXPRESSION_PARAMETER, fileContent)) {
+				for(VariableDeclaration parameter : RustOperationBody.closureParameters(sourceFolder, filePath, param, type, closure.end(), fileContent)) {
 					parameter.setParameter(true);
 					this.parameters.add(parameter);
 					UMLParameter umlParameter = new UMLParameter(parameter.getVariableName(), parameter.getType(), "in", false);

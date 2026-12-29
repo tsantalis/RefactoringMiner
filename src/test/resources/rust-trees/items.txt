@@ -50,9 +50,11 @@
 3 enum_variant 98 110
 4 identifier 98 99 B
 4 ordered_field_declaration_list 99 110
-5 visibility_modifier 100 103 pub
-5 primitive_type 104 106 u8
-5 type_identifier 108 109 T
+5 field_declaration 100 106
+6 visibility_modifier 100 103 pub
+6 primitive_type 104 106 u8
+5 field_declaration 108 109
+6 type_identifier 108 109 T
 3 enum_variant 112 123
 4 identifier 112 113 C
 4 field_declaration_list 114 123
@@ -63,7 +65,8 @@
 2 struct 126 132 struct
 2 type_identifier 133 134 T
 2 ordered_field_declaration_list 134 138
-3 primitive_type 135 137 u8
+3 field_declaration 135 137
+4 primitive_type 135 137 u8
 1 trait_item 140 241
 2 visibility_modifier 140 143 pub
 2 unsafe 144 150 unsafe

@@ -295,6 +295,12 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 	//i.e., the end of its function for a parameter and of its type or module for a field
 	public VariableDeclaration(String filePath, String name, UMLType type, LocationInfo locationInfo, int scopeEndOffset, boolean isFinal,
 			List<UMLAnnotation> annotations, List<UMLModifier> modifiers) {
+		this(filePath, name, type, locationInfo, locationInfo.getStartOffset(), scopeEndOffset, isFinal, annotations, modifiers);
+	}
+
+	//a Rust local variable, located at its entire let, whose scope starts from its name, i.e., x of let x = 1;
+	public VariableDeclaration(String filePath, String name, UMLType type, LocationInfo locationInfo, int scopeStartOffset, int scopeEndOffset, boolean isFinal,
+			List<UMLAnnotation> annotations, List<UMLModifier> modifiers) {
 		this.annotations = annotations;
 		this.modifiers = modifiers;
 		this.locationInfo = locationInfo;
@@ -302,7 +308,7 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		this.variableName = name;
 		this.type = type;
 		this.isFinal = isFinal;
-		this.scope = new VariableScope(filePath, locationInfo.getStartOffset(), scopeEndOffset);
+		this.scope = new VariableScope(filePath, scopeStartOffset, scopeEndOffset);
 		this.actualSignature = name;
 	}
 

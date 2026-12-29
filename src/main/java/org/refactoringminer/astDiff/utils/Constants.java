@@ -133,6 +133,7 @@ public class Constants {
         path = filePath;
         csharp = PathFileUtils.isCSharpFile(filePath);
         rust = PathFileUtils.isRustFile(filePath);
+        VARIABLE_DECLARATION_STATEMENT = rust ? "let_declaration" : "VariableDeclarationStatement";
 
 		if(PathFileUtils.isPythonFile(filePath)) {
 			CLASS_BLOCK = "block";
@@ -487,7 +488,7 @@ public class Constants {
     public final String ANONYMOUS_CLASS_DECLARATION = "AnonymousClassDeclaration";
     public final String LABELED_STATEMENT = "LabeledStatement";
     public final String SIMPLE_NAME;
-    public final String VARIABLE_DECLARATION_STATEMENT = "VariableDeclarationStatement";
+    public final String VARIABLE_DECLARATION_STATEMENT;
     //the declarations of C and C++, which are statements in the bodies
     public final String DECLARATION_STATEMENT = "declaration";
     public final String EXPRESSION_STATEMENT;

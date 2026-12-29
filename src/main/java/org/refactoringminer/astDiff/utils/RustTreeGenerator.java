@@ -1546,14 +1546,17 @@ public class RustTreeGenerator {
 			}
 			else if(child.kind() == TUPLE_FIELD) {
 				list.add(attributes(child));
+				//the field has a node, as that of a struct with names, unlike in tree-sitter-rust, i.e., pub u8 of struct A(pub u8)
+				Node field = new Node("field_declaration");
 				for(RustSyntaxNode part : children(child)) {
 					if(part.kind() == VISIBILITY) {
-						list.add(visibility(part));
+						field.add(visibility(part));
 					}
 					else if(part.kind() != ATTR) {
-						list.add(type(part));
+						field.add(type(part));
 					}
 				}
+				list.add(field);
 			}
 			else {
 				list.add(child.isToken() ? anonymous(child) : any(child));

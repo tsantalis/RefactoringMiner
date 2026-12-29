@@ -3222,12 +3222,23 @@
   "firstEndPos" : 2335,
   "secondEndPos" : 2335
 }, {
-  "firstType" : "scoped_type_identifier",
-  "secondType" : "scoped_type_identifier",
+  "firstType" : "field_declaration",
+  "secondType" : "field_declaration",
   "firstLabel" : "",
   "secondLabel" : "",
   "firstParentType" : "ordered_field_declaration_list",
   "secondParentType" : "ordered_field_declaration_list",
+  "firstPos" : 2320,
+  "secondPos" : 2320,
+  "firstEndPos" : 2334,
+  "secondEndPos" : 2334
+}, {
+  "firstType" : "scoped_type_identifier",
+  "secondType" : "scoped_type_identifier",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "field_declaration",
+  "secondParentType" : "field_declaration",
   "firstPos" : 2320,
   "secondPos" : 2320,
   "firstEndPos" : 2334,

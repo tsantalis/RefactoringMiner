@@ -44879,6 +44879,28 @@
   "firstEndPos" : 25106,
   "secondEndPos" : 1426
 }, {
+  "firstType" : "predefined_type",
+  "secondType" : "predefined_type",
+  "firstLabel" : "int",
+  "secondLabel" : "int",
+  "firstParentType" : "parameter",
+  "secondParentType" : "cast_expression",
+  "firstPos" : 25106,
+  "secondPos" : 2091,
+  "firstEndPos" : 25109,
+  "secondEndPos" : 2094
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "maxTextureSize",
+  "secondLabel" : "maxTextureSize",
+  "firstParentType" : "parameter",
+  "secondParentType" : "variable_declarator",
+  "firstPos" : 25110,
+  "secondPos" : 2073,
+  "firstEndPos" : 25124,
+  "secondEndPos" : 2087
+}, {
   "firstType" : "parameter",
   "secondType" : "parameter",
   "firstLabel" : "",

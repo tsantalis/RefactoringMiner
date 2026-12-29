@@ -309,7 +309,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                         if (eligible)
                             for (AbstractCodeMapping abstractCodeMapping : renameVariableRefactoring.getReferences())
                                 if (abstractCodeMapping instanceof LeafMapping && !inOtherFiles(abstractCodeMapping.getFragment1(), abstractCodeMapping.getFragment2()))
-                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring.getOriginalVariable().getVariableName(), renameVariableRefactoring.getRenamedVariable().getVariableName(), mappingStore, LANG1, LANG2);
+                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring, mappingStore, LANG1, LANG2);
                         break;
                     case RENAME_VARIABLE:
                         Set<AbstractCodeMapping> references = renameVariableRefactoring.getReferences();
@@ -322,7 +322,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                             }
                             if (eligible) {
                                 if (abstractCodeMapping instanceof LeafMapping && !inOtherFiles(abstractCodeMapping.getFragment1(), abstractCodeMapping.getFragment2())) {
-                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring.getOriginalVariable().getVariableName(), renameVariableRefactoring.getRenamedVariable().getVariableName(), mappingStore, LANG1, LANG2);
+                                    findVariablesAndMatch(TreeUtilFunctions.findByLocationInfo(srcTree, abstractCodeMapping.getFragment1().getLocationInfo(), LANG1), TreeUtilFunctions.findByLocationInfo(dstTree, abstractCodeMapping.getFragment2().getLocationInfo(), LANG2), renameVariableRefactoring, mappingStore, LANG1, LANG2);
                                 }
                             }
                         }
@@ -337,7 +337,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                             if (srcInput.getType() == null) break;
                             srcInput = srcInput.getParent();
                         }
-                        if (srcInput == null) return;
+                        if (srcInput == null) continue;
                         if (TreeUtilFunctions.isStatement(srcInput.getType().name, LANG1)){
                             new LeafMatcher(LANG1, LANG2).match(srcInput,dstInput,mappingStore);
                         }
@@ -351,7 +351,7 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
                             if (dstInput.getType() == null) break;
                             dstInput = dstInput.getParent();
                         }
-                        if (dstInput == null) return;
+                        if (dstInput == null) continue;
                         if (TreeUtilFunctions.isStatement(dstInput.getType().name, LANG2)){
                             new LeafMatcher(LANG1, LANG2).match(srcInput,dstInput,mappingStore);
                         }
@@ -656,10 +656,15 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
         return null;
     }
 
-    private void findVariablesAndMatch(Tree srcStatement, Tree dstStatement, String originalVariableName, String renamedVariableName, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
+    private void findVariablesAndMatch(Tree srcStatement, Tree dstStatement, RenameVariableRefactoring refactoring, ExtendedMultiMappingStore mappingStore, Constants LANG1, Constants LANG2) {
+        String originalVariableName = refactoring.getOriginalVariable().getVariableName();
+        String renamedVariableName = refactoring.getRenamedVariable().getVariableName();
         List<Tree> srcRefs = TreeUtilFunctions.findVariable(srcStatement,originalVariableName,LANG1);
         List<Tree> dstRefs = TreeUtilFunctions.findVariable(dstStatement,renamedVariableName,LANG2);
         if (srcRefs == null || dstRefs == null) return;
+        //the new name that is matched with the same name of the old statement is not a renamed reference, i.e., leakTrace of
+        //DisplayLeakAdapter(context, leak.leakTrace, title) -> DisplayLeakAdapter(context, leakTrace, title), where leak is renamed to leakTrace
+        dstRefs.removeIf(dstRef -> matchedWithUseOfSameName(srcStatement, dstRef, refactoring.getOperationBefore(), mappingStore, LANG1));
         if (srcRefs.size() == 1 && dstRefs.size() == 1)
             addVariableMapping(srcRefs.get(0), dstRefs.get(0), originalVariableName, renamedVariableName, LANG1, LANG2);
         else{
@@ -690,6 +695,32 @@ public class RefactoringMatcher extends OptimizationAwareMatcher {
         }
 
     }
+
+    //the declaration of another variable with the new name is not a use, i.e., deferredElements = deferredElementsBuilder.build(); -> return deferredElements.build();
+    private static boolean matchedWithUseOfSameName(Tree srcStatement, Tree dstRef, VariableDeclarationContainer operationBefore, ExtendedMultiMappingStore mappingStore, Constants LANG1) {
+        Set<Tree> srcs = mappingStore.getSrcs(dstRef);
+        if (srcs == null) return false;
+        for (Tree src : srcs) {
+            if (src.getLabel().equals(dstRef.getLabel()) && src.getPos() >= srcStatement.getPos() && src.getEndPos() <= srcStatement.getEndPos() &&
+                    !isDeclaredName(src, operationBefore, LANG1)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isDeclaredName(Tree name, VariableDeclarationContainer operation, Constants LANG) {
+        for (VariableDeclaration declaration : operation.getAllVariableDeclarations()) {
+            if (declaration.getVariableName().equals(name.getLabel())) {
+                Tree declarationTree = TreeUtilFunctions.findByLocationInfo(name, declaration.getLocationInfo(), LANG);
+                if (declarationTree != null && variableName(declarationTree, name.getLabel()) == name) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     //the keyword of a keyword argument named after the renamed variable is renamed too, i.e., alphabet=alphabet -> sample_space=sample_space
     private void addVariableMapping(Tree srcRef, Tree dstRef, String originalVariableName, String renamedVariableName, Constants LANG1, Constants LANG2) {
         optimizationData.getSubtreeMappings().addMapping(srcRef, dstRef);

@@ -220,15 +220,8 @@ public class RustOperationBody extends OperationBody {
 				String name = bindingName(binding, fileContent);
 				int scopeEnd = scopeEnd(name, statements, index, blockEnd);
 				UMLType type = single && let.ty() != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, let.ty()) : new InferredType();
-				LocationInfo locationInfo;
-				if(single) {
-					int start = binding.start();
-					int end = let.initializer() != null ? let.initializer().syntax().end() : let.ty() != null ? let.ty().syntax().end() : binding.end();
-					locationInfo = new LocationInfo(sourceFolder, filePath, start, end - start, end, CodeElementType.VARIABLE_DECLARATION_STATEMENT, fileContent);
-				}
-				else {
-					locationInfo = location(binding, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
-				}
+				//the location of a single variable is the entire let, as for a Kotlin property, since x = 1 of let x = 1; has no node in the tree
+				LocationInfo locationInfo = single ? child.getLocationInfo() : location(binding, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
 				VariableDeclaration declaration = declaration(binding, name, type, locationInfo, scopeEnd);
 				if(single && let.initializer() != null) {
 					declaration.setInitializer(RustVisitor.expression(sourceFolder, filePath, let.initializer().syntax(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER,
@@ -260,12 +253,9 @@ public class RustOperationBody extends OperationBody {
 		StatementObject child = leaf(parent, statement, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
 		VariableDeclaration declaration = null;
 		if(name != null) {
-			int start = name.syntax().start();
-			int end = initializer != null ? initializer.syntax().end() : type != null ? type.syntax().end() : name.syntax().end();
-			declaration = new VariableDeclaration(filePath, fileContent.substring(start, name.syntax().end()),
+			declaration = new VariableDeclaration(filePath, fileContent.substring(name.syntax().start(), name.syntax().end()),
 					type != null ? UMLType.extractTypeObject(sourceFolder, filePath, fileContent, type) : new InferredType(),
-					new LocationInfo(sourceFolder, filePath, start, end - start, end, CodeElementType.VARIABLE_DECLARATION_STATEMENT, fileContent),
-					blockEnd, constant != null || staticItem.mutToken() == null, new ArrayList<>(), new ArrayList<>());
+					child.getLocationInfo(), name.syntax().start(), blockEnd, constant != null || staticItem.mutToken() == null, new ArrayList<>(), new ArrayList<>());
 			if(initializer != null) {
 				declaration.setInitializer(RustVisitor.expression(sourceFolder, filePath, initializer.syntax(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER,
 						container, activeVariableDeclarations, fileContent, items));
@@ -608,7 +598,18 @@ public class RustOperationBody extends OperationBody {
 		return declarations(sourceFolder, filePath, pattern, type, scopeEnd, codeElementType, fileContent);
 	}
 
-	//the variables a pattern binds, i.e., the parameters of a closure |(a, b), c|; the type is the type of a pattern that is a single binding
+	//the parameters of a closure |(a, b), c: u8|, where one that is a single binding is located with its type, i.e., c: u8, as the parameter of a function
+	static List<VariableDeclaration> closureParameters(String sourceFolder, String filePath, RustAst.Param param, UMLType type, int scopeEnd, String fileContent) {
+		RustSyntaxNode pattern = param.pat().syntax();
+		List<RustSyntaxNode> bindings = bindings(pattern, fileContent);
+		if(bindings.size() == 1 && bindings.get(0) == pattern) {
+			return List.of(declaration(filePath, pattern, bindingName(pattern, fileContent), type != null ? type : new InferredType(),
+					new LocationInfo(sourceFolder, filePath, param.syntax(), CodeElementType.LAMBDA_EXPRESSION_PARAMETER, fileContent), scopeEnd));
+		}
+		return declarations(sourceFolder, filePath, pattern, type, scopeEnd, CodeElementType.LAMBDA_EXPRESSION_PARAMETER, fileContent);
+	}
+
+	//the variables a pattern binds; the type is the type of a pattern that is a single binding
 	static List<VariableDeclaration> declarations(String sourceFolder, String filePath, RustSyntaxNode pattern, UMLType type, int scopeEnd,
 			CodeElementType codeElementType, String fileContent) {
 		List<VariableDeclaration> declarations = new ArrayList<>();
@@ -627,7 +628,7 @@ public class RustOperationBody extends OperationBody {
 	private static VariableDeclaration declaration(String filePath, RustSyntaxNode binding, String name, UMLType type, LocationInfo locationInfo, int scopeEnd) {
 		RustAst.IdentPat identPat = RustAst.cast(binding, RustAst.IdentPat.class);
 		boolean mutable = identPat != null && identPat.mutToken() != null;
-		return new VariableDeclaration(filePath, name, type, locationInfo, scopeEnd, !mutable, new ArrayList<>(), new ArrayList<>());
+		return new VariableDeclaration(filePath, name, type, locationInfo, binding.start(), scopeEnd, !mutable, new ArrayList<>(), new ArrayList<>());
 	}
 
 	//the variables a pattern binds: its identifier patterns, without those starting with an upper case letter, which name constants and unit variants, i.e., None and MAX

@@ -80,6 +80,7 @@ Steps:
     - the arguments, blocks, arms and items that the model reads in a macro call have their nodes, instead of flat tokens in the `token_tree`;
     - the `;` after a block-like expression or a macro call is within its `expression_statement`, without an `empty_statement`;
     - `self: Pin<&mut Self>` is a `self_parameter`, not a `parameter`;
+    - a tuple field has a `field_declaration` node with its visibility and type (`pub u8` of `struct A(pub u8)`);
     - a comment is a leaf, and a `///` line does not include its newline.
   - Test: `RustTreeGeneratorTest` compares the trees of 4 files of `src/test/resources/rust-trees` (items, expressions, comments, macros), which are identical to tree-sitter's except for these deviations, and checks the labels and the UTF-16 positions of the leaves. It needs no test data from outside.
   - Time: the tree takes about 800 ms on top of the 490 ms of parsing for the corpus (warm JVM, best of 6 runs), 1.3 s in all, against 1.7 s for tree-sitter's parsing alone. No profile hotspot stands out: the GumTree trees, the comment placement and the range computation each take a small share.

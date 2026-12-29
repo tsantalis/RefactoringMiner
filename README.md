@@ -70,6 +70,7 @@ Table of Contents
       * [JavaScript Benchmark](documentation/accuracy.md#javascript-benchmark)
       * [C/C++ Benchmark](documentation/accuracy.md#cc-benchmark)
       * [C# Benchmark](documentation/accuracy.md#c-benchmark)
+      * [Rust Benchmark](documentation/accuracy.md#rust-benchmark)
       * [sem-jiff Benchmark](documentation/accuracy.md#sem-jiff-benchmark)
       * [SMART Diff Benchmark](documentation/accuracy.md#smart-diff-benchmark)
    * [How to build RefactoringMiner](documentation/how-to.md#how-to-build-refactoringminer)

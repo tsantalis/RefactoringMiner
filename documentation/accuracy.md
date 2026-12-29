@@ -547,6 +547,83 @@ As of **December 28, 2026** the precision and recall of RefactoringMiner on this
 |Extract Partial Class| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Method With Property| 6  |  0  |  0  | 1.000  | 1.000|
 
+## Rust Benchmark
+**Properties**: the 114 Rust commits of the [sem-jiff benchmark](#sem-jiff-benchmark) from 9 open-source projects (alacritty, helix, nushell, opencode, overseer, pydantic, ripgrep, tokio, uv), validated for all refactoring types
+
+**File**: [rust-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/rust-dataset/data.json)
+
+**Oracle**: every refactoring reported by RefactoringMiner is validated against the source code as TP or FP by Claude, and the uncertain ones by an author of RefactoringMiner.
+The false negatives are the extracted and inlined methods labelled by sem-jiff that RefactoringMiner does not report (`detectionTools` set to `sem-jiff`), and the refactorings found while validating a false positive (`detectionTools` set to `Manual`).
+The missed refactorings of the other types were not searched for, so the recall is meaningful only for the extracted and inlined methods.
+
+As of **December 29, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+
+| Refactoring Type | TP | FP | FN | Precision | Recall |
+|:-----------------------|-----------:|--------:|--------:|--------:|--------:|
+|**Total**|1339  | 163  | 41  | 0.891  | 0.970|
+|Extract Method|112  |  6  | 16  | 0.949  | 0.875|
+|Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
+|Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
+|Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
+|Rename Method|58  |  9  |  1  | 0.866  | 0.983|
+|Inline Method|12  |  7  |  5  | 0.632  | 0.706|
+|Move Method|21  |  3  |  0  | 0.875  | 1.000|
+|Move And Rename Method| 7  |  3  |  0  | 0.700  | 1.000|
+|Move Class| 1  |  1  |  0  | 0.500  | 1.000|
+|Move Source Folder| 2  |  0  |  0  | 1.000  | 1.000|
+|Extract Class| 6  |  2  |  2  | 0.750  | 0.750|
+|Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
+|Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
+|Extract Variable|47  | 19  |  0  | 0.712  | 1.000|
+|Inline Variable|34  |  9  |  0  | 0.791  | 1.000|
+|Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
+|Rename Parameter|44  |  6  |  0  | 0.880  | 1.000|
+|Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
+|Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
+|Merge Attribute| 2  |  0  |  0  | 1.000  | 1.000|
+|Replace Variable With Attribute| 2  |  1  |  0  | 0.667  | 1.000|
+|Parameterize Variable|36  |  2  |  0  | 0.947  | 1.000|
+|Localize Parameter| 1  |  0  |  0  | 1.000  | 1.000|
+|Parameterize Attribute| 2  |  0  |  0  | 1.000  | 1.000|
+|Change Return Type|94  |  2  |  0  | 0.979  | 1.000|
+|Change Variable Type|46  |  1  |  0  | 0.979  | 1.000|
+|Change Parameter Type|90  |  4  |  0  | 0.957  | 1.000|
+|Change Attribute Type|82  |  1  |  0  | 0.988  | 1.000|
+|Add Method Annotation|53  |  0  |  0  | 1.000  | 1.000|
+|Remove Method Annotation|13  | 15  |  0  | 0.464  | 1.000|
+|Modify Method Annotation|27  |  6  |  0  | 0.818  | 1.000|
+|Add Attribute Annotation| 2  |  0  |  0  | 1.000  | 1.000|
+|Remove Attribute Annotation|10  |  0  |  0  | 1.000  | 1.000|
+|Modify Attribute Annotation| 3  |  0  |  0  | 1.000  | 1.000|
+|Add Class Annotation| 3  |  4  |  0  | 0.429  | 1.000|
+|Remove Class Annotation| 1  |  1  |  0  | 0.500  | 1.000|
+|Modify Class Annotation|16  |  0  |  0  | 1.000  | 1.000|
+|Add Parameter Annotation| 1  |  0  |  0  | 1.000  | 1.000|
+|Add Parameter|87  |  3  |  0  | 0.967  | 1.000|
+|Remove Parameter|60  |  5  |  0  | 0.923  | 1.000|
+|Change Method Access Modifier|39  |  1  |  0  | 0.975  | 1.000|
+|Change Attribute Access Modifier|34  |  1  |  0  | 0.971  | 1.000|
+|Encapsulate Attribute| 1  |  0  |  0  | 1.000  | 1.000|
+|Add Method Modifier|13  |  0  |  0  | 1.000  | 1.000|
+|Remove Method Modifier| 3  |  1  |  0  | 0.750  | 1.000|
+|Add Variable Modifier|21  |  6  |  0  | 0.778  | 1.000|
+|Add Parameter Modifier| 7  |  0  |  0  | 1.000  | 1.000|
+|Remove Variable Modifier| 8  |  5  |  0  | 0.615  | 1.000|
+|Remove Parameter Modifier| 2  |  0  |  0  | 1.000  | 1.000|
+|Change Class Access Modifier|10  |  1  |  0  | 0.909  | 1.000|
+|Change Type Declaration Kind| 4  |  0  |  0  | 1.000  | 1.000|
+|Replace Loop With Pipeline| 4  |  0  |  0  | 1.000  | 1.000|
+|Merge Class| 0  |  1  |  0  | 0.000  | NaN|
+|Split Class| 2  |  0  |  1  | 1.000  | 0.667|
+|Split Conditional| 3  |  0  |  0  | 1.000  | 1.000|
+|Invert Condition| 5  |  0  |  0  | 1.000  | 1.000|
+|Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
+|Split Method| 1  |  0  |  0  | 1.000  | 1.000|
+|Move Code| 5  |  2  |  0  | 0.714  | 1.000|
+|Replace Conditional With Ternary| 0  |  2  |  0  | 0.000  | NaN|
+|Change Type Alias Access Modifier| 2  |  0  |  0  | 1.000  | 1.000|
+|Split Variable| 2  |  0  |  0  | 1.000  | 1.000|
+
 ## sem-jiff Benchmark
 **Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
 

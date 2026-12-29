@@ -31,4 +31,11 @@
   "src_files" : [
     "tokio/src/runtime/blocking/pool.rs"
   ]
+}, {
+  "repo" : "https://github.com/astral-sh/uv.git",
+  "commit" : "1cd91fde6a8065068dcc56484264c1c9c12378eb",
+  "src_files" : [
+    "crates/uv-resolver/src/version_map.rs",
+    "crates/uv-resolver/src/flat_index.rs"
+  ]
 } ]

@@ -2730,206 +2730,6 @@
         "validators": "Claude"
       },
       {
-        "type": "Rename Method",
-        "description": "Rename Method private turns_string_to_duration(phrase &str, expected_duration_val i64) renamed to private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) in class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Add Parameter",
-        "description": "Add Parameter value : Value in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Add Parameter",
-        "description": "Add Parameter unit : Unit in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Parameter",
-        "description": "Remove Parameter phrase : &str in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"7min\", 7 * NS_PER_MINUTE) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"42hr\", 42 * NS_PER_HOUR) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\" 123day \", 123 * NS_PER_DAY) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"3wk\", 3 * NS_PER_WEEK) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"86hr \\u{0009}26ns\", 86 * 3600 * NS_PER_SEC + 26) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"14ns  3hr 17sec\", 14 + 3 * NS_PER_HOUR + 17 * NS_PER_SEC) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"3:34:00\", 3 * NS_PER_HOUR + 34 * NS_PER_MINUTE) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\" \\u{0009}3:34:00 \", 3 * NS_PER_HOUR + 34 * NS_PER_MINUTE) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"2:45:31.2\", 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 200 * NS_PER_MS) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"2:45:31.23\", 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 230 * NS_PER_MS) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"2:45:31.2345\", 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 234 * NS_PER_MS + 500 * NS_PER_US) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"16:59:58.235  \", 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"16:59:58.235123\", 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS + 123 * NS_PER_US) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"16:59:58.235123456\", 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS + 123 * NS_PER_US + 456) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @case(\"78.797877879789789sec\", NS_PER_MINUTE + 18 * NS_PER_SEC + 797 * NS_PER_MS + 877 * NS_PER_US + 879) in method private turns_string_to_duration(phrase &str, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Modify Method Annotation",
-        "description": "Modify Method Annotation @case(\"3ns\", 3) to @case(test_value! { 1e5 }, Unit::Second, NS_PER_SEC * 100000) in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Modify Method Annotation",
-        "description": "Modify Method Annotation @case(\"4us\", 4 * NS_PER_US) to @case(test_value! { \"1e5\" }, Unit::Second, NS_PER_SEC * 100000) in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Modify Method Annotation",
-        "description": "Modify Method Annotation @case(\"4\\u{00B5}s\", 4 * NS_PER_US) to @case(test_value! { 1f64 }, Unit::Nanosecond, 1) in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Modify Method Annotation",
-        "description": "Modify Method Annotation @case(\"4\\u{03BC}s\", 4 * NS_PER_US) to @case(test_value! { 1e-3 }, Unit::Second, NS_PER_MS) in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Modify Method Annotation",
-        "description": "Modify Method Annotation @case(\"5ms\", 5 * NS_PER_MS) to @case(test_value! { 10 }, Unit::Second, NS_PER_SEC * 10) in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Modify Method Annotation",
-        "description": "Modify Method Annotation @case(\"1sec\", NS_PER_SEC) to @case(test_value! { \"10\" }, Unit::Hour, NS_PER_HOUR * 10) in method private turns_unit_value_to_duration(value Value, unit Unit, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
         "type": "Change Variable Type",
         "description": "Change Variable Type value_span : Inferred to span : Span in method private parse_string_duration(s &str, span Span) : Result<Value, ShellError> from class nu_command.conversions.into.duration.__module__",
         "comment": null,
@@ -3030,7 +2830,199 @@
         "description": "Rename Method private turns_string_to_duration(phrase &str, expected_duration_val i64) renamed to private turns_value_to_duration(value Value, expected_duration_val i64) in class nu_command.conversions.into.duration.test.__module__",
         "comment": null,
         "validation": "TP",
-        "detectionTools": "Manual",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @case(test_value!({ sign: \"-\", week: 3, day: 1, hour: 3, minute: 20, second: 10, millisecond: 5, microsecond: 30, nanosecond: 15 }), -(15 + 30 * NS_PER_US + 5 * NS_PER_MS + 10 * NS_PER_SEC + 20 * NS_PER_MINUTE + 3 * NS_PER_HOUR + NS_PER_DAY + 3 * NS_PER_WEEK)) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type phrase : &str to value : Value in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\" 123day \", 123 * NS_PER_DAY) to @case(test_value! { \" 123day \" }, 123 * NS_PER_DAY) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\" \\u{0009}3:34:00 \", 3 * NS_PER_HOUR + 34 * NS_PER_MINUTE) to @case(test_value! { \" \\u{0009}3:34:00 \" }, 3 * NS_PER_HOUR + 34 * NS_PER_MINUTE) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"14ns  3hr 17sec\", 14 + 3 * NS_PER_HOUR + 17 * NS_PER_SEC) to @case(test_value! { \"14ns  3hr 17sec\" }, 14 + 3 * NS_PER_HOUR + 17 * NS_PER_SEC) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"16:59:58.235  \", 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS) to @case(test_value! { \"16:59:58.235  \" }, 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"16:59:58.235123\", 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS + 123 * NS_PER_US) to @case(test_value! { \"16:59:58.235123\" }, 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS + 123 * NS_PER_US) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"16:59:58.235123456\", 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS + 123 * NS_PER_US + 456) to @case(test_value! { \"16:59:58.235123456\" }, 16 * NS_PER_HOUR + 59 * NS_PER_MINUTE + 58 * NS_PER_SEC + 235 * NS_PER_MS + 123 * NS_PER_US + 456) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"1sec\", NS_PER_SEC) to @case(test_value! { \"1sec\" }, NS_PER_SEC) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"2:45:31.2\", 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 200 * NS_PER_MS) to @case(test_value! { \"2:45:31.2\" }, 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 200 * NS_PER_MS) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"2:45:31.23\", 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 230 * NS_PER_MS) to @case(test_value! { \"2:45:31.23\" }, 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 230 * NS_PER_MS) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"2:45:31.2345\", 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 234 * NS_PER_MS + 500 * NS_PER_US) to @case(test_value! { \"2:45:31.2345\" }, 2 * NS_PER_HOUR + 45 * NS_PER_MINUTE + 31 * NS_PER_SEC + 234 * NS_PER_MS + 500 * NS_PER_US) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"3:34:00\", 3 * NS_PER_HOUR + 34 * NS_PER_MINUTE) to @case(test_value! { \"3:34:00 \" }, 3 * NS_PER_HOUR + 34 * NS_PER_MINUTE) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"3ns\", 3) to @case(test_value! { \"3ns\" }, 3) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"3wk\", 3 * NS_PER_WEEK) to @case(test_value! { \"3wk\" }, 3 * NS_PER_WEEK) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"42hr\", 42 * NS_PER_HOUR) to @case(test_value! { \"42hr\" }, 42 * NS_PER_HOUR) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"4\\u{00B5}s\", 4 * NS_PER_US) to @case(test_value! { \"4\\u{00B5}s\" }, 4 * NS_PER_US) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"4\\u{03BC}s\", 4 * NS_PER_US) to @case(test_value! { \"4\\u{03BC}s\" }, 4 * NS_PER_US) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"4us\", 4 * NS_PER_US) to @case(test_value! { \"4us\" }, 4 * NS_PER_US) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"5ms\", 5 * NS_PER_MS) to @case(test_value! { \"5ms\" }, 5 * NS_PER_MS) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"78.797877879789789sec\", NS_PER_MINUTE + 18 * NS_PER_SEC + 797 * NS_PER_MS + 877 * NS_PER_US + 879) to @case(test_value! { \"78.797877879789789sec\" }, NS_PER_MINUTE + 18 * NS_PER_SEC + 797 * NS_PER_MS + 877 * NS_PER_US + 879) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"7min\", 7 * NS_PER_MINUTE) to @case(test_value! { \"7min\" }, 7 * NS_PER_MINUTE) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Modify Method Annotation",
+        "description": "Modify Method Annotation @case(\"86hr \\u{0009}26ns\", 86 * 3600 * NS_PER_SEC + 26) to @case(test_value! { \"86hr \\u{0009}26ns\" }, 86 * 3600 * NS_PER_SEC + 26) in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter phrase : &str to value : Value in method private turns_value_to_duration(value Value, expected_duration_val i64) from class nu_command.conversions.into.duration.test.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Claude"
       }
     ]
@@ -6956,14 +6948,6 @@
         "validators": "Claude"
       },
       {
-        "type": "Move And Inline Method",
-        "description": "Move And Inline Method public run_prebound(engine_state &EngineState, block &Block, input PipelineData) : Result<PipelineData, ShellError> moved from class nu_engine.eval.CallEval to class nu_command.misc.run.Run & inlined to public Command::run(engine_state &EngineState, stack &mut Stack, call &Call, input PipelineData) : Result<PipelineData, ShellError>",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
         "type": "Inline Variable",
         "description": "Inline Variable block_id : Inferred in method public Command::run(engine_state &EngineState, stack &mut Stack, call &Call, input PipelineData) : Result<PipelineData, ShellError> from class nu_command.misc.run.Run",
         "comment": null,
@@ -7023,6 +7007,86 @@
         "type": "Rename Variable",
         "description": "Rename Variable engine_arg : Inferred to arg : Inferred in method public add_spread(signature &Signature, value Value, spread_span Span) : Result<&mut Self, ShellError> from class nu_engine.eval.CallEval",
         "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @case::cached_by_default(\"run run-edit.nu\", false) in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @case::full_reparse(\"run --full-reparse run-edit.nu\", true) in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @case::record_spread(\"run ...{full-reparse: true} run-edit.nu\", true) in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @case::record_spread_off(\"run ...{full-reparse: false} run-edit.nu\", false) in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @case::record_spread_variable(\"let opts = {full-reparse: true}; run ...$opts run-edit.nu\", true) in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Method Annotation",
+        "description": "Add Method Annotation @rstest in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Parameter",
+        "description": "Add Parameter code : &str in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Add Parameter",
+        "description": "Add Parameter reparses : bool in method private run_main_script_in_reused_closure(code &str, reparses bool) : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Remove Method Annotation",
+        "description": "Remove Method Annotation @test in method private run_main_script_in_reused_closure_keeps_cached_parse_by_default() : Result from class nu_command.tests.commands.run.__module__",
+        "comment": "",
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Rename Method",
+        "description": "Rename Method private run_main_script_in_reused_closure_keeps_cached_parse_by_default() : Result renamed to private run_main_script_in_reused_closure(code &str, reparses bool) : Result in class nu_command.tests.commands.run.__module__",
+        "comment": "",
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
@@ -10972,62 +11036,6 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
-      },
-      {
-        "type": "Change Type Declaration Kind",
-        "description": "Change Type Declaration Kind struct to type alias in type tokio.io.async_fd.AsyncFdTryNewError",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Move Method",
-        "description": "Move Method public into_parts() : (T, io.Error) from class tokio.io.async_fd.AsyncFdTryNewError to public into_parts() : (T, io.Error) from class tokio.io.async_fd.AsyncFdRegisterError",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Move Method",
-        "description": "Move Method public Display::fmt(f &mut fmt.Formatter<'_>) : fmt.Result from class tokio.io.async_fd.AsyncFdTryNewError to public Display::fmt(f &mut fmt.Formatter<'_>) : fmt.Result from class tokio.io.async_fd.AsyncFdRegisterError",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Move Method",
-        "description": "Move Method public Debug::fmt(f &mut fmt.Formatter<'_>) : fmt.Result from class tokio.io.async_fd.AsyncFdTryNewError to public Debug::fmt(f &mut fmt.Formatter<'_>) : fmt.Result from class tokio.io.async_fd.AsyncFdRegisterError",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Move Method",
-        "description": "Move Method public Error::source() : Option<&(dyn Error + 'static)> from class tokio.io.async_fd.AsyncFdTryNewError to public Error::source() : Option<&(dyn Error + 'static)> from class tokio.io.async_fd.AsyncFdRegisterError",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Move Attribute",
-        "description": "Move Attribute private inner : T from class tokio.io.async_fd.AsyncFdTryNewError to private inner : T from class tokio.io.async_fd.AsyncFdRegisterError",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
-      },
-      {
-        "type": "Move Attribute",
-        "description": "Move Attribute private cause : io.Error from class tokio.io.async_fd.AsyncFdTryNewError to private cause : io.Error from class tokio.io.async_fd.AsyncFdRegisterError",
-        "comment": null,
-        "validation": "FP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Nikos"
       },
       {
         "type": "Rename Class",

@@ -2252,12 +2252,10 @@ public class MethodMatcher extends BodyMapperMatcher{
                 if(!matchedVariables.contains(Pair.of(leftVarDecl, rightVarDecl)))
                     processParameterPair(srcTree, dstTree, mappingStore, leftVarDecl, rightVarDecl, lambdaParameters);
             }
-            if(!umlOperationBodyMapper.sameFileExtension()) {
-                //the parameters without changes, which are not matched through their references in the mapped statements
-                for(Pair<VariableDeclaration, VariableDeclaration> commonParameter : operationDiff.getCommonParameters()) {
-                    if(!matchedVariables.contains(commonParameter))
-                        processParameterPair(srcTree, dstTree, mappingStore, commonParameter.getLeft(), commonParameter.getRight(), lambdaParameters);
-                }
+            //the parameters without changes, which are not matched through their references in the mapped statements
+            for(Pair<VariableDeclaration, VariableDeclaration> commonParameter : operationDiff.getCommonParameters()) {
+                if(!matchedVariables.contains(commonParameter))
+                    processParameterPair(srcTree, dstTree, mappingStore, commonParameter.getLeft(), commonParameter.getRight(), lambdaParameters);
             }
         }
     }

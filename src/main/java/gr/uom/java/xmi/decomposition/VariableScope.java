@@ -163,6 +163,12 @@ public class VariableScope {
 				this.endOffset >= other.getEndOffset();
 	}
 	
+	public boolean isNestedIn(VariableScope other) {
+		return this.filePath.equals(other.filePath) &&
+				(this.startOffset > other.startOffset || this.endOffset < other.endOffset) &&
+				this.startOffset >= other.startOffset && this.endOffset <= other.endOffset;
+	}
+
 	public boolean overlaps(VariableScope other) {
 		return this.filePath.equals(other.filePath) &&
 				this.startOffset <= other.endOffset && this.endOffset >= other.startOffset;

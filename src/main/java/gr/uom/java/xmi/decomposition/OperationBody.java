@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.ModuleContainer;
@@ -125,6 +126,26 @@ public abstract class OperationBody {
 		return compositeStatement.getVariableDeclaration(variableName);
 	}
 
+	//an assignment in Python does not declare a new variable, i.e., cachedresponse: Response | None followed by cachedresponse = ... in a nested block (scrapy 962197e2)
+	private static boolean declaresNewVariable(VariableDeclaration declaration) {
+		return !declaration.isAttribute() && (!declaration.getLANG().equals(Constants.PYTHON) || declaration.isParameter());
+	}
+
+	//the statement uses a variable with the same name declared in an inner scope, i.e., working_set.parse_errors.first() uses the parameter of the closure
+	//|working_set: &StateWorkingSet| {...} and not the variable let mut working_set = ... declared before the closure (nushell 973c5909)
+	private static boolean shadowed(VariableDeclaration declaration, Set<VariableDeclaration> declarationsWithSameName, AbstractCodeFragment statement) {
+		if(declarationsWithSameName.size() > 1 && !declaration.isAttribute()) {
+			for(VariableDeclaration other : declarationsWithSameName) {
+				if(declaresNewVariable(other) && other.getScope().isNestedIn(declaration.getScope()) && other.getScope().subsumes(statement.getLocationInfo()) &&
+						//let x = x.trim(); uses the outer variable
+						!statement.getLocationInfo().subsumes(other.getLocationInfo()) && !other.getLocationInfo().subsumes(statement.getLocationInfo())) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
 	//a statement, or a Rust tail expression, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }
 	protected void addStatementInVariableScopes(AbstractCodeFragment statement) {
 		List<AbstractCodeFragment> nestedStatements = new ArrayList<>();
@@ -183,7 +204,7 @@ public abstract class OperationBody {
 					namesUsedThisDot = thisDot;
 				}
 				String name = variableDeclaration.getVariableName();
-				if(namesUsed.computeIfAbsent(statement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name)) {
+				if(namesUsed.computeIfAbsent(statement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name) && !shadowed(variableDeclaration, variableDeclarations, statement)) {
 					variableDeclaration.addStatementInScope(statement, localVariableWithSameName);
 				}
 				for(AbstractCodeFragment nestedStatement : nestedStatements) {
@@ -192,7 +213,7 @@ public abstract class OperationBody {
 					if(shadowed != null && shadowed.contains(name)) {
 						continue;
 					}
-					if(namesUsed.computeIfAbsent(nestedStatement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name)) {
+					if(namesUsed.computeIfAbsent(nestedStatement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name) && !shadowed(variableDeclaration, variableDeclarations, nestedStatement)) {
 						variableDeclaration.addStatementInScope(nestedStatement, localVariableWithSameName);
 					}
 				}

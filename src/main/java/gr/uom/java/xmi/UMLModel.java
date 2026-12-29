@@ -318,6 +318,18 @@ public class UMLModel {
 		return typeAliases;
 	}
 
+	//the type alias of this model has the name that the class has in the other model, and stands for the class under its other name,
+	//i.e., pub type AsyncFdTryNewError<T> = AsyncFdRegisterError<T>; after struct AsyncFdTryNewError is renamed to AsyncFdRegisterError (tokio 2598543b)
+	private boolean aliasesRenamedClass(UMLTypeAlias typeAlias, UMLClass umlClass, UMLModel otherModel) {
+		for(UMLClass aliasedClass : classList) {
+			if(aliasedClass.getSourceFile().equals(typeAlias.getSourceFile()) && aliasedClass.getNonQualifiedName().equals(typeAlias.getRightType().getClassType()) &&
+					!otherModel.classList.contains(aliasedClass) && new UMLClassMatcher.Rename().match(umlClass, aliasedClass).isMatch()) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	//build variants declare the same qualified name in several source folders, i.e., src/debug and src/release
 	private void markClassesDeclaredInSeveralSourceFolders() {
 		Map<String, Set<String>> sourceFilesByQualifiedName = new LinkedHashMap<>();
@@ -341,7 +353,7 @@ public class UMLModel {
     	for(UMLClass umlClass : classList) {
     		if((!umlModel.classList.contains(umlClass) || umlModel.getClass(umlClass, classList) == null) && !preprocessorVariants.containsKey(umlClass)) {
     			UMLTypeAlias typeAlias = umlClass.isModule() ? null : childTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
-    			if(typeAlias != null)
+    			if(typeAlias != null && !umlModel.aliasesRenamedClass(typeAlias, umlClass, this))
     				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(umlClass, typeAlias));
     			else
     				modelDiff.reportRemovedClass(umlClass);
@@ -350,7 +362,7 @@ public class UMLModel {
     	for(UMLClass umlClass : umlModel.classList) {
     		if((!this.classList.contains(umlClass) || this.getClass(umlClass, umlModel.classList) == null) && !preprocessorVariants.containsValue(umlClass)) {
     			UMLTypeAlias typeAlias = umlClass.isModule() ? null : parentTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
-    			if(typeAlias != null)
+    			if(typeAlias != null && !this.aliasesRenamedClass(typeAlias, umlClass, umlModel))
     				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(typeAlias, umlClass));
     			else
     				modelDiff.reportAddedClass(umlClass);

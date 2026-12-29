@@ -239,6 +239,8 @@ public class UMLCommentListDiff {
 		//check if there exist comment groups, consecutive line comments
 		List<UMLCommentGroup> groupsBefore = createCommentGroups(commentsBefore, true);
 		List<UMLCommentGroup> groupsAfter = createCommentGroups(commentsAfter, false);
+		List<UMLCommentGroup> allGroupsBefore = new ArrayList<UMLCommentGroup>(groupsBefore);
+		List<UMLCommentGroup> allGroupsAfter = new ArrayList<UMLCommentGroup>(groupsAfter);
 		int groupsBeforeSize = groupsBefore.size();
 		int groupsAfterSize = groupsAfter.size();
 		List<UMLCommentGroup> groupsBeforeToBeRemoved = new ArrayList<UMLCommentGroup>();
@@ -321,6 +323,61 @@ public class UMLCommentListDiff {
 			this.deletedComments.addAll(deletedComments);
 			this.addedComments.addAll(addedComments);
 		}
+		removeEmptyLinesOfUnmatchedGroups(allGroupsBefore, allGroupsAfter);
+	}
+
+	//an empty line follows the comment it belongs to, i.e., the /// between the paragraphs of a documentation is not matched with the /// of another documentation,
+	//when no other line of the two is matched (helix b7a9801b, L874 -> R940)
+	void removeEmptyLinesOfUnmatchedGroups(List<UMLCommentGroup> groupsBefore, List<UMLCommentGroup> groupsAfter) {
+		List<Pair<UMLComment, UMLComment>> pairsToBeRemoved = new ArrayList<Pair<UMLComment, UMLComment>>();
+		for(Pair<UMLComment, UMLComment> pair : commonComments) {
+			if(pair.getLeft().getText().isEmpty() && pair.getRight().getText().isEmpty()) {
+				UMLCommentGroup groupBefore = groupWithText(pair.getLeft(), groupsBefore);
+				UMLCommentGroup groupAfter = groupWithText(pair.getRight(), groupsAfter);
+				if((groupBefore != null || groupAfter != null) && !matchedText(groupBefore, groupAfter)) {
+					pairsToBeRemoved.add(pair);
+				}
+			}
+		}
+		if(pairsToBeRemoved.isEmpty()) {
+			return;
+		}
+		for(Pair<UMLComment, UMLComment> pair : pairsToBeRemoved) {
+			removeMultiMapping(pair);
+		}
+		for(Pair<UMLComment, UMLComment> pair : pairsToBeRemoved) {
+			if(commonComments.stream().noneMatch(p -> p.getLeft() == pair.getLeft()) && !deletedComments.contains(pair.getLeft())) {
+				deletedComments.add(pair.getLeft());
+			}
+			if(commonComments.stream().noneMatch(p -> p.getRight() == pair.getRight()) && !addedComments.contains(pair.getRight())) {
+				addedComments.add(pair.getRight());
+			}
+		}
+		//the lines of a comment are consecutive again
+		deletedComments.sort(Comparator.comparingInt(c -> c.getLocationInfo().getStartOffset()));
+		addedComments.sort(Comparator.comparingInt(c -> c.getLocationInfo().getStartOffset()));
+	}
+
+	//the group of the comment, or null when all lines of the group are empty
+	private static UMLCommentGroup groupWithText(UMLComment comment, List<UMLCommentGroup> groups) {
+		for(UMLCommentGroup group : groups) {
+			if(group.getGroup().contains(comment)) {
+				return group.getGroup().stream().allMatch(c -> c.getText().isEmpty()) ? null : group;
+			}
+		}
+		return null;
+	}
+
+	private boolean matchedText(UMLCommentGroup groupBefore, UMLCommentGroup groupAfter) {
+		if(groupBefore == null || groupAfter == null) {
+			return false;
+		}
+		for(Pair<UMLComment, UMLComment> pair : commonComments) {
+			if(!pair.getLeft().getText().isEmpty() && groupBefore.getGroup().contains(pair.getLeft()) && groupAfter.getGroup().contains(pair.getRight())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	//the group sharing the most identical non-blank lines with the group, or null when none or several groups share the most

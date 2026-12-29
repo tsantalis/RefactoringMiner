@@ -15,6 +15,7 @@ import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLComment;
+import gr.uom.java.xmi.UMLCommentGroup;
 import gr.uom.java.xmi.UMLEnumConstant;
 import gr.uom.java.xmi.UMLOperation;
 import gr.uom.java.xmi.VariableDeclarationContainer;
@@ -247,6 +248,7 @@ public class CommentsMovedBetweenElements {
 				comments2.remove(match);
 			}
 		}
+		diff.removeEmptyLinesOfUnmatchedGroups(groups1.stream().map(UMLCommentGroup::new).toList(), groups2.stream().map(UMLCommentGroup::new).toList());
 		return diff;
 	}
 

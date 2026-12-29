@@ -2389,7 +2389,9 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 
 	//computed on demand, when all functions of the types are matched
 	public UMLImplBlockListDiff getImplBlockListDiff() {
-		return new UMLImplBlockListDiff(getOriginalClass().getImplBlocks(), getNextClass().getImplBlocks(), getOperationBodyMapperList());
+		UMLImplBlockListDiff implBlockListDiff = new UMLImplBlockListDiff(getOriginalClass().getImplBlocks(), getNextClass().getImplBlocks(), getOperationBodyMapperList());
+		implBlockListDiff.pairBlocksWithSameHeader();
+		return implBlockListDiff;
 	}
 
 	public Optional<UMLStaticAssertionDeclarationListDiff> getStaticAssertionDeclarationListDiff() {

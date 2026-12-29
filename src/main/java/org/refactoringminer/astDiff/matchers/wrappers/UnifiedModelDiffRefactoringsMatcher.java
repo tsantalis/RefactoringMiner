@@ -6,6 +6,7 @@ import com.github.gumtreediff.utils.Pair;
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.UMLComment;
+import gr.uom.java.xmi.UMLImplBlock;
 import gr.uom.java.xmi.UMLTypeAlias;
 import gr.uom.java.xmi.diff.UMLTypeAliasDiff;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
@@ -55,6 +56,24 @@ public class UnifiedModelDiffRefactoringsMatcher {
         processModelDiffCommentsMovedBetweenClasses();
         processModeldiffRefactorings();
         processModeldiffMovedAttributes();
+        processModelDiffImplBlocksMovedBetweenTypes();
+    }
+
+    private void processModelDiffImplBlocksMovedBetweenTypes() {
+        for (org.apache.commons.lang3.tuple.Pair<UMLImplBlock, UMLImplBlock> pair : modelDiff.getImplBlocksMovedBetweenTypes(modelDiffRefactorings)) {
+            UMLImplBlock block1 = pair.getLeft();
+            UMLImplBlock block2 = pair.getRight();
+            String srcPath = block1.getLocationInfo().getFilePath();
+            String dstPath = block2.getLocationInfo().getFilePath();
+            Constants LANG1 = new Constants(srcPath);
+            Constants LANG2 = new Constants(dstPath);
+            findDiffsAndApplyMatcher(srcPath, dstPath, new OptimizationAwareMatcher() {
+                @Override
+                void matchAndUpdateOptimizationStore(Tree src, Tree dst, ExtendedMultiMappingStore mappingStore) {
+                    new ClassDeclarationMatcher(optimizationData, null, LANG1, LANG2).processImplBlockPair(src, dst, block1, block2, mappingStore);
+                }
+            });
+        }
     }
 
     private void processModelDiffCommentsMovedBetweenClasses() {

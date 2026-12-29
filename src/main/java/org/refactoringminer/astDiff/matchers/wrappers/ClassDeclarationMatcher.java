@@ -1075,17 +1075,21 @@ public class ClassDeclarationMatcher extends OptimizationAwareMatcher {
     //the impl blocks of a Rust type, whose functions are operations of the type
     private void processImplBlocks(Tree srcTree, Tree dstTree, UMLClassBaseDiff classDiff, ExtendedMultiMappingStore mappingStore) {
         for (org.apache.commons.lang3.tuple.Pair<UMLImplBlock, UMLImplBlock> pair : classDiff.getImplBlockListDiff().getCommonBlocks()) {
-            Tree impl1 = TreeUtilFunctions.findByLocationInfo(srcTree, pair.getLeft().getLocationInfo(), LANG1, LANG1.IMPL_ITEM);
-            Tree impl2 = TreeUtilFunctions.findByLocationInfo(dstTree, pair.getRight().getLocationInfo(), LANG2, LANG2.IMPL_ITEM);
-            if (impl1 == null || impl2 == null) continue;
-            mappingStore.addMapping(impl1, impl2);
-            Helpers.matchChildrenOfTypes(impl1, impl2, LANG1, LANG2, mappingStore, LANG1.TYPE_PARAMETERS);
-            if (pair.getLeft().getTraitType() != null && pair.getRight().getTraitType() != null)
-                processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, pair.getLeft().getTraitType(), pair.getRight().getTraitType());
-            processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, pair.getLeft().getSelfType(), pair.getRight().getSelfType());
-            processClassAnnotations(srcTree, dstTree, new UMLAnnotationListDiff(pair.getLeft().getAnnotations(), pair.getRight().getAnnotations()), mappingStore);
-            processRustDeclaration(impl1, impl2, mappingStore);
+            processImplBlockPair(srcTree, dstTree, pair.getLeft(), pair.getRight(), mappingStore);
         }
+    }
+
+    void processImplBlockPair(Tree srcTree, Tree dstTree, UMLImplBlock block1, UMLImplBlock block2, ExtendedMultiMappingStore mappingStore) {
+        Tree impl1 = TreeUtilFunctions.findByLocationInfo(srcTree, block1.getLocationInfo(), LANG1, LANG1.IMPL_ITEM);
+        Tree impl2 = TreeUtilFunctions.findByLocationInfo(dstTree, block2.getLocationInfo(), LANG2, LANG2.IMPL_ITEM);
+        if (impl1 == null || impl2 == null) return;
+        mappingStore.addMapping(impl1, impl2);
+        Helpers.matchChildrenOfTypes(impl1, impl2, LANG1, LANG2, mappingStore, LANG1.TYPE_PARAMETERS);
+        if (block1.getTraitType() != null && block2.getTraitType() != null)
+            processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, block1.getTraitType(), block2.getTraitType());
+        processLocationInfoProvidersRecursively(srcTree, dstTree, mappingStore, block1.getSelfType(), block2.getSelfType());
+        processClassAnnotations(srcTree, dstTree, new UMLAnnotationListDiff(block1.getAnnotations(), block2.getAnnotations()), mappingStore);
+        processRustDeclaration(impl1, impl2, mappingStore);
     }
 
     private void processIsomorphicChildren(Tree srcBlock, Tree dstBlock, ExtendedMultiMappingStore mappingStore) {

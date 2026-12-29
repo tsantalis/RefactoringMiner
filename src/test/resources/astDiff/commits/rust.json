@@ -38,4 +38,16 @@
     "crates/uv-resolver/src/version_map.rs",
     "crates/uv-resolver/src/flat_index.rs"
   ]
+}, {
+  "repo" : "https://github.com/tokio-rs/tokio.git",
+  "commit" : "5946c3f03bb8552192c964884a66f85034c0e0f0",
+  "src_files" : [
+    "tokio/src/process/unix/mod.rs"
+  ]
+}, {
+  "repo" : "https://github.com/tokio-rs/tokio.git",
+  "commit" : "2598543b8a68ecf687be896406f5fb506923de96",
+  "src_files" : [
+    "tokio/src/io/async_fd.rs"
+  ]
 } ]

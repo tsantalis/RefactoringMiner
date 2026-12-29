@@ -1,6 +1,7 @@
 package gr.uom.java.xmi.diff;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.function.BiPredicate;
 
@@ -10,20 +11,23 @@ import gr.uom.java.xmi.UMLImplBlock;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.decomposition.UMLOperationBodyMapper;
 
-//the impl blocks of two versions of a Rust type
+//the impl blocks of two versions of a Rust type, or the blocks whose functions moved between two types
 public class UMLImplBlockListDiff {
 	private final List<UMLImplBlock> removedBlocks;
 	private final List<UMLImplBlock> addedBlocks;
 	private final List<Pair<UMLImplBlock, UMLImplBlock>> commonBlocks = new ArrayList<>();
 	private final List<UMLOperationBodyMapper> mappers;
 
-	public UMLImplBlockListDiff(List<UMLImplBlock> oldBlocks, List<UMLImplBlock> newBlocks, List<UMLOperationBodyMapper> mappers) {
+	public UMLImplBlockListDiff(Collection<UMLImplBlock> oldBlocks, Collection<UMLImplBlock> newBlocks, List<UMLOperationBodyMapper> mappers) {
 		this.removedBlocks = new ArrayList<>(oldBlocks);
 		this.addedBlocks = new ArrayList<>(newBlocks);
 		this.mappers = mappers;
 		//the blocks having the most matched functions, since a type can have many blocks with the same header, i.e., impl Path {...}
 		pairBlocksWithMatchedFunctions();
-		//the blocks without matched functions, i.e., impl Error for ParseError {}
+	}
+
+	//the blocks of the same type without matched functions, i.e., impl Error for ParseError {}
+	public void pairBlocksWithSameHeader() {
 		pairBlocks((block1, block2) -> block1.toString().equals(block2.toString()));
 		pairBlocks((block1, block2) -> sameName(block1.getTraitType(), block2.getTraitType()) && sameName(block1.getSelfType(), block2.getSelfType()));
 	}

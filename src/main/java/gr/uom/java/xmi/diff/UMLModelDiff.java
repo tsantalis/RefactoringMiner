@@ -16,6 +16,7 @@ import gr.uom.java.xmi.UMLClassMatcher.MatchResult;
 import gr.uom.java.xmi.UMLClassMatcher.Rename;
 import gr.uom.java.xmi.UMLEnumConstant;
 import gr.uom.java.xmi.UMLGeneralization;
+import gr.uom.java.xmi.UMLImplBlock;
 import gr.uom.java.xmi.UMLImport;
 import gr.uom.java.xmi.UMLInitializer;
 import gr.uom.java.xmi.UMLModel;
@@ -675,6 +676,50 @@ public class UMLModelDiff {
 
 	public List<UMLCommentListDiff> getCommentsMovedBetweenElements() {
 		return commentsMovedBetweenElements;
+	}
+
+	//the impl blocks whose functions moved to a block of another Rust type, i.e., impl AsyncWrite for ChildStdio -> impl AsyncWrite for ChildStdin,
+	//when ChildStdio is split into ChildStdin and ChildStdout, and matched with ChildStdout (tokio 5946c3f0)
+	public List<Pair<UMLImplBlock, UMLImplBlock>> getImplBlocksMovedBetweenTypes(List<Refactoring> refactorings) {
+		Set<UMLImplBlock> oldBlocks = implBlocks(parentModel);
+		Set<UMLImplBlock> newBlocks = implBlocks(childModel);
+		if(oldBlocks.isEmpty() || newBlocks.isEmpty()) {
+			return Collections.emptyList();
+		}
+		List<UMLOperationBodyMapper> movedFunctions = new ArrayList<>();
+		for(Refactoring refactoring : refactorings) {
+			if(refactoring instanceof MoveOperationRefactoring move) {
+				movedFunctions.add(move.getBodyMapper());
+			}
+		}
+		oldBlocks.removeIf(block -> movedFunctions.stream().noneMatch(mapper -> block.getLocationInfo().subsumes(mapper.getContainer1().getLocationInfo())));
+		newBlocks.removeIf(block -> movedFunctions.stream().noneMatch(mapper -> block.getLocationInfo().subsumes(mapper.getContainer2().getLocationInfo())));
+		if(oldBlocks.isEmpty() || newBlocks.isEmpty()) {
+			return Collections.emptyList();
+		}
+		//the blocks paired within their type
+		List<UMLClassBaseDiff> classDiffs = new ArrayList<>(commonClassDiffList);
+		classDiffs.addAll(classMoveDiffList);
+		classDiffs.addAll(innerClassMoveDiffList);
+		classDiffs.addAll(classRenameDiffList);
+		for(UMLClassMergeDiff classMergeDiff : classMergeDiffList) {
+			classDiffs.addAll(classMergeDiff.getClassRenameDiffs());
+		}
+		for(UMLClassBaseDiff classDiff : classDiffs) {
+			for(Pair<UMLImplBlock, UMLImplBlock> pair : classDiff.getImplBlockListDiff().getCommonBlocks()) {
+				oldBlocks.remove(pair.getLeft());
+				newBlocks.remove(pair.getRight());
+			}
+		}
+		return new UMLImplBlockListDiff(oldBlocks, newBlocks, movedFunctions).getCommonBlocks();
+	}
+
+	private static Set<UMLImplBlock> implBlocks(UMLModel model) {
+		Set<UMLImplBlock> implBlocks = new LinkedHashSet<>();
+		for(UMLClass umlClass : model.getClassList()) {
+			implBlocks.addAll(umlClass.getImplBlocks());
+		}
+		return implBlocks;
 	}
 
 	public boolean commonlyImplementedOperations(UMLOperation operation1, UMLOperation operation2, UMLClassBaseDiff classDiff2) {

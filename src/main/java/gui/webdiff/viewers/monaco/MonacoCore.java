@@ -411,15 +411,21 @@ public class MonacoCore {
     private static final Set<String> MULTI_LINE_STRINGS = Set.of("TextBlock", "string", "string_content", "string_fragment", "string_literal",
     		"raw_string_content", "verbatim_string_literal");
 
-    //an updated string with multiple lines is a single node, so only its changed lines are colored, i.e., the expected output of a test, in which one line is deleted
+    //the body of a C/C++ macro is a single node with the text of all its lines
+    private static final String MACRO_BODY = "preproc_arg";
+
+    private static boolean isMultiLineText(Tree t) {
+    	return MULTI_LINE_STRINGS.contains(t.getType().name) || t.getType().name.equals(MACRO_BODY) || isComment(t);
+    }
+
+    //an updated string, comment or macro body with multiple lines is a single node, so only its changed lines are colored,
+    //i.e., the expected output of a test, in which one line is deleted
     //returns false when the entire node should be colored
     private boolean appendChangedLines(StringBuilder b, Tree t, boolean left) {
-    	if(!MULTI_LINE_STRINGS.contains(t.getType().name))
-    		return false;
     	ASTDiff astDiff = (ASTDiff) diff;
     	Tree src = left ? t : astDiff.getAllMappings().getSrcs(t).iterator().next();
     	Tree dst = left ? astDiff.getAllMappings().getDsts(t).iterator().next() : t;
-    	if(isInterfile(astDiff, src, dst))
+    	if(!isMultiLineText(src) || !isMultiLineText(dst) || isInterfile(astDiff, src, dst))
     		return false;
     	List<String> srcLines = lines(srcFileContent, src);
     	List<String> dstLines = lines(dstFileContent, dst);

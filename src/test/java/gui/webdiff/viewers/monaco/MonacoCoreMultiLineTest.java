@@ -15,9 +15,9 @@ import java.util.regex.Pattern;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Only the changed lines of an updated string with multiple lines are colored.
+ * Only the changed lines of an updated string, comment or macro with multiple lines are colored.
  */
-class MonacoCoreMultiLineStringTest {
+class MonacoCoreMultiLineTest {
     private static final Pattern RANGE = Pattern.compile("from: (\\d+),to: (\\d+),index: \\d+,kind: \"([^\"]+)\"");
 
     @Test
@@ -54,6 +54,24 @@ class MonacoCoreMultiLineStringTest {
         MonacoCore core = core("src/A.java", before, after);
         assertEquals(List.of("updated two"), marks(core.getLeftJsConfig(), before));
         assertEquals(List.of("updated 2"), marks(core.getRightJsConfig(), after));
+    }
+
+    @Test
+    void updatedLineOfBlockComment() throws Exception {
+        String before = "class A {\n    /*\n     * Prints the number of the given files,\n     * except the two hidden files,\n     * in the same order as they are given\n     */\n    void m() {\n        print(1);\n    }\n}\n";
+        String after = before.replace("two", "2");
+        MonacoCore core = core("src/A.java", before, after);
+        assertEquals(List.of("updated      * except the two hidden files,"), marks(core.getLeftJsConfig(), before));
+        assertEquals(List.of("updated      * except the 2 hidden files,"), marks(core.getRightJsConfig(), after));
+    }
+
+    @Test
+    void insertedLineOfMacro() throws Exception {
+        String before = "#define SWAP(a, b) do { \\\n    int t = a; \\\n    a = b; \\\n    b = t; \\\n} while(0)\n\nint main() {\n    return 0;\n}\n";
+        String after = before.replace("    a = b; \\\n", "    log(a); \\\n    a = b; \\\n");
+        MonacoCore core = core("src/a.c", before, after);
+        assertEquals(List.of(), marks(core.getLeftJsConfig(), before));
+        assertEquals(List.of("inserted     log(a); \\"), marks(core.getRightJsConfig(), after));
     }
 
     @Test

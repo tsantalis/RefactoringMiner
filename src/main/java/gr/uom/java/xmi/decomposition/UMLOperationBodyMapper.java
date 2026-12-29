@@ -561,6 +561,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 										}
 									}
 								}
+								addExtractedTailExpression(operation1, operation2, addedOperation, subSet);
 								extractedStatements.put(addedOperation, subSet);
 							}
 							else if(list1.containsAll(list2) && list2.size() >= 10) {
@@ -623,6 +624,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 										}
 									}
 								}
+								addExtractedTailExpression(operation1, operation2, addedOperation, subSet);
 								extractedStatements.put(addedOperation, subSet);
 							}
 						}
@@ -3714,7 +3716,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					expandAnonymousAndLambdas(fragment, leaves1, innerNodes1, new LinkedHashSet<>(), new LinkedHashSet<>(), operationBodyMapper.anonymousClassList1(), codeFragmentOperationMap1, container1, false);
 				}
 				CompositeStatementObject composite2 = addedOperationBody.getCompositeStatement();
-				List<AbstractCodeFragment> leaves2 = composite2.getLeaves();
+				List<AbstractCodeFragment> leaves2 = addedOperation.getLeaves();
 				List<CompositeStatementObject> innerNodes2 = composite2.getInnerNodes();
 				for(AbstractCodeFragment statement : new ArrayList<>(leaves2)) {
 					expandAnonymousAndLambdas(statement, leaves2, innerNodes2, new LinkedHashSet<>(), new LinkedHashSet<>(), anonymousClassList2(), codeFragmentOperationMap2, container2, false);
@@ -4841,8 +4843,23 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 	}
 
+	//the tail expression of a Rust body is not one of its statements, so it is extracted with the last statement of the body, when the extracted operation has the same tail expression,
+	//i.e., is_range of is_math_expression_like(), whose last statements are extracted to is_literal_like(), which it returns (nushell c302d6f4)
+	private void addExtractedTailExpression(UMLOperation operation1, UMLOperation operation2, UMLOperation addedOperation, Set<AbstractCodeFragment> extractedFragments) {
+		AbstractExpression tail1 = operation1.getDefaultExpression();
+		AbstractExpression tail2 = operation2.getDefaultExpression();
+		AbstractExpression addedTail = addedOperation.getDefaultExpression();
+		if(tail1 == null || addedTail == null || !tail1.getString().equals(addedTail.getString()) || (tail2 != null && tail1.getString().equals(tail2.getString()))) {
+			return;
+		}
+		List<AbstractStatement> statements = operation1.getBody().getCompositeStatement().getStatements();
+		if(!statements.isEmpty() && extractedFragments.contains(statements.get(statements.size()-1))) {
+			extractedFragments.add(tail1);
+		}
+	}
+
 	private void mapTailExpressions(AbstractExpression tail1, AbstractExpression tail2, boolean isomorphic) {
-		if(tail1 != null && tail2 != null && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
+		if(tail1 != null && tail2 != null && extractedStatements.values().stream().noneMatch(fragments -> fragments.contains(tail1)) && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
 			addMapping(createLeafMapping(tail1, tail2, new LinkedHashMap<String, String>(), false, isomorphic));
 			nonMappedLeavesT1.remove(tail1);
 			nonMappedLeavesT2.remove(tail2);

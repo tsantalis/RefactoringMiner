@@ -605,6 +605,9 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			String termination = statement.endsWith(LANG.STATEMENT_TERMINATION) ? LANG.STATEMENT_TERMINATION : "";
 			statement = withoutCoveringCast(statement.substring(0, statement.length() - termination.length()), getCastExpressions()) + termination;
 		}
+		if(LANG.equals(Constants.RUST)) {
+			statement = withoutLetAndTry(statement);
+		}
 		for(AbstractCall invocation : getMethodInvocations()) {
 			String methodInvocation = invocation.getString();
 			if((methodInvocation + LANG.STATEMENT_TERMINATION).equals(statement) || methodInvocation.equals(statement) || (LANG.NOT + methodInvocation).equals(statement)) {
@@ -799,6 +802,19 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			}
 		}
 		return false;
+	}
+
+	//the call of a Rust statement without the operator returning early its error, and without the let declaring no variable, i.e., tester.run::<()>(code)?; and let () = tester.run(code)?; (nushell de4d33d4),
+	//or the call whose error is handled by a condition instead, i.e., let Err(e) = task_repo::set_bookmark(self.conn, id, &bookmark) (overseer eada56e9)
+	private String withoutLetAndTry(String statement) {
+		if(statement.startsWith(Constants.RUST_UNIT_LET)) {
+			statement = statement.substring(Constants.RUST_UNIT_LET.length());
+		}
+		else if(this instanceof AbstractExpression && statement.startsWith(Constants.RUST_LET_ERROR) && statement.contains(LANG.ASSIGNMENT)) {
+			statement = statement.substring(statement.indexOf(LANG.ASSIGNMENT) + LANG.ASSIGNMENT.length());
+		}
+		String suffix = Constants.RUST_TRY + LANG.STATEMENT_TERMINATION;
+		return statement.endsWith(suffix) ? statement.substring(0, statement.length() - suffix.length()) + LANG.STATEMENT_TERMINATION : statement;
 	}
 
 	//the expression of the cast that covers the entire expression, i.e., field.get(null) for field.get(null) as Listener, otherwise the expression itself

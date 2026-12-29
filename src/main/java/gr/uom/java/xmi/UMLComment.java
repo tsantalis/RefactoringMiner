@@ -26,7 +26,7 @@ public class UMLComment extends UMLAbstractDocumentation {
 	private boolean markdown;
 	private List<LocationInfo> previousLineLocations = new ArrayList<>();
 	private static final Pattern EMPTY_LINES = Pattern.compile("(^\\s*$\\r?\\n)+", Pattern.MULTILINE);
-	//the comment parsed as a statement of the language of its file (Java, Python, TypeScript/JavaScript, Kotlin, C or C++), which the mappers of the operations containing the comment compare with their unmatched statements
+	//the comment parsed as a statement of the language of its file (Java, Python, TypeScript/JavaScript, Kotlin, C, C++, C# or Rust), which the mappers of the operations containing the comment compare with their unmatched statements
 	private Optional<String> codeStatement;
 	//the text without the comment markers, computed once, since the comment pairing compares the texts of the comments many times
 	private String plainText;
@@ -104,6 +104,13 @@ public class UMLComment extends UMLAbstractDocumentation {
 				}
 				codeStatement = isDocumentation() ? Optional.empty() : cSharpCodeStatement(filePath, text);
 			}
+			else if(PathFileUtils.isRustFile(filePath)) {
+				//as in C#, //// is an ordinary comment
+				if(this.text.startsWith("////") && text.startsWith("/")) {
+					text = text.substring(1);
+				}
+				codeStatement = isRustDocumentation() ? Optional.empty() : rustCodeStatement(filePath, text);
+			}
 			else if(PathFileUtils.isJavaFile(filePath)) {
 				if(text.startsWith("//")) {
 					text = text.substring(2);
@@ -170,6 +177,20 @@ public class UMLComment extends UMLAbstractDocumentation {
 		return singleStatement(CSharpFileProcessor.parseOperations(filePath, "class __CommentedCode__ {\nasync void __commented_code__() {\n" + code + "\n}\n}\n"));
 	}
 
+	//the Rust statement commented out, as the model represents it, i.e., // self.flush()?; or empty if the comment is not a single statement
+	public static Optional<String> rustCodeStatement(String filePath, String text) {
+		String code = text.trim();
+		if(code.isEmpty()) {
+			return Optional.empty();
+		}
+		return singleStatement(RustFileProcessor.parseOperations(filePath, "fn __commented_code__() {\n" + code + "\n}\n"));
+	}
+
+	//a Rust outer (/// or /** */) or inner (//! or /*! */) documentation comment, whose code examples are not commented-out code, while //// and /*** */ are ordinary comments
+	private boolean isRustDocumentation() {
+		return text.startsWith("//!") || text.startsWith("/*!") || isDocumentation() && !text.startsWith("/***");
+	}
+
 	//a C# /// or /** */ documentation comment
 	private boolean isDocumentation() {
 		return text.startsWith("///") && !text.startsWith("////") || text.startsWith("/**") && !text.startsWith("/**/");
@@ -177,7 +198,7 @@ public class UMLComment extends UMLAbstractDocumentation {
 
 	//the operations declared in commented code, as the model represents them, or none when the commented code of the language is not parsed,
 	//i.e., /*public void close() { ... }*/ in Java, #def build(self): ... in Python, // getLoss(): number { ... } in TypeScript or // fun close() { ... } in Kotlin, where a commented method is parsed in a class,
-	//or // void Close() { ... } in C/C++, or // public void Close() { ... } in C#, where a commented method is parsed in a class;
+	//or // void Close() { ... } in C/C++, or // public void Close() { ... } in C#, where a commented method is parsed in a class, or // fn close(&self) { ... } in Rust;
 	//a language is supported by adding its parser here
 	public static List<UMLOperation> commentedOperations(String filePath, String code) {
 		List<UMLOperation> operations = null;
@@ -207,6 +228,9 @@ public class UMLComment extends UMLAbstractDocumentation {
 			if(operations == null || operations.isEmpty()) {
 				operations = CSharpFileProcessor.parseOperations(filePath, "class __CommentedCode__ {\n" + code + "\n}\n");
 			}
+		}
+		else if(PathFileUtils.isRustFile(filePath)) {
+			operations = RustFileProcessor.parseOperations(filePath, code);
 		}
 		return operations != null ? operations : Collections.emptyList();
 	}

@@ -57,11 +57,11 @@ public class TestCommentedCodeLanguages {
 		assertEquals(Optional.of("x=y;\n"), comment("A.java", "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement());
 		assertEquals(Optional.of("x=y\n"), comment("a.py", "# x = y", CodeElementType.LINE_COMMENT).getCodeStatement());
 		assertEquals(Optional.of("x = y\n"), comment("a.kt", "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement());
-		for(String filePath : List.of("a.ts", "a.tsx", "a.js", "a.c", "a.cpp", "a.h", "a.cs")) {
+		for(String filePath : List.of("a.ts", "a.tsx", "a.js", "a.c", "a.cpp", "a.h", "a.cs", "a.rs")) {
 			assertEquals(Optional.of("x = y;\n"), comment(filePath, "// x = y;", CodeElementType.LINE_COMMENT).getCodeStatement(), filePath);
 		}
 		//not code
-		for(String filePath : List.of("a.ts", "a.js", "a.kt", "a.c", "a.cpp", "a.h", "a.cs")) {
+		for(String filePath : List.of("a.ts", "a.js", "a.kt", "a.c", "a.cpp", "a.h", "a.cs", "a.rs")) {
 			assertEquals(Optional.empty(), comment(filePath, "// this may be a short option (single char),", CodeElementType.LINE_COMMENT).getCodeStatement(), filePath);
 		}
 	}
@@ -77,6 +77,9 @@ public class TestCommentedCodeLanguages {
 		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.kt", "override fun close() {\n  socket.close()\n}\n")));
 		assertEquals(List.of("Close"), names(UMLComment.commentedOperations("a.cpp", "void Close() {\n  socket_.Close();\n}\n")));
 		assertEquals(List.of("Close"), names(UMLComment.commentedOperations("a.cs", "public void Close() {\n  socket.Close();\n}\n")));
+		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.rs", "fn close() {\n  flush();\n}\n")));
+		//a method with self is parsed without its impl
+		assertEquals(List.of("close"), names(UMLComment.commentedOperations("a.rs", "pub fn close(&mut self) -> io::Result<()> {\n  self.socket.flush()?;\n  self.socket.close()\n}\n")));
 		//not code
 		assertEquals(List.of(), names(UMLComment.commentedOperations("A.java", "this is not code at all")));
 	}
@@ -192,6 +195,96 @@ public class TestCommentedCodeLanguages {
 	public void testCSharpCommentedOutMethodIsNotRenamed() throws Exception {
 		UMLModel withMethod = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/Server.cs", CS_METHOD), Set.of("src"));
 		UMLModel withComment = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/Server.cs", CS_METHOD_COMMENTED), Set.of("src"));
+		assertEquals(List.of(), withMethod.diff(withComment).getRefactorings().stream().map(Object::toString).toList());
+	}
+
+	@Test
+	public void testRustCodeStatement() {
+		assertEquals(Optional.of("self.flush()?;\n"), comment("a.rs", "// self.flush()?;", CodeElementType.LINE_COMMENT).getCodeStatement());
+		assertEquals(Optional.of("self.flush()?;\n"), comment("a.rs", "/* self.flush()?; */", CodeElementType.BLOCK_COMMENT).getCodeStatement());
+		assertEquals(Optional.of("task.await;\n"), UMLComment.rustCodeStatement("a.rs", "task.await;"));
+		assertEquals(Optional.of("println!(\"{}\", x);\n"), UMLComment.rustCodeStatement("a.rs", "println!(\"{}\", x);"));
+		//not code, several statements, unbalanced braces
+		assertEquals(Optional.empty(), UMLComment.rustCodeStatement("a.rs", "TODO remove this when the server is fixed"));
+		assertEquals(Optional.empty(), UMLComment.rustCodeStatement("a.rs", "a = 1; b = 2;"));
+		assertEquals(Optional.empty(), UMLComment.rustCodeStatement("a.rs", "if x {"));
+		//a documentation comment is never code
+		for(String text : List.of("/// self.flush()?;", "//! self.flush()?;")) {
+			assertEquals(Optional.empty(), comment("a.rs", text, CodeElementType.LINE_COMMENT).getCodeStatement(), text);
+		}
+		for(String text : List.of("/** self.flush()?; */", "/*! self.flush()?; */")) {
+			assertEquals(Optional.empty(), comment("a.rs", text, CodeElementType.BLOCK_COMMENT).getCodeStatement(), text);
+		}
+		assertEquals(Optional.of("self.flush()?;\n"), comment("a.rs", "//// self.flush()?;", CodeElementType.LINE_COMMENT).getCodeStatement());
+	}
+
+	private static final String RUST_STATEMENT = """
+			impl Server {
+			    fn configure(&mut self, opts: &Options) -> Mode {
+			        let mode = opts.mode();
+			        self.status = 400;
+			        mode
+			    }
+			}
+			""";
+
+	private static final String RUST_COMMENTED = """
+			impl Server {
+			    fn configure(&mut self, opts: &Options) -> Mode {
+			        let mode = opts.mode();
+			        // self.status = 400;
+			        mode
+			    }
+			}
+			""";
+
+	@Test
+	public void testRustStatementCommentedAndUncommented() throws Exception {
+		UMLModel withStatement = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/server.rs", RUST_STATEMENT), Set.of("src"));
+		UMLModel withComment = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/server.rs", RUST_COMMENTED), Set.of("src"));
+		UMLOperationBodyMapper commented = mapper(withStatement, withComment, "configure");
+		assertEquals(1, commented.getCommentedCode().size());
+		assertEquals("self.status = 400;\n", commented.getCommentedCode().iterator().next().getLeft().getString());
+		UMLOperationBodyMapper uncommented = mapper(withComment, withStatement, "configure");
+		assertEquals(1, uncommented.getUnCommentedCode().size());
+		assertEquals("self.status = 400;\n", uncommented.getUnCommentedCode().iterator().next().getRight().getString());
+	}
+
+	private static final String RUST_METHOD = """
+			struct Server {
+			    socket: Socket,
+			}
+
+			impl Server {
+			    pub fn close(&mut self) -> Result<()> {
+			        self.socket.flush()?;
+			        self.socket.close()
+			    }
+			}
+			""";
+
+	private static final String RUST_METHOD_COMMENTED = """
+			struct Server {
+			    socket: Socket,
+			}
+
+			impl Server {
+			    // pub fn close(&mut self) -> Result<()> {
+			    //     self.socket.flush()?;
+			    //     self.socket.close()
+			    // }
+
+			    pub fn shutdown(&mut self) -> Result<()> {
+			        self.socket.flush()?;
+			        self.socket.close()
+			    }
+			}
+			""";
+
+	@Test
+	public void testRustCommentedOutMethodIsNotRenamed() throws Exception {
+		UMLModel withMethod = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/server.rs", RUST_METHOD), Set.of("src"));
+		UMLModel withComment = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/server.rs", RUST_METHOD_COMMENTED), Set.of("src"));
 		assertEquals(List.of(), withMethod.diff(withComment).getRefactorings().stream().map(Object::toString).toList());
 	}
 

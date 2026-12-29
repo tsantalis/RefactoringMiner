@@ -115,7 +115,7 @@ Steps:
     - ~~a closure without braces whose body is a composite, `|x| match x { … }`, has it only as its expression, without statements.~~ Fixed (user, 2026-12-22): a closure body without braces is modelled as the same body with braces, so an `if`, `match`, loop, labeled block or `return` is a statement of the closure's body. Kotlin's lambdas always have a block, so `{ x -> when(x) { … } }` has its composite too. Corpus (3,008 files): 697 closures have a body instead of an expression (656 with a `match`), and no statement is lost. A Rename Variable or Extract Method inside such a match was missed, and adding braces around it gave a false Extract Variable;
     - ~~a loop that is the value of a match arm, `A => loop { … }`, has no composite.~~ Fixed (user, 2026-12-22), as for an `if` or `match`;
     - ~~two same-named locals in sibling blocks both renamed give a third, spurious Rename Variable between them (no references); Java gives the same for the equivalent code, so it is in the shared rename analysis.~~ Fixed in the shared rename analysis: each old declaration is paired with the new declaration in the mappings that use it.
-- [ ] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5).
+- [x] 4. AST diff wiring of `RustTreeGenerator`; model/tree alignment check (§5). Done 2026-12-28.
   - Done: the Rust node types in `Constants`, `.rs` as a supported file, WebDiff highlighting; the statement expressions (`if`, `match` without `;`), visibilities, attributes and comments are matched (ripgrep 6e527e92).
   - Done (2026-12-28): structs, enums, traits, `impl` blocks, `match`, macros and imports, and `RustDiffTest` with ripgrep 6e527e92 as its first case. The gaps were fixed in the model where the model lacked the element (user), so that the matchers pair what the model pairs:
     - `UMLImplBlock`: the `impl` blocks of a type, whose members stay folded into the type (D1); they are paired by self type and trait, and the `impl_item` nodes are mapped by these pairs. The `impl` blocks in function bodies have them too;
@@ -135,7 +135,11 @@ Steps:
 
     Left without a node, 32,118 locations: 20,088 inside attributes and 249 parts of `let` chains, which the matchers never look up; 11,706 doc comments of more than one line, which are matched line by line; and 75 others (modules starting with comments, bounds like `Copy + GetSpan`, types of a call like `io::Result::<()>::Err`).
   - Fixed (2026-12-28): two equal `signature: Signature {` lines of helix e42c1e7d `typed.rs` were swapped (L2922, L3073), because ties between identical candidates were decided by their position in the whole file. When both sides have the same number of identical subtrees, they are now matched in their order. `RustDiffTest` has this case and one each of uv, opencode and tokio.
-- [ ] 5. Commented-out and uncommented code (§7).
+- [x] 5. Commented-out and uncommented code (§7). Done 2026-12-29.
+  - `RustFileProcessor.parseOperations` returns null when the parse has errors. A method with `self` parses without an `impl` around it, so commented-out methods need no retry in a wrapper type, unlike TypeScript, Kotlin and C#.
+  - Tests: Rust cases in `TestCommentedCodeLanguages`: statements, documentation comments, a commented and uncommented statement, and a commented-out method that is not renamed to an added method with the same body.
+  - Check: the 114 Rust commits of the sem-jiff dataset have no commented-out or uncommented statement, and their refactorings, statement mappings and AST diffs did not change. In helix [cec0cfda](https://github.com/helix-editor/helix/commit/cec0cfdaecdb9b3e7fdf3ae3bb3252ba3f2f2752), which uncomments a loop, its four statements are found (`document.rs` L663-L666 → R662-R665).
+  - Left out: an expression without `;` at the end of a block (`// self.close()`) is not a statement in the model, so it is not paired with its comment; a statement commented out over more than one `//` line is not found, as in the other languages.
 - [x] 6. Macros in the model, and `#[cfg]` variants (§8).
 - [ ] 7. Dataset + `TestRustDatasetRefactorings` + `RustDiffTest` (§9).
 
@@ -449,7 +453,7 @@ Because the syntax tree is lossless, the flattener prints from tokens. It has th
 
 As for Java, Python, TypeScript, Kotlin, C/C++ and C# (C# step 6, 9f62bbde9a):
 - **Statements:** `UMLComment.getCodeStatement` parses a `//` or `/* */` comment as one Rust statement, in a wrapper `fn __commented_code__() { … }`. This goes through `RustFileProcessor.parseOperations`, which returns null when the parse has errors; rust-analyzer's parser reports errors without throwing, so null on any error. `UMLOperationBodyMapper.checkUnmatchedStatementsBeingCommented` then pairs `// self.flush()?;` with the unmatched `self.flush()?;`.
-- **Items:** `UMLComment.commentedOperations` parses commented-out items at the file level, and retries inside `impl __CommentedCode__ { … }` for methods with `self`. Then `UMLAbstractClassDiff.isCommentedOut` recognizes a removed function that was commented out, and does not report it as renamed to an added function with the same body.
+- **Functions:** `UMLComment.commentedOperations` parses commented-out functions at the file level, also methods with `self`, which the parser accepts there. Then `UMLAbstractClassDiff.isCommentedOut` recognizes a removed function that was commented out, and does not report it as renamed to an added function with the same body.
 - **Documentation is never code.** Rust has outer (`///`, `/** */`) and inner (`//!`, `/*! */`) doc comments. Their code examples (```` ``` ```` blocks, run as doc tests) are documentation. `////` and `/*** */` are ordinary comments, as in rustdoc, so `//// x.close();` is code, as in C#.
 - **Nested block comments:** Rust block comments nest (`/* a /* b */ c */`). The lexer already handles this, and the comment text is the outer comment.
 - **Corpus probe:**

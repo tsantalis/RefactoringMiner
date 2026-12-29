@@ -87,12 +87,30 @@ public class RustFileProcessor {
 		this.umlModel = umlModel;
 	}
 
+	//the functions declared in code, i.e., commented-out code, or null when the code is not Rust
+	public static List<UMLOperation> parseOperations(String filePath, String code) {
+		RustParser.Parse parse = RustParser.parse(code);
+		if(!parse.errors.isEmpty()) {
+			return null;
+		}
+		UMLModel model = new UMLModel(Set.of());
+		new RustFileProcessor(model).processRustFile(filePath, code, parse, false);
+		List<UMLOperation> operations = new ArrayList<>();
+		for(UMLClass umlClass : model.getClassList()) {
+			operations.addAll(umlClass.getOperations());
+		}
+		return operations;
+	}
+
 	public void processRustFile(String filePath, String fileContent, boolean astDiff) {
+		processRustFile(filePath, fileContent, RustParser.parse(fileContent), astDiff);
+	}
+
+	private void processRustFile(String filePath, String fileContent, RustParser.Parse parse, boolean astDiff) {
 		this.filePath = filePath;
 		this.fileContent = fileContent;
 		this.sourceFolder = UMLAdapterUtil.extractSourceFolder(filePath);
 		this.modulePath = RustModulePath.of(filePath);
-		RustParser.Parse parse = RustParser.parse(fileContent);
 		if(astDiff) {
 			umlModel.getTreeContextMap().put(filePath, RustTreeGenerator.generate(fileContent, parse));
 		}

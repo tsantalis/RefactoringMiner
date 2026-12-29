@@ -13953,8 +13953,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	}
 
 	private List<String> stringLiteralIntersection() {
-		List<LeafExpression> stringLiterals1 = this.getContainer1().getAllStringLiterals();
-		List<LeafExpression> stringLiterals2 = this.getContainer2().getAllStringLiterals();
+		List<LeafExpression> stringLiterals1 = stringLiteralsWithAnnotations(this.getContainer1());
+		List<LeafExpression> stringLiterals2 = stringLiteralsWithAnnotations(this.getContainer2());
 		List<String> lit1 = StringBasedHeuristics.convertToStringList(stringLiterals1);
 		List<String> lit2 = StringBasedHeuristics.convertToStringList(stringLiterals2);
 		List<String> intersection1 = new ArrayList<>(lit1);
@@ -13965,6 +13965,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		if(intersection1.size() < intersection2.size())
 			return intersection1;
 		return intersection2;
+	}
+
+	//the annotations of a parameterized test hold the values it is tested with, i.e., #[case("3ns", 3)]
+	private static List<LeafExpression> stringLiteralsWithAnnotations(VariableDeclarationContainer container) {
+		List<LeafExpression> stringLiterals = new ArrayList<>(container.getAllStringLiterals());
+		for(UMLAnnotation annotation : container.getAnnotations()) {
+			stringLiterals.addAll(annotation.getAllStringLiterals());
+		}
+		return stringLiterals;
 	}
 
 	private boolean identicalBody() {

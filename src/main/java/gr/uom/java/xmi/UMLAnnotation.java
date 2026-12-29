@@ -142,6 +142,20 @@ public class UMLAnnotation implements Serializable, LocationInfoProvider {
 		return arguments;
 	}
 
+	public List<LeafExpression> getAllStringLiterals() {
+		List<LeafExpression> stringLiterals = new ArrayList<>();
+		if(value != null) {
+			stringLiterals.addAll(value.getAllStringLiterals());
+		}
+		for(AbstractExpression pairValue : memberValuePairs.values()) {
+			stringLiterals.addAll(pairValue.getAllStringLiterals());
+		}
+		for(AbstractExpression argument : arguments) {
+			stringLiterals.addAll(argument.getAllStringLiterals());
+		}
+		return stringLiterals;
+	}
+
 	public boolean isMarkerAnnotation() {
 		return value == null && memberValuePairs.isEmpty() && arguments.isEmpty();
 	}

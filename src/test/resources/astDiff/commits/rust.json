@@ -50,4 +50,10 @@
   "src_files" : [
     "tokio/src/io/async_fd.rs"
   ]
+}, {
+  "repo" : "https://github.com/nushell/nushell.git",
+  "commit" : "6bb2c173f08ce5e4fbe1b4f05971c68f060cce69",
+  "src_files" : [
+    "crates/nu-command/src/conversions/into/duration.rs"
+  ]
 } ]

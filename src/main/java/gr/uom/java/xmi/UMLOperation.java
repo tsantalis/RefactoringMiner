@@ -527,9 +527,10 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 		return false;
 	}
 
-	//#[test] of Rust, or a test attribute of a test framework or async runtime, i.e., #[tokio::test]
+	//#[test] of Rust, or a test attribute of a test framework or async runtime, i.e., #[tokio::test] and #[rstest]
 	private boolean isRustTestAttribute(UMLAnnotation annotation) {
-		return LANG == Constants.RUST && (annotation.getTypeName().equals("test") || annotation.getTypeName().endsWith("::test"));
+		String typeName = annotation.getTypeName();
+		return LANG == Constants.RUST && (typeName.equals("test") || typeName.endsWith("::test") || typeName.equals("rstest") || typeName.endsWith("::rstest"));
 	}
 
 	public boolean hasParameterizedTestAnnotation() {

@@ -346,6 +346,8 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                             Helpers.matchKeywords(matched.first, matched.second, mappingStore);
                         }
                     }
+                    //the label of a loop or block, i.e., 'main: loop { ... }
+                    Helpers.matchChildrenOfTypes(srcStatementNode, dstStatementNode, LANG1, LANG2, mappingStore, LANG1.LABEL);
                     if(srcStatementNode.getType().name.equals(LANG1.UNSAFE_BLOCK) && dstStatementNode.getType().name.equals(LANG2.UNSAFE_BLOCK)) {
                         Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode, dstStatementNode, LANG1.STATEMENT_BLOCK, LANG2.STATEMENT_BLOCK);
                         if(matched != null)

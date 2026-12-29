@@ -338,8 +338,8 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 }
                 if(LANG1.isRust() && LANG2.isRust()) {
                     Helpers.matchKeywords(srcStatementNode, dstStatementNode, mappingStore);
-                    //the arms of a match, and the pattern of an arm with its guard, i.e., Some(x) if x > 0
-                    for(String type : new String[] {LANG1.MATCH_BLOCK, LANG1.MATCH_PATTERN}) {
+                    //the arms of a match or of a macro call, i.e., cfg_select! { ... }, and the pattern of an arm with its guard, i.e., Some(x) if x > 0
+                    for(String type : new String[] {LANG1.MATCH_BLOCK, LANG1.TOKEN_TREE, LANG1.MATCH_PATTERN}) {
                         Pair<Tree, Tree> matched = Helpers.findPairOfType(srcStatementNode, dstStatementNode, type, type);
                         if(matched != null) {
                             mappingStore.addMapping(matched.first, matched.second);

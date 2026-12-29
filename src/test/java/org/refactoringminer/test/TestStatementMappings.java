@@ -1797,6 +1797,27 @@ public class TestStatementMappings {
 	}
 
 	@Test
+	public void testHamcrestToJUnitAssertionInAnonymousClass() throws Exception {
+		GitHistoryRefactoringMinerImpl miner = new GitHistoryRefactoringMinerImpl();
+		final List<String> actual = new ArrayList<>();
+		UMLModelDiff modelDiff = miner.detectAtCommitWithGitHubAPI("https://github.com/spring-projects/spring-framework.git", "4812fcccc45094e838087451f3fee227f1023a6d", new File(REPOS));
+		List<UMLClassDiff> commonClassDiff = modelDiff.getCommonClassDiffList();
+		for(UMLClassDiff classDiff : commonClassDiff) {
+			for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
+				if(mapper.getContainer1().getName().equals("bytes") && mapper.getContainer2().getName().equals("bytes")) {
+					for(UMLAnonymousClassDiff anonymousDiff : mapper.getAnonymousClassDiffs()) {
+						for(UMLOperationBodyMapper anonymousMapper : anonymousDiff.getOperationBodyMapperList()) {
+							mapperInfo(anonymousMapper, actual);
+						}
+					}
+				}
+			}
+		}
+		List<String> expected = IOUtils.readLines(new FileReader(EXPECTED_PATH + "spring-framework-4812fcccc45094e838087451f3fee227f1023a6d.txt"));
+		Assertions.assertTrue(expected.size() == actual.size() && expected.containsAll(actual) && actual.containsAll(expected));
+	}
+
+	@Test
 	public void testStreamAPIReverseMigration() throws Exception {
 		GitHistoryRefactoringMinerImpl miner = new GitHistoryRefactoringMinerImpl();
 		final List<String> actual = new ArrayList<>();

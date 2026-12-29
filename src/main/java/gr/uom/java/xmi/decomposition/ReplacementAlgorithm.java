@@ -327,6 +327,61 @@ public class ReplacementAlgorithm {
 		}
 	}
 
+	//the expected and actual value of assertThat() with the corresponding arguments of assertEquals(), or an empty map when they assert different values,
+	//i.e., expected -> expected and content -> mock.getBody() for assertThat("content", content, equalTo(expected)) and assertEquals("content", expected, mock.getBody()), where content is inlined
+	private static Map<String, String> valuesOfEqualityAssertions(AbstractCall assertThat, AbstractCall assertEquals, Map<String, List<AbstractCall>> assertThatInvocationMap,
+			AbstractCodeFragment assertThatStatement, AbstractCodeFragment assertEqualsStatement) {
+		Map<String, String> values = new LinkedHashMap<>();
+		int size = assertThat.arguments().size();
+		if(assertThat.getName().equals("assertThat") && size >= 2 && (assertEquals.getName().equals("assertEquals") || assertEquals.getName().equals("assertArrayEquals"))) {
+			String expected = valueOfEqualityMatcher(assertThat.arguments().get(size - 1), assertThatInvocationMap);
+			String actual = assertThat.arguments().get(size - 2);
+			if(expected != null) {
+				int expectedIndex = indexOfValue(expected, assertThatStatement, assertEquals.arguments(), assertEqualsStatement);
+				int actualIndex = indexOfValue(actual, assertThatStatement, assertEquals.arguments(), assertEqualsStatement);
+				if(expectedIndex != -1 && actualIndex != -1 && expectedIndex != actualIndex) {
+					values.put(expected, assertEquals.arguments().get(expectedIndex));
+					values.put(actual, assertEquals.arguments().get(actualIndex));
+				}
+			}
+		}
+		return values;
+	}
+
+	//the value of a Hamcrest matcher, i.e., x for equalTo(x), Matchers.is(x) and is(equalTo(x)), or null for another matcher
+	private static String valueOfEqualityMatcher(String matcher, Map<String, List<AbstractCall>> methodInvocationMap) {
+		for(List<AbstractCall> invocations : methodInvocationMap.values()) {
+			for(AbstractCall invocation : invocations) {
+				if(invocation.actualString().equals(matcher) && invocation.arguments().size() == 1 && (invocation.getName().equals("equalTo") || invocation.getName().equals("is"))) {
+					String argument = invocation.arguments().get(0);
+					String value = invocation.getName().equals("is") ? valueOfEqualityMatcher(argument, methodInvocationMap) : null;
+					return value != null ? value : argument;
+				}
+			}
+		}
+		return null;
+	}
+
+	//the index of the argument with the given value, which can be the initializer of a variable inlined in or extracted from the argument
+	private static int indexOfValue(String value, AbstractCodeFragment statement, List<String> arguments, AbstractCodeFragment argumentStatement) {
+		int index = arguments.indexOf(value);
+		if(index != -1) {
+			return index;
+		}
+		String initializer = initializerOfVariable(value, statement);
+		for(int i=0; i<arguments.size(); i++) {
+			if(arguments.get(i).equals(initializer) || value.equals(initializerOfVariable(arguments.get(i), argumentStatement))) {
+				return i;
+			}
+		}
+		return -1;
+	}
+
+	private static String initializerOfVariable(String variable, AbstractCodeFragment statement) {
+		VariableDeclaration declaration = statement.searchVariableDeclaration(variable);
+		return declaration != null && declaration.getInitializer() != null ? declaration.getInitializer().getString() : null;
+	}
+
 	private static AbstractCall singleArgumentInvocation(Map<String, List<AbstractCall>> methodInvocationMap, String name) {
 		for(List<AbstractCall> invocations : methodInvocationMap.values()) {
 			for(AbstractCall invocation : invocations) {
@@ -5216,6 +5271,10 @@ public class ReplacementAlgorithm {
 						}
 					}
 				}
+				//assertThat(equalTo()) to assertEquals() conversion, and the other way around
+				if(equalityAssertionsMatched()) {
+					return replacementInfo.getReplacements();
+				}
 				//assertTrue() to assertNull() conversion
 				if(invocationCoveringTheEntireStatement1.getName().equals("assertTrue") && invocationCoveringTheEntireStatement2.getName().equals("assertNull")) {
 					if(invocationCoveringTheEntireStatement1.arguments().size() == 1 && invocationCoveringTheEntireStatement1.arguments().get(0).contains(" == null") && invocationCoveringTheEntireStatement2.arguments().size() == 1) {
@@ -5268,6 +5327,41 @@ public class ReplacementAlgorithm {
 				}
 			}
 			return CONTINUE_MATCHING;
+		}
+
+		//i.e., assertThat("content", content, equalTo(expected)) -> assertEquals("content", expected, mock.getBody()), where content is inlined
+		private boolean equalityAssertionsMatched() {
+			Map<String, String> assertedValues = valuesOfEqualityAssertions(invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, methodInvocationMap1, statement1, statement2);
+			if(assertedValues.isEmpty()) {
+				for(Map.Entry<String, String> entry : valuesOfEqualityAssertions(invocationCoveringTheEntireStatement2, invocationCoveringTheEntireStatement1, methodInvocationMap2, statement2, statement1).entrySet()) {
+					assertedValues.put(entry.getValue(), entry.getKey());
+				}
+			}
+			if(!assertedValues.isEmpty()) {
+				//the values are in a different order, so the replacements of the arguments are crossing, i.e., equalTo(expected) -> mock.getBody()
+				Set<Replacement> crossing = new LinkedHashSet<>();
+				for(Replacement r : replacementInfo.getReplacements()) {
+					if(invocationCoveringTheEntireStatement1.actualString().contains(r.getBefore()) && invocationCoveringTheEntireStatement2.actualString().contains(r.getAfter())) {
+						crossing.add(r);
+					}
+				}
+				replacementInfo.removeReplacements(crossing);
+				for(Map.Entry<String, String> entry : assertedValues.entrySet()) {
+					String value1 = entry.getKey();
+					String value2 = entry.getValue();
+					if(!value1.equals(value2) && methodInvocationMap2.containsKey(value2)) {
+						replacementInfo.addReplacement(new VariableReplacementWithMethodInvocation(value1, value2, methodInvocationMap2.get(value2).get(0), Direction.VARIABLE_TO_INVOCATION));
+					}
+					else if(!value1.equals(value2) && methodInvocationMap1.containsKey(value1)) {
+						replacementInfo.addReplacement(new VariableReplacementWithMethodInvocation(value1, value2, methodInvocationMap1.get(value1).get(0), Direction.INVOCATION_TO_VARIABLE));
+					}
+				}
+				replacementInfo.addReplacement(new MethodInvocationReplacement(
+						invocationCoveringTheEntireStatement1.actualString(), invocationCoveringTheEntireStatement2.actualString(),
+						invocationCoveringTheEntireStatement1, invocationCoveringTheEntireStatement2, ReplacementType.ASSERTION_CONVERSION));
+				return true;
+			}
+			return false;
 		}
 
 		private Set<Replacement> matchCreationsWithCalls() throws RefactoringMinerTimedOutException {

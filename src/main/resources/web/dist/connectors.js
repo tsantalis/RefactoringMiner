@@ -80,6 +80,8 @@ function connectorLinePairs(mappings, left, right) {
         if (pair) pair.weight += weight;
         else pairs.set(key, {l, r, weight, moved: left.movedLines.has(l) || right.movedLines.has(r)});
     };
+    //the first, last and inner statements of a matched block can be deleted or inserted
+    const isDeletedOrInserted = (l, r) => left.kindsByLine[l].has('deleted') || right.kindsByLine[r].has('inserted');
     const sorted = mappings.slice().sort((a, b) => a[0] - b[0] || b[1] - a[1]);
     sorted.forEach((mapping, i) => {
         const l1 = left.lineAt(mapping[0]), l2 = left.lastLineOf(mapping[0], mapping[1]);
@@ -87,8 +89,8 @@ function connectorLinePairs(mappings, left, right) {
         const next = sorted.slice(i + 1, i + 50).find(other => other[0] !== mapping[0] || other[1] !== mapping[1]);
         const leaf = !next || next[0] >= mapping[1];
         if (!leaf) {
-            add(l1, r1, 1);
-            add(l2, r2, 1);
+            if (!isDeletedOrInserted(l1, r1)) add(l1, r1, 1);
+            if (!isDeletedOrInserted(l2, r2)) add(l2, r2, 1);
             return;
         }
         //the lines of a multi-line leaf, i.e., a comment, which may have a different number of lines in each side
@@ -96,8 +98,7 @@ function connectorLinePairs(mappings, left, right) {
         for (let step = 0; step <= steps; step++) {
             const at = (first, last) => first + (steps === 0 ? 0 : Math.round(step * (last - first) / steps));
             const l = at(l1, l2), r = at(r1, r2);
-            //the statements in a matched block can be all deleted and inserted
-            if (step > 0 && step < steps && (left.kindsByLine[l].has('deleted') || right.kindsByLine[r].has('inserted'))) continue;
+            if (step > 0 && step < steps && isDeletedOrInserted(l, r)) continue;
             add(l, r, (mapping[1] - mapping[0]) / (steps + 1));
         }
     });
@@ -159,11 +160,11 @@ function computeConnectors(config, mappings) {
 }
 
 //the moved lines in order with the rest of the code, where adjacent lines share a band
+//the entire line should be moved, possibly with changes in it, and not only an expression in it
 function inOrderConnectors(blocks, left, right) {
     const bands = [];
     blocks.forEach(block => {
-        const kinds = lineKinds(left, block.l1, block.l2).concat(lineKinds(right, block.r1, block.r2));
-        if (kinds.length === 0 || !kinds.every(kind => MOVED_KINDS.includes(kind))) return;
+        if (!hasMovedLine(left, block.l1, block.l2) && !hasMovedLine(right, block.r1, block.r2)) return;
         const previous = bands[bands.length - 1];
         if (previous && left.adjacent(previous.l2, block.l1) && right.adjacent(previous.r2, block.r1)) {
             previous.l2 = block.l2;
@@ -176,8 +177,8 @@ function inOrderConnectors(blocks, left, right) {
     return bands;
 }
 
-function lineKinds(side, first, last) {
-    return side.kindsByLine.slice(first, last + 1).flatMap(kinds => [...kinds]);
+function hasMovedLine(side, first, last) {
+    return !allLines(first, last, line => !side.movedLines.has(line));
 }
 
 function allLines(first, last, condition) {
@@ -195,6 +196,7 @@ function movedConnectors(mappings, left, right, blocks) {
         for (let line = block.l1; line <= block.l2; line++) leftBlock.set(line, block);
         for (let line = block.r1; line <= block.r2; line++) rightBlock.set(line, block);
     });
+    const isInOrder = (l, r) => leftBlock.has(l) && leftBlock.get(l) === rightBlock.get(r);
     const nodes = [];
     const bands = [];
     mappings.slice().sort((a, b) => a[0] - b[0] || b[1] - a[1]).forEach(mapping => {
@@ -203,7 +205,8 @@ function movedConnectors(mappings, left, right, blocks) {
         if (!kinds1 || !kinds2 || ![...kinds1].some(isMovedKind) || ![...kinds2].some(isMovedKind)) return;
         const l1 = left.lineAt(mapping[0]), l2 = left.lastLineOf(mapping[0], mapping[1]);
         const r1 = right.lineAt(mapping[2]), r2 = right.lastLineOf(mapping[2], mapping[3]);
-        if (leftBlock.has(l1) && leftBlock.get(l1) === rightBlock.get(r1)) return;
+        //the first or the last statement of a moved block in order can be deleted or inserted
+        if (isInOrder(l1, r1) || isInOrder(l2, r2)) return;
         if (nodes.some(node => node[0] <= mapping[0] && mapping[1] <= node[1] && node[2] <= mapping[2] && mapping[3] <= node[3])) return;
         nodes.push(mapping);
         const band = bands.find(other => l1 >= other.l1 && r1 >= other.r1 &&

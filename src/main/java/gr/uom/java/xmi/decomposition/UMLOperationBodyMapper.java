@@ -1928,7 +1928,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(statement.getVariableDeclarations().size() > 0) {
 				VariableDeclaration declaration = statement.getVariableDeclarations().get(0);
 				AbstractExpression initializer = declaration.getInitializer();
-				if(initializer != null && (initializer.getMethodInvocations().size() > 0 || initializer.getCreations().size() > 0 || initializer.getTypeLiterals().size() > 0 ||
+				if(initializer != null && !StringBasedHeuristics.isFilledLater(declaration, LANG2) && (initializer.getMethodInvocations().size() > 0 || initializer.getCreations().size() > 0 || initializer.getTypeLiterals().size() > 0 ||
 						initializer.getStringLiterals().size() > 0 || initializer.getCastExpressions().size() > 0 || initializer.getLambdas().size() > 0 || initializer.getInstanceofExpressions().size() > 0 || (initializer.getNumberLiterals().size() > 0 && !isDefaultValue(initializer.getString(), LANG2)))) {
 					for(AbstractCodeFragment nonMappedLeaf1 : nonMappedLeavesT1) {
 						boolean matchingVariableDeclaration = false;
@@ -2098,7 +2098,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(statement.getVariableDeclarations().size() > 0) {
 				VariableDeclaration declaration = statement.getVariableDeclarations().get(0);
 				AbstractExpression initializer = declaration.getInitializer();
-				if(initializer != null && (initializer.getMethodInvocations().size() > 0 || initializer.getCreations().size() > 0 || initializer.getTypeLiterals().size() > 0 ||
+				if(initializer != null && !StringBasedHeuristics.isFilledLater(declaration, LANG1) && (initializer.getMethodInvocations().size() > 0 || initializer.getCreations().size() > 0 || initializer.getTypeLiterals().size() > 0 ||
 						initializer.getStringLiterals().size() > 0 || initializer.getCastExpressions().size() > 0 || initializer.getLambdas().size() > 0 || initializer.getInstanceofExpressions().size() > 0 || (initializer.getNumberLiterals().size() > 0 && !isDefaultValue(initializer.getString(), LANG1)))) {
 					List<Pair<AbstractCodeMapping, Replacement>> renames = variableRenamesInInitializer(initializer);
 					for(AbstractCodeFragment nonMappedLeaf2 : nonMappedLeavesT2) {
@@ -4824,12 +4824,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	//the tail expressions of two bodies, the default expressions of operations or the expressions of closures with a body, are the values of their containers,
 	//and the tail expressions of two mapped blocks the values of the blocks: they are mapped to each other when the statement matching left them unmapped,
-	//i.e., doubled -> result of a variable renamed in a Rust function. A container has a single value, while a block can be mapped to one of many blocks,
-	//so the tail expressions of blocks should have something in common
+	//i.e., doubled -> result of a variable renamed in a Rust function. The tail expressions should have something in common, unlike self.flush() and Ok(()) (nushell 85aae22d).
+	//A container has a single value, while a block can be mapped to one of many blocks, so the initializers of its variables are not checked for blocks
 	private void mapTailExpressions(VariableDeclarationContainer container1, VariableDeclarationContainer container2, boolean isomorphic) {
 		AbstractExpression tail1 = container1.getBody() != null ? container1.getDefaultExpression() : null;
 		AbstractExpression tail2 = container2.getBody() != null ? container2.getDefaultExpression() : null;
-		mapTailExpressions(tail1, tail2, isomorphic);
+		if(tail1 != null && tail2 != null && (StringBasedHeuristics.somethingInCommon(tail1, tail2, mappings) ||
+				StringBasedHeuristics.usesVariableInitializedWith(tail1, tail2, container1) || StringBasedHeuristics.usesVariableInitializedWith(tail2, tail1, container2))) {
+			mapTailExpressions(tail1, tail2, isomorphic);
+		}
 		//the tail expressions of mapped blocks, i.e., doubled -> result of if ok { let doubled = x * 2; doubled } else { 0 }
 		for(AbstractCodeMapping mapping : new ArrayList<>(mappings)) {
 			if(mapping instanceof CompositeStatementObjectMapping && mapping.getFragment1() instanceof CompositeStatementObject block1 &&
@@ -4859,7 +4862,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	}
 
 	private void mapTailExpressions(AbstractExpression tail1, AbstractExpression tail2, boolean isomorphic) {
-		if(tail1 != null && tail2 != null && extractedStatements.values().stream().noneMatch(fragments -> fragments.contains(tail1)) && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
+		if(extractedStatements.values().stream().noneMatch(fragments -> fragments.contains(tail1)) && !mappingHashcodesT1.contains(tail1.hashCode()) && !mappingHashcodesT2.contains(tail2.hashCode())) {
 			addMapping(createLeafMapping(tail1, tail2, new LinkedHashMap<String, String>(), false, isomorphic));
 			nonMappedLeavesT1.remove(tail1);
 			nonMappedLeavesT2.remove(tail2);

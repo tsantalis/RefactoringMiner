@@ -1327,7 +1327,62 @@ public class ReplacementAlgorithm {
 			if(samePropertyOfArrayElementAssignedToSameVariable()) {
 				return replacementInfo.getReplacements();
 			}
+			if(sameCallAssignedInSameBranch()) {
+				return replacementInfo.getReplacements();
+			}
+			if(onlyTryOperatorAdded()) {
+				return replacementInfo.getReplacements();
+			}
 			return null;
+		}
+
+		//i.e., self.flush() -> self.flush()?; (nushell 85aae22d). A statement matched in the parent mapper is not extracted as a whole, i.e.,
+		//let value = collect(data, *span, false)?; -> let value = try_collect(data, *span)?; (nushell f3cc9332), and moved code should not cross
+		//two calls, that remain in place, i.e., queue_write(&writes, &shutdown, bytes)?; -> queue_write(&writes, &shutdown, bytes) (opencode 9b860751)
+		private boolean onlyTryOperatorAdded() {
+			return replacementInfo.getReplacements().isEmpty() && !operationBodyMapper.isMoveCode() &&
+					!operationBodyMapper.parentMapperContainsMapping(statement1) && !operationBodyMapper.parentMapperContainsMapping(statement2) &&
+					valueKeptInStatement(statement1, statement2, s1, s2);
+		}
+
+		//the only statements of two branches with the same condition assign the result of the same call with the same arguments, which can be wrapped in another call,
+		//i.e., Ok(bytes) => { self.fine_bytes = Some(fine_bytes.saturating_add(bytes)); } -> Ok(bytes) => { *total = total.saturating_add(bytes); } (uv 70ef902c)
+		private boolean sameCallAssignedInSameBranch() {
+			if(!statement1.getString().contains(LANG1.ASSIGNMENT) || !statement2.getString().contains(LANG2.ASSIGNMENT) || !onlyStatementsOfSameBranch(statement1, statement2)) {
+				return false;
+			}
+			for(AbstractCall call1 : statement1.getMethodInvocations()) {
+				for(AbstractCall call2 : statement2.getMethodInvocations()) {
+					if((isAssigned(call1, statement1) || isAssigned(call2, statement2)) && call1.arguments().size() > 0 && call1.identicalName(call2) && call1.equalArguments(call2)) {
+						replacementInfo.addReplacement(new MethodInvocationReplacement(call1.actualString(), call2.actualString(), call1, call2, ReplacementType.METHOD_INVOCATION_EXPRESSION));
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		private static boolean isAssigned(AbstractCall call, AbstractCodeFragment statement) {
+			Constants LANG = statement.getLANG();
+			return statement.getString().endsWith(LANG.ASSIGNMENT + call.getString() + LANG.STATEMENT_TERMINATION);
+		}
+
+		private static boolean onlyStatementsOfSameBranch(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+			if(!LeafMapping.onlyStatement(statement1) || !LeafMapping.onlyStatement(statement2)) {
+				return false;
+			}
+			CompositeStatementObject branch1 = statement1.getParent();
+			CompositeStatementObject branch2 = statement2.getParent();
+			if(branch1.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) && branch2.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+				CompositeStatementObject parent1 = branch1.getParent();
+				CompositeStatementObject parent2 = branch2.getParent();
+				if(parent1 == null || parent2 == null || parent1.getStatements().indexOf(branch1) != parent2.getStatements().indexOf(branch2)) {
+					return false;
+				}
+				branch1 = parent1;
+				branch2 = parent2;
+			}
+			return branch1.getExpressions().size() > 0 && branch1.getString().equals(branch2.getString());
 		}
 
 		//the same variable is assigned with another call transforming the same value, its first argument, which is a call itself,

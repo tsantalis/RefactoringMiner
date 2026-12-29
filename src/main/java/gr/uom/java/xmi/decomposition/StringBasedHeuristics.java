@@ -1001,14 +1001,27 @@ public class StringBasedHeuristics {
 		if(fragment.getVariables().size() != 1 || !fragment.getVariables().get(0).getString().equals(variable)) {
 			return false;
 		}
+		VariableDeclaration lastDeclaration = lastDeclarationInScope(variable, fragment, container);
+		return lastDeclaration != null && lastDeclaration.getInitializer() != null && lastDeclaration.getInitializer().getString().equals(initializer) &&
+				!isChanged(lastDeclaration, fragment);
+	}
+
+	private static VariableDeclaration lastDeclarationInScope(String variable, AbstractCodeFragment fragment, VariableDeclarationContainer container) {
 		VariableDeclaration lastDeclaration = null;
 		for(VariableDeclaration declaration : container.getVariableDeclarationsInScope(fragment.getLocationInfo())) {
 			if(declaration.getVariableName().equals(variable)) {
 				lastDeclaration = declaration;
 			}
 		}
-		return lastDeclaration != null && lastDeclaration.getInitializer() != null && lastDeclaration.getInitializer().getString().equals(initializer) &&
-				!isChanged(lastDeclaration, fragment);
+		return lastDeclaration;
+	}
+
+	//a mutable Rust variable starting with an empty value is filled later, so the same empty value in another statement is not related to the variable,
+	//i.e., let mut ret = Vec::new(); and None => (None, Vec::new(), None, None) (nushell b6671f5c)
+	protected static boolean isFilledLater(VariableDeclaration declaration, Constants LANG) {
+		AbstractExpression initializer = declaration.getInitializer();
+		return LANG.equals(Constants.RUST) && !declaration.isFinal() && initializer.getVariables().isEmpty() && initializer.getMethodInvocations().size() == 1 &&
+				initializer.getMethodInvocations().get(0).arguments().isEmpty() && initializer.invocationCoveringEntireFragment() != null;
 	}
 
 	//the value of the variable is no longer its initializer, i.e., { let mut res = Vec::new(); for arg in argv { res.push(arg); } res } (nushell b6671f5c)
@@ -1027,6 +1040,23 @@ public class StringBasedHeuristics {
 		return false;
 	}
 
+	//the call that is the value of a function, a lambda or a block is followed by other statements, and its error is returned early,
+	//i.e., Self::new(display, config) -> let mut window_context = Self::new(display, config)?; (alacritty 2f097dac), or self.flush() -> self.flush()?; (nushell 85aae22d)
+	protected static boolean valueKeptInStatement(AbstractCodeFragment statement1, AbstractCodeFragment statement2, String s1, String s2) {
+		if(isValueExpression(statement1) == isValueExpression(statement2)) {
+			return false;
+		}
+		return isValueExpression(statement1) ? isValueOfStatement(statement1, s1, statement2, s2) : isValueOfStatement(statement2, s2, statement1, s1);
+	}
+
+	private static boolean isValueOfStatement(AbstractCodeFragment value, String valueString, AbstractCodeFragment statement, String statementString) {
+		if(value.getMethodInvocations().isEmpty() && value.getCreations().isEmpty()) {
+			return false;
+		}
+		String expression = statement.getVariableDeclarations().size() == 1 ? assignedExpression(statementString, statement.getLANG()) : statementString;
+		return (valueString + Constants.RUST_TRY + statement.getLANG().STATEMENT_TERMINATION).equals(expression);
+	}
+
 	//two tail expressions with the same text, a common word in their names, a common literal, or a renamed variable, whose declarations are mapped,
 	//unlike "" and "\n│$referenceLine" (leakcanary 50b3d175), or GetPriorityClass(handle) and Ok(()) of two unsafe blocks (nushell b6671f5c)
 	protected static boolean somethingInCommon(AbstractExpression tail1, AbstractExpression tail2, Set<AbstractCodeMapping> mappings) {
@@ -1035,6 +1065,20 @@ public class StringBasedHeuristics {
 		}
 		for(AbstractCodeMapping mapping : mappings) {
 			if(usesVariableDeclaredIn(tail1, mapping.getFragment1()) && usesVariableDeclaredIn(tail2, mapping.getFragment2())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	//a variable of the tail expression is initialized with a variable of the other one, i.e., Ok(terminals) -> handles.into_iter().map(...).collect()
+	//with let mut terminals = Vec::with_capacity(handles.len()); (opencode 9b860751)
+	protected static boolean usesVariableInitializedWith(AbstractExpression tail, AbstractExpression otherTail, VariableDeclarationContainer container) {
+		Set<String> otherVariables = convertToStringSet(otherTail.getVariables());
+		for(LeafExpression variable : tail.getVariables()) {
+			VariableDeclaration declaration = lastDeclarationInScope(variable.getString(), tail, container);
+			if(declaration != null && declaration.getInitializer() != null &&
+					!Collections.disjoint(convertToStringSet(declaration.getInitializer().getVariables()), otherVariables)) {
 				return true;
 			}
 		}

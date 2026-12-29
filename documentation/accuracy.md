@@ -563,9 +563,9 @@ As of **December 28, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|692  | 67  | 89  | 0.912  | 0.886|
+|**Total**|692  | 66  | 89  | 0.913  | 0.886|
 |Extract Method|515  | 37  | 52  | 0.933  | 0.908|
-|Extract And Move Method|112  | 10  | 17  | 0.918  | 0.868|
+|Extract And Move Method|112  |  9  | 17  | 0.926  | 0.868|
 |Inline Method|52  | 17  | 14  | 0.754  | 0.788|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
@@ -603,9 +603,9 @@ As of **December 28, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|191  | 14  | 31  | 0.932  | 0.860|
+|**Total**|191  | 13  | 31  | 0.936  | 0.860|
 |Extract Method|111  |  6  | 16  | 0.949  | 0.874|
-|Extract And Move Method|65  |  1  | 8  | 0.985  | 0.890|
+|Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
 |Inline Method|12  |  7  |  5  | 0.632  | 0.706|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 

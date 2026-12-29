@@ -289,6 +289,8 @@ public enum Constants {
 	private static final String MEMBER_ACCESS = ".";
 	private static final String POINTER_MEMBER_ACCESS = "->";
 	private static final String REFERENCE = "&";
+	//the operator returning early the error of a Rust expression, i.e., self.flush()?;
+	public static final String RUST_TRY = "?";
 	private static final String MUTABLE_REFERENCE = "&mut ";
 	//the macro of the Rust standard library that selects code by configuration, i.e., cfg_select! { unix => { … } _ => { … } }
 	public static final String CFG_SELECT = "cfg_select";

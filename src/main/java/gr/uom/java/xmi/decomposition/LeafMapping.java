@@ -198,7 +198,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return new AbstractCodeFragment[] {statement1, statement2};
 	}
 
-	private static boolean onlyStatement(AbstractCodeFragment fragment) {
+	static boolean onlyStatement(AbstractCodeFragment fragment) {
 		return fragment.getParent() != null && neighbour(fragment, -1) == null && neighbour(fragment, 1) == null;
 	}
 

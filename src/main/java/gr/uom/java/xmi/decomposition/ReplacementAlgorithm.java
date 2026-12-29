@@ -2717,8 +2717,28 @@ public class ReplacementAlgorithm {
 					c1.replace(" " + comparison + " ", " " + Constants.inverseComparison(comparison) + " ").equals(c2);
 		}
 
+		//the branch of the conditional expression that is a string literal of the other statement,
+		//i.e., expect_value_eq("hello world") -> expect_value_eq(if reparses { "hello world" } else { "hello" }) (nushell de4d33d4)
+		private static ReplacementType branchWithStringLiteral(TernaryOperatorExpression ternary, AbstractCodeFragment statement) {
+			Set<String> stringLiterals = convertToStringSet(statement.getStringLiterals());
+			if(stringLiterals.contains(ternary.getThenExpression().getString())) {
+				return ReplacementType.EXPRESSION_REPLACED_WITH_TERNARY_THEN;
+			}
+			return stringLiterals.contains(ternary.getElseExpression().getString()) ? ReplacementType.EXPRESSION_REPLACED_WITH_TERNARY_ELSE : null;
+		}
+
+		private static String branch(TernaryOperatorExpression ternary, ReplacementType type) {
+			return type.equals(ReplacementType.EXPRESSION_REPLACED_WITH_TERNARY_THEN) ? ternary.getThenExpression().getString() : ternary.getElseExpression().getString();
+		}
+
 		private Set<Replacement> findTernaryAndComprehensionReplacements() throws RefactoringMinerTimedOutException {
 			if(statement1.getTernaryOperatorExpressions().isEmpty() && !statement2.getTernaryOperatorExpressions().isEmpty()) {
+				for(TernaryOperatorExpression ternary : statement2.getTernaryOperatorExpressions()) {
+					ReplacementType type = branchWithStringLiteral(ternary, statement1);
+					if(type != null) {
+						findReplacements(Set.of(branch(ternary, type)), Set.of(ternary.getExpression()), replacementInfo, type, container1, container2, classDiff);
+					}
+				}
 				if(!statement1.getNullLiterals().isEmpty()) {
 					Set<String> nullLiterals1 = new LinkedHashSet<String>();
 					nullLiterals1.add(LANG1.NULL);
@@ -2759,6 +2779,12 @@ public class ReplacementAlgorithm {
 				}
 			}
 			else if(!statement1.getTernaryOperatorExpressions().isEmpty() && statement2.getTernaryOperatorExpressions().isEmpty()) {
+				for(TernaryOperatorExpression ternary : statement1.getTernaryOperatorExpressions()) {
+					ReplacementType type = branchWithStringLiteral(ternary, statement2);
+					if(type != null) {
+						findReplacements(Set.of(ternary.getExpression()), Set.of(branch(ternary, type)), replacementInfo, type, container1, container2, classDiff);
+					}
+				}
 				if(!statement2.getNullLiterals().isEmpty()) {
 					Set<String> nullLiterals2 = new LinkedHashSet<String>();
 					nullLiterals2.add(LANG2.NULL);

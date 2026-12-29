@@ -100,6 +100,13 @@ public class RustVisitor implements ExpressionElements {
 					visitChildren(node);
 				}
 			}
+			case IF_EXPR -> {
+				TernaryOperatorExpression ternary = node.parent() != null && node.parent().kind() == SyntaxKind.ARG_LIST ? ternary(node) : null;
+				if(ternary != null) {
+					ternaryOperatorExpressions.add(ternary);
+				}
+				visitChildren(node);
+			}
 			case MACRO_CALL -> macroCall(node);
 			case CALL_EXPR -> call(node);
 			case METHOD_CALL_EXPR -> methodCall(node);
@@ -145,6 +152,30 @@ public class RustVisitor implements ExpressionElements {
 				}
 			}
 		}
+	}
+
+	//an if given as an argument is the conditional expression of the other languages when its branches are only values, i.e., f(if c { a } else { b }) as f(c ? a : b),
+	//while an if in statement position, or initializing a let, is a composite (see RustOperationBody.processValue)
+	private TernaryOperatorExpression ternary(RustSyntaxNode node) {
+		RustAst.IfExpr ifExpr = RustAst.cast(node, RustAst.IfExpr.class);
+		if(ifExpr.condition() == null || ifExpr.elseBranch() == null) {
+			return null;
+		}
+		AbstractExpression thenExpression = branchValue(ifExpr.thenBranch(), CodeElementType.TERNARY_OPERATOR_THEN_EXPRESSION);
+		AbstractCodeFragment elseExpression = ifExpr.elseBranch() instanceof RustAst.BlockExpr elseBlock ?
+				branchValue(elseBlock, CodeElementType.TERNARY_OPERATOR_ELSE_EXPRESSION) : ternary(ifExpr.elseBranch().syntax());
+		if(thenExpression == null || elseExpression == null) {
+			return null;
+		}
+		return new TernaryOperatorExpression(RustFlattener.flatten(node, fileContent), location(node, CodeElementType.TERNARY_OPERATOR), container,
+				expression(sourceFolder, filePath, ifExpr.condition().syntax(), CodeElementType.TERNARY_OPERATOR_CONDITION, container, activeVariableDeclarations, fileContent, items),
+				thenExpression, elseExpression);
+	}
+
+	//the value of a branch without statements, i.e., a of { a }
+	private AbstractExpression branchValue(RustAst.BlockExpr block, CodeElementType codeElementType) {
+		RustAst.Expr value = block != null && block.statements().isEmpty() ? RustOperationBody.expressionTail(block, fileContent) : null;
+		return value != null ? expression(sourceFolder, filePath, value.syntax(), codeElementType, container, activeVariableDeclarations, fileContent, items) : null;
 	}
 
 	private void visitChildren(RustSyntaxNode node) {

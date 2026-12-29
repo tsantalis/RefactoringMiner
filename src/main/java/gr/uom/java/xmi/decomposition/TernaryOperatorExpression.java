@@ -13,6 +13,7 @@ import org.eclipse.jdt.core.dom.ConditionalExpression;
 
 import com.caoccao.javet.swc4j.ast.expr.Swc4jAstCondExpr;
 
+import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.UMLClass;
 import gr.uom.java.xmi.VariableDeclarationContainer;
@@ -60,6 +61,15 @@ public class TernaryOperatorExpression extends LeafExpression {
 	public TernaryOperatorExpression(String sourceFolder, String filePath, IASTConditionalExpression expression, VariableDeclarationContainer container, String fileContent,
 			AbstractExpression condition, AbstractExpression thenExpression, AbstractExpression elseExpression) {
 		super(sourceFolder, filePath, expression, CodeElementType.TERNARY_OPERATOR, container, fileContent);
+		this.condition = condition;
+		this.thenExpression = thenExpression;
+		this.elseExpression = elseExpression;
+	}
+
+	//the parts are modeled with their own visitors (see RustVisitor.ternary)
+	public TernaryOperatorExpression(String string, LocationInfo locationInfo, VariableDeclarationContainer container,
+			AbstractExpression condition, AbstractExpression thenExpression, AbstractCodeFragment elseExpression) {
+		super(string, locationInfo, container);
 		this.condition = condition;
 		this.thenExpression = thenExpression;
 		this.elseExpression = elseExpression;

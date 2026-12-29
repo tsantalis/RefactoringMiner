@@ -560,12 +560,12 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1374  | 138  | 40  | 0.909  | 0.972|
-|Extract Method|112  |  6  | 16  | 0.949  | 0.875|
+|**Total**|1369  | 141  | 46  | 0.907  | 0.967|
+|Extract Method|113  |  6  | 16  | 0.950  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
 |Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-|Rename Method|60  |  8  |  0  | 0.882  | 1.000|
+|Rename Method|57  |  8  |  1  | 0.877  | 0.983|
 |Inline Method|12  |  7  |  5  | 0.632  | 0.706|
 |Move Method|21  |  3  |  0  | 0.875  | 1.000|
 |Move And Rename Method| 7  |  3  |  0  | 0.700  | 1.000|
@@ -574,9 +574,9 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Extract Class| 6  |  2  |  2  | 0.750  | 0.750|
 |Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
-|Extract Variable|47  | 19  |  0  | 0.712  | 1.000|
-|Inline Variable|34  |  9  |  0  | 0.791  | 1.000|
-|Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
+|Extract Variable|44  | 19  |  0  | 0.698  | 1.000|
+|Inline Variable|35  |  9  |  0  | 0.795  | 1.000|
+|Rename Variable|56  | 19  |  0  | 0.747  | 1.000|
 |Rename Parameter|45  |  6  |  0  | 0.882  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
 |Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
@@ -585,12 +585,13 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Parameterize Variable|36  |  2  |  0  | 0.947  | 1.000|
 |Localize Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 2  |  0  |  0  | 1.000  | 1.000|
+|Parameterize Test| 3  |  2  |  0  | 0.600  | 1.000|
 |Change Return Type|94  |  2  |  0  | 0.979  | 1.000|
 |Change Variable Type|46  |  1  |  0  | 0.979  | 1.000|
 |Change Parameter Type|91  |  4  |  0  | 0.958  | 1.000|
 |Change Attribute Type|82  |  1  |  0  | 0.988  | 1.000|
-|Add Method Annotation|60  |  0  |  0  | 1.000  | 1.000|
-|Remove Method Annotation|14  |  0  |  0  | 1.000  | 1.000|
+|Add Method Annotation|57  |  0  |  3  | 1.000  | 0.950|
+|Remove Method Annotation|14  |  0  |  1  | 1.000  | 0.933|
 |Modify Method Annotation|48  |  0  |  0  | 1.000  | 1.000|
 |Add Attribute Annotation| 2  |  0  |  0  | 1.000  | 1.000|
 |Remove Attribute Annotation|10  |  0  |  0  | 1.000  | 1.000|
@@ -599,7 +600,7 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Remove Class Annotation| 1  |  1  |  0  | 0.500  | 1.000|
 |Modify Class Annotation|16  |  0  |  0  | 1.000  | 1.000|
 |Add Parameter Annotation| 1  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|89  |  1  |  0  | 0.989  | 1.000|
+|Add Parameter|88  |  1  |  1  | 0.989  | 0.989|
 |Remove Parameter|60  |  4  |  0  | 0.938  | 1.000|
 |Change Method Access Modifier|39  |  1  |  0  | 0.975  | 1.000|
 |Change Attribute Access Modifier|34  |  1  |  0  | 0.971  | 1.000|
@@ -627,7 +628,7 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 ## sem-jiff Benchmark
 **Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
 
-**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 781 true refactoring instances
+**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 782 true refactoring instances
 
 **File**: [semjiff-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/semjiff-dataset/data.json)
 
@@ -636,12 +637,12 @@ The refactorings reported by RefactoringMiner in these commits, also between fil
 The false negatives are the labelled methods that RefactoringMiner does not report, one instance per method, so the recall is relative to these labels.
 The TypeScript commits of sem-jiff, and the commits without an extracted or inlined method, are not included.
 
-As of **December 28, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 29, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|692  | 66  | 89  | 0.913  | 0.886|
-|Extract Method|515  | 37  | 52  | 0.933  | 0.908|
+|**Total**|693  | 66  | 89  | 0.913  | 0.886|
+|Extract Method|516  | 37  | 52  | 0.933  | 0.908|
 |Extract And Move Method|112  |  9  | 17  | 0.926  | 0.868|
 |Inline Method|52  | 17  | 14  | 0.754  | 0.788|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
@@ -680,8 +681,8 @@ As of **December 28, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|191  | 13  | 31  | 0.936  | 0.860|
-|Extract Method|111  |  6  | 16  | 0.949  | 0.874|
+|**Total**|192  | 13  | 31  | 0.937  | 0.861|
+|Extract Method|112  |  6  | 16  | 0.949  | 0.875|
 |Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
 |Inline Method|12  |  7  |  5  | 0.632  | 0.706|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|

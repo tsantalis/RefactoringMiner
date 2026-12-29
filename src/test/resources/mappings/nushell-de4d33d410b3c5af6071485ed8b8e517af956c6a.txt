@@ -1,0 +1,20 @@
+private run_main_script_in_reused_closure_keeps_cached_parse_by_default() : Result -> private run_main_script_in_reused_closure(code &str, reparses bool) : Result
+line range:472-472==line range:478-478
+line range:474-474==line range:480-480
+line range:463-470==line range:469-476
+line range:473-473==line range:479-479
+line range:475-475==line range:481-481
+line range:476-476==line range:487-489
+line range:462-477==line range:468-490
+line range:460-478==line range:468-490
+private run_main_script_in_reused_closure_reloads_with_full_reparse() : Result -> private run_main_script_in_reused_closure(code &str, reparses bool) : Result
+line range:495-495==line range:478-478
+line range:497-497==line range:480-480
+line range:486-493==line range:469-476
+line range:496-496==line range:479-479
+line range:498-498==line range:481-481
+line range:499-499==line range:482-484
+line range:500-500==line range:486-486
+line range:501-501==line range:487-489
+line range:485-502==line range:468-490
+line range:483-503==line range:468-490

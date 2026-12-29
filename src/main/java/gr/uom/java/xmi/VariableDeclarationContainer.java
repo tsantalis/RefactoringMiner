@@ -19,6 +19,7 @@ import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.LeafExpression;
 import gr.uom.java.xmi.decomposition.OperationBody;
 import gr.uom.java.xmi.decomposition.StatementObject;
+import gr.uom.java.xmi.decomposition.TernaryOperatorExpression;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 import gr.uom.java.xmi.diff.UMLAbstractClassDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
@@ -456,21 +457,43 @@ public interface VariableDeclarationContainer extends CommentProvider, Annotatio
 		return new LinkedHashMap<String, Set<String>>();
 	}
 
-	default Set<CompositeStatementObject> compositeStatementsControlledByParameter() {
-		Set<CompositeStatementObject> compStatementsControlledByParameter = new LinkedHashSet<CompositeStatementObject>();
-		if(getBody() != null) {
-			for(CompositeStatementObject compStatement : getBody().getCompositeStatement().getInnerNodes()) {
-				//check if compStatement uses one of the method parameters in its conditions
-				for(AbstractExpression expr : compStatement.getExpressions()) {
-					for(VariableDeclaration parameter : getParameterDeclarationList()) {
-						if(expr.getAllVariables().contains(parameter.getVariableName())) {
-							compStatementsControlledByParameter.add(compStatement);
-							break;
-						}
-					}
+	//the statements whose execution or value depends on a parameter: the composite statements with a parameter in their conditions, i.e., if(shouldMatch) { … } else { … },
+	//and the statements with a parameter in the condition of a conditional expression, i.e., assertEquals(shouldMatch ? 1 : 0, count);
+	default Set<AbstractCodeFragment> statementsControlledByParameter() {
+		Set<AbstractCodeFragment> statementsControlledByParameter = new LinkedHashSet<AbstractCodeFragment>();
+		List<String> parameterNames = getParameterDeclarationList().stream().map(VariableDeclaration::getVariableName).toList();
+		addStatementsControlledByParameter(getBody(), getDefaultExpression(), parameterNames, statementsControlledByParameter);
+		return statementsControlledByParameter;
+	}
+
+	//expression: the expression of a function or lambda without a body, or the tail expression of its body
+	private static void addStatementsControlledByParameter(OperationBody body, AbstractExpression expression, List<String> parameterNames, Set<AbstractCodeFragment> statementsControlledByParameter) {
+		List<AbstractCodeFragment> leaves = new ArrayList<>();
+		if(body != null) {
+			for(CompositeStatementObject composite : body.getCompositeStatement().getInnerNodes()) {
+				if(composite.getExpressions().stream().anyMatch(condition -> usesParameter(condition, parameterNames))) {
+					statementsControlledByParameter.add(composite);
 				}
 			}
+			leaves.addAll(body.getCompositeStatement().getLeaves());
 		}
-		return compStatementsControlledByParameter;
+		if(expression != null) {
+			leaves.add(expression);
+		}
+		for(AbstractCodeFragment leaf : leaves) {
+			for(TernaryOperatorExpression ternary : leaf.getTernaryOperatorExpressions()) {
+				//a conditional expression within a lambda belongs to a statement of the lambda
+				if(usesParameter(ternary.getCondition(), parameterNames) && leaf.getLambdas().stream().noneMatch(lambda -> lambda.getLocationInfo().subsumes(ternary.getLocationInfo()))) {
+					statementsControlledByParameter.add(leaf);
+				}
+			}
+			for(LambdaExpressionObject lambda : leaf.getLambdas()) {
+				addStatementsControlledByParameter(lambda.getBody(), lambda.getExpression(), parameterNames, statementsControlledByParameter);
+			}
+		}
+	}
+
+	private static boolean usesParameter(AbstractExpression condition, List<String> parameterNames) {
+		return condition.getAllVariables().stream().anyMatch(parameterNames::contains);
 	}
 }

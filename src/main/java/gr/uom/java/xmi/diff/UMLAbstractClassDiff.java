@@ -3527,6 +3527,8 @@ public abstract class UMLAbstractClassDiff {
 		int initialNumberOfAddedOperations = addedOperations.size();
 		if(removedOperations.size() <= addedOperations.size()) {
 			Set<VariableDeclarationContainer> removedOperationsToBeRemoved = new LinkedHashSet<>();
+			//the parameterized tests already paired with a removed test, with statements controlled by a parameter: they may merge more removed tests, so they stay in the comparison
+			Set<UMLOperation> conditionalParameterizedTests = new LinkedHashSet<>();
 			for(Iterator<UMLOperation> removedOperationIterator = removedOperations.iterator(); removedOperationIterator.hasNext();) {
 				UMLOperation removedOperation = removedOperationIterator.next();
 				TreeSet<UMLOperationBodyMapper> mapperSet = new TreeSet<UMLOperationBodyMapper>();
@@ -3541,7 +3543,7 @@ public abstract class UMLAbstractClassDiff {
 						if(!junit3Migration)
 							continue;
 					}
-					if(!containsMapperForOperation1(removedOperation) && !containsMapperForOperation2(addedOperation) && !existingMapperDelegatesToAddedOperation(addedOperation)) {
+					if(!containsMapperForOperation1(removedOperation) && (conditionalParameterizedTests.contains(addedOperation) ? removedOperation.isTest() : !containsMapperForOperation2(addedOperation)) && !existingMapperDelegatesToAddedOperation(addedOperation)) {
 						int maxDifferenceInPosition;
 						if(removedOperation.hasTestAnnotation() && addedOperation.hasTestAnnotation()) {
 							maxDifferenceInPosition = Math.abs(removedOperations.size() - addedOperations.size());
@@ -3563,6 +3565,11 @@ public abstract class UMLAbstractClassDiff {
 						}
 					}
 				}
+				//a removed test is merged into a parameterized test already paired with another one, only if it has no other candidate,
+				//i.e., the tests parameterized separately in ethsigner 989241dd, and it has a statement that the parameterized test controls with a parameter
+				boolean unpairedCandidate = mapperSet.stream().anyMatch(mapper -> !conditionalParameterizedTests.contains(mapper.getOperation2()));
+				mapperSet.removeIf(mapper -> conditionalParameterizedTests.contains(mapper.getOperation2()) &&
+						(unpairedCandidate || mappedStatements2(mapper, mapper.getOperation2().statementsControlledByParameter()).isEmpty()));
 				if(!mapperSet.isEmpty()) {
 					boolean firstMapperWithIdenticalMethodName = false;
 					UMLOperationBodyMapper firstMapper = mapperSet.first();
@@ -3719,7 +3726,14 @@ public abstract class UMLAbstractClassDiff {
 									(UMLOperationBodyMapper mapper) -> {
 										removedOperationIterator.remove();
 									},
-									() -> addedOperations.remove(firstMapper.getOperation2()));
+									() -> {
+										if(firstMapper.getOperation2().statementsControlledByParameter().isEmpty()) {
+											addedOperations.remove(firstMapper.getOperation2());
+										}
+										else {
+											conditionalParameterizedTests.add(firstMapper.getOperation2());
+										}
+									});
 						}
 						else if(unreadableValuesMapper != null) {
 							checkForParameterizedTest(removedOperations, addedOperations, unreadableValuesMapper.getOperation2(), new TreeSet<>(List.of(unreadableValuesMapper)),
@@ -3813,6 +3827,7 @@ public abstract class UMLAbstractClassDiff {
 				}
 			}
 			removedOperations.removeAll(removedOperationsToBeRemoved);
+			addedOperations.removeAll(conditionalParameterizedTests);
 		}
 		else {
 			Set<VariableDeclarationContainer> addedOperationsToBeRemoved = new LinkedHashSet<>();
@@ -4251,8 +4266,9 @@ public abstract class UMLAbstractClassDiff {
 		}
 		UMLOperation previouslyRemovedOperation = null;
 		for(UMLOperationBodyMapper mapper : filteredMapperSet2) {
-			//a private method is never a test of JUnit or TestNG, i.e., the helper prepareExistingServiceBindings() is not parameterized as testHandleApplicationEnv(...) (multiapps-controller 3f729b51)
-			if(mapper.getOperation1().isLifecycleMethod() || mapper.getOperation2().isLifecycleMethod() || mapper.getOperation1().getVisibility() == Visibility.PRIVATE) {
+			//a private method is never a test of JUnit or TestNG, i.e., the helper prepareExistingServiceBindings() is not parameterized as testHandleApplicationEnv(...) (multiapps-controller 3f729b51),
+			//unlike the private functions with a test attribute in Rust
+			if(mapper.getOperation1().isLifecycleMethod() || mapper.getOperation2().isLifecycleMethod() || (mapper.getOperation1().getVisibility() == Visibility.PRIVATE && !mapper.getOperation1().isTest())) {
 				continue;
 			}
 			//a removed test with parameters was already data-driven, i.e., the JUnit 4 theory testParamGradlines(Tuple<String,String> cmd, int gradlines) -> testParamGradlines(Tuple<String,String> cmd),
@@ -4892,7 +4908,7 @@ public abstract class UMLAbstractClassDiff {
 	//a test becoming a test parameterized by a source annotation, i.e., @Test emptyArgCases() -> @ParameterizedTest @ValueSource(...) emptyArgCases(String emptyArg)
 	public static boolean testParameterizedInto(UMLOperation test, UMLOperation parameterizedTest) {
 		return test.hasTestAnnotation() && !test.hasParameterizedTestAnnotation() && parameterizedTest.hasParameterizedTestAnnotation() &&
-				!test.isLifecycleMethod() && !parameterizedTest.isLifecycleMethod() && test.getVisibility() != Visibility.PRIVATE &&
+				!test.isLifecycleMethod() && !parameterizedTest.isLifecycleMethod() &&
 				parameterizedTest.getAnnotations().stream().anyMatch(a -> SourceAnnotation.isSourceAnnotation(a) || SourceAnnotation.isCustomSourceAnnotation(a));
 	}
 
@@ -6153,6 +6169,19 @@ public abstract class UMLAbstractClassDiff {
 		return count;
 	}
 
+	//the mapped statements of the second operation that are, or are within, the given statements
+	private static Set<AbstractCodeFragment> mappedStatements2(UMLOperationBodyMapper operationBodyMapper, Set<AbstractCodeFragment> statements) {
+		Set<AbstractCodeFragment> mappedStatements = new LinkedHashSet<>();
+		for(AbstractCodeFragment statement : statements) {
+			for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+				if(statement.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+					mappedStatements.add(mapping.getFragment2());
+				}
+			}
+		}
+		return mappedStatements;
+	}
+
 	private boolean mappedElementsMoreThanNonMappedT1AndT2(int mappings, UMLOperationBodyMapper operationBodyMapper) {
 		List<CompositeReplacement> composites = operationBodyMapper.getCompositeReplacements();
 		int additionallyMatchedStatements1 = 0;
@@ -6162,23 +6191,21 @@ public abstract class UMLAbstractClassDiff {
 			additionallyMatchedStatements2 += composite.getAdditionallyMatchedStatements2().size();
 		}
 		Set<AbstractCodeFragment> nonMappedStatementToBeTolerated2 = new LinkedHashSet<>();
-		Set<AbstractCodeFragment> mappedStatementsWithinParameterControlledCompStaments2 = new LinkedHashSet<>();
+		Set<AbstractCodeFragment> mappedStatementsControlledByParameter2 = new LinkedHashSet<>();
 		if(operationBodyMapper.getContainer2().hasParameterizedTestAnnotation()) {
-			Set<CompositeStatementObject> compStatementsControlledByParameter = operationBodyMapper.getContainer2().compositeStatementsControlledByParameter();
-			for(CompositeStatementObject compStatement : compStatementsControlledByParameter) {
+			//only the statements within a composite are not executed by every row, while a statement with a conditional expression always is
+			Set<AbstractCodeFragment> statementsControlledByParameter = operationBodyMapper.getContainer2().statementsControlledByParameter();
+			statementsControlledByParameter.removeIf(statement -> !(statement instanceof CompositeStatementObject));
+			for(AbstractCodeFragment statement : statementsControlledByParameter) {
 				for(AbstractCodeFragment fragment2 : operationBodyMapper.getNonMappedLeavesT2()) {
-					if(compStatement.getLocationInfo().subsumes(fragment2.getLocationInfo())) {
+					if(statement.getLocationInfo().subsumes(fragment2.getLocationInfo())) {
 						nonMappedStatementToBeTolerated2.add(fragment2);
 					}
 				}
-				for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
-					if(compStatement.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
-						mappedStatementsWithinParameterControlledCompStaments2.add(mapping.getFragment2());
-					}
-				}
 			}
+			mappedStatementsControlledByParameter2.addAll(mappedStatements2(operationBodyMapper, statementsControlledByParameter));
 		}
-		if(mappedStatementsWithinParameterControlledCompStaments2.size() > 0 && nonMappedStatementToBeTolerated2.size() > 0) {
+		if(mappedStatementsControlledByParameter2.size() > 0 && nonMappedStatementToBeTolerated2.size() > 0) {
 			return true;
 		}
 		mappings += additionallyMatchedStatements1 + additionallyMatchedStatements2;

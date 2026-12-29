@@ -1,5 +1,6 @@
 package gr.uom.java.xmi;
 
+import gr.uom.java.xmi.annotation.source.CaseAnnotation;
 import gr.uom.java.xmi.annotation.source.MethodSourceAnnotation;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCall;
@@ -2039,7 +2040,7 @@ public class UMLOperation implements Comparable<UMLOperation>, Serializable, Var
 	}
 
 	public static boolean isParameterizedTestAnnotation(UMLAnnotation a) {
-		return isJUnit5ParameterizedTest(a) || isTestNGParameterizedAnnotation(a);
+		return isJUnit5ParameterizedTest(a) || isTestNGParameterizedAnnotation(a) || CaseAnnotation.isCaseAnnotation(a);
 	}
 
 	private static boolean isJUnit5ParameterizedTest(UMLAnnotation a) {

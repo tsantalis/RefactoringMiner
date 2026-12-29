@@ -23,7 +23,8 @@ public abstract class SourceAnnotation {
             Map.entry(MethodSourceAnnotation.ANNOTATION_TYPENAME, MethodSourceAnnotation::new),
             Map.entry(ArgumentsSourceAnnotation.ANNOTATION_TYPENAME, ArgumentsSourceAnnotation::new),
             Map.entry(ParametersAnnotation.ANNOTATION_TYPENAME, ParametersAnnotation::new),
-            Map.entry(ParametersAnnotation.QUALIFIED_ANNOTATION_TYPENAME, ParametersAnnotation::new)
+            Map.entry(ParametersAnnotation.QUALIFIED_ANNOTATION_TYPENAME, ParametersAnnotation::new),
+            Map.entry(CaseAnnotation.ANNOTATION_TYPENAME, CaseAnnotation::new)
     );
     protected List<List<String>> testParameters;
     protected List<List<LeafExpression>> testParameterLeafExpressions;
@@ -37,7 +38,7 @@ public abstract class SourceAnnotation {
     }
 
     public static boolean isSourceAnnotation(UMLAnnotation annotation) {
-        return implementations.containsKey(annotation.getTypeName());
+        return implementations.containsKey(annotation.getTypeName()) || CaseAnnotation.isCaseAnnotation(annotation);
     }
 
     //a composed annotation of a custom arguments provider, meta-annotated with @ArgumentsSource, whose values cannot be read,
@@ -48,8 +49,9 @@ public abstract class SourceAnnotation {
     }
 
     public static SourceAnnotation create(UMLAnnotation annotation, UMLOperation operation, List<UMLAbstractClass> declaringClasses) {
-        if (implementations.containsKey(annotation.getTypeName())) {
-            return implementations.get(annotation.getTypeName()).apply(annotation, operation, declaringClasses);
+        String typeName = CaseAnnotation.isCaseAnnotation(annotation) ? CaseAnnotation.ANNOTATION_TYPENAME : annotation.getTypeName();
+        if (implementations.containsKey(typeName)) {
+            return implementations.get(typeName).apply(annotation, operation, declaringClasses);
         }
         throw new IllegalArgumentException("Annotation type " + annotation.getTypeName() + " is not supported");
     }

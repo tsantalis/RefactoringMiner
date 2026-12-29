@@ -9884,6 +9884,14 @@
         "validation": "TP",
         "detectionTools": "sem-jiff",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private finish() : Result<(), ShellError> extracted from public Drop::drop() in class nu_plugin_core.interface.stream.StreamReader",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

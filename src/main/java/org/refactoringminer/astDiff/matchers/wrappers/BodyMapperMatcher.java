@@ -2178,7 +2178,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         nodesOutside(dstStatementNode, lambdas2, outside2);
         if (identicalNodes(outside1, outside2)) {
             for (int i = 0; i < outside1.size(); i++) {
-                if (unmapped(mappingStore.getDsts(outside1.get(i))) && unmapped(mappingStore.getSrcs(outside2.get(i))))
+                if (unmappedBetween(srcStatementNode, dstStatementNode, outside1.get(i), outside2.get(i), mappingStore))
                     mappingStore.addMapping(outside1.get(i), outside2.get(i));
             }
             return;
@@ -2186,10 +2186,22 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         ExtendedMultiMappingStore leafMappings = new ExtendedMultiMappingStore(srcTree, dstTree, LANG1, LANG2);
         new IgnoringCommentsLeafMatcher(LANG1, LANG2).match(srcStatementNode, dstStatementNode, leafMappings);
         for (Mapping mapping : leafMappings) {
-            if (unmapped(mappingStore.getDsts(mapping.first)) && unmapped(mappingStore.getSrcs(mapping.second)) &&
+            if (unmappedBetween(srcStatementNode, dstStatementNode, mapping.first, mapping.second, mappingStore) &&
                     !within(mapping.first, lambdas1) && !within(mapping.second, lambdas2))
                 mappingStore.addMapping(mapping.first, mapping.second);
         }
+    }
+
+    //the nodes of two mapped statements are not mapped yet, except to the other statements that one of the statements is mapped with, i.e., the tests
+    //run_main_script_keeps_cached_parse() and run_main_script_reloads() merged into the parameterized test run_main_script(reparses), whose call Playground::setup(...) is mapped with both calls
+    private static boolean unmappedBetween(Tree srcStatementNode, Tree dstStatementNode, Tree node1, Tree node2, ExtendedMultiMappingStore mappingStore) {
+        return mappedOnlyWithin(mappingStore.getDsts(node1), mappingStore.getDsts(srcStatementNode), dstStatementNode) &&
+                mappedOnlyWithin(mappingStore.getSrcs(node2), mappingStore.getSrcs(dstStatementNode), srcStatementNode);
+    }
+
+    private static boolean mappedOnlyWithin(Set<Tree> mapped, Set<Tree> mappedStatements, Tree statement) {
+        return unmapped(mapped) || (mappedStatements != null && mapped.stream().allMatch(node ->
+                mappedStatements.stream().anyMatch(other -> other != statement && node.getPos() >= other.getPos() && node.getEndPos() <= other.getEndPos())));
     }
 
     //the nodes of a statement in pre-order, without the nodes strictly within the lambda bodies

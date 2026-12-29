@@ -1170,14 +1170,6 @@
         "validators": "Claude"
       },
       {
-        "type": "Extract Variable",
-        "description": "Extract Variable checked : Inferred in method private try_collect(pipe PipelineExecutionData, fallback_span Span, stderr &OutDest) : Result<PipelineData, ShellError> from class nu_engine.eval_ir.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
         "type": "Add Parameter",
         "description": "Add Parameter stderr : &OutDest in method private try_collect(pipe PipelineExecutionData, fallback_span Span, stderr &OutDest) : Result<PipelineData, ShellError> from class nu_engine.eval_ir.__module__",
         "comment": null,
@@ -1400,14 +1392,6 @@
       {
         "type": "Add Variable Modifier",
         "description": "Add Variable Modifier final in variable jobs : Inferred in method public cleanup(tag T, engine_state &EngineState) : Option<T> from class nu_engine.exit.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Extract Variable",
-        "description": "Extract Variable result : Inferred in method private main() : Result<()> from class main.__module__",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -2002,12 +1986,12 @@
         "validators": "Claude"
       },
       {
-        "type": "Rename Method",
-        "description": "Rename Method private help_subcommands_omit_hidden_alias() : Result renamed to private help_subcommands_omit_hidden_subcommand(code &str, hidden &str) : Result in class nu_command.tests.commands.help.__module__",
+        "type": "Parameterize Test",
+        "description": "Parameterize Test private help_subcommands_omit_hidden_alias() : Result to private help_subcommands_omit_hidden_subcommand(code &str, hidden &str) : Result in class nu_command.tests.commands.help.__module__",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Add Method Annotation",
@@ -2698,14 +2682,6 @@
       {
         "type": "Modify Method Annotation",
         "description": "Modify Method Annotation @case(\"who\", 5, 8, &[\"whoami\", \"each\"]) to @case(\"whoam\", 3, 8, &[\"whoami\"]) in method private test_help_completer(line &str, start usize, end usize, expected &[&str]) from class nu_cli.menus.help_completions.test.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Extract Variable",
-        "description": "Extract Variable finalized : Inferred in method public run(engine_state &EngineState, block &Block, input PipelineData) : Result<PipelineData, ShellError> from class nu_engine.eval.CallEval",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
@@ -3524,6 +3500,14 @@
         "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Method",
+        "description": "Extract Method private finish() : Result<(), ShellError> extracted from public Drop::drop() in class nu_plugin_core.interface.stream.StreamReader",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -3954,6 +3938,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Inline Variable",
+        "description": "Inline Variable not_condition_reg : Inferred in method internal compile_if(working_set &StateWorkingSet, builder &mut BlockBuilder, call &Call, redirect_modes RedirectModes, _input_reg Option<RegId>, io_reg RegId) : Result<(), CompileError> from class nu_engine.compile.keyword.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -7084,12 +7076,28 @@
         "validators": "Claude"
       },
       {
-        "type": "Rename Method",
-        "description": "Rename Method private run_main_script_in_reused_closure_keeps_cached_parse_by_default() : Result renamed to private run_main_script_in_reused_closure(code &str, reparses bool) : Result in class nu_command.tests.commands.run.__module__",
-        "comment": "",
+        "type": "Parameterize Test",
+        "description": "Parameterize Test private run_main_script_in_reused_closure_keeps_cached_parse_by_default() : Result to private run_main_script_in_reused_closure(code &str, reparses bool) : Result in class nu_command.tests.commands.run.__module__",
+        "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
+      },
+      {
+        "type": "Parameterize Test",
+        "description": "Parameterize Test private run_main_script_in_reused_closure_reloads_with_full_reparse() : Result to private run_main_script_in_reused_closure(code &str, reparses bool) : Result in class nu_command.tests.commands.run.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Remove Method Annotation",
+        "description": "Remove Method Annotation @test in method private run_main_script_in_reused_closure_reloads_with_full_reparse() : Result from class nu_command.tests.commands.run.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

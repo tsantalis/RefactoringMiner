@@ -59,6 +59,7 @@ public class TestRustDatasetRefactorings {
 					.or(Refactorings.MoveMethod.getValue())
 					.or(Refactorings.MoveSourceFolder.getValue())
 					.or(Refactorings.ParameterizeAttribute.getValue())
+					.or(Refactorings.ParameterizeTest.getValue())
 					.or(Refactorings.ParameterizeVariable.getValue())
 					.or(Refactorings.RemoveAttributeAnnotation.getValue())
 					.or(Refactorings.RemoveClassAnnotation.getValue())
@@ -81,6 +82,6 @@ public class TestRustDatasetRefactorings {
 					.or(Refactorings.SplitVariable.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareRustRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(1374, 138, 40);
+		test.assertExpectationsWithGitHubAPI(1369, 141, 46);
 	}
 }

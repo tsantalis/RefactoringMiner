@@ -2594,6 +2594,62 @@ public class ReplacementAlgorithm {
 			return false;
 		}
 
+		//whether the condition is inverted and the branches are swapped, i.e., x == null ? null : x.get() -> x != null ? x.get() : null,
+		//with the replacements of the swapped parts, i.e., null -> x.get(), replaced with the replacement of the condition
+		private boolean invertedWithSwappedBranches(TernaryOperatorExpression ternary1, TernaryOperatorExpression ternary2) {
+			List<Replacement> renames = replacementInfo.getReplacements(ReplacementType.VARIABLE_NAME);
+			if(!equalAfterRenames(ternary1.getThenExpression(), ternary2.getElseExpression(), renames) ||
+					!equalAfterRenames(ternary1.getElseExpression(), ternary2.getThenExpression(), renames) ||
+					!invertedCondition(ternary1.getCondition(), ternary2.getCondition(), renames)) {
+				return false;
+			}
+			Set<Replacement> crossing = new LinkedHashSet<>();
+			for(Replacement r : replacementInfo.getReplacements()) {
+				if(!renames.contains(r) && ternary1.getString().contains(r.getBefore()) && ternary2.getString().contains(r.getAfter())) {
+					crossing.add(r);
+				}
+			}
+			replacementInfo.removeReplacements(crossing);
+			replacementInfo.addReplacement(new Replacement(ternary1.getCondition().getString(), ternary2.getCondition().getString(), ReplacementType.INVERT_CONDITIONAL));
+			return true;
+		}
+
+		private static boolean equalAfterRenames(AbstractCodeFragment expression1, AbstractCodeFragment expression2, List<Replacement> renames) {
+			return expression1.getString().equals(expression2.getString()) || afterRenames(expression1, renames).equals(expression2.getString());
+		}
+
+		private static String afterRenames(AbstractCodeFragment expression, List<Replacement> renames) {
+			String s = expression.getString();
+			for(Replacement r : renames) {
+				s = ReplacementUtil.performReplacement(s, r.getBefore(), r.getAfter());
+			}
+			return s;
+		}
+
+		//whether one condition is the negation of the other, i.e., x.isEmpty() -> !x.isEmpty(), or their only comparison is inverted, i.e., x < 3 -> x >= 3
+		private boolean invertedCondition(AbstractExpression condition1, AbstractExpression condition2, List<Replacement> renames) {
+			String c1 = afterRenames(condition1, renames);
+			String c2 = condition2.getString();
+			if(c1.equals(LANG1.NOT + "(" + c2 + ")") || c2.equals(LANG2.NOT + "(" + c1 + ")")) {
+				return true;
+			}
+			//the negation belongs only to the first operand of an operator, i.e., !a && b
+			if(condition1.getInfixOperators().isEmpty() && condition2.getInfixOperators().isEmpty()) {
+				return c1.equals(LANG1.NOT + c2) || c2.equals(LANG2.NOT + c1);
+			}
+			String comparison = null;
+			for(String operator : condition1.getInfixOperators()) {
+				if(Constants.inverseComparison(operator) != null) {
+					if(comparison != null) {
+						return false;
+					}
+					comparison = operator;
+				}
+			}
+			return comparison != null && !c1.contains(LANG1.AND) && !c1.contains(LANG1.OR) &&
+					c1.replace(" " + comparison + " ", " " + Constants.inverseComparison(comparison) + " ").equals(c2);
+		}
+
 		private Set<Replacement> findTernaryAndComprehensionReplacements() throws RefactoringMinerTimedOutException {
 			if(statement1.getTernaryOperatorExpressions().isEmpty() && !statement2.getTernaryOperatorExpressions().isEmpty()) {
 				if(!statement1.getNullLiterals().isEmpty()) {
@@ -2714,6 +2770,9 @@ public class ReplacementAlgorithm {
 				else if (exactMatches == 2 && !ternary1.getCondition().getString().equals(ternary2.getCondition().getString())) {
 					Replacement r = new Replacement(ternary1.getCondition().getString(), ternary2.getCondition().getString(), ReplacementType.VARIABLE_REPLACED_WITH_CONDITIONAL_EXPRESSION);
 					replacementInfo.addReplacement(r);
+					return replacementInfo.getReplacements();
+				}
+				else if(invertedWithSwappedBranches(ternary1, ternary2)) {
 					return replacementInfo.getReplacements();
 				}
 			}

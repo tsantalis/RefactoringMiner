@@ -689,7 +689,8 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 			if((methodInvocation + LANG.STATEMENT_TERMINATION).equals(statement) || methodInvocation.equals(statement) || (LANG.NOT + methodInvocation).equals(statement)) {
 				return ternary;
 			}
-			else if((LANG.RETURN_SPACE + methodInvocation + LANG.STATEMENT_TERMINATION).equals(statement)) {
+			else if((LANG.RETURN_SPACE + methodInvocation + LANG.STATEMENT_TERMINATION).equals(statement) ||
+					(LANG.RETURN_SPACE + "(" + methodInvocation + ")" + LANG.STATEMENT_TERMINATION).equals(statement)) {
 				return ternary;
 			}
 			else if(isCastExpressionCoveringEntireFragment(methodInvocation)) {

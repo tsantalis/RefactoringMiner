@@ -1,5 +1,6 @@
 package gr.uom.java.xmi;
 
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -267,6 +268,22 @@ public enum Constants {
 				isStreamOperation(name, StreamOperation.MAP) || isStreamOperation(name, StreamOperation.FLAT_MAP) ||
 				isStreamOperation(name, StreamOperation.REMOVE_IF) || isStreamOperation(name, StreamOperation.IF_PRESENT) ||
 				isStreamOperation(name, StreamOperation.IF_PRESENT_OR_ELSE);
+	}
+
+	//the comparison operators with the operator of the inverse comparison, i.e., x == y -> x != y, where the Python operators have no space in the model
+	private static final Map<String, String> INVERSE_COMPARISONS = Map.ofEntries(
+			Map.entry("==", "!="), Map.entry("!=", "=="),
+			Map.entry("===", "!=="), Map.entry("!==", "==="),
+			Map.entry("<", ">="), Map.entry(">=", "<"),
+			Map.entry(">", "<="), Map.entry("<=", ">"),
+			Map.entry("is", "isnot"), Map.entry("isnot", "is"),
+			Map.entry("in", "notin"), Map.entry("notin", "in"));
+
+	/**
+	 * The operator of the inverse comparison, i.e., != for ==, or null if the operator is not a comparison.
+	 */
+	public static String inverseComparison(String operator) {
+		return INVERSE_COMPARISONS.get(operator);
 	}
 
 	private static final String MEMBER_ACCESS = ".";

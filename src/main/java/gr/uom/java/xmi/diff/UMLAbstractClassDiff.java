@@ -3406,6 +3406,11 @@ public abstract class UMLAbstractClassDiff {
 					UMLOperationBodyMapper bestMapper = mapperSet.first();
 					removedOperationsToBeRemoved.add(removedOperation);
 					addedOperationsToBeRemoved.add(addedOperation);
+					if(!removedOperation.getName().equals(addedOperation.getName())) {
+						Set<MethodInvocationReplacement> callReferences = getCallReferences(removedOperation, addedOperation);
+						RenameOperationRefactoring rename = new RenameOperationRefactoring(bestMapper, callReferences);
+						refactorings.add(rename);
+					}
 					for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 						if(containCallToOperation(bestMapper.getContainer1(), mapper.getContainer1()) && containCallToOperation(bestMapper.getContainer2(), mapper.getContainer2())) {
 							Pair<UMLOperationBodyMapper, UMLOperationBodyMapper> pair = Pair.of(bestMapper, mapper);

@@ -646,6 +646,16 @@ public class MappingOptimizer {
 			if(parentMappingOfMovedComposite != -1) {
 				indicesToBeRemoved.add(parentMappingOfMovedComposite);
 			}
+			else if(singleCompositeWithMappedStatements(mappings, nestedLeafMappings) && !callsExtractedInlinedMethod.contains(true)) {
+				//the only composite statement with mapped statements inside it wins, even when another one is identical,
+				//i.e., if(filename.variant().is_some()) of the extracted from_tag_priority() loses to if(filename.variant().is_some() && !is_enabled(...)), which returns the same value (uv 1cd91fde),
+				//unless the condition calls the extracted method, i.e., if(this.overflowBufferLen > 0) -> if(matchOverflow(structure)) (thymeleaf 378ba377)
+				for(int i=0; i<nestedLeafMappings.size(); i++) {
+					if(nestedLeafMappings.get(i) == 0) {
+						indicesToBeRemoved.add(i);
+					}
+				}
+			}
 			else if(fragment instanceof CompositeStatementObject && inlinedToExtractedOperation(mappers) && nestedLeafMappings.contains(0) && Collections.max(nestedLeafMappings) > 0) {
 				//the composite statements without any mapped statement inside them lose,
 				//i.e., if(material.HasProperty("_BaseMap")) loses to if(materialObj.HasProperty("_BumpMap")) for if(TryGetNormalMap(materialAsset, out tempTexture)) (cvr-sdk-unity f0a0c3a1)
@@ -877,6 +887,16 @@ public class MappingOptimizer {
 			}
 		}
 		return false;
+	}
+
+	//a block follows its composite statement, i.e., the block of the if statement, whose statements are extracted, has no mapped statement inside it
+	private static boolean singleCompositeWithMappedStatements(List<AbstractCodeMapping> mappings, List<Integer> nestedLeafMappings) {
+		for(AbstractCodeMapping mapping : mappings) {
+			if(!(mapping instanceof CompositeStatementObjectMapping) || mapping.getFragment1().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+				return false;
+			}
+		}
+		return Collections.frequency(nestedLeafMappings, 0) == nestedLeafMappings.size() - 1;
 	}
 
 	private static int nestedLeafMappings(AbstractCodeMapping compositeMapping, UMLOperationBodyMapper mapper) {

@@ -83,8 +83,8 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
                 //Handles all string-literal cases (intra and inter file)
                 Tree srcTotal = parentContextMap.get(lastStepMapping.getFragment1().getLocationInfo().getFilePath()).getRoot();
                 Tree dstTotal = childContextMap.get(lastStepMapping.getFragment2().getLocationInfo().getFilePath()).getRoot();
-                Tree srcStringLiteral = TreeUtilFunctions.findByLocationInfo(srcTotal, lastStepMapping.getFragment1().getLocationInfo(), astDiff.LANG1, astDiff.LANG1.STRING_LITERAL, astDiff.LANG1.CONCATENATED_STRING);
-                Tree dstStringLiteral = TreeUtilFunctions.findByLocationInfo(dstTotal, lastStepMapping.getFragment2().getLocationInfo(), astDiff.LANG2, astDiff.LANG2.STRING_LITERAL, astDiff.LANG2.CONCATENATED_STRING);
+                Tree srcStringLiteral = TreeUtilFunctions.findByLocationInfo(srcTotal, lastStepMapping.getFragment1().getLocationInfo(), astDiff.LANG1, astDiff.LANG1.STRING_LITERAL, astDiff.LANG1.RAW_STRING_LITERAL, astDiff.LANG1.CONCATENATED_STRING);
+                Tree dstStringLiteral = TreeUtilFunctions.findByLocationInfo(dstTotal, lastStepMapping.getFragment2().getLocationInfo(), astDiff.LANG2, astDiff.LANG2.STRING_LITERAL, astDiff.LANG2.RAW_STRING_LITERAL, astDiff.LANG2.CONCATENATED_STRING);
                 if (srcStringLiteral != null && dstStringLiteral != null) {
                     boolean concatenated1 = srcStringLiteral.getType().name.equals(astDiff.LANG1.CONCATENATED_STRING);
                     boolean concatenated2 = dstStringLiteral.getType().name.equals(astDiff.LANG2.CONCATENATED_STRING);
@@ -100,6 +100,9 @@ public class ASTDiffMappingOptimizer extends OptimizationAwareMatcher{
                         input.getAllMappings().addMapping(closestPart(srcStringLiteral, dstStringLiteral), dstStringLiteral);
                     else if (concatenated2)
                         input.getAllMappings().addMapping(srcStringLiteral, closestPart(dstStringLiteral, srcStringLiteral));
+                    //the content of a raw string is a child of it, i.e., r#"def foo [] {}"# of a test moved to the row #[case(r#"def foo [] {}"#)] of a parameterized test (nushell 6112446c)
+                    else if (TreeUtilFunctions.isIsomorphicTo(srcStringLiteral, dstStringLiteral))
+                        input.getAllMappings().addMappingRecursively(srcStringLiteral, dstStringLiteral);
                     else
                         input.getAllMappings().addMapping(srcStringLiteral, dstStringLiteral);
                 }

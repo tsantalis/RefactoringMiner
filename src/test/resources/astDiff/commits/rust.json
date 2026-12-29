@@ -25,4 +25,10 @@
   "src_files" : [
     "tokio/src/runtime/scheduler/inject/rt_multi_thread.rs"
   ]
+}, {
+  "repo" : "https://github.com/tokio-rs/tokio.git",
+  "commit" : "8b13642a1f7346814f189937b2d6e1e80b210db1",
+  "src_files" : [
+    "tokio/src/runtime/blocking/pool.rs"
+  ]
 } ]

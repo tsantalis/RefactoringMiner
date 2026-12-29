@@ -6,6 +6,10 @@ import com.github.gumtreediff.actions.Diff;
 import com.github.gumtreediff.actions.TreeClassifier;
 import com.github.gumtreediff.actions.model.Action;
 import com.github.gumtreediff.tree.Tree;
+import com.github.difflib.DiffUtils;
+import com.github.difflib.patch.AbstractDelta;
+import com.github.difflib.patch.Chunk;
+import com.github.difflib.patch.DeltaType;
 
 import gr.uom.java.xmi.UMLAttribute;
 import gr.uom.java.xmi.UMLComment;
@@ -44,6 +48,7 @@ import gr.uom.java.xmi.diff.SplitOperationRefactoring;
 import gui.webdiff.dir.DirComparator;
 
 import gui.webdiff.dir.PullRequestReviewComment;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.astDiff.actions.classifier.ExtendedTreeClassifier;
@@ -199,7 +204,7 @@ public class MonacoCore {
             for (Tree t : diff.src.getRoot().preOrder()) {
                 if (c.getMovedSrcs().contains(t))
                     appendRange(b, t, "moved", null);
-                if (c.getUpdatedSrcs().contains(t))
+                if (c.getUpdatedSrcs().contains(t) && !appendChangedLines(b, t, true))
                     appendRange(b, t, "updated", null);
                 if (c.getDeletedSrcs().contains(t))
                     appendRange(b, t, "deleted", null);
@@ -261,7 +266,7 @@ public class MonacoCore {
             for (Tree t : diff.dst.getRoot().preOrder()) {
                 if (c.getMovedDsts().contains(t))
                     appendRange(b, t, "moved", null);
-                if (c.getUpdatedDsts().contains(t))
+                if (c.getUpdatedDsts().contains(t) && !appendChangedLines(b, t, false))
                     appendRange(b, t, "updated", null);
                 if (c.getInsertedDsts().contains(t))
                     appendRange(b, t, "inserted", null);
@@ -402,6 +407,60 @@ public class MonacoCore {
     	return type.startsWith("LineComment") || type.startsWith("BlockComment") || type.endsWith("_comment") || type.equals("comment");
     }
 
+    //the nodes with the text of a string literal, which can have multiple lines, i.e., a Java text block, a Rust raw string or a part of a TypeScript template string
+    private static final Set<String> MULTI_LINE_STRINGS = Set.of("TextBlock", "string", "string_content", "string_fragment", "string_literal",
+    		"raw_string_content", "verbatim_string_literal");
+
+    //an updated string with multiple lines is a single node, so only its changed lines are colored, i.e., the expected output of a test, in which one line is deleted
+    //returns false when the entire node should be colored
+    private boolean appendChangedLines(StringBuilder b, Tree t, boolean left) {
+    	if(!MULTI_LINE_STRINGS.contains(t.getType().name))
+    		return false;
+    	ASTDiff astDiff = (ASTDiff) diff;
+    	Tree src = left ? t : astDiff.getAllMappings().getSrcs(t).iterator().next();
+    	Tree dst = left ? astDiff.getAllMappings().getDsts(t).iterator().next() : t;
+    	if(isInterfile(astDiff, src, dst))
+    		return false;
+    	List<String> srcLines = lines(srcFileContent, src);
+    	List<String> dstLines = lines(dstFileContent, dst);
+    	if(srcLines.size() == 1 && dstLines.size() == 1)
+    		return false;
+    	List<AbstractDelta<String>> deltas = DiffUtils.diff(srcLines, dstLines, (line1, line2) -> StringUtils.chomp(line1).equals(StringUtils.chomp(line2))).getDeltas();
+    	//only blank lines or line breaks are changed, which have nothing to color
+    	if(deltas.stream().allMatch(delta -> text(delta.getSource()).isBlank() && text(delta.getTarget()).isBlank()))
+    		return false;
+    	List<String> lines = left ? srcLines : dstLines;
+    	for(AbstractDelta<String> delta : deltas) {
+    		Chunk<String> chunk = left ? delta.getSource() : delta.getTarget();
+    		if(!text(chunk).isBlank()) {
+    			String kind = delta.getType() == DeltaType.CHANGE ? "updated" : left ? "deleted" : "inserted";
+    			int start = from(t) + String.join("", lines.subList(0, chunk.getPosition())).length();
+    			appendRange(b, start, start + text(chunk).length(), t.getMetrics().depth, kind);
+    		}
+    	}
+    	return true;
+    }
+
+    //the lines of the text of the node with their line breaks
+    private List<String> lines(String content, Tree t) {
+    	return List.of(content.substring(from(t), to(t)).split("(?<=\n)", -1));
+    }
+
+    //the text of the lines without the last line break
+    private static String text(Chunk<String> chunk) {
+    	return StringUtils.chomp(String.join("", chunk.getLines()));
+    }
+
+    private static void appendRange(StringBuilder b, int from, int to, int index, String kind) {
+    	b.append("{")
+    	.append("from: ").append(from)
+    	.append(",").append("to: ").append(to).append(",")
+    	.append("index: ").append(index).append(",")
+    	.append("kind: ").append("\"" + kind + "\"").append(",")
+    	.append("tooltip: ").append("\"" + "\"").append(",")
+    	.append("}").append(",");
+    }
+
     private void appendRange(StringBuilder b, Tree t, String kind, String tip) {
         Set<String> tooltips = kind.equals("updated") ? updateTooltip(t) : tooltip(t);
         if(!tooltips.isEmpty() && (isStatement(t) || isDeclaration(t) || isExpression(t) || isPythonExpression(t) || isComment(t)) &&
@@ -450,13 +509,7 @@ public class MonacoCore {
         	}
         }
         else {
-        	b.append("{")
-        	.append("from: ").append(from(t))
-        	.append(",").append("to: ").append(to(t)).append(",")
-        	.append("index: ").append(t.getMetrics().depth).append(",")
-        	.append("kind: ").append("\"" + kind + "\"").append(",")
-        	.append("tooltip: ").append("\"" + "\"").append(",")
-        	.append("}").append(",");
+        	appendRange(b, from(t), to(t), t.getMetrics().depth, kind);
         }
     }
 

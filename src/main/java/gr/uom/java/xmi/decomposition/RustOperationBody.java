@@ -124,9 +124,13 @@ public class RustOperationBody extends OperationBody {
 		return binary.opToken() != null && binary.opToken().kind() == SyntaxKind.EQ && binary.rhs() != null && isComposite(binary.rhs().syntax(), fileContent);
 	}
 
-	//an if, match, block, loop or macro call with arms, which processValue makes a composite, while an async or gen block is a lambda
+	//an if, match, block, loop or macro call with arms, also when followed by ?, which processValue makes a composite, while an async or gen block is a lambda
 	private static boolean isComposite(RustSyntaxNode value, String fileContent) {
 		return switch(value.kind()) {
+			case TRY_EXPR -> {
+				RustAst.Expr tried = RustAst.cast(value, RustAst.TryExpr.class).expr();
+				yield tried != null && isComposite(tried.syntax(), fileContent);
+			}
 			case IF_EXPR, MATCH_EXPR, BLOCK_EXPR, LOOP_EXPR, WHILE_EXPR, FOR_EXPR -> !RustVisitor.isLambdaBlock(value);
 			case MACRO_EXPR, MACRO_CALL -> !RustMacroArm.of(value, fileContent).isEmpty();
 			default -> false;
@@ -356,6 +360,13 @@ public class RustOperationBody extends OperationBody {
 		switch(value.kind()) {
 			case IF_EXPR -> processIf(parent, value);
 			case MATCH_EXPR -> processMatch(parent, value);
+			//let output = match call { … }?; has the same composite as let output = match call { … };
+			case TRY_EXPR -> {
+				RustAst.Expr tried = RustAst.cast(value, RustAst.TryExpr.class).expr();
+				if(tried != null) {
+					processValue(parent, tried.syntax());
+				}
+			}
 			case MACRO_EXPR, MACRO_CALL -> processMacroArms(parent, value);
 			case WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> {
 				RustSyntaxNode label = labelOf(value);

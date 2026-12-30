@@ -764,6 +764,56 @@ public class RustFileProcessorTest {
 	}
 
 	@Test
+	public void compositesFollowedByQuestionMarkAreCompositesBeforeTheirStatement() throws Exception {
+		//the match of let output = match call { … }?; is the match that was the tail of the function, and its arms are in the same order
+		String before = """
+				fn run(call: Call, input: Data) -> Result<Data, Error> {
+				    match call {
+				        Call::Ast(call) => {
+				            let external = convert(call)?;
+				            command.run(&external, input)
+				        }
+				        Call::Boxed(call) => {
+				            let external = convert(call)?;
+				            command.run(&external, input)
+				        }
+				    }
+				}
+				""";
+		String after = """
+				fn run(call: Call, input: Data) -> Result<Data, Error> {
+				    let output = match call {
+				        Call::Ast(call) => {
+				            let external = convert(call)?;
+				            command.run(&external, input)
+				        }
+				        Call::Boxed(call) => {
+				            let external = convert(call)?;
+				            command.run(&external, input)
+				        }
+				    }?;
+				    Ok(output.checked())
+				}
+				""";
+		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, after)));
+		//the ? is part of the statement, the returned value, the assigned value and the tail, while their composites are before them
+		String source = """
+				fn copy(pipe: Pipe, buffer: &mut Buffer) -> Result<u32, Error> {
+				    match pipe { Pipe::Plain(pipe) => pipe.read(buffer), Pipe::Tee(tee) => tee.read(buffer) }?;
+				    buffer.size = { let size = buffer.count(); size.checked() }?;
+				    if buffer.size == 0 {
+				        return if buffer.closed { fail() } else { retry(buffer) }?;
+				    }
+				    Ok(match pipe { Pipe::Plain(pipe) => pipe.len(), Pipe::Tee(tee) => tee.len() }?)
+				}
+				""";
+		UMLOperation copy = operationNamed(classNamed(model(Map.of(FILE, source)), "geo.shapes.__module__"), "copy");
+		CompositeStatementObject body = copy.getBody().getCompositeStatement();
+		List<String> composites = body.getInnerNodes().stream().filter(composite -> composite != body).map(CompositeStatementObject::getString).toList();
+		assertEquals(List.of("(Pipe::Plain(pipe); pipe.read(buffer))", "(Pipe::Tee(tee); tee.read(buffer))", "when(pipe)", "{", "{", "{", "if(buffer.closed)", "{", "if(buffer.size == 0)"), composites);
+	}
+
+	@Test
 	public void variablesNotHoldingTheReplacedExpressionAreNotExtracted() throws Exception {
 		//sliced holds line, and end is only the position where line is cut, while module is the link between name and module_name
 		String before = """

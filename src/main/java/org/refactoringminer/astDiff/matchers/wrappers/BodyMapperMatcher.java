@@ -332,11 +332,20 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
                 return;
             if (srcStatementNode.getType().name.equals(dstStatementNode.getType().name)) {
                 mappingStore.addMapping(srcStatementNode,dstStatementNode);
-                //the statements of two Rust expressions without a ;, i.e., if x { ... } and match x { ... }
-                if(LANG1.isRust() && LANG2.isRust() && srcStatementNode.getParent().getType().name.equals(LANG1.EXPRESSION_STATEMENT) && dstStatementNode.getParent().getType().name.equals(LANG2.EXPRESSION_STATEMENT)) {
-                    mappingStore.addMapping(srcStatementNode.getParent(), dstStatementNode.getParent());
-                }
                 if(LANG1.isRust() && LANG2.isRust()) {
+                    Tree srcParent = srcStatementNode.getParent();
+                    Tree dstParent = dstStatementNode.getParent();
+                    //the ? after two Rust composites, i.e., match x { ... }?
+                    while(srcParent.getType().name.equals(LANG1.TRY_EXPRESSION) && dstParent.getType().name.equals(LANG2.TRY_EXPRESSION)) {
+                        mappingStore.addMapping(srcParent, dstParent);
+                        Helpers.matchKeywords(srcParent, dstParent, mappingStore);
+                        srcParent = srcParent.getParent();
+                        dstParent = dstParent.getParent();
+                    }
+                    //the statements of two Rust expressions without a ;, i.e., if x { ... } and match x { ... }
+                    if(srcParent.getType().name.equals(LANG1.EXPRESSION_STATEMENT) && dstParent.getType().name.equals(LANG2.EXPRESSION_STATEMENT)) {
+                        mappingStore.addMapping(srcParent, dstParent);
+                    }
                     Helpers.matchKeywords(srcStatementNode, dstStatementNode, mappingStore);
                     //the arms of a match or of a macro call, i.e., cfg_select! { ... }, and the pattern of an arm with its guard, i.e., Some(x) if x > 0
                     for(String type : new String[] {LANG1.MATCH_BLOCK, LANG1.TOKEN_TREE, LANG1.MATCH_PATTERN}) {

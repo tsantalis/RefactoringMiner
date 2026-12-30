@@ -1050,6 +1050,8 @@ public class Constants {
     //the arms of a match, and the pattern of an arm with its guard, i.e., Some(x) if x > 0
     public final String MATCH_BLOCK = "match_block";
     public final String MATCH_PATTERN = "match_pattern";
+    //an expression followed by ?, i.e., match x { ... }?
+    public final String TRY_EXPRESSION = "try_expression";
     //the block of unsafe { free(p) }
     public final String UNSAFE_BLOCK = "unsafe_block";
     //the closure |x| x + 1 and its parameters |x|

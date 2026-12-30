@@ -560,7 +560,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1383  | 119  | 40  | 0.921  | 0.972|
+|**Total**|1383  | 118  | 40  | 0.921  | 0.972|
 |Extract Method|113  |  6  | 16  | 0.950  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
@@ -575,7 +575,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 |Extract Variable|51  |  4  |  0  | 0.927  | 1.000|
-|Inline Variable|36  |  5  |  0  | 0.878  | 1.000|
+|Inline Variable|36  |  4  |  0  | 0.900  | 1.000|
 |Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
 |Rename Parameter|45  |  6  |  0  | 0.882  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|

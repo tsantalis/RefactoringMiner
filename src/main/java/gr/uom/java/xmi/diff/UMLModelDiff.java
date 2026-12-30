@@ -9293,11 +9293,17 @@ public class UMLModelDiff {
 			List<CallTreeNode> nodesInBreadthFirstOrder = callTree.getNodesInBreadthFirstOrder();
 			for(int i=1; i<nodesInBreadthFirstOrder.size(); i++) {
 				CallTreeNode node = nodesInBreadthFirstOrder.get(i);
+				if(callTree.representedByCallWithoutExtractedCode(node, mapper.getContainer1())) {
+					continue;
+				}
 				UMLOperationBodyMapper nestedMapper = createMapperForExtractAndMove(node.getInvokedOperation(), mapper, className, node.getInvocation(), leaves1Sublist, addedOperations, true);
 				if(nestedMapper.getMappings().size() > 1 && extractAndMoveMatchCondition(nestedMapper, mapper, node.getInvocation()) && !containsRefactoringWithIdenticalMappings(nestedMapper)) {
 					createExtractAndMoveMethodRefactoringBasedOnClassName(node.getInvokedOperation(), mapper,
 							className, List.of(node.getInvocation()), nestedMapper, true);
 					operationBodyMapper.addChildMapper(nestedMapper);
+				}
+				else {
+					callTree.addCallWithoutExtractedCode(node);
 				}
 			}
 		}

@@ -398,9 +398,16 @@ public class ExtractOperationDetection {
 			List<CallTreeNode> nodesInBreadthFirstOrder = callTree.getNodesInBreadthFirstOrder();
 			for(int i=1; i<nodesInBreadthFirstOrder.size(); i++) {
 				CallTreeNode node = nodesInBreadthFirstOrder.get(i);
+				if(callTree.representedByCallWithoutExtractedCode(node, mapper.getContainer1())) {
+					continue;
+				}
+				int refactoringsBefore = refactorings.size();
 				//if(matchingInvocations(node.getInvokedOperation(), operationInvocations, mapper.getContainer2()).size() == 0) {
 					processNestedMapper(operationBodyMapper, operationBodyMapper, refactorings, additionalExactMatches, node, addedOperationInvocations.size() > 1);
 				//}
+				if(refactorings.size() == refactoringsBefore) {
+					callTree.addCallWithoutExtractedCode(node);
+				}
 			}
 			UMLOperation delegateMethod = findDelegateMethod(mapper.getContainer1(), addedOperation, addedOperationInvocation);
 			if(extractMatchCondition(operationBodyMapper, additionalExactMatches, false)) {

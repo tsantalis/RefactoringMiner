@@ -439,18 +439,18 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 **Scope**: the commits are labelled for function-level moves only, i.e., `Move Method`, `Move And Rename Method`, `Pull Up Method`, `Extract Method`, `Extract And Move Method`, `Inline Method`, `Move And Inline Method` and `Move Code`.
 The other 14 commits only reorder statements or struct fields, move or replace whole files, or have no move.
 
-As of **December 27, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|363  |  2  |  4  | 0.995  | 0.989|
+|**Total**|363  |  1  |  4  | 0.997  | 0.989|
 |Extract Method|20  |  1  |  0  | 0.952  | 1.000|
 |Inline Method| 2  |  0  |  0  | 1.000  | 1.000|
 |Move Method|298  |  0  |  2  | 1.000  | 0.993|
 |Move And Rename Method| 3  |  0  |  1  | 1.000  | 0.750|
 |Pull Up Method| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract And Move Method|30  |  0  |  0  | 1.000  | 1.000|
-|Move And Inline Method| 1  |  1  |  0  | 0.500  | 1.000|
+|Move And Inline Method| 1  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 1  |  0  |  1  | 1.000  | 0.500|
 
 ## C# Benchmark

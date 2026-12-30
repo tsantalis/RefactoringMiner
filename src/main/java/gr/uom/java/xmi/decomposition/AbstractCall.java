@@ -1936,14 +1936,15 @@ public abstract class AbstractCall extends LeafExpression {
 		return null;
 	}
 
+	//the second string is the first one within parentheses
+	private static boolean isParenthesized(String s, String parenthesized) {
+		return parenthesized.length() == s.length() + 2 && parenthesized.charAt(0) == '(' && parenthesized.endsWith(")") && parenthesized.startsWith(s, 1);
+	}
+
 	private boolean equalsIgnoringExtraParenthesis(String s1, String s2) {
 		if(s1.equals(s2))
 			return true;
-		String parenthesizedS1 = "("+s1+")";
-		if(parenthesizedS1.equals(s2))
-			return true;
-		String parenthesizedS2 = "("+s2+")";
-		if(parenthesizedS2.equals(s1))
+		if(isParenthesized(s1, s2) || isParenthesized(s2, s1))
 			return true;
 		if(s1.contains(".<") && !s2.contains(".<")) {
 			String s1WithoutGenerics = s1.substring(0, s1.indexOf(".<") + 1) + s1.substring(s1.indexOf(">") + 1, s1.length());
@@ -1999,10 +2000,8 @@ public abstract class AbstractCall extends LeafExpression {
 				}
 			}
 		}
-		String reservedTokens1 = ReplacementUtil.keepReservedTokens(s1);
-		String reservedTokens2 = ReplacementUtil.keepReservedTokens(s2);
 		//the strings with the same reserved tokens are compared token by token
-		if(reservedTokens1.isEmpty() || !reservedTokens1.equals(reservedTokens2)) {
+		if(!ReplacementUtil.sameReservedTokens(s1, s2)) {
 			return false;
 		}
 		String[] tokens1 = LeafType.splitCamelCase(s1);

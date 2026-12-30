@@ -58,6 +58,30 @@ public class ReplacementUtil {
 		return sb.toString();
 	}
 
+	//the strings have at least one reserved token, and the same reserved tokens in the same order, compared without creating the strings of keepReservedTokens
+	public static boolean sameReservedTokens(String s1, String s2) {
+		int i = nextReservedToken(s1, 0);
+		int j = nextReservedToken(s2, 0);
+		if(i == s1.length()) {
+			return false;
+		}
+		while(i < s1.length() && j < s2.length()) {
+			if(s1.charAt(i) != s2.charAt(j)) {
+				return false;
+			}
+			i = nextReservedToken(s1, i + 1);
+			j = nextReservedToken(s2, j + 1);
+		}
+		return i == s1.length() && j == s2.length();
+	}
+
+	private static int nextReservedToken(String s, int index) {
+		while(index < s.length() && SPECIAL_CHARACTER_SET.indexOf(s.charAt(index)) == -1) {
+			index++;
+		}
+		return index;
+	}
+
 	public static int countInstances(String completeString, String subString) {
 		int count = 0;
 		for(String character : SPECIAL_CHARACTERS) {

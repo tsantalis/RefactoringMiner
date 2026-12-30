@@ -53,8 +53,12 @@ public class CallTree {
 				return true;
 			}
 			for(CallTreeNode sibling : currentParent.getChildren()) {
-				if(sibling.getInvokedOperation().equals(invokedOperation) && currentParent.getOriginalOperation().isRecursive()) {
-					return true;
+				if(sibling.getInvokedOperation().equals(invokedOperation)) {
+					//checked once for the siblings calling the same operation, since it goes through all calls of the original operation
+					if(currentParent.getOriginalOperation().isRecursive()) {
+						return true;
+					}
+					break;
 				}
 			}
 			currentParent = currentParent.getParent();

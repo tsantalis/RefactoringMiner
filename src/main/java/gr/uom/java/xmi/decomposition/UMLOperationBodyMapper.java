@@ -76,6 +76,7 @@ import gr.uom.java.xmi.diff.UMLModelDiff;
 import gr.uom.java.xmi.diff.UMLOperationDiff;
 import gr.uom.java.xmi.diff.UMLParameterDiff;
 
+import java.util.AbstractList;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -100,6 +101,7 @@ import java.util.regex.Pattern;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -135,7 +137,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private Set<UMLOperationBodyMapper> childMappers = new LinkedHashSet<UMLOperationBodyMapper>();
 	private UMLOperationBodyMapper parentMapper;
 	private Argumentization argumentization = new Argumentization(null);
-	private static final int MAXIMUM_NUMBER_OF_COMPARED_STATEMENTS = 2000;
 	private UMLOperationDiff operationSignatureDiff;
 	private UMLAbstractClassDiff classDiff;
 	private UMLModelDiff modelDiff;
@@ -8788,10 +8789,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	protected void processLeaves(List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
 			Map<String, String> parameterToArgumentMap, boolean isomorphic) throws RefactoringMinerTimedOutException {
-		if(leaves1.size() > MAXIMUM_NUMBER_OF_COMPARED_STATEMENTS && leaves2.size() > MAXIMUM_NUMBER_OF_COMPARED_STATEMENTS &&
-				container1.getBodyHashCode() != container2.getBodyHashCode()) {
-			return;
-		}
 		List<TreeSet<LeafMapping>> postponedMappingSets = new ArrayList<TreeSet<LeafMapping>>();
 		boolean leaves1LessThanLeaves2UnderComposites = true;
 		int assertions1 = 0;
@@ -9186,6 +9183,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 			// exact matching with variable renames
+			FailedCallComparisons failedComparisons = new FailedCallComparisons();
 			Set<AbstractCodeFragment> leaves1ToBeRemoved = new LinkedHashSet<>();
 			Set<AbstractCodeFragment> leaves2ToBeRemoved = new LinkedHashSet<>();
 			for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
@@ -9205,7 +9203,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					TreeSet<LeafMapping> mappingSet = initializeMappingSet(parentMapping);
 					for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {
 						AbstractCodeFragment leaf2 = leafIterator2.next();
-						if(!alreadyMatched2(leaf2) && equalCatchClauseExceptionTypes(leaf1, leaf2)) {
+						if(!alreadyMatched2(leaf2) && equalCatchClauseExceptionTypes(leaf1, leaf2) && !failedComparisons.contains(leaf1, leaf2)) {
 							int mappingsBefore = mappings.size();
 							int refactoringsBefore = refactorings.size();
 							ReplacementInfo replacementInfo = initializeReplacementInfo(leaf1, leaf2, leaves1, leaves2);
@@ -9225,6 +9223,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								}
 							}
 							else {
+								failedComparisons.add(leaf1, leaf2);
 								//removed any nested mappings
 								List<AbstractCodeMapping> orderedMappings = new ArrayList<AbstractCodeMapping>(mappings);
 								for(int i=orderedMappings.size()-1; i>=0 && i>=mappingsBefore; i--) {
@@ -9713,6 +9712,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 			// exact matching with variable renames
+			FailedCallComparisons failedComparisons = new FailedCallComparisons();
 			Set<AbstractCodeFragment> leaves1ToBeRemoved = new LinkedHashSet<>();
 			Set<AbstractCodeFragment> leaves2ToBeRemoved = new LinkedHashSet<>();
 			for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {
@@ -9732,7 +9732,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					TreeSet<LeafMapping> mappingSet = initializeMappingSet(parentMapping);
 					for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
 						AbstractCodeFragment leaf1 = leafIterator1.next();
-						if(!alreadyMatched1(leaf1) && equalCatchClauseExceptionTypes(leaf1, leaf2)) {
+						if(!alreadyMatched1(leaf1) && equalCatchClauseExceptionTypes(leaf1, leaf2) && !failedComparisons.contains(leaf1, leaf2)) {
 							int mappingsBefore = mappings.size();
 							int refactoringsBefore = refactorings.size();
 							ReplacementInfo replacementInfo = initializeReplacementInfo(leaf1, leaf2, leaves1, leaves2);
@@ -9749,6 +9749,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								mappingSet.add(mapping);
 							}
 							else {
+								failedComparisons.add(leaf1, leaf2);
 								//removed any nested mappings
 								List<AbstractCodeMapping> orderedMappings = new ArrayList<AbstractCodeMapping>(mappings);
 								for(int i=orderedMappings.size()-1; i>=0 && i>=mappingsBefore; i--) {
@@ -10034,16 +10035,36 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return sb.toString();
 	}
 
+	//the strings are equal without their spaces and line feeds, compared without creating the strings
+	private static boolean equalWithoutSpacesAndNewlines(String s1, String s2) {
+		int i = 0;
+		int j = 0;
+		while(true) {
+			while(i < s1.length() && (s1.charAt(i) == ' ' || s1.charAt(i) == '\n')) {
+				i++;
+			}
+			while(j < s2.length() && (s2.charAt(j) == ' ' || s2.charAt(j) == '\n')) {
+				j++;
+			}
+			if(i == s1.length() || j == s2.length()) {
+				return i == s1.length() && j == s2.length();
+			}
+			if(s1.charAt(i++) != s2.charAt(j++)) {
+				return false;
+			}
+		}
+	}
+
 	private boolean match(String s1, String s2) {
 		if(s1.equals(s2)) {
 			return true;
 		}
-		String removeWhitespace1 = withoutSpacesAndNewlines(s1);
-		String removeWhitespace2 = withoutSpacesAndNewlines(s2);
-		if(removeWhitespace1.equals(removeWhitespace2)) {
+		if(equalWithoutSpacesAndNewlines(s1, s2)) {
 			return true;
 		}
 		if(LANG1.equals(Constants.TYPESCRIPT) && LANG2.equals(Constants.TYPESCRIPT)) {
+			String removeWhitespace1 = withoutSpacesAndNewlines(s1);
+			String removeWhitespace2 = withoutSpacesAndNewlines(s2);
 			if(removeWhitespace2.startsWith("(") && removeWhitespace2.endsWith(")") &&
 					!removeWhitespace1.startsWith("(") && !removeWhitespace1.endsWith(")")) {
 				removeWhitespace2 = removeWhitespace2.substring(1, removeWhitespace2.length()-1);
@@ -13207,9 +13228,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	private ReplacementInfo initializeReplacementInfo(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2,
 			List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2) {
-		List<? extends AbstractCodeFragment> l1 = new ArrayList<AbstractCodeFragment>(leaves1);
-		l1.remove(leaf1);
-		List<? extends AbstractCodeFragment> l2 = new ArrayList<AbstractCodeFragment>(leaves2);
+		int excludedIndex1 = leaves1.indexOf(leaf1);
 		int excludedIndex2 = -1;
 		for(int i=0; i<leaves2.size(); i++) {
 			if(leaves2.get(i) == leaf2) {
@@ -13217,18 +13236,34 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				break;
 			}
 		}
-		if(excludedIndex2 != -1) {
-			l2.remove(excludedIndex2);
-		}
 		//the changed type annotations of the declarations are compared as TYPE replacements
 		ReplacementInfo replacementInfo = new ReplacementInfo(
 				StringBasedHeuristics.withoutChangedTypeAnnotations(preprocessInput1(leaf1, leaf2), leaf1, leaf2),
 				StringBasedHeuristics.withoutChangedTypeAnnotations(preprocessInput2(leaf1, leaf2), leaf2, leaf1),
-				l1, l2,
+				excludedIndex1 != -1 ? new OtherStatements(leaves1, excludedIndex1) : leaves1,
+				excludedIndex2 != -1 ? new OtherStatements(leaves2, excludedIndex2) : leaves2,
 				parameterNameList1,
 				parameterNameList2);
-		replacementInfo.setQueries2(queries2(leaves2), excludedIndex2 != -1 ? leaf2 : null);
+		replacementInfo.setQueries2(() -> queries2(leaves2), excludedIndex2 != -1 ? leaf2 : null);
 		return replacementInfo;
+	}
+
+	//the statements of a matching loop without the compared one, not copied for each pair of statements
+	private static class OtherStatements extends AbstractList<AbstractCodeFragment> {
+		private final List<? extends AbstractCodeFragment> statements;
+		private final int excludedIndex;
+		OtherStatements(List<? extends AbstractCodeFragment> statements, int excludedIndex) {
+			this.statements = statements;
+			this.excludedIndex = excludedIndex;
+		}
+		@Override
+		public AbstractCodeFragment get(int index) {
+			return statements.get(index < excludedIndex ? index : index + 1);
+		}
+		@Override
+		public int size() {
+			return statements.size() - 1;
+		}
 	}
 
 	//the queries of the statements compared with each statement of the first list, shared by the pairs of a matching loop, which compare the same list
@@ -13716,13 +13751,19 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	protected static class ReplacementInfo {
 		//statements2 are the statements of queries2 without excludedStatement2
 		private StatementListQueries queries2;
+		private Supplier<StatementListQueries> queries2Supplier;
 		private AbstractCodeFragment excludedStatement2;
-		void setQueries2(StatementListQueries queries2, AbstractCodeFragment excludedStatement2) {
-			//with a statement twice in the list, excluding it by identity would exclude both
-			this.queries2 = queries2.distinctStatements() ? queries2 : null;
+		void setQueries2(Supplier<StatementListQueries> queries2Supplier, AbstractCodeFragment excludedStatement2) {
+			this.queries2Supplier = queries2Supplier;
 			this.excludedStatement2 = excludedStatement2;
 		}
 		StatementListQueries getQueries2() {
+			if(queries2Supplier != null) {
+				StatementListQueries queries = queries2Supplier.get();
+				//with a statement twice in the list, excluding it by identity would exclude both
+				queries2 = queries.distinctStatements() ? queries : null;
+				queries2Supplier = null;
+			}
 			return queries2;
 		}
 		AbstractCodeFragment getExcludedStatement2() {
@@ -13730,6 +13771,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 		//the values of a query for statements2, or null without queries
 		List<Object> query2(Object key, java.util.function.Function<AbstractCodeFragment, Object> value) {
+			StatementListQueries queries2 = getQueries2();
 			if(queries2 == null) {
 				return null;
 			}

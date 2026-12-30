@@ -353,7 +353,7 @@ public class Visitor extends ASTVisitor implements ExpressionElements {
 	private DefaultMutableTreeNode insertNode(AnonymousClassDeclaration childAnonymous) {
 		Enumeration enumeration = root.postorderEnumeration();
 		AnonymousClassDeclarationObject anonymousObject = new AnonymousClassDeclarationObject(cu, sourceFolder, filePath, childAnonymous);
-		//the anonymous classes are created before the bodies of the operations, but after the initializers of the attributes, which are linked when they are created
+		//the anonymous classes are created before the bodies of the operations and the initializers of the attributes
 		if(container != null) {
 			anonymousObject.setAnonymousClass(container.findAnonymousClass(anonymousObject));
 		}

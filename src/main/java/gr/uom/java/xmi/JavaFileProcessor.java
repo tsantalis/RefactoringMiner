@@ -81,13 +81,8 @@ import org.refactoringminer.util.PathFileUtils;
 import com.github.gumtreediff.tree.TreeContext;
 
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
-import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
-import gr.uom.java.xmi.decomposition.AbstractStatement;
-import gr.uom.java.xmi.decomposition.AnonymousClassDeclarationObject;
-import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.JavaOperationBody;
-import gr.uom.java.xmi.decomposition.LambdaExpressionObject;
 import gr.uom.java.xmi.decomposition.OperationBody;
 import gr.uom.java.xmi.decomposition.VariableDeclaration;
 
@@ -643,20 +638,11 @@ public class JavaFileProcessor {
 			umlClass.addAttribute(umlRecordComponent);
 		}
 
-		Map<BodyDeclaration, VariableDeclarationContainer> map = processBodyDeclarations(cu, recordDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
+		Map<ASTNode, VariableDeclarationContainer> map = processBodyDeclarations(cu, recordDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
 
 		processAnonymousClassDeclarations(cu, recordDeclaration, umlPackage, packageName, sourceFolder, sourceFile, recordName, importedTypes, packageDoc, comments, umlClass, javaFileContent);
 
-		for(BodyDeclaration declaration : map.keySet()) {
-			if(declaration instanceof MethodDeclaration) {
-				UMLOperation operation = (UMLOperation) map.get(declaration);
-				processMethodBody(cu, sourceFolder, sourceFile, (MethodDeclaration) declaration, operation, umlClass.getAttributes(), javaFileContent);
-			}
-			else if(declaration instanceof Initializer) {
-				UMLInitializer initializer = (UMLInitializer) map.get(declaration);
-				processInitializerBody(cu, sourceFolder, sourceFile, (Initializer) declaration, initializer, umlClass.getAttributes(), javaFileContent);
-			}
-		}
+		processBodies(cu, sourceFolder, sourceFile, map, umlClass.getAttributes(), javaFileContent);
 
 		int endSignatureOffset = recordDeclaration.bodyDeclarations().size() > 0 ?
 				((BodyDeclaration)recordDeclaration.bodyDeclarations().get(0)).getStartPosition() :
@@ -707,20 +693,11 @@ public class JavaFileProcessor {
 		if(startSignatureOffset == -1) {
 			startSignatureOffset = annotationDeclaration.getName().getStartPosition();
 		}
-		Map<BodyDeclaration, VariableDeclarationContainer> map = processBodyDeclarations(cu, annotationDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
+		Map<ASTNode, VariableDeclarationContainer> map = processBodyDeclarations(cu, annotationDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
 
 		processAnonymousClassDeclarations(cu, annotationDeclaration, umlPackage, packageName, sourceFolder, sourceFile, className, importedTypes, packageDoc, comments, umlClass, javaFileContent);
 
-		for(BodyDeclaration declaration : map.keySet()) {
-			if(declaration instanceof MethodDeclaration) {
-				UMLOperation operation = (UMLOperation) map.get(declaration);
-				processMethodBody(cu, sourceFolder, sourceFile, (MethodDeclaration) declaration, operation, umlClass.getAttributes(), javaFileContent);
-			}
-			else if(declaration instanceof Initializer) {
-				UMLInitializer initializer = (UMLInitializer) map.get(declaration);
-				processInitializerBody(cu, sourceFolder, sourceFile, (Initializer) declaration, initializer, umlClass.getAttributes(), javaFileContent);
-			}
-		}
+		processBodies(cu, sourceFolder, sourceFile, map, umlClass.getAttributes(), javaFileContent);
 
 		int endSignatureOffset = annotationDeclaration.bodyDeclarations().size() > 0 ?
 				((BodyDeclaration)annotationDeclaration.bodyDeclarations().get(0)).getStartPosition() :
@@ -784,20 +761,11 @@ public class JavaFileProcessor {
 		if(startSignatureOffset == -1) {
 			startSignatureOffset = enumDeclaration.getName().getStartPosition();
 		}
-		Map<BodyDeclaration, VariableDeclarationContainer> map = processBodyDeclarations(cu, enumDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
+		Map<ASTNode, VariableDeclarationContainer> map = processBodyDeclarations(cu, enumDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
 
 		processAnonymousClassDeclarations(cu, enumDeclaration, umlPackage, packageName, sourceFolder, sourceFile, className, importedTypes, packageDoc, comments, umlClass, javaFileContent);
 
-		for(BodyDeclaration declaration : map.keySet()) {
-			if(declaration instanceof MethodDeclaration) {
-				UMLOperation operation = (UMLOperation) map.get(declaration);
-				processMethodBody(cu, sourceFolder, sourceFile, (MethodDeclaration) declaration, operation, umlClass.getAttributes(), javaFileContent);
-			}
-			else if(declaration instanceof Initializer) {
-				UMLInitializer initializer = (UMLInitializer) map.get(declaration);
-				processInitializerBody(cu, sourceFolder, sourceFile, (Initializer) declaration, initializer, umlClass.getAttributes(), javaFileContent);
-			}
-		}
+		processBodies(cu, sourceFolder, sourceFile, map, umlClass.getAttributes(), javaFileContent);
 
 		int endSignatureOffset = enumDeclaration.bodyDeclarations().size() > 0 ?
 				((BodyDeclaration)enumDeclaration.bodyDeclarations().get(0)).getStartPosition() :
@@ -815,17 +783,18 @@ public class JavaFileProcessor {
 		distributeComments(comments, locationInfo, umlClass.getComments(), cu);
 	}
 
-	private Map<BodyDeclaration, VariableDeclarationContainer> processBodyDeclarations(CompilationUnit cu, AbstractTypeDeclaration abstractTypeDeclaration, UMLPackage umlPackage, String packageName,
+	private Map<ASTNode, VariableDeclarationContainer> processBodyDeclarations(CompilationUnit cu, AbstractTypeDeclaration abstractTypeDeclaration, UMLPackage umlPackage, String packageName,
 			String sourceFolder, String sourceFile, List<UMLImport> importedTypes, UMLClass umlClass, UMLJavadoc packageDoc, List<UMLComment> comments, String javaFileContent) {
-		Map<BodyDeclaration, VariableDeclarationContainer> map = new LinkedHashMap<>();
+		Map<ASTNode, VariableDeclarationContainer> map = new LinkedHashMap<>();
 		List<BodyDeclaration> bodyDeclarations = abstractTypeDeclaration.bodyDeclarations();
 		boolean interfaceOrAnnotation = umlClass.isInterface() || umlClass.isAnnotation();
 		for(BodyDeclaration bodyDeclaration : bodyDeclarations) {
 			if(bodyDeclaration instanceof FieldDeclaration) {
 				FieldDeclaration fieldDeclaration = (FieldDeclaration)bodyDeclaration;
 				List<UMLAttribute> attributes = processFieldDeclaration(cu, fieldDeclaration, umlClass.getName(), interfaceOrAnnotation, sourceFolder, sourceFile, comments, javaFileContent);
-				for(UMLAttribute attribute : attributes) {
-					umlClass.addAttribute(attribute);
+				for(int i=0; i<attributes.size(); i++) {
+					umlClass.addAttribute(attributes.get(i));
+					map.put((VariableDeclarationFragment)fieldDeclaration.fragments().get(i), attributes.get(i));
 				}
 			}
 			else if(bodyDeclaration instanceof MethodDeclaration) {
@@ -951,20 +920,11 @@ public class JavaFileProcessor {
 			umlClass.addPermittedType(umlType);
 		}
 
-		Map<BodyDeclaration, VariableDeclarationContainer> map = processBodyDeclarations(cu, typeDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
+		Map<ASTNode, VariableDeclarationContainer> map = processBodyDeclarations(cu, typeDeclaration, umlPackage, packageName, sourceFolder, sourceFile, importedTypes, umlClass, packageDoc, comments, javaFileContent);
 
 		processAnonymousClassDeclarations(cu, typeDeclaration, umlPackage, packageName, sourceFolder, sourceFile, className, importedTypes, packageDoc, comments, umlClass, javaFileContent);
 
-		for(BodyDeclaration declaration : map.keySet()) {
-			if(declaration instanceof MethodDeclaration) {
-				UMLOperation operation = (UMLOperation) map.get(declaration);
-				processMethodBody(cu, sourceFolder, sourceFile, (MethodDeclaration) declaration, operation, umlClass.getAttributes(), javaFileContent);
-			}
-			else if(declaration instanceof Initializer) {
-				UMLInitializer initializer = (UMLInitializer) map.get(declaration);
-				processInitializerBody(cu, sourceFolder, sourceFile, (Initializer) declaration, initializer, umlClass.getAttributes(), javaFileContent);
-			}
-		}
+		processBodies(cu, sourceFolder, sourceFile, map, umlClass.getAttributes(), javaFileContent);
 
 		int endSignatureOffset = typeDeclaration.bodyDeclarations().size() > 0 ?
 				((BodyDeclaration)typeDeclaration.bodyDeclarations().get(0)).getStartPosition() :
@@ -1145,6 +1105,7 @@ public class JavaFileProcessor {
 					List<BodyDeclaration> bodyDeclarations = anonymous.bodyDeclarations();
 					int i=0;
 					int j=0;
+					int k=0;
 					for(BodyDeclaration bodyDeclaration : bodyDeclarations) {
 						if(bodyDeclaration instanceof MethodDeclaration) {
 							MethodDeclaration methodDeclaration = (MethodDeclaration)bodyDeclaration;
@@ -1158,23 +1119,12 @@ public class JavaFileProcessor {
 							processInitializerBody(cu, sourceFolder, sourceFile, initializer, umlInitializer, umlClass.getAttributes(), javaFileContent);
 							j++;
 						}
-					}
-				}
-			}
-		}
-		linkAnonymousClassDeclarations(createdAnonymousClasses);
-	}
-
-	//the initializers of the attributes are created before the anonymous classes, so their declarations are linked to the anonymous classes afterwards
-	private static void linkAnonymousClassDeclarations(List<UMLAnonymousClass> anonymousClasses) {
-		for(UMLAnonymousClass anonymousClass : anonymousClasses) {
-			for(VariableDeclarationContainer container : anonymousClass.getParentContainers()) {
-				if(container instanceof UMLAttribute attribute && attribute.getVariableDeclaration() != null && attribute.getVariableDeclaration().getInitializer() != null) {
-					List<AnonymousClassDeclarationObject> declarations = new ArrayList<AnonymousClassDeclarationObject>();
-					collectAnonymousClassDeclarations(attribute.getVariableDeclaration().getInitializer(), declarations);
-					for(AnonymousClassDeclarationObject declaration : declarations) {
-						if(declaration.getLocationInfo().equals(anonymousClass.getLocationInfo())) {
-							declaration.setAnonymousClass(anonymousClass);
+						else if(bodyDeclaration instanceof FieldDeclaration) {
+							List<VariableDeclarationFragment> fragments = ((FieldDeclaration)bodyDeclaration).fragments();
+							for(VariableDeclarationFragment fragment : fragments) {
+								processAttributeInitializer(cu, sourceFolder, sourceFile, fragment, anonymousClass.getAttributes().get(k), javaFileContent);
+								k++;
+							}
 						}
 					}
 				}
@@ -1182,20 +1132,27 @@ public class JavaFileProcessor {
 		}
 	}
 
-	private static void collectAnonymousClassDeclarations(AbstractCodeFragment fragment, List<AnonymousClassDeclarationObject> declarations) {
-		declarations.addAll(fragment.getAnonymousClassDeclarations());
-		for(LambdaExpressionObject lambda : fragment.getLambdas()) {
-			if(lambda.getBody() != null) {
-				collectAnonymousClassDeclarations(lambda.getBody().getCompositeStatement(), declarations);
+	//the anonymous classes are created before the code containing them, so that it is linked to them
+	private void processBodies(CompilationUnit cu, String sourceFolder, String sourceFile, Map<ASTNode, VariableDeclarationContainer> map, List<UMLAttribute> attributes, String javaFileContent) {
+		for(ASTNode declaration : map.keySet()) {
+			if(declaration instanceof MethodDeclaration) {
+				UMLOperation operation = (UMLOperation) map.get(declaration);
+				processMethodBody(cu, sourceFolder, sourceFile, (MethodDeclaration) declaration, operation, attributes, javaFileContent);
 			}
-			if(lambda.getExpression() != null) {
-				collectAnonymousClassDeclarations(lambda.getExpression(), declarations);
+			else if(declaration instanceof Initializer) {
+				UMLInitializer initializer = (UMLInitializer) map.get(declaration);
+				processInitializerBody(cu, sourceFolder, sourceFile, (Initializer) declaration, initializer, attributes, javaFileContent);
+			}
+			else if(declaration instanceof VariableDeclarationFragment) {
+				UMLAttribute attribute = (UMLAttribute) map.get(declaration);
+				processAttributeInitializer(cu, sourceFolder, sourceFile, (VariableDeclarationFragment) declaration, attribute, javaFileContent);
 			}
 		}
-		if(fragment instanceof CompositeStatementObject composite) {
-			for(AbstractStatement statement : composite.getStatements()) {
-				collectAnonymousClassDeclarations(statement, declarations);
-			}
+	}
+
+	private void processAttributeInitializer(CompilationUnit cu, String sourceFolder, String sourceFile, VariableDeclarationFragment fragment, UMLAttribute attribute, String javaFileContent) {
+		if(fragment.getInitializer() != null) {
+			attribute.getVariableDeclaration().setInitializer(new AbstractExpression(cu, sourceFolder, sourceFile, fragment.getInitializer(), CodeElementType.VARIABLE_DECLARATION_INITIALIZER, attribute, new LinkedHashMap<>(), javaFileContent));
 		}
 	}
 
@@ -1510,7 +1467,7 @@ public class JavaFileProcessor {
 			LocationInfo locationInfo = generateLocationInfo(cu, sourceFolder, sourceFile, fragment, CodeElementType.FIELD_DECLARATION);
 			UMLAttribute umlAttribute = new UMLAttribute(fieldName, type, locationInfo, className);
 			umlAttribute.setFieldDeclarationLocationInfo(generateLocationInfo(cu, sourceFolder, sourceFile, fieldDeclaration, CodeElementType.FIELD_DECLARATION));
-			VariableDeclaration variableDeclaration = new VariableDeclaration(cu, sourceFolder, sourceFile, fragment, umlAttribute, new LinkedHashMap<>(), javaFileContent);
+			VariableDeclaration variableDeclaration = new VariableDeclaration(cu, sourceFolder, sourceFile, fragment, javaFileContent);
 			variableDeclaration.setAttribute(true);
 			umlAttribute.setVariableDeclaration(variableDeclaration);
 			umlAttribute.setJavadoc(javadoc);

@@ -1824,6 +1824,63 @@ public class RustFileProcessorTest {
 		assertEquals(List.of(), refactorings(Map.of(FILE, BRANCHES), Map.of(FILE, nameOfBranches("out.clear();"))));
 	}
 
+	//the closure uses its own parameter, and not the variable with the same name declared before the closure (uv 536f217c)
+	@Test
+	public void variableShadowedByClosureParameterIsNotInlined() throws Exception {
+		String source = """
+				impl Guard {
+				    fn restrict(&mut self, i: NodeId, f: &F) -> NodeId {
+				        let node = self.shared.node(i);
+				        self.visit(node.var);
+				        node.children.map(i, |node| self.restrict(node, f))
+				    }
+				}
+				""";
+		String changed = source.replace("self.restrict(node, f)", "self.restrict_cached(i, f, None)").replace("        let node = self.shared.node(i);\n        self.visit(node.var);\n", "").replace("node.children", "children");
+		assertTrue(refactorings(Map.of(FILE, source), Map.of(FILE, changed)).stream().noneMatch(r -> r.startsWith("Inline Variable")));
+	}
+
+	//the variable is declared in the extracted method, whose call replaced the statement using the variable (alacritty 2f097dac)
+	@Test
+	public void variableDeclaredInExtractedMethodIsNotInlined() throws Exception {
+		String options = """
+				struct Options { items: Vec<Item> }
+				impl Options {
+				    fn len(&self) -> usize { self.items.len() }
+				%s}
+				""";
+		String source = """
+				struct Window { config: Rc<Config>, count: u32, options: Options }
+				impl Window {
+				    fn update(&mut self) {
+				        self.count = 1;
+				%s        self.done();
+				    }
+				}
+				""";
+		String before = source.formatted("""
+				        log("start");
+				        let mut config = (*self.config).clone();
+				        config.apply(1);
+				        config.check(2);
+				        self.config = Rc::new(config);
+				""".indent(8)) + options.formatted("");
+		String after = source.formatted("""
+				        self.config = self.options.override_with(self.config.clone());
+				""".indent(8)) + options.formatted("""
+				    fn override_with(&mut self, config: Rc<Config>) -> Rc<Config> {
+				        log("start");
+				        let mut config = (*config).clone();
+				        config.apply(1);
+				        config.check(2);
+				        Rc::new(config)
+				    }
+				""".indent(4));
+		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
+		assertTrue(refactorings.stream().anyMatch(r -> r.startsWith("Extract And Move Method")));
+		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Inline Variable")));
+	}
+
 	private static String text(String source, LocationInfo location) {
 		return source.substring(location.getStartOffset(), location.getEndOffset());
 	}

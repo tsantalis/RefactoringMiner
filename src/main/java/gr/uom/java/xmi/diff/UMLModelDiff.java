@@ -9189,6 +9189,8 @@ public class UMLModelDiff {
 		operationBodyMapper.getRefactorings();
 		deleteAddedOperation(addedOperation);
 		mapper.addChildMapper(operationBodyMapper);
+		//the refactorings of the parent mapper are already added to this model diff
+		refactorings.removeIf(operationBodyMapper::declaresInlinedVariable);
 		UMLClass addedClass = getAddedClass(addedOperation.getClassName());
 		if(addedClass != null) {
 			//extracted in the class where the method is moved after refactoring

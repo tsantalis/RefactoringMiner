@@ -3470,9 +3470,29 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return true;
 	}
 
+	//the variable is not inlined in the statement calling the extracted method of this mapper, when its declaration moved to that method,
+	//i.e., let mut config = (*self.config).clone(); ... self.config = Rc::new(config); -> self.config = self.window_config.override_config_rc(self.config.clone()); (alacritty 2f097dac)
+	public boolean declaresInlinedVariable(Refactoring refactoring) {
+		if(refactoring instanceof InlineVariableRefactoring inline && inlinedOnlyInCallSite(inline)) {
+			for(AbstractCodeMapping mapping : mappings) {
+				if(mapping.getFragment1().getVariableDeclarations().contains(inline.getVariableDeclaration()) && !mapping.getFragment2().getVariableDeclarations().isEmpty()) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	//the only statements, in which the variable is inlined, are those calling the extracted method of this mapper
+	protected boolean inlinedOnlyInCallSite(InlineVariableRefactoring inline) {
+		return operationInvocation != null && !inline.getReferences().isEmpty() &&
+				inline.getReferences().stream().allMatch(mapping -> mapping.getFragment2().getLocationInfo().subsumes(operationInvocation.getLocationInfo()));
+	}
+
 	public void addChildMapper(UMLOperationBodyMapper mapper) throws RefactoringMinerTimedOutException {
 		this.childMappers.add(mapper);
 		mapCallSite(mapper);
+		refactorings.removeIf(mapper::declaresInlinedVariable);
 		//check for variable extracted in parentMapper, but referenced in childMapper
 		UMLAbstractClassDiff classDiff = this.classDiff != null ? this.classDiff : parentMapper != null ? parentMapper.classDiff : null;
 		for(AbstractCodeFragment statement : getNonMappedLeavesT2()) {

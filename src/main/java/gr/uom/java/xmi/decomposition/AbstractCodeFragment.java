@@ -360,6 +360,8 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 		for(String parameter : parameterToArgumentMap.keySet()) {
 			String argument = parameterToArgumentMap.get(parameter);
 			if(!parameter.equals(argument)) {
+				//the name of a declared variable hiding the parameter is not a use of the parameter, i.e., let mut config = (*config).clone(); (alacritty 2f097dac)
+				int endOfDeclaredName = getVariableDeclaration(parameter) != null ? afterReplacements.indexOf(LANG.ASSIGNMENT) : -1;
 				StringBuilder sb = new StringBuilder();
 				Pattern p = Pattern.compile(Pattern.quote(parameter));
 				Matcher m = p.matcher(afterReplacements);
@@ -409,7 +411,7 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 							break;
 						}
 					}
-					if(isArgument && !isInsideStringLiteral && !isWithinMethodSignature) {
+					if(isArgument && !isInsideStringLiteral && !isWithinMethodSignature && start >= endOfDeclaredName) {
 						if(LANG.equals(Constants.TYPESCRIPT) && shorthandProperty(afterReplacements, start, start + parameter.length())) {
 							//the shorthand property { coords } is the property coords with the parameter coords as value, i.e., { coords: argument }
 							m.appendReplacement(sb, Matcher.quoteReplacement(parameter + ": " + argument));

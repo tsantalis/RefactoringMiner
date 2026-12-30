@@ -26181,7 +26181,7 @@
         "type": "Inline Variable",
         "description": "Inline Variable output : double[] in method public TestNeural(capturedLine List<Vector3>) : void from class LineCapture",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       },
@@ -26320,6 +26320,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public GetGesture(input double[]) : string extracted from public TestNeural(capturedLine List<Vector3>) : void in class LineCapture & moved to class WinterMute.GestureRecognizer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

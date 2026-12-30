@@ -133,7 +133,7 @@ public abstract class OperationBody {
 
 	//the statement uses a variable with the same name declared in an inner scope, i.e., working_set.parse_errors.first() uses the parameter of the closure
 	//|working_set: &StateWorkingSet| {...} and not the variable let mut working_set = ... declared before the closure (nushell 973c5909)
-	private static boolean shadowed(VariableDeclaration declaration, Set<VariableDeclaration> declarationsWithSameName, AbstractCodeFragment statement) {
+	static boolean shadowed(VariableDeclaration declaration, Set<VariableDeclaration> declarationsWithSameName, AbstractCodeFragment statement) {
 		if(declarationsWithSameName.size() > 1 && !declaration.isAttribute()) {
 			for(VariableDeclaration other : declarationsWithSameName) {
 				if(declaresNewVariable(other) && other.getScope().isNestedIn(declaration.getScope()) && other.getScope().subsumes(statement.getLocationInfo()) &&

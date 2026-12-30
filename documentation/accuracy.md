@@ -471,7 +471,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2604 | 154  | 184  | 0.944  | 0.934|
+|**Total**|2603 | 154  | 185  | 0.944  | 0.934|
 |Extract Method|96  |  2  |  6  | 0.980  | 0.941|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -492,11 +492,11 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Extract Superclass|20  |  2  |  1  | 0.909  | 0.952|
 |Extract Subclass| 8  |  0  |  0  | 1.000  | 1.000|
 |Extract Class|19  |  1  |  4  | 0.950  | 0.826|
-|Extract And Move Method|77  |  4  | 11  | 0.951  | 0.875|
+|Extract And Move Method|78  |  4  | 11  | 0.951  | 0.876|
 |Move And Inline Method| 4  |  0  |  2  | 1.000  | 0.667|
 |Extract Variable|40  |  6  |  3  | 0.870  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
-|Inline Variable|17  |  8  |  0  | 0.680  | 1.000|
+|Inline Variable|16  |  8  |  0  | 0.667  | 1.000|
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
 |Rename Variable|102  |  8  |  1  | 0.927  | 0.990|
 |Rename Parameter|51  |  4  | 10  | 0.927  | 0.836|
@@ -542,7 +542,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Split Conditional| 6  |  2  |  0  | 0.750  | 1.000|
 |Invert Condition|16  |  3  |  0  | 0.842  | 1.000|
 |Merge Conditional| 1  |  4  |  0  | 0.200  | 1.000|
-|Move Code|11  |  7  |  1  | 0.611  | 0.917|
+|Move Code|10  |  7  |  2  | 0.588  | 0.833|
 |Replace Conditional With Ternary| 3  |  3  |  0  | 0.500  | 1.000|
 |Extract Partial Class| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Method With Property| 6  |  0  |  0  | 1.000  | 1.000|
@@ -560,7 +560,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1386  | 116  | 40  | 0.923  | 0.972|
+|**Total**|1388  | 114  | 40  | 0.924  | 0.972|
 |Extract Method|113  |  6  | 16  | 0.950  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
@@ -572,10 +572,10 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Move Class| 1  |  1  |  0  | 0.500  | 1.000|
 |Move Source Folder| 2  |  0  |  0  | 1.000  | 1.000|
 |Extract Class| 6  |  2  |  2  | 0.750  | 0.750|
-|Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
+|Extract And Move Method|67  |  0  |  8  | 1.000  | 0.893|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 |Extract Variable|52  |  2  |  0  | 0.963  | 1.000|
-|Inline Variable|36  |  4  |  0  | 0.900  | 1.000|
+|Inline Variable|36  |  2  |  0  | 0.947  | 1.000|
 |Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
 |Rename Parameter|46  |  6  |  0  | 0.885  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
@@ -628,7 +628,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 ## sem-jiff Benchmark
 **Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
 
-**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 782 true refactoring instances
+**Properties**: 403 commits (99 Java, 88 Python, 103 C#, 114 Rust; one commit has both Python and Rust files) from 29 open-source projects (guava, jenkins, kafka, mockito, netty, spring-boot, allthingsweb, black, django, foldkit-dials, poetry, prometheus, pydantic, rich, scrapy, AutoMapper, Avalonia, efcore, jellyfin, MudBlazor, Polly, alacritty, helix, nushell, opencode, overseer, ripgrep, tokio, uv); 784 true refactoring instances
 
 **File**: [semjiff-dataset](https://github.com/tsantalis/RefactoringMiner/tree/master/src/test/resources/oracle/semjiff-dataset/data.json)
 
@@ -637,13 +637,13 @@ The refactorings reported by RefactoringMiner in these commits, also between fil
 The false negatives are the labelled methods that RefactoringMiner does not report, one instance per method, so the recall is relative to these labels.
 The TypeScript commits of sem-jiff, and the commits without an extracted or inlined method, are not included.
 
-As of **December 29, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|693  | 66  | 89  | 0.913  | 0.886|
+|**Total**|695  | 66  | 89  | 0.913  | 0.886|
 |Extract Method|516  | 37  | 52  | 0.933  | 0.908|
-|Extract And Move Method|112  |  9  | 17  | 0.926  | 0.868|
+|Extract And Move Method|114  |  9  | 17  | 0.927  | 0.870|
 |Inline Method|52  | 17  | 14  | 0.754  | 0.788|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
@@ -681,9 +681,9 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|192  | 13  | 31  | 0.937  | 0.861|
+|**Total**|194  | 13  | 31  | 0.937  | 0.862|
 |Extract Method|112  |  6  | 16  | 0.949  | 0.875|
-|Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
+|Extract And Move Method|67  |  0  |  8  | 1.000  | 0.893|
 |Inline Method|12  |  7  |  5  | 0.632  | 0.706|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 

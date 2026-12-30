@@ -17,6 +17,7 @@ import org.refactoringminer.util.PathFileUtils;
 import org.refactoringminer.util.PrefixSuffixUtils;
 
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
+import gr.uom.java.xmi.LocationInfoProvider;
 import gr.uom.java.xmi.Constants;
 import gr.uom.java.xmi.LeafType;
 import gr.uom.java.xmi.UMLAnonymousClass;
@@ -1305,6 +1306,37 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 		inlinedVariableAssignment(statement, nonMappedLeavesT2, classDiff, insideExtractedOrInlinedMethod, Set.of());
 	}
 
+	//the first statement uses a variable with the same name declared in an inner scope, i.e., the parameter of |node| self.restrict_by(node, f), and not let node = self.shared.node(i); (uv 536f217c)
+	private boolean usesShadowingVariable(VariableDeclaration declaration) {
+		Set<VariableDeclaration> declarationsWithSameName = new LinkedHashSet<>();
+		for(VariableDeclaration other : operation1.getVariableDeclarationsInScope(getFragment1().getLocationInfo())) {
+			if(other.getVariableName().equals(declaration.getVariableName())) {
+				declarationsWithSameName.add(other);
+			}
+		}
+		return OperationBody.shadowed(declaration, declarationsWithSameName, getFragment1());
+	}
+
+	//the lambdas of the first statement having a parameter with the same name as the variable declared before them, i.e., node.children.map(i, |node| self.restrict_by(node, f))
+	private List<LambdaExpressionObject> lambdasShadowing(VariableDeclaration declaration) {
+		return getFragment1().getLambdas().stream()
+				.filter(lambda -> lambda.getParameterNameList().contains(declaration.getVariableName()) && !lambda.getLocationInfo().subsumes(declaration.getLocationInfo()))
+				.toList();
+	}
+
+	private static boolean isWithin(LocationInfoProvider code, List<LambdaExpressionObject> lambdas) {
+		return lambdas.stream().anyMatch(lambda -> lambda.getLocationInfo().subsumes(code.getLocationInfo()));
+	}
+
+	//the replaced code appears only within the given lambdas
+	private boolean isWithin(Replacement replacement, List<LambdaExpressionObject> lambdas) {
+		if(lambdas.isEmpty()) {
+			return false;
+		}
+		List<? extends LocationInfoProvider> replaced = replacement instanceof MethodInvocationReplacement r ? List.of(r.getInvokedOperationBefore()) : getFragment1().findExpression(replacement.getBefore());
+		return !replaced.isEmpty() && replaced.stream().allMatch(code -> isWithin(code, lambdas));
+	}
+
 	//the initializer of the variable moved to an extracted method, whose call replaced the variable, so the initializer does not appear in this statement,
 	//i.e., val arrayRecord = graph.readObjectRecord(objectId) as ObjectArrayDumpRecord; for(wrapperId in arrayRecord.elementIds) -> for(wrapperId in graphObject.readRecord().elementIds) (leakcanary 9e84be45)
 	public void inlinedVariableReplacedWithCallOfExtractedMethod(VariableDeclaration declaration, AbstractCall call, Set<Refactoring> refactorings) {
@@ -1340,12 +1372,22 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 				continue;
 			}
 			Set<Replacement> replacements = new LinkedHashSet<>();
+			List<LambdaExpressionObject> shadowingLambdas = lambdasShadowing(declaration);
 			for(UMLOperationBodyMapper lambdaMapper : lambdaMappers) {
 				for(AbstractCodeMapping mapping : lambdaMapper.getMappings()) {
-					replacements.addAll(mapping.getReplacements());
+					if(!isWithin(mapping.getFragment1(), shadowingLambdas)) {
+						replacements.addAll(mapping.getReplacements());
+					}
 				}
 			}
-			replacements.addAll(getReplacements());
+			for(Replacement replacement : getReplacements()) {
+				if(!isWithin(replacement, shadowingLambdas)) {
+					replacements.add(replacement);
+				}
+			}
+			if(!replacements.isEmpty() && usesShadowingVariable(declaration)) {
+				continue;
+			}
 			for(Replacement replacement : replacements) {
 				String after = replacement.getAfter();
 				String before = replacement.getBefore();

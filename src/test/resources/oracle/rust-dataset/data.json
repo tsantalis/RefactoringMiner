@@ -10718,6 +10718,22 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private imp(path &Path) : Option<&OsStr> extracted from internal file_name(path &'a P) : Option<&'a OsStr> in class ignore.pathutil.__module__ & moved to class ignore.pathutil.__module__.file_name",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method private imp(prefix &'a Path, path &'a Path) : Option<&'a Path> extracted from internal strip_prefix(prefix &'a P, path &'a Path) : Option<&'a Path> in class ignore.pathutil.__module__ & moved to class ignore.pathutil.__module__.strip_prefix",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

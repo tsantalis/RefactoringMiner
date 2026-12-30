@@ -522,7 +522,8 @@ public class ReplacementUtil {
 	}
 
 	public static boolean isDefaultValue(String argument, Constants LANG) {
-		return argument.equals(LANG.NULL) || argument.equals("0") || argument.equals("1") || argument.equals(LANG.FALSE) || argument.equals(LANG.TRUE);
+		return argument.equals(LANG.NULL) || argument.equals("0") || argument.equals("1") || argument.equals(LANG.FALSE) || argument.equals(LANG.TRUE) ||
+				argument.equals("0.") || argument.equals("0.0") || argument.equals("1.") || argument.equals("1.0");
 	}
 
 	public static String getSHA256Hash(String input) {

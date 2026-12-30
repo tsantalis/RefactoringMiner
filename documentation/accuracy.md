@@ -471,7 +471,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2603 | 154  | 185  | 0.944  | 0.934|
+|**Total**|2603 | 153  | 185  | 0.944  | 0.934|
 |Extract Method|96  |  2  |  6  | 0.980  | 0.941|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -494,7 +494,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Extract Class|19  |  1  |  4  | 0.950  | 0.826|
 |Extract And Move Method|78  |  4  | 11  | 0.951  | 0.876|
 |Move And Inline Method| 4  |  0  |  2  | 1.000  | 0.667|
-|Extract Variable|40  |  6  |  3  | 0.870  | 0.930|
+|Extract Variable|40  |  5  |  3  | 0.889  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
 |Inline Variable|16  |  8  |  0  | 0.667  | 1.000|
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
@@ -560,7 +560,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1388  | 114  | 40  | 0.924  | 0.972|
+|**Total**|1386  | 110  | 40  | 0.926  | 0.972|
 |Extract Method|113  |  6  | 16  | 0.950  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
@@ -574,8 +574,8 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Extract Class| 6  |  2  |  2  | 0.750  | 0.750|
 |Extract And Move Method|67  |  0  |  8  | 1.000  | 0.893|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
-|Extract Variable|52  |  2  |  0  | 0.963  | 1.000|
-|Inline Variable|36  |  2  |  0  | 0.947  | 1.000|
+|Extract Variable|52  |  0  |  0  | 1.000  | 1.000|
+|Inline Variable|34  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
 |Rename Parameter|46  |  6  |  0  | 0.885  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|

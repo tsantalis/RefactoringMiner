@@ -1926,6 +1926,40 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return false;
 	}
 
+	//the variable exists in both versions, unless the unmatched statement uses it, i.e., hparams.update({"name": "model"}) merged into hparams = {"name": "model"} (texar 3201d1ad)
+	private boolean variableInBothVersions(VariableDeclaration declaration, AbstractCodeFragment nonMappedLeaf, VariableDeclarationContainer container) {
+		if(usesVariable(nonMappedLeaf, declaration)) {
+			return false;
+		}
+		//let (model_dict, ...) = ... is in the scope of model_extra_dict_op = Some(PyDict::new(py)); matching let model_dict = PyDict::new(py); (pydantic 4c65dbda)
+		if(variableInScope(nonMappedLeaf, declaration, container)) {
+			return true;
+		}
+		//let child = ForegroundChild::spawn(command); and let child = if let ...; are used in the matched statements let mut child = child.map_err(...) (nushell 356e7bc0)
+		Set<AbstractCodeFragment> statementsUsingVariable = declaration.getStatementsInScopeUsingVariable();
+		for(AbstractCodeMapping mapping : mappings) {
+			AbstractCodeFragment matched = statementsUsingVariable.contains(mapping.getFragment1()) ? mapping.getFragment2() :
+				statementsUsingVariable.contains(mapping.getFragment2()) ? mapping.getFragment1() : null;
+			if(matched != null && usesVariable(matched, declaration) && variableInScope(matched, declaration, container)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean usesVariable(AbstractCodeFragment statement, VariableDeclaration declaration) {
+		return VariableDeclaration.namesUsedInScope(statement, declaration.getThisDot()).contains(declaration.getVariableName());
+	}
+
+	private static boolean variableInScope(AbstractCodeFragment statement, VariableDeclaration declaration, VariableDeclarationContainer container) {
+		for(VariableDeclaration other : container.getVariableDeclarationsInScope(statement.getLocationInfo())) {
+			if(other.getVariableName().equals(declaration.getVariableName()) && other.equalType(declaration)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private void detectExtractVariableWithinUnmatchedStatements(UMLOperation operation1, UMLOperation operation2)
 			throws RefactoringMinerTimedOutException {
 		Set<AbstractCodeFragment> leavesToBeRemovedT2 = new LinkedHashSet<>();
@@ -1948,7 +1982,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						String matchingString = null;
 						if(!matchingVariableDeclaration && !containsAnonymousClass(nonMappedLeaf1.getString()) &&
 								!nonMappedLeaf1.getString().endsWith(LANG1.ASSIGNMENT + initializer + LANG1.STATEMENT_TERMINATION) && !nonMappedLeaf1.getString().contains(LANG1.ASSIGNMENT + initializer + ".") &&
-								(matchingString = matchingString(initializer, nonMappedLeaf1, LANG2)) != null) {
+								(matchingString = matchingString(initializer, nonMappedLeaf1, LANG2)) != null &&
+								!variableInBothVersions(declaration, nonMappedLeaf1, container1)) {
 							UMLOperation inlinedOperation = callToInlinedMethod(nonMappedLeaf1);
 							boolean matchingInlinedOperationLeaf = false;
 							if(inlinedOperation != null) {
@@ -2121,7 +2156,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						if(!matchingVariableDeclaration && !containsAnonymousClass(nonMappedLeaf2.getString()) &&
 								!nonMappedLeaf2.getString().endsWith(LANG2.ASSIGNMENT + initializer + LANG2.STATEMENT_TERMINATION) && !nonMappedLeaf2.getString().contains(LANG2.ASSIGNMENT + initializer + ".") &&
 								((matchingString = matchingString(initializer, nonMappedLeaf2, LANG1)) != null || (initializerAfterRename = matchesWithOverlappingRenameVariable(initializer, renames, nonMappedLeaf2)) != null) &&
-								existsMappingSubsumingBoth(statement, nonMappedLeaf2)) {
+								existsMappingSubsumingBoth(statement, nonMappedLeaf2) && !variableInBothVersions(declaration, nonMappedLeaf2, container2)) {
 							UMLOperation extractedOperation = callToExtractedMethod(nonMappedLeaf2);
 							boolean matchingExtractedOperationLeaf = false;
 							if(extractedOperation != null) {

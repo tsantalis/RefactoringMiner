@@ -965,9 +965,9 @@
         "type": "Inline Variable",
         "description": "Inline Variable doc : Inferred in method public write_all_impl(cx &mut compositor.Context, options WriteAllOptions) : anyhow.Result<()> from class helix_term.commands.typed.__module__",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       }
     ]
   },
@@ -10431,9 +10431,9 @@
         "type": "Inline Variable",
         "description": "Inline Variable readdir : Inferred in method private run_one(work Work) : WalkState from class ignore.walk.Worker",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Parameterize Variable",

@@ -735,6 +735,10 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			for(Replacement replacement : replacements) {
 				String after = replacement.getAfter();
 				String before = replacement.getBefore();
+				//the variable did not replace anything, i.e., Ok(url) -> url (uv fcfdb197)
+				if(before.equals(after)) {
+					continue;
+				}
 				if(replacement.getType().equals(ReplacementType.PARENTHESIZED_EXPRESSION) ||
 						replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_PARENTHESIZED_EXPRESSION)) {
 					if(after.startsWith("(") && after.endsWith(")")) {

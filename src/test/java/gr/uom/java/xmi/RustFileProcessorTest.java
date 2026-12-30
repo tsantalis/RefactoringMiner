@@ -1881,6 +1881,96 @@ public class RustFileProcessorTest {
 		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Inline Variable")));
 	}
 
+	//the variable is initialized with a conditional value, and its previous value moved into a closure (nushell 356e7bc0)
+	@Test
+	public void variableWithNewValueIsNotInlined() throws Exception {
+		String source = """
+				fn run(command: Command, job: Option<Job>) -> Result<Child, Error> {
+				%s    let mut child = child.map_err(|err| Error::new(err))?;
+				    child.start();
+				    Ok(child)
+				}
+				""";
+		String before = source.formatted("""
+				    let child = Foreground::spawn(command, true);
+				""".indent(4));
+		String after = source.formatted("""
+				    let spawn = || {
+				        log("spawning");
+				        Foreground::spawn(command, true)
+				    };
+				    let child = if let Some(job) = job { job.try_spawn(spawn) } else { spawn().map(Some) };
+				""".indent(4));
+		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
+		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Inline Variable\tchild")));
+	}
+
+	//the variable was declared with a tuple pattern, and its new value was assigned to another variable (pydantic 4c65dbda)
+	@Test
+	public void variableDeclaredWithTuplePatternIsNotExtracted() throws Exception {
+		String source = """
+				fn validate(&self, py: Python, state: State) -> Output {
+				%s    self.finish(state)
+				}
+				""";
+		String before = source.formatted("""
+				    let (model_dict, mut extra_dict) = self.fields(state);
+				    if self.allow_extra {
+				        extra_dict = Some(PyDict::new(py));
+				    }
+				    self.store(model_dict, extra_dict);
+				""".indent(4));
+		String after = source.formatted("""
+				    let model_dict = PyDict::new(py);
+				    self.collect(state, &model_dict);
+				""".indent(4));
+		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
+		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Extract Variable\tmodel_dict")));
+	}
+
+	//the variable is returned in both versions, only its value and the wrapping of the returned value changed (uv fcfdb197)
+	@Test
+	public void returnedVariableWithNewValueIsNotExtracted() throws Exception {
+		String before = """
+				fn convert(value: &DirectUrl) -> Result<Url, Error> {
+				    let mut url = Url::parse(value)?;
+				    url.set_fragment(None);
+				    Ok(url)
+				}
+				""";
+		String after = """
+				fn convert(value: &DirectUrl) -> Url {
+				    let mut url = value.as_url().clone();
+				    url.set_fragment(None);
+				    url
+				}
+				""";
+		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
+		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Extract Variable\turl")));
+	}
+
+	//0. is a default value like 0, passing it to an unrelated call does not inline the variable (alacritty f8d9f5f6)
+	@Test
+	public void variableWithDefaultFloatValueIsNotInlined() throws Exception {
+		String source = """
+				fn draw(canvas: &mut Canvas, end: f32) {
+				    canvas.clear();
+				%s    canvas.finish();
+				}
+				""";
+		String before = source.formatted("""
+				    let from_x = 0.;
+				    canvas.draw_line_grid(from_x, end);
+				""".indent(4));
+		String after = source.formatted("""
+				    for point in points(end) {
+				        canvas.draw_rect(0., point.y, point.x + 2., COLOR_FILL);
+				    }
+				""".indent(4));
+		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
+		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Inline Variable\tfrom_x")));
+	}
+
 	private static String text(String source, LocationInfo location) {
 		return source.substring(location.getStartOffset(), location.getEndOffset());
 	}

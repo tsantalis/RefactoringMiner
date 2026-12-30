@@ -8315,6 +8315,50 @@
   "firstEndPos" : 8573,
   "secondEndPos" : 7435
 }, {
+  "firstType" : "line_comment",
+  "secondType" : "line_comment",
+  "firstLabel" : "// TODO Ignoring VmInternal because we've got 150K of it, but is this the right thing",
+  "secondLabel" : "// TODO Ignoring VmInternal because we've got 150K of it, but is this the right thing",
+  "firstParentType" : "statements",
+  "secondParentType" : "statements",
+  "firstPos" : 7614,
+  "secondPos" : 6426,
+  "firstEndPos" : 7699,
+  "secondEndPos" : 6511
+}, {
+  "firstType" : "line_comment",
+  "secondType" : "line_comment",
+  "firstLabel" : "// to do? What's VmInternal exactly? History does not go further than",
+  "secondLabel" : "// to do? What's VmInternal exactly? History does not go further than",
+  "firstParentType" : "statements",
+  "secondParentType" : "statements",
+  "firstPos" : 7710,
+  "secondPos" : 6524,
+  "firstEndPos" : 7779,
+  "secondEndPos" : 6593
+}, {
+  "firstType" : "line_comment",
+  "secondType" : "line_comment",
+  "firstLabel" : "// https://android.googlesource.com/platform/dalvik2/+/refs/heads/master/hit/src/com/android/hit/HprofParser.java#77",
+  "secondLabel" : "// https://android.googlesource.com/platform/dalvik2/+/refs/heads/master/hit/src/com/android/hit/HprofParser.java#77",
+  "firstParentType" : "statements",
+  "secondParentType" : "statements",
+  "firstPos" : 7790,
+  "secondPos" : 6606,
+  "firstEndPos" : 7906,
+  "secondEndPos" : 6722
+}, {
+  "firstType" : "line_comment",
+  "secondType" : "line_comment",
+  "firstLabel" : "// We should log to figure out what objects VmInternal points to.",
+  "secondLabel" : "// We should log to figure out what objects VmInternal points to.",
+  "firstParentType" : "statements",
+  "secondParentType" : "statements",
+  "firstPos" : 7917,
+  "secondPos" : 6735,
+  "firstEndPos" : 7982,
+  "secondEndPos" : 6800
+}, {
   "firstType" : "when_expression",
   "secondType" : "when_expression",
   "firstLabel" : "",
@@ -8380,6 +8424,28 @@
   "secondPos" : 6826,
   "firstEndPos" : 8008,
   "secondEndPos" : 6832
+}, {
+  "firstType" : "line_comment",
+  "secondType" : "line_comment",
+  "firstLabel" : "// ThreadObject points to threads, which we need to find the thread that a JavaLocalExclusion",
+  "secondLabel" : "// ThreadObject points to threads, which we need to find the thread that a JavaLocalExclusion",
+  "firstParentType" : "when_expression",
+  "secondParentType" : "when_expression",
+  "firstPos" : 8024,
+  "secondPos" : 6850,
+  "firstEndPos" : 8117,
+  "secondEndPos" : 6943
+}, {
+  "firstType" : "line_comment",
+  "secondType" : "line_comment",
+  "firstLabel" : "// belongs to",
+  "secondLabel" : "// belongs to",
+  "firstParentType" : "when_expression",
+  "secondParentType" : "when_expression",
+  "firstPos" : 8130,
+  "secondPos" : 6958,
+  "firstEndPos" : 8143,
+  "secondEndPos" : 6971
 }, {
   "firstType" : "when_entry",
   "secondType" : "when_entry",
@@ -8831,6 +8897,17 @@
   "secondPos" : 7193,
   "firstEndPos" : 8360,
   "secondEndPos" : 7204
+}, {
+  "firstType" : "line_comment",
+  "secondType" : "line_comment",
+  "firstLabel" : "// TODO What is this and why do we care about it as a root?",
+  "secondLabel" : "// TODO What is this and why do we care about it as a root?",
+  "firstParentType" : "when_entry",
+  "secondParentType" : "when_entry",
+  "firstPos" : 8376,
+  "secondPos" : 7222,
+  "firstEndPos" : 8435,
+  "secondEndPos" : 7281
 }, {
   "firstType" : "type_test",
   "secondType" : "type_test",

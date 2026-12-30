@@ -103,8 +103,32 @@ public class UMLCommentListDiff {
 		for(Pair<UMLComment, AbstractCodeFragment> pair : mapper.getUnCommentedCode()) {
 			matchEndOfLineCommentOfCommentedCode(pair.getRight(), pair.getLeft(), remainingCommentsAfter, remainingCommentsBefore, commentedCodePairs, false);
 		}
+		List<Pair<UMLComment, UMLComment>> anonymousLambdaPairs = matchedCommentsOfAnonymousReplacedWithLambda(mapper, remainingCommentsBefore, remainingCommentsAfter);
 		init(remainingCommentsBefore, remainingCommentsAfter);
 		this.commonComments.addAll(commentedCodePairs);
+		this.commonComments.addAll(anonymousLambdaPairs);
+	}
+
+	//the comments of a lambda belong to its container, while the comments of an anonymous class belong to its operations,
+	//thus the comments of an anonymous class replaced with a lambda, or the reverse, belong to one of the two containers only, and are matched by the mapper of the two
+	private static List<Pair<UMLComment, UMLComment>> matchedCommentsOfAnonymousReplacedWithLambda(UMLOperationBodyMapper mapper, List<UMLComment> remainingCommentsBefore, List<UMLComment> remainingCommentsAfter) {
+		List<Pair<UMLComment, UMLComment>> pairs = new ArrayList<Pair<UMLComment,UMLComment>>();
+		for(UMLOperationBodyMapper lambdaMapper : mapper.getLambdaMappers()) {
+			if(lambdaMapper.getCommentListDiff() != null) {
+				for(Pair<UMLComment, UMLComment> pair : lambdaMapper.getCommentListDiff().getCommonComments()) {
+					boolean inContainer1 = mapper.getContainer1().getComments().contains(pair.getLeft());
+					boolean inContainer2 = mapper.getContainer2().getComments().contains(pair.getRight());
+					if(inContainer1 != inContainer2) {
+						boolean removedBefore = remainingCommentsBefore.remove(pair.getLeft());
+						boolean removedAfter = remainingCommentsAfter.remove(pair.getRight());
+						if(removedBefore || removedAfter) {
+							pairs.add(pair);
+						}
+					}
+				}
+			}
+		}
+		return pairs;
 	}
 
 	//the end-of-line comment of a statement commented out stays at the end of the commented code, i.e., throw new PathIsExploredException(); // XXX into // throw new PathIsExploredException(); // XXX

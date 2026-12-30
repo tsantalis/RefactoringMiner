@@ -160,7 +160,9 @@ public class UMLAttributeDiff implements UMLDocumentationDiffProvider {
 			UMLJavadocDiff diff = new UMLJavadocDiff(removedAttribute.getJavadoc(), addedAttribute.getJavadoc());
 			this.javadocDiff = Optional.of(diff);
 		}
-		this.commentListDiff = new UMLCommentListDiff(removedAttribute.getComments(), addedAttribute.getComments());
+		if(initializer1 == null || initializer2 == null) {
+			this.commentListDiff = new UMLCommentListDiff(removedAttribute.getComments(), addedAttribute.getComments());
+		}
 		if(initializer1 != null && initializer2 != null) {
 			boolean equalTypeScript = false;
 			if(initializer1.getLANG().equals(Constants.TYPESCRIPT) && initializer2.getLANG().equals(Constants.TYPESCRIPT)) {
@@ -172,6 +174,7 @@ public class UMLAttributeDiff implements UMLDocumentationDiffProvider {
 				initializerChanged = true;
 			}
 			this.mapper = new UMLOperationBodyMapper(removedAttribute, addedAttribute, classDiff, modelDiff);
+			this.commentListDiff = new UMLCommentListDiff(removedAttribute.getComments(), addedAttribute.getComments(), mapper);
 			boolean mapperContainsLambda = false;
 			for(AbstractCodeMapping mapping : mapper.getMappings()) {
 				if(mapping.getFragment1().getLambdas().size() > 0 && mapping.getFragment2().getLambdas().size() > 0) {

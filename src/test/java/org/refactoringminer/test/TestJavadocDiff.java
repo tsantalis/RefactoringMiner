@@ -14,6 +14,7 @@ import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.tuple.Pair;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.refactoringminer.api.Refactoring;
@@ -29,12 +30,92 @@ import gr.uom.java.xmi.diff.ExtractOperationRefactoring;
 import gr.uom.java.xmi.diff.InlineOperationRefactoring;
 import gr.uom.java.xmi.diff.UMLAnonymousClassDiff;
 import gr.uom.java.xmi.diff.UMLClassDiff;
+import gr.uom.java.xmi.diff.UMLCommentListDiff;
 import gr.uom.java.xmi.diff.UMLModelDiff;
 
 public class TestJavadocDiff {
 	private static final String REPOS = System.getProperty("user.dir") + "/src/test/resources/oracle/commits";
 	private static final String EXPECTED_PATH = System.getProperty("user.dir") + "/src/test/resources/mappings/";
 	
+	private static final String ANONYMOUS_CLASS = """
+			class A {
+				private static final Comparator<Type> BY_QUALITY = new Comparator<Type>() {
+					@Override
+					public int compare(Type type1, Type type2) {
+						// compares the quality
+						int comparison = Double.compare(type2.quality(), type1.quality());
+						if (comparison != 0) { // different
+							return comparison;
+						}
+						return 0;
+					}
+				};
+				void sort(List<Type> list) {
+					// before
+					Comparator<Type> c = new Comparator<Type>() {
+						@Override
+						public int compare(Type type1, Type type2) {
+							// compares the quality
+							int comparison = Double.compare(type2.quality(), type1.quality());
+							if (comparison != 0) { // different
+								return comparison;
+							}
+							return 0;
+						}
+					};
+					list.sort(c);
+				}
+			}
+			""";
+	private static final String LAMBDA = """
+			class A {
+				private static final Comparator<Type> BY_QUALITY = (type1, type2) -> {
+					// compares the quality
+					int comparison = Double.compare(type2.quality(), type1.quality());
+					if (comparison != 0) { // different
+						return comparison;
+					}
+					return 0;
+				};
+				void sort(List<Type> list) {
+					// before
+					Comparator<Type> c = (type1, type2) -> {
+						// compares the quality
+						int comparison = Double.compare(type2.quality(), type1.quality());
+						if (comparison != 0) { // different
+							return comparison;
+						}
+						return 0;
+					};
+					list.sort(c);
+				}
+			}
+			""";
+
+	//the comments of an anonymous class replaced with a lambda, or the reverse, are unchanged (issue #1284)
+	@Test
+	public void testCommentsOfAnonymousReplacedWithLambda() throws Exception {
+		assertCommentsUnchanged(ANONYMOUS_CLASS, LAMBDA);
+		assertCommentsUnchanged(LAMBDA, ANONYMOUS_CLASS);
+	}
+
+	private static void assertCommentsUnchanged(String before, String after) throws Exception {
+		UMLModel parentModel = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/A.java", before), Set.of("src"));
+		UMLModel currentModel = GitHistoryRefactoringMinerImpl.createModel(Map.of("src/A.java", after), Set.of("src"));
+		UMLClassDiff classDiff = parentModel.diff(currentModel).getCommonClassDiffList().get(0);
+		assertComments(List.of("before", "compares the quality", "different"), classDiff.getOperationBodyMapperList().get(0).getCommentListDiff());
+		assertComments(List.of("compares the quality", "different"), classDiff.getAttributeDiffList().get(0).getCommentListDiff());
+	}
+
+	private static void assertComments(List<String> expected, UMLCommentListDiff commentListDiff) {
+		Assertions.assertEquals(expected, commentListDiff.getCommonComments().stream().map(pair -> pair.getLeft().getText()).sorted().toList());
+		for(Pair<UMLComment, UMLComment> pair : commentListDiff.getCommonComments()) {
+			Assertions.assertEquals(pair.getLeft().getText(), pair.getRight().getText());
+		}
+		Assertions.assertEquals(List.of(), commentListDiff.getDeletedComments());
+		Assertions.assertEquals(List.of(), commentListDiff.getAddedComments());
+	}
+
 	@ParameterizedTest
 	@CsvSource({
 		"https://github.com/apache/cassandra.git, cb56d9fc3c773abbefa2044ce41ddbfb7717e0cb, org.apache.cassandra.repair.messages.RepairOption, parse, cassandra-cb56d9fc3c773abbefa2044ce41ddbfb7717e0cb.txt",

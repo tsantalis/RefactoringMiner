@@ -5156,46 +5156,6 @@
         "validators": "Claude"
       },
       {
-        "type": "Add Parameter",
-        "description": "Add Parameter body : &str in method private a_bare_value_is_one_completion(body &str) from class nu_cli.tests.completions.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Add Method Annotation",
-        "description": "Add Method Annotation @rstest in method private a_bare_value_is_one_completion(body &str) from class nu_cli.tests.completions.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Add Method Annotation",
-        "description": "Add Method Annotation @case::string(\"'123'\") in method private a_bare_value_is_one_completion(body &str) from class nu_cli.tests.completions.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Add Method Annotation",
-        "description": "Add Method Annotation @case::int(\"123\") in method private a_bare_value_is_one_completion(body &str) from class nu_cli.tests.completions.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
-        "type": "Remove Method Annotation",
-        "description": "Remove Method Annotation @test in method private customcompletions_invalid() from class nu_cli.tests.completions.__module__",
-        "comment": null,
-        "validation": "TP",
-        "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
-      },
-      {
         "type": "Inline Variable",
         "description": "Inline Variable expected : Vec<_> in method private custom_completer_triggers_cursor_before_word(custom_completer NuCompleter, position usize, extra Vec<&str>) from class nu_cli.tests.completions.__module__",
         "comment": null,

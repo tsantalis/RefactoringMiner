@@ -13440,6 +13440,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Variable",
+        "description": "Extract Variable error : Inferred in method private fetch_git_wheel(wheel &GitPathBuiltDist) : Result<Fetch, Error> from class uv_distribution.distribution_database.DistributionDatabase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
       }
     ]
   },

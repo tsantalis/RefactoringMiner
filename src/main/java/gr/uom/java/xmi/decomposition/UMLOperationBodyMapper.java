@@ -1235,6 +1235,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 			
+			processStatementsMovedToConditions(leaves1, leaves2, innerNodes2, parameterToArgumentMap2);
+			
 			if(container1.getBodyHashCode() != container2.getBodyHashCode() && containsCallToExtractedMethod) {
 				Set<String> statementsOfCalledAddedOperations = null;
 				for(Iterator<AbstractCodeMapping> mappingIterator = this.mappings.iterator(); mappingIterator.hasNext();) {
@@ -6642,14 +6644,96 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 	}
 
+	//match the statements from T1 with the conditions of the unmatched if statements from T2,
+	//i.e., out.insert(column, value); -> if let Some(previous) = out.insert(column.clone(), value) { … } (nushell 60c9ed74)
+	private void processStatementsMovedToConditions(List<AbstractCodeFragment> leaves1, List<AbstractCodeFragment> leaves2, List<CompositeStatementObject> innerNodes2,
+			Map<String, String> parameterToArgumentMap2) throws RefactoringMinerTimedOutException {
+		List<AbstractExpression> conditions2 = new ArrayList<>();
+		for(CompositeStatementObject composite : innerNodes2) {
+			if(composite.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT)) {
+				for(AbstractExpression expression : composite.getExpressions()) {
+					argumentization.argumentize(expression, parameterToArgumentMap2);
+					conditions2.add(expression);
+				}
+			}
+		}
+		List<AbstractCodeFragment> statements1 = new ArrayList<>();
+		for(AbstractCodeFragment leaf : leaves1) {
+			if(leaf.getLocationInfo().getCodeElementType().equals(CodeElementType.EXPRESSION_STATEMENT) && !isParentLeaf(leaf)) {
+				statements1.add(leaf);
+			}
+		}
+		//a statement matched only with the value of a variable is matched with the condition using the variable,
+		//i.e., out.insert(col, val); -> let name = if ok { … } else { col }; if let Some(previous) = out.insert(name.clone(), val) { … }
+		List<AbstractCodeMapping> valueMappings = new ArrayList<>();
+		for(AbstractCodeMapping mapping : mappings) {
+			if(mapping.getFragment1().getLocationInfo().getCodeElementType().equals(CodeElementType.EXPRESSION_STATEMENT) && mapping.getFragment2().isBlockTailExpression() &&
+					valueOfVariableUsedInConditions(mapping.getFragment2(), leaves2, conditions2)) {
+				valueMappings.add(mapping);
+			}
+		}
+		for(AbstractCodeMapping mapping : valueMappings) {
+			removeMapping(mapping);
+			statements1.add(mapping.getFragment1());
+		}
+		conditions2.removeIf(condition -> statements1.stream().noneMatch(statement -> commonCall(statement, condition)));
+		List<AbstractCodeFragment> unmatched1 = new ArrayList<>(statements1);
+		int numberOfMappings = mappings.size();
+		processLeaves(unmatched1, conditions2, new LinkedHashMap<String, String>(), false);
+		leaves1.removeIf(leaf -> statements1.contains(leaf) && !unmatched1.contains(leaf));
+		List<AbstractCodeMapping> newMappings = new ArrayList<>(mappings);
+		for(int i = numberOfMappings; i < newMappings.size(); i++) {
+			newMappings.get(i).temporaryVariableAssignment(refactorings, leaves2, parentMapper != null);
+		}
+		for(AbstractCodeMapping mapping : valueMappings) {
+			if(unmatched1.contains(mapping.getFragment1())) {
+				addMapping(mapping);
+			}
+		}
+	}
+
+	private static boolean commonCall(AbstractCodeFragment statement, AbstractCodeFragment condition) {
+		for(AbstractCall call1 : statement.getMethodInvocations()) {
+			for(AbstractCall call2 : condition.getMethodInvocations()) {
+				if(call1.identicalName(call2)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static boolean valueOfVariableUsedInConditions(AbstractCodeFragment value, List<AbstractCodeFragment> leaves, List<AbstractExpression> conditions) {
+		for(AbstractCodeFragment leaf : leaves) {
+			CompositeStatementObject composite = valueComposite(leaf);
+			if(composite != null && composite.getBranchValues().contains(value)) {
+				for(AbstractExpression condition : conditions) {
+					for(LeafExpression variable : condition.getVariables()) {
+						if(leaf.getVariableDeclaration(variable.getString()) != null) {
+							return true;
+						}
+					}
+				}
+			}
+		}
+		return false;
+	}
+
 	//the leaf containing the entire statement of the composite before it
 	private static boolean isParentLeaf(AbstractCodeFragment leaf) {
+		return valueComposite(leaf) != null;
+	}
+
+	//the composite, whose value is used by the leaf after it, i.e., the if of let x = if ok { a } else { b };
+	protected static CompositeStatementObject valueComposite(AbstractCodeFragment leaf) {
 		if(leaf.getParent() != null) {
 			List<AbstractStatement> statements = leaf.getParent().getStatements();
 			int index = statements.indexOf(leaf);
-			return index > 0 && statements.get(index-1) instanceof CompositeStatementObject composite && leaf.equals(parentLeaf(composite));
+			if(index > 0 && statements.get(index-1) instanceof CompositeStatementObject composite && leaf.equals(parentLeaf(composite))) {
+				return composite;
+			}
 		}
-		return false;
+		return null;
 	}
 
 	private static AbstractCodeFragment parentLeaf(CompositeStatementObject composite) {

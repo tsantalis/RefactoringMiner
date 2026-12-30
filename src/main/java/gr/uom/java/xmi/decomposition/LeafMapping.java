@@ -807,7 +807,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				if(identicalWhenEntry1 != identicalWhenEntry2) {
 					return identicalWhenEntry1 ? -1 : 1;
 				}
-				if(this.identicalFragments() && o.identicalFragments()) {
+				if((this.identicalFragments() && o.identicalFragments()) || this.sameChangeInCopies(o)) {
 					int surroundingCode = this.compareSurroundingCode(o);
 					if(surroundingCode != 0) {
 						return surroundingCode;
@@ -1336,6 +1336,14 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				isUnderElseBranch(fragment1) == isUnderElseBranch(fragment2) &&
 				parent1.getLocationInfo().getCodeElementType().equals(parent2.getLocationInfo().getCodeElementType()) &&
 				parent1.getString().equals(parent2.getString());
+	}
+
+	//the mappings make the same change to copies of a statement, i.e., out.insert(column, value); -> out.insert(column.clone(), value) (nushell 60c9ed74)
+	//An assignment follows its variable, and not the code surrounding it, i.e., int pos = getCursorPosition(); moved out of its if (jline2 1eb3b624),
+	//and dir2 = transform.up.normalized; -> secondDirection = transform.up.normalized; (VRTK d4fb9fcd)
+	private boolean sameChangeInCopies(LeafMapping o) {
+		return assignedVariable(getFragment1()) == null &&
+				getFragment1().getString().equals(o.getFragment1().getString()) && getFragment2().getString().equals(o.getFragment2().getString());
 	}
 
 	boolean identicalFragments() {

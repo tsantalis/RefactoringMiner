@@ -808,7 +808,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 							}
 						}
 					}
-					else if(initializer != null && initializer.toString().equals(before)) {
+					else if(initializer != null && (initializer.toString().equals(before) || branchValue(statement, before) != null)) {
 						ExtractVariableRefactoring ref = new ExtractVariableRefactoring(declaration, operation1, operation2, insideExtractedOrInlinedMethod);
 						addSubExpressionMappingsForExtract(initializer, before, ref, replacement);
 						processExtractVariableRefactoring(ref, refactorings);
@@ -870,6 +870,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 							overlappingExtractVariable(initializer, before, nonMappedLeavesT2, insideExtractedOrInlinedMethod, refactorings) ||
 							initializer.toString().equals("(" + declaration.getType() + ")" + before) ||
 							ternaryMatch(initializer, before) ||
+							branchValue(statement, before) != null ||
 							matchWithEnclosingRenames(before, initializer.getString(), enclosingRenames(this, currentMappings)) ||
 							callChainMatch(initializer, before) ||
 							fieldAccessReplacedWithGetter(initializer, before) ||
@@ -2113,6 +2114,20 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			return initializer.toString().equals(replacedExpression + "!");
 		}
 		return false;
+	}
+
+	//the replaced expression is the value of a branch of the composite initializing the variable, i.e., col of let name = if ok { format!("{column}_{col}") } else { col };
+	private static AbstractExpression branchValue(AbstractCodeFragment statement, String replacedExpression) {
+		CompositeStatementObject composite = UMLOperationBodyMapper.valueComposite(statement);
+		//the replaced variable with the name of the declared one is its old version, i.e., record -> record.item of let record = if let Some(record) = arg { record } else { … }; (nushell 7b893cba)
+		if(composite != null && statement.getVariableDeclaration(replacedExpression) == null) {
+			for(AbstractExpression value : composite.getBranchValues()) {
+				if(value.getString().strip().equals(replacedExpression)) {
+					return value;
+				}
+			}
+		}
+		return null;
 	}
 
 	private boolean ternaryMatch(AbstractExpression initializer, String replacedExpression) {

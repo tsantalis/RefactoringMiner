@@ -1286,6 +1286,50 @@
   "firstEndPos" : 1429,
   "secondEndPos" : 1375
 }, {
+  "firstType" : "navigation_expression",
+  "secondType" : "navigation_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "call_expression",
+  "secondParentType" : "call_expression",
+  "firstPos" : 1439,
+  "secondPos" : 1445,
+  "firstEndPos" : 1450,
+  "secondEndPos" : 1456
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "latch",
+  "secondLabel" : "latch",
+  "firstParentType" : "navigation_expression",
+  "secondParentType" : "navigation_expression",
+  "firstPos" : 1439,
+  "secondPos" : 1445,
+  "firstEndPos" : 1444,
+  "secondEndPos" : 1450
+}, {
+  "firstType" : "navigation_suffix",
+  "secondType" : "navigation_suffix",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "navigation_expression",
+  "secondParentType" : "navigation_expression",
+  "firstPos" : 1444,
+  "secondPos" : 1450,
+  "firstEndPos" : 1450,
+  "secondEndPos" : 1456
+}, {
+  "firstType" : "simple_identifier",
+  "secondType" : "simple_identifier",
+  "firstLabel" : "await",
+  "secondLabel" : "await",
+  "firstParentType" : "navigation_suffix",
+  "secondParentType" : "navigation_suffix",
+  "firstPos" : 1445,
+  "secondPos" : 1451,
+  "firstEndPos" : 1450,
+  "secondEndPos" : 1456
+}, {
   "firstType" : "constructor_invocation",
   "secondType" : "constructor_invocation",
   "firstLabel" : "",

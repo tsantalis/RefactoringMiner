@@ -295,6 +295,8 @@ public enum Constants {
 	public static final String RUST_UNIT_LET = "let () = ";
 	//the Rust condition handling only the error of its value, i.e., if let Err(e) = task_repo::set_bookmark(id, &bookmark)
 	public static final String RUST_LET_ERROR = "let Err(";
+	//the Rust let of a statement or condition, i.e., if let Some(previous) = out.insert(name, value)
+	public static final String RUST_LET = "let ";
 	private static final String MUTABLE_REFERENCE = "&mut ";
 	//the macro of the Rust standard library that selects code by configuration, i.e., cfg_select! { unix => { … } _ => { … } }
 	public static final String CFG_SELECT = "cfg_select";

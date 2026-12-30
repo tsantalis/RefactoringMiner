@@ -5743,7 +5743,8 @@ public class StringBasedHeuristics {
 								refactorings.add(invert);
 							}
 						}
-						else {
+						//a call statement is not a conditional, i.e., latch.await(2, TimeUnit.SECONDS) -> if(!latch.await(time, timeUnit)) (architecture-samples 515e82c9)
+						else if(!(statement2 instanceof AbstractExpression && statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.EXPRESSION_STATEMENT))) {
 							InvertConditionRefactoring invert = new InvertConditionRefactoring(statement1, statement2, container1, container2);
 							refactorings.add(invert);
 						}

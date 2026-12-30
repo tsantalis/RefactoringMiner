@@ -691,6 +691,13 @@
         "detectionTools": "RefactoringMiner",
         "validators": null
     }, {
+        "type": "Rename Method",
+        "description": "Rename Method public getValue(liveData LiveData<T>) : T renamed to public LiveData<T>.awaitNextValue(time Long, timeUnit TimeUnit) : T in class com.example.android.architecture.blueprints.todoapp.LiveDataTestUtil.module",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+    }, {
         "type": "Rename Class",
         "description": "Rename Class com.example.android.architecture.blueprints.todoapp.LiveDataTestUtil renamed to com.example.android.architecture.blueprints.todoapp.LiveDataTestUtil.module",
         "comment": null,

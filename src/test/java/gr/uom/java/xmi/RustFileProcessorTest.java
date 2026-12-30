@@ -1784,6 +1784,46 @@ public class RustFileProcessorTest {
 		assertTrue(refactorings.stream().noneMatch(refactoring -> refactoring.startsWith("Extract Variable")), refactorings.toString());
 	}
 
+	private static final String BRANCHES = """
+			fn flat(out: &mut Map, kept: &Set, row: Row, column: &str) -> Table {
+			    for (col, val) in row.into_iter() {
+			        if out.contains_key(&col) || kept.contains(&col) {
+			            out.insert(format!("{column}_{col}"), val);
+			        } else {
+			            out.insert(col, val);
+			        }
+			    }
+			    finish(out)
+			}
+			""";
+
+	private static String nameOfBranches(String use) {
+		return """
+				fn flat(out: &mut Map, kept: &Set, row: Row, column: &str) -> Table {
+				    for (col, val) in row.into_iter() {
+				        let name = if out.contains_key(&col) || kept.contains(&col) {
+				            format!("{column}_{col}")
+				        } else {
+				            col
+				        };
+				        %s
+				    }
+				    finish(out)
+				}
+				""".formatted(use);
+	}
+
+	//the arguments of the calls of two branches are the values of the variable used by a single call, which is a statement or the value checked by a condition
+	@Test
+	public void valuesOfBranchesAreExtractedToVariable() throws Exception {
+		List<String> expected = List.of("Extract Variable\tname : Inferred in method private flat(out &mut Map, kept &Set, row Row, column &str) : Table from class geo.shapes.__module__");
+		assertEquals(expected, refactorings(Map.of(FILE, BRANCHES), Map.of(FILE, nameOfBranches("out.insert(name, val);"))));
+		assertEquals(expected, refactorings(Map.of(FILE, BRANCHES), Map.of(FILE, nameOfBranches("out.insert(name.clone(), val);"))));
+		assertEquals(expected, refactorings(Map.of(FILE, BRANCHES), Map.of(FILE, nameOfBranches("if let Some(previous) = out.insert(name.clone(), val) { return twice(name, previous); }"))));
+		//the variable is not used
+		assertEquals(List.of(), refactorings(Map.of(FILE, BRANCHES), Map.of(FILE, nameOfBranches("out.clear();"))));
+	}
+
 	private static String text(String source, LocationInfo location) {
 		return source.substring(location.getStartOffset(), location.getEndOffset());
 	}

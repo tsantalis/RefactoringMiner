@@ -242,6 +242,23 @@ public class CompositeStatementObject extends AbstractStatement {
 		return tailExpression;
 	}
 
+	//the tail expressions of the branches of a composite used as a value, i.e., a and b of let x = if ok { a } else { b };
+	public List<AbstractExpression> getBranchValues() {
+		if(tailExpression != null) {
+			return List.of(tailExpression);
+		}
+		//the value of a block without tail expression is that of its last statement, i.e., { let y = 1; if ok { a } else { b } }
+		boolean block = getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK);
+		List<AbstractStatement> branches = block && !statementList.isEmpty() ? List.of(statementList.get(statementList.size()-1)) : statementList;
+		List<AbstractExpression> values = new ArrayList<>();
+		for(AbstractStatement branch : branches) {
+			if(branch instanceof CompositeStatementObject composite) {
+				values.addAll(composite.getBranchValues());
+			}
+		}
+		return values;
+	}
+
 	//the statements of the composite followed by its tail expression, i.e., the content of a block
 	public List<? extends AbstractCodeFragment> getChildren() {
 		if(tailExpression == null) {

@@ -200,6 +200,16 @@ public class ReplacementAlgorithm {
 	}
 
 	//the variable initialized with the other call is inlined as the first call of a chain, i.e., List<String> altNames = getSubjectAltNames(certificate, ALT_DNS_NAME) and return getSubjectAltNames(certificate, ALT_DNS_NAME).any {...}
+	//the call of a Rust statement, whose ignored value is checked by a condition in the other version,
+	//i.e., out.insert(column, value); -> if let Some(previous) = out.insert(column.clone(), value) { … } (nushell 60c9ed74)
+	private static AbstractCall callCheckedByLetCondition(AbstractCodeFragment condition, AbstractCodeFragment statement) {
+		if(condition.getLANG().equals(Constants.RUST) && condition.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT_CONDITION) && condition.getString().startsWith(Constants.RUST_LET) &&
+				statement.getLocationInfo().getCodeElementType().equals(CodeElementType.EXPRESSION_STATEMENT)) {
+			return coveringCall(condition, initializer(condition));
+		}
+		return null;
+	}
+
 	private static AbstractCall inlinedVariableInitializer(AbstractCodeFragment statement, AbstractCall invocationCoveringTheEntireStatement, AbstractCall otherInvocationCoveringTheEntireStatement) {
 		if(invocationCoveringTheEntireStatement != null && otherInvocationCoveringTheEntireStatement != null &&
 				otherInvocationCoveringTheEntireStatement.getCoverage().equals(StatementCoverageType.VARIABLE_DECLARATION_INITIALIZER_CALL) &&
@@ -1035,6 +1045,12 @@ public class ReplacementAlgorithm {
 			}
 			invocationCoveringEntireFragment1 = statement1.invocationCoveringEntireFragment();
 			invocationCoveringEntireFragment2 = statement2.invocationCoveringEntireFragment();
+			if(invocationCoveringEntireFragment1 == null) {
+				invocationCoveringEntireFragment1 = callCheckedByLetCondition(statement1, statement2);
+			}
+			if(invocationCoveringEntireFragment2 == null) {
+				invocationCoveringEntireFragment2 = callCheckedByLetCondition(statement2, statement1);
+			}
 			invocationCoveringTheEntireStatement1 = inlinedVariableInitializer(statement1, invocationCoveringEntireFragment1, invocationCoveringEntireFragment2);
 			invocationCoveringTheEntireStatement2 = inlinedVariableInitializer(statement2, invocationCoveringEntireFragment2, invocationCoveringEntireFragment1);
 			assignmentInvocationCoveringTheEntireStatement1 = invocationCoveringTheEntireStatement1 == null ? statement1.assignmentInvocationCoveringEntireStatement() : invocationCoveringTheEntireStatement1;

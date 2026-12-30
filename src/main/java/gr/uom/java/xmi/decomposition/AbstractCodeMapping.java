@@ -720,6 +720,10 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			if(!insideExtractedOrInlinedMethod && !declaration.getScope().subsumes(this.getFragment2().getLocationInfo())) {
 				continue;
 			}
+			//the variable already exists in the statement, i.e., in the body of a lambda
+			if(getFragment1().declaresVariableWithSameInitializer(declaration)) {
+				continue;
+			}
 			Set<Replacement> replacements = new LinkedHashSet<>();
 			for(UMLOperationBodyMapper lambdaMapper : lambdaMappers) {
 				for(AbstractCodeMapping mapping : lambdaMapper.getMappings()) {
@@ -1328,6 +1332,10 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			//unless the declaration is nested in the statement, i.e., in the body of an anonymous class or lambda of the statement, or the language has function-scoped variables (Python)
 			if(!insideExtractedOrInlinedMethod && !LANG1.equals(Constants.PYTHON) && !declaration.getScope().subsumes(this.getFragment1().getLocationInfo()) &&
 					!this.getFragment1().getLocationInfo().subsumes(declaration.getLocationInfo())) {
+				continue;
+			}
+			//the variable still exists in the statement, i.e., in the body of a lambda
+			if(getFragment2().declaresVariableWithSameInitializer(declaration)) {
 				continue;
 			}
 			Set<Replacement> replacements = new LinkedHashSet<>();
@@ -2407,7 +2415,9 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 			List<VariableDeclaration> variableDeclarations = leaf2.getVariableDeclarations();
 			if(variableDeclarations.size() == 1) {
 				VariableDeclaration variableDeclaration = variableDeclarations.get(0);
-				if(variableDeclaration.getInitializer() != null && initializer.findExpression(variableDeclaration.getVariableName()).size() > 0) {
+				//a variable initialized with the variable it shadows does not refer to itself, i.e., let closure = eval(closure);
+				if(variableDeclaration.getInitializer() != null && variableDeclaration.getInitializer() != initializer &&
+						initializer.findExpression(variableDeclaration.getVariableName()).size() > 0) {
 					List<LeafExpression> leafExpressions1 = getFragment1().findExpression(input);
 					if(leafExpressions1.size() > 0 && variableDeclaration.getInitializer().findExpression(input).size() > 0 && !variableDeclaration.getVariableName().equals(input)) {
 						ExtractVariableRefactoring ref = new ExtractVariableRefactoring(variableDeclaration, operation1, operation2, insideExtractedOrInlinedMethod);

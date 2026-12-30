@@ -1931,7 +1931,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				if(initializer != null && !StringBasedHeuristics.isFilledLater(declaration, LANG2) && (initializer.getMethodInvocations().size() > 0 || initializer.getCreations().size() > 0 || initializer.getTypeLiterals().size() > 0 ||
 						initializer.getStringLiterals().size() > 0 || initializer.getCastExpressions().size() > 0 || initializer.getLambdas().size() > 0 || initializer.getInstanceofExpressions().size() > 0 || (initializer.getNumberLiterals().size() > 0 && !isDefaultValue(initializer.getString(), LANG2)))) {
 					for(AbstractCodeFragment nonMappedLeaf1 : nonMappedLeavesT1) {
-						boolean matchingVariableDeclaration = false;
+						boolean matchingVariableDeclaration = nonMappedLeaf1.declaresVariableWithSameInitializer(declaration);
 						List<VariableDeclaration> declarations1 = nonMappedLeaf1.getVariableDeclarations();
 						for(VariableDeclaration declaration1 : declarations1) {
 							if(declaration1.getVariableName().equals(declaration.getVariableName()) && declaration1.equalType(declaration)) {
@@ -2102,7 +2102,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						initializer.getStringLiterals().size() > 0 || initializer.getCastExpressions().size() > 0 || initializer.getLambdas().size() > 0 || initializer.getInstanceofExpressions().size() > 0 || (initializer.getNumberLiterals().size() > 0 && !isDefaultValue(initializer.getString(), LANG1)))) {
 					List<Pair<AbstractCodeMapping, Replacement>> renames = variableRenamesInInitializer(initializer);
 					for(AbstractCodeFragment nonMappedLeaf2 : nonMappedLeavesT2) {
-						boolean matchingVariableDeclaration = false;
+						boolean matchingVariableDeclaration = nonMappedLeaf2.declaresVariableWithSameInitializer(declaration);
 						List<VariableDeclaration> declarations2 = nonMappedLeaf2.getVariableDeclarations();
 						for(VariableDeclaration declaration2 : declarations2) {
 							if(declaration2.getVariableName().equals(declaration.getVariableName()) && declaration2.equalType(declaration)) {
@@ -10277,7 +10277,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 				}
 				for(AbstractCodeMapping leafMapping : parentMapper.getMappings()) {
-					if(leafMapping instanceof LeafMapping && leafMapping.getFragment2().getVariableDeclaration(r.getAfter()) != null &&
+					if(leafMapping instanceof LeafMapping && leafMapping.getFragment2().getVariableDeclaration(r.getAfter()) != null && !mapping.getFragment2().equals(leafMapping.getFragment2()) &&
 							leafMapping.getFragment1().getVariableDeclaration(r.getAfter()) == null && leafMapping.getFragment2().getVariableDeclarations().size() == 1) {
 						int refactoringCount = mapping.getRefactorings().size();
 						mapping.temporaryVariableAssignment(leafMapping.getFragment2(), leaves2, classDiff, parentMapper != null, mappings);

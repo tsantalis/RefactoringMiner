@@ -113,6 +113,24 @@ public abstract class AbstractCodeFragment implements LocationInfoProvider {
 	public abstract VariableDeclaration searchVariableDeclaration(String variableName);
 	public abstract VariableDeclaration getVariableDeclaration(String variableName);
 
+	//the fragment, or a statement in the body of one of its lambdas, declares the same variable with the same initializer
+	public boolean declaresVariableWithSameInitializer(VariableDeclaration variable) {
+		if(variable.getInitializer() == null) {
+			return false;
+		}
+		List<VariableDeclaration> declarations = new ArrayList<>(getVariableDeclarations());
+		for(LambdaExpressionObject lambda : getLambdas()) {
+			declarations.addAll(lambda.getAllVariableDeclarations());
+		}
+		for(VariableDeclaration declaration : declarations) {
+			if(declaration.getVariableName().equals(variable.getVariableName()) && declaration.getInitializer() != null &&
+					declaration.getInitializer().getString().equals(variable.getInitializer().getString())) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public List<LeafExpression> findExpression(String s) {
 		Set<LocationInfo> locations = new HashSet<>();
 		List<LeafExpression> matchingExpressions = new ArrayList<>();

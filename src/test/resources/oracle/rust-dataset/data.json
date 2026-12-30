@@ -7696,6 +7696,22 @@
         "validators": "Claude"
       },
       {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter item : &Value to value : &'v Value in method private build_cell(value &'v Value, cfg &Cfg<'_>, kind CellKind, width usize) : Cell<'v> from class nu_table.types.expanded.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type item : &Value to value : &'v Value in method private build_cell(value &'v Value, cfg &Cfg<'_>, kind CellKind, width usize) : Cell<'v> from class nu_table.types.expanded.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Claude"
+      },
+      {
         "type": "Change Parameter Type",
         "description": "Change Parameter Type cfg : Cfg<'_> to cfg : &Cfg<'_> in method private build_cell(value &'v Value, cfg &Cfg<'_>, kind CellKind, width usize) : Cell<'v> from class nu_table.types.expanded.__module__",
         "comment": null,

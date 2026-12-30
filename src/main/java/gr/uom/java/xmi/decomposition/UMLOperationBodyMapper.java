@@ -1215,8 +1215,12 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					mappingHashcodesT2.remove(mapping.getFragment2().hashCode());
 				}
 			}
+			//the text of let layout = match value { … }; is that of its match, whose own expressions are matched as the ones of a composite
+			List<AbstractCodeFragment> candidates2 = leaves2.stream().filter(leaf -> !isParentLeaf(leaf)).toList();
+			List<AbstractCodeFragment> unmatched2 = new ArrayList<>(candidates2);
 			int numberOfMappings = mappings.size();
-			processLeaves(expressionsT1, leaves2, parameterToArgumentMap2, false);
+			processLeaves(expressionsT1, unmatched2, parameterToArgumentMap2, false);
+			leaves2.removeIf(leaf -> candidates2.contains(leaf) && !unmatched2.contains(leaf));
 			List<AbstractCodeMapping> mappings = new ArrayList<>(this.mappings);
 			for(int i = numberOfMappings; i < mappings.size(); i++) {
 				AbstractCodeMapping m = mappings.get(i);
@@ -3473,6 +3477,11 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			//a variable declared in the body of the child method hides the variable of this method with the same name,
 			//i.e., const cardStyle = ... in both renderStatusCard and its caller NextClassModal
 			if(declaredInBody(statement, mapper.getContainer2())) {
+				continue;
+			}
+			//the parameter of the child method is not the variable with the same name, whose scope does not include the call,
+			//i.e., the parameter name of push_unique(record, col, val), and let name = ... in another loop of its caller (nushell 60c9ed74)
+			if(mapper.getOperationInvocation() != null && statement.getVariableDeclarations().stream().noneMatch(declaration -> declaration.getScope().subsumes(mapper.getOperationInvocation().getLocationInfo()))) {
 				continue;
 			}
 			for(AbstractCodeMapping mapping : mapper.getMappings()) {
@@ -6631,6 +6640,16 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 		}
+	}
+
+	//the leaf containing the entire statement of the composite before it
+	private static boolean isParentLeaf(AbstractCodeFragment leaf) {
+		if(leaf.getParent() != null) {
+			List<AbstractStatement> statements = leaf.getParent().getStatements();
+			int index = statements.indexOf(leaf);
+			return index > 0 && statements.get(index-1) instanceof CompositeStatementObject composite && leaf.equals(parentLeaf(composite));
+		}
+		return false;
 	}
 
 	private static AbstractCodeFragment parentLeaf(CompositeStatementObject composite) {

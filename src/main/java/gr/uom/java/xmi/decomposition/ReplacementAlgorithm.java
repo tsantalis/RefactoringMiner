@@ -26,6 +26,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang3.tuple.Pair;
+import org.apache.commons.lang3.StringUtils;
 import org.refactoringminer.api.Refactoring;
 import org.refactoringminer.api.RefactoringMinerTimedOutException;
 import org.refactoringminer.util.PathFileUtils;
@@ -603,6 +604,75 @@ public class ReplacementAlgorithm {
 		}
 	}
 
+	//the variable of a declaration replaced with the variables destructured from its initializer, or the reverse, before the other replacements, which are those of the initializers,
+	//i.e., let value = clean(item, cfg.config); -> let (text, style) = clean(item, config);
+	private static void replaceVariableWithDestructuredVariables(AbstractCodeFragment statement1, AbstractCodeFragment statement2, ReplacementInfo replacementInfo, Set<String> variables1, Set<String> variables2) {
+		if(!(destructuresInitializer(statement1) && declaresVariableWithInitializer(statement2)) && !(declaresVariableWithInitializer(statement1) && destructuresInitializer(statement2))) {
+			return;
+		}
+		int index1 = statement1.getString().indexOf(statement1.getLANG().ASSIGNMENT);
+		int index2 = statement2.getString().indexOf(statement2.getLANG().ASSIGNMENT);
+		if(index1 == -1 || index2 == -1) {
+			return;
+		}
+		String declaration1 = statement1.getString().substring(0, index1);
+		String declaration2 = statement2.getString().substring(0, index2);
+		String argumentized1 = replacementInfo.getArgumentizedString1();
+		if(argumentized1.startsWith(declaration1) && sameInitializerCall(statement1, statement2)) {
+			String initializer1 = argumentized1.substring(index1);
+			String initializer2 = statement2.getString().substring(index2);
+			replacementInfo.setArgumentizedString1(declaration2 + initializer1);
+			replacementInfo.addReplacement(new Replacement(declaration1, declaration2, ReplacementType.VARIABLE_DECLARATION));
+			//a variable used in its own initializer, i.e., let value = wrap(value);, is still replaced there
+			variables1.removeIf(variable -> variableNames(statement1).contains(variable) && !ReplacementUtil.contains(initializer1, variable));
+			variables2.removeIf(variable -> variableNames(statement2).contains(variable) && !ReplacementUtil.contains(initializer2, variable));
+		}
+	}
+
+	//the variables of a destructuring declaration have no initializer of their own, since the initializer is of the whole pattern
+	private static boolean destructuresInitializer(AbstractCodeFragment statement) {
+		List<VariableDeclaration> declarations = statement.getVariableDeclarations();
+		return statement.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT) &&
+				declarations.size() > 1 && declarations.stream().allMatch(declaration -> declaration.getInitializer() == null);
+	}
+
+	private static boolean declaresVariableWithInitializer(AbstractCodeFragment statement) {
+		List<VariableDeclaration> declarations = statement.getVariableDeclarations();
+		return statement.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT) &&
+				declarations.size() == 1 && declarations.get(0).getInitializer() != null;
+	}
+
+	private static boolean sameInitializerCall(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		String initializer1 = initializer(statement1);
+		String initializer2 = initializer(statement2);
+		if(initializer1.equals(initializer2)) {
+			return true;
+		}
+		AbstractCall call1 = coveringCall(statement1, initializer1);
+		AbstractCall call2 = coveringCall(statement2, initializer2);
+		return call1 != null && call2 != null && call1.getName().equals(call2.getName());
+	}
+
+	//clean(item) of let (text, style) = clean(item)?; and const { text, style } = await clean(item);
+	private static String initializer(AbstractCodeFragment statement) {
+		Constants LANG = statement.getLANG();
+		String initializer = statement.getString().substring(statement.getString().indexOf(LANG.ASSIGNMENT) + LANG.ASSIGNMENT.length()).trim();
+		initializer = StringUtils.removeEnd(initializer, LANG.STATEMENT_TERMINATION.trim());
+		if(LANG.equals(Constants.RUST)) {
+			initializer = StringUtils.removeEnd(initializer, Constants.RUST_TRY);
+		}
+		return StringUtils.removeStart(initializer, AbstractCodeFragment.AWAIT);
+	}
+
+	private static AbstractCall coveringCall(AbstractCodeFragment statement, String expression) {
+		for(AbstractCall call : statement.getMethodInvocations()) {
+			if(call.getString().equals(expression)) {
+				return call;
+			}
+		}
+		return null;
+	}
+
 	//the statement itself or its closest enclosing enhanced for loop
 	private static CompositeStatementObject enclosingEnhancedFor(AbstractCodeFragment statement) {
 		AbstractCodeFragment current = statement;
@@ -657,10 +727,6 @@ public class ReplacementAlgorithm {
 	//a variable replaced with the variables destructured from its initializer, which were used as its members, or the reverse,
 	//i.e., let envelope = read_frame(&mut stream)?; -> let (token, request) = read_envelope(&mut stream)?; with envelope.token -> token and envelope.request -> request
 	private static Set<Replacement> variableReplacedWithDestructuredMembers(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
-		if(!statement1.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT) ||
-				!statement2.getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT)) {
-			return Set.of();
-		}
 		boolean split = destructuredFromInitializer(statement2, statement1);
 		if(!split && !destructuredFromInitializer(statement1, statement2)) {
 			return Set.of();
@@ -682,13 +748,12 @@ public class ReplacementAlgorithm {
 		return replacements;
 	}
 
-	//the variables of a destructuring declaration have no initializer of their own, since the initializer is of the whole pattern
 	private static boolean destructuredFromInitializer(AbstractCodeFragment destructuringStatement, AbstractCodeFragment variableStatement) {
-		List<VariableDeclaration> destructured = destructuringStatement.getVariableDeclarations();
-		List<VariableDeclaration> variables = variableStatement.getVariableDeclarations();
-		return destructured.size() > 1 && destructured.stream().allMatch(declaration -> declaration.getInitializer() == null) &&
-				variables.size() == 1 && variables.get(0).getInitializer() != null &&
-				allUsedAsMembers(variableNames(destructuringStatement), variables.get(0).getVariableName(), variables.get(0).getStatementsInScopeUsingVariable());
+		if(!destructuresInitializer(destructuringStatement) || !declaresVariableWithInitializer(variableStatement)) {
+			return false;
+		}
+		VariableDeclaration variable = variableStatement.getVariableDeclarations().get(0);
+		return allUsedAsMembers(variableNames(destructuringStatement), variable.getVariableName(), variable.getStatementsInScopeUsingVariable());
 	}
 
 	private static boolean isInitializedWith(AbstractCodeFragment destructuringStatement, String initializer) {
@@ -1714,6 +1779,7 @@ public class ReplacementAlgorithm {
 			//the destructuring declaration of a loop replaced with a variable having the destructured variables as its members, and the destructured variables with the members, before the other replacements,
 			//i.e., for (auto& [config, executable] : results) {... executable.ok() ...} -> for (auto& result : results) {... result.executable.ok() ...}
 			replaceDestructuredVariablesWithMembers(statement1, statement2, replacementInfo, variables1, variables2);
+			replaceVariableWithDestructuredVariables(statement1, statement2, replacementInfo, variables1, variables2);
 	
 			if(LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN)) {
 				//the Java contains calls replaced with the Kotlin in/!in checks before the other replacements, i.e., !c.contains(x) -> x !in c,

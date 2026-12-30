@@ -21,7 +21,7 @@ import gr.uom.java.xmi.diff.CodeRange;
 import gr.uom.java.xmi.diff.UMLAbstractClassDiff;
 
 public abstract class AbstractCodeFragment implements LocationInfoProvider {
-	private static final String AWAIT = "await ";
+	protected static final String AWAIT = "await ";
 	private int depth;
 	private int index;
 	//the call covering the entire fragment, computed once, as the string and the calls of a fragment are set by its constructor,

@@ -1719,6 +1719,71 @@ public class RustFileProcessorTest {
 		assertTrue(refactorings.stream().noneMatch(refactoring -> refactoring.startsWith("Move Method")), refactorings.toString());
 	}
 
+	//the variable of a declaration replaced with the variables destructured from the same call is not renamed to one of them, also when the arguments are extracted
+	@Test
+	public void variableReplacedWithDestructuredVariables() throws Exception {
+		String before = """
+				fn build(item: &Value, cfg: &Cfg) -> Cell {
+				    if is_limit_reached(cfg) {
+				        let value = to_clean_string(item, cfg.opts.config);
+				        return styled(wrap(value, cfg));
+				    }
+				    expand(item)
+				}
+				""";
+		String after = """
+				fn build(item: &Value, cfg: &Cfg) -> Cell {
+				    let config = cfg.opts.config;
+				    if is_limit_reached(cfg) {
+				        let (text, style) = to_clean_string(item, config);
+				        return Cell::Text(text, style);
+				    }
+				    expand(item)
+				}
+				""";
+		String method = " in method private build(item &Value, cfg &Cfg) : Cell from class geo.shapes.__module__";
+		assertEquals(List.of("Extract Variable\tconfig : Inferred" + method), refactorings(Map.of(FILE, before), Map.of(FILE, after)));
+		assertEquals(List.of("Inline Variable\tconfig : Inferred" + method), refactorings(Map.of(FILE, after), Map.of(FILE, before)));
+		//another call
+		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, after.replace("to_clean_string", "split_style"))));
+	}
+
+	//the conditions of the old code are not extracted to a variable whose value is a match having the same conditions in its arms
+	@Test
+	public void conditionsAreNotExtractedToTheValueOfAMatch() throws Exception {
+		String before = """
+				fn build(value: &Value, cfg: &Cfg) -> Cell {
+				    match value {
+				        Value::List(vals) => {
+				            if cfg.flatten && is_simple_list(vals) {
+				                let text = list_to_string(vals);
+				                return Cell::Text(text);
+				            }
+				            expand_list(vals)
+				        }
+				        _ => Cell::Empty,
+				    }
+				}
+				""";
+		String after = """
+				fn build(value: &Value, cfg: &Cfg, kind: Kind) -> Cell {
+				    let layout = match value {
+				        Value::List(vals) => {
+				            if kind == Kind::Item && cfg.flatten && is_simple_list(vals) {
+				                let text = list_to_string(vals);
+				                return Cell::Text(text);
+				            }
+				            list_layout(vals)
+				        }
+				        _ => None,
+				    };
+				    draw(layout)
+				}
+				""";
+		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
+		assertTrue(refactorings.stream().noneMatch(refactoring -> refactoring.startsWith("Extract Variable")), refactorings.toString());
+	}
+
 	private static String text(String source, LocationInfo location) {
 		return source.substring(location.getStartOffset(), location.getEndOffset());
 	}

@@ -9183,7 +9183,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 			// exact matching with variable renames
-			FailedCallComparisons failedComparisons = new FailedCallComparisons();
+			FailedCallComparisons failedComparisons = new FailedCallComparisons(parameterToArgumentMap);
 			Set<AbstractCodeFragment> leaves1ToBeRemoved = new LinkedHashSet<>();
 			Set<AbstractCodeFragment> leaves2ToBeRemoved = new LinkedHashSet<>();
 			for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
@@ -9712,7 +9712,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				}
 			}
 			// exact matching with variable renames
-			FailedCallComparisons failedComparisons = new FailedCallComparisons();
+			FailedCallComparisons failedComparisons = new FailedCallComparisons(parameterToArgumentMap);
 			Set<AbstractCodeFragment> leaves1ToBeRemoved = new LinkedHashSet<>();
 			Set<AbstractCodeFragment> leaves2ToBeRemoved = new LinkedHashSet<>();
 			for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {

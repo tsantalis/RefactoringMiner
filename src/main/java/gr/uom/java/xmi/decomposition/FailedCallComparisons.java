@@ -17,6 +17,11 @@ class FailedCallComparisons {
 	private static final char LITERAL = '\u0000';
 	private final Map<AbstractCodeFragment, CallStatement> statements = new IdentityHashMap<>();
 	private final Map<String, Set<String>> failedKinds = new HashMap<>();
+	private final Map<String, String> parameterToArgumentMap;
+
+	FailedCallComparisons(Map<String, String> parameterToArgumentMap) {
+		this.parameterToArgumentMap = parameterToArgumentMap;
+	}
 
 	private record CallStatement(AbstractCall call, String kind, Set<String> literals) {}
 
@@ -47,10 +52,10 @@ class FailedCallComparisons {
 	}
 
 	private CallStatement callStatement(AbstractCodeFragment leaf) {
-		return statements.computeIfAbsent(leaf, FailedCallComparisons::createCallStatement);
+		return statements.computeIfAbsent(leaf, this::createCallStatement);
 	}
 
-	private static CallStatement createCallStatement(AbstractCodeFragment leaf) {
+	private CallStatement createCallStatement(AbstractCodeFragment leaf) {
 		AbstractCall call = leaf.invocationCoveringEntireFragment();
 		//the statements within lambdas and anonymous classes are also compared with each other
 		if(call == null || !leaf.getLambdas().isEmpty() || !leaf.getAnonymousClassDeclarations().isEmpty()) {
@@ -64,6 +69,14 @@ class FailedCallComparisons {
 		Set<String> values = new HashSet<>();
 		for(LeafExpression literal : literals) {
 			values.add(literal.getString());
+		}
+		//the literals passed to the parameters of an extracted operation, i.e., 16 and 700 for chunkSize and minimumSeek in isOrderedDisjoint(input, chunkSize, minimumSeek),
+		//which is extracted from isOrderedDisjoint(input, 16, 700), but not from isOrderedDisjoint(input, 100, 800) (hadoop 87fb9777 TestVectoredReadUtils.java)
+		for(LeafExpression variable : leaf.getVariables()) {
+			String argument = parameterToArgumentMap.get(variable.getString());
+			if(argument != null) {
+				values.add(argument);
+			}
 		}
 		return new CallStatement(call, kind(leaf.getString(), literals), values);
 	}

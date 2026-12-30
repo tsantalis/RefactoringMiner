@@ -764,6 +764,74 @@ public class RustFileProcessorTest {
 	}
 
 	@Test
+	public void variablesNotHoldingTheReplacedExpressionAreNotExtracted() throws Exception {
+		//sliced holds line, and end is only the position where line is cut, while module is the link between name and module_name
+		String before = """
+				fn complete(line: &str, position: usize, name: &str) {
+				    parse("completer", line.as_bytes(), false);
+				    push(build_system(name, 1));
+				}
+				""";
+		String after = """
+				fn complete(line: &str, position: usize, name: &str) {
+				    let end = line.floor_char_boundary(position);
+				    let sliced = &line[..end];
+				    parse("completer", sliced.as_bytes(), false);
+				    let module = Module::from_package(name);
+				    let module_name = module.as_str();
+				    push(build_system(module_name, 1));
+				}
+				""";
+		assertEquals(List.of("module", "module_name", "sliced"), extractedVariables(before, after));
+		//the method is called on another object than the one having the replaced field
+		before = """
+				struct Display { rects: Vec<Rect>, tracker: Tracker }
+				impl Display {
+				    fn swap(&self, surface: Surface) {
+				        surface.swap_with_damage(1, &self.rects);
+				    }
+				}
+				""";
+		assertEquals(List.of(), extractedVariables(before, before.replace("surface.swap_with_damage(1, &self.rects)",
+				"let damage = self.tracker.shape_damage(self.size.into());\n        surface.swap_with_damage(1, &damage)")));
+		assertEquals(List.of("damage"), extractedVariables(before, before.replace("surface.swap_with_damage(1, &self.rects)",
+				"let damage = self.shape_damage(1);\n        surface.swap_with_damage(1, &damage)")));
+		//the variable stores the result of the extracted method
+		before = """
+				fn imports(base: &Path, path: PathBuf, paths: &mut Vec<PathBuf>) {
+				    let mut path = resolve(path);
+				    if path.is_relative() {
+				        log("relative import");
+				        path = base.join(path);
+				    }
+				    paths.push(Ok(path));
+				}
+				""";
+		after = """
+				fn imports(base: &Path, path: PathBuf, paths: &mut Vec<PathBuf>) {
+				    let path = resolve(path);
+				    let normalized = normalize(base, path);
+				    paths.push(Ok(normalized));
+				}
+				fn normalize(base: &Path, path: PathBuf) -> PathBuf {
+				    let mut path = path;
+				    if path.is_relative() {
+				        log("relative import");
+				        path = base.join(path);
+				    }
+				    path
+				}
+				""";
+		assertEquals(List.of(), extractedVariables(before, after));
+		assertTrue(refactorings(Map.of(FILE, before), Map.of(FILE, after)).stream().anyMatch(refactoring -> refactoring.startsWith("Extract Method")));
+	}
+
+	private static List<String> extractedVariables(String before, String after) throws Exception {
+		return refactorings(Map.of(FILE, before), Map.of(FILE, after)).stream().filter(refactoring -> refactoring.startsWith("Extract Variable"))
+				.map(refactoring -> refactoring.split("\\s")[2]).sorted().toList();
+	}
+
+	@Test
 	public void closuresWithoutBracesAreModelledAsClosuresWithBraces() throws Exception {
 		//the match of |v| match v { … } is a composite of the closure's body, as for |v| { match v { … } }
 		String before = """

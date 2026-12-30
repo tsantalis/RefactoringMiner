@@ -12990,6 +12990,36 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		}
 	}
 
+	//a new variable storing the result of a call to an extracted method is not extracted from the argument of the call, i.e.,
+	//import_paths.push(Ok(path)); -> let normalized = normalize_import(base_path, path); import_paths.push(Ok(normalized)); with normalize_import() extracted
+	public void removeVariablesStoringResultOfExtractedMethods(UMLAbstractClassDiff classDiff) {
+		List<UMLOperation> extractedOperations = new ArrayList<>();
+		for(UMLOperationBodyMapper childMapper : childMappers) {
+			if(childMapper.getContainer1() == container1 && childMapper.getContainer2() != container2 && childMapper.getOperation2() != null && !childMapper.getMappings().isEmpty()) {
+				extractedOperations.add(childMapper.getOperation2());
+			}
+		}
+		Predicate<Refactoring> storesResult = refactoring -> {
+			if(refactoring instanceof ExtractVariableRefactoring extract && extract.getVariableDeclaration().getInitializer() != null) {
+				AbstractCall call = extract.getVariableDeclaration().getInitializer().invocationCoveringEntireFragment();
+				return call != null && extractedOperations.stream().anyMatch(operation -> call.matchesOperation(operation, container2, classDiff, modelDiff));
+			}
+			return false;
+		};
+		removeRefactorings(storesResult);
+		//the statement using the variable can be in another extracted method
+		for(UMLOperationBodyMapper childMapper : childMappers) {
+			childMapper.removeRefactorings(storesResult);
+		}
+	}
+
+	private void removeRefactorings(Predicate<Refactoring> condition) {
+		refactorings.removeIf(condition);
+		for(AbstractCodeMapping mapping : mappings) {
+			mapping.getRefactorings().removeIf(condition);
+		}
+	}
+
 	//the name and the initializer of a statement declaring a single variable with an initializer, i.e., [x, e] for val x = e, or null
 	//a return statement is not considered, as the returned expression of the inlined (extracted) method has the same role,
 	//i.e., return compute(x) -> return result is explained by the return result of the inlined compute(x)

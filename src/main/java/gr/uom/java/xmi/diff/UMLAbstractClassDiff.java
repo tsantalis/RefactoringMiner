@@ -7262,6 +7262,7 @@ public abstract class UMLAbstractClassDiff {
 			MappingOptimizer optimizer = new MappingOptimizer(this);
 			for(UMLOperationBodyMapper mapper : allMappers) {
 				optimizer.optimizeDuplicateMappingsForExtract(mapper, refactorings);
+				mapper.removeVariablesStoringResultOfExtractedMethods(this);
 			}
 		}
 		Set<UMLOperationBodyMapper> zeroMappingMappers = new LinkedHashSet<UMLOperationBodyMapper>();

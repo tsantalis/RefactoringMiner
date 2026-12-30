@@ -2022,6 +2022,13 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 		return temp;
 	}
 
+	//the object whose field is accessed or method is called, i.e., self.damage_tracker of self.damage_tracker.shape_damage(self.size), and self of self.damage_rects
+	private static String receiver(String access) {
+		int arguments = access.indexOf("(", access.indexOf("."));
+		String name = arguments != -1 ? access.substring(0, arguments) : access;
+		return name.substring(0, name.lastIndexOf("."));
+	}
+
 	private boolean fieldAccessReplacedWithGetter(AbstractExpression initializer, String replacedExpression) {
 		String[] tokens1 = LeafType.splitCamelCase(initializer.getString());
 		String[] tokens2 = LeafType.splitCamelCase(replacedExpression);
@@ -2034,9 +2041,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 					matchingTokens++;
 				}
 				else if(token1.contains(".") && token2.contains(".") && !(token1.contains("(") && token2.contains("("))) {
-					String prefix1 = token1.substring(0, token1.indexOf("."));
-					String prefix2 = token2.substring(0, token2.indexOf("."));
-					if(prefix1.equals(prefix2)) {
+					if(receiver(token1).equals(receiver(token2))) {
 						matchingTokens++;
 					}
 				}
@@ -2432,6 +2437,13 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 							}
 						}
 						if(!found) {
+							//the variable is not between the replaced variable and the initializer, when the initializer uses the replaced variable directly, i.e.,
+							//let safe_position = line.floor_char_boundary(position); let sliced_line = &line[..safe_position]; with line -> sliced_line, unlike
+							//let module = InitModuleName::from_package(name); let module_name = module.as_str(); with name -> module_name
+							if(isVariableReference(input, getFragment1().getVariables()) && initializer.findExpression(input).size() > 0 &&
+									getFragment2().findExpression(variableDeclaration.getVariableName()).isEmpty()) {
+								return true;
+							}
 							for(LeafExpression subExpression : leafExpressions1) {
 								LeafMapping leafMapping = new LeafMapping(subExpression, variableDeclaration.getInitializer(), operation1, operation2);
 								ref.addSubExpressionMapping(leafMapping);

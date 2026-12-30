@@ -5199,9 +5199,9 @@
         "type": "Inline Variable",
         "description": "Inline Variable expected : Vec<_> in method private custom_completer_triggers_cursor_before_word(custom_completer NuCompleter, position usize, extra Vec<&str>) from class nu_cli.tests.completions.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Rename Parameter",
@@ -9777,9 +9777,9 @@
         "type": "Extract Variable",
         "description": "Extract Variable roots : AHashMap<PathItemString, LookupNodeBuilder> in method public from_fields(fields &[T], get_field_collection impl Fn(&T) -> &LookupPathCollection) : Self from class pydantic_core.validators.shared.lookup_tree.LookupTree",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Extract Variable",
@@ -11891,17 +11891,17 @@
         "type": "Extract Variable",
         "description": "Extract Variable module : Inferred in method private init_project_kind(project_kind InitProjectKind, name &PackageName, path &Path, requires_python &RequiresPython, description Option<&str>, no_description bool, bare bool, vcs Option<VersionControlSystem>, build_backend Option<ProjectBuildBackend>, author_from Option<AuthorFrom>, no_readme bool) : Result<()> from class uv_project_commands.init.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Extract Variable",
         "description": "Extract Variable module_name : Inferred in method private init_project_kind(project_kind InitProjectKind, name &PackageName, path &Path, requires_python &RequiresPython, description Option<&str>, no_description bool, bare bool, vcs Option<VersionControlSystem>, build_backend Option<ProjectBuildBackend>, author_from Option<AuthorFrom>, no_readme bool) : Result<()> from class uv_project_commands.init.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Add Parameter",

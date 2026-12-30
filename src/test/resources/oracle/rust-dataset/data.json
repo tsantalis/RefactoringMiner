@@ -2093,9 +2093,9 @@
         "type": "Extract Variable",
         "description": "Extract Variable candidates : Vec<_> in method private get_command_documentation(long_desc &mut String, command &dyn Command, sig &Signature, nu_config &Config, help_style &HelpStyle, engine_state &EngineState, stack &mut Stack, head Span) from class nu_engine.documentation.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Parameterize Variable",
@@ -3497,9 +3497,9 @@
         "type": "Extract Variable",
         "description": "Extract Variable write_result : Inferred in method public serve_plugin_io(plugin &impl Plugin, plugin_name &str, input impl FnOnce() -> I + Send + 'static, output impl FnOnce() -> O + Send + 'static) : Result<(), ServePluginError> from class nu_plugin.plugin.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Extract Method",
@@ -3807,9 +3807,9 @@
         "type": "Extract Variable",
         "description": "Extract Variable list_items : Inferred in method internal parse_table_expression(working_set &mut StateWorkingSet, span Span, list_element_shape &SyntaxShape) : Expression from class nu_parser.parse_expressions.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Add Variable Modifier",
@@ -4399,9 +4399,9 @@
         "type": "Extract Variable",
         "description": "Extract Variable sliced_line : Inferred in method internal interactive_completer_at(line &str, position usize) : bool from class nu_cli.completions.completer.CompletionEngine",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Parameterize Variable",

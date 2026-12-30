@@ -189,6 +189,7 @@ public class RustOperationBody extends OperationBody {
 		}
 		//the tail expression is in the scope of the declarations of the block
 		if(expressionTail != null) {
+			processArgumentBlocks(parent, expressionTail.syntax());
 			AbstractExpression tail = RustVisitor.expression(sourceFolder, filePath, expressionTail.syntax(), bodyBlock ? tailExpressionType : CodeElementType.BLOCK_TAIL_EXPRESSION,
 					container, activeVariableDeclarations, fileContent, items);
 			if(bodyBlock) {
@@ -210,6 +211,7 @@ public class RustOperationBody extends OperationBody {
 		RustAst.LetStmt let = RustAst.cast(statement, RustAst.LetStmt.class);
 		if(let.initializer() != null) {
 			processValue(parent, let.initializer().syntax());
+			processArgumentBlocks(parent, let.initializer().syntax());
 		}
 		StatementObject child = leaf(parent, statement, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
 		List<VariableDeclaration> declarations = new ArrayList<>();
@@ -249,6 +251,7 @@ public class RustOperationBody extends OperationBody {
 		RustAst.Expr initializer = constant != null ? constant.body() : staticItem.body();
 		if(initializer != null) {
 			processValue(parent, initializer.syntax());
+			processArgumentBlocks(parent, initializer.syntax());
 		}
 		StatementObject child = leaf(parent, statement, CodeElementType.VARIABLE_DECLARATION_STATEMENT);
 		VariableDeclaration declaration = null;
@@ -306,6 +309,7 @@ public class RustOperationBody extends OperationBody {
 			addStatementInVariableScopes(leaf(parent, statement, CodeElementType.EXPRESSION_STATEMENT));
 			return;
 		}
+		processArgumentBlocks(parent, expression);
 		switch(expression.kind()) {
 			case BLOCK_EXPR, IF_EXPR, MATCH_EXPR, WHILE_EXPR, LOOP_EXPR, FOR_EXPR -> processValue(parent, expression);
 			case RETURN_EXPR -> {
@@ -362,6 +366,24 @@ public class RustOperationBody extends OperationBody {
 				processBlock(block.label() != null ? labeled(parent, value, block.label()) : parent, value);
 			}
 			default -> {}
+		}
+	}
+
+	//the blocks with statements given as arguments of the calls of a statement, as composites before the statement, since they run before the call, i.e.,
+	//{ let jobs = state.jobs.clone(); … } of handlers.register({ let jobs = state.jobs.clone(); Box::new(move |action| kill(jobs)) }).expect("…");
+	//the statements of closures and composites have the blocks of their own arguments
+	private void processArgumentBlocks(CompositeStatementObject parent, RustSyntaxNode node) {
+		if(node.isToken() || node.kind() == SyntaxKind.CLOSURE_EXPR || isComposite(node, fileContent) || RustVisitor.isLambdaBlock(node)) {
+			return;
+		}
+		for(RustSyntaxNode child : node.children()) {
+			RustAst.BlockExpr block = node.kind() == SyntaxKind.ARG_LIST ? RustAst.cast(child, RustAst.BlockExpr.class) : null;
+			if(block != null && !block.statements().isEmpty()) {
+				processValue(parent, child);
+			}
+			else {
+				processArgumentBlocks(parent, child);
+			}
 		}
 	}
 

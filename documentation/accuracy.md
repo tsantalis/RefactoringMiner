@@ -467,11 +467,11 @@ every refactoring reported by RefactoringMiner is validated against the source c
 and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
 The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
 
-As of **December 28, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2604 | 155  | 184  | 0.944  | 0.934|
+|**Total**|2604 | 154  | 184  | 0.944  | 0.934|
 |Extract Method|96  |  2  |  6  | 0.980  | 0.941|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -494,7 +494,7 @@ As of **December 28, 2026** the precision and recall of RefactoringMiner on this
 |Extract Class|19  |  1  |  4  | 0.950  | 0.826|
 |Extract And Move Method|77  |  4  | 11  | 0.951  | 0.875|
 |Move And Inline Method| 4  |  0  |  2  | 1.000  | 0.667|
-|Extract Variable|40  |  7  |  3  | 0.851  | 0.930|
+|Extract Variable|40  |  6  |  3  | 0.870  | 0.930|
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
 |Inline Variable|17  |  8  |  0  | 0.680  | 1.000|
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
@@ -556,11 +556,11 @@ As of **December 28, 2026** the precision and recall of RefactoringMiner on this
 The false negatives are the extracted and inlined methods labelled by sem-jiff that RefactoringMiner does not report (`detectionTools` set to `sem-jiff`), and the refactorings found while validating a false positive (`detectionTools` set to `Manual`).
 The missed refactorings of the other types were not searched for, so the recall is meaningful only for the extracted and inlined methods.
 
-As of **December 29, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1375  | 138  | 40  | 0.909  | 0.972|
+|**Total**|1379  | 126  | 40  | 0.916  | 0.972|
 |Extract Method|113  |  6  | 16  | 0.950  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
@@ -574,8 +574,8 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Extract Class| 6  |  2  |  2  | 0.750  | 0.750|
 |Extract And Move Method|65  |  0  |  8  | 1.000  | 0.890|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
-|Extract Variable|44  | 19  |  0  | 0.698  | 1.000|
-|Inline Variable|35  |  9  |  0  | 0.795  | 1.000|
+|Extract Variable|48  | 10  |  0  | 0.828  | 1.000|
+|Inline Variable|35  |  6  |  0  | 0.854  | 1.000|
 |Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
 |Rename Parameter|45  |  6  |  0  | 0.882  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|

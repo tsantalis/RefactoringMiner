@@ -732,6 +732,38 @@ public class RustFileProcessorTest {
 	}
 
 	@Test
+	public void blocksGivenAsArgumentsAreCompositesBeforeTheirStatement() throws Exception {
+		//the statements of a block given as an argument run before the call, while a block without statements stays an expression of its statement
+		String before = """
+				fn protect(state: &mut State, handlers: Handlers) {
+				    handlers.register({
+				        let jobs = state.jobs.clone();
+				        Box::new(move |action| kill(jobs, action))
+				    }).expect("failed");
+				    let total = sum({ let first = one(); first + 1 }, { two() });
+				    state.start(total);
+				}
+				""";
+		UMLOperation protect = operationNamed(classNamed(model(Map.of(FILE, before)), "geo.shapes.__module__"), "protect");
+		CompositeStatementObject body = protect.getBody().getCompositeStatement();
+		List<CompositeStatementObject> blocks = body.getInnerNodes().stream().filter(composite -> composite != body).toList();
+		assertEquals(List.of("{", "{"), blocks.stream().map(CompositeStatementObject::getString).toList());
+		assertEquals(List.of("let jobs = state.jobs.clone();\n", "let first = one();\n"), blocks.stream().map(block -> block.getStatements().get(0).getString()).toList());
+		assertEquals("first + 1", blocks.get(1).getTailExpression().getString());
+		assertEquals(5, body.getStatements().size());
+		//a variable moved out of the block is the same variable, and is not extracted from the text of the call
+		String after = """
+				fn protect(state: &mut State, handlers: Handlers) {
+				    let jobs = state.jobs.clone();
+				    install(move || stop(&handlers, &jobs));
+				    let total = sum({ let first = one(); first + 1 }, { two() });
+				    state.start(total);
+				}
+				""";
+		assertEquals(List.of(), refactorings(Map.of(FILE, before), Map.of(FILE, after)));
+	}
+
+	@Test
 	public void closuresWithoutBracesAreModelledAsClosuresWithBraces() throws Exception {
 		//the match of |v| match v { … } is a composite of the closure's body, as for |v| { match v { … } }
 		String before = """

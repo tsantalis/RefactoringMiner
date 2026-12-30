@@ -4105,7 +4105,7 @@ public abstract class UMLAbstractClassDiff {
 	}
 
 	//the removed test has a value of the rows of the parameterized test, i.e., 123 in def comp [] { 123 } and #[case::int("123")] (nushell b2637148)
-	private boolean matchesValueOfTarget(UMLOperationBodyMapper mapper) {
+	boolean matchesValueOfTarget(UMLOperationBodyMapper mapper) {
 		List<List<String>> parameterValues = getParameterValues(mapper.getOperation2());
 		List<String> parameterNames = mapper.getOperation2().getParameterNameList();
 		return !matchParamsWithReplacements(parameterValues, parameterNames, mapper.getReplacements(), mapper, getOriginalClass()).isEmpty() ||
@@ -4141,6 +4141,10 @@ public abstract class UMLAbstractClassDiff {
 		Map<Integer, Integer> overallMatchingTestParameters = new LinkedHashMap<Integer, Integer>();
 		boolean internalParameterizeTest = false;
 		Set<String> commonTokensInName = null;
+		//the best mapper, if the name of its removed test is contained in the name of the parameterized test, i.e., test2() -> testEdt(ArgumentsAccessor) with 2 replacements (mdclasses c8025cb5),
+		//which is accepted along with the next mapper having the same common name tokens, i.e., test() -> testEdt(ArgumentsAccessor) with 9 replacements,
+		//unless the parameterized test already has a removed test, i.e., test() -> testDesigner(ArgumentsAccessor), which is not a target of test2()
+		UMLOperationBodyMapper bestMapperWithContainedName = null;
 		//the value rows best matched by the removed test with the name of the parameterized test, which a removed test with another name must extend to be merged into it
 		Set<Integer> rowsOfIdenticalNameTest = null;
 		VariableDeclarationContainer identicalNameTest = null;
@@ -4181,6 +4185,9 @@ public abstract class UMLAbstractClassDiff {
 				if(Arrays.equals(tokens1, tokens2) || Arrays.equals(commonTokens.toArray(), tokens2) || mappersWithIdenticalRightSide == mapperSet.size() || (tokens1.length == tokens2.length && tokens1.length == commonTokens.size()+1)) {
 					commonTokenCheck = true;
 				}
+				else if(commonTokens.size() == tokens1.length && !parameterizedTestReported(mapper.getOperation2())) {
+					bestMapperWithContainedName = mapper;
+				}
 			}
 			else if(commonTokens.size() > commonTokensInName.size()) {
 				if(commonTokens.containsAll(commonTokensInName)) {
@@ -4193,6 +4200,12 @@ public abstract class UMLAbstractClassDiff {
 			}
 			else if(commonTokensInName.equals(commonTokens)) {
 				commonTokenCheck = true;
+				if(bestMapperWithContainedName != null && !filteredMapperSet.contains(bestMapperWithContainedName)) {
+					List<UMLOperationBodyMapper> acceptedMappers = new ArrayList<UMLOperationBodyMapper>(filteredMapperSet);
+					filteredMapperSet.clear();
+					filteredMapperSet.add(bestMapperWithContainedName);
+					filteredMapperSet.addAll(acceptedMappers);
+				}
 			}
 			if(mapper.getInternalParameterizeTestMultiMappings().size() > 0) {
 				internalParameterizeTest = true;

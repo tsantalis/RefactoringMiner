@@ -560,7 +560,7 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1370  | 138  | 40  | 0.908  | 0.972|
+|**Total**|1375  | 138  | 40  | 0.909  | 0.972|
 |Extract Method|113  |  6  | 16  | 0.950  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
@@ -590,8 +590,8 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Change Variable Type|46  |  1  |  0  | 0.979  | 1.000|
 |Change Parameter Type|91  |  4  |  0  | 0.958  | 1.000|
 |Change Attribute Type|82  |  1  |  0  | 0.988  | 1.000|
-|Add Method Annotation|57  |  0  |  0  | 1.000  | 1.000|
-|Remove Method Annotation|14  |  0  |  0  | 1.000  | 1.000|
+|Add Method Annotation|60  |  0  |  0  | 1.000  | 1.000|
+|Remove Method Annotation|15  |  0  |  0  | 1.000  | 1.000|
 |Modify Method Annotation|48  |  0  |  0  | 1.000  | 1.000|
 |Add Attribute Annotation| 2  |  0  |  0  | 1.000  | 1.000|
 |Remove Attribute Annotation|10  |  0  |  0  | 1.000  | 1.000|
@@ -600,7 +600,7 @@ As of **December 29, 2026** the precision and recall of RefactoringMiner on this
 |Remove Class Annotation| 1  |  1  |  0  | 0.500  | 1.000|
 |Modify Class Annotation|16  |  0  |  0  | 1.000  | 1.000|
 |Add Parameter Annotation| 1  |  0  |  0  | 1.000  | 1.000|
-|Add Parameter|88  |  1  |  0  | 0.989  | 1.000|
+|Add Parameter|89  |  1  |  0  | 0.989  | 1.000|
 |Remove Parameter|60  |  4  |  0  | 0.938  | 1.000|
 |Change Method Access Modifier|39  |  1  |  0  | 0.975  | 1.000|
 |Change Attribute Access Modifier|34  |  1  |  0  | 0.971  | 1.000|

@@ -95,6 +95,10 @@ class TestParameterizeTestRefactoring {
     private static List<RefactoringType> combine(List<RefactoringType>... lists) {
         return Arrays.stream(lists).flatMap(List::stream).collect(Collectors.toList());
     }
+    //the parameters and annotations added to the parameterized test are reported once, and the @Test removed from each of the tests merged into it
+    private static List<RefactoringType> signatureChanges(int addedParameters, int addedAnnotations, int removedAnnotations) {
+        return combine(repeat(RefactoringType.ADD_PARAMETER, addedParameters), repeat(RefactoringType.ADD_METHOD_ANNOTATION, addedAnnotations), repeat(RefactoringType.REMOVE_METHOD_ANNOTATION, removedAnnotations));
+    }
     private static Collection<Arguments> testParameterizeTest() {
         List<Arguments> arguments = new ArrayList<>();
         {
@@ -120,7 +124,7 @@ class TestParameterizeTestRefactoring {
                     .statement("assertTrue(s.length() < 2);");
             arguments.add(Arguments.of(Map.of("src/test/java/com/test/TestClass.java", originalCodeBuilder.build()),
                                     Map.of("src/test/java/com/test/TestClass.java", newCodeBuilder.build()),
-                    Set.of("."), repeat(RefactoringType.PARAMETERIZE_TEST, 6)));
+                    Set.of("."), combine(repeat(RefactoringType.PARAMETERIZE_TEST, 6), signatureChanges(1, 3, 6))));
             originalCodeBuilder = new TestSrcCodeBuilder();
             originalCodeBuilder.testMethod("testTestFileRelativePath")
                     .statement("String s = \"\";")
@@ -136,7 +140,7 @@ class TestParameterizeTestRefactoring {
             }
             arguments.add(Arguments.of(Map.of("src/test/java/com/test/TestClass.java", originalCodeBuilder.build()),
                     Map.of("src/test/java/com/test/TestClass.java", newCodeBuilder.build()),
-                    Set.of("."), combine(repeat(RefactoringType.PARAMETERIZE_TEST, 6),repeat(RefactoringType.PARAMETERIZE_VARIABLE, 6))));
+                    Set.of("."), combine(repeat(RefactoringType.PARAMETERIZE_TEST, 6),repeat(RefactoringType.PARAMETERIZE_VARIABLE, 6), signatureChanges(0, 3, 6))));
         }
         Function<String, String> enumDeclaration = (String methoDeclaration) -> String.format("public enum TestEnum {TEST1, TEST2, TEST3, TEST4, TEST5;\n%s}",methoDeclaration);
         {
@@ -163,7 +167,7 @@ class TestParameterizeTestRefactoring {
                         .statement(String.format("assertTrue(TestEnum.TEST%d.number() >= 1 && TestEnum.TEST%d.number() <= 5);",i,i));
             }
             oldFiles.replace("src/test/java/com/test/TestClass.java", oldCodeBuilder.build());
-            arguments.add(Arguments.of(oldFiles, files, dirSet, repeat(RefactoringType.PARAMETERIZE_TEST, 5)));
+            arguments.add(Arguments.of(oldFiles, files, dirSet, combine(repeat(RefactoringType.PARAMETERIZE_TEST, 5), signatureChanges(1, 2, 5))));
             files.replace("src/test/java/com/test/TestClass.java",new TestSrcCodeBuilder().testPackage("com.test")
                     .importStatement("org.junit.jupiter.params.ParameterizedTest")
                     .importStatement("org.junit.jupiter.params.provider.EnumSource")
@@ -173,7 +177,7 @@ class TestParameterizeTestRefactoring {
                     .annotate("@EnumSource(TestEnum.class)")
                     .parameter("TestEnum te")
                     .statement("assertTrue(te.number() >= 1 && te.number() <= 5);").build());
-            arguments.add(Arguments.of(oldFiles, files, dirSet, repeat(RefactoringType.PARAMETERIZE_TEST, 5)));
+            arguments.add(Arguments.of(oldFiles, files, dirSet, combine(repeat(RefactoringType.PARAMETERIZE_TEST, 5), signatureChanges(1, 2, 5))));
         }
         {
             String prefix = enumDeclaration.apply("int number() {\n" +
@@ -208,7 +212,7 @@ class TestParameterizeTestRefactoring {
                             .statement("assertThrows(NullPointerException.class,()->en.number());")
                         .build()),
                     Set.of("."),
-                    repeat(RefactoringType.PARAMETERIZE_TEST, 2)));
+                    combine(repeat(RefactoringType.PARAMETERIZE_TEST, 2), signatureChanges(1, 3, 2))));
         }
         {
 
@@ -225,7 +229,7 @@ class TestParameterizeTestRefactoring {
                                     .annotate("@NullAndEmptySource")
                                     .parameter("String s")
                                     .statement("try{new MyClass(s);fail();}catch(IllegalArgumentException e){}").build()),
-                            Set.of("."),repeat(RefactoringType.PARAMETERIZE_TEST, 2)));
+                            Set.of("."),combine(repeat(RefactoringType.PARAMETERIZE_TEST, 2), signatureChanges(1, 2, 2))));
         }
         {
             arguments.add(Arguments.of(
@@ -243,7 +247,7 @@ class TestParameterizeTestRefactoring {
                                 .statement("assertThrows(aClass,()->{throw new InvalidParameterException();});")
                             .build()),
                     Set.of("."),
-                    repeat(RefactoringType.PARAMETERIZE_TEST, 2)));
+                    combine(repeat(RefactoringType.PARAMETERIZE_TEST, 2), signatureChanges(1, 2, 2))));
         }
         {
             TestSrcCodeBuilder commonCode = new TestSrcCodeBuilder().testMethod("testMethod").parameterize().parameter("String parameter").statement("assertEquals(parameter, null);");
@@ -556,7 +560,8 @@ class TestParameterizeTestRefactoring {
         @Test
         void testDetectedRefactorings() throws RefactoringMinerTimedOutException {
             List<Refactoring> refactorings = diff.getRefactorings();
-            assertEquals(2, refactorings.size());
+            assertEquals(combine(repeat(RefactoringType.PARAMETERIZE_TEST, 2), signatureChanges(2, 2, 2)).stream().sorted().toList(),
+                    refactorings.stream().map(Refactoring::getRefactoringType).sorted().toList());
             assertEquals(RefactoringType.PARAMETERIZE_TEST.getDisplayName(), refactorings.get(0).getName());
             assertEquals(RefactoringType.PARAMETERIZE_TEST.getDisplayName(), refactorings.get(1).getName());
         }

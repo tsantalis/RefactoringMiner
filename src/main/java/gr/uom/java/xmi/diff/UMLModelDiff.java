@@ -3150,6 +3150,62 @@ public class UMLModelDiff {
 		return tie ? null : best;
 	}
 
+	//the class diffs leave the tests of a parameterized test available for a better match, when they have more than one candidate, i.e., several removed tests merged into a parameterized test.
+	//After all methods are matched, the signatures of the tests that are not matched with another method are matched too, reporting their changes,
+	//i.e., customcompletions_invalid() -> a_bare_value_is_one_completion(body) (nushell b2637148)
+	private void matchSignaturesOfParameterizedTests() throws RefactoringMinerTimedOutException {
+		List<UMLClassBaseDiff> classDiffs = new ArrayList<>();
+		classDiffs.addAll(commonClassDiffList);
+		classDiffs.addAll(classMoveDiffList);
+		classDiffs.addAll(innerClassMoveDiffList);
+		classDiffs.addAll(classRenameDiffList);
+		Map<VariableDeclarationContainer, UMLOperationBodyMapper> matchedTests1 = new HashMap<>();
+		Map<VariableDeclarationContainer, UMLOperationBodyMapper> matchedTests2 = new HashMap<>();
+		for(UMLClassBaseDiff classDiff : classDiffs) {
+			for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
+				matchedTests1.put(mapper.getContainer1(), mapper);
+				matchedTests2.put(mapper.getContainer2(), mapper);
+			}
+		}
+		for(Refactoring r : refactorings) {
+			if(r instanceof MoveOperationRefactoring move) {
+				matchedTests1.put(move.getOriginalOperation(), move.getBodyMapper());
+				matchedTests2.put(move.getMovedOperation(), move.getBodyMapper());
+			}
+		}
+		List<UMLOperationBodyMapper> parameterizedTests = new ArrayList<>();
+		List<Refactoring> falseParameterizedTests = new ArrayList<>();
+		for(Refactoring r : refactorings) {
+			if(r instanceof ParameterizeTestRefactoring parameterize) {
+				UMLOperationBodyMapper mapper = parameterize.getBodyMapper();
+				UMLOperationBodyMapper matchedTest2 = matchedTests2.get(mapper.getContainer2());
+				if(matchedTest2 == null && !matchedTests1.containsKey(mapper.getContainer1())) {
+					if(mapper.getClassDiff() instanceof UMLClassBaseDiff classDiff && classDiffs.contains(classDiff)) {
+						parameterizedTests.add(mapper);
+					}
+				}
+				//another test with the name of the parameterized test became it, and this test has no value of its rows,
+				//i.e., testInvokeEndpoint() moved from KnativeComponentTest, and not testInvokeEndpoint() of KnativeHttpTest (camel-k-runtime be1557b1)
+				else if(matchedTest2 != null && !matchedTest2.getContainer1().equals(mapper.getContainer1()) && matchedTest2.getOperation1() != null && matchedTest2.getOperation1().isTest() &&
+						matchedTest2.getContainer1().getName().equals(matchedTest2.getContainer2().getName()) && mapper.compareTo(matchedTest2) > 0 && mapper.getClassDiff() != null && !mapper.getClassDiff().matchesValueOfTarget(mapper)) {
+					falseParameterizedTests.add(parameterize);
+					falseParameterizedTests.addAll(mapper.getRefactoringsAfterPostProcessing());
+				}
+			}
+		}
+		refactorings.removeAll(falseParameterizedTests);
+		//the parameters and annotations added to a parameterized test are reported once for all removed tests merged into it
+		Set<String> signatureChanges = new HashSet<>();
+		for(UMLOperationBodyMapper mapper : parameterizedTests) {
+			mapper.getClassDiff().addOperationBodyMapper(mapper);
+			for(Refactoring r : mapper.getRefactorings()) {
+				if(signatureChanges.add(mapper.getContainer2().getLocationInfo().getFilePath() + r)) {
+					refactorings.add(r);
+				}
+			}
+		}
+	}
+
 	//after all refactorings are detected, so that the detection decisions and the matching of the other statements stay as they are
 	private void removeFalseMappingsOfExtractedAndInlinedCode() {
 		Set<UMLOperationBodyMapper> mappers = new LinkedHashSet<>();
@@ -6708,6 +6764,7 @@ public class UMLModelDiff {
 		}
 		refactorings.addAll(inferredMoveOperationRefactorings);
 		refactorings.addAll(partialClassRefactorings());
+		matchSignaturesOfParameterizedTests();
 		removeFalseMappingsOfExtractedAndInlinedCode();
 		commentsMovedBetweenElements = CommentsMovedBetweenElements.match(this, refactorings);
 		return filterOutDuplicateRefactorings(refactorings);

@@ -9027,9 +9027,9 @@
         "type": "Rename Parameter",
         "description": "Rename Parameter value : Inferred to pty : Inferred in method private run_actor(config ActorConfig) : Result<()> from class process_daemon.service.__module__",
         "comment": null,
-        "validation": "TP",
+        "validation": "FP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Add Variable Modifier",

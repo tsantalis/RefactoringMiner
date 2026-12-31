@@ -2333,7 +2333,8 @@ public class VariableReplacementAnalysis {
 			//an unnamed lambda parameter cannot be referenced and is not renamed, i.e., _ in { _, requestBody, _, _ -> ... } -> { stream -> ... }
 			boolean lambdaParameter = variableDeclaration1.getLocationInfo().getCodeElementType().equals(CodeElementType.LAMBDA_EXPRESSION_PARAMETER) &&
 					variableDeclaration2.getLocationInfo().getCodeElementType().equals(CodeElementType.LAMBDA_EXPRESSION_PARAMETER) &&
-					!variableDeclaration1.getVariableName().equals("_") && !variableDeclaration2.getVariableName().equals("_");
+					!variableDeclaration1.getVariableName().equals("_") && !variableDeclaration2.getVariableName().equals("_") &&
+					!parameterOfEnclosingLambda(variableDeclaration1, variableDeclaration2);
 			if((variableReferences.size() > 1 && consistencyCheck(variableDeclaration1, variableDeclaration2, variableReferences)) ||
 					(variableReferences.size() == 1 && (replacementInLocalVariableDeclaration(vdReplacement.getVariableNameReplacement(), variableReferences) || lambdaParameter))) {
 				Set<AbstractCodeMapping> additionalReferences = VariableReferenceExtractor.findReferences(variableDeclaration1, variableDeclaration2, mappings);
@@ -3556,9 +3557,42 @@ public class VariableReplacementAnalysis {
 	}
 
 	private boolean consistencyCheck(VariableDeclaration v1, VariableDeclaration v2, Set<AbstractCodeMapping> set) {
-		return !variableAppearsInExtractedMethod(v1, v2) &&
+		return !parameterOfEnclosingLambda(v1, v2) &&
+				!variableAppearsInExtractedMethod(v1, v2) &&
 				!variableAppearsInTheInitializerOfTheOtherVariable(v1, v2) &&
 				!inconsistentVariableMapping(v1, v2, set);
+	}
+
+	//a lambda parameter is not renamed to the parameter of a new nested lambda, when the lambda enclosing it still declares the parameter, i.e., value is not renamed to pty in
+	//map(|value| value.cols != cols) -> map(|value| { value.pty.as_ref().is_none_or(|pty| pty.cols != cols) }) (opencode 9b860751), and the reverse
+	private boolean parameterOfEnclosingLambda(VariableDeclaration v1, VariableDeclaration v2) {
+		return enclosingLambdaDeclares(v1, nestedScopesOfRemovedVariables, v2, nestedScopesOfAddedVariables) ||
+				enclosingLambdaDeclares(v2, nestedScopesOfAddedVariables, v1, nestedScopesOfRemovedVariables);
+	}
+
+	//the enclosing lambda is the counterpart of the lambda declaring the parameter only at the same nesting depth, i.e., err is renamed to sqlError in
+	//catch((error) => { ... catch(err => reject(err)) }) -> catch((err) => { ... catch(sqlError => reject(sqlError)) }) (bhima 989d21dc)
+	private static boolean enclosingLambdaDeclares(VariableDeclaration parameter, Map<VariableDeclaration, VariableDeclarationContainer> nestedScopes,
+			VariableDeclaration otherParameter, Map<VariableDeclaration, VariableDeclarationContainer> otherNestedScopes) {
+		VariableDeclarationContainer lambda = nestedScopes.get(parameter);
+		VariableDeclarationContainer otherLambda = otherNestedScopes.get(otherParameter);
+		if(lambda instanceof LambdaExpressionObject && otherLambda instanceof LambdaExpressionObject) {
+			for(Map.Entry<VariableDeclaration, VariableDeclarationContainer> entry : otherNestedScopes.entrySet()) {
+				if(entry.getKey().getVariableName().equals(parameter.getVariableName()) && isEnclosingLambda(entry.getValue(), otherLambda) &&
+						numberOfEnclosingLambdas(entry.getValue(), otherNestedScopes) == numberOfEnclosingLambdas(lambda, nestedScopes)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static long numberOfEnclosingLambdas(VariableDeclarationContainer lambda, Map<VariableDeclaration, VariableDeclarationContainer> nestedScopes) {
+		return nestedScopes.values().stream().filter(scope -> isEnclosingLambda(scope, lambda)).distinct().count();
+	}
+
+	private static boolean isEnclosingLambda(VariableDeclarationContainer scope, VariableDeclarationContainer lambda) {
+		return scope instanceof LambdaExpressionObject && scope != lambda && scope.getLocationInfo().subsumes(lambda.getLocationInfo());
 	}
 
 	private boolean variableAppearsInTheInitializerOfTheOtherVariable(VariableDeclaration v1, VariableDeclaration v2) {
@@ -3719,6 +3753,13 @@ public class VariableReplacementAnalysis {
 			for(AbstractCodeMapping mapping : mappings) {
 				List<VariableDeclaration> variableDeclarations1 = mapping.getFragment1().getVariableDeclarations();
 				List<VariableDeclaration> variableDeclarations2 = mapping.getFragment2().getVariableDeclarations();
+				//a variable that the matched statement still declares is not renamed, i.e., value is not renamed to pty in
+				//if let Ok(mut value) = info.write() -> if let Ok(mut value) = info.write() && let Some(pty) = value.pty.as_mut() (opencode 9b860751)
+				if(variableDeclarations1.contains(v1) && variableDeclarations2.contains(v2) &&
+						(variableDeclarations2.stream().anyMatch(v -> v.getVariableName().equals(v1.getVariableName())) ||
+						variableDeclarations1.stream().anyMatch(v -> v.getVariableName().equals(v2.getVariableName())))) {
+					return true;
+				}
 				if(variableDeclarations1.contains(v1)) {
 					if(variableDeclarations2.size() > 0 && !variableDeclarations2.contains(v2) && nullDeclarationOrDifferentCodeElementType(mapping.getFragment2(), v2.getVariableName(), v1)) {
 						if(!traditionalForToEnhancedForMapping(mapping)) {

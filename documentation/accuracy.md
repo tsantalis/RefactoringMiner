@@ -560,7 +560,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1391  | 95  | 40  | 0.936  | 0.972|
+|**Total**|1390  | 93  | 40  | 0.937  | 0.972|
 |Extract Method|115  |  2  | 16  | 0.983  | 0.878|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
@@ -576,8 +576,8 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 |Extract Variable|53  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|34  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|58  | 15  |  0  | 0.795  | 1.000|
-|Rename Parameter|46  |  6  |  0  | 0.885  | 1.000|
+|Rename Variable|58  | 14  |  0  | 0.806  | 1.000|
+|Rename Parameter|45  |  6  |  0  | 0.882  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
 |Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
 |Merge Attribute| 2  |  0  |  0  | 1.000  | 1.000|
@@ -607,7 +607,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Encapsulate Attribute| 1  |  0  |  0  | 1.000  | 1.000|
 |Add Method Modifier|13  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Modifier| 3  |  1  |  0  | 0.750  | 1.000|
-|Add Variable Modifier|21  |  6  |  0  | 0.778  | 1.000|
+|Add Variable Modifier|21  |  5  |  0  | 0.808  | 1.000|
 |Add Parameter Modifier| 7  |  0  |  0  | 1.000  | 1.000|
 |Remove Variable Modifier| 8  |  5  |  0  | 0.615  | 1.000|
 |Remove Parameter Modifier| 2  |  0  |  0  | 1.000  | 1.000|

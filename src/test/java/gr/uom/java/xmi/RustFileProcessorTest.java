@@ -2113,6 +2113,86 @@ public class RustFileProcessorTest {
 		assertEquals(List.of("when(value) -> when(&item)"), compositeMappings(after, before).stream().filter(m -> m.startsWith("when(")).toList());
 	}
 
+	private static List<String> renames(String before, String after) throws Exception {
+		return refactorings(Map.of(FILE, before), Map.of(FILE, after)).stream().filter(r -> r.startsWith("Rename Variable\t") || r.startsWith("Rename Parameter\t"))
+				.map(r -> r.substring(0, r.indexOf(" in method"))).toList();
+	}
+
+	//the matched if let still declares value, and pty is a new variable for a part of it (opencode 9b860751)
+	@Test
+	public void variableStillDeclaredByTheMatchedStatementIsNotRenamed() throws Exception {
+		String before = """
+				fn resize(info: &Lock, cols: u16, rows: u16) {
+				    if let Ok(mut value) = info.write() {
+				        value.cols = cols;
+				        value.rows = rows;
+				    }
+				    notify(info);
+				}
+				""";
+		String after = """
+				fn resize(info: &Lock, cols: u16, rows: u16) {
+				    if let Ok(mut value) = info.write()
+				        && let Some(pty) = value.pty.as_mut()
+				    {
+				        pty.cols = cols;
+				        pty.rows = rows;
+				    }
+				    notify(info);
+				}
+				""";
+		assertEquals(List.of(), renames(before, after));
+		assertEquals(List.of(), renames(after, before));
+	}
+
+	//the closure still declares value, and pty is the parameter of a new closure within it (opencode 9b860751)
+	@Test
+	public void parameterStillDeclaredByTheEnclosingClosureIsNotRenamed() throws Exception {
+		String before = """
+				fn resize(info: &Lock, cols: u16, rows: u16) -> bool {
+				    let changed = info
+				        .read()
+				        .map(|value| value.cols != cols || value.rows != rows)
+				        .unwrap_or(true);
+				    changed
+				}
+				""";
+		String after = """
+				fn resize(info: &Lock, cols: u16, rows: u16) -> bool {
+				    let changed = info
+				        .read()
+				        .map(|value| {
+				            value
+				                .pty
+				                .as_ref()
+				                .is_none_or(|pty| pty.cols != cols || pty.rows != rows)
+				        })
+				        .unwrap_or(true);
+				    changed
+				}
+				""";
+		assertEquals(List.of(), renames(before, after));
+		assertEquals(List.of(), renames(after, before));
+	}
+
+	//the parameter of the enclosing closure took the old name of the parameter of the nested closure (bhima 989d21dc)
+	@Test
+	public void parameterIsRenamedWhenTheEnclosingClosureTakesItsName() throws Exception {
+		String source = """
+				fn execute(promises: Promises, deferred: Deferred) {
+				    promises.or_else(|%1$s| {
+				        rollback(%1$s.code);
+				        delay().or_else(|%2$s| deferred.reject(%2$s));
+				        deferred.reject(%1$s)
+				    });
+				}
+				""";
+		String before = source.formatted("error", "err");
+		String after = source.formatted("err", "sql_error");
+		assertEquals(List.of("Rename Parameter\terr : Inferred to sql_error : Inferred", "Rename Parameter\terror : Inferred to err : Inferred"), renames(before, after).stream().sorted().toList());
+		assertEquals(List.of("Rename Parameter\terr : Inferred to error : Inferred", "Rename Parameter\tsql_error : Inferred to err : Inferred"), renames(after, before).stream().sorted().toList());
+	}
+
 	private static String text(String source, LocationInfo location) {
 		return source.substring(location.getStartOffset(), location.getEndOffset());
 	}

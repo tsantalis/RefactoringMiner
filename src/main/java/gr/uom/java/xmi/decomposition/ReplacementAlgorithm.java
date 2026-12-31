@@ -9564,6 +9564,7 @@ public class ReplacementAlgorithm {
 		}
 		//the texts before the declarations are created only when compared by content
 		if(replacementInfo.getRawDistance() == 0 || textsBeforeAnonymousClasses.equalTexts(index1, index2) || anonymousClassDeclaration1.toString().equals(anonymousClassDeclaration2.toString()) ||
+				identicalOperationBodies(anonymousClassDeclaration1.getAnonymousClass(), anonymousClassDeclaration2.getAnonymousClass()) ||
 				(textsBeforeAnonymousClasses.replacedCodeInText1(index1, replacementInfo.getReplacements(), LANG1, LANG2) &&
 				identicalAfterVariableAndTypeReplacements(textsBeforeAnonymousClasses.text1(index1), textsBeforeAnonymousClasses.text2(index2), replacementInfo.getReplacements(), LANG1, LANG2)) ||
 				(variableDeclaredOnlyInStatement2(statement1, statement2) &&
@@ -9634,6 +9635,24 @@ public class ReplacementAlgorithm {
 			}
 		}
 		return replacementAdded;
+	}
+
+	//the operations have the same bodies in the same order regardless of their names, i.e., new Registrar() { void register(Ctx wac) {...} } ->
+	//new Initializer<Ctx>() { void initialize(Ctx wac) {...} }, bodies without calls, i.e., return null; are common in unrelated anonymous classes (issue #1286)
+	private static boolean identicalOperationBodies(UMLAnonymousClass anonymousClass1, UMLAnonymousClass anonymousClass2) {
+		if(anonymousClass1 == null || anonymousClass2 == null || anonymousClass1.getOperations().isEmpty() ||
+				anonymousClass1.getOperations().size() != anonymousClass2.getOperations().size()) {
+			return false;
+		}
+		for(int i=0; i<anonymousClass1.getOperations().size(); i++) {
+			OperationBody body1 = anonymousClass1.getOperations().get(i).getBody();
+			OperationBody body2 = anonymousClass2.getOperations().get(i).getBody();
+			if(body1 == null || body2 == null || (body1.getAllOperationInvocations().isEmpty() && body1.getAllCreations().isEmpty()) ||
+					!body1.stringRepresentation().equals(body2.stringRepresentation())) {
+				return false;
+			}
+		}
+		return true;
 	}
 
 	//the data objects without initializers nested in other anonymous classes of the statement

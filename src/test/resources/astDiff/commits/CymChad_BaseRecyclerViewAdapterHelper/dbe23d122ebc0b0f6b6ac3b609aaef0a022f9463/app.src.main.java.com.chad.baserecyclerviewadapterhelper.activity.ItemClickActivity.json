@@ -2969,6 +2969,171 @@
   "firstEndPos" : 2354,
   "secondEndPos" : 2280
 }, {
+  "firstType" : "ExpressionStatement",
+  "secondType" : "ExpressionStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 2451,
+  "secondPos" : 3140,
+  "firstEndPos" : 2786,
+  "secondEndPos" : 3536
+}, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "ExpressionStatement",
+  "firstPos" : 2451,
+  "secondPos" : 3140,
+  "firstEndPos" : 2785,
+  "secondEndPos" : 3535
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 2451,
+  "secondPos" : 3140,
+  "firstEndPos" : 2458,
+  "secondEndPos" : 3147
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "adapter",
+  "secondLabel" : "adapter",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 2451,
+  "secondPos" : 3140,
+  "firstEndPos" : 2458,
+  "secondEndPos" : 3147
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "setOnItemChildLongClickListener",
+  "secondLabel" : "addOnItemChildLongClickListener",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 2459,
+  "secondPos" : 3148,
+  "firstEndPos" : 2490,
+  "secondEndPos" : 3179
+}, {
+  "firstType" : "ClassInstanceCreation",
+  "secondType" : "ClassInstanceCreation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "firstPos" : 2491,
+  "secondPos" : 3195,
+  "firstEndPos" : 2784,
+  "secondEndPos" : 3534
+}, {
+  "firstType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondType" : "METHOD_INVOCATION_ARGUMENTS",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 2491,
+  "secondPos" : 3180,
+  "firstEndPos" : 2784,
+  "secondEndPos" : 3534
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "OnItemChildLongClickListener",
+  "secondLabel" : "OnItemChildLongClickListener",
+  "firstParentType" : "SimpleType",
+  "secondParentType" : "QualifiedName",
+  "firstPos" : 2495,
+  "secondPos" : 3216,
+  "firstEndPos" : 2523,
+  "secondEndPos" : 3244
+}, {
+  "firstType" : "AnonymousClassDeclaration",
+  "secondType" : "AnonymousClassDeclaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ClassInstanceCreation",
+  "secondParentType" : "ClassInstanceCreation",
+  "firstPos" : 2526,
+  "secondPos" : 3260,
+  "firstEndPos" : 2784,
+  "secondEndPos" : 3534
+}, {
+  "firstType" : "MethodDeclaration",
+  "secondType" : "MethodDeclaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "AnonymousClassDeclaration",
+  "secondParentType" : "AnonymousClassDeclaration",
+  "firstPos" : 2540,
+  "secondPos" : 3274,
+  "firstEndPos" : 2774,
+  "secondEndPos" : 3524
+}, {
+  "firstType" : "MarkerAnnotation",
+  "secondType" : "MarkerAnnotation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodDeclaration",
+  "secondParentType" : "MethodDeclaration",
+  "firstPos" : 2540,
+  "secondPos" : 3274,
+  "firstEndPos" : 2549,
+  "secondEndPos" : 3283
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "Override",
+  "secondLabel" : "Override",
+  "firstParentType" : "MarkerAnnotation",
+  "secondParentType" : "MarkerAnnotation",
+  "firstPos" : 2541,
+  "secondPos" : 3275,
+  "firstEndPos" : 2549,
+  "secondEndPos" : 3283
+}, {
+  "firstType" : "Modifier",
+  "secondType" : "Modifier",
+  "firstLabel" : "public",
+  "secondLabel" : "public",
+  "firstParentType" : "MethodDeclaration",
+  "secondParentType" : "MethodDeclaration",
+  "firstPos" : 2562,
+  "secondPos" : 3296,
+  "firstEndPos" : 2568,
+  "secondEndPos" : 3302
+}, {
+  "firstType" : "PrimitiveType",
+  "secondType" : "PrimitiveType",
+  "firstLabel" : "boolean",
+  "secondLabel" : "boolean",
+  "firstParentType" : "MethodDeclaration",
+  "secondParentType" : "MethodDeclaration",
+  "firstPos" : 2569,
+  "secondPos" : 3303,
+  "firstEndPos" : 2576,
+  "secondEndPos" : 3310
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "onItemChildLongClick",
+  "secondLabel" : "onItemChildLongClick",
+  "firstParentType" : "MethodDeclaration",
+  "secondParentType" : "MethodDeclaration",
+  "firstPos" : 2577,
+  "secondPos" : 3311,
+  "firstEndPos" : 2597,
+  "secondEndPos" : 3331
+}, {
   "firstType" : "SingleVariableDeclaration",
   "secondType" : "SingleVariableDeclaration",
   "firstLabel" : "",
@@ -2976,9 +3141,9 @@
   "firstParentType" : "MethodDeclaration",
   "secondParentType" : "MethodDeclaration",
   "firstPos" : 2598,
-  "secondPos" : 2560,
+  "secondPos" : 3332,
   "firstEndPos" : 2631,
-  "secondEndPos" : 2609
+  "secondEndPos" : 3381
 }, {
   "firstType" : "MarkerAnnotation",
   "secondType" : "MarkerAnnotation",
@@ -2987,9 +3152,9 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "SingleVariableDeclaration",
   "firstPos" : 2598,
-  "secondPos" : 2560,
+  "secondPos" : 3332,
   "firstEndPos" : 2606,
-  "secondEndPos" : 2568
+  "secondEndPos" : 3340
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -2998,9 +3163,9 @@
   "firstParentType" : "MarkerAnnotation",
   "secondParentType" : "MarkerAnnotation",
   "firstPos" : 2599,
-  "secondPos" : 2561,
+  "secondPos" : 3333,
   "firstEndPos" : 2606,
-  "secondEndPos" : 2568
+  "secondEndPos" : 3340
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -3009,9 +3174,9 @@
   "firstParentType" : "SimpleType",
   "secondParentType" : "SimpleType",
   "firstPos" : 2607,
-  "secondPos" : 2569,
+  "secondPos" : 3341,
   "firstEndPos" : 2623,
-  "secondEndPos" : 2585
+  "secondEndPos" : 3357
 }, {
   "firstType" : "SimpleType",
   "secondType" : "SimpleType",
@@ -3020,9 +3185,9 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "ParameterizedType",
   "firstPos" : 2607,
-  "secondPos" : 2569,
+  "secondPos" : 3341,
   "firstEndPos" : 2623,
-  "secondEndPos" : 2585
+  "secondEndPos" : 3357
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -3031,9 +3196,9 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "SingleVariableDeclaration",
   "firstPos" : 2624,
-  "secondPos" : 2602,
+  "secondPos" : 3374,
   "firstEndPos" : 2631,
-  "secondEndPos" : 2609
+  "secondEndPos" : 3381
 }, {
   "firstType" : "SingleVariableDeclaration",
   "secondType" : "SingleVariableDeclaration",
@@ -3042,9 +3207,9 @@
   "firstParentType" : "MethodDeclaration",
   "secondParentType" : "MethodDeclaration",
   "firstPos" : 2633,
-  "secondPos" : 2611,
+  "secondPos" : 3383,
   "firstEndPos" : 2651,
-  "secondEndPos" : 2629
+  "secondEndPos" : 3401
 }, {
   "firstType" : "MarkerAnnotation",
   "secondType" : "MarkerAnnotation",
@@ -3053,9 +3218,9 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "SingleVariableDeclaration",
   "firstPos" : 2633,
-  "secondPos" : 2611,
+  "secondPos" : 3383,
   "firstEndPos" : 2641,
-  "secondEndPos" : 2619
+  "secondEndPos" : 3391
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -3064,9 +3229,9 @@
   "firstParentType" : "MarkerAnnotation",
   "secondParentType" : "MarkerAnnotation",
   "firstPos" : 2634,
-  "secondPos" : 2612,
+  "secondPos" : 3384,
   "firstEndPos" : 2641,
-  "secondEndPos" : 2619
+  "secondEndPos" : 3391
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -3075,9 +3240,9 @@
   "firstParentType" : "SimpleType",
   "secondParentType" : "SimpleType",
   "firstPos" : 2642,
-  "secondPos" : 2620,
+  "secondPos" : 3392,
   "firstEndPos" : 2646,
-  "secondEndPos" : 2624
+  "secondEndPos" : 3396
 }, {
   "firstType" : "SimpleType",
   "secondType" : "SimpleType",
@@ -3086,9 +3251,9 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "SingleVariableDeclaration",
   "firstPos" : 2642,
-  "secondPos" : 2620,
+  "secondPos" : 3392,
   "firstEndPos" : 2646,
-  "secondEndPos" : 2624
+  "secondEndPos" : 3396
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -3097,9 +3262,9 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "SingleVariableDeclaration",
   "firstPos" : 2647,
-  "secondPos" : 2625,
+  "secondPos" : 3397,
   "firstEndPos" : 2651,
-  "secondEndPos" : 2629
+  "secondEndPos" : 3401
 }, {
   "firstType" : "SingleVariableDeclaration",
   "secondType" : "SingleVariableDeclaration",
@@ -3108,9 +3273,9 @@
   "firstParentType" : "MethodDeclaration",
   "secondParentType" : "MethodDeclaration",
   "firstPos" : 2653,
-  "secondPos" : 2631,
+  "secondPos" : 3403,
   "firstEndPos" : 2665,
-  "secondEndPos" : 2643
+  "secondEndPos" : 3415
 }, {
   "firstType" : "PrimitiveType",
   "secondType" : "PrimitiveType",
@@ -3119,9 +3284,9 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "SingleVariableDeclaration",
   "firstPos" : 2653,
-  "secondPos" : 2631,
+  "secondPos" : 3403,
   "firstEndPos" : 2656,
-  "secondEndPos" : 2634
+  "secondEndPos" : 3406
 }, {
   "firstType" : "SimpleName",
   "secondType" : "SimpleName",
@@ -3130,9 +3295,152 @@
   "firstParentType" : "SingleVariableDeclaration",
   "secondParentType" : "SingleVariableDeclaration",
   "firstPos" : 2657,
-  "secondPos" : 2635,
+  "secondPos" : 3407,
   "firstEndPos" : 2665,
-  "secondEndPos" : 2643
+  "secondEndPos" : 3415
+}, {
+  "firstType" : "Block",
+  "secondType" : "Block",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodDeclaration",
+  "secondParentType" : "MethodDeclaration",
+  "firstPos" : 2667,
+  "secondPos" : 3417,
+  "firstEndPos" : 2774,
+  "secondEndPos" : 3524
+}, {
+  "firstType" : "ExpressionStatement",
+  "secondType" : "ExpressionStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 2685,
+  "secondPos" : 3435,
+  "firstEndPos" : 2731,
+  "secondEndPos" : 3481
+}, {
+  "firstType" : "MethodInvocation",
+  "secondType" : "MethodInvocation",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "ExpressionStatement",
+  "firstPos" : 2685,
+  "secondPos" : 3435,
+  "firstEndPos" : 2730,
+  "secondEndPos" : 3480
+}, {
+  "firstType" : "METHOD_INVOCATION_RECEIVER",
+  "secondType" : "METHOD_INVOCATION_RECEIVER",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 2685,
+  "secondPos" : 3435,
+  "firstEndPos" : 2689,
+  "secondEndPos" : 3439
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "Tips",
+  "secondLabel" : "Tips",
+  "firstParentType" : "METHOD_INVOCATION_RECEIVER",
+  "secondParentType" : "METHOD_INVOCATION_RECEIVER",
+  "firstPos" : 2685,
+  "secondPos" : 3435,
+  "firstEndPos" : 2689,
+  "secondEndPos" : 3439
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "show",
+  "secondLabel" : "show",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 2690,
+  "secondPos" : 3440,
+  "firstEndPos" : 2694,
+  "secondEndPos" : 3444
+}, {
+  "firstType" : "InfixExpression",
+  "secondType" : "InfixExpression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondParentType" : "METHOD_INVOCATION_ARGUMENTS",
+  "firstPos" : 2695,
+  "secondPos" : 3445,
+  "firstEndPos" : 2729,
+  "secondEndPos" : 3479
+}, {
+  "firstType" : "METHOD_INVOCATION_ARGUMENTS",
+  "secondType" : "METHOD_INVOCATION_ARGUMENTS",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "MethodInvocation",
+  "secondParentType" : "MethodInvocation",
+  "firstPos" : 2695,
+  "secondPos" : 3445,
+  "firstEndPos" : 2729,
+  "secondEndPos" : 3479
+}, {
+  "firstType" : "StringLiteral",
+  "secondType" : "StringLiteral",
+  "firstLabel" : "\"onItemChildLongClick \"",
+  "secondLabel" : "\"onItemChildLongClick \"",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2695,
+  "secondPos" : 3445,
+  "firstEndPos" : 2718,
+  "secondEndPos" : 3468
+}, {
+  "firstType" : "INFIX_EXPRESSION_OPERATOR",
+  "secondType" : "INFIX_EXPRESSION_OPERATOR",
+  "firstLabel" : "+",
+  "secondLabel" : "+",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2719,
+  "secondPos" : 3469,
+  "firstEndPos" : 2720,
+  "secondEndPos" : 3470
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "position",
+  "secondLabel" : "position",
+  "firstParentType" : "InfixExpression",
+  "secondParentType" : "InfixExpression",
+  "firstPos" : 2721,
+  "secondPos" : 3471,
+  "firstEndPos" : 2729,
+  "secondEndPos" : 3479
+}, {
+  "firstType" : "ReturnStatement",
+  "secondType" : "ReturnStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 2748,
+  "secondPos" : 3498,
+  "firstEndPos" : 2760,
+  "secondEndPos" : 3510
+}, {
+  "firstType" : "BooleanLiteral",
+  "secondType" : "BooleanLiteral",
+  "firstLabel" : "true",
+  "secondLabel" : "true",
+  "firstParentType" : "ReturnStatement",
+  "secondParentType" : "ReturnStatement",
+  "firstPos" : 2755,
+  "secondPos" : 3505,
+  "firstEndPos" : 2759,
+  "secondEndPos" : 3509
 }, {
   "firstType" : "MethodDeclaration",
   "secondType" : "MethodDeclaration",

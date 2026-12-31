@@ -4502,6 +4502,34 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Add Parameter",
+        "description": "Add Parameter id : Int in method public addOnItemChildLongClickListener(id Int, listener OnItemChildLongClickListener<T>) from class com.chad.library.adapter.base.BaseQuickAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type adapter : BaseQuickAdapter to adapter : BaseQuickAdapter<ClickEntity,?> in method public onItemChildLongClick(adapter BaseQuickAdapter<ClickEntity,?>, view View, position int) : boolean from class com.chad.baserecyclerviewadapterhelper.activity.ItemClickActivity.onCreate.addOnItemChildLongClickListener.new BaseQuickAdapter.OnItemChildLongClickListener<ClickEntity>",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type listener : OnItemChildLongClickListener? to listener : OnItemChildLongClickListener<T> in method public addOnItemChildLongClickListener(id Int, listener OnItemChildLongClickListener<T>) from class com.chad.library.adapter.base.BaseQuickAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+    }, {
+        "type": "Rename Method",
+        "description": "Rename Method public setOnItemChildLongClickListener(listener OnItemChildLongClickListener?) renamed to public addOnItemChildLongClickListener(id Int, listener OnItemChildLongClickListener<T>) in class com.chad.library.adapter.base.BaseQuickAdapter",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
     }],
     "refDiffExecutionTime": 0
 }, {

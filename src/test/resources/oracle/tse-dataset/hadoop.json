@@ -191,11 +191,6 @@
           "validation": true
         },
         {
-          "type": "RENAME_METHOD",
-          "description": "Rename Method\tpublic testReadRangeFromByteBufferPositionedReadable() : void renamed to public testReadSingleRange() : void in class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
-          "validation": true
-        },
-        {
           "type": "EXTRACT_OPERATION",
           "description": "Extract Method\tprivate assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> extracted from public testSortAndMerge() : void in class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
           "validation": true
@@ -399,6 +394,11 @@
         }
       ],
       "baseline": [
+        {
+          "type": "SPLIT_METHOD",
+          "description": "Split Method\tpublic testReadRangeFromByteBufferPositionedReadable() : void to [public testReadSingleRange() : void, public testReadWithIOE() : void] in class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
         {
           "type": "EXTRACT_OPERATION",
           "description": "Extract Method\tprotected openVectorFile() : FSDataInputStream extracted from public testEOFRanges() : void in class org.apache.hadoop.fs.contract.AbstractContractVectoredReadTest",
@@ -1053,11 +1053,6 @@
           "validation": true
         },
         {
-          "type": "RENAME_METHOD",
-          "description": "Rename Method\tpublic testReadRangeFromByteBufferPositionedReadable() : void renamed to public testReadSingleRange() : void in class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
-          "validation": true
-        },
-        {
           "type": "EXTRACT_OPERATION",
           "description": "Extract Method\tprivate assertRangeListSize(ranges List<ELEMENT>, size int) : ListAssert<ELEMENT> extracted from public testSortAndMerge() : void in class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
           "validation": true
@@ -1261,6 +1256,11 @@
         }
       ],
       "baseline": [
+        {
+          "type": "SPLIT_METHOD",
+          "description": "Split Method\tpublic testReadRangeFromByteBufferPositionedReadable() : void to [public testReadSingleRange() : void, public testReadWithIOE() : void] in class org.apache.hadoop.fs.impl.TestVectoredReadUtils",
+          "validation": true
+        },
         {
           "type": "EXTRACT_OPERATION",
           "description": "Extract Method\tprotected openVectorFile() : FSDataInputStream extracted from public testEOFRanges() : void in class org.apache.hadoop.fs.contract.AbstractContractVectoredReadTest",

@@ -149,12 +149,12 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3625  | 26  | 50  | 0.993  | 0.986|
+|**Total**|3627  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|377  |  1  |  4  | 0.997  | 0.990|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
 |Move And Rename Attribute| 7  |  0  |  1  | 1.000  | 0.875|
-|Rename Method|303  |  4  |  2  | 0.987  | 0.993|
+|Rename Method|301  |  4  |  2  | 0.987  | 0.993|
 |Inline Method|74  |  1  |  2  | 0.987  | 0.974|
 |Move Method|270  |  1  |  0  | 0.996  | 1.000|
 |Move And Rename Method|29  |  2  |  0  | 0.935  | 1.000|
@@ -174,7 +174,7 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Extract Variable|295  |  0  |  3  | 1.000  | 0.990|
 |Extract Attribute| 7  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|126  |  0  |  8  | 1.000  | 0.940|
-|Rename Variable|313  |  4  |  5  | 0.987  | 0.984|
+|Rename Variable|314  |  4  |  5  | 0.987  | 0.984|
 |Rename Attribute|112  |  4  |  4  | 0.966  | 0.966|
 |Merge Variable| 4  |  0  |  0  | 1.000  | 1.000|
 |Merge Parameter|11  |  0  |  0  | 1.000  | 1.000|
@@ -189,10 +189,10 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Split Class| 1  |  0  |  0  | 1.000  | 1.000|
 |Invert Condition|23  |  0  |  0  | 1.000  | 1.000|
 |Merge Method| 1  |  0  |  0  | 1.000  | 1.000|
-|Split Method| 8  |  0  |  0  | 1.000  | 1.000|
+|Split Method|11  |  0  |  0  | 1.000  | 1.000|
 |Move Code|13  |  0  |  0  | 1.000  | 1.000|
-|Move Annotation| 3  |  0  |  0  | 1.000  | 1.000|
 |Replace Ternary With Conditional| 1  |  0  |  0  | 1.000  | 1.000|
+|Move Annotation| 3  |  0  |  0  | 1.000  | 1.000|
 
 ## Python Benchmark
 **Source**: Hassan Atwi, Bin Lin, Nikolaos Tsantalis, Yutaro Kashiwa, Yasutaka Kamei, Naoyasu Ubayashi, Gabriele Bavota, and Michele Lanza, "[PyRef: Refactoring Detection in Python Projects](https://doi.org/10.1109/SCAM52516.2021.00025)," 21st IEEE International Working Conference on Source Code Analysis and Manipulation (SCAM'2021), Engineering Track, Luxembourg City, Luxembourg, September 27-28, 2021.
@@ -560,12 +560,12 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1390  | 92  | 40  | 0.938  | 0.972|
-|Extract Method|115  |  2  | 16  | 0.983  | 0.878|
+|**Total**|1392  | 86  | 40  | 0.942  | 0.972|
+|Extract Method|115  |  1  | 16  | 0.991  | 0.878|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
 |Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
-|Rename Method|57  |  8  |  0  | 0.877  | 1.000|
+|Rename Method|57  |  6  |  0  | 0.905  | 1.000|
 |Inline Method|12  |  0  |  5  | 1.000  | 0.706|
 |Move Method|21  |  3  |  0  | 0.875  | 1.000|
 |Move And Rename Method| 7  |  3  |  0  | 0.700  | 1.000|
@@ -576,16 +576,16 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 |Extract Variable|53  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|34  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|58  | 14  |  0  | 0.806  | 1.000|
+|Rename Variable|59  | 11  |  0  | 0.843  | 1.000|
 |Rename Parameter|45  |  5  |  0  | 0.900  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
 |Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
 |Merge Attribute| 2  |  0  |  0  | 1.000  | 1.000|
+|Split Variable| 2  |  0  |  0  | 1.000  | 1.000|
 |Replace Variable With Attribute| 2  |  1  |  0  | 0.667  | 1.000|
 |Parameterize Variable|36  |  2  |  0  | 0.947  | 1.000|
 |Localize Parameter| 1  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Attribute| 2  |  0  |  0  | 1.000  | 1.000|
-|Parameterize Test| 4  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|94  |  2  |  0  | 0.979  | 1.000|
 |Change Variable Type|46  |  0  |  0  | 1.000  | 1.000|
 |Change Parameter Type|92  |  4  |  0  | 0.958  | 1.000|
@@ -619,11 +619,11 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Split Conditional| 3  |  0  |  0  | 1.000  | 1.000|
 |Invert Condition| 5  |  0  |  0  | 1.000  | 1.000|
 |Merge Conditional| 2  |  0  |  0  | 1.000  | 1.000|
-|Split Method| 1  |  0  |  0  | 1.000  | 1.000|
+|Split Method| 2  |  0  |  0  | 1.000  | 1.000|
 |Move Code| 5  |  2  |  0  | 0.714  | 1.000|
+|Parameterize Test| 4  |  0  |  0  | 1.000  | 1.000|
 |Replace Conditional With Ternary| 0  |  2  |  0  | 0.000  | NaN|
 |Change Type Alias Access Modifier| 2  |  0  |  0  | 1.000  | 1.000|
-|Split Variable| 2  |  0  |  0  | 1.000  | 1.000|
 
 ## sem-jiff Benchmark
 **Source**: sem-jiff, a semantic diff tool, [labelled commits](https://github.com/plannotator/sem-jiff/tree/107360aed178c74651ebccf8f57981d197b8666c/harness) (`harness`), available under the MIT and Apache-2.0 licenses
@@ -637,14 +637,14 @@ The refactorings reported by RefactoringMiner in these commits, also between fil
 The false negatives are the labelled methods that RefactoringMiner does not report, one instance per method, so the recall is relative to these labels.
 The TypeScript commits of sem-jiff, and the commits without an extracted or inlined method, are not included.
 
-As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 31, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|697  | 55  | 89  | 0.927  | 0.887|
-|Extract Method|518  | 33  | 52  | 0.940  | 0.909|
-|Extract And Move Method|114  |  9  | 17  | 0.927  | 0.870|
+|**Total**|697  | 54  | 89  | 0.928  | 0.887|
+|Extract Method|518  | 32  | 52  | 0.942  | 0.909|
 |Inline Method|52  | 10  | 14  | 0.839  | 0.788|
+|Extract And Move Method|114  |  9  | 17  | 0.927  | 0.870|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
 **Java** (99 commits):

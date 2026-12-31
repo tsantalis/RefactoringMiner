@@ -6367,19 +6367,24 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					statementsBefore = fixtureStatementsOfTargetClassBefore();
 				}
 				if(statementsBefore.contains(mapping.getFragment2().getString())) {
-					removeMapping(mapping);
-					nonMappedLeavesT1.add(mapping.getFragment1());
-					nonMappedLeavesT2.add(mapping.getFragment2());
-					//the variables extracted or inlined in the removed mapping go with it, i.e., Extract Variable desc in admin.createTable(desc, getSplitKeys());
-					for(Iterator<Refactoring> iterator = refactorings.iterator(); iterator.hasNext();) {
-						Refactoring r = iterator.next();
-						Set<AbstractCodeMapping> references = r instanceof ExtractVariableRefactoring extract ? extract.getReferences() :
-							r instanceof InlineVariableRefactoring inline ? inline.getReferences() : null;
-						if(references != null && references.remove(mapping) && references.isEmpty()) {
-							iterator.remove();
-						}
-					}
+					removeLeafMapping(mapping);
 				}
+			}
+		}
+	}
+
+	//the statements of the mapping become unmatched
+	public void removeLeafMapping(AbstractCodeMapping mapping) {
+		removeMapping(mapping);
+		nonMappedLeavesT1.add(mapping.getFragment1());
+		nonMappedLeavesT2.add(mapping.getFragment2());
+		//the variables extracted or inlined in the removed mapping go with it, i.e., Extract Variable desc in admin.createTable(desc, getSplitKeys());
+		for(Iterator<Refactoring> iterator = refactorings.iterator(); iterator.hasNext();) {
+			Refactoring r = iterator.next();
+			Set<AbstractCodeMapping> references = r instanceof ExtractVariableRefactoring extract ? extract.getReferences() :
+				r instanceof InlineVariableRefactoring inline ? inline.getReferences() : null;
+			if(references != null && references.remove(mapping) && references.isEmpty()) {
+				iterator.remove();
 			}
 		}
 	}

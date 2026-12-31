@@ -257,6 +257,16 @@
       "baseline": [
         {
           "type": "SPLIT_METHOD",
+          "description": "Split Method\tpublic testIsAssignable() : void to [public testIsAssignableClasses() : void, public testIsAssignableGenericClassHierarchy() : void, public testIsAssignableDirectClassHierarchy() : void, public testIsAssignableGenericComparableTypes() : void] in class org.apache.commons.lang3.reflect.TypeUtilsTest",
+          "validation": true
+        },
+        {
+          "type": "RENAME_VARIABLE",
+          "description": "Rename Variable\tcaType : Type to intComparableArrayType : Type in method public testIsAssignableGenericComparableTypes() : void from class org.apache.commons.lang3.reflect.TypeUtilsTest",
+          "validation": true
+        },
+        {
+          "type": "SPLIT_METHOD",
           "description": "Split Method\tpublic testExtendedAndBuiltInFormats() : void to [public testExtendedAndBuiltInFormatsWithAvailableLocales() : void, public testExtendedAndBuiltInFormatsWithDefaultLocale() : void] in class org.apache.commons.lang3.text.ExtendedMessageFormatTest",
           "validation": true
         }

@@ -108,6 +108,7 @@ public abstract class UMLAbstractClassDiff {
 	protected List<UMLAnonymousClass> removedAnonymousClasses;
 	private static final ThreadLocal<List<Runnable>> recordedAnonymousClassChanges = new ThreadLocal<List<Runnable>>();
 	protected Set<CandidateMergeMethodRefactoring> candidateMethodMerges = new LinkedHashSet<CandidateMergeMethodRefactoring>();
+	private List<SplitOperationRefactoring> testSplits = new ArrayList<>();
 	protected Set<CandidateSplitMethodRefactoring> candidateMethodSplits = new LinkedHashSet<CandidateSplitMethodRefactoring>();
 	private Set<CandidateAttributeRefactoring> candidateAttributeRenames = new LinkedHashSet<CandidateAttributeRefactoring>();
 	private Set<CandidateMergeVariableRefactoring> candidateAttributeMerges = new LinkedHashSet<CandidateMergeVariableRefactoring>();
@@ -1695,6 +1696,7 @@ public abstract class UMLAbstractClassDiff {
 		for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 			processMapperRefactorings(mapper, refactorings);
 		}
+		processMapperRefactoringsOfSplitTests(refactorings);
 		//the classes declared in the bodies of the matched operations, whose mappers are processed by their own class diffs,
 		//i.e., class CountingObserver(chargefw.CalculationObserver) declared in def test_observer_receives_parallel_target_progress()
 		for(UMLClassDiff nestedClassDiff : nestedClassDiffList) {
@@ -3385,6 +3387,137 @@ public abstract class UMLAbstractClassDiff {
 		return false;
 	}
 
+	//a removed test is split, when its assertions are found in different added tests, i.e., the statements about Request::List of pipe_fields_keep_the_wire_compatible_with_older_peers()
+	//in process_requests() and those about Request::Create in create_requests_take_only_their_own_fields() (opencode 9b860751)
+	private void checkForTestsSplitIntoParts(List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
+		List<UMLOperation> removedTests = removedOperations.stream().filter(op -> op.hasTestAnnotation() && op.getBody() != null).toList();
+		long addedTests = addedOperations.stream().filter(op -> op.hasTestAnnotation() && op.getBody() != null).count();
+		if(removedTests.isEmpty() || addedTests <= removedTests.size()) {
+			return;
+		}
+		//the best match of each statement among all added operations, as a statement may be moved to a method extracted from the tests
+		Map<AbstractCodeFragment, LeafMapping> bestMappings1 = new LinkedHashMap<>();
+		Map<AbstractCodeFragment, LeafMapping> bestMappings2 = new LinkedHashMap<>();
+		Map<UMLOperation, List<UMLOperationBodyMapper>> mappers = new LinkedHashMap<>();
+		for(UMLOperation removedTest : removedTests) {
+			for(UMLOperation addedOperation : addedOperations) {
+				if(addedOperation.getBody() != null) {
+					UMLOperationBodyMapper mapper = new UMLOperationBodyMapper(removedTest, addedOperation, this);
+					mappers.computeIfAbsent(removedTest, k -> new ArrayList<>()).add(mapper);
+					for(AbstractCodeMapping mapping : mapper.getMappings()) {
+						if(mapping instanceof LeafMapping leafMapping) {
+							bestMappings1.merge(mapping.getFragment1(), leafMapping, UMLAbstractClassDiff::bestMapping);
+							bestMappings2.merge(mapping.getFragment2(), leafMapping, UMLAbstractClassDiff::bestMapping);
+						}
+					}
+				}
+			}
+		}
+		for(UMLOperation removedTest : removedTests) {
+			//a test whose statements are all found in a single added test is renamed
+			if(testStillExistsWithItsName(removedTest, removedTest) || mappers.get(removedTest).stream().anyMatch(mapper -> mapper.getNonMappedLeavesT1().isEmpty())) {
+				continue;
+			}
+			List<UMLOperationBodyMapper> candidates = new ArrayList<>();
+			for(UMLOperationBodyMapper mapper : mappers.get(removedTest)) {
+				if(mapper.getOperation2().hasTestAnnotation() && bestMappings(mapper, bestMappings1, bestMappings2).size() > 1) {
+					candidates.add(mapper);
+				}
+			}
+			Collections.sort(candidates);
+			Set<UMLOperationBodyMapper> splitMappers = new LinkedHashSet<>();
+			Set<VariableDeclarationContainer> splitTests = new LinkedHashSet<>();
+			for(UMLOperationBodyMapper mapper : candidates) {
+				if(bestMappings(mapper, bestMappings1, bestMappings2).stream().anyMatch(mapping -> isAssertion(mapping.getFragment1()) && matchedOnlyBy(mapping, mapper, candidates))) {
+					splitMappers.add(mapper);
+					splitTests.add(mapper.getContainer2());
+				}
+			}
+			if(splitTests.size() > 1) {
+				removeMappingsBetterInOtherSplitTest(splitMappers, bestMappings1, bestMappings2);
+				SplitOperationRefactoring split = new SplitOperationRefactoring(removedTest, splitTests, getOriginalClassName(), getNextClassName(), splitMappers);
+				refactorings.add(split);
+				testSplits.add(split);
+				removedOperations.remove(removedTest);
+				addedOperations.removeAll(splitTests);
+			}
+		}
+	}
+
+	//the statements of different operations are compared, thus an identical statement is always the best match
+	private static LeafMapping bestMapping(LeafMapping mapping1, LeafMapping mapping2) {
+		boolean identical1 = mapping1.getFragment1().getString().equals(mapping1.getFragment2().getString());
+		boolean identical2 = mapping2.getFragment1().getString().equals(mapping2.getFragment2().getString());
+		if(identical1 != identical2) {
+			return identical1 ? mapping1 : mapping2;
+		}
+		return mapping2.compareTo(mapping1) < 0 ? mapping2 : mapping1;
+	}
+
+	//called after the attributes of the class are matched, i.e., the variable sext replaced with an attribute in both split tests (spring-framework d5ee787e)
+	private void processMapperRefactoringsOfSplitTests(List<Refactoring> refactorings) throws RefactoringMinerTimedOutException {
+		for(SplitOperationRefactoring split : testSplits) {
+			for(UMLOperationBodyMapper mapper : split.getMappers()) {
+				mapper.computeRefactoringsWithinBody();
+				for(Refactoring r : mapper.getRefactoringsAfterPostProcessing()) {
+					//a variable declared in one of the split tests is not inlined
+					if(!refactorings.contains(r) && !(r instanceof InlineVariableRefactoring inline && declarationMatched(inline.getVariableDeclaration(), split.getMappers()))) {
+						refactorings.add(r);
+					}
+				}
+				getCandidateAttributeRenames().addAll(mapper.getCandidateAttributeRenames());
+			}
+		}
+	}
+
+	private static boolean declarationMatched(VariableDeclaration declaration, Set<UMLOperationBodyMapper> mappers) {
+		return mappers.stream().flatMap(mapper -> mapper.getMappings().stream()).anyMatch(mapping -> mapping.getFragment1().getVariableDeclarations().contains(declaration));
+	}
+
+	//a statement remains matched only in the split test having its best match, and in those having an equally similar statement, i.e., the common setup,
+	//unless that statement has a better match in the same mapper, i.e., result=readRangeFrom(...) reassigned for the second part of the test (hadoop ba7faf90)
+	private static void removeMappingsBetterInOtherSplitTest(Set<UMLOperationBodyMapper> splitMappers, Map<AbstractCodeFragment, LeafMapping> bestMappings1, Map<AbstractCodeFragment, LeafMapping> bestMappings2) {
+		for(UMLOperationBodyMapper mapper : splitMappers) {
+			List<AbstractCodeMapping> mappings = new ArrayList<>(mapper.getMappings());
+			for(AbstractCodeMapping mapping : mappings) {
+				LeafMapping best = bestMappings1.get(mapping.getFragment1());
+				if(mapping instanceof LeafMapping leafMapping && best != mapping && splitMappers.stream().anyMatch(other -> other.getContainer2().equals(best.getOperation2())) &&
+						(best.editDistance() != leafMapping.editDistance() || (bestMappings2.get(mapping.getFragment2()) != mapping && mappings.contains(bestMappings2.get(mapping.getFragment2()))))) {
+					mapper.removeLeafMapping(mapping);
+				}
+			}
+		}
+	}
+
+	//the mappings of the mapper that are the best match of both their statements
+	private static List<LeafMapping> bestMappings(UMLOperationBodyMapper mapper, Map<AbstractCodeFragment, LeafMapping> bestMappings1, Map<AbstractCodeFragment, LeafMapping> bestMappings2) {
+		List<LeafMapping> mappings = new ArrayList<>();
+		for(AbstractCodeMapping mapping : mapper.getMappings()) {
+			if(mapping instanceof LeafMapping leafMapping && bestMappings1.get(mapping.getFragment1()) == mapping && bestMappings2.get(mapping.getFragment2()) == mapping) {
+				mappings.add(leafMapping);
+			}
+		}
+		return mappings;
+	}
+
+	private static boolean isAssertion(AbstractCodeFragment fragment) {
+		return fragment.getMethodInvocations().stream().anyMatch(AbstractCall::isAssertion);
+	}
+
+	//no other candidate has an equally similar statement
+	private static boolean matchedOnlyBy(LeafMapping mapping, UMLOperationBodyMapper mapper, List<UMLOperationBodyMapper> candidates) {
+		for(UMLOperationBodyMapper candidate : candidates) {
+			if(candidate != mapper) {
+				for(AbstractCodeMapping other : candidate.getMappings()) {
+					if(other instanceof LeafMapping leafMapping && other.getFragment1() == mapping.getFragment1() && leafMapping.editDistance() <= mapping.editDistance()) {
+						return false;
+					}
+				}
+			}
+		}
+		return true;
+	}
+
 	protected void checkForOperationSignatureChanges(List<UMLOperation> removedOperations, List<UMLOperation> addedOperations) throws RefactoringMinerTimedOutException {
 		for(UMLOperation op1 : removedOperations) {
 			for(UMLOperation op2 : removedOperations) {
@@ -3425,6 +3558,7 @@ public abstract class UMLAbstractClassDiff {
 			removedOperations.removeAll(removedOperationsToBeRemoved);
 			addedOperations.removeAll(addedOperationsToBeRemoved);
 		}
+		checkForTestsSplitIntoParts(removedOperations, addedOperations);
 		//the removed operations commented out in the next class are matched in any phase only with an added operation with the same name, written next to the old version
 		Set<UMLOperation> commentedOutOperations = new LinkedHashSet<>();
 		List<UMLOperation> removedOperationsToAlign = new ArrayList<>();
@@ -7130,7 +7264,14 @@ public abstract class UMLAbstractClassDiff {
 	}
 
 	protected List<UMLOperationBodyMapper> checkForExtractedOperations() throws RefactoringMinerTimedOutException {
-		return checkForExtractedOperations(getOperationBodyMapperListIncludingNestedMappersInAnonymousClassDiffs());
+		List<UMLOperationBodyMapper> allMappers = new ArrayList<>(getOperationBodyMapperListIncludingNestedMappersInAnonymousClassDiffs());
+		//the helpers extracted from a split method, i.e., mockStreamWithReadFully() called by the tests split from testReadRangeFromByteBufferPositionedReadable() (hadoop ba7faf90)
+		for(Refactoring r : refactorings) {
+			if(r instanceof SplitOperationRefactoring split) {
+				allMappers.addAll(split.getMappers());
+			}
+		}
+		return checkForExtractedOperations(allMappers);
 	}
 
 	//an added method called by a mapped statement instead of a removed function of the same file with an equivalent body is the moved function, not an extracted method,

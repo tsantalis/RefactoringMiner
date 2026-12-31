@@ -9326,6 +9326,22 @@
         "validation": "TP",
         "detectionTools": "Manual",
         "validators": "Nikos"
+      },
+      {
+        "type": "Split Method",
+        "description": "Split Method private pipe_fields_keep_the_wire_compatible_with_older_peers() to [private create_requests_take_only_their_own_fields(), private process_requests()] in class process_daemon.protocol.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Rename Variable",
+        "description": "Rename Variable create : Inferred to pty : Inferred in method private create_requests_take_only_their_own_fields() from class process_daemon.protocol.tests.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

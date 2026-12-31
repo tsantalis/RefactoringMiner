@@ -12,6 +12,7 @@ import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.decomposition.*;
 import gr.uom.java.xmi.decomposition.replacement.CompositeReplacement;
 import gr.uom.java.xmi.decomposition.replacement.JsxElementReplacement;
+import gr.uom.java.xmi.decomposition.replacement.MethodInvocationReplacement;
 import gr.uom.java.xmi.decomposition.replacement.Replacement;
 import gr.uom.java.xmi.decomposition.replacement.Replacement.ReplacementType;
 import gr.uom.java.xmi.diff.ExtractVariableRefactoring;
@@ -1832,6 +1833,7 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
             additionallyMatchedStatements(srcTree, dstTree, srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
             removeArgumentToParameterMappings(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
             matchReplacedDeclarationParts(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
+            matchConvertedAssertions(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         }
         matchReplacedStringLiterals(srcStatementNode, dstStatementNode, abstractCodeMapping, mappingStore);
         optimizeVariableDeclarations(abstractCodeMapping);
@@ -1860,6 +1862,47 @@ public class BodyMapperMatcher extends OptimizationAwareMatcher {
         boolean typeChanged = declaration1.getType() != null && declaration2.getType() != null && !declaration1.getType().equals(declaration2.getType());
         if (typeChanged && declaration1.getInitializer() != null && declaration2.getInitializer() != null)
             matchUnmappedLeaves(srcStatementNode, dstStatementNode, declaration1.getInitializer().getLocationInfo(), declaration2.getInitializer().getLocationInfo(), mappingStore);
+    }
+
+    //an assertion is converted to the other assertion and not to the matcher passed to it as argument,
+    //i.e., assertTrue(e instanceof T); -> assertThat(e, instanceOf(T.class)); maps assertTrue to assertThat, and not to instanceOf (spring-framework d5ee787e)
+    private void matchConvertedAssertions(Tree srcStatementNode, Tree dstStatementNode, AbstractCodeMapping mapping, ExtendedMultiMappingStore mappingStore) {
+        for (Replacement replacement : mapping.getReplacements()) {
+            if (!replacement.getType().equals(ReplacementType.ASSERTION_CONVERSION) || !(replacement instanceof MethodInvocationReplacement conversion))
+                continue;
+            Tree call1 = TreeUtilFunctions.findByLocationInfo(srcStatementNode, conversion.getInvokedOperationBefore().getLocationInfo(), LANG1, LANG1.METHOD_INVOCATION);
+            Tree call2 = TreeUtilFunctions.findByLocationInfo(dstStatementNode, conversion.getInvokedOperationAfter().getLocationInfo(), LANG2, LANG2.METHOD_INVOCATION);
+            if (call1 == null || call2 == null)
+                continue;
+            Tree matcher1 = nestedCounterpart(mappingStore.getSrcs(call2), call1);
+            Tree matcher2 = nestedCounterpart(mappingStore.getDsts(call1), call2);
+            if (matcher1 == null && matcher2 == null)
+                continue;
+            Tree mapped1 = matcher1 != null ? matcher1 : call1;
+            Tree mapped2 = matcher2 != null ? matcher2 : call2;
+            replaceMapping(mapped1, mapped2, call1, call2, mappingStore);
+            replaceMapping(TreeUtilFunctions.findChildByType(mapped1, LANG1.SIMPLE_NAME), TreeUtilFunctions.findChildByType(mapped2, LANG2.SIMPLE_NAME),
+                    TreeUtilFunctions.findChildByType(call1, LANG1.SIMPLE_NAME), TreeUtilFunctions.findChildByType(call2, LANG2.SIMPLE_NAME), mappingStore);
+            replaceMapping(TreeUtilFunctions.findChildByType(mapped1, LANG1.METHOD_INVOCATION_ARGUMENTS), TreeUtilFunctions.findChildByType(mapped2, LANG2.METHOD_INVOCATION_ARGUMENTS),
+                    TreeUtilFunctions.findChildByType(call1, LANG1.METHOD_INVOCATION_ARGUMENTS), TreeUtilFunctions.findChildByType(call2, LANG2.METHOD_INVOCATION_ARGUMENTS), mappingStore);
+        }
+    }
+
+    private static Tree nestedCounterpart(Set<Tree> counterparts, Tree call) {
+        if (counterparts == null)
+            return null;
+        for (Tree counterpart : counterparts) {
+            if (counterpart.getParents().contains(call))
+                return counterpart;
+        }
+        return null;
+    }
+
+    private static void replaceMapping(Tree mapped1, Tree mapped2, Tree tree1, Tree tree2, ExtendedMultiMappingStore mappingStore) {
+        if (mapped1 != null && mapped2 != null && mappingStore.getDsts(mapped1) != null && mappingStore.getDsts(mapped1).contains(mapped2))
+            mappingStore.removeMapping(mapped1, mapped2);
+        if (tree1 != null && tree2 != null)
+            mappingStore.addMapping(tree1, tree2);
     }
 
     private void matchUnmappedLeaves(Tree srcStatementNode, Tree dstStatementNode, LocationInfo location1, LocationInfo location2, ExtendedMultiMappingStore mappingStore) {

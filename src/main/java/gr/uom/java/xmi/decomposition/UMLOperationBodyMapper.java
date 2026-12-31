@@ -8737,6 +8737,23 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return parent != null && !parent.equals(ifStatement) && insideIfBranch(fragment, parent);
 	}
 
+	//one of the composites encloses a mapped composite, while the other one is nested in the match of that composite
+	private boolean contradictsMappedComposite(CompositeStatementObject statement1, CompositeStatementObject statement2) {
+		for(AbstractCodeMapping mapping : mappings) {
+			AbstractCodeFragment fragment1 = mapping.getFragment1();
+			AbstractCodeFragment fragment2 = mapping.getFragment2();
+			if(mapping instanceof CompositeStatementObjectMapping && !fragment1.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) &&
+					(encloses(statement1, fragment1) && encloses(fragment2, statement2) || encloses(fragment1, statement1) && encloses(statement2, fragment2))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean encloses(AbstractCodeFragment outer, AbstractCodeFragment inner) {
+		return !outer.equals(inner) && outer.getLocationInfo().subsumes(inner.getLocationInfo());
+	}
+
 	private CompositeStatementObjectMapping createCompositeMapping(CompositeStatementObject statement1,
 			CompositeStatementObject statement2, Map<String, String> parameterToArgumentMap, double score) {
 		VariableDeclarationContainer container1 = codeFragmentOperationMap1.containsKey(statement1) ? codeFragmentOperationMap1.get(statement1) : this.container1;
@@ -8744,6 +8761,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		CompositeStatementObjectMapping mapping = new CompositeStatementObjectMapping(statement1, statement2, container1, container2, score, identicalCommentsInBody(statement1, statement2));
 		mapping.setArgumentization(argumentization);
 		checkIfBranches(mapping, statement1, statement2);
+		mapping.setContradictsMappedComposite(contradictsMappedComposite(statement1, statement2));
 		if(ifBecomingElseIf(mapping)) {
 			ifBecomingElseIf.add(mapping);
 		}

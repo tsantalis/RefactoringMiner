@@ -17,6 +17,7 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 	private boolean ifBranchesMapped;
 	private boolean ifBranch1MappedElsewhere;
 	private boolean ifBranch2MappedElsewhere;
+	private boolean contradictsMappedComposite;
 	private double compositeChildMatchingScore;
 	private boolean identicalCommentsInBody;
 	
@@ -56,6 +57,15 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 			return -1;
 		}
 		if(o.compositeChildMatchingScore > 0 && o.conditionExtractedToVariable() && !this.conditionExtractedToVariable()) {
+			return 1;
+		}
+		//a composite does not match a composite nested in the match of its own nested statement, when the other one has more similar text,
+		//i.e., if(!hasIdClassAnnotations(entityXClass)) { for(...) { ... } } -> if(!hasAnnotationsOnIdClass(entityXClass)) { for(...) { if(propertyHolder.isInIdClass()) { ... } } } (hibernate-orm 252299cf),
+		//unlike a condition that moved into the loop, i.e., if(... && !originalElements.get(originalIndex).isSpaceOrTab()) (javaparser b8035a7a)
+		if(!this.contradictsMappedComposite && o.contradictsMappedComposite && this.editDistance() < o.editDistance()) {
+			return -1;
+		}
+		if(this.contradictsMappedComposite && !o.contradictsMappedComposite && o.editDistance() < this.editDistance()) {
 			return 1;
 		}
 		if(this.compositeChildMatchingScore >= 2.0*o.compositeChildMatchingScore ||
@@ -108,6 +118,12 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 				}
 				else if(identicalDirectlyNestedChildren1 < identicalDirectlyNestedChildren2) {
 					return 1;
+				}
+				//the depth also counts the enclosing statements of another kind, i.e., a new while loop around if(dirCacheIterator != null) { if(workingTreeIterator == null) { ... } } (jgit 3ba1c7c0)
+				int enclosingDiff1 = this.enclosingCompositesOfSameKindDiff();
+				int enclosingDiff2 = o.enclosingCompositesOfSameKindDiff();
+				if(enclosingDiff1 != enclosingDiff2) {
+					return Integer.compare(enclosingDiff1, enclosingDiff2);
 				}
 				int depthDiff1 = Math.abs(this.getFragment1().getDepth() - this.getFragment2().getDepth());
 				int depthDiff2 = Math.abs(o.getFragment1().getDepth() - o.getFragment2().getDepth());
@@ -195,6 +211,24 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 			return branches.size() == 2 && branches.get(1).getLocationInfo().subsumes(inner.getLocationInfo());
 		}
 		return false;
+	}
+
+	public void setContradictsMappedComposite(boolean contradictsMappedComposite) {
+		this.contradictsMappedComposite = contradictsMappedComposite;
+	}
+
+	private int enclosingCompositesOfSameKindDiff() {
+		return Math.abs(enclosingCompositesOfSameKind(this.getFragment1()) - enclosingCompositesOfSameKind(this.getFragment2()));
+	}
+
+	private static int enclosingCompositesOfSameKind(AbstractCodeFragment fragment) {
+		int count = 0;
+		for(CompositeStatementObject parent = fragment.getParent(); parent != null; parent = parent.getParent()) {
+			if(parent.getLocationInfo().getCodeElementType().equals(fragment.getLocationInfo().getCodeElementType())) {
+				count++;
+			}
+		}
+		return count;
 	}
 
 	private boolean replacementsOnSameASTNodes(CompositeStatementObjectMapping o) {

@@ -2125,6 +2125,10 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 				if(intersection.size() == 1 && (intersection.iterator().next().equals(LANG1.THIS) || intersection.iterator().next().equals(LANG2.THIS))) {
 					return false;
 				}
+				//the class literals of different types have only the keyword in common, i.e., AClass.class.getField("dClass").getGenericType() and Integer[].class (commons-lang 84b475ae)
+				if(intersection.size() == 1 && intersection.contains(Constants.CLASS_KEYWORD)) {
+					return false;
+				}
 				int minTokens = Math.min(tokens1.size(), tokens2.size());
 				if(intersection.size() > 1 && intersection.size() >= minTokens - 2) {
 					return true;

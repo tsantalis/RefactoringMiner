@@ -28,6 +28,8 @@ public enum Constants {
 	RUST(";\n", "return ", "return;\n", "return true;\n", "return false;\n", "return None;\n", "return self;\n", " = ", "break;\n", "continue;\n",
 			"\u0000->\u0000", "\u0000::\u0000", " + ", "throw ", "case ", "try", "{", "}", "[", "]", "self", "self.", "self;\n", " ? ", " : ", "catch_unwind", "catch_unwind", " && ", " || ", "!", "None", "true", "false");
 
+	public static final String CLASS_KEYWORD = "class";
+
 	public final String STATEMENT_TERMINATION;
 	public final String RETURN_SPACE;
 	public final String RETURN_STATEMENT;

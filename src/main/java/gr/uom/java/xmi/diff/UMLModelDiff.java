@@ -9232,7 +9232,8 @@ public class UMLModelDiff {
 		Map<String, String> parameterToArgumentMap2 = addedOperationInvocation.parameterToArgumentMap(addedOperation.getParametersWithoutReturnType());
 		UMLClassBaseDiff umlClassDiff = null;
 		List<UMLAttribute> attributes = new ArrayList<UMLAttribute>();
-		if(className.contains(".") && isAnonymousClassName(className) && addedOperationInvocation.getLANG().equals(Constants.JAVA)) {
+		//the code path of the body of an enum constant ends with the name of the constant, i.e., p.Component.USER
+		if(className.contains(".") && (isAnonymousClassName(className) || mapper.getContainer2().isDeclaredInAnonymousClass()) && addedOperationInvocation.getLANG().equals(Constants.JAVA)) {
 			//add enclosing class fields + anonymous class fields
 			umlClassDiff = getUMLClassDiff(className);
 			if(umlClassDiff == null && mapper.getClassDiff() instanceof UMLClassBaseDiff enclosingClassDiff) {

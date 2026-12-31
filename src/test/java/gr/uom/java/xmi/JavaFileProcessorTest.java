@@ -40,7 +40,36 @@ public class JavaFileProcessorTest {
 		}
 	}
 
+	//the bodies of the constants of an enum are told apart by the name of the constant (https://github.com/tsantalis/RefactoringMiner/issues/1287)
+	@Test
+	public void codePathOfEnumConstantBodyHasTheNameOfTheConstant() {
+		UMLClass component = model("""
+				package p;
+				public enum Component {
+				  USER {
+				    int f = 1;
+				    @Override String urlString(String v) { return "u" + v; }
+				  },
+				  PASSWORD {
+				    @Override String urlString(String v) { return "p" + v; }
+				  };
+				  abstract String urlString(String v);
+				  static final Runnable R = new Runnable() {
+				    public void run() { }
+				  };
+				}
+				""").getClassList().get(0);
+		List<UMLAnonymousClass> anonymousClasses = component.getAnonymousClassList();
+		assertEquals(List.of("p.Component.USER", "p.Component.PASSWORD", "p.Component.R.new Runnable"), anonymousClasses.stream().map(UMLAnonymousClass::getCodePath).toList());
+		assertEquals("p.Component.USER", anonymousClasses.get(0).getOperations().get(0).getClassName());
+		assertEquals("p.Component.USER", anonymousClasses.get(0).getAttributes().get(0).getClassName());
+	}
+
 	private static int classes(String content) {
-		return new UMLModelASTReader(Map.of("src/shop/Tool.java", content), Set.of(), false).getUmlModel().getClassList().size();
+		return model(content).getClassList().size();
+	}
+
+	private static UMLModel model(String content) {
+		return new UMLModelASTReader(Map.of("src/shop/Tool.java", content), Set.of(), false).getUmlModel();
 	}
 }

@@ -1644,6 +1644,15 @@ public class JavaFileProcessor {
 					name = "new " + invocationName + "." + name;
 				}
 			}
+			else if(parent instanceof EnumConstantDeclaration) {
+				String constantName = ((EnumConstantDeclaration)parent).getName().getIdentifier();
+				if(name.isEmpty()) {
+					name = constantName;
+				}
+				else {
+					name = constantName + "." + name;
+				}
+			}
 			parent = parent.getParent();
 		}
 		return name.toString();

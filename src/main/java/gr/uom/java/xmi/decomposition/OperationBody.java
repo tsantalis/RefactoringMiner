@@ -146,6 +146,24 @@ public abstract class OperationBody {
 		return false;
 	}
 
+	//the parent of a comment is the innermost composite statement enclosing it
+	protected void assignComments(CompositeStatementObject parent) {
+		for(UMLComment comment : comments) {
+			if(comment.getParent() != null && comment.getParent().equals(parent))
+				continue;
+			if(parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
+				if(comment.getParent() != null) {
+					if(!parent.getLocationInfo().subsumes(comment.getParent().getLocationInfo())) {
+						comment.setParent(parent);
+					}
+				}
+				else {
+					comment.setParent(parent);
+				}
+			}
+		}
+	}
+
 	//a statement, or a Rust tail expression, i.e., doubled of if ok { let doubled = x * 2; doubled } else { 0 }
 	protected void addStatementInVariableScopes(AbstractCodeFragment statement) {
 		List<AbstractCodeFragment> nestedStatements = new ArrayList<>();

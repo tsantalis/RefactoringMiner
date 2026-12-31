@@ -126,11 +126,11 @@ class CommentedOutStatements {
 	private boolean replaces(AbstractCodeFragment statement, AbstractCodeFragment leaf, UMLComment comment) {
 		AbstractCodeFragment child = statement;
 		CompositeStatementObject parent = statement.getParent();
-		while(parent != null && !parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
+		while(parent != null && parent != comment.getParent()) {
 			child = parent;
 			parent = parent.getParent();
 		}
-		if(parent == null || parent.getStatements().stream().anyMatch(sibling -> sibling.getLocationInfo().subsumes(comment.getLocationInfo()))) {
+		if(parent == null) {
 			return false;
 		}
 		List<AbstractStatement> siblings = parent.getStatements();

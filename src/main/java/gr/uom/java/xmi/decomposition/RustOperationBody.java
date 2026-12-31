@@ -13,7 +13,6 @@ import gr.uom.java.xmi.InferredType;
 import gr.uom.java.xmi.LocationInfo;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 import gr.uom.java.xmi.ModuleContainer;
-import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.UMLType;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 
@@ -720,25 +719,5 @@ public class RustOperationBody extends OperationBody {
 
 	private LocationInfo location(RustSyntaxNode node, CodeElementType codeElementType) {
 		return new LocationInfo(sourceFolder, filePath, node, codeElementType, fileContent);
-	}
-
-	private void assignComments(CompositeStatementObject parent) {
-		if(comments == null) {
-			return;
-		}
-		for(UMLComment comment : comments) {
-			if(comment.getParent() != null && comment.getParent().equals(parent))
-				continue;
-			if(parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
-				if(comment.getParent() != null) {
-					if(!parent.getLocationInfo().subsumes(comment.getParent().getLocationInfo())) {
-						comment.setParent(parent);
-					}
-				}
-				else {
-					comment.setParent(parent);
-				}
-			}
-		}
 	}
 }

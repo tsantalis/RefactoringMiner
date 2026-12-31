@@ -217,20 +217,7 @@ public class TypeScriptOperationBody extends OperationBody {
 
 	private void processStatement(String sourceFolder, String filePath, CompositeStatementObject parent,
 			ISwc4jAstModuleItem statement, String fileContent) {
-		for(UMLComment comment : comments) {
-			if(comment.getParent() != null && comment.getParent().equals(parent))
-				continue;
-			if(parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
-				if(comment.getParent() != null) {
-					if(!parent.getLocationInfo().subsumes(comment.getParent().getLocationInfo())) {
-						comment.setParent(parent);
-					}
-				}
-				else {
-					comment.setParent(parent);
-				}
-			}
-		}
+		assignComments(parent);
 		List<UMLClass> typeDeclarations = moduleClasses;
 		if(statement instanceof Swc4jAstBlockStmt block) {
 			List<ISwc4jAstStmt> blockStatements = block.getStmts();

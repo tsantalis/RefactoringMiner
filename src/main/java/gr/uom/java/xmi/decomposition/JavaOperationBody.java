@@ -40,7 +40,6 @@ import org.eclipse.jdt.core.dom.YieldStatement;
 
 import gr.uom.java.xmi.UMLAnonymousClass;
 import gr.uom.java.xmi.UMLAttribute;
-import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 
@@ -112,20 +111,7 @@ public class JavaOperationBody extends OperationBody {
 	}
 
 	private void processStatement(CompilationUnit cu, String sourceFolder, String filePath, CompositeStatementObject parent, Statement statement, String javaFileContent) {
-		for(UMLComment comment : comments) {
-			if(comment.getParent() != null && comment.getParent().equals(parent))
-				continue;
-			if(parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
-				if(comment.getParent() != null) {
-					if(!parent.getLocationInfo().subsumes(comment.getParent().getLocationInfo())) {
-						comment.setParent(parent);
-					}
-				}
-				else {
-					comment.setParent(parent);
-				}
-			}
-		}
+		assignComments(parent);
 		if(statement instanceof Block) {
 			Block block = (Block)statement;
 			List<Statement> blockStatements = block.statements();

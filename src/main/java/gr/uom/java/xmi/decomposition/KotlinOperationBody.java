@@ -46,7 +46,6 @@ import org.jetbrains.kotlin.psi.KtWhileExpression;
 
 import gr.uom.java.xmi.UMLAnonymousClass;
 import gr.uom.java.xmi.UMLAttribute;
-import gr.uom.java.xmi.UMLComment;
 import gr.uom.java.xmi.VariableDeclarationContainer;
 import gr.uom.java.xmi.LocationInfo.CodeElementType;
 
@@ -218,23 +217,6 @@ public class KotlinOperationBody extends OperationBody {
 			}
 		}
 		this.activeVariableDeclarations = null;
-	}
-
-	private void assignComments(CompositeStatementObject parent) {
-		for(UMLComment comment : comments) {
-			if(comment.getParent() != null && comment.getParent().equals(parent))
-				continue;
-			if(parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
-				if(comment.getParent() != null) {
-					if(!parent.getLocationInfo().subsumes(comment.getParent().getLocationInfo())) {
-						comment.setParent(parent);
-					}
-				}
-				else {
-					comment.setParent(parent);
-				}
-			}
-		}
 	}
 
 	private void processStatement(KtFile ktFile, String sourceFolder, String filePath, CompositeStatementObject parent, KtExpression statement, String fileContent) {

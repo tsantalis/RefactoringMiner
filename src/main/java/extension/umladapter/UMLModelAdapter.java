@@ -404,6 +404,8 @@ public class UMLModelAdapter {
         umlOperation.setSynchronized(methodDecl.isSynchronized());
 
         processComments(methodDecl, sourceFolder, filePath, umlOperation);
+        //before the body, whose statements become the parents of the comments
+        distributeComments(comments, locationInfo, umlOperation.getAnnotations(), umlOperation.getComments(), fileContent);
 
         //a function without a return type annotation has an inferred type or None, depending on whether it returns a value, located at the function
         LocationInfo functionLocation = new LocationInfo(sourceFolder, filePath, methodDecl, LocationInfo.CodeElementType.TYPE);
@@ -429,7 +431,6 @@ public class UMLModelAdapter {
                 methodDecl.getStartChar() + methodDecl.getLength();
         String text = fileContent.substring(startSignatureOffset, endSignatureOffset);
         umlOperation.setActualSignature(text);
-        distributeComments(comments, locationInfo, umlOperation.getAnnotations(), umlOperation.getComments(), fileContent);
         return umlOperation;
     }
 

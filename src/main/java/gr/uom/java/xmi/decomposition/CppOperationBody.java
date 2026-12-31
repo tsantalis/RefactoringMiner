@@ -149,6 +149,7 @@ public class CppOperationBody extends OperationBody {
 	}
 
 	private void processStatement(String sourceFolder, String filePath, CompositeStatementObject parent, IASTStatement statement, String fileContent) {
+		assignComments(parent);
 		//the clause of a statement that is the expansion of a function-like macro defined in the file, followed by a semicolon, is the call,
 		//i.e., FLUSH_BLOCK(s, 0); in if (bflush) FLUSH_BLOCK(s, 0); expanded to a block, whose semicolon CDT parses as an empty statement after the if statement
 		int semicolonEnd = clauseSemicolonEnd(statement, statement, fileContent);

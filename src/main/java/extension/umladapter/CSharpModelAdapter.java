@@ -319,10 +319,7 @@ public class CSharpModelAdapter {
         operation.setNative(method.isNative());
         operation.setConstructor(method.isConstructor());
         UMLModelAdapter.processComments(method, sourceFolder, filename, operation);
-        if (method.getBody() != null) {
-            operation.setBody(new LangOperationBody(method.getRootCompilationUnit(), sourceFolder, filename, method.getBody(), operation, fields, fileContent));
-        }
-        operation.setActualSignature(signature(method, fileContent));
+        //before the body, whose statements become the parents of the comments
         //the first accessor of an indexer takes the comments before the indexer, from its start
         LocationInfo commentLocation = locationInfo;
         if (method.getMemberPositionInfo() != null) {
@@ -334,6 +331,10 @@ public class CSharpModelAdapter {
         if (javadoc != null) {
             operation.setJavadoc(javadoc);
         }
+        if (method.getBody() != null) {
+            operation.setBody(new LangOperationBody(method.getRootCompilationUnit(), sourceFolder, filename, method.getBody(), operation, fields, fileContent));
+        }
+        operation.setActualSignature(signature(method, fileContent));
         return operation;
     }
 

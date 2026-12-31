@@ -111,20 +111,7 @@ public class LangOperationBody extends OperationBody {
 	}
 
 	private void processStatement(LangCompilationUnit cu, String sourceFolder, String filePath, CompositeStatementObject parent, LangASTNode statement, String fileContent) {
-		for(UMLComment comment : comments) {
-			if(comment.getParent() != null && comment.getParent().equals(parent))
-				continue;
-			if(parent.getLocationInfo().subsumes(comment.getLocationInfo())) {
-				if(comment.getParent() != null) {
-					if(!parent.getLocationInfo().subsumes(comment.getParent().getLocationInfo())) {
-						comment.setParent(parent);
-					}
-				}
-				else {
-					comment.setParent(parent);
-				}
-			}
-		}
+		assignComments(parent);
 		if(statement instanceof LangBlock) {
 			LangBlock block = (LangBlock)statement;
 			List<LangASTNode> blockStatements = block.getStatements();
@@ -465,9 +452,11 @@ public class LangOperationBody extends OperationBody {
 		else if(statement instanceof LangMethodDeclaration) {
 			LangMethodDeclaration methodDecl = (LangMethodDeclaration)statement;
 			String className = container.getClassName() + "." + container.getName();
+			//the comments of a nested function remain also comments of the function having it, as in Rust
+			List<UMLComment> nestedComments = new ArrayList<>(comments);
 			UMLOperation nested = cu.getLanguage() == extension.base.LangSupportedEnum.CSHARP ?
-					extension.umladapter.CSharpModelAdapter.createLocalFunction(methodDecl, className, sourceFolder, filePath, fileContent, comments, activeVariableDeclarations) :
-					createUMLOperation(methodDecl, className, sourceFolder, filePath, fileContent, comments, activeVariableDeclarations);
+					extension.umladapter.CSharpModelAdapter.createLocalFunction(methodDecl, className, sourceFolder, filePath, fileContent, nestedComments, activeVariableDeclarations) :
+					createUMLOperation(methodDecl, className, sourceFolder, filePath, fileContent, nestedComments, activeVariableDeclarations);
 			nested.setConditionallyCreated(conditionallyCreated(parent));
 			//like the functions of a module, the functions nested in the module code or in a function of a module are not bound to an instance
 			if(container instanceof ModuleContainer || (container instanceof UMLOperation operation && operation.isStatic())) {
@@ -482,7 +471,7 @@ public class LangOperationBody extends OperationBody {
 		}
 		else if(statement instanceof LangTypeDeclaration) {
 			LangTypeDeclaration typeDecl = (LangTypeDeclaration)statement;
-			UMLClass nestedClass = createUMLClass(typeDecl, filePath, Collections.emptyList(), fileContent, comments);
+			UMLClass nestedClass = createUMLClass(typeDecl, filePath, Collections.emptyList(), fileContent, new ArrayList<>(comments));
 			nestedClass.setConditionallyCreated(conditionallyCreated(parent));
 			if(container instanceof UMLOperation) {
 				((UMLOperation)container).addNestedClass(nestedClass);

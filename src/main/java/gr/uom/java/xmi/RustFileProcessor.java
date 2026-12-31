@@ -136,32 +136,34 @@ public class RustFileProcessor {
 	}
 
 	private void addCommentOwner(RustSyntaxNode declaration, List<UMLComment> comments) {
-		commentOwners.add(new CommentOwner(declaration.start(), declaration.end(), declaration.kind() == SyntaxKind.FN, comments));
+		CommentOwner owner = new CommentOwner(declaration.start(), declaration.end(), declaration.kind() == SyntaxKind.FN, comments);
+		commentOwners.add(owner);
+		//a function takes all the comments of its body, also those of the functions declared in it, before its body is processed, whose statements become the parents of the comments
+		if(owner.function()) {
+			fileComments.stream().filter(comment -> isIn(comment, owner)).forEach(comments::add);
+		}
 	}
 
 	//a comment belongs to the smallest declaration having it, before it, in it or after it on the same line, i.e., // bytes of size: usize, // bytes;
-	//a function has all the comments of its body, also those of the functions declared in it
 	private void distributeComments() {
 		for(UMLComment comment : fileComments) {
-			int start = comment.getLocationInfo().getStartOffset();
-			int end = comment.getLocationInfo().getEndOffset();
-			int codeEnd = endOfCodeBefore(start);
 			CommentOwner smallest = null;
 			for(CommentOwner owner : commentOwners) {
-				boolean endsLine = codeEnd <= owner.end() && owner.end() <= start;
-				if(owner.start() <= start && (end <= owner.end() || endsLine)) {
-					if(owner.function()) {
-						owner.comments().add(comment);
-					}
-					if(smallest == null || owner.end() - owner.start() < smallest.end() - smallest.start()) {
-						smallest = owner;
-					}
+				if(isIn(comment, owner) && (smallest == null || owner.end() - owner.start() < smallest.end() - smallest.start())) {
+					smallest = owner;
 				}
 			}
 			if(smallest != null && !smallest.function()) {
 				smallest.comments().add(comment);
 			}
 		}
+	}
+
+	private boolean isIn(UMLComment comment, CommentOwner owner) {
+		int start = comment.getLocationInfo().getStartOffset();
+		int codeEnd = endOfCodeBefore(start);
+		boolean endsLine = codeEnd <= owner.end() && owner.end() <= start;
+		return owner.start() <= start && (comment.getLocationInfo().getEndOffset() <= owner.end() || endsLine);
 	}
 
 	//where the code before a comment on the same line ends, without the comma after it, i.e., after usize in size: usize, // bytes

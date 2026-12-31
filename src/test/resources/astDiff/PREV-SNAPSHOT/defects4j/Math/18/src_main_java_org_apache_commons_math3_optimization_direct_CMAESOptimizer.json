@@ -55516,6 +55516,72 @@
   "firstEndPos" : 41337,
   "secondEndPos" : 41316
 }, {
+  "firstType" : "ExpressionStatement",
+  "secondType" : "ExpressionStatement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Block",
+  "secondParentType" : "Block",
+  "firstPos" : 41356,
+  "secondPos" : 41335,
+  "firstEndPos" : 41396,
+  "secondEndPos" : 41356
+}, {
+  "firstType" : "Assignment",
+  "secondType" : "Assignment",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "ExpressionStatement",
+  "secondParentType" : "ExpressionStatement",
+  "firstPos" : 41356,
+  "secondPos" : 41335,
+  "firstEndPos" : 41395,
+  "secondEndPos" : 41355
+}, {
+  "firstType" : "ArrayAccess",
+  "secondType" : "ArrayAccess",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "Assignment",
+  "secondParentType" : "Assignment",
+  "firstPos" : 41356,
+  "secondPos" : 41335,
+  "firstEndPos" : 41362,
+  "secondEndPos" : 41341
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "res",
+  "secondLabel" : "res",
+  "firstParentType" : "ArrayAccess",
+  "secondParentType" : "ArrayAccess",
+  "firstPos" : 41356,
+  "secondPos" : 41335,
+  "firstEndPos" : 41359,
+  "secondEndPos" : 41338
+}, {
+  "firstType" : "SimpleName",
+  "secondType" : "SimpleName",
+  "firstLabel" : "i",
+  "secondLabel" : "i",
+  "firstParentType" : "ArrayAccess",
+  "secondParentType" : "ArrayAccess",
+  "firstPos" : 41360,
+  "secondPos" : 41339,
+  "firstEndPos" : 41361,
+  "secondEndPos" : 41340
+}, {
+  "firstType" : "ASSIGNMENT_OPERATOR",
+  "secondType" : "ASSIGNMENT_OPERATOR",
+  "firstLabel" : "=",
+  "secondLabel" : "=",
+  "firstParentType" : "Assignment",
+  "secondParentType" : "Assignment",
+  "firstPos" : 41363,
+  "secondPos" : 41342,
+  "firstEndPos" : 41364,
+  "secondEndPos" : 41343
+}, {
   "firstType" : "InfixExpression",
   "secondType" : "InfixExpression",
   "firstLabel" : "",

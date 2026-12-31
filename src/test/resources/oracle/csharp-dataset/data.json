@@ -25733,6 +25733,14 @@
         "validation": "TP",
         "detectionTools": "Manual",
         "validators": "Nikos"
+      },
+      {
+        "type": "Rename Attribute",
+        "description": "Rename Attribute dragObjects : Transform[] to previewObjects : Transform[] in class UnityEditor.Experimental.EditorVR.Core.EditorVR.MiniWorlds.MiniWorldRay",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

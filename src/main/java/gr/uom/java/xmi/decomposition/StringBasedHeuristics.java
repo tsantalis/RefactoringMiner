@@ -905,6 +905,8 @@ public class StringBasedHeuristics {
 	private record StringAndLanguage(String s, int language) {}
 
 	//the names and the literals of a statement
+	//i.e., days and leapDays for days += leapDays;
+	private static final Pattern COMPOUND_ASSIGNMENT = Pattern.compile("([\\w.]+)\\s*[-+*/%&|^]=\\s*(.+?);?\\s*");
 	private static final Pattern NAME_OR_LITERAL = Pattern.compile("[A-Za-z_$][A-Za-z0-9_$]*|\\d[\\w.]*|\"\"|''");
 	//the words of a name without its underscores and digits, i.e., child and initializer in childInitializer2 and CHILD_INITIALIZER
 	private static final Pattern WORD_OF_NAME = Pattern.compile("[A-Z]+(?![a-z])|[A-Z]?[a-z]+");
@@ -1094,6 +1096,33 @@ public class StringBasedHeuristics {
 			}
 		}
 		return false;
+	}
+
+	//a variable changed many times is changed by a local variable and an unrelated call, i.e., days += leapDays; and days += start.get(Calendar.DAY_OF_YEAR); (commons-lang 4f514d5e)
+	protected static boolean onlyChangedVariableInCommon(AbstractCodeFragment statement1, AbstractCodeFragment statement2, UMLOperationBodyMapper mapper) {
+		Matcher change1 = COMPOUND_ASSIGNMENT.matcher(statement1.getString());
+		Matcher change2 = COMPOUND_ASSIGNMENT.matcher(statement2.getString());
+		if(!change1.matches() || !change2.matches() || !change1.group(1).equals(change2.group(1))) {
+			return false;
+		}
+		return (variableUnrelatedToCall(change1.group(2), statement1, mapper.getContainer1(), change2.group(2), statement2) ||
+				variableUnrelatedToCall(change2.group(2), statement2, mapper.getContainer2(), change1.group(2), statement1)) &&
+				changedManyTimes(change1.group(1), mapper.getContainer1()) && changedManyTimes(change2.group(1), mapper.getContainer2());
+	}
+
+	private static boolean variableUnrelatedToCall(String variable, AbstractCodeFragment statement, VariableDeclarationContainer container, String call, AbstractCodeFragment otherStatement) {
+		VariableDeclaration declaration = lastDeclarationInScope(variable, statement, container);
+		if(declaration == null || declaration.isParameter() || otherStatement.getMethodInvocations().stream().noneMatch(invocation -> invocation.actualString().equals(call))) {
+			return false;
+		}
+		Set<String> wordsOfCall = words(call, otherStatement.getLANG());
+		return Collections.disjoint(words(variable, statement.getLANG()), wordsOfCall) &&
+				(declaration.getInitializer() == null || Collections.disjoint(words(declaration.getInitializer().getString(), statement.getLANG()), wordsOfCall));
+	}
+
+	private static boolean changedManyTimes(String variable, VariableDeclarationContainer container) {
+		return container.getBody() != null && container.getBody().getCompositeStatement().getLeaves().stream().map(leaf -> COMPOUND_ASSIGNMENT.matcher(leaf.getString()))
+				.filter(change -> change.matches() && change.group(1).equals(variable)).count() > 1;
 	}
 
 	//different calls on the same object, i.e., throwIt.remove(); and final ExceptionInfo ei = (ExceptionInfo)throwIt.next(); (checkstyle 4e1f8ef9)
@@ -1466,10 +1495,11 @@ public class StringBasedHeuristics {
 					info.addReplacement(r);
 					return true;
 				}
-				if(infixExpressions2.size() - infixExpressions1.size() == 1 && !diff2.isEmpty() && countOperators(diff2) == 1) {
+				String operand2 = addedText(s1, s2, commonPrefix, commonSuffix);
+				if(infixExpressions2.size() - infixExpressions1.size() == 1 && !operand2.isEmpty() && countOperators(operand2) == 1) {
 					for(LeafExpression infixExpression : infixExpressions2) {
 						String infix = infixExpression.getString();
-						if(!infix.equals(diff2) && (infix.startsWith(diff2) || infix.endsWith(diff2))) {
+						if(!infix.equals(operand2) && (infix.startsWith(operand2) || infix.endsWith(operand2))) {
 							if(!variableDeclarationNameReplaced(variableDeclarations1, variableDeclarations2, info.getReplacements()) && !returnExpressionReplaced(s1, s2, info.getReplacements(), LANG1, LANG2)) {
 								return true;
 							}
@@ -1495,10 +1525,11 @@ public class StringBasedHeuristics {
 					info.addReplacement(r);
 					return true;
 				}
-				if(infixExpressions1.size() - infixExpressions2.size() == 1 && !diff1.isEmpty() && countOperators(diff1) == 1) {
+				String operand1 = addedText(s2, s1, commonPrefix, commonSuffix);
+				if(infixExpressions1.size() - infixExpressions2.size() == 1 && !operand1.isEmpty() && countOperators(operand1) == 1) {
 					for(LeafExpression infixExpression : infixExpressions1) {
 						String infix = infixExpression.getString();
-						if(!infix.equals(diff1) && (infix.startsWith(diff1) || infix.endsWith(diff1))) {
+						if(!infix.equals(operand1) && (infix.startsWith(operand1) || infix.endsWith(operand1))) {
 							if(!variableDeclarationNameReplaced(variableDeclarations1, variableDeclarations2, info.getReplacements()) && !returnExpressionReplaced(s1, s2, info.getReplacements(), LANG1, LANG2)) {
 								return true;
 							}
@@ -1556,6 +1587,16 @@ public class StringBasedHeuristics {
 			}
 		}
 		return false;
+	}
+
+	//the common prefix and suffix may overlap in the shorter string, i.e., x += a.max(DAY); and x += a.max(DAY) - a.get(DAY);
+	//differ in - a.get(DAY), and not in - a.get (commons-lang 4f514d5e)
+	private static String addedText(String shorter, String longer, String commonPrefix, String commonSuffix) {
+		if(longer.length() <= shorter.length()) {
+			return "";
+		}
+		int suffixLength = Math.min(commonSuffix.length(), shorter.length() - commonPrefix.length());
+		return longer.substring(commonPrefix.length(), longer.length() - suffixLength);
 	}
 
 	private static int countOperators(String input) {
@@ -6047,7 +6088,8 @@ public class StringBasedHeuristics {
 		boolean mergeConditional = false;
 		for(CompositeStatementObject ifNode1 : ifNodes1) {
 			List<AbstractExpression> expressions1 = ifNode1.getExpressions();
-			if(expressions1.size() > 0 && !statement1.equals(ifNode1) && !ifNode1.getExpressions().contains(statement1) && !containsIdenticalIfNode(ifNodes2, ifNode1) && sequentiallyMergedConditional(ifNode1, statement1, statement2, mappings)) {
+			if(expressions1.size() > 0 && !statement1.equals(ifNode1) && !ifNode1.getExpressions().contains(statement1) && !containsIdenticalIfNode(ifNodes2, ifNode1) && sequentiallyMergedConditional(ifNode1, statement1, statement2, mappings) &&
+					!contradictsEnclosingElseBranch(ifNode1, statement2) && !contradictsEnclosingElseBranch(statement1, statement2)) {
 				AbstractExpression ifExpression1 = expressions1.get(0);
 				String conditional = ifExpression1.getString();
 				String[] subConditions = SPLIT_CONDITIONAL_PATTERN.split(conditional);
@@ -6121,6 +6163,23 @@ public class StringBasedHeuristics {
 				}
 			}
 		}
+	}
+
+	//statement1 is in the else branch of an if statement, whose condition is required by statement2,
+	//i.e., if(isContained) { ... } else { if(miniWorldRay.wasContained) ... } and if(isContained && !miniWorldRay.wasContained) (EditorXR 32ebfdc9),
+	//unlike if(append) { ... } else { if(delete) ... } and if(!append && delete)
+	static boolean contradictsEnclosingElseBranch(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		if(!(statement2 instanceof CompositeStatementObject composite2) || composite2.getExpressions().size() != 1) {
+			return false;
+		}
+		List<String> subConditions2 = Arrays.stream(composite2.getExpressions().get(0).getString().split(Pattern.quote(statement2.getLANG().AND))).map(String::trim).toList();
+		for(CompositeStatementObject parent = statement1.getParent(); parent != null; parent = parent.getParent()) {
+			if(parent.getLocationInfo().getCodeElementType().equals(CodeElementType.IF_STATEMENT) && parent.getStatements().size() > 1 &&
+					parent.getStatements().get(1).getLocationInfo().subsumes(statement1.getLocationInfo()) && subConditions2.contains(parent.getExpressions().get(0).getString())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private static void createLeafMappings(VariableDeclarationContainer container1,

@@ -808,7 +808,7 @@ public class ReplacementAlgorithm {
 			replacementInfo.addReplacements(destructuringReplacements);
 			return replacementInfo.getReplacements();
 		}
-		if(nothingInCommon(statement1, statement2, replacementInfo)) {
+		if(nothingInCommon(statement1, statement2, replacementInfo) || onlyChangedVariableInCommon(statement1, statement2, operationBodyMapper)) {
 			return null;
 		}
 		if(conditionInCalledOperation(statement1, statement2, operationBodyMapper)) {

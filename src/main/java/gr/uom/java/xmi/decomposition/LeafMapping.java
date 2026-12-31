@@ -832,6 +832,14 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 						return surroundingCode;
 					}
 				}
+				//i.e., the var dragObject = dragObjects[i]; followed by the mapped originalScales[i] = dragObject.localScale; (EditorXR 32ebfdc9),
+				//unlike result = _typeCache.get(rawType); moved out of its if statement (Defects4J JacksonDatabind 53)
+				else if(this.sameFragments(o) && this.sameTypeOfEnclosingStatement() && o.sameTypeOfEnclosingStatement()) {
+					int mappedNeighbours = Integer.compare(mappedNeighbours(o.getFragment1(), o.getFragment2()), mappedNeighbours(getFragment1(), getFragment2()));
+					if(mappedNeighbours != 0) {
+						return mappedNeighbours;
+					}
+				}
 				List<Double> levelParentEditDistance1 = this.levelParentEditDistance();
 				List<Double> levelParentEditDistance2 = o.levelParentEditDistance();
 				double nLevelParentEditDistance1 = 0, nLevelParentEditDistance2 = 0;
@@ -1417,8 +1425,17 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 	//An assignment follows its variable, and not the code surrounding it, i.e., int pos = getCursorPosition(); moved out of its if (jline2 1eb3b624),
 	//and dir2 = transform.up.normalized; -> secondDirection = transform.up.normalized; (VRTK d4fb9fcd)
 	private boolean sameChangeInCopies(LeafMapping o) {
-		return assignedVariable(getFragment1()) == null &&
-				getFragment1().getString().equals(o.getFragment1().getString()) && getFragment2().getString().equals(o.getFragment2().getString());
+		return assignedVariable(getFragment1()) == null && sameFragments(o);
+	}
+
+	private boolean sameFragments(LeafMapping o) {
+		return getFragment1().getString().equals(o.getFragment1().getString()) && getFragment2().getString().equals(o.getFragment2().getString());
+	}
+
+	private boolean sameTypeOfEnclosingStatement() {
+		CompositeStatementObject enclosing1 = enclosingStatement(getFragment1());
+		CompositeStatementObject enclosing2 = enclosingStatement(getFragment2());
+		return enclosing1 != null && enclosing2 != null && enclosing1.getLocationInfo().getCodeElementType().equals(enclosing2.getLocationInfo().getCodeElementType());
 	}
 
 	boolean identicalFragments() {
@@ -2025,6 +2042,13 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return 0;
 	}
 
+	//unlike identicalArgumentsOfSameCall, the call may be the assigned value, i.e., var heldObjects = grabber.GetHeldObjects(origin);
+	static boolean sameCallWithIdenticalArgument(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		AbstractCall call1 = mainCall(fragment1);
+		AbstractCall call2 = mainCall(fragment2);
+		return call1 != null && call2 != null && call1.identicalName(call2) && call1.argumentIntersection(call2).size() > 0;
+	}
+
 	//the statements are copies of the same statement, when they have the same text, call the same method or constructor, or assign the same variable,
 	//i.e., diff = (aQuick - bQuick) / 1000000d / 1000d; and diff = (aRadix - bRadix) / 1000000d / 1000d; (java-algorithms-implementation ab98bcac)
 	private static boolean copies(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
@@ -2052,6 +2076,11 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return statement1.getString().equals(statement2.getString()) || !Collections.disjoint(names(statement1), names(statement2));
 	}
 
+	//the assigned variables and everything else is different
+	static boolean unrelatedAssignments(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+		return assignedVariable(statement1) != null && assignedVariable(statement2) != null && !commonNames(statement1, statement2);
+	}
+
 	//i.e., deviceData, previousToolButton and activeTool for deviceData.previousToolButton.activeTool
 	private static Set<String> names(AbstractCodeFragment statement) {
 		Set<String> names = new LinkedHashSet<>();
@@ -2064,10 +2093,11 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		for(AbstractCall creation : statement.getCreations()) {
 			names.add(creation.getName());
 		}
+		names.remove(statement.getLANG().THIS);
 		return names;
 	}
 
-	private static boolean sameCallOrTarget(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
+	static boolean sameCallOrTarget(AbstractCodeFragment statement1, AbstractCodeFragment statement2) {
 		AbstractCall call1 = mainCall(statement1);
 		AbstractCall call2 = mainCall(statement2);
 		if(call1 != null && call2 != null) {

@@ -471,7 +471,7 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2605 | 153  | 185  | 0.945  | 0.934|
+|**Total**|2606 | 151  | 185  | 0.945  | 0.934|
 |Extract Method|96  |  2  |  6  | 0.980  | 0.941|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -498,9 +498,9 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
 |Inline Variable|16  |  8  |  0  | 0.667  | 1.000|
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
-|Rename Variable|104  |  8  |  1  | 0.929  | 0.990|
+|Rename Variable|104  |  7  |  1  | 0.937  | 0.990|
 |Rename Parameter|51  |  4  | 10  | 0.927  | 0.836|
-|Rename Attribute|148  |  9  | 28  | 0.943  | 0.841|
+|Rename Attribute|149  |  9  | 28  | 0.943  | 0.842|
 |Merge Variable| 0  |  2  |  0  | 0.000  | NaN|
 |Merge Parameter| 2  |  1  |  3  | 0.667  | 0.400|
 |Merge Attribute| 4  |  0  |  1  | 1.000  | 0.800|
@@ -541,7 +541,7 @@ As of **December 31, 2026** the precision and recall of RefactoringMiner on this
 |Split Class| 1  |  0  |  1  | 1.000  | 0.500|
 |Split Conditional| 6  |  2  |  0  | 0.750  | 1.000|
 |Invert Condition|16  |  3  |  0  | 0.842  | 1.000|
-|Merge Conditional| 1  |  4  |  0  | 0.200  | 1.000|
+|Merge Conditional| 1  |  3  |  0  | 0.250  | 1.000|
 |Move Code|10  |  7  |  2  | 0.588  | 0.833|
 |Replace Conditional With Ternary| 3  |  3  |  0  | 0.500  | 1.000|
 |Extract Partial Class| 2  |  0  |  0  | 1.000  | 1.000|

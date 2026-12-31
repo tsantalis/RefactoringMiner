@@ -178,9 +178,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private UMLCommentListDiff commentListDiff;
 	private Set<Pair<AbstractCodeFragment, UMLComment>> commentedCode = new LinkedHashSet<>();
 	private Set<Pair<UMLComment, AbstractCodeFragment>> unCommentedCode = new LinkedHashSet<>();
-	//the comments existing only in container1 and only in container2, computed when they are first needed
-	private List<UMLComment> commentsOnlyIn1;
-	private List<UMLComment> commentsOnlyIn2;
+	//the statements of container1 commented out in container2, and the reverse, computed when they are first needed
+	private CommentedOutStatements commentedOutStatements1;
+	private CommentedOutStatements commentedOutStatements2;
 	private UMLImportListDiff importListDiff;
 	public final Constants LANG1;
 	public final Constants LANG2;
@@ -8107,7 +8107,6 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return LITERAL.matcher(composite.getString()).replaceAll("#").equals(LITERAL.matcher(other.getString()).replaceAll("#"));
 	}
 
-	private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 	private static final Pattern LITERAL = Pattern.compile("\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b0[xX][0-9a-fA-F]+[uUlL]*\\b|\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?[uUlLfFdD]*\\b");
 
 	//the closest composite of the type enclosing the fragment, if it is not the composite and does not enclose it
@@ -8244,38 +8243,70 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 		return entry.getExpressions().stream().filter(e -> e.getLocationInfo().getCodeElementType().equals(type)).map(AbstractExpression::getString).collect(Collectors.joining(", "));
 	}
 
-	private List<UMLComment> getCommentsOnlyIn1() {
-		if(commentsOnlyIn1 == null) {
-			commentsOnlyIn1 = commentsWithoutSameText(container1.getComments(), container2.getComments());
+	private CommentedOutStatements getCommentedOutStatements1() {
+		if(commentedOutStatements1 == null) {
+			commentedOutStatements1 = new CommentedOutStatements(container1, commentsWithoutSameText(container2.getComments(), container1.getComments()));
 		}
-		return commentsOnlyIn1;
+		return commentedOutStatements1;
 	}
 
-	private List<UMLComment> getCommentsOnlyIn2() {
-		if(commentsOnlyIn2 == null) {
-			commentsOnlyIn2 = commentsWithoutSameText(container2.getComments(), container1.getComments());
+	private CommentedOutStatements getCommentedOutStatements2() {
+		if(commentedOutStatements2 == null) {
+			commentedOutStatements2 = new CommentedOutStatements(container2, commentsWithoutSameText(container1.getComments(), container2.getComments()));
 		}
-		return commentsOnlyIn2;
+		return commentedOutStatements2;
 	}
 
-	//the statement is commented out within the body of the other composite, thus it is not the counterpart of the other composite, i.e., if(comingFromRemoved) in
-	//if(nodeTextEl.isWhiteSpaceOrComment()) { //if (comingFromRemoved) { ... } (javaparser 88279006), unlike //if (a) { commented out before if(a && b) {
-	private static boolean commentedOutWithin(CompositeStatementObject statement, CompositeStatementObject other, List<UMLComment> commentsOnlyInOther) {
-		if(commentsOnlyInOther.isEmpty() || statement.getExpressions().isEmpty() || !statement.getString().endsWith(")")) {
+	private boolean matchedElsewhere(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2) {
+		return commentedOut(leaf1, leaf2) || (!leaf1.getString().equals(leaf2.getString()) &&
+				(leftoverOfMatchedBlock(leaf1, leaf2, container2, this::alreadyMatched1, this::alreadyMatched2) || leftoverOfMatchedBlock(leaf2, leaf1, container1, this::alreadyMatched2, this::alreadyMatched1)));
+	}
+
+	//the leaf is left over from a block with matched statements, and the other leaf is in an unmatched copy of a matched block, thus it is a copy of a matched statement,
+	//i.e., start.add(Calendar.YEAR, 1); and the second while(days < 0) { ... start.add(Calendar.MONTH, 1); } (commons-lang 4f514d5e),
+	//or the leaf itself is a copy of a matched statement, and the other leaf is nested in an unmatched block, i.e., styler.ColourTo(startLine + i - 1, SCE_MAKE_DEFAULT); (notepad-plus-plus e85c3541)
+	private static boolean leftoverOfMatchedBlock(AbstractCodeFragment leaf, AbstractCodeFragment other, VariableDeclarationContainer otherContainer,
+			Predicate<AbstractCodeFragment> alreadyMatched, Predicate<AbstractCodeFragment> alreadyMatchedOther) {
+		CompositeStatementObject parent = leaf.getParent();
+		CompositeStatementObject otherParent = other.getParent();
+		if(parent == null || otherParent == null || otherContainer.getBody() == null) {
 			return false;
 		}
-		String header = WHITESPACE.matcher(statement.getString()).replaceAll("");
-		//the header without parentheses, i.e., if x: in Python or if x { in Rust
-		int openingParenthesis = header.indexOf('(');
-		String headerWithoutParentheses = header.substring(0, openingParenthesis) + header.substring(openingParenthesis + 1, header.length() - 1);
-		for(UMLComment comment : commentsOnlyInOther) {
-			boolean containsHeader = other.getLocationInfo().subsumes(comment.getLocationInfo()) && comment.getText().lines().map(line -> WHITESPACE.matcher(line).replaceAll(""))
-					.anyMatch(line -> line.contains(header) || (!line.isEmpty() && line.substring(0, line.length() - 1).endsWith(headerWithoutParentheses)));
-			if(containsHeader) {
-				return true;
+		List<AbstractCodeFragment> otherLeaves = otherParent.getLeaves();
+		if(otherLeaves.size() < 2 || otherLeaves.stream().anyMatch(alreadyMatchedOther)) {
+			return false;
+		}
+		CompositeStatementObject block = enclosingBlock(parent);
+		CompositeStatementObject otherBlock = enclosingBlock(otherParent);
+		if(block != null && otherBlock != null && block.getLeaves().stream().anyMatch(alreadyMatched) && otherBlock.getLeaves().stream().noneMatch(alreadyMatchedOther) &&
+				otherContainer.getBody().getCompositeStatement().getLeaves().stream().anyMatch(statement -> statement.getString().equals(leaf.getString()) && alreadyMatchedOther.test(statement))) {
+			return true;
+		}
+		if(parent.getLeaves().stream().noneMatch(alreadyMatched)) {
+			return false;
+		}
+		List<String> text = otherLeaves.stream().map(AbstractCodeFragment::getString).toList();
+		for(CompositeStatementObject composite : otherContainer.getBody().getCompositeStatement().getInnerNodes()) {
+			if(composite != otherParent) {
+				List<AbstractCodeFragment> leaves = composite.getLeaves();
+				if(leaves.size() == text.size() && leaves.stream().allMatch(alreadyMatchedOther) && leaves.stream().map(AbstractCodeFragment::getString).toList().equals(text)) {
+					return true;
+				}
 			}
 		}
 		return false;
+	}
+
+	private static CompositeStatementObject enclosingBlock(CompositeStatementObject composite) {
+		CompositeStatementObject parent = composite.getParent();
+		while(parent != null && !parent.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK)) {
+			parent = parent.getParent();
+		}
+		return parent;
+	}
+
+	private boolean commentedOut(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2) {
+		return getCommentedOutStatements1().commentedOutInsteadOf(leaf1, leaf2) || getCommentedOutStatements2().commentedOutInsteadOf(leaf2, leaf1);
 	}
 
 	//the composites match by their replacements, or by their bodies when the body of statement1 did not move into a composite added in the counterpart of statement1
@@ -8285,7 +8316,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				parentMapper == null || !allOperandsReplaced(statement1, statement2, replacements) || identicalLeafWithinBody(statement1, statement2) :
 				(identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2) || branchesMapped(statement1, statement2)) &&
 				!enclosingStatement2MatchesCondition(statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic);
-		return match && !commentedOutWithin(statement1, statement2, getCommentsOnlyIn2()) && !commentedOutWithin(statement2, statement1, getCommentsOnlyIn1());
+		return match && !getCommentedOutStatements1().commentedOutWithin(statement1, statement2) && !getCommentedOutStatements2().commentedOutWithin(statement2, statement1);
 	}
 
 	//statement2 has the body of statement1, but not its condition, which matches the condition of the unmatched composite enclosing statement2,
@@ -9241,7 +9272,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					TreeSet<LeafMapping> mappingSet = initializeMappingSet(parentMapping);
 					for(ListIterator<? extends AbstractCodeFragment> leafIterator2 = leaves2.listIterator(); leafIterator2.hasNext();) {
 						AbstractCodeFragment leaf2 = leafIterator2.next();
-						if(!alreadyMatched2(leaf2) && equalCatchClauseExceptionTypes(leaf1, leaf2) && !failedComparisons.contains(leaf1, leaf2)) {
+						if(!alreadyMatched2(leaf2) && equalCatchClauseExceptionTypes(leaf1, leaf2) && !matchedElsewhere(leaf1, leaf2) && !failedComparisons.contains(leaf1, leaf2)) {
 							int mappingsBefore = mappings.size();
 							int refactoringsBefore = refactorings.size();
 							ReplacementInfo replacementInfo = initializeReplacementInfo(leaf1, leaf2, leaves1, leaves2);
@@ -9378,7 +9409,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 									leafIterator1.remove();
 								}
 								else {
-									LeafMapping minStatementMapping = parentMapper != null && mappingSet.size() > 1 ?
+									LeafMapping minStatementMapping = mappingSet.size() > 1 ?
 											firstWithoutBetterMatch(mappingSet, true, false, leaves1, leaves2,
 											(l1, l2) -> candidateMapping(l1, l2, leaves1, leaves2, mapping -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) : mappingSet.first();
 									if(minStatementMapping != null && canBeAdded(minStatementMapping, parameterToArgumentMap)) {
@@ -9780,7 +9811,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					TreeSet<LeafMapping> mappingSet = initializeMappingSet(parentMapping);
 					for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
 						AbstractCodeFragment leaf1 = leafIterator1.next();
-						if(!alreadyMatched1(leaf1) && equalCatchClauseExceptionTypes(leaf1, leaf2) && !failedComparisons.contains(leaf1, leaf2)) {
+						if(!alreadyMatched1(leaf1) && equalCatchClauseExceptionTypes(leaf1, leaf2) && !matchedElsewhere(leaf1, leaf2) && !failedComparisons.contains(leaf1, leaf2)) {
 							int mappingsBefore = mappings.size();
 							int refactoringsBefore = refactorings.size();
 							ReplacementInfo replacementInfo = initializeReplacementInfo(leaf1, leaf2, leaves1, leaves2);
@@ -9907,7 +9938,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 										else {
 											checkForOtherPossibleMatchesForFragment1(leaves1, leaves2, leaf2, mappingSet, parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 											//i.e., ExportTextureTransform(pbr.MetallicRoughnessTexture, material, "_SpecGlossMap"); does not match the call for material.NormalTexture (cvr-sdk-unity f0a0c3a1)
-											LeafMapping minStatementMapping = parentMapper != null && mappingSet.size() > 1 ?
+											LeafMapping minStatementMapping = mappingSet.size() > 1 ?
 													firstWithoutBetterMatch(mappingSet, false, false, leaves1, leaves2,
 											(l1, l2) -> candidateMapping(l1, l2, leaves1, leaves2, mapping -> true, parameterToArgumentMap, equalNumberOfAssertions, isomorphic)) : mappingSet.first();
 											if(minStatementMapping != null && canBeAdded(minStatementMapping, parameterToArgumentMap)) {
@@ -12456,7 +12487,10 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			return mappingSet.first();
 		}
 		for(LeafMapping mapping : mappingSet) {
-			if(!hasBetterMatch(mapping, mappingSet, sameFragment1, identicalStatements, sameFragment1 ? leaves1 : leaves2, candidateMapper)) {
+			//an assignment, whose best mapping is reserved for another statement, does not fall back to an unrelated assignment,
+			//i.e., self.observe_steps = hparams["observe_steps"] and self.trainer = opt.get_train_op(...) (texar f5a2b259)
+			if((mapping == mappingSet.first() || !LeafMapping.unrelatedAssignments(mapping.getFragment1(), mapping.getFragment2())) &&
+					!hasBetterMatch(mapping, mappingSet, sameFragment1, identicalStatements, sameFragment1 ? leaves1 : leaves2, candidateMapper)) {
 				return mapping;
 			}
 		}
@@ -12496,7 +12530,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 
 	private LeafMapping candidateMapping(AbstractCodeFragment leaf1, AbstractCodeFragment leaf2, List<? extends AbstractCodeFragment> leaves1, List<? extends AbstractCodeFragment> leaves2,
 			Predicate<LeafMapping> withinScope, Map<String, String> parameterToArgumentMap, boolean equalNumberOfAssertions, boolean isomorphic) throws RefactoringMinerTimedOutException {
-		if(!equalCatchClauseExceptionTypes(leaf1, leaf2)) {
+		if(!equalCatchClauseExceptionTypes(leaf1, leaf2) || matchedElsewhere(leaf1, leaf2)) {
 			return null;
 		}
 		int mappingsBefore = mappings.size();
@@ -13988,7 +14022,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				CompositeStatementObject comp = (CompositeStatementObject)mergedConditional;
 				Set<AbstractCodeMapping> newMappingsToBeAdded = new LinkedHashSet<>();
 				for(AbstractCodeFragment leaf : comp.getLeaves()) {
-					if(!alreadyMatched1(leaf)) {
+					if(!alreadyMatched1(leaf) && !StringBasedHeuristics.contradictsEnclosingElseBranch(leaf, mergedToStatement)) {
 						for(AbstractCodeMapping mapping : this.mappings) {
 							if(mapping instanceof LeafMapping && mapping.getFragment1().getString().equals(leaf.getString()) && mergedToStatement.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
 								LeafMapping newMapping = createLeafMapping(leaf, mapping.getFragment2(), parameterToArgumentMap, false, false);
@@ -13998,7 +14032,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					}
 				}
 				for(CompositeStatementObject innerNode : comp.getInnerNodes()) {
-					if(!alreadyMatched1(innerNode)) {
+					if(!alreadyMatched1(innerNode) && !StringBasedHeuristics.contradictsEnclosingElseBranch(innerNode, mergedToStatement)) {
 						for(AbstractCodeMapping mapping : this.mappings) {
 							if(mapping instanceof CompositeStatementObjectMapping && !mapping.getFragment1().getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) &&
 									mapping.getFragment1().getString().equals(innerNode.getString()) && mergedToStatement.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {

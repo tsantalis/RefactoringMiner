@@ -114345,6 +114345,34 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": null
+    }, {
+        "type": "Add Method Modifier",
+        "description": "Add Method Modifier static in method private assertNonStatic(annotationType Class<? extends Annotation>, method Method) : void from class org.junit.gen5.engine.junit5.descriptor.LifecycleMethodUtils",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+    }, {
+        "type": "Change Parameter Type",
+        "description": "Change Parameter Type extensionType : Class<? extends Extension> to annotationType : Class<? extends Annotation> in method private assertNonStatic(annotationType Class<? extends Annotation>, method Method) : void from class org.junit.gen5.engine.junit5.descriptor.LifecycleMethodUtils",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+    }, {
+        "type": "Move Method",
+        "description": "Move Method private assertNonStatic(extensionType Class<? extends Extension>, method Method) : void from class org.junit.gen5.engine.junit5.descriptor.ClassTestDescriptor to private assertNonStatic(annotationType Class<? extends Annotation>, method Method) : void from class org.junit.gen5.engine.junit5.descriptor.LifecycleMethodUtils",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+    }, {
+        "type": "Rename Parameter",
+        "description": "Rename Parameter extensionType : Class<? extends Extension> to annotationType : Class<? extends Annotation> in method private assertNonStatic(annotationType Class<? extends Annotation>, method Method) : void from class org.junit.gen5.engine.junit5.descriptor.LifecycleMethodUtils",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
     }],
     "refDiffExecutionTime": null
 }, {

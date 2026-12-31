@@ -15,6 +15,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
+import gr.uom.java.xmi.diff.InlineOperationRefactoring;
 import gr.uom.java.xmi.diff.UMLClassDiff;
 import gr.uom.java.xmi.diff.UMLPreprocessorStatementListDiff;
 import gr.uom.java.xmi.decomposition.AbstractCall;
@@ -1969,6 +1970,147 @@ public class RustFileProcessorTest {
 				""".indent(4));
 		List<String> refactorings = refactorings(Map.of(FILE, before), Map.of(FILE, after));
 		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Inline Variable\tfrom_x")));
+	}
+
+	private static final String UNSAFE_CALL = """
+			fn new(context: &Context) -> Result<Renderer, Error> {
+			    let (version, renderer) = unsafe {
+			        let renderer = CStr::from_ptr(gl::GetString(gl::RENDERER) as *mut _).to_string_lossy();
+			        let version = CStr::from_ptr(gl::GetString(gl::VERSION) as *mut _).to_string_lossy();
+			        (version, renderer)
+			    };
+			    info!("Running on {renderer} {version}");
+			    Renderer::create(renderer)
+			}
+			""";
+
+	private static String withExtractedMethod(String body) {
+		return """
+				fn gl_string(id: GLenum, description: &str) -> Result<Cow<'static, str>, Error> {
+				    unsafe {
+				%s    }
+				}
+
+				fn new(context: &Context) -> Result<Renderer, Error> {
+				    let renderer = gl_string(gl::RENDERER, "renderer version")?;
+				    let version = gl_string(gl::VERSION, "OpenGL version")?;
+				    info!("Running on {renderer} {version}");
+				    Renderer::create(renderer)
+				}
+				""".formatted(body.indent(8));
+	}
+
+	//the assigned value became the value of a match arm wrapped in Ok(), with its argument extracted to a variable (alacritty 1a047d44)
+	@Test
+	public void assignedValueIsExtractedToTheValueOfABlock() throws Exception {
+		String extracted = withExtractedMethod("""
+				let string_ptr = gl::GetString(id);
+				match gl::GetError() {
+				    gl::NO_ERROR if !string_ptr.is_null() => {
+				        Ok(CStr::from_ptr(string_ptr as *const _).to_string_lossy())
+				    },
+				    error_id => Err(format!("OpenGL error {} requesting {}", error_id, description).into()),
+				}
+				""");
+		List<String> refactorings = refactorings(Map.of(FILE, UNSAFE_CALL), Map.of(FILE, extracted));
+		assertTrue(refactorings.stream().anyMatch(r -> r.startsWith("Extract Method\tprivate gl_string(")), refactorings.toString());
+	}
+
+	//the returned value wrapped in Ok() became the assigned value
+	@Test
+	public void wrappedValueIsInlinedToTheAssignedValue() throws Exception {
+		String before = """
+				fn read(path: &Path) -> Result<u32, Error> {
+				    log(path);
+				    Ok(parse(path, 5).max(3))
+				}
+				fn show_first(path: &Path) {
+				    let first = read(path)?;
+				    show(first);
+				}
+				""";
+		String after = """
+				fn show_first(path: &Path) {
+				    log(path);
+				    let first = parse(path, 5).max(3);
+				    show(first);
+				}
+				""";
+		List<String> mappings = model(Map.of(FILE, before)).diff(model(Map.of(FILE, after))).getRefactorings().stream()
+				.filter(InlineOperationRefactoring.class::isInstance).map(InlineOperationRefactoring.class::cast)
+				.flatMap(inline -> inline.getBodyMapper().getMappings().stream())
+				.map(mapping -> mapping.getFragment1().getString().strip() + " -> " + mapping.getFragment2().getString().strip()).sorted().toList();
+		assertEquals(List.of("Ok(parse(path, 5).max(3)) -> let first = parse(path, 5).max(3);", "log(path); -> log(path);"), mappings);
+	}
+
+	//only unsafe { is common in the two blocks
+	@Test
+	public void unsafeBlockWithoutMatchedStatementsIsNotExtracted() throws Exception {
+		String added = withExtractedMethod("""
+				lookup(id, description)
+				""");
+		List<String> refactorings = refactorings(Map.of(FILE, UNSAFE_CALL), Map.of(FILE, added));
+		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Extract Method")), refactorings.toString());
+		refactorings = refactorings(Map.of(FILE, added), Map.of(FILE, UNSAFE_CALL));
+		assertTrue(refactorings.stream().noneMatch(r -> r.startsWith("Inline Method")), refactorings.toString());
+	}
+
+	//a new match was added within the last arm of the match, and the statement of that arm moved to it (nushell f196eaf8)
+	@Test
+	public void matchIsNotMatchedWithNewMatchWithinItsArm() throws Exception {
+		String before = """
+				fn expand(item: &Value, cfg: &Config) -> Cell {
+				    match &item {
+				        Value::List { vals, .. } => {
+				            let table = layout(vals, cfg);
+				            Cell::table(table)
+				        }
+				        Value::Record { val, .. } => {
+				            if val.is_empty() {
+				                return Cell::empty();
+				            }
+				            match record_table(val, cfg) {
+				                Ok(Some(table)) => {
+				                    Cell::record(table)
+				                }
+				                _ => {
+				                    Cell::error(val)
+				                }
+				            }
+				        }
+				        _ => {
+				            let text = clean_text(item, cfg);
+				            log(text);
+				            Cell::plain(text)
+				        }
+				    }
+				}
+				""";
+		String after = """
+				fn expand(value: &Value, kind: CellKind, cfg: &Config) -> Cell {
+				    match value {
+				        Value::List { vals, .. } => {
+				            let table = layout(vals, cfg);
+				            Cell::table(table)
+				        }
+				        Value::Record { .. } => {
+				            None
+				        }
+				        _ => {
+				            return match kind {
+				                CellKind::ListItem => {
+				                    Ok(clean_text(value, cfg))
+				                }
+				                CellKind::RecordValue => {
+				                    colored(value)
+				                }
+				            };
+				        }
+				    }
+				}
+				""";
+		assertEquals(List.of("when(&item) -> when(value)"), compositeMappings(before, after).stream().filter(m -> m.startsWith("when(")).toList());
+		assertEquals(List.of("when(value) -> when(&item)"), compositeMappings(after, before).stream().filter(m -> m.startsWith("when(")).toList());
 	}
 
 	private static String text(String source, LocationInfo location) {

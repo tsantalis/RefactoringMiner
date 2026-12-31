@@ -10,11 +10,11 @@
 **File**: [data.json](https://github.com/tsantalis/RefactoringMiner/blob/master/src/test/resources/oracle/data.json)
 
 The original benchmark has been extended by adding newly supported refactoring types by RefactoringMiner.
-As of **December 27, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|12752  | 13  | 209  | 0.999  | 0.984|
+|**Total**|12756  | 13  | 209  | 0.999  | 0.984|
 |Extract Method|1021  |  1  | 20  | 0.999  | 0.981|
 |Rename Class|56  |  0  |  2  | 1.000  | 0.966|
 |Move Attribute|260  |  0  |  8  | 1.000  | 0.970|
@@ -22,7 +22,7 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 |Replace Attribute| 1  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|407  |  2  | 19  | 0.995  | 0.955|
 |Inline Method|120  |  0  |  1  | 1.000  | 0.992|
-|Move Method|392  |  3  |  4  | 0.992  | 0.990|
+|Move Method|393  |  3  |  4  | 0.992  | 0.990|
 |Move And Rename Method|131  |  0  |  4  | 1.000  | 0.970|
 |Pull Up Method|287  |  0  |  5  | 1.000  | 0.983|
 |Move Class|1095  |  0  |  4  | 1.000  | 0.996|
@@ -45,7 +45,7 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 |Inline Variable|147  |  0  |  0  | 1.000  | 1.000|
 |Inline Attribute| 9  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|349  |  2  | 11  | 0.994  | 0.969|
-|Rename Parameter|513  |  2  | 24  | 0.996  | 0.955|
+|Rename Parameter|514  |  2  | 24  | 0.996  | 0.955|
 |Rename Attribute|149  |  0  |  7  | 1.000  | 0.955|
 |Merge Variable| 6  |  0  |  0  | 1.000  | 1.000|
 |Merge Parameter|28  |  0  |  0  | 1.000  | 1.000|
@@ -59,7 +59,7 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 |Parameterize Attribute|25  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|445  |  0  | 12  | 1.000  | 0.974|
 |Change Variable Type|841  |  1  |  7  | 0.999  | 0.992|
-|Change Parameter Type|666  |  1  | 10  | 0.999  | 0.985|
+|Change Parameter Type|667  |  1  | 10  | 0.999  | 0.985|
 |Change Attribute Type|246  |  0  |  3  | 1.000  | 0.988|
 |Add Method Annotation|329  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Annotation|81  |  0  |  0  | 1.000  | 1.000|
@@ -84,7 +84,7 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 |Change Method Access Modifier|336  |  0  |  0  | 1.000  | 1.000|
 |Change Attribute Access Modifier|234  |  0  |  0  | 1.000  | 1.000|
 |Encapsulate Attribute|53  |  0  |  0  | 1.000  | 1.000|
-|Add Method Modifier|92  |  0  |  0  | 1.000  | 1.000|
+|Add Method Modifier|93  |  0  |  0  | 1.000  | 1.000|
 |Remove Method Modifier|112  |  0  |  0  | 1.000  | 1.000|
 |Add Attribute Modifier|142  |  0  |  0  | 1.000  | 1.000|
 |Remove Attribute Modifier|142  |  0  |  0  | 1.000  | 1.000|
@@ -560,13 +560,13 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1386  | 110  | 40  | 0.926  | 0.972|
-|Extract Method|113  |  6  | 16  | 0.950  | 0.876|
+|**Total**|1387  | 99  | 40  | 0.933  | 0.972|
+|Extract Method|113  |  4  | 16  | 0.966  | 0.876|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
 |Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
 |Rename Method|57  |  8  |  0  | 0.877  | 1.000|
-|Inline Method|12  |  7  |  5  | 0.632  | 0.706|
+|Inline Method|12  |  0  |  5  | 1.000  | 0.706|
 |Move Method|21  |  3  |  0  | 0.875  | 1.000|
 |Move And Rename Method| 7  |  3  |  0  | 0.700  | 1.000|
 |Move Class| 1  |  1  |  0  | 0.500  | 1.000|
@@ -574,9 +574,9 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Extract Class| 6  |  2  |  2  | 0.750  | 0.750|
 |Extract And Move Method|67  |  0  |  8  | 1.000  | 0.893|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
-|Extract Variable|52  |  0  |  0  | 1.000  | 1.000|
+|Extract Variable|53  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|34  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|56  | 18  |  0  | 0.757  | 1.000|
+|Rename Variable|56  | 17  |  0  | 0.767  | 1.000|
 |Rename Parameter|46  |  6  |  0  | 0.885  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
 |Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
@@ -587,7 +587,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Parameterize Attribute| 2  |  0  |  0  | 1.000  | 1.000|
 |Parameterize Test| 4  |  0  |  0  | 1.000  | 1.000|
 |Change Return Type|94  |  2  |  0  | 0.979  | 1.000|
-|Change Variable Type|46  |  1  |  0  | 0.979  | 1.000|
+|Change Variable Type|46  |  0  |  0  | 1.000  | 1.000|
 |Change Parameter Type|92  |  4  |  0  | 0.958  | 1.000|
 |Change Attribute Type|82  |  1  |  0  | 0.988  | 1.000|
 |Add Method Annotation|60  |  0  |  0  | 1.000  | 1.000|
@@ -641,10 +641,10 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|695  | 66  | 89  | 0.913  | 0.886|
-|Extract Method|516  | 37  | 52  | 0.933  | 0.908|
+|**Total**|695  | 57  | 89  | 0.924  | 0.886|
+|Extract Method|516  | 35  | 52  | 0.936  | 0.908|
 |Extract And Move Method|114  |  9  | 17  | 0.927  | 0.870|
-|Inline Method|52  | 17  | 14  | 0.754  | 0.788|
+|Inline Method|52  | 10  | 14  | 0.839  | 0.788|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
 
 **Java** (99 commits):
@@ -681,10 +681,10 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|194  | 13  | 31  | 0.937  | 0.862|
-|Extract Method|112  |  6  | 16  | 0.949  | 0.875|
+|**Total**|194  |  4  | 31  | 0.980  | 0.862|
+|Extract Method|112  |  4  | 16  | 0.966  | 0.875|
 |Extract And Move Method|67  |  0  |  8  | 1.000  | 0.893|
-|Inline Method|12  |  7  |  5  | 0.632  | 0.706|
+|Inline Method|12  |  0  |  5  | 1.000  | 0.706|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 
 ## SMART Diff Benchmark

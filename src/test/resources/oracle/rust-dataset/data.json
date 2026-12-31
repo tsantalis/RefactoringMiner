@@ -14,6 +14,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Claude"
+      },
+      {
+        "type": "Extract Variable",
+        "description": "Extract Variable string_ptr : Inferred in method private gl_get_string(string_id gl.types.GLenum, description &str) : Result<Cow<'static, str>, Error> from class alacritty.renderer.__module__",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },

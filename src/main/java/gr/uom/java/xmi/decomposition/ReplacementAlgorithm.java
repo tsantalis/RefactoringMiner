@@ -5612,6 +5612,22 @@ public class ReplacementAlgorithm {
 					}
 				}
 			}
+			//check if the argument of the returned class instance creation in one statement is the call assigned in the other statement,
+			//i.e., let renderer = CStr::from_ptr(ptr); -> Ok(CStr::from_ptr(ptr)) (alacritty 1a047d44). When both statements are declarations, the argument is
+			//extracted to a new variable, i.e., Hunspell h = new Hunspell(load(file)); -> Dictionary d = load(file); (lucene-solr 42da2b45)
+			if(variableDeclarations1.isEmpty() || variableDeclarations2.isEmpty()) {
+				Replacement r;
+				if(creationCoveringTheEntireStatement2 != null && invocationCoveringTheEntireStatement1 != null &&
+						(r = creationCoveringTheEntireStatement2.makeReplacementForAssignedArgument(replacementInfo.getArgumentizedString1())) != null) {
+					replacementInfo.addReplacement(r);
+					return replacementInfo.getReplacements();
+				}
+				if(creationCoveringTheEntireStatement1 != null && invocationCoveringTheEntireStatement2 != null &&
+						(r = creationCoveringTheEntireStatement1.makeReplacementForAssignedArgument(replacementInfo.getArgumentizedString2())) != null) {
+					replacementInfo.addReplacement(new Replacement(r.getAfter(), r.getBefore(), r.getType()));
+					return replacementInfo.getReplacements();
+				}
+			}
 			//builder call chain in the first statement is replaced with class instance creation in the second statement
 			if(invocationCoveringTheEntireStatement1 != null && invocationCoveringTheEntireStatement1.getName().equals("build")) {
 				if(creationCoveringTheEntireStatement2 != null) {

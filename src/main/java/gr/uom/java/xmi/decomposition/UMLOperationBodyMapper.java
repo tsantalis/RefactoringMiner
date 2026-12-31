@@ -7039,7 +7039,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					Set<CompositeStatementObjectMapping> childrenOnlyMappings = new LinkedHashSet<CompositeStatementObjectMapping>();
 					for(ListIterator<CompositeStatementObject> innerNodeIterator2 = innerNodes2.listIterator(); innerNodeIterator2.hasNext();) {
 						CompositeStatementObject statement2 = innerNodeIterator2.next();
-						if(!alreadyMatched2(statement2) && !branchesMappedToEnclosingIf(statement1, statement2)) {
+						if(!alreadyMatched2(statement2) && !branchesMappedToEnclosingIf(statement1, statement2) && !entriesMappedToEnclosingWhen(statement1, statement2)) {
 							List<AbstractCodeFragment> allUnmatchedNodes1 = new ArrayList<>();
 							allUnmatchedNodes1.addAll(innerNodes1);
 							allUnmatchedNodes1.addAll(leaves1);
@@ -7449,7 +7449,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 					TreeSet<CompositeStatementObjectMapping> mappingSet = parentMapping != null ? new TreeSet<CompositeStatementObjectMapping>(new ScopedCompositeMappingComparatorForExtract(parentMapping)) : new TreeSet<CompositeStatementObjectMapping>();
 					for(ListIterator<CompositeStatementObject> innerNodeIterator1 = innerNodes1.listIterator(); innerNodeIterator1.hasNext();) {
 						CompositeStatementObject statement1 = innerNodeIterator1.next();
-						if(!alreadyMatched1(statement1) && !branchesMappedToEnclosingIf(statement1, statement2)) {
+						if(!alreadyMatched1(statement1) && !branchesMappedToEnclosingIf(statement1, statement2) && !entriesMappedToEnclosingWhen(statement1, statement2)) {
 							List<AbstractCodeFragment> allUnmatchedNodes1 = new ArrayList<>();
 							allUnmatchedNodes1.addAll(innerNodes1);
 							allUnmatchedNodes1.addAll(leaves1);
@@ -8584,6 +8584,31 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			enclosing = branchesMapped(parent, statement2);
 		}
 		return enclosing && mappings.stream().noneMatch(mapping -> isWithin(mapping, statement1, statement2));
+	}
+
+	//an entry of a when is mapped to an entry of the when enclosing the other one, which is a new when within an entry, i.e., match &item { Value::List => ..., _ => text(item) } ->
+	//match value { Value::List => ..., _ => match kind { CellKind::ListItem => text(value), ... } } (nushell f196eaf8)
+	private boolean entriesMappedToEnclosingWhen(CompositeStatementObject statement1, CompositeStatementObject statement2) {
+		if(!isWhenStatement(statement1) || !isWhenStatement(statement2)) {
+			return false;
+		}
+		boolean enclosing = false;
+		for(CompositeStatementObject parent = statement2.getParent(); parent != null && !enclosing; parent = parent.getParent()) {
+			enclosing = whenEntryMapped(statement1, parent);
+		}
+		for(CompositeStatementObject parent = statement1.getParent(); parent != null && !enclosing; parent = parent.getParent()) {
+			enclosing = whenEntryMapped(parent, statement2);
+		}
+		return enclosing && !whenEntryMapped(statement1, statement2);
+	}
+
+	private boolean whenEntryMapped(CompositeStatementObject when1, CompositeStatementObject when2) {
+		return isWhenStatement(when1) && isWhenStatement(when2) && mappings.stream().anyMatch(mapping ->
+				when1.getStatements().contains(mapping.getFragment1()) && when2.getStatements().contains(mapping.getFragment2()));
+	}
+
+	private static boolean isWhenStatement(CompositeStatementObject statement) {
+		return statement.getLocationInfo().getCodeElementType().equals(CodeElementType.WHEN_STATEMENT);
 	}
 
 	//the condition of an if matched only by its branches moved to a new if within them, i.e., the condition of the if with the lookup in
@@ -14498,6 +14523,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			if(mappedLeavesSize == 0) {
 				//check for possible extract or inline
+				//a call to an added or removed method is no evidence for a block with a keyword, when no statement of the method matches a statement of the block, i.e., unsafe {
+				int withoutMatchingLeaves = type1.isBlockWithKeyword() || comp2.getLocationInfo().getCodeElementType().isBlockWithKeyword() ? 0 : 1;
 				if(leaveSize2 <= 2) {
 					for(AbstractCodeFragment leaf2 : leaves2) {
 						AbstractCall invocation = leaf2.invocationCoveringEntireFragment();
@@ -14507,7 +14534,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						UMLOperation matchingOperation = null;
 						if(invocation != null && classDiff != null && (matchingOperation = classDiff.matchesOperation(invocation, addedOperations, container2)) != null && !matchingOperation.equals(container2) && !matchesRemovedOperationWithIdenticalBody(matchingOperation)) {
 							int matchingLeaves = matchingLeaves(matchingOperation, leaves1);
-							mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
+							mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : withoutMatchingLeaves;
 							leaveSize2 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
 						}
 						if(invocation != null && classDiff != null && invocation.actualString().contains(LANG2.LAMBDA_ARROW)) {
@@ -14515,7 +14542,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								for(AbstractCall inv : lambda.getAllOperationInvocations()) {
 									if((matchingOperation = classDiff.matchesOperation(inv, addedOperations, container2)) != null && !matchingOperation.equals(container2) && !matchesRemovedOperationWithIdenticalBody(matchingOperation)) {
 										int matchingLeaves = matchingLeaves(matchingOperation, leaves1);
-										mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
+										mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : withoutMatchingLeaves;
 										leaveSize2 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
 									}
 								}
@@ -14525,7 +14552,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							for(AbstractCall call : leaf2.getMethodInvocations()) {
 								if((matchingOperation = classDiff.matchesOperation(call, addedOperations, container2)) != null && !matchingOperation.equals(container2) && !matchesRemovedOperationWithIdenticalBody(matchingOperation) && matchingOperation.stringRepresentation().size() > 3) {
 									int matchingLeaves = matchingLeaves(matchingOperation, leaves1);
-									mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
+									mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : withoutMatchingLeaves;
 									leaveSize2 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
 								}
 							}
@@ -14541,7 +14568,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 						UMLOperation matchingOperation = null;
 						if(invocation != null && classDiff != null && (matchingOperation = classDiff.matchesOperation(invocation, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation) && !callWithSameArguments(invocation, leaves2)) {
 							int matchingLeaves = matchingLeaves(matchingOperation, leaves2);
-							mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
+							mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : withoutMatchingLeaves;
 							leaveSize1 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
 						}
 						if(invocation != null && classDiff != null && invocation.actualString().contains(LANG1.LAMBDA_ARROW)) {
@@ -14549,7 +14576,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								for(AbstractCall inv : lambda.getAllOperationInvocations()) {
 									if((matchingOperation = classDiff.matchesOperation(inv, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation) && !callWithSameArguments(inv, leaves2)) {
 										int matchingLeaves = matchingLeaves(matchingOperation, leaves2);
-										mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
+										mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : withoutMatchingLeaves;
 										leaveSize1 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
 									}
 								}
@@ -14559,7 +14586,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 							for(AbstractCall call : leaf1.getMethodInvocations()) {
 								if((matchingOperation = classDiff.matchesOperation(call, removedOperations, container1)) != null && !matchingOperation.equals(container1) && !matchesAddedOperationWithIdenticalBody(matchingOperation) && matchingOperation.stringRepresentation().size() > 3 && !callWithSameArguments(call, leaves2)) {
 									int matchingLeaves = matchingLeaves(matchingOperation, leaves2);
-									mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : 1;
+									mappedLeavesSize += matchingLeaves > 0 ? matchingLeaves : withoutMatchingLeaves;
 									leaveSize1 += matchingOperation.getBody() != null ? matchingOperation.getBody().getCompositeStatement().getLeaves().size() : 0;
 								}
 							}
@@ -14581,8 +14608,9 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				if(mappedLeavesSize > 0) {
 					return (double)mappedLeavesSize/(double)max;
 				}
+				//the header of a block with braces is no evidence without any mapped statement in its body, i.e., { and unsafe {
 				if(comp1.getString().equals(comp2.getString()) &&
-						!comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.BLOCK) &&
+						!comp1.getLocationInfo().getCodeElementType().isBlockWithBraces() &&
 						(!comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK) ||
 								(comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.FINALLY_BLOCK) && blocksWithMappedTryContainer)) &&
 						!comp1.getLocationInfo().getCodeElementType().equals(CodeElementType.TRY_STATEMENT) &&

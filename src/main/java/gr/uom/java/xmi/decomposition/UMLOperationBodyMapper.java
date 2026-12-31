@@ -1225,7 +1225,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			List<AbstractCodeMapping> mappings = new ArrayList<>(this.mappings);
 			for(int i = numberOfMappings; i < mappings.size(); i++) {
 				AbstractCodeMapping m = mappings.get(i);
-				if(!isSplitConditionalExpression(m)) {
+				if(!isSplitConditionalExpression(m) && !enclosedInStatementMappedToSameFragment(m)) {
 					m.temporaryVariableAssignment(refactorings, leaves2, parentMapper != null);
 				}
 				else {
@@ -2743,6 +2743,18 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				if(split.getOriginalConditional().equals(mapping.getFragment1()) && split.getSplitConditionals().contains(mapping.getFragment2())) {
 					return true;
 				}
+			}
+		}
+		return false;
+	}
+
+	//the condition is within a statement, which is already mapped to the same statement,
+	//i.e., if all && vals.iter().all(...) within let retained_outer_columns = ...; (nushell 60c9ed74)
+	private boolean enclosedInStatementMappedToSameFragment(AbstractCodeMapping mapping) {
+		for(AbstractCodeMapping previousMapping : this.mappings) {
+			if(previousMapping != mapping && previousMapping.getFragment2().equals(mapping.getFragment2()) &&
+					previousMapping.getFragment1().getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo())) {
+				return true;
 			}
 		}
 		return false;
@@ -9209,6 +9221,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			// exact matching with variable renames
 			FailedCallComparisons failedComparisons = new FailedCallComparisons(parameterToArgumentMap);
+			Map<AbstractCodeFragment, TreeSet<LeafMapping>> mappingSetsOfOutmatchedLeaves1 = new LinkedHashMap<>();
 			Set<AbstractCodeFragment> leaves1ToBeRemoved = new LinkedHashSet<>();
 			Set<AbstractCodeFragment> leaves2ToBeRemoved = new LinkedHashSet<>();
 			for(ListIterator<? extends AbstractCodeFragment> leafIterator1 = leaves1.listIterator(); leafIterator1.hasNext();) {
@@ -9377,6 +9390,7 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 										}
 										else {
 											leaves1ToBeRemoved.add(minStatementMapping.getFragment1());
+											mappingSetsOfOutmatchedLeaves1.put(leaf1, mappingSet);
 										}
 										//the values of the selected mapping replaced by the values of a row of the parameterized test, not the values of the other candidates,
 										//i.e., not false of when(readonlyFlag.isSet()).thenReturn(false) mapped to the row value false, when the candidate when(delegate.isReadOnly()).thenReturn(readonly)
@@ -9393,6 +9407,15 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			}
 			leaves1.removeAll(leaves1ToBeRemoved);
 			leaves2.removeAll(leaves2ToBeRemoved);
+			//a statement, whose best candidate matched better another statement, takes the candidate at its position, after all other statements took theirs
+			for(Map.Entry<AbstractCodeFragment, TreeSet<LeafMapping>> entry : mappingSetsOfOutmatchedLeaves1.entrySet()) {
+				LeafMapping remaining = remainingMappingOfFragment1(entry.getValue(), entry.getKey());
+				if(remaining != null && canBeAdded(remaining, parameterToArgumentMap)) {
+					addToMappings(remaining, entry.getValue());
+					leaves1.remove(remaining.getFragment1());
+					leaves2.remove(remaining.getFragment2());
+				}
+			}
 		}
 		else {
 			//exact string+depth matching - leaf nodes
@@ -11133,6 +11156,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 								declaration2.getInitializer() == null && mapping.getFragment2().getString().startsWith(declaration1.getVariableName() + LANG2.ASSIGNMENT) &&
 								sameOrInferredDeclarationTypes(declaration1, declaration2)) {
 							removeMapping(m);
+							//the released declaration can be matched in an extracted method, i.e., int flag; -> int flag = 0; of mca_search_char(c) (less 8a6b8185)
+							updateNonMappedLeavesT1(List.of(m.getFragment1()));
 							LeafMapping newMapping = createLeafMapping(leaf1, m.getFragment2(), parameterToArgumentMap, equalNumberOfAssertions, isomorphic);
 							addMapping(newMapping);
 							mapping.setSplitVariableDeclaration(true);
@@ -12864,6 +12889,21 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 				this.refactorings.removeAll(refactoringsToBeRemoved);
 			}
 		}
+	}
+
+	//the candidate of leaf1 at the same position, which is the same kind of statement and is not matched with another statement,
+	//i.e., return best(current, previous, isMinim); takes return best; when return best(best, best(current, previous, isMinim), isMinim); goes to the last return statement (Defects4J Math 23)
+	private LeafMapping remainingMappingOfFragment1(TreeSet<LeafMapping> mappingSet, AbstractCodeFragment leaf1) {
+		if(alreadyMatched1(leaf1)) {
+			return null;
+		}
+		for(LeafMapping m : mappingSet) {
+			if(m.getFragment1().equals(leaf1) && m.identicalDepthIndexAndParentType() && !alreadyMatched2(m.getFragment2()) &&
+					m.getFragment1().getLocationInfo().getCodeElementType().equals(m.getFragment2().getLocationInfo().getCodeElementType())) {
+				return m;
+			}
+		}
+		return null;
 	}
 
 	//the best remaining candidate of leaf2 after the alternative of its best candidate won,

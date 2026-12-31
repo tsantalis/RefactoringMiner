@@ -348,6 +348,18 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		this.extractedStatements = extractedStatements;
 	}
 
+	//a composite replacement is not better than the mapping of a statement, which it additionally matches, when this statement has the same call and more similar text,
+	//i.e., service.list().expect("..."); -> let terminal = service.create_pty(...).expect("..."); additionally matches let terminal = service.create(...).expect("..."); (opencode 9b860751),
+	//unlike a part of a split statement, i.e., metaDataExtension = component.getExtension(MetaDataExtension.class).get(); (camel c30deabc)
+	private CompositeReplacement compositeReplacementWithoutStatementsOf(LeafMapping o) {
+		CompositeReplacement composite = this.containsCompositeReplacement();
+		if(composite != null && (composite.getAdditionallyMatchedStatements1().contains(o.getFragment1()) || composite.getAdditionallyMatchedStatements2().contains(o.getFragment2())) &&
+				sameCallOrTarget(o.getFragment1(), o.getFragment2()) && o.editDistance() < this.editDistance()) {
+			return null;
+		}
+		return composite;
+	}
+
 	private int lambdaExactMatches() {
 		int exactMatches = 0;
 		for(UMLOperationBodyMapper lambdaMapper : getLambdaMappers()) {
@@ -420,8 +432,8 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				return mappedSurroundingStatements;
 			}
 		}
-		CompositeReplacement compositeReplacement1 = this.containsCompositeReplacement();
-		CompositeReplacement compositeReplacement2 = o.containsCompositeReplacement();
+		CompositeReplacement compositeReplacement1 = this.compositeReplacementWithoutStatementsOf(o);
+		CompositeReplacement compositeReplacement2 = o.compositeReplacementWithoutStatementsOf(this);
 		if(compositeReplacement1 != null || compositeReplacement2 != null) {
 			if(compositeReplacement1 != null && compositeReplacement2 == null) {
 				return -1;
@@ -501,11 +513,14 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 				else if(!this.identicalNextStatement && o.identicalNextStatement) {
 					return 1;
 				}
-				if(this.identicalDepthIndexAndParentType() && !o.identicalDepthIndexAndParentType()) {
-					return -1;
-				}
-				else if(!this.identicalDepthIndexAndParentType() && o.identicalDepthIndexAndParentType()) {
-					return 1;
+				boolean identicalDepthIndexAndParentType1 = this.identicalDepthIndexAndParentType();
+				boolean identicalDepthIndexAndParentType2 = o.identicalDepthIndexAndParentType();
+				if(identicalDepthIndexAndParentType1 != identicalDepthIndexAndParentType2) {
+					int callsAndText = this.compareCallsAndText(o);
+					if(callsAndText != 0) {
+						return callsAndText;
+					}
+					return identicalDepthIndexAndParentType1 ? -1 : 1;
 				}
 				if(this.referencesMapping(o)) {
 					return 1;
@@ -694,6 +709,10 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 					int indexDiff1 = Math.abs(this.getFragment1().getIndex() - this.getFragment2().getIndex());
 					int indexDiff2 = Math.abs(o.getFragment1().getIndex() - o.getFragment2().getIndex());
 					if(indexDiff1 != indexDiff2) {
+						int callsAndText = this.compareCallsAndText(o);
+						if(callsAndText != 0) {
+							return callsAndText;
+						}
 						return Integer.valueOf(indexDiff1).compareTo(Integer.valueOf(indexDiff2));
 					}
 				}
@@ -953,13 +972,9 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 						else if(!this.identicalPreviousAndNextStatement && o.identicalPreviousAndNextStatement) {
 							return 1;
 						}
-						boolean sameEnhancedForCollectionInParent1 = this.sameEnhancedForCollectionInParent();
-						boolean sameEnhancedForCollectionInParent2 = o.sameEnhancedForCollectionInParent();
-						if(sameEnhancedForCollectionInParent1 && !sameEnhancedForCollectionInParent2) {
-							return -1;
-						}
-						else if(!sameEnhancedForCollectionInParent1 && sameEnhancedForCollectionInParent2) {
-							return 1;
+						int enhancedForCollections = this.compareEnhancedForCollectionsInParent(o);
+						if(enhancedForCollections != 0) {
+							return enhancedForCollections;
 						}
 						if(this.previousCodeExtracted && !o.previousCodeExtracted) {
 							return -1;
@@ -1020,6 +1035,11 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 							int parentIndexDiff1 = this.parentIndexDiff();
 							int parentIndexDiff2 = o.parentIndexDiff();
 							if(parentIndexDiff1 != parentIndexDiff2) {
+								//i.e., the statement of for(typeManager : builder.indexed) follows for(typeManagerBuilder : builder.indexed.values()) (hibernate-search 9a25c9dd)
+								int enhancedForCollections = this.compareEnhancedForCollectionsInParent(o);
+								if(enhancedForCollections != 0) {
+									return enhancedForCollections;
+								}
 								return Integer.valueOf(parentIndexDiff1).compareTo(Integer.valueOf(parentIndexDiff2));
 							}
 						}
@@ -1201,6 +1221,61 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			return Boolean.compare(o.sameArgumentCalls(), this.sameArgumentCalls());
 		}
 		return 0;
+	}
+
+	//the same call or variable in a statement with more similar text is stronger evidence than the same position,
+	//i.e., ret = mca_opt_char(c); for return mca_opt_char(c); and not for return (MCA_MORE); (less 8a6b8185)
+	private int compareCallsAndText(LeafMapping o) {
+		if(this.splitStatementWith(o)) {
+			return 0;
+		}
+		int callsOrTargets = this.compareCallsOrTargets(o);
+		return callsOrTargets == Double.compare(this.editDistance(), o.editDistance()) ? callsOrTargets : 0;
+	}
+
+	//the same statement is split into two statements, or the reverse, where one of them uses the variable assigned by the other,
+	//i.e., best = best(best, best(current, previous, isMinim), isMinim); and return best; (Defects4J Math 23)
+	private boolean splitStatementWith(LeafMapping o) {
+		if(this.getFragment1().equals(o.getFragment1())) {
+			return usesAssignedVariable(this.getFragment2(), o.getFragment2()) || usesAssignedVariable(o.getFragment2(), this.getFragment2());
+		}
+		if(this.getFragment2().equals(o.getFragment2())) {
+			return usesAssignedVariable(this.getFragment1(), o.getFragment1()) || usesAssignedVariable(o.getFragment1(), this.getFragment1());
+		}
+		return false;
+	}
+
+	private static boolean usesAssignedVariable(AbstractCodeFragment statement, AbstractCodeFragment assignment) {
+		String variable = assignedVariable(assignment);
+		return variable != null && !variable.equals(assignedVariable(statement)) && statement.getVariables().stream().anyMatch(expression -> expression.getString().equals(variable));
+	}
+
+	//the statements with the same call or the same assigned variable are better, and then the statements with more identical arguments of the same call,
+	//unless the call is the last one in a chain of calls to the same method, i.e., sb.append(Arrays.toString(ints)).append("\n"); (ansj_seg 913704e8)
+	private int compareCallsOrTargets(LeafMapping o) {
+		boolean sameCallOrTarget1 = sameCallOrTarget(this.getFragment1(), this.getFragment2()) || sameAssignedVariable(this.getFragment1(), this.getFragment2());
+		boolean sameCallOrTarget2 = sameCallOrTarget(o.getFragment1(), o.getFragment2()) || sameAssignedVariable(o.getFragment1(), o.getFragment2());
+		if(sameCallOrTarget1 != sameCallOrTarget2) {
+			return sameCallOrTarget1 ? -1 : 1;
+		}
+		if(chainOfSameCall(this.getFragment1()) || chainOfSameCall(this.getFragment2()) || chainOfSameCall(o.getFragment1()) || chainOfSameCall(o.getFragment2())) {
+			return 0;
+		}
+		//i.e., assertEquals(mp.getMergePolicy().getMaxMergeAtOnce(), ...); and not assertEquals(mp.getMergePolicy().getMaxMergeAtOnceExplicit(), ...); (elasticsearch f77804da)
+		boolean sameCallsInArguments1 = sameCallsInArguments(this.getFragment1(), this.getFragment2());
+		boolean sameCallsInArguments2 = sameCallsInArguments(o.getFragment1(), o.getFragment2());
+		if(sameCallsInArguments1 != sameCallsInArguments2) {
+			return sameCallsInArguments1 ? -1 : 1;
+		}
+		return Integer.compare(o.identicalReceiverAndArgumentsOfSameCall(), this.identicalReceiverAndArgumentsOfSameCall());
+	}
+
+	private static boolean sameCallsInArguments(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		if(mainCall(fragment1) == null || mainCall(fragment2) == null) {
+			return false;
+		}
+		List<String> argumentCalls = argumentCalls(fragment1);
+		return !argumentCalls.isEmpty() && argumentCalls.equals(argumentCalls(fragment2));
 	}
 
 	//the code surrounding the identical statements determines the better mapping, and then the already mapped statements:
@@ -1842,7 +1917,7 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return LANG1.equals(Constants.JAVA) && LANG2.equals(Constants.KOTLIN) && initializer1.equals(initializer2.replaceAll(",\\s*", ","));
 	}
 
-	private boolean identicalDepthIndexAndParentType() {
+	boolean identicalDepthIndexAndParentType() {
 		if(getFragment1().getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT) &&
 				getFragment2().getLocationInfo().getCodeElementType().equals(CodeElementType.VARIABLE_DECLARATION_STATEMENT)) {
 			List<VariableDeclaration> list1 = getFragment1().getVariableDeclarations();
@@ -1875,7 +1950,8 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			if((parent1.getLocationInfo().getCodeElementType().equals(parent2.getLocationInfo().getCodeElementType()) || ifBranchMigratedToWhenEntry) &&
 					!parent1.getLocationInfo().getCodeElementType().equals(CodeElementType.CATCH_CLAUSE)) {
 				if(parent1.getString().equals(parent2.getString()) && !parent1.getString().equals(LANG1.TRY)) {
-					return true;
+					//the branches of the same if statement are different positions, i.e., sb.append(param); else sb.append(param.getType()); (javaparser 0d909d71)
+					return isUnderElseBranch(getFragment1()) == isUnderElseBranch(getFragment2());
 				}
 				//the Java if/else-if branches become the entries of a Kotlin when, i.e., if (byteCount <= PAYLOAD_BYTE_MAX) -> byteCount <= PAYLOAD_BYTE_MAX ->
 				if(ifBranchMigratedToWhenEntry && sameCondition(parent1, CodeElementType.IF_STATEMENT_CONDITION, parent2, CodeElementType.WHEN_ENTRY_CONDITION)) {
@@ -2049,6 +2125,11 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 		return call.getExpression() != null && call.getExpression().contains(name + "(");
 	}
 
+	private static boolean chainOfSameCall(AbstractCodeFragment fragment) {
+		AbstractCall call = mainCall(fragment);
+		return call != null && call.getName() != null && chainContainsCall(call, call.getName());
+	}
+
 	private static AbstractCall mainCall(AbstractCodeFragment fragment) {
 		AbstractCall call = fragment.invocationCoveringEntireFragment();
 		if(call == null) {
@@ -2212,6 +2293,10 @@ public class LeafMapping extends AbstractCodeMapping implements Comparable<LeafM
 			}
 		}
 		return false;
+	}
+
+	private int compareEnhancedForCollectionsInParent(LeafMapping o) {
+		return Boolean.compare(o.sameEnhancedForCollectionInParent(), this.sameEnhancedForCollectionInParent());
 	}
 
 	private boolean sameEnhancedForCollectionInParent() {

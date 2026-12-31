@@ -145,11 +145,11 @@ Moreover, the benchmark has been extended with valid instances for the following
 * `Merge Parameter`
 * `Invert Condition`
 
-As of **December 27, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 31, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|3624  | 26  | 50  | 0.993  | 0.986|
+|**Total**|3625  | 26  | 50  | 0.993  | 0.986|
 |Extract Method|377  |  1  |  4  | 0.997  | 0.990|
 |Rename Class|233  |  0  |  1  | 1.000  | 0.996|
 |Move Attribute|80  |  0  |  2  | 1.000  | 0.976|
@@ -174,7 +174,7 @@ As of **December 27, 2026** the precision and recall of RefactoringMiner on this
 |Extract Variable|295  |  0  |  3  | 1.000  | 0.990|
 |Extract Attribute| 7  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|126  |  0  |  8  | 1.000  | 0.940|
-|Rename Variable|312  |  4  |  5  | 0.987  | 0.984|
+|Rename Variable|313  |  4  |  5  | 0.987  | 0.984|
 |Rename Attribute|112  |  4  |  4  | 0.966  | 0.966|
 |Merge Variable| 4  |  0  |  0  | 1.000  | 1.000|
 |Merge Parameter|11  |  0  |  0  | 1.000  | 1.000|
@@ -467,11 +467,11 @@ every refactoring reported by RefactoringMiner is validated against the source c
 and every missed one, searched for with the help of the VRRefMiner type labels and a review of the diff, is recorded as a TP with `detectionTools` set to `Manual` (an FN).
 The oracle follows the conventions of the Java and Kotlin oracles, i.e., the members of merged classes are moved, and a public field replaced by a property with a private backing field is paired with the backing field.
 
-As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 31, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|2603 | 153  | 185  | 0.944  | 0.934|
+|**Total**|2605 | 153  | 185  | 0.945  | 0.934|
 |Extract Method|96  |  2  |  6  | 0.980  | 0.941|
 |Rename Class|31  |  5  |  2  | 0.861  | 0.939|
 |Move Attribute|102  |  2  |  2  | 0.981  | 0.981|
@@ -498,7 +498,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Extract Attribute|14  |  0  |  2  | 1.000  | 0.875|
 |Inline Variable|16  |  8  |  0  | 0.667  | 1.000|
 |Inline Attribute| 3  |  0  |  1  | 1.000  | 0.750|
-|Rename Variable|102  |  8  |  1  | 0.927  | 0.990|
+|Rename Variable|104  |  8  |  1  | 0.929  | 0.990|
 |Rename Parameter|51  |  4  | 10  | 0.927  | 0.836|
 |Rename Attribute|148  |  9  | 28  | 0.943  | 0.841|
 |Merge Variable| 0  |  2  |  0  | 0.000  | NaN|
@@ -556,11 +556,11 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 The false negatives are the extracted and inlined methods labelled by sem-jiff that RefactoringMiner does not report (`detectionTools` set to `sem-jiff`), and the refactorings found while validating a false positive (`detectionTools` set to `Manual`).
 The missed refactorings of the other types were not searched for, so the recall is meaningful only for the extracted and inlined methods.
 
-As of **December 30, 2026** the precision and recall of RefactoringMiner on this benchmark is:
+As of **December 31, 2026** the precision and recall of RefactoringMiner on this benchmark is:
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1390  | 93  | 40  | 0.937  | 0.972|
+|**Total**|1390  | 92  | 40  | 0.938  | 0.972|
 |Extract Method|115  |  2  | 16  | 0.983  | 0.878|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
@@ -577,7 +577,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Extract Variable|53  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|34  |  0  |  0  | 1.000  | 1.000|
 |Rename Variable|58  | 14  |  0  | 0.806  | 1.000|
-|Rename Parameter|45  |  6  |  0  | 0.882  | 1.000|
+|Rename Parameter|45  |  5  |  0  | 0.900  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
 |Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
 |Merge Attribute| 2  |  0  |  0  | 1.000  | 1.000|

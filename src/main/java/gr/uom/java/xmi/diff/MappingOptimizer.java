@@ -481,7 +481,7 @@ public class MappingOptimizer {
 		for(AbstractCodeFragment fragment : orderedKeys) {
 			List<AbstractCodeMapping> mappings = oneToManyMappings.get(fragment);
 			List<UMLOperationBodyMapper> mappers = oneToManyMappers.get(fragment);
-			boolean identicalExtractedMethod = false;
+			UMLOperationBodyMapper identicalExtractedMethodMapper = null;
 			int exactMappers = 0;
 			for(UMLOperationBodyMapper mapper : mappers) {
 				if(mapper.mappingsWithoutBlocks() == mapper.exactMatches()) {
@@ -490,11 +490,11 @@ public class MappingOptimizer {
 				if(mapper.getParentMapper() != null && mapper.getParentMapper().getExtractedStatements().keySet().contains(mapper.getContainer2()) &&
 						mapper.getContainer1().getBody() != null && mapper.getContainer2().getBody() != null &&
 						mapper.getContainer1().getBody().stringRepresentation().equals(mapper.getContainer2().getBody().stringRepresentation())) {
-					identicalExtractedMethod = true;
+					identicalExtractedMethodMapper = mapper;
 					break;
 				}
 			}
-			if(identicalExtractedMethod && exactMappers == mappers.size()) {
+			if(identicalExtractedMethodMapper != null && exactMappers == mappers.size()) {
 				continue;
 			}
 			if(splitTryStatement(mappings, mappers)) {
@@ -857,6 +857,14 @@ public class MappingOptimizer {
 					if(nonMappedNodes.get(i) > minimum) {
 						indicesToBeRemoved.add(i);
 					}
+				}
+			}
+			//the entire body of the method moved to the extracted method, so the method keeps none of its statements,
+			//i.e., return (MCA_MORE); of mca_opt_char() moved to mca_opt_nonfirst_char(), and not to the end of the code moved from mca_char() to mca_opt_char() (less 8a6b8185)
+			if(indicesToBeRemoved.isEmpty() && identicalExtractedMethodMapper != null) {
+				int indexOfParentMapper = mappers.indexOf(identicalExtractedMethodMapper.getParentMapper());
+				if(indexOfParentMapper != -1) {
+					indicesToBeRemoved.add(indexOfParentMapper);
 				}
 			}
 			mappingIterator = mappings.iterator();

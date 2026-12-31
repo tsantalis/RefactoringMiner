@@ -21566,9 +21566,9 @@
   "firstParentType" : "compound_statement",
   "secondParentType" : "compound_statement",
   "firstPos" : 7446,
-  "secondPos" : 9165,
+  "secondPos" : 7461,
   "firstEndPos" : 7464,
-  "secondEndPos" : 9183
+  "secondEndPos" : 7479
 }, {
   "firstType" : "return",
   "secondType" : "return",
@@ -21581,17 +21581,6 @@
   "firstEndPos" : 7452,
   "secondEndPos" : 7467
 }, {
-  "firstType" : "return",
-  "secondType" : "return",
-  "firstLabel" : "return",
-  "secondLabel" : "return",
-  "firstParentType" : "return_statement",
-  "secondParentType" : "return_statement",
-  "firstPos" : 7446,
-  "secondPos" : 9165,
-  "firstEndPos" : 7452,
-  "secondEndPos" : 9171
-}, {
   "firstType" : "parenthesized_expression",
   "secondType" : "parenthesized_expression",
   "firstLabel" : "",
@@ -21602,17 +21591,6 @@
   "secondPos" : 7468,
   "firstEndPos" : 7463,
   "secondEndPos" : 7478
-}, {
-  "firstType" : "parenthesized_expression",
-  "secondType" : "parenthesized_expression",
-  "firstLabel" : "",
-  "secondLabel" : "",
-  "firstParentType" : "return_statement",
-  "secondParentType" : "return_statement",
-  "firstPos" : 7453,
-  "secondPos" : 9172,
-  "firstEndPos" : 7463,
-  "secondEndPos" : 9182
 }, {
   "firstType" : "(",
   "secondType" : "(",
@@ -21625,17 +21603,6 @@
   "firstEndPos" : 7454,
   "secondEndPos" : 7469
 }, {
-  "firstType" : "(",
-  "secondType" : "(",
-  "firstLabel" : "(",
-  "secondLabel" : "(",
-  "firstParentType" : "parenthesized_expression",
-  "secondParentType" : "parenthesized_expression",
-  "firstPos" : 7453,
-  "secondPos" : 9172,
-  "firstEndPos" : 7454,
-  "secondEndPos" : 9173
-}, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "MCA_MORE",
@@ -21646,17 +21613,6 @@
   "secondPos" : 7469,
   "firstEndPos" : 7462,
   "secondEndPos" : 7477
-}, {
-  "firstType" : "identifier",
-  "secondType" : "identifier",
-  "firstLabel" : "MCA_MORE",
-  "secondLabel" : "MCA_MORE",
-  "firstParentType" : "parenthesized_expression",
-  "secondParentType" : "parenthesized_expression",
-  "firstPos" : 7454,
-  "secondPos" : 9173,
-  "firstEndPos" : 7462,
-  "secondEndPos" : 9181
 }, {
   "firstType" : ")",
   "secondType" : ")",
@@ -21669,17 +21625,6 @@
   "firstEndPos" : 7463,
   "secondEndPos" : 7478
 }, {
-  "firstType" : ")",
-  "secondType" : ")",
-  "firstLabel" : ")",
-  "secondLabel" : ")",
-  "firstParentType" : "parenthesized_expression",
-  "secondParentType" : "parenthesized_expression",
-  "firstPos" : 7462,
-  "secondPos" : 9181,
-  "firstEndPos" : 7463,
-  "secondEndPos" : 9182
-}, {
   "firstType" : ";",
   "secondType" : ";",
   "firstLabel" : ";",
@@ -21690,17 +21635,6 @@
   "secondPos" : 7478,
   "firstEndPos" : 7464,
   "secondEndPos" : 7479
-}, {
-  "firstType" : ";",
-  "secondType" : ";",
-  "firstLabel" : ";",
-  "secondLabel" : ";",
-  "firstParentType" : "return_statement",
-  "secondParentType" : "return_statement",
-  "firstPos" : 7463,
-  "secondPos" : 9182,
-  "firstEndPos" : 7464,
-  "secondEndPos" : 9183
 }, {
   "firstType" : "}",
   "secondType" : "}",
@@ -23825,6 +23759,17 @@
   "firstEndPos" : 8568,
   "secondEndPos" : 7832
 }, {
+  "firstType" : "declaration",
+  "secondType" : "declaration",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "compound_statement",
+  "secondParentType" : "compound_statement",
+  "firstPos" : 8536,
+  "secondPos" : 10412,
+  "firstEndPos" : 8568,
+  "secondEndPos" : 10420
+}, {
   "firstType" : "primitive_type",
   "secondType" : "primitive_type",
   "firstLabel" : "int",
@@ -23835,6 +23780,17 @@
   "secondPos" : 7800,
   "firstEndPos" : 8539,
   "secondEndPos" : 7803
+}, {
+  "firstType" : "primitive_type",
+  "secondType" : "primitive_type",
+  "firstLabel" : "int",
+  "secondLabel" : "int",
+  "firstParentType" : "declaration",
+  "secondParentType" : "declaration",
+  "firstPos" : 8536,
+  "secondPos" : 10412,
+  "firstEndPos" : 8539,
+  "secondEndPos" : 10415
 }, {
   "firstType" : "init_declarator",
   "secondType" : "init_declarator",
@@ -23857,6 +23813,17 @@
   "secondPos" : 7804,
   "firstEndPos" : 8543,
   "secondEndPos" : 7807
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "ret",
+  "secondLabel" : "ret",
+  "firstParentType" : "init_declarator",
+  "secondParentType" : "declaration",
+  "firstPos" : 8540,
+  "secondPos" : 10416,
+  "firstEndPos" : 8543,
+  "secondEndPos" : 10419
 }, {
   "firstType" : "=",
   "secondType" : "=",
@@ -23945,6 +23912,17 @@
   "secondPos" : 7831,
   "firstEndPos" : 8568,
   "secondEndPos" : 7832
+}, {
+  "firstType" : ";",
+  "secondType" : ";",
+  "firstLabel" : ";",
+  "secondLabel" : ";",
+  "firstParentType" : "declaration",
+  "secondParentType" : "declaration",
+  "firstPos" : 8567,
+  "secondPos" : 10419,
+  "firstEndPos" : 8568,
+  "secondEndPos" : 10420
 }, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",
@@ -24459,20 +24437,20 @@
   "firstParentType" : "return_statement",
   "secondParentType" : "assignment_expression",
   "firstPos" : 8724,
-  "secondPos" : 11359,
+  "secondPos" : 11207,
   "firstEndPos" : 8739,
-  "secondEndPos" : 11377
+  "secondEndPos" : 11222
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
   "firstLabel" : "mca_opt_char",
-  "secondLabel" : "mca_search_char",
+  "secondLabel" : "mca_opt_char",
   "firstParentType" : "call_expression",
   "secondParentType" : "call_expression",
   "firstPos" : 8724,
-  "secondPos" : 11359,
+  "secondPos" : 11207,
   "firstEndPos" : 8736,
-  "secondEndPos" : 11374
+  "secondEndPos" : 11219
 }, {
   "firstType" : "argument_list",
   "secondType" : "argument_list",
@@ -24481,9 +24459,9 @@
   "firstParentType" : "call_expression",
   "secondParentType" : "call_expression",
   "firstPos" : 8736,
-  "secondPos" : 11374,
+  "secondPos" : 11219,
   "firstEndPos" : 8739,
-  "secondEndPos" : 11377
+  "secondEndPos" : 11222
 }, {
   "firstType" : "(",
   "secondType" : "(",
@@ -24492,9 +24470,9 @@
   "firstParentType" : "argument_list",
   "secondParentType" : "argument_list",
   "firstPos" : 8736,
-  "secondPos" : 11374,
+  "secondPos" : 11219,
   "firstEndPos" : 8737,
-  "secondEndPos" : 11375
+  "secondEndPos" : 11220
 }, {
   "firstType" : "identifier",
   "secondType" : "identifier",
@@ -24503,9 +24481,9 @@
   "firstParentType" : "argument_list",
   "secondParentType" : "argument_list",
   "firstPos" : 8737,
-  "secondPos" : 11375,
+  "secondPos" : 11220,
   "firstEndPos" : 8738,
-  "secondEndPos" : 11376
+  "secondEndPos" : 11221
 }, {
   "firstType" : ")",
   "secondType" : ")",
@@ -24514,9 +24492,9 @@
   "firstParentType" : "argument_list",
   "secondParentType" : "argument_list",
   "firstPos" : 8738,
-  "secondPos" : 11376,
+  "secondPos" : 11221,
   "firstEndPos" : 8739,
-  "secondEndPos" : 11377
+  "secondEndPos" : 11222
 }, {
   "firstType" : ";",
   "secondType" : ";",
@@ -24525,9 +24503,9 @@
   "firstParentType" : "return_statement",
   "secondParentType" : "expression_statement",
   "firstPos" : 8739,
-  "secondPos" : 11377,
+  "secondPos" : 11222,
   "firstEndPos" : 8740,
-  "secondEndPos" : 11378
+  "secondEndPos" : 11223
 }, {
   "firstType" : "if_statement",
   "secondType" : "if_statement",
@@ -27158,38 +27136,82 @@
   "firstEndPos" : 9693,
   "secondEndPos" : 9160
 }, {
+  "firstType" : "return_statement",
+  "secondType" : "return_statement",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "compound_statement",
+  "secondParentType" : "compound_statement",
+  "firstPos" : 9696,
+  "secondPos" : 9165,
+  "firstEndPos" : 9714,
+  "secondEndPos" : 9183
+}, {
+  "firstType" : "return",
+  "secondType" : "return",
+  "firstLabel" : "return",
+  "secondLabel" : "return",
+  "firstParentType" : "return_statement",
+  "secondParentType" : "return_statement",
+  "firstPos" : 9696,
+  "secondPos" : 9165,
+  "firstEndPos" : 9702,
+  "secondEndPos" : 9171
+}, {
+  "firstType" : "parenthesized_expression",
+  "secondType" : "parenthesized_expression",
+  "firstLabel" : "",
+  "secondLabel" : "",
+  "firstParentType" : "return_statement",
+  "secondParentType" : "return_statement",
+  "firstPos" : 9703,
+  "secondPos" : 9172,
+  "firstEndPos" : 9713,
+  "secondEndPos" : 9182
+}, {
   "firstType" : "(",
   "secondType" : "(",
   "firstLabel" : "(",
   "secondLabel" : "(",
   "firstParentType" : "parenthesized_expression",
-  "secondParentType" : "argument_list",
+  "secondParentType" : "parenthesized_expression",
   "firstPos" : 9703,
-  "secondPos" : 11219,
+  "secondPos" : 9172,
   "firstEndPos" : 9704,
-  "secondEndPos" : 11220
+  "secondEndPos" : 9173
+}, {
+  "firstType" : "identifier",
+  "secondType" : "identifier",
+  "firstLabel" : "MCA_MORE",
+  "secondLabel" : "MCA_MORE",
+  "firstParentType" : "parenthesized_expression",
+  "secondParentType" : "parenthesized_expression",
+  "firstPos" : 9704,
+  "secondPos" : 9173,
+  "firstEndPos" : 9712,
+  "secondEndPos" : 9181
 }, {
   "firstType" : ")",
   "secondType" : ")",
   "firstLabel" : ")",
   "secondLabel" : ")",
   "firstParentType" : "parenthesized_expression",
-  "secondParentType" : "argument_list",
+  "secondParentType" : "parenthesized_expression",
   "firstPos" : 9712,
-  "secondPos" : 11221,
+  "secondPos" : 9181,
   "firstEndPos" : 9713,
-  "secondEndPos" : 11222
+  "secondEndPos" : 9182
 }, {
   "firstType" : ";",
   "secondType" : ";",
   "firstLabel" : ";",
   "secondLabel" : ";",
   "firstParentType" : "return_statement",
-  "secondParentType" : "expression_statement",
+  "secondParentType" : "return_statement",
   "firstPos" : 9713,
-  "secondPos" : 11222,
+  "secondPos" : 9182,
   "firstEndPos" : 9714,
-  "secondEndPos" : 11223
+  "secondEndPos" : 9183
 }, {
   "firstType" : "case_statement",
   "secondType" : "case_statement",

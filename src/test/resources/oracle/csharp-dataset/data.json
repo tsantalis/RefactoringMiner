@@ -849,6 +849,22 @@
       },
       {
         "type": "Rename Variable",
+        "description": "Rename Variable dir : Vector3 to firstDirection : Vector3 in method protected OnDrawGizmos() : void from class VRTK.VRTK_Door",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Rename Variable",
+        "description": "Rename Variable dir2 : Vector3 to secondDirection : Vector3 in method protected OnDrawGizmos() : void from class VRTK.VRTK_Door",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Rename Variable",
         "description": "Rename Variable length : float to extensionLength : float in method protected OnDrawGizmos() : void from class VRTK.VRTK_Door",
         "comment": null,
         "validation": "TP",

@@ -848,7 +848,7 @@
         {
           "type": "RENAME_VARIABLE",
           "description": "Rename Variable\trenamed_salary2 : var to renamed_emp_no2 : var in method public testPushdownWithOverwrittenName() : void from class org.elasticsearch.xpack.esql.optimizer.LogicalPlanOptimizerTests",
-          "validation": false
+          "validation": true
         },
         {
           "type": "RENAME_VARIABLE",

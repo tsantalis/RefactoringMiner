@@ -230,6 +230,7 @@ Steps:
     | 2026-12-30 | a variable that the old statement already declares with the same initializer in the body of a lambda is not extracted (VRCOSC 446b7275: false Extract Variable `instance`) | 2,604 | 154 | 184 | 0.944 | 0.934 |
     | 2026-12-30 | a variable whose declaration moved to the extracted method is not inlined in the statement calling that method (VR-Infinite-Gesture bb0bfdbf: Extract And Move Method `GetGesture`, and not Inline Variable `output`; the Move Code to `Gallery.Start` is missed, because the methods of `LineCapture` now move to two classes) | 2,603 | 154 | 185 | 0.944 | 0.934 |
     | 2026-12-30 | a variable that exists in both versions is not extracted when an unmatched old statement contains its new value (BeatSaberSongBrowser 66fbe371: false Extract Variable `hash`) | 2,603 | 153 | 185 | 0.944 | 0.934 |
+    | 2026-12-31 | the branches of the same `if` statement are different positions (VRTK d4fb9fcd: missed Rename Variable `dir` -> `firstDirection` and `dir2` -> `secondDirection`, added to the dataset) | 2,605 | 153 | 185 | 0.945 | 0.934 |
   - fixes from the benchmark:
     - [f9a7f0630d](https://github.com/tsantalis/RefactoringMiner/commit/f9a7f0630d): a file starting with a byte order mark loses its first `#if`/`using` line (C#, C/C++, Kotlin), and code starting with `??` threw an exception.
     - [44e9387a68](https://github.com/tsantalis/RefactoringMiner/commit/44e9387a68): the module class of a file was paired with a class named after the file (ISSUE-1).

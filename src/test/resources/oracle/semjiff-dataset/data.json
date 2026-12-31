@@ -8273,9 +8273,9 @@
         "type": "Extract Method",
         "description": "Extract Method private round_trip(value serde_json.Value) : T extracted from private additive_fields_default_when_absent() in class process_daemon.protocol.tests.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Extract Method",
@@ -9093,9 +9093,9 @@
         "type": "Extract Method",
         "description": "Extract Method private calculate_progress(conn &Connection, root_id Option<&TaskId>) : Result<TaskProgressResult> extracted from private build_tree(conn &Connection, root_id Option<&TaskId>) : Result<TaskTree> in class overseer.commands.task.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       }
     ]
   },

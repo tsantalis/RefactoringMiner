@@ -82,6 +82,6 @@ public class TestRustDatasetRefactorings {
 					.or(Refactorings.SplitVariable.getValue());
 		TestBuilder test = new TestBuilder(detector, REPOS, types);
 		RefactoringPopulator.prepareRustRefactorings(test, types);
-		test.assertExpectationsWithGitHubAPI(1387, 99, 40);
+		test.assertExpectationsWithGitHubAPI(1391, 95, 40);
 	}
 }

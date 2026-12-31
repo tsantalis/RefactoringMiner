@@ -8075,9 +8075,9 @@
         "type": "Extract Method",
         "description": "Extract Method private round_trip(value serde_json.Value) : T extracted from private additive_fields_default_when_absent() in class process_daemon.protocol.tests.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Extract Method",
@@ -8683,9 +8683,9 @@
         "type": "Rename Variable",
         "description": "Rename Variable info : Inferred to parsed : Inferred in method private round_trip(value serde_json.Value) : T from class process_daemon.protocol.tests.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Rename Variable",
@@ -9349,9 +9349,9 @@
         "type": "Extract Method",
         "description": "Extract Method private calculate_progress(conn &Connection, root_id Option<&TaskId>) : Result<TaskProgressResult> extracted from private build_tree(conn &Connection, root_id Option<&TaskId>) : Result<TaskTree> in class overseer.commands.task.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Extract Variable",
@@ -9397,9 +9397,9 @@
         "type": "Rename Variable",
         "description": "Rename Variable root_task : Inferred to tasks : Inferred in method private calculate_progress(conn &Connection, root_id Option<&TaskId>) : Result<TaskProgressResult> from class overseer.commands.task.__module__",
         "comment": null,
-        "validation": "FP",
+        "validation": "TP",
         "detectionTools": "RefactoringMiner",
-        "validators": "Claude"
+        "validators": "Nikos"
       },
       {
         "type": "Change Parameter Type",

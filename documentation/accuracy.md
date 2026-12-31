@@ -560,8 +560,8 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|1387  | 99  | 40  | 0.933  | 0.972|
-|Extract Method|113  |  4  | 16  | 0.966  | 0.876|
+|**Total**|1391  | 95  | 40  | 0.936  | 0.972|
+|Extract Method|115  |  2  | 16  | 0.983  | 0.878|
 |Rename Class| 7  |  5  |  3  | 0.583  | 0.700|
 |Move Attribute|53  |  7  |  3  | 0.883  | 0.946|
 |Move And Rename Attribute| 1  |  0  |  0  | 1.000  | 1.000|
@@ -576,7 +576,7 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|
 |Extract Variable|53  |  0  |  0  | 1.000  | 1.000|
 |Inline Variable|34  |  0  |  0  | 1.000  | 1.000|
-|Rename Variable|56  | 17  |  0  | 0.767  | 1.000|
+|Rename Variable|58  | 15  |  0  | 0.795  | 1.000|
 |Rename Parameter|46  |  6  |  0  | 0.885  | 1.000|
 |Rename Attribute|11  |  1  |  0  | 0.917  | 1.000|
 |Merge Parameter| 0  |  2  |  0  | 0.000  | NaN|
@@ -641,8 +641,8 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|695  | 57  | 89  | 0.924  | 0.886|
-|Extract Method|516  | 35  | 52  | 0.936  | 0.908|
+|**Total**|697  | 55  | 89  | 0.927  | 0.887|
+|Extract Method|518  | 33  | 52  | 0.940  | 0.909|
 |Extract And Move Method|114  |  9  | 17  | 0.927  | 0.870|
 |Inline Method|52  | 10  | 14  | 0.839  | 0.788|
 |Move And Inline Method|13  |  3  |  6  | 0.813  | 0.684|
@@ -681,8 +681,8 @@ As of **December 30, 2026** the precision and recall of RefactoringMiner on this
 
 | Refactoring Type | TP | FP | FN | Precision | Recall |
 |:-----------------------|-----------:|--------:|--------:|--------:|--------:|
-|**Total**|194  |  4  | 31  | 0.980  | 0.862|
-|Extract Method|112  |  4  | 16  | 0.966  | 0.875|
+|**Total**|196  |  2  | 31  | 0.990  | 0.863|
+|Extract Method|114  |  2  | 16  | 0.983  | 0.877|
 |Extract And Move Method|67  |  0  |  8  | 1.000  | 0.893|
 |Inline Method|12  |  0  |  5  | 1.000  | 0.706|
 |Move And Inline Method| 3  |  0  |  2  | 1.000  | 0.600|

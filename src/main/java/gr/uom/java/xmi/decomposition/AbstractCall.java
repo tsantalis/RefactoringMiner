@@ -210,9 +210,33 @@ public abstract class AbstractCall extends LeafExpression {
 		return positionalParameters;
 	}
 
+	//the receiver of a call is passed to the first parameter of a C# extension method, i.e., memberMap.ApplyTransformers(source, configuration) calling
+	//ApplyTransformers(this MemberMap memberMap, Expression source, IGlobalConfiguration configuration), unless it is called on its class (AutoMapper 402651e7)
+	protected boolean passesReceiverAsArgument(VariableDeclarationContainer operation) {
+		if(expression == null || !LANG.equals(Constants.CSHARP)) {
+			return false;
+		}
+		List<UMLParameter> parameters = operation.getParametersWithoutReturnType();
+		String className = operation.getClassName();
+		return !parameters.isEmpty() && parameters.get(0).getVariableDeclaration().isExtensionReceiver() &&
+				!className.equals(expression) && !className.endsWith("." + expression);
+	}
+
+	protected List<String> passedArguments(VariableDeclarationContainer operation) {
+		if(!passesReceiverAsArgument(operation)) {
+			return arguments;
+		}
+		List<String> passedArguments = new ArrayList<String>();
+		passedArguments.add(expression);
+		passedArguments.addAll(arguments);
+		return passedArguments;
+	}
+
 	//the argument passed to each parameter, null if none, where the parameters destructured from an object pattern receive the properties of the argument,
 	//i.e., a -> x and c -> y for f({ a: x, b: y }) calling f({a, b: c}), a -> a for f({ a }), and a -> props.a for f(props)
-	public List<String> argumentsOfParameters(List<UMLParameter> parameters) {
+	public List<String> argumentsOfParameters(VariableDeclarationContainer operation) {
+		List<UMLParameter> parameters = operation.getParametersWithoutReturnType();
+		List<String> arguments = passedArguments(operation);
 		List<String> argumentsOfParameters = new ArrayList<String>();
 		int position = -1;
 		VariableDeclaration previous = null;
@@ -251,9 +275,10 @@ public abstract class AbstractCall extends LeafExpression {
 	}
 
 	//the parameter names mapped to the arguments passed to them
-	public Map<String, String> parameterToArgumentMap(List<UMLParameter> parameters) {
+	public Map<String, String> parameterToArgumentMap(VariableDeclarationContainer operation) {
+		List<UMLParameter> parameters = operation.getParametersWithoutReturnType();
 		Map<String, String> parameterToArgumentMap = new LinkedHashMap<String, String>();
-		List<String> argumentsOfParameters = argumentsOfParameters(parameters);
+		List<String> argumentsOfParameters = argumentsOfParameters(operation);
 		for(int i=0; i<parameters.size(); i++) {
 			if(argumentsOfParameters.get(i) != null) {
 				parameterToArgumentMap.put(parameters.get(i).getName(), argumentsOfParameters.get(i));

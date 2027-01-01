@@ -948,6 +948,11 @@ public class VariableDeclaration implements LocationInfoProvider, VariableDeclar
 		return optionalParameter;
 	}
 
+	//the first parameter of a C# extension method, i.e., this MemberMap memberMap
+	public boolean isExtensionReceiver() {
+		return isParameter && LANG.equals(Constants.CSHARP) && modifiers.stream().anyMatch(modifier -> modifier.getKeyword().equals(LANG.THIS));
+	}
+
 	public boolean isVarargsParameter() {
 		return varargsParameter;
 	}

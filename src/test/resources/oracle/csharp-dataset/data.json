@@ -8672,6 +8672,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public MoveToServer(transform Transform) : void extracted from private Update() : void in class CubeArena.Assets.MyScripts.GameObjects.Agents.EnemySpawner & moved to class CubeArena.Assets.MyScripts.Utils.TransformUtils.TransformUtilHelpers",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -12270,6 +12278,14 @@
         "comment": "[ISSUE-53]",
         "validation": "TP",
         "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method protected SetHatDirection(hatNumber uint, hatDirection HatDirection) : void extracted from private OnDirectionPress(ev ActionsController.DirectionActionsPress) : void in class EVRC.VirtualJoystickButtons & moved to class EVRC.VirtualControlButtons",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]
@@ -17825,6 +17841,46 @@
         "comment": "void return types are modelled since ISSUE-3; missed because Send(Guid[], ...) is reported as inlined into Broadcast (R5)",
         "validation": "TP",
         "detectionTools": "Manual",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type bytesRead : int to bytesRead : var in method private ReceiveLoop(player WsConnectedClient) : void from class TournamentAssistantShared.Sockets.WsServer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Change Variable Type",
+        "description": "Change Variable Type player : ConnectedClient to player : WsConnectedClient in method private ReceiveLoop(player WsConnectedClient) : void from class TournamentAssistantShared.Sockets.WsServer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Parameterize Variable",
+        "description": "Parameterize Variable player : ConnectedClient to player : WsConnectedClient in method private ReceiveLoop(player WsConnectedClient) : void from class TournamentAssistantShared.Sockets.WsServer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Remove Parameter",
+        "description": "Remove Parameter ar : IAsyncResult in method private ReadCallback(ar IAsyncResult) : void from class TournamentAssistantShared.Sockets.WsServer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Rename Method",
+        "description": "Rename Method private ReadCallback(ar IAsyncResult) : void renamed to private ReceiveLoop(player WsConnectedClient) : void in class TournamentAssistantShared.Sockets.WsServer",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
       }
     ]

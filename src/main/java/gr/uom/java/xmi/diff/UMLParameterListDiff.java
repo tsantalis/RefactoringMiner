@@ -279,8 +279,8 @@ public class UMLParameterListDiff {
 					AbstractCall call1 = callTo(operation1, fragment1, mapper.getContainer1(), callerClassDiff, modelDiff);
 					AbstractCall call2 = call1 != null ? callTo(operation2, fragment2, mapper.getContainer2(), callerClassDiff, modelDiff) : null;
 					if(call2 != null) {
-						List<String> arguments1 = call1.argumentsOfParameters(operation1.getParametersWithoutReturnType());
-						List<String> arguments2 = call2.argumentsOfParameters(operation2.getParametersWithoutReturnType());
+						List<String> arguments1 = call1.argumentsOfParameters(operation1);
+						List<String> arguments2 = call2.argumentsOfParameters(operation2);
 						String argument1 = arguments1.get(index1);
 						String argument2 = arguments2.get(index2);
 						if(argument1 != null && argument2 != null &&

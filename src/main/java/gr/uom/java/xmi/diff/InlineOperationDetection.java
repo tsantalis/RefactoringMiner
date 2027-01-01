@@ -322,7 +322,7 @@ public class InlineOperationDetection {
 
 	private UMLOperationBodyMapper createMapperForInlinedMethod(UMLOperationBodyMapper mapper,
 			UMLOperation removedOperation, AbstractCall removedOperationInvocation, boolean nested) throws RefactoringMinerTimedOutException {
-		Map<String, String> parameterToArgumentMap = removedOperationInvocation.parameterToArgumentMap(removedOperation.getParametersWithoutReturnType());
+		Map<String, String> parameterToArgumentMap = removedOperationInvocation.parameterToArgumentMap(removedOperation);
 		UMLOperationBodyMapper operationBodyMapper = new UMLOperationBodyMapper(removedOperation, mapper, parameterToArgumentMap, new LinkedHashMap<String, String>(), classDiff, removedOperationInvocation, nested);
 		return operationBodyMapper;
 	}

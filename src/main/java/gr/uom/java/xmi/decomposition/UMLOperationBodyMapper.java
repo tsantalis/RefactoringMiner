@@ -8329,7 +8329,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 	private boolean replacementsOrBodyMatch(Set<Replacement> replacements, CompositeStatementObject statement1, CompositeStatementObject statement2, Map<String, String> parameterToArgumentMap,
 			List<AbstractCodeFragment> allUnmatchedNodes1, List<AbstractCodeFragment> allUnmatchedNodes2, boolean isomorphic) throws RefactoringMinerTimedOutException {
 		boolean match = replacements != null ?
-				parentMapper == null || !allOperandsReplaced(statement1, statement2, replacements) || identicalLeafWithinBody(statement1, statement2) :
+				parentMapper == null || ((!allOperandsReplaced(statement1, statement2, replacements) || identicalLeafWithinBody(statement1, statement2)) &&
+				(!variableReplacedWithNegatedVariable(statement1, statement2, replacements) || mappedStatementWithinBody(statement1, statement2))) :
 				(identicalBody(statement1, statement2) || allLeavesWithinBodyMapped(statement1, statement2) || branchesMapped(statement1, statement2)) &&
 				!enclosingStatement2MatchesCondition(statement1, statement2, parameterToArgumentMap, allUnmatchedNodes1, allUnmatchedNodes2, isomorphic);
 		return match && !getCommentedOutStatements1().commentedOutWithin(statement1, statement2) && !getCommentedOutStatements2().commentedOutWithin(statement2, statement1);
@@ -8371,6 +8372,32 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			condition2 = condition2.replace(replacement.getAfter(), "");
 		}
 		return condition1.chars().noneMatch(Character::isLetterOrDigit) && condition2.chars().noneMatch(Character::isLetterOrDigit);
+	}
+
+	//the conditions of extracted or inlined code have nothing in common, i.e., if(longNameHeuristicMatch) -> if(!code) (GitToCampus 8bbdd23d calendarRouteLocation.ts)
+	private static boolean variableReplacedWithNegatedVariable(CompositeStatementObject statement1, CompositeStatementObject statement2, Set<Replacement> replacements) {
+		if(replacements.size() != 1 || statement1.getExpressions().size() != 1 || statement2.getExpressions().size() != 1) {
+			return false;
+		}
+		Replacement replacement = replacements.iterator().next();
+		if(!replacement.getType().equals(ReplacementType.VARIABLE_REPLACED_WITH_PREFIX_EXPRESSION)) {
+			return false;
+		}
+		String condition1 = statement1.getExpressions().get(0).getString();
+		String condition2 = statement2.getExpressions().get(0).getString();
+		return (replacement.getBefore().equals(condition1) && replacement.getAfter().equals(condition2)) ||
+				(replacement.getBefore().equals(condition2) && replacement.getAfter().equals(condition1));
+	}
+
+	private boolean mappedStatementWithinBody(CompositeStatementObject statement1, CompositeStatementObject statement2) {
+		for(AbstractCodeMapping mapping : mappings) {
+			if(!mapping.getFragment1().equals(statement1) && !mapping.getFragment2().equals(statement2) &&
+					statement1.getLocationInfo().subsumes(mapping.getFragment1().getLocationInfo()) &&
+					statement2.getLocationInfo().subsumes(mapping.getFragment2().getLocationInfo())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	private boolean identicalLeafWithinBody(CompositeStatementObject statement1, CompositeStatementObject statement2) {
@@ -14632,7 +14659,8 @@ public class UMLOperationBodyMapper implements Comparable<UMLOperationBodyMapper
 			if(mappedLeavesSize == 0) {
 				//check for possible extract or inline
 				//a call to an added or removed method is no evidence for a block with a keyword, when no statement of the method matches a statement of the block, i.e., unsafe {
-				int withoutMatchingLeaves = type1.isBlockWithKeyword() || comp2.getLocationInfo().getCodeElementType().isBlockWithKeyword() ? 0 : 1;
+				//an empty block has no statement, which could have been extracted or inlined, i.e., the body of InitProjectKind::Bare => {} (uv 01959f80)
+				int withoutMatchingLeaves = type1.isBlockWithKeyword() || comp2.getLocationInfo().getCodeElementType().isBlockWithKeyword() || leaves1.isEmpty() || leaves2.isEmpty() ? 0 : 1;
 				if(leaveSize2 <= 2) {
 					for(AbstractCodeFragment leaf2 : leaves2) {
 						AbstractCall invocation = leaf2.invocationCoveringEntireFragment();

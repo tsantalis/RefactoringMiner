@@ -7860,7 +7860,7 @@ public class UMLModelDiff {
 							if(!invocationMatchesWithAddedOperation(removedOperationInvocation, mapper.getContainer1(), mapper.getClassDiff(), mapper.getContainer2().getAllOperationInvocations()) &&
 									!setterInBuildChain(removedOperation, removedOperationInvocation, mapper.getContainer1()) &&
 									!refactoringListContainsAnotherMoveRefactoringWithTheSameRemovedOperation(removedOperation)) {
-								Map<String, String> parameterToArgumentMap1 = removedOperationInvocation.parameterToArgumentMap(removedOperation.getParametersWithoutReturnType());
+								Map<String, String> parameterToArgumentMap1 = removedOperationInvocation.parameterToArgumentMap(removedOperation);
 								Map<String, String> parameterToArgumentMap2 = new LinkedHashMap<String, String>();
 								//the arguments of the call are expressed with the parameters of the extracted operation, in which the removed operation is inlined,
 								//i.e., materialObj is passed as parameter materialAsset to FillProperties() (cvr-sdk-unity f0a0c3a1)
@@ -7963,7 +7963,7 @@ public class UMLModelDiff {
 						for(AbstractCall removedCreation : removedCreations) {
 							if(!invocationMatchesWithAddedOperation(removedCreation, mapper.getContainer1(), mapper.getClassDiff(), mapper.getContainer2().getAllOperationInvocations()) &&
 									!refactoringListContainsAnotherMoveRefactoringWithTheSameRemovedOperation(removedOperation)) {
-								Map<String, String> parameterToArgumentMap1 = removedCreation.parameterToArgumentMap(removedOperation.getParametersWithoutReturnType());
+								Map<String, String> parameterToArgumentMap1 = removedCreation.parameterToArgumentMap(removedOperation);
 								Map<String, String> parameterToArgumentMap2 = new LinkedHashMap<String, String>();
 								String expression = removedCreation.getExpression();
 								if(expression != null && !removedOperation.getClassName().endsWith("." + expression)) {
@@ -8769,7 +8769,7 @@ public class UMLModelDiff {
 											createExtractAndMoveMethodRefactoring(addedOperation, mapper, addedOperationInvocations, operationBodyMapper, false);
 											for(UMLOperation inlinedOperation : possiblyInlinedOperations.keySet()) {
 												AbstractCall inlinedOperationInvocation = possiblyInlinedOperations.get(inlinedOperation);
-												Map<String, String> parameterToArgumentMap1 = inlinedOperationInvocation.parameterToArgumentMap(inlinedOperation.getParametersWithoutReturnType());
+												Map<String, String> parameterToArgumentMap1 = inlinedOperationInvocation.parameterToArgumentMap(inlinedOperation);
 												Map<String, String> parameterToArgumentMap2 = new LinkedHashMap<String, String>();
 												String expression = inlinedOperationInvocation.getExpression();
 												if(expression != null && !inlinedOperation.getClassName().endsWith("." + expression)) {
@@ -9007,7 +9007,7 @@ public class UMLModelDiff {
 						//the arguments of the calls, for which no statement of the added operation is matched
 						Set<Pair<String, Map<String, String>>> argumentsWithoutMatches = new HashSet<>();
 						for(AbstractCall addedOperationInvocation : addedOperationInvocations) {
-							Pair<String, Map<String, String>> arguments = Pair.of(addedOperationInvocation.getExpression(), addedOperationInvocation.parameterToArgumentMap(addedOperation.getParametersWithoutReturnType()));
+							Pair<String, Map<String, String>> arguments = Pair.of(addedOperationInvocation.getExpression(), addedOperationInvocation.parameterToArgumentMap(addedOperation));
 							if(argumentsWithoutMatches.contains(arguments)) {
 								continue;
 							}
@@ -9384,7 +9384,7 @@ public class UMLModelDiff {
 	private UMLOperationBodyMapper createMapperForExtractAndMove(UMLOperation addedOperation,
 			UMLOperationBodyMapper mapper, String className, AbstractCall addedOperationInvocation, Optional<List<AbstractCodeFragment>> leaves1Sublist, List<UMLOperation> addedOperations, boolean nested)
 			throws RefactoringMinerTimedOutException {
-		Map<String, String> parameterToArgumentMap2 = addedOperationInvocation.parameterToArgumentMap(addedOperation.getParametersWithoutReturnType());
+		Map<String, String> parameterToArgumentMap2 = addedOperationInvocation.parameterToArgumentMap(addedOperation);
 		UMLClassBaseDiff umlClassDiff = null;
 		List<UMLAttribute> attributes = new ArrayList<UMLAttribute>();
 		//the code path of the body of an enum constant ends with the name of the constant, i.e., p.Component.USER

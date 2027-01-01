@@ -132,6 +132,10 @@ public class OperationInvocation extends AbstractCall {
     private static final Set<String> RUST_INTEGER_TYPES = Set.of("i8", "i16", "i32", "i64", "i128", "isize", "u8", "u16", "u32", "u64", "u128", "usize", "c_int");
     //the type of a Rust slice literal, whose element type is not inferred
     private static final String RUST_SLICE_LITERAL_TYPE = "&[_]";
+    private static final Set<String> JAVA_COLLECTION_INTERFACES = Set.of("Map", "Queue", "Deque");
+    private static final Set<String> CSHARP_COLLECTION_INTERFACES = Set.of("IEnumerable", "ICollection", "IList", "ISet", "IReadOnlyCollection", "IReadOnlyList");
+    private static final Set<String> CSHARP_NUMERIC_TYPES = Set.of("sbyte", "byte", "short", "ushort", "uint", "long", "ulong", "nint", "nuint", "float", "double", "decimal");
+    private static final Pattern CPP_NUMERIC_TYPE_PATTERN = Pattern.compile("((un)?signed )?(int|long|short|char|long long|long int|short int|long long int)|unsigned|float|double|long double|u?int(_fast|_least)?\\d+(_t)?|u?int(ptr|max)_t|(std\\.)?(s?size_t|ptrdiff_t)");
     //the lifetimes of a Rust type with their separators, i.e., 'a in &'a str, <'a> in Node<'a> and 'py, in Input<'py, T>
     private static final Pattern RUST_LIFETIME_PATTERN = Pattern.compile("<'\\w+(, '\\w+)*>|'\\w+,? ");
 
@@ -442,190 +446,20 @@ public class OperationInvocation extends AbstractCall {
     	if(expression != null && expression.contains(".") && moduleFunction(operation, modelDiff) && !importedByCallerFile(operation, callerOperation, modelDiff)) {
     		return false;
     	}
-    	Map<String, Set<VariableDeclaration>> variableDeclarationMap = callerOperation.variableDeclarationMap();
-    	Map<String, VariableDeclaration> parentFieldDeclarationMap = null;
-    	Map<String, VariableDeclaration> childFieldDeclarationMap = null;
+    	List<Map<String, VariableDeclaration>> fieldDeclarationMaps = new ArrayList<Map<String, VariableDeclaration>>();
     	if(modelDiff != null) {
-    		UMLAbstractClass parentCallerClass = modelDiff.findClassInParentModel(callerOperation.getClassName());
-    		if(parentCallerClass != null) {
-    			parentFieldDeclarationMap = parentCallerClass.getFieldDeclarationMap();
-    		}
-    		UMLAbstractClass childCallerClass = modelDiff.findClassInChildModel(callerOperation.getClassName());
-    		if(childCallerClass != null) {
-    			childFieldDeclarationMap = childCallerClass.getFieldDeclarationMap();
+    		for(UMLAbstractClass callerClass : Arrays.asList(modelDiff.findClassInParentModel(callerOperation.getClassName()), modelDiff.findClassInChildModel(callerOperation.getClassName()))) {
+    			if(callerClass != null) {
+    				fieldDeclarationMaps.add(callerClass.getFieldDeclarationMap());
+    			}
     		}
     	}
+    	boolean passesReceiver = passesReceiverAsArgument(operation);
+    	List<String> arguments = passedArguments(operation);
+    	int numberOfArguments = passesReceiver ? this.numberOfArguments + 1 : this.numberOfArguments;
     	List<UMLType> inferredArgumentTypes = new ArrayList<UMLType>();
-    	for(String arg : arguments) {
-    		if(arg != null && arg.startsWith(LANG.THIS_DOT)) {
-    			arg = arg.substring(LANG.THIS_DOT.length());
-    		}
-    		int indexOfOpeningParenthesis = arg.indexOf("(");
-    		int indexOfOpeningSquareBracket = arg.indexOf("[");
-    		boolean openingParenthesisBeforeSquareBracket = false;
-    		boolean openingSquareBracketBeforeParenthesis = false;
-    		if(indexOfOpeningParenthesis != -1 && indexOfOpeningSquareBracket != -1) {
-    			if(indexOfOpeningParenthesis < indexOfOpeningSquareBracket) {
-    				openingParenthesisBeforeSquareBracket = true;
-    			}
-    			else if(indexOfOpeningSquareBracket < indexOfOpeningParenthesis) {
-    				openingSquareBracketBeforeParenthesis = true;
-    			}
-    		}
-    		else if(indexOfOpeningParenthesis != -1 && indexOfOpeningSquareBracket == -1) {
-    			openingParenthesisBeforeSquareBracket = true;
-    		}
-    		else if(indexOfOpeningParenthesis == -1 && indexOfOpeningSquareBracket != -1) {
-    			openingSquareBracketBeforeParenthesis = true;
-    		}
-    		if(variableDeclarationMap.containsKey(arg)) {
-    			Set<VariableDeclaration> variableDeclarations = variableDeclarationMap.get(arg);
-    			for(VariableDeclaration variableDeclaration : variableDeclarations) {
-    				if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-    					//a variable destructured from an object pattern carries the type of the whole pattern, not its own,
-    					//i.e., status in function NextClassModal({ nextClass, status }: NextClassModalProps)
-    					inferredArgumentTypes.add(variableDeclaration.getType() != null && !variableDeclaration.isDestructuredFromObjectPattern() ? variableDeclaration.getType() : null);
-    					break;
-    				}
-    			}
-    		}
-    		else if((parentFieldDeclarationMap != null && parentFieldDeclarationMap.containsKey(arg)) ||
-    				(childFieldDeclarationMap != null && childFieldDeclarationMap.containsKey(arg))) {
-    			boolean variableDeclarationFound = false;
-    			if(parentFieldDeclarationMap != null && parentFieldDeclarationMap.containsKey(arg)) {
-	    			VariableDeclaration variableDeclaration = parentFieldDeclarationMap.get(arg);
-	    			if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-						inferredArgumentTypes.add(variableDeclaration.getType() != null ? variableDeclaration.getType() : null);
-						variableDeclarationFound = true;
-					}
-    			}
-    			if(!variableDeclarationFound && childFieldDeclarationMap != null && childFieldDeclarationMap.containsKey(arg)) {
-    				VariableDeclaration variableDeclaration = childFieldDeclarationMap.get(arg);
-        			if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-    					inferredArgumentTypes.add(variableDeclaration.getType() != null ? variableDeclaration.getType() : null);
-    				}
-    			}
-    		}
-    		else if(arg.startsWith("\"") && arg.endsWith("\"")) {
-    			//the string and bool keywords of C# name the types of its literals, i.e., GetBooleanConfigValue(Keys.DONT_SHOW_ON_LOAD, false) calls GetBooleanConfigValue(string name, bool defaultValue)
-    			if(LANG.equals(Constants.TYPESCRIPT) || LANG.equals(Constants.CSHARP)) {
-    				inferredArgumentTypes.add(UMLType.syntheticType("string", LANG));
-    			}
-    			else {
-    				inferredArgumentTypes.add(UMLType.syntheticType("String", LANG));
-    			}
-    		}
-    		//a Rust slice literal with elements of unknown type, i.e., &[] in lex_file(contents, &[], &[], false)
-    		else if(LANG.equals(Constants.RUST) && arg.startsWith("&[") && arg.endsWith("]")) {
-    			inferredArgumentTypes.add(UMLType.syntheticType(RUST_SLICE_LITERAL_TYPE, LANG));
-    		}
-    		else if(StringDistance.isNumeric(arg)) {
-    			inferredArgumentTypes.add(UMLType.syntheticType("int", LANG));
-    		}
-    		else if(arg.startsWith("\'") && arg.endsWith("\'")) {
-    			if(LANG.equals(Constants.TYPESCRIPT)) {
-    				inferredArgumentTypes.add(UMLType.syntheticType("string", LANG));
-    			}
-    			else {
-    				inferredArgumentTypes.add(UMLType.syntheticType("char", LANG));
-    			}
-    		}
-    		else if(arg.endsWith(".class")) {
-    			inferredArgumentTypes.add(UMLType.syntheticType("Class", LANG));
-    		}
-    		//the boolean type of C# and C/C++ is bool, i.e., cellBitMasks.hammingDistanceToId(bytesList, m, true, currentRotation) calls hammingDistanceToId(const Mat& bytesList, int id, bool allRotations, int& rotation) (opencv 37f3c753)
-    		else if(arg.equals(LANG.TRUE) || arg.equals(LANG.FALSE)) {
-    			inferredArgumentTypes.add(UMLType.syntheticType(LANG.equals(Constants.CSHARP) || LANG.equals(Constants.CPP) ? "bool" : "boolean", LANG));
-    		}
-    		else if(arg.startsWith("new ") && arg.contains("(") && openingParenthesisBeforeSquareBracket) {
-    			String type = arg.substring(4, arg.indexOf("("));
-    			inferredArgumentTypes.add(UMLType.syntheticType(type, LANG));
-    		}
-    		else if(arg.startsWith("new ") && arg.contains("[") && openingSquareBracketBeforeParenthesis) {
-    			String type = arg.substring(4, arg.indexOf("["));
-    			for(int i=0; i<arg.length(); i++) {
-    				if(arg.charAt(i) == '[') {
-    					type = type + "[]";
-    				}
-    				else if(arg.charAt(i) == '\n' || arg.charAt(i) == '{') {
-    					break;
-    				}
-    			}
-    			inferredArgumentTypes.add(UMLType.syntheticType(type, LANG));
-    		}
-    		else if(indexOfOpeningParenthesis == 0 && arg.contains(")") && !arg.contains(LANG.LAMBDA_ARROW) && !arg.contains(LANG.METHOD_REFERENCE) && arg.indexOf(")") < arg.length() - 1) {
-    			String cast = arg.substring(indexOfOpeningParenthesis + 1, arg.indexOf(")"));
-    			if(cast.charAt(0) != '(') {
-    				inferredArgumentTypes.add(UMLType.syntheticType(cast, LANG));
-    			}
-    			else {
-    				inferredArgumentTypes.add(null);
-    			}
-    		}
-    		else if(arg.endsWith(".getClassLoader()")) {
-    			inferredArgumentTypes.add(UMLType.syntheticType("ClassLoader", LANG));
-    		}
-    		else if(arg.contains(LANG.STRING_CONCATENATION) && !containsMethodSignatureOfAnonymousClass(arg, LANG)) {
-    			String[] tokens = SPLIT_CONCAT_STRING_PATTERN.split(arg);
-    			if(tokens[0].startsWith("\"") && tokens[0].endsWith("\"")) {
-    				inferredArgumentTypes.add(UMLType.syntheticType("String", LANG));
-    			}
-    			else {
-    				inferredArgumentTypes.add(null);
-    			}
-    		}
-    		else if(arg.contains("[") && openingSquareBracketBeforeParenthesis && arg.lastIndexOf("]") == arg.length() -1) {
-    			//array access
-    			String arrayVariable = arg.substring(0, indexOfOpeningSquareBracket);
-    			if(variableDeclarationMap.containsKey(arrayVariable)) {
-        			Set<VariableDeclaration> variableDeclarations = variableDeclarationMap.get(arrayVariable);
-        			for(VariableDeclaration variableDeclaration : variableDeclarations) {
-        				if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-        					UMLType elementType = variableDeclaration.getType() != null ? UMLType.syntheticType(variableDeclaration.getType().getClassType(), LANG) : null;
-        					inferredArgumentTypes.add(elementType);
-        					break;
-        				}
-        			}
-        		}
-        		else if((parentFieldDeclarationMap != null && parentFieldDeclarationMap.containsKey(arrayVariable)) ||
-        				(childFieldDeclarationMap != null && childFieldDeclarationMap.containsKey(arrayVariable))) {
-        			boolean variableDeclarationFound = false;
-        			if(parentFieldDeclarationMap != null && parentFieldDeclarationMap.containsKey(arrayVariable)) {
-    	    			VariableDeclaration variableDeclaration = parentFieldDeclarationMap.get(arrayVariable);
-    	    			if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-    	    				UMLType elementType = variableDeclaration.getType() != null ? UMLType.syntheticType(variableDeclaration.getType().getClassType(), LANG) : null;
-        					inferredArgumentTypes.add(elementType);
-    						variableDeclarationFound = true;
-    					}
-        			}
-        			if(!variableDeclarationFound && childFieldDeclarationMap != null && childFieldDeclarationMap.containsKey(arrayVariable)) {
-        				VariableDeclaration variableDeclaration = childFieldDeclarationMap.get(arrayVariable);
-            			if(variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
-            				UMLType elementType = variableDeclaration.getType() != null ? UMLType.syntheticType(variableDeclaration.getType().getClassType(), LANG) : null;
-        					inferredArgumentTypes.add(elementType);
-        				}
-        			}
-        		}
-    		}
-    		else {
-    			String numberType = handleNumber(arg);
-    			if(numberType != null) {
-    				inferredArgumentTypes.add(UMLType.syntheticType(numberType, LANG));
-    			}
-    			else {
-    				UMLType returnType = null;
-    				if(classDiff != null) {
-    					for(UMLOperation originalClassOperation : classDiff.getOriginalClass().getOperations()) {
-    						if(arg.startsWith(originalClassOperation.getName() + "(") && originalClassOperation.getReturnParameter() != null &&
-    								!originalClassOperation.getReturnParameter().getType().getClassType().equals("void")) {
-    							returnType = originalClassOperation.getReturnParameter().getType();
-    							break;
-    						}
-    					}
-    				}
-    				inferredArgumentTypes.add(returnType);
-    			}
-    		}
+    	for(String argument : arguments) {
+    		inferredArgumentTypes.add(inferredArgumentType(argument, callerOperation, fieldDeclarationMaps, classDiff));
     	}
     	int i=0;
     	int originalExactlyMatchingArguments = 0;
@@ -636,6 +470,8 @@ public class OperationInvocation extends AbstractCall {
     		// handle parameters with a default value, and the optional TypeScript parameters, i.e., this.peekPoll(this._peekRoom) calls peekPoll(peekRoom: Room, token?: string) (matrix-js-sdk 17dc1bda)
     		if(parameter.getVariableDeclaration().getInitializer() != null || parameter.getVariableDeclaration().isOptionalParameter()) {
     			parametersWithDefaultValue++;
+    			//the argument at the position of the parameter is passed to it, i.e., 2 in f(1, 2, "s") calling f(a: Int, b: Int = 0, c: String)
+    			i++;
     			continue;
     		}
     		UMLType parameterType = parameter.getType();
@@ -646,7 +482,9 @@ public class OperationInvocation extends AbstractCall {
     			if(!parameterType.getClassType().equals(inferredArgumentTypes.get(i).toString()) &&
     					!parameterType.toString().equals(inferredArgumentTypes.get(i).toString()) &&
     					!compatibleTypes(parameter, inferredArgumentTypes.get(i), classDiff, modelDiff) &&
-    					!templateParameterType(parameterType, operation)) {
+    					!templateParameterType(parameterType, operation) &&
+    					!constrainedTypeParameter(inferredArgumentTypes.get(i), callerOperation) &&
+    					!onlyOperationOfCallerClass(operation, callerOperation, modelDiff)) {
     				return false;
     			}
     		}
@@ -660,10 +498,10 @@ public class OperationInvocation extends AbstractCall {
 				parameterTypeList.add(parameter.getType());
 			}
 		}
-		boolean result = this.numberOfArguments == parameterTypeList.size() ||
-				(parametersWithDefaultValue > 0 && this.numberOfArguments + parametersWithDefaultValue >= parameterTypeList.size()) ||
-				(PathFileUtils.isJavaScriptFile(getLocationInfo().getFilePath()) && this.numberOfArguments + parametersWithDefaultValue == parameterTypeList.size() - 1) ||
-				varArgsMatch(operation, lastInferredArgumentType, parameterTypeList);
+		boolean result = numberOfArguments == parameterTypeList.size() ||
+				(parametersWithDefaultValue > 0 && numberOfArguments + parametersWithDefaultValue >= parameterTypeList.size()) ||
+				(PathFileUtils.isJavaScriptFile(getLocationInfo().getFilePath()) && numberOfArguments + parametersWithDefaultValue == parameterTypeList.size() - 1) ||
+				varArgsMatch(operation, lastInferredArgumentType, parameterTypeList, numberOfArguments);
 		if(result && classDiff != null) {
 			for(UMLOperation addedOperation : classDiff.getAddedOperations()) {
 				if(!addedOperation.equals(operation) && addedOperation.getName().equals(operationName) && addedOperation.getParameterDeclarationList().size() == operation.getParameterDeclarationList().size()) {
@@ -708,7 +546,7 @@ public class OperationInvocation extends AbstractCall {
 				}
 			}
 		}
-		if(result && operation instanceof UMLOperation op && op.isStatic()) {
+		if(result && !passesReceiver && operation instanceof UMLOperation op && op.isStatic()) {
 			if(expression != null) {
 				if(callerOperation instanceof UMLOperation callerOp) {
 					for(UMLImport imp : callerOp.getNestedImports()) {
@@ -722,7 +560,9 @@ public class OperationInvocation extends AbstractCall {
 				}
 				//Self names the type of a Rust impl, i.e., Self::parse(text) calls the associated function parse of the type implemented
 				boolean rustSelfType = LANG.equals(Constants.RUST) && expression.equals("Self") && callerOperation.getClassName().equals(operation.getClassName());
-				return operation.getClassName().endsWith("." + expression) || operation.getClassName().equals(expression) || expression.equals(LANG.THIS) || rustSelfType;
+				//a type parameter stands for any type satisfying its bounds, i.e., U::try_from(io) in fn stdio<T, U>(io: T) calls try_from of ChildStdin (tokio 5946c3f0)
+				boolean rustTypeParameter = LANG.equals(Constants.RUST) && callerOperation instanceof UMLOperation callerOp && callerOp.getTypeParameterNames().contains(expression);
+				return operation.getClassName().endsWith("." + expression) || operation.getClassName().equals(expression) || expression.equals(LANG.THIS) || rustSelfType || rustTypeParameter;
 			}
 			else if(classDiff != null) {
 				if(classDiff.getNextClass().importsType(operation.getClassName() + "." + operationName)) {
@@ -741,6 +581,301 @@ public class OperationInvocation extends AbstractCall {
 			return true;
 		}
 		return result;
+	}
+
+	//the type of an argument of this call, or null if it is unknown
+	private UMLType inferredArgumentType(String argument, VariableDeclarationContainer callerOperation, List<Map<String, VariableDeclaration>> fieldDeclarationMaps, UMLAbstractClassDiff classDiff) {
+		//this.x is the field, also when a parameter or local variable has the same name, i.e., validateAcknowledgement(this.acknowledgeType, ...) (kafka a0d918c5)
+		boolean field = argument.startsWith(LANG.THIS_DOT);
+		String arg = field ? argument.substring(LANG.THIS_DOT.length()) : argument;
+		Map<String, Set<VariableDeclaration>> variableDeclarationMap = field ? Collections.emptyMap() : callerOperation.variableDeclarationMap();
+		VariableDeclaration variableDeclaration = variableInScope(arg, variableDeclarationMap);
+		if(variableDeclaration != null) {
+			//a variable destructured from an object pattern carries the type of the whole pattern, not its own,
+			//i.e., status in function NextClassModal({ nextClass, status }: NextClassModalProps)
+			return variableDeclaration.isDestructuredFromObjectPattern() ? null : variableDeclaration.getType();
+		}
+		if(fieldDeclarationMaps.stream().anyMatch(map -> map.containsKey(arg))) {
+			return fieldType(arg, fieldDeclarationMaps);
+		}
+		//the string and bool keywords of C# name the types of its literals, i.e., GetBooleanConfigValue(Keys.DONT_SHOW_ON_LOAD, false) calls GetBooleanConfigValue(string name, bool defaultValue)
+		String stringType = LANG.equals(Constants.TYPESCRIPT) || LANG.equals(Constants.CSHARP) ? "string" : "String";
+		if(arg.startsWith("\"") && arg.endsWith("\"")) {
+			return UMLType.syntheticType(stringType, LANG);
+		}
+		//a Rust slice literal with elements of unknown type, i.e., &[] in lex_file(contents, &[], &[], false)
+		if(LANG.equals(Constants.RUST) && arg.startsWith("&[") && arg.endsWith("]")) {
+			return UMLType.syntheticType(RUST_SLICE_LITERAL_TYPE, LANG);
+		}
+		if(StringDistance.isNumeric(arg)) {
+			//0 is a null pointer too, i.e., diskusedError(p, 0) calls diskusedError(Diskused *p, const char *zMsg, ...)
+			if(LANG.equals(Constants.CPP) && arg.equals("0")) {
+				return null;
+			}
+			return UMLType.syntheticType("int", LANG);
+		}
+		if(arg.startsWith("\'") && arg.endsWith("\'")) {
+			return UMLType.syntheticType(LANG.equals(Constants.TYPESCRIPT) ? "string" : "char", LANG);
+		}
+		if(arg.endsWith(".class")) {
+			return UMLType.syntheticType("Class", LANG);
+		}
+		//the boolean type of C# and C/C++ is bool, i.e., cellBitMasks.hammingDistanceToId(bytesList, m, true, currentRotation) calls hammingDistanceToId(const Mat& bytesList, int id, bool allRotations, int& rotation) (opencv 37f3c753)
+		if(arg.equals(LANG.TRUE) || arg.equals(LANG.FALSE)) {
+			return UMLType.syntheticType(LANG.equals(Constants.CSHARP) || LANG.equals(Constants.CPP) ? "bool" : "boolean", LANG);
+		}
+		if(arg.startsWith("new ")) {
+			return createdType(arg);
+		}
+		if(arg.startsWith("(")) {
+			return castType(arg);
+		}
+		if(arg.endsWith(".getClassLoader()")) {
+			return UMLType.syntheticType("ClassLoader", LANG);
+		}
+		if(arg.contains(LANG.STRING_CONCATENATION) && !containsMethodSignatureOfAnonymousClass(arg, LANG)) {
+			String[] tokens = SPLIT_CONCAT_STRING_PATTERN.split(arg);
+			return tokens[0].startsWith("\"") && tokens[0].endsWith("\"") ? UMLType.syntheticType(stringType, LANG) : null;
+		}
+		int openingSquareBracket = arg.indexOf("[");
+		if(openingSquareBracket > 0 && arg.endsWith("]")) {
+			//array access
+			String arrayVariable = arg.substring(0, openingSquareBracket);
+			VariableDeclaration arrayDeclaration = variableInScope(arrayVariable, variableDeclarationMap);
+			UMLType arrayType = arrayDeclaration != null ? arrayDeclaration.getType() : fieldType(arrayVariable, fieldDeclarationMaps);
+			boolean varargs = arrayDeclaration != null && arrayDeclaration.isVarargsParameter();
+			return arrayType != null ? elementType(arrayType, varargs, arg, openingSquareBracket) : null;
+		}
+		String numberType = handleNumber(arg);
+		if(numberType != null) {
+			return UMLType.syntheticType(numberType, LANG);
+		}
+		return classDiff != null ? returnTypeOfCall(arg, classDiff) : null;
+	}
+
+	//the innermost variable with the name, whose scope includes this call, i.e., let from = from.as_ref(); and not the parameter from: impl AsRef<Path> in rename_blocking(from, to) (tokio c637f6e7)
+	private VariableDeclaration variableInScope(String name, Map<String, Set<VariableDeclaration>> variableDeclarationMap) {
+		Set<VariableDeclaration> variableDeclarations = variableDeclarationMap.getOrDefault(name, Collections.emptySet());
+		for(VariableDeclaration variableDeclaration : variableDeclarations) {
+			if(variableDeclaration.getScope().subsumes(this.getLocationInfo()) && !OperationBody.shadowed(variableDeclaration, variableDeclarations, this.getLocationInfo())) {
+				return variableDeclaration;
+			}
+		}
+		return null;
+	}
+
+	//the type of the field, or null if it is not the same in the two versions of the class, as the version of the caller is not known
+	private UMLType fieldType(String name, List<Map<String, VariableDeclaration>> fieldDeclarationMaps) {
+		UMLType fieldType = null;
+		for(Map<String, VariableDeclaration> fieldDeclarationMap : fieldDeclarationMaps) {
+			VariableDeclaration variableDeclaration = fieldDeclarationMap.get(name);
+			if(variableDeclaration != null && variableDeclaration.getType() != null && variableDeclaration.getScope().subsumes(this.getLocationInfo())) {
+				if(fieldType != null && !fieldType.equals(variableDeclaration.getType())) {
+					return null;
+				}
+				fieldType = variableDeclaration.getType();
+			}
+		}
+		return fieldType;
+	}
+
+	//the type of a created object or array, i.e., Foo for new Foo(x) and int[] for new int[] {1, 2}, but null for new Foo(x).bar()
+	private UMLType createdType(String arg) {
+		int start = "new ".length();
+		int end = start;
+		int typeArgumentDepth = 0;
+		while(end < arg.length() && (typeArgumentDepth > 0 || "([{".indexOf(arg.charAt(end)) == -1)) {
+			if(arg.charAt(end) == '<') {
+				typeArgumentDepth++;
+			}
+			else if(arg.charAt(end) == '>') {
+				typeArgumentDepth--;
+			}
+			end++;
+		}
+		String type = arg.substring(start, end).trim();
+		if(type.isEmpty() || end == arg.length()) {
+			return null;
+		}
+		int position = end;
+		if(arg.charAt(position) == '(') {
+			position = closingBracket(arg, position) + 1;
+		}
+		else {
+			while(position < arg.length() && arg.charAt(position) == '[') {
+				type = type + "[]";
+				position = closingBracket(arg, position) + 1;
+				if(position == 0) {
+					return null;
+				}
+			}
+		}
+		//the body of an anonymous class, or an initializer
+		String rest = position > 0 ? arg.substring(position).trim() : null;
+		if(rest != null && (rest.isEmpty() || (rest.startsWith("{") && closingBracket(rest, 0) == rest.length() - 1))) {
+			return UMLType.syntheticType(type, LANG);
+		}
+		return null;
+	}
+
+	//the type of a cast, i.e., int for (int)x, but null for (a + b) * c, (a).b() and the lambda (a, b) -> a + b
+	private UMLType castType(String arg) {
+		int closingParenthesis = closingBracket(arg, 0);
+		if(closingParenthesis == -1 || closingParenthesis == arg.length() - 1) {
+			return null;
+		}
+		String type = arg.substring(1, closingParenthesis).trim();
+		String operand = arg.substring(closingParenthesis + 1).trim();
+		if(type.isEmpty() || type.startsWith("(") || operand.isEmpty()) {
+			return null;
+		}
+		char c = operand.charAt(0);
+		boolean unaryOperator = "+-*&".indexOf(c) != -1 && (isPrimitiveType(type) || type.endsWith("*"));
+		if(Character.isJavaIdentifierStart(c) || Character.isDigit(c) || "(\"'~".indexOf(c) != -1 || (c == '!' && !operand.startsWith("!=")) || unaryOperator) {
+			return operand.startsWith("instanceof ") ? null : UMLType.syntheticType(type, LANG);
+		}
+		return null;
+	}
+
+	//the type of an element of an array, i.e., int[] for a[i] with int[][] a, but null for the element of a list, and for a[i].b[j]
+	private UMLType elementType(UMLType arrayType, boolean varargs, String arg, int openingSquareBracket) {
+		String elementType = arrayType.toString();
+		int position = openingSquareBracket;
+		while(position < arg.length()) {
+			if(arg.charAt(position) != '[') {
+				return null;
+			}
+			if(elementType.endsWith("[]")) {
+				elementType = elementType.substring(0, elementType.length() - 2);
+			}
+			else if(varargs) {
+				varargs = false;
+			}
+			else {
+				return null;
+			}
+			position = closingBracket(arg, position) + 1;
+			if(position == 0) {
+				return null;
+			}
+		}
+		return UMLType.syntheticType(elementType, LANG);
+	}
+
+	//the type returned by the method of the caller class, if the whole argument is a call of it, i.e., foo(x), but not foo(x).bar(),
+	//and all methods with this name in the two versions of the class return the same type
+	private UMLType returnTypeOfCall(String arg, UMLAbstractClassDiff classDiff) {
+		int openingParenthesis = arg.indexOf("(");
+		if(openingParenthesis <= 0 || closingBracket(arg, openingParenthesis) != arg.length() - 1) {
+			return null;
+		}
+		String name = arg.substring(0, openingParenthesis);
+		UMLType returnType = null;
+		for(UMLAbstractClass umlClass : Arrays.asList(classDiff.getOriginalClass(), classDiff.getNextClass())) {
+			for(UMLOperation operation : umlClass.getOperations()) {
+				if(operation.getName().equals(name)) {
+					UMLType type = operation.getReturnParameter() != null ? operation.getReturnParameter().getType() : null;
+					if(type == null || type.getClassType().equals("void") || operation.getTypeParameterNames().contains(type.getClassType()) ||
+							(returnType != null && !returnType.equals(type))) {
+						return null;
+					}
+					returnType = type;
+				}
+			}
+		}
+		return returnType;
+	}
+
+	//the position of the bracket closing the one at the given position, or -1 if it is not closed
+	private static int closingBracket(String s, int openingBracket) {
+		int depth = 0;
+		for(int i=openingBracket; i<s.length(); i++) {
+			char c = s.charAt(i);
+			if(c == '(' || c == '[' || c == '{') {
+				depth++;
+			}
+			else if(c == ')' || c == ']' || c == '}') {
+				depth--;
+				if(depth == 0) {
+					return i;
+				}
+			}
+			else if(c == '"' || c == '\'' || c == '`') {
+				i++;
+				while(i < s.length() && s.charAt(i) != c) {
+					if(s.charAt(i) == '\\') {
+						i++;
+					}
+					i++;
+				}
+			}
+		}
+		return -1;
+	}
+
+	//the type is a type parameter of the operation, which is bounded, or whose constraints are not checked at the declaration, i.e., a C++ template parameter,
+	//so it may be any type satisfying them, i.e., io: T of fn stdio<T, U>(io: T) where U: TryFrom<T> passed to U::try_from(io) (tokio 5946c3f0)
+	private boolean constrainedTypeParameter(UMLType type, VariableDeclarationContainer operation) {
+		if(operation instanceof UMLOperation umlOperation) {
+			for(UMLTypeParameter typeParameter : umlOperation.getTypeParameters()) {
+				if(typeParameter.getName().equals(type.getClassType())) {
+					return !typeParameter.getTypeBounds().isEmpty() || LANG.equals(Constants.RUST) || LANG.equals(Constants.CPP);
+				}
+			}
+		}
+		return false;
+	}
+
+	//the call without a receiver in the class of the operation calls the only operation with its name and number of parameters, whatever the types of the arguments are,
+	//i.e., reportMatcher(new Equals(value)) calls reportMatcher(Matcher<?> matcher), although the types Equals implements are not in the model (mockito d7436bd5)
+	private boolean onlyOperationOfCallerClass(VariableDeclarationContainer operation, VariableDeclarationContainer callerOperation, UMLModelDiff modelDiff) {
+		if(modelDiff == null || (expression != null && !expression.equals(LANG.THIS)) || !operation.getClassName().equals(callerOperation.getClassName())) {
+			return false;
+		}
+		for(UMLAbstractClass umlClass : Arrays.asList(modelDiff.findClassInChildModel(operation.getClassName()), modelDiff.findClassInParentModel(operation.getClassName()))) {
+			if(umlClass != null) {
+				//the caller and the operation are in the same version of the class
+				boolean containsOperation = false;
+				boolean containsCaller = false;
+				int candidates = 0;
+				for(UMLOperation classOperation : umlClass.getOperations()) {
+					containsOperation |= classOperation == operation;
+					containsCaller |= classOperation == callerOperation;
+					if(classOperation.getName().equals(operation.getName()) && acceptsNumberOfArguments(classOperation)) {
+						candidates++;
+					}
+				}
+				if(containsOperation && containsCaller) {
+					return candidates == 1 && acceptsNumberOfArguments((UMLOperation)operation) && !overloadedInSuperclass(umlClass, operation, modelDiff);
+				}
+			}
+		}
+		return false;
+	}
+
+	private boolean acceptsNumberOfArguments(UMLOperation operation) {
+		return operation.getParametersWithoutReturnType().size() == numberOfArguments || operation.hasDefaultParameterValuesAfter(numberOfArguments) ||
+				(operation.hasVarargsParameter() && numberOfArguments >= operation.getNumberOfNonVarargsParameters());
+	}
+
+	private boolean overloadedInSuperclass(UMLAbstractClass umlClass, VariableDeclarationContainer operation, UMLModelDiff modelDiff) {
+		Set<String> visitedClasses = new LinkedHashSet<String>();
+		UMLType superclass = umlClass.getSuperclass();
+		while(superclass != null && visitedClasses.add(superclass.getClassType())) {
+			UMLAbstractClass childClass = modelDiff.findClassInChildModel(superclass.getClassType());
+			UMLAbstractClass superclassInModel = childClass != null ? childClass : modelDiff.findClassInParentModel(superclass.getClassType());
+			if(superclassInModel == null) {
+				return false;
+			}
+			for(UMLOperation classOperation : superclassInModel.getOperations()) {
+				if(classOperation.getName().equals(operation.getName()) && acceptsNumberOfArguments(classOperation) &&
+						!classOperation.getParameterTypeList().equals(operation.getParameterTypeList())) {
+					return true;
+				}
+			}
+			superclass = superclassInModel.getSuperclass();
+		}
+		return false;
 	}
 
 	private static boolean moduleFunction(VariableDeclarationContainer operation, UMLModelDiff modelDiff) {
@@ -937,6 +1072,26 @@ public class OperationInvocation extends AbstractCall {
     	if(type.getLANG() == Constants.RUST && compatibleRustTypes(type1, type2)) {
     		return true;
     	}
+    	if(type.getLANG() == Constants.TYPESCRIPT && compatibleTypeScriptTypes(type1, type2)) {
+    		return true;
+    	}
+    	if(type.getLANG() == Constants.CSHARP && compatibleCSharpTypes(parameterType, type)) {
+    		return true;
+    	}
+    	if(type.getLANG() == Constants.KOTLIN && compatibleKotlinTypes(type1, type2)) {
+    		return true;
+    	}
+    	if(type.getLANG() == Constants.CPP && compatibleCppTypes(type1, type2)) {
+    		return true;
+    	}
+    	if(sameTypeWithQualifiedName(type1, type2)) {
+    		return true;
+    	}
+    	//a type without type arguments, i.e., Class<T> passed to Class; the types Action and Action<T> of C# are not related
+    	if(type.getLANG() != Constants.CSHARP && parameterType.isParameterized() != type.isParameterized() &&
+    			parameterType.getArrayDimension() == type.getArrayDimension() && parameterType.getClassType().equals(type.getClassType())) {
+    		return true;
+    	}
     	if(collectionMatch(parameterType, type))
     		return true;
     	if(type1.equals("Throwable") && type2.endsWith("Exception"))
@@ -1086,7 +1241,123 @@ public class OperationInvocation extends AbstractCall {
 		};
 	}
 
+	//one of the names is qualified, i.e., AutotunerCacheInterface.Config passed to Config
+	private static boolean sameTypeWithQualifiedName(String type1, String type2) {
+		return type1.contains(".") != type2.contains(".") && (type1.endsWith("." + type2) || type2.endsWith("." + type1));
+	}
+
+	//a type of the union passed is compatible with a type of the union expected, i.e., string passed to string|null, and "end" to 'start'|'end'
+	private static boolean compatibleTypeScriptTypes(String parameterType, String type) {
+		for(String type1 : unionTypes(parameterType)) {
+			if(type1.equals(Constants.TYPESCRIPT_ANY) || type1.equals(Constants.TYPESCRIPT_UNKNOWN)) {
+				return true;
+			}
+			for(String type2 : unionTypes(type)) {
+				if(type2.equals(Constants.TYPESCRIPT_ANY) || type1.equals(type2)) {
+					return true;
+				}
+				boolean literalType = type1.startsWith("'") || type1.startsWith("\"");
+				if(type2.equals(Constants.TYPESCRIPT_STRING) && literalType) {
+					return true;
+				}
+				//the numeric literals have the types int, long, float and double
+				if(type1.equals(Constants.TYPESCRIPT_NUMBER) && isPrimitiveType(type2) && !type2.equals("boolean")) {
+					return true;
+				}
+				if(type1.equals(Constants.TYPESCRIPT_OBJECT) && !isPrimitiveType(type2) && !type2.equals(Constants.TYPESCRIPT_STRING) && !type2.equals(Constants.TYPESCRIPT_NUMBER)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	private static List<String> unionTypes(String type) {
+		List<String> unionTypes = new ArrayList<String>();
+		int depth = 0;
+		int start = 0;
+		for(int i=0; i<type.length(); i++) {
+			char c = type.charAt(i);
+			if("([{<".indexOf(c) != -1) {
+				depth++;
+			}
+			else if(")]}".indexOf(c) != -1 || (c == '>' && type.charAt(i - 1) != '-')) {
+				depth--;
+			}
+			else if(c == '|' && depth == 0) {
+				unionTypes.add(type.substring(start, i).trim());
+				start = i + 1;
+			}
+		}
+		unionTypes.add(type.substring(start).trim());
+		return unionTypes;
+	}
+
+	private static boolean compatibleCSharpTypes(UMLType parameterType, UMLType type) {
+		String type1 = withoutNullable(parameterType.toString());
+		String type2 = withoutNullable(type.toString());
+		//i.e., IPageTransition? passed to IPageTransition, and any type to object
+		if(type1.equals(type2) || type1.equals(Constants.CSHARP_OBJECT)) {
+			return true;
+		}
+		if(type2.equals("int") && CSHARP_NUMERIC_TYPES.contains(type1)) {
+			return true;
+		}
+		//an array or a collection passed to an interface of the collections with the same elements, i.e., Assembly[] passed to IEnumerable<Assembly>
+		if(CSHARP_COLLECTION_INTERFACES.contains(parameterType.getClassType()) && parameterType.getTypeArguments().size() == 1) {
+			String elementType = parameterType.getTypeArguments().get(0).toString();
+			return type2.equals(elementType + "[]") || (type.getTypeArguments().size() == 1 && type.getTypeArguments().get(0).toString().equals(elementType));
+		}
+		return false;
+	}
+
+	private static String withoutNullable(String type) {
+		return type.endsWith("?") ? type.substring(0, type.length() - 1) : type;
+	}
+
+	//the literals have the types of Java, i.e., 0 passed to Long
+	private static boolean compatibleKotlinTypes(String parameterType, String type) {
+		String type1 = withoutNullable(parameterType);
+		String type2 = withoutNullable(type);
+		return type1.equals(type2) || switch(type2) {
+			case "int", "long" -> type1.equals("Int") || type1.equals("Long") || type1.equals("Short") || type1.equals("Byte");
+			case "float", "double" -> type1.equals("Float") || type1.equals("Double");
+			case "char" -> type1.equals("Char");
+			case "boolean" -> type1.equals("Boolean");
+			//a property of Kotlin passed to a method of Java
+			case "Int", "Long", "Short", "Byte", "Float", "Double", "Char", "Boolean" -> type1.equals(type2.toLowerCase());
+			default -> false;
+		};
+	}
+
+	private static boolean compatibleCppTypes(String parameterType, String type) {
+		String type1 = withoutTopLevelQualifiers(parameterType);
+		String type2 = withoutTopLevelQualifiers(type);
+		//the same type, i.e., uint8_t* passed to uint8_t* const, or a pointer converted to a pointer to const, i.e., uint8_t* passed to const uint8_t*
+		if(type1.equals(type2) || type1.equals("const " + type2)) {
+			return true;
+		}
+		//a string literal, or an array of characters, whose dimensions are not part of its type
+		if(type2.equals("String") || type2.equals("char")) {
+			return type1.endsWith("char*") || type1.contains("string");
+		}
+		return CPP_NUMERIC_TYPE_PATTERN.matcher(type1).matches() && CPP_NUMERIC_TYPE_PATTERN.matcher(type2).matches();
+	}
+
+	//i.e., VP8EncIterator* for VP8EncIterator* WEBP_RESTRICT const, and std.string for const std.string&
+	private static String withoutTopLevelQualifiers(String type) {
+		int pointer = type.lastIndexOf("*");
+		if(pointer != -1 && !type.contains("<")) {
+			return type.substring(0, pointer + 1).replace(" *", "*");
+		}
+		return type.replaceFirst("^const ", "").replaceFirst("\\s*&+$", "").trim();
+	}
+
 	private static boolean collectionMatch(UMLType parameterType, UMLType type) {
+		//i.e., HashMap<> passed to Map<String,Object>
+		if(JAVA_COLLECTION_INTERFACES.contains(parameterType.getClassType()) && type.getClassType().endsWith(parameterType.getClassType())) {
+			return type.getTypeArguments().isEmpty() || parameterType.getTypeArguments().size() == type.getTypeArguments().size();
+		}
 		if(parameterType.getClassType().equals("Iterable") || parameterType.getClassType().equals("Collection") ||
 				parameterType.getClassType().equals("List") || parameterType.getClassType().equals("Set")) {
 			if(type.getClassType().endsWith("List") || type.getClassType().endsWith("Set") || type.getClassType().endsWith("Collection")) {
@@ -1133,13 +1404,13 @@ public class OperationInvocation extends AbstractCall {
 		return classDiff;
     }
 
-    private boolean varArgsMatch(VariableDeclarationContainer operation, UMLType lastInferredArgumentType, List<UMLType> parameterTypeList) {
+    private static boolean varArgsMatch(VariableDeclarationContainer operation, UMLType lastInferredArgumentType, List<UMLType> parameterTypeList, int numberOfArguments) {
 		//0 varargs arguments passed
-		if(this.numberOfArguments == operation.getNumberOfNonVarargsParameters()) {
+		if(numberOfArguments == operation.getNumberOfNonVarargsParameters()) {
 			return true;
 		}
 		//>=1 varargs arguments passed
-		if(operation.hasVarargsParameter() && this.numberOfArguments > operation.getNumberOfNonVarargsParameters()) {
+		if(operation.hasVarargsParameter() && numberOfArguments > operation.getNumberOfNonVarargsParameters()) {
 			UMLType lastParameterType = parameterTypeList.get(parameterTypeList.size()-1);
 			if(lastParameterType.equals(lastInferredArgumentType)) {
 				return true;

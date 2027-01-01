@@ -1318,7 +1318,7 @@ public abstract class AbstractCodeMapping implements LeafMappingProvider {
 				declarationsWithSameName.add(other);
 			}
 		}
-		return OperationBody.shadowed(declaration, declarationsWithSameName, getFragment1());
+		return OperationBody.shadowed(declaration, declarationsWithSameName, getFragment1().getLocationInfo());
 	}
 
 	//the lambdas of the first statement having a parameter with the same name as the variable declared before them, i.e., node.children.map(i, |node| self.restrict_by(node, f))

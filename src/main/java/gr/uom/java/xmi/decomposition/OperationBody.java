@@ -133,12 +133,12 @@ public abstract class OperationBody {
 
 	//the statement uses a variable with the same name declared in an inner scope, i.e., working_set.parse_errors.first() uses the parameter of the closure
 	//|working_set: &StateWorkingSet| {...} and not the variable let mut working_set = ... declared before the closure (nushell 973c5909)
-	static boolean shadowed(VariableDeclaration declaration, Set<VariableDeclaration> declarationsWithSameName, AbstractCodeFragment statement) {
+	static boolean shadowed(VariableDeclaration declaration, Set<VariableDeclaration> declarationsWithSameName, LocationInfo location) {
 		if(declarationsWithSameName.size() > 1 && !declaration.isAttribute()) {
 			for(VariableDeclaration other : declarationsWithSameName) {
-				if(declaresNewVariable(other) && other.getScope().isNestedIn(declaration.getScope()) && other.getScope().subsumes(statement.getLocationInfo()) &&
+				if(declaresNewVariable(other) && other.getScope().isNestedIn(declaration.getScope()) && other.getScope().subsumes(location) &&
 						//let x = x.trim(); uses the outer variable
-						!statement.getLocationInfo().subsumes(other.getLocationInfo()) && !other.getLocationInfo().subsumes(statement.getLocationInfo())) {
+						!location.subsumes(other.getLocationInfo()) && !other.getLocationInfo().subsumes(location)) {
 					return true;
 				}
 			}
@@ -222,7 +222,7 @@ public abstract class OperationBody {
 					namesUsedThisDot = thisDot;
 				}
 				String name = variableDeclaration.getVariableName();
-				if(namesUsed.computeIfAbsent(statement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name) && !shadowed(variableDeclaration, variableDeclarations, statement)) {
+				if(namesUsed.computeIfAbsent(statement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name) && !shadowed(variableDeclaration, variableDeclarations, statement.getLocationInfo())) {
 					variableDeclaration.addStatementInScope(statement, localVariableWithSameName);
 				}
 				for(AbstractCodeFragment nestedStatement : nestedStatements) {
@@ -231,7 +231,7 @@ public abstract class OperationBody {
 					if(shadowed != null && shadowed.contains(name)) {
 						continue;
 					}
-					if(namesUsed.computeIfAbsent(nestedStatement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name) && !shadowed(variableDeclaration, variableDeclarations, nestedStatement)) {
+					if(namesUsed.computeIfAbsent(nestedStatement, s -> VariableDeclaration.namesUsedInScope(s, thisDot)).contains(name) && !shadowed(variableDeclaration, variableDeclarations, nestedStatement.getLocationInfo())) {
 						variableDeclaration.addStatementInScope(nestedStatement, localVariableWithSameName);
 					}
 				}

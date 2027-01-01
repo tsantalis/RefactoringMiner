@@ -956,7 +956,7 @@
         {
           "type": "EXTRACT_OPERATION",
           "description": "Extract Method\tprivate possiblyFilteredLength(e Entry, len long) : long extracted from public getEntryContentLength() : long in class org.eclipse.jgit.treewalk.WorkingTreeIterator",
-          "validation": false
+          "validation": true
         }
       ]
     },

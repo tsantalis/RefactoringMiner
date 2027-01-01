@@ -12888,14 +12888,14 @@
       "validationComment" : ""
     }
   }, {
-    "type" : "Move Method",
-    "description" : "Move Method\tprotected parseJSON(json String) : Map<String,Object> from class com.zendesk.maxwell.AbstractIntegrationTest to public parseJSON(json String) : Map<String,Object> from class com.zendesk.maxwell.MaxwellTestJSON",
+    "type" : "Rename Class",
+    "description" : "Rename Class\tcom.zendesk.maxwell.AbstractIntegrationTest renamed to com.zendesk.maxwell.MaxwellTestJSON",
     "purity" : {
-      "purityValue" : "1",
+      "purityValue" : "-",
       "purityValidation" : "-",
       "purityComment" : "",
       "mappingState" : "",
-      "validationComment" : "re-defining the mapper does not change the behavior of the moved method"
+      "validationComment" : ""
     }
   }, {
     "type" : "Add Parameter",
@@ -12916,16 +12916,6 @@
       "purityComment" : "",
       "mappingState" : "",
       "validationComment" : ""
-    }
-  }, {
-    "type" : "Move Method",
-    "description" : "Move Method\tprivate runJSONTest(sql List<String>, expectedJSON List<Map<String,Object>>) : void from class com.zendesk.maxwell.AbstractIntegrationTest to private runJSONTest(server MysqlIsolatedServer, sql List<String>, expectedJSON List<Map<String,Object>>) : void from class com.zendesk.maxwell.MaxwellTestJSON",
-    "purity" : {
-      "purityValue" : "0",
-      "purityValidation" : "-",
-      "purityComment" : "",
-      "mappingState" : "",
-      "validationComment" : "non-mapped leaves which have been added to the moved method are not justifiable - assertJSON invocation"
     }
   }, {
     "type" : "Extract Method",

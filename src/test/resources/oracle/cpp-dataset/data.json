@@ -948,6 +948,14 @@
         "validation": "TP",
         "detectionTools": "RefactoringMiner",
         "validators": "Nikos"
+      },
+      {
+        "type": "Move Method",
+        "description": "Move Method private DrawImeIndicator(indicator int, len int) : void from class ScintillaEditBase.ScintillaEditBase to protected DrawImeIndicator(indicator int, len Sci.Position) : void from class ScintillaBase.Scintilla.Internal.ScintillaBase",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
       }
     ]
   },
@@ -2644,6 +2652,22 @@
       {
         "type": "Extract Method",
         "description": "Extract Method public IsSurrogate(uch wchar_t) : bool extracted from public UTF16CharLength(uch wchar_t) : unsigned int in class UniConversion.Scintilla.Internal",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SurrogateLead(val int) : wchar_t extracted from public UTF16FromUTF32Character(val unsigned int, tbuf wchar_t*) : unsigned int in class UniConversion.Scintilla.Internal & moved to class UniConversion.Scintilla.Internal.",
+        "comment": null,
+        "validation": "TP",
+        "detectionTools": "RefactoringMiner",
+        "validators": "Nikos"
+      },
+      {
+        "type": "Extract And Move Method",
+        "description": "Extract And Move Method public SurrogateLead(val int) : wchar_t extracted from public UTF16FromUTF8(svu8 std.string_view, tbuf wchar_t*, tlen size_t) : size_t in class UniConversion.Scintilla.Internal & moved to class UniConversion.Scintilla.Internal.",
         "comment": null,
         "validation": "TP",
         "detectionTools": "RefactoringMiner",

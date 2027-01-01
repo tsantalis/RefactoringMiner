@@ -25,6 +25,16 @@ public class BodyVocabulary {
 		}
 	}
 
+	private BodyVocabulary(AbstractCodeFragment fragment, String thisDot) {
+		statements.add(fragment.getString());
+		addNames(fragment, thisDot);
+	}
+
+	public static boolean haveNothingInCommon(AbstractCodeMapping mapping) {
+		return new BodyVocabulary(mapping.getFragment1(), mapping.getOperation1().getLANG().THIS_DOT).hasNothingInCommonWith(
+				new BodyVocabulary(mapping.getFragment2(), mapping.getOperation2().getLANG().THIS_DOT));
+	}
+
 	private void addNames(AbstractCodeFragment fragment, String thisDot) {
 		for(AbstractCall call : fragment.getMethodInvocations()) {
 			names.add(call.getName());

@@ -291,6 +291,14 @@ public enum Constants {
 	private static final String MEMBER_ACCESS = ".";
 	private static final String POINTER_MEMBER_ACCESS = "->";
 	private static final String REFERENCE = "&";
+	//the predefined types of TypeScript
+	public static final String TYPESCRIPT_ANY = "any";
+	public static final String TYPESCRIPT_UNKNOWN = "unknown";
+	public static final String TYPESCRIPT_STRING = "string";
+	public static final String TYPESCRIPT_NUMBER = "number";
+	public static final String TYPESCRIPT_OBJECT = "object";
+	//the base type of all C# types
+	public static final String CSHARP_OBJECT = "object";
 	//the operator returning early the error of a Rust expression, i.e., self.flush()?;
 	public static final String RUST_TRY = "?";
 	//the Rust let that declares no variable, but only states that its value is the unit value, i.e., let () = tester.run(code)?;

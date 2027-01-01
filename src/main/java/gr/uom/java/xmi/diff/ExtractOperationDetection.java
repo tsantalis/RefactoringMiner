@@ -28,6 +28,7 @@ import gr.uom.java.xmi.decomposition.AbstractCall;
 import gr.uom.java.xmi.decomposition.AbstractCodeFragment;
 import gr.uom.java.xmi.decomposition.AbstractCodeMapping;
 import gr.uom.java.xmi.decomposition.AbstractExpression;
+import gr.uom.java.xmi.decomposition.BodyVocabulary;
 import gr.uom.java.xmi.decomposition.CompositeStatementObject;
 import gr.uom.java.xmi.decomposition.CompositeStatementObjectMapping;
 import gr.uom.java.xmi.decomposition.JsxElement;
@@ -428,7 +429,7 @@ public class ExtractOperationDetection {
 				for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
 					AbstractCodeFragment fragment1 = mapping.getFragment1();
 					//the parent mapper still maps the statement, i.e., a statement the rejected candidate matched in addition to the parent
-					if(mappedByParent(mapper, fragment1)) {
+					if(mapsStatement(mapper, fragment1)) {
 						continue;
 					}
 					if(fragment1 instanceof CompositeStatementObject) {
@@ -512,7 +513,7 @@ public class ExtractOperationDetection {
 		return fragment.findExpression(s);
 	}
 
-	private static boolean mappedByParent(UMLOperationBodyMapper mapper, AbstractCodeFragment fragment1) {
+	private static boolean mapsStatement(UMLOperationBodyMapper mapper, AbstractCodeFragment fragment1) {
 		for(AbstractCodeMapping mapping : mapper.getMappings()) {
 			if(mapping.getFragment1().equals(fragment1)) {
 				return true;
@@ -580,7 +581,7 @@ public class ExtractOperationDetection {
 				for(AbstractCodeMapping mapping : nestedMapper.getMappings()) {
 					AbstractCodeFragment fragment1 = mapping.getFragment1();
 					//the parent mapper still maps the statement, i.e., a statement the rejected candidate matched in addition to the parent
-					if(mappedByParent(mapper, fragment1)) {
+					if(mapsStatement(mapper, fragment1)) {
 						continue;
 					}
 					if(fragment1 instanceof CompositeStatementObject) {
@@ -1047,10 +1048,8 @@ public class ExtractOperationDetection {
 				return null;
 			}
 		}
-		List<UMLParameter> originalMethodParameters = originalOperation.getParametersWithoutReturnType();
-		Map<UMLParameter, UMLParameter> originalMethodParametersPassedAsArgumentsMappedToCalledMethodParameters = new LinkedHashMap<UMLParameter, UMLParameter>();
 		List<UMLParameter> parameters = addedOperation.getParametersWithoutReturnType();
-		List<String> arguments = addedOperationInvocation.argumentsOfParameters(parameters);
+		List<String> arguments = addedOperationInvocation.argumentsOfParameters(addedOperation);
 		Map<String, String> parameterToArgumentMap = new LinkedHashMap<String, String>();
 		for(int i=0; i<parameters.size(); i++) {
 			String argumentName = arguments.get(i);
@@ -1059,19 +1058,11 @@ public class ExtractOperationDetection {
 			}
 			String parameterName = parameters.get(i).getName();
 			parameterToArgumentMap.put(parameterName, argumentName);
-			for(UMLParameter originalMethodParameter : originalMethodParameters) {
-				if(originalMethodParameter.getName().equals(argumentName)) {
-					originalMethodParametersPassedAsArgumentsMappedToCalledMethodParameters.put(originalMethodParameter, parameters.get(i));
-				}
-			}
 		}
-		if(parameterTypesMatch(originalMethodParametersPassedAsArgumentsMappedToCalledMethodParameters)) {
-			UMLOperation delegateMethod = findDelegateMethod(originalOperation, addedOperation, addedOperationInvocation);
-			return new UMLOperationBodyMapper(mapper,
-					delegateMethod != null ? delegateMethod : addedOperation,
-					extensionReceiverToImplicitReceiverMap(mapper, addedOperation, addedOperationInvocation), parameterToArgumentMap, classDiff, addedOperationInvocation, nested, Optional.empty(), Optional.empty());
-		}
-		return null;
+		UMLOperation delegateMethod = findDelegateMethod(originalOperation, addedOperation, addedOperationInvocation);
+		return new UMLOperationBodyMapper(mapper,
+				delegateMethod != null ? delegateMethod : addedOperation,
+				extensionReceiverToImplicitReceiverMap(mapper, addedOperation, addedOperationInvocation), parameterToArgumentMap, classDiff, addedOperationInvocation, nested, Optional.empty(), Optional.empty());
 	}
 
 	//the receiver of a call to an extracted Kotlin extension function is the implicit receiver of its body, also when the original code casts it,
@@ -1169,14 +1160,10 @@ public class ExtractOperationDetection {
 		boolean exceptionHandlingExactMatch = false;
 		boolean throwsNewExceptionExactMatch = false;
 		boolean synchronizedBlockExactMatch = false;
-		boolean constantReturnExactMatch = false;
+		//i.e., return 0. -> return 0 of two unrelated conditions (opencv 3eb143cc)
+		boolean constantReturnExactMatch = !exactMatchList.isEmpty() && exactMatchList.stream().allMatch(mapping -> returnsConstant(mapping.getFragment1()));
 		if(exactMatchList.size() == 1) {
 			AbstractCodeMapping mapping = exactMatchList.get(0);
-			//a returned constant, like return true, is no evidence of extracted code, i.e., return {"ok": True} in a new Python method returning the same status as the original
-			if(mapping.getFragment1().getLocationInfo().getCodeElementType().equals(CodeElementType.RETURN_STATEMENT) &&
-					mapping.getFragment1().getVariables().isEmpty() && mapping.getFragment1().getMethodInvocations().isEmpty() && mapping.getFragment1().getCreations().isEmpty()) {
-				constantReturnExactMatch = true;
-			}
 			if(mapping.getFragment1() instanceof StatementObject && mapping.getFragment2() instanceof StatementObject) {
 				StatementObject statement1 = (StatementObject)mapping.getFragment1();
 				StatementObject statement2 = (StatementObject)mapping.getFragment2();
@@ -1273,9 +1260,12 @@ public class ExtractOperationDetection {
 					mapping.getFragment2().getString().startsWith(LANG2.RETURN_SPACE) && mapping.getFragment2().getString().endsWith(LANG2.THIS_STATEMENT_TERMINATION)) {
 				mappings++;
 			}
-			if(beforeAfterContains == mapping.getReplacements().size() || identicalInitializers(mapping)) {
+			if(!initializesUnmappedLoop(operationBodyMapper, mapping.getFragment1()) && !returnsConstant(mapping.getFragment2()) && (beforeAfterContains == mapping.getReplacements().size() || identicalInitializers(mapping))) {
 				exactMatches++;
 			}
+		}
+		if(mappings == 1 && exactMatches == 0 && onlyUnrelatedCallMapped(operationBodyMapper)) {
+			return false;
 		}
 		int identicalMatches = 0;
 		for(AbstractCodeMapping mapping : additionalExactMatches) {
@@ -1286,10 +1276,44 @@ public class ExtractOperationDetection {
 		return (mappings > 0 || (forNestedMapper && identicalMatches > 1)) && (mappings > nonMappedElementsT2 || (mappings > 1 && mappings >= nonMappedElementsT2) ||
 				(exactMatches >= mappings && nonMappedElementsT1 == 0) ||
 				(exactMatches == 1 && !throwsNewExceptionExactMatch && !synchronizedBlockExactMatch && !constantReturnExactMatch && nonMappedElementsT2-exactMatches <= 10) ||
-				(!exceptionHandlingExactMatch && exactMatches > 1 && additionalExactMatches.size() <= exactMatches && nonMappedElementsT2-exactMatches < 20) ||
+				(!exceptionHandlingExactMatch && !constantReturnExactMatch && exactMatches > 1 && additionalExactMatches.size() <= exactMatches && nonMappedElementsT2-exactMatches < 20) ||
 				(mappings == 1 && mappings > operationBodyMapper.nonMappedLeafElementsT2()) ||
 				(mappings >= 1 && mappingOwnedByLambda && mappings >= operationBodyMapper.nonMappedLeafElementsT2())) ||
 				argumentExtractedWithDefaultReturnAdded(operationBodyMapper);
+	}
+
+	//a returned constant, like return true, is no evidence of extracted code, i.e., return {"ok": True} in a new Python method returning the same status as the original
+	private static boolean returnsConstant(AbstractCodeFragment fragment) {
+		return fragment.getLocationInfo().getCodeElementType().equals(CodeElementType.RETURN_STATEMENT) &&
+				fragment.getVariables().isEmpty() && fragment.getMethodInvocations().isEmpty() && fragment.getCreations().isEmpty();
+	}
+
+	//the initializer of a loop is no evidence of extracted code without the loop, i.e., k = 0 of for(k = 0; k < m; k++) -> int k = 0 (opencv eca8ab30)
+	private static boolean initializesUnmappedLoop(UMLOperationBodyMapper operationBodyMapper, AbstractCodeFragment fragment1) {
+		CompositeStatementObject loop = fragment1.getParent();
+		if(loop == null || !loop.isLoop() || mapsStatement(operationBodyMapper, loop)) {
+			return false;
+		}
+		//the initializer of a C/C++ loop is a statement before its body
+		int index = loop.getStatements().indexOf(fragment1);
+		return fragment1.getLocationInfo().getCodeElementType().equals(CodeElementType.FOR_STATEMENT_INITIALIZER) || (index != -1 && index < loop.getStatements().size() - 1);
+	}
+
+	//the only mapped statement has a replaced call, and no name in common with the statement it is mapped to, i.e., store.getUserConfig('1234') -> fs.writeFile(filePath, JSON.stringify(data)) (compass 63036d30)
+	private static boolean onlyUnrelatedCallMapped(UMLOperationBodyMapper operationBodyMapper) {
+		boolean unrelatedCall = false;
+		for(AbstractCodeMapping mapping : operationBodyMapper.getMappings()) {
+			if(mapping.getFragment1().getString().equals(mapping.getFragment2().getString())) {
+				//the braces of a block
+				continue;
+			}
+			boolean replacedCall = !mapping.getFragment1().getMethodInvocations().isEmpty() && !mapping.getReplacementsInvolvingMethodInvocation().isEmpty();
+			if(!(mapping.getFragment1() instanceof StatementObject) || !replacedCall || !BodyVocabulary.haveNothingInCommon(mapping)) {
+				return false;
+			}
+			unrelatedCall = true;
+		}
+		return unrelatedCall;
 	}
 
 	//the declared variables have the same initializer, i.e., int idx = decodePrefixedInteger(in, 6) -> int i = decodePrefixedInteger(in, prefixLength) (netty e5263452)
@@ -1361,17 +1385,5 @@ public class ExtractOperationDetection {
 			}
 		}
 		return null;
-	}
-
-	private boolean parameterTypesMatch(Map<UMLParameter, UMLParameter> originalMethodParametersPassedAsArgumentsMappedToCalledMethodParameters) {
-		for(UMLParameter key : originalMethodParametersPassedAsArgumentsMappedToCalledMethodParameters.keySet()) {
-			UMLParameter value = originalMethodParametersPassedAsArgumentsMappedToCalledMethodParameters.get(key);
-			//a parameter destructured from an object pattern carries the type of the whole pattern, not its own
-			if(!key.getVariableDeclaration().isDestructuredFromObjectPattern() && !key.getType().equals(value.getType()) && !key.getType().equalsWithSubType(value.getType()) && !key.getType().equalClassType(value.getType()) &&
-					!OperationInvocation.compatibleTypes(value, key.getType(), classDiff, modelDiff)) {
-				return false;
-			}
-		}
-		return true;
 	}
 }

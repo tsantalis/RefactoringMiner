@@ -119,10 +119,12 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 				else if(identicalDirectlyNestedChildren1 < identicalDirectlyNestedChildren2) {
 					return 1;
 				}
-				//the depth also counts the enclosing statements of another kind, i.e., a new while loop around if(dirCacheIterator != null) { if(workingTreeIterator == null) { ... } } (jgit 3ba1c7c0)
+				//the depth also counts the enclosing statements of another kind, i.e., a new while loop around if(dirCacheIterator != null) { if(workingTreeIterator == null) { ... } } (jgit 3ba1c7c0),
+				//and the number of enclosing statements of the same kind tells which of two nested candidates is the right one,
+				//unlike two candidates in different places, i.e., if(node.getType() != null) in the for loop and in the else branch after it (pmd 800cfa6e)
 				int enclosingDiff1 = this.enclosingCompositesOfSameKindDiff();
 				int enclosingDiff2 = o.enclosingCompositesOfSameKindDiff();
-				if(enclosingDiff1 != enclosingDiff2) {
+				if(enclosingDiff1 != enclosingDiff2 && this.nestedCandidate(o)) {
 					return Integer.compare(enclosingDiff1, enclosingDiff2);
 				}
 				int depthDiff1 = Math.abs(this.getFragment1().getDepth() - this.getFragment2().getDepth());
@@ -215,6 +217,15 @@ public class CompositeStatementObjectMapping extends AbstractCodeMapping impleme
 
 	public void setContradictsMappedComposite(boolean contradictsMappedComposite) {
 		this.contradictsMappedComposite = contradictsMappedComposite;
+	}
+
+	//the candidates for the same composite, when one is nested in the other
+	private boolean nestedCandidate(CompositeStatementObjectMapping o) {
+		return nested(this.getFragment1(), o.getFragment1()) && nested(this.getFragment2(), o.getFragment2());
+	}
+
+	private static boolean nested(AbstractCodeFragment fragment1, AbstractCodeFragment fragment2) {
+		return fragment1.getLocationInfo().subsumes(fragment2.getLocationInfo()) || fragment2.getLocationInfo().subsumes(fragment1.getLocationInfo());
 	}
 
 	private int enclosingCompositesOfSameKindDiff() {

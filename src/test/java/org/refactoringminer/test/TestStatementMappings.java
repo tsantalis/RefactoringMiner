@@ -2554,6 +2554,31 @@ public class TestStatementMappings {
 		Assertions.assertTrue(expected.size() == actual.size() && expected.containsAll(actual) && actual.containsAll(expected));
 	}
 
+	//the statement mappings of a method with an if statement, which has a candidate nested in or enclosing the right one (issue #1288)
+	@ParameterizedTest
+	@CsvSource({
+		"https://github.com/pmd/pmd.git, 800cfa6e484e0ae704b4f2856ce7e5aa4b66509e, visit(node ASTName, pmd-800cfa6e484e0ae704b4f2856ce7e5aa4b66509e.txt",
+		"https://github.com/hibernate/hibernate-orm.git, 252299cfee96892b71b3bd3e200181089e350e27, fillComponent(, hibernate-orm-252299cfee96892b71b3bd3e200181089e350e27.txt",
+		"https://github.com/eclipse-jgit/jgit.git, 3ba1c7c0681642da30fce234b4a4f405852adfdd, diff(, jgit-3ba1c7c0681642da30fce234b4a4f405852adfdd.txt",
+		"https://github.com/javaparser/javaparser.git, b8035a7acd6b45e4b6c8e1f6f499ff88555938bc, cleanTheLineOfLeftOverSpace(, javaparser-b8035a7acd6b45e4b6c8e1f6f499ff88555938bc.txt",
+		"https://github.com/spring-projects/spring-framework.git, 52f44b340e03de4fa092f543346c1eb384e78e8d, processConfigurationClass(, spring-framework-52f44b340e03de4fa092f543346c1eb384e78e8d.txt"
+	})
+	public void testNestedIfStatementMappings(String url, String commit, String methodSignature, String testResultFileName) throws Exception {
+		GitHistoryRefactoringMinerImpl miner = new GitHistoryRefactoringMinerImpl();
+		final List<String> actual = new ArrayList<>();
+		miner.detectAtCommitWithGitHubAPI(url, commit, new File(REPOS), (ModelDiffRefactoringHandler) (commitId, refactorings, modelDiff) -> {
+			for(UMLClassDiff classDiff : modelDiff.getCommonClassDiffList()) {
+				for(UMLOperationBodyMapper mapper : classDiff.getOperationBodyMapperList()) {
+					if(mapper.getContainer2().toString().contains(" " + methodSignature)) {
+						mapperInfo(mapper, actual);
+					}
+				}
+			}
+		});
+		List<String> expected = IOUtils.readLines(new FileReader(EXPECTED_PATH + testResultFileName));
+		Assertions.assertTrue(expected.size() == actual.size() && expected.containsAll(actual) && actual.containsAll(expected));
+	}
+
 	private void mapperInfo(UMLOperationBodyMapper bodyMapper, final List<String> actual) {
 		actual.add(bodyMapper.toString());
 		//System.out.println(bodyMapper.toString());

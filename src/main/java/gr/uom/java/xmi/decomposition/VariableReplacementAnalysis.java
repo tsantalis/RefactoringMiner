@@ -2091,7 +2091,7 @@ public class VariableReplacementAnalysis {
 							}
 						}
 					}
-					if(replacement.getAfter().contains(".")) {
+					if(replacement.getAfter().contains(".") && !replacedWithAssignedValue(replacement, mapping)) {
 						String compositeVariable = replacement.getAfter().substring(0, replacement.getAfter().indexOf("."));
 						if(variableInvocationVariableMap.containsKey(compositeVariable)) {
 							Map<Replacement, Set<AbstractCodeMapping>> map = variableInvocationVariableMap.get(compositeVariable);
@@ -4353,6 +4353,32 @@ public class VariableReplacementAnalysis {
 				if(ref.getSplitVariables().contains(extractVariableRef.getVariableDeclaration())) {
 					return true;
 				}
+			}
+		}
+		return false;
+	}
+
+	//the variable is replaced with the value assigned to it, and thus it is not merged to the variable, through which the value is read,
+	//i.e., owner -> event.repository.owner.login with owner, repo = event.repository.owner.login, event.repository.name (NikolAI 5418880f)
+	private static boolean replacedWithAssignedValue(Replacement replacement, AbstractCodeMapping mapping) {
+		VariableDeclaration variable = mapping.getFragment1().searchVariableDeclaration(replacement.getBefore());
+		if(variable == null || variable.getInitializer() == null) {
+			return false;
+		}
+		AbstractExpression initializer = variable.getInitializer();
+		if(initializer.getString().equals(replacement.getAfter())) {
+			return true;
+		}
+		//the variables assigned together have the same initializer, which lists their values in order
+		List<VariableDeclaration> assignedTogether = new ArrayList<>();
+		for(VariableDeclaration declaration : mapping.getOperation1().getAllVariableDeclarations()) {
+			if(declaration.getInitializer() != null && declaration.getInitializer().getLocationInfo().equals(initializer.getLocationInfo())) {
+				assignedTogether.add(declaration);
+			}
+		}
+		for(CollectionLiteral literal : initializer.getCollectionLiterals()) {
+			if(literal.getString().equals(initializer.getString()) && literal.getElements().size() == assignedTogether.size() && assignedTogether.contains(variable)) {
+				return literal.getElements().get(assignedTogether.indexOf(variable)).equals(replacement.getAfter());
 			}
 		}
 		return false;

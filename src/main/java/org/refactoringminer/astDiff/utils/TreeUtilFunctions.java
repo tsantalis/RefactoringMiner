@@ -268,6 +268,16 @@ public class TreeUtilFunctions {
 		return _instance;
 	}
 
+	//the nodes of the tree level by level, the list is also the queue of the nodes whose children are not added yet,
+	//while TreeUtils.breadthFirst() of GumTree removes the first element of a list for each node, which is quadratic in the size of the tree
+	public static List<Tree> breadthFirst(Tree tree) {
+		List<Tree> trees = new ArrayList<>();
+		trees.add(tree);
+		for (int i = 0; i < trees.size(); i++)
+			trees.addAll(trees.get(i).getChildren());
+		return trees;
+	}
+
 	public static Tree getFinalRoot(Tree tree)
 	{
 		if (tree.isRoot())

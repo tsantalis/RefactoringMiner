@@ -89,7 +89,7 @@ public class ExtendedChawatheScriptGenerator implements ExtendedEditScriptGenera
 
 		cpyMappings.addMapping(srcFakeRoot, dstFakeRoot);
 
-		List<Tree> bfsDst = TreeUtils.breadthFirst(origDst);
+		List<Tree> bfsDst = TreeUtilFunctions.breadthFirst(origDst);
 		for (Tree x: bfsDst) {
 			Tree w;
 			Tree y = x.getParent();

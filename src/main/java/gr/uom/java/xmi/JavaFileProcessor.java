@@ -231,6 +231,8 @@ public class JavaFileProcessor {
 		options.put(JavaCore.COMPILER_CODEGEN_TARGET_PLATFORM, javaCoreVersion);
 		options.put(JavaCore.COMPILER_SOURCE, javaCoreVersion);
 		options.put(JavaCore.COMPILER_COMPLIANCE, javaCoreVersion);
+		//the task tags in the comments are found by UMLCommentListDiff
+		options.put(JavaCore.COMPILER_TASK_TAGS, "");
 		parser.setCompilerOptions(options);
 		parser.setResolveBindings(false);
 		parser.setKind(ASTParser.K_COMPILATION_UNIT);

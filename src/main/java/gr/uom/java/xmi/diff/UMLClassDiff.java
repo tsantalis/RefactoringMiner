@@ -15,6 +15,7 @@ import gr.uom.java.xmi.UMLType;
 
 public class UMLClassDiff extends UMLClassBaseDiff {
 
+	private static final String MODULE_SUFFIX = ".__module__";
 	private String className;
 	public UMLClassDiff(UMLClass originalClass, UMLClass nextClass, UMLModelDiff modelDiff) {
 		super(originalClass, nextClass, modelDiff);
@@ -134,7 +135,12 @@ public class UMLClassDiff extends UMLClassBaseDiff {
 	}
 
 	public boolean matches(String className) {
-		return this.className.equals(className) || this.className.equals(className + ".__module__");
+		return this.className.equals(className) || this.className.equals(className + MODULE_SUFFIX);
+	}
+
+	@Override
+	protected List<String> matchedNames() {
+		return className.endsWith(MODULE_SUFFIX) ? List.of(className, className.substring(0, className.length() - MODULE_SUFFIX.length())) : List.of(className);
 	}
 
 	public boolean matches(UMLType type) {

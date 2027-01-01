@@ -115,10 +115,10 @@ public class UMLModelDiff {
 	private List<UMLRealization> removedRealizations;
 	private List<UMLRealizationDiff> realizationDiffList;
 
-	private List<UMLClassDiff> commonClassDiffList;
-	private List<UMLClassMoveDiff> classMoveDiffList;
-	private List<UMLClassMoveDiff> innerClassMoveDiffList;
-	private List<UMLClassRenameDiff> classRenameDiffList;
+	private ClassDiffList<UMLClassDiff> commonClassDiffList;
+	private ClassDiffList<UMLClassMoveDiff> classMoveDiffList;
+	private ClassDiffList<UMLClassMoveDiff> innerClassMoveDiffList;
+	private ClassDiffList<UMLClassRenameDiff> classRenameDiffList;
 	private List<UMLClassMergeDiff> classMergeDiffList;
 	private List<UMLClassSplitDiff> classSplitDiffList;
 	private List<UMLAttributeDiff> movedAttributeDiffList;
@@ -153,10 +153,10 @@ public class UMLModelDiff {
 		this.realizationDiffList = new ArrayList<UMLRealizationDiff>();
 		this.addedRealizations = new ArrayList<UMLRealization>();
 		this.removedRealizations = new ArrayList<UMLRealization>();
-		this.commonClassDiffList = new ArrayList<UMLClassDiff>();
-		this.classMoveDiffList = new ArrayList<UMLClassMoveDiff>();
-		this.innerClassMoveDiffList = new ArrayList<UMLClassMoveDiff>();
-		this.classRenameDiffList = new ArrayList<UMLClassRenameDiff>();
+		this.commonClassDiffList = new ClassDiffList<>();
+		this.classMoveDiffList = new ClassDiffList<>();
+		this.innerClassMoveDiffList = new ClassDiffList<>();
+		this.classRenameDiffList = new ClassDiffList<>();
 		this.classMergeDiffList = new ArrayList<UMLClassMergeDiff>();
 		this.classSplitDiffList = new ArrayList<UMLClassSplitDiff>();
 		this.movedAttributeDiffList = new ArrayList<UMLAttributeDiff>();
@@ -739,21 +739,11 @@ public class UMLModelDiff {
 	}
 
 	public UMLClassBaseDiff getUMLClassDiff(String className) {
-		for(UMLClassDiff classDiff : commonClassDiffList) {
-			if(classDiff.matches(className))
+		for(ClassDiffList<? extends UMLClassBaseDiff> classDiffs : List.of(commonClassDiffList, classMoveDiffList, innerClassMoveDiffList, classRenameDiffList)) {
+			UMLClassBaseDiff classDiff = classDiffs.find(className);
+			if(classDiff != null) {
 				return classDiff;
-		}
-		for(UMLClassMoveDiff classDiff : classMoveDiffList) {
-			if(classDiff.matches(className))
-				return classDiff;
-		}
-		for(UMLClassMoveDiff classDiff : innerClassMoveDiffList) {
-			if(classDiff.matches(className))
-				return classDiff;
-		}
-		for(UMLClassRenameDiff classDiff : classRenameDiffList) {
-			if(classDiff.matches(className))
-				return classDiff;
+			}
 		}
 		return null;
 	}
@@ -2291,8 +2281,11 @@ public class UMLModelDiff {
 	//matches the new npdist.Distribution it became better than the old npdist.Distribution, which became npscalardist.ScalarDistribution
 	private static boolean betterMatchThanCounterpart(UMLClass umlClass, UMLClass version, UMLClass otherVersion, UMLClassMatcher matcher) {
 		MatchResult classMatch = matcher.match(umlClass, version);
+		if(!classMatch.isMatch()) {
+			return false;
+		}
 		MatchResult counterpartMatch = matcher.match(otherVersion, version);
-		return classMatch.isMatch() && classMatch.getMatchedOperations() + classMatch.getMatchedAttributes() > counterpartMatch.getMatchedOperations() + counterpartMatch.getMatchedAttributes();
+		return classMatch.getMatchedOperations() + classMatch.getMatchedAttributes() > counterpartMatch.getMatchedOperations() + counterpartMatch.getMatchedAttributes();
 	}
 
 	//the members of a type alias are its structure, so two type aliases whose members with the same name all have different types share only member names,
@@ -7416,19 +7409,22 @@ public class UMLModelDiff {
 		refactorings.addAll(refactoringsToBeAdded);
 	}
 
+	//the mappings are collected for each moved operation, as more mappers are added, but the differing calls of a mapping do not change
+	private final Map<AbstractCodeMapping, UMLClassBaseDiff.DifferingCalls> differingCallsPerMapping = new IdentityHashMap<>();
+
 	private List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls() {
 		List<UMLClassBaseDiff.MappingWithDifferingCalls> mappingsWithDifferingCalls = new ArrayList<>();
 		for(UMLClassDiff classDiff : commonClassDiffList) {
-			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls, differingCallsPerMapping);
 		}
 		for(UMLClassMoveDiff classDiff : classMoveDiffList) {
-			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls, differingCallsPerMapping);
 		}
 		for(UMLClassMoveDiff classDiff : innerClassMoveDiffList) {
-			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls, differingCallsPerMapping);
 		}
 		for(UMLClassRenameDiff classDiff : classRenameDiffList) {
-			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls);
+			classDiff.collectMappingsWithDifferingCalls(mappingsWithDifferingCalls, differingCallsPerMapping);
 		}
 		return mappingsWithDifferingCalls;
 	}

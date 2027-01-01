@@ -9,6 +9,7 @@ import gr.uom.java.xmi.diff.UMLPackageInfoDiff;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
@@ -26,6 +27,7 @@ public class UMLModel {
 	private List<UMLModule> moduleList;
 	private List<UMLPackageInfo> packageInfoList;
     private List<UMLClass> classList;
+    private Map<String, List<UMLClass>> classesByName;
     private List<UMLGeneralization> generalizationList;
     private List<UMLRealization> realizationList;
     private boolean partial;
@@ -62,6 +64,7 @@ public class UMLModel {
         moduleList.addAll(fileModel.moduleList);
         packageInfoList.addAll(fileModel.packageInfoList);
         classList.addAll(fileModel.classList);
+        classesByName = null;
         generalizationList.addAll(fileModel.generalizationList);
         realizationList.addAll(fileModel.realizationList);
         treeContextMap.putAll(fileModel.treeContextMap);
@@ -70,6 +73,7 @@ public class UMLModel {
 
     public void addClass(UMLClass umlClass) {
         classList.add(umlClass);
+        classesByName = null;
     }
 
     public void addModule(UMLModule umlModule) {
@@ -88,9 +92,19 @@ public class UMLModel {
     	realizationList.add(umlRealization);
     }
 
+    private List<UMLClass> classesWithName(String name) {
+        if(classesByName == null) {
+            classesByName = new HashMap<>();
+            for(UMLClass umlClass : classList) {
+                classesByName.computeIfAbsent(umlClass.getName(), key -> new ArrayList<>()).add(umlClass);
+            }
+        }
+        return classesByName.getOrDefault(name, List.of());
+    }
+
     public UMLClass getClass(UMLClass umlClassFromOtherModel, List<UMLClass> otherClassList) {
         List<UMLClass> matches = new ArrayList<>();
-        for(UMLClass umlClass : classList) {
+        for(UMLClass umlClass : classesWithName(umlClassFromOtherModel.getName())) {
             if(umlClass.equals(umlClassFromOtherModel))
                 matches.add(umlClass);
         }
@@ -351,7 +365,7 @@ public class UMLModel {
     	Map<String, UMLTypeAlias> parentTypeAliases = this.typeAliasesBySourceFileAndName();
     	Map<String, UMLTypeAlias> childTypeAliases = umlModel.typeAliasesBySourceFileAndName();
     	for(UMLClass umlClass : classList) {
-    		if((!umlModel.classList.contains(umlClass) || umlModel.getClass(umlClass, classList) == null) && !preprocessorVariants.containsKey(umlClass)) {
+    		if(umlModel.getClass(umlClass, classList) == null && !preprocessorVariants.containsKey(umlClass)) {
     			UMLTypeAlias typeAlias = umlClass.isModule() ? null : childTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
     			if(typeAlias != null && !umlModel.aliasesRenamedClass(typeAlias, umlClass, this))
     				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(umlClass, typeAlias));
@@ -360,7 +374,7 @@ public class UMLModel {
     		}
     	}
     	for(UMLClass umlClass : umlModel.classList) {
-    		if((!this.classList.contains(umlClass) || this.getClass(umlClass, umlModel.classList) == null) && !preprocessorVariants.containsValue(umlClass)) {
+    		if(this.getClass(umlClass, umlModel.classList) == null && !preprocessorVariants.containsValue(umlClass)) {
     			UMLTypeAlias typeAlias = umlClass.isModule() ? null : parentTypeAliases.get(umlClass.getSourceFile() + "#" + umlClass.getName());
     			if(typeAlias != null && !this.aliasesRenamedClass(typeAlias, umlClass, umlModel))
     				modelDiff.addUMLClassTypeAliasDiff(new UMLClassTypeAliasDiff(typeAlias, umlClass));

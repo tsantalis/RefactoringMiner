@@ -1593,10 +1593,10 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 
 	//the mappings of the mappers of this class diff with differing calls, which are the only ones that can give method invocation replacements,
 	//so a caller checking many pairs of operations collects them once
-	public void collectMappingsWithDifferingCalls(List<MappingWithDifferingCalls> mappingsWithDifferingCalls) {
+	public void collectMappingsWithDifferingCalls(List<MappingWithDifferingCalls> mappingsWithDifferingCalls, Map<AbstractCodeMapping, DifferingCalls> differingCallsPerMapping) {
 		for(UMLOperationBodyMapper mapper : operationBodyMapperList) {
 			for(AbstractCodeMapping mapping : mapper.getMappings()) {
-				DifferingCalls differingCalls = differingCalls(mapping);
+				DifferingCalls differingCalls = differingCallsPerMapping.computeIfAbsent(mapping, UMLClassBaseDiff::differingCalls);
 				if(differingCalls != DifferingCalls.NONE) {
 					mappingsWithDifferingCalls.add(new MappingWithDifferingCalls(this, mapper, differingCalls));
 				}
@@ -2266,6 +2266,11 @@ public abstract class UMLClassBaseDiff extends UMLAbstractClassDiff implements C
 				return true;
 		}
 		return false;
+	}
+
+	//the names, for which matches(String) is true
+	protected List<String> matchedNames() {
+		return List.of(originalClass.getName(), nextClass.getName());
 	}
 
 	public boolean matches(String className) {
